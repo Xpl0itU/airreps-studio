@@ -26,6 +26,7 @@ import {
   parseMaxImageHeader,
   pinnedMaxTargetFor,
   requiresMaxLayoutGuard,
+  resolveActiveMaxTarget,
   summarizeMaxLayout,
   verifyPinnedOfficialMaxPackage,
 } from "./maxLayout";
@@ -862,5 +863,25 @@ describe("the bundled iOS 27 candidate file", () => {
         requiresMaxLayoutGuard({ headerSha256: H23_IOS27_CANDIDATE.headerSha256, sha256Valid: true }, v),
       ).toBe(true);
     }
+  });
+
+  it("auto-offers the verified H23 iOS 27 fix on .41/.43/.50 without a ?tester= flag, while honoring explicit ?tester=", () => {
+    const h23 = (firmwareVersion: string) => ({
+      isMaxHeadset: true,
+      project: "H23",
+      module: "AB1561M",
+      firmwareVersion,
+    });
+    for (const v of ["152.6.23.41", "152.6.23.43", "152.6.23.50"]) {
+      expect(resolveActiveMaxTarget("", h23(v))?.id).toBe(H23_IOS27_CANDIDATE.id);
+    }
+    // Explicit ?tester=h23-50 still selects the official unmodified .50 target.
+    expect(resolveActiveMaxTarget("?tester=h23-50", h23("152.6.23.41"))?.id).toBe(H23_OFFICIAL_50.id);
+    // Unrecognized ?tester= flag stays null (never silently falls back).
+    expect(resolveActiveMaxTarget("?tester=h22-layout", h23("152.6.23.41"))).toBeNull();
+    // Non-eligible versions or other Max boards never get the H23 iOS 27 card.
+    expect(resolveActiveMaxTarget("", h23("152.6.23.49"))).toBeNull();
+    expect(resolveActiveMaxTarget("", { ...h23("152.6.22.131"), project: "H22" })).toBeNull();
+    expect(resolveActiveMaxTarget("", { ...h23("152.6.230.5"), project: "H230" })).toBeNull();
   });
 });

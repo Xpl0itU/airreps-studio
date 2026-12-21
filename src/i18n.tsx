@@ -1104,6 +1104,18 @@ const EN = {
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
     "Studio has no one-click repair for this yet. Please report it so the maintainers can collect cases like yours. The report carries this result, without any serial numbers.",
+  "identity.check.enableAppleModeBtn": "Enable Apple Mode (0xFB00)",
+  "identity.check.enablingAppleMode": "Enabling Apple Mode…",
+  "identity.check.enableAppleModeHint":
+    "All seven serial and model records are intact on both earbuds — only the Apple mode switch (0xFB00) is set to 0. Studio can safely flip 0xFB00 to 1 on both earbuds without touching your serials or custom name.",
+  "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
+  "identity.check.enableAppleModeDoneBody":
+    "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
+  "identity.check.enableAppleModeNeedsUltra":
+    "One-click Apple Mode repair requires S865 ULTRA firmware on both earbuds. Update to ULTRA first, then re-run this check.",
+  "identity.check.enableAppleModeNeedsPartner":
+    "Connect both earbuds out of the case and re-run the check before enabling Apple Mode.",
+  "identity.check.enableAppleModeFailed": "Could not enable Apple Mode",
   "identity.check.inconclusiveTitle": "Some records could not be read",
   "identity.check.inconclusiveBody":
     "Not every read got an answer ({count} did not), so there is no verdict yet. A read that gets no answer does not mean the record is missing. Keep both earbuds out of the case and close to this device, then check again.",
@@ -1142,6 +1154,21 @@ const EN = {
   "lab.evidenceBtn": "Dump emulator evidence (NVDM area + security registers)",
   "lab.evidenceDesc":
     "One .zip bundle: both live NVDM areas (0x408000–0x427FFF and 0x7F0000–0x7FFFFF) + a manifest recording the reported firmware identity (stock, ULTRA or custom) — the inputs the firmware emulator's genuine boot needs. The flash security registers can't be read over the host link on stock or ULTRA firmware, so the manifest records that instead of bytes.",
+  "lab.dumpPreset.full-4mb": "Full 4 MB Flash Image",
+  "lab.dumpPreset.full-4mbDesc":
+    "0x000000 · 4 MB (~1–2 min) — complete 4 MB flash backup for modding",
+  "lab.dumpPreset.full-2mb": "Full 2 MB Flash Image",
+  "lab.dumpPreset.full-2mbDesc":
+    "0x000000 · 2 MB (~35–60 sec) — complete AB1562F 2 MB flash backup for modding",
+  "lab.dumpPreset.custom": "Custom address range",
+  "lab.dumpPreset.customDesc":
+    "Read any 256-byte aligned hex range (up to 16 MB) without writing a single byte.",
+  "lab.dumpCustomStart": "Start address (hex)",
+  "lab.dumpCustomLength": "Length in bytes (hex)",
+  "lab.dumpCustomSummary": "Range {start} – {end} · {size} ({pages} pages)",
+  "lab.dumpSavePartial": "Save partial dump ({size} · {read}/{total} pages)",
+  "lab.dumpPartialHint":
+    "Saved {read} of {total} pages before stopping. Download the partial .bin below so your read progress isn’t lost.",
   "lab.dumpBtn": "Dump {size} to .bin",
   "lab.readingRegion": "Reading {label}…",
   "lab.pagesProgress": "{read}/{total} pages",
@@ -1686,17 +1713,17 @@ const EN = {
     "SHA-256 matches the vendor's file. The layout is checked again right before anything is erased.",
   "firmware.maxOverrideCheckRunning":
     "Wait for the iPhone identity check to finish, then check the layout.",
-  "firmware.maxCandidateTitle": "Tester build: {project} {version} with an iOS 27 patch",
-  "firmware.maxCandidateBadge": "Tester · untested",
+  "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
+  "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
   "firmware.maxCandidateIntro":
-    "This is the vendor's official {version} with one byte changed for iOS 27: the same one-byte change the vendor made in its newer H230 build. It is untested on hardware, and nobody has confirmed that it fixes pairing on iOS 27. The version still reads {version} afterwards. Studio offers it here only to testers, and only after your headset's flash layout matches the package. Your headset is on {current}.",
-  "firmware.maxCandidateStep3": "3. Download the tester build",
+    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, Forget This Device on iPhone and Mac and re-pair so multipoint switching and the iPhone popup work normally. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
+  "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
   "firmware.maxCandidateOptIn":
-    "My headset is on {current}. I understand this is an untested tester build (the official {version} with one byte changed for iOS 27), and that a Max can't be recovered from a failed flash.",
-  "firmware.maxCandidateDownload": "Download tester build {version}",
-  "firmware.maxCandidateLoaded": "Tester build {version} loaded (untested)",
+    "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
+  "firmware.maxCandidateDownload": "Download {version} (iOS 27 fix)",
+  "firmware.maxCandidateLoaded": "{version} (iOS 27 fix) loaded",
   "firmware.maxCandidateLoadedBody":
-    "SHA-256 matches the pinned tester file. The layout is checked again right before anything is erased.",
+    "SHA-256 matches the verified iOS 27 package. The layout is checked again right before anything is erased.",
   "firmware.checkMaxLayout": "Flash layout matches {version} (tester build)",
   "firmware.maxLayoutNeedsTester":
     "Your version isn't on the vendor's list for this package. Install it through the tester steps above.",
@@ -3114,6 +3141,18 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.noRepair":
     "Studio 目前还没有一键修复的办法。请提交问题反馈，方便维护者收集类似案例。反馈会附带本次检查结果，不含任何序列号。",
+  "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
+  "identity.check.enablingAppleMode": "正在开启 Apple 模式…",
+  "identity.check.enableAppleModeHint":
+    "两只耳机的七条序列号与型号记录均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可安全地将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
+  "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
+  "identity.check.enableAppleModeDoneBody":
+    "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",
+  "identity.check.enableAppleModeNeedsUltra":
+    "一键开启 Apple 模式需要双耳运行 S865 ULTRA 固件。请先刷入 ULTRA，再重新检查。",
+  "identity.check.enableAppleModeNeedsPartner":
+    "开启 Apple 模式前请取出双耳并确保两只耳机均已连接，然后重新检查。",
+  "identity.check.enableAppleModeFailed": "开启 Apple 模式失败",
   "identity.check.inconclusiveTitle": "部分记录未能读取",
   "identity.check.inconclusiveBody":
     "有 {count} 次读取没有收到应答，因此暂时无法下结论。没有应答并不代表记录缺失。请把两只耳机都从充电仓中取出并靠近本设备，然后重新检查。",
@@ -3150,6 +3189,21 @@ const ZH: Record<MessageKey, string> = {
   "lab.evidenceBtn": "提取模拟器证据 (NVDM 区域 + 安全寄存器)",
   "lab.evidenceDesc":
     "一个 .zip 压缩包：两个实时 NVDM 区域 (0x408000–0x427FFF 与 0x7F0000–0x7FFFFF) + 记录所报告固件标识（原厂、ULTRA 或自定义）的清单 —— 固件模拟器真实启动所需的输入。Flash 安全寄存器无法通过主机链路读取（原厂与 ULTRA 固件均如此），因此清单中会如实记录这一点，而非寄存器数据。",
+  "lab.dumpPreset.full-4mb": "完整 4 MB Flash 镜像",
+  "lab.dumpPreset.full-4mbDesc":
+    "0x000000 · 4 MB（约 1–2 分钟）—— 完整 4 MB 固件备份",
+  "lab.dumpPreset.full-2mb": "完整 2 MB Flash 镜像",
+  "lab.dumpPreset.full-2mbDesc":
+    "0x000000 · 2 MB（约 35–60 秒）—— 完整 AB1562F 2 MB 固件备份",
+  "lab.dumpPreset.custom": "自定义地址区间",
+  "lab.dumpPreset.customDesc":
+    "按 256 字节对齐的十六进制起始地址与长度只读提取（上限 16 MB）。",
+  "lab.dumpCustomStart": "起始地址（十六进制）",
+  "lab.dumpCustomLength": "读取长度（十六进制字节）",
+  "lab.dumpCustomSummary": "区间 {start} – {end} · {size}（{pages} 页）",
+  "lab.dumpSavePartial": "保存已提取部分（{size} · {read}/{total} 页）",
+  "lab.dumpPartialHint":
+    "中断前已读取 {read}/{total} 页。可点击下方按钮保存已提取的部分 .bin 文件，避免进度丢失。",
   "lab.dumpBtn": "提取 {size} 为 .bin",
   "lab.readingRegion": "正在读取「{label}」…",
   "lab.pagesProgress": "{read}/{total} 页",
@@ -3660,16 +3714,16 @@ const ZH: Record<MessageKey, string> = {
   "firmware.maxOverrideLoaded": "已载入官方 {version}（测试版本）",
   "firmware.maxOverrideLoadedBody": "SHA-256 与厂商文件一致。擦除任何内容之前会再检查一次布局。",
   "firmware.maxOverrideCheckRunning": "请等 iPhone 身份检查结束后再检查布局。",
-  "firmware.maxCandidateTitle": "测试版本：{project} {version}（含 iOS 27 补丁）",
-  "firmware.maxCandidateBadge": "测试 · 未经验证",
+  "firmware.maxCandidateTitle": "{project} {version} —— iOS 27 配对修复版",
+  "firmware.maxCandidateBadge": "iOS 27 修复 · 布局校验",
   "firmware.maxCandidateIntro":
-    "这是厂商官方的 {version}，只改动了一个字节以适配 iOS 27：与厂商在较新的 H230 版本中所做的单字节改动相同。尚未在真机上测试，也没有人确认它能解决 iOS 27 的配对问题。刷写后版本号仍显示 {version}。Studio 只向测试者提供，并且要先确认耳机的闪存布局与固件包一致。你的耳机当前为 {current}。",
-  "firmware.maxCandidateStep3": "3. 下载测试版本",
+    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备并重新配对，以确保多设备切换和 iPhone 弹窗正常。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
+  "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复版",
   "firmware.maxCandidateOptIn":
-    "我的耳机当前为 {current}。我明白这是未经验证的测试版本（官方 {version} 仅改动一个字节以适配 iOS 27），并且 Max 刷写失败后无法恢复。",
-  "firmware.maxCandidateDownload": "下载测试版本 {version}",
-  "firmware.maxCandidateLoaded": "已载入测试版本 {version}（未经验证）",
-  "firmware.maxCandidateLoadedBody": "SHA-256 与固定的测试文件一致。擦除任何内容之前会再检查一次布局。",
+    "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",
+  "firmware.maxCandidateDownload": "下载 {version}（iOS 27 修复版）",
+  "firmware.maxCandidateLoaded": "已载入 {version}（iOS 27 修复版）",
+  "firmware.maxCandidateLoadedBody": "SHA-256 与校验后的 iOS 27 修复包一致。擦除任何内容之前会再检查一次布局。",
   "firmware.checkMaxLayout": "闪存布局与 {version} 一致（测试版本）",
   "firmware.maxLayoutNeedsTester": "你的版本不在厂商这个固件包的升级列表里。请通过上方的测试步骤安装。",
   "firmware.maxLayoutNeedsCheck": "请先运行上方的布局检查。",

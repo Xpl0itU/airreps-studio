@@ -842,9 +842,20 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           await this.writeChunk(chunk);
           offset += len;
         } catch (err) {
+          // On iOS Bluefy, some GATT TX characteristics (e.g. Huilian 0xFFF1) reject
+          // writeValueWithResponse with bare numeric code 2 even when writeWithoutResponse works.
+          if (this.useWriteWithResponse && this.tx.writeValueWithoutResponse) {
+            this.useWriteWithResponse = false;
+            continue;
+          }
           if (this.maxChunkBytes > 20) {
             this.maxChunkBytes = 20;
             continue;
+          }
+          if (typeof err === "number" || (typeof err === "string" && /^\d+$/.test(err.trim()))) {
+            throw new Error(
+              `Bluetooth LE write failed (code ${String(err).trim()}). Keep both earbuds out of the case and disconnected from other apps, then reconnect.`,
+            );
           }
           throw err;
         }
