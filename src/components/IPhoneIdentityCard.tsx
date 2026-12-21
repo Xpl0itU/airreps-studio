@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   CircleCheck,
   CircleHelp,
@@ -7,7 +8,9 @@ import {
   ShieldCheck,
   Smartphone,
   TriangleAlert,
+  Wrench,
 } from "lucide-react";
+import { describeSession } from "../deviceView";
 import {
   identityCheckStarted,
   rememberIdentityCheck,
@@ -17,15 +20,18 @@ import { useI18n, type MessageKey } from "../i18n";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
+  canEnableAppleMode,
+  enableAppleMode,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
+  type AppleModeRepairEligibility,
   type BudIdentity,
   type IdentityRecordId,
   type IdentityRecordResult,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
 import { ReportThisButton } from "../report/ReportDialog";
-import { asYfy, useSession, type YfySession } from "../session";
+import { asYfy, errorMessage, useSession, type YfySession } from "../session";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";
 
@@ -113,7 +119,21 @@ function RecordCell({
   );
 }
 
-function Verdict({ result }: { result: IphoneIdentityResult }) {
+function Verdict({
+  result,
+  repairEligibility,
+  repairing,
+  repairDone,
+  repairDisabled,
+  onEnableAppleMode,
+}: {
+  result: IphoneIdentityResult;
+  repairEligibility: AppleModeRepairEligibility;
+  repairing: boolean;
+  repairDone: boolean;
+  repairDisabled: boolean;
+  onEnableAppleMode: () => void;
+}) {
   const { t, locale } = useI18n();
   const partnerChecked = result.partnerStatus === "checked";
   const buds: Array<[string, BudIdentity | null]> = [
@@ -152,6 +172,21 @@ function Verdict({ result }: { result: IphoneIdentityResult }) {
   );
 
   if (result.verdict === "ok") {
+    if (repairDone) {
+      return (
+        <div className="notice notice-ok">
+          <CircleCheck size={17} className="mt-0.5 flex-none" />
+          <div>
+            <div className="font-medium">{t("identity.check.enableAppleModeDoneTitle")}</div>
+            <div className="mt-0.5 opacity-85">{t("identity.check.enableAppleModeDoneBody")}</div>
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] opacity-85">
+              <span>{t("identity.check.okStill")}</span>
+              {report("link")}
+            </div>
+          </div>
+        </div>
+      );
+    }
     return partnerChecked ? (
       <div className="notice notice-ok">
         <CircleCheck size={17} className="mt-0.5 flex-none" />
@@ -197,6 +232,10 @@ function Verdict({ result }: { result: IphoneIdentityResult }) {
   }
 
   const missing = result.verdict === "missing";
+  const canRepair = !missing && repairEligibility.ok;
+  const needsUltra = !missing && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
+  const needsPartner =
+    !missing && !repairEligibility.ok && repairEligibility.reason === "partner-unreachable";
   return (
     <div className="notice notice-warn">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
@@ -215,30 +254,80 @@ function Verdict({ result }: { result: IphoneIdentityResult }) {
         {!partnerChecked && (
           <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
         )}
-        <div className="mt-2 opacity-85">{t("identity.check.noRepair")}</div>
-        <div className="mt-3">{report("button")}</div>
+        <div className="mt-2 opacity-85">
+          {canRepair
+            ? t("identity.check.enableAppleModeHint")
+            : needsUltra
+              ? t("identity.check.enableAppleModeNeedsUltra")
+              : needsPartner
+                ? t("identity.check.enableAppleModeNeedsPartner")
+                : t("identity.check.noRepair")}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {canRepair && (
+            <Button
+              size="sm"
+              variant="primary"
+              icon={Wrench}
+              loading={repairing}
+              disabled={repairDisabled}
+              onClick={onEnableAppleMode}
+            >
+              {t(
+                repairing
+                  ? "identity.check.enablingAppleMode"
+                  : "identity.check.enableAppleModeBtn",
+              )}
+            </Button>
+          )}
+          {report("button")}
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * Read-only "iPhone identity check" for Pro 3 V7 TB (S865): are the eight records
- * iOS depends on stored on each bud, and is Apple mode on? Rendered only for models
- * the finding is verified on (see `iphoneIdentityCheckApplies`).
+ * "iPhone identity check" for Pro 3 V7 TB (S865): reads whether the eight records
+ * iOS depends on are stored on each bud and whether Apple mode is on, and offers a
+ * guarded one-click `0xFB00 = 0x01` repair on S865 ULTRA when only Apple mode is off.
+ * Rendered only for models the finding is verified on (see `iphoneIdentityCheckApplies`).
  */
 export function IPhoneIdentityCard({
   session,
+  project,
+  partnerFirmwareVersion,
   className,
 }: {
   session: YfySession;
+  project?: string | null;
+  partnerFirmwareVersion?: string | null;
   className?: string;
 }) {
-  const { act, pending, isFotaLocked } = useSession();
+  const { act, pending, fotaLock, isFotaLocked } = useSession();
   const { t } = useI18n();
   const result = useIdentityCheck(session.id);
+  const [repairing, setRepairing] = useState(false);
+  const [repairDone, setRepairDone] = useState(false);
+  const [repairError, setRepairError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setRepairing(false);
+    setRepairDone(false);
+    setRepairError(null);
+  }, [session.id]);
+
+  const resolvedProject = project ?? describeSession(session).model?.yfyProject ?? null;
+  const repairEligibility = canEnableAppleMode({
+    project: resolvedProject,
+    firmwareVersion: session.info.firmwareVersion,
+    partnerFirmwareVersion,
+    result,
+  });
 
   const run = async () => {
+    setRepairDone(false);
+    setRepairError(null);
     const out = await act(
       "identityCheck",
       async (s) => {
@@ -264,6 +353,40 @@ export function IPhoneIdentityCard({
     if (out) rememberIdentityCheck(out.id, out.result);
   };
 
+  const runEnableAppleMode = async () => {
+    if (repairing || pending.identityCheck || !repairEligibility.ok) return;
+    if (isFotaLocked()) return;
+    const activeSessionId = session.id;
+    setRepairing(true);
+    setRepairDone(false);
+    setRepairError(null);
+    // Register in the same check/busy counter so FOTA cannot overlap.
+    const finished = identityCheckStarted();
+    try {
+      const res = await enableAppleMode(
+        session.race,
+        {
+          project: resolvedProject,
+          firmwareVersion: session.info.firmwareVersion,
+          partnerFirmwareVersion,
+        },
+        { shouldStop: isFotaLocked },
+      );
+      rememberIdentityCheck(activeSessionId, res.after);
+      if (res.verified) {
+        setRepairDone(true);
+      } else {
+        setRepairError("");
+      }
+    } catch (e) {
+      if (e instanceof IdentityCheckStoppedError) return;
+      setRepairError(errorMessage(e));
+    } finally {
+      finished();
+      setRepairing(false);
+    }
+  };
+
   const notChecked = t("identity.check.cellNotChecked");
   const partnerEmpty = result ? t("identity.check.cellNotReached") : notChecked;
 
@@ -287,6 +410,7 @@ export function IPhoneIdentityCard({
               variant={result ? "secondary" : "primary"}
               icon={ScanSearch}
               loading={pending.identityCheck}
+              disabled={repairing || pending.identityCheck || fotaLock}
               onClick={() => void run()}
             >
               {t(result ? "identity.check.rerun" : "identity.check.run")}
@@ -295,7 +419,23 @@ export function IPhoneIdentityCard({
           </div>
           {result && (
             <div className="mt-5" role="status">
-              <Verdict result={result} />
+              <Verdict
+                result={result}
+                repairEligibility={repairEligibility}
+                repairing={repairing}
+                repairDone={repairDone}
+                repairDisabled={repairing || pending.identityCheck || fotaLock}
+                onEnableAppleMode={() => void runEnableAppleMode()}
+              />
+            </div>
+          )}
+          {repairError !== null && (
+            <div className="notice notice-bad mt-3" role="alert">
+              <TriangleAlert size={17} className="mt-0.5 flex-none" />
+              <div className="min-w-0">
+                <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
+                {repairError && <div className="mt-0.5 opacity-85">{repairError}</div>}
+              </div>
             </div>
           )}
         </div>

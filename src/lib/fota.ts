@@ -785,6 +785,48 @@ export function requireBatteryLevels(
 }
 
 /**
+ * Poll `0x0D00` (`RELAY_GET_AVA_DST`) up to `attempts` times so transient post-connect /
+ * post-RHO empty replies don't prematurely abort a dual-bud FOTA update.
+ */
+export async function waitForPeerDestination(
+  race: RaceClient,
+  options: {
+    signal?: AbortSignal;
+    attempts?: number;
+    timeoutMs?: number;
+    delayMs?: number;
+    requireAwsType?: boolean;
+  } = {},
+): Promise<PeerDestination | null> {
+  const {
+    signal,
+    attempts = 4,
+    timeoutMs = 1500,
+    delayMs = 500,
+    requireAwsType = false,
+  } = options;
+  for (let i = 0; i < attempts; i++) {
+    if (signal?.aborted) {
+      throw new Error("Firmware update cancelled by user.");
+    }
+    if (!race.transport.connected) {
+      return null;
+    }
+    const d = await race.getPeerDestination(timeoutMs);
+    if (d && (!requireAwsType || d.type === AWS_PEER_TYPE)) {
+      return d;
+    }
+    if (i + 1 < attempts) {
+      await new Promise((r) => setTimeout(r, delayMs));
+    }
+  }
+  return null;
+}
+
+const FOTA_LINK_DROPPED_MSG =
+  "Bluetooth link dropped mid-update — nothing was committed. Reconnect both earbuds and retry.";
+
+/**
  * Dual-Bud (MCSync) TWS FOTA, mirroring the exact stage queue FlyCC runs for AB157x:
  * `AB1568FotaControl` → `AirohaFotaMgr1568.startTwsResumableEraseFotaV2Storage()`.
  *
@@ -915,6 +957,9 @@ export async function flashTwsFota(
             : "write queue full (0 pages accepted)";
       } catch (e) {
         if (signal?.aborted) throw e;
+        if (!race.transport.connected) {
+          throw new Error(FOTA_LINK_DROPPED_MSG);
+        }
         lastWhy = e instanceof Error ? e.message : String(e);
       }
     }
@@ -967,6 +1012,9 @@ export async function flashTwsFota(
             : "relay queue full (0 pages accepted)";
       } catch (e) {
         if (signal?.aborted) throw e;
+        if (!race.transport.connected) {
+          throw new Error(FOTA_LINK_DROPPED_MSG);
+        }
         lastWhy = e instanceof Error ? e.message : String(e);
       }
     }
@@ -1048,7 +1096,12 @@ export async function flashTwsFota(
     "earbuds",
   );
 
-  const peer = await race.getPeerDestination();
+  const peer = await waitForPeerDestination(race, {
+    signal,
+    attempts: 4,
+    timeoutMs: 1500,
+    delayMs: 500,
+  });
   if (!peer) {
     throw new Error(
       "Both buds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
@@ -1110,18 +1163,18 @@ export async function flashTwsFota(
     percent: 3,
     message: "Entering TWS FOTA mode…",
   });
-  // Partner relay address (0x0D00). Right after connecting it can read 00 00 until the
-  // buds have linked up, so give it a few tries.
-  let partnerDst: PeerDestination = FOTA_PARTNER_DST_FALLBACK;
-  for (let i = 0; i < 4; i++) {
-    checkAbort();
-    const d = await race.getPeerDestination(1500);
-    if (d && d.type === AWS_PEER_TYPE) {
-      partnerDst = d;
-      break;
-    }
-    await new Promise((r) => setTimeout(r, 500));
-  }
+  // Partner relay address (0x0D00). Reuse the preflight AWS peer if already confirmed;
+  // otherwise give the link a few tries to report it.
+  const partnerDst: PeerDestination =
+    peer.type === AWS_PEER_TYPE
+      ? peer
+      : ((await waitForPeerDestination(race, {
+          signal,
+          attempts: 4,
+          timeoutMs: 1500,
+          delayMs: 500,
+          requireAwsType: true,
+        })) ?? FOTA_PARTNER_DST_FALLBACK);
   try {
     // FlyCC FotaStage_00_Start: enable 0x15 FOTA head before sending 0x1C08, and fall back
     // to 0x05 only if the earbuds answer with a non-zero status.
@@ -2341,6 +2394,9 @@ export async function flashSingleFota(
             : "write queue full (0 pages accepted)";
       } catch (e) {
         if (signal?.aborted) throw e;
+        if (!race.transport.connected) {
+          throw new Error(FOTA_LINK_DROPPED_MSG);
+        }
         lastWhy = e instanceof Error ? e.message : String(e);
       }
     }

@@ -130,6 +130,16 @@ describe("Huilian model resolution", () => {
     );
   });
 
+  it("recognizes H2S Turbo (277Pro Max, type 03) for display without adding it to catalog firmware locks", () => {
+    expect(
+      resolveHuilianModel({ productModel: "H2S Turbo", productType: "03", chipModel: "277Pro Max" })?.id,
+    ).toBe("pro2-v54-huilian");
+    expect(HUILIAN_PRODUCT_MODE_MODELS.has("h2sturbo")).toBe(false);
+    expect(
+      resolveHuilianModel({ productModel: "H2S Turbo", productType: "04", chipModel: "277Pro Max" }),
+    ).toBeNull();
+  });
+
   it("shows an unknown mode under a neutral name and picture, with no model", () => {
     const view = describeSession(huilianSession("A12 Pro"));
     expect(view.model).toBeNull();

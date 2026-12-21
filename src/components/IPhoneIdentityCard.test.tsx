@@ -94,12 +94,24 @@ const session = (id: number, firmwareVersion = "V310.1.865.10.ULTRA") =>
   }) as never;
 
 let nextId = 100;
-function render(locale: "en" | "zh", result: IphoneIdentityResult | null) {
+function render(
+  locale: "en" | "zh",
+  result: IphoneIdentityResult | null,
+  opts: {
+    firmwareVersion?: string;
+    project?: string | null;
+    partnerFirmwareVersion?: string | null;
+  } = {},
+) {
   const id = nextId++;
   if (result) rememberIdentityCheck(id, result);
   return renderToStaticMarkup(
     <I18nProvider initialLocale={locale}>
-      <IPhoneIdentityCard session={session(id)} />
+      <IPhoneIdentityCard
+        session={session(id, opts.firmwareVersion)}
+        project={opts.project}
+        partnerFirmwareVersion={opts.partnerFirmwareVersion}
+      />
     </I18nProvider>,
   )
     .replaceAll("&quot;", '"')
@@ -138,6 +150,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(html).toContain(fill(m["identity.check.cellBytes"], { n: 18 }));
     expect(hasCell(html, "identity.check.cellMissing")).toBe(false);
     expect(has(html, "identity.check.noRepair")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
   });
 
   it("names the missing record and the bud, the consequence, and promises no fix", async () => {
@@ -147,19 +160,64 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(html).toContain(`${m["identity.check.rec.build"]} (0xFB19)`);
     expect(has(html, "identity.check.missingBody")).toBe(true);
     expect(has(html, "identity.check.noRepair")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeHint")).toBe(false);
     expect(has(html, "report.reportThis")).toBe(true);
     expect(hasCell(html, "identity.check.cellMissing")).toBe(true);
     expect(has(html, "identity.check.okTitle")).toBe(false);
   });
 
-  it("reports the mode switch being off as its own outcome", async () => {
+  it("offers one-click Apple Mode repair when mode is off on S865 ULTRA with both buds checked", async () => {
     const html = render(locale, await check({ 0xfb00: new Uint8Array([0]) }));
     expect(has(html, "identity.check.modeOffTitle")).toBe(true);
     expect(html).toContain(fill(m["identity.check.budModeOff"], { bud: m["identity.check.colConnected"] }));
     expect(html).toContain(fill(m["identity.check.cellModeOff"], { hex: "00" }));
     expect(has(html, "identity.check.modeOffBody")).toBe(true);
-    expect(has(html, "identity.check.noRepair")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeHint")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(true);
+    expect(has(html, "identity.check.noRepair")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
     expect(has(html, "identity.check.missingTitle")).toBe(false);
+
+    const partnerOff = render(locale, await check({}, { 0xfb00: new Uint8Array([0]) }));
+    expect(has(partnerOff, "identity.check.enableAppleModeBtn")).toBe(true);
+    expect(has(partnerOff, "identity.check.enableAppleModeHint")).toBe(true);
+  });
+
+  it("does not offer one-click Apple Mode repair on stock 865.10 and explains ULTRA is required", async () => {
+    const html = render(locale, await check({ 0xfb00: new Uint8Array([0]) }), {
+      firmwareVersion: "V310.1.865.10",
+    });
+    expect(has(html, "identity.check.modeOffTitle")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeHint")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
+    expect(has(html, "identity.check.noRepair")).toBe(false);
+  });
+
+  it("does not offer one-click Apple Mode repair when the partner bud was not reached", async () => {
+    const html = render(locale, await check({ 0xfb00: new Uint8Array([0]) }, null));
+    expect(has(html, "identity.check.modeOffTitle")).toBe(true);
+    expect(has(html, "identity.check.partnerNotChecked")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeHint")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(false);
+    expect(has(html, "identity.check.noRepair")).toBe(false);
+  });
+
+  it("does not offer one-click Apple Mode repair when a record is also missing", async () => {
+    const html = render(
+      locale,
+      await check({ 0xfb00: new Uint8Array([0]), 0xfb19: new Uint8Array(0) }),
+    );
+    expect(has(html, "identity.check.missingTitle")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
+    expect(has(html, "identity.check.noRepair")).toBe(true);
   });
 
   it("does not call a record missing when its read got no answer", async () => {
@@ -169,6 +227,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(hasCell(html, "identity.check.cellUnread")).toBe(true);
     expect(hasCell(html, "identity.check.cellMissing")).toBe(false);
     expect(has(html, "identity.check.missingTitle")).toBe(false);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
     expect(has(html, "identity.check.noRepair")).toBe(false);
   });
 

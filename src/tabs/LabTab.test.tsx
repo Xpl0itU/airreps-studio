@@ -10,11 +10,23 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider, MESSAGES } from "../i18n";
+import {
+  DUMP_PRESETS,
+  DUMP_PRESETS_AB1562F,
+  FlashDumpError,
+} from "../lib/dumper";
 import { YFY_NVKEY } from "../lib/yfy";
 import {
   BootRegionDumpButton,
+  CustomDumpRangeFields,
+  DumpOutcomeNotice,
   EmulatorEvidenceDumpButton,
   LabTab,
+  buildInterruptedDumpState,
+  buildPartialDumpFilename,
+  customDumpPresetId,
+  formatCustomHexLength,
+  formatCustomHexStart,
   identityWriteGate,
   nvkeyCautionKey,
   nvkeyWriteOutcome,
@@ -221,6 +233,297 @@ describe("Lab Firmware Dumper dual-cup H25 controls", () => {
       } finally {
         (state as { session: unknown }).session = prevSession;
       }
+    },
+  );
+});
+
+describe("Lab Firmware Dumper custom hex range and localized flash-size presets", () => {
+  it.each(["en", "zh"] as const)(
+    "renders the Custom option and localized full-2mb / full-4mb presets in %s",
+    (locale) => {
+      const prevSession = state.session;
+      try {
+        (state as { session: unknown }).session = {
+          id: "s52-session",
+          chipset: "yfy",
+          info: {
+            fotaCompany: "S52",
+            fotaModule: "AB1562F_R",
+            firmwareVersion: "130.6.52.128",
+            sdkVersion: "",
+            buildInfo: [],
+            peer: null,
+          },
+          race: {
+            getAudioChannel: async () => null,
+          },
+          settings: {
+            extendedFlagsRaw: 0,
+          },
+        };
+        const ab1562fHtml = renderToStaticMarkup(
+          <I18nProvider initialLocale={locale}>
+            <LabTab />
+          </I18nProvider>,
+        );
+        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.custom"]);
+        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.customDesc"]);
+        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mb"]);
+        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mbDesc"]);
+
+        (state as { session: unknown }).session = {
+          id: "h25-session",
+          chipset: "yfy",
+          info: {
+            fotaCompany: "H25_cc ultra max",
+            fotaModule: "AB1562AE",
+            firmwareVersion: "V310.6.25.13",
+            sdkVersion: "",
+            buildInfo: [],
+            peer: null,
+          },
+          race: {
+            getAudioChannel: async () => null,
+          },
+          settings: {
+            extendedFlagsRaw: 0,
+          },
+        };
+        const ab1562Html = renderToStaticMarkup(
+          <I18nProvider initialLocale={locale}>
+            <LabTab />
+          </I18nProvider>,
+        );
+        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mb"]);
+        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mbDesc"]);
+      } finally {
+        (state as { session: unknown }).session = prevSession;
+      }
+    },
+  );
+
+  it("formats pre-populated hex inputs and custom preset IDs cleanly", () => {
+    const rofs2mb = DUMP_PRESETS_AB1562F[0];
+    const rofs8mb = DUMP_PRESETS[0];
+    expect(formatCustomHexStart(rofs2mb.startAddr)).toBe("0x1A6000");
+    expect(formatCustomHexLength(rofs2mb.length)).toBe("0x5A000");
+    expect(formatCustomHexStart(rofs8mb.startAddr)).toBe("0x46F000");
+    expect(formatCustomHexLength(rofs8mb.length)).toBe("0x30000");
+    expect(customDumpPresetId(rofs2mb.startAddr, rofs2mb.length)).toBe(
+      "custom-0x1A6000-0x5A000",
+    );
+  });
+
+  it.each(["en", "zh"] as const)(
+    "displays live summary for valid custom ranges and inline error for invalid ranges in %s",
+    (locale) => {
+      const validHtml = renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <CustomDumpRangeFields
+            startText="0x1A6000"
+            lengthText="0x5A000"
+            onStartChange={() => {}}
+            onLengthChange={() => {}}
+          />
+        </I18nProvider>,
+      );
+      expect(validHtml).toContain("data-custom-dump-summary");
+      expect(validHtml).toContain("0x001A6000");
+      expect(validHtml).toContain("0x001FFFFF");
+      expect(validHtml).toContain("360.0 KB");
+      expect(validHtml).toContain("1440");
+      expect(validHtml).not.toContain("data-custom-dump-error");
+
+      const invalidHtml = renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <CustomDumpRangeFields
+            startText="0x1A6001"
+            lengthText="0x5A000"
+            onStartChange={() => {}}
+            onLengthChange={() => {}}
+          />
+        </I18nProvider>,
+      );
+      expect(invalidHtml).toContain("data-custom-dump-error");
+      expect(invalidHtml).toContain("256-byte");
+      expect(invalidHtml).toContain('aria-invalid="true"');
+      expect(invalidHtml).not.toContain("data-custom-dump-summary");
+    },
+  );
+});
+
+describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => {
+  it("tags partial filenames so they are never mistaken for complete dumps", () => {
+    expect(
+      buildPartialDumpFilename("airreps-130.6.52.128-full-2mb-0x00000000.bin", 512),
+    ).toBe("airreps-130.6.52.128-full-2mb-0x00000000-partial-512B.bin");
+
+    expect(
+      buildPartialDumpFilename(
+        "H25_cc ultra max_AB1562AE_V310.6.25.13_right_full-4mb_dump.bin",
+        1024,
+      ),
+    ).toBe(
+      "H25_cc ultra max_AB1562AE_V310.6.25.13_right_full-4mb_partial_1024B_dump.bin",
+    );
+  });
+
+  it("retains partialBytes and any completed dual-cup files on error and cancel, and drops to idle only when empty", () => {
+    const preset = DUMP_PRESETS_AB1562F[3];
+    const completedCup = {
+      bytes: new Uint8Array(512),
+      fileName: "H25_AB1562AE_V310.6.25.13_left_full-4mb_dump.bin",
+      target: "left" as const,
+      seconds: 12,
+    };
+
+    const errWithPartial = new FlashDumpError(
+      "Flash read failed at 0x200000 (status 0xFD — reached end of 2 MB flash)",
+      {
+        partialBytes: new Uint8Array(768),
+        startAddr: 0,
+        pagesRead: 3,
+        pagesTotal: 8,
+        failedAddr: 0x200000,
+        cancelled: false,
+      },
+    );
+    const errState = buildInterruptedDumpState({
+      error: errWithPartial,
+      aborted: false,
+      preset,
+      target: "right",
+      elapsedSeconds: 4,
+      completedFiles: [completedCup],
+      completeFileName: "H25_AB1562AE_V310.6.25.13_right_full-4mb_dump.bin",
+    });
+    expect(errState.phase).toBe("error");
+    if (errState.phase === "error") {
+      expect(errState.files).toEqual([completedCup]);
+      expect(errState.partial?.pagesRead).toBe(3);
+      expect(errState.partial?.pagesTotal).toBe(8);
+      expect(errState.partial?.file.fileName).toBe(
+        "H25_AB1562AE_V310.6.25.13_right_full-4mb_partial_768B_dump.bin",
+      );
+    }
+
+    const cancelWithPartial = new FlashDumpError("Firmware dump cancelled.", {
+      partialBytes: new Uint8Array(512),
+      startAddr: 0,
+      pagesRead: 2,
+      pagesTotal: 10,
+      failedAddr: null,
+      cancelled: true,
+    });
+    const cancelState = buildInterruptedDumpState({
+      error: cancelWithPartial,
+      aborted: true,
+      preset,
+      target: "single",
+      elapsedSeconds: 2,
+      completedFiles: [],
+      completeFileName: "airreps-130.6.52.128-full-2mb-0x00000000.bin",
+    });
+    expect(cancelState.phase).toBe("cancelled");
+    if (cancelState.phase === "cancelled") {
+      expect(cancelState.partial?.pagesRead).toBe(2);
+      expect(cancelState.partial?.pagesTotal).toBe(10);
+      expect(cancelState.partial?.file.fileName).toBe(
+        "airreps-130.6.52.128-full-2mb-0x00000000-partial-512B.bin",
+      );
+    }
+
+    const cancelEmpty = new FlashDumpError("Firmware dump cancelled.", {
+      partialBytes: null,
+      startAddr: 0,
+      pagesRead: 0,
+      pagesTotal: 10,
+      failedAddr: null,
+      cancelled: true,
+    });
+    expect(
+      buildInterruptedDumpState({
+        error: cancelEmpty,
+        aborted: true,
+        preset,
+        target: "single",
+        elapsedSeconds: 0,
+        completedFiles: [],
+        completeFileName: "airreps-130.6.52.128-full-2mb-0x00000000.bin",
+      }),
+    ).toEqual({ phase: "idle" });
+  });
+
+  it.each(["en", "zh"] as const)(
+    "renders Save partial dump and completed cup download buttons on both error and cancelled states in %s",
+    (locale) => {
+      const preset = DUMP_PRESETS_AB1562F[3];
+      const completedCup = {
+        bytes: new Uint8Array(1024),
+        fileName: "H25_AB1562AE_V310.6.25.13_left_full-4mb_dump.bin",
+        target: "left" as const,
+        seconds: 15,
+      };
+      const partial = {
+        file: {
+          bytes: new Uint8Array(2048),
+          fileName: "H25_AB1562AE_V310.6.25.13_right_full-4mb_partial_2048B_dump.bin",
+          target: "right" as const,
+          seconds: 5,
+        },
+        pagesRead: 8,
+        pagesTotal: 16,
+      };
+      const targetLabel = (side: "left" | "right" | "single") =>
+        side === "left"
+          ? MESSAGES[locale]["lab.dumpSideLeft"]
+          : side === "right"
+            ? MESSAGES[locale]["lab.dumpSideRight"]
+            : "";
+
+      const errorHtml = renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <DumpOutcomeNotice
+            state={{
+              phase: "error",
+              preset,
+              message: "Flash read failed at 0x200000",
+              files: [completedCup],
+              partial,
+            }}
+            isDualCup
+            targetLabel={targetLabel}
+            onDownload={() => {}}
+          />
+        </I18nProvider>,
+      );
+      expect(errorHtml).toContain("Flash read failed at 0x200000");
+      expect(errorHtml).toContain("data-dump-partial");
+      expect(errorHtml).toContain(partial.file.fileName);
+      expect(errorHtml).toContain("2.0 KB");
+      expect(errorHtml).toContain("8/16");
+      expect(errorHtml).toContain(completedCup.fileName);
+      expect(errorHtml).toContain(MESSAGES[locale]["lab.downloadAgain"]);
+
+      const cancelledHtml = renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <DumpOutcomeNotice
+            state={{
+              phase: "cancelled",
+              preset,
+              partial,
+            }}
+            isDualCup={false}
+            targetLabel={targetLabel}
+            onDownload={() => {}}
+          />
+        </I18nProvider>,
+      );
+      expect(cancelledHtml).toContain(MESSAGES[locale]["lab.dumpCancelled"]);
+      expect(cancelledHtml).toContain("data-dump-partial");
+      expect(cancelledHtml).toContain(partial.file.fileName);
+      expect(cancelledHtml).toContain("2.0 KB");
+      expect(cancelledHtml).toContain("8/16");
     },
   );
 });

@@ -261,10 +261,10 @@ export function Segmented<T extends string | number>({
               ) : (
                 <Icon
                   size={tall ? 18 : 14}
-                  className={selected ? "text-coral" : undefined}
+                  className={cx("flex-none", selected ? "text-coral" : undefined)}
                 />
               ))}
-            <span className="truncate">{o.label}</span>
+            <span className="block max-w-full truncate">{o.label}</span>
           </button>
         );
       })}

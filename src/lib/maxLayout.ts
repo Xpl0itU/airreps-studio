@@ -592,6 +592,34 @@ export function isIos27MaxTesterUrl(search: string): boolean {
   return maxTesterTargetFromUrl(search)?.id === H23_IOS27_CANDIDATE.id;
 }
 
+/**
+ * Resolve which layout-guarded Max target (if any) applies to the current session:
+ * - An explicit `?tester=` flag (`?tester=h23-50` for official `.50`, or `?tester=h23-50-ios27`)
+ *   selects that target.
+ * - With no `?tester=` flag, eligible H23 AB1561M units on `.41`, `.43`, or `.50` are now
+ *   automatically offered `H23_IOS27_CANDIDATE` (5/5 real units confirmed working on iOS 27),
+ *   still gated behind the live 5/5 flash-layout check and explicit opt-in checkbox.
+ */
+export function resolveActiveMaxTarget(
+  search: string,
+  info: Omit<OverrideEligibilityInput, "testerEnabled"> | null | undefined,
+): OfficialMaxTarget | null {
+  const fromUrl = maxTesterTargetFromUrl(search);
+  if (fromUrl) return fromUrl;
+  try {
+    if (new URLSearchParams(search).has(OFFICIAL_MAX_TESTER_PARAM)) return null;
+  } catch {
+    return null;
+  }
+  if (!info) return null;
+  return isOfficialMaxOverrideCandidate(
+    { ...info, testerEnabled: true },
+    H23_IOS27_CANDIDATE,
+  )
+    ? H23_IOS27_CANDIDATE
+    : null;
+}
+
 /** True when a parsed package is exactly the pinned vendor file. */
 export function isPinnedOfficialMaxPackage(
   pkg: Pick<FotaPackageInfo, "headerSha256" | "sha256Valid"> | null | undefined,

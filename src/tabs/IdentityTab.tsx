@@ -364,6 +364,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
   }, [sessionId]); // re-read only when a new session starts
 
   const { info } = session;
+  const identityProject = describeSession(session).model?.yfyProject ?? null;
   const [restoreOffer, setRestoreOffer] = useState(() => loadIdentity());
   const drift = identityDrift(restoreOffer, currentName, info.serial ?? null);
   const restoreIdentity = async () => {
@@ -551,8 +552,12 @@ function YfyIdentity({ session }: { session: YfySession }) {
       </div>
 
       {/* Verified on Pro 3 V7 TB (S865) only; other AB157x models are not offered it. */}
-      {iphoneIdentityCheckApplies(describeSession(session).model?.yfyProject) && (
-        <IPhoneIdentityCard session={session} className="lg:col-span-2" />
+      {iphoneIdentityCheckApplies(identityProject) && (
+        <IPhoneIdentityCard
+          session={session}
+          project={identityProject}
+          className="lg:col-span-2"
+        />
       )}
     </div>
   );
