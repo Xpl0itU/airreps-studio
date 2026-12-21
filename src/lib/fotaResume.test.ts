@@ -4,7 +4,10 @@ import {
   acceptStagedCopy,
   buildStagedPages,
   countStagedPages,
+  mayContinueFrom,
+  mayResume,
   planResume,
+  rejectStagedCopy,
 } from "./fotaResume";
 import { DemoHrRaceTransport, flashHr1562TwsFota } from "./hrFota";
 import {
@@ -71,7 +74,7 @@ describe("finding where an interrupted transfer stopped", () => {
     }
   });
 
-  it("starts over for another file, an unreadable page or a gap before the break", async () => {
+  it("starts over for another file, an unreadable first page or a gap before the break", async () => {
     const pages = buildStagedPages(await makePackage(4, 1), BASE);
     const other = buildStagedPages(await makePackage(4, 2), BASE);
     const from = (list: typeof pages) => {
@@ -81,13 +84,22 @@ describe("finding where an interrupted transfer stopped", () => {
     expect(await countStagedPages(pages, from(other))).toBe(0);
     expect(await countStagedPages(pages, async () => null)).toBe(0);
     const full = from(pages);
-    const nearEnd = pages[pages.length - 2].addr;
-    expect(
-      await countStagedPages(pages, async (a) => (a === nearEnd ? null : full(a))),
-    ).toBe(0);
     const gap = from(pages.slice(0, 30).filter((_, i) => i !== 25));
     expect(await countStagedPages(pages, gap)).toBe(0);
     expect(await countStagedPages([], full)).toBe(0);
+  });
+
+  it("keeps what is before a page that can't be read", async () => {
+    const pages = buildStagedPages(await makePackage(4, 1), BASE);
+    const flash = new Map(pages.map((p) => [p.addr, p.data]));
+    for (let bad = 1; bad < pages.length; bad++) {
+      const got = await countStagedPages(pages, async (a) =>
+        a === pages[bad].addr ? null : (flash.get(a) ?? null),
+      );
+      // Never counts the unreadable page itself, unless it was not among the sampled ones.
+      expect(got === pages.length || got <= bad).toBe(true);
+      expect(got).toBeGreaterThan(0);
+    }
   });
 
   it("goes back to the start of the half-written sector", async () => {
@@ -97,11 +109,40 @@ describe("finding where an interrupted transfer stopped", () => {
     expect(plan.firstSector).toBe(2);
     expect(pages[plan.firstPage].addr).toBe(BASE + 0x2000);
     expect(planResume(pages, BASE, 4, 0)).toEqual({ firstSector: 0, firstPage: 0, keptPercent: 0 });
-    expect(planResume(pages, BASE, 4, pages.length)).toEqual({
-      firstSector: 4,
-      firstPage: pages.length,
-      keptPercent: 100,
+    // Even a complete copy gets its last sector written again before the unit checks it.
+    const done = planResume(pages, BASE, 4, pages.length);
+    expect(done.firstSector).toBe(3);
+    expect(pages[done.firstPage].addr).toBe(BASE + 0x3000);
+    // One sector of a large file is under 1%, and is still a continued transfer.
+    const large = Array.from({ length: 8192 }, (_, i) => ({
+      addr: BASE + i * 256,
+      data: new Uint8Array(256),
+    }));
+    expect(planResume(large, BASE, 512, 20)).toEqual({
+      firstSector: 1,
+      firstPage: 16,
+      keptPercent: 1,
     });
+  });
+
+  it("writes in full when attempts keep starting from the same place", () => {
+    const data = new Uint8Array(64).fill(7);
+    expect(mayContinueFrom(data, "left", 100)).toBe(true);
+    expect(mayContinueFrom(data, "left", 100)).toBe(true);
+    // The other bud has its own record, even with the same file.
+    expect(mayContinueFrom(data, "right", 100)).toBe(true);
+    expect(mayContinueFrom(data, "left", 90)).toBe(false);
+    expect(mayContinueFrom(data, "left", 50)).toBe(true);
+    // Moving forward is never held back.
+    for (let from = 60; from < 200; from += 10) {
+      expect(mayContinueFrom(data, "left", from)).toBe(true);
+    }
+    rejectStagedCopy(data, "left");
+    expect(mayResume(data, "left")).toBe(false);
+    expect(mayResume(data, "right")).toBe(true);
+    acceptStagedCopy(data, "left");
+    acceptStagedCopy(data, "right");
+    expect(mayResume(data, "left")).toBe(true);
   });
 });
 
@@ -128,9 +169,10 @@ describe("per-bud flasher (AB1562 family)", () => {
       await flash(new RaceClient(t), left, right);
       expect(same(stagedImage(t.agentFlash, left.length), left)).toBe(true);
       expect(same(stagedImage(t.partnerFlash, right.length), right)).toBe(true);
-      // Never more than the missing pages plus the sector that was cut in half.
+      // Never more than the missing pages, the sector that was cut in half and the last
+      // sector of a bud that was already done.
       expect(t.pageWrites.agent + t.pageWrites.partner).toBeLessThanOrEqual(
-        2 * perBud - drop + 16,
+        2 * perBud - drop + 32,
       );
     }
   });
@@ -196,7 +238,7 @@ describe("per-bud flasher (AB1562 family)", () => {
     t.agentErased.length = 0;
     await flash(new RaceClient(t), data, data);
     expect(t.agentErased.length).toBe(5);
-    acceptStagedCopy(data);
+    acceptStagedCopy(data, "first bud");
   });
 });
 
@@ -374,12 +416,13 @@ describe("paired flasher (AB157x)", () => {
     expect(same(imageOf(t, 0, data.length), data)).toBe(true);
     expect(same(imageOf(t, 1, data.length), data)).toBe(true);
     expect(second.messages.some((m) => /already on the earbuds/.test(m))).toBe(true);
-    // The half-written sector, plus blank ones after it in the same 64 KB block at most.
-    expect(n.erase).toBeLessThan(5);
     if (stop.phase === "partner") {
+      expect(n.erase).toBeLessThan(5);
       expect(n.agent).toBe(0);
       expect(n.partner).toBeLessThan(batches);
     } else {
+      // The second bud only takes writes to sectors erased in this session: all of them.
+      expect(n.erase).toBe(5);
       expect(n.agent).toBeLessThan(batches);
     }
   }, 20_000);

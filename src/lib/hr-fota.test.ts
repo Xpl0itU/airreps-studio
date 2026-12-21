@@ -976,6 +976,12 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
             rdv.setUint32(3 + i * 4, addr, true);
           }
           reply(buildRaceFrame(cmd, resp, RACE_TYPE_RESPONSE));
+        } else if (cmd === RACE_CMD.STORAGE_PAGE_READ) {
+          const p = new Uint8Array(264);
+          p[1] = payload[0];
+          p.set(payload.subarray(2, 6), 4);
+          p.set(written.get(new DataView(payload.buffer).getUint32(2, true)) ?? new Uint8Array(256).fill(0xff), 8);
+          reply(buildRaceFrame(cmd, p, RACE_TYPE_RESPONSE));
         } else if (cmd === RACE_CMD.FOTA_INTEGRITY_CHECK) {
           reply(
             buildRaceFrame(

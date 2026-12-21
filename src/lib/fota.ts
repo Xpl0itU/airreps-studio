@@ -32,6 +32,7 @@ import {
   acceptStagedCopy,
   buildStagedPages,
   countStagedPages,
+  mayContinueFrom,
   mayResume,
   planResume,
   rejectStagedCopy,
@@ -862,6 +863,7 @@ export async function flashTwsFota(
   batteryAgent: number | null,
   batteryPartner: number | null,
   options: FlashOptions,
+  allowResume = true,
 ): Promise<{ pkg: FotaPackageInfo; commit: () => Promise<void> }> {
   const { onProgress, signal, minBatteryPercent = 20 } = options;
 
@@ -1424,7 +1426,7 @@ export async function flashTwsFota(
     const agentFirst = await sectorState(0, 0);
     if (agentFirst === null) return [null, null];
     const partnerFirst = await sectorState(1, 0);
-    // Only the partner's reply was missing: keep the read-back for the connected bud.
+    // Only the partner's reply was missing: the connected bud can still be compared.
     if (partnerFirst === null) sha0431 = true;
     if (agentFirst !== "file" && partnerFirst !== "file") return [null, null];
     const agent = agentFirst === "dirty" ? null : await classify(0, onBlock("agent"), true);
@@ -1433,6 +1435,21 @@ export async function flashTwsFota(
         ? null
         : await classify(1, onBlock("partner"), true);
     return [agent, partner];
+  };
+
+  // Both buds count as one unit here: they are written together, and either can be the agent.
+  const PAIR = "pair";
+  let resumed = false;
+  /** A continued attempt that can't finish is written once more in full, like a first attempt. */
+  const canStartOver = () => resumed && !signal?.aborted && race.transport.connected;
+  const startOver = () => {
+    rejectStagedCopy(fotaData, PAIR);
+    onProgress({
+      stage: "start-transaction",
+      percent: 3,
+      message: "The part that was already there could not be continued. Writing everything again…",
+    });
+    return flashTwsFota(race, fotaData, batteryAgent, batteryPartner, options, false);
   };
 
   // ── Erase → program → read back, repeated for any sector that didn't take ──
@@ -1455,16 +1472,27 @@ export async function flashTwsFota(
     // Pass 1 looks for an interrupted attempt with this file. Without one, every sector on
     // both buds is erased and written, like FlyCC. Later passes only redo what didn't take.
     const [agentFound, partnerFound] =
-      pass === 1
-        ? await interruptedStates(scan)
-        : [await classify(0, scan("agent")), await classify(1, scan("partner"))];
+      pass > 1
+        ? [await classify(0, scan("agent")), await classify(1, scan("partner"))]
+        : allowResume && mayResume(fotaData, PAIR)
+          ? await interruptedStates(scan)
+          : [null, null];
     const allDirty = (n: number) => Array.from({ length: n }, (): SectorState => "dirty");
-    const agentState = agentFound ?? allDirty(agentSectors);
-    const partnerState = partnerFound ?? allDirty(partnerSectors);
+    let agentState = agentFound ?? allDirty(agentSectors);
+    let partnerState = partnerFound ?? allDirty(partnerSectors);
     if (pass === 1) {
+      // Answers missed while looking must not switch off the read-back after the write.
+      sha0431 = true;
       const kept = [...agentState, ...partnerState].filter((v) => v === "file").length;
-      if (kept > 0) {
-        const share = Math.floor((kept / (agentSectors + partnerSectors)) * 100);
+      resumed = mayContinueFrom(fotaData, PAIR, kept);
+      // The agent only relays writes to partner sectors that were erased in this transaction,
+      // so sectors left blank by the earlier attempt are erased again as well.
+      const redo = (st: SectorState[]) =>
+        st.map((v): SectorState => (resumed && v === "file" ? "file" : "dirty"));
+      agentState = redo(agentState);
+      partnerState = redo(partnerState);
+      if (resumed) {
+        const share = Math.max(1, Math.floor((kept / (agentSectors + partnerSectors)) * 100));
         onProgress({
           stage: "erase",
           percent: 5,
@@ -1513,6 +1541,8 @@ export async function flashTwsFota(
           },
         );
       } catch (e) {
+        // Continuing can need an erase on one bud only, which not every firmware may accept.
+        if (canStartOver() && (aAddr === undefined || pAddr === undefined)) return startOver();
         const why = e instanceof Error ? e.message : String(e);
         throw new Error(
           `${why} Put both buds in the case for 5 s, take them out, reconnect and start again.`,
@@ -1574,6 +1604,7 @@ export async function flashTwsFota(
       h === null ? null : h === (await fileHash(0, 0, fotaData.length));
     if (agentMatches !== false) break;
     if (pass === MAX_PASSES) {
+      if (canStartOver()) return startOver();
       throw new Error(
         `The agent bud's flash still differs from the firmware file after ${MAX_PASSES} erase-and-write passes. ` +
           "Put both buds in the case for 5 s, take them out, reconnect and start again.",
@@ -1698,6 +1729,7 @@ export async function flashTwsFota(
     if (partnerMatches === null) break; // can't read back: rely on its integrity check
   }
   if (partnerMatches === false) {
+    if (canStartOver()) return startOver();
     throw new Error(
       `The second bud's flash still differs from the firmware file after ${MAX_PASSES} relay passes. ` +
         "Put both buds in the case for 5 s, take them out, reconnect and start again.",
@@ -1727,6 +1759,7 @@ export async function flashTwsFota(
     30000,
   );
   if (!integrityOk(partnerCheck.payload)) {
+    if (canStartOver()) return startOver();
     throw new Error(
       `The second bud rejected its staged firmware (status 0x${partnerCheck.payload[0].toString(16)}) — ` +
         `installing now would leave the buds on mismatched firmware. ${readBack}`,
@@ -1741,6 +1774,7 @@ export async function flashTwsFota(
     30000,
   );
   if (!integrityOk(check.payload)) {
+    if (canStartOver()) return startOver();
     const status = `status 0x${check.payload[0].toString(16)}`;
     throw new Error(
       agentMatches
@@ -1748,6 +1782,7 @@ export async function flashTwsFota(
         : `Earbuds rejected the staged firmware integrity check (${status}). ${readBack}`,
     );
   }
+  acceptStagedCopy(fotaData, PAIR);
   await writeState(0x0311);
   // FlyCC AirohaFotaMgr1568.handleTwsQueriedStates: both agent and partner must report
   // state 0x0311 (785) before TwsCommit (0x1C11) will arm the bootloader upgrade flag.
@@ -2036,7 +2071,7 @@ async function runSingle1562Fota(
     linkDroppedMessage: FOTA_LINK_DROPPED_MSG,
   });
   let staged =
-    allowResume && mayResume(fotaData) ? await countStagedPages(pages, readPage) : 0;
+    allowResume && mayResume(fotaData, "headset") ? await countStagedPages(pages, readPage) : 0;
 
   onProgress({
     stage: "start-transaction",
@@ -2089,8 +2124,12 @@ async function runSingle1562Fota(
   ) {
     staged = 0;
   }
-  const plan = planResume(pages, partStart, sectors, staged);
-  if (plan.keptPercent > 0) {
+  let plan = planResume(pages, partStart, sectors, staged);
+  if (!mayContinueFrom(fotaData, "headset", plan.firstPage)) {
+    plan = planResume(pages, partStart, sectors, 0);
+  }
+  const resumed = plan.firstPage > 0;
+  if (resumed) {
     onProgress({
       stage: "start-transaction",
       percent: 5,
@@ -2247,8 +2286,8 @@ async function runSingle1562Fota(
     30000,
   );
   if (check.payload.length === 0 || check.payload[0] !== 0) {
-    if (plan.keptPercent > 0) {
-      rejectStagedCopy(fotaData);
+    if (resumed) {
+      rejectStagedCopy(fotaData, "headset");
       onProgress({
         stage: "start-transaction",
         percent: 5,
@@ -2261,7 +2300,7 @@ async function runSingle1562Fota(
     );
   }
 
-  acceptStagedCopy(fotaData);
+  acceptStagedCopy(fotaData, "headset");
 
   // Single-unit state 0x0211 (529): staged & verified, ready to commit (`Airoha1562FotaMgr`)
   const stateResp = await step(
@@ -2560,7 +2599,7 @@ export async function flashSingleFota(
   const sectors = eraseLen / SECTOR;
   const pages = buildStagedPages(fotaData, partStart);
   const staged =
-    allowResume && mayResume(fotaData)
+    allowResume && mayResume(fotaData, "headset")
       ? await countStagedPages(
           pages,
           stagedPageReader(race, {
@@ -2570,7 +2609,11 @@ export async function flashSingleFota(
           }),
         )
       : 0;
-  const plan = planResume(pages, partStart, sectors, staged);
+  let plan = planResume(pages, partStart, sectors, staged);
+  if (!mayContinueFrom(fotaData, "headset", plan.firstPage)) {
+    plan = planResume(pages, partStart, sectors, 0);
+  }
+  const resumed = plan.firstPage > 0;
 
   onProgress({
     stage: "start-transaction",
@@ -2616,7 +2659,7 @@ export async function flashSingleFota(
   }
   await writeState(0x0200);
 
-  if (plan.keptPercent > 0) {
+  if (resumed) {
     onProgress({
       stage: "start-transaction",
       percent: 5,
@@ -2702,8 +2745,8 @@ export async function flashSingleFota(
     30000,
   );
   if (check.payload.length === 0 || check.payload[0] !== 0) {
-    if (plan.keptPercent > 0) {
-      rejectStagedCopy(fotaData);
+    if (resumed) {
+      rejectStagedCopy(fotaData, "headset");
       onProgress({
         stage: "start-transaction",
         percent: 5,
@@ -2715,7 +2758,7 @@ export async function flashSingleFota(
       `Headset rejected staged firmware integrity check (status 0x${(check.payload[0] ?? 0xff).toString(16)}).`,
     );
   }
-  acceptStagedCopy(fotaData);
+  acceptStagedCopy(fotaData, "headset");
   await writeState(0x0211);
 
   onProgress({

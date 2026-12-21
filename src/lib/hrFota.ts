@@ -49,6 +49,7 @@ import {
   acceptStagedCopy,
   buildStagedPages,
   countStagedPages,
+  mayContinueFrom,
   mayResume,
   planResume,
   rejectStagedCopy,
@@ -831,11 +832,12 @@ export async function flashHr1562TwsFota(
     const readPage = stagedPageReader(race, {
       storageType: part.storageType,
       signal,
-      peer: isPartner ? activePeer : undefined,
+      peer: isPartner ? () => activePeer : undefined,
+      refreshPeer: isPartner ? refreshPartnerPeer : undefined,
       linkDroppedMessage: LINK_DROPPED_MSG,
     });
     let staged =
-      allowResume && mayResume(data) ? await countStagedPages(pages, readPage) : 0;
+      allowResume && mayResume(data, budName) ? await countStagedPages(pages, readPage) : 0;
 
     onProgress({
       stage: "start-transaction",
@@ -895,8 +897,12 @@ export async function flashHr1562TwsFota(
     ) {
       staged = 0;
     }
-    const plan = planResume(pages, part.startAddr, sectors, staged);
-    if (plan.keptPercent > 0) {
+    let plan = planResume(pages, part.startAddr, sectors, staged);
+    if (!mayContinueFrom(data, budName, plan.firstPage)) {
+      plan = planResume(pages, part.startAddr, sectors, 0);
+    }
+    const resumed = plan.firstPage > 0;
+    if (resumed) {
       onProgress({
         stage: "start-transaction",
         percent: basePct + 1,
@@ -1099,8 +1105,8 @@ export async function flashHr1562TwsFota(
       30000,
     );
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
-      if (plan.keptPercent > 0) {
-        rejectStagedCopy(data);
+      if (resumed) {
+        rejectStagedCopy(data, budName);
         onProgress({
           stage: "start-transaction",
           percent: basePct,
@@ -1113,7 +1119,7 @@ export async function flashHr1562TwsFota(
       );
     }
 
-    acceptStagedCopy(data);
+    acceptStagedCopy(data, budName);
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(

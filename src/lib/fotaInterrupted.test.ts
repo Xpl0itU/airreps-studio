@@ -1,0 +1,299 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { flashSingleFota, flashTwsFota } from "./fota";
+import { flashHr1562TwsFota } from "./hrFota";
+import { RACE_CMD, RaceClient } from "./race";
+import {
+  SECTOR,
+  SimBuds,
+  type SimEvent,
+  type SimFault,
+  SimLink,
+  type SimOptions,
+  simPackage,
+} from "./testing/budSimulator";
+
+/** Waits in the flashers are seconds long. Replies here are immediate, so shrink the waits. */
+const realSetTimeout = globalThis.setTimeout;
+beforeAll(() => {
+  globalThis.setTimeout = ((fn: () => void, ms = 0, ...args: []) =>
+    realSetTimeout(fn, ms / 300, ...args)) as typeof setTimeout;
+});
+afterAll(() => {
+  globalThis.setTimeout = realSetTimeout;
+});
+
+type Kind = "pair" | "per-bud" | "max" | "headset";
+const chipOf = (kind: Kind) =>
+  kind === "per-bud" || kind === "max" ? "AB1562AE" : "AB1571AM_Earbuds";
+const baseOf = (kind: Kind) => (kind === "per-bud" || kind === "max" ? 0x08300000 : 0x4a0000);
+const familyOf = (kind: Kind): SimOptions["family"] =>
+  kind === "pair" ? "ab157x" : kind === "headset" ? "ab1568-headset" : "ab1562";
+
+interface Outcome {
+  error: string | null;
+  link: SimLink;
+  messages: string[];
+  /** Pages sent to the connected / the other bud. */
+  pages: [number, number];
+}
+
+async function attempt(
+  kind: Kind,
+  buds: SimBuds,
+  files: [Uint8Array, Uint8Array],
+  options: Partial<SimOptions> = {},
+): Promise<Outcome> {
+  // files[0] belongs to physical bud 0; either one can be the connected bud.
+  const mine = files[buds.connected];
+  const other = files[1 - buds.connected];
+  const link = new SimLink(buds, {
+    family: familyOf(kind),
+    fileLength: [mine.length, other.length],
+    ...options,
+  });
+  const race = new RaceClient(link);
+  const messages: string[] = [];
+  const common = {
+    onProgress: (p: { message: string }) => messages.push(p.message),
+    expectedDeviceVersion: "V310.1.865.8",
+    allowNonAB1571: true,
+  };
+  let error: string | null = null;
+  try {
+    if (kind === "pair") {
+      await flashTwsFota(race, mine, 90, 90, { ...common, partnerFotaData: other });
+    } else if (kind === "per-bud") {
+      await flashHr1562TwsFota(race, mine, other, { type: 5, id: 6 }, common);
+    } else {
+      await flashSingleFota(race, mine, 90, {
+        ...common,
+        singleProtocol: kind === "max" ? "ab1562" : "ab1568",
+      });
+    }
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+  await race.close();
+  const sent = (role: 0 | 1) =>
+    link.log
+      .filter((e) => e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === role)
+      .reduce((n, e) => n + e.payload[1], 0);
+  return { error, link, messages, pages: [sent(0), sent(1)] };
+}
+
+const holds = (buds: SimBuds, bud: 0 | 1, file: Uint8Array) =>
+  Buffer.from(buds.flash[bud].subarray(0, file.length)).equals(Buffer.from(file));
+const budsFor = (kind: Kind, length: number) =>
+  new SimBuds(baseOf(kind), Math.ceil(length / SECTOR) * SECTOR);
+/** Fault on the nth page write (from 0) to one bud, counted per bud. */
+const atWrite = (n: number, fault: SimFault, role: 0 | 1 = 0) => {
+  let seen = 0;
+  return (e: SimEvent): SimFault =>
+    e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === role && seen++ === n ? fault : undefined;
+};
+
+describe("interrupted updates on simulated flash", () => {
+  it.each(["pair", "per-bud", "max", "headset"] as const)(
+    "always ends with the right file on every bud (%s)",
+    async (kind) => {
+      let seed = 4711;
+      const random = () => (seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
+      const single = kind === "max" || kind === "headset";
+      for (let round = 0; round < 12; round++) {
+        const length = Math.floor(0x6000 + random() * 0x18000);
+        const a = simPackage(length, round * 2 + 1, chipOf(kind));
+        const b = round % 2 ? simPackage(length, round * 2 + 2, chipOf(kind)) : a;
+        const buds = budsFor(kind, length);
+        let done = false;
+        for (let tries = 1; tries <= 14 && !done; tries++) {
+          if (!single && tries > 1 && random() < 0.3) buds.connected = buds.connected ? 0 : 1;
+          const calm = tries >= 9;
+          const dropAt = calm ? Infinity : Math.floor(random() * 700);
+          const lossy = random() < 0.3;
+          let n = 0;
+          const result = await attempt(kind, buds, [a, b], {
+            fault: (e) => {
+              if (n++ >= dropAt) return random() < 0.5 ? "drop" : "drop-before";
+              if (calm || !lossy || random() > 0.005) return undefined;
+              if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && random() < 0.5) return "lost";
+              return e.cmd >= 0x0402 && e.cmd <= 0x0432 ? "no-reply" : undefined;
+            },
+          });
+          done = result.error === null;
+          if (done) {
+            expect(holds(buds, 0, a)).toBe(true);
+            if (!single) expect(holds(buds, 1, b)).toBe(true);
+          }
+        }
+        expect(done).toBe(true);
+      }
+    },
+    60_000,
+  );
+
+  it("erases the second bud again, because it only takes writes erased in this session", async () => {
+    const file = simPackage(0x20000, 21);
+    const buds = budsFor("pair", file.length);
+    const first = await attempt("pair", buds, [file, file], { fault: atWrite(150, "drop") });
+    expect(first.error).toMatch(/link dropped/);
+    const retry = await attempt("pair", buds, [file, file]);
+    expect(retry.error).toBeNull();
+    expect(retry.messages.some((m) => /already on the earbuds/.test(m))).toBe(true);
+    expect(retry.messages.some((m) => /Partner pass 2/.test(m))).toBe(false);
+    expect(retry.pages[0]).toBeLessThan(first.pages[0]);
+    expect(holds(buds, 0, file) && holds(buds, 1, file)).toBe(true);
+  });
+
+  it("writes everything in the same attempt when a one-sided erase is refused", async () => {
+    const file = simPackage(0x20000, 22);
+    const buds = budsFor("pair", file.length);
+    const refuse = { refuseOneSidedErase: true };
+    await attempt("pair", buds, [file, file], { ...refuse, fault: atWrite(150, "drop") });
+    const retry = await attempt("pair", buds, [file, file], refuse);
+    expect(retry.error).toBeNull();
+    expect(retry.messages.some((m) => /Writing everything again/.test(m))).toBe(true);
+    expect(holds(buds, 0, file) && holds(buds, 1, file)).toBe(true);
+  });
+
+  it("writes a pair in full when the continued copy fails the integrity check", async () => {
+    const file = simPackage(0x20000, 23);
+    const buds = budsFor("pair", file.length);
+    await attempt("pair", buds, [file, file], { fault: atWrite(100, "drop", 1) });
+    const retry = await attempt("pair", buds, [file, file], { failIntegrityChecks: 1 });
+    expect(retry.error).toBeNull();
+    expect(retry.messages.some((m) => /Writing everything again/.test(m))).toBe(true);
+    // A first attempt that fails its check is reported, not repeated on its own.
+    const other = simPackage(0x20000, 24);
+    const failed = await attempt("pair", buds, [other, other], { failIntegrityChecks: 1 });
+    expect(failed.error).toMatch(/rejected its staged firmware/);
+    expect(failed.link.committed).toEqual([]);
+  });
+
+  it("still reads back and repairs when the first flash hashes went unanswered", async () => {
+    const file = simPackage(0x20000, 25);
+    const buds = budsFor("pair", file.length);
+    let hashes = 0;
+    const lost = atWrite(40, "lost");
+    const result = await attempt("pair", buds, [file, file], {
+      fault: (e) =>
+        e.cmd === RACE_CMD.STORAGE_PARTITION_SHA256 && hashes++ < 2 ? "no-reply" : lost(e),
+    });
+    expect(result.error).toBeNull();
+    expect(result.messages.some((m) => /^Pass 2: /.test(m))).toBe(true);
+    expect(holds(buds, 0, file)).toBe(true);
+  });
+
+  it.each(["per-bud", "max", "headset"] as const)(
+    "keeps the progress when single page reads go unanswered (%s)",
+    async (kind) => {
+      const file = simPackage(0x40000, 26, chipOf(kind));
+      const buds = budsFor(kind, file.length);
+      const batches = kind === "headset" ? 400 : 800;
+      const first = await attempt(kind, buds, [file, file], { fault: atWrite(batches, "drop") });
+      expect(first.error).toMatch(/link dropped/);
+      let reads = 0;
+      const retry = await attempt(kind, buds, [file, file], {
+        fault: (e) =>
+          e.cmd === RACE_CMD.STORAGE_PAGE_READ && reads++ % 5 === 4 ? "no-reply" : undefined,
+      });
+      expect(retry.error).toBeNull();
+      expect(retry.messages.some((m) => /already on the/.test(m))).toBe(true);
+      expect(retry.pages[0]).toBeLessThan(300);
+      expect(holds(buds, 0, file)).toBe(true);
+    },
+  );
+
+  it.each(["per-bud", "max", "headset"] as const)(
+    "writes in full by itself when a page kept from a very early stop is bad (%s)",
+    async (kind) => {
+      // One kept sector of 2 MB is under 1% of the file.
+      const file = simPackage(0x200000, 27, chipOf(kind));
+      const buds = budsFor(kind, file.length);
+      await attempt(kind, buds, [file, file], { fault: atWrite(55, "drop") });
+      buds.flash[0].fill(0, 0xa00, 0xa10);
+      const retry = await attempt(kind, buds, [file, file]);
+      expect(retry.error).toBeNull();
+      expect(holds(buds, 0, file)).toBe(true);
+    },
+    30_000,
+  );
+
+  it.each(["pair", "per-bud", "max", "headset"] as const)(
+    "erases a page that was cut off halfway before writing it again (%s)",
+    async (kind) => {
+      const file = simPackage(0x20000, 32, chipOf(kind));
+      const buds = budsFor(kind, file.length);
+      const perWrite = kind === "pair" || kind === "headset" ? 2 : 1;
+      await attempt(kind, buds, [file, file], { fault: atWrite(200 / perWrite, "drop") });
+      // The first page that is still blank got half of its bits wrong when the link died.
+      const flash = buds.flash[0];
+      let torn = 0x5000;
+      while (flash.subarray(torn, torn + 256).some((b) => b !== 0xff)) torn += 256;
+      flash.fill(0, torn, torn + 64);
+      const retry = await attempt(kind, buds, [file, file]);
+      expect(retry.error).toBeNull();
+      expect(retry.messages.some((m) => /already on the/.test(m))).toBe(true);
+      expect(retry.messages.some((m) => /from the start|everything again|Pass 2/.test(m))).toBe(false);
+      expect(holds(buds, 0, file)).toBe(true);
+    },
+  );
+
+  it.each(["pair", "per-bud", "max"] as const)(
+    "looks again after the transaction starts, in case that cleared the staging flash (%s)",
+    async (kind) => {
+      const file = simPackage(0x20000, 33, chipOf(kind));
+      const buds = budsFor(kind, file.length);
+      const clears = { startClearsStaging: true };
+      await attempt(kind, buds, [file, file], { ...clears, fault: atWrite(100, "drop") });
+      const retry = await attempt(kind, buds, [file, file], clears);
+      expect(retry.error).toBeNull();
+      expect(retry.messages.some((m) => /from the start|everything again|already on the/.test(m))).toBe(false);
+      expect(holds(buds, 0, file)).toBe(true);
+    },
+  );
+
+  it("never accepts an older package when the other bud's reads are answered by this one", async () => {
+    const file = simPackage(0x10000, 28, chipOf("per-bud"));
+    const older = simPackage(0x10000, 29, chipOf("per-bud"));
+    const buds = budsFor("per-bud", file.length);
+    buds.flash[1].set(older);
+    const result = await attempt("per-bud", buds, [file, file], { relayReadsWrongBud: true });
+    expect(result.error).toBeNull();
+    expect(holds(buds, 0, file)).toBe(true);
+    expect(holds(buds, 1, file)).toBe(true);
+  });
+
+  it("does not rewrite a finished bud because the other one's copy was bad", async () => {
+    const file = simPackage(0x40000, 30, chipOf("per-bud"));
+    const buds = budsFor("per-bud", file.length);
+    await attempt("per-bud", buds, [file, file], { fault: atWrite(700, "drop", 1) });
+    buds.flash[1].fill(0, 0xa00, 0xa10);
+    let partnerErases = 0;
+    const second = await attempt("per-bud", buds, [file, file], {
+      // The bad copy is found and rewritten; the link drops during that rewrite.
+      fault: (e) =>
+        e.cmd === RACE_CMD.STORAGE_PARTITION_ERASE && e.role === 1 && ++partnerErases === 50
+          ? "drop"
+          : undefined,
+    });
+    expect(second.error).toMatch(/link dropped/);
+    const third = await attempt("per-bud", buds, [file, file]);
+    expect(third.error).toBeNull();
+    expect(third.pages[0]).toBeLessThanOrEqual(16);
+    expect(holds(buds, 1, file)).toBe(true);
+  });
+
+  it("gives up on continuing when attempts keep stopping at the same place", async () => {
+    const file = simPackage(0x20000, 31, chipOf("max"));
+    const buds = budsFor("max", file.length);
+    await attempt("max", buds, [file, file], { fault: atWrite(200, "drop") });
+    const continued: boolean[] = [];
+    for (let i = 0; i < 4; i++) {
+      const r = await attempt("max", buds, [file, file], { fault: atWrite(0, "drop-before") });
+      continued.push(r.messages.some((m) => /already on the headset/.test(m)));
+    }
+    expect(continued.slice(0, 3)).toEqual([true, true, false]);
+    expect((await attempt("max", buds, [file, file])).error).toBeNull();
+    expect(holds(buds, 0, file)).toBe(true);
+  });
+});
