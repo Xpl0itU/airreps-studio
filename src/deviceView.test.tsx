@@ -140,6 +140,31 @@ describe("Huilian model resolution", () => {
     ).toBeNull();
   });
 
+  it("names H3slimC (247B, type 03) for display only, and still offers it no firmware", () => {
+    const seen = { productModel: "H3slimC", productType: "03", chipModel: "247B" };
+    expect(resolveHuilianModel(seen)?.id).toBe("pro3-v7-huilian");
+    // Only the exact combination the reports show, and never as a flashable product mode.
+    expect(resolveHuilianModel({ ...seen, productType: "04" })).toBeNull();
+    expect(resolveHuilianModel({ ...seen, chipModel: "277" })).toBeNull();
+    expect(resolveHuilianModel({ ...seen, productModel: "H2slimC" })).toBeNull();
+    expect(HUILIAN_PRODUCT_MODE_MODELS.has("h3slimc")).toBe(false);
+    for (const entry of huilianCatalog) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "huilian",
+          connectedProject: null,
+          connectedHrDeviceType: null,
+          connectedHuilianProductMode: "H3slimC",
+          entryChipset: "huilian",
+          entryProject: undefined,
+          entryHrDeviceType: undefined,
+          entryHuilianProductMode: entry.huilianProductMode,
+        }),
+        entry.id,
+      ).toBe(false);
+    }
+  });
+
   it("shows an unknown mode under a neutral name and picture, with no model", () => {
     const view = describeSession(huilianSession("A12 Pro"));
     expect(view.model).toBeNull();
