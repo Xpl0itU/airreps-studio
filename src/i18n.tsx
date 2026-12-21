@@ -883,7 +883,9 @@ const EN = {
   "eq.previewTemp": "Preview on Earbuds (Temporary)",
   "eq.liveFailed": "Live EQ failed",
   "eq.appliedLive": "EQ applied live",
-  "eq.rejectedCurve": "Earbuds rejected the EQ curve",
+  "eq.rejectedCurve": "The earbuds did not accept the live preview",
+  "eq.rejectedCurveBody":
+    "Nothing was changed. Play some music and try again, or save the curve to a slot. Saving does not need the preview.",
   "eq.builtInSoundPreset": "Built-in sound preset",
   "eq.hlSoundPresetDesc":
     "Switches the earbuds’ built-in sound profile. A live preview curve stays on top until you put the buds back in the case.",
@@ -2953,7 +2955,9 @@ const ZH: Record<MessageKey, string> = {
   "eq.previewTemp": "发送到耳机试听（临时）",
   "eq.liveFailed": "实时均衡器应用失败",
   "eq.appliedLive": "已实时应用均衡器 (EQ)",
-  "eq.rejectedCurve": "耳机拒绝了该 EQ 曲线",
+  "eq.rejectedCurve": "耳机未接受实时预览",
+  "eq.rejectedCurveBody":
+    "未做任何改动。请播放音乐后重试，或直接将曲线保存到槽位，保存不需要预览。",
   "eq.builtInSoundPreset": "内置音效风格",
   "eq.hlSoundPresetDesc":
     "切换耳机内置调音风格。上方的临时试听曲线在入仓前会覆盖此预设。",
