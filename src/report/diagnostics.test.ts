@@ -5,6 +5,7 @@ import {
   collectDiagnostics,
   isGenericDeviceName,
   parseUserAgent,
+  reportOsLabel,
   sessionIdentifiers,
   toJsonSnapshot,
   type DiagnosticsInput,
@@ -600,6 +601,22 @@ describe("diagnostics helpers", () => {
     expect(ua("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1 Bluefy/3.3.4")).toEqual({ browser: "Bluefy 3.3.4", os: "iOS 18.1" });
     expect(ua("Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0")).toEqual({ browser: "Firefox 140", os: "Linux" });
     expect(ua("")).toEqual({ browser: "Unknown browser", os: "Unknown OS" });
+  });
+
+  it("names the phone behind a desktop-site user agent", () => {
+    const env = {
+      ...input().env,
+      userAgent:
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      touch: true,
+    };
+    const osOf = (hostOs: "android" | "linux") =>
+      collectDiagnostics(input({ env: { ...env, hostOs } })).diagnostics.platform.os;
+    expect(osOf("android")).toBe("Android (desktop site)");
+    expect(osOf("linux")).toBe("Linux");
+    expect(reportOsLabel("macOS 10.15.7", "ios")).toBe("iPadOS (desktop site)");
+    expect(reportOsLabel("macOS 10.15.7", "macos")).toBe("macOS 10.15.7");
+    expect(reportOsLabel("iOS 18.1", "ios")).toBe("iOS 18.1");
   });
 
   it("turns a settings object into plain JSON", () => {

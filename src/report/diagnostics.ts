@@ -7,6 +7,7 @@
  */
 
 import { describeSession } from "../deviceView";
+import type { HostOs } from "../lib/connectGuidance";
 import type { BudIdentity, IphoneIdentityResult } from "../lib/iphoneIdentity";
 import type { HrRaceProbeSummary } from "../hrRaceProbeStore";
 import type { MaxLayoutRecord } from "../maxLayoutStore";
@@ -38,6 +39,8 @@ export interface DiagnosticsInput {
   app: { version: string; commit: string | null; mode: string; path: string; tab: string };
   env: {
     userAgent: string;
+    /** What Studio itself detected. A phone in "desktop site" mode hides in the user agent. */
+    hostOs?: HostOs;
     language: string;
     viewport: { width: number; height: number; dpr: number };
     touch: boolean;
@@ -102,6 +105,16 @@ export function parseUserAgent(ua: string): { browser: string; os: string } {
   else if (mac) os = `macOS ${mac.replace(/_/g, ".")}`;
   else if (/Linux/.test(ua)) os = "Linux";
   return { browser, os };
+}
+
+/**
+ * The system a report names. "Desktop site" on a phone or tablet sends a Linux or Mac user
+ * agent, which filed Android connect problems under Linux (AR-6FRZV7).
+ */
+export function reportOsLabel(fromUserAgent: string, hostOs?: HostOs): string {
+  if (hostOs === "android" && !fromUserAgent.startsWith("Android")) return "Android (desktop site)";
+  if (hostOs === "ios" && !fromUserAgent.startsWith("iOS")) return "iPadOS (desktop site)";
+  return fromUserAgent;
 }
 
 function bytesToHex(bytes: Uint8Array): string {
@@ -419,7 +432,8 @@ export function collectDiagnostics(input: DiagnosticsInput): CollectedDiagnostic
   input.log.noteIdentifiers(sessionIdentifiers(session));
   const redactor = new Redactor(input.log.knownIdentifiers());
 
-  const { browser, os } = parseUserAgent(input.env.userAgent);
+  const { browser, os: uaOs } = parseUserAgent(input.env.userAgent);
+  const os = reportOsLabel(uaOs, input.env.hostOs);
   const { width, height, dpr } = input.env.viewport;
 
   let device: ReportDevice | null = null;
