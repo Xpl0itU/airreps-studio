@@ -95,6 +95,7 @@ import {
   type CommunityFirmwareEntry,
   type FirmwareAdvisory,
 } from "../lib/models";
+import { budsChargingInCase } from "../lib/battery";
 import { RACE_CMD, buildRaceFrame } from "../lib/race";
 import type { FirmwareVerificationResult } from "../lib/yfy";
 import { Button, Card, CheckItem, ProgressBar } from "../components/ui";
@@ -2908,6 +2909,14 @@ export function FirmwareTab() {
                   detail={pkg ? undefined : t("firmware.choosePackage")}
                 />
               </ul>
+
+              {/* The relay also answers from inside the case, so the first check passes there. */}
+              {!isMaxHeadset && !locked && budsChargingInCase(info?.batteryCharging) && (
+                <div className="notice notice-warn mt-3" role="status">
+                  <TriangleAlert size={16} className="mt-0.5 flex-none" />
+                  <span>{t("firmware.budsInCase")}</span>
+                </div>
+              )}
 
               {pkg &&
                 !locked &&

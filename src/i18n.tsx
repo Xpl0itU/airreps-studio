@@ -1591,6 +1591,8 @@ const EN = {
   "firmware.partnerRelayUp": "Partner relay is up.",
   "firmware.partnerNotAnswering":
     "The other bud isn’t answering. Both buds must be connected: take both out of the case and wait until Studio shows both batteries.",
+  "firmware.budsInCase":
+    "At least one bud is still charging in the case. Take both out and keep them out until the update finishes. In the case they go to sleep and the update stops.",
   "firmware.checkBatteryMax": "Battery ≥ {min}%",
   "firmware.checkBatteryBoth": "Battery ≥ {min}% on both buds",
   "firmware.batteryNoReading":
@@ -3629,6 +3631,8 @@ const ZH: Record<MessageKey, string> = {
   "firmware.singleUnitActive": "单机洛达 FOTA 模式已就绪。",
   "firmware.partnerRelayUp": "副耳中继正常。",
   "firmware.partnerNotAnswering": "另一只耳机无响应。两只耳机都必须连接：请将两只耳机都从充电盒中取出，等待 Studio 显示两只耳机的电量。",
+  "firmware.budsInCase":
+    "至少有一只耳机仍在充电盒中充电。请将左右耳机都取出，更新完成前不要放回。放在盒中耳机会休眠，更新会中断。",
   "firmware.checkBatteryMax": "电量 ≥ {min}%",
   "firmware.checkBatteryBoth": "双耳电量均 ≥ {min}%",
   "firmware.batteryNoReading": "尚未读取到耳机电量，刷机前需确认双耳电量。",
