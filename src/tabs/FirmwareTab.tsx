@@ -97,6 +97,7 @@ import {
   readBaseVersion,
   runsTesterBase,
   testerAckKeyFor,
+  testerVersionChange,
   testerBuildForSha,
   type AirRepsModelSpec,
   type ChimePreview,
@@ -227,6 +228,9 @@ function RecommendedBadge() {
     </span>
   );
 }
+
+/** Steps, ways back and results for the builds under "testers wanted". */
+const TESTER_ISSUE_URL = "https://github.com/airpodsreplicas/airreps-studio/issues/65";
 
 const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   icloudBetaUnconfirmed: "firmware.advisoryIcloudBeta",
@@ -1325,6 +1329,7 @@ export function FirmwareTab() {
   const testerIsMax =
     testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxOne") ?? false;
   const testerAckKey = testerAckKeyFor(testerBuild);
+  const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
     : undefined;
@@ -3013,6 +3018,23 @@ export function FirmwareTab() {
                     />
                   </div>
                 )}
+
+              {testerChange && !locked && (
+                <div className="notice notice-warn mt-3">
+                  <TriangleAlert size={16} className="mt-0.5 flex-none" />
+                  <span>
+                    {t("firmware.testerVersionChange", testerChange)}{" "}
+                    <a
+                      href={TESTER_ISSUE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-teal hover:underline"
+                    >
+                      {t("firmware.testerVersionChangeLink")}
+                    </a>
+                  </span>
+                </div>
+              )}
 
               {recoveryToken && pkg && !locked && (
                 <div className="notice notice-warn mt-3 block">

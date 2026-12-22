@@ -421,7 +421,8 @@ export interface CommunityFirmwareEntry {
   /**
    * A build nobody has confirmed on real hardware, offered to find testers. It needs its own
    * confirmation before flashing, and it only goes on a device that already runs one of
-   * these base versions, so nothing but the listed change is new on it.
+   * these base versions, so nothing but the listed change is new on it. The first one is the
+   * version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
@@ -2089,6 +2090,19 @@ export function runsTesterBase(
 ): boolean {
   const base = readBaseVersion(deviceVersion);
   return Boolean(base && entry.tester?.fromVersions.includes(base));
+}
+
+/**
+ * The version a tester build moves this device away from, when that isn't the one the file was
+ * made from. The code is the same, but the device takes over the other version's number and tuning.
+ */
+export function testerVersionChange(
+  entry: Pick<CommunityFirmwareEntry, "tester"> | null | undefined,
+  deviceVersion: string | null | undefined,
+): { from: string; to: string } | null {
+  const from = readBaseVersion(deviceVersion);
+  const to = entry?.tester?.fromVersions[0];
+  return entry && from && to && from !== to && runsTesterBase(entry, from) ? { from, to } : null;
 }
 
 /** `310.6.505.190` from `V310.6.505.190.ULTRA`, or null when there is no full version. */

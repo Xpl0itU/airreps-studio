@@ -15,6 +15,7 @@ import {
   readBaseVersion,
   runsTesterBase,
   testerAckKeyFor,
+  testerVersionChange,
   testerBuildForSha,
 } from "./models";
 
@@ -431,6 +432,13 @@ describe("tester builds", () => {
     for (const v of ["152.6.22.33", "152.6.22.3", "152.6.22.311", "152.6.20.31", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
       expect(runsTesterBase(h22, v), String(v)).toBe(false);
     }
+    // A .31 owner is told what else changes and that there is no way back to .31.
+    expect(testerVersionChange(h22, "152.6.22.31")).toEqual({ from: "152.6.22.31", to: "152.6.22.131" });
+    for (const v of ["152.6.22.131", "152.6.22.33", null]) expect(testerVersionChange(h22, v), String(v)).toBeNull();
+    expect(testerVersionChange(undefined, "152.6.22.31")).toBeNull();
+    const card = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(card).toContain("const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);");
+    expect(card).toContain('t("firmware.testerVersionChange", testerChange)');
     // One of a kind: no other catalog entry offers anything for H22.
     expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
     expect(h22.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);

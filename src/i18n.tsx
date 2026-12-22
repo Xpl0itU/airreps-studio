@@ -1633,6 +1633,9 @@ const EN = {
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerAckMaxOne":
     "I understand this is an experimental build that only one real headset runs so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerVersionChange":
+    "Your headset runs {from}. Afterwards it shows {to} and uses that version’s default noise-cancelling tuning. There is no official {from} file to go back to, so save a copy of your own tuning first.",
+  "firmware.testerVersionChangeLink": "How to save it",
   "firmware.testerAckRough":
     "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
   "firmware.testerDone":
@@ -3706,6 +3709,9 @@ const ZH: Record<MessageKey, string> = {
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerAckMaxOne":
     "我了解这是目前只有一副真实头戴耳机在使用的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerVersionChange":
+    "你的耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。官方没有提供 {from} 的固件，无法刷回，请先备份自己的调校数据。",
+  "firmware.testerVersionChangeLink": "备份方法",
   "firmware.testerAckRough":
     "我了解这是目前只有三副真实耳机在使用的实验版，更新后可能需要重置一两次，愿意作为测试者刷入。",
   "firmware.testerDone":
