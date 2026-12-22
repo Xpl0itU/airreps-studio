@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dumpFlashRegion } from "./dumper";
-import { inspectH22Layout, MAX_IMAGE_HEADER_ADDR } from "./maxLayout";
+import { inspectH22Layout, LAYOUT_REPLY_TIMEOUT_MS, MAX_IMAGE_HEADER_ADDR } from "./maxLayout";
 import {
   type ByteTransport,
   NVKEY_LATE_REPLY_MS,
@@ -163,11 +163,11 @@ describe("H22 diagnostic handoff", () => {
     const transport = new ScriptedTransport();
     const race = new RaceClient(transport);
     const check = inspectH22Layout(race, "152.6.22.131");
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(LAYOUT_REPLY_TIMEOUT_MS);
     transport.deliver(page(0, 0xab)); // late boot reply during the header read
     await flush();
     expect(transport.sent).toHaveLength(2);
-    await vi.advanceTimersByTimeAsync(3000 + 5000);
+    await vi.advanceTimersByTimeAsync(2 * LAYOUT_REPLY_TIMEOUT_MS);
     expect((await check).ok).toBe(false);
     expect(transport.connected).toBe(true);
     const dump = dumpFlashRegion(race, 0x2000, 256, { onProgress: () => {} });
@@ -197,7 +197,7 @@ describe("H22 diagnostic handoff", () => {
     const race = new RaceClient(transport);
     const frames = vi.fn();
     race.onFrame(frames);
-    await timeOut(inspectH22Layout(race, "152.6.22.131"), 30_000);
+    await timeOut(inspectH22Layout(race, "152.6.22.131"), 60_000);
     expect(close).toHaveBeenCalledOnce();
     transport.release();
     await flush();

@@ -467,7 +467,7 @@ export async function inspectH22Layout(race: RaceClient, version: string | null)
   const { signal } = controller;
   let timer: ReturnType<typeof setTimeout>;
   const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("H22 layout check timed out. Please reconnect.")), 30_000);
+    timer = setTimeout(() => reject(new Error("H22 layout check timed out. Please reconnect.")), 60_000);
   });
   try {
     const profile = h22LayoutProfile(version);
@@ -895,14 +895,22 @@ export function evaluateMaxLayout(
   return { ok: checks.every((c) => c.ok), checks };
 }
 
-/** The `0x1C00` query exactly as the single-unit flasher sends it. */
+/**
+ * How long the layout check waits for one answer. On some headsets the link goes quiet for
+ * seconds at a time and then delivers every answer at once: up to 9.7 s in AR-N7ZQ7R (H23) and
+ * 3.1 s in AR-VN9BRS (H22), where giving up after 3 s failed the check on a healthy headset.
+ * Waiting longer changes nothing about what has to match.
+ */
+export const LAYOUT_REPLY_TIMEOUT_MS = 15_000;
+
+/** The `0x1C00` query as the single-unit flasher sends it, with the check's longer wait. */
 export async function queryAb1562FotaPartition(
   race: RaceClient,
 ): Promise<FotaStagingPartition | null> {
   const resp = await race.request(
     buildRaceFrame(RACE_CMD.FOTA_PARTITION_INFO, new Uint8Array([0x01, 0xff, 0x00])),
     (f) => f.cmd === RACE_CMD.FOTA_PARTITION_INFO && f.type === RACE_TYPE_INDICATION,
-    5000,
+    LAYOUT_REPLY_TIMEOUT_MS,
   );
   const parsed = parseAb1562FotaPartitionReply(resp.payload);
   return parsed ? { storage: parsed.storage, offset: parsed.offset, length: parsed.length } : null;
@@ -921,6 +929,7 @@ export async function readMaxLayout(
     try {
       return await dumpFlashRegion(race, addr, len, {
         signal: options.signal,
+        pageTimeoutMs: LAYOUT_REPLY_TIMEOUT_MS,
         onProgress: () => {},
       });
     } catch (e) {

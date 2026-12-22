@@ -377,11 +377,13 @@ export async function dumpFlashRegion(
     peer?: PeerDestination;
     /** Optional side label for error messages (e.g. "left chip", "right chip"). */
     targetLabel?: string;
+    /** How long to wait for one page. Default 3 s, or 5 s through the relay. */
+    pageTimeoutMs?: number;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {
   const storageType = options.storageType ?? 0;
-  const pageTimeoutMs = options.peer ? 5000 : 3000;
+  const pageTimeoutMs = options.pageTimeoutMs ?? (options.peer ? 5000 : 3000);
   const pageCount = Math.ceil(length / 256);
   const out = new Uint8Array(pageCount * 256).fill(0xff);
   const startedAt = Date.now();

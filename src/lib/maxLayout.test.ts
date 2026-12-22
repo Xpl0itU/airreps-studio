@@ -6,6 +6,7 @@ import { flashSingle1562Fota, flashSingleFota, parseFotaPackage } from "./fota";
 import {
   H22_LAYOUT_ONLY,
   inspectH22Layout,
+  readMaxLayout,
   wantsH22Layout,
   H23_IOS27_CANDIDATE,
   H23_OFFICIAL_50,
@@ -553,7 +554,7 @@ async function syntheticPackage(): Promise<Uint8Array> {
 }
 
 /** A RACE client answering from synthetic flash. Records every command it was sent. */
-function fakeRace(flash: Map<number, Uint8Array>) {
+function fakeRace(flash: Map<number, Uint8Array>, answersAfterMs = 0) {
   const sent: number[] = [];
   const frame = (cmd: number, type: number, payload: number[] | Uint8Array): RaceFrame => ({
     cmd,
@@ -562,10 +563,11 @@ function fakeRace(flash: Map<number, Uint8Array>) {
     raw: new Uint8Array(0),
   });
   const race = {
-    async request(raw: Uint8Array, match: (f: RaceFrame) => boolean) {
+    async request(raw: Uint8Array, match: (f: RaceFrame) => boolean, timeoutMs = 2000) {
       const cmd = raw[4] | (raw[5] << 8);
       const payload = raw.subarray(6);
       sent.push(cmd);
+      if (answersAfterMs > timeoutMs) throw new Error(`RACE response timed out after ${timeoutMs}ms`);
       let reply: RaceFrame;
       if (cmd === RACE_CMD.FOTA_PARTITION_INFO) {
         reply = frame(cmd, RACE_TYPE_INDICATION, [0, 1, 0, 0, 0, 0x00, 0x20, 0x2b, 0x08, 0x00, 0xd0, 0x14, 0x00]);
@@ -591,6 +593,27 @@ function fakeRace(flash: Map<number, Uint8Array>) {
   };
   return { race: race as unknown as RaceClient, sent };
 }
+
+describe("a headset whose link goes quiet for seconds", () => {
+  const flash = (version: [number, number, number, number]) =>
+    new Map([[0, bootPage()], [MAX_IMAGE_HEADER_ADDR, imageHeader({ version })]]);
+
+  it("still gets its layout checked, as the headset in AR-N7ZQ7R should have", async () => {
+    const { race } = fakeRace(flash([152, 6, 23, 50]), 9_700);
+    const slow = await readMaxLayout(race);
+    expect(slow.readErrors).toEqual([]);
+    expect(evaluateMaxLayout(slow, "152.6.23.50", H23_IOS27_CANDIDATE).ok).toBe(true);
+    // Patience is all that changed: what does not match is still refused.
+    expect(evaluateMaxLayout(slow, "152.6.23.45", H23_IOS27_CANDIDATE).ok).toBe(false);
+  });
+
+  it("fails the check when no answer comes at all", async () => {
+    const { race } = fakeRace(flash([152, 6, 23, 50]), Infinity);
+    const none = await readMaxLayout(race);
+    expect(none.readErrors).toHaveLength(3);
+    expect(evaluateMaxLayout(none, "152.6.23.50", H23_IOS27_CANDIDATE)).toMatchObject({ ok: false });
+  });
+});
 
 describe("H22 read-only diagnostic", () => {
   const search = "?tester=h22-layout";
