@@ -1986,6 +1986,11 @@ export function runsTesterBase(
   entry: Pick<CommunityFirmwareEntry, "tester">,
   deviceVersion: string | null | undefined,
 ): boolean {
-  const base = /^\s*V?(\d+\.\d+\.\d+\.\d+)(?![\d])/i.exec(deviceVersion ?? "")?.[1];
+  const base = readBaseVersion(deviceVersion);
   return Boolean(base && entry.tester?.fromVersions.includes(base));
+}
+
+/** `310.6.505.190` from `V310.6.505.190.ULTRA`, or null when there is no full version. */
+export function readBaseVersion(version: string | null | undefined): string | null {
+  return /^\s*V?(\d+\.\d+\.\d+\.\d+)(?![\d])/i.exec(version ?? "")?.[1] ?? null;
 }

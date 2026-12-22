@@ -48,6 +48,7 @@ import {
 import { detectHostOs } from "../lib/connectGuidance";
 import {
   assignLeftRightImages,
+  confirmationKey,
   deviceProjectForChipCheck,
   isBleFlashOnIos,
   isPackageChipAccepted,
@@ -90,6 +91,7 @@ import {
   INFO_FIRMWARE_ADVISORIES,
   SUPPORTED_MODELS,
   isWithheldFirmwareSha,
+  readBaseVersion,
   runsTesterBase,
   testerBuildForSha,
   type AirRepsModelSpec,
@@ -536,8 +538,9 @@ export function FirmwareTab() {
     total: number;
   } | null>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [ack, setAck] = useState(false);
-  const [testerAck, setTesterAck] = useState(false);
+  // What each box was ticked for, see `confirming`.
+  const [ackFor, setAckFor] = useState<string | null>(null);
+  const [testerAckFor, setTesterAckFor] = useState<string | null>(null);
   const [urlSearch] = useState<string>(() =>
     typeof window !== "undefined" ? window.location.search : "",
   );
@@ -924,8 +927,8 @@ export function FirmwareTab() {
     setData(null);
     setParseError(null);
     setFlash({ phase: "idle" });
-    setAck(false);
-    setTesterAck(false);
+    setAckFor(null);
+    setTesterAckFor(null);
     setRecoveryText("");
     setParsing(true);
     try {
@@ -1170,7 +1173,8 @@ export function FirmwareTab() {
     setCatalogEntry(null);
     setParseError(null);
     setFlash({ phase: "idle" });
-    setAck(false);
+    setAckFor(null);
+    setTesterAckFor(null);
     setRecoveryText("");
   };
 
@@ -1303,6 +1307,23 @@ export function FirmwareTab() {
   // Looked up by hash, so a tester build keeps its rules when it is loaded as a local file.
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
+  const testerIsMax = testerBuild?.advisories?.includes("testerBuildMax") ?? false;
+  const testerBaseOk = testerBuild
+    ? runsTesterBase(testerBuild, info?.firmwareVersion)
+    : undefined;
+  const testerVersionMessage = !readBaseVersion(info?.firmwareVersion)
+    ? t("firmware.gateTesterUnread")
+    : testerIsMax
+      ? t("firmware.gateTesterVersionMax", {
+          version: testerVersions,
+          current: readBaseVersion(info?.firmwareVersion) ?? "",
+        })
+      : t("firmware.gateTesterVersion", { version: testerVersions });
+  // A confirmation counts for this connection and these exact files. After a new connection or
+  // with another file the boxes are empty again.
+  const confirming = confirmationKey(sessionId, pkg?.headerSha256, dualSideData);
+  const ack = ackFor === confirming;
+  const testerAck = testerAckFor === confirming;
   // Which flasher runs, or why none may: a single image must never stand in for a pair.
   const hostOs = detectHostOs();
   const flashPlan = planYfyFlash({
@@ -1315,7 +1336,7 @@ export function FirmwareTab() {
     fileName: file?.name ?? null,
     pkg,
     packageWithheld: isWithheldFirmwareSha(pkg?.headerSha256),
-    testerBaseOk: testerBuild ? runsTesterBase(testerBuild, info?.firmwareVersion) : undefined,
+    testerBaseOk,
     transport: yfy?.kind ?? null,
     hostOs: detectHostOs(),
   });
@@ -1330,9 +1351,7 @@ export function FirmwareTab() {
       : flashPlan.refusal === "withheld-build"
       ? t("firmware.gateWithheldBuild")
       : flashPlan.refusal === "tester-other-version"
-      ? t("firmware.gateTesterVersion", {
-          version: testerVersions,
-        })
+      ? testerVersionMessage
       : flashPlan.refusal === "side-specific-file"
       ? t(
           flashPlan.side === "right"
@@ -2884,7 +2903,7 @@ export function FirmwareTab() {
                     detail={t("firmware.transportBleIosDetail")}
                   />
                 )}
-                {(dualSideData || isDeviceAb1562 || flashPlan.dualCup) && (
+                {(dualSideData || isDeviceAb1562 || flashPlan.dualCup) && testerBaseOk !== false && (
                   <CheckItem
                     ok={Boolean(yfy) && Boolean(pkg) && flashPlan.ok}
                     waiting={!pkg || !yfy}
@@ -2904,13 +2923,11 @@ export function FirmwareTab() {
                 )}
                 {testerBuild && (
                   <CheckItem
-                    ok={runsTesterBase(testerBuild, info?.firmwareVersion)}
+                    ok={testerBaseOk === true}
                     waiting={!yfy}
                     title={t("firmware.checkTesterVersion", { version: testerVersions })}
                     detail={
-                      yfy && !runsTesterBase(testerBuild, info?.firmwareVersion)
-                        ? t("firmware.gateTesterVersion", { version: testerVersions })
-                        : undefined
+                      yfy && !testerBaseOk ? testerVersionMessage : undefined
                     }
                   />
                 )}
@@ -2997,7 +3014,8 @@ export function FirmwareTab() {
                           disabled={packageLoading}
                           onChange={(e) => {
                             setRecoveryText(e.target.value);
-                            setAck(false);
+                            setAckFor(null);
+                            setTesterAckFor(null);
                           }}
                         />
                       </label>
@@ -3012,7 +3030,7 @@ export function FirmwareTab() {
                   className="mt-0.5 size-4 flex-none accent-[#ec645d]"
                   checked={ack}
                   disabled={locked || packageLoading}
-                  onChange={(e) => setAck(e.target.checked)}
+                  onChange={(e) => setAckFor(e.target.checked ? confirming : null)}
                 />
                 <span>{t("firmware.ackText")}</span>
               </label>
@@ -3024,10 +3042,10 @@ export function FirmwareTab() {
                     className="mt-0.5 size-4 flex-none accent-[#ec645d]"
                     checked={testerAck}
                     disabled={locked || packageLoading}
-                    onChange={(e) => setTesterAck(e.target.checked)}
+                    onChange={(e) => setTesterAckFor(e.target.checked ? confirming : null)}
                   />
                   <span>
-                    {t(isMaxHeadset ? "firmware.testerAckMax" : "firmware.testerAck")}
+                    {t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")}
                   </span>
                 </label>
               )}

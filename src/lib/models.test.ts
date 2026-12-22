@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider, MESSAGES } from "../i18n";
 import fs from "node:fs";
-import { planYfyFlash } from "./flashGates";
+import { confirmationKey, planYfyFlash } from "./flashGates";
 import { parseFotaPackage } from "./fota";
 import {
   COMMUNITY_FIRMWARES,
@@ -12,6 +12,7 @@ import {
   S865_ULTRA_V170_BUILD,
   WITHHELD_FIRMWARES,
   isWithheldFirmwareSha,
+  readBaseVersion,
   runsTesterBase,
   testerBuildForSha,
 } from "./models";
@@ -381,6 +382,40 @@ describe("tester builds", () => {
     expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
     expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
+    // Which text to confirm depends on the build. Without a device nothing else is known.
+    expect(source).toContain('t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")');
+  });
+
+  it("forgets every confirmation when the connection or a file changes", () => {
+    const left = new Uint8Array(64).fill(1);
+    const right = new Uint8Array(64).fill(2);
+    const key = confirmationKey(1, "aa", { left, right });
+    expect(confirmationKey(1, "aa", { left: left.slice(), right: right.slice() })).toBe(key);
+    for (const other of [
+      confirmationKey(null, "aa", { left, right }),
+      confirmationKey(2, "aa", { left, right }),
+      confirmationKey(1, "bb", { left, right }),
+      confirmationKey(1, "aa", { left, right: left }),
+      confirmationKey(1, "aa", null),
+    ]) {
+      expect(other).not.toBe(key);
+    }
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source).toContain("const ack = ackFor === confirming;");
+    expect(source).toContain("const testerAck = testerAckFor === confirming;");
+  });
+
+  it("never sends a Max owner to another version, and says when the version is unread", () => {
+    for (const locale of ["en", "zh"] as const) {
+      const max = MESSAGES[locale]["firmware.gateTesterVersionMax"];
+      expect(max).toContain("{version}");
+      expect(max).toContain("{current}");
+      expect(max).toMatch(/Don’t install another version|不要仅为了测试而更换/);
+      expect(MESSAGES[locale]["firmware.gateTesterUnread"]).not.toMatch(/nstall|安装/);
+    }
+    expect(readBaseVersion("V310.6.505.190.ULTRA")).toBe("310.6.505.190");
+    expect(readBaseVersion("V310.6.505")).toBeNull();
+    expect(readBaseVersion(null)).toBeNull();
   });
 });
 

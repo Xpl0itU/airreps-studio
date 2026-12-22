@@ -201,7 +201,7 @@ export async function verifyInstalledFirmware(
 
   const catalogEntries = modelId
     ? COMMUNITY_FIRMWARES.filter(
-        (e) => e.modelId === modelId && Boolean(e.activePartitions),
+        (e) => e.modelId === modelId && Boolean(e.activePartitions) && !e.tester,
       )
     : [];
   const latestRecommended =

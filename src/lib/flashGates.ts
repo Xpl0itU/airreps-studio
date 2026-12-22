@@ -125,7 +125,7 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       refusal: "tester-other-version",
       dualCup,
       reason:
-        "This test build only goes on earbuds that already run the version it was made from. Install that version first. Nothing was written.",
+        "This test build only goes on a device that already runs the version it was made from. Nothing was written.",
     };
   }
   if (dualCup && !input.hasLeftRightPair) {
@@ -257,4 +257,17 @@ export function assignLeftRightImages<T>(
   return agentSide === "right"
     ? { agent: pair.right, partner: pair.left, agentSide, partnerSide: "left" }
     : { agent: pair.left, partner: pair.right, agentSide, partnerSide: "right" };
+}
+
+/**
+ * What a confirmation was given for: one connection and the exact files. A new connection may
+ * be another device, so a box ticked before it counts for nothing.
+ */
+export function confirmationKey(
+  sessionId: number | string | null,
+  headerSha256: string | null | undefined,
+  sides: { left: Uint8Array; right: Uint8Array } | null,
+): string {
+  const hash = (d: Uint8Array) => Array.from(d.subarray(0, 32), (b) => b.toString(16)).join(".");
+  return [sessionId, headerSha256, sides && hash(sides.left), sides && hash(sides.right)].join("|");
 }

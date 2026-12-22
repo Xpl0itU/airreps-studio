@@ -1673,6 +1673,10 @@ const EN = {
   "firmware.checkTesterVersion": "Device runs {version}, the version this test build is for",
   "firmware.gateTesterVersion":
     "This test build only goes on a device that already runs {version}. Install the official firmware or the pack above for that version first, then reconnect.",
+  "firmware.gateTesterVersionMax":
+    "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
+  "firmware.gateTesterUnread":
+    "Studio could not read which version this device runs. Reconnect and try again.",
   "firmware.gateWithheldBuild":
     "This build has not been confirmed on real hardware yet, so it is not available to flash from this app. Load the official package or the chime pack for your model instead.",
   "firmware.gateBleIos":
@@ -3724,6 +3728,9 @@ const ZH: Record<MessageKey, string> = {
   "firmware.checkTesterVersion": "设备正在运行 {version}（此实验版对应的版本）",
   "firmware.gateTesterVersion":
     "此实验版只能刷入正在运行 {version} 的设备。请先安装该版本的官方固件或上方的社区版，再重新连接。",
+  "firmware.gateTesterVersionMax":
+    "此实验版仅适用于 {version}，而这副耳机正在运行 {current}。请只使用与你的版本对应的实验版，不要仅为了测试而更换其他版本。",
+  "firmware.gateTesterUnread": "Studio 无法读取此设备的固件版本。请重新连接后再试。",
   "firmware.gateWithheldBuild":
     "此版本尚未在真机上确认，因此不能通过本应用刷入。请改用对应机型的官方固件或提示音包。",
   "firmware.gateBleIos":
