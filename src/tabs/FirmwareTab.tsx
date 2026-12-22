@@ -1482,6 +1482,7 @@ export function FirmwareTab() {
                   ...flashOpts,
                   agentLabel: `${sides.agentSide} bud`,
                   partnerLabel: `${sides.partnerSide} bud`,
+                  agentSide: sides.agentSide,
                 },
               );
             })()

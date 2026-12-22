@@ -55,6 +55,7 @@ async function attempt(
   const link = new SimLink(buds, {
     family: familyOf(kind),
     fileLength: [mine.length, other.length],
+    perBudCommit: kind === "per-bud",
     ...options,
   });
   const race = new RaceClient(link);
@@ -66,20 +67,25 @@ async function attempt(
   };
   let error: string | null = null;
   try {
+    let run: { commit: () => Promise<void> };
     if (kind === "pair") {
-      await flashTwsFota(race, mine, 90, 90, { ...common, partnerFotaData: other });
+      run = await flashTwsFota(race, mine, 90, 90, { ...common, partnerFotaData: other });
     } else if (kind === "per-bud") {
-      await flashHr1562TwsFota(race, mine, other, { type: 5, id: 6 }, common);
+      run = await flashHr1562TwsFota(race, mine, other, { type: 5, id: 6 }, common);
     } else {
-      await flashSingleFota(race, mine, 90, {
+      run = await flashSingleFota(race, mine, 90, {
         ...common,
         singleProtocol: kind === "max" ? "ab1562" : "ab1568",
       });
     }
+    await run.commit();
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
   await race.close();
+  // Whatever happened: never install on a bud without a complete copy.
+  expect(link.committed.every((c) => c.intact)).toBe(true);
+  if (error === null) expect(link.committed.length).toBe(kind === "pair" || kind === "per-bud" ? 2 : 1);
   const sent = (role: 0 | 1) =>
     link.log
       .filter((e) => e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === role)
@@ -351,6 +357,169 @@ describe("interrupted updates on simulated flash", () => {
       expect(retry.error).toBeNull();
       // Only its first and last 4 KB.
       expect(retry.pages[0]).toBeLessThanOrEqual(32);
+    });
+
+    describe.each(["the same file", "a left and a right file"])("with %s", (files) => {
+      const right = files === "the same file" ? file : simPackage(0x20000, 41, chipOf("per-bud"));
+
+      it.each([
+        { when: "before its first page", after: 0, silentSide: false },
+        { when: "before its first page, and sides are unknown", after: 0, silentSide: true },
+        { when: "and neither side nor flash can be read", after: 0, silentSide: true, noReads: true },
+        { when: "in the middle of its write", after: 200, silentSide: false },
+        { when: "in the middle, and sides are unknown", after: 200, silentSide: true },
+      ])("installs nothing when it comes back as the connected bud ($when)", async (c) => {
+        const buds = budsFor("per-bud", file.length);
+        // A complete older package on the second bud passes that bud's own check.
+        if (c.after === 0) buds.flash[1].set(simPackage(0x20000, 42, chipOf("per-bud")));
+        let partnerWrites = 0;
+        let agentChecked = false;
+        let refusals = 0;
+        const result = await attempt("per-bud", buds, [file, right], {
+          silentSide: c.silentSide,
+          fault: (e) => {
+            if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === 1) partnerWrites++;
+            if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.role === 0) agentChecked = true;
+            return "noReads" in c && e.cmd === RACE_CMD.STORAGE_PAGE_READ ? "no-reply" : undefined;
+          },
+          partnerAway: () => {
+            if (!agentChecked || partnerWrites < c.after || refusals >= 20) return undefined;
+            if (++refusals === 20) buds.connected = 1;
+            return "refused";
+          },
+        });
+        expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+        expect(result.link.committed).toEqual([]);
+        // The finished bud was not written over with the other side's file.
+        expect(holds(buds, 0, file)).toBe(true);
+        const retry = await attempt("per-bud", buds, [file, right]);
+        expect(retry.error).toBeNull();
+        expect(holds(buds, 0, file) && holds(buds, 1, right)).toBe(true);
+      });
+
+      it.each([
+        { when: "right after the first bud is done", at: 0, silentSide: false },
+        { when: "right after the first bud, and sides are unknown", at: 0, silentSide: true },
+        { when: "while the second bud is written", at: 200, silentSide: false },
+      ])("installs nothing when the buds swap roles without a pause ($when)", async (c) => {
+        const { at, silentSide } = c;
+        const buds = budsFor("per-bud", file.length);
+        let partnerWrites = 0;
+        const result = await attempt("per-bud", buds, [file, right], {
+          silentSide,
+          fault: (e) => {
+            if (e.cmd === RACE_CMD.FOTA_WRITE_STATE && e.role === 0 && at === 0) buds.connected = 1;
+            if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === 1 && ++partnerWrites === at) {
+              buds.connected = 1;
+            }
+            return undefined;
+          },
+        });
+        expect(result.error).toMatch(/Nothing was installed|integrity check/);
+        expect(result.link.committed).toEqual([]);
+        if (at === 0) expect(holds(buds, 0, file)).toBe(true);
+      });
+    });
+
+    it("stops when it keeps rejecting a command, without waiting for it", async () => {
+      const buds = budsFor("per-bud", file.length);
+      const link = new SimLink(buds, { family: "ab1562", fileLength: [file.length, file.length] });
+      const race = new RaceClient(link);
+      const relay = race.relayRaceFrame.bind(race);
+      race.relayRaceFrame = async (inner, peer, cmd, ...rest) => {
+        const reply = await relay(inner, peer, cmd, ...rest);
+        return cmd === RACE_CMD.STORAGE_PAGE_PROGRAM
+          ? { ...reply, payload: new Uint8Array([5, 0, 1]) }
+          : reply;
+      };
+      await expect(
+        flashHr1562TwsFota(race, file, file, { type: 5, id: 6 }, { onProgress: () => {} }),
+      ).rejects.toThrow(/Failed writing second bud.*status 0x5/);
+      // Five tries of one page, and no second round.
+      expect(link.count(RACE_CMD.STORAGE_PAGE_PROGRAM, 1)).toBe(5);
+      await race.close();
+    });
+
+    it("does not take a single answer for a bud that is back", async () => {
+      const buds = budsFor("per-bud", file.length);
+      let partnerWrites = 0;
+      let relayed = 0;
+      const result = await attempt("per-bud", buds, [file, file], {
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === 1) partnerWrites++;
+          return undefined;
+        },
+        // Answers one relayed command in eight until it is really back.
+        partnerAway: (cmd) =>
+          partnerWrites >= 100 && cmd === RACE_CMD.RELAY_PASS_TO_DST && relayed < 24
+            ? ++relayed % 8 === 0
+              ? undefined
+              : "refused"
+            : undefined,
+      });
+      expect(result.error).toBeNull();
+      expect(holds(buds, 1, file)).toBe(true);
+    });
+
+    it("does not start when the sides changed since the files were picked", async () => {
+      const buds = budsFor("per-bud", file.length);
+      const right = simPackage(0x20000, 41, chipOf("per-bud"));
+      const link = new SimLink(buds, { family: "ab1562", fileLength: [file.length, file.length] });
+      const race = new RaceClient(link);
+      await expect(
+        // Bud 0, the left one, is connected.
+        flashHr1562TwsFota(race, right, file, { type: 5, id: 6 }, {
+          onProgress: () => {},
+          agentSide: "right",
+        }),
+      ).rejects.toThrow(/since they were checked\. Nothing was written/);
+      expect(link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
+      await race.close();
+    });
+
+    it("stops after two returns, and at once when cancelled or cut off while waiting", async () => {
+      const waits = (m: string[]) =>
+        m.filter((x, i) => /Waiting for it/.test(x) && !/Waiting for it/.test(m[i - 1] ?? "")).length;
+      const lossy = budsFor("per-bud", file.length);
+      let sinceBack = 0;
+      let refusals = 0;
+      const flapping = await attempt("per-bud", lossy, [file, file], {
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && e.role === 1) sinceBack++;
+          return undefined;
+        },
+        partnerAway: () => {
+          if (sinceBack < 50) return undefined;
+          if (++refusals < 20) return "refused";
+          refusals = sinceBack = 0;
+          return undefined;
+        },
+      });
+      expect(flapping.error).toMatch(/second bud/);
+      expect(waits(flapping.messages)).toBe(2);
+
+      for (const how of ["cancel", "drop"] as const) {
+        const buds = budsFor("per-bud", file.length);
+        const link: SimLink = new SimLink(buds, {
+          family: "ab1562",
+          fileLength: [file.length, file.length],
+          partnerAway: (): "refused" | undefined => (link.count(RACE_CMD.FOTA_WRITE_STATE) ? "refused" : undefined),
+        });
+        const race = new RaceClient(link);
+        const stop = new AbortController();
+        let seen = 0;
+        const run = flashHr1562TwsFota(race, file, file, { type: 5, id: 6 }, {
+          signal: stop.signal,
+          onProgress: (p) => {
+            if (!/Waiting for it/.test(p.message) || seen++) return;
+            if (how === "cancel") stop.abort();
+            else void link.close();
+          },
+        });
+        await expect(run).rejects.toThrow(how === "cancel" ? /cancelled/ : /link dropped/);
+        expect(seen).toBe(1);
+        await race.close();
+      }
     });
 
     it("does not start when it is not answering at all", async () => {

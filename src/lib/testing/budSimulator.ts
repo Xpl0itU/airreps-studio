@@ -50,6 +50,8 @@ export interface SimOptions {
   /** File length per role, for the integrity check. */
   fileLength: [number, number];
   fault?: (e: SimEvent) => SimFault;
+  /** Each bud gets its own commit; they reboot after both. */
+  perBudCommit?: boolean;
   /** Refuse 0x0432 when one side has length 0. */
   refuseOneSidedErase?: boolean;
   /** Relayed 0x0403 reads are answered from the connected bud's own flash. */
@@ -60,7 +62,9 @@ export interface SimOptions {
    * The other bud can't be reached. `refused`: still listed, but the connected bud won't pass
    * anything on (seen on real buds). `gone`: not listed either.
    */
-  partnerAway?: () => "refused" | "gone" | undefined;
+  partnerAway?: (cmd: number) => "refused" | "gone" | undefined;
+  /** The connected bud doesn't say which side it is on. */
+  silentSide?: boolean;
   /** Fail this many integrity checks although the flash is right. */
   failIntegrityChecks?: number;
 }
@@ -71,7 +75,10 @@ export class SimLink implements ByteTransport {
   readonly name = "Simulated earbuds";
   connected = true;
   readonly log: SimEvent[] = [];
-  readonly committed: Role[] = [];
+  /** Physical buds that were told to install, and whether their copy was complete then. */
+  readonly committed: { bud: Role; intact: boolean }[] = [];
+  /** Commits after which the buds reboot. */
+  private readonly commitsNeeded: number;
   private readonly counts = new Map<number, number>();
   private readonly erasedNow: [Set<number>, Set<number>] = [new Set(), new Set()];
   private readonly data = new Set<(c: Uint8Array) => void>();
@@ -83,6 +90,7 @@ export class SimLink implements ByteTransport {
     readonly options: SimOptions,
   ) {
     this.failChecks = options.failIntegrityChecks ?? 0;
+    this.commitsNeeded = options.perBudCommit ? 2 : 1;
   }
 
   onData(cb: (c: Uint8Array) => void) {
@@ -106,7 +114,7 @@ export class SimLink implements ByteTransport {
     if (!this.connected) throw new Error("link closed");
     const cmd = frame[4] | (frame[5] << 8);
     const p = frame.slice(6);
-    const away = this.options.partnerAway?.();
+    const away = this.options.partnerAway?.(cmd);
     if (cmd === RACE_CMD.RELAY_GET_AVA_DST && away === "gone") {
       this.emit(this.frame(0x5b, cmd, new Uint8Array(0)));
       return;
@@ -279,10 +287,20 @@ export class SimLink implements ByteTransport {
         if (this.failChecks > 0) this.failChecks--;
         return { type: INDICATION, p: new Uint8Array([bad ? 1 : 0, 1, who]) };
       }
+      case RACE_CMD.GET_AUDIO_CHANNEL:
+        // Bud 0 is the left one.
+        if (this.options.silentSide || role !== 0) return null;
+        return { type: RESPONSE, p: new Uint8Array([0, this.buds.connected]) };
       case RACE_CMD.FOTA_TWS_COMMIT:
-      case RACE_CMD.FOTA_COMMIT:
-        this.committed.push(role);
+      case RACE_CMD.FOTA_COMMIT: {
+        const roles: Role[] = cmd === RACE_CMD.FOTA_TWS_COMMIT ? [0, 1] : [role];
+        for (const r of roles) {
+          const bud = r === 0 ? this.buds.connected : ((1 - this.buds.connected) as Role);
+          this.committed.push({ bud, intact: this.intact(r) });
+        }
+        if (this.count(cmd) >= this.commitsNeeded) setTimeout(() => void this.close(), 300);
         return ok(RESPONSE);
+      }
     }
     return null;
   }

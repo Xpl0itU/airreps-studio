@@ -626,7 +626,11 @@ export async function flashYfy1562TwsFota(
   partnerData: Uint8Array,
   peer: PeerDestination,
   batteries: Array<{ label: string; value: number | null }>,
-  options: FlashOptions & { agentLabel?: string; partnerLabel?: string },
+  options: FlashOptions & {
+    agentLabel?: string;
+    partnerLabel?: string;
+    agentSide?: "left" | "right" | null;
+  },
 ): ReturnType<typeof flashHr1562TwsFota> {
   const agentPkg = await parseFotaPackage(agentData);
   const partnerPkg =
@@ -647,6 +651,7 @@ export async function flashYfy1562TwsFota(
     onProgress: options.onProgress,
     agentLabel: options.agentLabel,
     partnerLabel: options.partnerLabel,
+    agentSide: options.agentSide,
   });
 }
 
@@ -661,6 +666,7 @@ class PartnerLostError extends Error {
 /** How long to wait for the other bud to come back, and how often to ask. */
 const PARTNER_WAIT_MS = 120_000;
 const PARTNER_POLL_MS = 4000;
+const PARTNER_SETTLE_MS = 1500;
 
 /**
  * Dual-Bud AB1562 (`libfota1562`) TWS FOTA matching BullSuper's `Airoha1562FotaMgr.startUpdateDualFotaPartition()`.
@@ -685,6 +691,8 @@ export async function flashHr1562TwsFota(
     onProgress: (p: FotaProgress) => void;
     agentLabel?: string;
     partnerLabel?: string;
+    /** The side `agentData` was picked for, when left and right get different files. */
+    agentSide?: "left" | "right" | null;
   },
 ): Promise<{
   agentPkg: FotaPackageInfo;
@@ -809,6 +817,43 @@ export async function flashHr1562TwsFota(
   };
 
   /**
+   * The buds can swap roles while the link stays up. Every step here goes to "the connected
+   * bud" or "the other bud", so after a swap the file, its check and the commit would land on
+   * different buds. The same question Airoha's own updater asks before it commits.
+   */
+  const SWAPPED_MSG =
+    "The buds switched roles during the update, so Studio stopped. Nothing was installed. " +
+    "Take both buds out of the case, reconnect and start the update again.";
+  const readSide = async () => {
+    const side = await race.getAudioChannel(1500).catch(() => null);
+    checkAbort();
+    if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+    return side;
+  };
+  const firstSide = await readSide();
+  if (
+    agentData !== partnerData &&
+    options.agentSide &&
+    firstSide &&
+    firstSide !== options.agentSide
+  ) {
+    throw new Error(
+      "The buds switched roles since they were checked. Nothing was written. Reconnect and start the update again.",
+    );
+  }
+  const agentSide = firstSide ?? options.agentSide ?? null;
+  let partnerWasLost = false;
+  /** Set once the connected bud is written: does it still hold the page it was sent first? */
+  let holdsAgentFile: (() => Promise<boolean | null>) | null = null;
+  const requireSameBud = async (): Promise<void> => {
+    const side = agentSide ? await readSide() : null;
+    const holds = holdsAgentFile ? await holdsAgentFile() : null;
+    if ((side && side !== agentSide) || holds === false) throw new Error(SWAPPED_MSG);
+    // A bud that was away can come back as the connected one: no answer is not enough then.
+    if (partnerWasLost && !side && !holds) throw new Error(SWAPPED_MSG);
+  };
+
+  /**
    * Ask the other bud something read-only. Being listed is not enough: in AR-M9V9CK the
    * connected bud still listed its partner while refusing to pass anything on to it.
    */
@@ -835,13 +880,19 @@ export async function flashHr1562TwsFota(
   const waitForPartner = async (): Promise<void> => {
     const deadline = Date.now() + PARTNER_WAIT_MS;
     while (Date.now() < deadline) {
-      if (await partnerAnswers()) return;
+      // Two answers in a row: a bud at the edge of range answers once and is gone again.
+      if (await partnerAnswers()) {
+        await new Promise((r) => setTimeout(r, PARTNER_SETTLE_MS));
+        if (await partnerAnswers()) return;
+      }
       onProgress({
         stage: "query-partition",
         percent: 50,
         message: `The ${partnerLabel} lost its connection. Take both buds out of the case and keep them close together. Waiting for it to come back…`,
       });
       await new Promise((r) => setTimeout(r, PARTNER_POLL_MS));
+      checkAbort();
+      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
     }
     throw new Error(
       `The ${partnerLabel} lost its connection and did not come back. Nothing was installed. ` +
@@ -1044,6 +1095,8 @@ export async function flashHr1562TwsFota(
           }
         }
         if (!ok) {
+          checkAbort();
+          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
           throw new (isPartner && unanswered ? PartnerLostError : Error)(
             `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
           );
@@ -1151,6 +1204,8 @@ export async function flashHr1562TwsFota(
           }
         }
         if (!ok) {
+          checkAbort();
+          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
           throw new (isPartner && unanswered ? PartnerLostError : Error)(
             `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
           );
@@ -1213,6 +1268,15 @@ export async function flashHr1562TwsFota(
     }
 
     acceptStagedCopy(data, budName);
+    if (!isPartner) {
+      const first = pages[0];
+      const matches = async () => {
+        const got = await readPage(first.addr);
+        return got && first.data.every((b, i) => got[i] === b);
+      };
+      // Only useful on firmware that reads back what was just written and checked.
+      if (await matches()) holdsAgentFile = matches;
+    }
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(
@@ -1235,6 +1299,8 @@ export async function flashHr1562TwsFota(
   // Flash Agent (2% -> 49%), refresh 0x0D00 peer ID, then Partner over 0x0D01 relay (50% -> 97%)
   const agentPart = await flashSingleSide(false, agentData, agentLabel, 2, 47);
   await refreshPartnerPeer();
+  checkAbort();
+  await requireSameBud();
   // The other bud can drop off while the first one is written, which takes minutes. Wait for
   // it and carry on from what it already has.
   const flashPartner = async (returnsLeft: number): Promise<Partition1562Info> => {
@@ -1243,11 +1309,14 @@ export async function flashHr1562TwsFota(
     } catch (e) {
       if (!(e instanceof PartnerLostError) || returnsLeft === 0) throw e;
       if (signal?.aborted || !race.transport.connected) throw e;
+      partnerWasLost = true;
       await waitForPartner();
+      await requireSameBud();
       return flashPartner(returnsLeft - 1);
     }
   };
   const partnerPart = await flashPartner(2);
+  checkAbort();
 
   onProgress({
     stage: "ready-to-commit",
@@ -1255,7 +1324,32 @@ export async function flashHr1562TwsFota(
     message: "Staged & verified on both HR buds. Committing…",
   });
 
+  /** Last look before anything is installed. */
+  const requireBothReady = async (): Promise<void> => {
+    checkAbort();
+    await requireSameBud();
+    if (partnerWasLost) {
+      // The connected bud waited, and roles may have moved there and back: check it again.
+      const again = await sendBudCmd(
+        false,
+        `Verify ${agentLabel} integrity`,
+        RACE_CMD.FOTA_INTEGRITY_CHECK,
+        new Uint8Array([0x01, agentPart.recipient, agentPart.storageType]),
+        RACE_TYPE_INDICATION,
+        30000,
+      );
+      if (again.payload.length === 0 || again.payload[0] !== 0) throw new Error(SWAPPED_MSG);
+      checkAbort();
+    }
+  };
+
   const commit = async () => {
+    try {
+      await requireBothReady();
+    } catch (e) {
+      // A dead link gets its own message below, which says that nothing was sent.
+      if (race.transport.connected) throw e;
+    }
     onProgress({
       stage: "committing",
       percent: 99,
@@ -1571,7 +1665,7 @@ export async function flashHrTwsFota(
       agentData,
       partnerData,
       probe.peer,
-      { signal, onProgress, agentLabel, partnerLabel },
+      { signal, onProgress, agentLabel, partnerLabel, agentSide: probe.agentSide },
     );
     return { protocol: "ab1562", agentSide: probe.agentSide, commit };
   }
