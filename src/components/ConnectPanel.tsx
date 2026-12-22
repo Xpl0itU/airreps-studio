@@ -21,6 +21,7 @@ import { Button, ToggleRow } from "./ui";
 import {
   BraveBluetoothNotice,
   BridgeSetupNotice,
+  BridgeUpdateNotice,
   ConnectFailureNotice,
   CopyableValue,
 } from "./ConnectHelp";
@@ -125,7 +126,7 @@ export function ConnectPanel() {
   // With the emulator on, Connect needs no Web Serial support at all.
   const serialDisabled = (!support.supported && !emulatorOn) || busy;
   const bleDisabled = !bleSupport.supported || busy;
-  // Phones open a device list filtered to earbuds first; "Show all devices" is the way out.
+  // Android opens a device list filtered to earbuds first; "Show all devices" is the way out.
   const filteredFirst = preferBle && defaultBleScan(host.os) === "filtered";
   // iPhone or iPad in Safari / Chrome: no Bluetooth at all, so the main action is Bluefy.
   const iosNoBluetooth = isIos && !support.supported && !bleSupport.supported;
@@ -151,6 +152,15 @@ export function ConnectPanel() {
           bridgeRunning: false,
         }).steps
       : [];
+
+  // Over Web Serial the list holds only connected earbuds, so pairing comes first on Android
+  // too. Over Bluetooth LE it is the permissions that matter.
+  const [step1Title, step1Body]: [MessageKey, MessageKey] =
+    host.os !== "android"
+      ? ["connect.step1Title", "connect.step1Body"]
+      : support.supported
+        ? ["connect.step1AndroidPairTitle", "connect.step1AndroidPairBody"]
+        : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
 
   const openFirmware = () => {
     setTab("firmware");
@@ -234,7 +244,7 @@ export function ConnectPanel() {
                   : preferBridge
                     ? t("connect.connectBridge")
                     : preferBle
-                      ? filteredFirst
+                      ? filteredFirst || host.os === "ios"
                         ? t("connect.findBuds")
                         : t("connect.connectBle")
                       : t("connect.connectEarbuds")}
@@ -282,6 +292,10 @@ export function ConnectPanel() {
                 {t("connect.showAllDevices")}
               </button>
             </p>
+          )}
+
+          {preferBle && host.os === "ios" && (
+            <p className="studio-showall">{t("guide.iosPickName")}</p>
           )}
 
           <div className="studio-support">
@@ -347,6 +361,8 @@ export function ConnectPanel() {
           <ConnectFailureNotice />
 
           <BridgeSetupNotice />
+
+          <BridgeUpdateNotice />
 
           {bridgeDevices.length > 1 && (
             <div
@@ -484,12 +500,8 @@ export function ConnectPanel() {
             <li>
               {host.os === "android" ? <Smartphone /> : <Laptop />}
               <div>
-                <h3>
-                  {t(host.os === "android" ? "connect.step1AndroidTitle" : "connect.step1Title")}
-                </h3>
-                <p>
-                  {t(host.os === "android" ? "connect.step1AndroidBody" : "connect.step1Body")}
-                </p>
+                <h3>{t(step1Title)}</h3>
+                <p>{t(step1Body)}</p>
               </div>
             </li>
             <li>

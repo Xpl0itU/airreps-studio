@@ -47,6 +47,7 @@ export const IOS_CHECKLIST: ReadonlyArray<{
 /** Background lines behind the checklist, revealed on demand. */
 export const IOS_CHECKLIST_WHY: readonly MessageKey[] = [
   "guide.iosNoSystemLink",
+  "guide.iosFirmwareComputer",
   "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
 ];

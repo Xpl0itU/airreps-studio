@@ -271,6 +271,8 @@ export interface ConnectGuidanceInput {
   bleSupported: boolean;
   /** macOS only: the local Bridge answered a probe. */
   bridgeRunning: boolean;
+  /** macOS only: that Bridge is older than the one Studio offers. */
+  bridgeOutdated?: boolean;
 }
 
 export interface ConnectGuidance {
@@ -283,9 +285,10 @@ export interface ConnectGuidance {
   steps: MessageKey[];
   /**
    * macOS Bridge block: `setup` shows the exact Terminal steps and the command,
-   * `ready` says the Bridge is already running, `hidden` shows nothing.
+   * `ready` says the Bridge is already running, `update` says the running one is too old
+   * and shows the command for the new one, `hidden` shows nothing.
    */
-  bridge: "hidden" | "setup" | "ready";
+  bridge: "hidden" | "setup" | "ready" | "update";
   /** Show the Brave flag address with a copy button. */
   braveFlag: boolean;
   /** Buttons to offer, most useful first. The attempted transport means "try again". */
@@ -341,6 +344,7 @@ function bluetoothDisabledGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 
 /** macOS: every browser-side failure leads to the Bridge. */
 function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const outdated = i.bridgeRunning && i.bridgeOutdated === true;
   if (i.transport === "bridge") {
     const noDevices = i.reason === "bridge-no-devices";
     return {
@@ -358,9 +362,11 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         : [
             "guide.stepBudsOut",
             "guide.stepCloseApps",
-            "guide.bridgeRestartStep",
+            "guide.tryOtherEntry",
+            // Running the same old Bridge again would not help.
+            ...(outdated ? [] : (["guide.bridgeRestartStep"] as MessageKey[])),
           ],
-      bridge: "hidden",
+      bridge: outdated ? "update" : "hidden",
       braveFlag: false,
       actions: ["bridge"],
     };
@@ -389,17 +395,28 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     title: dismissed ? "guide.macPickerTitle" : "connect.couldntConnect",
     summary,
     steps,
-    bridge: i.bridgeRunning ? "ready" : "setup",
+    bridge: outdated ? "update" : i.bridgeRunning ? "ready" : "setup",
     braveFlag: false,
     actions,
   };
 }
 
-/** Windows, Linux and ChromeOS over Web Serial (Bluetooth Classic). */
+/** Windows, Linux, ChromeOS and Android over Web Serial (Bluetooth Classic). */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
-  const pair: MessageKey = win ? "guide.winPair" : "guide.linuxPair";
-  const repair: MessageKey = win ? "guide.winRepair" : "guide.linuxRepair";
+  const android = i.os === "android";
+  const pair: MessageKey = win
+    ? "guide.winPair"
+    : android
+      ? "guide.androidPair"
+      : "guide.linuxPair";
+  const repair: MessageKey = win
+    ? "guide.winRepair"
+    : android
+      ? "guide.androidRepair"
+      : "guide.linuxRepair";
+  // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
+  const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
   const bleAlt: MessageKey[] = i.bleSupported ? ["guide.bleAlt"] : [];
   const actions: ConnectAction[] = i.bleSupported
     ? ["serial", "ble"]
@@ -412,14 +429,12 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ...base,
         tone: "hint",
         title: "guide.pickerTitle",
-        summary: win ? "guide.winPickerSummary" : "guide.linuxPickerSummary",
-        steps: [
-          pair,
-          "guide.pickEntry",
-          repair,
-          "guide.stepCloseApps",
-          ...bleAlt,
-        ],
+        summary: win
+          ? "guide.winPickerSummary"
+          : android
+            ? "guide.androidPickerSummary"
+            : "guide.linuxPickerSummary",
+        steps: [pair, "guide.pickEntry", repair, closeApps, ...bleAlt],
       };
     case "port-open":
       return {
@@ -427,7 +442,13 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.portOpenSummary",
-        steps: ["guide.portBusy", "guide.stepBudsOut", repair, ...bleAlt],
+        steps: [
+          android ? "guide.androidPortBusy" : "guide.portBusy",
+          "guide.stepBudsOut",
+          "guide.tryOtherEntry",
+          repair,
+          ...bleAlt,
+        ],
       };
     case "handshake":
       return {
@@ -437,8 +458,9 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         summary: "guide.handshakeSummary",
         steps: [
           "guide.stepBudsOut",
-          "guide.stepCloseApps",
+          closeApps,
           "guide.handshakeWrongDevice",
+          "guide.tryOtherEntry",
           ...bleAlt,
         ],
       };
@@ -457,7 +479,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.genericSummary",
-        steps: ["guide.stepBudsOut", "guide.stepCloseApps", repair, ...bleAlt],
+        steps: ["guide.stepBudsOut", closeApps, repair, ...bleAlt],
       };
   }
 }
@@ -465,18 +487,22 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 /** Web Bluetooth (BLE GATT) on any platform except macOS. */
 function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const desktop = isDesktop(i.os);
-  const serialAlt: MessageKey[] =
-    desktop && i.serialSupported ? ["guide.serialAlt"] : [];
-  const actions: ConnectAction[] =
-    desktop && i.serialSupported ? ["ble", "serial"] : ["ble"];
+  // Chrome on Android has Web Serial over Bluetooth too; iOS never does.
+  const serialWorks = i.serialSupported && i.os !== "ios";
+  const serialAlt: MessageKey[] = serialWorks
+    ? [desktop ? "guide.serialAlt" : "guide.androidSerialAlt"]
+    : [];
+  const actions: ConnectAction[] = serialWorks ? ["ble", "serial"] : ["ble"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
-  /** Platform preamble: what the phone or tablet needs before the list can fill. */
   const ios = i.os === "ios";
+  // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
+  const closeApps: MessageKey = desktop ? "guide.stepCloseApps" : "guide.phoneCloseApps";
+  /** Platform preamble: what the phone or tablet needs before the list can fill. */
   const mobilePrep: MessageKey[] =
     i.os === "android"
       ? ["guide.androidPerms", "guide.androidBuds"]
       : ios
-        ? [...IOS_CONNECT_PREP, "guide.stepCloseApps"]
+        ? [...IOS_CONNECT_PREP, closeApps]
         : [];
 
   switch (i.reason) {
@@ -523,7 +549,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         summary: "guide.handshakeSummary",
         steps: [
           i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
-          "guide.stepCloseApps",
+          closeApps,
           "guide.bleKeepClose",
           ...serialAlt,
         ],
@@ -535,7 +561,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.unsupportedSummary",
         steps: ios ? ["guide.iosBluefy", ...IOS_CONNECT_PREP] : ["guide.useChromeEdge"],
-        actions: desktop && i.serialSupported ? ["serial"] : [],
+        actions: serialWorks ? ["serial"] : [],
       };
     default:
       // ble-connect and anything unclassified after a device was picked.
@@ -547,13 +573,23 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           i.reason === "ble-connect"
             ? "guide.bleConnectSummary"
             : "guide.genericSummary",
-        steps: dedupe([
-          i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
-          "guide.stepCloseApps",
-          "guide.bleKeepClose",
-          "guide.bleStepPairingMode",
-          ...serialAlt,
-        ]),
+        steps: ios
+          ? [
+              // One consistent route: out of the case and disconnected in iOS. Pairing mode
+              // (in the case, lid open) is the opposite and stays out of this list.
+              "guide.iosDisconnectFirst",
+              "guide.iosPickName",
+              closeApps,
+              "guide.bleKeepClose",
+              "guide.iosUseComputer",
+            ]
+          : dedupe([
+              i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
+              closeApps,
+              "guide.bleKeepClose",
+              "guide.bleStepPairingMode",
+              ...serialAlt,
+            ]),
       };
   }
 }

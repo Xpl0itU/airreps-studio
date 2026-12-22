@@ -170,6 +170,10 @@ export function resolveHuilianModel(
   if (normalizedMode === "h2sturbo" && (!info.productType || info.productType === "03")) {
     return byId("pro2-v54-huilian");
   }
+  // AR-YFKQFN: the owner names a Pro 3 V6. Two more reports carry the same 247B / type 03 pair.
+  if (normalizedMode === "h3slimc" && info.productType === "03" && c === "247b") {
+    return byId("pro3-v7-huilian");
+  }
   // Apple names and model numbers, matched whole. Pro 3 is already handled above.
   if (/^airpods\s*4$/.test(p) || /^a305\d$/.test(p)) {
     return byId("airpods4-v2-huilian");

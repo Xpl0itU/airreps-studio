@@ -400,6 +400,8 @@ export class HrClient {
         };
         this.waiters.push(entry);
       });
+      // See HuilianClient.sendCommand: a stalled write must not leave this unobserved.
+      void p.catch(() => {});
       try {
         await this.sendLine(cmd);
       } catch (err) {

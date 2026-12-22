@@ -209,7 +209,7 @@ export async function verifyInstalledFirmware(
 
   const catalogEntries = modelId
     ? CATALOG_WITH_CUSTOM.filter(
-        (e) => e.modelId === modelId && Boolean(e.activePartitions),
+        (e) => e.modelId === modelId && Boolean(e.activePartitions) && !e.tester,
       )
     : [];
   const latestRecommended =

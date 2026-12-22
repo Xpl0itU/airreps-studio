@@ -48,7 +48,9 @@ export type YfyFlashRefusal =
   | "pair-needs-partner"
   | "side-specific-file"
   /** A build that is deliberately not offered until it is confirmed on hardware. */
-  | "withheld-build";
+  | "withheld-build"
+  /** A tester build on a device that runs another version than the one it was made from. */
+  | "tester-other-version";
 
 export interface YfyFlashPlanInput {
   /** Project the connected device reports, or null when it could not be read. */
@@ -65,6 +67,8 @@ export interface YfyFlashPlanInput {
   pkg: Pick<FotaPackageInfo, "version" | "targetBoard"> | null;
   /** True when the loaded image is on the catalog's withheld list (`isWithheldFirmwareSha`). */
   packageWithheld?: boolean;
+  /** For a tester build (`testerBuildForSha`): does the device run the version it is made from? */
+  testerBaseOk?: boolean;
   /** How Studio is connected to the earbuds. Left out in tests that do not care. */
   transport?: "webserial" | "webbluetooth" | "bridge" | "demo" | "emulator" | null;
   /** The host the page runs on (`detectHostOs()`). Left out when unknown. */
@@ -113,6 +117,15 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       dualCup,
       reason:
         "This build has not been confirmed on real hardware yet and is not available to flash from this app.",
+    };
+  }
+  if (input.testerBaseOk === false) {
+    return {
+      ok: false,
+      refusal: "tester-other-version",
+      dualCup,
+      reason:
+        "This test build only goes on a device that already runs the version it was made from. Nothing was written.",
     };
   }
   if (dualCup && !input.hasLeftRightPair) {
@@ -244,4 +257,17 @@ export function assignLeftRightImages<T>(
   return agentSide === "right"
     ? { agent: pair.right, partner: pair.left, agentSide, partnerSide: "left" }
     : { agent: pair.left, partner: pair.right, agentSide, partnerSide: "right" };
+}
+
+/**
+ * What a confirmation was given for: one connection and the exact files. A new connection may
+ * be another device, so a box ticked before it counts for nothing.
+ */
+export function confirmationKey(
+  sessionId: number | string | null,
+  headerSha256: string | null | undefined,
+  sides: { left: Uint8Array; right: Uint8Array } | null,
+): string {
+  const hash = (d: Uint8Array) => Array.from(d.subarray(0, 32), (b) => b.toString(16)).join(".");
+  return [sessionId, headerSha256, sides && hash(sides.left), sides && hash(sides.right)].join("|");
 }

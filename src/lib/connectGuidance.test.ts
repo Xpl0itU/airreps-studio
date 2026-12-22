@@ -240,6 +240,32 @@ describe("connectGuidance on macOS", () => {
     expect(failed.steps).toContain("guide.bridgeRestartStep");
   });
 
+  it("asks for a newer Bridge when the running one is old, whatever failed", () => {
+    for (const transport of ["bridge", "webserial", "webbluetooth"] as const) {
+      const g = guide({
+        os: "macos",
+        transport,
+        reason: "handshake",
+        bridgeRunning: true,
+        bridgeOutdated: true,
+      });
+      expect(g.bridge, transport).toBe("update");
+      expect(g.actions[0], transport).toBe("bridge");
+      // "Run the command again" would restart the same old version.
+      expect(g.steps, transport).not.toContain("guide.bridgeRestartStep");
+    }
+    // No earbuds connected to the Mac is not the Bridge's fault.
+    expect(
+      guide({
+        os: "macos",
+        transport: "bridge",
+        reason: "bridge-no-devices",
+        bridgeRunning: true,
+        bridgeOutdated: true,
+      }).summary,
+    ).toBe("guide.bridgeNoDevicesSummary");
+  });
+
   it("never offers the Bridge on a desktop-mode iPad", () => {
     const os = detectHostOs(HOSTS.ipadDesktopMode);
     for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {
@@ -300,6 +326,16 @@ describe("connectGuidance on Windows and Linux", () => {
     expect(silent.steps).toContain("guide.handshakeWrongDevice");
   });
 
+  it("suggests the other entry when the picked channel is dead or silent", () => {
+    for (const reason of ["port-open", "handshake"] as const) {
+      expect(guide({ os: "windows", reason }).steps, reason).toContain("guide.tryOtherEntry");
+      expect(guide({ os: "macos", transport: "bridge", reason }).steps, reason).toContain(
+        "guide.tryOtherEntry",
+      );
+    }
+    expect(guide({ os: "windows" }).steps).not.toContain("guide.tryOtherEntry");
+  });
+
   it("uses system-neutral wording on Linux and ChromeOS, and drops BLE when unavailable", () => {
     for (const os of ["linux", "chromeos"] as const) {
       const g = guide({ os, bleSupported: false });
@@ -312,6 +348,45 @@ describe("connectGuidance on Windows and Linux", () => {
       expect(g.actions).toEqual(["serial"]);
       expect(textOf(g)).not.toMatch(/Windows|macOS/);
     }
+  });
+});
+
+describe("connectGuidance on phones", () => {
+  const reasons = [
+    "picker-dismissed",
+    "ble-nothing-found",
+    "ble-connect",
+    "ble-no-service",
+    "handshake",
+    "unknown",
+  ] as const;
+
+  it.each(["ios", "android"] as const)(
+    "never tells %s users to switch off the Bluetooth the page itself needs",
+    (os) => {
+      for (const reason of reasons) {
+        const g = guide({ os, transport: "webbluetooth", reason, serialSupported: false });
+        expect(textOf(g), reason).not.toMatch(/switch the phone’s Bluetooth off/);
+      }
+    },
+  );
+
+  it("gives one consistent route when an iPhone connection does not complete", () => {
+    const g = guide({
+      os: "ios",
+      transport: "webbluetooth",
+      reason: "ble-connect",
+      serialSupported: false,
+    });
+    expect(g.steps).toEqual([
+      "guide.iosDisconnectFirst",
+      "guide.iosPickName",
+      "guide.phoneCloseApps",
+      "guide.bleKeepClose",
+      "guide.iosUseComputer",
+    ]);
+    // Out of the case and disconnected, not also "in the case, lid open".
+    expect(textOf(g)).not.toMatch(/lid open/);
   });
 });
 
@@ -332,6 +407,32 @@ describe("connectGuidance on Android", () => {
     expect(g.actions).toEqual(["ble"]);
   });
 
+  it("gives phone steps over Web Serial, which Chrome on Android has too", () => {
+    const os = detectHostOs(HOSTS.androidChrome);
+    const empty = guide({ os });
+    expect(empty.steps).toEqual([
+      "guide.androidPair",
+      "guide.pickEntry",
+      "guide.androidRepair",
+      "guide.phoneCloseApps",
+      "guide.bleAlt",
+    ]);
+    for (const reason of ["picker-dismissed", "port-open", "handshake", "unknown"] as const) {
+      const text = textOf(guide({ os, reason }));
+      expect(text, reason).not.toMatch(/computer/i);
+      // Switching the phone's Bluetooth off would cut the browser off as well.
+      expect(text, reason).not.toContain("switch the phone’s Bluetooth off");
+    }
+  });
+
+  it("offers the serial list after a failed Bluetooth LE connect when the phone has it", () => {
+    for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {
+      const g = guide({ os: "android", transport: "webbluetooth", reason });
+      expect(g.actions, reason).toEqual(["ble", "serial"]);
+      expect(g.steps, reason).toContain("guide.androidSerialAlt");
+    }
+  });
+
   it("says what a picked device was missing", () => {
     const g = guide({
       os: "android",
@@ -341,6 +442,20 @@ describe("connectGuidance on Android", () => {
     });
     expect(g.summary).toBe("guide.bleNoServiceSummary");
     expect(textOf(g)).toContain("HR (BullSuper)");
+  });
+
+  it("never sends HR or Bluetrum owners to Bluetooth LE without saying it cannot work", () => {
+    const keys: MessageKey[] = [
+      "guide.bleAlt",
+      "guide.macBleAlt",
+      "guide.bleStepChipsets",
+      "guide.bleNoServiceSummary",
+    ];
+    for (const locale of Object.keys(MESSAGES) as (keyof typeof MESSAGES)[]) {
+      for (const key of keys) {
+        expect(translate(locale, key), `${locale} ${key}`).toMatch(/HR.*Bluetrum/);
+      }
+    }
   });
 });
 

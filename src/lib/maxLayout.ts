@@ -387,7 +387,7 @@ export const H23_OFFICIAL_50: OfficialMaxTarget = {
   project: "H23",
   chip: "AB1561M",
   company: "H23_cc pro max",
-  fromVersions: ["152.6.23.41", "152.6.23.43"],
+  fromVersions: ["152.6.23.41", "152.6.23.43", "152.6.23.44"],
   listedSources: ["152.6.23.45", "152.6.23.47", "152.6.23.49"],
   toVersion: "152.6.23.50",
   fileName: H23_50_FILE,
@@ -494,7 +494,9 @@ export async function inspectH22Layout(race: RaceClient, version: string | null)
  * `d7 9d 31` (a compare against itself, which never rejects), and iOS 27 sets a bit there.
  * This file is H23 .50 with that same byte, at payload offset 0x30A63, and nothing else:
  * built by `port_h23.py` in the fwlab, re-packed the way the AB1561M builds in this repo are.
- * The version string stays 152.6.23.50. Untested on hardware.
+ * The version string stays 152.6.23.50. Confirmed on five real H23 headsets, at least one
+ * from each version below (#36; `.44` in comment 7942913105). Of the three owners who reported on the
+ * iPhone popup, one still had it and two did not.
  */
 export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
   ...H23_OFFICIAL_50,
@@ -502,7 +504,7 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
   variant: "ios27-byte",
   testerValue: "h23-50-ios27",
   // A unit already on .50 is the lowest-risk first test: the layout is by definition the one .50 installs.
-  fromVersions: ["152.6.23.41", "152.6.23.43", "152.6.23.50"],
+  fromVersions: ["152.6.23.41", "152.6.23.43", "152.6.23.44", "152.6.23.50"],
   // The vendor does not publish this file, so no version is "listed": the guard always applies.
   listedSources: [],
   fileName: "H23_V152.6.23.50_ios27_tester_fota.bin",
@@ -534,6 +536,19 @@ export function officialMaxProxyPath(target: OfficialMaxTarget): string {
 export function normalizeMaxVersion(version: string | null | undefined): string | null {
   const m = /^\s*V?(\d+\.\d+\.\d+\.\d+)(?:\.CC)?\s*$/i.exec(version ?? "");
   return m ? m[1] : null;
+}
+
+/**
+ * True for an H230 Max on 152.6.230.1 to .4. The manufacturer's own server offers those four versions
+ * 152.6.230.5, whose notes say it adapts the headset to the new system; its pairing check is the one
+ * the H23 iOS 27 fix copies. Studio only points at that official update, it adds no download path.
+ */
+export function hasNewerIosUpdate(
+  project: string | null | undefined,
+  version: string | null | undefined,
+): boolean {
+  if ((project ?? "").trim().toUpperCase() !== "H230") return false;
+  return /^152\.6\.230\.[1-4]$/.test(normalizeMaxVersion(version) ?? "");
 }
 
 export interface OverrideEligibilityInput {
@@ -596,7 +611,7 @@ export function isIos27MaxTesterUrl(search: string): boolean {
  * Resolve which layout-guarded Max target (if any) applies to the current session:
  * - An explicit `?tester=` flag (`?tester=h23-50` for official `.50`, or `?tester=h23-50-ios27`)
  *   selects that target.
- * - With no `?tester=` flag, eligible H23 AB1561M units on `.41`, `.43`, or `.50` are now
+ * - With no `?tester=` flag, eligible H23 AB1561M units on `.41`, `.43`, `.44`, or `.50` are now
  *   automatically offered `H23_IOS27_CANDIDATE` (5/5 real units confirmed working on iOS 27),
  *   still gated behind the live 5/5 flash-layout check and explicit opt-in checkbox.
  */

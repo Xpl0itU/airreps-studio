@@ -12,6 +12,13 @@ export interface BatterySnapshot {
   batterySource: "check" | "event" | "race" | "unavailable";
 }
 
+/** A bud only charges inside its case, so a charging bud is one that is not out of it. */
+export function budsChargingInCase(
+  charging: BatterySnapshot["batteryCharging"] | null | undefined,
+): boolean {
+  return charging?.left === true || charging?.right === true;
+}
+
 function percentage(n: number) {
   return Number.isInteger(n) && n >= 0 && n <= 100 ? n : null;
 }

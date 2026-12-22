@@ -593,4 +593,62 @@ describe("Huilian (StarFun) extended features", () => {
       process.off("unhandledRejection", onUnhandled);
     }
   });
+
+  it("reports a timeout once when the write stalls, never as an unhandled rejection", async () => {
+    const { HrClient } = await import("./hr");
+    const { BluetrumClient } = await import("./bluetrum");
+    const unhandled: unknown[] = [];
+    const onUnhandled = (err: unknown) => unhandled.push(err);
+    process.on("unhandledRejection", onUnhandled);
+    try {
+      // The write only settles long after the reply was due (AR-V9TQBQ: link stalled).
+      const stalled = () => ({
+        kind: "demo" as const,
+        name: "stalled",
+        connected: true,
+        write: () => new Promise<void>((resolve) => setTimeout(resolve, 90)),
+        onData: () => () => {},
+        onDisconnect: () => () => {},
+        close: async () => {},
+      });
+      const huilian = new HuilianClient(stalled());
+      const hr = new HrClient(stalled());
+      const bluetrum = new BluetrumClient(stalled());
+      await Promise.all([
+        expect(huilian.sendHex("C009", 20)).rejects.toThrow("Timeout waiting for Huilian"),
+        expect(hr.sendAt("AT+CB", "CB=", 20)).rejects.toThrow("timed out"),
+        expect(bluetrum.request(new Uint8Array([1]), "test", () => null, 20)).rejects.toThrow(
+          "Timeout waiting for Bluetrum",
+        ),
+      ]);
+      expect(unhandled).toEqual([]);
+      await Promise.all([huilian.close(), hr.close(), bluetrum.close()]);
+    } finally {
+      process.off("unhandledRejection", onUnhandled);
+    }
+  });
+
+  it("sends an on/off switch once more when its answer goes missing", async () => {
+    const transport = new HuilianDemoTransport();
+    const client = new HuilianClient(transport);
+    await client.handshakeAndRead();
+    const sent: string[] = [];
+    const write = transport.write.bind(transport);
+    transport.write = async (data) => {
+      const hex = Buffer.from(data).toString("hex");
+      sent.push(hex);
+      // The first C0 87 is lost on the way, like in AR-RG7G4W.
+      if (hex.startsWith("c087") && sent.filter((h) => h === hex).length === 1) return;
+      return write(data);
+    };
+    await client.setLoudSoundReduction(false);
+    expect(sent).toEqual(["c0870100", "c0870100"]);
+
+    // Still silent after that: say so, and do not keep writing.
+    sent.length = 0;
+    transport.silentCommands.add(0x85);
+    await expect(client.setPersonalizedVolume(true)).rejects.toThrow("Timeout waiting for Huilian");
+    expect(sent).toEqual(["c0850101", "c0850101"]);
+    await client.close();
+  }, 15_000);
 });
