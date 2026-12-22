@@ -125630,8 +125630,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 steering steer-scalar(1, 4)=0: candidate did not return at cap 300000; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: candidate-placement clobber (Task GD individual diagnosis) \u2014 the record passes 77 formed cases and diverges only on steering case steer-scalar(1, 4)=0, where the candidate faults UC_ERR_INSN_INVALID at 0x08286f48. Traced: the original at 0x08286cf6 calls 0x08286f48, a genuine function entry (push.w prologue) 0x418 B past this record's entry and 0xd0 B past its census span; the compiled candidate blob is longer than 0x418 B, so placed at the real VMA it overwrites the callee's entry with its own literal pool, and its bl to the bound ext_08286f48 lands in that pool. The same placement family as Task FY's 0x081cd740 (candidate length overwrites adjacent image content the execution depends on) \u2014 here the clobbered content is a callee entry, not a table. Not a render defect and not a compare-environment shape; no fix is taken (a shorter candidate is a build property, not a proof).",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -125649,8 +125649,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08286b30 was probed at its adjudicated span of 840 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08286b30 stays at GD on an individually diagnosed candidate-placement clobber (see that row), so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -196199,8 +196199,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xdd48e212 vs cand 0x0, r5: orig 0xffff8f0b vs cand 0x0, r6: orig 0x0000078e vs cand 0x0, r7: orig 0x78e85851 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830a61e+1062 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -196218,8 +196218,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830a74e was probed at its adjudicated span of 758 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830a74e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -196879,8 +196879,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x6372536b vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830c414+108 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -196898,8 +196898,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830c474 was probed at its adjudicated span of 12 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830c474 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197141,8 +197141,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x44435f42 vs cand 0x0, r5: orig 0x5fa70000 vs cand 0x0, r7: orig 0xbe84a6aa vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830cae8+6248 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197160,8 +197160,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e210 was probed at its adjudicated span of 320 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e210 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197275,8 +197275,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence \u2014 candidate diverges from the original on the seeded probe cases (see probe detail); unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x44435f42 vs cand 0x0, r5: orig 0x8cde6fa3 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e210+320 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197294,8 +197294,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e340 was probed at its adjudicated span of 16 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e340 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197358,8 +197358,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case count8: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (count8, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff7aac vs cand 0x0, r5: orig 0x0000255c vs cand 0x0, r6: orig 0x0000001a vs cand 0x0, r7: orig 0x20696e63 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e3d6+176 fails its first formed case the same way (case count8: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197377,8 +197377,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e3f6 was probed at its adjudicated span of 144 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e3f6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197540,8 +197540,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xade5269e vs cand 0x0, r5: orig 0xffffffe8 vs cand 0x0, r6: orig 0x0830e831 vs cand 0x0, r7: orig 0x5345525f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e53c+536 produced no comparable formed case (the original is malformed on every formed case at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197559,8 +197559,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e666 was probed at its adjudicated span of 238 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e666 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197907,8 +197907,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0fdff8e4 vs cand 0x0, r6: orig 0x07effc72 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e830+102 fails its first formed case the same way (case all-zero: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197927,8 +197927,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e85c was probed at its adjudicated span of 58 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e85c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197959,8 +197959,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x783fdcbe vs cand 0x0, r5: orig 0xffffa555 vs cand 0x0, r6: orig 0x00600078 vs cand 0x0, r7: orig 0xb9777ce8 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e9ba+82 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -197978,8 +197978,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830e9ca was probed at its adjudicated span of 66 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e9ca was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198055,8 +198055,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x30005000 vs cand 0x0, r5: orig 0x00000020 vs cand 0x0, r6: orig 0x30005800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e9ba+554 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198074,8 +198074,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830ea56 was probed at its adjudicated span of 398 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830ea56 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198563,8 +198563,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000342d vs cand 0x0, r6: orig 0xed310d78 vs cand 0x0, r7: orig 0x02420000 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f55c+236 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198582,8 +198582,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830f5c4 was probed at its adjudicated span of 132 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f5c4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198633,8 +198633,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r6 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0xed310d78 vs cand 0x0, r7: orig 0x60007800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f576+210 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -198652,8 +198652,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830f624 was probed at its adjudicated span of 36 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f624 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199050,8 +199050,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x60007800 vs cand 0x0, r7: orig 0x20726f72 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f866+160 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199070,8 +199070,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830f8d6 was probed at its adjudicated span of 48 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f8d6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199368,8 +199368,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r6 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0x6961705f vs cand 0x0, r7: orig 0x40a705a0 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830fac4+228 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199387,8 +199387,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830fb8c was probed at its adjudicated span of 28 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830fb8c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199581,8 +199581,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-one: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-one, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00001978 vs cand 0x0, r5: orig 0x000052d2 vs cand 0x0, r6: orig 0x000000a9 vs cand 0x0, r7: orig 0x00000176 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830fc52+530 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -199600,8 +199600,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0830fd10 was probed at its adjudicated span of 340 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830fd10 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200449,8 +200449,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x423fff83 vs cand 0x0, r5: orig 0x2c2ed200 vs cand 0x0, r6: orig 0xffff966c vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+106 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200468,8 +200468,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08310764 was probed at its adjudicated span of 88 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310764 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200487,8 +200487,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x4f2d5053 vs cand 0x0, r5: orig 0x000820f6 vs cand 0x0, r6: orig 0x00000500 vs cand 0x0, r7: orig 0x107fb680 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+218 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200506,8 +200506,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0831078c was probed at its adjudicated span of 160 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0831078c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200557,8 +200557,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff8148 vs cand 0x0, r5: orig 0xbaaa0b39 vs cand 0x0, r6: orig 0xf35df780 vs cand 0x0, r7: orig 0x1abd673f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+462 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200576,8 +200576,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08310872 was probed at its adjudicated span of 174 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310872 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200614,8 +200614,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff8148 vs cand 0x0, r5: orig 0xbaaa0b39 vs cand 0x0, r6: orig 0xf35df780 vs cand 0x0, r7: orig 0x1abd673f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310770+432 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -200633,8 +200633,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083108ce was probed at its adjudicated span of 82 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083108ce was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201082,8 +201082,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x4c000a43 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310e7e+154 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201101,8 +201101,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08310f0e was probed at its adjudicated span of 10 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310f0e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201120,8 +201120,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence \u2014 candidate diverges from the original on the seeded probe cases (see probe detail); unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0a2b3343 vs cand 0x0, r6: orig 0x4e000a65 vs cand 0x0, r7: orig 0x8c4eda1f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310e86+158 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201139,8 +201139,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08310f1a was probed at its adjudicated span of 10 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310f1a was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201266,8 +201266,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x4556452b vs cand 0x0, r6: orig 0x41004b43 vs cand 0x0, r7: orig 0x47455255 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083115f6+294 fails its first formed case the same way (case count2: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201285,8 +201285,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083116c4 was probed at its adjudicated span of 88 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083116c4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201322,10 +201322,11 @@
   "size": 188,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08311720 (Task FS extent adjudication: the head's reachable set visits this entry and the body closes over it); the bytes convert with the head's unit, this row is not a distinct function entry \u2014 band-X dissolution record",
-   "by": "Task FS",
-   "date": "2026-12-20"
+   "form": "C-semantic",
+   "source": "src/app/0831/app_fn_08311728.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GD",
+   "date": "2026-12-22"
   }
  },
  "0x08311732": {
@@ -201342,9 +201343,9 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: divergence \u2014 the pipeline model was inconclusive, and the faithful VMA runner's decisive verdict is FAIL (see probe detail); unconvicted at FS Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
-   "date": "2026-12-20"
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
+   "date": "2026-12-22"
   }
  },
  "0x0831173a": {
@@ -201361,9 +201362,9 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08311732 (Task FS extent adjudication: the head's reachable set visits this entry and the body closes over it); the bytes convert with the head's unit, this row is not a distinct function entry \u2014 band-X dissolution record",
-   "by": "Task FS",
-   "date": "2026-12-20"
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
+   "date": "2026-12-22"
   }
  },
  "0x0831174c": {
@@ -201380,9 +201381,9 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FS (2026-12-20): STAY asm: divergence \u2014 the pipeline model was inconclusive, and the faithful VMA runner's decisive verdict is FAIL (see probe detail); unconvicted at FS Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FS",
-   "date": "2026-12-20"
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
+   "date": "2026-12-22"
   }
  },
  "0x0831175e": {
@@ -201399,8 +201400,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201418,8 +201419,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0831175e was probed at its adjudicated span of 134 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201434,7 +201435,13 @@
   "leaf": true,
   "name": null,
   "size": 82,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "c_conversion": {
+   "form": "asm",
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
+   "date": "2026-12-22"
+  }
  },
  "0x083117a4": {
   "address": 137435044,
@@ -201450,9 +201457,9 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: divergence \u2014 the pipeline model was inconclusive, and the faithful VMA runner's decisive verdict is FAIL (see probe detail); unconvicted at FR Extent: probed as one merged unit at the adjudicated span (size_correction declared).",
-   "by": "Task FR",
-   "date": "2026-12-20"
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
+   "date": "2026-12-22"
   }
  },
  "0x083117ae": {
@@ -201469,8 +201476,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201488,8 +201495,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083117ae was probed at its adjudicated span of 54 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201664,8 +201671,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x38f9fcf3 vs cand 0x0, r5: orig 0x00000020 vs cand 0x0, r7: orig 0x9ff1e66a vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08311aee+322 fails its first formed case the same way (case all-zero: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201683,8 +201690,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08311b0c was probed at its adjudicated span of 292 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08311b0c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201740,8 +201747,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x000000e9 vs cand 0x0, r6: orig 0x30005000 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08311aee+446 fails its first formed case the same way (case all-zero: r6 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -201759,8 +201766,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08311bb4 was probed at its adjudicated span of 248 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08311bb4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -202396,8 +202403,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00605dc2 vs cand 0x0, r6: orig 0xffffc721 vs cand 0x0, r7: orig 0x49424349 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083127d2+310 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -202415,8 +202422,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083127e0 was probed at its adjudicated span of 296 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083127e0 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -203668,8 +203675,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence \u2014 candidate diverges from the original on the seeded probe cases (see probe detail); unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0x32393120 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08313296+70 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -203687,8 +203694,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083132d6 was probed at its adjudicated span of 6 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083132d6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -205283,6 +205290,10 @@
   "gc_counter_evidence": {
    "note": "Task GC (2026-12-22) adjudicated this row inside the dissolved region and returned: STAY asm: divergence (formed chain) \u2014 case count8: r4 differs; unconvicted at GC",
    "status": "dissolution stands (maintainer decision 2026-12-20); counter-evidence flagged for the maintainer"
+  },
+  "gd_evidence_note": {
+   "note": "Task GD (2026-12-22) adjudicated this row inside the dissolved region and returned: STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (count8, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xa954bde5 vs cand 0x0, r5: orig 0x000001fd vs cand 0x",
+   "status": "dissolution stands (maintainer decision 2026-12-20); evidence recorded for the maintainer"
   }
  },
  "0x083142c6": {
@@ -205299,8 +205310,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08314250 was probed at its adjudicated span of 224 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08314250 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206196,8 +206207,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00005290 vs cand 0x0, r7: orig 0x000033e9 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08314dca+326 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206215,8 +206226,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08314ea6 was probed at its adjudicated span of 106 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08314ea6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206635,8 +206646,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xd8e2d2d3 vs cand 0x0, r5: orig 0x00646f6d vs cand 0x0, r6: orig 0x70757320 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083151d6+606 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206654,8 +206665,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083153dc was probed at its adjudicated span of 88 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083153dc was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206686,8 +206697,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x0030003c vs cand 0x0, r6: orig 0x70757320 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083152c2+370 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -206705,8 +206716,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08315424 was probed at its adjudicated span of 16 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08315424 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207211,8 +207222,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x60007800 vs cand 0x0, r7: orig 0x03020200 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08315da4+160 produced no comparable formed case (the original is malformed on every formed case at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207230,8 +207241,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08315e28 was probed at its adjudicated span of 28 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08315e28 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207401,8 +207412,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00000080 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08316776+118 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207420,8 +207431,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x083167c6 was probed at its adjudicated span of 38 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083167c6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207613,6 +207624,10 @@
   "gc_counter_evidence": {
    "note": "Task GC (2026-12-22) adjudicated this row inside the dissolved region and returned: STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
    "status": "dissolution stands (maintainer decision 2026-12-20); counter-evidence flagged for the maintainer"
+  },
+  "gd_evidence_note": {
+   "note": "Task GD (2026-12-22) adjudicated this row inside the dissolved region and returned: STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00746365 vs cand 0x0, r6: orig 0x656c6261 vs cand ",
+   "status": "dissolution stands (maintainer decision 2026-12-20); evidence recorded for the maintainer"
   }
  },
  "0x0831702e": {
@@ -207629,8 +207644,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08316dce was probed at its adjudicated span of 664 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08316dce was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207661,8 +207676,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x000a0d2e vs cand 0x0, r5: orig 0x00206568 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08316dce+682 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -207680,8 +207695,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08317066 was probed at its adjudicated span of 18 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08317066 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -208163,8 +208178,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r5 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00000010 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0831763c+630 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -208182,8 +208197,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0831778e was probed at its adjudicated span of 14 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0831778e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -208467,8 +208482,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: no-candidate \u2014 generator produced no candidate for the adjudicated span; refusal recorded in the probe detail",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: no-candidate \u2014 Task GD retry of the generator at the 1,194 B wide-search span reproduces Task GC's refusal (fp_probe: 'no candidate generated (both backends unsupported)'). The address lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -208551,8 +208566,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the wide parent search found exactly one reachable-set parent, 0x0831800e (adjudicated span 1194 B), but the generator produced no candidate for the parent span (both backends unsupported), so the unit cannot convert through this chain",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence on the flagged record: the wide-search parent 0x0831800e was retried at its 1,194 B adjudicated span and the generator refusal reproduces exactly (fp_probe: 'no candidate generated (both backends unsupported)'), so no unit adjudication is possible. The record and its parent lie inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) \u2014 this row records the evidence for the parent agent's final call on the region question and does not un-dissolve anything.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212340,8 +212355,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x40a705a0 vs cand 0x0, r5: orig 0x006c646e vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a0f6+658 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212359,8 +212374,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832a30a was probed at its adjudicated span of 126 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a30a was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212870,8 +212885,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x736e6f69 vs cand 0x0, r5: orig 0x3d205053 vs cand 0x0, r6: orig 0x67655220 vs cand 0x0, r7: orig 0x5d474e49 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a68e+414 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212889,8 +212904,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832a7aa was probed at its adjudicated span of 130 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a7aa was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212908,8 +212923,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x736e6f69 vs cand 0x0, r5: orig 0x3d205053 vs cand 0x0, r6: orig 0x67655220 vs cand 0x0, r7: orig 0x5d474e49 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a6ca+354 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -212927,8 +212942,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832a7be was probed at its adjudicated span of 110 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a7be was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -216262,8 +216277,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence \u2014 candidate diverges from the original on the seeded probe cases (see probe detail); unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r7: orig 0x454e494c vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832bacc+312 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -216281,8 +216296,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832bbfe was probed at its adjudicated span of 6 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832bbfe was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -216483,8 +216498,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-one: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-one, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffffa0b7 vs cand 0x0, r6: orig 0x00320000 vs cand 0x0, r7: orig 0xb7852ae7 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832c06c+114 fails its first formed case the same way (case all-one: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -216502,8 +216517,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832c06c was probed at its adjudicated span of 114 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832c06c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -217976,8 +217991,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x000033e9 vs cand 0x0, r5: orig 0x000033e5 vs cand 0x0, r6: orig 0x000033e9 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832d518+112 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -217995,8 +218010,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x0832d560 was probed at its adjudicated span of 40 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832d560 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227057,8 +227072,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r6 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0xffffff80 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08340240+24 fails its first formed case the same way (case all-zero: r6 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227076,8 +227091,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08340240 was probed at its adjudicated span of 24 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08340240 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227351,8 +227366,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000d7a7 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08340b6c+620 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227370,8 +227385,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08340cc2 was probed at its adjudicated span of 278 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08340cc2 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227654,8 +227669,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: divergence (formed chain) \u2014 case all-zero: r4 differs; unconvicted at GC",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000003d vs cand 0x0, r7: orig 0x30003800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08341c5c+40 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },
@@ -227673,8 +227688,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GC unit evidence: the parent unit 0x08341c66 was probed at its adjudicated span of 30 B and stays asm (divergence); the fragment remains a mid-function slice of an unconverted unit",
-   "by": "Task GC",
+   "reason": "Task GD (2026-12-22): STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08341c66 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+   "by": "Task GD",
    "date": "2026-12-22"
   }
  },

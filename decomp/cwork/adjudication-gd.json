@@ -1,0 +1,2405 @@
+{
+ "0x08311728": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311728__08311728.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "",
+  "verdict": "PROMOTE C-semantic: formed chain at the Task GD unit span of 188 B (iterated reachable-set walk from fragment parent 0x083117ae): 55 comparable cases, zero failures, coverage 1/1",
+  "source": "src/app/0831/app_fn_08311728.c",
+  "formed": {
+   "comparable": 55,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "steering_tries": 0,
+   "joint_tries": 0
+  },
+  "size_correction": {
+   "census_span": 188,
+   "adjudicated_span": 188,
+   "note": "Task GD unit adjudication (iterated reachable-set walk): the proof ran over the adjudicated span"
+  },
+  "gd_unit_members": [
+   "0x08311728",
+   "0x08311732",
+   "0x0831173a",
+   "0x0831174c",
+   "0x0831175e",
+   "0x08311766",
+   "0x08311792",
+   "0x083117a4",
+   "0x083117ae",
+   "0x083117c6"
+  ]
+ },
+ "0x08311732": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x0831173a": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x0831174c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x0831175e": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x08311766": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x08311792": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x083117a4": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x083117ae": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x083117c6": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: unit \u2014 row inside the adjudicated span of 0x08311728 (Task GD iterated reachable-set walk: the head's reachable set closes over this row at the adjudicated span of 188 B, and the unit promoted C-semantic under the formed chain, 55 comparable cases, coverage 1/1); the bytes convert with the head's unit (promoted C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record",
+  "gd_unit_head": "0x08311728"
+ },
+ "0x0830a74e": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830a74e__0830a74e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory read (UC_ERR_READ_UNMAPPED) where original completed (case 5)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xdd48e212 vs cand 0x0, r5: orig 0xffff8f0b vs cand 0x0, r6: orig 0x0000078e vs cand 0x0, r7: orig 0x78e85851 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830a61e+1062 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830a74e"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     3712541202,
+     0
+    ],
+    "r5": [
+     4294938379,
+     0
+    ],
+    "r6": [
+     1934,
+     0
+    ],
+    "r7": [
+     2028492881,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830a61e+1062"
+ },
+ "0x0830c474": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830c474__0830c474.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x68883EC6 cand r0=0x46476980)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x6372536b vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830c414+108 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830c474"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1668436843,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830c414+108"
+ },
+ "0x0830e210": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e210__0830e210.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x44435f42 vs cand 0x0, r5: orig 0x5fa70000 vs cand 0x0, r7: orig 0xbe84a6aa vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830cae8+6248 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830e210"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1145265986,
+     0
+    ],
+    "r5": [
+     1604780032,
+     0
+    ],
+    "r7": [
+     3196364458,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830cae8+6248"
+ },
+ "0x0830e340": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e340__0830e340.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 0: r4 differs (orig r0=0x00000012 cand r0=0x00000012)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x44435f42 vs cand 0x0, r5: orig 0x8cde6fa3 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e210+320 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": null,
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1145265986,
+     0
+    ],
+    "r5": [
+     2363387811,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830e210+320"
+ },
+ "0x0830e3f6": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e3f6__0830e3f6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 3: r4 differs (orig r0=0x00007830 cand r0=0x00007830)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (count8, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff7aac vs cand 0x0, r5: orig 0x0000255c vs cand 0x0, r6: orig 0x0000001a vs cand 0x0, r7: orig 0x20696e63 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e3d6+176 fails its first formed case the same way (case count8: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830e3f6"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     4294933164,
+     0
+    ],
+    "r5": [
+     9564,
+     0
+    ],
+    "r6": [
+     26,
+     0
+    ],
+    "r7": [
+     543780451,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "count8"
+  },
+  "gd_unit": "0x0830e3d6+176"
+ },
+ "0x0830e666": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e666__0830e666.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xade5269e vs cand 0x0, r5: orig 0xffffffe8 vs cand 0x0, r6: orig 0x0830e831 vs cand 0x0, r7: orig 0x5345525f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e53c+536 produced no comparable formed case (the original is malformed on every formed case at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830e666"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     2917475998,
+     0
+    ],
+    "r5": [
+     4294967272,
+     0
+    ],
+    "r6": [
+     137422897,
+     0
+    ],
+    "r7": [
+     1397051999,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830e53c+536"
+ },
+ "0x0830e85c": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e85c__0830e85c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 1: r4 differs (orig r0=0x6D210D55 cand r0=0x6D210D55)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0fdff8e4 vs cand 0x0, r6: orig 0x07effc72 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e830+102 fails its first formed case the same way (case all-zero: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830e85c"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     266336484,
+     0
+    ],
+    "r6": [
+     133168242,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830e830+102"
+ },
+ "0x0830e9ca": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830e9ca__0830e9ca.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x7D1BB6C5 cand r0=0x741B414E)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x783fdcbe vs cand 0x0, r5: orig 0xffffa555 vs cand 0x0, r6: orig 0x00600078 vs cand 0x0, r7: orig 0xb9777ce8 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e9ba+82 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830e9ca"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     2017451198,
+     0
+    ],
+    "r5": [
+     4294944085,
+     0
+    ],
+    "r6": [
+     6291576,
+     0
+    ],
+    "r7": [
+     3111615720,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830e9ba+82"
+ },
+ "0x0830ea56": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830ea56__0830ea56.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x0000001B cand r0=0x00000020)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x30005000 vs cand 0x0, r5: orig 0x00000020 vs cand 0x0, r6: orig 0x30005800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830e9ba+554 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830ea56"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     805326848,
+     0
+    ],
+    "r5": [
+     32,
+     0
+    ],
+    "r6": [
+     805328896,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830e9ba+554"
+ },
+ "0x0830f5c4": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f5c4__0830f5c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000342d vs cand 0x0, r6: orig 0xed310d78 vs cand 0x0, r7: orig 0x02420000 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f55c+236 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830f5c4"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     13357,
+     0
+    ],
+    "r6": [
+     3979414904,
+     0
+    ],
+    "r7": [
+     37879808,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830f55c+236"
+ },
+ "0x0830f624": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f624__0830f624.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0xB4C435E0 cand r0=0xB4C435E0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0xed310d78 vs cand 0x0, r7: orig 0x60007800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f576+210 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830f624"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r6": [
+     3979414904,
+     0
+    ],
+    "r7": [
+     1610643456,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830f576+210"
+ },
+ "0x0830f8d6": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830f8d6__0830f8d6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x000001F2 cand r0=0x000001B8)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x60007800 vs cand 0x0, r7: orig 0x20726f72 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830f866+160 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830f8d6"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     1610643456,
+     0
+    ],
+    "r7": [
+     544370546,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830f866+160"
+ },
+ "0x0830fb8c": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fb8c__0830fb8c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x00000053 cand r0=0x00000053)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0x6961705f vs cand 0x0, r7: orig 0x40a705a0 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830fac4+228 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830fb8c"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r6": [
+     1767993439,
+     0
+    ],
+    "r7": [
+     1084687776,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0830fac4+228"
+ },
+ "0x0830fd10": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fd10__0830fd10.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-one, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00001978 vs cand 0x0, r5: orig 0x000052d2 vs cand 0x0, r6: orig 0x000000a9 vs cand 0x0, r7: orig 0x00000176 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0830fc52+530 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0830fd10"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     6520,
+     0
+    ],
+    "r5": [
+     21202,
+     0
+    ],
+    "r6": [
+     169,
+     0
+    ],
+    "r7": [
+     374,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-one"
+  },
+  "gd_unit": "0x0830fc52+530"
+ },
+ "0x08310764": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310764__08310764.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x4F2D5053 cand r0=0x4F2D5053)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x423fff83 vs cand 0x0, r5: orig 0x2c2ed200 vs cand 0x0, r6: orig 0xffff966c vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+106 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08310764"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1111490435,
+     0
+    ],
+    "r5": [
+     741265920,
+     0
+    ],
+    "r6": [
+     4294940268,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310752+106"
+ },
+ "0x0831078c": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831078c__0831078c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x4f2d5053 vs cand 0x0, r5: orig 0x000820f6 vs cand 0x0, r6: orig 0x00000500 vs cand 0x0, r7: orig 0x107fb680 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+218 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0831078c"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1328369747,
+     0
+    ],
+    "r5": [
+     532726,
+     0
+    ],
+    "r6": [
+     1280,
+     0
+    ],
+    "r7": [
+     276805248,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310752+218"
+ },
+ "0x08310872": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310872__08310872.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff8148 vs cand 0x0, r5: orig 0xbaaa0b39 vs cand 0x0, r6: orig 0xf35df780 vs cand 0x0, r7: orig 0x1abd673f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310752+462 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08310872"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     4294934856,
+     0
+    ],
+    "r5": [
+     3131706169,
+     0
+    ],
+    "r6": [
+     4083021696,
+     0
+    ],
+    "r7": [
+     448620351,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310752+462"
+ },
+ "0x083108ce": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083108ce__083108ce.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffff8148 vs cand 0x0, r5: orig 0xbaaa0b39 vs cand 0x0, r6: orig 0xf35df780 vs cand 0x0, r7: orig 0x1abd673f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310770+432 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x083108ce"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     4294934856,
+     0
+    ],
+    "r5": [
+     3131706169,
+     0
+    ],
+    "r6": [
+     4083021696,
+     0
+    ],
+    "r7": [
+     448620351,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310770+432"
+ },
+ "0x08310f0e": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310f0e__08310f0e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x000000BC cand r0=0x00000083)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x4c000a43 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310e7e+154 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08310f0e"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1275071043,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310e7e+154"
+ },
+ "0x08310f1a": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08310f1a__08310f1a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 0: r4 differs (orig r0=0x00000010 cand r0=0x00000010)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0a2b3343 vs cand 0x0, r6: orig 0x4e000a65 vs cand 0x0, r7: orig 0x8c4eda1f vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08310e86+158 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": null,
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     170603331,
+     0
+    ],
+    "r6": [
+     1308625509,
+     0
+    ],
+    "r7": [
+     2353977887,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08310e86+158"
+ },
+ "0x083116c4": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083116c4__083116c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 4: r4 differs (orig r0=0x2B54416C cand r0=0x2B54416C)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x4556452b vs cand 0x0, r6: orig 0x41004b43 vs cand 0x0, r7: orig 0x47455255 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083115f6+294 fails its first formed case the same way (case count2: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x083116c4"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     1163281707,
+     0
+    ],
+    "r6": [
+     1090538307,
+     0
+    ],
+    "r7": [
+     1195725397,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x083115f6+294"
+ },
+ "0x08311b0c": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311b0c__08311b0c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x38f9fcf3 vs cand 0x0, r5: orig 0x00000020 vs cand 0x0, r7: orig 0x9ff1e66a vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08311aee+322 fails its first formed case the same way (case all-zero: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08311b0c"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     955907315,
+     0
+    ],
+    "r5": [
+     32,
+     0
+    ],
+    "r7": [
+     2683430506,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08311aee+322"
+ },
+ "0x08311bb4": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08311bb4__08311bb4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 1)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x000000e9 vs cand 0x0, r6: orig 0x30005000 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08311aee+446 fails its first formed case the same way (case all-zero: r6 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08311bb4"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     233,
+     0
+    ],
+    "r6": [
+     805326848,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08311aee+446"
+ },
+ "0x083127e0": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083127e0__083127e0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 3)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00605dc2 vs cand 0x0, r6: orig 0xffffc721 vs cand 0x0, r7: orig 0x49424349 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083127d2+310 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x083127e0"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     6315458,
+     0
+    ],
+    "r6": [
+     4294952737,
+     0
+    ],
+    "r7": [
+     1229079369,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x083127d2+310"
+ },
+ "0x083132d6": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083132d6__083132d6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 0: r6 differs (orig r0=0x000000D9 cand r0=0x000000D9)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0x32393120 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08313296+70 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": null,
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r6": [
+     842608928,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08313296+70"
+ },
+ "0x08314250": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08314250__08314250.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 4)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (count8, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xa954bde5 vs cand 0x0, r5: orig 0x000001fd vs cand 0x0, r6: orig 0x20656874 vs cand 0x0, r7: orig 0x2e646e65 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083140fa+566 produced no comparable formed case (the original is malformed on every formed case at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08314250"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     2840903141,
+     0
+    ],
+    "r5": [
+     509,
+     0
+    ],
+    "r6": [
+     543516788,
+     0
+    ],
+    "r7": [
+     778333797,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "count8"
+  },
+  "gd_unit": "0x083140fa+566"
+ },
+ "0x08314ea6": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08314ea6__08314ea6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x00005290 vs cand 0x0, r7: orig 0x000033e9 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08314dca+326 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08314ea6"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     21136,
+     0
+    ],
+    "r7": [
+     13289,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08314dca+326"
+ },
+ "0x083153dc": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083153dc__083153dc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xd8e2d2d3 vs cand 0x0, r5: orig 0x00646f6d vs cand 0x0, r6: orig 0x70757320 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083151d6+606 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x083153dc"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     3638743763,
+     0
+    ],
+    "r5": [
+     6582125,
+     0
+    ],
+    "r6": [
+     1886745376,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x083151d6+606"
+ },
+ "0x08315424": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315424__08315424.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x0030003c vs cand 0x0, r6: orig 0x70757320 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x083152c2+370 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08315424"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     3145788,
+     0
+    ],
+    "r6": [
+     1886745376,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x083152c2+370"
+ },
+ "0x08315e28": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08315e28__08315e28.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x4C4F4300 cand r0=0x4C4F4300)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x60007800 vs cand 0x0, r7: orig 0x03020200 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08315da4+160 produced no comparable formed case (the original is malformed on every formed case at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08315e28"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     1610643456,
+     0
+    ],
+    "r7": [
+     50463232,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08315da4+160"
+ },
+ "0x083167c6": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_083167c6__083167c6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00000080 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08316776+118 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x083167c6"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     128,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08316776+118"
+ },
+ "0x08316dce": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08316dce__08316dce.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 1)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00746365 vs cand 0x0, r6: orig 0x656c6261 vs cand 0x0, r7: orig 0xe8c6cadc vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08316dce+664 fails its first formed case the same way (case all-zero: r5 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08316dce"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     7627621,
+     0
+    ],
+    "r6": [
+     1701601889,
+     0
+    ],
+    "r7": [
+     3905342172,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08316dce+664"
+ },
+ "0x08317066": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08317066__08317066.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x45525F44 cand r0=0x554F4552)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x000a0d2e vs cand 0x0, r5: orig 0x00206568 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08316dce+682 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08317066"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     658734,
+     0
+    ],
+    "r5": [
+     2123112,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08316dce+682"
+ },
+ "0x0831778e": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0831778e__0831778e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r5 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r5: orig 0x00000010 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0831763c+630 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0831778e"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r5": [
+     16,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0831763c+630"
+ },
+ "0x0832a30a": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a30a__0832a30a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x78383025 cand r0=0x64007838)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x40a705a0 vs cand 0x0, r5: orig 0x006c646e vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a0f6+658 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0832a30a"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1084687776,
+     0
+    ],
+    "r5": [
+     7103598,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0832a0f6+658"
+ },
+ "0x0832a7aa": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a7aa__0832a7aa.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x736e6f69 vs cand 0x0, r5: orig 0x3d205053 vs cand 0x0, r6: orig 0x67655220 vs cand 0x0, r7: orig 0x5d474e49 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a68e+414 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0832a7aa"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1936617321,
+     0
+    ],
+    "r5": [
+     1025527891,
+     0
+    ],
+    "r6": [
+     1734693408,
+     0
+    ],
+    "r7": [
+     1564954185,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0832a68e+414"
+ },
+ "0x0832a7be": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832a7be__0832a7be.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x736e6f69 vs cand 0x0, r5: orig 0x3d205053 vs cand 0x0, r6: orig 0x67655220 vs cand 0x0, r7: orig 0x5d474e49 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832a6ca+354 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0832a7be"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     1936617321,
+     0
+    ],
+    "r5": [
+     1025527891,
+     0
+    ],
+    "r6": [
+     1734693408,
+     0
+    ],
+    "r7": [
+     1564954185,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0832a6ca+354"
+ },
+ "0x0832bbfe": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832bbfe__0832bbfe.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 0: r6 differs (orig r0=0x000000FF cand r0=0x000000FF)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r7: orig 0x454e494c vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832bacc+312 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": null,
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r7": [
+     1162758476,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0832bacc+312"
+ },
+ "0x0832c06c": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832c06c__0832c06c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-one, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0xffffa0b7 vs cand 0x0, r6: orig 0x00320000 vs cand 0x0, r7: orig 0xb7852ae7 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832c06c+114 fails its first formed case the same way (case all-one: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0832c06c"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     4294942903,
+     0
+    ],
+    "r6": [
+     3276800,
+     0
+    ],
+    "r7": [
+     3078957799,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-one"
+  },
+  "gd_unit": "0x0832c06c+114"
+ },
+ "0x0832d560": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0832d560__0832d560.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x000033e9 vs cand 0x0, r5: orig 0x000033e5 vs cand 0x0, r6: orig 0x000033e9 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x0832d518+112 produced no candidate (generator refusal at the unit span). No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion. The row lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x0832d560"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     13289,
+     0
+    ],
+    "r5": [
+     13285,
+     0
+    ],
+    "r6": [
+     13289,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x0832d518+112"
+ },
+ "0x08340240": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08340240__08340240.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x00000B50 cand r0=0x00000000)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r6: orig 0xffffff80 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08340240+24 fails its first formed case the same way (case all-zero: r6 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08340240"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r6": [
+     4294967168,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08340240+24"
+ },
+ "0x08340cc2": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08340cc2__08340cc2.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000d7a7 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08340b6c+620 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08340cc2"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     55207,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08340b6c+620"
+ },
+ "0x08341c66": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08341c66__08341c66.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r4 differs (orig r0=0x00000000 cand r0=0x00000000)",
+  "verdict": "STAY asm: fragment exit-state (Task GD conviction of the GC divergence) \u2014 the full exit-state diff on the GC-named failing formed case (all-zero, reproduced at its true seed index) is confined to candidate-restored callee-saved registers (r4: orig 0x0000003d vs cand 0x0, r7: orig 0x30003800 vs cand 0x0); SP equal, non-stack memory equal, and the span contains no restoring return \u2014 the Task FW fragment exit-state shape, one level up: this census row is itself a mid-function slice, not a function entry. Release route tried at GD: its walked unit 0x08341c5c+40 fails its first formed case the same way (case all-zero: r4 differs) \u2014 the fragment exit-state shape at unit granularity. No sound standalone conversion exists for the slice; it converts only with a containing unit, and none in the walked chain adjudicated to a promotion.",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 1,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x08341c66"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  },
+  "gd_classify": {
+   "class": "fragment-exit-state",
+   "reg_diffs": {
+    "r4": [
+     61,
+     0
+    ],
+    "r7": [
+     805320704,
+     0
+    ]
+   },
+   "sp_equal": true,
+   "mem_equal": true,
+   "restoring_return": false,
+   "case": "all-zero"
+  },
+  "gd_unit": "0x08341c5c+40"
+ },
+ "0x08286b30": {
+  "task": "GD",
+  "band": 4,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08286b30__08286b30.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "verdict": "STAY asm: candidate-placement clobber (Task GD individual diagnosis) \u2014 the record passes 77 formed cases and diverges only on steering case steer-scalar(1, 4)=0, where the candidate faults UC_ERR_INSN_INVALID at 0x08286f48. Traced: the original at 0x08286cf6 calls 0x08286f48, a genuine function entry (push.w prologue) 0x418 B past this record's entry and 0xd0 B past its census span; the compiled candidate blob is longer than 0x418 B, so placed at the real VMA it overwrites the callee's entry with its own literal pool, and its bl to the bound ext_08286f48 lands in that pool. The same placement family as Task FY's 0x081cd740 (candidate length overwrites adjacent image content the execution depends on) \u2014 here the clobbered content is a callee entry, not a table. Not a render defect and not a compare-environment shape; no fix is taken (a shorter candidate is a build property, not a proof).",
+  "formed": {
+   "comparable": 77,
+   "blocks_total": 70,
+   "blocks_covered": 31,
+   "blocks_uncovered": [
+    "0x08286b4a",
+    "0x08286bda",
+    "0x08286bf8",
+    "0x08286bfa",
+    "0x08286c04",
+    "0x08286c1a",
+    "0x08286c1e",
+    "0x08286c24",
+    "0x08286c30",
+    "0x08286c3e",
+    "0x08286c52",
+    "0x08286c60",
+    "0x08286c66",
+    "0x08286c6e",
+    "0x08286c76",
+    "0x08286c80",
+    "0x08286c92",
+    "0x08286ce8",
+    "0x08286cf0",
+    "0x08286d02",
+    "0x08286d16",
+    "0x08286d30",
+    "0x08286d3a",
+    "0x08286d40",
+    "0x08286d42",
+    "0x08286d4a",
+    "0x08286d68",
+    "0x08286d70",
+    "0x08286d7a",
+    "0x08286d8e",
+    "0x08286dc4",
+    "0x08286dcc",
+    "0x08286dd6",
+    "0x08286de6",
+    "0x08286df6",
+    "0x08286dfe",
+    "0x08286e02",
+    "0x08286e06",
+    "0x08286e16"
+   ],
+   "steering_tries": 22,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "gc_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true
+   },
+   "gc_formed_via": "ft_formed.adjudicate"
+  }
+ },
+ "0x08286c2c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08286b30 stays at GD on an individually diagnosed candidate-placement clobber (see that row), so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08286b30"
+ },
+ "0x0830a890": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830a74e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830a74e"
+ },
+ "0x0830c47c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830c474 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830c474"
+ },
+ "0x0830e23a": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e210 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e210"
+ },
+ "0x0830e34c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e340 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e340"
+ },
+ "0x0830e412": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e3f6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e3f6"
+ },
+ "0x0830e68e": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e666 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e666"
+ },
+ "0x0830e876": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e85c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e85c"
+ },
+ "0x0830e9e2": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830e9ca was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830e9ca"
+ },
+ "0x0830eac2": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830ea56 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830ea56"
+ },
+ "0x0830f5de": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f5c4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830f5c4"
+ },
+ "0x0830f63c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f624 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830f624"
+ },
+ "0x0830f8ec": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830f8d6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830f8d6"
+ },
+ "0x0830fba4": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830fb8c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830fb8c"
+ },
+ "0x0830fd1c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0830fd10 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0830fd10"
+ },
+ "0x08310770": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310764 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08310764"
+ },
+ "0x08310792": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0831078c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0831078c"
+ },
+ "0x0831087e": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310872 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08310872"
+ },
+ "0x083108fa": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083108ce was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083108ce"
+ },
+ "0x08310f14": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310f0e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08310f0e"
+ },
+ "0x08310f20": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08310f1a was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08310f1a"
+ },
+ "0x0831170c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083116c4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083116c4"
+ },
+ "0x08311b40": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08311b0c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08311b0c"
+ },
+ "0x08311bd8": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08311bb4 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08311bb4"
+ },
+ "0x083127e8": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083127e0 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083127e0"
+ },
+ "0x083132d8": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083132d6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083132d6"
+ },
+ "0x083142c6": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08314250 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08314250"
+ },
+ "0x08314ed0": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08314ea6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08314ea6"
+ },
+ "0x083153f0": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083153dc was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083153dc"
+ },
+ "0x08315430": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08315424 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08315424"
+ },
+ "0x08315e2c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08315e28 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08315e28"
+ },
+ "0x083167d4": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x083167c6 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x083167c6"
+ },
+ "0x0831702e": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08316dce was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08316dce"
+ },
+ "0x08317074": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08317066 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08317066"
+ },
+ "0x08317798": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0831778e was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0831778e"
+ },
+ "0x0832a35c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a30a was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832a30a"
+ },
+ "0x0832a7b2": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a7aa was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832a7aa"
+ },
+ "0x0832a7d4": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832a7be was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832a7be"
+ },
+ "0x0832bc00": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832bbfe was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832bbfe"
+ },
+ "0x0832c08c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832c06c was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832c06c"
+ },
+ "0x0832d566": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x0832d560 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x0832d560"
+ },
+ "0x08340248": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08340240 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08340240"
+ },
+ "0x08340d12": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08340cc2 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08340cc2"
+ },
+ "0x08341c6c": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence: its parent 0x08341c66 was itself convicted at GD as a fragment-exit-state slice and its walked containing unit did not promote, so no unit releases this fragment. The fragment remains a mid-function slice of an unconverted unit.",
+  "gc_parent": "0x08341c66"
+ },
+ "0x0831828a": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: fragment exit-state (Task FW diagnosis stands) \u2014 Task GD evidence on the flagged record: the wide-search parent 0x0831800e was retried at its 1,194 B adjudicated span and the generator refusal reproduces exactly (fp_probe: 'no candidate generated (both backends unsupported)'), so no unit adjudication is possible. The record and its parent lie inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) \u2014 this row records the evidence for the parent agent's final call on the region question and does not un-dissolve anything.",
+  "gc_parent": "0x0831800e"
+ },
+ "0x0831800e": {
+  "task": "GD",
+  "band": 4,
+  "verdict": "STAY asm: no-candidate \u2014 Task GD retry of the generator at the 1,194 B wide-search span reproduces Task GC's refusal (fp_probe: 'no candidate generated (both backends unsupported)'). The address lies inside the dissolved data region [0x08313424, 0x083394e0); the dissolution stands (maintainer decision, 2026-12-20) and this verdict records evidence only.",
+  "gd_wide_retry": {
+   "probe_tier": "asm",
+   "source": null
+  }
+ }
+}
