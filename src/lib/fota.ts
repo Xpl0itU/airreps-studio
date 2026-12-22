@@ -2543,7 +2543,7 @@ export async function flashSingleFota(
     (singleProtocol === "auto" &&
       (pkg.chipFamily === "AB1562" || versionIndicates1561M))
   ) {
-    return runSingle1562Fota(race, fotaData, battery, options, pkg);
+    return runSingle1562Fota(race, fotaData, battery, options, pkg, allowResume);
   }
   if (options.maxLayoutGuard) {
     throw new Error(
@@ -2572,7 +2572,7 @@ export async function flashSingleFota(
     partResp.payload[0] === 0 &&
     partResp.payload[1] === 0
   ) {
-    return runSingle1562Fota(race, fotaData, battery, options, pkg);
+    return runSingle1562Fota(race, fotaData, battery, options, pkg, allowResume);
   }
   if (partResp.payload.length < 11) {
     throw new Error(
