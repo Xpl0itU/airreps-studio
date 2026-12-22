@@ -358,6 +358,7 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
             "guide.bridgeNoDevicesStep",
             "guide.stepBudsOut",
             "guide.stepCloseApps",
+            "guide.bridgeOtherChipStep",
           ]
         : [
             "guide.stepBudsOut",

@@ -310,22 +310,26 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // Six earbud packs, three Max builds and the 5.2 TB iCloud build.
+      // Six earbud packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(6);
-      expect(lines("firmware.advisoryTesterMax"), locale).toBe(3);
+      expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
+      expect(lines("firmware.advisoryTesterMaxOne"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
-  });
+    // Renders the whole tab twice, which is slow on a busy machine.
+  }, 20_000);
 });
 
 describe("tester builds", () => {
   // The 5.2 TB iCloud build runs on three real pairs, so it carries its own text. See below.
   const ROUGH = "s505-505.190-icloud-tester";
+  // One owner runs this one and confirmed what it is for (#36), so its text says that.
+  const ONE_REAL = "h22-22.131-ios27-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the nine builds the owner approved, each marked as untested", () => {
+  it("lists exactly the nine builds the owner approved, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -341,7 +345,9 @@ describe("tester builds", () => {
       const max = f.modelId === "max-v3-tb";
       expect(f.experimental, f.id).toBe(true);
       expect(f.recommended, f.id).toBeFalsy();
-      expect(f.advisories?.[0], f.id).toBe(max ? "testerBuildMax" : "testerBuild");
+      expect(f.advisories?.[0], f.id).toBe(
+        f.id === ONE_REAL ? "testerBuildMaxOne" : max ? "testerBuildMax" : "testerBuild",
+      );
       expect(f.version, f.id).toContain(".TST1");
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
@@ -356,6 +362,8 @@ describe("tester builds", () => {
     for (const locale of ["en", "zh"] as const) {
       expect(MESSAGES[locale]["firmware.advisoryTesterMax"]).toMatch(/can’t be recovered|无法恢复/);
       expect(MESSAGES[locale]["firmware.testerAckMax"]).toMatch(/can’t be recovered|无法恢复/);
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
+      expect(MESSAGES[locale]["firmware.testerAckMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
     }
   });
 
@@ -426,6 +434,8 @@ describe("tester builds", () => {
     expect(source).toContain(
       "const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);",
     );
+    // A Max is never sent to another version, whichever of the two Max texts its build has.
+    expect(source).toContain('a === "testerBuildMax" || a === "testerBuildMaxOne"');
     expect(source).toContain("...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),");
   });
 
@@ -446,7 +456,11 @@ describe("tester builds", () => {
     expect(keys[ROUGH]).toBe("firmware.testerAckRough");
     for (const f of testers) {
       expect(keys[f.id], f.id).toBe(
-        /^H2[02]$/.test(f.targetProject!) ? "firmware.testerAckMax" : "firmware.testerAck",
+        f.id === ONE_REAL
+          ? "firmware.testerAckMaxOne"
+          : f.targetProject === "H20"
+            ? "firmware.testerAckMax"
+            : "firmware.testerAck",
       );
     }
     // Without a tester build the box is not shown, so the plain text is enough.

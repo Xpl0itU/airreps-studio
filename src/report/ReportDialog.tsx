@@ -52,6 +52,7 @@ import {
   type ReportPayload,
 } from "./schema";
 import { installGlobalErrorCapture, reportLog } from "./sessionLog";
+import { clearTesterResult } from "../testerResultStore";
 import { closeReport, openReport, useReportUi, type ReportOpenRequest } from "./store";
 import {
   buildReportPayload,
@@ -706,6 +707,7 @@ function ReportDialogPanel({
     if (result.ok) {
       reportLog.event("report.sent", result.id);
       saveDraft(null);
+      if (request?.source === "tester-result") clearTesterResult();
       setDraft({ category: null, description: "", contact: "" });
       setSent({ id: result.id, category: draft.category, dumpError });
       setPhase("sent");

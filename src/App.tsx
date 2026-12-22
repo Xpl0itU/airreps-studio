@@ -24,6 +24,7 @@ import { DeviceHero } from "./components/DeviceHero";
 import { SetupGuide } from "./components/SetupGuide";
 import { ModelsDrawer } from "./components/ModelsDrawer";
 import { QcCardModal } from "./components/QcCard";
+import { TesterResultReminder } from "./components/TesterResultReminder";
 import { EmptyState, type IconType } from "./components/ui";
 import { ControlsTab } from "./tabs/ControlsTab";
 import { IdentityTab } from "./tabs/IdentityTab";
@@ -442,6 +443,7 @@ function Shell() {
             session && "pt-6 sm:pt-8",
           )}
         >
+          <TesterResultReminder />
           {session ? <DeviceHero /> : <ConnectPanel />}
           {session && <SetupGuide />}
           {home ? (

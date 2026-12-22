@@ -376,6 +376,7 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
+ *   - `testerBuildMaxOne`: a Max tester build that one real headset runs without trouble.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
  */
@@ -390,6 +391,7 @@ export type FirmwareAdvisory =
   | "previousRelease"
   | "testerBuild"
   | "testerBuildMax"
+  | "testerBuildMaxOne"
   | "testerRoughStart";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
@@ -1370,7 +1372,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["152.6.20.126"] },
     advisories: ["testerBuildMax"],
     notes:
-      "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+      "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "9e088ab175442829ee215a0baaf5a19da0afe83033af2f4e9cc707ba2343caf4",
     bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_ios27_TEST1_fota.bin?v=9e088ab1",
     features: [
@@ -1392,7 +1394,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["152.6.20.125"] },
     advisories: ["testerBuildMax"],
     notes:
-      "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+      "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "b636333389bbe572702c452fad3d33bdeda4a3edcd53da0b29ff6bf04285cc1a",
     bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_ios27_TEST1_fota.bin?v=b6363333",
     features: [
@@ -1412,9 +1414,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["152.6.22.131"] },
-    advisories: ["testerBuildMax"],
+    advisories: ["testerBuildMaxOne"],
     notes:
-      "Test build for AirPods Max with the H22 board on 152.6.22.131 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. Whether it fixes pairing is what this test is for.",
+      "Test build for AirPods Max with the H22 board on 152.6.22.131 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. One owner confirmed that it pairs with iOS 27 again (#36). To use it with an iPhone and a Mac, forget it on both, then pair the iPhone first and the Mac second.",
     sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
     bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
     features: [
@@ -2057,8 +2059,13 @@ const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
 /** Which confirmation a tester build asks for: each text states what is known about that build. */
 export function testerAckKeyFor(
   build: Pick<CommunityFirmwareEntry, "advisories"> | null | undefined,
-): "firmware.testerAck" | "firmware.testerAckMax" | "firmware.testerAckRough" {
+):
+  | "firmware.testerAck"
+  | "firmware.testerAckMax"
+  | "firmware.testerAckMaxOne"
+  | "firmware.testerAckRough" {
   if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
+  if (build?.advisories?.includes("testerBuildMaxOne")) return "firmware.testerAckMaxOne";
   if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
   return "firmware.testerAck";
 }

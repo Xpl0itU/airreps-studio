@@ -521,7 +521,8 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
 
 /**
  * The H22 `.131` tester build (`h22-22.131-ios27-tester` in `models.ts`): the vendor's own .131 with
- * the two code bytes changed that the H20 tester builds change too. Nobody has run it on a real H22.
+ * the two code bytes changed that the H20 tester builds change too. Confirmed on one real .131 headset
+ * (#36, comment 7962994568).
  *
  * Kept apart from MAX_GUARD_TARGETS on purpose: it is offered in the tester group, never through a
  * `?tester=` link or the H23 card. The flasher compares the headset with it by itself, after the

@@ -232,6 +232,8 @@ describe("connectGuidance on macOS", () => {
     const none = guide({ os: "macos", transport: "bridge", reason: "bridge-no-devices" });
     expect(none.summary).toBe("guide.bridgeNoDevicesSummary");
     expect(none.steps[0]).toBe("guide.bridgeNoDevicesStep");
+    // Connected to the Mac and still not listed means there is no channel Studio can use.
+    expect(none.steps[none.steps.length - 1]).toBe("guide.bridgeOtherChipStep");
     expect(none.actions).toEqual(["bridge"]);
     expect(none.bridge).toBe("hidden");
 

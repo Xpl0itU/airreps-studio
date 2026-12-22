@@ -214,6 +214,8 @@ const EN = {
     "The Bridge is running, but it found no earbuds connected to this Mac.",
   "guide.bridgeNoDevicesStep":
     "Open System Settings → Bluetooth and connect the earbuds there. They must show as Connected.",
+  "guide.bridgeOtherChipStep":
+    "Already shown as Connected, and still not found? Then they most likely use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.bridgeFailedSummary":
     "The Bridge could not open a working connection to the earbuds. Nothing was changed on them.",
   "guide.bridgeRestartStep":
@@ -1545,6 +1547,8 @@ const EN = {
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+  "firmware.advisoryTesterMaxOne":
+    "Experimental: only one real headset runs this build so far, and it pairs with iOS 27 again. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterRough":
     "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
@@ -1627,11 +1631,16 @@ const EN = {
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerAckMaxOne":
+    "I understand this is an experimental build that only one real headset runs so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerAckRough":
     "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
   "firmware.testerDone":
     "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
+  "testerResult.title": "You installed a test build: {build}",
+  "testerResult.body":
+    "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
   "firmware.stepFlash": "3 · Flash",
   "firmware.flashRebootHeadset": "Flash & reboot headset",
   "firmware.flashRebootBoth": "Flash & reboot both buds",
@@ -2330,6 +2339,8 @@ const ZH: Record<MessageKey, string> = {
     "蓝牙桥接正在运行，但没有发现已连接到这台 Mac 的耳机。",
   "guide.bridgeNoDevicesStep":
     "打开“系统设置 → 蓝牙”，在那里连接耳机，状态需显示为“已连接”。",
+  "guide.bridgeOtherChipStep":
+    "已显示“已连接”却仍找不到？那么耳机很可能使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
   "guide.bridgeFailedSummary":
     "蓝牙桥接未能与耳机建立可用的连接，耳机未被做任何改动。",
   "guide.bridgeRestartStep":
@@ -3615,6 +3626,8 @@ const ZH: Record<MessageKey, string> = {
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+  "firmware.advisoryTesterMaxOne":
+    "实验版：目前只有一副真实头戴耳机在使用，已能重新与 iOS 27 配对。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterRough":
     "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
@@ -3691,11 +3704,16 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerAckMaxOne":
+    "我了解这是目前只有一副真实头戴耳机在使用的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerAckRough":
     "我了解这是目前只有三副真实耳机在使用的实验版，更新后可能需要重置一两次，愿意作为测试者刷入。",
   "firmware.testerDone":
     "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",
+  "testerResult.title": "你安装了测试版：{build}",
+  "testerResult.body":
+    "试用过了吗？无论好坏，请告诉我们结果：哪些正常、哪些不正常，以及你的手机和系统版本。提交之前，此提醒会一直保留。",
   "firmware.stepFlash": "3 · 刷入固件",
   "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
   "firmware.flashRebootBoth": "刷入固件并重启双耳",

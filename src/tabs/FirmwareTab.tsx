@@ -87,6 +87,7 @@ import {
   type OfficialMaxTarget,
 } from "../lib/maxLayout";
 import { rememberMaxLayout } from "../maxLayoutStore";
+import { rememberTesterInstall } from "../testerResultStore";
 import { openReport } from "../report/store";
 import {
   COMMUNITY_FIRMWARES,
@@ -238,6 +239,7 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   previousRelease: "firmware.advisoryPreviousRelease",
   testerBuild: "firmware.advisoryTester",
   testerBuildMax: "firmware.advisoryTesterMax",
+  testerBuildMaxOne: "firmware.advisoryTesterMaxOne",
   testerRoughStart: "firmware.advisoryTesterRough",
 };
 
@@ -570,6 +572,7 @@ export function FirmwareTab() {
   const settingsSavedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   const onChimeError = useCallback(
     (msg: string) =>
       toast({ tone: "warning", title: t("firmware.toastChimeFailed"), body: msg }),
@@ -680,6 +683,14 @@ export function FirmwareTab() {
     setLayoutChecking(false);
     setMaxOptIn(false);
   }, [sessionId]);
+  // The device restarts after an update. The connect panel then replaces its header and pushes
+  // the finish card, with the next steps on it, out of view.
+  const justInstalled = flash.phase === "done";
+  useEffect(() => {
+    if (sessionId !== null || !justInstalled) return;
+    const frame = requestAnimationFrame(() => doneRef.current?.scrollIntoView({ block: "nearest" }));
+    return () => cancelAnimationFrame(frame);
+  }, [sessionId, justInstalled]);
 
   const activeMaxTargetId = activeMaxTarget?.id ?? null;
   useEffect(() => {
@@ -1311,7 +1322,8 @@ export function FirmwareTab() {
   // Looked up by hash, so a tester build keeps its rules when it is loaded as a local file.
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
-  const testerIsMax = testerBuild?.advisories?.includes("testerBuildMax") ?? false;
+  const testerIsMax =
+    testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxOne") ?? false;
   const testerAckKey = testerAckKeyFor(testerBuild);
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
@@ -1572,6 +1584,7 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       if (snapshot) {
         settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
       }
@@ -1631,6 +1644,7 @@ export function FirmwareTab() {
     setFlash({ phase: "committing", progress: flash.progress });
     try {
       await commit();
+      if (testerBuild && yfy?.kind !== "demo") rememberTesterInstall(testerBuild.id);
       const rofsOnly = isRofsOnlyFotaPackage(pkg);
       setFlash({
         phase: "done",
@@ -3190,7 +3204,7 @@ export function FirmwareTab() {
               )}
 
               {flash.phase === "done" && (
-                <div className="mt-4 grid gap-2.5">
+                <div ref={doneRef} className="mt-4 grid scroll-my-24 gap-2.5">
                   <div className="notice notice-ok">
                     <CircleCheck size={16} className="mt-0.5 flex-none" />
                     <span>{flash.progress.message}</span>
