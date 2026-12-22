@@ -107,4 +107,37 @@ describe("firmware catalog during an update", () => {
     expect(render(false, false)).not.toContain(warning);
     expect(render(null, null)).not.toContain(warning);
   });
+
+  it("points an H230 Max on an older version at the manufacturer's iOS update", () => {
+    state.fotaLock = false;
+    const render = (firmwareVersion: string, fotaCompany: string) => {
+      state.session = {
+        id: 1,
+        chipset: "yfy",
+        kind: "webserial",
+        race: {},
+        settings: { isAirPodsMax: true },
+        info: {
+          firmwareVersion,
+          fotaCompany,
+          fotaModule: "AB1561M",
+          buildInfo: [],
+          batteryAgent: 100,
+          batteryCharging: { left: null, right: null, case: null },
+        },
+      };
+      return renderToStaticMarkup(
+        <I18nProvider initialLocale="en">
+          <FirmwareTab />
+        </I18nProvider>,
+      );
+    };
+    const hint = "152.6.230.5 adds support for newer iOS versions";
+    expect(render("152.6.230.1", "H230_cc pro max")).toContain(hint);
+    expect(render("152.6.230.4", "H230_cc pro max")).toContain(hint);
+    // Already there, or another board: that file is not for them.
+    expect(render("152.6.230.5", "H230_cc pro max")).not.toContain(hint);
+    expect(render("152.6.23.43", "H23_cc pro max")).not.toContain(hint);
+    expect(render("152.6.22.31", "H22_cc pro max")).not.toContain(hint);
+  });
 });

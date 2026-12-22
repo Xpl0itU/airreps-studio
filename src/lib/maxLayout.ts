@@ -538,6 +538,19 @@ export function normalizeMaxVersion(version: string | null | undefined): string 
   return m ? m[1] : null;
 }
 
+/**
+ * True for an H230 Max on 152.6.230.1 to .4. The manufacturer's own server offers those four versions
+ * 152.6.230.5, whose notes say it adapts the headset to the new system; its pairing check is the one
+ * the H23 iOS 27 fix copies. Studio only points at that official update, it adds no download path.
+ */
+export function hasNewerIosUpdate(
+  project: string | null | undefined,
+  version: string | null | undefined,
+): boolean {
+  if ((project ?? "").trim().toUpperCase() !== "H230") return false;
+  return /^152\.6\.230\.[1-4]$/.test(normalizeMaxVersion(version) ?? "");
+}
+
 export interface OverrideEligibilityInput {
   testerEnabled: boolean;
   isMaxHeadset: boolean;
