@@ -240,6 +240,10 @@ const EN = {
     "Open Android’s Bluetooth settings and pair the earbuds there. Wait until they show as Connected, with both buds out of the case.",
   "guide.androidRepair":
     "Still empty? Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser.",
+  "guide.androidOtherChip":
+    "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+  "guide.androidBleConnectSummary":
+    "The Bluetooth LE connection did not complete. Nothing was changed on your earbuds. On Android, Connect earbuds is the way that works best.",
   "guide.androidPortBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
   "guide.androidSerialAlt":
@@ -2368,6 +2372,10 @@ const ZH: Record<MessageKey, string> = {
     "打开 Android 的蓝牙设置，在那里配对耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.androidRepair":
     "仍然是空的？在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。",
+  "guide.androidOtherChip":
+    "Android 蓝牙设置中已显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
+  "guide.androidBleConnectSummary":
+    "BLE 连接没有完成，耳机未被做任何改动。在 Android 上，使用“连接耳机”最可靠。",
   "guide.androidPortBusy":
     "关闭其他可能占用耳机的程序：其他的 Studio 标签页或浏览器，以及这部手机上的 FlyCC / StarFun / BullSuper。",
   "guide.androidSerialAlt":

@@ -435,7 +435,14 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           : android
             ? "guide.androidPickerSummary"
             : "guide.linuxPickerSummary",
-        steps: [pair, "guide.pickEntry", repair, closeApps, ...bleAlt],
+        steps: [
+          pair,
+          "guide.pickEntry",
+          repair,
+          closeApps,
+          ...(android ? (["guide.androidOtherChip"] as MessageKey[]) : []),
+          ...bleAlt,
+        ],
       };
     case "port-open":
       return {
@@ -566,6 +573,25 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       };
     default:
       // ble-connect and anything unclassified after a device was picked.
+      if (i.os === "android" && serialWorks) {
+        // Every Android phone that ever connected in a problem report did so over serial, and
+        // none that failed here got further by trying BLE again. So give the serial route only:
+        // connected in Android, not the opposite advice (pairing mode, disconnected) for BLE.
+        return {
+          ...base,
+          tone: "error",
+          title: "connect.couldntConnect",
+          summary: "guide.androidBleConnectSummary",
+          steps: [
+            "guide.androidPair",
+            "guide.pickEntry",
+            "guide.androidRepair",
+            closeApps,
+            "guide.androidOtherChip",
+          ],
+          actions: ["serial", "ble"],
+        };
+      }
       return {
         ...base,
         tone: "error",
