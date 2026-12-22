@@ -374,6 +374,8 @@ export interface ActivePartitionMap {
  *     "ULTRA" to mean the full build.
  *   - `previousRelease`: an earlier release of the recommended build, kept so a user can
  *     go back to it.
+ *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
+ *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
  */
 export type FirmwareAdvisory =
   | "icloudBetaUnconfirmed"
@@ -383,7 +385,9 @@ export type FirmwareAdvisory =
   | "chimesAndNameOnly"
   | "chimesOnly"
   | "nameFixOnly"
-  | "previousRelease";
+  | "previousRelease"
+  | "testerBuild"
+  | "testerBuildMax";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
 export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
@@ -409,6 +413,12 @@ export interface CommunityFirmwareEntry {
   recommended?: boolean;
   /** True for newly ported community firmware builds awaiting broader real-hardware field confirmation. */
   experimental?: boolean;
+  /**
+   * A build nobody has confirmed on real hardware, offered to find testers. It needs its own
+   * confirmation before flashing, and it only goes on a device that already runs one of
+   * these base versions, so nothing but the listed change is new on it.
+   */
+  tester?: { fromVersions: readonly string[] };
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
   advisories?: FirmwareAdvisory[];
   notes: string;
@@ -1312,6 +1322,50 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "h20-20.126-ios27-tester",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.126.ULTRA.TST1 (AirPods Max V2 .126 · iOS 26/27 pairing)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["152.6.20.126"] },
+    advisories: ["testerBuildMax"],
+    notes:
+      "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+    sha256: "9e088ab175442829ee215a0baaf5a19da0afe83033af2f4e9cc707ba2343caf4",
+    bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_ios27_TEST1_fota.bin?v=9e088ab1",
+    features: [
+      "AirPods Max V2 (H20 .126 branch)",
+      "Accepts newer iPhones (iOS 26/27)",
+      "Two code bytes changed",
+      "Default name fixed (AirPods Max)",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "h20-20.125-ios27-tester",
+    modelId: "max-v3-tb",
+    targetProject: "H20",
+    version: "V152.6.20.125.ULTRA.TST1 (AirPods Max V2 .125 · iOS 26/27 pairing)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["152.6.20.125"] },
+    advisories: ["testerBuildMax"],
+    notes:
+      "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+    sha256: "b636333389bbe572702c452fad3d33bdeda4a3edcd53da0b29ff6bf04285cc1a",
+    bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_ios27_TEST1_fota.bin?v=b6363333",
+    features: [
+      "AirPods Max V2 (H20 .125 branch)",
+      "Accepts newer iPhones (iOS 26/27)",
+      "Two code bytes changed",
+      "Default name fixed (AirPods Max)",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
     id: "s505-505.190-ultra-chimes",
     modelId: "pro2-v52-tb",
     targetProject: "S505",
@@ -1341,6 +1395,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s505-505.190-chimes-tester",
+    modelId: "pro2-v52-tb",
+    targetProject: "S505",
+    version: "V310.6.505.190.ULTRA.TST1 (Pro 2 V5.2 TB · Longer chimes)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.6.505.190"] },
+    advisories: ["testerBuild", "chimesAndNameOnly"],
+    notes:
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+    sha256: "f9a3270c0170605d0744dc2039658553af7b090402148c653d7097091904efb7",
+    rightSha256: "7ed9cc29c7fab6795165922d5181d8adf58cfb687c366efdb4c76d96f57ecbfb",
+    bundledLeftUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_TEST1_L_fota.bin?v=f9a3270c",
+    bundledRightUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_TEST1_R_fota.bin?v=7ed9cc29",
+    features: [
+      "Pro 2 V5.2 TB (S505) dual L+R",
+      "Three chimes with a natural ending",
+      "Softer swipe ticks",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
     id: "s62-62.15-ultra-chimes",
     modelId: "airpods4-v3-tb",
     targetProject: "S62",
@@ -1363,6 +1441,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s62-62.15-chimes-tester",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S62",
+    version: "V31.6.62.15.ULTRA.TST1 (AirPods 4 V2 TB AB1563E · Longer chimes)",
+    chip: "AB1563E",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["31.6.62.15"] },
+    advisories: ["testerBuild", "chimesAndNameOnly"],
+    notes:
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+    sha256: "d34e3cef0861fe7af7663eac6d9952f3f9b62f1b6e32a1c0a8b1e116873745c7",
+    rightSha256: "db42f65bb8e3598b205919714d5691983d39b253cd2128cf9a5a8dd611923fa7",
+    bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_L_fota.bin?v=d34e3cef",
+    bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_R_fota.bin?v=db42f65b",
+    features: [
+      "AirPods 4 V2 TB (S62) dual L+R",
+      "Three chimes with a natural ending",
+      "Softer swipe ticks",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
     id: "s65-65.6-ultra-chimes",
     modelId: "airpods4-v3-tb",
     targetProject: "S65",
@@ -1380,6 +1482,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "s65-65.6-chimes-tester",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S65",
+    version: "V31.6.65.6.ULTRA.TST1 (AirPods 4 V2 TB AB1562E · Longer chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["31.6.65.6"] },
+    advisories: ["testerBuild", "chimesAndNameOnly"],
+    notes:
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+    sha256: "8fb737c482f33bde748db08155774adea88a29cd658e57c5ff8fb5dca5469239",
+    rightSha256: "083220291ac8759539282754286fb81729e29f987fccf2872c86409c1bb89694",
+    bundledLeftUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_TEST1_L_fota.bin?v=8fb737c4",
+    bundledRightUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_TEST1_R_fota.bin?v=08322029",
+    features: [
+      "AirPods 4 V2 TB (S65) dual L+R",
+      "Three chimes with a natural ending",
+      "Softer swipe ticks",
       "Zero executable code changes",
       "Does not include iCloud Connect",
     ],
@@ -1431,6 +1557,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s45-45.153-chimes-tester",
+    modelId: "airpods3-v1e-tb",
+    targetProject: "S45",
+    version: "V31.6.45.153.ULTRA.TST1 (AirPods 3 V1E TB · Longer chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["31.6.45.153"] },
+    advisories: ["testerBuild", "chimesAndNameOnly"],
+    notes:
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+    sha256: "9e5ed1ce9c7d60ef6b5031cf155ef04356a85ea15b2a53a12e0ca5aca11c173c",
+    rightSha256: "469825706ca3d451aae2dd3b44577ec144464912240bbdd134360d3c93af2664",
+    bundledLeftUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_TEST1_L_fota.bin?v=9e5ed1ce",
+    bundledRightUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_TEST1_R_fota.bin?v=46982570",
+    features: [
+      "AirPods 3 V1E TB (S45) dual L+R",
+      "Three chimes with a natural ending",
+      "Softer swipe ticks",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
     id: "s235-235.138-icloud-beta",
     modelId: "airpods2-v3e-tb",
     targetProject: "S235",
@@ -1472,6 +1622,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Classic AirPods 2 V3E TB (S235) dual L+R",
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "s235-235.138-chimes-tester",
+    modelId: "airpods2-v3e-tb",
+    targetProject: "S235",
+    version: "V31.6.235.138.ULTRA.TST1 (AirPods 2 V3E TB · Longer chimes)",
+    chip: "AB1562E",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["31.6.235.138"] },
+    advisories: ["testerBuild", "chimesAndNameOnly"],
+    notes:
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+    sha256: "eebd31d0c9e5c00b98200cd64d7e202ac24b20cb3f1ada0d53c5dd642584cccd",
+    rightSha256: "5ceeab979532e408c210b606c421cac7cd9729af5335ffdf5f7a4d1d74f5dab6",
+    bundledLeftUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_TEST1_L_fota.bin?v=eebd31d0",
+    bundledRightUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_TEST1_R_fota.bin?v=5ceeab97",
+    features: [
+      "AirPods 2 V3E TB (S235) dual L+R",
+      "Three chimes with a natural ending",
+      "Softer swipe ticks",
       "Zero executable code changes",
       "Does not include iCloud Connect",
     ],
@@ -1788,3 +1962,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
 ];
+
+const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
+  COMMUNITY_FIRMWARES.filter((f) => f.tester).flatMap((f) =>
+    [f.sha256, f.rightSha256]
+      .filter((sha): sha is string => Boolean(sha))
+      .map((sha) => [sha.toLowerCase(), f] as const),
+  ),
+);
+
+/** The tester build a package is, however it was loaded, or null. */
+export function testerBuildForSha(
+  sha256: string | null | undefined,
+): CommunityFirmwareEntry | null {
+  return (sha256 && TESTER_BUILDS.get(sha256.toLowerCase())) || null;
+}
+
+/**
+ * True when the device already runs the base version a tester build is made from. A version
+ * that can't be read is a no. Suffixes such as `.CC` or `.ULTRA` name the same base.
+ */
+export function runsTesterBase(
+  entry: Pick<CommunityFirmwareEntry, "tester">,
+  deviceVersion: string | null | undefined,
+): boolean {
+  const base = /^\s*V?(\d+\.\d+\.\d+\.\d+)(?![\d])/i.exec(deviceVersion ?? "")?.[1];
+  return Boolean(base && entry.tester?.fromVersions.includes(base));
+}

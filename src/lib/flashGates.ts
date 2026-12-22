@@ -48,7 +48,9 @@ export type YfyFlashRefusal =
   | "pair-needs-partner"
   | "side-specific-file"
   /** A build that is deliberately not offered until it is confirmed on hardware. */
-  | "withheld-build";
+  | "withheld-build"
+  /** A tester build on a device that runs another version than the one it was made from. */
+  | "tester-other-version";
 
 export interface YfyFlashPlanInput {
   /** Project the connected device reports, or null when it could not be read. */
@@ -65,6 +67,8 @@ export interface YfyFlashPlanInput {
   pkg: Pick<FotaPackageInfo, "version" | "targetBoard"> | null;
   /** True when the loaded image is on the catalog's withheld list (`isWithheldFirmwareSha`). */
   packageWithheld?: boolean;
+  /** For a tester build (`testerBuildForSha`): does the device run the version it is made from? */
+  testerBaseOk?: boolean;
   /** How Studio is connected to the earbuds. Left out in tests that do not care. */
   transport?: "webserial" | "webbluetooth" | "bridge" | "demo" | null;
   /** The host the page runs on (`detectHostOs()`). Left out when unknown. */
@@ -113,6 +117,15 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       dualCup,
       reason:
         "This build has not been confirmed on real hardware yet and is not available to flash from this app.",
+    };
+  }
+  if (input.testerBaseOk === false) {
+    return {
+      ok: false,
+      refusal: "tester-other-version",
+      dualCup,
+      reason:
+        "This test build only goes on earbuds that already run the version it was made from. Install that version first. Nothing was written.",
     };
   }
   if (dualCup && !input.hasLeftRightPair) {

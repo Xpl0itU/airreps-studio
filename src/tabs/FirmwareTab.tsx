@@ -90,6 +90,8 @@ import {
   INFO_FIRMWARE_ADVISORIES,
   SUPPORTED_MODELS,
   isWithheldFirmwareSha,
+  runsTesterBase,
+  testerBuildForSha,
   type AirRepsModelSpec,
   type ChimePreview,
   type CommunityFirmwareEntry,
@@ -229,6 +231,8 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   chimesOnly: "firmware.advisoryChimesOnly",
   nameFixOnly: "firmware.advisoryNameFixOnly",
   previousRelease: "firmware.advisoryPreviousRelease",
+  testerBuild: "firmware.advisoryTester",
+  testerBuildMax: "firmware.advisoryTesterMax",
 };
 
 /** Known limits of a catalog build, always visible and never truncated. */
@@ -533,6 +537,7 @@ export function FirmwareTab() {
   } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [ack, setAck] = useState(false);
+  const [testerAck, setTesterAck] = useState(false);
   const [urlSearch] = useState<string>(() =>
     typeof window !== "undefined" ? window.location.search : "",
   );
@@ -636,8 +641,9 @@ export function FirmwareTab() {
     (fw) => !fw.recommended && fw.channel === "official",
   );
   const otherModCatalog = visibleCatalog.filter(
-    (fw) => !fw.recommended && fw.channel !== "official",
+    (fw) => !fw.recommended && fw.channel !== "official" && !fw.tester,
   );
+  const testerCatalog = visibleCatalog.filter((fw) => fw.tester);
   const busy = flash.phase === "flashing" || flash.phase === "committing";
   const locked = busy || flash.phase === "staged";
   // HR, Huilian and Bluetrum own their transfer state and publish it through the session.
@@ -919,6 +925,7 @@ export function FirmwareTab() {
     setParseError(null);
     setFlash({ phase: "idle" });
     setAck(false);
+    setTesterAck(false);
     setRecoveryText("");
     setParsing(true);
     try {
@@ -1293,6 +1300,9 @@ export function FirmwareTab() {
         ? modelName(catalogEntry.modelId)
         : null))
     : null;
+  // Looked up by hash, so a tester build keeps its rules when it is loaded as a local file.
+  const testerBuild = testerBuildForSha(pkg?.headerSha256);
+  const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
   // Which flasher runs, or why none may: a single image must never stand in for a pair.
   const hostOs = detectHostOs();
   const flashPlan = planYfyFlash({
@@ -1305,6 +1315,7 @@ export function FirmwareTab() {
     fileName: file?.name ?? null,
     pkg,
     packageWithheld: isWithheldFirmwareSha(pkg?.headerSha256),
+    testerBaseOk: testerBuild ? runsTesterBase(testerBuild, info?.firmwareVersion) : undefined,
     transport: yfy?.kind ?? null,
     hostOs: detectHostOs(),
   });
@@ -1318,6 +1329,10 @@ export function FirmwareTab() {
       ? t("firmware.gateBleIos")
       : flashPlan.refusal === "withheld-build"
       ? t("firmware.gateWithheldBuild")
+      : flashPlan.refusal === "tester-other-version"
+      ? t("firmware.gateTesterVersion", {
+          version: testerVersions,
+        })
       : flashPlan.refusal === "side-specific-file"
       ? t(
           flashPlan.side === "right"
@@ -1402,7 +1417,7 @@ export function FirmwareTab() {
   };
 
   const startFlash = async () => {
-    if (!yfy || !data || !allOk || !ack) return;
+    if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;
     if (identityCheckRunning()) {
       // The iPhone identity check is still reading from the buds. It stops by itself
       // once the lock is on, but the update should not start while it holds the link.
@@ -2268,6 +2283,12 @@ export function FirmwareTab() {
                   items: otherModCatalog,
                   accent: false,
                 },
+                {
+                  key: "tester",
+                  label: t("firmware.testerBuilds"),
+                  items: testerCatalog,
+                  accent: false,
+                },
               ] as const
             )
               .filter((group) => group.items.length > 0)
@@ -2881,6 +2902,18 @@ export function FirmwareTab() {
                     }
                   />
                 )}
+                {testerBuild && (
+                  <CheckItem
+                    ok={runsTesterBase(testerBuild, info?.firmwareVersion)}
+                    waiting={!yfy}
+                    title={t("firmware.checkTesterVersion", { version: testerVersions })}
+                    detail={
+                      yfy && !runsTesterBase(testerBuild, info?.firmwareVersion)
+                        ? t("firmware.gateTesterVersion", { version: testerVersions })
+                        : undefined
+                    }
+                  />
+                )}
                 {layoutGuardRequired && (
                   <CheckItem
                     ok={layoutGuardOk}
@@ -2921,7 +2954,7 @@ export function FirmwareTab() {
 
               {pkg &&
                 !locked &&
-                catalogEntry?.advisories?.some(
+                (catalogEntry ?? testerBuild)?.advisories?.some(
                   (a) => !INFO_FIRMWARE_ADVISORIES.has(a),
                 ) && (
                   <div className="notice notice-warn mt-3 block">
@@ -2929,7 +2962,7 @@ export function FirmwareTab() {
                       {t("firmware.advisoryBeforeFlash")}
                     </div>
                     <FirmwareAdvisories
-                      advisories={catalogEntry.advisories.filter(
+                      advisories={(catalogEntry ?? testerBuild)?.advisories?.filter(
                         (a) => !INFO_FIRMWARE_ADVISORIES.has(a),
                       )}
                       className="mt-1.5"
@@ -2984,6 +3017,21 @@ export function FirmwareTab() {
                 <span>{t("firmware.ackText")}</span>
               </label>
 
+              {testerBuild && (
+                <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-xl border border-[#f6d48f]/35 bg-well px-3.5 py-3 text-[13px] text-ink-2">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 size-4 flex-none accent-[#ec645d]"
+                    checked={testerAck}
+                    disabled={locked || packageLoading}
+                    onChange={(e) => setTesterAck(e.target.checked)}
+                  />
+                  <span>
+                    {t(isMaxHeadset ? "firmware.testerAckMax" : "firmware.testerAck")}
+                  </span>
+                </label>
+              )}
+
               <div className="eyebrow mt-6 mb-3">{t("firmware.stepFlash")}</div>
               {flash.phase === "idle" && (
                 <Button
@@ -2991,7 +3039,7 @@ export function FirmwareTab() {
                   size="lg"
                   icon={HardDriveDownload}
                   className="w-full"
-                  disabled={!allOk || !ack}
+                  disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}
                   onClick={() => void startFlash()}
                 >
                   {isMaxHeadset
@@ -3122,6 +3170,25 @@ export function FirmwareTab() {
                     chimePackOnly={flash.after.chimePackOnly}
                     settingsSaved={flash.after.settingsSaved}
                   />
+                  {testerBuild && (
+                    <div className="notice notice-info block">
+                      <p>{t("firmware.testerDone")}</p>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        className="mt-2"
+                        onClick={() =>
+                          openReport({
+                            source: "tester-result",
+                            category: "firmware",
+                            message: testerBuild.id,
+                          })
+                        }
+                      >
+                        {t("firmware.testerSendResult")}
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
 

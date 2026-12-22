@@ -1516,6 +1516,7 @@ const EN = {
     "No catalog builds match {target} yet. Builds for other chipsets or models are hidden to prevent accidental cross-model flashing.",
   "firmware.recommended": "Recommended",
   "firmware.officialStockRevert": "Official Stock / Revert",
+  "firmware.testerBuilds": "Experimental · testers wanted",
   "firmware.otherCommunityMods": "Other Community Mods",
   "firmware.badgeOfficial": "Official",
   "firmware.badgeCommunityMod": "Community mod",
@@ -1538,6 +1539,10 @@ const EN = {
     "Contains the default-name fix, nothing else. It does not include iCloud Connect or new chimes: “ULTRA” in the version only marks a community build.",
   "firmware.advisoryPreviousRelease":
     "Previous release, kept so you can go back. The recommended build above is newer. Flashing either one resets the earbuds’ name and settings to defaults; pairing stays.",
+  "firmware.advisoryTester":
+    "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
+  "firmware.advisoryTesterMax":
+    "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
   "firmware.whatsNew": "What’s new in this build",
   "firmware.auditionChimes": "Audition chimes",
@@ -1614,6 +1619,13 @@ const EN = {
   "firmware.checkSha": "SHA-256 verified",
   "firmware.ackText":
     "I understand that flashing firmware, and especially modded firmware, is at my own risk. I’ll keep the buds out of the case and this tab open until it finishes.",
+  "firmware.testerAck":
+    "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
+  "firmware.testerAckMax":
+    "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerDone":
+    "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
+  "firmware.testerSendResult": "Send your result",
   "firmware.stepFlash": "3 · Flash",
   "firmware.flashRebootHeadset": "Flash & reboot headset",
   "firmware.flashRebootBoth": "Flash & reboot both buds",
@@ -1658,6 +1670,9 @@ const EN = {
     "The second ear cup is not answering. Both cups must be linked so each one receives its own image.",
   "firmware.gatePairNeedsPartner":
     "A left and right pair is loaded, but the other side is not answering. Both sides must be linked so each one receives its own image.",
+  "firmware.checkTesterVersion": "Device runs {version}, the version this test build is for",
+  "firmware.gateTesterVersion":
+    "This test build only goes on a device that already runs {version}. Install the official firmware or the pack above for that version first, then reconnect.",
   "firmware.gateWithheldBuild":
     "This build has not been confirmed on real hardware yet, so it is not available to flash from this app. Load the official package or the chime pack for your model instead.",
   "firmware.gateBleIos":
@@ -3562,6 +3577,7 @@ const ZH: Record<MessageKey, string> = {
     "固件库暂未收录匹配 {target} 的固件。其他方案或机型的固件已自动隐藏，防止误刷。",
   "firmware.recommended": "推荐版本",
   "firmware.officialStockRevert": "官方原厂 / 回退版本",
+  "firmware.testerBuilds": "实验版 · 招募测试者",
   "firmware.otherCommunityMods": "其他社区改包",
   "firmware.badgeOfficial": "官方原版",
   "firmware.badgeCommunityMod": "社区优化版",
@@ -3583,6 +3599,10 @@ const ZH: Record<MessageKey, string> = {
     "只包含默认名称修复，没有其他改动。不包含 iCloud Connect，也不含新的提示音：版本号里的“ULTRA”只表示这是社区版本。",
   "firmware.advisoryPreviousRelease":
     "上一个版本，保留以便回退。上方的推荐版本更新。刷入任一版本都会把耳机名称和设置恢复为默认值，配对信息会保留。",
+  "firmware.advisoryTester":
+    "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
+  "firmware.advisoryTesterMax":
+    "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
   "firmware.whatsNew": "本版更新内容",
   "firmware.auditionChimes": "试听提示音",
@@ -3654,6 +3674,12 @@ const ZH: Record<MessageKey, string> = {
   "firmware.checkSha": "SHA-256 校验通过",
   "firmware.ackText":
     "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
+  "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
+  "firmware.testerAckMax":
+    "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerDone":
+    "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
+  "firmware.testerSendResult": "提交测试结果",
   "firmware.stepFlash": "3 · 刷入固件",
   "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
   "firmware.flashRebootBoth": "刷入固件并重启双耳",
@@ -3695,6 +3721,9 @@ const ZH: Record<MessageKey, string> = {
     "另一侧耳罩没有响应。两侧必须都已互联，才能各自写入对应的固件。",
   "firmware.gatePairNeedsPartner":
     "已加载成对的左右固件，但另一侧没有响应。两侧必须都已互联，才能各自写入对应的固件。",
+  "firmware.checkTesterVersion": "设备正在运行 {version}（此实验版对应的版本）",
+  "firmware.gateTesterVersion":
+    "此实验版只能刷入正在运行 {version} 的设备。请先安装该版本的官方固件或上方的社区版，再重新连接。",
   "firmware.gateWithheldBuild":
     "此版本尚未在真机上确认，因此不能通过本应用刷入。请改用对应机型的官方固件或提示音包。",
   "firmware.gateBleIos":
