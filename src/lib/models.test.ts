@@ -310,9 +310,9 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // Six earbud packs, two Max builds and the 5.2 TB iCloud build.
+      // Six earbud packs, three Max builds and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(6);
-      expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
+      expect(lines("firmware.advisoryTesterMax"), locale).toBe(3);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
@@ -325,10 +325,11 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the eight builds the owner approved, each marked as untested", () => {
+  it("lists exactly the nine builds the owner approved, each marked as untested", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
+      "h22-22.131-ios27-tester",
       "s235-235.138-chimes-tester",
       "s45-45.153-chimes-tester",
       "s505-505.190-chimes-tester",
@@ -410,6 +411,24 @@ describe("tester builds", () => {
     expect(planYfyFlash({ ...input, testerBaseOk: true })).toMatchObject({ ok: true });
   });
 
+  it("offers the H22 build to .131 headsets only", () => {
+    const h22 = entry("h22-22.131-ios27-tester");
+    expect(runsTesterBase(h22, "152.6.22.131")).toBe(true);
+    // Never .31 or .33: the vendor doesn't list those as sources for .131. Never another board.
+    for (const v of ["152.6.22.31", "152.6.22.33", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
+      expect(runsTesterBase(h22, v), String(v)).toBe(false);
+    }
+    // One of a kind: no other catalog entry offers anything for H22.
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
+    expect(h22.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
+    // The flasher gets the layout guard for exactly this file, whatever way it was loaded.
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source).toContain(
+      "const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);",
+    );
+    expect(source).toContain("...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),");
+  });
+
   it("needs its own confirmation in the flash card, however the file was loaded", () => {
     const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
     expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
@@ -427,7 +446,7 @@ describe("tester builds", () => {
     expect(keys[ROUGH]).toBe("firmware.testerAckRough");
     for (const f of testers) {
       expect(keys[f.id], f.id).toBe(
-        f.targetProject === "H20" ? "firmware.testerAckMax" : "firmware.testerAck",
+        /^H2[02]$/.test(f.targetProject!) ? "firmware.testerAckMax" : "firmware.testerAck",
       );
     }
     // Without a tester build the box is not shown, so the plain text is enough.

@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { COMMUNITY_FIRMWARES } from "./models";
-import { flashSingle1562Fota, flashSingleFota, parseFotaPackage } from "./fota";
+import { checkFotaProjectMatch, flashSingle1562Fota, flashSingleFota, parseFotaPackage } from "./fota";
 import {
+  H22_IOS27_TESTER_GUARD,
   H22_LAYOUT_ONLY,
   inspectH22Layout,
   readMaxLayout,
@@ -29,15 +30,17 @@ import {
   requiresMaxLayoutGuard,
   resolveActiveMaxTarget,
   summarizeMaxLayout,
+  testerFlashGuardFor,
   verifyPinnedOfficialMaxPackage,
 } from "./maxLayout";
 import {
   RACE_CMD,
   RACE_TYPE_INDICATION,
   RACE_TYPE_RESPONSE,
-  type RaceClient,
+  RaceClient,
   type RaceFrame,
 } from "./race";
+import { SECTOR, SimBuds, SimLink } from "./testing/budSimulator";
 import { describeMaxLayout } from "../report/diagnostics";
 import { Redactor } from "../report/redact";
 import { validateReportPayload } from "../report/schema";
@@ -799,6 +802,114 @@ describe("single-unit flasher with the layout guard", () => {
         movers: [{ srcOffset: 0x1000, length: 0x1000, dstAddress: 0x012000 }],
       }),
     ).toMatch(/partition list/i);
+  });
+});
+
+describe("the H22 .131 tester build", () => {
+  const guard = H22_IOS27_TESTER_GUARD;
+  const build = COMMUNITY_FIRMWARES.find((f) => f.id === "h22-22.131-ios27-tester")!;
+  const path = build.bundledUrl!.split("?")[0].replace("./", "public/");
+  const file = () => new Uint8Array(fs.readFileSync(path));
+  const onH22: HeaderSpec = {
+    company: "H22_cc pro max",
+    version: [152, 6, 22, 131],
+    records: DEFAULT_RECORDS.map((r) => (r.id === 2 ? { ...r, size: 0x11d608 } : r)),
+  };
+  const options = {
+    onProgress: () => {},
+    expectedDeviceVersion: "152.6.22.131",
+    expectedDeviceCompany: "H22_cc pro max",
+    fallbackPkgHint: path.split("/").pop(),
+    maxLayoutGuard: guard,
+    allowNonAB1571: true,
+    singleProtocol: "ab1562" as const,
+  };
+  /** A whole H22 as the flasher sees it: staging area plus the two sectors the guard reads. */
+  function headset(header: HeaderSpec = onH22) {
+    const buds = new SimBuds(0x082b2000, 0x14d000);
+    const link = new SimLink(buds, {
+      family: "ab1562",
+      fileLength: [guard.fileSize, guard.fileSize],
+      installed: new Map([
+        [0, bootPage()],
+        [MAX_IMAGE_HEADER_ADDR, imageHeader(header)],
+      ]),
+    });
+    return { buds, link, race: new RaceClient(link) };
+  }
+
+  const realSetTimeout = globalThis.setTimeout;
+  beforeAll(() => {
+    // The pauses between erases are real time. Answers from the simulator don't need them.
+    globalThis.setTimeout = ((fn: () => void, ms?: number) =>
+      realSetTimeout(fn, (ms ?? 0) >= 2000 ? ms : 0)) as typeof setTimeout;
+  });
+  afterAll(() => {
+    globalThis.setTimeout = realSetTimeout;
+  });
+
+  it("is the file from the lab, with its own guard and no other way in", async () => {
+    const data = file();
+    const pkg = await parseFotaPackage(data);
+    expect(createHash("sha256").update(data).digest("hex")).toBe(
+      "376f61f12a3ed744aa6ef85235443042d7b2197bd0fed7e458bc8086b0d30b18",
+    );
+    expect(pkg.headerSha256).toBe(build.sha256);
+    expect(build.bundledUrl).toContain(`?v=${pkg.headerSha256.slice(0, 8)}`);
+    expect(pkg.version).toBe("V152.6.22.131.TST1");
+    expect(pkg.targetProject).toBe("H22");
+    expect(verifyPinnedOfficialMaxPackage(pkg, guard)).toBeNull();
+    expect(testerFlashGuardFor(pkg.headerSha256.toUpperCase())).toBe(guard);
+    expect(testerFlashGuardFor(H23_IOS27_CANDIDATE.headerSha256)).toBeNull();
+    expect(testerFlashGuardFor(null)).toBeNull();
+    expect(guard.fromVersions).toEqual(build.tester!.fromVersions);
+    // Not one of the H23 card's targets, so no link and no card can offer it.
+    expect(pinnedMaxTargetFor(pkg)).toBeNull();
+    for (const [version, company] of [
+      ["152.6.20.126", "H20_cc pro max"],
+      ["152.6.23.50", "H23_cc pro max"],
+      ["152.6.230.5", "H230_cc pro max"],
+    ]) {
+      // The package names its board itself, so renaming the file doesn't open it to another one.
+      expect(checkFotaProjectMatch(version, pkg.version, company + ".bin", company).ok, version).toBe(false);
+    }
+  });
+
+  it("installs on a simulated .131 headset, and only after the layout was read", async () => {
+    const { buds, link, race } = headset();
+    const { commit } = await flashSingleFota(race, file(), 90, options);
+    await commit();
+    expect(link.committed).toEqual([{ bud: 0, intact: true }]);
+    expect(Buffer.from(buds.flash[0].subarray(0, guard.fileSize)).equals(Buffer.from(file()))).toBe(true);
+    const cmds = link.log.map((e) => e.cmd);
+    expect(cmds[0]).toBe(RACE_CMD.FOTA_PARTITION_INFO);
+    // 32 pages of layout come before the first command that changes anything.
+    const beforeStart = cmds.slice(0, cmds.indexOf(RACE_CMD.FOTA_START));
+    expect(beforeStart.filter((c) => c === RACE_CMD.STORAGE_PAGE_READ).length).toBeGreaterThanOrEqual(
+      (2 * SECTOR) / 256,
+    );
+    expect(beforeStart.every((c) => c === RACE_CMD.STORAGE_PAGE_READ || c === RACE_CMD.FOTA_PARTITION_INFO)).toBe(true);
+    await race.close();
+  }, 30_000);
+
+  it.each<[string, HeaderSpec, string]>([
+    ["another build", { ...onH22, version: [152, 6, 22, 31] }, "152.6.22.31"],
+    ["another board", { ...onH22, company: "H23_cc pro max", version: [152, 6, 23, 50] }, "152.6.22.131"],
+    ["another image size", { ...onH22, records: DEFAULT_RECORDS }, "152.6.22.131"],
+    [
+      "a moved partition",
+      { ...onH22, records: onH22.records!.map((r) => (r.id === 4 ? { ...r, address: 0x081eb000 } : r)) },
+      "152.6.22.131",
+    ],
+  ])("refuses %s before anything is written", async (_name, header, version) => {
+    const { buds, link, race } = headset(header);
+    const before = buds.flash[0].slice();
+    await expect(
+      flashSingleFota(race, file(), 90, { ...options, expectedDeviceVersion: version }),
+    ).rejects.toThrow(/layout check failed.*Nothing was written/i);
+    expect(Buffer.from(buds.flash[0]).equals(Buffer.from(before))).toBe(true);
+    expect(link.log.some((e) => e.cmd === RACE_CMD.FOTA_START)).toBe(false);
+    await race.close();
   });
 });
 

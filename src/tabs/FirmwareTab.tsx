@@ -80,6 +80,7 @@ import {
   requiresMaxLayoutGuard,
   resolveActiveMaxTarget,
   summarizeMaxLayout,
+  testerFlashGuardFor,
   verifyPinnedOfficialMaxPackage,
   type MaxLayoutCheckId,
   type MaxLayoutVerdict,
@@ -1385,6 +1386,8 @@ export function FirmwareTab() {
     );
   const guardTarget = pinnedMaxTargetFor(pkg);
   const layoutGuardRequired = requiresMaxLayoutGuard(pkg, info?.firmwareVersion, guardTarget);
+  // A tester build can bring its own check. The flasher runs it, there is no card for it.
+  const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);
   const layoutGuardOk =
     !layoutGuardRequired ||
     (maxOverrideCandidate &&
@@ -1488,7 +1491,7 @@ export function FirmwareTab() {
       // The route was fixed by `planYfyFlash`. A refusal never gets here: `allOk` includes
       // `flashPlan.ok`, which is also what lets `flashPlan.route` type-check below.
       const peer = yfy.info.peer;
-      if (layoutGuardRequired && flashPlan.route !== "single-unit") {
+      if ((layoutGuardRequired || flashGuard) && flashPlan.route !== "single-unit") {
         throw new Error(t("firmware.maxLayoutNeedsTester"));
       }
       // A two-cup headset reports one battery level; earbuds report one per bud.
@@ -1532,9 +1535,9 @@ export function FirmwareTab() {
                 {
                   ...flashOpts,
                   allowNonAB1571: true,
-                  singleProtocol: isDeviceAb1562 || layoutGuardRequired ? "ab1562" : "auto",
+                  singleProtocol: isDeviceAb1562 || flashGuard ? "ab1562" : "auto",
                   // Read again inside the flasher, after the partition query and before any erase.
-                  ...(layoutGuardRequired && guardTarget ? { maxLayoutGuard: guardTarget } : {}),
+                  ...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),
                 },
               )
             : flashPlan.route === "same-image-both-buds"
