@@ -84,7 +84,10 @@ async function attempt(
   }
   await race.close();
   // Whatever happened: never install on a bud without a complete copy.
-  expect(link.committed.every((c) => c.intact)).toBe(true);
+  for (const c of link.committed) {
+    expect(c.intact).toBe(true);
+    if (!options.stateInFirstPage) expect(holds(buds, c.bud, files[c.bud])).toBe(true);
+  }
   if (error === null) expect(link.committed.length).toBe(kind === "pair" || kind === "per-bud" ? 2 : 1);
   const sent = (role: 0 | 1) =>
     link.log
@@ -388,8 +391,15 @@ describe("interrupted updates on simulated flash", () => {
             return "refused";
           },
         });
-        expect(result.error).toMatch(/switched roles.*Nothing was installed/);
         expect(result.link.committed).toEqual([]);
+        if (c.silentSide && right !== file) {
+          expect(result.error).toMatch(/could not read which side.*Nothing was written/);
+          expect(result.link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
+          return;
+        }
+        // Waiting is no use when nothing can tell the buds apart afterwards.
+        if ("noReads" in c) expect(result.error).toMatch(/Partner relay rejected/);
+        else expect(result.error).toMatch(/switched roles.*Nothing was installed/);
         // The finished bud was not written over with the other side's file.
         expect(holds(buds, 0, file)).toBe(true);
         const retry = await attempt("per-bud", buds, [file, right]);
@@ -401,6 +411,7 @@ describe("interrupted updates on simulated flash", () => {
         { when: "right after the first bud is done", at: 0, silentSide: false },
         { when: "right after the first bud, and sides are unknown", at: 0, silentSide: true },
         { when: "while the second bud is written", at: 200, silentSide: false },
+        { when: "while the second bud is written, and sides are unknown", at: 200, silentSide: true },
       ])("installs nothing when the buds swap roles without a pause ($when)", async (c) => {
         const { at, silentSide } = c;
         const buds = budsFor("per-bud", file.length);
@@ -415,9 +426,9 @@ describe("interrupted updates on simulated flash", () => {
             return undefined;
           },
         });
-        expect(result.error).toMatch(/Nothing was installed|integrity check/);
+        expect(result.error).toMatch(/Nothing was (installed|written)|integrity check/);
         expect(result.link.committed).toEqual([]);
-        if (at === 0) expect(holds(buds, 0, file)).toBe(true);
+        if (at === 0 && !(silentSide && right !== file)) expect(holds(buds, 0, file)).toBe(true);
       });
     });
 
@@ -438,6 +449,73 @@ describe("interrupted updates on simulated flash", () => {
       // Five tries of one page, and no second round.
       expect(link.count(RACE_CMD.STORAGE_PAGE_PROGRAM, 1)).toBe(5);
       await race.close();
+    });
+
+    it("never writes a left file to the right bud after a swap spoiled a continued copy", async () => {
+      const right = simPackage(0x20000, 41, chipOf("per-bud"));
+      const buds = budsFor("per-bud", file.length);
+      await attempt("per-bud", buds, [file, right], { fault: atWrite(300, "drop") });
+      let writes = 0;
+      const result = await attempt("per-bud", buds, [file, right], {
+        silentSide: () => writes > 0,
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM && ++writes === 60) buds.connected = 1;
+          return undefined;
+        },
+      });
+      expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+      expect(holds(buds, 1, file)).toBe(false);
+      expect(result.link.committed).toEqual([]);
+    });
+
+    it.each([
+      { name: "keeps its ready state in the first page", options: { stateInFirstPage: true } },
+      { name: "stops saying its side once the update runs", options: { quietLater: true } },
+      {
+        name: "then falls back to a value that is the same on both buds",
+        options: { quietLater: true, nvkeySide: "left" as const },
+      },
+      { name: "never says its side", options: { silentSide: true } },
+    ])("does not stop a normal update on a bud that $name", async ({ options }) => {
+      const { quietLater, ...rest } = { quietLater: false, ...options };
+      const right = simPackage(0x20000, 41, chipOf("per-bud"));
+      for (const other of "silentSide" in options ? [file] : [file, right]) {
+        for (const connected of [0, 1] as const) {
+          const buds = budsFor("per-bud", file.length);
+          buds.connected = connected;
+          let writes = 0;
+          const result = await attempt("per-bud", buds, [file, other], {
+            ...(quietLater ? { silentSide: () => writes > 0 } : {}),
+            ...rest,
+            fault: (e) => {
+              if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM) writes++;
+              return undefined;
+            },
+          });
+          expect(result.error).toBeNull();
+        }
+      }
+    });
+
+    it("does not erase the finished bud when nothing can tell the buds apart any more", async () => {
+      const buds = budsFor("per-bud", file.length);
+      let agentChecked = false;
+      let refusals = 0;
+      const result = await attempt("per-bud", buds, [file, file], {
+        silentSide: () => refusals > 0,
+        fault: (e) => {
+          if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.role === 0) agentChecked = true;
+          return e.cmd === RACE_CMD.STORAGE_PAGE_READ ? "no-reply" : undefined;
+        },
+        partnerAway: () => {
+          if (!agentChecked || refusals >= 20) return undefined;
+          if (++refusals === 20) buds.connected = 1;
+          return "refused";
+        },
+      });
+      expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+      expect(result.link.committed).toEqual([]);
+      expect(holds(buds, 0, file)).toBe(true);
     });
 
     it("does not take a single answer for a bud that is back", async () => {

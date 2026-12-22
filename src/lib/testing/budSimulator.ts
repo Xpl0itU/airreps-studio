@@ -63,8 +63,12 @@ export interface SimOptions {
    * anything on (seen on real buds). `gone`: not listed either.
    */
   partnerAway?: (cmd: number) => "refused" | "gone" | undefined;
-  /** The connected bud doesn't say which side it is on. */
-  silentSide?: boolean;
+  /** The connected bud doesn't answer 0x0CD4, the first way to ask which side it is on. */
+  silentSide?: boolean | (() => boolean);
+  /** What NVKEY 0xF2B5, the second way, says on both buds. Not answered by default. */
+  nvkeySide?: "left" | "right";
+  /** Storing the ready state changes the first staging page. */
+  stateInFirstPage?: boolean;
   /** Fail this many integrity checks although the flash is right. */
   failIntegrityChecks?: number;
 }
@@ -216,6 +220,7 @@ export class SimLink implements ByteTransport {
         if (this.options.startClearsStaging) this.buds.of(role).fill(0xff, 0, SECTOR);
         return ok(ab1562 ? INDICATION : RESPONSE);
       case RACE_CMD.FOTA_WRITE_STATE:
+        if (this.options.stateInFirstPage) this.buds.of(role)[0xf0] = 0;
         return ok(ab1562 ? INDICATION : RESPONSE);
       case RACE_CMD.FLASH_SET_PROTECT_BIT:
         return ok(RESPONSE);
@@ -289,8 +294,17 @@ export class SimLink implements ByteTransport {
       }
       case RACE_CMD.GET_AUDIO_CHANNEL:
         // Bud 0 is the left one.
-        if (this.options.silentSide || role !== 0) return null;
+        if (role !== 0) return null;
+        if (typeof this.options.silentSide === "function" ? this.options.silentSide() : this.options.silentSide) {
+          return null;
+        }
         return { type: RESPONSE, p: new Uint8Array([0, this.buds.connected]) };
+      case RACE_CMD.NVKEY_READ:
+        if (!this.options.nvkeySide || (p[0] | (p[1] << 8)) !== 0xf2b5) return null;
+        return {
+          type: RESPONSE,
+          p: new Uint8Array([2, 0, 0, this.options.nvkeySide === "right" ? 2 : 1]),
+        };
       case RACE_CMD.FOTA_TWS_COMMIT:
       case RACE_CMD.FOTA_COMMIT: {
         const roles: Role[] = cmd === RACE_CMD.FOTA_TWS_COMMIT ? [0, 1] : [role];

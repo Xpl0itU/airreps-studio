@@ -824,33 +824,47 @@ export async function flashHr1562TwsFota(
   const SWAPPED_MSG =
     "The buds switched roles during the update, so Studio stopped. Nothing was installed. " +
     "Take both buds out of the case, reconnect and start the update again.";
+  const UNSURE_MSG =
+    "Studio could not confirm that the same bud is still connected, so it stopped. Nothing was installed. " +
+    "Take both buds out of the case, reconnect and start the update again.";
+  const leftAndRight = agentData !== partnerData;
   const readSide = async () => {
-    const side = await race.getAudioChannel(1500).catch(() => null);
+    const answer = await race.readAudioChannel(1500).catch(() => null);
     checkAbort();
     if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
-    return side;
+    return answer;
   };
-  const firstSide = await readSide();
-  if (
-    agentData !== partnerData &&
-    options.agentSide &&
-    firstSide &&
-    firstSide !== options.agentSide
-  ) {
-    throw new Error(
-      "The buds switched roles since they were checked. Nothing was written. Reconnect and start the update again.",
-    );
+  let firstSide = await readSide();
+  if (leftAndRight) {
+    for (let again = 0; !firstSide && again < 2; again++) firstSide = await readSide();
+    if (!firstSide) {
+      throw new Error(
+        "Studio could not read which side is connected, so it can't tell which file goes where. Nothing was written. Take both buds out of the case, reconnect and try again.",
+      );
+    }
+    if (options.agentSide && firstSide.side !== options.agentSide) {
+      throw new Error(
+        "The buds switched roles since they were checked. Nothing was written. Reconnect and start the update again.",
+      );
+    }
   }
-  const agentSide = firstSide ?? options.agentSide ?? null;
   let partnerWasLost = false;
-  /** Set once the connected bud is written: does it still hold the page it was sent first? */
-  let holdsAgentFile: (() => Promise<boolean | null>) | null = null;
-  const requireSameBud = async (): Promise<void> => {
-    const side = agentSide ? await readSide() : null;
-    const holds = holdsAgentFile ? await holdsAgentFile() : null;
-    if ((side && side !== agentSide) || holds === false) throw new Error(SWAPPED_MSG);
+  /** Set once a bud is written: does it still hold the first page of its file? */
+  const holdsFile: { [bud in "agent" | "partner"]?: () => Promise<boolean | null> } = {};
+  /**
+   * Throws when the buds swapped. Otherwise `true` when the connected bud is certainly still
+   * the same one, and `false` when it can't tell.
+   */
+  const requireSameBud = async (): Promise<boolean> => {
+    const now = firstSide ? await readSide() : null;
+    const comparable = now !== null && now.source === firstSide?.source;
+    if (comparable && now.side !== firstSide?.side) throw new Error(SWAPPED_MSG);
+    const agentHolds = (await holdsFile.agent?.()) ?? null;
+    const partnerHolds = (await holdsFile.partner?.()) ?? null;
+    if (agentHolds === false || partnerHolds === false) throw new Error(SWAPPED_MSG);
     // A bud that was away can come back as the connected one: no answer is not enough then.
-    if (partnerWasLost && !side && !holds) throw new Error(SWAPPED_MSG);
+    if (partnerWasLost && !comparable && !agentHolds) throw new Error(UNSURE_MSG);
+    return comparable || (leftAndRight && agentHolds === true);
   };
 
   /**
@@ -1244,6 +1258,7 @@ export async function flashHr1562TwsFota(
       percent: basePct + spanPct - 2,
       message: `Verifying ${budName} staged firmware SHA-256…`,
     });
+    await requireSameBud();
     const checkResp = await sendBudCmd(
       isPartner,
       `Verify ${budName} integrity`,
@@ -1255,6 +1270,8 @@ export async function flashHr1562TwsFota(
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
       if (resumed) {
         rejectStagedCopy(data, budName);
+        // A swap can be why the check failed. Never write a left file to the right bud.
+        if (!(await requireSameBud()) && leftAndRight) throw new Error(UNSURE_MSG);
         onProgress({
           stage: "start-transaction",
           percent: basePct,
@@ -1268,15 +1285,6 @@ export async function flashHr1562TwsFota(
     }
 
     acceptStagedCopy(data, budName);
-    if (!isPartner) {
-      const first = pages[0];
-      const matches = async () => {
-        const got = await readPage(first.addr);
-        return got && first.data.every((b, i) => got[i] === b);
-      };
-      // Only useful on firmware that reads back what was just written and checked.
-      if (await matches()) holdsAgentFile = matches;
-    }
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(
@@ -1292,6 +1300,15 @@ export async function flashHr1562TwsFota(
         `Write state on ${budName} rejected (status 0x${stateResp.payload[0].toString(16)}).`,
       );
     }
+
+    const first = pages[0];
+    const matches = async () => {
+      const got = await readPage(first.addr);
+      return got && first.data.every((b, i) => got[i] === b);
+    };
+    // Only of use on firmware that reads back what was just written and checked. Asked after
+    // the ready state, in case firmware keeps that state in this page.
+    if (await matches()) holdsFile[isPartner ? "partner" : "agent"] = matches;
 
     return part;
   };
@@ -1309,6 +1326,8 @@ export async function flashHr1562TwsFota(
     } catch (e) {
       if (!(e instanceof PartnerLostError) || returnsLeft === 0) throw e;
       if (signal?.aborted || !race.transport.connected) throw e;
+      // Without either way to recognise the connected bud afterwards, waiting is no use.
+      if (!firstSide && !holdsFile.agent) throw e;
       partnerWasLost = true;
       await waitForPartner();
       await requireSameBud();
@@ -1327,18 +1346,29 @@ export async function flashHr1562TwsFota(
   /** Last look before anything is installed. */
   const requireBothReady = async (): Promise<void> => {
     checkAbort();
-    await requireSameBud();
-    if (partnerWasLost) {
-      // The connected bud waited, and roles may have moved there and back: check it again.
-      const again = await sendBudCmd(
-        false,
-        `Verify ${agentLabel} integrity`,
+    const sure = await requireSameBud();
+    if (sure && !partnerWasLost) return;
+    // Roles may have moved, even there and back: let both buds check their copy again.
+    for (const [isPartner, part, label] of [
+      [false, agentPart, agentLabel],
+      [true, partnerPart, partnerLabel],
+    ] as const) {
+      const status = await sendBudCmd(
+        isPartner,
+        `Verify ${label} integrity`,
         RACE_CMD.FOTA_INTEGRITY_CHECK,
-        new Uint8Array([0x01, agentPart.recipient, agentPart.storageType]),
+        new Uint8Array([0x01, part.recipient, part.storageType]),
         RACE_TYPE_INDICATION,
         30000,
+      ).then(
+        (r) => r.payload[0] ?? 0xff,
+        (e) => {
+          checkAbort();
+          if (partnerWasLost || !race.transport.connected) throw e;
+          return 0; // It passed once and nothing went missing since.
+        },
       );
-      if (again.payload.length === 0 || again.payload[0] !== 0) throw new Error(SWAPPED_MSG);
+      if (status !== 0) throw new Error(SWAPPED_MSG);
       checkAbort();
     }
   };
