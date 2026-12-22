@@ -94,6 +94,7 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  testerAckKeyFor,
   testerBuildForSha,
   type AirRepsModelSpec,
   type ChimePreview,
@@ -1310,11 +1311,7 @@ export function FirmwareTab() {
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
   const testerIsMax = testerBuild?.advisories?.includes("testerBuildMax") ?? false;
-  const testerAckKey = testerIsMax
-    ? "firmware.testerAckMax"
-    : testerBuild?.advisories?.includes("testerRoughStart")
-      ? "firmware.testerAckRough"
-      : "firmware.testerAck";
+  const testerAckKey = testerAckKeyFor(testerBuild);
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
     : undefined;

@@ -14,6 +14,7 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  testerAckKeyFor,
   testerBuildForSha,
 } from "./models";
 
@@ -415,7 +416,22 @@ describe("tester builds", () => {
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
     expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
     // Which text to confirm depends on the build. Without a device nothing else is known.
+    expect(source).toContain("const testerAckKey = testerAckKeyFor(testerBuild);");
     expect(source).toContain("{t(testerAckKey)}");
+  });
+
+  it("asks to confirm what is really known about each build", () => {
+    const keys = Object.fromEntries(
+      COMMUNITY_FIRMWARES.filter((f) => f.tester).map((f) => [f.id, testerAckKeyFor(f)]),
+    );
+    expect(keys[ROUGH]).toBe("firmware.testerAckRough");
+    for (const f of testers) {
+      expect(keys[f.id], f.id).toBe(
+        f.targetProject === "H20" ? "firmware.testerAckMax" : "firmware.testerAck",
+      );
+    }
+    // Without a tester build the box is not shown, so the plain text is enough.
+    expect(testerAckKeyFor(undefined)).toBe("firmware.testerAck");
   });
 
   it("forgets every confirmation when the connection or a file changes", () => {

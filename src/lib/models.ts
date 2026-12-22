@@ -2032,6 +2032,15 @@ const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
   ),
 );
 
+/** Which confirmation a tester build asks for: each text states what is known about that build. */
+export function testerAckKeyFor(
+  build: Pick<CommunityFirmwareEntry, "advisories"> | null | undefined,
+): "firmware.testerAck" | "firmware.testerAckMax" | "firmware.testerAckRough" {
+  if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
+  if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
+  return "firmware.testerAck";
+}
+
 /** The tester build a package is, however it was loaded, or null. */
 export function testerBuildForSha(
   sha256: string | null | undefined,
