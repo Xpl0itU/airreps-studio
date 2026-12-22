@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider, MESSAGES } from "../i18n";
 import fs from "node:fs";
-import { planYfyFlash } from "./flashGates";
+import { confirmationKey, planYfyFlash } from "./flashGates";
 import { parseFotaPackage } from "./fota";
 import {
   COMMUNITY_FIRMWARES,
@@ -12,6 +12,9 @@ import {
   S865_ULTRA_V170_BUILD,
   WITHHELD_FIRMWARES,
   isWithheldFirmwareSha,
+  readBaseVersion,
+  runsTesterBase,
+  testerBuildForSha,
 } from "./models";
 
 const state = vi.hoisted(() => ({ session: null, pending: {}, fotaLock: false }));
@@ -303,11 +306,117 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryEmulationOnly"), locale).toBe(1);
       expect(count("firmware.advisoryArcadeChimes"), locale).toBe(1);
       expect(count("firmware.advisoryPatchedFallback"), locale).toBe(1);
-      expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(6);
+      expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(11);
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
+      // Both tester lines start the same way: six earbud packs and two Max builds.
+      expect(count("firmware.advisoryTester"), locale).toBe(8);
+      expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
+  });
+});
+
+describe("tester builds", () => {
+  const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester);
+
+  it("lists exactly the eight builds the owner approved, each marked as untested", () => {
+    expect(testers.map((f) => f.id).sort()).toEqual([
+      "h20-20.125-ios27-tester",
+      "h20-20.126-ios27-tester",
+      "s235-235.138-chimes-tester",
+      "s45-45.153-chimes-tester",
+      "s505-505.190-chimes-tester",
+      "s605-605.27-chimes-tester",
+      "s62-62.15-chimes-tester",
+      "s65-65.6-chimes-tester",
+    ]);
+    for (const f of testers) {
+      const max = f.modelId === "max-v3-tb";
+      expect(f.experimental, f.id).toBe(true);
+      expect(f.recommended, f.id).toBeFalsy();
+      expect(f.advisories?.[0], f.id).toBe(max ? "testerBuildMax" : "testerBuild");
+      expect(f.version, f.id).toContain(".TST1");
+      expect(f.notes, f.id).toMatch(/^Test build/);
+      // Only for a device on the very version the file was made from.
+      const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
+      expect(f.tester!.fromVersions, f.id).toEqual([/V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1]]);
+      for (const sha of [f.sha256, f.rightSha256]) {
+        if (sha) expect(testerBuildForSha(sha.toUpperCase()), f.id).toBe(f);
+      }
+    }
+    expect(testerBuildForSha(entry("h20-20.126-ultra-name").sha256)).toBeNull();
+    expect(testerBuildForSha(null)).toBeNull();
+    for (const locale of ["en", "zh"] as const) {
+      expect(MESSAGES[locale]["firmware.advisoryTesterMax"]).toMatch(/can’t be recovered|无法恢复/);
+      expect(MESSAGES[locale]["firmware.testerAckMax"]).toMatch(/can’t be recovered|无法恢复/);
+    }
+  });
+
+  it("only goes on the version it was made from, and never on an unread one", () => {
+    const h20 = entry("h20-20.126-ios27-tester");
+    for (const v of ["V152.6.20.126", "152.6.20.126", "V152.6.20.126.CC", "V152.6.20.126.ULTRA"]) {
+      expect(runsTesterBase(h20, v), v).toBe(true);
+    }
+    for (const v of ["V152.6.20.125", "V152.6.20.12", "V152.6.20.1260", "V152.6.22.126", "", null, undefined]) {
+      expect(runsTesterBase(h20, v), String(v)).toBe(false);
+    }
+    const input = {
+      deviceProject: "H20",
+      packageProject: "H20",
+      isMaxHeadset: true,
+      isDeviceAb1562: true,
+      partnerLinked: false,
+      hasLeftRightPair: false,
+      fileName: "x.bin",
+      pkg: null,
+    };
+    expect(planYfyFlash({ ...input, testerBaseOk: false })).toMatchObject({
+      ok: false,
+      refusal: "tester-other-version",
+    });
+    expect(planYfyFlash({ ...input, testerBaseOk: true })).toMatchObject({ ok: true });
+  });
+
+  it("needs its own confirmation in the flash card, however the file was loaded", () => {
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
+    expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
+    expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
+    // Which text to confirm depends on the build. Without a device nothing else is known.
+    expect(source).toContain('t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")');
+  });
+
+  it("forgets every confirmation when the connection or a file changes", () => {
+    const left = new Uint8Array(64).fill(1);
+    const right = new Uint8Array(64).fill(2);
+    const key = confirmationKey(1, "aa", { left, right });
+    expect(confirmationKey(1, "aa", { left: left.slice(), right: right.slice() })).toBe(key);
+    for (const other of [
+      confirmationKey(null, "aa", { left, right }),
+      confirmationKey(2, "aa", { left, right }),
+      confirmationKey(1, "bb", { left, right }),
+      confirmationKey(1, "aa", { left, right: left }),
+      confirmationKey(1, "aa", null),
+    ]) {
+      expect(other).not.toBe(key);
+    }
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source).toContain("const ack = ackFor === confirming;");
+    expect(source).toContain("const testerAck = testerAckFor === confirming;");
+  });
+
+  it("never sends a Max owner to another version, and says when the version is unread", () => {
+    for (const locale of ["en", "zh"] as const) {
+      const max = MESSAGES[locale]["firmware.gateTesterVersionMax"];
+      expect(max).toContain("{version}");
+      expect(max).toContain("{current}");
+      expect(max).toMatch(/Don’t install another version|不要仅为了测试而更换/);
+      expect(MESSAGES[locale]["firmware.gateTesterUnread"]).not.toMatch(/nstall|安装/);
+    }
+    expect(readBaseVersion("V310.6.505.190.ULTRA")).toBe("310.6.505.190");
+    expect(readBaseVersion("V310.6.505")).toBeNull();
+    expect(readBaseVersion(null)).toBeNull();
   });
 });
 

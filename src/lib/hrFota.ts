@@ -37,6 +37,7 @@ import {
   classifyAirohaChipFamily,
   isDualCupProject,
   crc8Airoha,
+  FOTA_LINK_DROPPED_MSG,
   flashTwsFota,
   matchesRecoveryConfirmation,
   parseFotaPackage,
@@ -44,6 +45,16 @@ import {
   requireProjectMatch,
   waitForPeerDestination,
 } from "./fota";
+import {
+  acceptStagedCopy,
+  buildStagedPages,
+  countStagedPages,
+  mayContinueFrom,
+  mayResume,
+  planResume,
+  rejectStagedCopy,
+  stagedPageReader,
+} from "./fotaResume";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
 /** Airoha RACE SPP UUID opened by BullSuper `BtOtaManager.AIROHA_SPP_UUID` for OTA. */
@@ -520,13 +531,6 @@ export async function probeHrRaceChannel(
   };
 }
 
-function isAllFF(page: Uint8Array): boolean {
-  for (let i = 0; i < page.length; i++) {
-    if (page[i] !== 0xff) return false;
-  }
-  return true;
-}
-
 /** `libfota1562` treats status 0, -48 (0xD0), and -47 (0xD1) as success on erase/write/commit. */
 function is1562OkStatus(status: number): boolean {
   return status === 0 || status === 0xd0 || status === 0xd1;
@@ -622,7 +626,11 @@ export async function flashYfy1562TwsFota(
   partnerData: Uint8Array,
   peer: PeerDestination,
   batteries: Array<{ label: string; value: number | null }>,
-  options: FlashOptions & { agentLabel?: string; partnerLabel?: string },
+  options: FlashOptions & {
+    agentLabel?: string;
+    partnerLabel?: string;
+    agentSide?: "left" | "right" | null;
+  },
 ): ReturnType<typeof flashHr1562TwsFota> {
   const agentPkg = await parseFotaPackage(agentData);
   const partnerPkg =
@@ -643,8 +651,22 @@ export async function flashYfy1562TwsFota(
     onProgress: options.onProgress,
     agentLabel: options.agentLabel,
     partnerLabel: options.partnerLabel,
+    agentSide: options.agentSide,
   });
 }
+
+/** The other bud stopped answering, as opposed to answering with an error. */
+class PartnerLostError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PartnerLostError";
+  }
+}
+
+/** How long to wait for the other bud to come back, and how often to ask. */
+const PARTNER_WAIT_MS = 120_000;
+const PARTNER_POLL_MS = 4000;
+const PARTNER_SETTLE_MS = 1500;
 
 /**
  * Dual-Bud AB1562 (`libfota1562`) TWS FOTA matching BullSuper's `Airoha1562FotaMgr.startUpdateDualFotaPartition()`.
@@ -669,6 +691,8 @@ export async function flashHr1562TwsFota(
     onProgress: (p: FotaProgress) => void;
     agentLabel?: string;
     partnerLabel?: string;
+    /** The side `agentData` was picked for, when left and right get different files. */
+    agentSide?: "left" | "right" | null;
   },
 ): Promise<{
   agentPkg: FotaPackageInfo;
@@ -702,8 +726,7 @@ export async function flashHr1562TwsFota(
 
   // Match AB157x FOTA backoff so slow Windows RFCOMM links recover without spurious failure.
   const RETRY_WAITS_MS = [600, 2000, 5000, 9000];
-  const LINK_DROPPED_MSG =
-    "Bluetooth link dropped mid-update — nothing was committed. Reconnect both earbuds and retry.";
+  const LINK_DROPPED_MSG = FOTA_LINK_DROPPED_MSG;
 
   // Confirm the partner link is live before touching agent flash (prevents wasting 5–7 min
   // flashing one bud when the partner relay already dropped before start).
@@ -719,6 +742,7 @@ export async function flashHr1562TwsFota(
   } else if (!race.transport.connected) {
     throw new Error(LINK_DROPPED_MSG);
   }
+  const partnerListed = freshPeer !== null;
 
   const refreshPartnerPeer = async (): Promise<boolean> => {
     const refreshed = await waitForPeerDestination(race, {
@@ -788,8 +812,140 @@ export async function flashHr1562TwsFota(
       }
     }
     const why = lastErr instanceof Error ? lastErr.message : String(lastErr);
+    if (isPartner) throw new PartnerLostError(`${label}: ${why}`);
     throw new Error(`${label}: ${why}`);
   };
+
+  /**
+   * The buds can swap roles while the link stays up. Every step here goes to "the connected
+   * bud" or "the other bud", so after a swap the file, its check and the commit would land on
+   * different buds. The same question Airoha's own updater asks before it commits.
+   */
+  const SWAPPED_MSG =
+    "The buds switched roles during the update, so Studio stopped. Nothing was installed. " +
+    "Take both buds out of the case, reconnect and start the update again.";
+  const UNSURE_MSG =
+    "Studio could not confirm that the same bud is still connected, so it stopped. Nothing was installed. " +
+    "Take both buds out of the case, reconnect and start the update again.";
+  const leftAndRight = agentData !== partnerData;
+  const readSide = async () => {
+    const answer = await race.readAudioChannel(1500).catch(() => null);
+    checkAbort();
+    if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+    return answer;
+  };
+  // With a left and a right file, one lost answer must not make the second-best source
+  // (NVKEY 0xF2B5) the one everything is compared with.
+  let firstSide = await readSide();
+  if (leftAndRight) {
+    for (let again = 0; firstSide?.source !== "0x0CD4" && again < 2; again++) {
+      firstSide = (await readSide()) ?? firstSide;
+    }
+    if (!firstSide) {
+      throw new Error(
+        "Studio could not read which side is connected, so it can't tell which file goes where. Nothing was written. Take both buds out of the case, reconnect and try again.",
+      );
+    }
+    if (options.agentSide && firstSide.side !== options.agentSide) {
+      throw new Error(
+        "The connected bud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
+      );
+    }
+  }
+  let partnerWasLost = false;
+  /** Set once a bud's first page is written: does it still hold that page of its file? */
+  const holdsFile: { [bud in "agent" | "partner"]?: () => Promise<boolean | null> } = {};
+  /** What confirmed that the connected bud is the side it should be, or `null`. Throws if it isn't. */
+  const sideFits = async (): Promise<"0x0CD4" | "0xF2B5" | null> => {
+    if (!firstSide) return null;
+    // A lost answer is asked for again where the answer decides whether to go on.
+    const tries = leftAndRight || partnerWasLost ? 3 : 1;
+    for (let i = 0; i < tries; i++) {
+      const now = await readSide();
+      if (!now) continue;
+      if (now.source === firstSide.source) {
+        if (now.side !== firstSide.side) throw new Error(SWAPPED_MSG);
+        return now.source;
+      }
+      if (leftAndRight && now.source === "0x0CD4") {
+        if (now.side !== firstSide.side) throw new Error(UNSURE_MSG);
+        return now.source;
+      }
+    }
+    return null;
+  };
+  /**
+   * Throws when the buds swapped. Otherwise `true` when the connected bud is certainly still
+   * the same one, and `false` when it can't tell.
+   */
+  const requireSameBud = async (): Promise<boolean> => {
+    const fits = await sideFits();
+    if (fits === "0x0CD4") return true;
+    // 0xF2B5 is a stored setting, which can be the same on both buds. Look at the flash too.
+    const agentHolds = (await holdsFile.agent?.()) ?? null;
+    const partnerHolds = (await holdsFile.partner?.()) ?? null;
+    if (agentHolds === false || partnerHolds === false) throw new Error(SWAPPED_MSG);
+    // A bud that was away can come back as the connected one: no answer is not enough then.
+    if (partnerWasLost && !fits && !agentHolds) throw new Error(UNSURE_MSG);
+    return fits !== null || (leftAndRight && agentHolds === true);
+  };
+  /** Never write a left file to a bud that may be the right one. */
+  const requireRightSide = async (): Promise<void> => {
+    if (leftAndRight && !(await requireSameBud())) throw new Error(UNSURE_MSG);
+  };
+
+  /**
+   * Ask the other bud something read-only. Being listed is not enough: in AR-M9V9CK the
+   * connected bud still listed its partner while refusing to pass anything on to it.
+   */
+  const partnerAnswers = async (): Promise<boolean> => {
+    await refreshPartnerPeer();
+    checkAbort();
+    try {
+      await race.relayRaceFrame(
+        buildRaceFrame(RACE_CMD.FOTA_PARTITION_INFO, new Uint8Array([0x01, 0xff, 0x00])),
+        activePeer,
+        RACE_CMD.FOTA_PARTITION_INFO,
+        RACE_TYPE_INDICATION,
+        3000,
+      );
+      return true;
+    } catch {
+      checkAbort();
+      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+      return false;
+    }
+  };
+
+  /** The other bud went to sleep or out of range: give the user two minutes to get it back. */
+  const waitForPartner = async (): Promise<void> => {
+    const deadline = Date.now() + PARTNER_WAIT_MS;
+    while (Date.now() < deadline) {
+      // Two answers in a row: a bud at the edge of range answers once and is gone again.
+      if (await partnerAnswers()) {
+        await new Promise((r) => setTimeout(r, PARTNER_SETTLE_MS));
+        if (await partnerAnswers()) return;
+      }
+      onProgress({
+        stage: "query-partition",
+        percent: 50,
+        message: `The ${partnerLabel} lost its connection. Take both buds out of the case and keep them close together. Waiting for it to come back…`,
+      });
+      await new Promise((r) => setTimeout(r, PARTNER_POLL_MS));
+      checkAbort();
+      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+    }
+    throw new Error(
+      `The ${partnerLabel} lost its connection and did not come back. Nothing was installed. ` +
+        "Take both buds out of the case and wait until Studio shows both batteries.",
+    );
+  };
+
+  if (!partnerListed && !(await partnerAnswers())) {
+    throw new Error(
+      "Both buds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
+    );
+  }
 
   const flashSingleSide = async (
     isPartner: boolean,
@@ -797,6 +953,7 @@ export async function flashHr1562TwsFota(
     budName: string,
     basePct: number,
     spanPct: number,
+    allowResume = true,
   ): Promise<Partition1562Info> => {
     onProgress({
       stage: "query-partition",
@@ -821,6 +978,24 @@ export async function flashHr1562TwsFota(
         `FOTA package (${data.length} B) exceeds ${budName} partition (${part.length} B).`,
       );
     }
+
+    // What did an interrupted attempt already leave on this bud? (read-only)
+    const sectors = eraseLen / SECTOR;
+    const pages = buildStagedPages(data, part.startAddr);
+    const readPage = stagedPageReader(race, {
+      storageType: part.storageType,
+      signal,
+      peer: isPartner ? () => activePeer : undefined,
+      refreshPeer: isPartner ? refreshPartnerPeer : undefined,
+      linkDroppedMessage: LINK_DROPPED_MSG,
+    });
+    const who = isPartner ? "partner" : "agent";
+    const holdsFirstPage = async () => {
+      const got = await readPage(pages[0].addr);
+      return got && pages[0].data.every((b, i) => got[i] === b);
+    };
+    let staged =
+      allowResume && mayResume(data, budName) ? await countStagedPages(pages, readPage) : 0;
 
     onProgress({
       stage: "start-transaction",
@@ -873,195 +1048,245 @@ export async function flashHr1562TwsFota(
       );
     }
 
-    // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
-    const sectors = eraseLen / SECTOR;
+    // Starting a transaction must not have cleared the staged pages: look again first.
+    if (
+      staged > 0 &&
+      (await countStagedPages([pages[0], pages[staged - 1]], readPage)) !== 2
+    ) {
+      staged = 0;
+    }
+    let plan = planResume(pages, part.startAddr, sectors, staged);
+    if (!mayContinueFrom(data, budName, plan.firstPage)) {
+      plan = planResume(pages, part.startAddr, sectors, 0);
+    }
+    const resumed = plan.firstPage > 0;
+    if (resumed) {
+      onProgress({
+        stage: "start-transaction",
+        percent: basePct + 1,
+        message: `${plan.keptPercent}% of this update is already on the ${budName}. Continuing from there…`,
+      });
+    }
+
     const eraseSpan = Math.round(spanPct * 0.2);
-    for (let s = 0; s < sectors; s++) {
-      const addr = part.startAddr + s * SECTOR;
-      const erasePayload = new Uint8Array(11);
-      const edv = new DataView(erasePayload.buffer);
-      erasePayload[0] = 0x01;
-      erasePayload[1] = part.recipient;
-      erasePayload[2] = part.storageType;
-      edv.setUint32(3, addr >>> 0, true);
-      edv.setUint32(7, SECTOR, true);
-
-      let lastErr = "";
-      let ok = false;
-      for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
-        if (attempt > 0) {
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          onProgress({
-            stage: "erase",
-            percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
-            message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
-          });
-          await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
-        }
-        try {
-          const resp = await sendBudCmd(
-            isPartner,
-            `Erase ${budName} 0x${addr.toString(16)}`,
-            RACE_CMD.STORAGE_PARTITION_ERASE,
-            erasePayload,
-            RACE_TYPE_INDICATION,
-            8000,
-            (f) => {
-              if (f.payload.length < 8) return true;
-              const rdv = new DataView(
-                f.payload.buffer,
-                f.payload.byteOffset,
-                f.payload.byteLength,
-              );
-              return rdv.getUint32(4, true) === addr >>> 0;
-            },
-          );
-          if (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) {
-            ok = true;
-            break;
-          }
-          lastErr = `status 0x${resp.payload[0].toString(16)}`;
-        } catch (e) {
-          if (signal?.aborted) throw e;
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          lastErr = e instanceof Error ? e.message : String(e);
-        }
-      }
-      if (!ok) {
-        throw new Error(
-          `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
-        );
-      }
-      if (s % 8 === 0 || s + 1 === sectors) {
-        onProgress({
-          stage: "erase",
-          percent:
-            basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
-          message: `Erasing ${budName} staging flash (${s + 1}/${sectors})…`,
-        });
-      }
-    }
-
-    // Build non-0xFF 256-byte pages
-    const pages: Array<{ addr: number; data: Uint8Array }> = [];
-    for (let off = 0; off < data.length; off += 256) {
-      const page = new Uint8Array(256).fill(0xff);
-      page.set(data.subarray(off, Math.min(off + 256, data.length)));
-      if (!isAllFF(page)) {
-        pages.push({ addr: part.startAddr + off, data: page });
-      }
-    }
-
-    // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
     const writeStartPct = basePct + 2 + eraseSpan;
     const writeSpan = Math.max(1, spanPct - eraseSpan - 5);
-    for (let i = 0; i < pages.length; i++) {
-      const pg = pages[i];
-      const frame = build1562PageProgramFrame(
-        part.storageType,
-        pg.addr,
-        pg.data,
-      );
-      let lastErr = "";
-      let ok = false;
-      for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
-        if (attempt > 0) {
+    let finishing = false;
+    const report: typeof onProgress = (p) => {
+      if (!finishing) onProgress(p);
+    };
+    const writeRange = async (
+      sectorFrom: number,
+      sectorTo: number,
+      pageFrom: number,
+      pageTo: number,
+    ): Promise<void> => {
+      await requireRightSide();
+      if (pageFrom === 0) delete holdsFile[who];
+      // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
+      for (let s = sectorFrom; s < sectorTo; s++) {
+        const addr = part.startAddr + s * SECTOR;
+        const erasePayload = new Uint8Array(11);
+        const edv = new DataView(erasePayload.buffer);
+        erasePayload[0] = 0x01;
+        erasePayload[1] = part.recipient;
+        erasePayload[2] = part.storageType;
+        edv.setUint32(3, addr >>> 0, true);
+        edv.setUint32(7, SECTOR, true);
+
+        let lastErr = "";
+        let ok = false;
+        let unanswered = false;
+        for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+          if (attempt > 0) {
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            report({
+              stage: "erase",
+              percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
+              message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+            });
+            await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+          }
+          try {
+            const resp = await sendBudCmd(
+              isPartner,
+              `Erase ${budName} 0x${addr.toString(16)}`,
+              RACE_CMD.STORAGE_PARTITION_ERASE,
+              erasePayload,
+              RACE_TYPE_INDICATION,
+              8000,
+              (f) => {
+                if (f.payload.length < 8) return true;
+                const rdv = new DataView(
+                  f.payload.buffer,
+                  f.payload.byteOffset,
+                  f.payload.byteLength,
+                );
+                return rdv.getUint32(4, true) === addr >>> 0;
+              },
+            );
+            if (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) {
+              ok = true;
+              break;
+            }
+            lastErr = `status 0x${resp.payload[0].toString(16)}`;
+            unanswered = false;
+          } catch (e) {
+            if (signal?.aborted) throw e;
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            unanswered = true;
+            lastErr = e instanceof Error ? e.message : String(e);
+          }
+        }
+        if (!ok) {
+          checkAbort();
+          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+          throw new (isPartner && unanswered ? PartnerLostError : Error)(
+            `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
+          );
+        }
+        if (s % 8 === 0 || s + 1 === sectors) {
+          report({
+            stage: "erase",
+            percent:
+              basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
+            message: `Erasing ${budName} staging flash (${s + 1}/${sectors})…`,
+          });
+        }
+      }
+
+      await requireRightSide();
+      // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
+      for (let i = pageFrom; i < pageTo; i++) {
+        const pg = pages[i];
+        const frame = build1562PageProgramFrame(
+          part.storageType,
+          pg.addr,
+          pg.data,
+        );
+        let lastErr = "";
+        let ok = false;
+        let unanswered = false;
+        for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
+          if (attempt > 0) {
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            report({
+              stage: "program",
+              percent:
+                writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
+              message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+              pagesWritten: i,
+              pagesTotal: pages.length,
+            });
+            await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
+          }
+          checkAbort();
           if (!race.transport.connected) {
             throw new Error(LINK_DROPPED_MSG);
           }
-          onProgress({
+          try {
+            const resp = isPartner
+              ? await race.relayRaceFrame(
+                  frame,
+                  activePeer,
+                  RACE_CMD.STORAGE_PAGE_PROGRAM,
+                  RACE_TYPE_RESPONSE,
+                  9000,
+                  (f) => {
+                    if (f.payload.length < 7) return true;
+                    const rdv = new DataView(
+                      f.payload.buffer,
+                      f.payload.byteOffset,
+                      f.payload.byteLength,
+                    );
+                    return rdv.getUint32(3, true) === pg.addr >>> 0;
+                  },
+                )
+              : await race.request(
+                  frame,
+                  (f) => {
+                    if (
+                      f.cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
+                      f.type !== RACE_TYPE_RESPONSE
+                    ) {
+                      return false;
+                    }
+                    if (f.payload.length < 7) return true;
+                    const rdv = new DataView(
+                      f.payload.buffer,
+                      f.payload.byteOffset,
+                      f.payload.byteLength,
+                    );
+                    return rdv.getUint32(3, true) === pg.addr >>> 0;
+                  },
+                  7000,
+                );
+            const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
+            if (
+              (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) &&
+              count > 0
+            ) {
+              ok = true;
+              break;
+            }
+            lastErr =
+              count === 0
+                ? "write queue full"
+                : `status 0x${resp.payload[0].toString(16)}`;
+            unanswered = false;
+          } catch (e) {
+            if (signal?.aborted) throw e;
+            if (!race.transport.connected) {
+              throw new Error(LINK_DROPPED_MSG);
+            }
+            unanswered = true;
+            if (isPartner && e instanceof PartnerRelayRejectedError) {
+              await refreshPartnerPeer();
+            }
+            lastErr = e instanceof Error ? e.message : String(e);
+          }
+        }
+        if (!ok) {
+          checkAbort();
+          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+          throw new (isPartner && unanswered ? PartnerLostError : Error)(
+            `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
+          );
+        }
+        // Only of use on firmware that reads back what was just written.
+        if (i === 0 && (await holdsFirstPage())) holdsFile[who] = holdsFirstPage;
+        if (i % 16 === 0 || i + 1 === pages.length) {
+          report({
             stage: "program",
             percent:
-              writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
-            message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
-            pagesWritten: i,
+              writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
+            message: `Writing ${budName} firmware (${i + 1}/${pages.length} pages)…`,
+            pagesWritten: i + 1,
             pagesTotal: pages.length,
           });
-          await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
-        }
-        checkAbort();
-        if (!race.transport.connected) {
-          throw new Error(LINK_DROPPED_MSG);
-        }
-        try {
-          const resp = isPartner
-            ? await race.relayRaceFrame(
-                frame,
-                activePeer,
-                RACE_CMD.STORAGE_PAGE_PROGRAM,
-                RACE_TYPE_RESPONSE,
-                9000,
-                (f) => {
-                  if (f.payload.length < 7) return true;
-                  const rdv = new DataView(
-                    f.payload.buffer,
-                    f.payload.byteOffset,
-                    f.payload.byteLength,
-                  );
-                  return rdv.getUint32(3, true) === pg.addr >>> 0;
-                },
-              )
-            : await race.request(
-                frame,
-                (f) => {
-                  if (
-                    f.cmd !== RACE_CMD.STORAGE_PAGE_PROGRAM ||
-                    f.type !== RACE_TYPE_RESPONSE
-                  ) {
-                    return false;
-                  }
-                  if (f.payload.length < 7) return true;
-                  const rdv = new DataView(
-                    f.payload.buffer,
-                    f.payload.byteOffset,
-                    f.payload.byteLength,
-                  );
-                  return rdv.getUint32(3, true) === pg.addr >>> 0;
-                },
-                7000,
-              );
-          const count = resp.payload.length >= 3 ? resp.payload[2] : 1;
-          if (
-            (resp.payload.length === 0 || is1562OkStatus(resp.payload[0])) &&
-            count > 0
-          ) {
-            ok = true;
-            break;
-          }
-          lastErr =
-            count === 0
-              ? "write queue full"
-              : `status 0x${resp.payload[0].toString(16)}`;
-        } catch (e) {
-          if (signal?.aborted) throw e;
-          if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
-          }
-          if (isPartner && e instanceof PartnerRelayRejectedError) {
-            await refreshPartnerPeer();
-          }
-          lastErr = e instanceof Error ? e.message : String(e);
         }
       }
-      if (!ok) {
-        throw new Error(
-          `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
-        );
-      }
-      if (i % 16 === 0 || i + 1 === pages.length) {
-        onProgress({
-          stage: "program",
-          percent:
-            writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
-          message: `Writing ${budName} firmware (${i + 1}/${pages.length} pages)…`,
-          pagesWritten: i + 1,
-          pagesTotal: pages.length,
-        });
-      }
+    };
+    await writeRange(plan.firstSector, sectors, plan.firstPage, pages.length);
+    if (resumed) {
+      // The first sector holds the SHA-256 of everything after it. Writing it again, last,
+      // makes the bud's own check below prove that this exact file is on this exact bud, no
+      // matter which bud answered the reads above. The last sector alone can't prove that:
+      // the S65 left and right packages end in the same 4 KB.
+      const inFirstSector = pages.filter((p) => p.addr < part.startAddr + SECTOR).length;
+      onProgress({
+        stage: "program",
+        percent: basePct + spanPct - 3,
+        message: `Finishing the ${budName} copy…`,
+      });
+      finishing = true;
+      await writeRange(0, 1, 0, inFirstSector);
     }
 
     // Integrity check (`0x1C01`: [count=1, recipient, storageType])
@@ -1070,6 +1295,7 @@ export async function flashHr1562TwsFota(
       percent: basePct + spanPct - 2,
       message: `Verifying ${budName} staged firmware SHA-256…`,
     });
+    await requireSameBud();
     const checkResp = await sendBudCmd(
       isPartner,
       `Verify ${budName} integrity`,
@@ -1079,10 +1305,25 @@ export async function flashHr1562TwsFota(
       30000,
     );
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
+      if (resumed) {
+        rejectStagedCopy(data, budName);
+        // A swap can be why the check failed.
+        await requireSameBud();
+        onProgress({
+          stage: "start-transaction",
+          percent: basePct,
+          message: `The continued copy on the ${budName} did not pass its check. Writing it again from the start…`,
+        });
+        return flashSingleSide(isPartner, data, budName, basePct, spanPct, false);
+      }
       throw new Error(
         `${budName} rejected its staged firmware integrity check (status 0x${(checkResp.payload[0] ?? 0xff).toString(16)}).`,
       );
     }
+
+    // An older complete package on the other bud passes the check too, if the buds swapped.
+    await requireSameBud();
+    acceptStagedCopy(data, budName);
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(
@@ -1099,19 +1340,36 @@ export async function flashHr1562TwsFota(
       );
     }
 
+    // Firmware may keep the ready state in the first page. The page says nothing after that.
+    if (await holdsFirstPage()) holdsFile[who] = holdsFirstPage;
+    else delete holdsFile[who];
+
     return part;
   };
 
   // Flash Agent (2% -> 49%), refresh 0x0D00 peer ID, then Partner over 0x0D01 relay (50% -> 97%)
   const agentPart = await flashSingleSide(false, agentData, agentLabel, 2, 47);
   await refreshPartnerPeer();
-  const partnerPart = await flashSingleSide(
-    true,
-    partnerData,
-    partnerLabel,
-    50,
-    47,
-  );
+  checkAbort();
+  await requireSameBud();
+  // The other bud can drop off while the first one is written, which takes minutes. Wait for
+  // it and carry on from what it already has.
+  const flashPartner = async (returnsLeft: number): Promise<Partition1562Info> => {
+    try {
+      return await flashSingleSide(true, partnerData, partnerLabel, 50, 47);
+    } catch (e) {
+      if (!(e instanceof PartnerLostError) || returnsLeft === 0) throw e;
+      if (signal?.aborted || !race.transport.connected) throw e;
+      // Without either way to recognise the connected bud afterwards, waiting is no use.
+      if (!firstSide && !holdsFile.agent) throw e;
+      partnerWasLost = true;
+      await waitForPartner();
+      await requireSameBud();
+      return flashPartner(returnsLeft - 1);
+    }
+  };
+  const partnerPart = await flashPartner(2);
+  checkAbort();
 
   onProgress({
     stage: "ready-to-commit",
@@ -1119,7 +1377,54 @@ export async function flashHr1562TwsFota(
     message: "Staged & verified on both HR buds. Committing…",
   });
 
+  /** Last look before anything is installed. */
+  const requireBothReady = async (): Promise<void> => {
+    checkAbort();
+    const sure = await requireSameBud();
+    if (sure && !partnerWasLost) return;
+    // Roles may have moved, even there and back: let both buds check their copy again.
+    for (const [isPartner, part, label] of [
+      [false, agentPart, agentLabel],
+      [true, partnerPart, partnerLabel],
+    ] as const) {
+      const status = await sendBudCmd(
+        isPartner,
+        `Verify ${label} integrity`,
+        RACE_CMD.FOTA_INTEGRITY_CHECK,
+        new Uint8Array([0x01, part.recipient, part.storageType]),
+        RACE_TYPE_INDICATION,
+        30000,
+      ).then(
+        (r) => r.payload[0] ?? 0xff,
+        async (e) => {
+          checkAbort();
+          // It passed once. That still counts if nothing went missing since.
+          const missing = partnerWasLost || !race.transport.connected;
+          if (!missing && (!isPartner || (await partnerAnswers()))) return 0;
+          throw new Error(
+            `The ${label} did not answer the last check before installing, so Studio stopped. Nothing was installed. ` +
+              "Take both buds out of the case, reconnect and start the update again.",
+            { cause: e },
+          );
+        },
+      );
+      if (status !== 0) {
+        throw new Error(
+          `The ${label} did not pass the last check before installing, so Studio stopped. Nothing was installed. ` +
+            "Take both buds out of the case, reconnect and start the update again.",
+        );
+      }
+      checkAbort();
+    }
+  };
+
   const commit = async () => {
+    try {
+      await requireBothReady();
+    } catch (e) {
+      // A dead link gets its own message below, which says that nothing was sent.
+      if (race.transport.connected) throw e;
+    }
     onProgress({
       stage: "committing",
       percent: 99,
@@ -1435,7 +1740,7 @@ export async function flashHrTwsFota(
       agentData,
       partnerData,
       probe.peer,
-      { signal, onProgress, agentLabel, partnerLabel },
+      { signal, onProgress, agentLabel, partnerLabel, agentSide: probe.agentSide },
     );
     return { protocol: "ab1562", agentSide: probe.agentSide, commit };
   }
@@ -1627,6 +1932,12 @@ export class DemoHrRaceTransport implements ByteTransport {
   readonly agentSide: "left" | "right";
   readonly protocol: HrFotaProtocol | null;
   readonly failPartnerIntegrity: boolean;
+  /** Test hook: answer this many integrity checks with a failure first. */
+  failIntegrityChecks = 0;
+  /** Test hook: drop the link when this many page writes have been accepted. */
+  dropAfterWrites: number | null = null;
+  /** Page writes accepted, per bud (test hook). */
+  readonly pageWrites = { agent: 0, partner: 0 };
 
   constructor(opts?: {
     chipName?: string;
@@ -1821,6 +2132,7 @@ export class DemoHrRaceTransport implements ByteTransport {
       );
       const addr = dv.getUint32(3, true);
       erased.push(addr);
+      for (let a = addr; a < addr + SECTOR; a += 256) flash.delete(a);
       const p = new Uint8Array(12);
       const rdv = new DataView(p.buffer);
       p[0] = 0x00;
@@ -1883,12 +2195,35 @@ export class DemoHrRaceTransport implements ByteTransport {
         const page = payload.slice(o + 5, o + 261);
         flash.set(addr, page);
         rdv.setUint32(3 + i * 4, addr, true);
+        this.pageWrites[isPartner ? "partner" : "agent"]++;
+      }
+      if (this.dropAfterWrites !== null && --this.dropAfterWrites <= 0) {
+        this.dropAfterWrites = null;
+        void this.close();
+        return null;
       }
       return buildRaceFrame(
         RACE_CMD.STORAGE_PAGE_PROGRAM,
         resp,
         RACE_TYPE_RESPONSE,
       );
+    }
+
+    if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
+      const addr = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength,
+      ).getUint32(2, true);
+      // Reads use the plain flash offset, writes the mapped address (partBase).
+      const page =
+        flash.get(((partBase & 0xff000000) | addr) >>> 0) ??
+        new Uint8Array(256).fill(0xff);
+      const p = new Uint8Array(8 + 256);
+      p[1] = payload[0];
+      new DataView(p.buffer).setUint32(4, addr, true);
+      p.set(page, 8);
+      return buildRaceFrame(RACE_CMD.STORAGE_PAGE_READ, p, RACE_TYPE_RESPONSE);
     }
 
     if (cmd === RACE_CMD.STORAGE_PARTITION_SHA256) {
@@ -1903,8 +2238,10 @@ export class DemoHrRaceTransport implements ByteTransport {
     if (cmd === RACE_CMD.FOTA_INTEGRITY_CHECK) {
       const checkingPartner =
         isPartner || (payload.length >= 2 && payload[1] === 1);
+      const failOnce = this.failIntegrityChecks > 0;
+      if (failOnce) this.failIntegrityChecks--;
       const status =
-        checkingPartner && this.failPartnerIntegrity ? 0x02 : 0x00;
+        failOnce || (checkingPartner && this.failPartnerIntegrity) ? 0x02 : 0x00;
       return buildRaceFrame(
         RACE_CMD.FOTA_INTEGRITY_CHECK,
         new Uint8Array([status, 0x01, payload[1] ?? 0, payload[2] ?? 0]),
@@ -1993,6 +2330,11 @@ export class DemoHrRaceTransport implements ByteTransport {
     if (!this.connected) return;
     this.connected = false;
     for (const cb of this.discCbs) cb();
+  }
+
+  /** Bring the link back up with the flash contents kept, like a reconnect (test hook). */
+  reopen(): void {
+    this.connected = true;
   }
 }
 

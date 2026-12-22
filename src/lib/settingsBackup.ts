@@ -305,6 +305,16 @@ export function backupSettingsFromCurrent(current: YfySettings): SettingsBackupS
 }
 
 /**
+ * One slow answer must not cost the user the backup: in AR-M9V9CK it arrived 0.1 s after
+ * the timeout. Reading is harmless, so ask a second time before giving up.
+ */
+async function readCurrentSettings(yfy: YfyDevice): Promise<YfySettings> {
+  const current = (await yfy.readSettings()) ?? (await yfy.readSettings());
+  if (!current) throw new Error("Could not read current settings from earbuds.");
+  return current;
+}
+
+/**
  * Capture a portable JSON snapshot of all user-configurable TigerBuilder / Airoha settings,
  * Pro DSP NVKEYs, Bluetooth name, and saved custom PEQ slots.
  */
@@ -314,10 +324,7 @@ export async function captureYfySettingsBackup(
   peq: PeqController,
   info: DeviceInfo,
 ): Promise<SettingsBackupSnapshot> {
-  const current = await yfy.readSettings();
-  if (!current) {
-    throw new Error("Could not read current settings from earbuds.");
-  }
+  const current = await readCurrentSettings(yfy);
 
   const chipFamily = await peq.resolveChipFamily();
   const s = backupSettingsFromCurrent(current);
@@ -686,10 +693,7 @@ async function restoreSettings(
   peq: PeqController,
   options: RestoreBackupOptions,
 ): Promise<RestoreBackupResult> {
-  let current = await yfy.readSettings();
-  if (!current) {
-    throw new Error("Could not read current settings from earbuds.");
-  }
+  let current = await readCurrentSettings(yfy);
 
   const restored: string[] = [];
   const unchanged: string[] = [];

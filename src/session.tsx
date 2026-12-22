@@ -20,6 +20,12 @@ import {
   type BridgeDeviceInfo,
 } from "./lib/bridge";
 import {
+  ECHO_NOTE,
+  EchoWatch,
+  describeBridgeEndpoint,
+  describeBridgeProbe,
+} from "./lib/connectTrace";
+import {
   DemoTransport,
   WebBluetoothRaceTransport,
   type BleScanMode,
@@ -29,6 +35,7 @@ import {
   type DemoFirmwareProfile,
   type WebSerialSupport,
 } from "./lib/transport";
+import { keepScreenAwake } from "./lib/wakeLock";
 import {
   YfyDevice,
   type DeviceInfo,
@@ -227,13 +234,15 @@ export interface ConnectFailure {
 }
 
 /**
- * The device list a plain "Connect via BLE" opens. Phones start with the list filtered
- * to earbuds, because an unfiltered Bluefy or Android list shows every speaker, phone
- * and genuine AirPods in range; computers keep the full list (Bluetooth there is the
- * fallback path, and its users already know the earbuds' name).
+ * The device list a plain "Connect via BLE" opens. Android starts with the list filtered
+ * to earbuds, because the unfiltered one shows every speaker, phone and genuine AirPods in
+ * range. iPhone and iPad (Bluefy) start with the full list: in problem reports the filtered
+ * list there never led to a picked device, also for people who saw their earbuds in the
+ * full one. Computers keep the full list too (Bluetooth there is the fallback path, and its
+ * users already know the earbuds' name).
  */
 export function defaultBleScan(os: HostEnv["os"]): BleScanMode {
-  return os === "ios" || os === "android" ? "filtered" : "all";
+  return os === "android" ? "filtered" : "all";
 }
 
 interface SessionContextValue {
@@ -336,9 +345,13 @@ class LeasedTransport implements ByteTransport {
   readonly name: string;
   private offs = new Set<() => void>();
 
-  constructor(private readonly inner: ByteTransport) {
+  constructor(
+    private readonly inner: ByteTransport,
+    private readonly echo?: EchoWatch,
+  ) {
     this.kind = inner.kind;
     this.name = inner.name;
+    if (echo) this.track(inner.onData((chunk) => echo.noteReceived(chunk)));
   }
 
   get connected(): boolean {
@@ -362,6 +375,7 @@ class LeasedTransport implements ByteTransport {
   }
 
   write(data: Uint8Array): Promise<void> {
+    this.echo?.noteSent(data);
     return this.inner.write(data);
   }
 
@@ -401,7 +415,7 @@ export function formatAutoHandshakeError(
       ? " On macOS, IOBluetooth misreads Huilian’s SL_SPP SDP record (opening RFCOMM channel 1 / Handsfree instead of channel 3), causing all handshakes to time out. Connect via macOS Bridge opens the right channel."
       : "";
   return (
-    "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), or HR (BullSuper) handshake, so nothing was modified. " +
+    "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), HR (BullSuper) or Bluetrum handshake, so nothing was modified. " +
     "Check that both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone." +
     macSppNote +
     (failures.length ? `\n${failures.join("\n")}` : "")
@@ -788,6 +802,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           if (!chosenId) {
             const probe = await probeLocalBridge();
             reportLog.noteBridgeDevices(probe.devices);
+            reportLog.event("connect.bridge-list", describeBridgeProbe(probe.version, probe.devices));
             setBridgeDetected({
               version: probe.version,
               deviceCount: probe.devices.length,
@@ -815,16 +830,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           transport = bridgeTransport;
           closer = () => bridgeTransport.close();
           linkOpened = true;
+          reportLog.event("connect.opened", `bridge ${describeBridgeEndpoint(bridgeTransport)}`);
           if (bridgeTransport.protocol === "huilian") {
             next = await openHuilian(bridgeTransport, bridgeTransport.name);
           } else if (bridgeTransport.protocol === "airoha") {
             next = await openYfy(bridgeTransport, bridgeTransport.name);
           } else {
             const failures: string[] = [];
+            const echo = new EchoWatch();
             let found: Session | null = null;
             for (const chip of ["huilian", "hr", "bluetrum", "yfy"] as Chipset[]) {
               if (!bridgeTransport.connected) break;
-              const lease = new LeasedTransport(bridgeTransport);
+              const lease = new LeasedTransport(bridgeTransport, echo);
               try {
                 found =
                   chip === "huilian"
@@ -844,6 +861,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               }
             }
             if (!found) {
+              if (echo.echoing) failures.unshift(ECHO_NOTE);
               throw new Error(
                 "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum, or TigerBuilder (YFY).\n" +
                   failures.join("\n"),
@@ -883,15 +901,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           transport = auto.transport;
           closer = () => auto.transport.close();
           linkOpened = true;
+          reportLog.event("connect.opened", `serial ${auto.hint} entry`);
           const order: Chipset[] =
             auto.hint === "spp"
               ? ["huilian", "hr", "bluetrum", "yfy"]
               : ["yfy", "huilian", "hr", "bluetrum"];
           const failures: string[] = [];
+          const echo = new EchoWatch();
           let found: Session | null = null;
           for (const chip of order) {
             if (!auto.transport.connected) break;
-            const lease = new LeasedTransport(auto.transport);
+            const lease = new LeasedTransport(auto.transport, echo);
             try {
               found =
                 chip === "huilian"
@@ -908,6 +928,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             }
           }
           if (!found) {
+            if (echo.echoing) failures.unshift(ECHO_NOTE);
             throw new Error(formatAutoHandshakeError(auto.hint, failures));
           }
           next = found;
@@ -1248,6 +1269,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [fotaLock]);
+  useEffect(() => (fotaLock ? keepScreenAwake() : undefined), [fotaLock]);
 
   // On macOS, detect an already-running local AirReps Bridge once on mount & window focus
   // so clicking the primary Connect button routes straight through Bridge instead of hitting

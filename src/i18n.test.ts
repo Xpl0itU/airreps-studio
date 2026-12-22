@@ -142,6 +142,14 @@ describe("i18n dictionary & helpers", () => {
     expect(translate("zh", "extras.infoCharging", { sides: "L / R" })).toBe("充电中 L / R");
   });
 
+  it("says a refused EQ preview is not a refused curve, and that saving still works", () => {
+    for (const locale of ["en", "zh"] as const) {
+      const body = translate(locale, "eq.rejectedCurveBody");
+      expect(body).toMatch(locale === "en" ? /save the curve to a slot/ : /保存到槽位/);
+      expect(translate(locale, "eq.rejectedCurve")).not.toMatch(/rejected the EQ curve|拒绝了该 EQ/);
+    }
+  });
+
   it("uses idiomatic Simplified Chinese AirReps terminology", () => {
     expect(MESSAGES.zh["chipset.tigerbuilder"]).toBe("悦虎 (TigerBuilder)");
     expect(MESSAGES.zh["chipset.huilian"]).toBe("慧联 (Huilian)");

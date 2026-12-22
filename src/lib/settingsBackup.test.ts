@@ -145,6 +145,25 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     await dstRace.close();
   });
 
+  it("asks for the settings a second time when the first answer came too late", async () => {
+    const race = new RaceClient(new DemoTransport("865.8"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { info } = await yfy.handshakeAndRead();
+    const read = vi.spyOn(yfy, "readSettings").mockResolvedValueOnce(null);
+    const backup = await captureYfySettingsBackup(yfy, race, peq, info);
+    expect(backup.format).toBe(SETTINGS_BACKUP_FORMAT);
+    expect(read).toHaveBeenCalledTimes(2);
+
+    read.mockResolvedValueOnce(null);
+    await expect(restoreYfySettingsBackup(backup, yfy, race, peq)).resolves.toMatchObject({ failed: [] });
+
+    read.mockResolvedValue(null);
+    await expect(captureYfySettingsBackup(yfy, race, peq, info)).rejects.toThrow(
+      "Could not read current settings",
+    );
+  });
+
   it("skips raw custom PEQ NVKEY writes when backup chipFamily mismatches target device", async () => {
     const transport = new DemoTransport("865.8");
     const race = new RaceClient(transport);

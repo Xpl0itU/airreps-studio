@@ -994,6 +994,9 @@ export class HuilianClient {
       entry = { cmdByte, resolve, reject, timer };
       this.waiters.push(entry);
     });
+    // A stalled write can outlast the timeout. Observe that rejection right away; the
+    // caller still gets it once the write settles.
+    void p.catch(() => {});
     this.emitLog("TX", bytes);
     try {
       await this.transport.write(bytes);
@@ -1194,14 +1197,27 @@ export class HuilianClient {
     return decodeHuilianBatteryPayload(this.data(resp));
   }
 
+  /**
+   * Set an on/off switch. The frame names the state it wants, so repeating it is harmless:
+   * in AR-RG7G4W one `C0 87` answer never came and the same change worked on a second press.
+   */
+  private async writeSwitch(hex: string): Promise<void> {
+    try {
+      await this.sendHex(hex);
+    } catch (e) {
+      if (!isHuilianTimeout(e) || !this.transport.connected) throw e;
+      await this.sendHex(hex);
+    }
+  }
+
   async setPopup(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0600101" : "C0600102");
+    await this.writeSwitch(enabled ? "C0600101" : "C0600102");
   }
 
   async setVoiceWake(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0620101" : "C0620100");
+    await this.writeSwitch(enabled ? "C0620101" : "C0620100");
   }
 
   async setBluetoothName(name: string): Promise<void> {
@@ -1220,7 +1236,7 @@ export class HuilianClient {
 
   async setInEar(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0650101" : "C0650100");
+    await this.writeSwitch(enabled ? "C0650101" : "C0650100");
   }
 
   async setAudioPreset(code: number): Promise<void> {
@@ -1230,7 +1246,7 @@ export class HuilianClient {
 
   async setGameMode(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0670101" : "C0670100");
+    await this.writeSwitch(enabled ? "C0670101" : "C0670100");
   }
 
   async setSpatialMode(mode: HuilianSpatialMode): Promise<void> {
@@ -1323,17 +1339,17 @@ export class HuilianClient {
 
   async setPersonalizedVolume(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0850101" : "C0850100");
+    await this.writeSwitch(enabled ? "C0850101" : "C0850100");
   }
 
   async setConversationAwareness(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0860101" : "C0860100");
+    await this.writeSwitch(enabled ? "C0860101" : "C0860100");
   }
 
   async setLoudSoundReduction(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.sendHex(enabled ? "C0870101" : "C0870100");
+    await this.writeSwitch(enabled ? "C0870101" : "C0870100");
   }
 
   /**

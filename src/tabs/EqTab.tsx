@@ -188,7 +188,10 @@ export function EqTab() {
         }
       );
       if (ok) setLastApplied(`${session?.id ?? "none"}:${sig}`);
-      else if (ok === false) toast({ tone: "warning", title: t("eq.rejectedCurve") });
+      else if (ok === false) {
+        // In AR-ZG6GQW the preview was refused while saving the same curve worked.
+        toast({ tone: "warning", title: t("eq.rejectedCurve"), body: t("eq.rejectedCurveBody") });
+      }
     },
     [act, appliedBands, canApply, hlCaps, session?.id, signature, toast, t]
   );

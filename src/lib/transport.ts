@@ -203,6 +203,30 @@ if (import.meta.hot) {
   import.meta.hot.dispose(closeAllTransports);
 }
 
+/** Serial ports being closed right now, so a quick reconnect waits for the close to finish. */
+const closingPorts = new WeakMap<SerialPortLike, Promise<boolean>>();
+
+/**
+ * Close a serial port. Resolves to whether there was an open port to close; never throws.
+ *
+ * Chromium keeps a port open after the Bluetooth link drops: `readable` and `writable`
+ * both turn null, yet `open()` answers "The port is already open." until `close()` ran.
+ */
+function closeSerialPort(port: SerialPortLike): Promise<boolean> {
+  const running = closingPorts.get(port);
+  if (running) return running;
+  // Started from a promise callback, so the entry below is always set before it is removed.
+  const task = Promise.resolve()
+    .then(() => port.close())
+    .then(
+      () => true,
+      () => false, // Never opened, or already closed.
+    )
+    .finally(() => closingPorts.delete(port));
+  closingPorts.set(port, task);
+  return task;
+}
+
 /**
  * Opens a Bluetooth Classic RFCOMM channel directly from Chrome/Edge desktop
  * using the Web Serial Bluetooth RFCOMM API (Chrome 117+).
@@ -217,6 +241,8 @@ export class WebSerialTransport implements ByteTransport {
   private discListeners = new Set<() => void>();
   private _connected = false;
   private closing = false;
+  /** This transport let go of its port. A later session may have reopened the same port object. */
+  private portReleased = false;
 
   private constructor(port: SerialPortLike, name: string) {
     this.port = port;
@@ -239,13 +265,8 @@ export class WebSerialTransport implements ByteTransport {
       }
       activeGlobalTransport = null;
     }
-    if (port.readable || port.writable) {
-      try {
-        await port.close();
-        await new Promise((r) => setTimeout(r, 250));
-      } catch {
-        // ignore stale close error
-      }
+    if (port.readable || port.writable || closingPorts.has(port)) {
+      if (await closeSerialPort(port)) await new Promise((r) => setTimeout(r, 250));
     }
     let lastErr: unknown;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -255,6 +276,8 @@ export class WebSerialTransport implements ByteTransport {
       } catch (e) {
         lastErr = e;
         if (attempt === 0) {
+          // A dropped port looks closed (no streams) but the browser can still hold it open.
+          if (e instanceof Error && e.name === "InvalidStateError") await closeSerialPort(port);
           await new Promise((r) => setTimeout(r, 350));
         }
       }
@@ -390,9 +413,18 @@ export class WebSerialTransport implements ByteTransport {
         // Expected on close or link drop.
       } finally {
         this.port.removeEventListener?.("disconnect", onPortDisconnect);
+        // After a link drop nobody calls close(), and the browser would keep the Bluetooth
+        // channel busy for this page, other tabs and the macOS Bridge.
+        if (!this.closing) void this.releasePort();
         this.handleDisconnect();
       }
     })();
+  }
+
+  private async releasePort(): Promise<void> {
+    if (this.portReleased) return;
+    await closeSerialPort(this.port);
+    this.portReleased = true;
   }
 
   private handleDisconnect(): void {
@@ -437,11 +469,7 @@ export class WebSerialTransport implements ByteTransport {
     } catch {
       // ignore
     }
-    try {
-      await this.port.close();
-    } catch {
-      // ignore
-    }
+    await this.releasePort();
     this.handleDisconnect();
   }
 }
@@ -473,6 +501,7 @@ export type BleScanMode = "filtered" | "all";
  * the 128-bit Airoha UUID alone takes 18 of the 31 advertising bytes. That is why the
  * UI always keeps "Show all devices" one tap away. Genuine AirPods can match the name
  * prefix; picking one ends in the "no control service" guidance, not a hang.
+ * Not used on iPhone and iPad: in Bluefy this list never led to a picked device.
  */
 export const BLE_SCAN_FILTERS: ReadonlyArray<{
   services?: string[];
@@ -497,7 +526,20 @@ class BleStageTimeoutError extends ConnectError {
 function bleRetryHint(os: HostOs): string {
   return os === "macos"
     ? "On macOS, some AB1562AE units (like Pro 2 V5.2 TB) stall inside Web Bluetooth gatt.connect(); Connect via macOS Bridge avoids this. To retry BLE, first disconnect the earbuds in macOS Bluetooth settings or open the case in pairing mode."
-    : "Put the earbuds in pairing mode (both buds in the case, lid open) or disconnect them in this device’s Bluetooth settings, then retry.";
+    : os === "ios"
+      ? "Take both earbuds out of the case, disconnect them in iOS Settings → Bluetooth (tap ⓘ), then retry."
+      : "Put the earbuds in pairing mode (both buds in the case, lid open) or disconnect them in this device’s Bluetooth settings, then retry.";
+}
+
+/**
+ * What kind of row was picked, without the name itself: it tells a wrong pick from earbuds
+ * that would not connect, and goes into problem reports.
+ */
+function pickedDeviceNote(name: string | null | undefined): string {
+  if (!name?.trim()) return "The picked device has no name.";
+  return /^airpods/i.test(name.trim())
+    ? "The picked device is named like AirPods."
+    : "The picked device is not named like AirPods.";
 }
 
 function withStageTimeout<T>(
@@ -630,7 +672,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     // puts in its advertisement, and nothing guarantees these earbuds advertise either
     // field Studio could filter on: the 128-bit Airoha service UUID alone takes 18 of the
     // 31 advertising bytes, the Bluetooth name is user-editable (Studio renames it), and a
-    // connected pair may advertise no name at all. `filtered` is offered first on phones,
+    // connected pair may advertise no name at all. `filtered` is offered first on Android,
     // where the unfiltered list is full of speakers, phones and genuine AirPods; the UI
     // keeps "Show all devices" one tap away for earbuds the filter misses.
     let device: Awaited<ReturnType<NavigatorBluetoothLike["requestDevice"]>>;
@@ -690,7 +732,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         () => gatt.disconnect(),
         "ble-connect",
         `BLE GATT connection timed out after ${timeoutSec}s while waiting for the browser to connect (before Airoha service discovery). ` +
-          bleRetryHint(os),
+          `${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
         (lateServer) => lateServer.disconnect(),
       );
     } catch (e) {
@@ -701,13 +743,13 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       if (code !== null) {
         throw new ConnectError(
           "ble-connect",
-          `Could not open a Bluetooth LE connection to that device (Bluefy code ${code}). ${bleRetryHint(os)}`,
+          `Could not open a Bluetooth LE connection to that device (Bluefy code ${code}). ${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
         );
       }
       const msg = e instanceof Error ? e.message : String(e);
       throw new ConnectError(
         "ble-connect",
-        `BLE GATT connection failed: ${msg}. ${bleRetryHint(os)}`,
+        `BLE GATT connection failed: ${msg}. ${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
       );
     }
     try {

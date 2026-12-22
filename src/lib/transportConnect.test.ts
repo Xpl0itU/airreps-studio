@@ -97,6 +97,37 @@ describe("connect failures carry their reason", () => {
     expect(classifyConnectError(e)).toBe("picker-dismissed");
   });
 
+  it("notes what kind of row was picked on iPhone, without the device name", async () => {
+    for (const [name, note] of [
+      ["AirPods Max von Kim", "is named like AirPods"],
+      ["Kitchen Speaker", "is not named like AirPods"],
+      [undefined, "has no name"],
+    ] as const) {
+      vi.stubGlobal("navigator", {
+        ...IPHONE_BLUEFY,
+        bluetooth: {
+          requestDevice: async () => ({
+            name,
+            gatt: {
+              connected: false,
+              connect: async () => {
+                throw "2";
+              },
+              disconnect: () => {},
+            },
+            addEventListener: () => {},
+            removeEventListener: () => {},
+          }),
+        },
+      });
+      const e = (await failure(() => WebBluetoothRaceTransport.connect())) as Error;
+      expect(classifyConnectError(e)).toBe("ble-connect");
+      expect(e.message).toContain(note);
+      expect(e.message).toContain("out of the case");
+      expect(e.message).not.toMatch(/Kim|Kitchen|lid open/);
+    }
+  });
+
   it("filters the device list to earbuds when asked, and only then", async () => {
     let options: Record<string, unknown> | null = null;
     vi.stubGlobal("navigator", {
@@ -251,5 +282,126 @@ describe("connect failures carry their reason", () => {
     vi.stubGlobal("navigator", { ...WINDOWS });
     const e = await failure(() => WebSerialTransport.connect());
     expect(classifyConnectError(e)).toBe("unsupported");
+  });
+});
+
+/**
+ * A Web Serial port that behaves like Chromium's: one object per device, `readable` and
+ * `writable` are null once the link dropped, and the port still counts as open until
+ * `close()` (third_party/blink/renderer/modules/serial/serial_port.cc).
+ */
+class FakeSerialPort {
+  isOpen = false;
+  closes = 0;
+  readable: ReadableStream<Uint8Array> | null = null;
+  writable: WritableStream<Uint8Array> | null = null;
+  private controller: ReadableStreamDefaultController<Uint8Array> | null = null;
+
+  async open(): Promise<void> {
+    if (this.isOpen) throw new DOMException("The port is already open.", "InvalidStateError");
+    this.isOpen = true;
+    this.readable = new ReadableStream<Uint8Array>({
+      start: (c) => {
+        this.controller = c;
+      },
+    });
+    this.writable = new WritableStream<Uint8Array>();
+  }
+
+  async close(): Promise<void> {
+    if (!this.isOpen) {
+      throw new DOMException("The port is already closed.", "InvalidStateError");
+    }
+    this.closes++;
+    this.isOpen = false;
+    this.readable = null;
+    this.writable = null;
+  }
+
+  /** The earbuds went back in the case or out of range. */
+  drop(): void {
+    const c = this.controller;
+    this.readable = null;
+    this.writable = null;
+    c?.error(new DOMException("The device has been lost.", "NetworkError"));
+  }
+
+  getInfo() {
+    return { bluetoothServiceClassId: AIROHA_RACE_SPP_UUID };
+  }
+}
+
+describe("Web Serial port lifecycle", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  function stubSerial(port: FakeSerialPort) {
+    vi.stubGlobal("window", { isSecureContext: true });
+    vi.stubGlobal("navigator", {
+      ...WINDOWS,
+      serial: { requestPort: async () => port },
+    });
+  }
+
+  it("lets go of the port when the link drops, so the next connect can open it", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    const first = await WebSerialTransport.connect();
+    const dropped = new Promise<void>((resolve) => first.onDisconnect(resolve));
+    port.drop();
+    await dropped;
+    expect(port.closes).toBe(1);
+
+    const second = await WebSerialTransport.connect();
+    expect(second.connected).toBe(true);
+    // Late clean-up of the dropped session must not close the port under the new one.
+    await first.close();
+    expect(port.isOpen).toBe(true);
+    await second.close();
+    expect(port.isOpen).toBe(false);
+  });
+
+  it("closes a port left open by a drop before opening it again", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    await port.open();
+    port.drop();
+    const transport = await WebSerialTransport.connect();
+    expect(port.closes).toBe(1);
+    expect(transport.connected).toBe(true);
+    await transport.close();
+  });
+
+  it("leaves a newer session's port alone when its own close was refused", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    const first = await WebSerialTransport.connect();
+    const working = port.close.bind(port);
+    port.close = async () => {
+      throw new Error("port is busy");
+    };
+    const dropped = new Promise<void>((resolve) => first.onDisconnect(resolve));
+    port.drop();
+    await dropped;
+    port.close = working;
+    const second = await WebSerialTransport.connect();
+    await first.close();
+    expect(port.isOpen).toBe(true);
+    await second.close();
+  });
+
+  it("closes the port again next time when one close failed outright", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    await port.open();
+    port.drop();
+    const working = port.close.bind(port);
+    port.close = () => {
+      throw new Error("port is busy");
+    };
+    await failure(() => WebSerialTransport.connect());
+    port.close = working;
+    const transport = await WebSerialTransport.connect();
+    expect(transport.connected).toBe(true);
+    await transport.close();
   });
 });

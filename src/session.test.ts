@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatAutoHandshakeError, parseDemoQuery } from "./session";
+import { defaultBleScan, formatAutoHandshakeError, parseDemoQuery } from "./session";
+
+describe("defaultBleScan", () => {
+  it("filters the first device list on Android only", () => {
+    expect(defaultBleScan("android")).toBe("filtered");
+    for (const os of ["ios", "macos", "windows", "linux", "chromeos", "unknown"] as const) {
+      expect(defaultBleScan(os), os).toBe("all");
+    }
+  });
+});
 
 describe("parseDemoQuery", () => {
   it("returns null when demo param is absent or disabled", () => {
@@ -47,6 +56,11 @@ describe("formatAutoHandshakeError", () => {
     // The way out on a Mac is the Bridge, not another operating system.
     expect(msg).toContain("Connect via macOS Bridge");
     expect(msg).not.toMatch(/Windows|Linux|Android/);
+  });
+
+  it("names all four families it tried", () => {
+    const msg = formatAutoHandshakeError("spp", [], false);
+    for (const family of ["TigerBuilder", "Huilian", "HR", "Bluetrum"]) expect(msg).toContain(family);
   });
 
   it("omits macOS SL_SPP note on non-macOS hosts or Airoha ports", () => {

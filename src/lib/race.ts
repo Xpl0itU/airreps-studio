@@ -961,6 +961,16 @@ export class RaceClient {
    * then falls back to NVKEY `0xF2B5` (`FotaStage_00_GetAudioChannel` on AB1562: byte 1 == 2 -> right, 1 -> left).
    */
   async getAudioChannel(timeoutMs = 1500): Promise<"left" | "right" | null> {
+    return (await this.readAudioChannel(timeoutMs))?.side ?? null;
+  }
+
+  /**
+   * `getAudioChannel` with the command that answered. The two are stored separately, so an
+   * answer from one says nothing about an answer from the other.
+   */
+  async readAudioChannel(
+    timeoutMs = 1500,
+  ): Promise<{ side: "left" | "right"; source: "0x0CD4" | "0xF2B5" } | null> {
     try {
       const resp = await this.request(
         buildRaceFrame(RACE_CMD.GET_AUDIO_CHANNEL),
@@ -972,8 +982,8 @@ export class RaceClient {
       if (resp.payload.length >= 2 && resp.payload[0] === 0) {
         // Only 0 and 1 are defined. Anything else falls through to the NVKEY
         // probe instead of being reported as "left".
-        if (resp.payload[1] === 1) return "right";
-        if (resp.payload[1] === 0) return "left";
+        if (resp.payload[1] === 1) return { side: "right", source: "0x0CD4" };
+        if (resp.payload[1] === 0) return { side: "left", source: "0x0CD4" };
       }
     } catch {
       // Try AB1562 NVKEY 0xF2B5 below
@@ -982,8 +992,8 @@ export class RaceClient {
       const nv = await this.readNvkey(0xf2b5, timeoutMs);
       if (nv && nv.length >= 2) {
         // AB1562FotaControl: packet[9] (nvkey byte[1]) == 2 -> Right, 1 -> Left
-        if (nv[1] === 2) return "right";
-        if (nv[1] === 1) return "left";
+        if (nv[1] === 2) return { side: "right", source: "0xF2B5" };
+        if (nv[1] === 1) return { side: "left", source: "0xF2B5" };
       }
     } catch {
       // Unknown
