@@ -438,9 +438,10 @@ export const H22_LAYOUT_ONLY: MaxLayoutProfile = {
   extTable: H23_OFFICIAL_50.extTable,
 };
 
-// Older H22 builds were reported with the same project and chip but are not
-// .131 upgrade sources in the vendor manifest. Compare the partition boundaries
-// only. A matching layout is never permission to install another build.
+// .31 and .33 were reported with the same project and chip but are not .131 upgrade
+// sources in the vendor manifest. Compare the partition boundaries only. A matching
+// layout is never permission to install another build. (.31 may take the tester build
+// for another reason, see H22_IOS27_TESTER_GUARD.)
 function h22LayoutProfile(version: string | null): MaxLayoutProfile | null {
   const v = normalizeMaxVersion(version);
   if (v === H22_LAYOUT_ONLY.fromVersions[0]) return H22_LAYOUT_ONLY;
@@ -524,6 +525,14 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
  * the two code bytes changed that the H20 tester builds change too. Confirmed on one real .131 headset
  * (#36, comment 7962994568).
  *
+ * .31 is the same code under another number. A real .31 headset returned the vendor's .131
+ * firmware byte for byte: SHA-256 5938770f…0aa13 over flash 0x013000 + 0x11D600 (#36, comment
+ * 7964068360). Its image header names the same CM4 size, which the check below requires.
+ * The settings template (mover 2) may differ: .31 headsets report ANC scene 1, .131 ones scene 2.
+ * The vendor writes the .131 template to both number lines (.23/.123 and .30/.130), so it fits the
+ * hardware, but nobody serves the .31 one, and the texts say so.
+ * .33 was built two months later and stays out.
+ *
  * Kept apart from MAX_GUARD_TARGETS on purpose: it is offered in the tester group, never through a
  * `?tester=` link or the H23 card. The flasher compares the headset with it by itself, after the
  * partition query and before anything is erased. One real .131 headset matched all five checks (#36).
@@ -531,6 +540,7 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
 export const H22_IOS27_TESTER_GUARD: MaxFlashGuard = {
   ...H22_LAYOUT_ONLY,
   id: "h22-152.6.22.131-ios27",
+  fromVersions: ["152.6.22.131", "152.6.22.31"],
   variant: "ios27-byte",
   toVersion: "152.6.22.131",
   headerSha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",

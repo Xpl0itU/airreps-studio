@@ -1409,18 +1409,20 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     id: "h22-22.131-ios27-tester",
     modelId: "max-v3-tb",
     targetProject: "H22",
-    version: "V152.6.22.131.TST1 (AirPods Max H22 .131 · iOS 26/27 pairing)",
+    version: "V152.6.22.131.TST1 (AirPods Max H22 .31/.131 · iOS 26/27 pairing)",
     chip: "AB1561M",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["152.6.22.131"] },
+    // .31 is the same code under another number: a real .31 headset returned the vendor's .131
+    // firmware byte for byte (#36, comment 7964068360). See H22_IOS27_TESTER_GUARD.
+    tester: { fromVersions: ["152.6.22.131", "152.6.22.31"] },
     advisories: ["testerBuildMaxOne"],
     notes:
-      "Test build for AirPods Max with the H22 board on 152.6.22.131 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. One owner confirmed that it pairs with iOS 27 again (#36). To use it with an iPhone and a Mac, forget it on both, then pair the iPhone first and the Mac second.",
+      "Test build for AirPods Max with the H22 board on 152.6.22.131 or 152.6.22.31 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. 152.6.22.31 runs the same code under another number: afterwards the headset shows 152.6.22.131 and uses that version's default noise-cancelling tuning, and there is no official 152.6.22.31 file to go back to. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. One owner confirmed that it pairs with iOS 27 again (#36). To use it with an iPhone and a Mac, forget it on both, then pair the iPhone first and the Mac second.",
     sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
     bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
     features: [
-      "AirPods Max with the H22 board, .131 only",
+      "AirPods Max with the H22 board, .31 and .131",
       "Accepts newer iPhones (iOS 26/27)",
       "Two code bytes changed",
       "Flash layout checked before writing",

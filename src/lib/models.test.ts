@@ -352,7 +352,11 @@ describe("tester builds", () => {
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
-      expect(f.tester!.fromVersions, f.id).toEqual([/V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1]]);
+      expect(f.tester!.fromVersions, f.id).toEqual([
+        /V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1],
+        // The same code under another number, read back from a real headset (#36).
+        ...(f.id === ONE_REAL ? ["152.6.22.31"] : []),
+      ]);
       for (const sha of [f.sha256, f.rightSha256]) {
         if (sha) expect(testerBuildForSha(sha.toUpperCase()), f.id).toBe(f);
       }
@@ -419,11 +423,12 @@ describe("tester builds", () => {
     expect(planYfyFlash({ ...input, testerBaseOk: true })).toMatchObject({ ok: true });
   });
 
-  it("offers the H22 build to .131 headsets only", () => {
+  it("offers the H22 build to .131 and its twin .31 only", () => {
     const h22 = entry("h22-22.131-ios27-tester");
     expect(runsTesterBase(h22, "152.6.22.131")).toBe(true);
-    // Never .31 or .33: the vendor doesn't list those as sources for .131. Never another board.
-    for (const v of ["152.6.22.31", "152.6.22.33", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
+    expect(runsTesterBase(h22, "152.6.22.31")).toBe(true);
+    // Never .33, which is a later build of its own. Never another board.
+    for (const v of ["152.6.22.33", "152.6.22.3", "152.6.22.311", "152.6.20.31", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
       expect(runsTesterBase(h22, v), String(v)).toBe(false);
     }
     // One of a kind: no other catalog entry offers anything for H22.

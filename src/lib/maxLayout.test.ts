@@ -875,9 +875,12 @@ describe("the H22 .131 tester build", () => {
     }
   });
 
-  it("installs on a simulated .131 headset, and only after the layout was read", async () => {
-    const { buds, link, race } = headset();
-    const { commit } = await flashSingleFota(race, file(), 90, options);
+  it.each([131, 31])("installs on a simulated .%i headset, and only after the layout was read", async (from) => {
+    const { buds, link, race } = headset({ ...onH22, version: [152, 6, 22, from] });
+    const { commit } = await flashSingleFota(race, file(), 90, {
+      ...options,
+      expectedDeviceVersion: `152.6.22.${from}`,
+    });
     await commit();
     expect(link.committed).toEqual([{ bud: 0, intact: true }]);
     expect(Buffer.from(buds.flash[0].subarray(0, guard.fileSize)).equals(Buffer.from(file()))).toBe(true);
@@ -893,7 +896,10 @@ describe("the H22 .131 tester build", () => {
   }, 30_000);
 
   it.each<[string, HeaderSpec, string]>([
-    ["another build", { ...onH22, version: [152, 6, 22, 31] }, "152.6.22.31"],
+    ["another build", { ...onH22, version: [152, 6, 22, 33] }, "152.6.22.33"],
+    ["a header that disagrees with the reported version", { ...onH22, version: [152, 6, 22, 31] }, "152.6.22.131"],
+    // A .31 with another image size would not be the build that was read back in #36.
+    ["a .31 of another size", { ...onH22, version: [152, 6, 22, 31], records: DEFAULT_RECORDS }, "152.6.22.31"],
     ["another board", { ...onH22, company: "H23_cc pro max", version: [152, 6, 23, 50] }, "152.6.22.131"],
     ["another image size", { ...onH22, records: DEFAULT_RECORDS }, "152.6.22.131"],
     [
