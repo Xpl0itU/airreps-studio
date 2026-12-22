@@ -22,7 +22,7 @@ import {
   toHex,
 } from "./race";
 import {
-  type OfficialMaxTarget,
+  type MaxFlashGuard,
   evaluateMaxLayout,
   flashOffset,
   readMaxLayout,
@@ -728,13 +728,13 @@ export interface FlashOptions {
    */
   singleProtocol?: "auto" | "ab1562" | "ab1568";
   /**
-   * Install an official AB1561M Max build on a version the vendor's manifest does not list,
+   * Install an AB1561M Max build the vendor's manifest does not offer this headset,
    * only after the headset's own layout matches the package (see `maxLayout.ts`): the
    * pinned package, the partition table at flash 0, the image header at 0x12000 and the
    * FOTA staging partition. Checked after the partition query and before anything is
    * erased; any mismatch or unreadable value refuses the flash. Single-unit AB1562 route only.
    */
-  maxLayoutGuard?: OfficialMaxTarget;
+  maxLayoutGuard?: MaxFlashGuard;
 }
 
 /** Shared by every Airoha flasher: an unknown device project is a refusal. */

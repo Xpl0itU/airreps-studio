@@ -74,6 +74,8 @@ export interface SimOptions {
   stateInFirstPage?: boolean;
   /** Fail this many integrity checks although the flash is right. */
   failIntegrityChecks?: number;
+  /** Flash outside the staging area that can be read, as 4 KB sectors by flash offset. */
+  installed?: ReadonlyMap<number, Uint8Array>;
 }
 
 /** One Bluetooth link to the buds. Make a new one after a drop. */
@@ -285,6 +287,12 @@ export class SimLink implements ByteTransport {
         const o = new Uint8Array(264);
         o[1] = p[0];
         setU32(o, 4, addr);
+        const at = addr & 0xffffff;
+        const sector = this.options.installed?.get(at - (at % SECTOR));
+        if (sector) {
+          o.set(sector.subarray(at % SECTOR, (at % SECTOR) + 256), 8);
+          return { type: RESPONSE, p: o };
+        }
         const from = this.options.relayReadsWrongBud ? 0 : role;
         o.set(this.buds.of(from).subarray(this.offset(addr), this.offset(addr) + 256), 8);
         return { type: RESPONSE, p: o };

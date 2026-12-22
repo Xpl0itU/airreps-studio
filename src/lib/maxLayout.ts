@@ -373,6 +373,10 @@ type MaxLayoutProfile = Pick<OfficialMaxTarget,
   "movers" | "headerRecords" | "extTable"
 >;
 
+/** What the flasher needs to pin one exact file and compare the headset with it, before any erase. */
+export type MaxFlashGuard = MaxLayoutProfile &
+  Pick<OfficialMaxTarget, "variant" | "toVersion" | "headerSha256">;
+
 const H23_50_FOLDER = "H23_cc pro max_AB1561M_V152.6.23.50_fota";
 const H23_50_FILE = "H23_cc pro max_AB1561M_V152.6.23.50_FotaPackage.bin";
 
@@ -418,6 +422,7 @@ export const H23_OFFICIAL_50: OfficialMaxTarget = {
  * H22 .131 has the same three destinations and secondary table as H23 .50.
  * Pin its exact CM4 size and require room for the original vendor package.
  * No URL, package hash or install target. This never goes in MAX_GUARD_TARGETS.
+ * `H22_IOS27_TESTER_GUARD` below pins the one file that may be flashed on it.
  */
 export const H22_LAYOUT_ONLY: MaxLayoutProfile = {
   id: "h22-152.6.22.131-layout",
@@ -513,6 +518,28 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
   headerSha256: "52235baa816f14d0df83137d6d2266169d079c6c71d1712eb0d70b99eeb005cd",
   fileSize: 794160,
 };
+
+/**
+ * The H22 `.131` tester build (`h22-22.131-ios27-tester` in `models.ts`): the vendor's own .131 with
+ * the two code bytes changed that the H20 tester builds change too. Nobody has run it on a real H22.
+ *
+ * Kept apart from MAX_GUARD_TARGETS on purpose: it is offered in the tester group, never through a
+ * `?tester=` link or the H23 card. The flasher compares the headset with it by itself, after the
+ * partition query and before anything is erased. One real .131 headset matched all five checks (#36).
+ */
+export const H22_IOS27_TESTER_GUARD: MaxFlashGuard = {
+  ...H22_LAYOUT_ONLY,
+  id: "h22-152.6.22.131-ios27",
+  variant: "ios27-byte",
+  toVersion: "152.6.22.131",
+  headerSha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
+  fileSize: 794026,
+};
+
+/** The guard a tester build brings along, looked up by its hash, or null when it has none. */
+export function testerFlashGuardFor(sha256: string | null | undefined): MaxFlashGuard | null {
+  return sha256?.toLowerCase() === H22_IOS27_TESTER_GUARD.headerSha256 ? H22_IOS27_TESTER_GUARD : null;
+}
 
 /** Every package the layout guard knows. A package whose header SHA-256 is not here never gets the guard's go-ahead. */
 export const MAX_GUARD_TARGETS: readonly OfficialMaxTarget[] = [H23_OFFICIAL_50, H23_IOS27_CANDIDATE];
@@ -663,7 +690,7 @@ export function requiresMaxLayoutGuard(
 /** Check the downloaded bytes are the pinned package (the vendor's file, or the tester build) before anything else uses them. */
 export function verifyPinnedOfficialMaxPackage(
   pkg: FotaPackageInfo,
-  target: OfficialMaxTarget = H23_OFFICIAL_50,
+  target: MaxFlashGuard = H23_OFFICIAL_50,
 ): string | null {
   if (!pkg.sha256Valid) return "The package failed its SHA-256 check.";
   if (pkg.headerSha256.toLowerCase() !== target.headerSha256) {

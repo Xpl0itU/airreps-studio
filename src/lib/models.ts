@@ -1404,6 +1404,28 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "h22-22.131-ios27-tester",
+    modelId: "max-v3-tb",
+    targetProject: "H22",
+    version: "V152.6.22.131.TST1 (AirPods Max H22 .131 · iOS 26/27 pairing)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["152.6.22.131"] },
+    advisories: ["testerBuildMax"],
+    notes:
+      "Test build for AirPods Max with the H22 board on 152.6.22.131 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. Whether it fixes pairing is what this test is for.",
+    sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
+    bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
+    features: [
+      "AirPods Max with the H22 board, .131 only",
+      "Accepts newer iPhones (iOS 26/27)",
+      "Two code bytes changed",
+      "Flash layout checked before writing",
+      "Stock sounds and name, no iCloud Connect",
+    ],
+  },
+  {
     id: "s505-505.190-ultra-chimes",
     modelId: "pro2-v52-tb",
     targetProject: "S505",
