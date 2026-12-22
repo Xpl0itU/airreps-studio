@@ -371,6 +371,24 @@ describe("Web Serial port lifecycle", () => {
     await transport.close();
   });
 
+  it("leaves a newer session's port alone when its own close was refused", async () => {
+    const port = new FakeSerialPort();
+    stubSerial(port);
+    const first = await WebSerialTransport.connect();
+    const working = port.close.bind(port);
+    port.close = async () => {
+      throw new Error("port is busy");
+    };
+    const dropped = new Promise<void>((resolve) => first.onDisconnect(resolve));
+    port.drop();
+    await dropped;
+    port.close = working;
+    const second = await WebSerialTransport.connect();
+    await first.close();
+    expect(port.isOpen).toBe(true);
+    await second.close();
+  });
+
   it("closes the port again next time when one close failed outright", async () => {
     const port = new FakeSerialPort();
     stubSerial(port);

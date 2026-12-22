@@ -241,7 +241,7 @@ export class WebSerialTransport implements ByteTransport {
   private discListeners = new Set<() => void>();
   private _connected = false;
   private closing = false;
-  /** This transport closed its port. A later session may have reopened the same port object. */
+  /** This transport let go of its port. A later session may have reopened the same port object. */
   private portReleased = false;
 
   private constructor(port: SerialPortLike, name: string) {
@@ -423,7 +423,8 @@ export class WebSerialTransport implements ByteTransport {
 
   private async releasePort(): Promise<void> {
     if (this.portReleased) return;
-    if (await closeSerialPort(this.port)) this.portReleased = true;
+    await closeSerialPort(this.port);
+    this.portReleased = true;
   }
 
   private handleDisconnect(): void {
