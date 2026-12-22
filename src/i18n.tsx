@@ -1552,7 +1552,7 @@ const EN = {
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxOne":
-    "Experimental: only one real headset runs this build so far, and it pairs with iOS 27 again. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+    "Experimental: only one real headset runs this build so far. It pairs with iOS 27 again, but doesn’t work with the owner’s Mac at the same time. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterRough":
     "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
@@ -3638,7 +3638,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxOne":
-    "实验版：目前只有一副真实头戴耳机在使用，已能重新与 iOS 27 配对。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+    "实验版：目前只有一副真实头戴耳机在使用，已能重新与 iOS 27 配对，但无法同时与该用户的 Mac 一起使用。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterRough":
     "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",

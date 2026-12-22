@@ -368,6 +368,8 @@ describe("tester builds", () => {
       expect(MESSAGES[locale]["firmware.advisoryTesterMax"]).toMatch(/can’t be recovered|无法恢复/);
       expect(MESSAGES[locale]["firmware.testerAckMax"]).toMatch(/can’t be recovered|无法恢复/);
       expect(MESSAGES[locale]["firmware.advisoryTesterMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
+      // The one owner couldn't use it with a Mac as well (#36, comment 7968554308).
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxOne"]).toContain("Mac ");
       expect(MESSAGES[locale]["firmware.testerAckMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
     }
   });
