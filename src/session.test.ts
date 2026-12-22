@@ -58,6 +58,11 @@ describe("formatAutoHandshakeError", () => {
     expect(msg).not.toMatch(/Windows|Linux|Android/);
   });
 
+  it("names all four families it tried", () => {
+    const msg = formatAutoHandshakeError("spp", [], false);
+    for (const family of ["TigerBuilder", "Huilian", "HR", "Bluetrum"]) expect(msg).toContain(family);
+  });
+
   it("omits macOS SL_SPP note on non-macOS hosts or Airoha ports", () => {
     const winSpp = formatAutoHandshakeError("spp", ["timeout"], false);
     expect(winSpp).not.toContain("SL_SPP");

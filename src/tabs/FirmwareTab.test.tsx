@@ -71,4 +71,40 @@ describe("firmware catalog during an update", () => {
     expect(both).not.toContain(blocked);
     expect(both).toContain("L 80% · R 75%");
   });
+
+  it("warns that buds charging in the case will drop the update", () => {
+    state.fotaLock = false;
+    const render = (left: boolean | null, right: boolean | null) => {
+      state.session = {
+        id: 1,
+        chipset: "yfy",
+        kind: "webserial",
+        race: {},
+        settings: {},
+        info: {
+          firmwareVersion: "31.6.505.68",
+          buildInfo: [],
+          peer: {},
+          batteryLeft: 100,
+          batteryRight: 100,
+          batteryAgent: 100,
+          batteryPartner: 100,
+          batteryUpdatedAt: 1,
+          batterySource: "event",
+          batteryCharging: { left, right, case: false },
+        },
+      };
+      return renderToStaticMarkup(
+        <I18nProvider initialLocale="en">
+          <FirmwareTab />
+        </I18nProvider>,
+      );
+    };
+    const warning = "still charging in the case";
+    // AR-BKR8ST: both buds in the case, link up, every update cut off by the lid.
+    expect(render(true, true)).toContain(warning);
+    expect(render(true, false)).toContain(warning);
+    expect(render(false, false)).not.toContain(warning);
+    expect(render(null, null)).not.toContain(warning);
+  });
 });

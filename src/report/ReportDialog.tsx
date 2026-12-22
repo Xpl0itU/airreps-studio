@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Button, ProgressBar, type IconType } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
+import { detectHostOs } from "../lib/connectGuidance";
 import { dumpFlashRegion, getDumpPresetsForDevice } from "../lib/dumper";
 import { YFY_NVKEY } from "../lib/yfy";
 import { identityCheckFor } from "../identityCheckStore";
@@ -263,6 +264,7 @@ function readEnvironment() {
   const nav = navigator as Navigator & { serial?: unknown; bluetooth?: unknown };
   return {
     userAgent: nav.userAgent ?? "",
+    hostOs: detectHostOs(),
     language: nav.language ?? "",
     viewport: {
       width: window.innerWidth,

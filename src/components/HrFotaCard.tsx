@@ -56,6 +56,7 @@ import {
   type HrOtaRecoverySnapshot,
   type HrPackageSource,
 } from "../lib/hrFota";
+import { canContinueLater } from "../lib/fotaResume";
 import { RaceClient } from "../lib/race";
 import { hrIcForChipCode } from "../lib/hr";
 import { rememberHrRaceProbe } from "../hrRaceProbeStore";
@@ -1564,13 +1565,16 @@ export function HrFotaCard({
             <div className="mt-4 grid gap-2">
               <div className="notice notice-bad">
                 <ShieldAlert size={16} className="mt-0.5 flex-none" />
-                <span>{flash.message}</span>
+                <span>
+                  {flash.message}
+                  {canContinueLater(flash.progress) && ` ${t("firmware.continueHint")}`}
+                </span>
               </div>
               <Button
                 variant="secondary"
                 onClick={() => setFlash({ phase: "idle" })}
               >
-                {t("common.startOver")}
+                {t(canContinueLater(flash.progress) ? "guide.tryAgain" : "common.startOver")}
               </Button>
             </div>
           )}

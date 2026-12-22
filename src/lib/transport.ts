@@ -203,6 +203,30 @@ if (import.meta.hot) {
   import.meta.hot.dispose(closeAllTransports);
 }
 
+/** Serial ports being closed right now, so a quick reconnect waits for the close to finish. */
+const closingPorts = new WeakMap<SerialPortLike, Promise<boolean>>();
+
+/**
+ * Close a serial port. Resolves to whether there was an open port to close; never throws.
+ *
+ * Chromium keeps a port open after the Bluetooth link drops: `readable` and `writable`
+ * both turn null, yet `open()` answers "The port is already open." until `close()` ran.
+ */
+function closeSerialPort(port: SerialPortLike): Promise<boolean> {
+  const running = closingPorts.get(port);
+  if (running) return running;
+  // Started from a promise callback, so the entry below is always set before it is removed.
+  const task = Promise.resolve()
+    .then(() => port.close())
+    .then(
+      () => true,
+      () => false, // Never opened, or already closed.
+    )
+    .finally(() => closingPorts.delete(port));
+  closingPorts.set(port, task);
+  return task;
+}
+
 /**
  * Opens a Bluetooth Classic RFCOMM channel directly from Chrome/Edge desktop
  * using the Web Serial Bluetooth RFCOMM API (Chrome 117+).
@@ -217,6 +241,8 @@ export class WebSerialTransport implements ByteTransport {
   private discListeners = new Set<() => void>();
   private _connected = false;
   private closing = false;
+  /** This transport let go of its port. A later session may have reopened the same port object. */
+  private portReleased = false;
 
   private constructor(port: SerialPortLike, name: string) {
     this.port = port;
@@ -239,13 +265,8 @@ export class WebSerialTransport implements ByteTransport {
       }
       activeGlobalTransport = null;
     }
-    if (port.readable || port.writable) {
-      try {
-        await port.close();
-        await new Promise((r) => setTimeout(r, 250));
-      } catch {
-        // ignore stale close error
-      }
+    if (port.readable || port.writable || closingPorts.has(port)) {
+      if (await closeSerialPort(port)) await new Promise((r) => setTimeout(r, 250));
     }
     let lastErr: unknown;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -255,6 +276,8 @@ export class WebSerialTransport implements ByteTransport {
       } catch (e) {
         lastErr = e;
         if (attempt === 0) {
+          // A dropped port looks closed (no streams) but the browser can still hold it open.
+          if (e instanceof Error && e.name === "InvalidStateError") await closeSerialPort(port);
           await new Promise((r) => setTimeout(r, 350));
         }
       }
@@ -390,9 +413,18 @@ export class WebSerialTransport implements ByteTransport {
         // Expected on close or link drop.
       } finally {
         this.port.removeEventListener?.("disconnect", onPortDisconnect);
+        // After a link drop nobody calls close(), and the browser would keep the Bluetooth
+        // channel busy for this page, other tabs and the macOS Bridge.
+        if (!this.closing) void this.releasePort();
         this.handleDisconnect();
       }
     })();
+  }
+
+  private async releasePort(): Promise<void> {
+    if (this.portReleased) return;
+    await closeSerialPort(this.port);
+    this.portReleased = true;
   }
 
   private handleDisconnect(): void {
@@ -437,11 +469,7 @@ export class WebSerialTransport implements ByteTransport {
     } catch {
       // ignore
     }
-    try {
-      await this.port.close();
-    } catch {
-      // ignore
-    }
+    await this.releasePort();
     this.handleDisconnect();
   }
 }
