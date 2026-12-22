@@ -309,8 +309,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(11);
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
-      // Both tester lines start the same way: five earbud packs and two Max builds.
-      expect(count("firmware.advisoryTester"), locale).toBe(7);
+      // Both tester lines start the same way: six earbud packs and two Max builds.
+      expect(count("firmware.advisoryTester"), locale).toBe(8);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
@@ -320,13 +320,14 @@ describe("firmware catalog honesty", () => {
 describe("tester builds", () => {
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester);
 
-  it("lists exactly the seven builds the owner approved, each marked as untested", () => {
+  it("lists exactly the eight builds the owner approved, each marked as untested", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
       "s235-235.138-chimes-tester",
       "s45-45.153-chimes-tester",
       "s505-505.190-chimes-tester",
+      "s605-605.27-chimes-tester",
       "s62-62.15-chimes-tester",
       "s65-65.6-chimes-tester",
     ]);

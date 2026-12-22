@@ -72,6 +72,7 @@ import { identityCheckRunning } from "../identityCheckStore";
 import {
   H23_OFFICIAL_50,
   evaluateMaxLayout,
+  hasNewerIosUpdate,
   isOfficialMaxOverrideCandidate,
   officialMaxProxyPath,
   pinnedMaxTargetFor,
@@ -1899,6 +1900,12 @@ export function FirmwareTab() {
                       {t("firmware.officialCheckHint", {
                         project: urls?.project ?? info.firmwareVersion,
                       })}
+                    </p>
+                  )}
+
+                  {!otaResult && hasNewerIosUpdate(urls?.project, info.firmwareVersion) && (
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-ink">
+                      {t("firmware.officialNewerIosHint")}
                     </p>
                   )}
 
