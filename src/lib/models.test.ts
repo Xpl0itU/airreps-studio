@@ -59,7 +59,6 @@ describe("firmware catalog honesty", () => {
     for (const locale of ["en", "zh"] as const) {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
       expect(text).toMatch(/H25/);
-      expect(text).toMatch(/S505/);
     }
     // The sibling build is pulled pending verification. The symptom seen after it was later
     // traced to the case-state reset after every Max flash, so the line neither calls it
@@ -309,8 +308,11 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(11);
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
-      // Both tester lines start the same way: six earbud packs and two Max builds.
-      expect(count("firmware.advisoryTester"), locale).toBe(8);
+      const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
+      // Six earbud packs, two Max builds and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
+      expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
@@ -318,7 +320,9 @@ describe("firmware catalog honesty", () => {
 });
 
 describe("tester builds", () => {
-  const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester);
+  // The 5.2 TB iCloud build runs on three real pairs, so it carries its own text. See below.
+  const ROUGH = "s505-505.190-icloud-tester";
+  const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the eight builds the owner approved, each marked as untested", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
@@ -353,6 +357,33 @@ describe("tester builds", () => {
     }
   });
 
+  it("brings the 5.2 TB iCloud build back only for testers, with its history in plain sight", async () => {
+    const build = entry(ROUGH);
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.tester)).toHaveLength(testers.length + 1);
+    expect(build.advisories).toEqual(["testerRoughStart"]);
+    expect(build.recommended).toBeFalsy();
+    expect(build.tester!.fromVersions).toEqual(["310.6.505.190"]);
+    for (const [url, sha, side] of [
+      [build.bundledLeftUrl, build.sha256, "_L"],
+      [build.bundledRightUrl, build.rightSha256, "_R"],
+    ]) {
+      const file = `public/${url!.split("?")[0].replace("./", "")}`;
+      const pkg = await parseFotaPackage(new Uint8Array(fs.readFileSync(file)));
+      expect(pkg.sha256Valid).toBe(true);
+      expect(pkg.targetProject).toBe("S505");
+      expect(pkg.headerSha256).toBe(sha);
+      expect(pkg.version).toContain(side!);
+      // Loaded from disk it is still a tester build, with the same limits.
+      expect(testerBuildForSha(pkg.headerSha256)).toBe(build);
+    }
+    for (const locale of ["en", "zh"] as const) {
+      expect(MESSAGES[locale]["firmware.advisoryTesterRough"]).toMatch(/three real pairs|三副真实耳机/);
+      expect(MESSAGES[locale]["firmware.testerAckRough"]).toMatch(/three real pairs|三副真实耳机/);
+    }
+    // The headset build with the same module stays blocked.
+    expect(COMMUNITY_FIRMWARES.some((f) => f.targetProject === "H25" && /icloud/i.test(f.id))).toBe(false);
+  });
+
   it("only goes on the version it was made from, and never on an unread one", () => {
     const h20 = entry("h20-20.126-ios27-tester");
     for (const v of ["V152.6.20.126", "152.6.20.126", "V152.6.20.126.CC", "V152.6.20.126.ULTRA"]) {
@@ -384,7 +415,7 @@ describe("tester builds", () => {
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
     expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
     // Which text to confirm depends on the build. Without a device nothing else is known.
-    expect(source).toContain('t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")');
+    expect(source).toContain("{t(testerAckKey)}");
   });
 
   it("forgets every confirmation when the connection or a file changes", () => {

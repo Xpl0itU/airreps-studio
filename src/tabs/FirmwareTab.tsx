@@ -236,6 +236,7 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   previousRelease: "firmware.advisoryPreviousRelease",
   testerBuild: "firmware.advisoryTester",
   testerBuildMax: "firmware.advisoryTesterMax",
+  testerRoughStart: "firmware.advisoryTesterRough",
 };
 
 /** Known limits of a catalog build, always visible and never truncated. */
@@ -1309,6 +1310,11 @@ export function FirmwareTab() {
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
   const testerIsMax = testerBuild?.advisories?.includes("testerBuildMax") ?? false;
+  const testerAckKey = testerIsMax
+    ? "firmware.testerAckMax"
+    : testerBuild?.advisories?.includes("testerRoughStart")
+      ? "firmware.testerAckRough"
+      : "firmware.testerAck";
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
     : undefined;
@@ -3052,7 +3058,7 @@ export function FirmwareTab() {
                     onChange={(e) => setTesterAckFor(e.target.checked ? confirming : null)}
                   />
                   <span>
-                    {t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")}
+                    {t(testerAckKey)}
                   </span>
                 </label>
               )}

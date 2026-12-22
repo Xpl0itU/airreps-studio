@@ -1526,7 +1526,7 @@ const EN = {
   "firmware.badgeBeta": "Experimental Beta",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. A sibling build of this iCloud Connect module for two other models (AirPods Max V3 H25 and Pro 2 V5.2 S505) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
+    "Not confirmed on real hardware. A sibling build of this iCloud Connect module for AirPods Max V3 (H25) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
   "firmware.advisoryEmulationOnly":
     "Verified in an emulator only. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -1545,6 +1545,8 @@ const EN = {
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+  "firmware.advisoryTesterRough":
+    "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
   "firmware.whatsNew": "What’s new in this build",
   "firmware.auditionChimes": "Audition chimes",
@@ -1625,6 +1627,8 @@ const EN = {
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerAckRough":
+    "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
   "firmware.testerDone":
     "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
@@ -3593,7 +3597,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.badgeBeta": "实验性测试版",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "尚未在真机上确认。同一 iCloud Connect 模块面向另外两款机型（AirPods Max V3 H25 与 Pro 2 V5.2 S505）的版本已暂停提供，等待验证。刷入该版本后，有一副头戴式耳机的按键、降噪和佩戴检测没有反应。后来一份社区报告查明，原因是每次刷写 Max 后都会出现的入盒状态重置，把耳机放入 Smart Case 这一步即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
+    "尚未在真机上确认。同一 iCloud Connect 模块面向 AirPods Max V3 (H25) 的版本已暂停提供，等待验证。刷入该版本后，有一副头戴式耳机的按键、降噪和佩戴检测没有反应。后来一份社区报告查明，原因是每次刷写 Max 后都会出现的入盒状态重置，把耳机放入 Smart Case 这一步即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
   "firmware.advisoryEmulationOnly": "仅在模拟器中验证过，尚未在真机上确认。",
   "firmware.advisoryArcadeChimes":
     "此版本早于提示音修复，之后没有重新构建：提示音开头没有前置静音，音量比原厂约高 7 dB。",
@@ -3611,6 +3615,8 @@ const ZH: Record<MessageKey, string> = {
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+  "firmware.advisoryTesterRough":
+    "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
   "firmware.whatsNew": "本版更新内容",
   "firmware.auditionChimes": "试听提示音",
@@ -3685,6 +3691,8 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerAckRough":
+    "我了解这是目前只有三副真实耳机在使用的实验版，更新后可能需要重置一两次，愿意作为测试者刷入。",
   "firmware.testerDone":
     "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",

@@ -362,7 +362,7 @@ export interface ActivePartitionMap {
  * Things a reader should know before choosing a catalog build, kept out of the free-text
  * `notes` so the UI can show them prominently and in both languages:
  *   - `icloudBetaUnconfirmed`: AB156x-family iCloud Connect beta. Not confirmed on
- *     hardware; a sibling build for H25 and S505 is pulled pending verification. The
+ *     hardware; a sibling build for H25 is pulled pending verification. The
  *     headset problem reported after it was later traced to the case-state reset that
  *     follows every Max flash (fixed by the Smart Case step); it stays unavailable until
  *     re-tested on an H25 with that step.
@@ -376,6 +376,8 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
+ *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
+ *     the update until the buds had been reset.
  */
 export type FirmwareAdvisory =
   | "icloudBetaUnconfirmed"
@@ -387,7 +389,8 @@ export type FirmwareAdvisory =
   | "nameFixOnly"
   | "previousRelease"
   | "testerBuild"
-  | "testerBuildMax";
+  | "testerBuildMax"
+  | "testerRoughStart";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
 export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
@@ -1451,6 +1454,29 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Softer swipe ticks",
       "Zero executable code changes",
       "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "s505-505.190-icloud-tester",
+    modelId: "pro2-v52-tb",
+    targetProject: "S505",
+    version: "V310.6.505.190.U_ICLOUD (Pro 2 V5.2 TB · iCloud Connect + Chimes)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.6.505.190"] },
+    advisories: ["testerRoughStart"],
+    notes:
+      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
+    sha256: "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
+    rightSha256: "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
+    bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
+    bundledRightUrl: "./firmware/S505_V310.6.505.190_icloud_beta_R_fota.bin?v=d2c85920",
+    features: [
+      "Pro 2 V5.2 TB (S505) dual L+R",
+      "Apple iCloud Connect (beta)",
+      "10 padded 48 kHz AirPods Pro chimes",
+      "Default name fixed (AirPods Pro)",
     ],
   },
   {
