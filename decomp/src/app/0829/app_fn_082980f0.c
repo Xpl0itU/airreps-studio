@@ -1,20 +1,18 @@
 /*
  * app_fn_082980f0 -- S865 stock function at 0x082980F0.
  *
- * C conversion (Task FV, 2026-12-20) -- promoted to C-semantic
+ * C conversion (Task GC, 2026-12-22) -- promoted to C-semantic
  * under the no-assembly rule. Acceptance is behavioural
  * equivalence on the emulator differential runner, NOT byte
  * identity.
  * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FV run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
+ * fresh Task GC run, 2026-12-22): semantic PASS
  * (gcc13@-Os, 32 seeded cases, probe) and
  * extended differential PASS (128 seeded cases); block
  * coverage 1/1 (full).
- * Winning candidate source: gen_band — tools/gen_band.py (sim backend);
+ * Candidate generated locally by tools/gen_band.py (sim backend);
  * source of record for the proof is
- * cwork/fv/cand/sim/fn_082980f0__082980f0.c.
+ * cwork/fp-band1/sim/fn_082980f0__082980f0.c.
  */
 #include <stdint.h>
 #include <stddef.h>

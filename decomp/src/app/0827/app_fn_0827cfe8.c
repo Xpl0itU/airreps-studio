@@ -1,41 +1,28 @@
 /*
- * app_fn_0827CFE8 -- S865 stock function at 0x0827CFE8.
+ * app_fn_0827cfe8 -- S865 stock function at 0x0827CFE8.
  *
- * C conversion (Task FX, 2026-12-21) -- promoted to C-semantic
+ * C conversion (Task GC, 2026-12-22) -- promoted to C-semantic
  * under the no-assembly rule. Acceptance is behavioural
  * equivalence on the emulator differential runner, NOT byte
  * identity.
  * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task FX run, 2026-12-21): this record was one of the
- * 2,552 band-4 rows whose original faulted / never
- * returned on the flat synthetic inputs of Task FV's
- * dual-source probe (no-comparable-cases). Formed-input
- * generation (tools/ft_formed.py, Task FT's mechanism at
- * stratum scale): the input structure was derived from
- * the function's own instruction stream
- * (0 pointer-arg accesses, 0 arg fields, 0 global fields); pointer arguments were seeded
- * with self-consistent formed buffers (pointer fields at
- * formed sub-buffers, scalar/count fields at small
- * profile values, counts matching touched extents,
- * global state fields seeded by absolute pokes where the
- * function's contract reads them). The candidate was
- * built with the Task FW fixes enabled
- * (-fno-isolate-erroneous-paths-dereference and
- * -fno-delete-null-pointer-checks, so GCC does not trap
- * a rendered dereference it can prove invalid; the
- * 2-mod-4 literal-pool prefix surgery where the address
- * requires it; and the VMA link build, so relocations
- * are applied instead of silently dropped by unlinked
- * section extraction). 35 formed cases
- * completed on the original and compared identical on
- * the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 1/1 (full).
- * Candidate of record from Task FV's dual-source probe
- * (winning source: gen_band); source of record for the
- * proof is cwork/fv/cand/sim/fn_0827cfe8__0827cfe8.c.
- */#include <stdint.h>
+ * Task GC run, 2026-12-22): the seeded flat-fill corpora
+ * produced no comparable case for this record (the
+ * original faults / never returns on flat inputs).
+ * Formed-input generation (tools/ft_formed.py, with the
+ * Task FW build fixes, the Task FY compare fixes and
+ * Task FZ joint steering enabled): the input structure
+ * was derived from the function's own instruction stream
+ * (0 pointer-arg accesses, 0 arg fields, 0 global fields); 35 formed cases completed on the
+ * original and compared identical on the candidate (r0,
+ * r4-r11, SP, non-stack memory); cases where the original
+ * faulted or did not return were discarded as malformed,
+ * never counted. Block coverage 1/1 (full). Formed-input route: the flat seeded corpora produced no comparable case; the promotion rests on the formed chain's cases.
+ * Candidate generated locally by tools/gen_band.py (sim backend);
+ * source of record for the proof is
+ * cwork/fp-band1/sim/fn_0827cfe8__0827cfe8.c.
+ */
+#include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_08282c98(uint32_t, uint32_t, uint32_t, uint32_t);

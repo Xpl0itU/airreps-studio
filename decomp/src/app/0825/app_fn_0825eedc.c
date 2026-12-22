@@ -1,33 +1,28 @@
 /*
- * app_fn_0825EEDC -- S865 stock function at 0x0825EEDC.
+ * app_fn_0825eedc -- S865 stock function at 0x0825EEDC.
  *
- * C conversion (Task FZ, 2026-12-22) -- promoted to C-semantic
+ * C conversion (Task GC, 2026-12-22) -- promoted to C-semantic
  * under the no-assembly rule. Acceptance is behavioural
  * equivalence on the emulator differential runner, NOT byte
  * identity.
  * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task FZ run, 2026-12-22): this record was a
- * coverage-partial PASS in its origin tranche (Task FX, formed-input at stratum scale):
- * formed cases compared identical but the one-change-at-
- * a-time steering sweep could not draw the remaining
- * blocks. Task FZ widened the steering vocabulary to
- * JOINT values (tools/ft_formed.py): the predicates of
- * the branches gating each uncovered block were read off
- * the function's own compare instructions and solved
- * jointly over the derived structure's scalar fields,
- * globals, nested fields and scalar arguments, with
- * callee-return variation through the runner's call
- * model where an arm sits behind a call's return value.
- * Joint steering drew 1 case(s) (1 passed) with assignments over arg0; every joint case's target block and solved assignments are recorded in the raw chain output (adjudication-fz-raw-*). 104 formed cases completed on
- * the original and compared identical on the candidate
- * (r0, r4-r11, SP, non-stack memory); cases where the
- * original faulted or did not return were discarded as
- * malformed, never counted. Block coverage
- * 6/6 (full).
- * Candidate generated locally by tools/gen_band.py (sim
- * backend); source of record for the proof is
- * cwork/fv/cand/sim/fn_0825eedc__0825eedc.c.
- */#include <stdint.h>
+ * Task GC run, 2026-12-22): the seeded flat-fill corpora
+ * produced no comparable case for this record (the
+ * original faults / never returns on flat inputs).
+ * Formed-input generation (tools/ft_formed.py, with the
+ * Task FW build fixes, the Task FY compare fixes and
+ * Task FZ joint steering enabled): the input structure
+ * was derived from the function's own instruction stream
+ * (0 pointer-arg accesses, 0 arg fields, 2 global fields); 104 formed cases completed on the
+ * original and compared identical on the candidate (r0,
+ * r4-r11, SP, non-stack memory); cases where the original
+ * faulted or did not return were discarded as malformed,
+ * never counted. Block coverage 6/6 (full). Formed-input route: the flat seeded corpora produced no comparable case; the promotion rests on the formed chain's cases.
+ * Candidate generated locally by tools/gen_band.py (sim backend);
+ * source of record for the proof is
+ * cwork/fp-band1/sim/fn_0825eedc__0825eedc.c.
+ */
+#include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
