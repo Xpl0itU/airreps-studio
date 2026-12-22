@@ -399,7 +399,7 @@ describe("interrupted updates on simulated flash", () => {
         }
         // Waiting is no use when nothing can tell the buds apart afterwards.
         if ("noReads" in c) expect(result.error).toMatch(/Partner relay rejected/);
-        else expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+        else expect(result.error).toMatch(/(switched roles|last check).*Nothing was installed/);
         // The finished bud was not written over with the other side's file.
         expect(holds(buds, 0, file)).toBe(true);
         const retry = await attempt("per-bud", buds, [file, right]);
@@ -476,10 +476,17 @@ describe("interrupted updates on simulated flash", () => {
         options: { quietLater: true, nvkeySide: "left" as const },
       },
       { name: "never says its side", options: { silentSide: true } },
+      // Every AB1562AE bud in the user logs so far.
+      { name: "only has its side stored", options: { silentSide: true, nvkeySide: "own" as const } },
+      {
+        name: "only has its side stored and keeps its ready state in the first page",
+        options: { silentSide: true, nvkeySide: "own" as const, stateInFirstPage: true },
+      },
     ])("does not stop a normal update on a bud that $name", async ({ options }) => {
       const { quietLater, ...rest } = { quietLater: false, ...options };
       const right = simPackage(0x20000, 41, chipOf("per-bud"));
-      for (const other of "silentSide" in options ? [file] : [file, right]) {
+      const sideKnown = !("silentSide" in options) || "nvkeySide" in options;
+      for (const other of sideKnown ? [file, right] : [file]) {
         for (const connected of [0, 1] as const) {
           const buds = budsFor("per-bud", file.length);
           buds.connected = connected;
@@ -518,6 +525,153 @@ describe("interrupted updates on simulated flash", () => {
       expect(holds(buds, 0, file)).toBe(true);
     });
 
+    describe("when the side can't be read reliably", () => {
+      const right = simPackage(0x20000, 41, chipOf("per-bud"));
+      const older = simPackage(0x20000, 42, chipOf("per-bud"));
+      const asked = (e: SimEvent) => e.cmd === RACE_CMD.GET_AUDIO_CHANNEL;
+
+      it.each([
+        RACE_CMD.FOTA_START,
+        RACE_CMD.STORAGE_PARTITION_ERASE,
+        RACE_CMD.STORAGE_PAGE_PROGRAM,
+        RACE_CMD.FOTA_INTEGRITY_CHECK,
+        RACE_CMD.FOTA_WRITE_STATE,
+      ])("installs nothing after a swap at command %i on buds that only have their side stored", async (at) => {
+        for (const other of [file, right]) {
+          for (const nth of [0, 1]) {
+            const buds = budsFor("per-bud", file.length);
+            buds.flash[1].set(older);
+            const result = await attempt("per-bud", buds, [file, other], {
+              silentSide: true,
+              nvkeySide: "own",
+              fault: (e) => {
+                if (e.cmd === at && e.n === nth) buds.connected = 1;
+                return undefined;
+              },
+            });
+            expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+            expect(result.link.committed).toEqual([]);
+          }
+        }
+      });
+
+      it("writes a rejected continued copy again on buds that only have their side stored", async () => {
+        const buds = budsFor("per-bud", file.length);
+        const stored = { silentSide: true, nvkeySide: "own" as const };
+        await attempt("per-bud", buds, [file, right], { ...stored, fault: atWrite(300, "drop") });
+        const result = await attempt("per-bud", buds, [file, right], {
+          ...stored,
+          failIntegrityChecks: 1,
+        });
+        expect(result.error).toBeNull();
+        expect(result.messages.some((m) => /did not pass its check/.test(m))).toBe(true);
+      });
+
+      it("writes no left or right file to a bud that stopped saying its side", async () => {
+        for (const swapAt of [RACE_CMD.FOTA_START, RACE_CMD.STORAGE_PARTITION_ERASE]) {
+          const buds = budsFor("per-bud", file.length);
+          let quiet = false;
+          const result = await attempt("per-bud", buds, [file, right], {
+            silentSide: () => quiet,
+            fault: (e) => {
+              if (e.cmd === swapAt && e.n === 0) {
+                quiet = true;
+                buds.connected = 1;
+              }
+              return undefined;
+            },
+          });
+          expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+          expect(result.link.count(RACE_CMD.STORAGE_PAGE_PROGRAM)).toBe(0);
+        }
+      });
+
+      it.each([
+        { lost: 1, swap: true, error: /switched roles.*Nothing was installed/ },
+        { lost: 3, swap: false, error: /could not confirm.*Nothing was installed/ },
+        { lost: 2, swap: false, error: null },
+      ])("asks again after $lost lost answers (swap: $swap)", async ({ lost, swap, error }) => {
+        const buds = budsFor("per-bud", file.length);
+        buds.connected = 1;
+        const result = await attempt("per-bud", buds, [file, right], {
+          // The stored setting says "left" on both buds. The connected one is the right one.
+          nvkeySide: "left",
+          fault: (e) => {
+            if (e.cmd === RACE_CMD.FOTA_START && swap) buds.connected = 0;
+            return asked(e) && e.n < lost ? "no-reply" : undefined;
+          },
+        });
+        if (error) {
+          expect(result.error).toMatch(error);
+          expect(result.link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
+        } else expect(result.error).toBeNull();
+      });
+
+      it.each(["the same file", "a left and a right file"])(
+        "notices when an older package on the other bud passes the check (%s)",
+        async (files) => {
+          const same = files === "the same file";
+          const buds = budsFor("per-bud", file.length);
+          buds.flash[1].set(older);
+          let writes = 0;
+          const result = await attempt("per-bud", buds, [file, same ? file : right], {
+            silentSide: same ? true : () => writes > 0,
+            fault: (e) => {
+              if (e.cmd === RACE_CMD.STORAGE_PAGE_PROGRAM) writes++;
+              if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.n === 0) buds.connected = 1;
+              return undefined;
+            },
+          });
+          expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+          expect(result.link.committed).toEqual([]);
+          expect(result.link.count(RACE_CMD.FOTA_WRITE_STATE)).toBe(0);
+        },
+      );
+
+      it("carries on when one answer is lost after the second bud came back", async () => {
+        const buds = budsFor("per-bud", file.length);
+        let agentChecked = false;
+        let refusals = 0;
+        let lostAnswer = false;
+        const result = await attempt("per-bud", buds, [file, file], {
+          fault: (e) => {
+            if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.role === 0) agentChecked = true;
+            if (e.cmd === RACE_CMD.STORAGE_PAGE_READ) return "no-reply";
+            if (!asked(e) || refusals < 20 || lostAnswer) return undefined;
+            lostAnswer = true;
+            return "no-reply";
+          },
+          partnerAway: () => (agentChecked && refusals < 20 ? (refusals++, "refused") : undefined),
+        });
+        expect(result.error).toBeNull();
+        expect(lostAnswer).toBe(true);
+      });
+
+      it("does not install on one bud when the other is gone before the last check", async () => {
+        const buds = budsFor("per-bud", file.length);
+        let ready = false;
+        const result = await attempt("per-bud", buds, [file, file], {
+          silentSide: true,
+          fault: (e) => {
+            if (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.role === 0 && e.n > 0) ready = true;
+            return undefined;
+          },
+          partnerAway: () => (ready ? "gone" : undefined),
+        });
+        expect(result.error).toMatch(/did not answer the last check.*Nothing was installed/);
+        expect(result.link.committed).toEqual([]);
+      });
+
+      it("still installs on buds that ignore a second check but are there", async () => {
+        const buds = budsFor("per-bud", file.length);
+        const result = await attempt("per-bud", buds, [file, file], {
+          silentSide: true,
+          fault: (e) => (e.cmd === RACE_CMD.FOTA_INTEGRITY_CHECK && e.n > 1 ? "no-reply" : undefined),
+        });
+        expect(result.error).toBeNull();
+      });
+    });
+
     it("does not take a single answer for a bud that is back", async () => {
       const buds = budsFor("per-bud", file.length);
       let partnerWrites = 0;
@@ -550,7 +704,7 @@ describe("interrupted updates on simulated flash", () => {
           onProgress: () => {},
           agentSide: "right",
         }),
-      ).rejects.toThrow(/since they were checked\. Nothing was written/);
+      ).rejects.toThrow(/not the one that was checked before\. Nothing was written/);
       expect(link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
       await race.close();
     });

@@ -65,8 +65,11 @@ export interface SimOptions {
   partnerAway?: (cmd: number) => "refused" | "gone" | undefined;
   /** The connected bud doesn't answer 0x0CD4, the first way to ask which side it is on. */
   silentSide?: boolean | (() => boolean);
-  /** What NVKEY 0xF2B5, the second way, says on both buds. Not answered by default. */
-  nvkeySide?: "left" | "right";
+  /**
+   * NVKEY 0xF2B5, the second way. `own`: each bud's real side, as on the AB1562AE buds in user
+   * logs, which refuse 0x0CD4. A side: the same on both buds. Not answered by default.
+   */
+  nvkeySide?: "own" | "left" | "right";
   /** Storing the ready state changes the first staging page. */
   stateInFirstPage?: boolean;
   /** Fail this many integrity checks although the flash is right. */
@@ -299,12 +302,12 @@ export class SimLink implements ByteTransport {
           return null;
         }
         return { type: RESPONSE, p: new Uint8Array([0, this.buds.connected]) };
-      case RACE_CMD.NVKEY_READ:
-        if (!this.options.nvkeySide || (p[0] | (p[1] << 8)) !== 0xf2b5) return null;
-        return {
-          type: RESPONSE,
-          p: new Uint8Array([2, 0, 0, this.options.nvkeySide === "right" ? 2 : 1]),
-        };
+      case RACE_CMD.NVKEY_READ: {
+        const { nvkeySide } = this.options;
+        if (!nvkeySide || (p[0] | (p[1] << 8)) !== 0xf2b5) return null;
+        const right = nvkeySide === "own" ? this.buds.connected === 1 : nvkeySide === "right";
+        return { type: RESPONSE, p: new Uint8Array([2, 0, 0, right ? 2 : 1]) };
+      }
       case RACE_CMD.FOTA_TWS_COMMIT:
       case RACE_CMD.FOTA_COMMIT: {
         const roles: Role[] = cmd === RACE_CMD.FOTA_TWS_COMMIT ? [0, 1] : [role];

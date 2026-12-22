@@ -834,9 +834,13 @@ export async function flashHr1562TwsFota(
     if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
     return answer;
   };
+  // With a left and a right file, one lost answer must not make the second-best source
+  // (NVKEY 0xF2B5) the one everything is compared with.
   let firstSide = await readSide();
   if (leftAndRight) {
-    for (let again = 0; !firstSide && again < 2; again++) firstSide = await readSide();
+    for (let again = 0; firstSide?.source !== "0x0CD4" && again < 2; again++) {
+      firstSide = (await readSide()) ?? firstSide;
+    }
     if (!firstSide) {
       throw new Error(
         "Studio could not read which side is connected, so it can't tell which file goes where. Nothing was written. Take both buds out of the case, reconnect and try again.",
@@ -844,27 +848,50 @@ export async function flashHr1562TwsFota(
     }
     if (options.agentSide && firstSide.side !== options.agentSide) {
       throw new Error(
-        "The buds switched roles since they were checked. Nothing was written. Reconnect and start the update again.",
+        "The connected bud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
       );
     }
   }
   let partnerWasLost = false;
-  /** Set once a bud is written: does it still hold the first page of its file? */
+  /** Set once a bud's first page is written: does it still hold that page of its file? */
   const holdsFile: { [bud in "agent" | "partner"]?: () => Promise<boolean | null> } = {};
+  /** What confirmed that the connected bud is the side it should be, or `null`. Throws if it isn't. */
+  const sideFits = async (): Promise<"0x0CD4" | "0xF2B5" | null> => {
+    if (!firstSide) return null;
+    // A lost answer is asked for again where the answer decides whether to go on.
+    const tries = leftAndRight || partnerWasLost ? 3 : 1;
+    for (let i = 0; i < tries; i++) {
+      const now = await readSide();
+      if (!now) continue;
+      if (now.source === firstSide.source) {
+        if (now.side !== firstSide.side) throw new Error(SWAPPED_MSG);
+        return now.source;
+      }
+      if (leftAndRight && now.source === "0x0CD4") {
+        if (now.side !== firstSide.side) throw new Error(UNSURE_MSG);
+        return now.source;
+      }
+    }
+    return null;
+  };
   /**
    * Throws when the buds swapped. Otherwise `true` when the connected bud is certainly still
    * the same one, and `false` when it can't tell.
    */
   const requireSameBud = async (): Promise<boolean> => {
-    const now = firstSide ? await readSide() : null;
-    const comparable = now !== null && now.source === firstSide?.source;
-    if (comparable && now.side !== firstSide?.side) throw new Error(SWAPPED_MSG);
+    const fits = await sideFits();
+    if (fits === "0x0CD4") return true;
+    // 0xF2B5 is a stored setting, which can be the same on both buds. Look at the flash too.
     const agentHolds = (await holdsFile.agent?.()) ?? null;
     const partnerHolds = (await holdsFile.partner?.()) ?? null;
     if (agentHolds === false || partnerHolds === false) throw new Error(SWAPPED_MSG);
     // A bud that was away can come back as the connected one: no answer is not enough then.
-    if (partnerWasLost && !comparable && !agentHolds) throw new Error(UNSURE_MSG);
-    return comparable || (leftAndRight && agentHolds === true);
+    if (partnerWasLost && !fits && !agentHolds) throw new Error(UNSURE_MSG);
+    return fits !== null || (leftAndRight && agentHolds === true);
+  };
+  /** Never write a left file to a bud that may be the right one. */
+  const requireRightSide = async (): Promise<void> => {
+    if (leftAndRight && !(await requireSameBud())) throw new Error(UNSURE_MSG);
   };
 
   /**
@@ -962,6 +989,11 @@ export async function flashHr1562TwsFota(
       refreshPeer: isPartner ? refreshPartnerPeer : undefined,
       linkDroppedMessage: LINK_DROPPED_MSG,
     });
+    const who = isPartner ? "partner" : "agent";
+    const holdsFirstPage = async () => {
+      const got = await readPage(pages[0].addr);
+      return got && pages[0].data.every((b, i) => got[i] === b);
+    };
     let staged =
       allowResume && mayResume(data, budName) ? await countStagedPages(pages, readPage) : 0;
 
@@ -1049,6 +1081,8 @@ export async function flashHr1562TwsFota(
       pageFrom: number,
       pageTo: number,
     ): Promise<void> => {
+      await requireRightSide();
+      if (pageFrom === 0) delete holdsFile[who];
       // Erase 4 KB sectors (0x0404: [count=1, recipient, storageType, addr LE32, len LE32])
       for (let s = sectorFrom; s < sectorTo; s++) {
         const addr = part.startAddr + s * SECTOR;
@@ -1125,6 +1159,7 @@ export async function flashHr1562TwsFota(
         }
       }
 
+      await requireRightSide();
       // Write 256-byte pages (`0x0402`), 1 page per packet (matches `libfota1562`)
       for (let i = pageFrom; i < pageTo; i++) {
         const pg = pages[i];
@@ -1224,6 +1259,8 @@ export async function flashHr1562TwsFota(
             `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
           );
         }
+        // Only of use on firmware that reads back what was just written.
+        if (i === 0 && (await holdsFirstPage())) holdsFile[who] = holdsFirstPage;
         if (i % 16 === 0 || i + 1 === pages.length) {
           report({
             stage: "program",
@@ -1270,8 +1307,8 @@ export async function flashHr1562TwsFota(
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
       if (resumed) {
         rejectStagedCopy(data, budName);
-        // A swap can be why the check failed. Never write a left file to the right bud.
-        if (!(await requireSameBud()) && leftAndRight) throw new Error(UNSURE_MSG);
+        // A swap can be why the check failed.
+        await requireSameBud();
         onProgress({
           stage: "start-transaction",
           percent: basePct,
@@ -1284,6 +1321,8 @@ export async function flashHr1562TwsFota(
       );
     }
 
+    // An older complete package on the other bud passes the check too, if the buds swapped.
+    await requireSameBud();
     acceptStagedCopy(data, budName);
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
@@ -1301,14 +1340,9 @@ export async function flashHr1562TwsFota(
       );
     }
 
-    const first = pages[0];
-    const matches = async () => {
-      const got = await readPage(first.addr);
-      return got && first.data.every((b, i) => got[i] === b);
-    };
-    // Only of use on firmware that reads back what was just written and checked. Asked after
-    // the ready state, in case firmware keeps that state in this page.
-    if (await matches()) holdsFile[isPartner ? "partner" : "agent"] = matches;
+    // Firmware may keep the ready state in the first page. The page says nothing after that.
+    if (await holdsFirstPage()) holdsFile[who] = holdsFirstPage;
+    else delete holdsFile[who];
 
     return part;
   };
@@ -1362,13 +1396,24 @@ export async function flashHr1562TwsFota(
         30000,
       ).then(
         (r) => r.payload[0] ?? 0xff,
-        (e) => {
+        async (e) => {
           checkAbort();
-          if (partnerWasLost || !race.transport.connected) throw e;
-          return 0; // It passed once and nothing went missing since.
+          // It passed once. That still counts if nothing went missing since.
+          const missing = partnerWasLost || !race.transport.connected;
+          if (!missing && (!isPartner || (await partnerAnswers()))) return 0;
+          throw new Error(
+            `The ${label} did not answer the last check before installing, so Studio stopped. Nothing was installed. ` +
+              "Take both buds out of the case, reconnect and start the update again.",
+            { cause: e },
+          );
         },
       );
-      if (status !== 0) throw new Error(SWAPPED_MSG);
+      if (status !== 0) {
+        throw new Error(
+          `The ${label} did not pass the last check before installing, so Studio stopped. Nothing was installed. ` +
+            "Take both buds out of the case, reconnect and start the update again.",
+        );
+      }
       checkAbort();
     }
   };
