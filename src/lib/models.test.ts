@@ -314,7 +314,7 @@ describe("firmware catalog honesty", () => {
       // Six earbud packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(6);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
-      expect(lines("firmware.advisoryTesterMaxOne"), locale).toBe(1);
+      expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
@@ -326,8 +326,8 @@ describe("firmware catalog honesty", () => {
 describe("tester builds", () => {
   // The 5.2 TB iCloud build runs on three real pairs, so it carries its own text. See below.
   const ROUGH = "s505-505.190-icloud-tester";
-  // One owner runs this one and confirmed what it is for (#36), so its text says that.
-  const ONE_REAL = "h22-22.131-ios27-tester";
+  // Two owners run this one and confirmed what it is for (#36), so its text says that.
+  const FEW_REAL = "h22-22.131-ios27-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the nine builds the owner approved, each marked with what is known", () => {
@@ -347,7 +347,7 @@ describe("tester builds", () => {
       expect(f.experimental, f.id).toBe(true);
       expect(f.recommended, f.id).toBeFalsy();
       expect(f.advisories?.[0], f.id).toBe(
-        f.id === ONE_REAL ? "testerBuildMaxOne" : max ? "testerBuildMax" : "testerBuild",
+        f.id === FEW_REAL ? "testerBuildMaxFew" : max ? "testerBuildMax" : "testerBuild",
       );
       expect(f.version, f.id).toContain(".TST1");
       expect(f.notes, f.id).toMatch(/^Test build/);
@@ -356,7 +356,7 @@ describe("tester builds", () => {
       expect(f.tester!.fromVersions, f.id).toEqual([
         /V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1],
         // The same code under another number, read back from a real headset (#36).
-        ...(f.id === ONE_REAL ? ["152.6.22.31"] : []),
+        ...(f.id === FEW_REAL ? ["152.6.22.31"] : []),
       ]);
       for (const sha of [f.sha256, f.rightSha256]) {
         if (sha) expect(testerBuildForSha(sha.toUpperCase()), f.id).toBe(f);
@@ -367,10 +367,10 @@ describe("tester builds", () => {
     for (const locale of ["en", "zh"] as const) {
       expect(MESSAGES[locale]["firmware.advisoryTesterMax"]).toMatch(/can’t be recovered|无法恢复/);
       expect(MESSAGES[locale]["firmware.testerAckMax"]).toMatch(/can’t be recovered|无法恢复/);
-      expect(MESSAGES[locale]["firmware.advisoryTesterMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
-      // The one owner couldn't use it with a Mac as well (#36, comment 7968554308).
-      expect(MESSAGES[locale]["firmware.advisoryTesterMaxOne"]).toContain("Mac ");
-      expect(MESSAGES[locale]["firmware.testerAckMaxOne"]).toMatch(/only one real headset.*can’t be recovered|只有一副.*无法恢复/);
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxFew"]).toMatch(/only two real headsets.*can’t be recovered|只有两副.*无法恢复/);
+      // Neither owner got automatic switching with a Mac (#36, comments 7968554308 and 7969651348).
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxFew"]).toMatch(/iPhone.*Mac/);
+      expect(MESSAGES[locale]["firmware.testerAckMaxFew"]).toMatch(/only two real headsets.*can’t be recovered|只有两副.*无法恢复/);
     }
   });
 
@@ -450,7 +450,7 @@ describe("tester builds", () => {
       "const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);",
     );
     // A Max is never sent to another version, whichever of the two Max texts its build has.
-    expect(source).toContain('a === "testerBuildMax" || a === "testerBuildMaxOne"');
+    expect(source).toContain('a === "testerBuildMax" || a === "testerBuildMaxFew"');
     expect(source).toContain("...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),");
   });
 
@@ -471,8 +471,8 @@ describe("tester builds", () => {
     expect(keys[ROUGH]).toBe("firmware.testerAckRough");
     for (const f of testers) {
       expect(keys[f.id], f.id).toBe(
-        f.id === ONE_REAL
-          ? "firmware.testerAckMaxOne"
+        f.id === FEW_REAL
+          ? "firmware.testerAckMaxFew"
           : f.targetProject === "H20"
             ? "firmware.testerAckMax"
             : "firmware.testerAck",

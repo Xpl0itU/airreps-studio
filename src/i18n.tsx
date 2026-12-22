@@ -1551,8 +1551,8 @@ const EN = {
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
-  "firmware.advisoryTesterMaxOne":
-    "Experimental: only one real headset runs this build so far. It pairs with iOS 27 again, but doesn’t work with the owner’s Mac at the same time. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+  "firmware.advisoryTesterMaxFew":
+    "Experimental: only two real headsets run this build so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterRough":
     "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
@@ -1635,8 +1635,8 @@ const EN = {
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
-  "firmware.testerAckMaxOne":
-    "I understand this is an experimental build that only one real headset runs so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerAckMaxFew":
+    "I understand this is an experimental build that only two real headsets run so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerVersionChange":
     "Your headset runs {from}. Afterwards it shows {to} and uses that version’s default noise-cancelling tuning. There is no official {from} file to go back to, so save a copy of your own tuning first.",
   "firmware.testerVersionChangeLink": "How to save it",
@@ -3637,8 +3637,8 @@ const ZH: Record<MessageKey, string> = {
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
-  "firmware.advisoryTesterMaxOne":
-    "实验版：目前只有一副真实头戴耳机在使用，已能重新与 iOS 27 配对，但无法同时与该用户的 Mac 一起使用。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+  "firmware.advisoryTesterMaxFew":
+    "实验版：目前只有两副真实头戴耳机在使用，都已能重新与 iOS 27 配对，但都无法在 iPhone 与 Mac 之间自动切换。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterRough":
     "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
@@ -3715,8 +3715,8 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
-  "firmware.testerAckMaxOne":
-    "我了解这是目前只有一副真实头戴耳机在使用的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerAckMaxFew":
+    "我了解这是目前只有两副真实头戴耳机在使用的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerVersionChange":
     "你的耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。官方没有提供 {from} 的固件，无法刷回，请先备份自己的调校数据。",
   "firmware.testerVersionChangeLink": "备份方法",

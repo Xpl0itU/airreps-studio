@@ -243,7 +243,7 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   previousRelease: "firmware.advisoryPreviousRelease",
   testerBuild: "firmware.advisoryTester",
   testerBuildMax: "firmware.advisoryTesterMax",
-  testerBuildMaxOne: "firmware.advisoryTesterMaxOne",
+  testerBuildMaxFew: "firmware.advisoryTesterMaxFew",
   testerRoughStart: "firmware.advisoryTesterRough",
 };
 
@@ -1327,7 +1327,7 @@ export function FirmwareTab() {
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
   const testerIsMax =
-    testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxOne") ?? false;
+    testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxFew") ?? false;
   const testerAckKey = testerAckKeyFor(testerBuild);
   const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);
   const testerBaseOk = testerBuild

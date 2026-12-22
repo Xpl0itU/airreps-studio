@@ -376,7 +376,7 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
- *   - `testerBuildMaxOne`: a Max tester build that one real headset runs without trouble.
+ *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
  */
@@ -391,7 +391,7 @@ export type FirmwareAdvisory =
   | "previousRelease"
   | "testerBuild"
   | "testerBuildMax"
-  | "testerBuildMaxOne"
+  | "testerBuildMaxFew"
   | "testerRoughStart";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
@@ -1417,9 +1417,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     // .31 is the same code under another number: a real .31 headset returned the vendor's .131
     // firmware byte for byte (#36, comment 7964068360). See H22_IOS27_TESTER_GUARD.
     tester: { fromVersions: ["152.6.22.131", "152.6.22.31"] },
-    advisories: ["testerBuildMaxOne"],
+    advisories: ["testerBuildMaxFew"],
     notes:
-      "Test build for AirPods Max with the H22 board on 152.6.22.131 or 152.6.22.31 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. 152.6.22.31 runs the same code under another number: afterwards the headset shows 152.6.22.131 and uses that version's default noise-cancelling tuning, and there is no official 152.6.22.31 file to go back to. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. One owner confirmed that it pairs with iOS 27 again (#36). For that owner it only works with the iPhone: once it is paired there, their Mac refuses to connect. Pairing the iPhone first and the Mac second fixed this on H23, but not on their H22.",
+      "Test build for AirPods Max with the H22 board on 152.6.22.131 or 152.6.22.31 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. 152.6.22.31 runs the same code under another number: afterwards the headset shows 152.6.22.131 and uses that version's default noise-cancelling tuning, and there is no official 152.6.22.31 file to go back to. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. Two owners confirmed that it pairs with iOS 27 again, one on each version (#36). Neither can switch automatically between an iPhone and a Mac: for one the Mac connects after the iPhone is disconnected, for the other it refuses while the headset is paired with the iPhone.",
     sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
     bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
     features: [
@@ -2065,10 +2065,10 @@ export function testerAckKeyFor(
 ):
   | "firmware.testerAck"
   | "firmware.testerAckMax"
-  | "firmware.testerAckMaxOne"
+  | "firmware.testerAckMaxFew"
   | "firmware.testerAckRough" {
   if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
-  if (build?.advisories?.includes("testerBuildMaxOne")) return "firmware.testerAckMaxOne";
+  if (build?.advisories?.includes("testerBuildMaxFew")) return "firmware.testerAckMaxFew";
   if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
   return "firmware.testerAck";
 }

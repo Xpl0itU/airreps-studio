@@ -523,7 +523,7 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
 /**
  * The H22 `.131` tester build (`h22-22.131-ios27-tester` in `models.ts`): the vendor's own .131 with
  * the two code bytes changed that the H20 tester builds change too. Confirmed on one real .131 headset
- * (#36, comment 7962994568).
+ * (#36, comment 7962994568) and one real .31 headset (#36, comment 7969651348, AR-AW7NQY).
  *
  * .31 is the same code under another number. A real .31 headset returned the vendor's .131
  * firmware byte for byte: SHA-256 5938770f…0aa13 over flash 0x013000 + 0x11D600 (#36, comment
