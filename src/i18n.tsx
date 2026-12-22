@@ -192,7 +192,7 @@ const EN = {
   "guide.macBtPermission":
     "If the list says Bluetooth is off or not allowed, open System Settings → Privacy & Security → Bluetooth, switch your browser on, then quit and reopen the browser.",
   "guide.macBleAlt":
-    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder; Huilian over BLE is untested, and HR is not supported.",
+    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder; Huilian over BLE is untested; HR and Bluetrum are not supported.",
   "guide.bridgeWhy":
     "macOS stops browsers from opening the right Bluetooth channel on Huilian and older TigerBuilder (AB1562AE) earbuds. The Bridge is a small helper that runs only on this Mac (127.0.0.1) and passes the Bluetooth data to this page.",
   "guide.bridgeReady":
@@ -245,7 +245,7 @@ const EN = {
   "guide.pickEntry":
     "Back here, press Connect earbuds and pick the entry with your earbuds’ Bluetooth name. If the same name is listed twice, the entries are two different channels: TigerBuilder earbuds use the one ending in 0099-aabbccddeeff, Huilian and HR earbuds use the other one.",
   "guide.bleAlt":
-    "Or use Connect via BLE (Beta). It works with TigerBuilder earbuds (Huilian over BLE is untested; not HR) and does not need the serial port.",
+    "Or use Connect via BLE (Beta). It works with TigerBuilder earbuds (Huilian over BLE is untested) and does not need the serial port. HR and Bluetrum earbuds cannot use it.",
   "guide.portOpenSummary":
     "The browser found the earbuds but could not open their Bluetooth serial port. Nothing was changed on them.",
   "guide.portBusy":
@@ -258,7 +258,7 @@ const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put the earbuds in pairing mode (both buds in the case, lid open) and open the list again. If they still do not appear, disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "BLE (Beta) works with TigerBuilder earbuds. Huilian over BLE hasn’t been tested on hardware yet. HR (BullSuper) earbuds need Connect earbuds on a computer.",
+    "BLE (Beta) works with TigerBuilder earbuds. Huilian over BLE hasn’t been tested on hardware yet. HR (BullSuper) and Bluetrum earbuds cannot connect over BLE: use Connect earbuds (serial) in Chrome or Edge on a computer or an Android phone.",
   "guide.serialAlt":
     "Connect earbuds (serial) is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -318,7 +318,7 @@ const EN = {
   "guide.bleKeepClose":
     "Keep the earbuds awake and close to this device, then try again.",
   "guide.bleNoServiceSummary":
-    "The device you picked does not offer the TigerBuilder or Huilian control service. It may be a different Bluetooth device, or HR (BullSuper) earbuds.",
+    "The device you picked does not offer the TigerBuilder or Huilian control service. It may be a different Bluetooth device, or HR (BullSuper) or Bluetrum earbuds, which cannot connect over Bluetooth LE.",
   // Brave: Web Bluetooth is disabled by default
   "guide.braveTitle": "Brave has Web Bluetooth switched off",
   "guide.braveSummary":
@@ -1759,7 +1759,7 @@ const EN = {
   "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
   "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
   "firmware.maxCandidateIntro":
-    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, Forget This Device on iPhone and Mac and re-pair so multipoint switching and the iPhone popup work normally. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
+    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, Forget This Device on iPhone and Mac and re-pair so switching between them works. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
   "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
   "firmware.maxCandidateOptIn":
     "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
@@ -2303,7 +2303,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.macBtPermission":
     "如果列表提示蓝牙已关闭或未获授权，请打开“系统设置 → 隐私与安全性 → 蓝牙”，为浏览器打开开关，然后退出并重新打开浏览器。",
   "guide.macBleAlt":
-    "不方便用终端？可以试试“通过 BLE 连接 (Beta)”：先在 macOS 蓝牙设置中断开耳机（或开盖进入配对模式），耳机才会出现在 BLE 列表中。支持悦虎；慧联的 BLE 连接尚未经过测试，不支持洛达 HR。",
+    "不方便用终端？可以试试“通过 BLE 连接 (Beta)”：先在 macOS 蓝牙设置中断开耳机（或开盖进入配对模式），耳机才会出现在 BLE 列表中。支持悦虎；慧联的 BLE 连接尚未经过测试，不支持洛达 HR 和中科蓝讯 (Bluetrum)。",
   "guide.bridgeWhy":
     "macOS 会阻止浏览器在慧联及老款悦虎 (AB1562AE) 耳机上打开正确的蓝牙通道。蓝牙桥接是只在本机 (127.0.0.1) 运行的小工具，负责把蓝牙数据转交给本页面。",
   "guide.bridgeReady":
@@ -2355,7 +2355,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.pickEntry":
     "回到这里点击“连接耳机”，选择以你耳机蓝牙名称显示的条目。如果同一名称出现两次，它们是两个不同的通道：悦虎 (TigerBuilder) 耳机请选择以 0099-aabbccddeeff 结尾的那一个，慧联 (Huilian) 和洛达 HR 耳机请选择另一个。",
   "guide.bleAlt":
-    "或者使用“通过 BLE 连接 (Beta)”。它支持悦虎耳机（慧联的 BLE 连接尚未经过测试；不支持洛达 HR），且不需要串口。",
+    "或者使用“通过 BLE 连接 (Beta)”。它支持悦虎耳机（慧联的 BLE 连接尚未经过测试），且不需要串口。洛达 HR 和中科蓝讯 (Bluetrum) 耳机无法使用此方式。",
   "guide.portOpenSummary":
     "浏览器找到了耳机，但无法打开它的蓝牙串口。耳机未被做任何改动。",
   "guide.portBusy":
@@ -2368,7 +2368,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.bleStepPairingMode":
     "没有出现？让耳机进入配对模式（左右耳机放入充电盒并打开盒盖），然后重新打开列表。如果仍未出现，请在本机蓝牙设置中断开耳机后再试一次。",
   "guide.bleStepChipsets":
-    "BLE (Beta) 支持悦虎耳机。慧联耳机的 BLE 连接尚未在实机上测试。洛达 HR (BullSuper) 耳机需要在电脑上使用“连接耳机”。",
+    "BLE (Beta) 支持悦虎耳机。慧联耳机的 BLE 连接尚未在实机上测试。洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum) 耳机无法通过 BLE 连接：请在电脑或安卓手机的 Chrome 或 Edge 中使用“连接耳机（串口）”。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机（串口）”更快也更稳定。",
   "guide.androidPerms":
     "打开蓝牙和定位，并在 Android 询问时允许浏览器查找附近设备。",
@@ -2424,7 +2424,7 @@ const ZH: Record<MessageKey, string> = {
     "已选中耳机，但 BLE 连接没有完成。耳机未被做任何改动。",
   "guide.bleKeepClose": "保持耳机唤醒并靠近本设备，然后重试。",
   "guide.bleNoServiceSummary":
-    "你选择的设备没有提供悦虎或慧联的控制服务。它可能是其他蓝牙设备，或是洛达 HR (BullSuper) 耳机。",
+    "你选择的设备没有提供悦虎或慧联的控制服务。它可能是其他蓝牙设备，或是无法通过 BLE 连接的洛达 HR (BullSuper) 或中科蓝讯 (Bluetrum) 耳机。",
   // Brave：默认禁用 Web Bluetooth
   "guide.braveTitle": "Brave 默认关闭了 Web Bluetooth",
   "guide.braveSummary":
@@ -3803,7 +3803,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateTitle": "{project} {version} —— iOS 27 配对修复版",
   "firmware.maxCandidateBadge": "iOS 27 修复 · 布局校验",
   "firmware.maxCandidateIntro":
-    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备并重新配对，以确保多设备切换和 iPhone 弹窗正常。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
+    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备并重新配对，以便在两者之间切换。并非每副耳机的 iPhone 弹窗都能恢复。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
   "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复版",
   "firmware.maxCandidateOptIn":
     "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",

@@ -443,6 +443,20 @@ describe("connectGuidance on Android", () => {
     expect(g.summary).toBe("guide.bleNoServiceSummary");
     expect(textOf(g)).toContain("HR (BullSuper)");
   });
+
+  it("never sends HR or Bluetrum owners to Bluetooth LE without saying it cannot work", () => {
+    const keys: MessageKey[] = [
+      "guide.bleAlt",
+      "guide.macBleAlt",
+      "guide.bleStepChipsets",
+      "guide.bleNoServiceSummary",
+    ];
+    for (const locale of Object.keys(MESSAGES) as (keyof typeof MESSAGES)[]) {
+      for (const key of keys) {
+        expect(translate(locale, key), `${locale} ${key}`).toMatch(/HR.*Bluetrum/);
+      }
+    }
+  });
 });
 
 describe("connectGuidance on Brave", () => {
