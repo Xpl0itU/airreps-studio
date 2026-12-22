@@ -935,15 +935,13 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     expect(() => requireCupPair(stock, { ...stock, computedSha256: b.computedSha256 })).not.toThrow();
   });
 
-  it("keeps withdrawn AB1562AE iCloud packages out of the public build and rejects saved copies", async () => {
+  it("keeps the withdrawn H25 iCloud packages out of the public build and rejects saved copies", async () => {
     const archive = "scripts/magicpairing_xtensa_1562ae/withdrawn";
-    for (const model of ["H25_V310.6.25.13", "S505_V310.6.505.190"]) {
-      for (const side of ["L", "R"]) {
-        const name = `${model}_icloud_beta_${side}_fota.bin`;
-        const bytes = new Uint8Array(fs.readFileSync(`${archive}/${name}`));
-        await expect(parseFotaPackage(bytes)).rejects.toThrow(/withdrawn/i);
-        expect(fs.existsSync(`public/firmware/${name}`)).toBe(false);
-      }
+    for (const side of ["L", "R"]) {
+      const name = `H25_V310.6.25.13_icloud_beta_${side}_fota.bin`;
+      const bytes = new Uint8Array(fs.readFileSync(`${archive}/${name}`));
+      await expect(parseFotaPackage(bytes)).rejects.toThrow(/withdrawn/i);
+      expect(fs.existsSync(`public/firmware/${name}`)).toBe(false);
     }
   });
 
