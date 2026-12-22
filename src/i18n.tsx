@@ -1765,7 +1765,7 @@ const EN = {
   "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
   "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
   "firmware.maxCandidateIntro":
-    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, Forget This Device on iPhone and Mac and re-pair so switching between them works. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
+    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, choose Forget This Device on iPhone and Mac, then pair the iPhone first and the Mac second, so switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
   "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
   "firmware.maxCandidateOptIn":
     "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
@@ -3815,7 +3815,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateTitle": "{project} {version} —— iOS 27 配对修复版",
   "firmware.maxCandidateBadge": "iOS 27 修复 · 布局校验",
   "firmware.maxCandidateIntro":
-    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备并重新配对，以便在两者之间切换。并非每副耳机的 iPhone 弹窗都能恢复。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
+    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备，然后先配对 iPhone，再配对 Mac，以便在两者之间切换。如果 Mac 找不到耳机，请暂时关闭 iPhone 的蓝牙。并非每副耳机的 iPhone 弹窗都能恢复。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
   "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复版",
   "firmware.maxCandidateOptIn":
     "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",
