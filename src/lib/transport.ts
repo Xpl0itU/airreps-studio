@@ -744,10 +744,10 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "ble-connect",
         `BLE GATT connection timed out after ${timeoutSec}s while waiting for the browser to connect (before Airoha service discovery). ` +
           `${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
-        (lateServer) => {
-          const current = busyGattServers.get(lateServer);
+        () => {
+          const current = busyGattServers.get(gatt);
           if (current) current.lateConnect = true;
-          else lateServer.disconnect();
+          else gatt.disconnect();
         },
       );
     } catch (e) {
@@ -824,7 +824,9 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           discovery.signal.throwIfAborted();
           await rx.startNotifications();
           discovery.signal.throwIfAborted();
-          if (!server.connected) throw new ConnectError("ble-connect", "BLE disconnected during setup.");
+          // Read from the device's own GATT object, like `connected` below: a browser may resolve
+          // `connect()` with another object (Bluefy is not tested here).
+          if (!gatt.connected) throw new ConnectError("ble-connect", "BLE disconnected during setup.");
           return new WebBluetoothRaceTransport(
             device,
             tx,
