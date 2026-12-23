@@ -1210,6 +1210,13 @@ const EN = {
   "lab.evidenceBtn": "Dump emulator evidence (NVDM area + security registers)",
   "lab.evidenceDesc":
     "One .zip bundle: both live NVDM areas (0x408000–0x427FFF and 0x7F0000–0x7FFFFF) + a manifest recording the reported firmware identity (stock, ULTRA or custom) — the inputs the firmware emulator's genuine boot needs. The flash security registers can't be read over the host link on stock or ULTRA firmware, so the manifest records that instead of bytes.",
+  "lab.harvestBtn": "Capture parity evidence (full harvest)",
+  "lab.harvestDesc":
+    "One .zip bundle for emulator / firmware parity work: a snapshot of every readable setting and identity record, both NVDM areas + the boot region, the session's packet log, and a cycle through the ANC modes, EQ presets and feature toggles — after which every change is restored to the snapshot and verified by re-reading. Nothing is flashed; dumps are read-only.",
+  "lab.harvestDone": "Parity evidence captured",
+  "lab.harvestPartial": "Parity evidence captured (partial — see manifest)",
+  "lab.harvestFailed": "Parity harvest failed",
+  "lab.harvestRevert": "Settings revert verified: {revert}",
   "lab.dumpPreset.full-4mb": "Full 4 MB Flash Image",
   "lab.dumpPreset.full-4mbDesc":
     "0x000000 · 4 MB (~1–2 min) — complete 4 MB flash backup for modding",
@@ -3344,6 +3351,13 @@ const ZH: Record<MessageKey, string> = {
   "lab.bootRegionBtn": "提取启动区域 (0x0–0x14000)",
   "lab.bootRegionDesc":
     "Flash 的前 80 KB (0x00000–0x13FFF) —— FOTA 固件包未覆盖的区域。",
+  "lab.harvestBtn": "采集对等证据（完整采集）",
+  "lab.harvestDesc":
+    "一个用于模拟器 / 固件对等工作的 .zip 压缩包：所有可读设置与身份记录的快照、两个 NVDM 区域 + 启动区域、本次会话的数据包日志，并依次切换 ANC 模式、EQ 预设与功能开关 —— 之后所有更改都会恢复到快照状态并通过重新读取验证。不会刷写任何固件；提取均为只读。",
+  "lab.harvestDone": "对等证据采集完成",
+  "lab.harvestPartial": "对等证据已采集（部分完成 —— 见清单）",
+  "lab.harvestFailed": "对等证据采集失败",
+  "lab.harvestRevert": "设置恢复验证：{revert}",
   "lab.evidenceBtn": "提取模拟器证据 (NVDM 区域 + 安全寄存器)",
   "lab.evidenceDesc":
     "一个 .zip 压缩包：两个实时 NVDM 区域 (0x408000–0x427FFF 与 0x7F0000–0x7FFFFF) + 记录所报告固件标识（原厂、ULTRA 或自定义）的清单 —— 固件模拟器真实启动所需的输入。Flash 安全寄存器无法通过主机链路读取（原厂与 ULTRA 固件均如此），因此清单中会如实记录这一点，而非寄存器数据。",
