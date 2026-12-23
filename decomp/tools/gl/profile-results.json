@@ -1,0 +1,1353 @@
+{
+ "micro": {
+  "image_read_s": 0.00034154300010413863,
+  "seeded_window_8mb_cold_s": 0.10845843499964758,
+  "seeded_window_8mb_warm_s": 1.0310000106983352e-06
+ },
+ "records": [
+  {
+   "address": "0x081cb500",
+   "cls": "sem",
+   "size": 16,
+   "source": "cwork/fp-band1/sim/fn_081cb500__081cb500.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.0025181869998505135,
+   "probe_s": 15.060311502999866,
+   "probe_tools": {
+    "calls": 96,
+    "time": 9.68531644199993
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 18.1169133039989
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 32.726248457500105,
+   "verify_build_s": 0.20087228400007007,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.24440293799943902
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 63.04450995200159
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 23.9483148705001,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 47.10943854100287
+    }
+   },
+   "cover_blocks": [
+    3,
+    0
+   ]
+  },
+  {
+   "address": "0x081cba16",
+   "cls": "sem",
+   "size": 52,
+   "source": "cwork/fp-band1/sim/fn_081cba16__081cba16.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.04784577249984068,
+   "probe_s": 22.259317232500052,
+   "probe_tools": {
+    "calls": 96,
+    "time": 16.23495709100098
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 24.22508170400306
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 51.04849285599994,
+   "verify_build_s": 0.4954811590000645,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.903334499999346
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 99.06355539299966
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 46.598983005000036,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 91.16955058099666
+    }
+   },
+   "cover_blocks": [
+    6,
+    1
+   ]
+  },
+  {
+   "address": "0x081ce440",
+   "cls": "sem",
+   "size": 88,
+   "source": "cwork/fp-band1/sim/fn_081ce440__081ce440.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.16019035149997762,
+   "probe_s": 32.405155336000234,
+   "probe_tools": {
+    "calls": 96,
+    "time": 20.29063159899988
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 38.976563131996045
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 64.46934237350001,
+   "verify_build_s": 1.3915362289999393,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.3570469660007802
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 123.2976542770034
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 52.29135817749989,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 102.56444313000202
+    }
+   },
+   "cover_blocks": [
+    5,
+    1
+   ]
+  },
+  {
+   "address": "0x081ce970",
+   "cls": "sem",
+   "size": 70,
+   "source": "cwork/fp-band1/sim/fn_081ce970__081ce970.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.08462751400020352,
+   "probe_s": 35.660303870999996,
+   "probe_tools": {
+    "calls": 96,
+    "time": 26.453217900002528
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 37.965193008998085
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 74.55345650250001,
+   "verify_build_s": 1.6899665270002515,
+   "verify_tools": {
+    "calls": 6,
+    "time": 2.7621535009998297
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 141.4976968159981
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 39.69424036250007,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 77.36028429599355
+    }
+   },
+   "cover_blocks": [
+    7,
+    0
+   ]
+  },
+  {
+   "address": "0x081cee80",
+   "cls": "sem",
+   "size": 8,
+   "source": "cwork/fp-band1/sim/fn_081cee80__081cee80.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.003193259499994383,
+   "probe_s": 22.653687598500028,
+   "probe_tools": {
+    "calls": 96,
+    "time": 13.849463873001241
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 27.124768764998862
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 39.3803430344999,
+   "verify_build_s": 0.19354227799976798,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.565988785999707
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 75.97995514300601
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 25.613191423499984,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 50.385158141001284
+    }
+   },
+   "cover_blocks": [
+    1,
+    0
+   ]
+  },
+  {
+   "address": "0x081cef2c",
+   "cls": "sem",
+   "size": 38,
+   "source": "cwork/fp-band1/sim/fn_081cef2c__081cef2c.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.03186699449997832,
+   "probe_s": 17.294733904500163,
+   "probe_tools": {
+    "calls": 96,
+    "time": 13.292342849999386
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 17.759315529001015
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 40.018279257500126,
+   "verify_build_s": 0.8010065700000268,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.0004828289997931
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 77.15081346499983
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 24.88690639499987,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 48.945352218993776
+    }
+   },
+   "cover_blocks": [
+    5,
+    1
+   ]
+  },
+  {
+   "address": "0x081cf064",
+   "cls": "sem",
+   "size": 4,
+   "source": "cwork/fp-band1/sim/fn_081cf064__081cf064.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.0006900699997913762,
+   "probe_s": 16.752435736000052,
+   "probe_tools": {
+    "calls": 96,
+    "time": 12.546341223998297
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 17.626802606001547
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 36.14250238600016,
+   "verify_build_s": 0.4010192890000326,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.5745732740010681
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 70.01737535599932
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 28.295971019000035,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 55.6472589019977
+    }
+   },
+   "cover_blocks": [
+    1,
+    0
+   ]
+  },
+  {
+   "address": "0x081cf1f4",
+   "cls": "sem",
+   "size": 36,
+   "source": "cwork/fp-band1/sim/fn_081cf1f4__081cf1f4.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.04599598300001162,
+   "probe_s": 14.442623005999849,
+   "probe_tools": {
+    "calls": 96,
+    "time": 10.24362288400016
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 15.922724704998927
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 36.60673555949984,
+   "verify_build_s": 0.2869602829996438,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.46481672500021887
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 70.66729994500383
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 30.44825811549981,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 60.03066289700155
+    }
+   },
+   "cover_blocks": [
+    3,
+    2
+   ]
+  },
+  {
+   "address": "0x081cb512",
+   "cls": "partial",
+   "size": 58,
+   "source": "cwork/fp-band1/sim/fn_081cb512__081cb512.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.111635500499915,
+   "probe_s": 17.2943294480001,
+   "probe_tools": {
+    "calls": 96,
+    "time": 13.113700935999987
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 126,
+     "time": 17.789012148999063
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 36.459516309000264,
+   "verify_build_s": 0.11926441400009935,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.3272589090015572
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 508,
+     "time": 70.52916658799313
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 27.88661092450002,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 54.710458074997405
+    }
+   },
+   "cover_blocks": [
+    5,
+    0
+   ]
+  },
+  {
+   "address": "0x081cbca4",
+   "cls": "partial",
+   "size": 48,
+   "source": "cwork/fp-band1/sim/fn_081cbca4__081cbca4.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.09273228099982589,
+   "probe_s": 21.95035709600006,
+   "probe_tools": {
+    "calls": 96,
+    "time": 13.821687706002194
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 88,
+     "time": 25.957243900998947
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 31.845258590500634,
+   "verify_build_s": 0.2857087460006369,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.6270216550019541
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 342,
+     "time": 61.55700908999006
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 30.5541250174997,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 59.405048499998884
+    }
+   },
+   "cover_blocks": [
+    5,
+    0
+   ]
+  },
+  {
+   "address": "0x081cc8e0",
+   "cls": "partial",
+   "size": 100,
+   "source": "cwork/fp-band1/sim/fn_081cc8e0__081cc8e0.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.14591463850001674,
+   "probe_s": 22.444090457999664,
+   "probe_tools": {
+    "calls": 96,
+    "time": 13.384787177996259
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 116,
+     "time": 27.276779883003655
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 34.250199229499685,
+   "verify_build_s": 0.40071396100029233,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.6752491870001904
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 440,
+     "time": 66.41581463700368
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 29.601844726500076,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 58.18618355199851
+    }
+   },
+   "cover_blocks": [
+    9,
+    2
+   ]
+  },
+  {
+   "address": "0x081cedc8",
+   "cls": "partial",
+   "size": 108,
+   "source": "cwork/fp-band1/sim/fn_081cedc8__081cedc8.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.09298178549988734,
+   "probe_s": 19.84451178099971,
+   "probe_tools": {
+    "calls": 96,
+    "time": 15.320368362998124
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 20.746643243996004
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 37.797747611499744,
+   "verify_build_s": 0.46864518499933183,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.8240716660002363
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 72.73595671798284
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 26.80070426249995,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 52.93080624799495
+    }
+   },
+   "cover_blocks": [
+    11,
+    1
+   ]
+  },
+  {
+   "address": "0x081d0bfc",
+   "cls": "partial",
+   "size": 126,
+   "source": "cwork/fp-band1/sim/fn_081d0bfc__081d0bfc.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.15300269999988814,
+   "probe_s": 30.25519884600044,
+   "probe_tools": {
+    "calls": 96,
+    "time": 19.91515964899645
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 92,
+     "time": 36.34702140499667
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 70.35007790099962,
+   "verify_build_s": 0.4088001999998596,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.449515526000141
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 374,
+     "time": 137.74253049499112
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 33.29716938449974,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 65.7779430670007
+    }
+   },
+   "cover_blocks": [
+    6,
+    2
+   ]
+  },
+  {
+   "address": "0x081d8328",
+   "cls": "partial",
+   "size": 1238,
+   "source": "cwork/fp-band1/sim/fn_081d8328__081d8328.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.6381710350001413,
+   "probe_s": 33.20195744399962,
+   "probe_tools": {
+    "calls": 96,
+    "time": 30.479230446998372
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 31.60020976600299
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 43.90436491699984,
+   "verify_build_s": 0.9168775429998277,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.9522902850012542
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 83.4431536829934
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 29.74349076200042,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 58.304342880996046
+    }
+   },
+   "cover_blocks": [
+    40,
+    122
+   ]
+  },
+  {
+   "address": "0x081dc994",
+   "cls": "partial",
+   "size": 122,
+   "source": "cwork/fp-band1/sim/fn_081dc994__081dc994.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.1431550234997303,
+   "probe_s": 22.412211820500033,
+   "probe_tools": {
+    "calls": 96,
+    "time": 16.349491073001445
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 23.665244100001473
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 41.05051159499999,
+   "verify_build_s": 0.36960200400062604,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.103036054999393
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 78.48964300799526
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 27.144232906499838,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 53.18473732999337
+    }
+   },
+   "cover_blocks": [
+    5,
+    0
+   ]
+  },
+  {
+   "address": "0x081e31f4",
+   "cls": "partial",
+   "size": 104,
+   "source": "cwork/fp-band1/sim/fn_081e31f4__081e31f4.c",
+   "payload": "adjudication-gi.json",
+   "gen_s": 0.0626413854997736,
+   "probe_s": 29.59161273849986,
+   "probe_tools": {
+    "calls": 96,
+    "time": 22.129505805998633
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 32.04412933099775
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 55.260984201000156,
+   "verify_build_s": 0.3992666200001622,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.5445215009995081
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 106.69448492000993
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 52.840190767499735,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 103.8279492729971
+    }
+   },
+   "cover_blocks": [
+    2,
+    4
+   ]
+  },
+  {
+   "address": "0x081cb26c",
+   "cls": "nocomp",
+   "size": 82,
+   "source": "cwork/fp-band1/sim/fn_081cb26c__081cb26c.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.06641864149969479,
+   "probe_s": 21.784067409999807,
+   "probe_tools": {
+    "calls": 96,
+    "time": 17.125113573004455
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 21.822546057996988
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 45.412831808499504,
+   "verify_build_s": 0.7099736929994833,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.0003933150001103
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 86.36848198499774
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 28.20314862300029,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 54.72542148800585
+    }
+   },
+   "cover_blocks": [
+    6,
+    0
+   ]
+  },
+  {
+   "address": "0x081cb2d4",
+   "cls": "nocomp",
+   "size": 52,
+   "source": "cwork/fp-band1/sim/fn_081cb2d4__081cb2d4.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.054858105999755935,
+   "probe_s": 20.00866432599969,
+   "probe_tools": {
+    "calls": 96,
+    "time": 18.779169268003898
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 88,
+     "time": 16.790447680001307
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 37.589963320499464,
+   "verify_build_s": 0.812556253999901,
+   "verify_tools": {
+    "calls": 6,
+    "time": 1.3477254629988238
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 380,
+     "time": 71.67028252799264
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 28.34948948600004,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 55.25075243299489
+    }
+   },
+   "cover_blocks": [
+    3,
+    0
+   ]
+  },
+  {
+   "address": "0x081cb5ca",
+   "cls": "nocomp",
+   "size": 74,
+   "source": "cwork/fp-band1/sim/fn_081cb5ca__081cb5ca.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.055018090500198014,
+   "probe_s": 23.900238092499876,
+   "probe_tools": {
+    "calls": 96,
+    "time": 18.600718991998292
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 24.306859063000047
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 43.0395082240002,
+   "verify_build_s": 0.4184331189999284,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.8024859080005626
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 82.68345730400051
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 31.40311697849984,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 61.8942303380054
+    }
+   },
+   "cover_blocks": [
+    6,
+    1
+   ]
+  },
+  {
+   "address": "0x081cbec0",
+   "cls": "nocomp",
+   "size": 30,
+   "source": "cwork/fp-band1/sim/fn_081cbec0__081cbec0.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.09503540049990988,
+   "probe_s": 24.399772476499948,
+   "probe_tools": {
+    "calls": 96,
+    "time": 16.640019744999336
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 27.875694388998454
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 49.54112959500026,
+   "verify_build_s": 0.47537141500015423,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.9892850829992312
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 95.69794746300886
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 25.89896183149949,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 50.9775238250013
+    }
+   },
+   "cover_blocks": [
+    1,
+    0
+   ]
+  },
+  {
+   "address": "0x081cbee4",
+   "cls": "nocomp",
+   "size": 60,
+   "source": "cwork/fp-band1/sim/fn_081cbee4__081cbee4.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.09093055850053133,
+   "probe_s": 24.856899790499938,
+   "probe_tools": {
+    "calls": 96,
+    "time": 20.393646525004442
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 24.81883759799348
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 41.849105770500046,
+   "verify_build_s": 0.49055461899934016,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.857590082002389
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 79.88696866098326
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 29.951377661999686,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 58.98755219700706
+    }
+   },
+   "cover_blocks": [
+    4,
+    0
+   ]
+  },
+  {
+   "address": "0x081cbf6c",
+   "cls": "nocomp",
+   "size": 30,
+   "source": "cwork/fp-band1/sim/fn_081cbf6c__081cbf6c.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.03375473599999168,
+   "probe_s": 25.90001379000023,
+   "probe_tools": {
+    "calls": 96,
+    "time": 17.48994737599969
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 29.62938848700287
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 49.448686642999746,
+   "verify_build_s": 0.4064018720000604,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.6973588510008994
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 95.6902686989988
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 26.963137077000283,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 53.13421832199856
+    }
+   },
+   "cover_blocks": [
+    1,
+    0
+   ]
+  },
+  {
+   "address": "0x081ce5f4",
+   "cls": "nocomp",
+   "size": 66,
+   "source": "cwork/fp-band1/sim/fn_081ce5f4__081ce5f4.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.051751876500020444,
+   "probe_s": 24.7544924419999,
+   "probe_tools": {
+    "calls": 96,
+    "time": 18.525545588993737
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 25.97792767300507
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 47.97636172850025,
+   "verify_build_s": 1.488764718999846,
+   "verify_tools": {
+    "calls": 6,
+    "time": 2.187837140000738
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 90.99856913500844
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 25.16147811999963,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 49.44818743898577
+    }
+   },
+   "cover_blocks": [
+    3,
+    1
+   ]
+  },
+  {
+   "address": "0x081ce640",
+   "cls": "nocomp",
+   "size": 52,
+   "source": "cwork/fp-band1/sim/fn_081ce640__081ce640.c",
+   "payload": "adjudication-ge.json",
+   "gen_s": 0.05082488600010038,
+   "probe_s": 19.50388420299987,
+   "probe_tools": {
+    "calls": 96,
+    "time": 16.391785227001492
+   },
+   "probe_runs": {
+    "run_vma": {
+     "calls": 128,
+     "time": 18.134784783002942
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "probe_tier": "C-semantic",
+   "verify_s": 42.34512843700031,
+   "verify_build_s": 0.11164545500014356,
+   "verify_tools": {
+    "calls": 6,
+    "time": 0.33624445799978275
+   },
+   "verify_runs": {
+    "run_vma": {
+     "calls": 512,
+     "time": 81.84319440799754
+    },
+    "run_cov": {
+     "calls": 0,
+     "time": 0.0
+    }
+   },
+   "verify_verdict": "PASS",
+   "cover_s": 24.49827299899971,
+   "cover_runs": {
+    "run_vma": {
+     "calls": 0,
+     "time": 0.0
+    },
+    "run_cov": {
+     "calls": 256,
+     "time": 47.94418466998741
+    }
+   },
+   "cover_blocks": [
+    3,
+    1
+   ]
+  }
+ ]
+}

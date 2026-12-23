@@ -1,0 +1,343 @@
+//! ae2run — native differential runner daemon.
+//!
+//! Behaviour-identical port of ae2_probe.semantic_check_vma
+//! (see compare.rs / runner.rs / mt.rs). Protocol: JSON lines
+//! on stdin, one JSON line per job on stdout.
+//!
+//! First line (optional): {"init_image_path": "<path to the
+//! plaintext flash image>"} — loaded once, reused by all jobs.
+//! Job: {"id", "orig": hex, "cand": hex, "addr", "cases",
+//! "returns_value", "cap", "lo", "relativize_frame",
+//! "saved_push", "cand_sp_shift", "observe_s0", "call_model",
+//! "env_advance", "callees", "std_pokes", "entry_regs_addr",
+//! "it_arms_orig", "it_arms_cand"} — all but id/orig/cand/addr
+//! optional with the Python defaults.
+//! Reply: {"id", "verdict", "detail", "elapsed_ms"}.
+//!
+//! Subcommand `mt-check <vectors.json>` verifies the CPython
+//! MT19937 port against golden vectors and exits.
+
+mod compare;
+mod mt;
+mod runner;
+
+use std::collections::HashSet;
+use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::time::Instant;
+
+use serde_json::{json, Value};
+
+use compare::{semantic_check, CheckOpts};
+use mt::PyRandom;
+use runner::{CallModel, CallSpec, RunOpts};
+
+fn hex_decode(s: &str) -> Vec<u8> {
+    let b = s.as_bytes();
+    let mut out = Vec::with_capacity(b.len() / 2);
+    let mut i = 0;
+    while i + 1 < b.len() {
+        let hi = (b[i] as char).to_digit(16).unwrap_or(0) as u8;
+        let lo = (b[i + 1] as char).to_digit(16).unwrap_or(0) as u8;
+        out.push((hi << 4) | lo);
+        i += 2;
+    }
+    out
+}
+
+fn as_u32(v: &Value) -> u32 {
+    v.as_u64().unwrap_or(0) as u32
+}
+
+fn parse_call_model(v: &Value) -> Option<CallModel> {
+    if v.is_null() {
+        return None;
+    }
+    let mut m = CallModel::default();
+    for (k, vals) in v.as_object()? {
+        let specs: Vec<CallSpec> = vals
+            .as_array()?
+            .iter()
+            .map(|s| {
+                if let Some(n) = s.as_u64() {
+                    CallSpec::Ret(n as u32)
+                } else {
+                    let ret = s.get("ret").map(as_u32).unwrap_or(0);
+                    let writes = s
+                        .get("writes")
+                        .and_then(|w| w.as_array())
+                        .map(|arr| {
+                            arr.iter()
+                                .map(|t| {
+                                    let t = t.as_array().unwrap();
+                                    (
+                                        t[0].as_u64().unwrap() as usize,
+                                        as_u32(&t[1]),
+                                        hex_decode(t[2].as_str().unwrap()),
+                                    )
+                                })
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    let abs_writes = s
+                        .get("abs_writes")
+                        .and_then(|w| w.as_array())
+                        .map(|arr| {
+                            arr.iter()
+                                .map(|t| {
+                                    let t = t.as_array().unwrap();
+                                    (as_u32(&t[0]), hex_decode(t[1].as_str().unwrap()))
+                                })
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    CallSpec::Dict {
+                        ret,
+                        writes,
+                        abs_writes,
+                    }
+                }
+            })
+            .collect();
+        if k == "indirect" {
+            m.indirect = Some(specs);
+        } else {
+            let addr = u32::from_str_radix(k.trim_start_matches("0x"), 16).unwrap_or(0);
+            m.by_addr.insert(addr, specs);
+        }
+    }
+    Some(m)
+}
+
+fn run_job(image: &[u8], job: &Value) -> Value {
+    let t0 = Instant::now();
+    let orig = hex_decode(job["orig"].as_str().unwrap_or(""));
+    let cand = hex_decode(job["cand"].as_str().unwrap_or(""));
+    let addr = as_u32(&job["addr"]);
+    let mut base = RunOpts {
+        cap: job.get("cap").and_then(|v| v.as_u64()).unwrap_or(40000),
+        lo: job.get("lo").and_then(|v| v.as_u64()).map(|x| x as u32),
+        call_model: job.get("call_model").and_then(parse_call_model),
+        env_advance: job.get("env_advance").and_then(|v| v.as_array()).map(|a| {
+            (
+                a[0].as_u64().unwrap() as usize,
+                as_u32(&a[1]),
+                as_u32(&a[2]),
+            )
+        }),
+        callees: job
+            .get("callees")
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default(),
+        pokes: job
+            .get("std_pokes")
+            .and_then(|v| v.as_object())
+            .map(|o| {
+                o.iter()
+                    .map(|(k, v)| {
+                        (
+                            u32::from_str_radix(k.trim_start_matches("0x"), 16)
+                                .unwrap_or(0),
+                            hex_decode(v.as_str().unwrap_or("")),
+                        )
+                    })
+                    .collect()
+            })
+            .unwrap_or_default(),
+        sp_shift: 0,
+        entry_apsr: job
+            .get("entry_apsr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
+        observe_s0: job
+            .get("observe_s0")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+        entry_regs_addr: job
+            .get("entry_regs_addr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
+        it_arms: HashSet::new(),
+    };
+    let _ = &mut base;
+    let arms = |key: &str| -> HashSet<u32> {
+        job.get(key)
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default()
+    };
+    let opts = CheckOpts {
+        cases: job.get("cases").and_then(|v| v.as_u64()).unwrap_or(32) as u32,
+        returns_value: job
+            .get("returns_value")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(true),
+        relativize_frame: job
+            .get("relativize_frame")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+        saved_push: job.get("saved_push").and_then(|v| v.as_array()).map(|a| {
+            a.iter().map(|x| x.as_u64().unwrap() as usize).collect()
+        }),
+        cand_sp_shift: job
+            .get("cand_sp_shift")
+            .and_then(|v| v.as_i64())
+            .unwrap_or(0),
+        base,
+        it_arms_orig: arms("it_arms_orig"),
+        it_arms_cand: arms("it_arms_cand"),
+        trace: job.get("trace").and_then(|v| v.as_bool()).unwrap_or(false),
+    };
+    let res = semantic_check(image, &orig, &cand, addr, &opts);
+    let mut resp = json!({
+        "id": job.get("id").cloned().unwrap_or(Value::Null),
+        "verdict": res.verdict,
+        "detail": res.detail,
+        "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+    });
+    if opts.trace {
+        let cases: Vec<Value> = res
+            .trace
+            .iter()
+            .map(|t| {
+                json!({
+                    "case": t.case,
+                    "outcome": t.outcome,
+                    "o_regs": t.o_regs.map(|r| r.to_vec()),
+                    "c_regs": t.c_regs.map(|r| r.to_vec()),
+                    "o_sp": t.o_sp,
+                    "c_sp": t.c_sp,
+                    "mem_diff_keys": t.mem_diff_keys,
+                })
+            })
+            .collect();
+        resp["cases"] = json!(cases);
+    }
+    resp
+}
+
+fn mt_check(path: &str) -> i32 {
+    let vec: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let mut fails = 0;
+    for (name, want) in vec.as_object().unwrap() {
+        let want = want.clone();
+        let got: Option<Value> = if let Some(seed) = name.strip_prefix("randbytes_seed_") {
+            let seed: u64 = seed.parse().unwrap();
+            let bytes = PyRandom::seed_int(seed).randbytes(64);
+            Some(json!(bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()))
+        } else if name == "page_04001000_case3" {
+            let bytes = mt::seeded_page(0x0400_1000, 3);
+            Some(json!(bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()))
+        } else if name == "master_first_randrange" {
+            let mut m = PyRandom::seed_int(0x081c_b500);
+            Some(json!(m.randrange(1 << 30)))
+        } else if name == "case0_scratch_first32" {
+            let mut m = PyRandom::seed_int(0x081c_b500);
+            let s0 = m.randrange(1 << 30);
+            let mut rng = PyRandom::seed_int(s0);
+            let bytes: Vec<u8> = (0..32).map(|_| rng.randrange(256) as u8).collect();
+            Some(json!(bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()))
+        } else if name == "randrange_mixed" {
+            let mut rng = PyRandom::seed_int(123_456_789);
+            let vals = [
+                rng.randrange(4),
+                rng.randrange(64),
+                rng.randrange(0x800),
+                rng.randrange(1 << 32),
+                rng.randrange(0x1000),
+                rng.randrange(256),
+            ];
+            Some(json!(vals))
+        } else {
+            None
+        };
+        match got {
+            Some(g) if g == want => println!("OK   {name}"),
+            Some(g) => {
+                println!("FAIL {name}: got {g}, want {want}");
+                fails += 1;
+            }
+            None => println!("SKIP {name}"),
+        }
+    }
+    if fails == 0 {
+        0
+    } else {
+        1
+    }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 4 && args[1] == "bench" {
+        let image = std::fs::read(&args[2]).unwrap();
+        let addr: u32 = u32::from_str_radix(args[3].trim_start_matches("0x"), 16).unwrap();
+        let off = (addr - runner::FLASH_OF_RAW0) as usize;
+        let code = image[off..off + 64].to_vec();
+        runner::bench_seeded();
+        let regs = [1u32; 13];
+        let scratch = vec![0u8; 0x10000];
+        let t = std::time::Instant::now();
+        for c in 0..50u32 {
+            let _ = runner::run_vma(&image, &code, addr, &regs, &scratch, c, c % 4 == 3,
+                                    &runner::RunOpts { cap: 40000, ..Default::default() });
+        }
+        println!("run_vma avg: {:.2} ms", t.elapsed().as_secs_f64() * 1000.0 / 50.0);
+        return;
+    }
+    if args.len() >= 3 && args[1] == "mt-check" {
+        std::process::exit(mt_check(&args[2]));
+    }
+    let stdin = std::io::stdin();
+    let mut lines = BufReader::new(stdin.lock()).lines();
+    let stdout = std::io::stdout();
+    let mut out = BufWriter::new(stdout.lock());
+    let mut image: Vec<u8> = Vec::new();
+    // optional init line
+    let mut pending: Option<String> = None;
+    if let Some(Ok(first)) = lines.next() {
+        if let Ok(v) = serde_json::from_str::<Value>(&first) {
+            if let Some(p) = v.get("init_image_path").and_then(|x| x.as_str()) {
+                image = std::fs::read(p).expect("image read failed");
+                let resp = json!({"ready": true, "image_bytes": image.len()});
+                writeln!(out, "{resp}").unwrap();
+                out.flush().unwrap();
+            } else {
+                pending = Some(first);
+            }
+        } else {
+            pending = Some(first);
+        }
+    }
+    let mut handle = |line: &str, out: &mut BufWriter<std::io::StdoutLock>| {
+        if line.trim().is_empty() {
+            return;
+        }
+        let job: Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(e) => {
+                writeln!(out, "{}", json!({"error": format!("bad json: {e}")})).unwrap();
+                out.flush().unwrap();
+                return;
+            }
+        };
+        if let Some(p) = job.get("init_image_path").and_then(|x| x.as_str()) {
+            image = std::fs::read(p).expect("image read failed");
+            writeln!(out, "{}", json!({"ready": true, "image_bytes": image.len()})).unwrap();
+            out.flush().unwrap();
+            return;
+        }
+        let resp = run_job(&image, &job);
+        writeln!(out, "{resp}").unwrap();
+        out.flush().unwrap();
+    };
+    if let Some(first) = pending {
+        handle(&first, &mut out);
+    }
+    for line in lines {
+        match line {
+            Ok(l) => handle(&l, &mut out),
+            Err(_) => break,
+        }
+    }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "ae2run"
+version = "0.1.0"
+edition = "2021"
+description = "Native differential runner: a behaviour-identical port of ae2_probe.semantic_check_vma (the S865 C-conversion proof runner) to Rust over the unicorn-engine crate. Same case generation (CPython random MT19937 streams), same environment model, same compare rules. Driven over stdin/stdout JSON lines by a Python shim; the Python chain remains the fallback."
+
+[dependencies]
+unicorn-engine = { version = "2.1", default-features = false, features = ["arch_arm"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

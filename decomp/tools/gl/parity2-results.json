@@ -1,0 +1,132 @@
+[
+ {
+  "label": "mut 0x081cb500",
+  "py_verdict": "INCONCLUSIVE",
+  "rs_verdict": "INCONCLUSIVE",
+  "mismatches": [],
+  "py_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "rs_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+  "py_s": 263.9929852509995,
+  "rs_ms": 524523.594505
+ },
+ {
+  "label": "mut 0x081cba16",
+  "py_verdict": "INCONCLUSIVE",
+  "rs_verdict": "INCONCLUSIVE",
+  "mismatches": [],
+  "py_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 79)",
+  "rs_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 79)",
+  "py_s": 190.5310702329998,
+  "rs_ms": 594.3793539999999
+ },
+ {
+  "label": "mut 0x081cb512",
+  "py_verdict": "INCONCLUSIVE",
+  "rs_verdict": "INCONCLUSIVE",
+  "mismatches": [],
+  "py_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 3)",
+  "rs_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 3)",
+  "py_s": 1.1775068799997825,
+  "rs_ms": 8.872268
+ },
+ {
+  "label": "mut 0x081cf04e",
+  "py_verdict": "INCONCLUSIVE",
+  "rs_verdict": "INCONCLUSIVE",
+  "mismatches": [],
+  "py_detail": "only 0 comparable cases completed (128 skipped)",
+  "rs_detail": "only 0 comparable cases completed (128 skipped)",
+  "py_s": 20.615826093000578,
+  "rs_ms": 391.228142
+ },
+ {
+  "label": "mut 0x081fca60",
+  "py_verdict": "FAIL",
+  "rs_verdict": "FAIL",
+  "mismatches": [],
+  "py_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000001 cand r0=0x00000001)",
+  "rs_detail": "case 0: memory writes differ (['win_14000000']) (orig r0=0x00000001 cand r0=0x00000001)",
+  "py_s": 0.6137077759995009,
+  "rs_ms": 506.87616099999997
+ },
+ {
+  "label": "mut 0x081cc8e0",
+  "py_verdict": "INCONCLUSIVE",
+  "rs_verdict": "INCONCLUSIVE",
+  "mismatches": [],
+  "py_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "rs_detail": "candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)",
+  "py_s": 0.33087212999998883,
+  "rs_ms": 63.819388000000004
+ },
+ {
+  "label": "relframe 0x081cb500",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "py_s": 34.68320492199928,
+  "rs_ms": 627.645903
+ },
+ {
+  "label": "relframe 0x081cba16",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "py_s": 36.50588383400009,
+  "rs_ms": 706.697037
+ },
+ {
+  "label": "relframe 0x081cf29c",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "py_s": 35.57064387799983,
+  "rs_ms": 817.803995
+ },
+ {
+  "label": "pokes 0x081cb26c",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note); environment precondition pokes active (Task FM STD_POKES: declared absolute writes applied after seeding, identical for both sides)",
+  "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note); environment precondition pokes active (Task FM STD_POKES: declared absolute writes applied after seeding, identical for both sides)",
+  "py_s": 34.294429769999624,
+  "rs_ms": 1078.6874129999999
+ },
+ {
+  "label": "pokes 0x081cb2d4",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "61 seeded input cases (67 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 61 case(s) (not gated, see model note); environment precondition pokes active (Task FM STD_POKES: declared absolute writes applied after seeding, identical for both sides)",
+  "rs_detail": "61 seeded input cases (67 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 61 case(s) (not gated, see model note); environment precondition pokes active (Task FM STD_POKES: declared absolute writes applied after seeding, identical for both sides)",
+  "py_s": 28.797728738000842,
+  "rs_ms": 724.596967
+ },
+ {
+  "label": "spshift 0x081cb512",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note); candidate frame-base alignment active (SP_SHIFT +8: the Task EG model, extended to the std corpus by Task FM)",
+  "rs_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note); candidate frame-base alignment active (SP_SHIFT +8: the Task EG model, extended to the std corpus by Task FM)",
+  "py_s": 34.500254069999755,
+  "rs_ms": 900.073617
+ },
+ {
+  "label": "spshift 0x081cbca4",
+  "py_verdict": "PASS",
+  "rs_verdict": "PASS",
+  "mismatches": [],
+  "py_detail": "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note); candidate frame-base alignment active (SP_SHIFT +8: the Task EG model, extended to the std corpus by Task FM)",
+  "rs_detail": "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note); candidate frame-base alignment active (SP_SHIFT +8: the Task EG model, extended to the std corpus by Task FM)",
+  "py_s": 27.365574714000104,
+  "rs_ms": 612.0475749999999
+ }
+]
