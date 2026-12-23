@@ -918,9 +918,10 @@
   "size": 74,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cb5ca.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -3668,9 +3669,10 @@
   "size": 70,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ce9c4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -3813,9 +3815,10 @@
   "size": 72,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081ceb68.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -4587,9 +4590,10 @@
   "size": 118,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081c/app_fn_081cf944.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -9797,9 +9801,10 @@
   "size": 38,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081d/app_fn_081d6e80.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -33019,9 +33024,10 @@
   "size": 68,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081f/app_fn_081f6502.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -33065,9 +33071,10 @@
   "size": 78,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081f/app_fn_081f6566.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -33222,9 +33229,10 @@
   "size": 76,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081f/app_fn_081f6a04.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -33272,8 +33280,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "reason": "Task GH (2026-12-23): STAY asm: formed chain: 93 comparable cases, no failures, coverage 8/9 (uncovered 0x081f6b66). Stays asm.",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -33943,9 +33951,10 @@
   "size": 30,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/081f/app_fn_081f7404.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -44545,9 +44554,10 @@
   "size": 80,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0820/app_fn_08203df0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -64389,9 +64399,10 @@
   "size": 8,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0822/app_fn_08222580.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -68188,9 +68199,10 @@
   "size": 48,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0822/app_fn_0822bafc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -70573,9 +70585,10 @@
   "size": 14,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0823/app_fn_082335ac.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -74890,9 +74903,10 @@
   "size": 42,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0823/app_fn_08239004.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -81308,9 +81322,10 @@
   "size": 18,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0824/app_fn_08241d3c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -81331,9 +81346,10 @@
   "size": 26,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0824/app_fn_08241d50.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -95213,9 +95229,10 @@
   "size": 70,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0825/app_fn_082576bc.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -108383,9 +108400,10 @@
   "size": 14,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0826/app_fn_08266bf4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -109497,9 +109515,10 @@
   "size": 14,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0826/app_fn_08269388.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -126708,9 +126727,10 @@
   "size": 114,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0828/app_fn_08283940.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -129423,9 +129443,10 @@
   "size": 26,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0828/app_fn_08287e4c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -130111,8 +130132,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "reason": "Task GH (2026-12-23): STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 10/12 covered, uncovered 0x08288e7c, 0x08288e8c; FQ steering: DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised after FQ steering; formed chain: 42 comparable cases, no failures, coverage 11/12 (uncovered 0x08288e8c). Stays asm.",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -130433,9 +130454,10 @@
   "size": 66,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0828/app_fn_0828913c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -138216,8 +138238,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "reason": "Task GH (2026-12-23): STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 8/12 covered, uncovered 0x0829418a, 0x08294194, 0x0829419e, 0x082941d0; FQ steering: DOWNGRADED to asm: semantic PASS but 4/12 basic blocks unexercised after FQ steering; formed chain: 79 comparable cases, no failures, coverage 8/12 (uncovered 0x08294194, 0x0829419e, 0x082941c0, 0x082941d0). Stays asm.",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -225840,9 +225862,10 @@
   "size": 76,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833a11c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -226710,8 +226733,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "reason": "Task GH (2026-12-23): STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 8/11 covered, uncovered 0x0833b2ca, 0x0833b2cc, 0x0833b2f0; FQ steering: DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised after FQ steering; formed chain: 28 comparable cases, no failures, coverage 8/11 (uncovered 0x0833b2ca, 0x0833b2cc, 0x0833b2f0). Stays asm.",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -226962,9 +226985,10 @@
   "size": 46,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833bce4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -228795,9 +228819,10 @@
   "size": 50,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833e544.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -229919,8 +229944,8 @@
   "tier": "identified/bounded",
   "c_conversion": {
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "reason": "Task GH (2026-12-23): STAY asm: FP_HARD record whose nontermination was the Task GH placeholder shape (seven ext_ calls); the linked build completes every case and matches on r0 and memory, but the record still cannot promote: the original's exit value lives in the FP register s0 (vldr s0, [r4] at 0x0833fab6 loads the cell the function itself computed and stored), while the sim render models s0 as a dead integer local inside a uint32_t-returning function, so no build of this source places the value in s0 (probe: case 0 s0 orig 0x4A578756 vs cand 0x00000000, hard-float build, s0 observed). Promotion needs an FP-return render variant of the sim backend, which the programme's generator does not have. Individually diagnosed; stays asm.",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -230145,9 +230170,10 @@
   "size": 18,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0833/app_fn_0833fbca.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -233123,9 +233149,10 @@
   "size": 68,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0834/app_fn_08343024.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -249718,9 +249745,10 @@
   "size": 14,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_08362ee0.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -249762,9 +249790,10 @@
   "size": 14,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_08362f30.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -249875,9 +249904,10 @@
   "size": 112,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_08363344.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -250426,9 +250456,10 @@
   "size": 58,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_08363fec.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -250796,9 +250827,10 @@
   "size": 78,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_0836445c.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },
@@ -250817,9 +250849,10 @@
   "size": 28,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GE",
-   "by": "Task GE",
+   "form": "C-semantic",
+   "source": "src/app/0836/app_fn_083644b4.c",
+   "proof": "emulator differential (verify_ej.py): see source header",
+   "by": "Task GH",
    "date": "2026-12-23"
   }
  },

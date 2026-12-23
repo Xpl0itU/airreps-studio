@@ -1,0 +1,1750 @@
+{
+ "0x081cb5ca": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081cb5ca__081cb5ca.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0xFFFFFFFC cand r0=0xFFFFFFFC) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x081cb60e"
+   ]
+  },
+  "steer": {
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)",
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": []
+  },
+  "formed": {
+   "comparable": 112,
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x081cb60e"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (FQ steering (linked build))",
+  "source": "src/app/081c/app_fn_081cb5ca.c"
+ },
+ "0x081ce9c4": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081ce9c4__081ce9c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r2 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/081c/app_fn_081ce9c4.c"
+ },
+ "0x081ceb68": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081ceb68__081ceb68.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/081c/app_fn_081ceb68.c"
+ },
+ "0x081cf944": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081cf944__081cf944.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 14: r1 differs (orig r0=0xFFFFFF88 cand r0=0xFFFFFF88) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/10 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 10,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x081cf986"
+   ]
+  },
+  "steer": {
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)",
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "blocks_uncovered": []
+  },
+  "formed": {
+   "comparable": 37,
+   "blocks_total": 10,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x081cf9a2",
+    "0x081cf9b0"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (FQ steering (linked build))",
+  "source": "src/app/081c/app_fn_081cf944.c"
+ },
+ "0x081d6e80": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081d6e80__081d6e80.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 16: r1 differs (orig r0=0x3000014C cand r0=0x3000014C) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/081d/app_fn_081d6e80.c"
+ },
+ "0x081d9b34": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081d9b34__081d9b34.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 5: r2 differs (orig r0=0x30001168 cand r0=0x30001168) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 25) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "driver_verdict": {
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "cap": 3000000,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "declarations": {}
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (raised-cap driver verdict (linked build))",
+  "source": "src/app/081d/app_fn_081d9b34.c"
+ },
+ "0x081da762": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081da762__081da762.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/081d/app_fn_081da762.c"
+ },
+ "0x081f6502": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081f6502__081f6502.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 11: r2 differs (orig r0=0x00000003 cand r0=0x00000003) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "formed": {
+   "comparable": 28,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/081f/app_fn_081f6502.c"
+ },
+ "0x081f6566": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081f6566__081f6566.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 5: r1 differs (orig r0=0x00000003 cand r0=0x00000003) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0x20007FEC cand r0=0x20007BD4) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "formed": {
+   "comparable": 28,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/081f/app_fn_081f6566.c"
+ },
+ "0x081f6a04": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081f6a04__081f6a04.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 23: r1 differs (orig r0=0x00000003 cand r0=0x00000003) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0x20007FEC cand r0=0x20007BDC) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "formed": {
+   "comparable": 28,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/081f/app_fn_081f6a04.c"
+ },
+ "0x081f6b00": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081f6b00__081f6b00.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 11: r1 differs (orig r0=0x00000003 cand r0=0x00000003) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0x20007FEC cand r0=0x20007BDC) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0x20007FEC cand r0=0x20007BDC) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "formed": {
+   "comparable": 93,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x081f6b66"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: formed chain: 93 comparable cases, no failures, coverage 8/9 (uncovered 0x081f6b66). Stays asm."
+ },
+ "0x081f6eb4": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081f6eb4__081f6eb4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 8: r1 differs (orig r0=0x00000003 cand r0=0x00000003) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 17) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 17) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "driver_verdict": {
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "cap": 3000000,
+   "blocks_total": 40,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x081f6f20",
+    "0x081f6f24",
+    "0x081f6f28",
+    "0x081f6f34",
+    "0x081f6f38",
+    "0x081f6f3c",
+    "0x081f6f44",
+    "0x081f6f4e",
+    "0x081f6f52",
+    "0x081f6f5a",
+    "0x081f6f66",
+    "0x081f6f6a",
+    "0x081f6f70",
+    "0x081f6f76",
+    "0x081f6f82",
+    "0x081f6f98",
+    "0x081f6fa8",
+    "0x081f6fac",
+    "0x081f6fae",
+    "0x081f6fb4",
+    "0x081f6fb6",
+    "0x081f6fc4",
+    "0x081f6fd4",
+    "0x081f6fd8",
+    "0x081f6fde"
+   ],
+   "declarations": {}
+  },
+  "verdict": "STAY asm: Task DW walk record: the linked candidate PASSes the full 128-case differential at instruction cap 3,000,000 (blocking case 9 completes at 1,000,000, tools/gh_walk.py), but block coverage is 15/40 -- the original-side coverage families exercise only 15 of the function's 40 blocks. Coverage-partial; stays asm."
+ },
+ "0x081f7404": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_081f7404__081f7404.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/081f/app_fn_081f7404.c"
+ },
+ "0x08203df0": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08203df0__08203df0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0x00000069 cand r0=0x00000069) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/14 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 14,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08203dfe",
+    "0x08203e04",
+    "0x08203e0a",
+    "0x08203e14",
+    "0x08203e18",
+    "0x08203e1e",
+    "0x08203e22",
+    "0x08203e30"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/14 basic blocks unexercised after FQ steering",
+   "blocks_total": 14,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08203dfe",
+    "0x08203e04",
+    "0x08203e0a",
+    "0x08203e14",
+    "0x08203e18",
+    "0x08203e1e",
+    "0x08203e22",
+    "0x08203e30"
+   ]
+  },
+  "formed": {
+   "comparable": 43,
+   "blocks_total": 14,
+   "blocks_covered": 14,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/0820/app_fn_08203df0.c"
+ },
+ "0x08222580": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08222580__08222580.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0822/app_fn_08222580.c"
+ },
+ "0x0822bafc": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0822bafc__0822bafc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 2: r2 differs (orig r0=0x3000173C cand r0=0x3000173C) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0822/app_fn_0822bafc.c"
+ },
+ "0x0822c060": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0822c060__0822c060.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/16 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 16,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x0822c15e",
+    "0x0822c170",
+    "0x0822c1c4"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/16 basic blocks unexercised after FQ steering",
+   "blocks_total": 16,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x0822c15e",
+    "0x0822c170",
+    "0x0822c1c4"
+   ]
+  },
+  "formed": {
+   "comparable": 55,
+   "blocks_total": 16,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x0822c07a",
+    "0x0822c15e",
+    "0x0822c170",
+    "0x0822c1c4"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 13/16 covered, uncovered 0x0822c15e, 0x0822c170, 0x0822c1c4; FQ steering: DOWNGRADED to asm: semantic PASS but 3/16 basic blocks unexercised after FQ steering; formed chain: 55 comparable cases, no failures, coverage 12/16 (uncovered 0x0822c07a, 0x0822c15e, 0x0822c170, 0x0822c1c4). Stays asm."
+ },
+ "0x082335ac": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082335ac__082335ac.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0823/app_fn_082335ac.c"
+ },
+ "0x082355bc": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082355bc__082355bc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 2: r2 differs (orig r0=0x00000000 cand r0=0x00000000) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0xFFFFFFF1 cand r0=0x20007B60) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: FAIL: case 0: r0 differs (orig r0=0xFFFFFFF1 cand r0=0x20007B60) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "driver_verdict": {
+   "extended_verdict": "PASS",
+   "extended_detail": "109 seeded input cases (19 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 109 case(s) (not gated, see model note); frame-pointer relativized in 1 delta class(es) ['0x428'] (Task DY compare rule: every difference a stack-window pointer translated by one constant delta)",
+   "cap": 40000,
+   "blocks_total": 20,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x082358ac",
+    "0x082358c2",
+    "0x082358cc",
+    "0x082358e8"
+   ],
+   "declarations": {
+    "callees": [
+     136533536,
+     136534000
+    ],
+    "relativize_frame": true
+   }
+  },
+  "verdict": "STAY asm: multi-function cluster (816-byte span): the body calls sibling entries inside its own span (0x08235620, 0x082357f0), which the candidate's blob overwrites (the Task EB shape). Under the declared model (Task EB callees declaration for the two in-span entries + Task DY frame relativization) the linked candidate PASSes the 128-case differential (109 comparable, 19 skipped) but block coverage is 16/20: blocks 0x082358ac, 0x082358c2, 0x082358cc, 0x082358e8 are statically reachable from the entry (tools/gh_walk.py reach) yet no case family or steering grid exercised them. Coverage-partial under a declared model; stays asm."
+ },
+ "0x08239004": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08239004__08239004.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 1: r1 differs (orig r0=0x30000108 cand r0=0x30000108) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0823/app_fn_08239004.c"
+ },
+ "0x08241d3c": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08241d3c__08241d3c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0824/app_fn_08241d3c.c"
+ },
+ "0x08241d50": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08241d50__08241d50.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0824/app_fn_08241d50.c"
+ },
+ "0x08251208": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08251208__08251208.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 9: r1 differs (orig r0=0x00000082 cand r0=0x00000082) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/16 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 16,
+   "blocks_covered": 14,
+   "blocks_uncovered": [
+    "0x08251290",
+    "0x08251296"
+   ]
+  },
+  "steer": {
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)",
+   "blocks_total": 16,
+   "blocks_covered": 16,
+   "blocks_uncovered": []
+  },
+  "formed": {
+   "comparable": 64,
+   "blocks_total": 16,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x08251244"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (FQ steering (linked build))",
+  "source": "src/app/0825/app_fn_08251208.c"
+ },
+ "0x082576bc": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082576bc__082576bc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 2: memory writes differ (orig r0=0x30000FF0 cand r0=0x30000FF0) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x082576ea",
+    "0x082576f2"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised after FQ steering",
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x082576f2"
+   ]
+  },
+  "formed": {
+   "comparable": 92,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/0825/app_fn_082576bc.c"
+ },
+ "0x0825b77a": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0825b77a__0825b77a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r3 differs (orig r0=0x000000B2 cand r0=0x000000B2) | clobbered-register first-diff (r3): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0825/app_fn_0825b77a.c"
+ },
+ "0x08266bf4": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08266bf4__08266bf4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0826/app_fn_08266bf4.c"
+ },
+ "0x08269388": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08269388__08269388.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0826/app_fn_08269388.c"
+ },
+ "0x08283940": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08283940__08283940.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0x000000D1 cand r0=0x000000D1) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0828/app_fn_08283940.c"
+ },
+ "0x082841b4": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082841b4__082841b4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 29: r1 differs (orig r0=0x00000000 cand r0=0x00000000) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08284202",
+    "0x08284224"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised after FQ steering",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08284202",
+    "0x08284224"
+   ]
+  },
+  "formed": {
+   "comparable": 37,
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08284202",
+    "0x08284224"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 7/9 covered, uncovered 0x08284202, 0x08284224; FQ steering: DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised after FQ steering; formed chain: 37 comparable cases, no failures, coverage 7/9 (uncovered 0x08284202, 0x08284224). Stays asm."
+ },
+ "0x08284584": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_08284584__08284584.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 12: r2 differs (orig r0=0x00000000 cand r0=0x00000000) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: INCONCLUSIVE: candidate did not return (instruction cap or wild branch) where original completed (case 0) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "driver_verdict": {
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "cap": 300000,
+   "blocks_total": 23,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x082845b6",
+    "0x082845f6",
+    "0x082845fa",
+    "0x08284602",
+    "0x08284604",
+    "0x08284606",
+    "0x08284608",
+    "0x0828460c"
+   ],
+   "declarations": {}
+  },
+  "verdict": "STAY asm: Task DW walk record: the linked candidate PASSes the full 128-case differential at instruction cap 300,000, but block coverage is 15/23: blocks 0x082845b6, 0x082845f6, 0x082845fa, 0x08284602, 0x08284604, 0x08284606, 0x08284608, 0x0828460c are statically reachable from the entry (tools/gh_walk.py reach) yet unexercised by the coverage case families. Coverage-partial; stays asm."
+ },
+ "0x08287e4c": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08287e4c__08287e4c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0828/app_fn_08287e4c.c"
+ },
+ "0x08288e48": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08288e48__08288e48.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 5: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF1) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08288e7c",
+    "0x08288e8c"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised after FQ steering",
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08288e7c",
+    "0x08288e8c"
+   ]
+  },
+  "formed": {
+   "comparable": 42,
+   "blocks_total": 12,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x08288e8c"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 10/12 covered, uncovered 0x08288e7c, 0x08288e8c; FQ steering: DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised after FQ steering; formed chain: 42 comparable cases, no failures, coverage 11/12 (uncovered 0x08288e8c). Stays asm."
+ },
+ "0x0828913c": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0828913c__0828913c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 20: r0 differs (orig r0=0x00000000 cand r0=0x03FFFFF1) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 11 seeded input cases (21 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 11 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE",
+   "extended_verdict": "INCONCLUSIVE",
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": []
+  },
+  "formed": {
+   "comparable": 21,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/0828/app_fn_0828913c.c"
+ },
+ "0x08294178": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08294178__08294178.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/12 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 12,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0829418a",
+    "0x08294194",
+    "0x0829419e",
+    "0x082941d0"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/12 basic blocks unexercised after FQ steering",
+   "blocks_total": 12,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0829418a",
+    "0x08294194",
+    "0x0829419e",
+    "0x082941d0"
+   ]
+  },
+  "formed": {
+   "comparable": 79,
+   "blocks_total": 12,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x08294194",
+    "0x0829419e",
+    "0x082941c0",
+    "0x082941d0"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 8/12 covered, uncovered 0x0829418a, 0x08294194, 0x0829419e, 0x082941d0; FQ steering: DOWNGRADED to asm: semantic PASS but 4/12 basic blocks unexercised after FQ steering; formed chain: 79 comparable cases, no failures, coverage 8/12 (uncovered 0x08294194, 0x0829419e, 0x082941c0, 0x082941d0). Stays asm."
+ },
+ "0x082bab2c": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082bab2c__082bab2c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 1: r1 differs (orig r0=0x30000104 cand r0=0x30000104) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/082b/app_fn_082bab2c.c"
+ },
+ "0x082f81a0": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082f81a0__082f81a0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 29: r1 differs (orig r0=0x0000006F cand r0=0x0000006F) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "size_correction": {
+   "ge_span": 78,
+   "adjudicated_span": 92
+  },
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/17 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 17,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x082f81c2",
+    "0x082f81c6",
+    "0x082f81ca",
+    "0x082f81ce",
+    "0x082f81d6",
+    "0x082f81da",
+    "0x082f81de",
+    "0x082f81e6"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/17 basic blocks unexercised after FQ steering",
+   "blocks_total": 17,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x082f81c6",
+    "0x082f81ca",
+    "0x082f81ce",
+    "0x082f81e6"
+   ]
+  },
+  "formed": {
+   "comparable": 35,
+   "blocks_total": 17,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x082f81c2",
+    "0x082f81c6",
+    "0x082f81ca",
+    "0x082f81ce",
+    "0x082f81d6",
+    "0x082f81da",
+    "0x082f81de",
+    "0x082f81e2",
+    "0x082f81e6"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: extent truncation corrected (GE span 78 -> adjudicated span 92; the original only appeared to complete at 78 because the out-of-span fall-through was abstracted as a return). At the corrected span the linked candidate PASSes the semantic differential; the record stays coverage-partial (below); semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 9/17 covered, uncovered 0x082f81c2, 0x082f81c6, 0x082f81ca, 0x082f81ce, 0x082f81d6, 0x082f81da, 0x082f81de, 0x082f81e6; FQ steering: DOWNGRADED to asm: semantic PASS but 4/17 basic blocks unexercised after FQ steering; formed chain: 35 comparable cases, no failures, coverage 8/17 (uncovered 0x082f81c2, 0x082f81c6, 0x082f81ca, 0x082f81ce, 0x082f81d6, 0x082f81da, 0x082f81de, 0x082f81e2, 0x082f81e6). Stays asm."
+ },
+ "0x082f88c0": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082f88c0__082f88c0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 14: memory writes differ (orig r0=0xFFFFFFFF cand r0=0xFFFFFFFF) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 9/24 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 24,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x082f8978",
+    "0x082f8982",
+    "0x082f8988",
+    "0x082f89be",
+    "0x082f89d4",
+    "0x082f89de",
+    "0x082f8a04",
+    "0x082f8a30",
+    "0x082f8a38"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 9/24 basic blocks unexercised after FQ steering",
+   "blocks_total": 24,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x082f8978",
+    "0x082f8982",
+    "0x082f8988",
+    "0x082f89be",
+    "0x082f89d4",
+    "0x082f89de",
+    "0x082f8a04",
+    "0x082f8a30",
+    "0x082f8a38"
+   ]
+  },
+  "formed": {
+   "comparable": 47,
+   "blocks_total": 24,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x082f8954",
+    "0x082f896a",
+    "0x082f8978",
+    "0x082f8982",
+    "0x082f8988",
+    "0x082f89be",
+    "0x082f89d4",
+    "0x082f89de",
+    "0x082f8a04",
+    "0x082f8a30",
+    "0x082f8a38"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 15/24 covered, uncovered 0x082f8978, 0x082f8982, 0x082f8988, 0x082f89be, 0x082f89d4, 0x082f89de, 0x082f8a04, 0x082f8a30, 0x082f8a38; FQ steering: DOWNGRADED to asm: semantic PASS but 9/24 basic blocks unexercised after FQ steering; formed chain: 47 comparable cases, no failures, coverage 13/24 (uncovered 0x082f8954, 0x082f896a, 0x082f8978, 0x082f8982, 0x082f8988, 0x082f89be, 0x082f89d4, 0x082f89de, 0x082f8a04, 0x082f8a30, 0x082f8a38). Stays asm."
+ },
+ "0x082fbdf4": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_082fbdf4__082fbdf4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 15,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x082fbe54",
+    "0x082fbe60",
+    "0x082fbe72",
+    "0x082fbe80"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised after FQ steering",
+   "blocks_total": 15,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x082fbe54",
+    "0x082fbe60",
+    "0x082fbe72",
+    "0x082fbe80"
+   ]
+  },
+  "formed": {
+   "comparable": 25,
+   "blocks_total": 15,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x082fbe54",
+    "0x082fbe60",
+    "0x082fbe72",
+    "0x082fbe80"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 11/15 covered, uncovered 0x082fbe54, 0x082fbe60, 0x082fbe72, 0x082fbe80; FQ steering: DOWNGRADED to asm: semantic PASS but 4/15 basic blocks unexercised after FQ steering; formed chain: 25 comparable cases, no failures, coverage 11/15 (uncovered 0x082fbe54, 0x082fbe60, 0x082fbe72, 0x082fbe80). Stays asm."
+ },
+ "0x082ffde8": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_082ffde8__082ffde8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: FAIL: case 0: r0 differs (orig r0=0x20007ED8 cand r0=0x20007AB0) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 303,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x082ffde8",
+    "0x082ffe14",
+    "0x082ffe18",
+    "0x082ffe20",
+    "0x082ffe26",
+    "0x082ffe2a",
+    "0x082ffe2e",
+    "0x082ffe32",
+    "0x082ffe36",
+    "0x082ffe38",
+    "0x082ffe3c",
+    "0x082ffe44",
+    "0x082ffe5e",
+    "0x082ffe68",
+    "0x082ffe94",
+    "0x082ffea4",
+    "0x082ffeb4",
+    "0x082ffec0",
+    "0x082ffec4",
+    "0x082ffeca",
+    "0x082ffece",
+    "0x082ffed2",
+    "0x082ffed6",
+    "0x082ffeda",
+    "0x082ffede",
+    "0x082ffee2",
+    "0x082ffee4",
+    "0x082ffee8",
+    "0x082ffef2",
+    "0x082fff14",
+    "0x082fff1c",
+    "0x082fff26",
+    "0x082fff28",
+    "0x082fff2e",
+    "0x082fff32",
+    "0x082fff3a",
+    "0x082fff44",
+    "0x082fff5a",
+    "0x082fff62",
+    "0x082fff78",
+    "0x082fff80",
+    "0x082fff8a",
+    "0x082fff94",
+    "0x082fff9c",
+    "0x082fff9e",
+    "0x082fffa0",
+    "0x082fffac",
+    "0x082fffd6",
+    "0x082fffd8",
+    "0x08300026",
+    "0x0830002a",
+    "0x08300030",
+    "0x08300038",
+    "0x08300042",
+    "0x0830004a",
+    "0x08300050",
+    "0x08300056",
+    "0x08300060",
+    "0x08300068",
+    "0x0830006e",
+    "0x08300076",
+    "0x08300078",
+    "0x083000cc",
+    "0x083000d4",
+    "0x083000de",
+    "0x083000ea",
+    "0x083000ee",
+    "0x083000fc",
+    "0x083000fe",
+    "0x08300124",
+    "0x08300128",
+    "0x0830012a",
+    "0x08300134",
+    "0x08300144",
+    "0x08300148",
+    "0x0830014e",
+    "0x08300162",
+    "0x08300168",
+    "0x0830016c",
+    "0x08300174",
+    "0x08300176",
+    "0x08300188",
+    "0x08300190",
+    "0x083001b0",
+    "0x083001b4",
+    "0x083001b6",
+    "0x083001b8",
+    "0x083001de",
+    "0x083001ea",
+    "0x08300216",
+    "0x0830021c",
+    "0x0830027c",
+    "0x08300282",
+    "0x0830028c",
+    "0x08300294",
+    "0x0830029a",
+    "0x083002a4",
+    "0x083002aa",
+    "0x083002ea",
+    "0x083002f8",
+    "0x083002fe",
+    "0x08300300",
+    "0x08300350",
+    "0x0830035a",
+    "0x08300364",
+    "0x0830036e",
+    "0x08300378",
+    "0x08300382",
+    "0x0830038c",
+    "0x08300390",
+    "0x08300398",
+    "0x083003a2",
+    "0x083003aa",
+    "0x083003b4",
+    "0x083003bc",
+    "0x083003c8",
+    "0x083003d2",
+    "0x083003d4",
+    "0x08300430",
+    "0x08300434",
+    "0x08300448",
+    "0x0830044a",
+    "0x08300452",
+    "0x08300458",
+    "0x083004ec",
+    "0x08300514",
+    "0x08300520",
+    "0x0830052c",
+    "0x08300546",
+    "0x08300552",
+    "0x08300560",
+    "0x08300566",
+    "0x0830056a",
+    "0x08300570",
+    "0x0830058a",
+    "0x08300590",
+    "0x0830059c",
+    "0x083005a2",
+    "0x083005a8",
+    "0x083005de",
+    "0x083005e8",
+    "0x08300608",
+    "0x0830060e",
+    "0x0830062a",
+    "0x0830062e",
+    "0x08300666",
+    "0x0830066c",
+    "0x0830067c",
+    "0x083006bc",
+    "0x083006c8",
+    "0x083006d6",
+    "0x083006d8",
+    "0x083006dc",
+    "0x083006e0",
+    "0x083006ea",
+    "0x083006f6",
+    "0x083006fe",
+    "0x08300708",
+    "0x08300714",
+    "0x0830071c",
+    "0x08300726",
+    "0x08300732",
+    "0x08300736",
+    "0x08300740",
+    "0x0830074c",
+    "0x08300752",
+    "0x0830075c",
+    "0x08300768",
+    "0x08300770",
+    "0x0830077c",
+    "0x083007a4",
+    "0x083007b0",
+    "0x083007b8",
+    "0x083007c4",
+    "0x083007ce",
+    "0x08300828",
+    "0x0830082e",
+    "0x0830083a",
+    "0x0830083c",
+    "0x08300856",
+    "0x08300858",
+    "0x08300868",
+    "0x08300874",
+    "0x0830087a",
+    "0x0830087c",
+    "0x0830087e",
+    "0x08300890",
+    "0x0830089c",
+    "0x083008a2",
+    "0x083008a8",
+    "0x083008ba",
+    "0x083008c2",
+    "0x083008cc",
+    "0x083008ce",
+    "0x083008da",
+    "0x083008e4",
+    "0x083008e8",
+    "0x083008ee",
+    "0x083008f6",
+    "0x08300912",
+    "0x08300918",
+    "0x0830091e",
+    "0x08300934",
+    "0x0830093c",
+    "0x08300940",
+    "0x08300944",
+    "0x0830094c",
+    "0x08300950",
+    "0x08300968",
+    "0x08300972",
+    "0x0830097a",
+    "0x08300992",
+    "0x08300996",
+    "0x083009b0",
+    "0x083009b2",
+    "0x083009b4",
+    "0x083009bc",
+    "0x083009d8",
+    "0x083009e2",
+    "0x083009e4",
+    "0x083009e8",
+    "0x083009ee",
+    "0x083009f2",
+    "0x083009fc",
+    "0x08300a02",
+    "0x08300a18",
+    "0x08300a2a",
+    "0x08300a2c",
+    "0x08300a38",
+    "0x08300a40",
+    "0x08300a44",
+    "0x08300a50",
+    "0x08300a60",
+    "0x08300a68",
+    "0x08300a6a",
+    "0x08300a6e",
+    "0x08300a74",
+    "0x08300a7a",
+    "0x08300a82",
+    "0x08300a96",
+    "0x08300a9c",
+    "0x08300aa4",
+    "0x08300aaa",
+    "0x08300ab0",
+    "0x08300ab8",
+    "0x08300ac0",
+    "0x08300ada",
+    "0x08300ae0",
+    "0x08300ae4",
+    "0x08300ae8",
+    "0x08300aec",
+    "0x08300af0",
+    "0x08300b5c",
+    "0x08300b60",
+    "0x08300b64",
+    "0x08300b68",
+    "0x08300b6c",
+    "0x08300b74",
+    "0x08300b90",
+    "0x08300b92",
+    "0x08300b96",
+    "0x08300b9e",
+    "0x08300ba6",
+    "0x08300bac",
+    "0x08300bb4",
+    "0x08300bba",
+    "0x08300bc4",
+    "0x08300bcc",
+    "0x08300bd8",
+    "0x08300bda",
+    "0x08300be8",
+    "0x08300bfa",
+    "0x08300c02",
+    "0x08300c10",
+    "0x08300c26",
+    "0x08300c2a",
+    "0x08300c34",
+    "0x08300c48",
+    "0x08300c4e",
+    "0x08300c54",
+    "0x08300c5a",
+    "0x08300c62",
+    "0x08300c7e",
+    "0x08300c82",
+    "0x08300c8c",
+    "0x08300ca2",
+    "0x08300ca6",
+    "0x08300cb2",
+    "0x08300cb8",
+    "0x08300cbe",
+    "0x08300ccc",
+    "0x08300cd8",
+    "0x08300ce4",
+    "0x08300cf4",
+    "0x08300d00",
+    "0x08300d0e",
+    "0x08300d1a",
+    "0x08300d22",
+    "0x08300d40",
+    "0x08300d44",
+    "0x08300d4c",
+    "0x08300d50",
+    "0x08300d56"
+   ],
+   "fail_detail": "case all-zero: memory writes differ (['win_14000000'])"
+  },
+  "verdict": "STAY asm: individual candidate divergence, confirmed on two independent case families: on the std chain's zero-RAM case family and on the formed chain's all-zero case the candidate writes 0x01 bytes into the 0x14000000 window (from window offset 0x247374) where the original leaves the seeded zeros; exit state also differs (r3). The formed chain completed 0 comparable cases (first case already diverges). Not a nontermination and not a compare artefact: the candidate's byte-fill has no counterpart in the original on these inputs. Individually diagnosed; stays asm."
+ },
+ "0x0833a11c": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0833a11c__0833a11c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 2: r2 differs (orig r0=0x00000002 cand r0=0x00000002) | clobbered-register first-diff (r2): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0833a14e",
+    "0x0833a15e"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised after FQ steering",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0833a14e",
+    "0x0833a15e"
+   ]
+  },
+  "formed": {
+   "comparable": 48,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+  "source": "src/app/0833/app_fn_0833a11c.c"
+ },
+ "0x0833b2a8": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0833b2a8__0833b2a8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0xFFFFFFFC cand r0=0xFFFFFFFC) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 11,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0833b2ca",
+    "0x0833b2cc",
+    "0x0833b2f0"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised after FQ steering",
+   "blocks_total": 11,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0833b2ca",
+    "0x0833b2cc",
+    "0x0833b2f0"
+   ]
+  },
+  "formed": {
+   "comparable": 28,
+   "blocks_total": 11,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0833b2ca",
+    "0x0833b2cc",
+    "0x0833b2f0"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 8/11 covered, uncovered 0x0833b2ca, 0x0833b2cc, 0x0833b2f0; FQ steering: DOWNGRADED to asm: semantic PASS but 3/11 basic blocks unexercised after FQ steering; formed chain: 28 comparable cases, no failures, coverage 8/11 (uncovered 0x0833b2ca, 0x0833b2cc, 0x0833b2f0). Stays asm."
+ },
+ "0x0833bce4": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0833bce4__0833bce4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0833/app_fn_0833bce4.c"
+ },
+ "0x0833e544": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0833e544__0833e544.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 1: r1 differs (orig r0=0x00000001 cand r0=0x00000001) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0833/app_fn_0833e544.c"
+ },
+ "0x0833fa94": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_0833fa94__0833fa94.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic FAIL: case 0: s0 differs (orig s0=0x4A578756 cand s0=0x00000000) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verdict": "STAY asm: FP_HARD record whose nontermination was the Task GH placeholder shape (seven ext_ calls); the linked build completes every case and matches on r0 and memory, but the record still cannot promote: the original's exit value lives in the FP register s0 (vldr s0, [r4] at 0x0833fab6 loads the cell the function itself computed and stored), while the sim render models s0 as a dead integer local inside a uint32_t-returning function, so no build of this source places the value in s0 (probe: case 0 s0 orig 0x4A578756 vs cand 0x00000000, hard-float build, s0 observed). Promotion needs an FP-return render variant of the sim backend, which the programme's generator does not have. Individually diagnosed; stays asm."
+ },
+ "0x0833fbca": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0833fbca__0833fbca.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0833/app_fn_0833fbca.c"
+ },
+ "0x08343024": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08343024__08343024.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 0: r1 differs (orig r0=0xFFFFFFFE cand r0=0xFFFFFFFE) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0834/app_fn_08343024.c"
+ },
+ "0x0835915e": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0835915e__0835915e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 8: r1 differs (orig r0=0x30001128 cand r0=0x30001128) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0835916c"
+   ]
+  },
+  "steer": {
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)",
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": []
+  },
+  "formed": {
+   "comparable": 29,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "fail_detail": null
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (FQ steering (linked build))",
+  "source": "src/app/0835/app_fn_0835915e.c"
+ },
+ "0x0835973c": {
+  "task": "GH",
+  "ge_population": "B",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0835973c__0835973c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 13: r1 differs (orig r0=0x00000001 cand r0=0x00000001) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "census_row": false,
+  "verify": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/21 basic blocks unexercised by the coverage case set",
+   "extended_verdict": "PASS",
+   "blocks_total": 21,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x08359786",
+    "0x0835978e",
+    "0x083597a8",
+    "0x083597d2",
+    "0x083597da",
+    "0x083597e4",
+    "0x083597ea",
+    "0x083597f2"
+   ]
+  },
+  "steer": {
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/21 basic blocks unexercised after FQ steering",
+   "blocks_total": 21,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x08359786",
+    "0x0835978e",
+    "0x083597a8",
+    "0x083597d2",
+    "0x083597da",
+    "0x083597e4",
+    "0x083597ea",
+    "0x083597f2"
+   ]
+  },
+  "formed": {
+   "comparable": 45,
+   "blocks_total": 21,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x0835975a",
+    "0x08359764",
+    "0x0835976c",
+    "0x08359782",
+    "0x08359786",
+    "0x0835978e",
+    "0x083597e0",
+    "0x083597e4",
+    "0x083597ea",
+    "0x083597f2",
+    "0x083597fa"
+   ],
+   "fail_detail": null
+  },
+  "verdict": "STAY asm: semantic PASS at verify_band 128 cases (linked build) but coverage-partial: blocks 13/21 covered, uncovered 0x08359786, 0x0835978e, 0x083597a8, 0x083597d2, 0x083597da, 0x083597e4, 0x083597ea, 0x083597f2; FQ steering: DOWNGRADED to asm: semantic PASS but 8/21 basic blocks unexercised after FQ steering; formed chain: 45 comparable cases, no failures, coverage 10/21 (uncovered 0x0835975a, 0x08359764, 0x0835976c, 0x08359782, 0x08359786, 0x0835978e, 0x083597e0, 0x083597e4, 0x083597ea, 0x083597f2, 0x083597fa). Stays asm."
+ },
+ "0x08362ee0": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08362ee0__08362ee0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_08362ee0.c"
+ },
+ "0x08362f30": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08362f30__08362f30.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_08362f30.c"
+ },
+ "0x08363344": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08363344__08363344.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 5: r3 differs (orig r0=0x30001A2C cand r0=0x30001A2C) | clobbered-register first-diff (r3): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_08363344.c"
+ },
+ "0x08363fec": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_08363fec__08363fec.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_08363fec.c"
+ },
+ "0x0836445c": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_0836445c__0836445c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 1: r2 differs (orig r0=0x00000000 cand r0=0x00000000) | pool-outside-span: pipeline model relocation limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_0836445c.c"
+ },
+ "0x083644b4": {
+  "task": "GH",
+  "ge_population": "A",
+  "probe_tier": "C-semantic",
+  "probe_source": "cwork/fp-band1/sim/fn_083644b4__083644b4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "probe_detail": "semantic PASS (gcc13@-Os): case 1: r1 differs (orig r0=0x00000000 cand r0=0x00000000) | clobbered-register first-diff (r1): pipeline model all-register compare limit \u2014 VMA-runner verdict: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+  "gh_linked_build": true,
+  "verify": {
+   "adjudication": "confirmed C-semantic",
+   "extended_verdict": "PASS",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": []
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (verify_band 128-case (linked build))",
+  "source": "src/app/0836/app_fn_083644b4.c"
+ }
+}
