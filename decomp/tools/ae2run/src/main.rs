@@ -18,6 +18,8 @@
 //! MT19937 port against golden vectors and exits.
 
 mod compare;
+mod cover;
+mod formed;
 mod mt;
 mod runner;
 
@@ -106,6 +108,151 @@ fn parse_call_model(v: &Value) -> Option<CallModel> {
         }
     }
     Some(m)
+}
+
+fn parse_pokes(v: Option<&Value>) -> Vec<(u32, Vec<u8>)> {
+    v.and_then(|v| v.as_object())
+        .map(|o| {
+            o.iter()
+                .map(|(k, val)| {
+                    (
+                        u32::from_str_radix(k.trim_start_matches("0x"), 16)
+                            .unwrap_or(0),
+                        hex_decode(val.as_str().unwrap_or("")),
+                    )
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// {"kind":"cover", "code": hex, "addr", "lo"?, "pokes"?,
+/// "call_model"?, "cases":[{"regs":[13], "zero_ram",
+/// "seed", "scratch": hex | "scratch_seed": int}]} ->
+/// {"results":[{"completed", "hits":[sorted]}]}
+fn run_cover_job(image: &[u8], job: &Value) -> Value {
+    let t0 = Instant::now();
+    let code = hex_decode(job["code"].as_str().unwrap_or(""));
+    let addr = as_u32(&job["addr"]);
+    let opts = cover::CovOpts {
+        lo: job.get("lo").and_then(|v| v.as_u64()).map(|x| x as u32),
+        pokes: parse_pokes(job.get("pokes")),
+        call_model: job.get("call_model").and_then(parse_call_model),
+    };
+    let mut results = Vec::new();
+    if let Some(cases) = job.get("cases").and_then(|v| v.as_array()) {
+        for c in cases {
+            let mut regs = [0u32; 13];
+            if let Some(r) = c.get("regs").and_then(|v| v.as_array()) {
+                for (i, x) in r.iter().take(13).enumerate() {
+                    regs[i] = as_u32(x);
+                }
+            }
+            let zero_ram = c
+                .get("zero_ram")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            let scratch = if let Some(s) = c.get("scratch").and_then(|v| v.as_str()) {
+                hex_decode(s)
+            } else if let Some(seed) = c.get("scratch_seed").and_then(|v| v.as_u64()) {
+                cover::scratch_from_seed(seed, zero_ram)
+            } else {
+                vec![0u8; 0x10000]
+            };
+            let case = cover::CovCase {
+                regs,
+                scratch,
+                seed: c.get("seed").and_then(|v| v.as_u64()).unwrap_or(0) as u32,
+                zero_ram,
+            };
+            let trace = c.get("trace").and_then(|v| v.as_bool()).unwrap_or(false);
+            let ((completed, hits), out) = if trace {
+                cover::run_cov_traced(image, &code, addr, &case, &opts)
+            } else {
+                (cover::run_cov(image, &code, addr, &case, &opts), Vec::new())
+            };
+            let mut hits: Vec<u32> = hits.into_iter().collect();
+            hits.sort_unstable();
+            let mut res = json!({"completed": completed, "hits": hits});
+            if trace {
+                res["out"] = json!(out
+                    .iter()
+                    .map(|(a, lr, pc, sp)| json!([a, lr, pc, sp]))
+                    .collect::<Vec<_>>());
+            }
+            results.push(res);
+        }
+    }
+    json!({
+        "id": job.get("id").cloned().unwrap_or(Value::Null),
+        "results": results,
+        "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+    })
+}
+
+/// {"kind":"pair", "orig": hex, "cand": hex, "addr",
+/// "regs":[13], "scratch": hex, "case": int, "cap"?,
+/// "pokes"?, "call_model"?, "entry_apsr"?,
+/// "frame_relativize"?, "it_arms_orig"?, "it_arms_cand"?}
+/// -> {"status", "detail"} (ft_formed.run_case's contract)
+fn run_pair_job(image: &[u8], job: &Value) -> Value {
+    let t0 = Instant::now();
+    let orig = hex_decode(job["orig"].as_str().unwrap_or(""));
+    let cand = hex_decode(job["cand"].as_str().unwrap_or(""));
+    let addr = as_u32(&job["addr"]);
+    let mut regs = [0u32; 13];
+    if let Some(r) = job.get("regs").and_then(|v| v.as_array()) {
+        for (i, x) in r.iter().take(13).enumerate() {
+            regs[i] = as_u32(x);
+        }
+    }
+    let scratch = hex_decode(job["scratch"].as_str().unwrap_or(""));
+    let arms = |key: &str| -> HashSet<u32> {
+        job.get(key)
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default()
+    };
+    let base = RunOpts {
+        cap: job.get("cap").and_then(|v| v.as_u64()).unwrap_or(40000),
+        lo: None,
+        call_model: job.get("call_model").and_then(parse_call_model),
+        env_advance: None,
+        callees: Vec::new(),
+        pokes: parse_pokes(job.get("pokes")),
+        sp_shift: 0,
+        entry_apsr: job
+            .get("entry_apsr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
+        observe_s0: false,
+        entry_regs_addr: None,
+        it_arms: HashSet::new(),
+    };
+    let mut o_opts = base.clone();
+    o_opts.it_arms = arms("it_arms_orig");
+    let mut c_opts = base;
+    c_opts.it_arms = arms("it_arms_cand");
+    let res = formed::run_pair(
+        image,
+        &orig,
+        &cand,
+        addr,
+        &regs,
+        &scratch,
+        job.get("case").and_then(|v| v.as_u64()).unwrap_or(0) as u32,
+        &o_opts,
+        &c_opts,
+        job.get("frame_relativize")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+    );
+    json!({
+        "id": job.get("id").cloned().unwrap_or(Value::Null),
+        "status": res.status,
+        "detail": res.detail,
+        "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+    })
 }
 
 fn run_job(image: &[u8], job: &Value) -> Value {
@@ -327,7 +474,11 @@ fn main() {
             out.flush().unwrap();
             return;
         }
-        let resp = run_job(&image, &job);
+        let resp = match job.get("kind").and_then(|v| v.as_str()) {
+            Some("cover") => run_cover_job(&image, &job),
+            Some("pair") => run_pair_job(&image, &job),
+            _ => run_job(&image, &job),
+        };
         writeln!(out, "{resp}").unwrap();
         out.flush().unwrap();
     };

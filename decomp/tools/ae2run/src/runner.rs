@@ -113,7 +113,7 @@ struct Ctx {
 /// the image covers the page, zeros elsewhere in the window
 /// (the Python model mem_maps the window zero-filled and
 /// writes the image at FLASH_OF_RAW0).
-fn image_page(image: &[u8], page: u32) -> Vec<u8> {
+pub(crate) fn image_page(image: &[u8], page: u32) -> Vec<u8> {
     let mut out = vec![0u8; PAGE as usize];
     let start = page as i64 - FLASH_OF_RAW0 as i64;
     let end = start + PAGE as i64;
@@ -126,11 +126,11 @@ fn image_page(image: &[u8], page: u32) -> Vec<u8> {
     out
 }
 
-fn in_window(page: u32, win: (u32, u32)) -> bool {
+pub(crate) fn in_window(page: u32, win: (u32, u32)) -> bool {
     win.0 <= page && page < win.0 + win.1
 }
 
-fn stub_page() -> Vec<u8> {
+pub(crate) fn stub_page() -> Vec<u8> {
     let mut v = Vec::with_capacity(PAGE as usize);
     for _ in 0..PAGE / 2 {
         v.extend_from_slice(&[0x70, 0x47]);

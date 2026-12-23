@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""ae2run_formed — Rust-backed twin of ft_formed.run_case
+(Task GM iteration 2).
+
+Same (status, detail) contract; both runs execute in the
+ae2run daemon (kind="pair" jobs) under the sparse wire
+contract: the formed scratch image goes in (64 KB, bounded)
+and only the status + detail string come back — no memory
+snapshots cross the wire. ft_formed's module globals
+FRAME_RELATIVIZE / ENTRY_APSR become explicit kwargs with
+the same defaults (False / None).
+
+Opt-in only; the Python path stays intact. Shares GL's
+daemon process.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DECOMP = HERE.parent.parent
+CWORK = DECOMP / "cwork"
+sys.path.insert(0, str(CWORK / "tools"))
+sys.path.insert(0, str(HERE))
+
+import itstate_fix  # noqa: E402
+from ae2run_client import _get_daemon, _spec_json  # noqa: E402
+
+
+def run_case_rs(orig, cand, addr, regs, image, pokes, case,
+                cap=40000, call_model=None, entry_apsr=None,
+                frame_relativize=False):
+    """run_case twin: -> (status, detail)."""
+    job = {
+        "kind": "pair", "id": 1,
+        "orig": bytes(orig).hex(), "cand": bytes(cand).hex(),
+        "addr": addr, "regs": [int(r) for r in regs],
+        "scratch": bytes(image).hex(), "case": int(case),
+        "cap": cap, "frame_relativize": bool(frame_relativize),
+        "it_arms_orig": sorted(itstate_fix.it_arm_addresses(orig, addr)),
+        "it_arms_cand": sorted(itstate_fix.it_arm_addresses(cand, addr)),
+    }
+    if pokes:
+        job["pokes"] = {f"0x{a:08x}": bytes(d).hex()
+                        for a, d in pokes.items()}
+    if entry_apsr is not None:
+        job["entry_apsr"] = int(entry_apsr)
+    if call_model:
+        job["call_model"] = {
+            (k if isinstance(k, str) else f"0x{k:08x}"):
+                [_spec_json(s) for s in v]
+            for k, v in call_model.items()}
+    p = _get_daemon()
+    p.stdin.write(json.dumps(job) + "\n")
+    p.stdin.flush()
+    r = json.loads(p.stdout.readline())
+    return r["status"], r["detail"]

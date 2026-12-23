@@ -1,164 +1,202 @@
 {
-  "project_name": "s865-conversion-pipeline-ae2-probe",
-  "legacy_language": "Python",
-  "user": "developer",
-  "model": null,
-  "source_url": "",
-  "scope_summary": "",
-  "started_at_epoch": 1798027907.4111555,
-  "completed_at": null,
-  "_active_bucket": null,
-  "_bucket_seconds": {
-    "discovery": 2973.8110048770905,
-    "blueprint": 3479.8003437519073,
-    "rewrite": 5.780089378356934,
-    "test_heal": 0.49351048469543457,
-    "parity": 25.634203672409058,
-    "pgo_bench": 0.0
+ "project_name": "s865-conversion-pipeline-ae2-probe",
+ "legacy_language": "Python",
+ "user": "developer",
+ "model": null,
+ "source_url": "",
+ "scope_summary": "",
+ "started_at_epoch": 1798027907.4111555,
+ "completed_at": null,
+ "_active_bucket": null,
+ "_bucket_seconds": {
+  "discovery": 2973.8110048770905,
+  "blueprint": 3479.8003437519073,
+  "rewrite": 5.780089378356934,
+  "test_heal": 0.49351048469543457,
+  "parity": 25.634203672409058,
+  "pgo_bench": 0.0
+ },
+ "story": {
+  "headline": "",
+  "intro": "",
+  "ch1_narrative": "",
+  "ch2_narrative": "",
+  "ch3_narrative": "",
+  "ch4_narrative": "",
+  "ch5_narrative": ""
+ },
+ "census": {
+  "before": {
+   "scanned": false,
+   "files": 0,
+   "code_loc": 0,
+   "comment_loc": 0,
+   "comment_pct": null,
+   "max_file_loc": 0,
+   "avg_file_loc": 0,
+   "files_under_400_pct": null,
+   "doc_tests": 0,
+   "max_nesting_depth": null,
+   "avg_fn_loc": null,
+   "hazards_count": null,
+   "latent_bugs_found": null
   },
-  "story": {
-    "headline": "",
-    "intro": "",
-    "ch1_narrative": "",
-    "ch2_narrative": "",
-    "ch3_narrative": "",
-    "ch4_narrative": "",
-    "ch5_narrative": ""
-  },
-  "census": {
-    "before": {
-      "scanned": false,
-      "files": 0,
-      "code_loc": 0,
-      "comment_loc": 0,
-      "comment_pct": null,
-      "max_file_loc": 0,
-      "avg_file_loc": 0,
-      "files_under_400_pct": null,
-      "doc_tests": 0,
-      "max_nesting_depth": null,
-      "avg_fn_loc": null,
-      "hazards_count": null,
-      "latent_bugs_found": null
-    },
-    "after": {
-      "scanned": true,
-      "files": 4,
-      "code_loc": 1465,
-      "comment_loc": 121,
-      "comment_pct": 8.3,
-      "max_file_loc": 563,
-      "avg_file_loc": 396,
-      "files_under_400_pct": 50.0,
-      "doc_tests": 0,
-      "max_nesting_depth": 7,
-      "avg_fn_loc": 42,
-      "unsafe_blocks": 0,
-      "forbid_unsafe": false,
-      "branch_coverage_pct": 0.0,
-      "clippy_warnings": 0
-    }
-  },
-  "opportunities": [
-    {
-      "category": "performance",
-      "title": "Per-case environment rebuild dominates the differential",
-      "file": "decomp/cwork/tools/ae2_probe.py:157",
-      "description": "_run_vma creates a fresh Unicorn per case, writes the 2.7MB image + 12MB seeded RAM, reads a 12MB snapshot: ~135ms/call; verify (256 calls) + coverage (128 calls) are ~85% of a record's ~74s chain time."
-    },
-    {
-      "category": "performance",
-      "title": "Seeded RAM generation in pure Python",
-      "file": "decomp/cwork/tools/ae2_probe.py:144",
-      "description": "cProfile: _seeded_window = 46% of a 128-case check (16.7s of 36.4s); a fresh random.Random per 4KB page; lru_cache(64) thrashes vs 384 case-window combos. numpy RandomState is byte-identical but slower per page (measured); native MT19937 generation is the fix."
-    },
-    {
-      "category": "performance",
-      "title": "Compiler ladder is second-order",
-      "file": "decomp/cwork/tools/cprobe.py:363",
-      "description": "Probe phase: 48 external tool calls (4 compilers x 4 opt levels x compile/extract) = 3.5-7.7s of a ~15.7s probe phase; candidate generation (gen_band) is <0.1s. Not the port target."
-    }
-  ],
-  "test_iterations": [
-    {
-      "iteration": 1,
-      "total": 12,
-      "passed": 12,
-      "failed": 0,
-      "coverage_pct": 0.0,
-      "clippy_warnings": 0,
-      "failures_summary": "MT golden vectors 11/11 byte-exact vs CPython; cargo clippy 0 warnings; daemon smoke (orig-vs-orig PASS, mutated FAIL) correct.",
-      "fix_applied": "n/a"
-    }
-  ],
-  "parity_iterations": [
-    {
-      "iteration": 1,
-      "seeds_tested": 46,
-      "seeds_passed": 46,
-      "max_abs_error": "0 (exact compare)",
-      "divergence_cause": "None: 46 adjudicated records, 5888 per-case outcomes, verdicts + detail strings + per-case regs/SP/mem-diff keys all identical.",
-      "fix_applied": "n/a"
-    },
-    {
-      "iteration": 2,
-      "seeds_tested": 13,
-      "seeds_passed": 11,
-      "max_abs_error": "0 (exact compare)",
-      "divergence_cause": "2 cand_sp_shift checks: per-case outcome mismatch in the HARNESS recorder (it classified raw run pairs without the SP_SHIFT exit-SP normalisation the real function applies); verdicts and details matched. Runner not at fault.",
-      "fix_applied": "Recorder now normalises candidate SP by the declared shift before classifying (parity.py _sp_shift), mirroring semantic_check_vma."
-    },
-    {
-      "iteration": 3,
-      "seeds_tested": 13,
-      "seeds_passed": 13,
-      "max_abs_error": "0 (exact compare)",
-      "divergence_cause": "None: mutations (5 INCONCLUSIVE + 1 FAIL, identical), relativize_frame x3, cand_sp_shift x2, std_pokes x2 all exact.",
-      "fix_applied": "Verified."
-    }
-  ],
-  "benchmarks": [
-    {
-      "stage": "legacy_baseline",
-      "label": "1. Legacy Python semantic_check_vma (128 cases)",
-      "wall_time_ms": 46560.0,
-      "peak_rss_mb": 820.0,
-      "speedup": 1.0,
-      "notes": "Median over 46 adjudicated records under GJ contention; 33s on a light-contention record; _run_vma 130-160ms/call"
-    },
-    {
-      "stage": "safe_rust",
-      "label": "2. Safe Rust port, eager environment (first build)",
-      "wall_time_ms": 39700.0,
-      "peak_rss_mb": 95.0,
-      "speedup": 1.17,
-      "notes": "run_vma 155ms/call; native seed generation alone 90ms per 12MB windows; eager writes match the Python cost shape"
-    },
-    {
-      "stage": "soa_simd",
-      "label": "3. Rust port, demand-filled environment",
-      "wall_time_ms": 1380.0,
-      "peak_rss_mb": 60.0,
-      "speedup": 33.74,
-      "notes": "Median over the same 46 records via the daemon; run_vma 4.5ms/call; 36x vs legacy median-of-ratios"
-    },
-    {
-      "stage": "pgo_lto",
-      "label": "4. PGO + fat LTO",
-      "wall_time_ms": 1380.0,
-      "peak_rss_mb": 60.0,
-      "speedup": 33.74,
-      "notes": "PGO attempted: profile-generate build fails in unicorn-engine-sys build script; target-cpu=native fallback build fails in a dependency compile here. Shipped: opt-level 3 + fat LTO + codegen-units 1. No PGO gain claimed."
-    }
-  ],
-  "time_buckets": [],
-  "scorecard": [],
-  "roi": {},
-  "spotlight": {
-    "explanation": "",
-    "legacy_file": "",
-    "legacy_code": "",
-    "rust_file": "",
-    "rust_code": ""
+  "after": {
+   "scanned": true,
+   "files": 4,
+   "code_loc": 1465,
+   "comment_loc": 121,
+   "comment_pct": 8.3,
+   "max_file_loc": 563,
+   "avg_file_loc": 396,
+   "files_under_400_pct": 50.0,
+   "doc_tests": 0,
+   "max_nesting_depth": 7,
+   "avg_fn_loc": 42,
+   "unsafe_blocks": 0,
+   "forbid_unsafe": false,
+   "branch_coverage_pct": 0.0,
+   "clippy_warnings": 0
   }
+ },
+ "opportunities": [
+  {
+   "category": "performance",
+   "title": "Per-case environment rebuild dominates the differential",
+   "file": "decomp/cwork/tools/ae2_probe.py:157",
+   "description": "_run_vma creates a fresh Unicorn per case, writes the 2.7MB image + 12MB seeded RAM, reads a 12MB snapshot: ~135ms/call; verify (256 calls) + coverage (128 calls) are ~85% of a record's ~74s chain time."
+  },
+  {
+   "category": "performance",
+   "title": "Seeded RAM generation in pure Python",
+   "file": "decomp/cwork/tools/ae2_probe.py:144",
+   "description": "cProfile: _seeded_window = 46% of a 128-case check (16.7s of 36.4s); a fresh random.Random per 4KB page; lru_cache(64) thrashes vs 384 case-window combos. numpy RandomState is byte-identical but slower per page (measured); native MT19937 generation is the fix."
+  },
+  {
+   "category": "performance",
+   "title": "Compiler ladder is second-order",
+   "file": "decomp/cwork/tools/cprobe.py:363",
+   "description": "Probe phase: 48 external tool calls (4 compilers x 4 opt levels x compile/extract) = 3.5-7.7s of a ~15.7s probe phase; candidate generation (gen_band) is <0.1s. Not the port target."
+  }
+ ],
+ "test_iterations": [
+  {
+   "iteration": 1,
+   "total": 12,
+   "passed": 12,
+   "failed": 0,
+   "coverage_pct": 0.0,
+   "clippy_warnings": 0,
+   "failures_summary": "MT golden vectors 11/11 byte-exact vs CPython; cargo clippy 0 warnings; daemon smoke (orig-vs-orig PASS, mutated FAIL) correct.",
+   "fix_applied": "n/a"
+  }
+ ],
+ "parity_iterations": [
+  {
+   "iteration": 1,
+   "seeds_tested": 46,
+   "seeds_passed": 46,
+   "max_abs_error": "0 (exact compare)",
+   "divergence_cause": "None: 46 adjudicated records, 5888 per-case outcomes, verdicts + detail strings + per-case regs/SP/mem-diff keys all identical.",
+   "fix_applied": "n/a"
+  },
+  {
+   "iteration": 2,
+   "seeds_tested": 13,
+   "seeds_passed": 11,
+   "max_abs_error": "0 (exact compare)",
+   "divergence_cause": "2 cand_sp_shift checks: per-case outcome mismatch in the HARNESS recorder (it classified raw run pairs without the SP_SHIFT exit-SP normalisation the real function applies); verdicts and details matched. Runner not at fault.",
+   "fix_applied": "Recorder now normalises candidate SP by the declared shift before classifying (parity.py _sp_shift), mirroring semantic_check_vma."
+  },
+  {
+   "iteration": 3,
+   "seeds_tested": 13,
+   "seeds_passed": 13,
+   "max_abs_error": "0 (exact compare)",
+   "divergence_cause": "None: mutations (5 INCONCLUSIVE + 1 FAIL, identical), relativize_frame x3, cand_sp_shift x2, std_pokes x2 all exact.",
+   "fix_applied": "Verified."
+  }
+ ],
+ "benchmarks": [
+  {
+   "stage": "legacy_baseline",
+   "label": "1. Legacy Python semantic_check_vma (128 cases)",
+   "wall_time_ms": 46560.0,
+   "peak_rss_mb": 820.0,
+   "speedup": 1.0,
+   "notes": "Median over 46 adjudicated records under GJ contention; 33s on a light-contention record; _run_vma 130-160ms/call"
+  },
+  {
+   "stage": "safe_rust",
+   "label": "2. Safe Rust port, eager environment (first build)",
+   "wall_time_ms": 39700.0,
+   "peak_rss_mb": 95.0,
+   "speedup": 1.17,
+   "notes": "run_vma 155ms/call; native seed generation alone 90ms per 12MB windows; eager writes match the Python cost shape"
+  },
+  {
+   "stage": "soa_simd",
+   "label": "3. Rust port, demand-filled environment",
+   "wall_time_ms": 1380.0,
+   "peak_rss_mb": 60.0,
+   "speedup": 33.74,
+   "notes": "Median over the same 46 records via the daemon; run_vma 4.5ms/call; 36x vs legacy median-of-ratios"
+  },
+  {
+   "stage": "pgo_lto",
+   "label": "4. PGO + fat LTO",
+   "wall_time_ms": 1380.0,
+   "peak_rss_mb": 60.0,
+   "speedup": 33.74,
+   "notes": "PGO attempted: profile-generate build fails in unicorn-engine-sys build script; target-cpu=native fallback build fails in a dependency compile here. Shipped: opt-level 3 + fat LTO + codegen-units 1. No PGO gain claimed."
+  }
+ ],
+ "time_buckets": [],
+ "scorecard": [],
+ "roi": {},
+ "spotlight": {
+  "explanation": "",
+  "legacy_file": "",
+  "legacy_code": "",
+  "rust_file": "",
+  "rust_code": ""
+ },
+ "gm": {
+  "note": "Task GM performance iterations, appended in GL's style. All timings under GJ contention, medians of >=3 repeats unless stated.",
+  "iterations": [
+   {
+    "id": "gm-1-cover",
+    "target": "verify_band._run_cov / block_coverage (coverage phase)",
+    "baseline": {
+     "python_s_per_record_bench": 10.2,
+     "python_s_per_record_groundtruth": 22.0,
+     "python_ms_per_run_bench": 80
+    },
+    "parity": {
+     "records": 44,
+     "cases": 5632,
+     "mismatches": 0,
+     "variant_cases": 144,
+     "variant_mismatches": 0
+    },
+    "benchmark": {
+     "rust_s_per_record": 2.5,
+     "rust_ms_per_run": 19.5,
+     "speedup_bench": 4.0,
+     "projected_500_record_coverage_min": [
+      85,
+      21
+     ]
+    },
+    "findings": [
+     "demand-fill variant diverges: MEM_INVALID write-fault retry poisons a later code-hook redirect (0x082a099c cases 11/35); Python demand-fill variant reproduces; faithful pre-mapped environment is exact",
+     "seeded-window generation 35 ms/12MB native; (wbase, case) file cache in target/ takes runs 47 -> 19.5 ms"
+    ],
+    "chain_s_per_record": {
+     "before": "74-93 all-Python; 35-40 with GL differential",
+     "after": "12-17"
+    }
+   }
+  ]
+ }
 }

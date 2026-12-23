@@ -60,7 +60,7 @@ fn win_bytes(s: &Snap, wi: usize) -> Vec<u8> {
 /// materialised. Used only on diff paths (frame relativization,
 /// FAIL detail, parity trace) — the hot equality path is
 /// mem_equal below.
-fn mem_entries(s: &Snap) -> Vec<(String, Vec<u8>)> {
+pub(crate) fn mem_entries(s: &Snap) -> Vec<(String, Vec<u8>)> {
     let mut v: Vec<(String, Vec<u8>)> = vec![
         ("scratch".to_string(), s.scratch.clone()),
         ("win_00000000".to_string(), win_bytes(s, 0)),
@@ -73,7 +73,7 @@ fn mem_entries(s: &Snap) -> Vec<(String, Vec<u8>)> {
     v
 }
 
-fn mem_equal(a: &Snap, b: &Snap) -> bool {
+pub(crate) fn mem_equal(a: &Snap, b: &Snap) -> bool {
     if a.scratch != b.scratch {
         return false;
     }
@@ -105,7 +105,7 @@ fn mem_equal(a: &Snap, b: &Snap) -> bool {
     true
 }
 
-fn frame_delta_explains(o: &Snap, c: &Snap, cmp_regs: &[usize]) -> Option<u32> {
+pub(crate) fn frame_delta_explains(o: &Snap, c: &Snap, cmp_regs: &[usize]) -> Option<u32> {
     if o.sp != c.sp {
         return None;
     }
@@ -273,7 +273,7 @@ fn gen_case(master: &mut PyRandom, case: u32) -> ([u32; 13], Vec<u8>, bool) {
     (regs, scratch, zero_ram)
 }
 
-fn err_text(e: &RunErr) -> String {
+pub(crate) fn err_text(e: &RunErr) -> String {
     match e {
         RunErr::Fault(m) => format!("fault: {m}"),
         RunErr::DidNotReturn => {
@@ -282,7 +282,7 @@ fn err_text(e: &RunErr) -> String {
     }
 }
 
-fn py_str_list(items: &[String]) -> String {
+pub(crate) fn py_str_list(items: &[String]) -> String {
     let inner: Vec<String> = items.iter().map(|s| format!("'{s}'")).collect();
     format!("[{}]", inner.join(", "))
 }
