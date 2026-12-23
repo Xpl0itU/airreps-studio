@@ -3,18 +3,21 @@
 //! fault_page model (only fault_check_vma uses it; out of scope
 //! for the semantic_check_vma contract — see RESULTS-GL).
 //!
-//! Performance shape (GL profiling): the Python runner pays
-//! ~43 ms per run writing the full flash image + 12 MB of
-//! seeded RAM into a fresh Unicorn instance and ~90–200 ms
-//! generating the seeded windows. Here the image window and
-//! the RAM windows are DEMAND-FILLED by the invalid-memory
-//! hook with exactly the bytes the Python model pre-writes
-//! (image bytes / seeded pages), so a run materialises only
-//! the pages the code actually touches. Observable semantics
-//! are unchanged: every read returns the same bytes, writes
-//! land on the same pages, and the snapshot reconstructs the
-//! same regions (untouched window pages hold their seeded
-//! fill by construction).
+//! Environment shape (Task GN, closing the GM S1 flag): the
+//! image window and the RAM windows are PRE-MAPPED and
+//! PRE-FILLED exactly like the Python model (seeded fills
+//! served by the cover job's window cache). GL's original
+//! demand-fill shape was faster, but it is observably unsafe
+//! in this Unicorn: a MEM_INVALID write-fault retry mid-run
+//! (a wide conditional store inside an IT block) leaves state
+//! in which a later code-hook callee redirect is not honoured
+//! for the target's first instruction -- convicted on the
+//! coverage runner, 0x082a099c cases 11/35 (RESULTS-GM S1).
+//! With the windows pre-mapped, in-window faults cannot
+//! occur; the invalid-memory hook survives only for
+//! out-of-window accesses, exactly the Python model's own
+//! exposure. The snapshot reads the windows back whole and
+//! reports the pages differing from the fill, as _snap does.
 
 use std::collections::{HashMap, HashSet};
 
@@ -199,6 +202,28 @@ pub fn run_vma(
     zero_ram: bool,
     opts: &RunOpts,
 ) -> Result<Snap, RunErr> {
+    run_vma_filled(image, code, addr, regs_in, scratch_in, case,
+                   zero_ram, opts, None)
+}
+
+/// As run_vma, with the RAM-window fills supplied by the
+/// caller. The fills are a pure function of (case,
+/// zero_ram); a differential's two sides share one case, so
+/// the caller generates them once instead of per run
+/// (GN lever 3: generation is the pre-mapped shape's main
+/// per-run cost).
+#[allow(clippy::too_many_arguments)]
+pub fn run_vma_filled(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[Vec<u8>; 3]>,
+) -> Result<Snap, RunErr> {
     let ctx = Ctx {
         span_lo: opts.lo.unwrap_or(addr),
         span_hi: addr + code.len() as u32,
@@ -218,10 +243,27 @@ pub fn run_vma(
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
 
-    // Pre-mapped regions: stack, scratch (with input), sentinel,
-    // and the code's own pages (image fill + code overlay). The
-    // image window and RAM windows are demand-filled by the
-    // hook below.
+    // Pre-mapped regions, in _run_vma's order: image window
+    // + image + code overlay, RAM windows with their seeded
+    // (or zero) fills, stack, scratch (with input), sentinel.
+    // The fills are kept for the snapshot's page diff.
+    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
+    uc.mem_write(addr as u64, code).ok();
+    let mut fills: [Vec<u8>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
+        uc.mem_map(*wbase as u64, *wsize as u64, Prot::ALL)
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+        fills[wi] = if let Some(f) = fills_in {
+            f[wi].clone()
+        } else if zero_ram {
+            vec![0u8; *wsize as usize]
+        } else {
+            crate::cover::wincache::window(*wbase, *wsize, case)
+        };
+        uc.mem_write(*wbase as u64, &fills[wi]).ok();
+    }
     uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL)
@@ -230,22 +272,6 @@ pub fn run_vma(
     uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
-    {
-        let first = addr & !(PAGE - 1);
-        let last = (addr + code.len() as u32 - 1) & !(PAGE - 1);
-        let mut p = first;
-        loop {
-            uc.mem_map(p as u64, PAGE as u64, Prot::ALL).ok();
-            uc.mem_write(p as u64, &image_page(image, p)).ok();
-            // pages materialised here hold image content; the
-            // snapshot never reads the image window back.
-            if p == last {
-                break;
-            }
-            p += PAGE;
-        }
-        uc.mem_write(addr as u64, code).ok();
-    }
     for (paddr, data) in &opts.pokes {
         if uc.mem_write(*paddr as u64, data).is_err() {
             let page = paddr & !(PAGE - 1);
@@ -465,25 +491,25 @@ pub fn run_vma(
     let demand: Vec<(u32, u8)> = uc.get_data().demand.clone();
     let mut wins: [Vec<(u32, Vec<u8>)>; 3] = [Vec::new(), Vec::new(), Vec::new()];
     let mut pages: Vec<(u32, Vec<u8>)> = Vec::new();
+    // Window snapshot: read each RAM window back whole (as
+    // _snap does) and report the pages differing from the
+    // fill. The demand ledger now only carries out-of-window
+    // pages (K_DATA); in-window pages can no longer appear
+    // in it, and the poke fallback's K_CONTENT upserts land
+    // on pre-mapped pages this readback already covers.
+    for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
+        let content = uc
+            .mem_read_as_vec(*wbase as u64, *wsize as usize)
+            .unwrap_or_default();
+        for (off, chunk) in content.chunks(PAGE as usize).enumerate() {
+            let fill = &fills[wi][off * PAGE as usize..(off + 1) * PAGE as usize];
+            if chunk != fill {
+                wins[wi].push((wbase + (off as u32) * PAGE, chunk.to_vec()));
+            }
+        }
+    }
     for (page, kind) in &demand {
         match *kind {
-            K_CONTENT => {
-                for (wi, w) in RAM_WINDOWS.iter().enumerate() {
-                    if in_window(*page, *w) {
-                        let content = uc
-                            .mem_read_as_vec(*page as u64, PAGE as usize)
-                            .unwrap_or_default();
-                        let fill = if zero_ram {
-                            vec![0u8; PAGE as usize]
-                        } else {
-                            seeded_page(*page, case)
-                        };
-                        if content != fill {
-                            wins[wi].push((*page, content));
-                        }
-                    }
-                }
-            }
             K_DATA => {
                 let content = uc
                     .mem_read_as_vec(*page as u64, PAGE as usize)
@@ -546,4 +572,205 @@ pub fn bench_seeded() {
         "seeded windows (12MB) avg: {:.2} ms",
         t.elapsed().as_secs_f64() * 1000.0 / 20.0
     );
+}
+
+// ---- original-side memoisation (Task GN lever 1) ----
+//
+// For a fixed record + case + declared model options, the
+// ORIGINAL's exit state is candidate-independent, and the
+// steering / formed drivers re-run the same record against
+// many candidates. The cache key serialises EVERYTHING
+// run_vma reads for the run (image tag, code bytes, entry
+// registers, the full scratch image, case, zero_ram, and
+// every RunOpts field incl. the call model and pokes), and
+// a hit is accepted only on a full key-material match --
+// the hash is a bucket index, never the proof. Only Ok
+// results are cached (faults are recomputed, as Python
+// does). Bounded: the map clears itself past 2048 entries
+// rather than growing without bound in a long session.
+
+static IMAGE_TAG: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn fnv1a(bytes: &[u8]) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in bytes {
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x100_0000_01b3);
+    }
+    h
+}
+
+/// Called by the daemon when the resident image is (re)set;
+/// part of every cache key, so a new image invalidates by
+/// construction.
+pub fn set_image_tag(image: &[u8]) {
+    IMAGE_TAG.store(
+        fnv1a(image) ^ (image.len() as u64).rotate_left(32),
+        std::sync::atomic::Ordering::Relaxed,
+    );
+}
+
+fn push_spec(out: &mut Vec<u8>, spec: &CallSpec) {
+    match spec {
+        CallSpec::Ret(v) => {
+            out.push(0);
+            out.extend_from_slice(&v.to_le_bytes());
+        }
+        CallSpec::Dict {
+            ret,
+            writes,
+            abs_writes,
+        } => {
+            out.push(1);
+            out.extend_from_slice(&ret.to_le_bytes());
+            for (reg, off, data) in writes {
+                out.extend_from_slice(&(*reg as u32).to_le_bytes());
+                out.extend_from_slice(&off.to_le_bytes());
+                out.extend_from_slice(&(data.len() as u32).to_le_bytes());
+                out.extend_from_slice(data);
+            }
+            out.push(0xFE);
+            for (a, data) in abs_writes {
+                out.extend_from_slice(&a.to_le_bytes());
+                out.extend_from_slice(&(data.len() as u32).to_le_bytes());
+                out.extend_from_slice(data);
+            }
+            out.push(0xFF);
+        }
+    }
+}
+
+fn orig_key(
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+) -> Vec<u8> {
+    let mut k = Vec::with_capacity(code.len() + scratch_in.len() + 256);
+    k.extend_from_slice(&IMAGE_TAG.load(std::sync::atomic::Ordering::Relaxed).to_le_bytes());
+    k.extend_from_slice(&addr.to_le_bytes());
+    k.extend_from_slice(&opts.cap.to_le_bytes());
+    k.extend_from_slice(&opts.lo.unwrap_or(u32::MAX).to_le_bytes());
+    k.extend_from_slice(&(code.len() as u32).to_le_bytes());
+    k.extend_from_slice(code);
+    for r in regs_in {
+        k.extend_from_slice(&r.to_le_bytes());
+    }
+    k.extend_from_slice(&(scratch_in.len() as u32).to_le_bytes());
+    k.extend_from_slice(scratch_in);
+    k.extend_from_slice(&case.to_le_bytes());
+    k.push(zero_ram as u8);
+    k.extend_from_slice(&opts.sp_shift.to_le_bytes());
+    k.push(opts.observe_s0 as u8);
+    match opts.entry_apsr {
+        Some(v) => {
+            k.push(1);
+            k.extend_from_slice(&v.to_le_bytes());
+        }
+        None => k.push(0),
+    }
+    match opts.entry_regs_addr {
+        Some(v) => {
+            k.push(1);
+            k.extend_from_slice(&v.to_le_bytes());
+        }
+        None => k.push(0),
+    }
+    match &opts.env_advance {
+        Some((r, off, step)) => {
+            k.push(1);
+            k.extend_from_slice(&(*r as u32).to_le_bytes());
+            k.extend_from_slice(&off.to_le_bytes());
+            k.extend_from_slice(&step.to_le_bytes());
+        }
+        None => k.push(0),
+    }
+    let mut callees: Vec<u32> = opts.callees.clone();
+    callees.sort_unstable();
+    for c in callees {
+        k.extend_from_slice(&c.to_le_bytes());
+    }
+    k.push(0xFE);
+    let mut arms: Vec<u32> = opts.it_arms.iter().cloned().collect();
+    arms.sort_unstable();
+    for a in arms {
+        k.extend_from_slice(&a.to_le_bytes());
+    }
+    k.push(0xFE);
+    let mut pokes: Vec<&(u32, Vec<u8>)> = opts.pokes.iter().collect();
+    pokes.sort_by_key(|(a, _)| *a);
+    for (a, data) in pokes {
+        k.extend_from_slice(&a.to_le_bytes());
+        k.extend_from_slice(&(data.len() as u32).to_le_bytes());
+        k.extend_from_slice(data);
+    }
+    k.push(0xFE);
+    match &opts.call_model {
+        Some(m) => {
+            k.push(1);
+            let mut addrs: Vec<u32> = m.by_addr.keys().cloned().collect();
+            addrs.sort_unstable();
+            for a in addrs {
+                k.extend_from_slice(&a.to_le_bytes());
+                for spec in &m.by_addr[&a] {
+                    push_spec(&mut k, spec);
+                }
+                k.push(0xFD);
+            }
+            if let Some(ind) = &m.indirect {
+                k.push(0xFC);
+                for spec in ind {
+                    push_spec(&mut k, spec);
+                }
+            }
+        }
+        None => k.push(0),
+    }
+    k
+}
+
+static ORIG_CACHE: std::sync::OnceLock<
+    std::sync::Mutex<std::collections::HashMap<u64, (Vec<u8>, Snap)>>,
+> = std::sync::OnceLock::new();
+
+/// run_vma with the original-side cache. Sound only for the
+/// ORIGINAL side of a differential (the candidate side is
+/// never cached: it is the thing being tested).
+#[allow(clippy::too_many_arguments)]
+pub fn run_vma_orig_cached(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[Vec<u8>; 3]>,
+) -> Result<Snap, RunErr> {
+    let key = orig_key(code, addr, regs_in, scratch_in, case, zero_ram, opts);
+    let bucket = fnv1a(&key);
+    {
+        let cache = ORIG_CACHE.get_or_init(|| std::sync::Mutex::new(HashMap::new()));
+        let map = cache.lock().unwrap();
+        if let Some((k, snap)) = map.get(&bucket) {
+            if *k == key {
+                return Ok(snap.clone());
+            }
+        }
+    }
+    let res = run_vma_filled(image, code, addr, regs_in, scratch_in,
+                             case, zero_ram, opts, fills_in);
+    if let Ok(snap) = &res {
+        let cache = ORIG_CACHE.get_or_init(|| std::sync::Mutex::new(HashMap::new()));
+        let mut map = cache.lock().unwrap();
+        if map.len() > 2048 {
+            map.clear();
+        }
+        map.insert(bucket, (key, snap.clone()));
+    }
+    res
 }

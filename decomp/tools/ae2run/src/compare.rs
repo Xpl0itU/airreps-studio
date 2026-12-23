@@ -8,7 +8,7 @@
 use std::collections::BTreeSet;
 
 use crate::mt::PyRandom;
-use crate::runner::{run_vma, RunErr, RunOpts, Snap, VMA_SCRATCH, VMA_STACK};
+use crate::runner::{run_vma_filled, run_vma_orig_cached, RunErr, RunOpts, Snap, RAM_WINDOWS, VMA_SCRATCH, VMA_STACK};
 
 pub struct CheckOpts {
     pub cases: u32,
@@ -335,7 +335,13 @@ pub fn semantic_check(
 
     for case in 0..opts.cases {
         let (regs, scratch, zero_ram) = gen_case(&mut master, case);
-        let o = match run_vma(image, orig, addr, &regs, &scratch, case, zero_ram, &o_opts) {
+        let fills: [Vec<u8>; 3] = if zero_ram {
+            [Vec::new(), Vec::new(), Vec::new()]
+        } else {
+            RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case))
+        };
+        let fills_ref = if zero_ram { None } else { Some(&fills) };
+        let o = match run_vma_orig_cached(image, orig, addr, &regs, &scratch, case, zero_ram, &o_opts, fills_ref) {
             Ok(s) => s,
             Err(_) => {
                 skipped += 1;
@@ -353,7 +359,7 @@ pub fn semantic_check(
                 continue;
             }
         };
-        let mut c = match run_vma(image, cand, addr, &regs, &scratch, case, zero_ram, &c_opts) {
+        let mut c = match run_vma_filled(image, cand, addr, &regs, &scratch, case, zero_ram, &c_opts, fills_ref) {
             Ok(s) => s,
             Err(e) => {
                 if opts.trace {

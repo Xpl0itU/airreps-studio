@@ -36,9 +36,9 @@
 //! Unicorn reported — _run_cov swallows UcError the
 //! same way.
 //!
-//! Note: runner::run_vma demand-fills its windows, so the
-//! same latent leak shape may live there; GM flags it in
-//! RESULTS-GM §1 rather than changing GL's runner.
+//! Note: runner::run_vma originally demand-filled its
+//! windows, carrying the same latent shape; Task GN
+//! pre-mapped it the same way (RESULTS-GN §1).
 
 use std::collections::{HashMap, HashSet};
 
@@ -51,99 +51,48 @@ use crate::runner::{
     RAM_WINDOWS, REG_IDS, VMA_SCRATCH, VMA_SENTINEL, VMA_STACK,
 };
 
-/// Seeded-window file cache. A window depends only on
-/// (wbase, case) — the same 128 case indices recur for
-/// every record in a tranche — so the daemon materialises
-/// all of them once into a file (native MT generation is
-/// ~35 ms per 12 MB; paying it per run dominated the cover
-/// port's first build) and serves later runs with pread.
-/// The bytes are the seeded_window bytes, unchanged; the
-/// cache is a pure source swap. File layout: for each case
-/// 0..128, the three RAM windows in order. A short or
-/// missing file is regenerated (temp file + rename, so a
-/// concurrent daemon's identical bytes are harmless).
-mod wincache {
-    use std::io::Write;
-    use std::os::unix::fs::FileExt;
-    use std::sync::OnceLock;
+/// Seeded-window fills. GN lever 3, measured verdict: the
+/// GM file cache (3.2 GB on disk) reads at ~400 ms per
+/// window set on this box whenever anything else churns
+/// memory -- it made the pre-mapped run_vma (GN S1) slower
+/// than Python. In-daemon generation with the CPython-exact
+/// MT19937 costs ~35 ms per 12 MB (lighter contention) and
+/// is contention-shaped like the rest of the daemon: pure
+/// CPU, no storage variance. The file cache is gone; with
+/// no cache there is no cache-corruption surface.
+pub(crate) mod wincache {
+    use super::seeded_window;
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
 
-    use super::{seeded_window, RAM_WINDOWS};
+    /// The seeded window bytes for (wbase, case). A fill is
+    /// a pure function of (wbase, case), and the tranche
+    /// drivers sweep the same case indices for every record,
+    /// so generated fills are kept in a daemon-lifetime
+    /// in-memory cache (bounded: clears itself past 144
+    /// case sets, ~1.8 GB worst case -- the same data the
+    /// old disk cache held, at memory speed). Cache or not,
+    /// the bytes are the seeded_window bytes.
+    static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Vec<u8>>>> = OnceLock::new();
+    const MAX_SETS: usize = 144;
 
-    /// Case indices served from the file (the std coverage
-    /// set is 0..128). Higher seeds — fq_steer's 10000+ grid,
-    /// the formed chains' 1000+ indices — generate directly;
-    /// they are per-call, not 128-batches.
-    const CASES: u32 = 256;
-    static FILE: OnceLock<Option<std::fs::File>> = OnceLock::new();
-
-    fn total() -> u64 {
-        RAM_WINDOWS.iter().map(|w| w.1 as u64).sum()
-    }
-
-    fn expected_len() -> u64 {
-        total() * CASES as u64
-    }
-
-    fn cache_path() -> Option<std::path::PathBuf> {
-        // Beside the crate's target dir (gitignored, on the
-        // home disk — /tmp is a 512 MB tmpfs here).
-        let exe = std::env::current_exe().ok()?;
-        Some(exe.parent()?.parent()?.join("windows-cache-v1.bin"))
-    }
-
-    fn open() -> Option<&'static std::fs::File> {
-        FILE.get_or_init(|| {
-            let path = cache_path()?;
-            if let Ok(m) = std::fs::metadata(&path) {
-                if m.len() == expected_len() {
-                    return std::fs::File::open(&path).ok();
-                }
-            }
-            let tmp = path.with_extension(format!("tmp{}", std::process::id()));
-            let mut f = std::fs::File::create(&tmp).ok()?;
-            for case in 0..CASES {
-                for (wbase, wsize) in RAM_WINDOWS {
-                    if f.write_all(&seeded_window(wbase, wsize, case)).is_err() {
-                        return None;
-                    }
-                }
-            }
-            drop(f);
-            if std::fs::rename(&tmp, &path).is_err() {
-                let _ = std::fs::remove_file(&tmp);
-                if !matches!(std::fs::metadata(&path),
-                             Ok(m) if m.len() == expected_len()) {
-                    return None;
-                }
-            }
-            std::fs::File::open(&path).ok()
-        })
-        .as_ref()
-    }
-
-    /// The seeded window bytes for (wbase, case), from the
-    /// cache file when available, generated directly
-    /// otherwise (identical bytes either way).
     pub fn window(wbase: u32, wsize: u32, case: u32) -> Vec<u8> {
-        if case < CASES {
-            if let Some(f) = open() {
-                let wi = RAM_WINDOWS
-                    .iter()
-                    .position(|w| w.0 == wbase && w.1 == wsize);
-                if let Some(wi) = wi {
-                    let prefix: u64 = RAM_WINDOWS[..wi]
-                        .iter()
-                        .map(|w| w.1 as u64)
-                        .sum();
-                    let off = case as u64 * total() + prefix;
-                    let mut buf = vec![0u8; wsize as usize];
-                    if f.read_exact_at(&mut buf, off).is_ok() {
-                        return buf;
-                    }
-                }
+        let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+        {
+            let map = cache.lock().unwrap();
+            if let Some(v) = map.get(&(wbase, case)) {
+                return v.clone();
             }
         }
-        seeded_window(wbase, wsize, case)
+        let v = seeded_window(wbase, wsize, case);
+        let mut map = cache.lock().unwrap();
+        let sets: std::collections::HashSet<u32> =
+            map.keys().map(|k| k.1).collect();
+        if sets.len() > MAX_SETS && !sets.contains(&case) {
+            map.clear();
+        }
+        map.insert((wbase, case), v.clone());
+        v
     }
 }
 
