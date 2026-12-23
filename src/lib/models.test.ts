@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { I18nProvider, MESSAGES } from "../i18n";
 import fs from "node:fs";
 import { confirmationKey, planYfyFlash } from "./flashGates";
-import { parseFotaPackage } from "./fota";
+import { checkFotaProjectMatch, parseFotaPackage } from "./fota";
 import {
   COMMUNITY_FIRMWARES,
   SUPPORTED_MODELS,
@@ -14,6 +14,7 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  shownVersionAfterUpdate,
   testerAckKeyFor,
   testerVersionChange,
   testerBuildForSha,
@@ -311,8 +312,9 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // Six earbud packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      // Six earbud packs (one of them confirmed once), two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(5);
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
@@ -328,6 +330,8 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
+  // One owner runs this one and says everything works (AR-HX7R5K).
+  const ONE_REAL = "s62-62.15-chimes-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the nine builds the owner approved, each marked with what is known", () => {
@@ -347,14 +351,21 @@ describe("tester builds", () => {
       expect(f.experimental, f.id).toBe(true);
       expect(f.recommended, f.id).toBeFalsy();
       expect(f.advisories?.[0], f.id).toBe(
-        f.id === FEW_REAL ? "testerBuildMaxFew" : max ? "testerBuildMax" : "testerBuild",
+        f.id === FEW_REAL
+          ? "testerBuildMaxFew"
+          : f.id === ONE_REAL
+            ? "testerBuildOne"
+            : max
+              ? "testerBuildMax"
+              : "testerBuild",
       );
       expect(f.version, f.id).toContain(".TST1");
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
       expect(f.tester!.fromVersions, f.id).toEqual([
-        /V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1],
+        // The vendor writes 310.6 in some file names where the earbuds report 31.6.
+        /V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1].replace(/^310\.6\./, "31.6."),
         // The same code under another number, read back from a real headset (#36).
         ...(f.id === FEW_REAL ? ["152.6.22.31"] : []),
       ]);
@@ -379,7 +390,7 @@ describe("tester builds", () => {
     expect(COMMUNITY_FIRMWARES.filter((f) => f.tester)).toHaveLength(testers.length + 1);
     expect(build.advisories).toEqual(["testerRoughStart"]);
     expect(build.recommended).toBeFalsy();
-    expect(build.tester!.fromVersions).toEqual(["310.6.505.190"]);
+    expect(build.tester!.fromVersions).toEqual(["31.6.505.190"]);
     for (const [url, sha, side] of [
       [build.bundledLeftUrl, build.sha256, "_L"],
       [build.bundledRightUrl, build.rightSha256, "_R"],
@@ -424,6 +435,38 @@ describe("tester builds", () => {
       refusal: "tester-other-version",
     });
     expect(planYfyFlash({ ...input, testerBaseOk: true })).toMatchObject({ ok: true });
+  });
+
+  it("accepts the version number real 5.2 TB earbuds report, not the one in the file name", () => {
+    // As read from a real pair on 505.190 (AR-JJ4H9T). Until v1.16.8 both builds refused it.
+    const reported = "31.6.505.190";
+    for (const id of ["s505-505.190-chimes-tester", ROUGH]) {
+      const build = entry(id);
+      expect(runsTesterBase(build, reported), id).toBe(true);
+      expect(testerVersionChange(build, reported), id).toBeNull();
+      for (const v of ["31.6.505.185", "31.6.505.19", "31.6.62.190"]) expect(runsTesterBase(build, v), v).toBe(false);
+      expect(checkFotaProjectMatch(reported, build.version, null, "S505_cc ultra").ok, id).toBe(true);
+    }
+    // No device reports 310.6.x, so a build limited to that could never be installed.
+    for (const f of COMMUNITY_FIRMWARES) {
+      for (const v of f.tester?.fromVersions ?? []) expect(v, f.id).not.toMatch(/^310\.6\./);
+    }
+  });
+
+  it("knows which number shows up after an update", () => {
+    // Older chips report a bare number, whatever the package is called (AR-JJ4H9T, AR-HX7R5K).
+    expect(shownVersionAfterUpdate("V310.6.505.190")).toBe("31.6.505.190");
+    expect(shownVersionAfterUpdate("V310.6.505.190.ULTRA_L")).toBe("31.6.505.190");
+    expect(shownVersionAfterUpdate("V310.6.25.13.ULTRA_R")).toBe("31.6.25.13");
+    expect(shownVersionAfterUpdate("V31.6.62.15.ULTRA_L.TST1")).toBe("31.6.62.15");
+    expect(shownVersionAfterUpdate("V152.6.22.131.TST1")).toBe("152.6.22.131");
+    // The package's own version is what appears: official builds and the AB1571AM models.
+    for (const v of ["V31.6.62.15", "152.6.230.5", "V310.1.865.10.ULTRA.v1.7.0", "V310.1.705.59", "version_string", "", null]) {
+      expect(shownVersionAfterUpdate(v), String(v)).toBeNull();
+    }
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source.split("shownVersion: shownVersionAfterUpdate(pkg?.version),")).toHaveLength(3);
+    expect(source).toContain("shownVersion={flash.after.shownVersion}");
   });
 
   it("offers the H22 build to .131 and its twin .31 only", () => {
@@ -473,6 +516,8 @@ describe("tester builds", () => {
       expect(keys[f.id], f.id).toBe(
         f.id === FEW_REAL
           ? "firmware.testerAckMaxFew"
+          : f.id === ONE_REAL
+            ? "firmware.testerAckOne"
           : f.targetProject === "H20"
             ? "firmware.testerAckMax"
             : "firmware.testerAck",

@@ -97,7 +97,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun 0xC0 parity over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, 3×3 Hearing Assistance, stem remapper, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
+        "Full StarFun 0xC0 parity over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, 3×3 Hearing Assistance, stem remapper, SLEQ flash 10-band EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -167,7 +167,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun 0xC0 parity: ANC, Spatial Audio, 3×3 Hearing Assistance, popup toggle, rename, gestures, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
+        "Full StarFun 0xC0 parity: ANC, Spatial Audio, 3×3 Hearing Assistance, popup toggle, rename, gestures, SLEQ flash 10-band EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -261,7 +261,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun Huilian parity: popup, rename, gestures, SLEQ flash custom EQ, and experimental .up OTA flashing.",
+        "Full StarFun Huilian parity: popup, rename, gestures, SLEQ flash custom EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -376,6 +376,7 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
+ *   - `testerBuildOne`: one owner runs this tester build on earbuds and says everything works.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
@@ -390,6 +391,7 @@ export type FirmwareAdvisory =
   | "nameFixOnly"
   | "previousRelease"
   | "testerBuild"
+  | "testerBuildOne"
   | "testerBuildMax"
   | "testerBuildMaxFew"
   | "testerRoughStart";
@@ -421,8 +423,9 @@ export interface CommunityFirmwareEntry {
   /**
    * A build nobody has confirmed on real hardware, offered to find testers. It needs its own
    * confirmation before flashing, and it only goes on a device that already runs one of
-   * these base versions, so nothing but the listed change is new on it. The first one is the
-   * version the file was made from; see `testerVersionChange` for the others.
+   * these base versions, so nothing but the listed change is new on it. Written the way the
+   * device reports it, which can differ from the file name (see `shownVersionAfterUpdate`).
+   * The first one is the version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
@@ -1467,7 +1470,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1562AE",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["310.6.505.190"] },
+    tester: { fromVersions: ["31.6.505.190"] },
     advisories: ["testerBuild", "chimesAndNameOnly"],
     notes:
       "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
@@ -1491,7 +1494,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1562AE",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["310.6.505.190"] },
+    tester: { fromVersions: ["31.6.505.190"] },
     advisories: ["testerRoughStart"],
     notes:
       "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
@@ -1537,7 +1540,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["31.6.62.15"] },
-    advisories: ["testerBuild", "chimesAndNameOnly"],
+    // AR-HX7R5K, 2026-12-23: a real S62 pair, both buds back and linked, "every thing works normally".
+    advisories: ["testerBuildOne", "chimesAndNameOnly"],
     notes:
       "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
     sha256: "d34e3cef0861fe7af7663eac6d9952f3f9b62f1b6e32a1c0a8b1e116873745c7",
@@ -2064,9 +2068,11 @@ export function testerAckKeyFor(
   build: Pick<CommunityFirmwareEntry, "advisories"> | null | undefined,
 ):
   | "firmware.testerAck"
+  | "firmware.testerAckOne"
   | "firmware.testerAckMax"
   | "firmware.testerAckMaxFew"
   | "firmware.testerAckRough" {
+  if (build?.advisories?.includes("testerBuildOne")) return "firmware.testerAckOne";
   if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
   if (build?.advisories?.includes("testerBuildMaxFew")) return "firmware.testerAckMaxFew";
   if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
@@ -2103,6 +2109,22 @@ export function testerVersionChange(
   const from = readBaseVersion(deviceVersion);
   const to = entry?.tester?.fromVersions[0];
   return entry && from && to && from !== to && runsTesterBase(entry, from) ? { from, to } : null;
+}
+
+/**
+ * The number Studio will show after installing this package, when that isn't simply the
+ * package's own version. Null when the package's version is what appears.
+ *
+ * The AB1571AM models (310.1.x) report their whole tag, `.ULTRA.v1.7.0` included. The older
+ * chips only report the bare number, so an installed ULTRA pack looks like the official build.
+ * The vendor also names some of those files 310.6.x while the earbuds say 31.6.x: the 505.190
+ * file and a pair showing 31.6.505.190 carry the same build time (AR-JJ4H9T), and so do 25.13's.
+ */
+export function shownVersionAfterUpdate(packageVersion: string | null | undefined): string | null {
+  const base = readBaseVersion(packageVersion);
+  if (!packageVersion || !base || base.startsWith("310.1.")) return null;
+  const shown = base.replace(/^310\.6\./, "31.6.");
+  return shown === packageVersion.trim().replace(/^V/i, "") ? null : shown;
 }
 
 /** `310.6.505.190` from `V310.6.505.190.ULTRA`, or null when there is no full version. */
