@@ -75,12 +75,29 @@ export interface IdentityRecordResult {
 }
 
 /**
+ * Room for each serial number in the firmware's copy of the set. When a stored value is longer
+ * the read fails and the whole set is dropped, exactly as if a record were missing. Followed in
+ * the 865.10 code and run in an emulator: 12 bytes in `0xFB01` are sent, 13 are not.
+ */
+export const IDENTITY_MAX_LENGTH: Partial<Record<IdentityRecordId, number>> = {
+  serial: 12,
+  serialLeft: 18,
+  serialRight: 18,
+};
+
+export function isIdentityRecordTooLong(record: IdentityRecordResult): boolean {
+  const max = IDENTITY_MAX_LENGTH[record.id];
+  return max !== undefined && record.length !== null && record.length > max;
+}
+
+/**
  * - `ok`: all eight stored and the mode switch is on.
- * - `mode-off`: the mode switch is stored as 0, and no record is known to be missing.
+ * - `mode-off`: the mode switch is stored as 0, and no record is known to be missing or too long.
+ * - `too-long`: a serial number is longer than the firmware accepts.
  * - `missing`: at least one record is not stored.
  * - `inconclusive`: nothing wrong was found, but not every record could be read.
  */
-export type IdentityVerdict = "ok" | "mode-off" | "missing" | "inconclusive";
+export type IdentityVerdict = "ok" | "mode-off" | "too-long" | "missing" | "inconclusive";
 
 export interface BudIdentity {
   records: IdentityRecordResult[];
@@ -89,6 +106,8 @@ export interface BudIdentity {
   /** Model number when it is stored and looks like one (`A3065`). */
   model: string | null;
   missing: number[];
+  /** Serial numbers that do not fit (see `IDENTITY_MAX_LENGTH`). */
+  tooLong: number[];
   unreadable: number[];
   verdict: IdentityVerdict;
 }
@@ -174,7 +193,8 @@ const SEVERITY: Record<IdentityVerdict, number> = {
   ok: 0,
   inconclusive: 1,
   "mode-off": 2,
-  missing: 3,
+  "too-long": 3,
+  missing: 4,
 };
 
 function modelText(bytes: Uint8Array): string | null {
@@ -202,6 +222,8 @@ export function classifyBud(
   // One missing record is enough for the firmware to drop the whole set, so this
   // holds even when other records could not be read.
   if (records.some((r) => r.state === "missing")) return "missing";
+  // A serial that does not fit has the same effect, and switching the mode on would not help.
+  if (records.some(isIdentityRecordTooLong)) return "too-long";
   // Likewise a mode switch stored as 0 keeps the message from being sent regardless.
   if (mode === 0) return "mode-off";
   if (records.some((r) => r.state === "unreadable")) return "inconclusive";
@@ -258,6 +280,7 @@ async function readBud(
       mode,
       model,
       missing: records.filter((r) => r.state === "missing").map((r) => r.key),
+      tooLong: records.filter(isIdentityRecordTooLong).map((r) => r.key),
       unreadable: records.filter((r) => r.state === "unreadable").map((r) => r.key),
       verdict: classifyBud(records, mode),
     },
@@ -342,6 +365,7 @@ export function summarizeIdentityResult(result: IphoneIdentityResult): string {
   const bud = (b: BudIdentity) => {
     const parts: string[] = [];
     if (b.missing.length) parts.push(`missing ${hex(b.missing)}`);
+    if (b.tooLong.length) parts.push(`too long ${hex(b.tooLong)}`);
     if (b.mode === 0) parts.push("mode off");
     if (b.unreadable.length) parts.push(`could not read ${hex(b.unreadable)}`);
     return parts.length ? parts.join(", ") : "ok";

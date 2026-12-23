@@ -167,6 +167,9 @@ describe("YFY device controller & safety gates", () => {
     const sn = await dev.setSerial("QXNRHHYXP6");
     expect(sn.serial).toBe("QXNRHHYXP6");
     expect(sn.syncedBothBuds).toBe(true);
+    // The firmware keeps 12 bytes. With one more it drops the model and every serial.
+    expect((await dev.setSerial("TESTSERIAL12")).serial).toBe("TESTSERIAL12");
+    await expect(dev.setSerial("TESTSERIAL123")).rejects.toThrow(/1–12 characters/);
 
     expect(info.bluetoothName).toBe("AirPods Pro 3");
     expect(await dev.setBluetoothName("Towy Pods")).toBe(true);

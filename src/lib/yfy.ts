@@ -187,7 +187,30 @@ export const YFY_NVKEY = {
   FW_VERSION: 0xfc06,
 } as const;
 
-export const SERIAL_MAX_LEN = 30;
+/**
+ * Main serial (`0xFB01`) length that works on every YFY model, read from their firmware.
+ *
+ * - S865, S705 and S605 hold 12 bytes. One byte more and the firmware drops the model and all
+ *   serials, so the iPhone shows none of them. They pass on the first 10 characters.
+ * - The AB156x models cut a longer value to 10 or 12, and replace one that is too short.
+ *
+ * Studio allowed 30 until v1.16.9.
+ */
+export const SERIAL_MIN_LEN = 10;
+export const SERIAL_MAX_LEN = 12;
+
+/** Models that stop sending model and serial number when the stored main serial is too long. */
+const SERIAL_LENGTH_STRICT_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705", "S605"]);
+
+/** True when the serial stored on this model is so long that the iPhone gets no identity at all. */
+export function serialBlocksIdentity(
+  project: string | null | undefined,
+  serial: string | null | undefined,
+): boolean {
+  return Boolean(
+    project && serial && SERIAL_LENGTH_STRICT_PROJECTS.has(project) && serial.length > SERIAL_MAX_LEN,
+  );
+}
 
 /**
  * `0x2100/0x0F` setting IDs that the 865.10 (S865, Pro 3 V7 TB) firmware ACKs but ignores.

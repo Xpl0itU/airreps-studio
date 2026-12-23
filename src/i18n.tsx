@@ -1053,8 +1053,11 @@ const EN = {
   "identity.serialAsciiErr":
     "Use printable ASCII characters only (no accented letters or emoji).",
   "identity.serialTooLong": "Too long: maximum {max} characters.",
+  "identity.serialTooShort": "Too short: at least {min} characters.",
   "identity.serialHelpYfy":
-    "Printable ASCII, up to {max} characters. Written to both buds over the partner relay, then read back to confirm.",
+    "{min} to {max} letters and digits. On many models the iPhone only gets the first 10. Written to both buds over the partner relay, then read back to confirm.",
+  "identity.serialStoredTooLong":
+    "This serial has {count} characters, and the firmware takes no more than {max}. Because of that, the iPhone gets neither the model nor the serial number. Write one with 10 characters below, put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.serialHelpHr":
     "Printable ASCII, up to {max} characters. Each serial is read back after writing to confirm.",
   "identity.serialSynced": "Synced to the partner bud too. ",
@@ -1120,7 +1123,7 @@ const EN = {
   "identity.check.cellNotChecked": "Not checked yet",
   "identity.check.cellNotReached": "Not reached",
   "identity.check.valuesHidden":
-    "Serial numbers and the build number are only checked for being there. The check does not show their values, masks what it reads in the packet console, and never puts them into a problem report.",
+    "Serial numbers and the build number are only checked for being there and for their length. The check does not show their values, masks what it reads in the packet console, and never puts them into a problem report.",
   "identity.check.okTitle": "All eight records are stored and Apple mode is on",
   "identity.check.okBody":
     "Both earbuds have everything iOS asks for, so your iPhone should show the model and serial number.",
@@ -1136,6 +1139,13 @@ const EN = {
   "identity.check.modeOffBody":
     "The Apple mode switch is stored as 0. While it is off, the earbuds do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.budMissing": "{bud}: missing {list}",
+  "identity.check.budTooLong": "{bud}: too long: {list}",
+  "identity.check.cellTooLong": "{n} bytes, max {max}",
+  "identity.check.tooLongTitle": "A stored serial number is too long",
+  "identity.check.tooLongBody":
+    "When one serial number is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
+  "identity.check.tooLongFix":
+    "To fix it, write a main serial number with 10 characters under Serial Number on this page. Put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
     "Studio has no one-click repair for this yet. Please report it so the maintainers can collect cases like yours. The report carries this result, without any serial numbers.",
@@ -3170,7 +3180,10 @@ const ZH: Record<MessageKey, string> = {
     "仅支持标准 ASCII 可打印字符（不可包含中文或表情）。",
   "identity.serialTooLong": "长度超限：最多 {max} 个字符。",
   "identity.serialHelpYfy":
-    "仅限 ASCII 字符，最长 {max} 位。写入时会同步到左右双耳并自动回读验证。",
+  "identity.serialTooShort": "长度不足：至少 {min} 个字符。",
+    "{min} 到 {max} 位字母和数字。许多型号只会把前 10 位发给 iPhone。写入时会同步到左右双耳并自动回读验证。",
+  "identity.serialStoredTooLong":
+    "当前序列号有 {count} 个字符，而固件最多只接受 {max} 个，因此 iPhone 收不到型号和序列号。请在下方写入一个 10 位的序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.serialHelpHr":
     "仅限 ASCII 字符，最长 {max} 位。每次写入后均会自动回读校验。",
   "identity.serialSynced": "已同步写入副耳。",
@@ -3233,7 +3246,7 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.cellNotChecked": "尚未检查",
   "identity.check.cellNotReached": "未连上",
   "identity.check.valuesHidden":
-    "序列号和版本号只检查是否存在。本检查不会显示其内容，读取到的数据在蓝牙数据包控制台中会被遮盖，也绝不会写入问题反馈。",
+    "序列号和版本号只检查是否存在及其长度。本检查不会显示其内容，读取到的数据在蓝牙数据包控制台中会被遮盖，也绝不会写入问题反馈。",
   "identity.check.okTitle": "八条记录齐全，Apple 模式已开启",
   "identity.check.okBody":
     "两只耳机都具备 iOS 所需的全部信息，iPhone 应当能正常显示型号和序列号。",
@@ -3249,6 +3262,13 @@ const ZH: Record<MessageKey, string> = {
     "Apple 模式开关存储的值为 0。关闭状态下，耳机不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.budMissing": "{bud}：缺少 {list}",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
+  "identity.check.budTooLong": "{bud}：过长：{list}",
+  "identity.check.cellTooLong": "{n} 字节，最多 {max}",
+  "identity.check.tooLongTitle": "存储的序列号过长",
+  "identity.check.tooLongBody":
+    "只要有一个序列号超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
+  "identity.check.tooLongFix":
+    "解决办法：在本页的“序列号”一栏写入一个 10 位的主序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.check.noRepair":
     "Studio 目前还没有一键修复的办法。请提交问题反馈，方便维护者收集类似案例。反馈会附带本次检查结果，不含任何序列号。",
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
