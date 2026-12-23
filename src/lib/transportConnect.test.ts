@@ -254,7 +254,27 @@ describe("connect failures carry their reason", () => {
     },
   );
 
-  it("cleans up a late connection if the retry itself fails", async () => {
+  it("rejects a link lost during BLE settling and releases it for retry", async () => {
+    const { server, rx } = reusableBleDevice();
+    vi.useFakeTimers();
+    try {
+      const first = failure(() => WebBluetoothRaceTransport.connect({ secondary: true }));
+      await vi.advanceTimersByTimeAsync(60);
+      server.connected = false;
+      await vi.advanceTimersByTimeAsync(60);
+      expect(classifyConnectError(await first)).toBe("ble-connect");
+      expect(rx.removeEventListener).toHaveBeenCalledTimes(1);
+      const next = WebBluetoothRaceTransport.connect({ secondary: true });
+      await vi.advanceTimersByTimeAsync(120);
+      const retry = await next;
+      expect(retry.connected).toBe(true);
+      await retry.close();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(["before", "during"])("cleans up a late link established %s a failed retry", async (when) => {
     const { server } = reusableBleDevice();
     let finish!: (value: unknown) => void;
     let failRetry!: (error: Error) => void;
@@ -266,6 +286,7 @@ describe("connect failures carry their reason", () => {
       const first = failure(() => WebBluetoothRaceTransport.connect({ connectTimeoutMs: 50 }));
       await vi.advanceTimersByTimeAsync(50);
       expect(await first).toBeInstanceOf(ConnectError);
+      if (when === "before") server.connected = true;
       const retry = failure(() => WebBluetoothRaceTransport.connect());
       await vi.advanceTimersByTimeAsync(0);
       server.connected = true;
