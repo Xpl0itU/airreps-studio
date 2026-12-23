@@ -182,6 +182,7 @@ export function HrFotaCard({
     total: number;
   } | null>(null);
 
+  const openingRef = useRef<symbol | null>(null);
   const raceClientRef = useRef<RaceClient | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const leftInputRef = useRef<HTMLInputElement>(null);
@@ -194,6 +195,7 @@ export function HrFotaCard({
   }, [busy, setFotaLock]);
 
   const closeRaceChannel = useCallback(async () => {
+    openingRef.current = null;
     const cur = raceClientRef.current;
     raceClientRef.current = null;
     setRaceClient(null);
@@ -495,8 +497,12 @@ export function HrFotaCard({
     if (busy || raceConnecting) return;
     setRaceConnecting(kind);
     setRaceError(null);
-    await closeRaceChannel();
+    const closing = closeRaceChannel();
+    const opening = Symbol();
+    openingRef.current = opening;
     try {
+      await closing;
+      if (openingRef.current !== opening) return;
       let client: RaceClient;
       if (kind === "demo" || isDemo) {
         const transport = new DemoHrRaceTransport({
@@ -514,6 +520,7 @@ export function HrFotaCard({
         client = new RaceClient(transport);
       } else {
         const probed = await probeLocalBridge();
+        if (openingRef.current !== opening) return;
         const airohaDev = probed.devices.find(
           (d) =>
             d.protocol === "airoha" ||
@@ -530,18 +537,22 @@ export function HrFotaCard({
         client = new RaceClient(transport);
       }
 
-      const unsub = client.transport.onDisconnect(() => {
+      if (openingRef.current !== opening) {
+        await client.close();
+        return;
+      }
+      // Unmount must be able to close the channel while the probe is pending.
+      raceClientRef.current = client;
+      client.transport.onDisconnect(() => {
         if (raceClientRef.current === client) {
           raceClientRef.current = null;
           setRaceClient(null);
           setRaceProbe(null);
         }
       });
-      // Keep track cleanly if closed later
-      void unsub;
 
       const probe = await probeHrRaceChannel(client, hr.info.chipModel);
-      raceClientRef.current = client;
+      if (raceClientRef.current !== client) return;
       setRaceClient(client);
       setRaceProbe(probe);
       rememberHrRaceProbe(hr.id, probe);
@@ -551,9 +562,15 @@ export function HrFotaCard({
         body: `${probe.chipName ?? hr.info.chipModel} · ${probe.protocol?.toUpperCase() ?? t("hrFota.protocolUnconfirmedShort")} · Agent is ${probe.agentSide ?? "detected"}`,
       });
     } catch (e) {
+      if (openingRef.current !== opening) return;
       setRaceError(errorMessage(e));
-    } finally {
       setRaceConnecting(null);
+      await closeRaceChannel();
+    } finally {
+      if (openingRef.current === opening) {
+        openingRef.current = null;
+        setRaceConnecting(null);
+      }
     }
   };
 
@@ -562,10 +579,11 @@ export function HrFotaCard({
     setRaceError(null);
     try {
       const probe = await probeHrRaceChannel(raceClient, hr.info.chipModel);
+      if (raceClientRef.current !== raceClient) return;
       setRaceProbe(probe);
       rememberHrRaceProbe(hr.id, probe);
     } catch (e) {
-      setRaceError(errorMessage(e));
+      if (raceClientRef.current === raceClient) setRaceError(errorMessage(e));
     }
   };
 
