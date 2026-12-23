@@ -91,7 +91,8 @@ describe("MaxOverrideCard, iOS 27 pairing fix", () => {
     expect(text).toContain(
       "Official 152.6.23.50 with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets)",
     );
-    expect(text).toContain("Forget This Device on iPhone and Mac and re-pair");
+    expect(text).toContain("Forget This Device on iPhone and Mac, then pair the iPhone first");
+    expect(text).toContain("turn off Bluetooth on the iPhone");
     expect(text).toContain("requires Forget & Re-pair on iPhone/Mac afterwards");
     expect(text).toContain("an AirPods Max can't recover from a failed flash");
     expect(text).toContain("Your headset is on 152.6.23.50");
@@ -105,7 +106,8 @@ describe("MaxOverrideCard, iOS 27 pairing fix", () => {
     const { text, button } = render(cand, "zh");
     expect(text).toContain("H23 152.6.23.50 —— iOS 27 配对修复版");
     expect(text).toContain("iOS 27 修复 · 布局校验");
-    expect(text).toContain("忽略此设备并重新配对");
+    expect(text).toContain("忽略此设备，然后先配对 iPhone");
+    expect(text).toContain("暂时关闭 iPhone 的蓝牙");
     expect(text).toContain("忽略并重新配对");
     expect(text).toContain("3. 下载 iOS 27 修复版");
     expect(button("下载 152.6.23.50（iOS 27 修复版）")?.disabled).toBe(true);

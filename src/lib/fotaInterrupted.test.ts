@@ -18,10 +18,17 @@ const SPEEDUP = 300;
 const realSetTimeout = globalThis.setTimeout;
 const realNow = Date.now;
 beforeAll(() => {
-  const start = realNow();
-  globalThis.setTimeout = ((fn: () => void, ms = 0, ...args: []) =>
-    realSetTimeout(fn, ms / SPEEDUP, ...args)) as typeof setTimeout;
-  Date.now = () => start + (realNow() - start) * SPEEDUP;
+  // The clock moves with the waits, not with the wall clock: on a busy machine the two-minute
+  // wait for a bud would otherwise be over after 0.4 real seconds.
+  let now = realNow();
+  globalThis.setTimeout = ((fn: (...a: []) => void, ms = 0, ...args: []) => {
+    const due = now + ms;
+    return realSetTimeout(() => {
+      now = Math.max(now, due);
+      fn(...args);
+    }, ms / SPEEDUP);
+  }) as typeof setTimeout;
+  Date.now = () => now;
 });
 afterAll(() => {
   globalThis.setTimeout = realSetTimeout;

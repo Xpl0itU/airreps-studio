@@ -373,6 +373,10 @@ type MaxLayoutProfile = Pick<OfficialMaxTarget,
   "movers" | "headerRecords" | "extTable"
 >;
 
+/** What the flasher needs to pin one exact file and compare the headset with it, before any erase. */
+export type MaxFlashGuard = MaxLayoutProfile &
+  Pick<OfficialMaxTarget, "variant" | "toVersion" | "headerSha256">;
+
 const H23_50_FOLDER = "H23_cc pro max_AB1561M_V152.6.23.50_fota";
 const H23_50_FILE = "H23_cc pro max_AB1561M_V152.6.23.50_FotaPackage.bin";
 
@@ -418,6 +422,7 @@ export const H23_OFFICIAL_50: OfficialMaxTarget = {
  * H22 .131 has the same three destinations and secondary table as H23 .50.
  * Pin its exact CM4 size and require room for the original vendor package.
  * No URL, package hash or install target. This never goes in MAX_GUARD_TARGETS.
+ * `H22_IOS27_TESTER_GUARD` below pins the one file that may be flashed on it.
  */
 export const H22_LAYOUT_ONLY: MaxLayoutProfile = {
   id: "h22-152.6.22.131-layout",
@@ -433,9 +438,10 @@ export const H22_LAYOUT_ONLY: MaxLayoutProfile = {
   extTable: H23_OFFICIAL_50.extTable,
 };
 
-// Older H22 builds were reported with the same project and chip but are not
-// .131 upgrade sources in the vendor manifest. Compare the partition boundaries
-// only. A matching layout is never permission to install another build.
+// .31 and .33 were reported with the same project and chip but are not .131 upgrade
+// sources in the vendor manifest. Compare the partition boundaries only. A matching
+// layout is never permission to install another build. (.31 may take the tester build
+// for another reason, see H22_IOS27_TESTER_GUARD.)
 function h22LayoutProfile(version: string | null): MaxLayoutProfile | null {
   const v = normalizeMaxVersion(version);
   if (v === H22_LAYOUT_ONLY.fromVersions[0]) return H22_LAYOUT_ONLY;
@@ -467,7 +473,7 @@ export async function inspectH22Layout(race: RaceClient, version: string | null)
   const { signal } = controller;
   let timer: ReturnType<typeof setTimeout>;
   const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("H22 layout check timed out. Please reconnect.")), 30_000);
+    timer = setTimeout(() => reject(new Error("H22 layout check timed out. Please reconnect.")), 60_000);
   });
   try {
     const profile = h22LayoutProfile(version);
@@ -513,6 +519,38 @@ export const H23_IOS27_CANDIDATE: OfficialMaxTarget = {
   headerSha256: "52235baa816f14d0df83137d6d2266169d079c6c71d1712eb0d70b99eeb005cd",
   fileSize: 794160,
 };
+
+/**
+ * The H22 `.131` tester build (`h22-22.131-ios27-tester` in `models.ts`): the vendor's own .131 with
+ * the two code bytes changed that the H20 tester builds change too. Confirmed on one real .131 headset
+ * (#36, comment 7962994568) and one real .31 headset (#36, comment 7969651348, AR-AW7NQY).
+ *
+ * .31 is the same code under another number. A real .31 headset returned the vendor's .131
+ * firmware byte for byte: SHA-256 5938770f…0aa13 over flash 0x013000 + 0x11D600 (#36, comment
+ * 7964068360). Its image header names the same CM4 size, which the check below requires.
+ * The settings template (mover 2) may differ: .31 headsets report ANC scene 1, .131 ones scene 2.
+ * The vendor writes the .131 template to both number lines (.23/.123 and .30/.130), so it fits the
+ * hardware, but nobody serves the .31 one, and the texts say so.
+ * .33 was built two months later and stays out.
+ *
+ * Kept apart from MAX_GUARD_TARGETS on purpose: it is offered in the tester group, never through a
+ * `?tester=` link or the H23 card. The flasher compares the headset with it by itself, after the
+ * partition query and before anything is erased. One real .131 headset matched all five checks (#36).
+ */
+export const H22_IOS27_TESTER_GUARD: MaxFlashGuard = {
+  ...H22_LAYOUT_ONLY,
+  id: "h22-152.6.22.131-ios27",
+  fromVersions: ["152.6.22.131", "152.6.22.31"],
+  variant: "ios27-byte",
+  toVersion: "152.6.22.131",
+  headerSha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
+  fileSize: 794026,
+};
+
+/** The guard a tester build brings along, looked up by its hash, or null when it has none. */
+export function testerFlashGuardFor(sha256: string | null | undefined): MaxFlashGuard | null {
+  return sha256?.toLowerCase() === H22_IOS27_TESTER_GUARD.headerSha256 ? H22_IOS27_TESTER_GUARD : null;
+}
 
 /** Every package the layout guard knows. A package whose header SHA-256 is not here never gets the guard's go-ahead. */
 export const MAX_GUARD_TARGETS: readonly OfficialMaxTarget[] = [H23_OFFICIAL_50, H23_IOS27_CANDIDATE];
@@ -663,7 +701,7 @@ export function requiresMaxLayoutGuard(
 /** Check the downloaded bytes are the pinned package (the vendor's file, or the tester build) before anything else uses them. */
 export function verifyPinnedOfficialMaxPackage(
   pkg: FotaPackageInfo,
-  target: OfficialMaxTarget = H23_OFFICIAL_50,
+  target: MaxFlashGuard = H23_OFFICIAL_50,
 ): string | null {
   if (!pkg.sha256Valid) return "The package failed its SHA-256 check.";
   if (pkg.headerSha256.toLowerCase() !== target.headerSha256) {
@@ -895,14 +933,22 @@ export function evaluateMaxLayout(
   return { ok: checks.every((c) => c.ok), checks };
 }
 
-/** The `0x1C00` query exactly as the single-unit flasher sends it. */
+/**
+ * How long the layout check waits for one answer. On some headsets the link goes quiet for
+ * seconds at a time and then delivers every answer at once: up to 9.7 s in AR-N7ZQ7R (H23) and
+ * 3.1 s in AR-VN9BRS (H22), where giving up after 3 s failed the check on a healthy headset.
+ * Waiting longer changes nothing about what has to match.
+ */
+export const LAYOUT_REPLY_TIMEOUT_MS = 15_000;
+
+/** The `0x1C00` query as the single-unit flasher sends it, with the check's longer wait. */
 export async function queryAb1562FotaPartition(
   race: RaceClient,
 ): Promise<FotaStagingPartition | null> {
   const resp = await race.request(
     buildRaceFrame(RACE_CMD.FOTA_PARTITION_INFO, new Uint8Array([0x01, 0xff, 0x00])),
     (f) => f.cmd === RACE_CMD.FOTA_PARTITION_INFO && f.type === RACE_TYPE_INDICATION,
-    5000,
+    LAYOUT_REPLY_TIMEOUT_MS,
   );
   const parsed = parseAb1562FotaPartitionReply(resp.payload);
   return parsed ? { storage: parsed.storage, offset: parsed.offset, length: parsed.length } : null;
@@ -921,6 +967,7 @@ export async function readMaxLayout(
     try {
       return await dumpFlashRegion(race, addr, len, {
         signal: options.signal,
+        pageTimeoutMs: LAYOUT_REPLY_TIMEOUT_MS,
         onProgress: () => {},
       });
     } catch (e) {

@@ -22,7 +22,7 @@ import {
   toHex,
 } from "./race";
 import {
-  type OfficialMaxTarget,
+  type MaxFlashGuard,
   evaluateMaxLayout,
   flashOffset,
   readMaxLayout,
@@ -400,15 +400,13 @@ function readAscii(bytes: Uint8Array): string {
   return s.trim();
 }
 
-// Payload hashes from the AB1562AE iCloud beta withdrawn in cd70531.
+// Payload hashes from the AB1562AE iCloud beta withdrawn in cd70531. The S505 (Pro 2 V5.2 TB) half
+// came back as a tester build after two owners confirmed it on three real pairs.
 // The supported chime packs use the same base versions but different payloads.
 const WITHDRAWN_ICLOUD_PAYLOADS = new Set([
   // H25, left and right
   "30a22cd1b4d8459f9d88e3fe0e55355bb6812d829367447621829b7cec6f264c",
   "777e22579b7ce0a12049111de61030ce1e58c5860b8db6882fc63293d84d2e4a",
-  // S505, left and right
-  "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
-  "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
 ]);
 
 /** Shared by file import and flash preflight, including previously downloaded files. */
@@ -730,13 +728,13 @@ export interface FlashOptions {
    */
   singleProtocol?: "auto" | "ab1562" | "ab1568";
   /**
-   * Install an official AB1561M Max build on a version the vendor's manifest does not list,
+   * Install an AB1561M Max build the vendor's manifest does not offer this headset,
    * only after the headset's own layout matches the package (see `maxLayout.ts`): the
    * pinned package, the partition table at flash 0, the image header at 0x12000 and the
    * FOTA staging partition. Checked after the partition query and before anything is
    * erased; any mismatch or unreadable value refuses the flash. Single-unit AB1562 route only.
    */
-  maxLayoutGuard?: OfficialMaxTarget;
+  maxLayoutGuard?: MaxFlashGuard;
 }
 
 /** Shared by every Airoha flasher: an unknown device project is a refusal. */

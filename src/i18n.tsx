@@ -214,6 +214,8 @@ const EN = {
     "The Bridge is running, but it found no earbuds connected to this Mac.",
   "guide.bridgeNoDevicesStep":
     "Open System Settings → Bluetooth and connect the earbuds there. They must show as Connected.",
+  "guide.bridgeOtherChipStep":
+    "Already shown as Connected, and still not found? Then they most likely use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.bridgeFailedSummary":
     "The Bridge could not open a working connection to the earbuds. Nothing was changed on them.",
   "guide.bridgeRestartStep":
@@ -238,6 +240,10 @@ const EN = {
     "Open Android’s Bluetooth settings and pair the earbuds there. Wait until they show as Connected, with both buds out of the case.",
   "guide.androidRepair":
     "Still empty? Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser.",
+  "guide.androidOtherChip":
+    "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+  "guide.androidBleConnectSummary":
+    "The Bluetooth LE connection did not complete. Nothing was changed on your earbuds. On Android, Connect earbuds is the way that works best.",
   "guide.androidPortBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
   "guide.androidSerialAlt":
@@ -1532,7 +1538,7 @@ const EN = {
   "firmware.badgeBeta": "Experimental Beta",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. A sibling build of this iCloud Connect module for two other models (AirPods Max V3 H25 and Pro 2 V5.2 S505) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
+    "Not confirmed on real hardware. A sibling build of this iCloud Connect module for AirPods Max V3 (H25) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
   "firmware.advisoryEmulationOnly":
     "Verified in an emulator only. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -1551,6 +1557,10 @@ const EN = {
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+  "firmware.advisoryTesterMaxFew":
+    "Experimental: only two real headsets run this build so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+  "firmware.advisoryTesterRough":
+    "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Before you flash this build",
   "firmware.whatsNew": "What’s new in this build",
   "firmware.auditionChimes": "Audition chimes",
@@ -1631,9 +1641,19 @@ const EN = {
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerAckMaxFew":
+    "I understand this is an experimental build that only two real headsets run so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
+  "firmware.testerVersionChange":
+    "Your headset runs {from}. Afterwards it shows {to} and uses that version’s default noise-cancelling tuning. There is no official {from} file to go back to, so save a copy of your own tuning first.",
+  "firmware.testerVersionChangeLink": "How to save it",
+  "firmware.testerAckRough":
+    "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
   "firmware.testerDone":
     "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
+  "testerResult.title": "You installed a test build: {build}",
+  "testerResult.body":
+    "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
   "firmware.stepFlash": "3 · Flash",
   "firmware.flashRebootHeadset": "Flash & reboot headset",
   "firmware.flashRebootBoth": "Flash & reboot both buds",
@@ -1767,7 +1787,7 @@ const EN = {
   "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
   "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
   "firmware.maxCandidateIntro":
-    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, Forget This Device on iPhone and Mac and re-pair so switching between them works. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
+    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, choose Forget This Device on iPhone and Mac, then pair the iPhone first and the Mac second, so switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
   "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
   "firmware.maxCandidateOptIn":
     "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
@@ -2332,6 +2352,8 @@ const ZH: Record<MessageKey, string> = {
     "蓝牙桥接正在运行，但没有发现已连接到这台 Mac 的耳机。",
   "guide.bridgeNoDevicesStep":
     "打开“系统设置 → 蓝牙”，在那里连接耳机，状态需显示为“已连接”。",
+  "guide.bridgeOtherChipStep":
+    "已显示“已连接”却仍找不到？那么耳机很可能使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
   "guide.bridgeFailedSummary":
     "蓝牙桥接未能与耳机建立可用的连接，耳机未被做任何改动。",
   "guide.bridgeRestartStep":
@@ -2356,6 +2378,10 @@ const ZH: Record<MessageKey, string> = {
     "打开 Android 的蓝牙设置，在那里配对耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.androidRepair":
     "仍然是空的？在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。",
+  "guide.androidOtherChip":
+    "Android 蓝牙设置中已显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
+  "guide.androidBleConnectSummary":
+    "BLE 连接没有完成，耳机未被做任何改动。在 Android 上，使用“连接耳机”最可靠。",
   "guide.androidPortBusy":
     "关闭其他可能占用耳机的程序：其他的 Studio 标签页或浏览器，以及这部手机上的 FlyCC / StarFun / BullSuper。",
   "guide.androidSerialAlt":
@@ -3605,7 +3631,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.badgeBeta": "实验性测试版",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "尚未在真机上确认。同一 iCloud Connect 模块面向另外两款机型（AirPods Max V3 H25 与 Pro 2 V5.2 S505）的版本已暂停提供，等待验证。刷入该版本后，有一副头戴式耳机的按键、降噪和佩戴检测没有反应。后来一份社区报告查明，原因是每次刷写 Max 后都会出现的入盒状态重置，把耳机放入 Smart Case 这一步即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
+    "尚未在真机上确认。同一 iCloud Connect 模块面向 AirPods Max V3 (H25) 的版本已暂停提供，等待验证。刷入该版本后，有一副头戴式耳机的按键、降噪和佩戴检测没有反应。后来一份社区报告查明，原因是每次刷写 Max 后都会出现的入盒状态重置，把耳机放入 Smart Case 这一步即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
   "firmware.advisoryEmulationOnly": "仅在模拟器中验证过，尚未在真机上确认。",
   "firmware.advisoryArcadeChimes":
     "此版本早于提示音修复，之后没有重新构建：提示音开头没有前置静音，音量比原厂约高 7 dB。",
@@ -3623,6 +3649,10 @@ const ZH: Record<MessageKey, string> = {
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+  "firmware.advisoryTesterMaxFew":
+    "实验版：目前只有两副真实头戴耳机在使用，都已能重新与 iOS 27 配对，但都无法在 iPhone 与 Mac 之间自动切换。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
+  "firmware.advisoryTesterRough":
+    "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
   "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
   "firmware.whatsNew": "本版更新内容",
   "firmware.auditionChimes": "试听提示音",
@@ -3697,9 +3727,19 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerAckMaxFew":
+    "我了解这是目前只有两副真实头戴耳机在使用的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
+  "firmware.testerVersionChange":
+    "你的耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。官方没有提供 {from} 的固件，无法刷回，请先备份自己的调校数据。",
+  "firmware.testerVersionChangeLink": "备份方法",
+  "firmware.testerAckRough":
+    "我了解这是目前只有三副真实耳机在使用的实验版，更新后可能需要重置一两次，愿意作为测试者刷入。",
   "firmware.testerDone":
     "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",
+  "testerResult.title": "你安装了测试版：{build}",
+  "testerResult.body":
+    "试用过了吗？无论好坏，请告诉我们结果：哪些正常、哪些不正常，以及你的手机和系统版本。提交之前，此提醒会一直保留。",
   "firmware.stepFlash": "3 · 刷入固件",
   "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
   "firmware.flashRebootBoth": "刷入固件并重启双耳",
@@ -3819,7 +3859,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateTitle": "{project} {version} —— iOS 27 配对修复版",
   "firmware.maxCandidateBadge": "iOS 27 修复 · 布局校验",
   "firmware.maxCandidateIntro":
-    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备并重新配对，以便在两者之间切换。并非每副耳机的 iPhone 弹窗都能恢复。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
+    "基于厂商官方 {version} 并应用厂商同款单字节 iOS 27 配对修复（已在 5 台真机 H23 上验证可用）。刷写完成后，请在 iPhone 和 Mac 蓝牙设置中忽略此设备，然后先配对 iPhone，再配对 Mac，以便在两者之间切换。如果 Mac 找不到耳机，请暂时关闭 iPhone 的蓝牙。并非每副耳机的 iPhone 弹窗都能恢复。当前版本为 {current}；擦除前 Studio 会严格校验闪存布局。",
   "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复版",
   "firmware.maxCandidateOptIn":
     "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",
