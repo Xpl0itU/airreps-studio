@@ -1513,6 +1513,7 @@ const EN = {
   "firmware.statusLatest": "Up to date · latest community build",
   "firmware.statusOutdated": "Update available · older build installed",
   "firmware.statusStock": "Verified official stock build",
+  "firmware.statusTester": "Verified test build",
   "firmware.statusUnrecognized": "Custom or unrecognized build",
   "firmware.statusUnsupported": "On-bud SHA-256 check unavailable",
   "firmware.bothBudsMatch": "Both buds match",
@@ -3179,8 +3180,8 @@ const ZH: Record<MessageKey, string> = {
   "identity.serialAsciiErr":
     "仅支持标准 ASCII 可打印字符（不可包含中文或表情）。",
   "identity.serialTooLong": "长度超限：最多 {max} 个字符。",
-  "identity.serialHelpYfy":
   "identity.serialTooShort": "长度不足：至少 {min} 个字符。",
+  "identity.serialHelpYfy":
     "{min} 到 {max} 位字母和数字。许多型号只会把前 10 位发给 iPhone。写入时会同步到左右双耳并自动回读验证。",
   "identity.serialStoredTooLong":
     "当前序列号有 {count} 个字符，而固件最多只接受 {max} 个，因此 iPhone 收不到型号和序列号。请在下方写入一个 10 位的序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
@@ -3261,7 +3262,6 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.modeOffBody":
     "Apple 模式开关存储的值为 0。关闭状态下，耳机不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.budMissing": "{bud}：缺少 {list}",
-  "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.budTooLong": "{bud}：过长：{list}",
   "identity.check.cellTooLong": "{n} 字节，最多 {max}",
   "identity.check.tooLongTitle": "存储的序列号过长",
@@ -3269,6 +3269,7 @@ const ZH: Record<MessageKey, string> = {
     "只要有一个序列号超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.tooLongFix":
     "解决办法：在本页的“序列号”一栏写入一个 10 位的主序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
+  "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.noRepair":
     "Studio 目前还没有一键修复的办法。请提交问题反馈，方便维护者收集类似案例。反馈会附带本次检查结果，不含任何序列号。",
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
@@ -3619,6 +3620,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.statusLatest": "已是最新 · 社区最新版固件",
   "firmware.statusOutdated": "有可用更新 · 当前为旧版社区固件",
   "firmware.statusStock": "已校验 · 官方原厂固件",
+  "firmware.statusTester": "已校验 · 测试版固件",
   "firmware.statusUnrecognized": "自定义或未收录固件",
   "firmware.statusUnsupported": "当前固件不支持端侧 SHA-256 校验",
   "firmware.bothBudsMatch": "双耳哈希完全一致",

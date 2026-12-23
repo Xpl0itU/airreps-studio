@@ -2091,7 +2091,7 @@ export function FirmwareTab() {
                               size={16}
                               className="mt-0.5 flex-none text-ok"
                             />
-                          ) : verifyResult.status === "stock" ? (
+                          ) : verifyResult.status === "stock" || verifyResult.status === "tester-build" ? (
                             <CircleCheck
                               size={16}
                               className="mt-0.5 flex-none text-teal"
@@ -2115,9 +2115,11 @@ export function FirmwareTab() {
                                   ? t("firmware.statusOutdated")
                                   : verifyResult.status === "stock"
                                     ? t("firmware.statusStock")
-                                    : verifyResult.status === "unrecognized"
-                                      ? t("firmware.statusUnrecognized")
-                                      : t("firmware.statusUnsupported")}
+                                    : verifyResult.status === "tester-build"
+                                      ? t("firmware.statusTester")
+                                      : verifyResult.status === "unrecognized"
+                                        ? t("firmware.statusUnrecognized")
+                                        : t("firmware.statusUnsupported")}
                             </div>
                             <div className="mt-0.5 text-ink-2">
                               {verifyResult.detail}
@@ -2144,6 +2146,7 @@ export function FirmwareTab() {
                               </div>
                             )}
                             {verifyResult.status !== "latest" &&
+                              verifyResult.status !== "tester-build" &&
                               verifyResult.latestRecommended?.bundledUrl && (
                                 <div className="mt-2.5">
                                   <Button

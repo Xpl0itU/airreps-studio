@@ -33,6 +33,8 @@ const YFY_NVKEY_FW_VERSION = 0xfc06;
 export type FirmwareVerificationStatus =
   | "latest"
   | "outdated-community"
+  /** A build from the "testers wanted" group. Not older or newer, just not the recommended one. */
+  | "tester-build"
   | "stock"
   | "unrecognized"
   | "unsupported";
@@ -199,11 +201,11 @@ export async function verifyInstalledFirmware(
     firmwareVersion,
   });
 
-  const catalogEntries = modelId
-    ? COMMUNITY_FIRMWARES.filter(
-        (e) => e.modelId === modelId && Boolean(e.activePartitions) && !e.tester,
-      )
+  const knownBuilds = modelId
+    ? COMMUNITY_FIRMWARES.filter((e) => e.modelId === modelId && Boolean(e.activePartitions))
     : [];
+  // Test builds are recognized when installed, but never recommended.
+  const catalogEntries = knownBuilds.filter((e) => !e.tester);
   const latestRecommended =
     catalogEntries.find((e) => e.recommended) ??
     catalogEntries.find((e) => e.channel === "community-mod") ??
@@ -269,7 +271,7 @@ export async function verifyInstalledFirmware(
   }
 
   const matchedEntry =
-    catalogEntries.find((entry) => {
+    knownBuilds.find((entry) => {
       const p = entry.activePartitions!;
       return (
         p.cm4.addr === layout.cm4.addr &&
@@ -323,6 +325,11 @@ export async function verifyInstalledFirmware(
       detail = latestRecommended
         ? `Verified stock firmware (${matchedEntry.version}). Recommended community update available: ${latestRecommended.version}.`
         : `Verified stock firmware (${matchedEntry.version}).`;
+    } else if (matchedEntry.tester) {
+      status = "tester-build";
+      detail = `Verified test build (${matchedEntry.version}).${
+        latestRecommended ? ` To go back, flash ${latestRecommended.version}.` : ""
+      }`;
     } else if (latestRecommended && matchedEntry.id === latestRecommended.id) {
       status = "latest";
       detail = `Verified latest recommended community firmware (${matchedEntry.version}).`;
@@ -334,7 +341,7 @@ export async function verifyInstalledFirmware(
     }
   } else {
     status = "unrecognized";
-    const cm4OnlyMatch = catalogEntries.find(
+    const cm4OnlyMatch = knownBuilds.find(
       (e) => e.activePartitions!.cm4.sha256.toLowerCase() === cm4Sha256,
     );
     if (cm4OnlyMatch) {

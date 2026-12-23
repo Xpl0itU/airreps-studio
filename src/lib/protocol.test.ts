@@ -1161,6 +1161,21 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(v150Res.partnerMatchesAgent).toBe(true);
     await v150Race.close();
 
+    // The v1.8.0 test build is recognized too: neither outdated nor unknown, and never recommended.
+    const test1 = new DemoTransport("865.10-ultra");
+    test1.setActiveFirmwareEntry(0, "s865-865.10-ultra-v180-tester");
+    test1.setActiveFirmwareEntry(1, "s865-865.10-ultra-v180-tester");
+    const test1Race = new RaceClient(test1);
+    const test1Res = await verifyInstalledFirmware(test1Race, {
+      firmwareVersion: "V310.1.865.10.ULTRA.v1.8T1",
+    });
+    expect(test1Res.status).toBe("tester-build");
+    expect(test1Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180-tester");
+    expect(test1Res.latestRecommended?.id).toBe("s865-865.10-ultra");
+    expect(test1Res.partnerMatchesAgent).toBe(true);
+    expect(test1Res.detail).toMatch(/^Verified test build .*To go back, flash V310\.1\.865\.10\.ULTRA\.v1\.7\.0 .*Both earbuds match\.$/);
+    await test1Race.close();
+
     // An internal v1.7.0 test build reported the same version string with a different CM4
     // (and the same ROFS). The version alone must not make it count as the release.
     const earlier = new DemoTransport("865.10-ultra");

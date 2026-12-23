@@ -10,6 +10,7 @@ import {
   SUPPORTED_MODELS,
   S705_ULTRA_V170_BUILD,
   S865_ULTRA_V170_BUILD,
+  S865_ULTRA_V180_TEST1_BUILD,
   WITHHELD_FIRMWARES,
   isWithheldFirmwareSha,
   readBaseVersion,
@@ -312,8 +313,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // Six earbud packs (one of them confirmed once), two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(5);
+      // ULTRA v1.8.0 Test 1, six sound packs (one of them confirmed once), two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -334,7 +335,7 @@ describe("tester builds", () => {
   const ONE_REAL = "s62-62.15-chimes-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the nine builds the owner approved, each marked with what is known", () => {
+  it("lists exactly the ten builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -345,6 +346,7 @@ describe("tester builds", () => {
       "s605-605.27-chimes-tester",
       "s62-62.15-chimes-tester",
       "s65-65.6-chimes-tester",
+      "s865-865.10-ultra-v180-tester",
     ]);
     for (const f of testers) {
       const max = f.modelId === "max-v3-tb";
@@ -359,7 +361,8 @@ describe("tester builds", () => {
               ? "testerBuildMax"
               : "testerBuild",
       );
-      expect(f.version, f.id).toContain(".TST1");
+      // The S865 build reports its own short tag; the field holds no more than v1.7.0's did.
+      expect(f.version, f.id).toContain(f.id.startsWith("s865-") ? ".v1.8T1" : ".TST1");
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
@@ -625,6 +628,44 @@ describe("ULTRA v1.7.0 for Pro 3 V7 TB, with v1.5.0 kept as the rollback", () =>
     for (const locale of ["en", "zh"] as const) {
       expect(MESSAGES[locale]["firmware.advisoryPreviousRelease"].length).toBeGreaterThan(10);
     }
+  });
+
+  it("offers v1.8.0 Test 1 next to it, pinned by its hashes and only to testers", async () => {
+    const build = S865_ULTRA_V180_TEST1_BUILD;
+    const test1 = entry("s865-865.10-ultra-v180-tester");
+    const v170 = entry("s865-865.10-ultra");
+    expect(test1.bundledUrl).toBe(`./firmware/${build.file}?v=${build.headerSha256.slice(0, 8)}`);
+    expect(await fileSha256(test1.bundledUrl!)).toBe(build.fileSha256);
+    const pkg = await parseFotaPackage(new Uint8Array(fs.readFileSync(`public/firmware/${build.file}`)));
+    expect(pkg.sha256Valid).toBe(true);
+    expect(pkg.version).toBe("V310.1.865.10.ULTRA.v1.8T1");
+    expect(test1.version.startsWith(`${pkg.version} `)).toBe(true);
+    expect(pkg.targetProject).toBe("S865");
+    expect(pkg.headerSha256).toBe(build.headerSha256);
+    expect(pkg.regionShas[1]).toBe(build.cm4Sha256);
+    expect(pkg.regionShas[3]).toBe(build.rofsSha256);
+    // Same DSP and sounds as v1.7.0, so the same previews; other code.
+    const old = await parseFotaPackage(
+      new Uint8Array(fs.readFileSync(`public/firmware/${S865_ULTRA_V170_BUILD.file}`)),
+    );
+    expect(pkg.regionShas[0]).toBe(old.regionShas[0]);
+    expect(pkg.regionShas[3]).toBe(old.regionShas[3]);
+    expect(pkg.regionShas[1]).not.toBe(old.regionShas[1]);
+    expect(test1.chimePreviews).toEqual(v170.chimePreviews);
+    expect(testerBuildForSha(pkg.headerSha256)).toBe(test1);
+    // It goes on any S865 at 865.10, whatever ULTRA is on it, and the way back stays open.
+    for (const v of ["V310.1.865.10", "V310.1.865.10.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", pkg.version]) {
+      expect(runsTesterBase(test1, v), v!).toBe(true);
+      expect(checkFotaProjectMatch(v!, pkg.version, null, null).ok, v!).toBe(true);
+    }
+    expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok).toBe(true);
+    for (const v of ["V310.1.865.8", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.605.27"]) {
+      expect(runsTesterBase(test1, v), v).toBe(false);
+    }
+    // The reset most people know, holding the case button, does not clear the iCloud pairing.
+    expect(catalogText("s865-865.10-ultra-v180-tester")).toMatch(
+      /Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone/,
+    );
   });
 
   it("previews the chimes v1.7.0 actually plays", () => {
