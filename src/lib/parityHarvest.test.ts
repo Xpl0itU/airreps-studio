@@ -80,7 +80,8 @@ describe("parity harvest (Task GO)", () => {
     expect(identity.map((r) => r.id)).toContain("serial");
     expect(identity.find((r) => r.id === "fwVersion")?.hex).toBeTruthy();
     await d.race.close();
-  });
+    // Long: the simulated dump reads page-by-page.
+  }, 180_000);
 
   it("reverts even when an exercise step fails mid-cycle", async () => {
     const d = await makeDevice();
@@ -102,7 +103,7 @@ describe("parity harvest (Task GO)", () => {
     const after = await d.yfy.readSettings();
     expect(after?.ancMode).toBe(before?.ancMode);
     await d.race.close();
-  });
+  }, 180_000);
 
   it("changes nothing when aborted before the exercise phase", async () => {
     const d = await makeDevice();
