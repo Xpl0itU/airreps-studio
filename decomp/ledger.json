@@ -212718,10 +212718,13 @@
   "size": 36,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): DISSOLUTION-CANDIDATE: decode incoherent at the census span of 36 B: gen_band reachable set refused (Unsupported: undecodable at 0x0831b010); linear sweep consumed 14 of 36 B before desync; census confidence heuristic, evidence ['prologue_scan'], caller_count 0; neighbourhood (\u00b18 census rows): 3 in C, 1 dissolved, 12 other stays; Ghidra holds no entry and no true body range here (FU not-seen class) \u2014 flagged for the maintainer's decision under the FS evidence standard; GE dissolves nothing. Chain outcome before this flag: STAY asm: no-candidate \u2014 generator produced no candidate for the span; refusal recorded in the probe detail",
-   "by": "Task GE",
+   "form": "dissolved \u2014 not a function (GE candidate)",
+   "by": "Task GE / maintainer decision",
    "date": "2026-12-23"
+  },
+  "dissolved": {
+   "reason": "Dissolution candidate per Task GE (2026-12-23): adjacent heuristic census rows, no callers, both spans run into an undecodable point at 0x0831b010; no candidate produced, no coherent function shape under the FS evidence standard",
+   "by": "maintainer decision 2026-12-23"
   }
  },
  "0x0831b00a": {
@@ -212746,10 +212749,13 @@
   "size": 28,
   "tier": "identified/bounded",
   "c_conversion": {
-   "form": "asm",
-   "reason": "Task GE (2026-12-23): DISSOLUTION-CANDIDATE: decode incoherent at the census span of 28 B: gen_band reachable set refused (Unsupported: undecodable at 0x0831b010); linear sweep consumed 6 of 28 B before desync; census confidence heuristic, evidence ['prologue_scan'], caller_count 0; neighbourhood (\u00b18 census rows): 3 in C, 1 dissolved, 12 other stays; Ghidra holds no entry and no true body range here (FU not-seen class) \u2014 flagged for the maintainer's decision under the FS evidence standard; GE dissolves nothing. Chain outcome before this flag: STAY asm: no-candidate \u2014 generator produced no candidate for the span; refusal recorded in the probe detail",
-   "by": "Task GE",
+   "form": "dissolved \u2014 not a function (GE candidate)",
+   "by": "Task GE / maintainer decision",
    "date": "2026-12-23"
+  },
+  "dissolved": {
+   "reason": "Dissolution candidate per Task GE (2026-12-23): adjacent heuristic census rows, no callers, both spans run into an undecodable point at 0x0831b010; no candidate produced, no coherent function shape under the FS evidence standard",
+   "by": "maintainer decision 2026-12-23"
   }
  },
  "0x0831b23e": {
