@@ -80,12 +80,14 @@ import {
   requiresMaxLayoutGuard,
   resolveActiveMaxTarget,
   summarizeMaxLayout,
+  testerFlashGuardFor,
   verifyPinnedOfficialMaxPackage,
   type MaxLayoutCheckId,
   type MaxLayoutVerdict,
   type OfficialMaxTarget,
 } from "../lib/maxLayout";
 import { rememberMaxLayout } from "../maxLayoutStore";
+import { rememberTesterInstall } from "../testerResultStore";
 import { openReport } from "../report/store";
 import {
   COMMUNITY_FIRMWARES,
@@ -94,6 +96,8 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  testerAckKeyFor,
+  testerVersionChange,
   testerBuildForSha,
   type AirRepsModelSpec,
   type ChimePreview,
@@ -234,6 +238,9 @@ function RecommendedBadge() {
   );
 }
 
+/** Steps, ways back and results for the builds under "testers wanted". */
+const TESTER_ISSUE_URL = "https://github.com/airpodsreplicas/airreps-studio/issues/65";
+
 const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   icloudBetaUnconfirmed: "firmware.advisoryIcloudBeta",
   emulationOnly: "firmware.advisoryEmulationOnly",
@@ -245,6 +252,8 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   previousRelease: "firmware.advisoryPreviousRelease",
   testerBuild: "firmware.advisoryTester",
   testerBuildMax: "firmware.advisoryTesterMax",
+  testerBuildMaxFew: "firmware.advisoryTesterMaxFew",
+  testerRoughStart: "firmware.advisoryTesterRough",
 };
 
 /** Known limits of a catalog build, always visible and never truncated. */
@@ -576,6 +585,7 @@ export function FirmwareTab() {
   const settingsSavedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   const onChimeError = useCallback(
     (msg: string) =>
       toast({ tone: "warning", title: t("firmware.toastChimeFailed"), body: msg }),
@@ -694,6 +704,14 @@ export function FirmwareTab() {
     setLayoutChecking(false);
     setMaxOptIn(false);
   }, [sessionId]);
+  // The device restarts after an update. The connect panel then replaces its header and pushes
+  // the finish card, with the next steps on it, out of view.
+  const justInstalled = flash.phase === "done";
+  useEffect(() => {
+    if (sessionId !== null || !justInstalled) return;
+    const frame = requestAnimationFrame(() => doneRef.current?.scrollIntoView({ block: "nearest" }));
+    return () => cancelAnimationFrame(frame);
+  }, [sessionId, justInstalled]);
 
   const activeMaxTargetId = activeMaxTarget?.id ?? null;
   useEffect(() => {
@@ -1325,7 +1343,10 @@ export function FirmwareTab() {
   // Looked up by hash, so a tester build keeps its rules when it is loaded as a local file.
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
   const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
-  const testerIsMax = testerBuild?.advisories?.includes("testerBuildMax") ?? false;
+  const testerIsMax =
+    testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxFew") ?? false;
+  const testerAckKey = testerAckKeyFor(testerBuild);
+  const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
     : undefined;
@@ -1399,6 +1420,8 @@ export function FirmwareTab() {
     );
   const guardTarget = pinnedMaxTargetFor(pkg);
   const layoutGuardRequired = requiresMaxLayoutGuard(pkg, info?.firmwareVersion, guardTarget);
+  // A tester build can bring its own check. The flasher runs it, there is no card for it.
+  const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);
   const layoutGuardOk =
     !layoutGuardRequired ||
     (maxOverrideCandidate &&
@@ -1502,7 +1525,7 @@ export function FirmwareTab() {
       // The route was fixed by `planYfyFlash`. A refusal never gets here: `allOk` includes
       // `flashPlan.ok`, which is also what lets `flashPlan.route` type-check below.
       const peer = yfy.info.peer;
-      if (layoutGuardRequired && flashPlan.route !== "single-unit") {
+      if ((layoutGuardRequired || flashGuard) && flashPlan.route !== "single-unit") {
         throw new Error(t("firmware.maxLayoutNeedsTester"));
       }
       // A two-cup headset reports one battery level; earbuds report one per bud.
@@ -1546,9 +1569,9 @@ export function FirmwareTab() {
                 {
                   ...flashOpts,
                   allowNonAB1571: true,
-                  singleProtocol: isDeviceAb1562 || layoutGuardRequired ? "ab1562" : "auto",
+                  singleProtocol: isDeviceAb1562 || flashGuard ? "ab1562" : "auto",
                   // Read again inside the flasher, after the partition query and before any erase.
-                  ...(layoutGuardRequired && guardTarget ? { maxLayoutGuard: guardTarget } : {}),
+                  ...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),
                 },
               )
             : flashPlan.route === "same-image-both-buds"
@@ -1583,6 +1606,7 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       if (snapshot) {
         settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
       }
@@ -1642,6 +1666,7 @@ export function FirmwareTab() {
     setFlash({ phase: "committing", progress: flash.progress });
     try {
       await commit();
+      if (testerBuild && yfy?.kind !== "demo") rememberTesterInstall(testerBuild.id);
       const rofsOnly = isRofsOnlyFotaPackage(pkg);
       setFlash({
         phase: "done",
@@ -3216,6 +3241,23 @@ export function FirmwareTab() {
                   </div>
                 )}
 
+              {testerChange && !locked && (
+                <div className="notice notice-warn mt-3">
+                  <TriangleAlert size={16} className="mt-0.5 flex-none" />
+                  <span>
+                    {t("firmware.testerVersionChange", testerChange)}{" "}
+                    <a
+                      href={TESTER_ISSUE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-teal hover:underline"
+                    >
+                      {t("firmware.testerVersionChangeLink")}
+                    </a>
+                  </span>
+                </div>
+              )}
+
               {recoveryToken && pkg && !locked && (
                 <div className="notice notice-warn mt-3 block">
                   <div className="flex items-start gap-2.5">
@@ -3274,7 +3316,7 @@ export function FirmwareTab() {
                     onChange={(e) => setTesterAckFor(e.target.checked ? confirming : null)}
                   />
                   <span>
-                    {t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")}
+                    {t(testerAckKey)}
                   </span>
                 </label>
               )}
@@ -3406,7 +3448,7 @@ export function FirmwareTab() {
               )}
 
               {flash.phase === "done" && (
-                <div className="mt-4 grid gap-2.5">
+                <div ref={doneRef} className="mt-4 grid scroll-my-24 gap-2.5">
                   <div className="notice notice-ok">
                     <CircleCheck size={16} className="mt-0.5 flex-none" />
                     <span>{flash.progress.message}</span>

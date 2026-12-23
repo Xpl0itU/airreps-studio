@@ -39,8 +39,10 @@ const CORPUS = resolve(process.cwd(), "..", "firmware");
 const PKG_DIR = resolve(process.cwd(), "public", "firmware");
 // Upstream v1.10.5 (#23) withdrew the S505/H25 iCloud beta packages from
 // public/firmware/ into scripts/magicpairing_xtensa_1562ae/withdrawn/
-// (byte-identical rename); the loader test reads the beta from there now.
-const BETA_PKG = resolve(process.cwd(), "scripts", "magicpairing_xtensa_1562ae", "withdrawn", "S505_V310.6.505.190_icloud_beta_L_fota.bin");
+// (byte-identical rename); upstream v1.16.2 brought the S505 pair back as a
+// tester build in public/firmware/ (again a byte-identical rename), so the
+// loader test reads the beta from there again. The H25 pair stays withdrawn.
+const BETA_PKG = resolve(PKG_DIR, "S505_V310.6.505.190_icloud_beta_L_fota.bin");
 const STOCK_PKG = resolve(PKG_DIR, "S505_V310.6.505.190_ultra_chimes_L_fota.bin");
 const BETA_SEG1 = resolve(CORPUS, "ab1562_s505_190_beta_L_seg1.bin");
 const STOCK_SEG1 = resolve(CORPUS, "ab1562_s505_190_stock_L_seg1.bin");

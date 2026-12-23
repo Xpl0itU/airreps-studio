@@ -14,6 +14,8 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  testerAckKeyFor,
+  testerVersionChange,
   testerBuildForSha,
 } from "./models";
 
@@ -59,7 +61,6 @@ describe("firmware catalog honesty", () => {
     for (const locale of ["en", "zh"] as const) {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
       expect(text).toMatch(/H25/);
-      expect(text).toMatch(/S505/);
     }
     // The sibling build is pulled pending verification. The symptom seen after it was later
     // traced to the case-state reset after every Max flash, so the line neither calls it
@@ -309,21 +310,31 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(11);
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
-      // Both tester lines start the same way: six earbud packs and two Max builds.
-      expect(count("firmware.advisoryTester"), locale).toBe(8);
+      const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
+      // Six earbud packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
+      expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
+      expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
-  });
+    // Renders the whole tab twice, which is slow on a busy machine.
+  }, 20_000);
 });
 
 describe("tester builds", () => {
-  const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester);
+  // The 5.2 TB iCloud build runs on three real pairs, so it carries its own text. See below.
+  const ROUGH = "s505-505.190-icloud-tester";
+  // Two owners run this one and confirmed what it is for (#36), so its text says that.
+  const FEW_REAL = "h22-22.131-ios27-tester";
+  const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the eight builds the owner approved, each marked as untested", () => {
+  it("lists exactly the nine builds the owner approved, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
+      "h22-22.131-ios27-tester",
       "s235-235.138-chimes-tester",
       "s45-45.153-chimes-tester",
       "s505-505.190-chimes-tester",
@@ -335,12 +346,18 @@ describe("tester builds", () => {
       const max = f.modelId === "max-v3-tb";
       expect(f.experimental, f.id).toBe(true);
       expect(f.recommended, f.id).toBeFalsy();
-      expect(f.advisories?.[0], f.id).toBe(max ? "testerBuildMax" : "testerBuild");
+      expect(f.advisories?.[0], f.id).toBe(
+        f.id === FEW_REAL ? "testerBuildMaxFew" : max ? "testerBuildMax" : "testerBuild",
+      );
       expect(f.version, f.id).toContain(".TST1");
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
-      expect(f.tester!.fromVersions, f.id).toEqual([/V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1]]);
+      expect(f.tester!.fromVersions, f.id).toEqual([
+        /V(\d+\.\d+\.\d+\.\d+)/.exec(url)![1],
+        // The same code under another number, read back from a real headset (#36).
+        ...(f.id === FEW_REAL ? ["152.6.22.31"] : []),
+      ]);
       for (const sha of [f.sha256, f.rightSha256]) {
         if (sha) expect(testerBuildForSha(sha.toUpperCase()), f.id).toBe(f);
       }
@@ -350,7 +367,38 @@ describe("tester builds", () => {
     for (const locale of ["en", "zh"] as const) {
       expect(MESSAGES[locale]["firmware.advisoryTesterMax"]).toMatch(/can’t be recovered|无法恢复/);
       expect(MESSAGES[locale]["firmware.testerAckMax"]).toMatch(/can’t be recovered|无法恢复/);
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxFew"]).toMatch(/only two real headsets.*can’t be recovered|只有两副.*无法恢复/);
+      // Neither owner got automatic switching with a Mac (#36, comments 7968554308 and 7969651348).
+      expect(MESSAGES[locale]["firmware.advisoryTesterMaxFew"]).toMatch(/iPhone.*Mac/);
+      expect(MESSAGES[locale]["firmware.testerAckMaxFew"]).toMatch(/only two real headsets.*can’t be recovered|只有两副.*无法恢复/);
     }
+  });
+
+  it("brings the 5.2 TB iCloud build back only for testers, with its history in plain sight", async () => {
+    const build = entry(ROUGH);
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.tester)).toHaveLength(testers.length + 1);
+    expect(build.advisories).toEqual(["testerRoughStart"]);
+    expect(build.recommended).toBeFalsy();
+    expect(build.tester!.fromVersions).toEqual(["310.6.505.190"]);
+    for (const [url, sha, side] of [
+      [build.bundledLeftUrl, build.sha256, "_L"],
+      [build.bundledRightUrl, build.rightSha256, "_R"],
+    ]) {
+      const file = `public/${url!.split("?")[0].replace("./", "")}`;
+      const pkg = await parseFotaPackage(new Uint8Array(fs.readFileSync(file)));
+      expect(pkg.sha256Valid).toBe(true);
+      expect(pkg.targetProject).toBe("S505");
+      expect(pkg.headerSha256).toBe(sha);
+      expect(pkg.version).toContain(side!);
+      // Loaded from disk it is still a tester build, with the same limits.
+      expect(testerBuildForSha(pkg.headerSha256)).toBe(build);
+    }
+    for (const locale of ["en", "zh"] as const) {
+      expect(MESSAGES[locale]["firmware.advisoryTesterRough"]).toMatch(/three real pairs|三副真实耳机/);
+      expect(MESSAGES[locale]["firmware.testerAckRough"]).toMatch(/three real pairs|三副真实耳机/);
+    }
+    // The headset build with the same module stays blocked.
+    expect(COMMUNITY_FIRMWARES.some((f) => f.targetProject === "H25" && /icloud/i.test(f.id))).toBe(false);
   });
 
   it("only goes on the version it was made from, and never on an unread one", () => {
@@ -378,13 +426,60 @@ describe("tester builds", () => {
     expect(planYfyFlash({ ...input, testerBaseOk: true })).toMatchObject({ ok: true });
   });
 
+  it("offers the H22 build to .131 and its twin .31 only", () => {
+    const h22 = entry("h22-22.131-ios27-tester");
+    expect(runsTesterBase(h22, "152.6.22.131")).toBe(true);
+    expect(runsTesterBase(h22, "152.6.22.31")).toBe(true);
+    // Never .33, which is a later build of its own. Never another board.
+    for (const v of ["152.6.22.33", "152.6.22.3", "152.6.22.311", "152.6.20.31", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
+      expect(runsTesterBase(h22, v), String(v)).toBe(false);
+    }
+    // A .31 owner is told what else changes and that there is no way back to .31.
+    expect(testerVersionChange(h22, "152.6.22.31")).toEqual({ from: "152.6.22.31", to: "152.6.22.131" });
+    for (const v of ["152.6.22.131", "152.6.22.33", null]) expect(testerVersionChange(h22, v), String(v)).toBeNull();
+    expect(testerVersionChange(undefined, "152.6.22.31")).toBeNull();
+    const card = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(card).toContain("const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);");
+    expect(card).toContain('t("firmware.testerVersionChange", testerChange)');
+    // One of a kind: no other catalog entry offers anything for H22.
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
+    expect(h22.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
+    // The flasher gets the layout guard for exactly this file, whatever way it was loaded.
+    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    expect(source).toContain(
+      "const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);",
+    );
+    // A Max is never sent to another version, whichever of the two Max texts its build has.
+    expect(source).toContain('a === "testerBuildMax" || a === "testerBuildMaxFew"');
+    expect(source).toContain("...(flashGuard ? { maxLayoutGuard: flashGuard } : {}),");
+  });
+
   it("needs its own confirmation in the flash card, however the file was loaded", () => {
     const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
     expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
     expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
     // Which text to confirm depends on the build. Without a device nothing else is known.
-    expect(source).toContain('t(testerIsMax ? "firmware.testerAckMax" : "firmware.testerAck")');
+    expect(source).toContain("const testerAckKey = testerAckKeyFor(testerBuild);");
+    expect(source).toContain("{t(testerAckKey)}");
+  });
+
+  it("asks to confirm what is really known about each build", () => {
+    const keys = Object.fromEntries(
+      COMMUNITY_FIRMWARES.filter((f) => f.tester).map((f) => [f.id, testerAckKeyFor(f)]),
+    );
+    expect(keys[ROUGH]).toBe("firmware.testerAckRough");
+    for (const f of testers) {
+      expect(keys[f.id], f.id).toBe(
+        f.id === FEW_REAL
+          ? "firmware.testerAckMaxFew"
+          : f.targetProject === "H20"
+            ? "firmware.testerAckMax"
+            : "firmware.testerAck",
+      );
+    }
+    // Without a tester build the box is not shown, so the plain text is enough.
+    expect(testerAckKeyFor(undefined)).toBe("firmware.testerAck");
   });
 
   it("forgets every confirmation when the connection or a file changes", () => {

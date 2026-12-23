@@ -362,7 +362,7 @@ export interface ActivePartitionMap {
  * Things a reader should know before choosing a catalog build, kept out of the free-text
  * `notes` so the UI can show them prominently and in both languages:
  *   - `icloudBetaUnconfirmed`: AB156x-family iCloud Connect beta. Not confirmed on
- *     hardware; a sibling build for H25 and S505 is pulled pending verification. The
+ *     hardware; a sibling build for H25 is pulled pending verification. The
  *     headset problem reported after it was later traced to the case-state reset that
  *     follows every Max flash (fixed by the Smart Case step); it stays unavailable until
  *     re-tested on an H25 with that step.
@@ -376,6 +376,9 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
+ *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
+ *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
+ *     the update until the buds had been reset.
  */
 export type FirmwareAdvisory =
   | "icloudBetaUnconfirmed"
@@ -387,7 +390,9 @@ export type FirmwareAdvisory =
   | "nameFixOnly"
   | "previousRelease"
   | "testerBuild"
-  | "testerBuildMax";
+  | "testerBuildMax"
+  | "testerBuildMaxFew"
+  | "testerRoughStart";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
 export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
@@ -416,7 +421,8 @@ export interface CommunityFirmwareEntry {
   /**
    * A build nobody has confirmed on real hardware, offered to find testers. It needs its own
    * confirmation before flashing, and it only goes on a device that already runs one of
-   * these base versions, so nothing but the listed change is new on it.
+   * these base versions, so nothing but the listed change is new on it. The first one is the
+   * version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
@@ -1367,7 +1373,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["152.6.20.126"] },
     advisories: ["testerBuildMax"],
     notes:
-      "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+      "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "9e088ab175442829ee215a0baaf5a19da0afe83033af2f4e9cc707ba2343caf4",
     bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_ios27_TEST1_fota.bin?v=9e088ab1",
     features: [
@@ -1389,7 +1395,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["152.6.20.125"] },
     advisories: ["testerBuildMax"],
     notes:
-      "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. Whether it fixes pairing is what this test is for.",
+      "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "b636333389bbe572702c452fad3d33bdeda4a3edcd53da0b29ff6bf04285cc1a",
     bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_ios27_TEST1_fota.bin?v=b6363333",
     features: [
@@ -1398,6 +1404,30 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Two code bytes changed",
       "Default name fixed (AirPods Max)",
       "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "h22-22.131-ios27-tester",
+    modelId: "max-v3-tb",
+    targetProject: "H22",
+    version: "V152.6.22.131.TST1 (AirPods Max H22 .31/.131 · iOS 26/27 pairing)",
+    chip: "AB1561M",
+    channel: "community-mod",
+    experimental: true,
+    // .31 is the same code under another number: a real .31 headset returned the vendor's .131
+    // firmware byte for byte (#36, comment 7964068360). See H22_IOS27_TESTER_GUARD.
+    tester: { fromVersions: ["152.6.22.131", "152.6.22.31"] },
+    advisories: ["testerBuildMaxFew"],
+    notes:
+      "Test build for AirPods Max with the H22 board on 152.6.22.131 or 152.6.22.31 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. 152.6.22.31 runs the same code under another number: afterwards the headset shows 152.6.22.131 and uses that version's default noise-cancelling tuning, and there is no official 152.6.22.31 file to go back to. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. Two owners confirmed that it pairs with iOS 27 again, one on each version (#36). Neither can switch automatically between an iPhone and a Mac: for one the Mac connects after the iPhone is disconnected, for the other it refuses while the headset is paired with the iPhone.",
+    sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
+    bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
+    features: [
+      "AirPods Max with the H22 board, .31 and .131",
+      "Accepts newer iPhones (iOS 26/27)",
+      "Two code bytes changed",
+      "Flash layout checked before writing",
+      "Stock sounds and name, no iCloud Connect",
     ],
   },
   {
@@ -1451,6 +1481,29 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Softer swipe ticks",
       "Zero executable code changes",
       "Does not include iCloud Connect",
+    ],
+  },
+  {
+    id: "s505-505.190-icloud-tester",
+    modelId: "pro2-v52-tb",
+    targetProject: "S505",
+    version: "V310.6.505.190.U_ICLOUD (Pro 2 V5.2 TB · iCloud Connect + Chimes)",
+    chip: "AB1562AE",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.6.505.190"] },
+    advisories: ["testerRoughStart"],
+    notes:
+      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
+    sha256: "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
+    rightSha256: "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
+    bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
+    bundledRightUrl: "./firmware/S505_V310.6.505.190_icloud_beta_R_fota.bin?v=d2c85920",
+    features: [
+      "Pro 2 V5.2 TB (S505) dual L+R",
+      "Apple iCloud Connect (beta)",
+      "10 padded 48 kHz AirPods Pro chimes",
+      "Default name fixed (AirPods Pro)",
     ],
   },
   {
@@ -2006,6 +2059,20 @@ const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
   ),
 );
 
+/** Which confirmation a tester build asks for: each text states what is known about that build. */
+export function testerAckKeyFor(
+  build: Pick<CommunityFirmwareEntry, "advisories"> | null | undefined,
+):
+  | "firmware.testerAck"
+  | "firmware.testerAckMax"
+  | "firmware.testerAckMaxFew"
+  | "firmware.testerAckRough" {
+  if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
+  if (build?.advisories?.includes("testerBuildMaxFew")) return "firmware.testerAckMaxFew";
+  if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
+  return "firmware.testerAck";
+}
+
 /** The tester build a package is, however it was loaded, or null. */
 export function testerBuildForSha(
   sha256: string | null | undefined,
@@ -2023,6 +2090,19 @@ export function runsTesterBase(
 ): boolean {
   const base = readBaseVersion(deviceVersion);
   return Boolean(base && entry.tester?.fromVersions.includes(base));
+}
+
+/**
+ * The version a tester build moves this device away from, when that isn't the one the file was
+ * made from. The code is the same, but the device takes over the other version's number and tuning.
+ */
+export function testerVersionChange(
+  entry: Pick<CommunityFirmwareEntry, "tester"> | null | undefined,
+  deviceVersion: string | null | undefined,
+): { from: string; to: string } | null {
+  const from = readBaseVersion(deviceVersion);
+  const to = entry?.tester?.fromVersions[0];
+  return entry && from && to && from !== to && runsTesterBase(entry, from) ? { from, to } : null;
 }
 
 /** `310.6.505.190` from `V310.6.505.190.ULTRA`, or null when there is no full version. */

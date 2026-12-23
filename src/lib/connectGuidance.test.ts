@@ -232,6 +232,8 @@ describe("connectGuidance on macOS", () => {
     const none = guide({ os: "macos", transport: "bridge", reason: "bridge-no-devices" });
     expect(none.summary).toBe("guide.bridgeNoDevicesSummary");
     expect(none.steps[0]).toBe("guide.bridgeNoDevicesStep");
+    // Connected to the Mac and still not listed means there is no channel Studio can use.
+    expect(none.steps[none.steps.length - 1]).toBe("guide.bridgeOtherChipStep");
     expect(none.actions).toEqual(["bridge"]);
     expect(none.bridge).toBe("hidden");
 
@@ -415,6 +417,7 @@ describe("connectGuidance on Android", () => {
       "guide.pickEntry",
       "guide.androidRepair",
       "guide.phoneCloseApps",
+      "guide.androidOtherChip",
       "guide.bleAlt",
     ]);
     for (const reason of ["picker-dismissed", "port-open", "handshake", "unknown"] as const) {
@@ -426,11 +429,36 @@ describe("connectGuidance on Android", () => {
   });
 
   it("offers the serial list after a failed Bluetooth LE connect when the phone has it", () => {
-    for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {
+    for (const reason of ["picker-dismissed", "handshake"] as const) {
       const g = guide({ os: "android", transport: "webbluetooth", reason });
       expect(g.actions, reason).toEqual(["ble", "serial"]);
       expect(g.steps, reason).toContain("guide.androidSerialAlt");
     }
+  });
+
+  it("sends Android from a failed BLE connection to the serial list, by one consistent route", () => {
+    for (const reason of ["ble-connect", "unknown"] as const) {
+      const g = guide({ os: "android", transport: "webbluetooth", reason });
+      expect(g.actions, reason).toEqual(["serial", "ble"]);
+      expect(g.steps, reason).toEqual([
+        "guide.androidPair",
+        "guide.pickEntry",
+        "guide.androidRepair",
+        "guide.phoneCloseApps",
+        "guide.androidOtherChip",
+      ]);
+      // The serial list needs them connected, so not also "lid open" or "disconnect them".
+      expect(textOf(g), reason).not.toMatch(/lid open|disconnect them/);
+    }
+    // Without Web Serial, BLE is all there is.
+    const bleOnly = guide({
+      os: "android",
+      transport: "webbluetooth",
+      reason: "ble-connect",
+      serialSupported: false,
+    });
+    expect(bleOnly.actions).toEqual(["ble"]);
+    expect(bleOnly.steps).toContain("guide.bleStepPairingMode");
   });
 
   it("says what a picked device was missing", () => {
