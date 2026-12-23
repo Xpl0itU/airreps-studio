@@ -153,7 +153,15 @@ fn run_cover_job(image: &[u8], job: &Value) -> Value {
                 .and_then(|v| v.as_bool())
                 .unwrap_or(false);
             let scratch = if let Some(s) = c.get("scratch").and_then(|v| v.as_str()) {
-                hex_decode(s)
+                let s = hex_decode(s);
+                if s.len() > 0x10000 {
+                    return json!({
+                        "id": job.get("id").cloned().unwrap_or(Value::Null),
+                        "error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+                        "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+                    });
+                }
+                s
             } else if let Some(seed) = c.get("scratch_seed").and_then(|v| v.as_u64()) {
                 cover::scratch_from_seed(seed, zero_ram)
             } else {
@@ -207,6 +215,13 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         }
     }
     let scratch = hex_decode(job["scratch"].as_str().unwrap_or(""));
+    if scratch.len() > 0x10000 {
+        return json!({
+            "id": job.get("id").cloned().unwrap_or(Value::Null),
+            "error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+            "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+        });
+    }
     let arms = |key: &str| -> HashSet<u32> {
         job.get(key)
             .and_then(|v| v.as_array())
@@ -446,6 +461,7 @@ fn main() {
         if let Ok(v) = serde_json::from_str::<Value>(&first) {
             if let Some(p) = v.get("init_image_path").and_then(|x| x.as_str()) {
                 image = std::fs::read(p).expect("image read failed");
+                runner::set_image_tag(&image);
                 let resp = json!({"ready": true, "image_bytes": image.len()});
                 writeln!(out, "{resp}").unwrap();
                 out.flush().unwrap();
@@ -470,6 +486,7 @@ fn main() {
         };
         if let Some(p) = job.get("init_image_path").and_then(|x| x.as_str()) {
             image = std::fs::read(p).expect("image read failed");
+            runner::set_image_tag(&image);
             writeln!(out, "{}", json!({"ready": true, "image_bytes": image.len()})).unwrap();
             out.flush().unwrap();
             return;

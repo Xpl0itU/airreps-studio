@@ -54,4 +54,9 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
     p.stdin.write(json.dumps(job) + "\n")
     p.stdin.flush()
     r = json.loads(p.stdout.readline())
+    if "error" in r:
+        # The daemon surfaces Python's unguarded-write
+        # UcError (oversize scratch) as a job error; the
+        # Python run_case raises it the same way.
+        raise RuntimeError(r["error"])
     return r["status"], r["detail"]

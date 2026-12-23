@@ -15,7 +15,7 @@
 //! nonreturn/{cand error}.
 
 use crate::compare::{err_text, frame_delta_explains, mem_entries, mem_equal, py_str_list};
-use crate::runner::{run_vma, RunOpts};
+use crate::runner::{run_vma_filled, run_vma_orig_cached, RunOpts, RAM_WINDOWS};
 
 pub struct PairResult {
     pub status: String,
@@ -36,7 +36,9 @@ pub fn run_pair(
     c_opts: &RunOpts,
     frame_relativize: bool,
 ) -> PairResult {
-    let o = match run_vma(image, orig, addr, regs, scratch, case, false, o_opts) {
+    let fills: [Vec<u8>; 3] =
+        RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case));
+    let o = match run_vma_orig_cached(image, orig, addr, regs, scratch, case, false, o_opts, Some(&fills)) {
         Ok(s) => s,
         Err(e) => {
             return PairResult {
@@ -45,7 +47,7 @@ pub fn run_pair(
             }
         }
     };
-    let c = match run_vma(image, cand, addr, regs, scratch, case, false, c_opts) {
+    let c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         Ok(s) => s,
         Err(e) => {
             return PairResult {
