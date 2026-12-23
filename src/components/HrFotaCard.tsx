@@ -182,7 +182,7 @@ export function HrFotaCard({
     total: number;
   } | null>(null);
 
-  const openingRef = useRef<symbol | null>(null);
+  const openingRef = useRef<AbortController | null>(null);
   const raceClientRef = useRef<RaceClient | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const leftInputRef = useRef<HTMLInputElement>(null);
@@ -195,6 +195,7 @@ export function HrFotaCard({
   }, [busy, setFotaLock]);
 
   const closeRaceChannel = useCallback(async () => {
+    openingRef.current?.abort();
     openingRef.current = null;
     const cur = raceClientRef.current;
     raceClientRef.current = null;
@@ -498,7 +499,7 @@ export function HrFotaCard({
     setRaceConnecting(kind);
     setRaceError(null);
     const closing = closeRaceChannel();
-    const opening = Symbol();
+    const opening = new AbortController();
     openingRef.current = opening;
     try {
       await closing;
@@ -516,6 +517,7 @@ export function HrFotaCard({
       } else if (kind === "ble") {
         const transport = await WebBluetoothRaceTransport.connect({
           secondary: true,
+          signal: opening.signal,
         });
         client = new RaceClient(transport);
       } else {
