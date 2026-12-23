@@ -11,7 +11,7 @@
 const KEY = "studio.identityBeforeUpdate";
 
 /** Names that firmware installs write as defaults. Never worth "restoring". */
-const FACTORY_NAMES = ["cc ultimate"];
+const FACTORY_NAMES = ["cc ultimate", "cc pro max", "cc ultra max"];
 
 export interface SavedIdentity {
   name: string | null;
@@ -20,13 +20,17 @@ export interface SavedIdentity {
 }
 
 export function isFactoryName(name: string | null | undefined): boolean {
-  if (!name) return true;
+  if (typeof name !== "string" || !name) return true;
   return FACTORY_NAMES.includes(name.trim().toLowerCase());
 }
 
 export function rememberIdentity(name: string | null, serial: string | null): void {
   const keepName = isFactoryName(name) ? null : name;
-  if (!keepName && !serial) return;
+  if (!keepName && !serial) {
+    // Otherwise the restore offer may still point to a previous device.
+    clearIdentity();
+    return;
+  }
   try {
     const value: SavedIdentity = { name: keepName, serial, savedAt: Date.now() };
     localStorage.setItem(KEY, JSON.stringify(value));
@@ -63,7 +67,8 @@ export function identityDrift(
   currentSerial: string | null,
 ): { name: string | null; serial: string | null } | null {
   if (!saved) return null;
-  const name = saved.name && saved.name !== currentName ? saved.name : null;
+  // Older snapshots can contain factory names recognized by newer Studio versions.
+  const name = !isFactoryName(saved.name) && saved.name !== currentName ? saved.name : null;
   const serial = saved.serial && saved.serial !== currentSerial ? saved.serial : null;
   return name || serial ? { name, serial } : null;
 }

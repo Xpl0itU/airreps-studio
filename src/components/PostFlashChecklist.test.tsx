@@ -47,6 +47,13 @@ describe("post-flash checklist", () => {
       "postFlash.yfySettingsSaved",
       "postFlash.repair",
     ]);
+    // Older chips only report a plain number, so the line says which one to expect.
+    const plain = postFlashSteps({ family: "yfy", shownVersion: "31.6.505.190" });
+    expect(plain[1]).toBe("postFlash.yfyShownVersion");
+    expect(plain).not.toContain("postFlash.yfyCheckVersion");
+    expect(postFlashSteps({ family: "yfy", shownVersion: "31.6.505.190", chimePackOnly: true })[1]).toBe(
+      "postFlash.yfyChimePack",
+    );
     expect(postFlashSteps({ family: "hr" })).toEqual([
       "postFlash.hrReconnect",
       "postFlash.hrRestore",
@@ -66,6 +73,7 @@ describe("post-flash checklist", () => {
       { family: "yfy" },
       { family: "yfy", headset: true, chimePackOnly: true },
       { family: "yfy", settingsSaved: true },
+      { family: "yfy", shownVersion: "31.6.505.190" },
       { family: "hr" },
       { family: "huilian" },
     ];
@@ -80,6 +88,7 @@ describe("post-flash checklist", () => {
       expect(html).toContain(m["postFlash.repair"]);
     }
 
+    expect(render(locale, { family: "yfy", shownVersion: "31.6.505.190" })).toContain("31.6.505.190");
     const yfy = render(locale, { family: "yfy" });
     // The name may reset, and the one-click restore is on the Identity tab.
     expect(yfy).toContain(m["tabs.identity"]);
@@ -132,7 +141,7 @@ describe("post-flash checklist", () => {
     expect(zh["postFlash.repair"]).toMatch(/忽略设备并重新配对/);
     // Chinese is a translation, never the English text copied over.
     const keys = (Object.keys(en) as MessageKey[]).filter((k) => k.startsWith("postFlash."));
-    expect(keys.length).toBe(16);
+    expect(keys.length).toBe(17);
     for (const key of keys) {
       expect(zh[key], key).not.toBe(en[key]);
       expect(zh[key], key).toMatch(/[一-鿿]/);

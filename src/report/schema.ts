@@ -145,7 +145,7 @@ export interface ReportDevice {
 
 /** One bud's side of the iPhone identity check: flags and lengths, never record contents. */
 export interface ReportIdentityBud {
-  verdict: "ok" | "mode-off" | "missing" | "inconclusive";
+  verdict: "ok" | "mode-off" | "too-long" | "missing" | "inconclusive";
   /** First byte of the mode switch (`FB00`) when it is stored; 0 means off. */
   mode: number | null;
   modelNumber: string | null;

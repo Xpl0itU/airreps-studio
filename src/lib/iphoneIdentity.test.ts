@@ -133,6 +133,25 @@ describe("iPhone identity check on the simulator", () => {
     expect(result.partner!.verdict).toBe("ok");
   });
 
+  it("reports a serial that is longer than the firmware takes, and never as fine", async () => {
+    for (const [key, max] of [[0xfb01, 12], [0xfb17, 18], [0xfb18, 18]] as const) {
+      const { race, transport } = simulator();
+      transport.peerNvkeys.set(key, ascii("S".repeat(max)));
+      expect((await runIphoneIdentityCheck(race, FAST)).verdict, String(key)).toBe("ok");
+      transport.peerNvkeys.set(key, ascii("S".repeat(max + 1)));
+      // Turning Apple mode on would not help here, so that is not what is reported or offered.
+      transport.peerNvkeys.set(0xfb00, new Uint8Array([0]));
+      const result = await runIphoneIdentityCheck(race, FAST);
+      expect(result.verdict).toBe("too-long");
+      expect(result.partner!.tooLong).toEqual([key]);
+      expect(result.connected.tooLong).toEqual([]);
+      expect(summarizeIdentityResult(result)).toContain(`partner too long 0x${key.toString(16).toUpperCase()}, mode off`);
+      expect(
+        canEnableAppleMode({ project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0", result }),
+      ).toEqual({ ok: false, reason: "not-mode-off" });
+    }
+  });
+
   it.each(KEYS)("reports 0x%s missing on the connected bud, and only that record", async (key) => {
     const { race, transport } = simulator();
     transport.nvkeys.delete(key);
@@ -230,7 +249,8 @@ describe("iPhone identity check on the simulator", () => {
     }
     // What a result does hold, in full.
     expect(Object.keys(result.connected).sort()).toEqual(
-      ["missing", "mode", "model", "records", "unreadable", "verdict"],
+      // `tooLong` holds record numbers, like `missing`.
+      ["missing", "mode", "model", "records", "tooLong", "unreadable", "verdict"],
     );
     expect(Object.keys(result.connected.records[1]).sort()).toEqual(["id", "key", "length", "state"]);
   });

@@ -141,7 +141,7 @@ const EN = {
     "Choose your paired earbuds in the browser prompt. Studio automatically detects TigerBuilder, Huilian, HR and Bluetrum. If you have a TigerBuilder pair, you can narrow down the device list.",
   "connect.helpMac":
     "On macOS, if an older AB1562AE unit fails to open RFCOMM channel 1, try BLE GATT (Beta) or the macOS Bridge.",
-  "connect.filterTbOnly": "Filter TigerBuilder only",
+  "connect.filterTbOnly": "Show TigerBuilder only",
   "connect.bleTipMac":
     "BLE tip (macOS): disconnect your buds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
   "connect.step1Title": "Pair with your computer",
@@ -174,6 +174,17 @@ const EN = {
     "Check that you picked your earbuds and not another Bluetooth device.",
   "guide.tryOtherEntry":
     "Are your earbuds listed more than once? Try the other entry. Only one of them is the control channel.",
+  // The standard serial entry (0x1101) was opened and stayed silent
+  "guide.standardEntrySummary":
+    "You opened the standard serial entry, and nothing answered there. Huilian, HR and Bluetrum earbuds use that entry, TigerBuilder earbuds have their own. Nothing was changed on your earbuds.",
+  "guide.standardEntryTb":
+    "TigerBuilder earbuds? Press Show TigerBuilder only and pick your earbuds in that list.",
+  "guide.unknownChip":
+    "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+  "guide.tbListSummary":
+    "This list only shows earbuds with a TigerBuilder control channel. Nothing was changed on your earbuds.",
+  "guide.tbListEmpty":
+    "Connected, but not in the list? Then they are most likely not TigerBuilder earbuds. Huilian, HR and Bluetrum earbuds only show up under Connect earbuds.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
@@ -350,9 +361,9 @@ const EN = {
   "eq.presetsOnly": "Presets only",
   "eq.eyebrowHlPresetsOnly": "10-band curve editor · not sent to these earbuds",
   "eq.hlCustomChecking": "Checking whether these earbuds support custom EQ…",
-  "eq.hlCustomUnsupportedTitle": "This model does not support custom EQ",
+  "eq.hlCustomUnsupportedTitle": "The firmware on these earbuds has no custom EQ",
   "eq.hlCustomUnsupportedBody":
-    "These earbuds did not report a custom EQ, so Studio will not send the 10-band curve to them. Use the built-in presets below. The curve editor still works for share codes and Sound Check.",
+    "Some Huilian firmware has a 10-band EQ and some only has presets, even on the same model. Yours reports no custom EQ, so Studio does not send the curve. Use the built-in presets below. The curve editor still works for share codes and Sound Check.",
   "eq.hlCustomNoAnswerTitle": "The earbuds did not accept the custom EQ",
   "eq.hlCustomNoAnswerBody":
     "They stopped answering the custom EQ command, so live preview is paused instead of failing on every change. This model may only support the built-in presets below.",
@@ -413,6 +424,7 @@ const EN = {
   "models.capPopup": "iOS popup",
   "models.capSerial": "Serial",
   "models.capEq": "10-band EQ",
+  "models.capEqSome": "10-band EQ (some firmware)",
   "models.capMultipoint": "Multipoint",
   "models.capAnc": "Noise control",
   "models.capStem": "Stem remap",
@@ -1052,8 +1064,11 @@ const EN = {
   "identity.serialAsciiErr":
     "Use printable ASCII characters only (no accented letters or emoji).",
   "identity.serialTooLong": "Too long: maximum {max} characters.",
+  "identity.serialTooShort": "Too short: at least {min} characters.",
   "identity.serialHelpYfy":
-    "Printable ASCII, up to {max} characters. Written to both buds over the partner relay, then read back to confirm.",
+    "{min} to {max} letters and digits. On many models the iPhone only gets the first 10. Written to both buds over the partner relay, then read back to confirm.",
+  "identity.serialStoredTooLong":
+    "This serial has {count} characters, and the firmware takes no more than {max}. Because of that, the iPhone gets neither the model nor the serial number. Write one with 10 characters below, put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.serialHelpHr":
     "Printable ASCII, up to {max} characters. Each serial is read back after writing to confirm.",
   "identity.serialSynced": "Synced to the partner bud too. ",
@@ -1119,7 +1134,7 @@ const EN = {
   "identity.check.cellNotChecked": "Not checked yet",
   "identity.check.cellNotReached": "Not reached",
   "identity.check.valuesHidden":
-    "Serial numbers and the build number are only checked for being there. The check does not show their values, masks what it reads in the packet console, and never puts them into a problem report.",
+    "Serial numbers and the build number are only checked for being there and for their length. The check does not show their values, masks what it reads in the packet console, and never puts them into a problem report.",
   "identity.check.okTitle": "All eight records are stored and Apple mode is on",
   "identity.check.okBody":
     "Both earbuds have everything iOS asks for, so your iPhone should show the model and serial number.",
@@ -1135,6 +1150,13 @@ const EN = {
   "identity.check.modeOffBody":
     "The Apple mode switch is stored as 0. While it is off, the earbuds do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.budMissing": "{bud}: missing {list}",
+  "identity.check.budTooLong": "{bud}: too long: {list}",
+  "identity.check.cellTooLong": "{n} bytes, max {max}",
+  "identity.check.tooLongTitle": "A stored serial number is too long",
+  "identity.check.tooLongBody":
+    "When one serial number is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
+  "identity.check.tooLongFix":
+    "To fix it, write a main serial number with 10 characters under Serial Number on this page. Put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
     "Studio has no one-click repair for this yet. Please report it so the maintainers can collect cases like yours. The report carries this result, without any serial numbers.",
@@ -1491,6 +1513,7 @@ const EN = {
     "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. Press “Check official update” to get it.",
   "firmware.officialUpdateAvailable": "Official update available",
   "firmware.officialServerChecked": "Official server checked",
+  "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
   "firmware.upToDate": "Up to date",
   "firmware.pkgDualLr": "Dual L+R package",
   "firmware.pkgSingleRofs": "Single-unit headset package",
@@ -1507,6 +1530,7 @@ const EN = {
   "firmware.statusLatest": "Up to date · latest community build",
   "firmware.statusOutdated": "Update available · older build installed",
   "firmware.statusStock": "Verified official stock build",
+  "firmware.statusTester": "Verified test build",
   "firmware.statusUnrecognized": "Custom or unrecognized build",
   "firmware.statusUnsupported": "On-bud SHA-256 check unavailable",
   "firmware.bothBudsMatch": "Both buds match",
@@ -1555,6 +1579,8 @@ const EN = {
     "Previous release, kept so you can go back. The recommended build above is newer. Flashing either one resets the earbuds’ name and settings to defaults; pairing stays.",
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
+  "firmware.advisoryTesterOne":
+    "Experimental: one owner has installed this build on real earbuds so far and says everything works. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
@@ -1639,6 +1665,8 @@ const EN = {
     "I understand that flashing firmware, and especially modded firmware, is at my own risk. I’ll keep the buds out of the case and this tab open until it finishes.",
   "firmware.testerAck":
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
+  "firmware.testerAckOne":
+    "I understand this is an experimental build that only one real pair runs so far, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerAckMaxFew":
@@ -1722,6 +1750,8 @@ const EN = {
   "postFlash.yfyReconnectHeadset":
     "The headset restarts on its own. Give it about 15 seconds, then connect to Studio again.",
   "postFlash.yfyCheckVersion": "Check that this tab shows the build you flashed.",
+  "postFlash.yfyShownVersion":
+    "This tab will then show version {version}. That is correct, even if it is the same as before or doesn’t match the file’s name: this model only reports a plain number, without additions such as ULTRA.",
   "postFlash.yfyChimePack":
     "A chime pack does not change the version number, so the version shown here stays the same. Listen for the new chimes to confirm it.",
   "postFlash.yfyCase":
@@ -2284,7 +2314,7 @@ const ZH: Record<MessageKey, string> = {
     "在浏览器弹窗中选择已配对的耳机，系统会自动识别悦虎 (TigerBuilder)、慧联 (Huilian)、洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum)。若为悦虎耳机可仅筛选悦虎设备。",
   "connect.helpMac":
     "macOS 上老款 AB1562AE 若无法打开 RFCOMM 通道 1，可改用 BLE GATT (Beta) 或 macOS 蓝牙桥接。",
-  "connect.filterTbOnly": "仅筛选悦虎 (TigerBuilder)",
+  "connect.filterTbOnly": "只显示悦虎 (TigerBuilder)",
   "connect.bleTipMac":
     "macOS BLE 提示：先在系统蓝牙中断开耳机（或开盖进入配对状态），即可在 Chrome BLE 列表中看到设备。",
   "connect.step1Title": "先与电脑蓝牙配对",
@@ -2314,6 +2344,16 @@ const ZH: Record<MessageKey, string> = {
   "guide.handshakeWrongDevice": "确认选中的是你的耳机，而不是其他蓝牙设备。",
   "guide.tryOtherEntry":
     "列表里有多个同名耳机条目？请改选另一个，只有其中一个是控制通道。",
+  "guide.standardEntrySummary":
+    "你打开的是标准串口条目，但那里没有任何应答。慧联、HR 和 Bluetrum 耳机使用该条目，悦虎 (TigerBuilder) 耳机则有自己的条目。耳机上没有任何改动。",
+  "guide.standardEntryTb":
+    "是悦虎 (TigerBuilder) 耳机？请点击“只显示悦虎 (TigerBuilder)”，并在该列表中选择你的耳机。",
+  "guide.unknownChip":
+    "仍然没有反应？那么它们很可能是正品 AirPods，或使用了 Studio 无法通信的芯片（在非常便宜的仿品中很常见）。",
+  "guide.tbListSummary":
+    "此列表只显示带有悦虎 (TigerBuilder) 控制通道的耳机。耳机上没有任何改动。",
+  "guide.tbListEmpty":
+    "已连接但不在列表里？那么它们很可能不是悦虎 (TigerBuilder) 耳机。慧联、HR 和 Bluetrum 耳机只会出现在“连接耳机”的列表中。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接
@@ -2485,9 +2525,9 @@ const ZH: Record<MessageKey, string> = {
   "eq.presetsOnly": "仅支持预设",
   "eq.eyebrowHlPresetsOnly": "10 段曲线编辑器 · 不会发送到这款耳机",
   "eq.hlCustomChecking": "正在检查这款耳机是否支持自定义均衡器 (EQ)…",
-  "eq.hlCustomUnsupportedTitle": "这款耳机不支持自定义均衡器 (EQ)",
+  "eq.hlCustomUnsupportedTitle": "这副耳机的固件没有自定义均衡器 (EQ)",
   "eq.hlCustomUnsupportedBody":
-    "这款耳机没有上报自定义均衡器能力，因此 Studio 不会向它发送 10 段曲线。请使用下方的内置预设。曲线编辑器仍可用于分享码和 Sound Check 试听。",
+    "即使是同一型号，慧联固件有的带 10 段均衡器，有的只有预设。这副耳机没有上报自定义均衡器，因此 Studio 不会发送曲线。请使用下方的内置预设。曲线编辑器仍可用于分享码和 Sound Check 试听。",
   "eq.hlCustomNoAnswerTitle": "耳机没有接受自定义均衡器 (EQ)",
   "eq.hlCustomNoAnswerBody":
     "耳机不再应答自定义均衡器命令，因此已暂停实时试听，而不是每次调整都报错。这款耳机可能只支持下方的内置预设。",
@@ -2548,6 +2588,7 @@ const ZH: Record<MessageKey, string> = {
   "models.capPopup": "iOS 弹窗",
   "models.capSerial": "序列号读写",
   "models.capEq": "10 段均衡器",
+  "models.capEqSome": "10 段均衡器（部分固件）",
   "models.capMultipoint": "一拖二",
   "models.capAnc": "降噪控制",
   "models.capStem": "耳柄手势",
@@ -3166,8 +3207,11 @@ const ZH: Record<MessageKey, string> = {
   "identity.serialAsciiErr":
     "仅支持标准 ASCII 可打印字符（不可包含中文或表情）。",
   "identity.serialTooLong": "长度超限：最多 {max} 个字符。",
+  "identity.serialTooShort": "长度不足：至少 {min} 个字符。",
   "identity.serialHelpYfy":
-    "仅限 ASCII 字符，最长 {max} 位。写入时会同步到左右双耳并自动回读验证。",
+    "{min} 到 {max} 位字母和数字。许多型号只会把前 10 位发给 iPhone。写入时会同步到左右双耳并自动回读验证。",
+  "identity.serialStoredTooLong":
+    "当前序列号有 {count} 个字符，而固件最多只接受 {max} 个，因此 iPhone 收不到型号和序列号。请在下方写入一个 10 位的序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.serialHelpHr":
     "仅限 ASCII 字符，最长 {max} 位。每次写入后均会自动回读校验。",
   "identity.serialSynced": "已同步写入副耳。",
@@ -3230,7 +3274,7 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.cellNotChecked": "尚未检查",
   "identity.check.cellNotReached": "未连上",
   "identity.check.valuesHidden":
-    "序列号和版本号只检查是否存在。本检查不会显示其内容，读取到的数据在蓝牙数据包控制台中会被遮盖，也绝不会写入问题反馈。",
+    "序列号和版本号只检查是否存在及其长度。本检查不会显示其内容，读取到的数据在蓝牙数据包控制台中会被遮盖，也绝不会写入问题反馈。",
   "identity.check.okTitle": "八条记录齐全，Apple 模式已开启",
   "identity.check.okBody":
     "两只耳机都具备 iOS 所需的全部信息，iPhone 应当能正常显示型号和序列号。",
@@ -3245,6 +3289,13 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.modeOffBody":
     "Apple 模式开关存储的值为 0。关闭状态下，耳机不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.budMissing": "{bud}：缺少 {list}",
+  "identity.check.budTooLong": "{bud}：过长：{list}",
+  "identity.check.cellTooLong": "{n} 字节，最多 {max}",
+  "identity.check.tooLongTitle": "存储的序列号过长",
+  "identity.check.tooLongBody":
+    "只要有一个序列号超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
+  "identity.check.tooLongFix":
+    "解决办法：在本页的“序列号”一栏写入一个 10 位的主序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.noRepair":
     "Studio 目前还没有一键修复的办法。请提交问题反馈，方便维护者收集类似案例。反馈会附带本次检查结果，不含任何序列号。",
@@ -3585,6 +3636,7 @@ const ZH: Record<MessageKey, string> = {
     "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。点击“检查官方固件更新”即可获取。",
   "firmware.officialUpdateAvailable": "发现官方新固件",
   "firmware.officialServerChecked": "已完成官方服务器检查",
+  "firmware.officialShownAs": "更新后，此版本在这里会显示为 {version}。",
   "firmware.upToDate": "已是最新",
   "firmware.pkgDualLr": "双耳独立 L+R 包",
   "firmware.pkgSingleRofs": "单机头戴固件包",
@@ -3601,6 +3653,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.statusLatest": "已是最新 · 社区最新版固件",
   "firmware.statusOutdated": "有可用更新 · 当前为旧版社区固件",
   "firmware.statusStock": "已校验 · 官方原厂固件",
+  "firmware.statusTester": "已校验 · 测试版固件",
   "firmware.statusUnrecognized": "自定义或未收录固件",
   "firmware.statusUnsupported": "当前固件不支持端侧 SHA-256 校验",
   "firmware.bothBudsMatch": "双耳哈希完全一致",
@@ -3647,6 +3700,8 @@ const ZH: Record<MessageKey, string> = {
     "上一个版本，保留以便回退。上方的推荐版本更新。刷入任一版本都会把耳机名称和设置恢复为默认值，配对信息会保留。",
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
+  "firmware.advisoryTesterOne":
+    "实验版：目前有一位用户在真实耳机上刷入，反馈一切正常。欢迎帮忙确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":
@@ -3725,6 +3780,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.ackText":
     "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
+  "firmware.testerAckOne": "我了解这是目前只有一副真实耳机在使用的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerAckMaxFew":
@@ -3804,6 +3860,8 @@ const ZH: Record<MessageKey, string> = {
   "postFlash.yfyReconnectHeadset":
     "头戴式耳机会自动重启。等待约 15 秒后重新连接 Studio。",
   "postFlash.yfyCheckVersion": "确认本页显示的是刚刷入的版本。",
+  "postFlash.yfyShownVersion":
+    "之后本页会显示版本 {version}。即使与更新前相同，或与文件名不一致，也是正确的：该机型只上报纯数字版本号，不含 ULTRA 等名称。",
   "postFlash.yfyChimePack":
     "提示音包不会改变版本号，本页显示的版本保持不变。请通过听新的提示音来确认。",
   "postFlash.yfyCase":

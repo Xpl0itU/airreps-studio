@@ -338,6 +338,35 @@ describe("connectGuidance on Windows and Linux", () => {
     expect(guide({ os: "windows" }).steps).not.toContain("guide.tryOtherEntry");
   });
 
+  it("names the entry when the standard one stayed silent, and leads to the TigerBuilder one", () => {
+    // AR-6FRZV7, AR-PASFZS and AR-7CY45W: every pair that connected had opened the other entry.
+    for (const os of ["windows", "linux", "chromeos", "android"] as const) {
+      const g = guide({ os, reason: "handshake", serialEntry: "spp" });
+      expect(g.tone, os).toBe("error");
+      expect(g.summary, os).toBe("guide.standardEntrySummary");
+      expect(g.steps[0], os).toBe("guide.standardEntryTb");
+      expect(g.steps.at(-1), os).toBe("guide.unknownChip");
+      expect(g.actions.slice(0, 2), os).toEqual(["serial-tb", "serial"]);
+    }
+    // The step names the button it means.
+    for (const locale of ["en", "zh"] as const) {
+      expect(MESSAGES[locale]["guide.standardEntryTb"]).toContain(MESSAGES[locale]["connect.filterTbOnly"]);
+    }
+    // The TigerBuilder entry itself staying silent is another problem.
+    const own = guide({ os: "windows", reason: "handshake", serialEntry: "airoha" });
+    expect(own.summary).toBe("guide.handshakeSummary");
+    expect(own.actions).not.toContain("serial-tb");
+    expect(guide({ os: "windows", reason: "handshake", serialEntry: "spp", serialSupported: false }).actions).not.toContain("serial-tb");
+  });
+
+  it("explains an empty list that only holds TigerBuilder earbuds", () => {
+    const g = guide({ os: "windows", serialTbOnly: true });
+    expect(g.tone).toBe("hint");
+    expect(g.summary).toBe("guide.tbListSummary");
+    expect(g.steps).toEqual(["guide.winPair", "guide.tbListEmpty", "guide.winRepair", "guide.unknownChip"]);
+    expect(g.actions[0]).toBe("serial");
+  });
+
   it("uses system-neutral wording on Linux and ChromeOS, and drops BLE when unavailable", () => {
     for (const os of ["linux", "chromeos"] as const) {
       const g = guide({ os, bleSupported: false });
@@ -600,6 +629,12 @@ describe("connectFailureReportText", () => {
         detail: "",
       }),
     ).toBe("[webbluetooth: picker-dismissed]");
+    expect(
+      connectFailureReportText({ transport: "webserial", reason: "handshake", detail: "", serialEntry: "spp" }),
+    ).toBe("[webserial: handshake, spp entry]");
+    expect(
+      connectFailureReportText({ transport: "webserial", reason: "picker-dismissed", detail: "", serialTbOnly: true }),
+    ).toBe("[webserial: picker-dismissed, TigerBuilder list]");
   });
 });
 

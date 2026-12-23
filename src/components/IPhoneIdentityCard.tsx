@@ -18,10 +18,12 @@ import {
 } from "../identityCheckStore";
 import { useI18n, type MessageKey } from "../i18n";
 import {
+  IDENTITY_MAX_LENGTH,
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
   canEnableAppleMode,
   enableAppleMode,
+  isIdentityRecordTooLong,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
   type AppleModeRepairEligibility,
@@ -30,6 +32,7 @@ import {
   type IdentityRecordResult,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
+import { YFY_NVKEY } from "../lib/yfy";
 import { ReportThisButton } from "../report/ReportDialog";
 import { asYfy, errorMessage, useSession, type YfySession } from "../session";
 import { cx, hex16 } from "../util";
@@ -87,6 +90,13 @@ function RecordCell({
     }
     text = t(off ? "identity.check.cellModeOff" : "identity.check.cellModeOn", {
       hex: byteHex(bud.mode),
+    });
+  } else if (isIdentityRecordTooLong(record)) {
+    Icon = CircleX;
+    tone = "text-bad";
+    text = t("identity.check.cellTooLong", {
+      n: record.length ?? 0,
+      max: IDENTITY_MAX_LENGTH[record.id] ?? 0,
     });
   } else if (record.id === "model" && bud.model) {
     text = bud.model;
@@ -156,6 +166,14 @@ function Verdict({
         t("identity.check.budMissing", {
           bud: label,
           list: bud.missing.map(recordName).join(locale === "zh" ? "、" : ", "),
+        }),
+      );
+    }
+    if (bud.tooLong.length) {
+      findings.push(
+        t("identity.check.budTooLong", {
+          bud: label,
+          list: bud.tooLong.map(recordName).join(locale === "zh" ? "、" : ", "),
         }),
       );
     }
@@ -232,16 +250,26 @@ function Verdict({
   }
 
   const missing = result.verdict === "missing";
+  const tooLong = result.verdict === "too-long";
+  // Only the main serial can be rewritten in Studio.
+  const canRewriteSerial =
+    tooLong && [result.connected, result.partner].every((b) => !b || b.tooLong.every((k) => k === YFY_NVKEY.SERIAL_MAIN));
   const canRepair = !missing && repairEligibility.ok;
-  const needsUltra = !missing && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
+  const needsUltra = !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
   const needsPartner =
-    !missing && !repairEligibility.ok && repairEligibility.reason === "partner-unreachable";
+    !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "partner-unreachable";
   return (
     <div className="notice notice-warn">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0">
         <div className="font-medium text-[#f6d48f]">
-          {t(missing ? "identity.check.missingTitle" : "identity.check.modeOffTitle")}
+          {t(
+            missing
+              ? "identity.check.missingTitle"
+              : tooLong
+                ? "identity.check.tooLongTitle"
+                : "identity.check.modeOffTitle",
+          )}
         </div>
         <ul className="mt-1.5 grid gap-1 text-ink">
           {findings.map((line) => (
@@ -249,7 +277,13 @@ function Verdict({
           ))}
         </ul>
         <div className="mt-2 opacity-85">
-          {t(missing ? "identity.check.missingBody" : "identity.check.modeOffBody")}
+          {t(
+            missing
+              ? "identity.check.missingBody"
+              : tooLong
+                ? "identity.check.tooLongBody"
+                : "identity.check.modeOffBody",
+          )}
         </div>
         {!partnerChecked && (
           <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
@@ -257,6 +291,8 @@ function Verdict({
         <div className="mt-2 opacity-85">
           {canRepair
             ? t("identity.check.enableAppleModeHint")
+            : canRewriteSerial
+              ? t("identity.check.tooLongFix")
             : needsUltra
               ? t("identity.check.enableAppleModeNeedsUltra")
               : needsPartner

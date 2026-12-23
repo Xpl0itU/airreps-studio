@@ -98,11 +98,12 @@ export function ModelsDrawer() {
                               )}
                             >
                               {on ? (
-                                <Check size={13} className="text-ok" strokeWidth={2.5} />
+                                <Check size={13} className="flex-none text-ok" strokeWidth={2.5} />
                               ) : (
-                                <Minus size={13} />
+                                <Minus size={13} className="flex-none" />
                               )}
-                              {t(c.labelKey)}
+                              {/* Some Huilian firmware only has presets, whatever the model (AR-9B4PQH). */}
+                              {t(on && c.key === "eq10Band" && m.chipset === "huilian" ? "models.capEqSome" : c.labelKey)}
                             </li>
                           );
                         })}

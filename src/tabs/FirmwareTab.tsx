@@ -96,6 +96,7 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   runsTesterBase,
+  shownVersionAfterUpdate,
   testerAckKeyFor,
   testerVersionChange,
   testerBuildForSha,
@@ -141,7 +142,7 @@ type FlashState =
       phase: "done";
       progress: FotaProgress;
       /** Captured at the moment of success: the session is gone once the device reboots. */
-      after: { headset: boolean; chimePackOnly: boolean; settingsSaved: boolean };
+      after: { headset: boolean; chimePackOnly: boolean; settingsSaved: boolean; shownVersion: string | null };
     }
   | { phase: "error"; message: string; progress: FotaProgress | null };
 
@@ -251,6 +252,7 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   nameFixOnly: "firmware.advisoryNameFixOnly",
   previousRelease: "firmware.advisoryPreviousRelease",
   testerBuild: "firmware.advisoryTester",
+  testerBuildOne: "firmware.advisoryTesterOne",
   testerBuildMax: "firmware.advisoryTesterMax",
   testerBuildMaxFew: "firmware.advisoryTesterMaxFew",
   testerRoughStart: "firmware.advisoryTesterRough",
@@ -1618,6 +1620,7 @@ export function FirmwareTab() {
           headset: isMaxHeadset,
           chimePackOnly: rofsOnly,
           settingsSaved: settingsSavedRef.current,
+          shownVersion: shownVersionAfterUpdate(pkg?.version),
         },
         progress: {
           stage: "complete",
@@ -1674,6 +1677,7 @@ export function FirmwareTab() {
           headset: isMaxHeadset,
           chimePackOnly: rofsOnly,
           settingsSaved: settingsSavedRef.current,
+          shownVersion: shownVersionAfterUpdate(pkg?.version),
         },
         progress: {
           stage: "complete",
@@ -1986,6 +1990,13 @@ export function FirmwareTab() {
                             : t("firmware.pkgUnifiedTws")}
                         {otaResult.releaseNotes ? ` · ${otaResult.releaseNotes}` : ""}
                       </div>
+                      {otaResult.isUpdateAvailable && shownVersionAfterUpdate(otaResult.latestVersion) && (
+                        <p className="mt-1 text-[12px] text-ink-3">
+                          {t("firmware.officialShownAs", {
+                            version: shownVersionAfterUpdate(otaResult.latestVersion) ?? "",
+                          })}
+                        </p>
+                      )}
                       {otaResult.files.length > 0 && (
                         <div className="mt-2.5">
                           <Button
@@ -2097,7 +2108,7 @@ export function FirmwareTab() {
                               size={16}
                               className="mt-0.5 flex-none text-ok"
                             />
-                          ) : verifyResult.status === "stock" ? (
+                          ) : verifyResult.status === "stock" || verifyResult.status === "tester-build" ? (
                             <CircleCheck
                               size={16}
                               className="mt-0.5 flex-none text-teal"
@@ -2121,9 +2132,11 @@ export function FirmwareTab() {
                                   ? t("firmware.statusOutdated")
                                   : verifyResult.status === "stock"
                                     ? t("firmware.statusStock")
-                                    : verifyResult.status === "unrecognized"
-                                      ? t("firmware.statusUnrecognized")
-                                      : t("firmware.statusUnsupported")}
+                                    : verifyResult.status === "tester-build"
+                                      ? t("firmware.statusTester")
+                                      : verifyResult.status === "unrecognized"
+                                        ? t("firmware.statusUnrecognized")
+                                        : t("firmware.statusUnsupported")}
                             </div>
                             <div className="mt-0.5 text-ink-2">
                               {verifyResult.detail}
@@ -2150,6 +2163,7 @@ export function FirmwareTab() {
                               </div>
                             )}
                             {verifyResult.status !== "latest" &&
+                              verifyResult.status !== "tester-build" &&
                               verifyResult.latestRecommended?.bundledUrl && (
                                 <div className="mt-2.5">
                                   <Button
@@ -3458,6 +3472,7 @@ export function FirmwareTab() {
                     headset={flash.after.headset}
                     chimePackOnly={flash.after.chimePackOnly}
                     settingsSaved={flash.after.settingsSaved}
+                    shownVersion={flash.after.shownVersion}
                   />
                   {testerBuild && (
                     <div className="notice notice-info block">

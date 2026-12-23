@@ -69,6 +69,27 @@ function bleDevice(gatt: {
   };
 }
 
+function reusableBleDevice() {
+  const rx = {
+    startNotifications: vi.fn(async () => {}),
+    stopNotifications: vi.fn(async () => {}),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  };
+  const service = { getCharacteristic: async () => rx };
+  const device = bleDevice({ getPrimaryService: async () => service });
+  const server = device.gatt;
+  server.connect = async () => {
+    server.connected = true;
+    return server;
+  };
+  vi.stubGlobal("navigator", {
+    ...IPHONE_BLUEFY,
+    bluetooth: { requestDevice: async () => device },
+  });
+  return { server, service, rx };
+}
+
 describe("connect failures carry their reason", () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -188,6 +209,122 @@ describe("connect failures carry their reason", () => {
     expect(e).toBeInstanceOf(ConnectError);
     expect(classifyConnectError(e)).toBe("unsupported");
     expect((e as Error).message).toContain(BRAVE_WEB_BLUETOOTH_FLAG);
+  });
+
+  it.each([
+    ["timeout", "connect"],
+    ["timeout", "discovery"],
+    ["timeout", "notifications"],
+    ["cancel", "connect"],
+    ["cancel", "discovery"],
+    ["cancel", "notifications"],
+    ["cancel", "settling"],
+  ])("keeps a BLE retry alive after %s during %s", async (reason, stage) => {
+    vi.useFakeTimers();
+    let finish!: () => void;
+    const stall = new Promise<void>((resolve) => { finish = resolve; });
+    const { server, service, rx } = reusableBleDevice();
+    if (stage === "connect") {
+      vi.spyOn(server, "connect").mockImplementationOnce(async () => {
+        await stall;
+        return { ...server }; // The browser can return a different wrapper than device.gatt.
+      });
+    } else if (stage === "discovery") {
+      vi.spyOn(server, "getPrimaryService").mockImplementationOnce(async () => {
+        await stall;
+        return service;
+      });
+    } else if (stage === "notifications") {
+      rx.startNotifications.mockImplementationOnce(() => stall);
+    }
+    let retry: WebBluetoothRaceTransport | undefined;
+    try {
+      const ctrl = new AbortController();
+      const secondary = reason === "cancel";
+      const first = failure(() => WebBluetoothRaceTransport.connect({
+        connectTimeoutMs: 50, discoveryTimeoutMs: 50, secondary, signal: ctrl.signal,
+      }));
+      await vi.advanceTimersByTimeAsync(secondary ? 10 : 50);
+      if (secondary) ctrl.abort();
+      const next = WebBluetoothRaceTransport.connect({ secondary });
+      await vi.advanceTimersByTimeAsync(120);
+      retry = await next;
+      expect(await first).toMatchObject({
+        message: expect.stringMatching(secondary ? /cancelled/ : /timed out/),
+      });
+      expect(retry.connected).toBe(true);
+      finish();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(retry.connected).toBe(true);
+      expect(rx.stopNotifications).not.toHaveBeenCalled();
+      expect(rx.startNotifications).toHaveBeenCalledTimes(stage === "notifications" || stage === "settling" ? 2 : 1);
+    } finally {
+      await retry?.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("rejects a link lost during BLE settling and releases it for retry", async () => {
+    const { server, rx } = reusableBleDevice();
+    vi.useFakeTimers();
+    try {
+      const first = failure(() => WebBluetoothRaceTransport.connect({ secondary: true }));
+      await vi.advanceTimersByTimeAsync(60);
+      server.connected = false;
+      await vi.advanceTimersByTimeAsync(60);
+      expect(classifyConnectError(await first)).toBe("ble-connect");
+      expect(rx.removeEventListener).toHaveBeenCalledTimes(1);
+      const next = WebBluetoothRaceTransport.connect({ secondary: true });
+      await vi.advanceTimersByTimeAsync(120);
+      const retry = await next;
+      expect(retry.connected).toBe(true);
+      await retry.close();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(["before", "during"])("cleans up a late link established %s a failed retry", async (when) => {
+    const { server } = reusableBleDevice();
+    let finish!: (value: unknown) => void;
+    let failRetry!: (error: Error) => void;
+    vi.spyOn(server, "connect")
+      .mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }))
+      .mockImplementationOnce(() => new Promise((_, reject) => { failRetry = reject; }));
+    vi.useFakeTimers();
+    try {
+      const first = failure(() => WebBluetoothRaceTransport.connect({ connectTimeoutMs: 50 }));
+      await vi.advanceTimersByTimeAsync(50);
+      expect(await first).toBeInstanceOf(ConnectError);
+      if (when === "before") server.connected = true;
+      const retry = failure(() => WebBluetoothRaceTransport.connect());
+      await vi.advanceTimersByTimeAsync(0);
+      server.connected = true;
+      finish(server);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(server.connected).toBe(true);
+      failRetry(new Error("Connection failed"));
+      expect(await retry).toBeInstanceOf(ConnectError);
+      expect(server.connected).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("releases a BLE device on close even if notification shutdown would stall", async () => {
+    const { rx } = reusableBleDevice();
+    rx.stopNotifications.mockImplementation(() => new Promise(() => {}));
+    const first = await WebBluetoothRaceTransport.connect();
+    const closing = first.close();
+    const retry = await WebBluetoothRaceTransport.connect();
+    try {
+      await closing;
+      await first.close();
+      expect(retry.connected).toBe(true);
+      expect(rx.removeEventListener).toHaveBeenCalledTimes(1);
+    } finally {
+      await retry.close();
+    }
   });
 
   it("points a Mac at the Bridge when GATT will not connect, never at another OS", async () => {

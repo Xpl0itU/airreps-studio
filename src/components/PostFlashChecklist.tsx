@@ -21,6 +21,8 @@ export interface PostFlashContext {
   headset?: boolean;
   /** ROFS-only chime pack: the reported version stays the same after a successful flash. */
   chimePackOnly?: boolean;
+  /** The number the device will show, when it isn't the package's own version. */
+  shownVersion?: string | null;
   /** Studio saved the settings right before the update and offers to restore them. */
   settingsSaved?: boolean;
 }
@@ -32,7 +34,11 @@ export function postFlashSteps(ctx: PostFlashContext): MessageKey[] {
       return [
         ctx.headset ? "postFlash.yfyReconnectHeadset" : "postFlash.yfyReconnect",
         // A chime pack leaves the version as it was, so it is confirmed by ear instead.
-        ctx.chimePackOnly ? "postFlash.yfyChimePack" : "postFlash.yfyCheckVersion",
+        ctx.chimePackOnly
+          ? "postFlash.yfyChimePack"
+          : ctx.shownVersion
+            ? "postFlash.yfyShownVersion"
+            : "postFlash.yfyCheckVersion",
         ...(ctx.headset ? [] : (["postFlash.yfyCase"] as const)),
         "postFlash.yfyIdentity",
         // A chime pack writes only the sound partition: settings stay as they were.
@@ -69,6 +75,7 @@ export function PostFlashChecklist({
   const { t } = useI18n();
   // Names of the places a line points at, so they always match the real labels.
   const params: Partial<Record<MessageKey, Record<string, string>>> = {
+    "postFlash.yfyShownVersion": { version: ctx.shownVersion ?? "" },
     "postFlash.yfyIdentity": {
       tab: t("tabs.identity"),
       restore: t("common.restore"),

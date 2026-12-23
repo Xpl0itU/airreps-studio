@@ -205,6 +205,20 @@ function GuidanceActions({
             </Button>
           );
         }
+        if (action === "serial-tb") {
+          return (
+            <Button
+              key={action}
+              size="sm"
+              variant={variant}
+              icon={ListFilter}
+              disabled={busy || !support.supported}
+              onClick={() => void connect("webserial", { target: "airoha" })}
+            >
+              {t("connect.filterTbOnly")}
+            </Button>
+          );
+        }
         return (
           <Button
             key={action}
@@ -264,6 +278,8 @@ export function ConnectFailureView({
     bleSupported: bleSupport.supported,
     bridgeRunning: bridgeDetected !== null,
     bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version),
+    serialEntry: connectFailure.serialEntry,
+    serialTbOnly: connectFailure.serialTbOnly,
   });
   const isError = guidance.tone === "error";
   const Icon = isError ? TriangleAlert : CircleHelp;

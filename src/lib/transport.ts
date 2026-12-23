@@ -144,7 +144,6 @@ interface GattCharacteristicLike {
     notify?: boolean;
   };
   startNotifications(): Promise<GattCharacteristicLike>;
-  stopNotifications?: () => Promise<GattCharacteristicLike>;
   writeValueWithResponse?(value: BufferSource): Promise<void>;
   writeValueWithoutResponse?(value: BufferSource): Promise<void>;
   writeValue?(value: BufferSource): Promise<void>;
@@ -479,6 +478,8 @@ export const BLE_GATT_CONNECT_TIMEOUT_MS = 15_000;
 export const BLE_GATT_DISCOVERY_TIMEOUT_MS = 10_000;
 
 export interface WebBluetoothConnectOptions {
+  /** Cancel pending setup when its owner goes away. */
+  signal?: AbortSignal;
   connectTimeoutMs?: number;
   discoveryTimeoutMs?: number;
   /** When true (e.g. HR RACE OTA opened alongside HR AT SPP), do not close the primary session transport. */
@@ -544,32 +545,47 @@ function pickedDeviceNote(name: string | null | undefined): string {
     : "The picked device is not named like AirPods.";
 }
 
+function cancelledSetup(): ConnectError {
+  return new ConnectError("ble-connect", "BLE setup cancelled.");
+}
+
 function withStageTimeout<T>(
   promise: Promise<T>,
   timeoutMs: number,
-  onTimeout: () => void,
+  onCancel: () => void,
   timeoutReason: "ble-connect" | "ble-no-service",
   timeoutMessage: string,
+  signal?: AbortSignal,
   onLateResolve?: (value: T) => void,
 ): Promise<T> {
-  let timedOut = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
   return new Promise<T>((resolve, reject) => {
-    timer = setTimeout(() => {
-      timedOut = true;
+    let cancelled = false;
+    const cleanup = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    };
+    const cancel = (error: ConnectError) => {
+      cancelled = true;
+      cleanup();
       try {
-        onTimeout();
+        onCancel();
       } catch {
-        // ignore cancellation errors
+        // Preserve the original cancellation reason.
       }
-      reject(new BleStageTimeoutError(timeoutReason, timeoutMessage));
-    }, timeoutMs);
+      reject(error);
+    };
+    const onAbort = () => cancel(cancelledSetup());
+    const timer = setTimeout(
+      () => cancel(new BleStageTimeoutError(timeoutReason, timeoutMessage)),
+      timeoutMs,
+    );
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener("abort", onAbort);
 
     promise.then(
       (value) => {
-        if (timer !== undefined) clearTimeout(timer);
-        if (timedOut) {
+        cleanup();
+        if (cancelled) {
           try {
             onLateResolve?.(value);
           } catch {
@@ -580,13 +596,16 @@ function withStageTimeout<T>(
         resolve(value);
       },
       (err) => {
-        if (timer !== undefined) clearTimeout(timer);
-        if (timedOut) return;
+        cleanup();
         reject(err);
       },
     );
   });
 }
+
+// A retry can reuse the same browser GATT server while an earlier connect is
+// still settling. Only disconnect a late result if no attempt is using it.
+const busyGattServers = new WeakMap<GattServerLike, { lateConnect: boolean }>();
 
 /**
  * Opens an Airoha BLE GATT RACE channel via Web Bluetooth (Beta fallback for macOS
@@ -655,6 +674,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
   static async connect(
     opts: WebBluetoothConnectOptions = {},
   ): Promise<WebBluetoothRaceTransport> {
+    if (opts.signal?.aborted) throw cancelledSetup();
     const support = checkWebBluetoothSupport();
     if (!support.supported) {
       throw new ConnectError("unsupported", support.reason ?? "");
@@ -710,6 +730,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       }
       throw e;
     }
+    if (opts.signal?.aborted) throw cancelledSetup();
     if (!secondary && activeGlobalTransport) {
       try {
         await activeGlobalTransport.close();
@@ -717,6 +738,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         // ignore
       }
       activeGlobalTransport = null;
+      if (opts.signal?.aborted) throw cancelledSetup();
     }
     const gatt = device.gatt;
     if (!gatt) {
@@ -725,6 +747,12 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "Selected Bluetooth device does not support GATT.",
       );
     }
+    if (busyGattServers.has(gatt)) {
+      throw new ConnectError("ble-connect", "This Bluetooth LE device is already in use.");
+    }
+    const wasConnected = gatt.connected;
+    const owner = { lateConnect: false };
+    busyGattServers.set(gatt, owner);
     let server: GattServerLike;
     try {
       const timeoutSec = Math.max(1, Math.round(connectTimeoutMs / 1000));
@@ -735,11 +763,25 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "ble-connect",
         `BLE GATT connection timed out after ${timeoutSec}s while waiting for the browser to connect (before Airoha service discovery). ` +
           `${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
-        (lateServer) => lateServer.disconnect(),
+        opts.signal,
+        () => {
+          const current = busyGattServers.get(gatt);
+          if (current) current.lateConnect = true;
+          else gatt.disconnect();
+        },
       );
     } catch (e) {
-      if (e instanceof BleStageTimeoutError) {
+      busyGattServers.delete(gatt);
+      if (e instanceof BleStageTimeoutError || opts.signal?.aborted) {
         throw e;
+      }
+      // An older connect may have succeeded while this retry was pending.
+      if ((!wasConnected || owner.lateConnect) && gatt.connected) {
+        try {
+          gatt.disconnect();
+        } catch {
+          // Preserve the original connection error.
+        }
       }
       const code = os === "ios" ? bareNumericRejectionCode(e) : null;
       if (code !== null) {
@@ -754,30 +796,44 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         `BLE GATT connection failed: ${msg}. ${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
       );
     }
+    // Web Bluetooth discovery cannot be cancelled. Stop before issuing the
+    // next request or installing listeners if this attempt already timed out.
+    const discovery = new AbortController();
+    const discover = async (serviceId: string, txId: string, rxId: string) => {
+      discovery.signal.throwIfAborted();
+      const service = await server.getPrimaryService(serviceId);
+      discovery.signal.throwIfAborted();
+      const tx = await service.getCharacteristic(txId);
+      discovery.signal.throwIfAborted();
+      const rx = await service.getCharacteristic(rxId);
+      return { tx, rx };
+    };
+    let transport: WebBluetoothRaceTransport;
     try {
+      if (opts.signal?.aborted) throw cancelledSetup();
       const discoverySec = Math.max(1, Math.round(discoveryTimeoutMs / 1000));
-      const transport = await withStageTimeout(
+      transport = await withStageTimeout(
         (async () => {
           let tx: GattCharacteristicLike;
           let rx: GattCharacteristicLike;
           let protocol: BleGattProtocol = "airoha";
           let label: string;
           try {
-            const service = await server.getPrimaryService(
+            ({ tx, rx } = await discover(
               AIROHA_GATT_SERVICE_UUID,
-            );
-            tx = await service.getCharacteristic(AIROHA_GATT_TX_UUID);
-            rx = await service.getCharacteristic(AIROHA_GATT_RX_UUID);
+              AIROHA_GATT_TX_UUID,
+              AIROHA_GATT_RX_UUID,
+            ));
             label = device.name
               ? `${device.name} · BLE GATT (RACE)`
               : "Bluetooth LE GATT (RACE)";
           } catch (airohaErr) {
             try {
-              const hlService = await server.getPrimaryService(
+              ({ tx, rx } = await discover(
                 HUILIAN_GATT_SERVICE_UUID,
-              );
-              tx = await hlService.getCharacteristic(HUILIAN_GATT_TX_UUID);
-              rx = await hlService.getCharacteristic(HUILIAN_GATT_RX_UUID);
+                HUILIAN_GATT_TX_UUID,
+                HUILIAN_GATT_RX_UUID,
+              ));
               protocol = "huilian";
               label = device.name
                 ? `${device.name} · BLE GATT (StarFun)`
@@ -786,40 +842,41 @@ export class WebBluetoothRaceTransport implements ByteTransport {
               throw airohaErr;
             }
           }
-          const t = new WebBluetoothRaceTransport(
+          discovery.signal.throwIfAborted();
+          await rx.startNotifications();
+          discovery.signal.throwIfAborted();
+          // Read from the device's own GATT object, like `connected` below: a browser may resolve
+          // `connect()` with another object (Bluefy is not tested here).
+          if (!gatt.connected) throw new ConnectError("ble-connect", "BLE disconnected during setup.");
+          return new WebBluetoothRaceTransport(
             device,
             tx,
             rx,
             label,
             protocol,
           );
-          await rx.startNotifications();
-          return t;
         })(),
         discoveryTimeoutMs,
-        () => server.disconnect(),
+        () => discovery.abort(),
         // A stalled discovery says nothing about which services the device has.
         "ble-connect",
         `BLE GATT service discovery timed out after ${discoverySec}s. ` +
           "Make sure both earbuds are awake and advertising BLE, then retry.",
-        (lateTransport) => {
-          void lateTransport.close();
-        },
+        opts.signal,
       );
       if (secondary) {
         activeSecondaryTransports.add(transport);
       } else {
         activeGlobalTransport = transport;
       }
-      await new Promise((r) => setTimeout(r, 120));
-      return transport;
     } catch (e) {
+      busyGattServers.delete(gatt);
       try {
         server.disconnect();
       } catch {
         // ignore
       }
-      if (e instanceof BleStageTimeoutError) {
+      if (e instanceof ConnectError) {
         throw e;
       }
       const msg = e instanceof Error ? e.message : String(e);
@@ -829,11 +886,25 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           "Make sure you selected your earbuds and not another Bluetooth device.",
       );
     }
+    const abandon = () => void transport.close();
+    if (opts.signal?.aborted) abandon();
+    else opts.signal?.addEventListener("abort", abandon);
+    await new Promise((r) => setTimeout(r, 120));
+    opts.signal?.removeEventListener("abort", abandon);
+    if (opts.signal?.aborted) throw cancelledSetup();
+    if (!transport.connected) {
+      // A disconnect event may already have released this server for a retry.
+      // Only clean up this transport's listeners and ownership.
+      transport.handleDisconnect();
+      throw new ConnectError("ble-connect", "BLE disconnected during setup.");
+    }
+    return transport;
   }
 
   private handleDisconnect(): void {
     if (!this._connected) return;
     this._connected = false;
+    if (this.device.gatt) busyGattServers.delete(this.device.gatt);
     this.rx.removeEventListener("characteristicvaluechanged", this.onNotify);
     this.device.removeEventListener(
       "gattserverdisconnected",
@@ -910,12 +981,10 @@ export class WebBluetoothRaceTransport implements ByteTransport {
   }
 
   async close(): Promise<void> {
+    if (!this._connected || this.closing) return;
     this.closing = true;
-    try {
-      await this.rx.stopNotifications?.();
-    } catch {
-      // ignore
-    }
+    // Disconnect ends the subscription. Waiting for stopNotifications can
+    // stall indefinitely and prevent a new session from taking this device.
     try {
       this.device.gatt?.disconnect();
     } catch {
