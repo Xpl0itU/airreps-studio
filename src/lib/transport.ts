@@ -478,6 +478,8 @@ export const BLE_GATT_CONNECT_TIMEOUT_MS = 15_000;
 export const BLE_GATT_DISCOVERY_TIMEOUT_MS = 10_000;
 
 export interface WebBluetoothConnectOptions {
+  /** Cancel pending setup when its owner goes away. */
+  signal?: AbortSignal;
   connectTimeoutMs?: number;
   discoveryTimeoutMs?: number;
   /** When true (e.g. HR RACE OTA opened alongside HR AT SPP), do not close the primary session transport. */
@@ -543,32 +545,47 @@ function pickedDeviceNote(name: string | null | undefined): string {
     : "The picked device is not named like AirPods.";
 }
 
+function cancelledSetup(): ConnectError {
+  return new ConnectError("ble-connect", "BLE setup cancelled.");
+}
+
 function withStageTimeout<T>(
   promise: Promise<T>,
   timeoutMs: number,
-  onTimeout: () => void,
+  onCancel: () => void,
   timeoutReason: "ble-connect" | "ble-no-service",
   timeoutMessage: string,
+  signal?: AbortSignal,
   onLateResolve?: (value: T) => void,
 ): Promise<T> {
-  let timedOut = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
   return new Promise<T>((resolve, reject) => {
-    timer = setTimeout(() => {
-      timedOut = true;
+    let cancelled = false;
+    const cleanup = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    };
+    const cancel = (error: ConnectError) => {
+      cancelled = true;
+      cleanup();
       try {
-        onTimeout();
+        onCancel();
       } catch {
-        // ignore cancellation errors
+        // Preserve the original cancellation reason.
       }
-      reject(new BleStageTimeoutError(timeoutReason, timeoutMessage));
-    }, timeoutMs);
+      reject(error);
+    };
+    const onAbort = () => cancel(cancelledSetup());
+    const timer = setTimeout(
+      () => cancel(new BleStageTimeoutError(timeoutReason, timeoutMessage)),
+      timeoutMs,
+    );
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener("abort", onAbort);
 
     promise.then(
       (value) => {
-        if (timer !== undefined) clearTimeout(timer);
-        if (timedOut) {
+        cleanup();
+        if (cancelled) {
           try {
             onLateResolve?.(value);
           } catch {
@@ -579,8 +596,7 @@ function withStageTimeout<T>(
         resolve(value);
       },
       (err) => {
-        if (timer !== undefined) clearTimeout(timer);
-        if (timedOut) return;
+        cleanup();
         reject(err);
       },
     );
@@ -658,6 +674,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
   static async connect(
     opts: WebBluetoothConnectOptions = {},
   ): Promise<WebBluetoothRaceTransport> {
+    if (opts.signal?.aborted) throw cancelledSetup();
     const support = checkWebBluetoothSupport();
     if (!support.supported) {
       throw new ConnectError("unsupported", support.reason ?? "");
@@ -713,6 +730,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       }
       throw e;
     }
+    if (opts.signal?.aborted) throw cancelledSetup();
     if (!secondary && activeGlobalTransport) {
       try {
         await activeGlobalTransport.close();
@@ -720,6 +738,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         // ignore
       }
       activeGlobalTransport = null;
+      if (opts.signal?.aborted) throw cancelledSetup();
     }
     const gatt = device.gatt;
     if (!gatt) {
@@ -744,6 +763,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "ble-connect",
         `BLE GATT connection timed out after ${timeoutSec}s while waiting for the browser to connect (before Airoha service discovery). ` +
           `${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
+        opts.signal,
         () => {
           const current = busyGattServers.get(gatt);
           if (current) current.lateConnect = true;
@@ -752,7 +772,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       );
     } catch (e) {
       busyGattServers.delete(gatt);
-      if (e instanceof BleStageTimeoutError) {
+      if (e instanceof BleStageTimeoutError || opts.signal?.aborted) {
         throw e;
       }
       // An older connect may have succeeded while this retry was pending.
@@ -790,6 +810,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     };
     let transport: WebBluetoothRaceTransport;
     try {
+      if (opts.signal?.aborted) throw cancelledSetup();
       const discoverySec = Math.max(1, Math.round(discoveryTimeoutMs / 1000));
       transport = await withStageTimeout(
         (async () => {
@@ -841,6 +862,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "ble-connect",
         `BLE GATT service discovery timed out after ${discoverySec}s. ` +
           "Make sure both earbuds are awake and advertising BLE, then retry.",
+        opts.signal,
       );
       if (secondary) {
         activeSecondaryTransports.add(transport);
@@ -864,7 +886,12 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           "Make sure you selected your earbuds and not another Bluetooth device.",
       );
     }
+    const abandon = () => void transport.close();
+    if (opts.signal?.aborted) abandon();
+    else opts.signal?.addEventListener("abort", abandon);
     await new Promise((r) => setTimeout(r, 120));
+    opts.signal?.removeEventListener("abort", abandon);
+    if (opts.signal?.aborted) throw cancelledSetup();
     if (!transport.connected) {
       // A disconnect event may already have released this server for a retry.
       // Only clean up this transport's listeners and ownership.

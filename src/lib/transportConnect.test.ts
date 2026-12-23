@@ -211,48 +211,58 @@ describe("connect failures carry their reason", () => {
     expect((e as Error).message).toContain(BRAVE_WEB_BLUETOOTH_FLAG);
   });
 
-  it.each(["connect", "discovery", "notifications"] as const)(
-    "keeps a BLE retry alive when the first %s finishes late",
-    async (stage) => {
-      vi.useFakeTimers();
-      let finish!: () => void;
-      const stall = new Promise<void>((resolve) => { finish = resolve; });
-      const { server, service, rx } = reusableBleDevice();
-      if (stage === "connect") {
-        vi.spyOn(server, "connect").mockImplementationOnce(async () => {
-          await stall;
-          return server;
-        });
-      } else if (stage === "discovery") {
-        vi.spyOn(server, "getPrimaryService").mockImplementationOnce(async () => {
-          await stall;
-          return service;
-        });
-      } else {
-        rx.startNotifications.mockImplementationOnce(() => stall);
-      }
-      let retry: WebBluetoothRaceTransport | undefined;
-      try {
-        const first = failure(() => WebBluetoothRaceTransport.connect({
-          connectTimeoutMs: 50, discoveryTimeoutMs: 50,
-        }));
-        await vi.advanceTimersByTimeAsync(50);
-        expect(await first).toMatchObject({ message: expect.stringMatching(/timed out/) });
-        const next = WebBluetoothRaceTransport.connect();
-        await vi.advanceTimersByTimeAsync(120);
-        retry = await next;
-        expect(retry.connected).toBe(true);
-        finish();
-        await vi.advanceTimersByTimeAsync(0);
-        expect(retry.connected).toBe(true);
-        expect(rx.stopNotifications).not.toHaveBeenCalled();
-        expect(rx.startNotifications).toHaveBeenCalledTimes(stage === "notifications" ? 2 : 1);
-      } finally {
-        await retry?.close();
-        vi.useRealTimers();
-      }
-    },
-  );
+  it.each([
+    ["timeout", "connect"],
+    ["timeout", "discovery"],
+    ["timeout", "notifications"],
+    ["cancel", "connect"],
+    ["cancel", "discovery"],
+    ["cancel", "notifications"],
+    ["cancel", "settling"],
+  ])("keeps a BLE retry alive after %s during %s", async (reason, stage) => {
+    vi.useFakeTimers();
+    let finish!: () => void;
+    const stall = new Promise<void>((resolve) => { finish = resolve; });
+    const { server, service, rx } = reusableBleDevice();
+    if (stage === "connect") {
+      vi.spyOn(server, "connect").mockImplementationOnce(async () => {
+        await stall;
+        return { ...server }; // The browser can return a different wrapper than device.gatt.
+      });
+    } else if (stage === "discovery") {
+      vi.spyOn(server, "getPrimaryService").mockImplementationOnce(async () => {
+        await stall;
+        return service;
+      });
+    } else if (stage === "notifications") {
+      rx.startNotifications.mockImplementationOnce(() => stall);
+    }
+    let retry: WebBluetoothRaceTransport | undefined;
+    try {
+      const ctrl = new AbortController();
+      const secondary = reason === "cancel";
+      const first = failure(() => WebBluetoothRaceTransport.connect({
+        connectTimeoutMs: 50, discoveryTimeoutMs: 50, secondary, signal: ctrl.signal,
+      }));
+      await vi.advanceTimersByTimeAsync(secondary ? 10 : 50);
+      if (secondary) ctrl.abort();
+      const next = WebBluetoothRaceTransport.connect({ secondary });
+      await vi.advanceTimersByTimeAsync(120);
+      retry = await next;
+      expect(await first).toMatchObject({
+        message: expect.stringMatching(secondary ? /cancelled/ : /timed out/),
+      });
+      expect(retry.connected).toBe(true);
+      finish();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(retry.connected).toBe(true);
+      expect(rx.stopNotifications).not.toHaveBeenCalled();
+      expect(rx.startNotifications).toHaveBeenCalledTimes(stage === "notifications" || stage === "settling" ? 2 : 1);
+    } finally {
+      await retry?.close();
+      vi.useRealTimers();
+    }
+  });
 
   it("rejects a link lost during BLE settling and releases it for retry", async () => {
     const { server, rx } = reusableBleDevice();
