@@ -196,6 +196,56 @@
      "before": "74-93 all-Python; 35-40 with GL differential",
      "after": "12-17"
     }
+   },
+   {
+    "id": "gm-2-pair",
+    "target": "ft_formed.run_case (formed chain differential pair)",
+    "baseline": {
+     "python_median_s_per_record_both_configs": 80.8,
+     "adjudicate_sized_s_per_record_GL": "52-64"
+    },
+    "parity": {
+     "records": 43,
+     "comparisons": 8554,
+     "mismatches": 0,
+     "by_status": {
+      "pass": 2124,
+      "nonreturn": 6212,
+      "skip": 218
+     },
+     "python_error_records": [
+      "0x081cd1a4"
+     ],
+     "failprobe": {
+      "comparisons": 36,
+      "mismatches_after_fix": 0
+     }
+    },
+    "findings": [
+     "poke-fallback pages never entered run_vma's demand ledger: function writes to poke pages invisible to the Rust snapshot (0x081e54ec, poke at 0x0402464c); fixed by upserting K_CONTENT/K_DATA in the poke fallback; GL parity re-run 46/46 exact",
+     "0x081cd1a4: build_case emits a >64KB case image and Python _run_vma raises UcError on its unguarded scratch write; record unusable by the Python chain itself"
+    ],
+    "benchmark": {
+     "bench_ratios": [
+      45.7,
+      37.8
+     ],
+     "parity_run_sum_ratio": "30-34x",
+     "projected_500_record_formed_runcase_h": [
+      "35-55",
+      "1.2"
+     ]
+    },
+    "chain_s_per_record": {
+     "formed_before": "52-64",
+     "formed_after_phase_sum_estimate": "5-8"
+    }
+   },
+   {
+    "id": "gm-3-reprofile",
+    "target": "whole-chain re-profile after gm-1/gm-2",
+    "verdict": "targets exhausted: cProfile of adjudicate_sized (2 records) shows only the two ported phases' internals at the top; no residual phase >=5% of adjudication wall, none at the 20% bar",
+    "open_flag": "runner::run_vma still demand-fills; the S1 fault-retry leak shape is latent there (pair parity 8,554 comparisons did not hit it); pre-mapping run_vma is a parent decision (GL runner, needs GL parity re-run)"
    }
   ]
  }

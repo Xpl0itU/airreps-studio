@@ -171,13 +171,170 @@ parent's post-integration rebuild remains the real check.
 
 ## §2 Iteration 2 — the formed chain's run contract (`pair` job)
 
-Implementation landed with the §1 checkpoint
-(`decomp/tools/ae2run/src/formed.rs`, shim
-`decomp/tools/gl/ae2run_formed.py`): the daemon runs orig and
-cand through `runner::run_vma` and performs Python's compare
-regs/SP + strict non-stack memory, `FRAME_RELATIVIZE` and
-`ENTRY_APSR` as job flags — only (status, detail) crosses the
-wire, never a snapshot. Smoke test 4/4 exact (pass case,
-mutated-candidate nonreturn with byte-identical detail string,
-both relativize settings). Full parity + benchmark follow in
-this section.
+### Baseline (measured before the port)
+
+`ft_formed.run_case` = two Python `_run_vma` runs + the
+compare. On the parity sample below (both flag configurations,
+base + @300k sets): **median 80.8 s of run_case per record**
+(run 1, lighter contention: sum 2,451 s over 43 records;
+run 2: 5,556 s — the paired per-record ratios are the stable
+figure). GL measured `gi_formed.adjudicate_sized` at 52–64 s
+per record on two coverage-partial records, of which the
+run_case calls are the bulk. The snapshot is the poison:
+`_snap` reads ~20 MB per run and the seeded fills ~12 MB —
+GL's contract note said full snapshots over the wire would
+eat the win, so the pair job returns only (status, detail).
+
+### The port
+
+`decomp/tools/ae2run/src/formed.rs` (`run_pair`), daemon job
+`"kind":"pair"`, shim `decomp/tools/gl/ae2run_formed.py`
+(`run_case_rs`, mirroring `run_case` with the two module
+globals as kwargs). Both runs execute in the daemon through
+GL's `runner::run_vma`; the compare (CMP_REGS + SP, strict
+non-stack memory, `frame_delta_explains` under
+FRAME_RELATIVIZE, ENTRY_APSR on both sides) runs in Rust
+using compare.rs's helpers. The scratch image crosses as hex
+(≤64 KB); no snapshot ever crosses.
+
+### The poke-page snapshot defect (convicted by the fail probe)
+
+The 44-record sample produced only pass/nonreturn/skip
+outcomes, so a stub-candidate probe
+(`decomp/tools/gm/formed_failprobe.py`) was built to exercise
+the fail branches. It caught a real defect — in GL's runner,
+not in the pair compare: on 0x081e54ec stub C, Python's
+detail was `memory writes differ (['scratch',
+'win_04000000'])`, Rust's was `(['scratch'])`. Root cause:
+the case pokes land at 0x0402464c/0x04024650 (a formed
+structure field); the orig stores 0x01 over the first. In
+`runner::run_vma` a poke whose target page is unmapped is
+applied by a fallback that maps and fills the page — but
+never entered it in the demand ledger, so the snapshot never
+read the page back and every function write to it was lost.
+Python pre-maps the windows and snapshots them whole, so it
+sees the write. **Fix (in `run_vma`'s poke fallback):**
+upsert the page as K_CONTENT (RAM window) or K_DATA
+(outside) after the fallback write. Consequences, stated
+plainly: the same defect sat in GL's semantic job — a
+candidate differing only by a write to a poke-fallback page
+would have passed the Rust differential. GL's 46-record
+sample contains no such case (its corpora's pokes do not
+hit the shape); GL parity re-run after the fix (fresh
+results file, the harness is resumable and the first
+invocation silently skipped — the re-run was forced and
+verified record by record): **46/46 exact** (45 PASS +
+1 INCONCLUSIVE, 5,888 per-case outcomes, verdicts and
+detail strings identical). 27 of GM's 44 formed-sample records
+carry RAM-window pokes, so the formed parity was re-run in
+full after the fix (below).
+
+### Parity
+
+Sample: 44 already-adjudicated records (GI 11 PROMOTE +
+11 STAY, FX 11 PROMOTE + 11 STAY, incl. population-B unit
+heads whose spans come from the GC/GE records). Cases built
+by the chains' own construction (derive + build_case over
+PROFILES + null-first-ptr + string + scalar sweeps;
+candidates compiled by compile_candidate from each record's
+probe_source/probe_semantic_build), every case under both
+flag configurations (A: defaults; B: FRAME_RELATIVIZE on,
+ENTRY_APSR=0), base set at cap 40000 plus the chains' @300k
+retry set where the base set yields no comparable case and
+no fail. Harness `decomp/tools/gm/formed_parity.py`
+(checkpointed per record; two runtime restarts during the
+runs lost nothing).
+
+- **43 records, 8,554 comparisons, 0 mismatches** —
+  (status, detail) exact on every comparison. Statuses:
+  2,124 pass / 6,212 nonreturn / 218 skip. Identical totals
+  on the pre-fix and post-fix runs.
+- **1 record is a Python-side error, not a mismatch:**
+  0x081cd1a4 — `build_case` emits a >64 KB case image and
+  Python's own `_run_vma` raises `UcError` on its unguarded
+  scratch `mem_write` before any comparison (the chains'
+  drivers record such records as errors the same way). The
+  daemon was never reached; excluded from the totals.
+- **Fail-path probe: 36/36 exact** after the runner fix
+  (6 records × 3 stubs × 2 configurations), exercising all
+  three fail branches with byte-identical details:
+  `r0 differs` ×12, `sp differs` ×12, `memory writes
+  differ` ×12. (Pre-fix: 34/36 — the 2 misses were the
+  poke-page defect above.)
+
+### Benchmark (paired, medians of 3, config B, base set)
+
+| record | cases | Python | Rust | ratio |
+|---|---|---|---|---|
+| 0x081cfc1c | 79 | 28.28 s | 0.62 s | 45.7× |
+| 0x081d47cc | 103 | 37.10 s | 0.98 s | 37.8× |
+
+(The bench's remaining 4 records were cut off by the
+measurement timeout under peak contention; the parity run's
+paired per-record sums over all 43 records give the same
+picture: 2,451 s → 73 s ≈ 34× in run 1's lighter contention,
+5,556 s → 187 s ≈ 30× in run 2's heavier.) Per comparison:
+~0.3–0.6 s → ~10 ms. Projected per 500-record tranche,
+formed run_case work: ~35–55 h → ~1.2 h.
+
+### Chain-level before/after (formed chain, seconds per record)
+
+| stage | before GM | after §2 |
+|---|---|---|
+| adjudicate_sized (GL measurement) | 52–64 | — |
+| of which run_case (Python) | ~40–55 | — |
+| run_case via pair job | — | ~1–3 |
+| coverage via §1 cover job | — | ~2.5 |
+| residual (compile, derive, build_case, solver) | ~2–5 | ~2–5 |
+| **formed chain total (phase-sum estimate)** | **52–64** | **~5–8** |
+
+The total is a phase-sum estimate from the measurements
+above, not a wired end-to-end run: wiring the shims into
+ft_formed/gi_formed is the parent's integration step (the
+Python modules are GJ-adjacent chain code; GM's brief was
+default-off ports + shims).
+
+### Gates (Ship-It list, this iteration)
+
+(a) parity is the gate — exact, above, plus the fail probe
+and GL's re-run; (b) counts re-derived from
+`decomp/tools/gm/formed-parity.json`, not the harness's
+summary prints; (c) `cargo build --release` clean (same one
+pre-existing compare.rs warning); (d) name-scrub — 0 matches
+across the new files; (e) segment confinement build — not
+applicable (tools only, no `decomp/src` input).
+
+## §3 Iteration 3 — re-profile and stop verdict
+
+Re-profile of the whole formed adjudication
+(`gi_formed.adjudicate_sized` under cProfile, 2
+coverage-partial records, 88 s of profiled wall): the top of
+the profile is entirely the two ported phases' Python
+internals — seeded-window generation (`Random.seed` /
+`getrandbits` / `randbytes`, 633k calls), Unicorn
+`mem_write`/`mem_read`, and `_snap` (206 calls, 10.3 s
+cumulative). Everything else in the adjudication —
+compile_candidate, derive, build_case, gen_band.Func, the
+joint steering solver — sits below the differential's
+shadow on these records (no single residual phase reaches
+even 5% of the adjudication's wall; the std chain's
+re-profile is GL's table with §1's coverage line replaced,
+RESULTS-GM §1).
+
+**Verdict: targets exhausted.** (a) cover ported (4.0×),
+(b) pair ported (~30–45×), (c) the re-profile convicts no
+further phase at the 20% bar — the residual is a tail of
+sub-5% phases whose ports would be solver-semantics
+rewrites at high parity risk for single-digit-percent
+returns. The series stops here per the brief's rule, with
+one flag carried forward: `runner::run_vma` still
+demand-fills, so the §1 fault-retry leak shape remains
+latent there (the pair job inherits it; the 8,554-comparison
+parity did not hit it, and in pair runs both sides share the
+environment, which can mask it). Making run_vma pre-mapped
+like cover would close it, at the cost of the seeded-fill
+time GL measured (~35 ms per 12 MB native, before the §1
+file cache — the cache would serve run_vma too). That is a
+parent decision: it changes GL's runner and needs GL's
+parity re-run, which GM's fail probe + parity suite now
+makes cheap to check.

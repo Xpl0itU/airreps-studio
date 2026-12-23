@@ -263,6 +263,20 @@ pub fn run_vma(
                 };
                 uc.mem_write(page as u64, &fill).ok();
                 uc.mem_write(*paddr as u64, data).ok();
+                // GM fix (RESULTS-GM S2): a page materialised
+                // by the poke fallback must enter the demand
+                // ledger, or the snapshot never reads it back
+                // and function writes to that page are lost —
+                // the Python model pre-maps the windows and
+                // snapshots them whole. Convicted on
+                // 0x081e54ec: a poke at 0x0402464c, the orig
+                // stores 0x01 over it, the Rust snapshot
+                // reported the window unchanged.
+                if RAM_WINDOWS.iter().any(|w| in_window(page, *w)) {
+                    upsert_demand(uc.get_data_mut(), page, K_CONTENT);
+                } else if !in_window(page, IMG_WINDOW) {
+                    upsert_demand(uc.get_data_mut(), page, K_DATA);
+                }
             }
         }
     }
