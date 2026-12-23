@@ -77,6 +77,7 @@ import {
   type ConnectFailureReason,
   type ConnectTransport,
   type HostEnv,
+  type SerialEntry,
 } from "./lib/connectGuidance";
 import { readStore, writeStore } from "./util";
 import { reportLog } from "./report/sessionLog";
@@ -225,6 +226,10 @@ export interface ConnectFailure {
   detail: string;
   /** Web Bluetooth only: whether the device list was filtered to earbuds. */
   bleScan?: BleScanMode;
+  /** Web Serial only: the kind of entry that was opened. */
+  serialEntry?: SerialEntry;
+  /** Web Serial only: the list held nothing but TigerBuilder control channels. */
+  serialTbOnly?: boolean;
 }
 
 /**
@@ -597,11 +602,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           ? `demo ${profile}`
           : kind === "webbluetooth"
             ? `${kind} ${target} (${bleScan} list)`
-            : `${kind} ${target}`,
+            : `${kind} ${target}${kind === "webserial" && opts.target === "airoha" ? " (TigerBuilder list)" : ""}`,
       );
       let closer: (() => Promise<void>) | null = null;
       // True once a transport is open, so a later failure is a handshake failure.
       let linkOpened = false;
+      let serialEntry: SerialEntry | undefined;
       try {
         const id = ++sessionSeq.current;
         const base: SessionBase = {
@@ -860,6 +866,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           transport = serialTransport;
           closer = () => serialTransport.close();
           linkOpened = true;
+          serialEntry = "airoha";
           next = await openYfy(
             serialTransport,
             "Bluetooth RFCOMM · Airoha RACE",
@@ -870,6 +877,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           transport = auto.transport;
           closer = () => auto.transport.close();
           linkOpened = true;
+          serialEntry = auto.hint;
           reportLog.event("connect.opened", `serial ${auto.hint} entry`);
           const order: Chipset[] =
             auto.hint === "spp"
@@ -968,6 +976,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               : classifyConnectError(e, linkOpened, host.os),
             detail: isUserCancel(e) ? "" : errorMessage(e),
             ...(kind === "webbluetooth" ? { bleScan } : {}),
+            ...(serialEntry ? { serialEntry } : {}),
+            ...(kind === "webserial" && opts.target === "airoha" ? { serialTbOnly: true } : {}),
           });
           // On a Mac the guidance leads to the Bridge, so find out whether it is running.
           if (isMacOs && (kind === "webserial" || kind === "webbluetooth")) {

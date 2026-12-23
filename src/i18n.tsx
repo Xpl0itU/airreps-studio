@@ -141,7 +141,7 @@ const EN = {
     "Choose your paired earbuds in the browser prompt. Studio automatically detects TigerBuilder, Huilian, HR and Bluetrum. If you have a TigerBuilder pair, you can narrow down the device list.",
   "connect.helpMac":
     "On macOS, if an older AB1562AE unit fails to open RFCOMM channel 1, try BLE GATT (Beta) or the macOS Bridge.",
-  "connect.filterTbOnly": "Filter TigerBuilder only",
+  "connect.filterTbOnly": "Show TigerBuilder only",
   "connect.bleTipMac":
     "BLE tip (macOS): disconnect your buds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
   "connect.step1Title": "Pair with your computer",
@@ -174,6 +174,17 @@ const EN = {
     "Check that you picked your earbuds and not another Bluetooth device.",
   "guide.tryOtherEntry":
     "Are your earbuds listed more than once? Try the other entry. Only one of them is the control channel.",
+  // The standard serial entry (0x1101) was opened and stayed silent
+  "guide.standardEntrySummary":
+    "You opened the standard serial entry, and nothing answered there. Huilian, HR and Bluetrum earbuds use that entry, TigerBuilder earbuds have their own. Nothing was changed on your earbuds.",
+  "guide.standardEntryTb":
+    "TigerBuilder earbuds? Press Show TigerBuilder only and pick your earbuds in that list.",
+  "guide.unknownChip":
+    "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+  "guide.tbListSummary":
+    "This list only shows earbuds with a TigerBuilder control channel. Nothing was changed on your earbuds.",
+  "guide.tbListEmpty":
+    "Connected, but not in the list? Then they are most likely not TigerBuilder earbuds. Huilian, HR and Bluetrum earbuds only show up under Connect earbuds.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
@@ -2297,7 +2308,7 @@ const ZH: Record<MessageKey, string> = {
     "在浏览器弹窗中选择已配对的耳机，系统会自动识别悦虎 (TigerBuilder)、慧联 (Huilian)、洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum)。若为悦虎耳机可仅筛选悦虎设备。",
   "connect.helpMac":
     "macOS 上老款 AB1562AE 若无法打开 RFCOMM 通道 1，可改用 BLE GATT (Beta) 或 macOS 蓝牙桥接。",
-  "connect.filterTbOnly": "仅筛选悦虎 (TigerBuilder)",
+  "connect.filterTbOnly": "只显示悦虎 (TigerBuilder)",
   "connect.bleTipMac":
     "macOS BLE 提示：先在系统蓝牙中断开耳机（或开盖进入配对状态），即可在 Chrome BLE 列表中看到设备。",
   "connect.step1Title": "先与电脑蓝牙配对",
@@ -2327,6 +2338,16 @@ const ZH: Record<MessageKey, string> = {
   "guide.handshakeWrongDevice": "确认选中的是你的耳机，而不是其他蓝牙设备。",
   "guide.tryOtherEntry":
     "列表里有多个同名耳机条目？请改选另一个，只有其中一个是控制通道。",
+  "guide.standardEntrySummary":
+    "你打开的是标准串口条目，但那里没有任何应答。慧联、HR 和 Bluetrum 耳机使用该条目，悦虎 (TigerBuilder) 耳机则有自己的条目。耳机上没有任何改动。",
+  "guide.standardEntryTb":
+    "是悦虎 (TigerBuilder) 耳机？请点击“只显示悦虎 (TigerBuilder)”，并在该列表中选择你的耳机。",
+  "guide.unknownChip":
+    "仍然没有反应？那么它们很可能是正品 AirPods，或使用了 Studio 无法通信的芯片（在非常便宜的仿品中很常见）。",
+  "guide.tbListSummary":
+    "此列表只显示带有悦虎 (TigerBuilder) 控制通道的耳机。耳机上没有任何改动。",
+  "guide.tbListEmpty":
+    "已连接但不在列表里？那么它们很可能不是悦虎 (TigerBuilder) 耳机。慧联、HR 和 Bluetrum 耳机只会出现在“连接耳机”的列表中。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接

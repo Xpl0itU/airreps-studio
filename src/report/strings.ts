@@ -30,7 +30,7 @@ export const REPORT_EN = {
   "report.descLabel": "What happened?",
   "report.descHint": "A sentence or two is enough: what you did, and what you expected.",
   "report.descPlaceholder.connect":
-    "Example: Chrome’s list never shows my AirPods Pro 3, even with the case open.",
+    "Which earbuds are they (model and version from the listing), and what happens? Example: AirPods Pro 3 V7 TB. Chrome’s list stays empty, even with the case open.",
   "report.descPlaceholder.firmware":
     "Example: The update stopped at 40% and now the right bud won’t turn on.",
   "report.descPlaceholder.settings":
@@ -158,7 +158,7 @@ export const REPORT_ZH: Record<ReportMessageKey, string> = {
 
   "report.descLabel": "发生了什么？",
   "report.descHint": "一两句话就够：你做了什么，本来期望看到什么。",
-  "report.descPlaceholder.connect": "例如：打开充电仓后，Chrome 的设备列表里始终没有我的 AirPods Pro 3。",
+  "report.descPlaceholder.connect": "请写明是哪款耳机（商品页上的型号和版本）以及出现的情况。例如：AirPods Pro 3 V7 TB，打开充电仓后 Chrome 的设备列表始终为空。",
   "report.descPlaceholder.firmware": "例如：升级到 40% 就停了，现在右耳开不了机。",
   "report.descPlaceholder.settings": "例如：我打开了 iOS 弹窗，但重新连接后又变回关闭。",
   "report.descPlaceholder.sound": "例如：保存 EQ 之后，左耳的声音明显变小了。",
