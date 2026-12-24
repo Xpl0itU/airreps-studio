@@ -46,6 +46,19 @@ describe("watchReturn", () => {
     expect(s.onReturn).toHaveBeenCalledTimes(2);
   });
 
+  it("cancels a pending read when hidden and refreshes on the next return", () => {
+    const s = setup();
+    s.win("focus");
+    s.wait(SETTLE_MS - 1);
+    s.visibility("hidden");
+    s.wait(SETTLE_MS);
+    expect(s.onReturn).not.toHaveBeenCalled();
+
+    s.visibility("visible");
+    s.wait(SETTLE_MS);
+    expect(s.onReturn).toHaveBeenCalledTimes(1);
+  });
+
   it("calls on the first touch, mouse move or key after a pause, not while someone is active", () => {
     const s = setup();
     for (let i = 0; i < 50; i++) {

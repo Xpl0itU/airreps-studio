@@ -26,9 +26,19 @@ export function watchReturn(
   let timer: ReturnType<typeof setTimeout> | undefined;
   const call = () => {
     const t = Date.now();
-    if (doc.visibilityState === "hidden" || t - lastCall < AWAY_MS) return;
-    lastCall = t;
-    timer = setTimeout(onReturn, SETTLE_MS);
+    if (doc.visibilityState === "hidden") {
+      clearTimeout(timer);
+      timer = undefined;
+      return;
+    }
+    if (timer !== undefined || t - lastCall < AWAY_MS) return;
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (doc.visibilityState === "hidden") return;
+      // Only a completed wait counts against the next return.
+      lastCall = t;
+      onReturn();
+    }, SETTLE_MS);
   };
   const onActivity = () => {
     const t = Date.now();
