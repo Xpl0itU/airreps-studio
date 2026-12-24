@@ -1009,7 +1009,8 @@ async function restoreSettings(
     }
   }
   if (wantsSlots && snapshot.soundsNotRead) {
-    await run(named("Custom EQ slots (not all were read for the backup)", "flash.setting.sounds"), async () => ({ skipped: "notInBackup" }));
+    const log = "Custom EQ slots (not all were read for the backup)";
+    await run(named(log, "flash.setting.sounds"), async () => ({ skipped: "notInBackup" }));
   }
 
   // 2. The expert sound settings, which only the AB157x chips store this way.
