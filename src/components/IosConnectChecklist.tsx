@@ -1,9 +1,9 @@
 import {
-  BluetoothOff,
   ChevronDown,
   Headphones,
   ListChecks,
   PackageCheck,
+  RotateCw,
 } from "lucide-react";
 import { useI18n, type MessageKey } from "../i18n";
 import { cx } from "../util";
@@ -31,16 +31,16 @@ export const IOS_CHECKLIST: ReadonlyArray<{
     bodyKey: "connect.iosTileGenuineBody",
   },
   {
-    icon: BluetoothOff,
-    tone: "hl",
-    titleKey: "connect.iosTileDisconnectTitle",
-    bodyKey: "connect.iosTileDisconnectBody",
-  },
-  {
     icon: ListChecks,
     tone: "tb",
     titleKey: "connect.iosTilePickTitle",
     bodyKey: "connect.iosTilePickBody",
+  },
+  {
+    icon: RotateCw,
+    tone: "hl",
+    titleKey: "connect.iosTileTakeOutTitle",
+    bodyKey: "connect.iosTileTakeOutBody",
   },
 ];
 

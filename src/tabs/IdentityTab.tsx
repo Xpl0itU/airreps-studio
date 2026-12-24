@@ -568,7 +568,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
         />
       </div>
 
-      {/* Verified on Pro 3 V7 TB (S865) only; other AB157x models are not offered it. */}
+      {/* Verified for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705); other AB157x models are not offered it. */}
       {iphoneIdentityCheckApplies(identityProject) && (
         <IPhoneIdentityCard
           session={session}

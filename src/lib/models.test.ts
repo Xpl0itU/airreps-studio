@@ -82,6 +82,7 @@ describe("firmware catalog honesty", () => {
       "h25-25.13-ultra-chimes": "chimesAndNameOnly",
       "s505-505.190-ultra-chimes": "chimesAndNameOnly",
       "s62-62.15-ultra-chimes": "chimesAndNameOnly",
+      "s62-62.15-ultra-chimes-long": "chimesAndNameOnly",
       "s65-65.6-ultra-chimes": "chimesAndNameOnly",
       "s45-45.153-ultra-chimes": "chimesAndNameOnly",
       "s235-235.138-ultra-chimes": "chimesAndNameOnly",
@@ -99,7 +100,7 @@ describe("firmware catalog honesty", () => {
     // Every pack that carries the ULTRA tag without the pairing module is covered:
     // nothing named "chimes" or "name" is left without the line.
     const packs = COMMUNITY_FIRMWARES.filter((f) =>
-      /-ultra-(?:chimes|name)(?:-fs)?$/.test(f.id),
+      /-ultra-(?:chimes|name)(?:-fs|-long)?$/.test(f.id),
     );
     expect(packs.map((f) => f.id).sort()).toEqual(Object.keys(expected).sort());
     for (const pack of packs) {
@@ -313,9 +314,9 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // ULTRA v1.8.0 Test 1, six sound packs (one of them confirmed once), two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      // ULTRA v1.8.0 Test 1, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(6);
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(0);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
@@ -331,11 +332,9 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // One owner runs this one and says everything works (AR-HX7R5K).
-  const ONE_REAL = "s62-62.15-chimes-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the ten builds for testers, each marked with what is known", () => {
+  it("lists exactly the nine builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -344,7 +343,6 @@ describe("tester builds", () => {
       "s45-45.153-chimes-tester",
       "s505-505.190-chimes-tester",
       "s605-605.27-chimes-tester",
-      "s62-62.15-chimes-tester",
       "s65-65.6-chimes-tester",
       "s865-865.10-ultra-v180-tester",
     ]);
@@ -355,11 +353,9 @@ describe("tester builds", () => {
       expect(f.advisories?.[0], f.id).toBe(
         f.id === FEW_REAL
           ? "testerBuildMaxFew"
-          : f.id === ONE_REAL
-            ? "testerBuildOne"
-            : max
-              ? "testerBuildMax"
-              : "testerBuild",
+          : max
+            ? "testerBuildMax"
+            : "testerBuild",
       );
       // The S865 build reports its own short tag; the field holds no more than v1.7.0's did.
       expect(f.version, f.id).toContain(f.id.startsWith("s865-") ? ".v1.8T1" : ".TST1");
@@ -413,6 +409,32 @@ describe("tester builds", () => {
     }
     // The headset build with the same module stays blocked.
     expect(COMMUNITY_FIRMWARES.some((f) => f.targetProject === "H25" && /icloud/i.test(f.id))).toBe(false);
+  });
+
+  it("offers the S62 longer chimes as a normal pack, with the very files two owners flashed", async () => {
+    // AR-HX7R5K and AR-JJ9MR4: two real pairs, both buds committed and back linked.
+    const long = entry("s62-62.15-ultra-chimes-long");
+    const pack = entry("s62-62.15-ultra-chimes");
+    expect(long.tester).toBeUndefined();
+    expect(long.experimental).toBeFalsy();
+    expect(long.recommended).toBeFalsy();
+    expect(testerBuildForSha(long.sha256)).toBeNull();
+    expect(testerBuildForSha(long.rightSha256)).toBeNull();
+    // It goes on the same earbuds as the pack it was made from, nothing else.
+    for (const key of ["modelId", "targetProject", "chip", "advisories"] as const) {
+      expect(long[key], key).toEqual(pack[key]);
+    }
+    expect(COMMUNITY_FIRMWARES.indexOf(long)).toBe(COMMUNITY_FIRMWARES.indexOf(pack) - 1);
+    for (const [url, sha, tag] of [
+      [long.bundledLeftUrl, long.sha256, "V31.6.62.15.ULTRA_L.TST1"],
+      [long.bundledRightUrl, long.rightSha256, "V31.6.62.15.ULTRA_R.TST1"],
+    ]) {
+      const pkg = await parseFotaPackage(new Uint8Array(fs.readFileSync(`public/${url!.split("?")[0].replace("./", "")}`)));
+      expect(pkg.sha256Valid).toBe(true);
+      expect(pkg.targetProject).toBe("S62");
+      expect(pkg.headerSha256).toBe(sha);
+      expect(pkg.version).toBe(tag);
+    }
   });
 
   it("only goes on the version it was made from, and never on an unread one", () => {
@@ -519,13 +541,13 @@ describe("tester builds", () => {
       expect(keys[f.id], f.id).toBe(
         f.id === FEW_REAL
           ? "firmware.testerAckMaxFew"
-          : f.id === ONE_REAL
-            ? "firmware.testerAckOne"
           : f.targetProject === "H20"
             ? "firmware.testerAckMax"
             : "firmware.testerAck",
       );
     }
+    // For the next build that one owner has confirmed.
+    expect(testerAckKeyFor({ advisories: ["testerBuildOne", "chimesAndNameOnly"] })).toBe("firmware.testerAckOne");
     // Without a tester build the box is not shown, so the plain text is enough.
     expect(testerAckKeyFor(undefined)).toBe("firmware.testerAck");
   });

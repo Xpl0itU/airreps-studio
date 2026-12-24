@@ -281,7 +281,7 @@ describe("filtered Bluetooth list fallback", () => {
       bleScan: "filtered",
     });
     expect(html).toContain("data-ios-connect-prep");
-    expect(html).toContain("Disconnect in iOS");
+    expect(html).toContain("Both in, lid open");
     expect(html).not.toContain("disconnect them in iOS Settings");
   });
 });

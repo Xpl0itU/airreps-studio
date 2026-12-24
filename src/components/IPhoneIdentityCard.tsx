@@ -18,11 +18,12 @@ import {
 } from "../identityCheckStore";
 import { useI18n, type MessageKey } from "../i18n";
 import {
-  IDENTITY_MAX_LENGTH,
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
   canEnableAppleMode,
   enableAppleMode,
+  identityRules,
+  isIdentityRecordOptional,
   isIdentityRecordTooLong,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
@@ -30,6 +31,7 @@ import {
   type BudIdentity,
   type IdentityRecordId,
   type IdentityRecordResult,
+  type IdentityRules,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
 import { YFY_NVKEY } from "../lib/yfy";
@@ -55,10 +57,12 @@ const byteHex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
 function RecordCell({
   record,
   bud,
+  rules,
   empty,
 }: {
   record: IdentityRecordResult | undefined;
   bud: BudIdentity | null;
+  rules: IdentityRules;
   /** What to say when this bud has no result: not checked yet, or not reached. */
   empty: string;
 }) {
@@ -71,17 +75,26 @@ function RecordCell({
       </span>
     );
   }
+  // A record this firmware replaces with a default is worth showing, but stops nothing.
+  const optional = isIdentityRecordOptional(record.id, rules);
   let Icon: IconType = CircleCheck;
   let tone = "text-ok";
   let text: string;
   if (record.state === "missing") {
-    Icon = CircleX;
-    tone = "text-bad";
+    Icon = optional ? TriangleAlert : CircleX;
+    tone = optional ? "text-warn" : "text-bad";
     text = t("identity.check.cellMissing");
   } else if (record.state === "unreadable") {
     Icon = CircleHelp;
     tone = "text-ink-3";
     text = t("identity.check.cellUnread");
+  } else if (isIdentityRecordTooLong(record, rules)) {
+    Icon = optional ? TriangleAlert : CircleX;
+    tone = optional ? "text-warn" : "text-bad";
+    text = t("identity.check.cellTooLong", {
+      n: record.length ?? 0,
+      max: rules.maxLength[record.id],
+    });
   } else if (record.id === "mode" && bud.mode !== null) {
     const off = bud.mode === 0;
     if (off) {
@@ -90,13 +103,6 @@ function RecordCell({
     }
     text = t(off ? "identity.check.cellModeOff" : "identity.check.cellModeOn", {
       hex: byteHex(bud.mode),
-    });
-  } else if (isIdentityRecordTooLong(record)) {
-    Icon = CircleX;
-    tone = "text-bad";
-    text = t("identity.check.cellTooLong", {
-      n: record.length ?? 0,
-      max: IDENTITY_MAX_LENGTH[record.id] ?? 0,
     });
   } else if (record.id === "model" && bud.model) {
     text = bud.model;
@@ -118,7 +124,7 @@ function RecordCell({
           "font-mono text-[12px]",
           record.state === "present"
             ? "text-ink"
-            : record.state === "missing"
+            : record.state === "missing" && !optional
               ? "text-[#ff9194]"
               : "text-ink-3",
         )}
@@ -131,6 +137,8 @@ function RecordCell({
 
 function Verdict({
   result,
+  rules,
+  project,
   repairEligibility,
   repairing,
   repairDone,
@@ -138,6 +146,8 @@ function Verdict({
   onEnableAppleMode,
 }: {
   result: IphoneIdentityResult;
+  rules: IdentityRules;
+  project: string | null;
   repairEligibility: AppleModeRepairEligibility;
   repairing: boolean;
   repairDone: boolean;
@@ -205,6 +215,32 @@ function Verdict({
         </div>
       );
     }
+    // Only possible on firmware that sends a default for the records listed here.
+    if (buds.some(([, bud]) => bud && bud.missing.length + bud.tooLong.length + bud.unreadable.length)) {
+      return (
+        <div className="notice notice-info">
+          <CircleCheck size={17} className="mt-0.5 flex-none" />
+          <div className="min-w-0">
+            <div className="font-medium">{t("identity.check.okGapsTitle")}</div>
+            <div className="mt-0.5 opacity-85">{t("identity.check.okGapsBody")}</div>
+            {findings.length > 0 && (
+              <ul className="mt-1.5 grid gap-1 text-ink">
+                {findings.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
+            {!partnerChecked && (
+              <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
+            )}
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] opacity-85">
+              <span>{t("identity.check.okStill")}</span>
+              {report("link")}
+            </div>
+          </div>
+        </div>
+      );
+    }
     return partnerChecked ? (
       <div className="notice notice-ok">
         <CircleCheck size={17} className="mt-0.5 flex-none" />
@@ -253,7 +289,17 @@ function Verdict({
   const tooLong = result.verdict === "too-long";
   // Only the main serial can be rewritten in Studio.
   const canRewriteSerial =
-    tooLong && [result.connected, result.partner].every((b) => !b || b.tooLong.every((k) => k === YFY_NVKEY.SERIAL_MAIN));
+    tooLong &&
+    [result.connected, result.partner].every(
+      (b) =>
+        !b ||
+        b.records.every(
+          (r) =>
+            r.key === YFY_NVKEY.SERIAL_MAIN ||
+            isIdentityRecordOptional(r.id, rules) ||
+            !b.tooLong.includes(r.key),
+        ),
+    );
   const canRepair = !missing && repairEligibility.ok;
   const needsUltra = !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
   const needsPartner =
@@ -278,11 +324,13 @@ function Verdict({
         </ul>
         <div className="mt-2 opacity-85">
           {t(
-            missing
-              ? "identity.check.missingBody"
-              : tooLong
-                ? "identity.check.tooLongBody"
-                : "identity.check.modeOffBody",
+            !missing && !tooLong
+              ? "identity.check.modeOffBody"
+              : rules.fillsGaps
+                ? "identity.check.neededBody"
+                : missing
+                  ? "identity.check.missingBody"
+                  : "identity.check.tooLongBody",
           )}
         </div>
         {!partnerChecked && (
@@ -294,11 +342,16 @@ function Verdict({
             : canRewriteSerial
               ? t("identity.check.tooLongFix")
             : needsUltra
-              ? t("identity.check.enableAppleModeNeedsUltra")
+              ? t("identity.check.enableAppleModeNeedsUltra", {
+                  firmware: project === "S705" ? "ULTRA v1.7.0" : "ULTRA",
+                })
               : needsPartner
                 ? t("identity.check.enableAppleModeNeedsPartner")
                 : t("identity.check.noRepair")}
         </div>
+        {canRepair && project === "S705" && (
+          <div className="mt-1.5 opacity-85">{t("identity.check.enableAppleModeNew")}</div>
+        )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {canRepair && (
             <Button
@@ -324,9 +377,9 @@ function Verdict({
 }
 
 /**
- * "iPhone identity check" for Pro 3 V7 TB (S865): reads whether the eight records
- * iOS depends on are stored on each bud and whether Apple mode is on, and offers a
- * guarded one-click `0xFB00 = 0x01` repair on S865 ULTRA when only Apple mode is off.
+ * "iPhone identity check" for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705): reads whether
+ * the eight records iOS depends on are stored on each bud and whether Apple mode is on, and
+ * offers a guarded one-click `0xFB00 = 0x01` repair on ULTRA when only Apple mode is off.
  * Rendered only for models the finding is verified on (see `iphoneIdentityCheckApplies`).
  */
 export function IPhoneIdentityCard({
@@ -354,6 +407,7 @@ export function IPhoneIdentityCard({
   }, [session.id]);
 
   const resolvedProject = project ?? describeSession(session).model?.yfyProject ?? null;
+  const rules = identityRules(resolvedProject, session.info.firmwareVersion);
   const repairEligibility = canEnableAppleMode({
     project: resolvedProject,
     firmwareVersion: session.info.firmwareVersion,
@@ -373,6 +427,7 @@ export function IPhoneIdentityCard({
           // `act` checks the firmware lock once. This is a sweep of up to sixteen reads,
           // so it asks again before each one and stops if an update has started.
           const result = await runIphoneIdentityCheck(asYfy(s).race, {
+            rules,
             shouldStop: isFotaLocked,
           });
           return { id: s.id, result };
@@ -457,6 +512,8 @@ export function IPhoneIdentityCard({
             <div className="mt-5" role="status">
               <Verdict
                 result={result}
+                rules={rules}
+                project={resolvedProject}
                 repairEligibility={repairEligibility}
                 repairing={repairing}
                 repairDone={repairDone}
@@ -505,6 +562,7 @@ export function IPhoneIdentityCard({
                       <RecordCell
                         record={result?.connected.records[i]}
                         bud={result?.connected ?? null}
+                        rules={rules}
                         empty={notChecked}
                       />
                     </td>
@@ -512,6 +570,7 @@ export function IPhoneIdentityCard({
                       <RecordCell
                         record={result?.partner?.records[i]}
                         bud={result?.partner ?? null}
+                        rules={rules}
                         empty={partnerEmpty}
                       />
                     </td>
