@@ -95,6 +95,19 @@
   }
 }
 
+/* A phone on its side: every line goes to the form. */
+@media (max-height: 480px) {
+  .report-overlay {
+    padding-block: 0;
+  }
+  .report-panel {
+    max-height: 100dvh;
+  }
+  .report-footer .report-hint {
+    display: none;
+  }
+}
+
 @keyframes report-sheet {
   from {
     transform: translateY(28px);

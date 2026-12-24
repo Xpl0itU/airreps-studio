@@ -98,7 +98,11 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     title: "reports2.known.noList.title",
     body: "reports2.known.noList.body",
     steps: ["reports2.known.noList.chrome", "reports2.known.noList.permission"],
-    matches: (f) => cannotConnect(f) && f.diagnostics.connection.failure?.reason === "picker-not-shown",
+    matches: (f) =>
+      cannotConnect(f) &&
+      // The advice is another browser, which helps neither on an iPhone nor on a Mac.
+      NOT_MAC_OR_IPHONE.includes(f.os) &&
+      f.diagnostics.connection.failure?.reason === "picker-not-shown",
   },
   {
     id: "bridge-outdated",

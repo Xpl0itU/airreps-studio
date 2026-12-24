@@ -61,6 +61,7 @@ describe("known problems while nothing is connected", () => {
       null,
     ],
     ["a browser that never showed its list", notConnected("android", serial("picker-not-shown")), "list-never-shown"],
+    ["an iPhone that never showed its list", notConnected("ios", le("picker-not-shown"), { webSerial: false }), null],
     ["a Mac that can't open the port", notConnected("macos", serial("port-open", "airoha")), "mac-needs-bridge"],
     ["a Mac where nothing answers", notConnected("macos", serial("handshake", "spp")), "mac-needs-bridge"],
     ["a Mac with a closed list", notConnected("macos", serial("picker-dismissed")), "mac-needs-bridge"],

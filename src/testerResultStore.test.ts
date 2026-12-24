@@ -31,7 +31,7 @@ describe("asking a tester for the result later", () => {
     expect(tab.match(/await commit\(\);\n\s+if \(testerBuild && yfy\??\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(2);
     // Outside the sections, so neither a restart of the headset nor another tab hides it.
     expect(fs.readFileSync("src/App.tsx", "utf8")).toMatch(/<TesterResultReminder \/>[\s\S]*<TabPanel \/>/);
-    expect(fs.readFileSync("src/report/ReportDialog.tsx", "utf8")).toContain(
+    expect(fs.readFileSync("src/report/ReportForm.tsx", "utf8")).toContain(
       'if (request?.source === "tester-result") clearTesterResult();',
     );
     for (const locale of ["en", "zh"] as const) {

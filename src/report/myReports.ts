@@ -45,6 +45,7 @@ const KEY = "airreps.myReports";
 const KEEP_MS = REPORT_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 /** Opening Studio asks the server at most this often. */
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
+const STATES: readonly unknown[] = [...SENDER_STATES, "gone"];
 /** Worth a dot on the button. "Being looked at" is nice to know, not news. */
 const NEWS: readonly MyReportState[] = ["needs-answer", "fixed", "closed"];
 
@@ -56,13 +57,12 @@ function readReport(v: unknown): MyReport | null {
   if (typeof r.key !== "string" || !STATUS_KEY_PATTERN.test(r.key)) return null;
   if (typeof r.sentAt !== "number") return null;
   if (!(REPORT_CATEGORIES as readonly unknown[]).includes(r.category)) return null;
-  const known = [...SENDER_STATES, "gone"] as readonly unknown[];
   return {
     id: r.id,
     key: r.key,
     sentAt: r.sentAt,
     category: r.category as ReportCategory,
-    state: known.includes(r.state) ? (r.state as MyReportState) : "received",
+    state: STATES.includes(r.state) ? (r.state as MyReportState) : "received",
     ...(typeof r.fixedIn === "string" && FIXED_IN_PATTERN.test(r.fixedIn) ? { fixedIn: r.fixedIn } : {}),
     news: r.news === true,
   };
@@ -128,11 +128,10 @@ export function applyAnswers(reports: readonly MyReport[], answers: readonly Rep
 function readAnswers(body: unknown): ReportStatusAnswer[] | null {
   const list = (body as { reports?: unknown } | null)?.reports;
   if (!Array.isArray(list)) return null;
-  const known = [...SENDER_STATES, "gone"] as readonly unknown[];
   return (list as Partial<ReportStatusAnswer>[]).filter(
     (a): a is ReportStatusAnswer =>
       typeof a?.id === "string" &&
-      known.includes(a.state) &&
+      STATES.includes(a.state) &&
       (a.fixedIn === undefined || (typeof a.fixedIn === "string" && FIXED_IN_PATTERN.test(a.fixedIn))),
   );
 }
