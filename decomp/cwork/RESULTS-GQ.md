@@ -126,9 +126,148 @@ item 2, where TBs persist across jobs in a pooled instance
 and a shared ram_addr range would let routine data stores
 evict code TBs for the pool's whole lifetime.
 
-## §2 Item 2 — instance pooling with CoW snapshots
+## §2 Item 2 — instance pooling (GN's deferred lever)
 
-(pending)
+### Research design, and what the box said
+
+The research's design: pool instances, map once; per job
+restore via `uc_ctl_context_mode(UC_CTL_CONTEXT_MEMORY)`
+CoW context_save/restore with pre-allocated contexts;
+plain context_restore alone is registers-only, memory
+must ride the CoW mode. unicorn-engine 2.1.5 exposes
+everything needed (ctl_set_context_mode, context_alloc/
+save/restore, ctl_remove_cache, reg_read/write_batch,
+mem_map_ptr), and its own test suite demonstrates the
+CoW pattern. That design was implemented first for both
+runners (baseline context after setup + a per-case
+context saved after the seeded fills for run_vma, so a
+differential's second side skips the 12 MB fill rewrite).
+
+**It segfaults.** The daemon died with SIGSEGV inside a
+pooled cover job, deterministically within ~5 cases of a
+128-case job, at varying points in the next case's setup.
+Bisection (each step on the real daemon + the real
+0x0828e88e cover job):
+
+- hooks off entirely -> the job survives;
+- CODE hook only (no MEM_INVALID) -> survives;
+- MEM_INVALID hook only -> segfaults;
+- end-of-case unmaps of hook-mapped pages disabled ->
+  still segfaults (one case earlier);
+- overlay ctl_remove_cache disabled -> still segfaults;
+- a standalone micro-test cycling CoW save/restore over
+  the same region sizes with host fill writes + a trivial
+  guest snippet and NO hooks -> 40 cycles clean.
+
+So the toxic combination on Unicorn 2.1.4 is: **CoW
+context_restore + executions whose MEM_INVALID hook maps
+pages mid-run.** The snapshot's region bookkeeping does
+not survive regions appearing after the save. (This is
+the same Unicorn region-bookkeeping family as item 1's
+issue #2523.) The CoW design was abandoned on this
+evidence; RESULTS-GQ records it as a negative result with
+the reproduction path (the cover job above) so a future
+Unicorn bump can re-test it cheaply.
+
+### Shipped design: pooled instances, manual reset
+
+No uc_context anywhere. One pooled instance per hook
+shape (run_vma plain / run_vma env-advance / cover),
+created once with the item-1 layout, image loaded, hooks
+installed once. Per run, the fresh-instance state is
+re-established explicitly (checklist in the pool code
+comments in runner.rs/cover.rs):
+
+- registers: the reset set captured at pool build
+  (RESET_REGS: R0–R12, SP, LR, PC, S0–S31, FPSCR, FPEXC,
+  CPSR, APSR) is written back, then the run's entry writes
+  land exactly as on a fresh instance;
+- RAM windows rewritten with the case's fills (zero_ram
+  included — the previous run's dirt is overwritten
+  wholesale); stack re-zeroed; scratch rewritten + zero
+  tail;
+- image window: pages the guest wrote (new MEM_WRITE hook
+  ranged over the image window — the only hook the item
+  adds, and it dispatches only on image-window writes) or
+  a host-side write touched (pokes, call-model writes,
+  env-advance write; tracked via note_host_write at each
+  host-write site) are restored to pristine bytes and
+  ctl_remove_cache'd;
+- the code overlay is rewritten per run + its range
+  ctl_remove_cache'd before running (item 1's rule);
+- pages mapped during the run (demand ledger +
+  poke-fallback / entry-regs pages) are unmapped again;
+  the sentinel page is rewritten with the return stub;
+- recycle after a Fault-classified run (run_vma), after
+  an emu_start error (cover), after any pool-internal
+  failure, and every 8192 runs; a pool-internal failure
+  before the verdict falls back to the fresh path for
+  that run instead of inventing a verdict.
+  AE2RUN_POOL=0 disables pooling (the campaign below was
+  also A/B'd against it during development).
+
+Refactor note: the fresh path and the pools share the
+hook installation, the poke application and the snapshot
+code (factored out of run_vma_filled / run_cov_traced,
+which are otherwise byte-for-byte the pre-GQ logic); the
+refactor alone was gated on gn_e2e (6/6 agree) before any
+pool code ran.
+
+### Parity campaign (the gate)
+
+First pooled campaign caught a real stale-state bug
+before any numbers counted: the code overlay was written
+over the previous run's longer code, so bytes past the
+current code's end held the previous side's bytes where a
+fresh instance holds pristine image bytes — and functions
+read those bytes as literal pools (`ldr [pc, ...]`).
+Convicted on 0x081cf1f4 case 21 (orig r0 0x63 = its entry
+value, via a bl path taken only with the corrupted
+literal; Python: both sides 0x0) plus raw-o_regs drift
+from case 1 on 0x081cba16 / 0x081cee80. Fix (both pools):
+restore the pristine image pages over the whole overlay
+span before writing the code, and ctl_remove_cache the
+whole touched pages. The entry-regs page write is now
+also host-write-tracked for the case where its page is
+already mapped inside the image window.
+
+Full campaign on the fixed build:
+
+- **GL parity (46 records, forced fresh): 46/46, zero
+  mismatches** — verdicts, details, and per-case raw
+  snapshots (o_regs and every compared field) identical
+  to Python. The campaign daemon was OOM-killed twice
+  mid-run on this crowded box (see §6: the daemon's
+  ~1.5 GB working set is GN's wincache bound, not the
+  pools) and the run was completed by resuming; every
+  record's comparison is self-contained.
+- **GM fail probe: 36/36 MATCH** (every injected
+  register/SP/memory divergence convicted identically by
+  Python and the pooled daemon).
+- **GN mutation battery: semantic 240 mutants
+  (171 Python-convicted), pair 320 case-rows, cover 640
+  case-rows — 0 disagreements** in all three modes, on
+  verdicts, details and full per-case traces.
+
+### Measurement
+
+Single-pass rs-only (gq_e2e_rs.py, fresh daemon per pass,
+3 passes; steady-state records 2–6, per-record medians):
+13.1/14.4/14.1, 10.7/12.5/11.3, 11.8/12.4/11.2,
+14.2/14.6/14.4, 6.9/11.2/10.6 s → steady-state median
+**≈11.8 s/record, vs 27.8 post-GN (≈2.4×) and ≈75.7
+Python (≈6.4×)**. The daemon-bench micro number moves
+less (50 same-case run_vma: 148 ms fresh vs 128–146 ms
+pooled) because the bench's per-run cost is dominated by
+the snapshot's 12 MB window readback/compare, which
+pooling does not touch — the e2e win comes from instance
+setup, image reload and TB retranslation across 256 runs
+per record, which the bench's single-function loop
+understates.
+
+**Verdict: KEPT.** Pooling ships as the default
+(AE2RUN_POOL=0 reverts to per-run fresh instances,
+byte-identical semantics either way per the campaign).
 
 ## §3 Item 3 — hook audit
 

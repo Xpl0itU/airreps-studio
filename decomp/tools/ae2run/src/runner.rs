@@ -122,6 +122,46 @@ struct Ctx {
     zero_ram: bool,
     env_advance: Option<(u32, u32)>, // (waddr, step)
     image: Vec<u8>,
+    /// Pages this run mapped outside the baseline regions
+    /// (the entry-regs page). Pooled runs unmap them at the
+    /// end of the run; demand pages are tracked in `demand`.
+    /// Unused on the fresh path. (Task GQ item 2.)
+    extra_maps: Vec<u32>,
+    /// Image-window pages a HOST-side write touched this run
+    /// (pokes, call-model writes, env-advance write). Host
+    /// writes do not invalidate TBs, so a pooled instance must
+    /// ctl_remove_cache these pages once it has restored
+    /// their pristine bytes. Unused on the fresh path.
+    host_img: Vec<u32>,
+    /// Image-window pages the GUEST wrote this run (tracked
+    /// by a MEM_WRITE hook over the image window). A pooled
+    /// instance restores their pristine bytes at the end of
+    /// the run. Unused on the fresh path.
+    img_dirty: Vec<u32>,
+}
+
+/// Record the image-window pages covered by a host-side
+/// write of `len` bytes at `addr` (see Ctx::host_img).
+fn note_host_write(ctx: &mut Ctx, addr: u32, len: usize) {
+    if len == 0 {
+        return;
+    }
+    let (lo, hi) = IMG_WINDOW;
+    let end = (addr as u64).saturating_add(len as u64);
+    if (addr as u64) < lo as u64 + hi as u64 && end > lo as u64 {
+        let first = addr.max(lo) & !(PAGE - 1);
+        let last = ((end.min((lo + hi) as u64) - 1) as u32) & !(PAGE - 1);
+        let mut p = first;
+        loop {
+            if !ctx.host_img.contains(&p) {
+                ctx.host_img.push(p);
+            }
+            if p >= last {
+                break;
+            }
+            p += PAGE;
+        }
+    }
 }
 
 /// The fill bytes for an image-window page: image bytes where
@@ -204,139 +244,11 @@ fn upsert_demand(ctx: &mut Ctx, page: u32, kind: u8) {
     }
 }
 
-pub fn run_vma(
-    image: &[u8],
-    code: &[u8],
-    addr: u32,
-    regs_in: &[u32; 13],
-    scratch_in: &[u8],
-    case: u32,
-    zero_ram: bool,
-    opts: &RunOpts,
-) -> Result<Snap, RunErr> {
-    run_vma_filled(image, code, addr, regs_in, scratch_in, case,
-                   zero_ram, opts, None)
-}
-
-/// As run_vma, with the RAM-window fills supplied by the
-/// caller. The fills are a pure function of (case,
-/// zero_ram); a differential's two sides share one case, so
-/// the caller generates them once instead of per run
-/// (GN lever 3: generation is the pre-mapped shape's main
-/// per-run cost).
-#[allow(clippy::too_many_arguments)]
-pub fn run_vma_filled(
-    image: &[u8],
-    code: &[u8],
-    addr: u32,
-    regs_in: &[u32; 13],
-    scratch_in: &[u8],
-    case: u32,
-    zero_ram: bool,
-    opts: &RunOpts,
-    fills_in: Option<&[Vec<u8>; 3]>,
-) -> Result<Snap, RunErr> {
-    let ctx = Ctx {
-        span_lo: opts.lo.unwrap_or(addr),
-        span_hi: addr + code.len() as u32,
-        callees: opts.callees.iter().cloned().collect(),
-        it_arms: opts.it_arms.clone(),
-        call_model: opts.call_model.clone(),
-        calls: HashMap::new(),
-        demand: Vec::new(),
-        prev: None,
-        case,
-        zero_ram,
-        env_advance: opts
-            .env_advance
-            .map(|(r, off, step)| (regs_in[r].wrapping_add(off), step)),
-        image: image.to_vec(),
-    };
-    let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-
-    // Pre-mapped regions: the same map SET as _run_vma
-    // (image window + image + code overlay, RAM windows with
-    // their seeded (or zero) fills, stack, scratch with
-    // input, sentinel), but mapped strictly largest-first
-    // (RAM_MAP_ORDER, issue #2523) and identical for every
-    // run; the regions do not overlap, so map order is not
-    // guest-visible. The fills are kept for the snapshot's
-    // page diff.
-    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    for wi in [1usize, 2] {
-        let (wbase, wsize) = RAM_WINDOWS[wi];
-        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL)
-            .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
-    uc.mem_write(addr as u64, code).ok();
-    let mut fills: [Vec<u8>; 3] = [Vec::new(), Vec::new(), Vec::new()];
-    for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
-        fills[wi] = if let Some(f) = fills_in {
-            f[wi].clone()
-        } else if zero_ram {
-            vec![0u8; *wsize as usize]
-        } else {
-            crate::cover::wincache::window(*wbase, *wsize, case)
-        };
-        uc.mem_write(*wbase as u64, &fills[wi]).ok();
-    }
-    uc.mem_write(VMA_SCRATCH as u64, scratch_in).ok();
-    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
-    for (paddr, data) in &opts.pokes {
-        if uc.mem_write(*paddr as u64, data).is_err() {
-            let page = paddr & !(PAGE - 1);
-            if uc.mem_map(page as u64, PAGE as u64, Prot::ALL).is_ok() {
-                let fill = if in_window(page, IMG_WINDOW) {
-                    image_page(image, page)
-                } else if RAM_WINDOWS.iter().any(|w| in_window(page, *w)) {
-                    if zero_ram {
-                        vec![0u8; PAGE as usize]
-                    } else {
-                        seeded_page(page, case)
-                    }
-                } else {
-                    seeded_page(page, case)
-                };
-                uc.mem_write(page as u64, &fill).ok();
-                uc.mem_write(*paddr as u64, data).ok();
-                // GM fix (RESULTS-GM S2): a page materialised
-                // by the poke fallback must enter the demand
-                // ledger, or the snapshot never reads it back
-                // and function writes to that page are lost —
-                // the Python model pre-maps the windows and
-                // snapshots them whole. Convicted on
-                // 0x081e54ec: a poke at 0x0402464c, the orig
-                // stores 0x01 over it, the Rust snapshot
-                // reported the window unchanged.
-                if RAM_WINDOWS.iter().any(|w| in_window(page, *w)) {
-                    upsert_demand(uc.get_data_mut(), page, K_CONTENT);
-                } else if !in_window(page, IMG_WINDOW) {
-                    upsert_demand(uc.get_data_mut(), page, K_DATA);
-                }
-            }
-        }
-    }
-    if let Some(er_addr) = opts.entry_regs_addr {
-        let mut page = Vec::with_capacity(40);
-        for v in &regs_in[4..13] {
-            page.extend_from_slice(&v.to_le_bytes());
-        }
-        page.extend_from_slice(&(VMA_SENTINEL | 1).to_le_bytes());
-        uc.mem_map(er_addr as u64, PAGE as u64, Prot::ALL).ok();
-        uc.mem_write(er_addr as u64, &page).ok();
-    }
-
+/// Install run_vma's hooks on an instance (shared by the
+/// fresh path and the GQ item-2 pool: the closures read
+/// everything from the instance's Ctx, so one installation
+/// serves every run of a pooled instance).
+fn install_vma_hooks(uc: &mut Unicorn<Ctx>, with_env: bool) -> Result<(), RunErr> {
     // ---- invalid-memory hook: demand fill ----
     uc.add_mem_hook(
         HookType::MEM_INVALID,
@@ -437,9 +349,12 @@ pub fn run_vma_filled(
                 } => {
                     for (regidx, off, data) in &writes {
                         let basev = uc.reg_read(reg_id(*regidx)).unwrap_or(0) as u32;
-                        uc.mem_write(basev.wrapping_add(*off) as u64, data).ok();
+                        let target = basev.wrapping_add(*off);
+                        note_host_write(uc.get_data_mut(), target, data.len());
+                        uc.mem_write(target as u64, data).ok();
                     }
                     for (aaddr, data) in &abs_writes {
+                        note_host_write(uc.get_data_mut(), *aaddr, data.len());
                         uc.mem_write(*aaddr as u64, data).ok();
                     }
                     uc.reg_write(RegisterARM::R0, ret as u64).ok();
@@ -452,7 +367,7 @@ pub fn run_vma_filled(
     .map_err(|e| RunErr::Fault(err_str(&e)))?;
 
     // ---- env_advance read hook ----
-    if opts.env_advance.is_some() {
+    if with_env {
         uc.add_mem_hook(HookType::MEM_READ, 1, 0, |uc, _t, address, size, _v| {
             if let Some((waddr, wstep)) = uc.get_data().env_advance {
                 let address = address as u32;
@@ -461,6 +376,7 @@ pub fn run_vma_filled(
                 {
                     if let Ok(cur) = uc.mem_read_as_vec(waddr as u64, 4) {
                         let cur = u32::from_le_bytes([cur[0], cur[1], cur[2], cur[3]]);
+                        note_host_write(uc.get_data_mut(), waddr, 4);
                         uc.mem_write(waddr as u64, &cur.wrapping_add(wstep).to_le_bytes())
                             .ok();
                     }
@@ -470,6 +386,662 @@ pub fn run_vma_filled(
         })
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
     }
+
+    // ---- image-window write tracking (pool hygiene) ----
+    // Records the image-window pages the guest writes, so a
+    // pooled instance can restore their pristine bytes at
+    // the end of the run. Ranged to the image window, so
+    // RAM/stack/scratch writes never dispatch it. Populates
+    // a field the fresh path never reads.
+    uc.add_mem_hook(
+        HookType::MEM_WRITE,
+        IMG_WINDOW.0 as u64,
+        (IMG_WINDOW.0 + IMG_WINDOW.1) as u64 - 1,
+        |uc, _mem_type, address, _size, _value| {
+            let page = (address as u32) & !(PAGE - 1);
+            let d = uc.get_data_mut();
+            if !d.img_dirty.contains(&page) {
+                d.img_dirty.push(page);
+            }
+            true
+        },
+    )
+    .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    Ok(())
+}
+
+/// The register set a pooled instance resets between runs:
+/// everything run_vma's entry writes do not cover, captured
+/// from the fresh instance at pool build (CPSR/APSR last —
+/// APSR is the flags view of CPSR, so it is written after
+/// CPSR to land the captured flag bits). Entry writes
+/// (R0–R12, SP, LR, APSR-when-given) are applied after the
+/// reset, exactly as on a fresh instance.
+pub(crate) const RESET_REGS: &[RegisterARM] = &[
+    RegisterARM::R0,
+    RegisterARM::R1,
+    RegisterARM::R2,
+    RegisterARM::R3,
+    RegisterARM::R4,
+    RegisterARM::R5,
+    RegisterARM::R6,
+    RegisterARM::R7,
+    RegisterARM::R8,
+    RegisterARM::R9,
+    RegisterARM::R10,
+    RegisterARM::R11,
+    RegisterARM::R12,
+    RegisterARM::SP,
+    RegisterARM::LR,
+    RegisterARM::PC,
+    RegisterARM::S0,
+    RegisterARM::S1,
+    RegisterARM::S2,
+    RegisterARM::S3,
+    RegisterARM::S4,
+    RegisterARM::S5,
+    RegisterARM::S6,
+    RegisterARM::S7,
+    RegisterARM::S8,
+    RegisterARM::S9,
+    RegisterARM::S10,
+    RegisterARM::S11,
+    RegisterARM::S12,
+    RegisterARM::S13,
+    RegisterARM::S14,
+    RegisterARM::S15,
+    RegisterARM::S16,
+    RegisterARM::S17,
+    RegisterARM::S18,
+    RegisterARM::S19,
+    RegisterARM::S20,
+    RegisterARM::S21,
+    RegisterARM::S22,
+    RegisterARM::S23,
+    RegisterARM::S24,
+    RegisterARM::S25,
+    RegisterARM::S26,
+    RegisterARM::S27,
+    RegisterARM::S28,
+    RegisterARM::S29,
+    RegisterARM::S30,
+    RegisterARM::S31,
+    RegisterARM::FPSCR,
+    RegisterARM::FPEXC,
+    RegisterARM::CPSR,
+    RegisterARM::APSR,
+];
+
+pub(crate) fn capture_reset_regs<D>(uc: &Unicorn<D>) -> Vec<(RegisterARM, u64)> {
+    RESET_REGS
+        .iter()
+        .map(|r| (*r, uc.reg_read(*r).unwrap_or(0)))
+        .collect()
+}
+
+pub(crate) fn write_reset_regs<D>(uc: &mut Unicorn<D>, reset: &[(RegisterARM, u64)]) {
+    for (r, v) in reset {
+        uc.reg_write(*r, *v).ok();
+    }
+}
+
+/// Apply the declared entry pokes (shared by the fresh path
+/// and the GQ item-2 pool): direct writes, with the
+/// map-and-fill fallback for unmapped targets.
+fn apply_pokes(
+    uc: &mut Unicorn<Ctx>,
+    image: &[u8],
+    opts: &RunOpts,
+    zero_ram: bool,
+    case: u32,
+) {
+    for (paddr, data) in &opts.pokes {
+        note_host_write(uc.get_data_mut(), *paddr, data.len());
+        if uc.mem_write(*paddr as u64, data).is_err() {
+            let page = paddr & !(PAGE - 1);
+            if uc.mem_map(page as u64, PAGE as u64, Prot::ALL).is_ok() {
+                uc.get_data_mut().extra_maps.push(page);
+                let fill = if in_window(page, IMG_WINDOW) {
+                    image_page(image, page)
+                } else if RAM_WINDOWS.iter().any(|w| in_window(page, *w)) {
+                    if zero_ram {
+                        vec![0u8; PAGE as usize]
+                    } else {
+                        seeded_page(page, case)
+                    }
+                } else {
+                    seeded_page(page, case)
+                };
+                uc.mem_write(page as u64, &fill).ok();
+                uc.mem_write(*paddr as u64, data).ok();
+                // GM fix (RESULTS-GM S2): a page materialised
+                // by the poke fallback must enter the demand
+                // ledger, or the snapshot never reads it back
+                // and function writes to that page are lost —
+                // the Python model pre-maps the windows and
+                // snapshots them whole. Convicted on
+                // 0x081e54ec: a poke at 0x0402464c, the orig
+                // stores 0x01 over it, the Rust snapshot
+                // reported the window unchanged.
+                if RAM_WINDOWS.iter().any(|w| in_window(page, *w)) {
+                    upsert_demand(uc.get_data_mut(), page, K_CONTENT);
+                } else if !in_window(page, IMG_WINDOW) {
+                    upsert_demand(uc.get_data_mut(), page, K_DATA);
+                }
+            }
+        }
+    }
+}
+
+/// run_vma_filled dispatch: the GQ item-2 pooled runner
+/// first (unless AE2RUN_POOL=0 or the pool cannot serve
+/// this run), the fresh-instance implementation as the
+/// fallback. The fills contract is unchanged: fills_in,
+/// when passed, carries exactly the canonical fills for
+/// (case, zero_ram).
+#[allow(clippy::too_many_arguments)]
+pub fn run_vma_filled(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[Vec<u8>; 3]>,
+) -> Result<Snap, RunErr> {
+    if pooling_enabled() {
+        if let Some(r) = run_vma_pooled(
+            image,
+            code,
+            addr,
+            regs_in,
+            scratch_in,
+            case,
+            zero_ram,
+            opts,
+            fills_in,
+        ) {
+            return r;
+        }
+    }
+    run_vma_fresh(
+        image, code, addr, regs_in, scratch_in, case, zero_ram, opts, fills_in,
+    )
+}
+
+// ---- instance pooling (Task GQ item 2) ----
+//
+// GN deferred instance reuse pending its own parity
+// campaign; this is that campaign's design. One pooled
+// instance per hook shape (plain / env-advance), created
+// once with the canonical largest-first layout, the code
+// image loaded, the hooks installed once; per run the
+// state a fresh instance would have is re-established
+// explicitly:
+//
+// - registers: the reset set captured at build is written
+//   back (RESET_REGS), then the run's entry writes land
+//   exactly as on a fresh instance;
+// - RAM windows: rewritten with the case's fills (a pure
+//   function of (case, zero_ram)), zero_ram included — the
+//   previous run's dirt is overwritten wholesale;
+// - stack: re-zeroed (64 KB); scratch: rewritten with the
+//   run's input plus a zero tail;
+// - image window: pages the guest wrote (MEM_WRITE hook,
+//   Ctx::img_dirty) or a host-side write touched
+//   (Ctx::host_img) are restored to their pristine bytes
+//   and ctl_remove_cache'd (host writes do not invalidate
+//   TBs; guest writes are SMC-handled by Unicorn itself,
+//   the remove_cache there is belt-and-braces);
+// - the code overlay is rewritten per run and its range
+//   ctl_remove_cache'd before running (research 3.1 rule
+//   2: a host rewrite in a live instance);
+// - pages mapped during the run (demand ledger +
+//   poke-fallback/entry-regs pages in extra_maps) are
+//   unmapped again, returning the region set to baseline;
+// - the sentinel page is rewritten with the return stub.
+//
+// Why not Unicorn's CoW contexts (the research's first
+// design): on the pinned 2.1.4, context_restore after
+// runs whose MEM_INVALID hook mapped pages mid-execution
+// segfaults the daemon (bisection in RESULTS-GQ section
+// 2: hooks off -> survives; MEM_INVALID hook only ->
+// segfaults within a few cases; a context cycle without
+// hooks survives). The manual discipline above avoids
+// uc_context entirely; every element is an operation the
+// fresh path already performs. The instance is recycled
+// after a Fault-classified run, after any pool-internal
+// failure, and every 8192 runs; a pool-internal failure
+// before the verdict falls back to the fresh path for
+// that run instead of inventing a verdict.
+//
+// Soundness rests on the reset checklist above being
+// complete; the gate is the parity campaign in
+// RESULTS-GQ section 2 (GL parity + GM fail probe + GN
+// mutation battery, all green on the pooled build).
+// AE2RUN_POOL=0 disables pooling.
+
+pub(crate) fn pooling_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("AE2RUN_POOL").map(|v| v != "0").unwrap_or(true))
+}
+
+struct VmaPool {
+    uc: Unicorn<'static, Ctx>,
+    reset_regs: Vec<(RegisterARM, u64)>,
+    image: Vec<u8>,
+    tag: u64,
+    dirty: bool,
+    runs: u32,
+}
+
+fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
+    let ctx = Ctx {
+        span_lo: 0,
+        span_hi: 0,
+        callees: HashSet::new(),
+        it_arms: HashSet::new(),
+        call_model: None,
+        calls: HashMap::new(),
+        demand: Vec::new(),
+        prev: None,
+        case: 0,
+        zero_ram: false,
+        env_advance: None,
+        image: image.to_vec(),
+        extra_maps: Vec::new(),
+        host_img: Vec::new(),
+        img_dirty: Vec::new(),
+    };
+    let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx).ok()?;
+    install_vma_hooks(&mut uc, with_env).ok()?;
+    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .ok()?;
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok()?;
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok()?;
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok()?;
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .ok()?;
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
+        .ok()?;
+    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok()?;
+    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok()?;
+    let reset_regs = capture_reset_regs(&uc);
+    Some(VmaPool {
+        uc,
+        reset_regs,
+        image: image.to_vec(),
+        tag,
+        dirty: false,
+        runs: 0,
+    })
+}
+
+impl VmaPool {
+    /// One pooled run. None = a pool-internal failure
+    /// before the verdict existed; the caller falls back
+    /// to the fresh path for this run.
+    #[allow(clippy::too_many_arguments)]
+    fn run(
+        &mut self,
+        image: &[u8],
+        code: &[u8],
+        addr: u32,
+        regs_in: &[u32; 13],
+        scratch_in: &[u8],
+        case: u32,
+        zero_ram: bool,
+        opts: &RunOpts,
+        fills_in: Option<&[Vec<u8>; 3]>,
+    ) -> Option<Result<Snap, RunErr>> {
+        let fills: [Vec<u8>; 3] = if zero_ram {
+            [
+                vec![0u8; RAM_WINDOWS[0].1 as usize],
+                vec![0u8; RAM_WINDOWS[1].1 as usize],
+                vec![0u8; RAM_WINDOWS[2].1 as usize],
+            ]
+        } else if let Some(f) = fills_in {
+            [f[0].clone(), f[1].clone(), f[2].clone()]
+        } else {
+            RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case))
+        };
+        // registers back to the fresh-instance state
+        write_reset_regs(&mut self.uc, &self.reset_regs);
+        {
+            let d = self.uc.get_data_mut();
+            d.span_lo = opts.lo.unwrap_or(addr);
+            d.span_hi = addr + code.len() as u32;
+            d.callees = opts.callees.iter().cloned().collect();
+            d.it_arms = opts.it_arms.clone();
+            d.call_model = opts.call_model.clone();
+            d.calls.clear();
+            d.demand.clear();
+            d.prev = None;
+            d.case = case;
+            d.zero_ram = zero_ram;
+            d.env_advance = opts
+                .env_advance
+                .map(|(r, off, step)| (regs_in[r].wrapping_add(off), step));
+            d.extra_maps.clear();
+            d.host_img.clear();
+            d.img_dirty.clear();
+        }
+        // RAM windows rewritten wholesale (zero_ram too:
+        // the previous run's dirt must not survive)
+        for (wi, (wbase, _)) in RAM_WINDOWS.iter().enumerate() {
+            self.uc.mem_write(*wbase as u64, &fills[wi]).ok();
+        }
+        // code overlay: restore the pristine image pages
+        // first — a previous run's longer code must not
+        // leak past this run's code end (the bytes beyond
+        // are read as literal pools and fallthrough; the
+        // parity campaign convicted exactly this on
+        // 0x081cf1f4 case 21) — then write the code and
+        // evict TBs over the whole touched pages (a host
+        // rewrite inside a live instance).
+        if !code.is_empty() {
+            let first_page = addr & !(PAGE - 1);
+            let last_page = (addr + code.len() as u32 - 1) & !(PAGE - 1);
+            let mut page = first_page;
+            loop {
+                let pristine = image_page(&self.image, page);
+                self.uc.mem_write(page as u64, &pristine).ok();
+                if page >= last_page {
+                    break;
+                }
+                page += PAGE;
+            }
+            self.uc.mem_write(addr as u64, code).ok();
+            self.uc
+                .ctl_remove_cache(first_page as u64, (last_page + PAGE) as u64)
+                .ok();
+        }
+        // stack re-zeroed; scratch rewritten (+ zero tail:
+        // a previous run's longer scratch must not leak
+        // past this run's input)
+        static ZEROS: [u8; 0x10000] = [0; 0x10000];
+        self.uc.mem_write(VMA_STACK as u64, &ZEROS).ok();
+        self.uc.mem_write(VMA_SCRATCH as u64, scratch_in).ok();
+        if scratch_in.len() < 0x10000 {
+            self.uc
+                .mem_write(
+                    VMA_SCRATCH as u64 + scratch_in.len() as u64,
+                    &ZEROS[..0x10000 - scratch_in.len()],
+                )
+                .ok();
+        }
+        apply_pokes(&mut self.uc, image, opts, zero_ram, case);
+        if let Some(er_addr) = opts.entry_regs_addr {
+            let mut page = Vec::with_capacity(40);
+            for v in &regs_in[4..13] {
+                page.extend_from_slice(&v.to_le_bytes());
+            }
+            page.extend_from_slice(&(VMA_SENTINEL | 1).to_le_bytes());
+            if self
+                .uc
+                .mem_map(er_addr as u64, PAGE as u64, Prot::ALL)
+                .is_ok()
+            {
+                self.uc.get_data_mut().extra_maps.push(er_addr);
+            }
+            // If the target page was already mapped (e.g.
+            // inside the image window), the write lands in
+            // persistent memory: track it for the cleanup
+            // restore like every other host write.
+            note_host_write(self.uc.get_data_mut(), er_addr, page.len());
+            self.uc.mem_write(er_addr as u64, &page).ok();
+        }
+        let vals: [u64; 13] = regs_in.map(|r| r as u64);
+        self.uc.reg_write_batch(&REG_IDS, &vals, 13).ok();
+        let sp0 = (VMA_STACK + 0x8000) as i64;
+        self.uc
+            .reg_write(RegisterARM::SP, (sp0 + opts.sp_shift) as u64)
+            .ok();
+        self.uc
+            .reg_write(RegisterARM::LR, (VMA_SENTINEL | 1) as u64)
+            .ok();
+        if let Some(apsr) = opts.entry_apsr {
+            self.uc.reg_write(RegisterARM::APSR, apsr as u64).ok();
+        }
+        let emu = self.uc.emu_start(
+            (addr | 1) as u64,
+            VMA_SENTINEL as u64,
+            0,
+            opts.cap as usize,
+        );
+        let pc = self.uc.reg_read(RegisterARM::PC).unwrap_or(0) as u32;
+        let fault = match &emu {
+            Err(e) if pc != VMA_SENTINEL => Some(err_str(e)),
+            _ => None,
+        };
+        let result = if let Some(m) = fault {
+            Err(RunErr::Fault(m))
+        } else if pc != VMA_SENTINEL {
+            Err(RunErr::DidNotReturn)
+        } else {
+            Ok(take_snapshot(
+                &mut self.uc,
+                &fills,
+                case,
+                zero_ram,
+                opts.observe_s0,
+            ))
+        };
+        // Cleanup: restore the image-window pages this run
+        // dirtied (guest or host side) to their pristine
+        // bytes and evict their TBs; unmap the pages this
+        // run mapped; rewrite the return stub.
+        let (demand, extra, host_img, img_dirty) = {
+            let d = self.uc.get_data_mut();
+            (
+                std::mem::take(&mut d.demand),
+                std::mem::take(&mut d.extra_maps),
+                std::mem::take(&mut d.host_img),
+                std::mem::take(&mut d.img_dirty),
+            )
+        };
+        let mut img_pages: Vec<u32> = img_dirty;
+        for p in &host_img {
+            if !img_pages.contains(p) {
+                img_pages.push(*p);
+            }
+        }
+        for page in &img_pages {
+            let pristine = image_page(&self.image, *page);
+            self.uc.mem_write(*page as u64, &pristine).ok();
+            self.uc
+                .ctl_remove_cache(*page as u64, (*page + PAGE) as u64)
+                .ok();
+        }
+        let mut broken = false;
+        let demand_pages: HashSet<u32> = demand.iter().map(|(p, _)| *p).collect();
+        for page in &demand_pages {
+            if self.uc.mem_unmap(*page as u64, PAGE as u64).is_err() {
+                broken = true;
+            }
+        }
+        for page in &extra {
+            if demand_pages.contains(page) {
+                continue;
+            }
+            if self.uc.mem_unmap(*page as u64, PAGE as u64).is_err() {
+                broken = true;
+            }
+        }
+        self.uc
+            .mem_write(VMA_SENTINEL as u64, &stub_page())
+            .ok();
+        self.uc
+            .ctl_remove_cache(VMA_SENTINEL as u64, (VMA_SENTINEL + PAGE) as u64)
+            .ok();
+        self.runs += 1;
+        if broken || matches!(result, Err(RunErr::Fault(_))) || self.runs >= 8192 {
+            self.dirty = true;
+        }
+        Some(result)
+    }
+}
+
+std::thread_local! {
+    static VMA_POOLS: std::cell::RefCell<[Option<VmaPool>; 2]> =
+        std::cell::RefCell::new([None, None]);
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_vma_pooled(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[Vec<u8>; 3]>,
+) -> Option<Result<Snap, RunErr>> {
+    // The pools are keyed to the daemon's resident image:
+    // set_image_tag runs on every image load, so a tag
+    // change rebuilds them. No tag (tag == 0) means no
+    // image was ever declared — stay on the fresh path.
+    let tag = IMAGE_TAG.load(std::sync::atomic::Ordering::Relaxed);
+    if tag == 0 {
+        return None;
+    }
+    let slot = if opts.env_advance.is_some() { 1 } else { 0 };
+    VMA_POOLS.with(|cell| {
+        let mut cell = cell.borrow_mut();
+        let stale = match &cell[slot] {
+            None => true,
+            Some(p) => p.dirty || p.tag != tag,
+        };
+        if stale {
+            cell[slot] = build_vma_pool(image, slot == 1, tag);
+        }
+        cell[slot].as_mut()?.run(
+            image,
+            code,
+            addr,
+            regs_in,
+            scratch_in,
+            case,
+            zero_ram,
+            opts,
+            fills_in,
+        )
+    })
+}
+
+pub fn run_vma(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+) -> Result<Snap, RunErr> {
+    run_vma_filled(image, code, addr, regs_in, scratch_in, case,
+                   zero_ram, opts, None)
+}
+
+/// The fresh-instance implementation behind run_vma_filled:
+/// one new Unicorn instance per run, discarded after. As
+/// run_vma, with the RAM-window fills supplied by the
+/// caller. The fills are a pure function of (case,
+/// zero_ram); a differential's two sides share one case, so
+/// the caller generates them once instead of per run
+/// (GN lever 3: generation is the pre-mapped shape's main
+/// per-run cost).
+#[allow(clippy::too_many_arguments)]
+fn run_vma_fresh(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[Vec<u8>; 3]>,
+) -> Result<Snap, RunErr> {
+    let ctx = Ctx {
+        span_lo: opts.lo.unwrap_or(addr),
+        span_hi: addr + code.len() as u32,
+        callees: opts.callees.iter().cloned().collect(),
+        it_arms: opts.it_arms.clone(),
+        call_model: opts.call_model.clone(),
+        calls: HashMap::new(),
+        demand: Vec::new(),
+        prev: None,
+        case,
+        zero_ram,
+        env_advance: opts
+            .env_advance
+            .map(|(r, off, step)| (regs_in[r].wrapping_add(off), step)),
+        image: image.to_vec(),
+        extra_maps: Vec::new(),
+        host_img: Vec::new(),
+        img_dirty: Vec::new(),
+    };
+    let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+
+    // Pre-mapped regions: the same map SET as _run_vma
+    // (image window + image + code overlay, RAM windows with
+    // their seeded (or zero) fills, stack, scratch with
+    // input, sentinel), but mapped strictly largest-first
+    // (RAM_MAP_ORDER, issue #2523) and identical for every
+    // run; the regions do not overlap, so map order is not
+    // guest-visible. The fills are kept for the snapshot's
+    // page diff.
+    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL)
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
+    uc.mem_write(addr as u64, code).ok();
+    let mut fills: [Vec<u8>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
+        fills[wi] = if let Some(f) = fills_in {
+            f[wi].clone()
+        } else if zero_ram {
+            vec![0u8; *wsize as usize]
+        } else {
+            crate::cover::wincache::window(*wbase, *wsize, case)
+        };
+        uc.mem_write(*wbase as u64, &fills[wi]).ok();
+    }
+    uc.mem_write(VMA_SCRATCH as u64, scratch_in).ok();
+    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
+    apply_pokes(&mut uc, image, opts, zero_ram, case);
+    if let Some(er_addr) = opts.entry_regs_addr {
+        let mut page = Vec::with_capacity(40);
+        for v in &regs_in[4..13] {
+            page.extend_from_slice(&v.to_le_bytes());
+        }
+        page.extend_from_slice(&(VMA_SENTINEL | 1).to_le_bytes());
+        uc.mem_map(er_addr as u64, PAGE as u64, Prot::ALL).ok();
+        uc.mem_write(er_addr as u64, &page).ok();
+    }
+
+    install_vma_hooks(&mut uc, opts.env_advance.is_some())?;
 
     for (i, rid) in REG_IDS.iter().enumerate() {
         uc.reg_write(*rid, regs_in[i] as u64).ok();
@@ -492,12 +1064,25 @@ pub fn run_vma_filled(
         return Err(RunErr::DidNotReturn);
     }
 
+    Ok(take_snapshot(&mut uc, &fills, case, zero_ram, opts.observe_s0))
+}
+
+/// The post-run snapshot (shared by the fresh path and the
+/// GQ item-2 pool): registers, scratch/stack readback, and
+/// the window diff against the fills.
+fn take_snapshot(
+    uc: &mut Unicorn<Ctx>,
+    fills: &[Vec<u8>; 3],
+    case: u32,
+    zero_ram: bool,
+    observe_s0: bool,
+) -> Snap {
     // ---- snapshot ----
     let mut regs = [0u32; 13];
     for (i, rid) in REG_IDS.iter().enumerate() {
         regs[i] = uc.reg_read(*rid).unwrap_or(0) as u32;
     }
-    let s0 = if opts.observe_s0 {
+    let s0 = if observe_s0 {
         Some(uc.reg_read(RegisterARM::S0).unwrap_or(0) as u32)
     } else {
         None
@@ -542,7 +1127,7 @@ pub fn run_vma_filled(
             _ => {}
         }
     }
-    Ok(Snap {
+    Snap {
         regs,
         sp,
         s0,
@@ -552,7 +1137,7 @@ pub fn run_vma_filled(
         pages,
         case,
         zero_ram,
-    })
+    }
 }
 
 pub const REG_IDS: [RegisterARM; 13] = [
@@ -610,7 +1195,7 @@ pub fn bench_seeded() {
 // does). Bounded: the map clears itself past 2048 entries
 // rather than growing without bound in a long session.
 
-static IMAGE_TAG: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub(crate) static IMAGE_TAG: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 fn fnv1a(bytes: &[u8]) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;

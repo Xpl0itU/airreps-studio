@@ -436,6 +436,7 @@ fn main() {
         let addr: u32 = u32::from_str_radix(args[3].trim_start_matches("0x"), 16).unwrap();
         let off = (addr - runner::FLASH_OF_RAW0) as usize;
         let code = image[off..off + 64].to_vec();
+        runner::set_image_tag(&image);
         runner::bench_seeded();
         let regs = [1u32; 13];
         let scratch = vec![0u8; 0x10000];

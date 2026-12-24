@@ -120,6 +120,45 @@ struct CCtx {
     hits: HashSet<u32>,
     out_trace: Vec<(u32, u32, u32, u32)>, // (addr, LR, PC after, SP)
     case: u32,
+    /// Pages this case mapped (invalid-memory hook + poke
+    /// fallback). The GQ item-2 pool unmaps them at the end
+    /// of the case; unused on the fresh path.
+    mapped: Vec<u32>,
+    /// Image-window pages a host-side write touched this
+    /// case (pokes, call-model writes): the pool restores
+    /// their pristine bytes at the end of the case and
+    /// ctl_remove_cache's them. Unused on the fresh path.
+    host_img: Vec<u32>,
+    /// Image-window pages the GUEST wrote this case
+    /// (tracked by a MEM_WRITE hook over the image
+    /// window). The pool restores their pristine bytes at
+    /// the end of the case. Unused on the fresh path.
+    img_dirty: Vec<u32>,
+}
+
+/// Record the image-window pages covered by a host-side
+/// write of `len` bytes at `addr` (see CCtx::host_img).
+fn note_host_write_cov(ctx: &mut CCtx, addr: u32, len: usize) {
+    if len == 0 {
+        return;
+    }
+    let (lo, size) = IMG_WINDOW;
+    let hi = lo + size;
+    let end = (addr as u64).saturating_add(len as u64);
+    if (addr as u64) < hi as u64 && end > lo as u64 {
+        let first = addr.max(lo) & !(PAGE - 1);
+        let last = ((end.min(hi as u64) - 1) as u32) & !(PAGE - 1);
+        let mut p = first;
+        loop {
+            if !ctx.host_img.contains(&p) {
+                ctx.host_img.push(p);
+            }
+            if p >= last {
+                break;
+            }
+            p += PAGE;
+        }
+    }
 }
 
 /// block_coverage's scratch image: all-zero for zero_ram
@@ -138,6 +177,238 @@ pub fn scratch_from_seed(seed: u64, zero_ram: bool) -> Vec<u8> {
     s
 }
 
+/// run_cov_traced dispatch: the GQ item-2 pooled runner
+/// first (unless AE2RUN_POOL=0 or the pool cannot serve
+/// this case), the fresh-instance implementation as the
+/// fallback.
+pub fn run_cov_traced(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    case: &CovCase,
+    opts: &CovOpts,
+) -> ((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>) {
+    if crate::runner::pooling_enabled() {
+        if let Some(r) = run_cov_pooled(image, code, addr, case, opts) {
+            return r;
+        }
+    }
+    run_cov_fresh(image, code, addr, case, opts)
+}
+
+// ---- instance pooling for coverage (Task GQ item 2) ----
+//
+// Same manual reset discipline as runner's VMA pool (see
+// the design note there — including why Unicorn's CoW
+// contexts are NOT used: context_restore segfaults on
+// this Unicorn version after runs whose MEM_INVALID hook
+// mapped pages mid-execution). One instance, the
+// canonical largest-first layout, the image loaded once;
+// per case: registers reset to the captured fresh state,
+// RAM windows rewritten with the case's fills (zero_ram
+// included), stack re-zeroed, scratch rewritten, the code
+// overlay rewritten + ctl_remove_cache'd; after the run,
+// image-window pages dirtied by the guest (MEM_WRITE
+// hook) or by host-side writes are restored to pristine
+// bytes + ctl_remove_cache'd, the case's extra mappings
+// are unmapped, and the return stub is rewritten. The
+// instance is recycled after an emu_start error, after
+// any pool-internal failure, and every 8192 cases; a
+// pool-internal failure before the verdict falls back to
+// the fresh path for that case.
+
+struct CovPool {
+    uc: Unicorn<'static, CCtx>,
+    reset_regs: Vec<(RegisterARM, u64)>,
+    image: Vec<u8>,
+    tag: u64,
+    dirty: bool,
+    runs: u32,
+}
+
+fn build_cov_pool(image: &[u8], tag: u64) -> Option<CovPool> {
+    let ctx = CCtx {
+        span_lo: 0,
+        span_hi: 0,
+        call_model: None,
+        calls: HashMap::new(),
+        hits: HashSet::new(),
+        out_trace: Vec::new(),
+        case: 0,
+        mapped: Vec::new(),
+        host_img: Vec::new(),
+        img_dirty: Vec::new(),
+    };
+    let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx).ok()?;
+    install_cov_hooks(&mut uc);
+    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .ok()?;
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok()?;
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok()?;
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok()?;
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .ok()?;
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
+        .ok()?;
+    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok()?;
+    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok()?;
+    let reset_regs = crate::runner::capture_reset_regs(&uc);
+    Some(CovPool {
+        uc,
+        reset_regs,
+        image: image.to_vec(),
+        tag,
+        dirty: false,
+        runs: 0,
+    })
+}
+
+impl CovPool {
+    /// One pooled case. None = a pool-internal failure
+    /// before the verdict existed; the caller falls back
+    /// to the fresh path for this case.
+    fn run(
+        &mut self,
+        code: &[u8],
+        addr: u32,
+        case: &CovCase,
+        opts: &CovOpts,
+    ) -> Option<((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>)> {
+        crate::runner::write_reset_regs(&mut self.uc, &self.reset_regs);
+        {
+            let d = self.uc.get_data_mut();
+            d.span_lo = opts.lo.unwrap_or(addr);
+            d.span_hi = addr + code.len() as u32;
+            d.call_model = opts.call_model.clone();
+            d.calls.clear();
+            d.hits.clear();
+            d.out_trace.clear();
+            d.case = case.seed;
+            d.mapped.clear();
+            d.host_img.clear();
+            d.img_dirty.clear();
+        }
+        // code overlay: restore the pristine image pages
+        // first (see runner's VmaPool::run — a previous
+        // job's longer code must not leak past this job's
+        // code end), then the code, then evict TBs over
+        // the whole touched pages.
+        if !code.is_empty() {
+            let first_page = addr & !(PAGE - 1);
+            let last_page = (addr + code.len() as u32 - 1) & !(PAGE - 1);
+            let mut page = first_page;
+            loop {
+                let pristine = crate::runner::image_page(&self.image, page);
+                self.uc.mem_write(page as u64, &pristine).ok();
+                if page >= last_page {
+                    break;
+                }
+                page += PAGE;
+            }
+            self.uc.mem_write(addr as u64, code).ok();
+            self.uc
+                .ctl_remove_cache(first_page as u64, (last_page + PAGE) as u64)
+                .ok();
+        }
+        for (wbase, wsize) in RAM_WINDOWS {
+            if case.zero_ram {
+                self.uc
+                    .mem_write(wbase as u64, &vec![0u8; wsize as usize])
+                    .ok();
+            } else {
+                self.uc
+                    .mem_write(wbase as u64, &wincache::window(wbase, wsize, case.seed))
+                    .ok();
+            }
+        }
+        static ZEROS: [u8; 0x10000] = [0; 0x10000];
+        self.uc.mem_write(VMA_STACK as u64, &ZEROS).ok();
+        self.uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
+        if case.scratch.len() < 0x10000 {
+            self.uc
+                .mem_write(
+                    VMA_SCRATCH as u64 + case.scratch.len() as u64,
+                    &ZEROS[..0x10000 - case.scratch.len()],
+                )
+                .ok();
+        }
+        apply_cov_pokes(&mut self.uc, opts, case.seed);
+        let (result, emu_err) = cov_tail(&mut self.uc, addr, &case.regs);
+        let (mapped, host_img, img_dirty) = {
+            let d = self.uc.get_data_mut();
+            (
+                std::mem::take(&mut d.mapped),
+                std::mem::take(&mut d.host_img),
+                std::mem::take(&mut d.img_dirty),
+            )
+        };
+        let mut img_pages: Vec<u32> = img_dirty;
+        for p in &host_img {
+            if !img_pages.contains(p) {
+                img_pages.push(*p);
+            }
+        }
+        for page in &img_pages {
+            let pristine = crate::runner::image_page(&self.image, *page);
+            self.uc.mem_write(*page as u64, &pristine).ok();
+            self.uc
+                .ctl_remove_cache(*page as u64, (*page + PAGE) as u64)
+                .ok();
+        }
+        let mut broken = false;
+        for page in &mapped {
+            if self.uc.mem_unmap(*page as u64, PAGE as u64).is_err() {
+                broken = true;
+            }
+        }
+        self.uc
+            .mem_write(VMA_SENTINEL as u64, &stub_page())
+            .ok();
+        self.uc
+            .ctl_remove_cache(VMA_SENTINEL as u64, (VMA_SENTINEL + PAGE) as u64)
+            .ok();
+        self.runs += 1;
+        if broken || emu_err || self.runs >= 8192 {
+            self.dirty = true;
+        }
+        Some(result)
+    }
+}
+
+std::thread_local! {
+    static COV_POOL: std::cell::RefCell<Option<CovPool>> =
+        std::cell::RefCell::new(None);
+}
+
+fn run_cov_pooled(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    case: &CovCase,
+    opts: &CovOpts,
+) -> Option<((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>)> {
+    // Keyed to the daemon's resident image like the VMA
+    // pools (see runner::run_vma_pooled).
+    let tag = crate::runner::IMAGE_TAG.load(std::sync::atomic::Ordering::Relaxed);
+    if tag == 0 {
+        return None;
+    }
+    COV_POOL.with(|cell| {
+        let mut cell = cell.borrow_mut();
+        let stale = match &*cell {
+            None => true,
+            Some(p) => p.dirty || p.tag != tag,
+        };
+        if stale {
+            *cell = build_cov_pool(image, tag);
+        }
+        cell.as_mut()?.run(code, addr, case, opts)
+    })
+}
+
 pub fn run_cov(
     image: &[u8],
     code: &[u8],
@@ -148,68 +419,51 @@ pub fn run_cov(
     run_cov_traced(image, code, addr, case, opts).0
 }
 
-/// As run_cov, plus the out-of-span hook trace (the
-/// abstraction points, in order) for parity debugging.
-pub fn run_cov_traced(
-    image: &[u8],
-    code: &[u8],
-    addr: u32,
-    case: &CovCase,
-    opts: &CovOpts,
-) -> ((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>) {
-    let ctx = CCtx {
-        span_lo: opts.lo.unwrap_or(addr),
-        span_hi: addr + code.len() as u32,
-        call_model: opts.call_model.clone(),
-        calls: HashMap::new(),
-        hits: HashSet::new(),
-        out_trace: Vec::new(),
-        case: case.seed,
-    };
-    let mut uc = match Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx) {
-        Ok(u) => u,
-        Err(_) => return ((false, HashSet::new()), Vec::new()),
-    };
-    // _run_cov's map SET (image window + image + code
-    // overlay, RAM windows with their fills, stack, scratch,
-    // sentinel), mapped strictly largest-first, identical
-    // for every run (Task GQ item 1, issue #2523 — see
-    // runner::RAM_WINDOWS note); the regions do not overlap,
-    // so map order is not guest-visible.
-    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
-        .ok();
-    for wi in [1usize, 2] {
-        let (wbase, wsize) = RAM_WINDOWS[wi];
-        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok();
-    }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok();
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok();
-    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
-        .ok();
-    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL).ok();
-    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
-    uc.mem_write(addr as u64, code).ok();
-    for (wbase, wsize) in RAM_WINDOWS {
-        if case.zero_ram {
-            uc.mem_write(wbase as u64, &vec![0u8; wsize as usize]).ok();
-        } else {
-            uc.mem_write(wbase as u64, &wincache::window(wbase, wsize, case.seed))
-                .ok();
-        }
-    }
-    uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
-    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
+/// Apply the declared pokes (shared by the fresh path and
+/// the GQ item-2 pool): direct writes, with the
+/// map-and-seed fallback for unmapped targets.
+fn apply_cov_pokes(uc: &mut Unicorn<CCtx>, opts: &CovOpts, seed: u32) {
     for (paddr, data) in &opts.pokes {
+        note_host_write_cov(uc.get_data_mut(), *paddr, data.len());
         if uc.mem_write(*paddr as u64, data).is_err() {
             let page = paddr & !(PAGE - 1);
             if uc.mem_map(page as u64, PAGE as u64, Prot::ALL).is_ok() {
-                uc.mem_write(page as u64, &seeded_page(page, case.seed))
-                    .ok();
+                uc.get_data_mut().mapped.push(page);
+                uc.mem_write(page as u64, &seeded_page(page, seed)).ok();
                 uc.mem_write(*paddr as u64, data).ok();
             }
         }
     }
+}
 
+/// Install _run_cov's hooks on an instance (shared by the
+/// fresh path and the GQ item-2 pool: the closures read
+/// everything from the instance's CCtx).
+fn install_cov_hooks(uc: &mut Unicorn<CCtx>) {
+    install_cov_mem_hook(uc);
+    install_cov_code_hook(uc);
+    // Image-window write tracking (pool hygiene, as in
+    // runner::install_vma_hooks): records the image-window
+    // pages the guest writes so a pooled instance can
+    // restore their pristine bytes at the end of the case.
+    // Populates a field the fresh path never reads.
+    uc.add_mem_hook(
+        HookType::MEM_WRITE,
+        IMG_WINDOW.0 as u64,
+        (IMG_WINDOW.0 + IMG_WINDOW.1) as u64 - 1,
+        |uc, _mem_type, address, _size, _value| {
+            let page = (address as u32) & !(PAGE - 1);
+            let d = uc.get_data_mut();
+            if !d.img_dirty.contains(&page) {
+                d.img_dirty.push(page);
+            }
+            true
+        },
+    )
+    .ok();
+}
+
+fn install_cov_mem_hook(uc: &mut Unicorn<CCtx>) {
     // ---- invalid-memory hook: _run_cov's, verbatim ----
     // (reachable only outside the pre-mapped windows)
     uc.add_mem_hook(
@@ -234,12 +488,16 @@ pub fn run_cov_traced(
             if uc.mem_map(page as u64, PAGE as u64, Prot::ALL).is_err() {
                 return false;
             }
+            uc.get_data_mut().mapped.push(page);
             uc.mem_write(page as u64, &fill).ok();
             true
         },
     )
     .ok();
 
+}
+
+fn install_cov_code_hook(uc: &mut Unicorn<CCtx>) {
     // ---- code hook: hit recording + callee abstraction ----
     uc.add_code_hook(1, 0, |uc, address, _size| {
         let address = address as u32;
@@ -283,9 +541,12 @@ pub fn run_cov_traced(
                 } => {
                     for (regidx, off, data) in &writes {
                         let basev = uc.reg_read(REG_IDS[*regidx]).unwrap_or(0) as u32;
-                        uc.mem_write(basev.wrapping_add(*off) as u64, data).ok();
+                        let target = basev.wrapping_add(*off);
+                        note_host_write_cov(uc.get_data_mut(), target, data.len());
+                        uc.mem_write(target as u64, data).ok();
                     }
                     for (aaddr, data) in &abs_writes {
+                        note_host_write_cov(uc.get_data_mut(), *aaddr, data.len());
                         uc.mem_write(*aaddr as u64, data).ok();
                     }
                     uc.reg_write(RegisterARM::R0, ret as u64).ok();
@@ -301,15 +562,88 @@ pub fn run_cov_traced(
             .push((address, lr, pc_after, sp));
     })
     .ok();
+}
 
+/// Register setup + the run itself + result extraction
+/// (shared by the fresh path and the GQ item-2 pool).
+/// Returns the result and whether emu_start errored.
+fn cov_tail(
+    uc: &mut Unicorn<CCtx>,
+    addr: u32,
+    regs: &[u32; 13],
+) -> (((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>), bool) {
     for (i, rid) in REG_IDS.iter().enumerate() {
-        uc.reg_write(*rid, case.regs[i] as u64).ok();
+        uc.reg_write(*rid, regs[i] as u64).ok();
     }
     uc.reg_write(RegisterARM::SP, (VMA_STACK + 0x8000) as u64).ok();
     uc.reg_write(RegisterARM::LR, (VMA_SENTINEL | 1) as u64).ok();
-    let _ = uc.emu_start((addr | 1) as u64, VMA_SENTINEL as u64, 0, 40000);
+    let emu = uc.emu_start((addr | 1) as u64, VMA_SENTINEL as u64, 0, 40000);
     let pc = uc.reg_read(RegisterARM::PC).unwrap_or(0) as u32;
     let hits = std::mem::take(&mut uc.get_data_mut().hits);
     let out = std::mem::take(&mut uc.get_data_mut().out_trace);
-    ((pc == VMA_SENTINEL, hits), out)
+    (((pc == VMA_SENTINEL, hits), out), emu.is_err())
+}
+
+/// The fresh-instance implementation behind
+/// run_cov_traced: one new Unicorn instance per case,
+/// discarded after. As run_cov, plus the out-of-span hook
+/// trace (the abstraction points, in order) for parity
+/// debugging.
+fn run_cov_fresh(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    case: &CovCase,
+    opts: &CovOpts,
+) -> ((bool, HashSet<u32>), Vec<(u32, u32, u32, u32)>) {
+    let ctx = CCtx {
+        span_lo: opts.lo.unwrap_or(addr),
+        span_hi: addr + code.len() as u32,
+        call_model: opts.call_model.clone(),
+        calls: HashMap::new(),
+        hits: HashSet::new(),
+        out_trace: Vec::new(),
+        case: case.seed,
+        mapped: Vec::new(),
+        host_img: Vec::new(),
+        img_dirty: Vec::new(),
+    };
+    let mut uc = match Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx) {
+        Ok(u) => u,
+        Err(_) => return ((false, HashSet::new()), Vec::new()),
+    };
+    // _run_cov's map SET (image window + image + code
+    // overlay, RAM windows with their fills, stack, scratch,
+    // sentinel), mapped strictly largest-first, identical
+    // for every run (Task GQ item 1, issue #2523 — see
+    // runner::RAM_WINDOWS note); the regions do not overlap,
+    // so map order is not guest-visible.
+    uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .ok();
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok();
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok();
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok();
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .ok();
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL).ok();
+    uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
+    uc.mem_write(addr as u64, code).ok();
+    for (wbase, wsize) in RAM_WINDOWS {
+        if case.zero_ram {
+            uc.mem_write(wbase as u64, &vec![0u8; wsize as usize]).ok();
+        } else {
+            uc.mem_write(wbase as u64, &wincache::window(wbase, wsize, case.seed))
+                .ok();
+        }
+    }
+    uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
+    uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
+    apply_cov_pokes(&mut uc, opts, case.seed);
+
+    install_cov_hooks(&mut uc);
+
+    cov_tail(&mut uc, addr, &case.regs).0
 }
