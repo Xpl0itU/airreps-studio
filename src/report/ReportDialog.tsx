@@ -194,7 +194,7 @@ export function ReportHeaderButton() {
   return (
     <button
       type="button"
-      className="btn btn-ghost btn-sm -ml-1.5 !px-2 sm:ml-0 lg:!px-[11px]"
+      className="btn btn-ghost btn-sm -ml-1.5 !px-2 sm:ml-0 lg:!px-[11px] !h-10"
       aria-haspopup="dialog"
       aria-label={t("report.open")}
       title={t("report.open")}

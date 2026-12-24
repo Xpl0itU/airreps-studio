@@ -80,20 +80,12 @@ import {
   type HostEnv,
   type SerialEntry,
 } from "./lib/connectGuidance";
+import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
+import { useI18n } from "./i18n";
 import { readStore, writeStore } from "./util";
 import { reportLog } from "./report/sessionLog";
 
-export type TabId = "controls" | "eq" | "identity" | "firmware" | "lab";
-/** Every addressable tab (`?tab=lab` still deep-links to the tucked-away Advanced Lab). */
-export const TAB_IDS: TabId[] = [
-  "controls",
-  "eq",
-  "identity",
-  "firmware",
-  "lab",
-];
-/** The four friendly tabs shown in the main tab bar. */
-export const MAIN_TAB_IDS: TabId[] = ["controls", "eq", "identity", "firmware"];
+export { MAIN_TAB_IDS, TAB_IDS, type TabId };
 
 export type Chipset = "yfy" | "huilian" | "hr" | "bluetrum";
 export type ConnectTarget = "airoha" | "spp" | "ble" | "bridge";
@@ -297,7 +289,12 @@ interface SessionContextValue {
   toast(t: Omit<Toast, "id">): void;
   dismissToast(id: number): void;
   tab: TabId;
-  setTab(tab: TabId): void;
+  /** Page inside the current section (`?section=`), or null for its first page. */
+  section: string | null;
+  /** Opens a section, or a page inside it, at its top. Refused while firmware is written. */
+  setTab(tab: TabId, section?: string | null): void;
+  /** Back from a page inside a section. */
+  goUp(): void;
   modelsOpen: boolean;
   setModelsOpen(open: boolean): void;
   qcOpen: boolean;
@@ -312,6 +309,19 @@ interface SessionContextValue {
    * sends many requests: `act` checks the lock once, when the action starts.
    */
   isFotaLocked(): boolean;
+  /**
+   * Set just before an update restarts the earbuds, so the lost link is shown as a restart
+   * and not as a fault. Cleared by the next connection, or with `null`.
+   */
+  restarting: RestartNote | null;
+  expectRestart(note: Omit<RestartNote, "since"> | null): void;
+}
+
+export interface RestartNote {
+  /** The build that was installed, as shown to the user. */
+  build: string;
+  /** When the restart was requested (epoch ms). */
+  since: number;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -461,6 +471,10 @@ export function asBluetrum(s: Session): BluetrumSession {
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
+  // Messages are shown in the language of that moment without rebuilding every callback.
+  const tRef = useRef(t);
+  tRef.current = t;
   const [support] = useState<WebSerialSupport>(() => checkWebSerialSupport());
   const [bleSupport] = useState<WebSerialSupport>(() =>
     checkWebBluetoothSupport(),
@@ -497,15 +511,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const sessionSeq = useRef(0);
   const manualDisconnect = useRef(false);
   const autoDemoStarted = useRef(false);
-  const [tab, setTabState] = useState<TabId>(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get("tab");
-    if (fromUrl && (TAB_IDS as string[]).includes(fromUrl))
-      return fromUrl as TabId;
-    const saved = readStore("airreps.tab");
-    return saved && (TAB_IDS as string[]).includes(saved)
-      ? (saved as TabId)
-      : "controls";
-  });
   const [modelsOpen, setModelsOpen] = useState(false);
   const [qcOpen, setQcOpen] = useState(false);
   const [fotaLock, setFotaLockState] = useState(false);
@@ -515,19 +520,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setFotaLockState(locked);
   }, []);
   const isFotaLocked = useCallback(() => fotaLockRef.current, []);
+  const [restarting, setRestarting] = useState<RestartNote | null>(null);
+  const restartingRef = useRef<RestartNote | null>(null);
+  const expectRestart = useCallback((note: Omit<RestartNote, "since"> | null) => {
+    restartingRef.current = note && { ...note, since: Date.now() };
+    setRestarting(restartingRef.current);
+  }, []);
   const [lastChipset, setLastChipset] = useState<Chipset | null>(() => {
     const v = readStore("airreps.chipset");
     return v === "huilian" || v === "yfy" || v === "hr" || v === "bluetrum"
       ? v
       : null;
   });
-
-  const setTab = useCallback((t: TabId) => {
-    // Leaving the Firmware tab mid-update would hide progress and the Commit button.
-    if (fotaLockRef.current && t !== "firmware") return;
-    setTabState(t);
-    writeStore("airreps.tab", t);
-  }, []);
 
   const commitSession = useCallback((next: Session | null) => {
     sessionRef.current = next;
@@ -549,6 +553,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     [dismissToast],
   );
+
+  // Leaving the Firmware section mid-update would hide the progress, so it is refused.
+  const { place, go: setTab, up: goUp, guardLeaving } = useNavigation({
+    isLocked: isFotaLocked,
+    isConnected: () => sessionRef.current !== null && sessionRef.current.kind !== "demo",
+    onLeaveWarning: () =>
+      toast({ tone: "warning", title: tRef.current("nav.leaveTitle"), body: tRef.current("nav.leaveBody") }),
+  });
+  const { tab, section } = place;
 
   const pushLog = useCallback((entry: LogEntry) => {
     reportLog.packet(entry);
@@ -932,7 +945,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           reportLog.event("disconnect", manualDisconnect.current ? "by user" : "link dropped");
           commitSession(null);
           setPending({});
-          if (!manualDisconnect.current) {
+          // A restart at the end of an update is not a fault: Firmware shows what comes next.
+          if (!manualDisconnect.current && !restartingRef.current) {
             toast({
               tone: "warning",
               title: "Earbuds disconnected",
@@ -941,6 +955,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           }
         });
         commitSession(next);
+        expectRestart(null);
+        if (kind !== "demo") guardLeaving();
         reportLog.event("connect.ok", `${next.chipset} via ${next.kind}`);
         if (kind === "webserial" || kind === "webbluetooth" || kind === "bridge") {
           setLastChipset(next.chipset);
@@ -1011,7 +1027,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setConnecting(null);
       }
     },
-    [commitSession, connecting, host.os, isMacOs, pushLog, toast],
+    [commitSession, connecting, expectRestart, guardLeaving, host.os, isMacOs, pushLog, toast],
   );
 
   const disconnect = useCallback(async () => {
@@ -1346,7 +1362,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       toast,
       dismissToast,
       tab,
+      section,
       setTab,
+      goUp,
       modelsOpen,
       setModelsOpen,
       qcOpen,
@@ -1355,6 +1373,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       fotaLock,
       setFotaLock,
       isFotaLocked,
+      restarting,
+      expectRestart,
     }),
     [
       support,
@@ -1388,13 +1408,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       toast,
       dismissToast,
       tab,
+      section,
       setTab,
+      goUp,
       modelsOpen,
       qcOpen,
       lastChipset,
       fotaLock,
       setFotaLock,
       isFotaLocked,
+      restarting,
+      expectRestart,
     ],
   );
 

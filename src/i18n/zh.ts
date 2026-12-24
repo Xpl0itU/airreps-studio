@@ -1,4 +1,15 @@
+import { CONNECT2_ZH } from "./parts/connect2.zh";
+import { CONTROLS2_ZH } from "./parts/controls2.zh";
+import { DEVICE_ZH } from "./parts/device.zh";
+import { FIRMWARE2_ZH } from "./parts/firmware2.zh";
+import { HELP_ZH } from "./parts/help.zh";
+import { HOME_ZH } from "./parts/home.zh";
+import { OFFLINE_ZH } from "./parts/offline.zh";
 import { REPORT_ZH } from "./parts/report.zh";
+import { REPORTS2_ZH } from "./parts/reports2.zh";
+import { SETUPS_ZH } from "./parts/setups.zh";
+import { SHELL_ZH } from "./parts/shell.zh";
+import { SOUND_ZH } from "./parts/sound.zh";
 import type { MessageKey } from "./en";
 
 export const ZH: Record<MessageKey, string> = {
@@ -2097,4 +2108,15 @@ export const ZH: Record<MessageKey, string> = {
   "crash.retry": "重试",
   "crash.reload": "重新加载页面",
   ...REPORT_ZH,
+  ...SHELL_ZH,
+  ...HOME_ZH,
+  ...CONTROLS2_ZH,
+  ...SOUND_ZH,
+  ...FIRMWARE2_ZH,
+  ...CONNECT2_ZH,
+  ...HELP_ZH,
+  ...DEVICE_ZH,
+  ...SETUPS_ZH,
+  ...OFFLINE_ZH,
+  ...REPORTS2_ZH,
 };

@@ -3,11 +3,9 @@ import {
   ChevronDown,
   CircleHelp,
   Cpu,
-  Fingerprint,
   HardDriveDownload,
   Headphones,
   Laptop,
-  SlidersVertical,
   Smartphone,
   Terminal,
 } from "lucide-react";
@@ -26,39 +24,8 @@ import {
   CopyableValue,
 } from "./ConnectHelp";
 import { IosConnectChecklist } from "./IosConnectChecklist";
+import { StartGoals } from "../help/StartGoals";
 import "./ConnectPanel.css";
-
-const PILLARS: ReadonlyArray<{
-  icon: typeof HardDriveDownload;
-  tone: string;
-  titleKey: MessageKey;
-  bodyKey: MessageKey;
-}> = [
-  {
-    icon: HardDriveDownload,
-    tone: "coral",
-    titleKey: "connect.pillar1Title",
-    bodyKey: "connect.pillar1Body",
-  },
-  {
-    icon: SlidersVertical,
-    tone: "teal",
-    titleKey: "connect.pillar2Title",
-    bodyKey: "connect.pillar2Body",
-  },
-  {
-    icon: Headphones,
-    tone: "hl",
-    titleKey: "connect.pillar3Title",
-    bodyKey: "connect.pillar3Body",
-  },
-  {
-    icon: Fingerprint,
-    tone: "tb",
-    titleKey: "connect.pillar4Title",
-    bodyKey: "connect.pillar4Body",
-  },
-];
 
 const BLUEFY_APP_STORE =
   "https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055";
@@ -155,14 +122,7 @@ export function ConnectPanel() {
         ? ["connect.step1AndroidPairTitle", "connect.step1AndroidPairBody"]
         : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
 
-  const openFirmware = () => {
-    setTab("firmware");
-    requestAnimationFrame(() =>
-      document.getElementById("studio-tools")?.scrollIntoView({
-        behavior: "smooth",
-      }),
-    );
-  };
+  const openFirmware = () => setTab("firmware");
 
   return (
     <section className="studio-start" aria-labelledby="studio-headline">
@@ -376,20 +336,7 @@ export function ConnectPanel() {
         </div>
       </div>
 
-      <section
-        className="studio-pillars"
-        aria-label={t("connect.pillarsAria")}
-      >
-        {PILLARS.map(({ icon: Icon, tone, titleKey, bodyKey }) => (
-          <article key={titleKey} className="studio-pillar">
-            <span className={`studio-pillar-icon studio-tone-${tone}`}>
-              <Icon size={18} strokeWidth={1.75} />
-            </span>
-            <h2>{t(titleKey)}</h2>
-            <p>{t(bodyKey)}</p>
-          </article>
-        ))}
-      </section>
+      <StartGoals />
 
       <section className="studio-setup" aria-labelledby="setup-heading">
         <div className="studio-setup-head">

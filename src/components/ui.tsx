@@ -2,11 +2,14 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
   type ComponentType,
   type ReactNode,
 } from "react";
-import { Check, ChevronDown, LoaderCircle, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
+import { useI18n } from "../i18n";
+import { useTechNames } from "../techNames";
 import { cx } from "../util";
 
 export type IconType = ComponentType<{
@@ -68,6 +71,7 @@ export function Card({
   title,
   icon: Icon,
   eyebrow,
+  tech,
   actions,
   children,
   className,
@@ -76,12 +80,17 @@ export function Card({
   id?: string;
   title?: ReactNode;
   icon?: IconType;
+  /** A plain-language category. Protocol names belong in `tech`. */
   eyebrow?: ReactNode;
+  /** Setting numbers, key IDs, commands: shown only with "Show technical names" on. */
+  tech?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
 }) {
+  const showTech = useTechNames();
+  const over = eyebrow ?? (showTech ? tech : null);
   return (
     <section id={id} className={cx("card rise", className)}>
       {(title || actions) && (
@@ -93,9 +102,9 @@ export function Card({
               </span>
             )}
             <div className="min-w-0">
-              {eyebrow && <div className="eyebrow mb-1.5">{eyebrow}</div>}
+              {over && <div className="eyebrow mb-1.5">{over}</div>}
               {title && (
-                <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink max-sm:leading-snug max-sm:text-balance sm:truncate">
+                <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-ink max-sm:leading-snug max-sm:text-balance sm:truncate">
                   {title}
                 </h2>
               )}
@@ -232,6 +241,7 @@ export function Segmented<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       aria-busy={pending || undefined}
+      data-count={n}
       className={cx("seg", tall && "seg-tall", className)}
       style={pending ? { cursor: "progress" } : undefined}
     >
@@ -329,6 +339,7 @@ export function Modal({
   footer?: ReactNode;
   width?: number;
 }) {
+  const { t } = useI18n();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -369,7 +380,7 @@ export function Modal({
             type="button"
             className="icon-btn"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <X size={16} />
           </button>
@@ -396,6 +407,14 @@ export function Drawer({
   title: ReactNode;
   children: ReactNode;
 }) {
+  const { t } = useI18n();
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus();
+    return () => before?.focus?.();
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -419,14 +438,15 @@ export function Drawer({
         onClick={onClose}
       />
       <aside
+        ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={typeof title === "string" ? title : "Panel"}
-        className={cx(
-          "absolute top-0 right-0 flex h-full w-full max-w-[520px] flex-col border-l border-line bg-[#181818] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.3,0.7,0.4,1)]",
-          open ? "translate-x-0" : "translate-x-full",
-        )}
+        aria-label={typeof title === "string" ? title : undefined}
+        data-open={open}
+        className="sheet-panel outline-none"
       >
+        <span aria-hidden className="mx-auto mt-2.5 h-1 w-9 flex-none rounded-full bg-white/20 sm:hidden" />
         <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
           <h2 className="text-[16px] font-semibold tracking-[-0.01em]">
             {title}
@@ -435,7 +455,7 @@ export function Drawer({
             type="button"
             className="icon-btn"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <X size={16} />
           </button>
@@ -444,6 +464,296 @@ export function Drawer({
           {children}
         </div>
       </aside>
+    </div>
+  );
+}
+
+/** The panel for details and choices: from the right on a computer, from the bottom on a phone. */
+export const Sheet = Drawer;
+
+/** A card made of rows. */
+export function ListCard({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx("card list-card overflow-hidden", className)}>{children}</div>;
+}
+
+/** A row that opens something, or just states a fact when it has no `onClick`. */
+export function ListRow({
+  icon: Icon,
+  title,
+  sub,
+  value,
+  onClick,
+  href,
+  disabled,
+  trailing,
+  id,
+}: {
+  icon?: IconType;
+  title: ReactNode;
+  sub?: ReactNode;
+  /** The current state, right-aligned. */
+  value?: ReactNode;
+  onClick?: () => void;
+  href?: string;
+  disabled?: boolean;
+  /** Replaces the chevron, e.g. with a switch or a badge. */
+  trailing?: ReactNode;
+  id?: string;
+}) {
+  const body = (
+    <>
+      {Icon && (
+        <span className="tile-icon">
+          <Icon size={17} />
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] leading-tight font-medium text-ink">{title}</span>
+        {sub && <span className="mt-1 block text-[13px] leading-snug text-ink-3">{sub}</span>}
+      </span>
+      {value && <span className="max-w-[45%] flex-none text-end text-[13px] text-ink-3">{value}</span>}
+      {trailing ?? ((onClick || href) && <ChevronRight size={16} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />)}
+    </>
+  );
+  const cls = cx("list-row", !Icon && "list-row-plain");
+  if (href) {
+    return (
+      <a id={id} className={cls} href={href} target="_blank" rel="noreferrer">
+        {body}
+      </a>
+    );
+  }
+  if (!onClick) {
+    return (
+      <div id={id} className={cls}>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <button id={id} type="button" className={cls} onClick={onClick} disabled={disabled}>
+      {body}
+    </button>
+  );
+}
+
+/** On/off tile for Home. */
+export function Tile({
+  icon: Icon,
+  title,
+  state,
+  checked,
+  onChange,
+  pending,
+  disabled,
+}: {
+  icon: IconType;
+  title: string;
+  /** Under the title: "On", "Off", or why it can't be switched. */
+  state: string;
+  checked: boolean;
+  /** Without it the tile only shows a state. */
+  onChange?: (next: boolean) => void;
+  pending?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="tile" data-on={checked}>
+      <span className="tile-icon">
+        <Icon size={17} />
+      </span>
+      {onChange ? (
+        <span className="justify-self-end">
+          <Switch checked={checked} onChange={onChange} pending={pending} disabled={disabled} label={title} />
+        </span>
+      ) : (
+        <span />
+      )}
+      <span className="col-span-2 min-w-0 self-end">
+        <span className="block text-[14px] leading-tight font-medium text-ink">{title}</span>
+        <span className="mt-0.5 block text-[12.5px] text-ink-3">{state}</span>
+      </span>
+    </div>
+  );
+}
+
+/** One setting inside a card: words, then its control. `stack` puts the control underneath. */
+export function SettingRow({
+  id,
+  title,
+  help,
+  tech,
+  badge,
+  stack,
+  found,
+  children,
+}: {
+  id?: string;
+  title: ReactNode;
+  help?: ReactNode;
+  tech?: ReactNode;
+  badge?: ReactNode;
+  stack?: boolean;
+  /** Search landed here: light the row up once. */
+  found?: boolean;
+  children?: ReactNode;
+}) {
+  const showTech = useTechNames();
+  return (
+    <div id={id} className={cx("setting", stack && "setting-stack", found && "setting-found")}>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2 text-[15px] leading-tight font-medium text-ink">
+          {title}
+          {badge}
+        </div>
+        {help && <div className="mt-1 text-[13px] leading-snug text-ink-3">{help}</div>}
+        {showTech && tech && <div className="mt-1 font-mono text-[12px] text-ink-3">{tech}</div>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** A page inside a section. Its heading takes the focus, so screen readers announce it. */
+export function Subpage({
+  title,
+  intro,
+  onBack,
+  backLabel,
+  children,
+}: {
+  title: string;
+  intro?: ReactNode;
+  /** Leave out on wide layouts where the list stays visible. */
+  onBack?: () => void;
+  backLabel?: string;
+  children: ReactNode;
+}) {
+  const { t } = useI18n();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [title]);
+  return (
+    <div className="subpage grid min-w-0 grid-cols-1 gap-3 sm:gap-5">
+      <header>
+        {onBack && (
+          <button type="button" className="btn btn-ghost -ms-3 mb-1 !h-10 !px-2.5" onClick={onBack}>
+            <ChevronLeft size={18} aria-hidden className="rtl:rotate-180" /> {backLabel ?? t("common.back")}
+          </button>
+        )}
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="text-[20px] leading-tight font-semibold tracking-[-0.025em] outline-none lg:text-[26px]"
+        >
+          {title}
+        </h1>
+        {intro && <p className="mt-1.5 max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{intro}</p>}
+      </header>
+      {children}
+    </div>
+  );
+}
+
+/** The buttons a page is about: fixed above the tab bar on phones, in place on computers. */
+export function ActionBar({ children, label }: { children: ReactNode; label: string }) {
+  return (
+    <>
+      <div className="action-bar" role="group" aria-label={label}>
+        {children}
+      </div>
+      <div aria-hidden className="h-[66px] lg:hidden" />
+    </>
+  );
+}
+
+export interface MenuItem {
+  icon: IconType;
+  label: string;
+  onSelect: () => void;
+  disabled?: boolean;
+}
+
+/** A button with a short menu. Arrow keys move, Escape and a click elsewhere close it. */
+export function Menu({
+  label,
+  trigger,
+  triggerClassName,
+  items,
+  children,
+}: {
+  label: string;
+  trigger: ReactNode;
+  triggerClassName?: string;
+  items: MenuItem[];
+  /** Extra content above the items, such as the language picker. */
+  children?: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!open) return;
+    const items = () => Array.from(root.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not(:disabled)") ?? []);
+    items()[0]?.focus();
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+        return;
+      }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const all = items();
+      const at = all.indexOf(document.activeElement as HTMLElement);
+      all[(at + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return (
+    <div ref={root} className="relative flex-none">
+      <button
+        ref={button}
+        type="button"
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        className={triggerClassName ?? "icon-btn"}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {trigger}
+      </button>
+      {open && (
+        <div id={id} className="menu">
+          {children}
+          <div role="menu" aria-label={label} className="grid">
+            {items.map(({ icon: Icon, label: text, onSelect, disabled }) => (
+              <button
+                key={text}
+                type="button"
+                role="menuitem"
+                disabled={disabled}
+                className="menu-item"
+                onClick={() => {
+                  setOpen(false);
+                  onSelect();
+                }}
+              >
+                <Icon size={16} /> {text}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

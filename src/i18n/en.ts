@@ -1,4 +1,15 @@
+import { CONNECT2_EN } from "./parts/connect2.en";
+import { CONTROLS2_EN } from "./parts/controls2.en";
+import { DEVICE_EN } from "./parts/device.en";
+import { FIRMWARE2_EN } from "./parts/firmware2.en";
+import { HELP_EN } from "./parts/help.en";
+import { HOME_EN } from "./parts/home.en";
+import { OFFLINE_EN } from "./parts/offline.en";
 import { REPORT_EN } from "./parts/report.en";
+import { REPORTS2_EN } from "./parts/reports2.en";
+import { SETUPS_EN } from "./parts/setups.en";
+import { SHELL_EN } from "./parts/shell.en";
+import { SOUND_EN } from "./parts/sound.en";
 
 /** English is the source of every text and the fallback for a missing translation. */
 export const EN = {
@@ -2200,6 +2211,17 @@ export const EN = {
   "crash.retry": "Try again",
   "crash.reload": "Reload page",
   ...REPORT_EN,
+  ...SHELL_EN,
+  ...HOME_EN,
+  ...CONTROLS2_EN,
+  ...SOUND_EN,
+  ...FIRMWARE2_EN,
+  ...CONNECT2_EN,
+  ...HELP_EN,
+  ...DEVICE_EN,
+  ...SETUPS_EN,
+  ...OFFLINE_EN,
+  ...REPORTS2_EN,
 } as const;
 
 export type MessageKey = keyof typeof EN;
