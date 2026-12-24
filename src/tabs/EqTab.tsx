@@ -30,7 +30,6 @@ import {
 import { Button, Card, Modal, RangeSlider, Segmented, Switch, type SegOption } from "../components/ui";
 import { EqGraph, MiniCurve, VerticalFader } from "../components/EqGraph";
 import { rankPresetsByMatch } from "../lib/eqMatch";
-import { SoundCheckCard } from "../components/SoundCheckCard";
 import { PersonalTuningCard, usePersonalTuning } from "../components/PersonalTuningCard";
 import { FindMySoundCard } from "../components/FindMySoundCard";
 import { applyTuningLayer } from "../lib/personalTuning";
@@ -475,8 +474,6 @@ export function EqTab() {
           }}
         />
       </div>
-
-      <SoundCheckCard bands={appliedBands} connected={canApply} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Earbuds */}

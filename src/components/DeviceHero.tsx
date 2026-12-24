@@ -22,7 +22,6 @@ import {
   useBatteryHistory,
   useDrainEstimate,
 } from "./BatteryHistory";
-import { SetupGuideReopenLink } from "./SetupGuide";
 import { Button } from "./ui";
 import {
   BatteryRing,
@@ -101,9 +100,9 @@ export function DeviceHero() {
     act,
     pending,
     setModelsOpen,
+    setTab,
     refreshBattery,
     patchHrInfo,
-    setQcOpen,
     fotaLock,
   } = useSession();
   const { t } = useI18n();
@@ -637,7 +636,6 @@ export function DeviceHero() {
           <span className="hidden items-center gap-1 text-ink-3 xl:inline-flex">
             · <BadgeCheck size={13} className="text-ok" /> {view.verifiedLabel}
           </span>
-          <SetupGuideReopenLink />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {findMe && (
@@ -657,7 +655,7 @@ export function DeviceHero() {
             size="sm"
             variant="teal"
             icon={Share2}
-            onClick={() => setQcOpen(true)}
+            onClick={() => setTab("identity", "card")}
           >
             {t("hero.shareQcCard")}
           </Button>

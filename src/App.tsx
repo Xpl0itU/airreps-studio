@@ -50,7 +50,7 @@ const EqTab = lazyView(() => import("./tabs/EqTab").then((m) => m.EqTab));
 const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab));
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
-const QcCardModal = lazyView(() => import("./components/QcCard").then((m) => m.QcCardModal));
+const BatteryRecorder = lazyView(() => import("./device/battery").then((m) => m.BatteryRecorder));
 
 const TABS: Record<TabId, { labelKey: MessageKey; icon: IconType; needsDevice: boolean }> = {
   home: { labelKey: "tabs.home", icon: House, needsDevice: false },
@@ -408,7 +408,6 @@ function Shell() {
   const {
     session,
     modelsOpen,
-    qcOpen,
     setTab,
     tab,
     fotaLock,
@@ -506,9 +505,11 @@ function Shell() {
       <OnceOpened open={modelsOpen}>
         <ModelsDrawer />
       </OnceOpened>
-      <OnceOpened open={qcOpen}>
-        <QcCardModal />
-      </OnceOpened>
+      {session && (
+        <Suspense fallback={null}>
+          <BatteryRecorder />
+        </Suspense>
+      )}
       <ReportHost />
       <Toasts aboveTabBar={!start} />
     </>

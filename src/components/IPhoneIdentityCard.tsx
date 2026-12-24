@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import {
+  ChevronDown,
   CircleCheck,
   CircleHelp,
   CircleX,
   Lock,
   ScanSearch,
-  ShieldCheck,
-  Smartphone,
   TriangleAlert,
   Wrench,
 } from "lucide-react";
@@ -16,7 +15,7 @@ import {
   rememberIdentityCheck,
   useIdentityCheck,
 } from "../identityCheckStore";
-import { useI18n, type MessageKey } from "../i18n";
+import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
@@ -37,7 +36,8 @@ import {
 } from "../lib/iphoneIdentity";
 import { YFY_NVKEY } from "../lib/yfy";
 import { ReportThisButton } from "../report/ReportDialog";
-import { asYfy, errorMessage, useSession, type YfySession } from "../session";
+import { asYfy, errorMessage, useSession, type Session, type YfySession } from "../session";
+import { useTechNames } from "../techNames";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";
 
@@ -52,9 +52,6 @@ const RECORD_LABEL: Record<IdentityRecordId, MessageKey> = {
   extra: "identity.check.rec.extra",
 };
 
-/** Where the Apple mode hint scrolls to. */
-export const IDENTITY_CHECK_ID = "iphone-identity-check";
-
 const byteHex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
 
 /** One bud's answer for one record. Serial and build-number values are never available here. */
@@ -67,10 +64,11 @@ function RecordCell({
   record: IdentityRecordResult | undefined;
   bud: BudIdentity | null;
   rules: IdentityRules;
-  /** What to say when this bud has no result: not checked yet, or not reached. */
+  /** What to say when this bud was not reached. */
   empty: string;
 }) {
   const { t } = useI18n();
+  const techNames = useTechNames();
   if (!record || !bud) {
     return (
       <span className="text-ink-3" title={empty}>
@@ -105,9 +103,8 @@ function RecordCell({
       Icon = TriangleAlert;
       tone = "text-warn";
     }
-    text = t(off ? "identity.check.cellModeOff" : "identity.check.cellModeOn", {
-      hex: byteHex(bud.mode),
-    });
+    text = t(off ? "identity.check.cellModeOff" : "identity.check.cellModeOn");
+    if (techNames) text += ` · ${byteHex(bud.mode)}`;
   } else if (record.id === "model" && bud.model) {
     text = bud.model;
   } else {
@@ -125,7 +122,7 @@ function RecordCell({
       )}
       <span
         className={cx(
-          "font-mono text-[12px]",
+          "text-[13px]",
           record.state === "present"
             ? "text-ink"
             : record.state === "missing" && !optional
@@ -159,14 +156,15 @@ function Verdict({
   onEnableAppleMode: () => void;
 }) {
   const { t, locale } = useI18n();
+  const techNames = useTechNames();
   const partnerChecked = result.partnerStatus === "checked";
   const buds: Array<[string, BudIdentity | null]> = [
     [t("identity.check.colConnected"), result.connected],
     [t("identity.check.colPartner"), result.partner],
   ];
   const recordName = (key: number) => {
-    const id = IDENTITY_RECORDS.find((r) => r.key === key)?.id;
-    return id ? `${t(RECORD_LABEL[id])} (${hex16(key)})` : hex16(key);
+    const id = IDENTITY_RECORDS.find((r) => r.key === key)!.id;
+    return techNames ? `${t(RECORD_LABEL[id])} (${hex16(key)})` : t(RECORD_LABEL[id]);
   };
 
   // What was found, per bud. Record names only: there are no values to show.
@@ -382,7 +380,7 @@ function Verdict({
 }
 
 /**
- * "iPhone identity check" for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705): reads whether
+ * iPhone says "Unknown"? For Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705): reads whether
  * the eight records iOS depends on are stored on each bud and whether Apple mode is on, and
  * offers a guarded one-click `0xFB00 = 0x01` repair on ULTRA when only Apple mode is off.
  * Rendered only for models the finding is verified on (see `iphoneIdentityCheckApplies`).
@@ -391,15 +389,14 @@ export function IPhoneIdentityCard({
   session,
   project,
   partnerFirmwareVersion,
-  className,
 }: {
   session: YfySession;
   project?: string | null;
   partnerFirmwareVersion?: string | null;
-  className?: string;
 }) {
   const { act, pending, fotaLock, isFotaLocked, patchInfo } = useSession();
   const { t } = useI18n();
+  const techNames = useTechNames();
   const result = useIdentityCheck(session.id);
   const [repairing, setRepairing] = useState(false);
   const [repairDone, setRepairDone] = useState(false);
@@ -492,74 +489,67 @@ export function IPhoneIdentityCard({
     }
   };
 
-  const notChecked = t("identity.check.cellNotChecked");
-  const partnerEmpty = result ? t("identity.check.cellNotReached") : notChecked;
-
   return (
-    <Card
-      id={IDENTITY_CHECK_ID}
-      icon={Smartphone}
-      eyebrow={t("identity.check.eyebrow")}
-      title={t("identity.check.title")}
-      className={cx("scroll-mt-20", className)}
-      actions={
-        <span className="badge badge-ok">
-          <ShieldCheck size={12} /> {t("lab.readOnly")}
-        </span>
-      }
-    >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="min-w-0">
-          <p className="text-[13.5px] leading-relaxed text-ink-2">{t("identity.check.intro")}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Button
-              variant={result ? "secondary" : "primary"}
-              icon={ScanSearch}
-              loading={pending.identityCheck}
-              disabled={repairing || pending.identityCheck || fotaLock}
-              onClick={() => void run()}
-            >
-              {t(result ? "identity.check.rerun" : "identity.check.run")}
-            </Button>
-            <span className="text-[12.5px] text-ink-3">{t("identity.check.hint")}</span>
+    <>
+      <Card>
+        {!result && (
+          <p className="mb-4 text-[14.5px] leading-relaxed text-ink-2">{t("identity.check.intro")}</p>
+        )}
+        {result && (
+          <div className="mb-4" role="status">
+            <Verdict
+              result={result}
+              rules={rules}
+              project={resolvedProject}
+              repairEligibility={repairEligibility}
+              repairing={repairing}
+              repairDone={repairDone}
+              repairDisabled={repairing || pending.identityCheck || fotaLock}
+              onEnableAppleMode={() => void runEnableAppleMode()}
+            />
           </div>
-          {result && (
-            <div className="mt-5" role="status">
-              <Verdict
-                result={result}
-                rules={rules}
-                project={resolvedProject}
-                repairEligibility={repairEligibility}
-                repairing={repairing}
-                repairDone={repairDone}
-                repairDisabled={repairing || pending.identityCheck || fotaLock}
-                onEnableAppleMode={() => void runEnableAppleMode()}
-              />
+        )}
+        {repairError !== null && (
+          <div className="notice notice-bad mb-4" role="alert">
+            <TriangleAlert size={17} className="mt-0.5 flex-none" />
+            <div className="min-w-0">
+              <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
+              {repairError && <div className="mt-0.5 opacity-85">{repairError}</div>}
             </div>
-          )}
-          {repairError !== null && (
-            <div className="notice notice-bad mt-3" role="alert">
-              <TriangleAlert size={17} className="mt-0.5 flex-none" />
-              <div className="min-w-0">
-                <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
-                {repairError && <div className="mt-0.5 opacity-85">{repairError}</div>}
-              </div>
-            </div>
-          )}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+          <Button
+            variant={result ? "secondary" : "primary"}
+            className="max-sm:w-full"
+            icon={ScanSearch}
+            loading={pending.identityCheck}
+            disabled={repairing || pending.identityCheck || fotaLock}
+            onClick={() => void run()}
+          >
+            {t(result ? "identity.check.rerun" : "identity.check.run")}
+          </Button>
+          <span className="text-[13px] text-ink-3">{t("identity.check.hint")}</span>
         </div>
+      </Card>
 
-        <div className="min-w-0">
-          <div className="well overflow-x-auto">
-            <table className="w-full border-collapse text-left text-[13px]">
+      {result && (
+        <details className="card group">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 text-[15px] font-medium sm:px-5 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">{t("identity.check.details")}</span>
+            <ChevronDown size={17} aria-hidden className="flex-none text-ink-3 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="overflow-x-auto border-t border-line">
+            <table className="w-full border-collapse text-start text-[14px]">
               <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="eyebrow px-3.5 py-3 !leading-snug">
+                <tr className="border-b border-line text-[12.5px] text-ink-3">
+                  <th scope="col" className="py-2.5 ps-4 pe-2 text-start font-medium sm:ps-5">
                     {t("identity.check.colRecord")}
                   </th>
-                  <th scope="col" className="eyebrow px-2 py-3 !leading-snug">
+                  <th scope="col" className="px-2 py-2.5 text-start font-medium">
                     {t("identity.check.colConnected")}
                   </th>
-                  <th scope="col" className="eyebrow py-3 pr-3.5 pl-2 !leading-snug">
+                  <th scope="col" className="py-2.5 ps-2 pe-4 text-start font-medium sm:pe-5">
                     {t("identity.check.colPartner")}
                   </th>
                 </tr>
@@ -567,26 +557,24 @@ export function IPhoneIdentityCard({
               <tbody className="divide-y divide-line">
                 {IDENTITY_RECORDS.map(({ key, id }, i) => (
                   <tr key={key}>
-                    <th scope="row" className="px-3.5 py-2.5 font-normal">
-                      <span className="text-ink-2">{t(RECORD_LABEL[id])}</span>{" "}
-                      <span className="font-mono text-[11px] whitespace-nowrap text-ink-3 opacity-80">
-                        {hex16(key)}
-                      </span>
+                    <th scope="row" className="py-2.5 ps-4 pe-2 text-start font-normal text-ink-2 sm:ps-5">
+                      {t(RECORD_LABEL[id])}
+                      {techNames && <span className="ms-2 font-mono text-[12px] text-ink-3">{hex16(key)}</span>}
                     </th>
                     <td className="px-2 py-2.5">
                       <RecordCell
-                        record={result?.connected.records[i]}
-                        bud={result?.connected ?? null}
+                        record={result.connected.records[i]}
+                        bud={result.connected}
                         rules={rules}
-                        empty={notChecked}
+                        empty={t("identity.check.cellNotReached")}
                       />
                     </td>
-                    <td className="py-2.5 pr-3.5 pl-2">
+                    <td className="py-2.5 ps-2 pe-4 sm:pe-5">
                       <RecordCell
-                        record={result?.partner?.records[i]}
-                        bud={result?.partner ?? null}
+                        record={result.partner?.records[i]}
+                        bud={result.partner ?? null}
                         rules={rules}
-                        empty={partnerEmpty}
+                        empty={t("identity.check.cellNotReached")}
                       />
                     </td>
                   </tr>
@@ -594,12 +582,23 @@ export function IPhoneIdentityCard({
               </tbody>
             </table>
           </div>
-          <p className="mt-2.5 flex items-start gap-2 text-[12px] leading-snug text-ink-3">
-            <Lock size={12} className="mt-0.5 flex-none" />
+          <p className="flex items-start gap-2 border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-3 sm:px-5">
+            <Lock size={13} aria-hidden className="mt-0.5 flex-none" />
             <span>{t("identity.check.valuesHidden")}</span>
           </p>
-        </div>
-      </div>
-    </Card>
+        </details>
+      )}
+    </>
   );
+}
+
+/** What the check found, short enough for the row that opens it. */
+export function iphoneRowState(
+  session: Session,
+  result: IphoneIdentityResult | null,
+  t: I18nContextValue["t"],
+): string | undefined {
+  if (result?.verdict === "ok") return t("identity.check.rowOk");
+  if (session.chipset === "yfy" && session.info.appleModeOff) return t("identity.check.rowModeOff");
+  return result && result.verdict !== "inconclusive" ? t("identity.check.rowProblem") : undefined;
 }

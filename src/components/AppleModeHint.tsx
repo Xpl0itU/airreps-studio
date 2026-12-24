@@ -4,7 +4,6 @@ import { describeSession } from "../deviceView";
 import { useI18n } from "../i18n";
 import { canRepairAppleModeOn } from "../lib/iphoneIdentity";
 import { useSession } from "../session";
-import { IDENTITY_CHECK_ID } from "./IPhoneIdentityCard";
 import { Button } from "./ui";
 
 /**
@@ -29,12 +28,7 @@ export function AppleModeHint() {
           <Button
             size="sm"
             variant="secondary"
-            onClick={() => {
-              setTab("identity");
-              requestAnimationFrame(() =>
-                document.getElementById(IDENTITY_CHECK_ID)?.scrollIntoView(),
-              );
-            }}
+            onClick={() => setTab("identity", "iphone")}
           >
             {t("appleModeHint.open")}
           </Button>

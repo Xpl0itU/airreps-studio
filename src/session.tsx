@@ -298,8 +298,6 @@ interface SessionContextValue {
   goUp(): void;
   modelsOpen: boolean;
   setModelsOpen(open: boolean): void;
-  qcOpen: boolean;
-  setQcOpen(open: boolean): void;
   /** Chipset detected on the last real connection, for friendlier copy. */
   lastChipset: Chipset | null;
   /** True while a firmware update is writing / staged / committing: tabs, writes and disconnect are locked. */
@@ -513,7 +511,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const manualDisconnect = useRef(false);
   const autoDemoStarted = useRef(false);
   const [modelsOpen, setModelsOpen] = useState(false);
-  const [qcOpen, setQcOpen] = useState(false);
   const [fotaLock, setFotaLockState] = useState(false);
   const fotaLockRef = useRef(false);
   const setFotaLock = useCallback((locked: boolean) => {
@@ -1045,7 +1042,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     manualDisconnect.current = true;
     commitSession(null);
     setPending({});
-    setQcOpen(false);
     try {
       if (s.chipset === "huilian") await s.hl.close();
       else if (s.chipset === "hr") await s.hr.close();
@@ -1368,8 +1364,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       goUp,
       modelsOpen,
       setModelsOpen,
-      qcOpen,
-      setQcOpen,
       lastChipset,
       fotaLock,
       setFotaLock,
@@ -1413,7 +1407,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setTab,
       goUp,
       modelsOpen,
-      qcOpen,
       lastChipset,
       fotaLock,
       setFotaLock,

@@ -43,9 +43,12 @@ export function pruneHistory(
   return fresh.length > maxPoints ? fresh.slice(fresh.length - maxPoints) : fresh;
 }
 
+/** An unchanged reading is stored again after this long: "still 80 %" is news by then. */
+export const HISTORY_REPEAT_MS = 15 * 60_000;
+
 /**
- * Append a reading. Returns the same array when nothing changed: readings with no
- * level at all, readings identical to the last one, and out-of-order readings are skipped.
+ * Append a reading. Returns the same array when there is nothing to add: readings with no
+ * level at all, repeats of the last one, and out-of-order readings are skipped.
  */
 export function appendBatteryPoint(
   points: BatteryPoint[],
@@ -54,7 +57,9 @@ export function appendBatteryPoint(
 ): BatteryPoint[] {
   if (point.l === null && point.r === null && point.c === null) return points;
   const last = points[points.length - 1];
-  if (last && (point.t < last.t || sameReading(last, point))) return points;
+  if (last && (point.t < last.t || (sameReading(last, point) && point.t - last.t < HISTORY_REPEAT_MS))) {
+    return points;
+  }
   return pruneHistory([...points, point], point.t, opts.maxAgeMs, opts.maxPoints);
 }
 
@@ -240,6 +245,52 @@ export function estimateBudsDrain(points: BatteryPoint[]): DrainEstimate | null 
   );
   if (!est.length) return null;
   return est.reduce((a, b) => (b.hoursLeft < a.hoursLeft ? b : a));
+}
+
+export interface DrainComparison {
+  /** Percentage points per hour, measured over the same stretch of time. */
+  left: number;
+  right: number;
+  /** The side that clearly drains faster; null when both are about the same. */
+  faster: "l" | "r" | null;
+}
+
+export const COMPARE_MIN_SPAN_MS = 30 * 60_000;
+/** The faster side must have dropped at least this much, or the comparison means nothing. */
+export const COMPARE_MIN_DROP = 8;
+/** One earbud always works a little harder, so a small difference is not worth a warning. */
+export const COMPARE_MIN_DIFFERENCE = 5;
+export const COMPARE_MIN_RATIO = 1.4;
+
+/**
+ * Compares both sides over the latest stretch in which neither was charging and both told
+ * their level. Null until there is enough data to say anything.
+ */
+export function compareDrain(points: BatteryPoint[]): DrainComparison | null {
+  const run: Array<{ t: number; l: number; r: number }> = [];
+  for (let i = points.length - 1; i >= 0; i--) {
+    const { t, l, r, chL, chR } = points[i];
+    if (chL === true || chR === true) break;
+    if (l === null || r === null) continue;
+    const next = run[0];
+    if (next && (l < next.l || r < next.r || next.t - t > DRAIN_MAX_GAP_MS)) break;
+    run.unshift({ t, l, r });
+  }
+  if (run.length < 2) return null;
+  const first = run[0];
+  const last = run[run.length - 1];
+  const span = last.t - first.t;
+  const left = first.l - last.l;
+  const right = first.r - last.r;
+  if (span < COMPARE_MIN_SPAN_MS || Math.max(left, right) < COMPARE_MIN_DROP) return null;
+  // Many earbuds only tell their level in steps of 5 or 10, which alone makes a difference.
+  const step = [10, 5].find((n) => run.every((p) => p.l % n === 0 && p.r % n === 0)) ?? 1;
+  const difference = Math.abs(left - right);
+  const uneven =
+    difference >= Math.max(COMPARE_MIN_DIFFERENCE, 2 * step) &&
+    Math.max(left, right) >= COMPARE_MIN_RATIO * Math.min(left, right);
+  const hours = span / 3_600_000;
+  return { left: left / hours, right: right / hours, faster: uneven ? (left > right ? "l" : "r") : null };
 }
 
 /** Split an estimate into whole hours and minutes (at least one minute) for display. */

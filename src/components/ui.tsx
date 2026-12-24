@@ -603,6 +603,7 @@ export function ListRow({
   href,
   disabled,
   trailing,
+  current,
   id,
 }: {
   icon?: IconType;
@@ -615,6 +616,8 @@ export function ListRow({
   disabled?: boolean;
   /** Replaces the chevron, e.g. with a switch or a badge. */
   trailing?: ReactNode;
+  /** Wide layouts: the page of this row is open next to the list. */
+  current?: boolean;
   id?: string;
 }) {
   const body = (
@@ -632,7 +635,7 @@ export function ListRow({
       {trailing ?? ((onClick || href) && <ChevronRight size={16} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />)}
     </>
   );
-  const cls = cx("list-row", !Icon && "list-row-plain");
+  const cls = cx("list-row", !Icon && "list-row-plain", current && "!bg-white/[0.07]");
   if (href) {
     return (
       <a id={id} className={cls} href={href} target="_blank" rel="noreferrer">
@@ -648,7 +651,7 @@ export function ListRow({
     );
   }
   return (
-    <button id={id} type="button" className={cls} onClick={onClick} disabled={disabled}>
+    <button id={id} type="button" className={cls} onClick={onClick} disabled={disabled} aria-current={current ? "page" : undefined}>
       {body}
     </button>
   );
@@ -760,7 +763,7 @@ export function Subpage({
         <h1
           ref={heading}
           tabIndex={-1}
-          className="text-[20px] leading-tight font-semibold tracking-[-0.025em] outline-none lg:text-[26px]"
+          className="text-[20px] leading-tight font-semibold tracking-[-0.025em] !outline-none lg:text-[26px]"
         >
           {title}
         </h1>

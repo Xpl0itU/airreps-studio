@@ -116,7 +116,6 @@ import {
 } from "../components/HuilianFotaCard";
 import { HrFotaCard, type HrCatalogPackage } from "../components/HrFotaCard";
 import { BluetrumFotaCard } from "../components/BluetrumFotaCard";
-import { SettingsBackupCard } from "../components/SettingsBackupCard";
 import { PostFlashChecklist } from "../components/PostFlashChecklist";
 import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
@@ -3301,8 +3300,6 @@ export function FirmwareTab() {
         </Card>
       </div>
       )}
-
-      {yfy && <SettingsBackupCard />}
     </div>
   );
 }

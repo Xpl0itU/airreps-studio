@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import {
   DRAIN_MAX_GAP_MS,
   appendBatteryPoint,
+  compareDrain,
   estimateBudsDrain,
+  estimateDrain,
   loadBatteryHistory,
   recordBatteryReading,
   saveBatteryHistory,
   splitHoursMinutes,
   type BatteryPoint,
+  type DrainComparison,
   type DrainEstimate,
 } from "../lib/batteryHistory";
 import { Button, Segmented, type SegOption } from "./ui";
@@ -23,6 +26,9 @@ const SERIES = [
 
 type SeriesKey = (typeof SERIES)[number]["key"];
 
+/** History of pairs without a stable key, kept until the page is closed. */
+const inMemory = new Map<string, BatteryPoint[]>();
+
 /**
  * Record each battery reading the app already has, per device, and return the history.
  * Readings only change when the earbuds report something, so this adds no radio traffic.
@@ -36,7 +42,7 @@ export function useBatteryHistory(
 ): [BatteryPoint[], () => void] {
   const [points, setPoints] = useState<BatteryPoint[]>([]);
   useEffect(() => {
-    setPoints(deviceKey && persist ? loadBatteryHistory(deviceKey) : []);
+    setPoints(!deviceKey ? [] : persist ? loadBatteryHistory(deviceKey) : (inMemory.get(deviceKey) ?? []));
   }, [deviceKey, persist]);
 
   const sig = reading
@@ -46,13 +52,18 @@ export function useBatteryHistory(
     if (!deviceKey || !reading) return;
     const point = { t: readAt > 0 ? readAt : Date.now(), ...reading };
     if (persist) setPoints(recordBatteryReading(deviceKey, point));
-    else setPoints((prev) => appendBatteryPoint(prev, point));
+    else {
+      const next = appendBatteryPoint(inMemory.get(deviceKey) ?? [], point);
+      inMemory.set(deviceKey, next);
+      setPoints(next);
+    }
     // `sig` captures every field of `reading`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deviceKey, sig, readAt, persist]);
 
   const clear = () => {
     if (deviceKey && persist) saveBatteryHistory(deviceKey, []);
+    if (deviceKey) inMemory.delete(deviceKey);
     setPoints([]);
   };
   return [points, clear];
@@ -88,6 +99,59 @@ export function DrainSummary({ estimate }: { estimate: DrainEstimate }) {
         time: fmt(estimate.hoursLeft),
       })}
     </span>
+  );
+}
+
+const rateText = (rate: number) => rate.toFixed(rate < 10 ? 1 : 0);
+
+/** The words above the chart: time left, each side's drain, and whether one side is worse. */
+function DrainText({
+  points,
+  estimate,
+  comparison,
+  charging,
+}: {
+  points: BatteryPoint[];
+  estimate: DrainEstimate | null;
+  comparison: DrainComparison | null;
+  charging: boolean;
+}) {
+  const { t } = useI18n();
+  const fmt = useFormatDuration();
+  if (charging) return <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.charging")}</p>;
+  if (!estimate) return <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.noEstimate")}</p>;
+  const sides = (["l", "r"] as const).flatMap((side) => {
+    const drain = estimateDrain(points, side);
+    return drain ? [{ side, drain }] : [];
+  });
+  return (
+    <div className="grid gap-3">
+      <p className="text-[17px] leading-snug font-semibold tracking-[-0.015em]">
+        {t("battHist.left", { time: fmt(estimate.hoursLeft) })}
+      </p>
+      {sides.length === 2 && (
+        <ul className="grid gap-1 text-[14px] text-ink-2">
+          {sides.map(({ side, drain }) => (
+            <li key={side}>
+              {t(side === "l" ? "battHist.sideLeft" : "battHist.sideRight", {
+                rate: rateText(drain.ratePerHour),
+                time: fmt(drain.hoursLeft),
+              })}
+            </li>
+          ))}
+        </ul>
+      )}
+      {comparison && (
+        <p className={cx("text-[13px] leading-relaxed", comparison.faster ? "notice notice-warn" : "text-ink-3")}>
+          {comparison.faster
+            ? t(comparison.faster === "l" ? "battHist.unevenLeft" : "battHist.unevenRight", {
+                left: rateText(comparison.left),
+                right: rateText(comparison.right),
+              })
+            : t("battHist.even")}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -156,7 +220,7 @@ function formatTick(t: number, range: RangeId): string {
 }
 
 const W = 600;
-const H = 140;
+const H = 150;
 
 export function BatteryHistoryPanel({
   points,
@@ -172,10 +236,10 @@ export function BatteryHistoryPanel({
   now: number;
 }) {
   const { t } = useI18n();
-  const fmt = useFormatDuration();
   const [range, setRange] = useState<RangeId>("day");
   const [hover, setHover] = useState<number | null>(null);
   const plotRef = useRef<HTMLDivElement>(null);
+  const comparison = useMemo(() => compareDrain(points), [points]);
   const rangeOptions: SegOption<RangeId>[] = [
     { value: "day", label: t("battHist.range24h") },
     { value: "week", label: t("battHist.range7d") },
@@ -204,32 +268,12 @@ export function BatteryHistoryPanel({
   };
 
   return (
-    <div className="grid gap-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="eyebrow mb-1.5">{t("battHist.title")}</div>
-          <div className="text-[13px] text-ink-2">
-            {charging
-              ? t("battHist.charging")
-              : estimate
-                ? t("battHist.drainLong", {
-                    rate: estimate.ratePerHour.toFixed(estimate.ratePerHour < 10 ? 1 : 0),
-                    time: fmt(estimate.hoursLeft),
-                  })
-                : t("battHist.noEstimate")}
-          </div>
-        </div>
-        <Segmented
-          options={rangeOptions}
-          value={range}
-          onChange={setRange}
-          label={t("battHist.rangeAria")}
-          className="w-[11rem]"
-        />
-      </div>
+    <div className="grid gap-4">
+      <DrainText points={points} estimate={estimate} comparison={comparison} charging={charging} />
+      <Segmented options={rangeOptions} value={range} onChange={setRange} label={t("battHist.rangeAria")} />
 
       {/* Legend: always present, values in text ink beside the colour swatch. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-ink-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-ink-2">
         {series.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
             <svg width="16" height="6" aria-hidden>
@@ -252,22 +296,25 @@ export function BatteryHistoryPanel({
       </div>
 
       {visible.length === 0 && points.length === 0 ? (
-        <div className="well px-4 py-6 text-center text-[12.5px] text-ink-3">
+        <div className="well px-4 py-6 text-center text-[13px] text-ink-3">
           {t("battHist.empty")}
         </div>
       ) : (
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2">
-          <div className="relative h-[140px] w-7 text-right font-mono text-[10.5px] text-ink-3" aria-hidden>
+        <div dir="ltr" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 pt-1.5">
+          <div className="relative h-[150px] w-7 text-right font-mono text-[12px] text-ink-3" aria-hidden>
             <span className="absolute top-0 right-0 -translate-y-1/2">100</span>
             <span className="absolute top-1/2 right-0 -translate-y-1/2">50</span>
             <span className="absolute bottom-0 right-0 translate-y-1/2">0</span>
           </div>
           <div
             ref={plotRef}
-            className="relative h-[140px] touch-none"
+            // Sideways drags read the chart, up and down scrolls the page.
+            className="relative h-[150px] touch-pan-y"
             onPointerMove={onMove}
             onPointerDown={onMove}
-            onPointerLeave={() => setHover(null)}
+            // A finger leaves the screen to read what it found.
+            onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
+            onPointerCancel={() => setHover(null)}
           >
             <svg
               viewBox={`0 0 ${W} ${H}`}
@@ -349,17 +396,18 @@ export function BatteryHistoryPanel({
             )}
           </div>
           <div />
-          <div className="mt-1.5 flex justify-between font-mono text-[10.5px] text-ink-3" aria-hidden>
+          <div className="mt-2 flex justify-between text-[12px] text-ink-3" aria-hidden>
             <span>{formatTick(start, range)}</span>
+            <span>{formatTick((start + end) / 2, range)}</span>
             <span>{t("battHist.now")}</span>
           </div>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-3">
-        <span>{t("battHist.passiveNote", { n: points.length })}</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] leading-relaxed text-ink-3">
+        <span className="max-w-[56ch]">{t("battHist.passiveNote")}</span>
         {points.length > 0 && (
-          <Button size="sm" variant="ghost" onClick={onClear} className="!h-7 !px-2 text-[12px]">
+          <Button size="sm" variant="ghost" onClick={onClear} className="-mx-3">
             {t("battHist.clear")}
           </Button>
         )}

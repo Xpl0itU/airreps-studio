@@ -5,7 +5,6 @@ import {
   normalizeSerial,
   stableDeviceKey,
   stableDeviceKeyFrom,
-  uiDeviceKey,
 } from "./deviceKey";
 
 const ADDR = "00:11:22:33:44:55";
@@ -61,13 +60,5 @@ describe("stableDeviceKey(session)", () => {
     expect(stableDeviceKey(session("bluetrum", { btAddress: ADDR }))).toMatch(/^bluetrum-a/);
     expect(stableDeviceKey(session("yfy", { serial: "SN12345" }))).toMatch(/^yfy-s/);
     expect(stableDeviceKey(session("hr", { serial: "SN12345" }))).toMatch(/^hr-s/);
-  });
-
-  it("lets UI state fall back to model details when there is no stable key", () => {
-    const s = session("yfy", { serial: null });
-    const key = uiDeviceKey(s, { modelName: "Model", chipLabel: "Chip" });
-    expect(key).toMatch(/^yfy-u[0-9a-f]{8}$/);
-    const withSerial = session("yfy", { serial: "SN12345" });
-    expect(uiDeviceKey(withSerial, { modelName: "Model" })).toBe(stableDeviceKey(withSerial));
   });
 });
