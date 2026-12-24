@@ -10,7 +10,7 @@
  * Pure TypeScript: shared by the Worker and the CLI.
  */
 
-import { stripControls } from "./plainText";
+import { stripDeceptive } from "./plainText";
 import { Redactor, maskSerial } from "./redact";
 import { knownTransport, type ReportCategory, type ReportPayload } from "./schema";
 
@@ -90,7 +90,7 @@ function decodeNumericEntities(text: string): string {
  * and markup defused. Line breaks stay.
  */
 export function publicText(text: string): string {
-  const plain = decodeNumericEntities(stripControls(text))
+  const plain = stripDeceptive(decodeNumericEntities(text))
     // Square brackets make links and pictures. Ours, such as [link removed], come later.
     .replace(/\[/g, "(")
     .replace(/\]/g, ")");

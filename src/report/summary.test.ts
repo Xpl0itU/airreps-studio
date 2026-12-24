@@ -46,6 +46,9 @@ describe("sanitizeForPublic", () => {
     ["a name after the device name", "sale AirPods Pro de Juana Ejemplo en la lista", /Juana|Ejemplo/, "AirPods Pro de [name removed] en la lista"],
     ["a handle after an invitation", "add me on discord exampleuser", /exampleuser/, "[contact removed]"],
     ["a serial in lower case", "the number is h4kd92lmq1xy", /h4kd92/i, "[serial ..xy]"],
+    ["an address split by a character nobody sees", "mail some.one\u200b@example.com", /some\.one|example/, "[email removed]"],
+    ["the same character as an entity", "mail some.one&#8203;@example.com", /some\.one|example/, "[email removed]"],
+    ["text that reads backwards", "the \u202egnp.exe\u202c file", /[\u202a-\u202e]/, "the gnp.exe file"],
     ["a link to another issue", "see #12", /#/, "see No. 12"],
     ["the other form of it", "see GH-12", /GH-12/, "see GH 12"],
   ])("defuses %s", (_label, text, mustNotMatch, mustContain) => {
