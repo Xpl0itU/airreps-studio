@@ -7,6 +7,7 @@ import {
   checkStarfunOfficialOta,
   downloadOtaBinary,
 } from "./otaClient";
+import { saying } from "./testing/flashLines";
 
 describe("otaClient", () => {
   const origFetch = globalThis.fetch;
@@ -160,16 +161,39 @@ describe("otaClient", () => {
     const sf = await checkStarfunOfficialOta(
       "h2sultra",
       "2610141138",
-      "AA:BB:CC:DD:EE:FF",
     );
     expect(sf.file?.filename).toBe("2610150001.up");
+    // The Bluetooth address of the earbuds never leaves Studio.
+    const asked = new URL(String(fetchMock.mock.calls[0][0]));
+    expect([...asked.searchParams.keys()]).toEqual(["model", "version"]);
 
     const bs = await checkBullsuperOfficialOta("A3G_BY_G02_SY22_EQ0_V1");
     expect(bs.files).toHaveLength(2);
 
-    await expect(checkFlyccOfficialOta("INVALID")).rejects.toThrow(
-      /Unknown project/,
+    await expect(checkFlyccOfficialOta("INVALID")).rejects.toEqual(
+      saying("flash.online.checkFailed", "Unknown project"),
     );
+  });
+
+  it("tells a missing internet connection from a server that said no", async () => {
+    const answers = (answer: () => Promise<Response>) => {
+      globalThis.fetch = vi.fn(answer) as unknown as typeof fetch;
+    };
+    answers(() => Promise.reject(new TypeError("Failed to fetch")));
+    await expect(checkBullsuperOfficialOta("V1")).rejects.toEqual(
+      saying("flash.online.unreachable", "Failed to fetch"),
+    );
+    await expect(downloadOtaBinary("/a.bin")).rejects.toEqual(saying("flash.online.unreachable"));
+    // An error page is not JSON.
+    answers(async () => new Response("<html>", { status: 502 }));
+    await expect(checkBullsuperOfficialOta("V1")).rejects.toEqual(
+      saying("flash.online.checkFailed", "HTTP 502"),
+    );
+    await expect(downloadOtaBinary("/a.bin")).rejects.toEqual(
+      saying("flash.online.downloadFailed", "HTTP 502"),
+    );
+    answers(async () => new Response('{"ok":false,"error":"slow down"}', { status: 429 }));
+    await expect(checkBullsuperOfficialOta("V1")).rejects.toEqual(saying("flash.online.busy"));
   });
 
   it("streams binary downloads with accurate progress callbacks", async () => {

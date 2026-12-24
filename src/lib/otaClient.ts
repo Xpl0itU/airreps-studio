@@ -7,6 +7,8 @@
  *   - HR / BullSuper (`43.138.251.38`)
  */
 
+import { FlashError, whyOf } from "./flashText";
+
 export const STUDIO_OTA_PROXY_URL = "https://ota.airpodsreplicas.com";
 
 export interface OtaProxyFile {
@@ -58,10 +60,32 @@ export function buildOtaDownloadUrl(
   baseUrl = STUDIO_OTA_PROXY_URL,
 ): string {
   if (/^https?:\/\//i.test(proxyPath)) {
-    throw new Error("Refusing non-relative OTA proxy path.");
+    throw new FlashError("flash.online.downloadFailed", {}, "refused a non-relative path");
   }
   const clean = proxyPath.startsWith("/") ? proxyPath : `/${proxyPath}`;
   return `${baseUrl.replace(/\/+$/, "")}${clean}`;
+}
+
+async function reach(url: string, cache: RequestCache): Promise<Response> {
+  try {
+    return await fetch(url, { cache });
+  } catch (e) {
+    throw new FlashError("flash.online.unreachable", {}, whyOf(e));
+  }
+}
+
+/** Ask the proxy. Its own `error` is for support: it names vendors and status codes. */
+async function askServer<T extends { ok: boolean; error?: string }>(url: string): Promise<T> {
+  const res = await reach(url, "no-store");
+  const json = (await res.json().catch(() => null)) as T | null;
+  if (!res.ok || !json?.ok) {
+    throw new FlashError(
+      res.status === 429 ? "flash.online.busy" : "flash.online.checkFailed",
+      {},
+      json?.error || `HTTP ${res.status}`,
+    );
+  }
+  return json;
 }
 
 export interface FlyccOtaCheckOptions {
@@ -86,39 +110,19 @@ export async function checkFlyccOfficialOta(
   if (opts.project?.trim()) qs.set("project", opts.project.trim());
   if (opts.company?.trim()) qs.set("company", opts.company.trim());
   if (opts.module?.trim()) qs.set("module", opts.module.trim());
-  const res = await fetch(`${baseUrl}/flycc/check?${qs.toString()}`, {
-    cache: "no-store",
-  });
-  const json = (await res.json()) as FlyccOtaCheckResult;
-  if (!res.ok || !json.ok) {
-    throw new Error(
-      json.error || `FlyCC OTA check failed (HTTP ${res.status}).`,
-    );
-  }
-  return json;
+  return askServer<FlyccOtaCheckResult>(`${baseUrl}/flycc/check?${qs.toString()}`);
 }
 
 export async function checkStarfunOfficialOta(
   model: string,
   version: string,
-  mac?: string | null,
   baseUrl = STUDIO_OTA_PROXY_URL,
 ): Promise<StarfunOtaCheckResult> {
   const qs = new URLSearchParams({
     model: model.trim(),
     version: version.trim() || "0",
   });
-  if (mac) qs.set("mac", mac.trim());
-  const res = await fetch(`${baseUrl}/starfun/check?${qs.toString()}`, {
-    cache: "no-store",
-  });
-  const json = (await res.json()) as StarfunOtaCheckResult;
-  if (!res.ok || !json.ok) {
-    throw new Error(
-      json.error || `StarFun OTA check failed (HTTP ${res.status}).`,
-    );
-  }
-  return json;
+  return askServer<StarfunOtaCheckResult>(`${baseUrl}/starfun/check?${qs.toString()}`);
 }
 
 export async function checkBullsuperOfficialOta(
@@ -126,16 +130,7 @@ export async function checkBullsuperOfficialOta(
   baseUrl = STUDIO_OTA_PROXY_URL,
 ): Promise<BullsuperOtaCheckResult> {
   const qs = new URLSearchParams({ otaVersion: otaVersion.trim() });
-  const res = await fetch(`${baseUrl}/bullsuper/check?${qs.toString()}`, {
-    cache: "no-store",
-  });
-  const json = (await res.json()) as BullsuperOtaCheckResult;
-  if (!res.ok || !json.ok) {
-    throw new Error(
-      json.error || `BullSuper OTA check failed (HTTP ${res.status}).`,
-    );
-  }
-  return json;
+  return askServer<BullsuperOtaCheckResult>(`${baseUrl}/bullsuper/check?${qs.toString()}`);
 }
 
 export async function downloadOtaBinary(
@@ -144,9 +139,9 @@ export async function downloadOtaBinary(
   baseUrl = STUDIO_OTA_PROXY_URL,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const url = buildOtaDownloadUrl(proxyPath, baseUrl);
-  const res = await fetch(url, { cache: "no-cache" });
+  const res = await reach(url, "no-cache");
   if (!res.ok) {
-    throw new Error(`Firmware download failed (HTTP ${res.status}).`);
+    throw new FlashError("flash.online.downloadFailed", {}, `HTTP ${res.status}`);
   }
   const total = Number(res.headers.get("content-length")) || 0;
   if (!res.body) {

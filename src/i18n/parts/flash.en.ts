@@ -371,6 +371,25 @@ export const FLASH_EN = {
     "The earbuds sent an answer Studio does not understand, so it stopped reading. Nothing on them was changed. Reconnect and try again.",
   "flash.read.noSounds":
     "The earbuds do not list a separate area for voice prompts and EQ. Read the whole firmware instead.",
+  "flash.read.refused": "The earbuds refused to read this part. Nothing on them was changed.",
+  "flash.read.end": "These earbuds only have {size} of memory, so there is nothing more to read.",
+  "flash.read.part.chimes": "Chimes and voice prompts (ROFS)",
+  "flash.read.part.chimesDesc":
+    "{address} · {size}, about {time} seconds. Every sound the earbuds play themselves.",
+  "flash.read.part.settings": "Settings and ANC (NVKEY)",
+  "flash.read.part.settingsDesc":
+    "{address} · {size}, about {time} seconds. The serial numbers, ANC, EQ and other settings.",
+  "flash.read.part.boot": "Bootloader and partition table",
+  "flash.read.part.bootDesc":
+    "{address} · {size}, about {time} seconds. The memory layout and the part that starts the earbuds.",
+  "flash.read.part.full": "The whole {size} memory",
+  "flash.read.part.fullDesc":
+    "{address} · {size}, about {time} min. A complete copy of the firmware.",
+  "flash.read.range.start": "The start address must be a hex number, for example 0x1A6000.",
+  "flash.read.range.length": "The length must be a hex number above zero, for example 0x5A000.",
+  "flash.read.range.startStep": "The start address must be on a 256-byte step, so it has to end in 00.",
+  "flash.read.range.lengthStep": "The length must be in 256-byte steps, so it has to end in 00.",
+  "flash.read.range.tooLong": "The range must end within the first {size}.",
 
   // Bluetrum earbuds
   "flash.bt.checkingLink": "Checking that both earbuds are connected…",
@@ -399,4 +418,40 @@ export const FLASH_EN = {
     "The earbuds stopped answering partway through the update. Take both out of the case, reconnect and install the same file again.",
   "flash.bt.unsure":
     "Everything was sent, but the earbuds did not confirm the update. Reconnect and check the installed version before you do anything else.",
+
+  // Which build is installed?
+  "flash.installed.latest": "The recommended firmware is installed: {version}.",
+  "flash.installed.older":
+    "Community firmware is installed: {version}. The recommended version is {latest}.",
+  "flash.installed.community": "Community firmware is installed: {version}.",
+  "flash.installed.stock": "Stock firmware is installed: {version}.",
+  "flash.installed.stockUpdate":
+    "Stock firmware is installed: {version}. The recommended community version is {latest}.",
+  "flash.installed.tester": "A test build is installed: {version}.",
+  "flash.installed.testerBack":
+    "A test build is installed: {version}. To go back, install {latest}.",
+  "flash.installed.testerNewer":
+    "A test build is installed: {version}. There is a newer one: {newer}.",
+  "flash.installed.testerNewerBack":
+    "A test build is installed: {version}. There is a newer one: {newer}. To go back, install {latest}.",
+  "flash.installed.otherChimes":
+    "The firmware is {version}, but the chimes are not the ones that came with it. They may be a custom chime pack.",
+  "flash.installed.unknownBuild":
+    "The firmware on the earbuds is not one of the {model} builds Studio knows.",
+  "flash.installed.notListed":
+    "Studio has no list of builds for this model, so it cannot tell which one is installed.",
+  "flash.installed.noAnswer":
+    "The earbuds did not answer this check, so Studio cannot tell which build is installed. Not every version supports it.",
+  "flash.installed.bothMatch": "Both earbuds have the same firmware.",
+  "flash.installed.differ":
+    "The other earbud has different firmware. Install the update again, so both have the same.",
+  "flash.installed.oneChecked": "Only the connected earbud was checked.",
+
+  // Official updates over the internet
+  "flash.online.unreachable":
+    "Studio could not reach the update server. Check your internet connection and try again.",
+  "flash.online.busy": "The update server got too many requests. Wait a minute, then try again.",
+  "flash.online.checkFailed":
+    "The update server has no answer for these earbuds right now. Try again later, or choose a version from the firmware list.",
+  "flash.online.downloadFailed": "The firmware could not be downloaded. Try again later.",
 } as const;

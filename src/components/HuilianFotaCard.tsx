@@ -290,7 +290,6 @@ export function HuilianFotaCard({
       const res = await checkStarfunOfficialOta(
         huilian.info.productModel || huilian.info.chipModel || "h2sultra",
         huilian.info.firmwareVersion || "0",
-        huilian.info.btAddress,
       );
       setOtaResult(res);
     } catch (e) {
