@@ -377,6 +377,7 @@ export interface ActivePartitionMap {
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
  *   - `testerBuildOne`: one owner runs this tester build on earbuds and says everything works.
+ *     No build carries it right now; the next one with a first confirmation does.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
@@ -1587,6 +1588,33 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    // The test build that found its confirmation: two real S62 pairs run it (AR-HX7R5K, 2026-12-23,
+    // "every thing works normally", and AR-JJ9MR4, 2026-12-24, "went well"). In both logs each bud
+    // passed the integrity check and the commit, and came back linked. These are the exact files
+    // they flashed, so the package still calls itself TST1.
+    id: "s62-62.15-ultra-chimes-long",
+    modelId: "airpods4-v3-tb",
+    targetProject: "S62",
+    version: "V31.6.62.15.ULTRA (AirPods 4 V2 TB AB1563E · Longer Chimes + Name)",
+    chip: "AB1563E",
+    channel: "community-mod",
+    advisories: ["chimesAndNameOnly"],
+    notes:
+      "Chime & Identity Pack with longer chimes for AirPods 4 V2 TB (S62, AB1563E), confirmed on two real pairs. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from the pack below and nothing else. Owners tested these exact files, so the file itself still says TST1.",
+    sha256: "d34e3cef0861fe7af7663eac6d9952f3f9b62f1b6e32a1c0a8b1e116873745c7",
+    rightSha256: "db42f65bb8e3598b205919714d5691983d39b253cd2128cf9a5a8dd611923fa7",
+    bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_L_fota.bin?v=d34e3cef",
+    bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_R_fota.bin?v=db42f65b",
+    features: [
+      "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+      "10 padded 48 kHz AirPods chimes, three with a natural ending",
+      "Softer swipe ticks",
+      "Default name fixed (AirPods)",
+      "Zero executable code changes",
+      "Does not include iCloud Connect",
+    ],
+  },
+  {
     id: "s62-62.15-ultra-chimes",
     modelId: "airpods4-v3-tb",
     targetProject: "S62",
@@ -1595,7 +1623,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     advisories: ["chimesAndNameOnly"],
     notes:
-      "Chime & Identity Pack for AirPods 4 V2 TB (S62, AB1563E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc pro\" to \"AirPods\" with zero executable code edits.",
+      "Chime & Identity Pack for AirPods 4 V2 TB (S62, AB1563E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc pro\" to \"AirPods\" with zero executable code edits. The pack above is newer: its chimes ring out and its ticks are softer.",
     sha256: "6e6414540a321d7f5271ee722c524a71059f161021e7cb432413dfd5f8693ab1",
     rightSha256: "863da50f72ed1c8f920c54bb65c912b9860ca253da4090d5036a9335611364b4",
     bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_L_fota.bin?v=6e641454",
@@ -1604,31 +1632,6 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
       "10 padded 48 kHz AirPods chimes",
       "Default name fixed (AirPods)",
-      "Zero executable code changes",
-      "Does not include iCloud Connect",
-    ],
-  },
-  {
-    id: "s62-62.15-chimes-tester",
-    modelId: "airpods4-v3-tb",
-    targetProject: "S62",
-    version: "V31.6.62.15.ULTRA.TST1 (AirPods 4 V2 TB AB1563E · Longer chimes)",
-    chip: "AB1563E",
-    channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["31.6.62.15"] },
-    // AR-HX7R5K, 2026-12-23: a real S62 pair, both buds back and linked, "every thing works normally".
-    advisories: ["testerBuildOne", "chimesAndNameOnly"],
-    notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
-    sha256: "d34e3cef0861fe7af7663eac6d9952f3f9b62f1b6e32a1c0a8b1e116873745c7",
-    rightSha256: "db42f65bb8e3598b205919714d5691983d39b253cd2128cf9a5a8dd611923fa7",
-    bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_L_fota.bin?v=d34e3cef",
-    bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_R_fota.bin?v=db42f65b",
-    features: [
-      "AirPods 4 V2 TB (S62) dual L+R",
-      "Three chimes with a natural ending",
-      "Softer swipe ticks",
       "Zero executable code changes",
       "Does not include iCloud Connect",
     ],
