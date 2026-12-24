@@ -8,6 +8,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useTechNames } from "../techNames";
@@ -458,6 +459,15 @@ export function NumberField({
   );
 }
 
+/**
+ * Dialogs hang on the root of the app. Inside a card its `overflow`, or the animation of its
+ * page, would hold them in: `fixed` then means "in this card".
+ */
+function onTop(dialog: ReactNode): ReactNode {
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.getElementById("root") ?? document.body);
+}
+
 export function Modal({
   open,
   onClose,
@@ -478,7 +488,7 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement>(null);
   useDialog(panelRef, open, onClose);
   if (!open) return null;
-  return (
+  return onTop(
     <div
       className="fixed inset-0 z-50 grid place-items-center p-4"
       role="presentation"
@@ -519,7 +529,7 @@ export function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
   );
 }
 
@@ -538,7 +548,7 @@ export function Drawer({
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
   useDialog(panelRef, open, onClose);
-  return (
+  return onTop(
     <div
       className={cx(
         "fixed inset-0 z-50 transition-[visibility]",
@@ -581,7 +591,7 @@ export function Drawer({
           {children}
         </div>
       </aside>
-    </div>
+    </div>,
   );
 }
 
