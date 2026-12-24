@@ -9,7 +9,7 @@
 
 import type { MessageKey } from "../i18n";
 import { isBridgeOutdated } from "../lib/bridge";
-import type { HostOs } from "../lib/connectGuidance";
+import type { ConnectFailureReason, ConnectTransport, HostOs } from "../lib/connectGuidance";
 import type { TabId } from "../navigation";
 import type { ReportCategory, ReportDiagnostics } from "./schema";
 
@@ -40,10 +40,15 @@ function cannotConnect({ category, diagnostics }: ProblemFacts): boolean {
   return category === "connect" && diagnostics.connection.state === "disconnected";
 }
 
-/** The last attempt went over this route and ended in one of these ways. */
-function lastTryWas({ diagnostics }: ProblemFacts, transport: string, reasons: readonly string[]): boolean {
-  const failure = diagnostics.connection.failure;
-  return failure?.transport === transport && reasons.includes(failure.reason);
+/** The last attempt ended in one of these ways, and went over this route if one is given. */
+function lastTryWas(
+  { diagnostics }: ProblemFacts,
+  reasons: readonly ConnectFailureReason[],
+  route?: ConnectTransport,
+): boolean {
+  const { failure } = diagnostics.connection;
+  if (!failure || (route && failure.transport !== route)) return false;
+  return (reasons as readonly string[]).includes(failure.reason);
 }
 
 /** Real earbuds are connected. Demo earbuds have no problems. */
@@ -56,7 +61,12 @@ function otherEarbudMissing(facts: ProblemFacts): boolean {
   const device = connectedDevice(facts);
   if (!device || device.flags.singleUnit !== false) return false;
   const { partnerLinked, leftConnected, rightConnected, twsConnected } = device.flags;
-  return [partnerLinked, leftConnected, rightConnected, twsConnected].includes(false);
+  if ([leftConnected, rightConnected, twsConnected].includes(false)) return true;
+  // TigerBuilder earbuds are asked for their partner once, and a slow answer looks like none.
+  // Two levels, neither of them charging, say that both are out and answering.
+  const { left, right, chargingLeft, chargingRight } = device.battery;
+  const bothOut = typeof left === "number" && typeof right === "number" && !chargingLeft && !chargingRight;
+  return partnerLinked === false && !bothOut;
 }
 
 const NOT_MAC_OR_IPHONE: readonly HostOs[] = ["windows", "linux", "chromeos", "android"];
@@ -73,13 +83,28 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     matches: (f) => cannotConnect(f) && f.os === "ios" && !f.diagnostics.platform.webBluetooth,
   },
   {
+    id: "bluetooth-off",
+    title: "reports2.known.bluetoothOff.title",
+    body: "reports2.known.bluetoothOff.body",
+    steps: ["reports2.known.bluetoothOff.turnOn", "reports2.known.bluetoothOff.allow"],
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["ble-unavailable"]),
+  },
+  {
+    id: "browser-bluetooth-off",
+    title: "reports2.known.browserOff.title",
+    body: "reports2.known.browserOff.body",
+    steps: ["reports2.known.browserOff.turnOn", "reports2.known.browserOff.other"],
+    goTo: TO_CONNECT,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["ble-disabled"]),
+  },
+  {
     id: "iphone-connection",
     title: "reports2.known.iphoneConnection.title",
     body: "reports2.known.iphoneConnection.body",
     steps: ["reports2.known.iphoneConnection.caseFirst", "reports2.known.useComputer"],
     issue: 60,
     matches: (f) =>
-      cannotConnect(f) && f.os === "ios" && lastTryWas(f, "webbluetooth", ["ble-connect", "ble-nothing-found"]),
+      cannotConnect(f) && f.os === "ios" && lastTryWas(f, ["ble-connect", "ble-nothing-found"], "webbluetooth"),
   },
   {
     id: "browser-without-bluetooth",
@@ -102,7 +127,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       cannotConnect(f) &&
       // The advice is another browser, which helps neither on an iPhone nor on a Mac.
       NOT_MAC_OR_IPHONE.includes(f.os) &&
-      f.diagnostics.connection.failure?.reason === "picker-not-shown",
+      lastTryWas(f, ["picker-not-shown"]),
   },
   {
     id: "bridge-outdated",
@@ -121,7 +146,15 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     body: "reports2.known.bridgeEmpty.body",
     steps: ["reports2.known.bridgeEmpty.settings", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
-    matches: (f) => cannotConnect(f) && lastTryWas(f, "bridge", ["bridge-no-devices"]),
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices"], "bridge"),
+  },
+  {
+    id: "bridge-silent",
+    title: "reports2.known.silent.title",
+    body: "reports2.known.bridgeSilent.body",
+    steps: ["reports2.known.bridgeSilent.takeOut", "reports2.known.silent.otherEntry", "reports2.known.otherChip"],
+    goTo: TO_CONNECT,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["handshake"], "bridge"),
   },
   {
     id: "mac-needs-bridge",
@@ -132,8 +165,8 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     matches: (f) =>
       cannotConnect(f) &&
       f.os === "macos" &&
-      (lastTryWas(f, "webserial", ["picker-dismissed", "port-open", "handshake"]) ||
-        lastTryWas(f, "webbluetooth", ["picker-dismissed", "ble-connect", "ble-no-service"])),
+      (lastTryWas(f, ["picker-dismissed", "port-open", "handshake"], "webserial") ||
+        lastTryWas(f, ["picker-dismissed", "ble-connect", "ble-no-service"], "webbluetooth")),
   },
   {
     id: "standard-entry-silent",
@@ -144,7 +177,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     issue: 73,
     matches: (f) =>
       cannotConnect(f) &&
-      lastTryWas(f, "webserial", ["handshake"]) &&
+      lastTryWas(f, ["handshake"], "webserial") &&
       f.diagnostics.connection.failure?.entry === "spp",
   },
   {
@@ -157,7 +190,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       cannotConnect(f) &&
       NOT_MAC_OR_IPHONE.includes(f.os) &&
       f.diagnostics.platform.webSerial &&
-      lastTryWas(f, "webbluetooth", ["picker-dismissed", "ble-connect", "ble-no-service"]),
+      lastTryWas(f, ["picker-dismissed", "ble-connect", "ble-no-service"], "webbluetooth"),
   },
   {
     id: "not-in-list",
@@ -166,7 +199,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     steps: ["reports2.known.pairFirst", "reports2.known.notInList.otherPhone", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
     matches: (f) =>
-      cannotConnect(f) && NOT_MAC_OR_IPHONE.includes(f.os) && lastTryWas(f, "webserial", ["picker-dismissed"]),
+      cannotConnect(f) && NOT_MAC_OR_IPHONE.includes(f.os) && lastTryWas(f, ["picker-dismissed"], "webserial"),
   },
   {
     id: "one-earbud",

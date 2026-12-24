@@ -24,6 +24,19 @@ export const REPORTS2_EN = {
   "reports2.known.iphoneBrowser.bluefy":
     "Only have an iPhone? Try the free Bluefy browser from the App Store. It works for some owners and not for others.",
 
+  "reports2.known.bluetoothOff.title": "Your browser can’t reach Bluetooth",
+  "reports2.known.bluetoothOff.body":
+    "It is switched off on this device, or the browser isn’t allowed to use it. The earbuds have nothing to do with it.",
+  "reports2.known.bluetoothOff.turnOn": "Check that Bluetooth is on.",
+  "reports2.known.bluetoothOff.allow":
+    "Open the privacy settings of this device and allow the browser to use Bluetooth. On Android the permission is called Nearby devices.",
+
+  "reports2.known.browserOff.title": "Bluetooth is switched off in this browser",
+  "reports2.known.browserOff.body":
+    "The browser blocks it for every website. Brave does that until you change it.",
+  "reports2.known.browserOff.turnOn": "In Brave, go to Connect. Studio shows how to switch it on.",
+  "reports2.known.browserOff.other": "In any other browser, open Studio in Chrome or Edge instead.",
+
   "reports2.known.iphoneConnection.title": "Connecting from an iPhone or iPad often fails",
   "reports2.known.iphoneConnection.body":
     "Many owners see this in Bluefy. We are still looking for the cause.",
@@ -50,6 +63,10 @@ export const REPORTS2_EN = {
   "reports2.known.bridgeEmpty.body": "It only sees earbuds that are connected to this Mac.",
   "reports2.known.bridgeEmpty.settings":
     "Open System Settings, then Bluetooth, and connect the earbuds there. They must show as Connected.",
+
+  "reports2.known.bridgeSilent.body":
+    "The Bridge reached your earbuds, but Studio got no answer it understands.",
+  "reports2.known.bridgeSilent.takeOut": "Take both earbuds out of the case and connect again.",
 
   "reports2.known.mac.title": "On a Mac, connect through the Bridge",
   "reports2.known.mac.body":
@@ -118,6 +135,7 @@ export const REPORTS2_EN = {
   "reports2.mine.title": "Your reports",
   "reports2.mine.open": "See what became of them",
   "reports2.mine.news": "There is news",
+  "reports2.mine.new": "New",
   "reports2.mine.newsButton": "Report a problem. There is news about a report you sent.",
   "reports2.mine.intro": "Sent from this browser in the last {days} days.",
   "reports2.mine.checking": "Checking for news…",

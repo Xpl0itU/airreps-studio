@@ -21,6 +21,17 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.iphoneBrowser.bluefy":
     "只有 iPhone？可以试试 App Store 里的免费浏览器 Bluefy。有些用户可以连接，有些不行。",
 
+  "reports2.known.bluetoothOff.title": "你的浏览器无法使用蓝牙",
+  "reports2.known.bluetoothOff.body": "这台设备的蓝牙已关闭，或者浏览器没有使用蓝牙的权限，与你的耳机无关。",
+  "reports2.known.bluetoothOff.turnOn": "请确认蓝牙已打开。",
+  "reports2.known.bluetoothOff.allow":
+    "打开这台设备的隐私设置，允许浏览器使用蓝牙。在安卓上，这项权限叫“附近的设备”。",
+
+  "reports2.known.browserOff.title": "这个浏览器关闭了蓝牙功能",
+  "reports2.known.browserOff.body": "浏览器对所有网站都屏蔽了蓝牙。Brave 默认就是这样，需要手动开启。",
+  "reports2.known.browserOff.turnOn": "使用 Brave 时，前往连接页面，Studio 会说明如何开启。",
+  "reports2.known.browserOff.other": "使用其他浏览器时，请改用 Chrome 或 Edge 打开 Studio。",
+
   "reports2.known.iphoneConnection.title": "从 iPhone 或 iPad 连接经常失败",
   "reports2.known.iphoneConnection.body": "很多用户在 Bluefy 中遇到这个问题，我们仍在查找原因。",
   "reports2.known.iphoneConnection.caseFirst":
@@ -43,6 +54,9 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.bridgeEmpty.body": "它只能看到已连接到这台 Mac 的耳机。",
   "reports2.known.bridgeEmpty.settings":
     "打开“系统设置”中的“蓝牙”，在那里连接耳机，状态需显示为“已连接”。",
+
+  "reports2.known.bridgeSilent.body": "蓝牙桥接已连上你的耳机，但 Studio 没有收到能识别的应答。",
+  "reports2.known.bridgeSilent.takeOut": "把两只耳机都从充电盒中取出，然后重新连接。",
 
   "reports2.known.mac.title": "在 Mac 上，请通过蓝牙桥接连接",
   "reports2.known.mac.body":
@@ -100,6 +114,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.mine.title": "你的反馈",
   "reports2.mine.open": "查看处理结果",
   "reports2.mine.news": "有新消息",
+  "reports2.mine.new": "新消息",
   "reports2.mine.newsButton": "反馈问题。你发送过的一份反馈有新消息。",
   "reports2.mine.intro": "最近 {days} 天内从这个浏览器发送的反馈。",
   "reports2.mine.checking": "正在查询新消息…",

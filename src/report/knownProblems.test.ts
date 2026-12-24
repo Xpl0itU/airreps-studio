@@ -52,7 +52,7 @@ describe("known problems while nothing is connected", () => {
     ["Bluefy, earbuds picked, no link", notConnected("ios", le("ble-connect"), { webSerial: false }), "iphone-connection"],
     ["Bluefy, list closed by itself", notConnected("ios", le("ble-nothing-found"), { webSerial: false }), "iphone-connection"],
     ["Bluefy before any attempt", notConnected("ios", null, { webSerial: false }), null],
-    ["Bluefy with Bluetooth switched off", notConnected("ios", le("ble-unavailable"), { webSerial: false }), null],
+    ["Bluefy with Bluetooth switched off", notConnected("ios", le("ble-unavailable"), { webSerial: false }), "bluetooth-off"],
     ["Firefox on Windows", notConnected("windows", null, noApis), "browser-without-bluetooth"],
     ["a page without https has no Bluetooth either", notConnected("windows", null, { ...noApis, secureContext: false }), null],
     [
@@ -66,7 +66,8 @@ describe("known problems while nothing is connected", () => {
     ["a Mac where nothing answers", notConnected("macos", serial("handshake", "spp")), "mac-needs-bridge"],
     ["a Mac with a closed list", notConnected("macos", serial("picker-dismissed")), "mac-needs-bridge"],
     ["a Mac over Bluetooth LE", notConnected("macos", le("ble-connect")), "mac-needs-bridge"],
-    ["a Mac with Bluetooth switched off", notConnected("macos", le("ble-unavailable")), null],
+    ["a Mac with Bluetooth switched off", notConnected("macos", le("ble-unavailable")), "bluetooth-off"],
+    ["Brave, which blocks Bluetooth", notConnected("windows", le("ble-disabled")), "browser-bluetooth-off"],
     [
       "a Mac with an old Bridge",
       notConnected("macos", { transport: "bridge", reason: "handshake" }, {}, { bridge: { version: "1.0.0", deviceCount: 1 } }),
@@ -81,6 +82,11 @@ describe("known problems while nothing is connected", () => {
       "a Bridge without earbuds",
       notConnected("macos", { transport: "bridge", reason: "bridge-no-devices" }, {}, { bridge: { version: BRIDGE_VERSION, deviceCount: 0 } }),
       "bridge-finds-nothing",
+    ],
+    [
+      "a Bridge that gets no answer",
+      notConnected("macos", { transport: "bridge", reason: "handshake" }, {}, { bridge: { version: BRIDGE_VERSION, deviceCount: 2 } }),
+      "bridge-silent",
     ],
     ["the standard entry stays silent", notConnected("windows", serial("handshake", "spp")), "standard-entry-silent"],
     ["the TigerBuilder entry stays silent: cause unknown", notConnected("windows", serial("handshake", "airoha")), null],
@@ -109,7 +115,7 @@ describe("known problems while nothing is connected", () => {
 
 describe("known problems with connected earbuds", () => {
   it.each<[string, Partial<ReportDevice>]>([
-    ["TigerBuilder", { flags: { singleUnit: false, partnerLinked: false } }],
+    ["TigerBuilder", { flags: { singleUnit: false, partnerLinked: false }, battery: { left: 80, right: null } }],
     ["Huilian", { family: "huilian", flags: { singleUnit: false, leftConnected: true, rightConnected: false } }],
     ["HR", { family: "hr", flags: { singleUnit: false, leftConnected: false, rightConnected: true } }],
     ["Bluetrum", { family: "bluetrum", flags: { singleUnit: false, twsConnected: false } }],
@@ -117,6 +123,15 @@ describe("known problems with connected earbuds", () => {
     expect(idFor(connected("firmware", device))).toBe("one-earbud");
     expect(idFor(connected("sound", device))).toBe("one-earbud");
     expect(idFor(connected("app", device))).toBeNull();
+  });
+
+  it("trusts two battery levels more than one unanswered question for the partner", () => {
+    const flags = { singleUnit: false, partnerLinked: false };
+    const battery = { left: 80, right: 90, chargingLeft: false, chargingRight: false };
+    expect(idFor(connected("firmware", { flags, battery }))).toBeNull();
+    // The level of an earbud in the case is known, but it does not answer.
+    expect(idFor(connected("firmware", { flags, battery: { ...battery, chargingRight: true } }))).toBe("one-earbud");
+    expect(idFor(connected("firmware", { flags, battery: { ...battery, right: null } }))).toBe("one-earbud");
   });
 
   it("never asks a headset for its second earbud, or a pair that is complete", () => {
@@ -142,7 +157,8 @@ describe("known problems with connected earbuds", () => {
   });
 
   it("keeps quiet for demo earbuds and during an update", () => {
-    const one = { flags: { singleUnit: false, partnerLinked: false } };
+    const one = { flags: { singleUnit: false, partnerLinked: false }, battery: { left: 80, right: null } };
+    expect(idFor(connected("firmware", one))).toBe("one-earbud");
     expect(idFor(connected("firmware", one, { demo: true }))).toBeNull();
     expect(idFor(connected("firmware", one, { firmwareUpdateInProgress: true }))).toBeNull();
   });
