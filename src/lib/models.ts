@@ -573,8 +573,7 @@ export const S865_ULTRA_V180_TEST1_BUILD = {
 /**
  * The first test build after ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), offered under "testers
  * wanted". Made from v1.7.0: same sounds, DSP and settings, only the CM4 code and the version text
- * differ. The earbuds report `V310.1.705.59.ULTRA.v1.7T1`. Never run on real earbuds when it was
- * added.
+ * differ. The earbuds report `V310.1.705.59.ULTRA.v1.7T1`. One owner runs it on a real pair (#74).
  */
 export const S705_ULTRA_V17T1_BUILD = {
   file: "V310.1.705.59_ultra_v1.7T1_TEST1_fota.bin",
@@ -690,7 +689,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
+    advisories: ["testerBuildOne"],
     notes:
       "Test build of the next ULTRA, made from v1.7.0 above. One thing is new: when you switch Conversation Awareness in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. Sounds, noise cancelling and volume are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
     sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
@@ -730,7 +730,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "What is new",
         items: [
           "Conversation Awareness has a switch in Studio and one on the iPhone. In v1.7.0 the earbuds tell neither side when the other one changes it, so one of them can show the wrong state until you reconnect. This build tells the other side right away.",
-          "Not confirmed: we don't know yet whether the iPhone moves its switch while it is connected. That is the main question for this test.",
+          "Works on one real pair: Studio follows the iPhone right away. The iPhone gets changes from Studio too, but if its earbud controls are already open in Control Center, the button only shows them after you close and reopen them.",
           "Known limits: a change made at the very moment the earbuds hand over from one to the other isn't reported to the iPhone, and two Apple devices that are connected at once don't hear about each other's changes.",
         ],
       },
@@ -738,8 +738,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "Please check",
         items: [
           "Both earbuds show ULTRA.v1.7T1 in Studio after the update.",
-          "Open the noise controls in the iPhone's Control Center, then switch Conversation Awareness on and off in Studio. Does the iPhone follow?",
-          "Open the Controls page in Studio, then switch it on the iPhone. Does Studio follow by itself?",
+          "Switch Conversation Awareness in Studio, then open the earbud controls in the iPhone's Control Center. Does the button show the right state?",
+          "Keep the Controls page open in Studio and switch it on the iPhone. Does Studio follow by itself?",
           "Put one earbud in the case, wait ten seconds and try both again. Then the same with the other earbud.",
           "Music, noise control, volume swipes and a short call work as before.",
         ],

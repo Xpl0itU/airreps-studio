@@ -315,9 +315,9 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // ULTRA v1.8.0 Test 1 and v1.7 Test 1, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(7);
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(0);
+      // ULTRA v1.8.0 Test 1, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
@@ -333,6 +333,8 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
+  // One owner runs this one and confirmed it (#74).
+  const ONE_REAL = "s705-705.59-ultra-v17t1-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the ten builds for testers, each marked with what is known", () => {
@@ -355,9 +357,11 @@ describe("tester builds", () => {
       expect(f.advisories?.[0], f.id).toBe(
         f.id === FEW_REAL
           ? "testerBuildMaxFew"
-          : max
-            ? "testerBuildMax"
-            : "testerBuild",
+          : f.id === ONE_REAL
+            ? "testerBuildOne"
+            : max
+              ? "testerBuildMax"
+              : "testerBuild",
       );
       // The S865 and S705 builds report a short tag; the field holds no more than v1.7.0's did.
       expect(f.version, f.id).toContain(
@@ -547,10 +551,12 @@ describe("tester builds", () => {
           ? "firmware.testerAckMaxFew"
           : f.targetProject === "H20"
             ? "firmware.testerAckMax"
-            : "firmware.testerAck",
+            : f.id === ONE_REAL
+              ? "firmware.testerAckOne"
+              : "firmware.testerAck",
       );
     }
-    // For the next build that one owner has confirmed.
+    // The first label decides, whatever else a build carries.
     expect(testerAckKeyFor({ advisories: ["testerBuildOne", "chimesAndNameOnly"] })).toBe("firmware.testerAckOne");
     // Without a tester build the box is not shown, so the plain text is enough.
     expect(testerAckKeyFor(undefined)).toBe("firmware.testerAck");
@@ -799,9 +805,10 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(test1, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // Says what nobody knows yet, and when to stop.
+    // Says what one owner found on a real pair, the iPhone's limit included, and when to stop.
     const text = catalogText("s705-705.59-ultra-v17t1-tester");
-    expect(text).toMatch(/Not confirmed: we don't know yet whether the iPhone moves its switch/);
+    expect(test1.advisories).toEqual(["testerBuildOne"]);
+    expect(text).toMatch(/Works on one real pair:.*the button only shows them after you close and reopen them/);
     expect(text).toMatch(/Stop and go back to v1\.7\.0 if/);
   });
 
