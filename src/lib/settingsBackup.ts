@@ -29,6 +29,7 @@ import {
   findPeqGroupIndex,
   getPeqNvkeyMap,
   preparePeqGroupUpdate,
+  presetIndexToGroup,
   readPeqGroupCount,
   type PeqChipFamily,
   type PeqController,
@@ -781,29 +782,30 @@ async function restoreSettings(
           }
           const nvkey = map.customCoefBase + (entry.slot - 1);
           const existingCoef = await race.readNvkey(nvkey, 1200).catch(() => null);
+          // An earlier save or restore may have reached one earbud only.
+          const partnerCoef = peer ? await race.readPeerNvkey(nvkey, peer, 1200).catch(() => null) : null;
+          const partnerDiffers = partnerCoef !== null && !bytesEqual(partnerCoef, coefBytes);
           const updatedSubset = await preparePeqGroupUpdate(race, map, nvkey);
           const { subsetNvkey } = updatedSubset;
           registeredLocally = !updatedSubset.added;
           groupList = updatedSubset.bytes;
 
-          if (bytesEqual(existingCoef, coefBytes) && !updatedSubset.added) {
+          if (bytesEqual(existingCoef, coefBytes) && !updatedSubset.added && !partnerDiffers) {
             registeredGroups.add(updatedSubset.groupIndex);
             unchanged.push(label);
             continue;
           }
 
-          if (!bytesEqual(existingCoef, coefBytes)) {
+          const relay = async (key: number, bytes: Uint8Array) => {
+            if (peer) await race.relayFrame(buildWriteNvkeyFrame(key, bytes), peer, RACE_CMD.NVKEY_WRITE, 2000);
+          };
+
+          const coefChanged = !bytesEqual(existingCoef, coefBytes);
+          if (coefChanged) {
             const ok = await race.writeNvkey(nvkey, coefBytes);
             if (!ok) throw new Error(`Earbuds rejected NVKEY 0x${nvkey.toString(16)}`);
-            if (peer) {
-              await race.relayFrame(
-                buildWriteNvkeyFrame(nvkey, coefBytes),
-                peer,
-                RACE_CMD.NVKEY_WRITE,
-                2000,
-              );
-            }
           }
+          if (coefChanged || partnerDiffers) await relay(nvkey, coefBytes);
 
           if (updatedSubset.added) {
             const subOk = await race.writeNvkey(subsetNvkey, updatedSubset.bytes);
@@ -813,18 +815,18 @@ async function restoreSettings(
               );
             }
             registeredLocally = true;
-            if (peer) {
-              await race.relayFrame(
-                buildWriteNvkeyFrame(subsetNvkey, updatedSubset.bytes),
-                peer,
-                RACE_CMD.NVKEY_WRITE,
-                2000,
-              );
-            }
           }
+          if (updatedSubset.added || partnerDiffers) await relay(subsetNvkey, updatedSubset.bytes);
 
           registeredGroups.add(updatedSubset.groupIndex);
-          restored.push(label);
+          if (peer || yfy.isSingleUnitHeadset) {
+            restored.push(label);
+          } else {
+            failed.push({
+              item: label,
+              error: "Saved on the connected earbud only. Take both earbuds out of the case and restore again.",
+            });
+          }
         } catch (e) {
           assertConnected();
           slotFailed = true;
@@ -1174,31 +1176,33 @@ async function restoreSettings(
     assertConnected();
     const refreshedBeforeEq = await yfy.readSettings().catch(() => current);
     if (refreshedBeforeEq) current = refreshedBeforeEq;
-    const eqIdx = s.eqPresetIndex;
+    // The backup holds the preset of setting 10; the lists of groups above count from 1.
+    const index = s.eqPresetIndex;
+    const group = presetIndexToGroup(index);
     // Backups have no source group map. Reject detected reordering on retry,
     // but allow multiple phases of one group to reference different slots.
     const groups = [...registeredGroups];
-    const reordered = groups.some((group, i) => i > 0 && group < groups[i - 1]);
+    const reordered = groups.some((g, i) => i > 0 && g < groups[i - 1]);
     const unsafeSelection =
-      slotFailed || eqIdx >= firstUnbackedGroup || (registeredGroups.has(eqIdx) && reordered);
-    let inRange = eqIdx === 0;
+      slotFailed || group >= firstUnbackedGroup || (registeredGroups.has(group) && reordered);
+    let inRange = index === 0;
     if (!inRange && !unsafeSelection) {
-      inRange = eqIdx < current.eqPresetCount || registeredGroups.has(eqIdx);
+      inRange = index < current.eqPresetCount || registeredGroups.has(group);
       // A settings-only restore can select a group already on the earbuds.
       if (!inRange) {
         const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
-        inRange = count !== null && eqIdx <= count;
+        inRange = count !== null && index < count;
       }
     }
     await runSetting(
       "Active EQ Preset",
       inRange,
-      current.eqPresetIndex !== eqIdx,
+      current.eqPresetIndex !== index,
       async () => {
-        await peq.setGroupIndex(eqIdx).catch(() => false);
-        return yfy.setEqPreset(eqIdx);
+        await peq.setGroupIndex(group).catch(() => false);
+        return yfy.setEqPreset(index);
       },
-      (next) => next.eqPresetIndex === eqIdx,
+      (next) => next.eqPresetIndex === index,
     );
   }
 

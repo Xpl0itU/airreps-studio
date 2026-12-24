@@ -41,10 +41,11 @@ import {
 import {
   CURATED_PRESETS,
   createDefaultBands,
-  decodeEqShareCode,
+  groupToPresetIndex,
   type BandFilterType,
   type EqBand,
 } from "./peq";
+import { decodeSound } from "./eqShare";
 import type {
   AncMode,
   DeviceInfo,
@@ -1365,7 +1366,7 @@ export function buildWebMcpTools(
     {
       name: "airreps_apply_eq",
       description:
-        "Apply a 10-band parametric EQ curve by curated preset id (flat, airpods-target, bass-boost, vocal, v-shape, treble-smooth), AIRREPS-EQ1 share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
+        "Apply a 10-band parametric EQ curve by curated preset id (flat, airpods-target, bass-boost, vocal, v-shape, treble-smooth), a Studio sound link or share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
       inputSchema: {
         type: "object",
         properties: {
@@ -1449,9 +1450,9 @@ export function buildWebMcpTools(
                   `shareCode is too large (max ${MAX_SHARE_CODE_CHARS} characters).`,
                 );
               }
-              const decoded = decodeEqShareCode(input.shareCode);
+              const decoded = decodeSound(input.shareCode);
               bands = decoded.bands;
-              label = decoded.name;
+              label = decoded.name || label;
             } else if (input.bands !== undefined) {
               bands = parseExplicitBands(input.bands);
             } else {
@@ -1520,14 +1521,9 @@ export function buildWebMcpTools(
                 );
               }
               let nextSettings: YfySettings | null = null;
-              if (
-                saved.groupIndex !== null &&
-                saved.groupIndex >= 1 &&
-                saved.groupIndex <= 15
-              ) {
-                nextSettings = await session.yfy
-                  .setEqPreset(saved.groupIndex)
-                  .catch(() => null);
+              const presetIndex = saved.groupIndex === null ? null : groupToPresetIndex(saved.groupIndex);
+              if (presetIndex !== null) {
+                nextSettings = await session.yfy.setEqPreset(presetIndex).catch(() => null);
               }
               if (!nextSettings) {
                 nextSettings = await session.yfy.readSettings().catch(() => null);
@@ -1536,9 +1532,9 @@ export function buildWebMcpTools(
                 adapter.setYfySettings(nextSettings);
               }
               const confirmedActive =
-                saved.groupIndex !== null &&
+                presetIndex !== null &&
                 (nextSettings
-                  ? nextSettings.eqPresetIndex === saved.groupIndex
+                  ? nextSettings.eqPresetIndex === presetIndex
                   : saved.activated);
               return okResult({
                 ok: true,
@@ -1548,6 +1544,8 @@ export function buildWebMcpTools(
                 groupIndex: saved.groupIndex,
                 activated: confirmedActive,
                 eqPresetIndex: nextSettings?.eqPresetIndex ?? null,
+                // `not-linked` on a pair: only the connected earbud got the sound.
+                partner: session.yfy.isSingleUnitHeadset ? "single-unit" : saved.partner,
               });
             }
 
