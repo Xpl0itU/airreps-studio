@@ -353,6 +353,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
   useEffect(() => {
     setSerial(session.info.serial ?? "");
     setSerialResult(null);
+    setRestoreOffer(loadIdentity(session));
     let cancelled = false;
     session.yfy
       .readCustomNvkey(YFY_NVKEY.BT_DEVICE_NAME)
@@ -370,7 +371,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
 
   const { info } = session;
   const identityProject = describeSession(session).model?.yfyProject ?? null;
-  const [restoreOffer, setRestoreOffer] = useState(() => loadIdentity());
+  const [restoreOffer, setRestoreOffer] = useState(() => loadIdentity(session));
   const drift = identityDrift(restoreOffer, currentName, info.serial ?? null);
   const restoreIdentity = async () => {
     if (!drift) return;

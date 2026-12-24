@@ -1481,9 +1481,6 @@ export function FirmwareTab() {
       progress: { stage: "preflight", percent: 0, message: t("firmware.statusStarting") },
     });
     let last: FotaProgress | null = null;
-    // 865.10 installs reset the Bluetooth name (and some builds the serial);
-    // remember them so the Identity tab can offer a one-click restore.
-    rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
     // Snapshot the current session without adding any preflight reads. Publish
     // the offer only after a successful firmware commit, never for a chime pack.
     settingsSavedRef.current = false;
@@ -1591,6 +1588,9 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      // 865.10 installs reset the Bluetooth name (and some builds the serial);
+      // remember them so the Identity tab can offer to put them back.
+      rememberIdentity(yfy);
       if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       if (snapshot) {
         settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
