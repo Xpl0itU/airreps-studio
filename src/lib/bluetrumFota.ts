@@ -7,6 +7,7 @@
  * `bsp_fot.c` (BT8922B), and `app_fota.c` (BT893x).
  */
 
+import type { Said } from "./say";
 import {
   BLUETRUM_FOT_CMD,
   BluetrumClient,
@@ -80,7 +81,9 @@ export interface BluetrumFotProgress {
   bytesSent: number;
   totalBytes: number;
   percent: number;
+  /** English, for the log. The screen shows `text`: spread `say(...)` to fill both. */
   message: string;
+  text?: Said["text"];
 }
 
 function decodeXor80Tag(rawTag: number): string {

@@ -11,6 +11,7 @@ import {
 import { ChevronDown, Languages } from "lucide-react";
 import { cx } from "./util";
 import { EN, type MessageKey } from "./i18n/en";
+import { fill, type TextParams } from "./i18n/format";
 import {
   LOCALE_IDS,
   isLocale,
@@ -54,14 +55,9 @@ export function loadLocale(locale: Locale): Promise<void> {
 export function translate(
   locale: Locale,
   key: MessageKey,
-  params?: Record<string, string | number>,
+  params?: TextParams,
 ): string {
-  let template: string = MESSAGES[locale]?.[key] || MESSAGES.en[key] || key;
-  if (!params) return template;
-  for (const [k, v] of Object.entries(params)) {
-    template = template.replaceAll(`{${k}}`, String(v));
-  }
-  return template;
+  return fill(MESSAGES[locale]?.[key] || MESSAGES.en[key] || key, params);
 }
 
 export function detectInitialLocale(opts?: {
@@ -117,7 +113,7 @@ export interface I18nContextValue {
   setLocale: (next: Locale) => void;
   /** The language being fetched, while the page still shows the old one. */
   loadingLocale: Locale | null;
-  t: (key: MessageKey, params?: Record<string, string | number>) => string;
+  t: (key: MessageKey, params?: TextParams) => string;
 }
 
 const DEFAULT_CTX: I18nContextValue = {
@@ -172,7 +168,7 @@ export function I18nProvider({
   }, [locale]);
 
   const t = useCallback(
-    (key: MessageKey, params?: Record<string, string | number>) =>
+    (key: MessageKey, params?: TextParams) =>
       translate(locale, key, params),
     [locale],
   );

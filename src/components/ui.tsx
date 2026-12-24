@@ -5,12 +5,14 @@ import {
   useState,
   type ButtonHTMLAttributes,
   type ComponentType,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useTechNames } from "../techNames";
-import { cx } from "../util";
+import { clamp, cx } from "../util";
+import { useDialog } from "./useDialog";
 
 export type IconType = ComponentType<{
   size?: number;
@@ -142,10 +144,12 @@ export function Switch({
       aria-checked={checked}
       aria-label={label}
       aria-busy={pending || undefined}
-      disabled={disabled || pending}
+      // Not `disabled` while a write runs: that would throw the keyboard focus away.
+      aria-disabled={pending || undefined}
+      disabled={disabled}
       className="switch"
       style={pending ? { opacity: 0.85, cursor: "progress" } : undefined}
-      onClick={() => onChange(!checked)}
+      onClick={() => !pending && onChange(!checked)}
     >
       <span className="switch-thumb">{pending && <Spinner size={12} />}</span>
     </button>
@@ -223,7 +227,8 @@ export function Segmented<T extends string | number>({
   className,
 }: {
   options: SegOption<T>[];
-  value: T;
+  /** Null, or a value outside `options`, marks nothing: the earbuds have not told us yet. */
+  value: T | null;
   onChange: (v: T) => void;
   pending?: boolean;
   disabled?: boolean;
@@ -231,11 +236,20 @@ export function Segmented<T extends string | number>({
   label: string;
   className?: string;
 }) {
-  const idx = Math.max(
-    0,
-    options.findIndex((o) => o.value === value),
-  );
+  const at = options.findIndex((o) => o.value === value);
   const n = options.length;
+  // One Tab stop per group. Arrows only move the focus, because choosing writes to the
+  // earbuds: Space or Enter does that.
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step =
+      e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    const buttons = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("[role=radio]"));
+    const from = buttons.indexOf(document.activeElement as HTMLElement);
+    if (from < 0) return;
+    e.preventDefault();
+    buttons[(from + step + buttons.length) % buttons.length].focus();
+  };
   return (
     <div
       role="radiogroup"
@@ -244,17 +258,20 @@ export function Segmented<T extends string | number>({
       data-count={n}
       className={cx("seg", tall && "seg-tall", className)}
       style={pending ? { cursor: "progress" } : undefined}
+      onKeyDown={onKeyDown}
     >
-      <span
-        className="seg-indicator"
-        style={{
-          left: `calc(3px + ${idx} * ((100% - 6px) / ${n}))`,
-          width: `calc((100% - 6px) / ${n})`,
-        }}
-        aria-hidden
-      />
-      {options.map((o) => {
-        const selected = o.value === value;
+      {at >= 0 && (
+        <span
+          className="seg-indicator"
+          style={{
+            insetInlineStart: `calc(3px + ${at} * ((100% - 6px) / ${n}))`,
+            width: `calc((100% - 6px) / ${n})`,
+          }}
+          aria-hidden
+        />
+      )}
+      {options.map((o, i) => {
+        const selected = i === at;
         const Icon = o.icon;
         return (
           <button
@@ -262,10 +279,12 @@ export function Segmented<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={selected}
+            aria-disabled={pending || undefined}
+            tabIndex={i === Math.max(0, at) ? 0 : -1}
             title={o.hint}
             className="seg-btn"
-            disabled={disabled || pending}
-            onClick={() => !selected && onChange(o.value)}
+            disabled={disabled}
+            onClick={() => !selected && !pending && onChange(o.value)}
           >
             {Icon &&
               (pending && selected ? (
@@ -276,7 +295,7 @@ export function Segmented<T extends string | number>({
                   className={cx("flex-none", selected ? "text-coral" : undefined)}
                 />
               ))}
-            <span className="block max-w-full truncate">{o.label}</span>
+            <span className="seg-label">{o.label}</span>
           </button>
         );
       })}
@@ -284,6 +303,10 @@ export function Segmented<T extends string | number>({
   );
 }
 
+/**
+ * `onChange` follows the finger and is for showing the value. Write to the earbuds in
+ * `onCommit`: it fires once, when the drag or key press ends and the value is a new one.
+ */
 export function RangeSlider({
   value,
   min,
@@ -293,6 +316,7 @@ export function RangeSlider({
   onCommit,
   disabled,
   label,
+  valueText,
 }: {
   value: number;
   min: number;
@@ -302,25 +326,135 @@ export function RangeSlider({
   onCommit?: (v: number) => void;
   disabled?: boolean;
   label: string;
+  /** What a screen reader says instead of the bare number, e.g. "+3 dB". */
+  valueText?: string;
 }) {
   const pct = ((value - min) / (max - min)) * 100;
+  const input = useRef<HTMLInputElement>(null);
+  /** The value before this drag or key press; null when nothing is being moved. */
+  const start = useRef<number | null>(null);
+  const byPointer = useRef(false);
+  /** The browser took the touch over to scroll the page. Its last value must not count. */
+  const cancelled = useRef(false);
+  const begin = (pointer: boolean) => {
+    cancelled.current = false;
+    byPointer.current = pointer;
+    start.current ??= value;
+  };
+  const end = (v: number) => {
+    const from = start.current;
+    start.current = null;
+    if (from !== null && v !== from) onCommit?.(v);
+  };
+  const endRef = useRef(end);
+  endRef.current = end;
+  // React's onChange is the browser's `input` event. The real `change` event is the reliable
+  // end of a drag, also when the mouse is released next to the slider.
+  useEffect(() => {
+    const el = input.current;
+    const onRealChange = () => byPointer.current && endRef.current(Number(el!.value));
+    el?.addEventListener("change", onRealChange);
+    return () => el?.removeEventListener("change", onRealChange);
+  }, []);
   return (
     <input
+      ref={input}
       type="range"
       className="range"
       aria-label={label}
+      aria-valuetext={valueText}
       min={min}
       max={max}
       step={step}
       value={value}
       disabled={disabled}
       style={{ ["--pct" as string]: `${pct}%` }}
-      onChange={(e) => onChange(Number(e.target.value))}
-      onPointerUp={(e) =>
-        onCommit?.(Number((e.target as HTMLInputElement).value))
-      }
-      onKeyUp={(e) => onCommit?.(Number((e.target as HTMLInputElement).value))}
+      onPointerDown={() => begin(true)}
+      onKeyDown={() => begin(false)}
+      onChange={(e) => !cancelled.current && onChange(Number(e.target.value))}
+      onPointerUp={(e) => end(Number(e.currentTarget.value))}
+      onKeyUp={(e) => end(Number(e.currentTarget.value))}
+      onPointerCancel={() => {
+        cancelled.current = true;
+        const from = start.current;
+        start.current = null;
+        if (from !== null) onChange(from);
+      }}
+      onBlur={(e) => end(Number(e.currentTarget.value))}
     />
+  );
+}
+
+/**
+ * A number people can type. The text stays as typed until Enter, Tab or an arrow key; only
+ * then is it limited to the range. Escape or an empty field brings the old value back.
+ */
+export function NumberField({
+  value,
+  min,
+  max,
+  step = 1,
+  onCommit,
+  label,
+  unit,
+  disabled,
+  className,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onCommit: (v: number) => void;
+  label: string;
+  unit?: string;
+  disabled?: boolean;
+  className?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = (v: number) => {
+    setDraft(null);
+    if (!Number.isFinite(v)) return;
+    const next = clamp(v, min, max);
+    if (next !== value) onCommit(next);
+  };
+  const typed = () => (draft === null || !draft.trim() ? NaN : Number(draft.trim().replace(",", ".")));
+  return (
+    <span className={cx("relative block", className)}>
+      <input
+        type="text"
+        inputMode={min < 0 ? "text" : "decimal"}
+        role="spinbutton"
+        aria-label={label}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        aria-valuetext={unit ? `${value} ${unit}` : undefined}
+        className={cx("input font-mono tabular", unit && "!pe-10")}
+        value={draft ?? String(value)}
+        disabled={disabled}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={() => draft !== null && commit(typed())}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") commit(typed());
+          else if (e.key === "Escape" && draft !== null) {
+            e.stopPropagation();
+            setDraft(null);
+          } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            const from = Number.isFinite(typed()) ? typed() : value;
+            const next = from + (e.key === "ArrowUp" ? step : -step);
+            // Steps like 0.1 would otherwise leave 0.30000000000000004 behind.
+            commit(Number(next.toFixed(4)));
+          }
+        }}
+      />
+      {unit && (
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 end-3 grid place-items-center text-[12.5px] text-ink-3">
+          {unit}
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -342,15 +476,7 @@ export function Modal({
   const { t } = useI18n();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    panelRef.current
-      ?.querySelector<HTMLElement>("textarea, input, button")
-      ?.focus();
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  useDialog(panelRef, open, onClose);
   if (!open) return null;
   return (
     <div
@@ -363,10 +489,11 @@ export function Modal({
       />
       <div
         ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="card rise relative w-full max-h-[90dvh] overflow-auto scroll-thin"
+        className="card rise relative w-full max-h-[90dvh] overflow-auto scroll-thin outline-none"
         style={{ maxWidth: width }}
       >
         <div className="flex items-center justify-between gap-3 px-6 pt-5">
@@ -408,19 +535,9 @@ export function Drawer({
   children: ReactNode;
 }) {
   const { t } = useI18n();
+  const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const before = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
-    return () => before?.focus?.();
-  }, [open]);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  useDialog(panelRef, open, onClose);
   return (
     <div
       className={cx(
@@ -442,13 +559,13 @@ export function Drawer({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={typeof title === "string" ? title : undefined}
+        aria-labelledby={titleId}
         data-open={open}
         className="sheet-panel outline-none"
       >
         <span aria-hidden className="mx-auto mt-2.5 h-1 w-9 flex-none rounded-full bg-white/20 sm:hidden" />
         <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
-          <h2 className="text-[16px] font-semibold tracking-[-0.01em]">
+          <h2 id={titleId} className="text-[16px] font-semibold tracking-[-0.01em]">
             {title}
           </h2>
           <button
@@ -857,6 +974,7 @@ export function Select<T extends string | number>({
   className?: string;
   id?: string;
 }) {
+  const { t } = useI18n();
   const known = options.some((o) => o.value === value);
   return (
     <div className={cx("relative min-w-0", className)}>
@@ -864,17 +982,19 @@ export function Select<T extends string | number>({
         id={id}
         aria-label={label}
         aria-busy={pending || undefined}
-        className="input select pr-9"
+        aria-disabled={pending || undefined}
+        className="input select pe-9"
         value={String(value)}
-        disabled={disabled || pending}
+        disabled={disabled}
         onChange={(e) => {
+          if (pending) return;
           const raw = e.target.value;
           const match = options.find((o) => String(o.value) === raw);
           if (match) onChange(match.value);
         }}
       >
         {!known && (
-          <option value={String(value)}>Custom ({String(value)})</option>
+          <option value={String(value)}>{t("common.unknownChoice", { value: String(value) })}</option>
         )}
         {options.map((o) => (
           <option key={String(o.value)} value={String(o.value)}>
@@ -882,7 +1002,7 @@ export function Select<T extends string | number>({
           </option>
         ))}
       </select>
-      <span className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-ink-3">
+      <span className="pointer-events-none absolute inset-y-0 end-3 grid place-items-center text-ink-3">
         {pending ? <Spinner size={14} /> : <ChevronDown size={15} />}
       </span>
     </div>
@@ -891,11 +1011,14 @@ export function Select<T extends string | number>({
 
 export function ProgressBar({
   percent,
+  label,
   tone = "brand",
   animated,
   className,
 }: {
   percent: number;
+  /** What is progressing, for screen readers. */
+  label?: string;
   tone?: "brand" | "ok" | "warn" | "bad";
   animated?: boolean;
   className?: string;
@@ -907,6 +1030,7 @@ export function ProgressBar({
         className,
       )}
       role="progressbar"
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}

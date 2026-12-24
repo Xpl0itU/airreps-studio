@@ -35,6 +35,7 @@ import {
   type DemoFirmwareProfile,
   type WebSerialSupport,
 } from "./lib/transport";
+import { textOf } from "./lib/say";
 import { keepScreenAwake } from "./lib/wakeLock";
 import {
   YfyDevice,
@@ -1135,14 +1136,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     ): Promise<T | undefined> => {
       const s = sessionRef.current;
       if (!s) {
-        toast({ tone: "info", title: "Connect your earbuds first" });
+        toast({ tone: "info", title: tRef.current("session.connectFirst") });
         return undefined;
       }
       if (fotaLockRef.current) {
         toast({
           tone: "info",
-          title: "Firmware update in progress",
-          body: "Finish or cancel the update before changing other settings.",
+          title: tRef.current("session.updateRunning"),
+          body: tRef.current("session.updateRunningBody"),
         });
         return undefined;
       }
@@ -1158,8 +1159,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         toast({
           tone: "error",
-          title: opts.errorTitle ?? "Write failed",
-          body: errorMessage(e),
+          title: opts.errorTitle ?? tRef.current("session.writeFailed"),
+          body: textOf(tRef.current, e),
         });
         return undefined;
       } finally {

@@ -24,6 +24,7 @@
  * and run the same `.up` image to update the second bud.
  */
 
+import type { Said } from "./say";
 import {
   crc16Ccitt,
   crc8Maxim,
@@ -263,7 +264,9 @@ export type HuilianOtaStage =
 export interface HuilianOtaProgress {
   stage: HuilianOtaStage;
   percent: number;
+  /** English, for the log. The screen shows `text`: spread `say(...)` to fill both. */
   message: string;
+  text?: Said["text"];
   activeSide?: number;
   sideLabel?: string;
   chunksSent?: number;

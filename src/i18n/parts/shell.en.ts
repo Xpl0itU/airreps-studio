@@ -1,5 +1,10 @@
 export const SHELL_EN = {
   "common.back": "Back",
+  "common.unknownChoice": "Custom ({value})",
+  "session.connectFirst": "Connect your earbuds first",
+  "session.updateRunning": "Firmware update in progress",
+  "session.updateRunningBody": "Finish or cancel the update before changing other settings.",
+  "session.writeFailed": "That did not work",
   "tabs.home": "Home",
   "tabs.sound": "Sound",
   "tabs.device": "Device",

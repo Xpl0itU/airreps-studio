@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { closeTopDialog, onDialogOpened } from "./components/useDialog";
 
 export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab";
 
@@ -102,6 +103,11 @@ export function useNavigation(opts: {
         goForwardAgain();
         return;
       }
+      // Back closes what lies on top first, as people know it from apps.
+      if (closeTopDialog()) {
+        goForwardAgain();
+        return;
+      }
       const entry = entryOf(e.state);
       if (!entry) return;
       if (entry.index === 0 && optsRef.current.isConnected()) {
@@ -144,12 +150,13 @@ export function useNavigation(opts: {
   }, [go]);
 
   /**
-   * Called once earbuds are connected: the entry the visitor arrived on becomes the one that
-   * warns, so it needs one on top of it.
+   * Puts an entry on top of the one the visitor arrived on, so that the next Back stays in
+   * Studio: it warns while earbuds are connected, or closes the open dialog.
    */
   const guardLeaving = useCallback(() => {
     if ((entryOf(history.state)?.index ?? 0) === 0) push(placeRef.current);
   }, [push]);
+  useEffect(() => onDialogOpened(guardLeaving), [guardLeaving]);
 
   return { place, go, up, guardLeaving };
 }

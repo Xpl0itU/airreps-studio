@@ -21,6 +21,7 @@ import {
   RACE_HEAD_FOTA,
   toHex,
 } from "./race";
+import type { Said } from "./say";
 import {
   type MaxFlashGuard,
   evaluateMaxLayout,
@@ -350,7 +351,11 @@ export interface FotaProgress {
     | "committing"
     | "complete";
   percent: number;
+  /** English, for the log. The screen shows `text`: spread `say(...)` to fill both. */
   message: string;
+  text?: Said["text"];
+  /** Which earbud is being written, where the protocol does one after the other. */
+  bud?: 1 | 2;
   pagesWritten?: number;
   pagesTotal?: number;
 }
