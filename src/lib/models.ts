@@ -646,6 +646,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
           "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (Identity → iPhone identity check shows both). Not confirmed: this has not been tested on an affected pair yet.",
+          "Live Translation works on a Pro 2 V5.3 TB once Apple mode is on, confirmed by an owner. If your iPhone shows \"unknown\", run Identity → iPhone identity check: it can switch Apple mode on without flashing.",
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation), popup unlocked and defaults ON, and default name fixed to \"AirPods Pro\".",
         ],
       },

@@ -1178,13 +1178,11 @@ const EN = {
     "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is off or not stored. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
   "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
   "identity.check.enableAppleModeDoneBody":
-    "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
+    "Verified 0xFB00 = 01 on both earbuds. Put both earbuds in the case, close the lid for about 10 seconds, then connect them to your iPhone. The model, the serial number and features such as Live Translation can take a while to appear: one owner had to wait about 20 minutes and connect once more. If nothing changes, use Forget This Device on the iPhone and pair again.",
   "identity.check.enableAppleModeNeedsUltra":
     "One-click Apple Mode repair needs {firmware} on both earbuds. Flash it first, then run this check again.",
   "identity.check.enableAppleModeNeedsPartner":
     "Connect both earbuds out of the case and re-run the check before enabling Apple Mode.",
-  "identity.check.enableAppleModeNew":
-    "This repair is new for the Pro 2 V5.3 TB. We checked it in the firmware, but nobody has tried it on a real pair yet. Please tell us how it went.",
   "identity.check.enableAppleModeFailed": "Could not enable Apple Mode",
   "identity.check.inconclusiveTitle": "Some records could not be read",
   "identity.check.inconclusiveBody":
@@ -1687,6 +1685,10 @@ const EN = {
   "firmware.testerDone":
     "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
+  "appleModeHint.title": "Your iPhone may be hiding features",
+  "appleModeHint.body":
+    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can switch it on.",
+  "appleModeHint.open": "Open the check",
   "testerResult.title": "You installed a test build: {build}",
   "testerResult.body":
     "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
@@ -3322,13 +3324,11 @@ const ZH: Record<MessageKey, string> = {
     "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）已关闭或未存储。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
   "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
-    "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",
+    "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒，然后连接 iPhone。型号、序列号以及实时翻译等功能可能要过一会儿才会出现：有一位用户等了约 20 分钟并重新连接了一次。如果一直没有变化，请在 iPhone 上忽略此设备后重新配对。",
   "identity.check.enableAppleModeNeedsUltra":
     "一键开启 Apple 模式需要双耳运行 {firmware} 固件。请先刷入，再重新检查。",
   "identity.check.enableAppleModeNeedsPartner":
     "开启 Apple 模式前请取出双耳并确保两只耳机均已连接，然后重新检查。",
-  "identity.check.enableAppleModeNew":
-    "此修复功能刚刚支持 Pro 2 V5.3 TB。我们已在固件中核实，但还没有人在真实耳机上试过。试过后请告诉我们结果。",
   "identity.check.enableAppleModeFailed": "开启 Apple 模式失败",
   "identity.check.inconclusiveTitle": "部分记录未能读取",
   "identity.check.inconclusiveBody":
@@ -3806,6 +3806,10 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerDone":
     "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",
+  "appleModeHint.title": "iPhone 可能隐藏了部分功能",
+  "appleModeHint.body":
+    "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可在“iPhone 身份检查”中开启。",
+  "appleModeHint.open": "打开检查",
   "testerResult.title": "你安装了测试版：{build}",
   "testerResult.body":
     "试用过了吗？无论好坏，请告诉我们结果：哪些正常、哪些不正常，以及你的手机和系统版本。提交之前，此提醒会一直保留。",

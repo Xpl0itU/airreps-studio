@@ -22,6 +22,7 @@ import {
 import { ConnectPanel } from "./components/ConnectPanel";
 import { DeviceHero } from "./components/DeviceHero";
 import { SetupGuide } from "./components/SetupGuide";
+import { AppleModeHint } from "./components/AppleModeHint";
 import { ModelsDrawer } from "./components/ModelsDrawer";
 import { QcCardModal } from "./components/QcCard";
 import { TesterResultReminder } from "./components/TesterResultReminder";
@@ -446,6 +447,7 @@ function Shell() {
         >
           <TesterResultReminder />
           {session ? <DeviceHero /> : <ConnectPanel />}
+          {session && <AppleModeHint />}
           {session && <SetupGuide />}
           {home ? (
             <div className="sm:hidden">

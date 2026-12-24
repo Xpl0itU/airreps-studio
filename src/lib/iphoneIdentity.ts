@@ -456,6 +456,14 @@ function repairFirmwareOk(input: {
   return check(input.firmwareVersion, input.partnerFirmwareVersion);
 }
 
+/** Whether Studio can switch Apple mode on for this model and firmware. */
+export function canRepairAppleModeOn(
+  project: string | null | undefined,
+  firmwareVersion: string | null | undefined,
+): boolean {
+  return iphoneIdentityCheckApplies(project) && repairFirmwareOk({ project, firmwareVersion });
+}
+
 export type AppleModeRepairEligibility =
   | { ok: true }
   | {

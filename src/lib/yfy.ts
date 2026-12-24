@@ -16,6 +16,8 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
+import { extractProjectCode } from "./fota";
+import { iphoneIdentityCheckApplies } from "./iphoneIdentity";
 import {
   verifyInstalledFirmware as runVerifyInstalledFirmware,
   type FirmwareVerificationResult,
@@ -185,6 +187,7 @@ export const YFY_NVKEY = {
   SERIAL_LEFT: 0xfb17,
   SERIAL_RIGHT: 0xfb18,
   FW_VERSION: 0xfc06,
+  APPLE_MODE: 0xfb00,
 } as const;
 
 /**
@@ -432,6 +435,11 @@ export interface DeviceInfo extends BatterySnapshot {
   serialRight: string | null;
   peer: PeerDestination | null;
   isUnpatched86510: boolean;
+  /**
+   * True when the connected bud's Apple mode switch (`0xFB00`) reads 0 or was never stored.
+   * Undefined on models where Studio doesn't know its meaning, and when the read got no answer.
+   */
+  appleModeOff?: boolean;
   /** Optional AB1562 AE company tag from `RACE 0x1C09` (e.g. `S505_cc ultra`). */
   fotaCompany?: string | null;
   /** Optional AB1562 AE module tag from `RACE 0x1C09` (e.g. `AB1562AE_ENC+_L`). */
@@ -940,6 +948,11 @@ export class YfyDevice {
         fotaModule = aeInfo.moduleName;
       }
     }
+    let appleModeOff: boolean | undefined;
+    if (iphoneIdentityCheckApplies(extractProjectCode(firmwareVersion))) {
+      const mode = await this.safeReadNvkey(YFY_NVKEY.APPLE_MODE);
+      if (mode) appleModeOff = !mode[0];
+    }
     const peer = await this.race.getPeerDestination(1800);
     const battery = initialBattery ?? await readRoleBatteries(this.race);
     this.chipHint = [chipHint, fotaModule ?? ""].join(" ");
@@ -981,6 +994,7 @@ export class YfyDevice {
         ...battery,
         peer,
         isUnpatched86510,
+        appleModeOff,
         fotaCompany,
         fotaModule,
       },
