@@ -771,7 +771,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
         title: "What one owner found",
         items: [
           "It runs on one real pair, on both earbuds, and a Conversation Awareness change made on the iPhone reached Studio.",
-          "These did not work for that owner: nodding to accept (shaking works), Personalized Volume (the switch turns itself off again), the Ear Tip Fit Test and the Hearing Test on the iPhone. We don't know yet whether this build causes it or the earbuds were like that before, so please tell us how it is on yours.",
+          "Not supported by these earbuds, with any firmware we know: Personalized Volume and Pause Media When Falling Asleep (the iPhone's switches turn themselves off again), the Ear Tip Fit Test and the Hearing Test. The iPhone may show them, but the earbuds don't answer.",
+          "Nodding to accept a call rarely worked for that owner, shaking did. On an Apple TV the sound was always at full volume. We found likely reasons for both and are working on them.",
         ],
       },
       {
