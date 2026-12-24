@@ -635,7 +635,7 @@ export function ListRow({
       {trailing ?? ((onClick || href) && <ChevronRight size={16} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />)}
     </>
   );
-  const cls = cx("list-row", !Icon && "list-row-plain", current && "!bg-white/[0.07]");
+  const cls = cx("list-row", !Icon && "list-row-plain", current && "mx-1 !w-auto rounded-2xl !bg-white/[0.07] !ps-3 !pe-2.5");
   if (href) {
     return (
       <a id={id} className={cls} href={href} target="_blank" rel="noreferrer">

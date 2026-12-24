@@ -107,7 +107,7 @@ export function Verdict({
           {fixed ? t(solved ? "check.solvedBody" : "check.fixedBody") : words.body}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-2 max-sm:flex-col">
+        <div className="mt-5 flex flex-wrap gap-2 empty:hidden max-sm:flex-col">
           {verdict.kind === "setting" && !fixed && (
             <Button variant="primary" icon={SlidersHorizontal} loading={pending.check} onClick={() => void fix()}>
               {t("check.fix")}

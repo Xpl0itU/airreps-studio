@@ -17,11 +17,14 @@ export const READ_STAGES: Record<Session["chipset"], readonly ReadStage[]> = {
 export const HR_PRESS_DEFAULT = 50;
 /** This far below the default, a normal press may not count any more. */
 const PRESS_LOW_BY = 25;
-const pressLow = (value: number, normal: number) => value <= normal - PRESS_LOW_BY;
+const pressLow = (value: number | null, normal: number) => value === null ? null : value <= normal - PRESS_LOW_BY;
 
 /** Double tap set to do nothing. */
 export const YFY_TAP_OFF = 4;
 export const HUILIAN_TAP_OFF = "01";
+
+/** `equals(null, …)` is null: a setting that was not read is neither right nor wrong. */
+const equals = <T>(value: T | null, ...wanted: T[]) => (value === null ? null : wanted.includes(value));
 
 export interface CheckupReads {
   facts: Facts;
@@ -112,11 +115,15 @@ async function readYfy(session: YfySession, { headset, onStage }: Context, base:
   const { yfy, race } = session;
   const peer = headset ? undefined : await askForPeer(race);
   onStage("link", headset || peer !== undefined);
-  const battery = await quietly(() => yfy.readBatterySnapshot());
+  const snapshot = await quietly(() => yfy.readBatterySnapshot());
+  // It also resolves when neither earbud answered, with nothing in it.
+  const told = snapshot && [snapshot.batteryLeft, snapshot.batteryRight, snapshot.batteryAgent].some((n) => n !== null);
+  const battery = told ? snapshot : null;
   onStage("battery", battery !== null);
   const settings = await quietly(() => yfy.readSettings());
   onStage("settings", settings !== null);
-  const firmware = await quietly(() => yfy.verifyInstalledFirmware({ peer: peer ?? null, checkPartner: Boolean(peer) }));
+  const verified = await quietly(() => yfy.verifyInstalledFirmware({ peer: peer ?? null, checkPartner: Boolean(peer) }));
+  const firmware = verified?.status === "unsupported" ? null : verified;
   onStage("firmware", firmware !== null);
   return {
     facts: {
@@ -124,14 +131,15 @@ async function readYfy(session: YfySession, { headset, onStage }: Context, base:
       bothReachable: peer === undefined ? null : peer !== null,
       sidesMatch: firmware?.partnerMatchesAgent ?? null,
       firmwareOld: firmware ? firmware.status === "outdated-community" : null,
-      level: { left: battery?.batteryLeft ?? null, right: battery?.batteryRight ?? null },
+      // Headphones have one battery, and may name it after neither side.
+      level: { left: battery?.batteryLeft ?? (headset ? battery?.batteryAgent : null) ?? null, right: battery?.batteryRight ?? null },
       noiseSwitch: true,
       ...(settings && {
         spatialFixed: settings.headTrackingSupported ? settings.headTracking === "fixed" : null,
-        noiseOff: settings.ancMode === "off" || settings.ancMode === "transparency",
+        noiseOff: equals(settings.ancMode, "off", "transparency"),
         inEar: settings.inEarDetectionSupported ? settings.inEarDetection : null,
         quietWhenTalking: settings.conversationAwarenessSupported ? settings.conversationAwareness : null,
-        tapOff: { left: settings.doubleTapL === YFY_TAP_OFF, right: settings.doubleTapR === YFY_TAP_OFF },
+        tapOff: { left: equals(settings.doubleTapL, YFY_TAP_OFF), right: equals(settings.doubleTapR, YFY_TAP_OFF) },
         pressLow: settings.pressSensitivitySupported
           ? {
               left: pressLow(settings.pressSensitivityL, PRESS_SENSITIVITY_DEFAULT),
@@ -162,12 +170,12 @@ async function readHuilian(session: HuilianSession, { onStage }: Context, base: 
       sidesMatch: mismatch === null ? null : !mismatch,
       level: { left: battery?.batteryLeft ?? null, right: battery?.batteryRight ?? null },
       noiseSwitch: true,
-      noiseOff: settings.noiseMode === "transparency",
+      noiseOff: equals(settings.noiseMode, "transparency"),
       inEar: settings.inEarDetection,
       quietWhenTalking: settings.conversationAwareness,
       tapOff: {
-        left: settings.doubleTapLeft === HUILIAN_TAP_OFF,
-        right: settings.doubleTapRight === HUILIAN_TAP_OFF,
+        left: equals(settings.doubleTapLeft, HUILIAN_TAP_OFF),
+        right: equals(settings.doubleTapRight, HUILIAN_TAP_OFF),
       },
     },
     fresh: { info: battery ?? undefined },
@@ -188,7 +196,7 @@ async function readHr(session: HrSession, { onStage }: Context, base: Facts): Pr
       bothReachable: both,
       level: { left, right },
       noiseSwitch: info.supportsAnc,
-      noiseOff: info.supportsAnc ? settings.ancMode === "off" || settings.ancMode === "transparency" : null,
+      noiseOff: info.supportsAnc ? equals(settings.ancMode, "off", "transparency") : null,
       inEar: settings.inEarDetection,
       quietWhenTalking: settings.conversationAwareness,
       pressLow: {

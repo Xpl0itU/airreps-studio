@@ -2,7 +2,7 @@ import type { DeviceView } from "../../deviceView";
 import type { I18nContextValue, MessageKey } from "../../i18n";
 import type { Chipset } from "../../session";
 import { modelLabel } from "../modelLabel";
-import { cardFileName, MAKER_KEYS, shortSerial } from "../qcCardContent";
+import { cardFileName, shortSerial } from "../qcCardContent";
 import { READ_STAGES } from "./facts";
 import { findingText, KIND_LABEL } from "./findings";
 import { SKIP, type Case, type Result, type Side } from "./rules";
@@ -119,7 +119,7 @@ export function sellerCard(
   const model = modelLabel(view, t);
   const facts = [
     { label: t("identity.firmware"), value: view.firmware ?? t("common.notReported") },
-    { label: t("identity.chip"), value: `${view.chipLabel} · ${t(MAKER_KEYS[view.chipset])}` },
+    { label: t("identity.chip"), value: view.chipLabel },
   ];
   if (view.serial) {
     facts.push({ label: t("device.serial.title"), value: opts.showSerial ? view.serial : shortSerial(view.serial) });

@@ -22,20 +22,23 @@ interface Change {
 /** How a family stores what the earbuds confirmed. */
 type Commit<S> = (next: S) => void;
 
-/** `write` sends a value and tells the settings afterwards; `read` finds the value in them. */
+/**
+ * `write` sends a value and tells the settings afterwards; `read` finds the value in them.
+ * A finding needs a value that was read, so there is always a `before` to go back to.
+ */
 function change<S, V>(
   commit: Commit<S>,
-  before: V,
+  before: V | null,
   after: NoInfer<V>,
   write: (value: V) => Promise<S>,
-  read: (next: S) => V | undefined,
+  read: (next: S) => V | null | undefined,
 ): Change {
   const set = async (value: V) => {
     const next = await write(value);
     commit(next);
     if (read(next) !== value) throw new StudioError("check.notTaken");
   };
-  return { apply: () => set(after), undo: () => set(before) };
+  return { apply: () => set(after), undo: async () => (before === null ? undefined : set(before)) };
 }
 
 const PLAY_PAUSE = 1;
@@ -144,10 +147,12 @@ function hrChanges(s: HrSession, commit: Commit<Partial<HrSession["settings"]>>,
         await hr.setPressSensitivity(left, right);
         return { pressSensitivityLeft: left, pressSensitivityRight: right };
       };
-      const before = [now.pressSensitivityLeft, now.pressSensitivityRight] as const;
+      const { pressSensitivityLeft: left, pressSensitivityRight: right } = now;
+      if (left === null || right === null) return [];
+      const before = [left, right] as const;
       const after = [
-        sides.includes("left") ? HR_PRESS_DEFAULT : before[0],
-        sides.includes("right") ? HR_PRESS_DEFAULT : before[1],
+        sides.includes("left") ? HR_PRESS_DEFAULT : left,
+        sides.includes("right") ? HR_PRESS_DEFAULT : right,
       ] as const;
       const set = async (pair: readonly [number, number]) => commit(await write(pair));
       return [{ apply: () => set(after), undo: () => set(before) }];
@@ -206,21 +211,26 @@ function noiseSwitch(session: Session, w: Writers): NoiseSwitch {
   if (session.chipset === "bluetrum") return bluetrumNoise(session, w);
   if (session.chipset === "yfy") {
     const { yfy, settings } = session;
-    const set = async (mode: typeof settings.ancMode) => w.setSettings(await yfy.setAncMode(mode));
-    return { on: () => set("anc"), off: () => set("off"), restore: () => set(settings.ancMode) };
+    return switchWith("off", settings.ancMode, async (mode) => w.setSettings(await yfy.setAncMode(mode)));
   }
   if (session.chipset === "hr") {
     const { hr, settings } = session;
-    const set = async (mode: typeof settings.ancMode) => w.patchHrSettings({ ancMode: await hr.setAncModeChecked(mode) });
-    return { on: () => set("anc"), off: () => set("off"), restore: () => set(settings.ancMode) };
+    return switchWith("off", settings.ancMode, async (mode) => w.patchHrSettings({ ancMode: await hr.setAncModeChecked(mode) }));
   }
   const { hl, settings } = session;
-  const set = async (noiseMode: typeof settings.noiseMode) => {
+  // Huilian earbuds have no "off". Transparency is the mode without noise cancelling.
+  return switchWith("transparency", settings.noiseMode, async (noiseMode) => {
     await hl.setNoiseMode(noiseMode);
     w.patchHlSettings({ noiseMode });
-  };
-  // Huilian earbuds have no "off". Transparency is the mode without noise cancelling.
-  return { on: () => set("anc"), off: () => set("transparency"), restore: () => set(settings.noiseMode) };
+  });
+}
+
+function switchWith<Mode extends string>(
+  off: Mode,
+  before: Mode | null,
+  set: (mode: Mode | "anc") => Promise<void>,
+): NoiseSwitch {
+  return { on: () => set("anc"), off: () => set(off), restore: before === null ? null : () => set(before) };
 }
 
 function bluetrumNoise({ bt, settings }: BluetrumSession, w: Writers): NoiseSwitch {
