@@ -376,8 +376,8 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
- *   - `testerBuildOne`: one owner runs this tester build on earbuds and says everything works.
- *     No build carries it right now; the next one with a first confirmation does.
+ *   - `testerBuildOne`: one owner runs this tester build on real earbuds. The release notes say
+ *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
@@ -721,7 +721,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // First real pair: report of 2026-12-24, both earbuds, linked on #65.
+    advisories: ["testerBuildOne"],
     notes:
       "Test build of the next ULTRA: v1.7 Test 1, which works on one real pair, plus two changes. Earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, and an iPhone and a Mac can connect at the same moment. Sounds, noise cancelling and volume are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.7 Test 1, ULTRA v1.7.0 or the official firmware.",
     sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
@@ -764,6 +765,13 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
           "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
           "From v1.7 Test 1: Conversation Awareness stays in step between Studio and the iPhone. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+        ],
+      },
+      {
+        title: "What one owner found",
+        items: [
+          "It runs on one real pair, on both earbuds, and a Conversation Awareness change made on the iPhone reached Studio.",
+          "These did not work for that owner: nodding to accept (shaking works), Personalized Volume (the switch turns itself off again), the Ear Tip Fit Test and the Hearing Test on the iPhone. We don't know yet whether this build causes it or the earbuds were like that before, so please tell us how it is on yours.",
         ],
       },
       {
