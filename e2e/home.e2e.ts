@@ -1,0 +1,233 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Page } from "playwright-core";
+import { connected, openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
+
+beforeAll(startBrowser);
+afterAll(stopBrowser);
+
+const DEMOS = ["tb", "huilian", "hr", "bluetrum"] as const satisfies readonly Demo[];
+const PHONE = { width: 390, height: 844, touch: true } as const;
+
+/** Animations change what is on screen for a moment; the tests look at the page at rest. */
+const atRest = (page: Page) =>
+  page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity),
+  );
+
+/** What is wrong with the page on screen, in words. Empty when all is well. */
+function problems(page: Page, phone: boolean): Promise<string[]> {
+  return page.evaluate((phone) => {
+    const found: string[] = [];
+    const main = document.querySelector("main")!;
+    const seen = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1 && el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    };
+    const text = main.innerText;
+
+    const protocol = /0x[0-9A-F]{2,}|NVKEY|AT\+|RACE|[Ss]ettings? \d/.exec(text);
+    if (protocol) found.push(`protocol text "${protocol[0]}"`);
+
+    if (document.documentElement.scrollWidth > innerWidth) found.push("the page scrolls sideways");
+    const height = document.documentElement.scrollHeight;
+    if (phone && height > 1700) found.push(`${height} px tall`);
+
+    // Words of something to press have to lie inside it, in full.
+    for (const el of main.querySelectorAll("button, a, [role=radio], [role=checkbox], .tile, .wrap-select")) {
+      if (!seen(el)) continue;
+      const box = el.getBoundingClientRect();
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        const node = walk.currentNode;
+        const parent = node.parentElement!;
+        if (!node.textContent!.trim() || !seen(parent) || parent.closest("select, .sr-only")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const r = range.getBoundingClientRect();
+        const outside = r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1;
+        const style = getComputedStyle(parent);
+        const cut = style.overflowX !== "visible" && parent.scrollWidth > parent.clientWidth + 1;
+        if (outside || cut) found.push(`"${node.textContent}" is cut off`);
+      }
+    }
+
+    for (const el of main.querySelectorAll("button, [role=radio], [role=switch], input[type=range], select")) {
+      const r = el.getBoundingClientRect();
+      // A switch is pressed on its whole tile or row.
+      if (phone && seen(el) && !el.closest("label, .setting, .tile") && r.height < 40) {
+        found.push(`"${el.textContent || el.getAttribute("aria-label")}" is only ${Math.round(r.height)} px high`);
+      }
+    }
+    return found;
+  }, phone);
+}
+
+/** How far down the first thing to change is, without scrolling. */
+const firstControl = (page: Page) =>
+  page.evaluate(() => {
+    const controls = document.querySelectorAll(
+      "main .setting-item :is([role=radio], [role=switch], input, select, button), main .list-row, main .notice button",
+    );
+    return Math.min(...[...controls].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 1).map((r) => r.top));
+  });
+
+/** Opens every page of Controls in turn, the way a person does, and calls `look` on each. */
+async function eachControlsPage(page: Page, phone: boolean, look: (name: string) => Promise<void>): Promise<void> {
+  const links = page.locator(phone ? "main .list-row" : "main .side-link");
+  await links.first().waitFor();
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  for (let i = 0; i < count; i++) {
+    const list = page.url();
+    await links.nth(i).click();
+    await page.locator("main .setting-item").first().waitFor();
+    await atRest(page);
+    await look(new URL(page.url()).searchParams.get("section") ?? "");
+    if (phone) {
+      await page.goBack();
+      await links.first().waitFor();
+      expect(page.url()).toBe(list);
+    }
+  }
+}
+
+/** The sections are tabs in the header on a computer and a bar at the bottom on a phone. */
+const sections = (page: Page) => page.locator("[role=tab], .mobile-tabbar button").filter({ visible: true });
+const section = (page: Page, name: "Home" | "Controls") => sections(page).filter({ hasText: name });
+
+describe.each(DEMOS)("Home and Controls on %s", (demo) => {
+  describe.each([
+    [320, 700],
+    [390, 844],
+    [1440, 900],
+  ])("at %i px", (width, height) => {
+    it.each(["en-US", "zh-CN"])("are complete and in plain words in %s", { timeout: 120_000 }, async (locale) => {
+      const phone = width < 640;
+      const { page, errors, close } = await openStudio({ query: `demo=${demo}`, width, height, touch: phone, locale });
+      const found: Record<string, string[]> = {};
+      const look = async (name: string) => {
+        const list = await problems(page, phone);
+        if (list.length) found[name] = list;
+      };
+      await page.locator("main .stage").waitFor();
+      await atRest(page);
+      await look("home");
+
+      await sections(page).nth(1).click();
+      await page.locator("main [role=search]").waitFor();
+      await atRest(page);
+      await look("controls");
+      await eachControlsPage(page, phone, async (name) => {
+        await look(name);
+        const top = await firstControl(page);
+        // Expert settings explain themselves first.
+        if (phone && top >= (name === "expert" ? 320 : 220)) (found[name] ??= []).push(`first control ${Math.round(top)} px down`);
+      });
+      expect(found).toEqual({});
+      expect(errors).toEqual([]);
+      await close();
+    });
+  });
+
+  it("shows the whole noise mode without scrolling on a small phone", async () => {
+    const { page, close } = await openStudio({ demo, width: 390, height: 700, touch: true });
+    const modes = page.getByRole("radiogroup", { name: "Noise mode" });
+    await modes.waitFor();
+    await atRest(page);
+    const box = (await modes.boundingBox())!;
+    const bar = (await section(page, "Home").boundingBox())!;
+    expect(box.y).toBeGreaterThan(0);
+    expect(box.y + box.height).toBeLessThan(bar.y);
+    await close();
+  });
+
+  it("changes nothing when a phone scrolls across a slider", { timeout: 120_000 }, async () => {
+    const { page, close } = await openStudio({ demo, tab: "controls", ...PHONE });
+    let sliders = 0;
+    await eachControlsPage(page, true, async (name) => {
+      if (name === "hearing") {
+        await page.locator("main").getByRole("switch").first().click();
+        await page.locator("main input[type=range]").first().waitFor();
+      }
+      const all = page.locator("main input[type=range]");
+      for (let i = 0; i < (await all.count()); i++) {
+        const slider = all.nth(i);
+        if (await slider.isDisabled()) continue;
+        sliders++;
+        await slider.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        const before = await slider.inputValue();
+        const box = (await slider.boundingBox())!;
+        // Away from the thumb, where a tap would move it.
+        const at = Number(before) > (Number(await slider.getAttribute("max")) + Number(await slider.getAttribute("min"))) / 2 ? 0.2 : 0.8;
+        await swipe(page, { x: box.x + box.width * at, y: box.y + box.height / 2 }, 0, -160, 8);
+        await page.waitForTimeout(350);
+        expect(await slider.inputValue(), `${name}, slider ${i + 1}`).toBe(before);
+      }
+    });
+    expect(sliders > 0).toBe(true);
+    await close();
+  });
+});
+
+describe("Home and Controls", () => {
+  it("show one state for one setting", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...PHONE });
+    const game = page.getByRole("switch", { name: "Game mode" });
+    expect(await game.getAttribute("aria-checked")).toBe("false");
+    await game.click();
+    await expect.poll(() => game.getAttribute("aria-checked")).toBe("true");
+    await section(page, "Controls").click();
+    await page.getByRole("button", { name: /Listening and wearing/ }).click();
+    await expect.poll(() => game.getAttribute("aria-checked")).toBe("true");
+    await game.click();
+    await expect.poll(() => game.getAttribute("aria-checked")).toBe("false");
+
+    // Back goes the way we came, and the earbuds stay connected.
+    await page.goBack();
+    await page.getByRole("button", { name: /Listening and wearing/ }).waitFor();
+    await page.goBack();
+    await page.locator("main .stage").waitFor();
+    expect(await game.getAttribute("aria-checked")).toBe("false");
+    expect(await connected(page).isVisible()).toBe(true);
+    await close();
+  });
+
+  it("find a setting by the word for it and light it up", async () => {
+    for (const [width, height] of [
+      [390, 844],
+      [1440, 900],
+    ]) {
+      const { page, close } = await openStudio({ demo: "tb", tab: "controls", width, height });
+      const search = page.getByRole("textbox", { name: "Find a setting" });
+      const results = page.locator("main .list-row");
+      await search.fill("siri");
+      await expect.poll(() => results.allInnerTexts().then((all) => all.join())).toContain("Hey Siri");
+      await search.fill("delay");
+      const delay = results.filter({ hasText: "Sound delay" });
+      await expect.poll(() => delay.count()).toBe(1);
+      expect(await results.filter({ hasText: "Siri" }).count()).toBe(0);
+      await delay.click();
+      const row = page.locator('[data-control="soundDelay"]');
+      await row.waitFor();
+      expect(page.url()).toContain("section=expert");
+      await expect
+        .poll(() => row.evaluate((el) => el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0))
+        .toBe(true);
+      await close();
+    }
+  });
+
+  it("open the panel of a setting over the whole screen", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/devices", ...PHONE });
+    await page.getByRole("button", { name: "See what it looks like" }).click();
+    const panel = page.getByRole("dialog");
+    await panel.waitFor();
+    await atRest(page);
+    const box = (await panel.boundingBox())!;
+    expect([box.x, box.width, box.y + box.height]).toEqual([0, PHONE.width, PHONE.height]);
+    await page.goBack().catch(() => {});
+    await expect.poll(() => panel.count()).toBe(0);
+    expect(page.url()).toContain("section=devices");
+    await close();
+  });
+});
