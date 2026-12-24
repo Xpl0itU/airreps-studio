@@ -423,7 +423,9 @@ describe("connectGuidance on phones", () => {
     // Worn and connected, one owner's S705 is almost never found; in the case it is.
     expect(IOS_CONNECT_PREP.indexOf("guide.iosCaseFirst")).toBeLessThan(IOS_CONNECT_PREP.indexOf("guide.iosTakeOutNext"));
     for (const locale of ["en", "zh"] as const) {
-      expect(MESSAGES[locale]["guide.iosNothingFoundSummary"]).not.toMatch(/\bcase\b|充电盒/);
+      expect(MESSAGES[locale]["guide.iosNothingFoundSummary"]).toMatch(/open case, and for a short time after|打开的充电盒中，以及取出后的短时间内/);
+      // Three minutes after taking them out, they were gone from the list.
+      expect(MESSAGES[locale]["connect.iosTileTakeOutBody"]).toMatch(/right away|立即/);
       expect(MESSAGES[locale]["connect.iosTileBudsBody"]).toMatch(/lid open|盒盖打开/);
     }
     for (const reason of ["picker-dismissed", "ble-nothing-found", "ble-connect", "handshake"] as const) {

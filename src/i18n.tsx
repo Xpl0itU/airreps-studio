@@ -286,12 +286,12 @@ const EN = {
     "On iPhone and iPad only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
   "guide.iosNoSystemLink":
     "This page can’t use the iPhone’s own connection to the earbuds. Bluefy has to reach them separately, over Bluetooth LE.",
-  // From one owner's tests in #60: worn they are almost never found, in the open case at once.
-  // Disconnecting them in iOS didn't help; having Studio open before taking them out mostly did.
+  // From one owner's tests in #60: in the open case they are found at once, just taken out
+  // usually, after three minutes of wearing not at all. Disconnecting them in iOS didn't help.
   "guide.iosCaseFirst":
-    "Put both earbuds in the case and leave the lid open before you tap Connect. While you wear them, Bluefy often can’t find them.",
+    "Put both earbuds in the case and leave the lid open before you tap Connect. Bluefy can usually find them there, and for a short time after you take them out.",
   "guide.iosTakeOutNext":
-    "Still nothing? Keep this page open, take both earbuds out of the case, and try again right away.",
+    "Still nothing? Take both earbuds out of the case and try again right away. After a few minutes they usually can’t be found anymore.",
   "guide.iosPickName":
     "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
@@ -303,7 +303,7 @@ const EN = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome and Firefox on iPhone and iPad have no Bluetooth at all. Only Bluefy does.",
   "guide.iosNothingFoundSummary":
-    "Bluefy closed its list without finding earbuds it could use. On iPhone and iPad this often happens while the earbuds are being worn and connected to the phone.",
+    "Bluefy closed its list without finding earbuds it could use. Earbuds usually show up only while they’re in the open case, and for a short time after you take them out.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
   "connect.findBuds": "Find my earbuds",
   "connect.filteredHint": "Lists only devices that look like earbuds.",
@@ -319,7 +319,7 @@ const EN = {
   "connect.iosTileGenuineTitle": "Real AirPods away",
   "connect.iosTileGenuineBody": "Genuine AirPods in their case",
   "connect.iosTileTakeOutTitle": "Still nothing?",
-  "connect.iosTileTakeOutBody": "Keep this page open, take them out and try again",
+  "connect.iosTileTakeOutBody": "Take them out and try again right away",
   "connect.iosTilePickTitle": "Pick the right row",
   "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
   "connect.iosWhy": "Why these steps?",
@@ -2453,9 +2453,9 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosNoSystemLink":
     "此页面无法使用 iPhone 自身与耳机的连接。Bluefy 必须另外通过低功耗蓝牙 (BLE) 连接耳机。",
   "guide.iosCaseFirst":
-    "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。佩戴时 Bluefy 往往找不到耳机。",
+    "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。此时以及取出后的短时间内，Bluefy 通常能找到它们。",
   "guide.iosTakeOutNext":
-    "仍然不行？请保持此页面打开，把左右耳机都从充电盒中取出，然后立即重试。",
+    "仍然不行？请把左右耳机都从充电盒中取出，然后立即重试。几分钟后通常就找不到它们了。",
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
@@ -2466,7 +2466,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
-    "Bluefy 关闭了列表，没有找到可用的耳机。在 iPhone 和 iPad 上，这种情况常发生在正佩戴耳机并连接着手机时。",
+    "Bluefy 关闭了列表，没有找到可用的耳机。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
   "connect.findBuds": "查找我的耳机",
   "connect.filteredHint": "列表只显示看起来像耳机的设备。",
@@ -2482,7 +2482,7 @@ const ZH: Record<MessageKey, string> = {
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
   "connect.iosTileGenuineBody": "把正品 AirPods 放回充电盒",
   "connect.iosTileTakeOutTitle": "仍然不行？",
-  "connect.iosTileTakeOutBody": "保持此页面打开，取出耳机后重试",
+  "connect.iosTileTakeOutBody": "取出耳机后立即重试",
   "connect.iosTilePickTitle": "选对那一行",
   "connect.iosTilePickBody": "不是 Sonos、手机或正品 AirPods",
   "connect.iosWhy": "为什么要这样做？",

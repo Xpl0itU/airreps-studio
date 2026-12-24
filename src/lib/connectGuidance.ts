@@ -641,7 +641,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         steps: ios
           ? [
               // Both routes come from one owner's tests (#60): the open case works again and
-              // again, taking them out with this page already open mostly does.
+              // again, and just taken out they can still be found for a short time.
               "guide.iosCaseFirst",
               "guide.iosPickName",
               "guide.iosTakeOutNext",
