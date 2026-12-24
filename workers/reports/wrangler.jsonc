@@ -53,8 +53,16 @@
   },
   // Secrets (wrangler secret put): ADMIN_TOKEN, IP_HASH_SALT,
   // TURNSTILE_SECRET_KEY (optional), REPORT_WEBHOOK_URL (optional).
+  //
+  // Invocation logs would keep every sender's address and query string, so they stay off.
+  // The worker logs what goes wrong itself, without either.
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false
+    }
   }
 }
