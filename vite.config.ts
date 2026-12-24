@@ -16,6 +16,8 @@ export default defineConfig({
     __APP_COMMIT__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? null),
   },
   build: {
+    // Small pictures and fonts stay files: inside a script they delay the start for everyone.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "./platform/fonts/fonts.css";
 import "./index.css";
 import App from "./App";
 import { I18nProvider, detectInitialLocale, loadLocale } from "./i18n";
