@@ -249,6 +249,9 @@ describe("Lab", () => {
     const controls = page.getByRole("tab").filter({ hasText: EN["tabs.controls"] }).first();
     await controls.click();
     await dialog.waitFor();
+    // Over the whole page, not caught inside the card that opened it.
+    const backdrop = await dialog.locator("..").boundingBox();
+    expect(backdrop).toMatchObject({ x: 0, y: 0, height: page.viewportSize()!.height });
     await button(page, "lab.leave.stay").click();
     await expect.poll(() => dialog.count(), until).toBe(0);
     expect(page.url()).toContain("tab=lab");

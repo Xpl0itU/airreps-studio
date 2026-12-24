@@ -7,6 +7,7 @@ import {
   parseCustomDumpRange,
   planDualCupDump,
   type DumpPreset,
+  type DumpProgress,
 } from "../../lib/dumper";
 import { extractProjectCode, isDualCupProject } from "../../lib/fota";
 import { keepScreenAwake } from "../../lib/wakeLock";
@@ -191,7 +192,7 @@ function DumpProgressView({ state }: { state: Extract<DumpState, { phase: "runni
         <span>
           {formatBytes(progress.bytesRead)} / {formatBytes(progress.bytesTotal)}
         </span>
-        <span>{timeLeft(progress.etaSeconds, t)}</span>
+        <span>{timeLeft(progress, t)}</span>
       </div>
       <Button variant="danger" icon={X} className="mt-4 w-full" onClick={cancelDump}>
         {t("lab.cancelDump")}
@@ -258,8 +259,8 @@ function customPreset(start: string, length: string): DumpPreset | null {
   return { id, label: "Custom range", description: "", startAddr: range.startAddr, length: range.length };
 }
 
-function timeLeft(seconds: number | null, t: I18nContextValue["t"]): string {
-  if (seconds === null) return "";
-  if (seconds < 60) return t("lab.etaSec", { sec: seconds });
-  return t("lab.etaMinSec", { min: Math.floor(seconds / 60), sec: String(seconds % 60).padStart(2, "0") });
+/** Empty until the first percent is read: before that the speed is only a guess. */
+function timeLeft({ percent, etaSeconds }: DumpProgress, t: I18nContextValue["t"]): string {
+  if (etaSeconds === null || percent < 1) return "";
+  return etaSeconds < 60 ? t("lab.etaSec", { sec: etaSeconds }) : t("lab.etaMin", { min: Math.ceil(etaSeconds / 60) });
 }

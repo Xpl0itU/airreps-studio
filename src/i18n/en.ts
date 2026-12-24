@@ -1178,7 +1178,7 @@ export const EN = {
   "lab.dumpBtn": "Save {size} to a file",
   "lab.readingRegion": "Reading: {label}",
   "lab.etaSec": "{sec} s left",
-  "lab.etaMinSec": "{min} min {sec} s left",
+  "lab.etaMin": "About {min} min left",
   "lab.cancelDump": "Stop reading",
   "lab.dumpComplete": "Firmware saved",
   "lab.dumpCancelled": "Reading stopped",
