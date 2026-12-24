@@ -10,7 +10,8 @@
  * Pure TypeScript: shared by the Worker and the CLI.
  */
 
-import { Redactor } from "./redact";
+import { stripControls } from "./plainText";
+import { Redactor, maskSerial } from "./redact";
 import { knownTransport, type ReportCategory, type ReportPayload } from "./schema";
 
 export const CATEGORY_LABELS: Record<ReportCategory, string> = {
@@ -38,39 +39,88 @@ export interface ReportSummary {
 }
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const URL_LIKE = /\b(?:https?:\/\/|www\.)\S+/gi;
+/** Any scheme, `www.`, and `//host`, which a page completes with its own scheme. */
+const URL_LIKE = /\b(?:[a-z][a-z0-9+.-]{1,20}:\/\/|www\.)\S+|(?<![:/\w])\/\/[^\s/]\S*|\b(?:javascript|vbscript):\S+/gi;
+/** `discord.gg/abc`: a host with a path, but no scheme. */
+const HOST_WITH_PATH = /(?<![\w@.-])(?:[a-z0-9-]+\.)+[a-z]{2,24}\/\S*/gi;
 const PHONE_LIKE = /(?<![\w.])\+?\d[\d\s().-]{8,}\d(?![\w.])/g;
+const CONTACT_PLACES =
+  "discord|reddit|telegram|tg|wechat|weixin|qq|whatsapp|instagram|insta|ig|twitter|signal|snapchat|snap|e-?mail|微信|微信号";
 /**
  * "discord: name", "my reddit username is name", "微信：name". A separator is
  * required, so "the discord server said" and words like "right" are left alone.
  */
-const HANDLE_AFTER_KEYWORD =
-  /(?<![A-Za-z])((?:discord|reddit|telegram|tg|wechat|weixin|qq|whatsapp|instagram|insta|ig|twitter|e-?mail|微信|微信号)(?:\s+(?:id|name|user(?:name)?|handle|tag))?(?:\s+is\s+|\s*是\s*|\s*[=:：]\s*))([^\s[]\S*)/gi;
+const HANDLE_AFTER_KEYWORD = new RegExp(
+  `(?<![A-Za-z])((?:${CONTACT_PLACES})(?:\\s+(?:id|name|user(?:name)?|handle|tag))?(?:\\s+is\\s+|\\s*是\\s*|\\s*[=:：]\\s*))([^\\s[]\\S*)`,
+  "gi",
+);
+/** "add me on discord name": the invitation makes the next word a name. */
+const HANDLE_AFTER_INVITATION = new RegExp(
+  `(?<![A-Za-z])((?:add|dm|pm|message|msg|text|contact|reach|find|ping|write)\\s+(?:to\\s+)?me\\s+(?:on|at|via|in)\\s+(?:${CONTACT_PLACES})\\s+(?:(?:as|under)\\s+)?)([^\\s[]\\S*)`,
+  "gi",
+);
 const REDDIT_USER = /(?<![\w/])\/?u\/[A-Za-z0-9_-]{3,20}/g;
 const AT_HANDLE = /(?<![\w@])@[A-Za-z0-9_.]{2,32}/g;
 const DISCORD_TAG = /\b[\w.]{2,32}#\d{4}\b/g;
+/**
+ * iPhones name earbuds after their owner: "Jane Example's AirPods Pro", "AirPods Pro de Juana
+ * Ejemplo". The first form also takes "my friend's AirPods", which loses nothing worth keeping.
+ */
+const NAME_BEFORE_AIRPODS = /(?:(?<!\p{L})\p{Lu}[\p{L}.-]*\s+){0,2}(?<!\p{L})\p{L}[\p{L}.-]*['’]s(?=\s+[Aa]ir[Pp]ods)/gu;
+const NAME_AFTER_AIRPODS =
+  /([Aa]ir[Pp]ods(?:\s+(?:[Pp]ro|[Mm]ax|\d))*\s+(?:de|di|do|da|du|von|van)\s+)\p{Lu}[\p{L}.'’-]*(?:\s+\p{Lu}[\p{L}.'’-]*){0,2}/gu;
+/**
+ * A serial typed in lower case. Two separate groups of digits tell it from words such as
+ * "iphone15pro" and "bluetooth5".
+ */
+const LOWER_CASE_SERIAL =
+  /(?<![A-Za-z0-9_.-])(?=[A-Za-z]*\d+[A-Za-z]+\d)[A-Za-z0-9]{10,12}(?![A-Za-z0-9_-])/g;
+
+/** `&#64;` and `&#x40;` show up as `@` on a web page, so they are read as that first. */
+function decodeNumericEntities(text: string): string {
+  const char = (code: number) => (code > 0x1f && code <= 0x10ffff ? String.fromCodePoint(code) : " ");
+  return text
+    .replace(/&#(\d{1,7});?/g, (_m, code: string) => char(Number(code)))
+    .replace(/&#x([0-9a-f]{1,6});?/gi, (_m, code: string) => char(Number.parseInt(code, 16)))
+    .replace(/&commat;/gi, "@");
+}
 
 /**
- * Scrub free text for somewhere public: identifiers, contact details and links
- * out, mentions defused, whitespace collapsed, hard length cap.
+ * Free text for somewhere public: identifiers, names, contact details and links out, mentions
+ * and markup defused. Line breaks stay.
  */
-export function sanitizeForPublic(text: string, maxChars: number): string {
-  let out = new Redactor().text(text ?? "");
-  out = out
+export function publicText(text: string): string {
+  const plain = decodeNumericEntities(stripControls(text))
+    // Square brackets make links and pictures. Ours, such as [link removed], come later.
+    .replace(/\[/g, "(")
+    .replace(/\]/g, ")");
+  return new Redactor()
+    .text(plain)
     .replace(EMAIL, "[email removed]")
     .replace(URL_LIKE, "[link removed]")
+    .replace(HOST_WITH_PATH, "[link removed]")
     .replace(HANDLE_AFTER_KEYWORD, (_m, lead: string) => `${lead}[contact removed]`)
+    .replace(HANDLE_AFTER_INVITATION, (_m, lead: string) => `${lead}[contact removed]`)
     .replace(REDDIT_USER, "[contact removed]")
     .replace(DISCORD_TAG, "[contact removed]")
     .replace(AT_HANDLE, "[contact removed]")
     .replace(PHONE_LIKE, "[number removed]")
-    // Markdown / mention control characters that could ping people or hide content.
+    .replace(NAME_BEFORE_AIRPODS, "[name removed]")
+    .replace(NAME_AFTER_AIRPODS, (_m, lead: string) => `${lead}[name removed]`)
+    .replace(LOWER_CASE_SERIAL, (serial) => maskSerial(serial))
+    // What is left of markup and mentions, and "#12", which GitHub links to another issue.
     .replace(/[`<>|]/g, " ")
     .replace(/@/g, "(at)")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (out.length > maxChars) out = `${out.slice(0, maxChars - 1).trimEnd()}…`;
-  return out;
+    .replace(/&(?=#|\w+;)/g, "& ")
+    .replace(/#(?=\d)/g, "No. ")
+    .replace(/#/g, "")
+    .replace(/\bGH-(?=\d)/gi, "GH ");
+}
+
+/** {@link publicText} on one line, with a hard length cap. */
+export function sanitizeForPublic(text: string, maxChars: number): string {
+  const out = publicText(text ?? "").replace(/\s+/g, " ").trim();
+  return out.length > maxChars ? `${out.slice(0, maxChars - 1).trimEnd()}…` : out;
 }
 
 /**

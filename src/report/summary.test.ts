@@ -33,6 +33,36 @@ describe("sanitizeForPublic", () => {
     expect(out).toContain(mustContain);
   });
 
+  it.each([
+    ["a markdown link without a scheme", "[official fix here](//evil.example/fix)", /evil|\]\(|\/\//, "(official fix here)"],
+    ["a markdown picture", "![x](//evil.example/x.png)", /evil|\]\(|\/\//, "[link removed]"],
+    ["a script link", "[x](javascript:alert(1))", /javascript|\]\(/, "(x)"],
+    ["an invitation without a scheme", "join discord.gg/abcdef for help", /discord\.gg|abcdef/, "[link removed]"],
+    ["a mention spelled as a web entity", "ping &#64;someuser", /someuser|&#/, "[contact removed]"],
+    ["the same in hexadecimal", "ping &#x40;someuser", /someuser|&#/, "[contact removed]"],
+    ["an entity hidden in an entity", "ping &amp;#64;someuser", /&amp;|&#/, "ping"],
+    ["the owner's name in a device name", "it shows Jane Example's AirPods Pro", /Jane|Example/, "[name removed] AirPods Pro"],
+    ["the same with a curly apostrophe", "it shows Jane Example’s AirPods Pro", /Jane|Example/, "[name removed] AirPods Pro"],
+    ["a name after the device name", "sale AirPods Pro de Juana Ejemplo en la lista", /Juana|Ejemplo/, "AirPods Pro de [name removed] en la lista"],
+    ["a handle after an invitation", "add me on discord exampleuser", /exampleuser/, "[contact removed]"],
+    ["a serial in lower case", "the number is h4kd92lmq1xy", /h4kd92/i, "[serial ..xy]"],
+    ["a link to another issue", "see #12", /#/, "see No. 12"],
+    ["the other form of it", "see GH-12", /GH-12/, "see GH 12"],
+  ])("defuses %s", (_label, text, mustNotMatch, mustContain) => {
+    const out = sanitizeForPublic(text, 300);
+    expect(out).not.toMatch(mustNotMatch);
+    expect(out).toContain(mustContain);
+  });
+
+  it.each([
+    "the discord server said it is known",
+    "Works on my iphone15pro and on windows11pro, not over bluetooth5",
+    "AirPods Pro de mi hermana no se conectan",
+    "Firmware V310.1.865.10, left (the older one) and/or right",
+  ])("leaves %j as it is", (text) => {
+    expect(sanitizeForPublic(text, 300)).toBe(text);
+  });
+
   it("defuses mentions and markup that could ping people or hide content", () => {
     const out = sanitizeForPublic("@everyone <@&123456> `code` |spoiler| <script>", 300);
     expect(out).not.toMatch(/[@`<>|]/);
