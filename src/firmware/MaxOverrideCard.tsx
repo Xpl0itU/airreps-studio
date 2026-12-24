@@ -16,6 +16,7 @@ import {
   type OfficialMaxTarget,
 } from "../lib/maxLayout";
 import { openReport } from "../report/store";
+import { useTechNames } from "../techNames";
 import { cx } from "../util";
 
 const MAX_LAYOUT_CHECK_TITLES: Record<MaxLayoutCheckId, MessageKey> = {
@@ -43,7 +44,6 @@ export function MaxOverrideCard({
   optIn,
   onOptIn,
   downloading,
-  fetching,
   onCheck,
   onDownload,
 }: {
@@ -55,12 +55,12 @@ export function MaxOverrideCard({
   error: string | null;
   optIn: boolean;
   onOptIn: (v: boolean) => void;
-  downloading: { label: string; loaded: number; total: number } | null;
-  fetching: boolean;
+  downloading: boolean;
   onCheck: () => void;
   onDownload: () => void;
 }) {
   const { t } = useI18n();
+  const tech = useTechNames();
   const passed = Boolean(verdict?.ok);
   const modified = target.variant === "ios27-byte";
   const titleKey = modified ? "firmware.maxCandidateTitle" : "firmware.maxOverrideTitle";
@@ -70,16 +70,16 @@ export function MaxOverrideCard({
         project: target.project,
         version: target.toVersion,
       })}
-      className="mt-4 rounded-xl border border-warn/35 bg-warn/[0.06] px-3.5 py-3 text-[12.5px]"
+      className="card max-w-[720px] !border-warn/30 p-4 text-[13px] leading-relaxed sm:p-6"
     >
       <div className="flex flex-wrap items-center gap-2">
         <FlaskConical size={14} className="flex-none text-warn" />
-        <div className="font-medium text-ink">
+        <h2 className="text-[15px] font-medium text-ink">
           {t(titleKey, {
             project: target.project,
             version: target.toVersion,
           })}
-        </div>
+        </h2>
         <span className="badge badge-warn">
           {t(modified ? "firmware.maxCandidateBadge" : "firmware.maxOverrideBadge")}
         </span>
@@ -96,18 +96,16 @@ export function MaxOverrideCard({
         <p className="mt-0.5 text-ink-3">{t("firmware.maxOverrideStep1Body")}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Button
-            size="sm"
             variant="secondary"
             icon={verdict ? RefreshCw : ShieldCheck}
             loading={checking}
-            disabled={locked || checking || Boolean(downloading)}
+            disabled={locked || checking || downloading}
             onClick={onCheck}
           >
             {checking ? t("firmware.maxOverrideChecking") : t("firmware.maxOverrideRunCheck")}
           </Button>
           {(verdict || error) && (
             <Button
-              size="sm"
               variant="ghost"
               icon={ShieldAlert}
               disabled={checking}
@@ -148,7 +146,7 @@ export function MaxOverrideCard({
                   key={c.id}
                   ok={c.ok}
                   title={t(MAX_LAYOUT_CHECK_TITLES[c.id])}
-                  detail={<span className="font-mono text-[11.5px]">{c.detail}</span>}
+                  detail={tech ? <span className="font-mono text-[12px]">{c.detail}</span> : undefined}
                 />
               ))}
             </ul>
@@ -167,7 +165,7 @@ export function MaxOverrideCard({
         >
           <input
             type="checkbox"
-            className="mt-1 size-4 flex-none accent-[var(--color-warn)]"
+            className="mt-0.5 size-5 flex-none accent-[var(--color-warn)]"
             checked={optIn}
             disabled={!passed || locked}
             onChange={(e) => onOptIn(e.target.checked)}
@@ -187,21 +185,14 @@ export function MaxOverrideCard({
         </div>
         <div className="mt-2">
           <Button
-            size="sm"
             variant="primary"
             icon={CloudDownload}
-            loading={Boolean(downloading)}
-            disabled={!passed || !optIn || locked || fetching || Boolean(downloading)}
+            loading={downloading}
+            disabled={!passed || !optIn || locked || downloading}
             onClick={onDownload}
           >
             {downloading
-              ? t("firmware.downloading", {
-                  label: downloading.label,
-                  pct:
-                    downloading.total > 0
-                      ? ` ${Math.round((downloading.loaded / downloading.total) * 100)}%`
-                      : "…",
-                })
+              ? t("fw.server.getting")
               : t(modified ? "firmware.maxCandidateDownload" : "firmware.maxOverrideDownload", {
                   version: target.toVersion,
                 })}

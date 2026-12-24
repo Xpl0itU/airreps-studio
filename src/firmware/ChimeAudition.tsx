@@ -6,17 +6,19 @@ import type { ChimePlayer } from "../useChimePlayer";
 export function ChimeAudition({
   previews,
   player,
+  className,
 }: {
   previews: ChimePreview[];
   player: ChimePlayer;
+  className?: string;
 }) {
   const { t } = useI18n();
   return (
-    <div className="mt-3.5">
-      <div className="eyebrow mb-2 flex items-center gap-1.5">
-        <Volume2 size={12} /> {t("firmware.auditionChimes")}
+    <div className={className}>
+      <div className="mb-2 flex items-center gap-1.5 text-[13px] text-ink-3">
+        <Volume2 size={14} aria-hidden /> {t("firmware.auditionChimes")}
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {previews.map((c) => {
           const on = player.playing === c.url;
           return (
@@ -25,8 +27,7 @@ export function ChimeAudition({
               type="button"
               className="chime-pill"
               aria-pressed={on}
-              aria-label={`${on ? "Stop" : "Play"} the ${c.label} chime`}
-              title={on ? "Stop" : `Play “${c.label}”`}
+              aria-label={t(on ? "fw.chime.stop" : "fw.chime.play", { name: c.label })}
               onClick={() => player.toggle(c.url)}
             >
               <span className="chime-pill-icon">

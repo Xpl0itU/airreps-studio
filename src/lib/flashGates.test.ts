@@ -103,7 +103,7 @@ describe("TigerBuilder flash routing gates", () => {
   });
 
   it("feeds the firmware tab's plan from the live transport and host", () => {
-    const tab = fs.readFileSync("src/firmware/useTbFlasher.tsx", "utf8");
+    const tab = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(tab).toMatch(/transport: yfy\?\.kind \?\? null,\s+hostOs: detectHostOs\(\),/);
     // The refusal is part of `allOk`, so the Flash button cannot enable around it.
     expect(tab).toMatch(/flashPlan\.ok &&\s+layoutGuardOk/);
@@ -365,7 +365,7 @@ describe("device chip family for the \"Target chip matches\" check", () => {
     expect(deviceProjectForChipCheck({ connectedProject: null, projectMatch: recovered })).toBe("H20");
     expect(deviceProjectForChipCheck({ connectedProject: null, projectMatch: null })).toBeNull();
     // The firmware tab feeds the chip check from this rule.
-    expect(fs.readFileSync("src/firmware/useTbFlasher.tsx", "utf8")).toMatch(
+    expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toMatch(
       /project: deviceProjectForChipCheck\(\{ connectedProject, projectMatch \}\)/,
     );
   });

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { buildDemoBluetrumFot } from "../demoFota";
 import { useI18n } from "../i18n";
 import { BluetrumDemoTransport } from "../lib/bluetrum";
 import {
@@ -8,102 +9,89 @@ import {
   type BluetrumFotPackage,
   type BluetrumFotProgress,
 } from "../lib/bluetrumFota";
-import { asBluetrum, errorMessage, useSession } from "../session";
+import { StudioError, textOf } from "../lib/say";
+import { asBluetrum, useSession } from "../session";
+import type { Flasher, FlashCheck } from "./flasher";
+import { beginRun, STEP, type RunProgress } from "./run";
+import { runDevice } from "./runDevice";
 
-export type FlashState =
-  | { phase: "idle" }
-  | { phase: "flashing"; progress: BluetrumFotProgress | null }
-  | { phase: "done"; rebooting: boolean; bytesWritten: number }
-  | { phase: "error"; message: string };
+interface FotFile {
+  name: string;
+  bytes: Uint8Array;
+  pkg: BluetrumFotPackage;
+}
+
+const everythingSent = (p: BluetrumFotProgress) => p.phase === "done" || p.bytesSent >= p.totalBytes;
+
+/** The earbuds check the file themselves and restart, so there is no step in between to show. */
+const bluetrumProgress = (p: BluetrumFotProgress): RunProgress => ({
+  step: everythingSent(p) ? STEP.restart : p.phase === "writing" ? STEP.copy : STEP.prepare,
+  percent: p.percent,
+  ...(p.phase === "writing" ? { done: p.bytesSent, total: p.totalBytes } : {}),
+  report: p,
+});
 
 /** Everything the Bluetrum update needs: the .fot file, what blocks it, and the run. */
 export function useBluetrumFlasher() {
-  const { session, setFotaLock, act, patchBluetrumInfo, pending, toast } = useSession();
+  const { session, fotaLock, setFotaLock, expectRestart, act, patchBluetrumInfo, pending } = useSession();
   const { t } = useI18n();
   const bt = session?.chipset === "bluetrum" ? session : null;
-
-  const [file, setFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
-  const [pkg, setPkg] = useState<BluetrumFotPackage | null>(null);
+  const [loaded, setLoaded] = useState<FotFile | null>(null);
   const [parsing, setParsing] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [ack, setAck] = useState(false);
-  const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
-  const abortRef = useRef<AbortController | null>(null);
-  const loadGenRef = useRef(0);
-  const busyRef = useRef(false);
+  /** The connection on which the earbuds did not say whether they take updates. */
+  const [silent, setSilent] = useState<number | null>(null);
+  /** Goes up with every choice, so a slow file never replaces a newer one. */
+  const choice = useRef(0);
 
-  const busy = flash.phase === "flashing";
-  busyRef.current = busy;
-  useEffect(() => {
-    setFotaLock(busy);
-  }, [busy, setFotaLock]);
-  useEffect(() => () => setFotaLock(false), [setFotaLock]);
+  const forget = () => {
+    choice.current++;
+    setLoaded(null);
+    setParsing(false);
+    setProblem(null);
+    setAck(false);
+  };
 
   // A confirmation belongs to one device + one package; never carry it over.
-  const sessionId = bt?.id ?? null;
+  const sessionId = session?.id ?? null;
   useEffect(() => {
     setAck(false);
-    if (!busyRef.current) setFlash({ phase: "idle" });
+    if (session && !bt) forget();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
 
   if (!bt) return null;
   const { info } = bt;
   const fot = info.fot;
+  const pkg = loaded?.pkg ?? null;
 
-  const loadBytes = async (name: string, bytes: Uint8Array, gen = ++loadGenRef.current) => {
-    if (busyRef.current || gen !== loadGenRef.current) return;
-    setLoadError(null);
-    setAck(false);
-    setFlash({ phase: "idle" });
-    setPkg(null);
-    if (bytes.length > BLUETRUM_FOT_MAX_FILE_BYTES) {
-      setFile(null);
-      setLoadError(t("btFota.tooLarge"));
-      return;
-    }
-    setFile({ name, bytes });
+  const load = async (name: string, size: number, read: () => Promise<Uint8Array>): Promise<boolean> => {
+    if (fotaLock) return false;
+    forget();
+    const mine = choice.current;
     setParsing(true);
     try {
-      const parsed = await parseBluetrumFotPackage(bytes);
-      if (busyRef.current || gen !== loadGenRef.current) return;
-      setPkg(parsed);
+      if (size > BLUETRUM_FOT_MAX_FILE_BYTES) throw new StudioError("btFota.tooLarge");
+      const bytes = await read();
+      const next = { name, bytes, pkg: await parseBluetrumFotPackage(bytes) };
+      if (choice.current !== mine) return false;
+      setLoaded(next);
+      return true;
     } catch (e) {
-      if (busyRef.current || gen !== loadGenRef.current) return;
-      setLoadError(errorMessage(e));
+      if (choice.current === mine) setProblem(textOf(t, e));
+      return false;
     } finally {
-      if (gen === loadGenRef.current) setParsing(false);
+      if (choice.current === mine) setParsing(false);
     }
-  };
-
-  const loadFile = async (f: File | undefined) => {
-    if (!f || busyRef.current) return;
-    const gen = ++loadGenRef.current;
-    if (f.size > BLUETRUM_FOT_MAX_FILE_BYTES) {
-      setFile(null);
-      setPkg(null);
-      setLoadError(t("btFota.tooLarge"));
-      return;
-    }
-    const buf = new Uint8Array(await f.arrayBuffer());
-    if (busyRef.current || gen !== loadGenRef.current) return;
-    await loadBytes(f.name, buf, gen);
-  };
-
-  const clear = () => {
-    if (busyRef.current) return;
-    loadGenRef.current++;
-    setFile(null);
-    setPkg(null);
-    setLoadError(null);
-    setAck(false);
-    setFlash({ phase: "idle" });
   };
 
   const recheck = async () => {
     const fotInfo = await act("btRecheck", (s) => asBluetrum(s).bt.probeFotInfo(), {
       errorTitle: t("btFota.recheckFailed"),
     });
-    if (fotInfo) {
+    if (!fotInfo) setSilent(sessionId);
+    else {
       patchBluetrumInfo({
         fot: fotInfo,
         fotVersionCode: fotInfo.versionCode,
@@ -114,65 +102,122 @@ export function useBluetrumFlasher() {
     }
   };
 
-  const blockers: string[] = [];
-  if (!pkg) blockers.push(t("btFota.blockNoPackage"));
-  else if (!pkg.valid) blockers.push(t("btFota.blockInvalid"));
-  if (!fot) blockers.push(t("btFota.blockNoFot"));
-  if (!info.twsConnected) blockers.push(t("btFota.blockTws"));
-  if (!ack) blockers.push(t("btFota.blockAck"));
-  const canFlash = blockers.length === 0 && !busy && !pending.btRecheck && file !== null;
+  const canInstall =
+    Boolean(pkg?.valid) && Boolean(fot) && Boolean(info.twsConnected) && ack && !fotaLock && !pending.btRecheck;
 
-  const start = async () => {
-    if (!canFlash || !file) return;
-    loadGenRef.current++;
-    busyRef.current = true;
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setFlash({ phase: "flashing", progress: null });
+  const install = async () => {
+    if (!canInstall || !loaded) return;
+    choice.current++;
+    const run = beginRun({
+      family: "bluetrum",
+      build: {
+        name: loaded.name,
+        entryId: null,
+        sha256: loaded.pkg.sha256,
+        soundsOnly: false,
+        newSounds: false,
+        tester: false,
+      },
+      ...runDevice(bt, "pair"),
+    });
+    let last: BluetrumFotProgress | null = null;
+    setFotaLock(true);
     try {
+      const { transport } = bt.bt;
       // The demo transport only "reboots" once it has seen the whole file.
-      if (bt.bt.transport instanceof BluetrumDemoTransport) {
-        bt.bt.transport.fotSimulatedFileSize = file.bytes.length;
-      }
-      const res = await flashBluetrumFot(bt.bt, file.bytes, {
-        signal: controller.signal,
-        onProgress: (p) => setFlash({ phase: "flashing", progress: p }),
+      if (transport instanceof BluetrumDemoTransport) transport.fotSimulatedFileSize = loaded.bytes.length;
+      const res = await flashBluetrumFot(bt.bt, loaded.bytes, {
+        signal: run.signal,
+        onProgress: (p) => {
+          last = p;
+          run.report(bluetrumProgress(p));
+          if (everythingSent(p)) expectRestart({ build: loaded.name });
+        },
       });
-      setFlash({ phase: "done", rebooting: res.rebooting, bytesWritten: res.bytesWritten });
       setAck(false);
-      toast({
-        tone: res.rebooting ? "success" : "warning",
-        title: res.rebooting ? t("btFota.doneRebootTitle") : t("btFota.doneNoRebootTitle"),
+      run.finish({
+        expected: null,
+        restartConfirmed: res.rebooting,
+        settings: { kept: false, snapshot: null },
       });
-    } catch (e) {
-      setFlash({ phase: "error", message: errorMessage(e) });
-      toast({ tone: "error", title: t("btFota.failedTitle"), body: errorMessage(e) });
+      // Real earbuds drop the connection when they restart. The demo ones have to be told.
+      if (transport instanceof BluetrumDemoTransport) await transport.close();
+    } catch (error) {
+      expectRestart(null);
+      const wrote = (last as BluetrumFotProgress | null)?.phase === "writing";
+      run.fail({
+        error,
+        stopped: run.signal.aborted,
+        aftermath: wrote ? "unknown" : "nothing-written",
+        canContinue: false,
+      });
     } finally {
-      abortRef.current = null;
+      setFotaLock(false);
     }
   };
 
-  return {
-    abortRef,
-    ack,
-    blockers,
-    busy,
-    canFlash,
-    clear,
-    file,
-    flash,
-    fot,
-    info,
-    loadBytes,
-    loadError,
-    loadFile,
-    parsing,
-    pending,
-    pkg,
-    recheck,
-    session,
-    setAck,
-    start,
-    toast,
+  const checks: FlashCheck[] = [
+    {
+      id: "buds",
+      title: t("fw.check.buds"),
+      state: info.twsConnected ? "ok" : "failed",
+      detail: info.twsConnected ? undefined : t("fw.check.oneBud"),
+    },
+    {
+      id: "support",
+      title: t("fw.check.supported"),
+      // Not asked on its own: the earbuds stop answering about noise control afterwards.
+      onDemand: !fot && silent !== sessionId,
+      state: fot ? "ok" : silent === sessionId ? "failed" : "waiting",
+      detail: fot ? undefined : t(silent === sessionId ? "btFota.blockNoFot" : "fw.bluetrum.notAsked"),
+    },
+    {
+      id: "file",
+      title: t("fw.check.file"),
+      state: !pkg ? "waiting" : pkg.valid ? "ok" : "failed",
+      detail: pkg && !pkg.valid ? t("fw.problem.damaged") : undefined,
+      tech: pkg && !pkg.valid ? pkg.errors.join(" ") : undefined,
+    },
+  ];
+
+  const flasher: Flasher = {
+    family: "bluetrum",
+    chosen: loaded
+      ? {
+          name: loaded.name,
+          entry: null,
+          fileNames: [loaded.name],
+          size: loaded.bytes.length,
+          sha256: loaded.pkg.sha256,
+        }
+      : null,
+    loading: parsing ? { entryId: null, percent: null } : null,
+    problem,
+    checks,
+    confirmations: [
+      { id: "risk", text: t("btFota.ack"), checked: ack, disabled: fotaLock || parsing || !pkg?.valid, onChange: setAck },
+    ],
+    canInstall,
+    install,
+    // The catalog has no Bluetrum builds: the makers publish none.
+    loadBuild: async () => false,
+    loadFiles: ([f]) => load(f.name, f.size, async () => new Uint8Array(await f.arrayBuffer())),
+    forget,
+    recheck: () => void recheck(),
+    rechecking: Boolean(pending.btRecheck),
+    files: {
+      accept: ".fot,application/octet-stream",
+      leftAndRight: false,
+      demo:
+        bt.kind === "demo"
+          ? () => {
+              const bytes = buildDemoBluetrumFot();
+              return load("demo-pro3-se.fot", bytes.length, async () => bytes);
+            }
+          : null,
+    },
+    maker: null,
   };
+
+  return { flasher, pkg };
 }

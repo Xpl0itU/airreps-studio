@@ -1,20 +1,17 @@
-import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
-import { rememberHrRaceProbe } from "../hrRaceProbeStore";
+import { useEffect, useRef, useState } from "react";
+import { hrIcForChipCode } from "../lib/hr";
 import { useI18n } from "../i18n";
-import { LocalBridgeTransport, probeLocalBridge } from "../lib/bridge";
 import {
   detectFotaSideHint,
   parseFotaPackage,
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
-import { hrIcForChipCode } from "../lib/hr";
+import { canContinueLater } from "../lib/fotaResume";
 import {
   assessHrBoard,
   buildDemoHrFotaPackage,
   checkHrFotaCompatibility,
-  clearHrOtaRecovery,
-  DemoHrRaceTransport,
   flashHrTwsFota,
   getBullSuperOtaLookup,
   hrConsentKey,
@@ -22,12 +19,7 @@ import {
   hrKnownImagesFromCatalog,
   hrProbeBatteryFor,
   isHrBoardCleared,
-  loadHrOtaRecovery,
-  probeHrRaceChannel,
-  restoreHrOtaRecovery,
   saveHrOtaRecovery,
-  type HrFotaProbe,
-  type HrOtaRecoverySnapshot,
   type HrPackageSource,
 } from "../lib/hrFota";
 import {
@@ -35,20 +27,19 @@ import {
   WITHHELD_FIRMWARES,
   type CommunityFirmwareEntry,
 } from "../lib/models";
-import {
-  checkBullsuperOfficialOta,
-  downloadOtaBinary,
-  type BullsuperOtaCheckResult,
-} from "../lib/otaClient";
-import { RaceClient } from "../lib/race";
-import {
-  checkWebBluetoothSupport,
-  checkWebSerialSupport,
-  WebBluetoothRaceTransport,
-  WebSerialTransport,
-} from "../lib/transport";
-import { errorMessage, useSession } from "../session";
-import { MIN_BATTERY } from "./builds";
+import { checkBullsuperOfficialOta, downloadOtaBinary, type BullsuperOtaCheckResult } from "../lib/otaClient";
+import { StudioError, textOf } from "../lib/say";
+import { useSession } from "../session";
+import { bringsNewSounds } from "./benefits";
+import { MIN_BATTERY, shortVersion } from "./builds";
+import { fitsPair } from "./compatible";
+import { fetchWithProgress } from "./download";
+import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
+import { airohaProgress, airohaWroteSomething } from "./progress";
+import { beginRun } from "./run";
+import { runDevice } from "./runDevice";
+import { useHrChannel } from "./useHrChannel";
+import { useMakerServer } from "./useMakerServer";
 
 const HR_KNOWN_IMAGES = hrKnownImagesFromCatalog(COMMUNITY_FIRMWARES);
 // Builds for the other product families, and withheld ones: never flashable from here.
@@ -57,14 +48,9 @@ const HR_FOREIGN_IMAGES = hrForeignImagesFromCatalog([
   ...WITHHELD_FIRMWARES,
 ]);
 
-export interface HrCatalogPackage {
-  entry: CommunityFirmwareEntry;
-  fileName: string;
-  bytes: Uint8Array<ArrayBuffer>;
-  loadedAt: number;
-}
-
-export type PackageMode = "dual" | "unified";
+/** One file per earbud, or one file for both. */
+export type HrFileMode = "dual" | "unified";
+export type HrSlot = "left" | "right" | "unified";
 
 export interface LoadedBin {
   file: File;
@@ -77,472 +63,199 @@ export interface LoadedBin {
   lookedUpFor?: string;
 }
 
-export type FlashState =
-  | { phase: "idle" }
-  | { phase: "flashing"; progress: FotaProgress }
-  | { phase: "committing"; progress: FotaProgress }
-  | { phase: "done"; progress: FotaProgress }
-  | { phase: "error"; message: string; progress: FotaProgress | null };
+interface HrFiles {
+  mode: HrFileMode;
+  left: LoadedBin | null;
+  right: LoadedBin | null;
+  unified: LoadedBin | null;
+  entry: CommunityFirmwareEntry | null;
+}
+
+const NO_FILES: HrFiles = { mode: "unified", left: null, right: null, unified: null, entry: null };
+
+async function readBin(
+  name: string,
+  data: Uint8Array<ArrayBuffer>,
+  source: HrPackageSource,
+  lookedUpFor?: string,
+): Promise<LoadedBin> {
+  const pkg = await parseFotaPackage(data);
+  return {
+    file: new File([data], name, { type: "application/octet-stream" }),
+    data,
+    pkg,
+    sideHint: detectFotaSideHint(name, pkg),
+    source,
+    lookedUpFor,
+  };
+}
+
+const readFile = async (f: File) => readBin(f.name, new Uint8Array(await f.arrayBuffer()), "file");
 
 /** Everything the HR (BullSuper) update needs: files, the update channel, gates and the run. */
-export function useHrFlasher({
-  catalogPackage,
-  catalogLoading = false,
-  onClearCatalogPackage,
-}: {
-  catalogLoading?: boolean;
-  catalogPackage?: HrCatalogPackage | null;
-  onClearCatalogPackage?: () => void;
-} = {}) {
-  const { session, toast, setFotaLock, patchHrInfo, patchHrSettings, isMacOs } =
-    useSession();
+export function useHrFlasher() {
+  const { session, fotaLock, setFotaLock, expectRestart, refreshBattery, pending } = useSession();
   const { t } = useI18n();
   const hr = session?.chipset === "hr" ? session : null;
   const isDemo = hr?.kind === "demo";
-
-  const [mode, setMode] = useState<PackageMode>("dual");
-  const [leftBin, setLeftBin] = useState<LoadedBin | null>(null);
-  const [rightBin, setRightBin] = useState<LoadedBin | null>(null);
-  const [unifiedBin, setUnifiedBin] = useState<LoadedBin | null>(null);
-  const [loadedCatalogEntry, setLoadedCatalogEntry] =
-    useState<CommunityFirmwareEntry | null>(null);
-  const [parseError, setParseError] = useState<string | null>(null);
-  const [parsingFile, setParsingFile] = useState(false);
-
-  const [raceClient, setRaceClient] = useState<RaceClient | null>(null);
-  const [raceProbe, setRaceProbe] = useState<HrFotaProbe | null>(null);
-  const [raceConnecting, setRaceConnecting] = useState<
-    "spp" | "ble" | "bridge" | "demo" | null
-  >(null);
-  const [raceError, setRaceError] = useState<string | null>(null);
-
+  const [files, setFiles] = useState<HrFiles>(NO_FILES);
+  const [loading, setLoading] = useState<Loading | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [ackRaw, setAck] = useState(false);
   // Typed board confirmation for packages the catalog cannot vouch for.
   const [boardConfirmRaw, setBoardConfirm] = useState("");
   // Which selection (mode and exact images) the two values above were given for.
   const [consentFor, setConsentFor] = useState<string | null>(null);
-  const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
-  const [recovery, setRecovery] = useState<HrOtaRecoverySnapshot | null>(() =>
-    loadHrOtaRecovery(),
-  );
-  const [restoring, setRestoring] = useState(false);
-  const [otaChecking, setOtaChecking] = useState(false);
-  const [otaResult, setOtaResult] = useState<BullsuperOtaCheckResult | null>(
-    null,
-  );
-  const [otaError, setOtaError] = useState<string | null>(null);
-  const [otaDownloading, setOtaDownloading] = useState<{
-    label: string;
-    loaded: number;
-    total: number;
-  } | null>(null);
+  /** Goes up with every choice, so a slow download never replaces a newer one. */
+  const choice = useRef(0);
+  const channel = useHrChannel(hr);
+  const { client: raceClient, probe: raceProbe } = channel;
+  const { mode, left: leftBin, right: rightBin, unified: unifiedBin, entry: catalogEntry } = files;
 
-  const openingRef = useRef<AbortController | null>(null);
-  const raceClientRef = useRef<RaceClient | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const leftInputRef = useRef<HTMLInputElement>(null);
-  const rightInputRef = useRef<HTMLInputElement>(null);
-  const unifiedInputRef = useRef<HTMLInputElement>(null);
+  const resetConsent = () => {
+    setAck(false);
+    setBoardConfirm("");
+    setConsentFor(null);
+  };
 
-  const busy = flash.phase === "flashing" || flash.phase === "committing";
+  const forget = () => {
+    choice.current++;
+    setFiles(NO_FILES);
+    setLoading(null);
+    setProblem(null);
+    resetConsent();
+  };
+
+  const sessionId = session?.id ?? null;
   useEffect(() => {
-    setFotaLock(busy);
-  }, [busy, setFotaLock]);
+    // The files stay for the next try. What was agreed to counted for that connection only.
+    resetConsent();
+    if (session && (session.chipset !== "hr" || (catalogEntry && !fitsPair(session, catalogEntry)))) forget();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionId]);
 
-  const closeRaceChannel = useCallback(async () => {
-    openingRef.current?.abort();
-    openingRef.current = null;
-    const cur = raceClientRef.current;
-    raceClientRef.current = null;
-    setRaceClient(null);
-    setRaceProbe(null);
-    if (cur) {
-      try {
-        await cur.close();
-      } catch {
-        // Ignore close errors
-      }
+  /** Runs one load. Returns false when it failed or something else was chosen meanwhile. */
+  const load = async (
+    entryId: string | null,
+    fetchFiles: (onProgress: (loaded: number, total: number) => void) => Promise<HrFiles>,
+  ): Promise<boolean> => {
+    if (fotaLock) return false;
+    const mine = ++choice.current;
+    setProblem(null);
+    resetConsent();
+    setLoading({ entryId, percent: null });
+    try {
+      const next = await fetchFiles((done, total) => {
+        if (choice.current === mine && total > 0) {
+          setLoading({ entryId, percent: Math.round((done / total) * 100) });
+        }
+      });
+      if (choice.current !== mine) return false;
+      setFiles(next);
+      return true;
+    } catch (e) {
+      if (choice.current === mine) setProblem(textOf(t, e));
+      return false;
+    } finally {
+      if (choice.current === mine) setLoading(null);
     }
-  }, []);
+  };
 
-  useEffect(() => {
-    return () => {
-      setFotaLock(false);
-      void closeRaceChannel();
-    };
-  }, [setFotaLock, closeRaceChannel]);
-
-  const [appliedCatalogAt, setAppliedCatalogAt] = useState<number | null>(null);
-  const catalogPending = Boolean(catalogPackage && appliedCatalogAt !== catalogPackage.loadedAt);
-  const parsing = parsingFile || catalogPending;
-  const hrOtaVersion = hr?.info.otaVersion ?? null;
-  useEffect(() => {
-    if (!catalogPackage || !catalogPending || busy) return;
-    let cancelled = false;
-    void (async () => {
-      setParseError(null);
-      setFlash({ phase: "idle" });
-      setAck(false);
-      setBoardConfirm("");
-      try {
-        const connectedDeviceType =
-          getBullSuperOtaLookup(hrOtaVersion)?.deviceType ?? null;
-        if (
-          catalogPackage.entry.hrDeviceType &&
-          (!connectedDeviceType ||
-            connectedDeviceType.toUpperCase() !==
-              catalogPackage.entry.hrDeviceType.toUpperCase())
-        ) {
-          throw new Error(
-            `Blocked: ${catalogPackage.entry.version} requires exact HR board profile ${catalogPackage.entry.hrDeviceType}, but your earbuds report ${connectedDeviceType ?? "an unknown profile"}.`,
-          );
-        }
-        const pkg = await parseFotaPackage(catalogPackage.bytes);
-        if (
-          !pkg.sha256Valid ||
-          (catalogPackage.entry.sha256 &&
-            pkg.headerSha256.toLowerCase() !==
-              catalogPackage.entry.sha256.toLowerCase())
-        ) {
-          throw new Error(
-            "Catalog HR binary failed SHA-256 verification. Do not flash it.",
-          );
-        }
-        if (cancelled) return;
-        const file = new File([catalogPackage.bytes], catalogPackage.fileName, {
-          type: "application/octet-stream",
-        });
-        setMode("unified");
-        setUnifiedBin({
-          file,
-          data: catalogPackage.bytes,
-          pkg,
-          sideHint: detectFotaSideHint(file.name, pkg),
-          source: "file",
-        });
-        setLoadedCatalogEntry(catalogPackage.entry);
-      } catch (e) {
-        if (!cancelled) {
-          setParseError(errorMessage(e));
-        }
-      } finally {
-        if (!cancelled) {
-          setAppliedCatalogAt(catalogPackage.loadedAt);
-        }
+  const loadBuild = async (entry: CommunityFirmwareEntry): Promise<boolean> => {
+    forget();
+    if (!fitsPair(session, entry)) {
+      setProblem(t("fw.problem.otherModel"));
+      return false;
+    }
+    return load(entry.id, async (onProgress) => {
+      const url = entry.bundledUrl ?? "";
+      const name = url.split("?")[0].split("/").pop() || `${entry.version}.bin`;
+      const bin = await readBin(name, await fetchWithProgress(url, onProgress), "file");
+      if (
+        !bin.pkg.sha256Valid ||
+        (entry.sha256 && bin.pkg.headerSha256.toLowerCase() !== entry.sha256.toLowerCase())
+      ) {
+        throw new StudioError("fw.problem.damaged");
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [catalogPackage, catalogPending, busy, hrOtaVersion]);
+      return { ...NO_FILES, unified: bin, entry };
+    });
+  };
+
+  const loadSlot = (slot: HrSlot, file: File): Promise<boolean> =>
+    load(null, async () => {
+      const bin = await readFile(file);
+      return slot === "unified"
+        ? { ...files, mode: "unified", unified: bin, entry: null }
+        : { ...files, mode: "dual", [slot]: bin, entry: null };
+    });
+
+  /** Two files at once are a left and a right one; one alone goes where the mode says. */
+  const loadFiles = (picked: File[]): Promise<boolean> => {
+    if (picked.length < 2) return loadSlot(mode === "unified" ? "unified" : leftBin ? "right" : "left", picked[0]);
+    return load(null, async () => {
+      const [a, b] = await Promise.all([readFile(picked[0]), readFile(picked[1])]);
+      const swapped = a.sideHint === "right" && b.sideHint === "left";
+      return { ...NO_FILES, mode: "dual", left: swapped ? b : a, right: swapped ? a : b };
+    });
+  };
+
+  const loadDemo = (): Promise<boolean> =>
+    load(null, async () => {
+      const chip = raceProbe?.chipName || hr?.info.chipModel || "AB1562AE";
+      const side = async (letter: "L" | "R", fillByte: number) =>
+        readBin(
+          `HR_Demo_V208_${letter}_FotaPackage.bin`,
+          await buildDemoHrFotaPackage({ chip, version: `HR_1562AE_V208_${letter}`, fillByte }),
+          "demo",
+        );
+      return { ...NO_FILES, mode: "dual", left: await side("L", 0x4c), right: await side("R", 0x52) };
+    });
+
+  const otaVersion = hr?.info.otaVersion;
+  const otaLookup = getBullSuperOtaLookup(otaVersion);
+  const maker = useMakerServer<BullsuperOtaCheckResult>({
+    name: "BullSuper",
+    sessionId,
+    ask: otaVersion && otaLookup ? () => checkBullsuperOfficialOta(otaVersion) : null,
+    read: (r) => ({
+      version:
+        r.leftVersion === null && r.rightVersion === null
+          ? null
+          : r.leftVersion === r.rightVersion
+            ? `${r.leftVersion}`
+            : `L ${r.leftVersion ?? "?"} · R ${r.rightVersion ?? "?"}`,
+      isNewer: r.isUpdateAvailable,
+      notes: r.remark ?? null,
+      fileNames: r.files.map((f) => f.filename),
+    }),
+    fetchFiles: (r, onProgress) =>
+      load(null, async (report) => {
+        // The vendor's server chose these files for the board profile in the lookup.
+        const fetchBin = async (file: BullsuperOtaCheckResult["files"][number], from: number, parts: number) => {
+          const bytes = await downloadOtaBinary(file.proxyPath, (done, total) => {
+            onProgress(from * total + done, total * parts);
+            report(from * total + done, total * parts);
+          });
+          const bin = await readBin(file.filename, bytes, "vendor-lookup", r.deviceType);
+          if (!bin.pkg.sha256Valid) throw new StudioError("fw.problem.damaged");
+          return bin;
+        };
+        const leftFile = r.files.find((f) => f.role === "left");
+        const rightFile = r.files.find((f) => f.role === "right");
+        if (leftFile && rightFile) {
+          return {
+            ...NO_FILES,
+            mode: "dual",
+            left: await fetchBin(leftFile, 0, 2),
+            right: await fetchBin(rightFile, 1, 2),
+          };
+        }
+        if (!r.files[0]) throw new StudioError("fw.problem.noMakerFile");
+        return { ...NO_FILES, unified: await fetchBin(r.files[0], 0, 1) };
+      }),
+  });
 
   if (!hr) return null;
-
-  const serialSupport = checkWebSerialSupport();
-  const bleSupport = checkWebBluetoothSupport();
-  const otaLookup = getBullSuperOtaLookup(hr.info.otaVersion);
-
-  const checkBullsuperOta = async () => {
-    if (!hr.info.otaVersion || busy || otaChecking) return;
-    setOtaChecking(true);
-    setOtaError(null);
-    try {
-      const res = await checkBullsuperOfficialOta(hr.info.otaVersion);
-      setOtaResult(res);
-    } catch (e) {
-      setOtaError(errorMessage(e));
-    } finally {
-      setOtaChecking(false);
-    }
-  };
-
-  const downloadOfficialBullsuper = async (res: BullsuperOtaCheckResult) => {
-    if (busy || otaDownloading || res.files.length === 0) return;
-    setParseError(null);
-    setFlash({ phase: "idle" });
-    setAck(false);
-    setBoardConfirm("");
-    const parseDownload = async (bytes: Uint8Array<ArrayBuffer>, filename: string) => {
-      const loaded: LoadedBin = {
-        ...(await parseFile(
-          new File([bytes], filename, { type: "application/octet-stream" }),
-        )),
-        // The vendor's server chose these files for the board profile in the lookup.
-        source: "vendor-lookup",
-        lookedUpFor: res.deviceType,
-      };
-      if (!loaded.pkg.sha256Valid) {
-        throw new Error(`${filename} failed SHA-256 verification.`);
-      }
-      return loaded;
-    };
-    try {
-      const leftFile = res.files.find((f) => f.role === "left");
-      const rightFile = res.files.find((f) => f.role === "right");
-      if (leftFile && rightFile) {
-        setOtaDownloading({ label: "Left bud (.bin)", loaded: 0, total: 0 });
-        const lBytes = await downloadOtaBinary(leftFile.proxyPath, (loaded, total) =>
-          setOtaDownloading({ label: "Left bud (.bin)", loaded, total }),
-        );
-        setOtaDownloading({ label: "Right bud (.bin)", loaded: 0, total: 0 });
-        const rBytes = await downloadOtaBinary(rightFile.proxyPath, (loaded, total) =>
-          setOtaDownloading({ label: "Right bud (.bin)", loaded, total }),
-        );
-        const [lLoaded, rLoaded] = await Promise.all([
-          parseDownload(lBytes, leftFile.filename),
-          parseDownload(rBytes, rightFile.filename),
-        ]);
-        setMode("dual");
-        setLeftBin(lLoaded);
-        setRightBin(rLoaded);
-        toast({
-          tone: "success",
-          title: "Official BullSuper L + R loaded",
-          body: `Left v${res.leftVersion ?? "?"} · Right v${res.rightVersion ?? "?"} passed SHA-256 verification.`,
-        });
-      } else {
-        const primary = res.files[0];
-        setOtaDownloading({ label: primary.filename, loaded: 0, total: 0 });
-        const bytes = await downloadOtaBinary(primary.proxyPath, (loaded, total) =>
-          setOtaDownloading({ label: primary.filename, loaded, total }),
-        );
-        const loaded = await parseDownload(bytes, primary.filename);
-        setMode("unified");
-        setUnifiedBin(loaded);
-        toast({
-          tone: "success",
-          title: "Official BullSuper package loaded",
-          body: `${primary.filename} passed SHA-256 verification.`,
-        });
-      }
-    } catch (e) {
-      toast({
-        tone: "error",
-        title: "BullSuper download failed",
-        body: errorMessage(e),
-      });
-    } finally {
-      setOtaDownloading(null);
-    }
-  };
-
-  const parseFile = async (f: File): Promise<LoadedBin> => {
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const pkg = await parseFotaPackage(bytes);
-    return {
-      file: f,
-      data: bytes,
-      pkg,
-      sideHint: detectFotaSideHint(f.name, pkg),
-      source: "file",
-    };
-  };
-
-  const handleLoadSlot = async (
-    slot: "left" | "right" | "unified",
-    f: File,
-  ) => {
-    if (busy) return;
-    setParsingFile(true);
-    setParseError(null);
-    setFlash({ phase: "idle" });
-    setAck(false);
-    setBoardConfirm("");
-    setLoadedCatalogEntry(null);
-    onClearCatalogPackage?.();
-    try {
-      const loaded = await parseFile(f);
-      if (slot === "left") setLeftBin(loaded);
-      else if (slot === "right") setRightBin(loaded);
-      else setUnifiedBin(loaded);
-    } catch (e) {
-      setParseError(errorMessage(e));
-    } finally {
-      setParsingFile(false);
-    }
-  };
-
-  const handleDropSlot =
-    (slot: "left" | "right" | "unified") => (e: DragEvent) => {
-      e.preventDefault();
-      if (busy || parsing) return;
-      const files = Array.from(e.dataTransfer.files ?? []);
-      if (files.length === 0) return;
-      if (slot !== "unified" && files.length >= 2) {
-        // Smart auto-assign if user drops both L + R files at once!
-        void (async () => {
-          setParsingFile(true);
-          setParseError(null);
-          setAck(false);
-          setBoardConfirm("");
-          try {
-            const [a, b] = await Promise.all([
-              parseFile(files[0]),
-              parseFile(files[1]),
-            ]);
-            if (a.sideHint === "right" && b.sideHint === "left") {
-              setLeftBin(b);
-              setRightBin(a);
-            } else {
-              setLeftBin(a);
-              setRightBin(b);
-            }
-          } catch (err) {
-            setParseError(errorMessage(err));
-          } finally {
-            setParsingFile(false);
-          }
-        })();
-        return;
-      }
-      void handleLoadSlot(slot, files[0]);
-    };
-
-  const loadDemoPackages = async () => {
-    if (busy) return;
-    setParsingFile(true);
-    setParseError(null);
-    try {
-      const chip = raceProbe?.chipName || hr.info.chipModel || "AB1562AE";
-      const [lBytes, rBytes] = await Promise.all([
-        buildDemoHrFotaPackage({
-          chip,
-          version: "HR_1562AE_V208_L",
-          fillByte: 0x4c,
-        }),
-        buildDemoHrFotaPackage({
-          chip,
-          version: "HR_1562AE_V208_R",
-          fillByte: 0x52,
-        }),
-      ]);
-      const lFile = new File([lBytes], "HR_Demo_V208_L_FotaPackage.bin");
-      const rFile = new File([rBytes], "HR_Demo_V208_R_FotaPackage.bin");
-      const [lPkg, rPkg] = await Promise.all([
-        parseFotaPackage(lBytes),
-        parseFotaPackage(rBytes),
-      ]);
-      setMode("dual");
-      setLeftBin({
-        file: lFile,
-        data: lBytes,
-        pkg: lPkg,
-        sideHint: "left",
-        source: "demo",
-      });
-      setRightBin({
-        file: rFile,
-        data: rBytes,
-        pkg: rPkg,
-        sideHint: "right",
-        source: "demo",
-      });
-      toast({
-        tone: "info",
-        title: "Demo HR L + R packages loaded",
-        body: `${chip} dual-file FOTA packages verified.`,
-      });
-    } catch (e) {
-      setParseError(errorMessage(e));
-    } finally {
-      setParsingFile(false);
-    }
-  };
-
-  const openRaceChannel = async (kind: "spp" | "ble" | "bridge" | "demo") => {
-    if (busy || raceConnecting) return;
-    setRaceConnecting(kind);
-    setRaceError(null);
-    const closing = closeRaceChannel();
-    const opening = new AbortController();
-    openingRef.current = opening;
-    try {
-      await closing;
-      if (openingRef.current !== opening) return;
-      let client: RaceClient;
-      if (kind === "demo" || isDemo) {
-        const transport = new DemoHrRaceTransport({
-          chipName: hr.info.chipModel || "AB1562AE",
-          agentSide: "right",
-        });
-        client = new RaceClient(transport);
-      } else if (kind === "spp") {
-        const transport = await WebSerialTransport.connect({ secondary: true });
-        client = new RaceClient(transport);
-      } else if (kind === "ble") {
-        const transport = await WebBluetoothRaceTransport.connect({
-          secondary: true,
-          signal: opening.signal,
-        });
-        client = new RaceClient(transport);
-      } else {
-        const probed = await probeLocalBridge();
-        if (openingRef.current !== opening) return;
-        const airohaDev = probed.devices.find(
-          (d) =>
-            d.protocol === "airoha" ||
-            (d.mode === "ble" && /airoha/i.test(d.protocol)),
-        );
-        if (!airohaDev) {
-          throw new Error(
-            "macOS Bridge is running, but no Airoha RACE channel was found. Make sure both HR earbuds are connected in macOS Bluetooth Settings and out of the case.",
-          );
-        }
-        const transport = await LocalBridgeTransport.connect({
-          deviceId: airohaDev.id,
-        });
-        client = new RaceClient(transport);
-      }
-
-      if (openingRef.current !== opening) {
-        await client.close();
-        return;
-      }
-      // Unmount must be able to close the channel while the probe is pending.
-      raceClientRef.current = client;
-      client.transport.onDisconnect(() => {
-        if (raceClientRef.current === client) {
-          raceClientRef.current = null;
-          setRaceClient(null);
-          setRaceProbe(null);
-        }
-      });
-
-      const probe = await probeHrRaceChannel(client, hr.info.chipModel);
-      if (raceClientRef.current !== client) return;
-      setRaceClient(client);
-      setRaceProbe(probe);
-      rememberHrRaceProbe(hr.id, probe);
-      toast({
-        tone: probe.protocol ? "success" : "info",
-        title: "Airoha RACE OTA channel ready",
-        body: `${probe.chipName ?? hr.info.chipModel} · ${probe.protocol?.toUpperCase() ?? t("hrFota.protocolUnconfirmedShort")} · Agent is ${probe.agentSide ?? "detected"}`,
-      });
-    } catch (e) {
-      if (openingRef.current !== opening) return;
-      setRaceError(errorMessage(e));
-      setRaceConnecting(null);
-      await closeRaceChannel();
-    } finally {
-      if (openingRef.current === opening) {
-        openingRef.current = null;
-        setRaceConnecting(null);
-      }
-    }
-  };
-
-  const reprobeRace = async () => {
-    if (!raceClient || busy) return;
-    setRaceError(null);
-    try {
-      const probe = await probeHrRaceChannel(raceClient, hr.info.chipModel);
-      if (raceClientRef.current !== raceClient) return;
-      setRaceProbe(probe);
-      rememberHrRaceProbe(hr.id, probe);
-    } catch (e) {
-      if (raceClientRef.current === raceClient) setRaceError(errorMessage(e));
-    }
-  };
 
   // Compatibility checks
   const leftCompat = leftBin
@@ -643,34 +356,39 @@ export function useHrFlasher({
     boardVerdict && isHrBoardCleared(boardVerdict, boardConfirm),
   );
 
-  const packageLoading = catalogLoading || Boolean(otaDownloading) || parsing;
+  const packageLoading = loading !== null;
   // AB1563 (or a chip Studio cannot map) takes updates in a way Studio has not confirmed:
   // flashing stays off. Before the RACE probe, the AT+CB chip code already tells for AB1563.
   const fotaUnconfirmed = raceProbe
     ? raceProbe.protocol === null
     : /AB1563/i.test(hrIcForChipCode(hr.info.chipCode) ?? hr.info.chipModel ?? "");
   const allOk =
-    !busy && !packageLoading && !fotaUnconfirmed &&
+    !fotaLock && !packageLoading && !fotaUnconfirmed &&
     packagesLoaded && packagesOk && raceReady && peerLinked && sideOk &&
     batteryOk && boardOk;
+  const canInstall = allOk && ack;
 
-  const startFlash = async () => {
+  const name = catalogEntry ? shortVersion(catalogEntry.version) : (activeBins[0]?.file.name ?? "");
+
+  const install = async () => {
     if (!allOk || !ack || !raceClient || !raceProbe) return;
-    const ctrl = new AbortController();
-    abortRef.current = ctrl;
-    setFlash({
-      phase: "flashing",
-      progress: {
-        stage: "preflight",
-        percent: 0,
-        message: "Saving HR identity backup & starting FOTA…",
+    const run = beginRun({
+      family: "hr",
+      build: {
+        name,
+        entryId: catalogEntry?.id ?? null,
+        sha256: activeBins[0].pkg.headerSha256,
+        soundsOnly: false,
+        newSounds: bringsNewSounds(catalogEntry?.benefits),
+        tester: Boolean(catalogEntry?.tester),
       },
+      ...runDevice(hr, "pair"),
     });
-
-    // Save BullSuper RecoverBean identity snapshot before flashing!
-    const snap = saveHrOtaRecovery(hr.info, hr.settings);
-    setRecovery(snap);
-
+    // Name, serial numbers, case icon and EQ switch, for the case that the update resets them.
+    if (!isDemo) saveHrOtaRecovery(hr.info, hr.settings);
+    let last: FotaProgress | null = null;
+    let committing = false;
+    setFotaLock(true);
     try {
       const input =
         mode === "dual"
@@ -680,170 +398,202 @@ export function useHrFlasher({
               rightData: rightBin!.data,
             }
           : { mode: "unified" as const, data: unifiedBin!.data };
-
-      const { commit } = await flashHrTwsFota(
-        raceClient,
-        input,
-        battL,
-        battR,
-        {
-          signal: ctrl.signal,
-          minBatteryPercent: MIN_BATTERY,
-          hrChipModel: hr.info.chipModel,
-          probe: raceProbe,
-          boardGate: { ...boardGate, confirmation: boardConfirm },
-          onProgress: (p) => {
-            setFlash((prev) =>
-              prev.phase === "committing"
-                ? { phase: "committing", progress: p }
-                : { phase: "flashing", progress: p },
-            );
-          },
-        },
-      );
-
-      // Auto-commit & reboot immediately once both buds pass SHA-256 integrity
-      setFlash({
-        phase: "committing",
-        progress: {
-          stage: "committing",
-          percent: 99,
-          message:
-            "Verified on both HR buds — committing and rebooting automatically…",
+      const { commit } = await flashHrTwsFota(raceClient, input, battL, battR, {
+        signal: run.signal,
+        minBatteryPercent: MIN_BATTERY,
+        hrChipModel: hr.info.chipModel,
+        probe: raceProbe,
+        boardGate: { ...boardGate, confirmation: boardConfirm },
+        onProgress: (p) => {
+          last = p;
+          run.report(airohaProgress(p));
         },
       });
+      // Stop was pressed while the last comparison ran.
+      if (run.signal.aborted) throw new StudioError("firmware.statusCancelled");
+      // Install immediately once both earbuds hold the whole file: they do not wait long.
+      committing = true;
+      run.installing();
+      expectRestart({ build: name });
       await commit();
-      setFlash({
-        phase: "done",
-        progress: {
-          stage: "complete",
-          percent: 100,
-          message:
-            "Both HR earbuds rebooted into the new firmware. Reconnect to verify version or restore your saved name/serials if reset.",
-        },
+      run.finish({
+        // This board reports a version that no file names.
+        expected: null,
+        restartConfirmed: true,
+        settings: { kept: !isDemo, snapshot: null },
       });
-      toast({
-        tone: "success",
-        title: "HR firmware update complete",
-        body: "Both earbuds verified & rebooted.",
+      // Real earbuds drop both connections when they restart. The demo ones have to be told.
+      if (isDemo) await hr.hr.transport.close();
+    } catch (error) {
+      expectRestart(null);
+      run.fail({
+        error,
+        stopped: run.signal.aborted,
+        aftermath: committing ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
+        canContinue: !committing && canContinueLater(last),
       });
-    } catch (e) {
-      setFlash((prev) => ({
-        phase: "error",
-        message: errorMessage(e),
-        progress: "progress" in prev ? prev.progress : null,
-      }));
     } finally {
-      abortRef.current = null;
+      setFotaLock(false);
     }
   };
 
-  const handleRestoreRecovery = async () => {
-    if (!recovery || restoring) return;
-    setRestoring(true);
-    try {
-      const { restored } = await restoreHrOtaRecovery(hr.hr, recovery);
-      patchHrInfo({
-        ...(recovery.btName ? { bluetoothName: recovery.btName } : {}),
-        ...(recovery.serial ? { serial: recovery.serial } : {}),
-        ...(recovery.serialLeft ? { serialLeft: recovery.serialLeft } : {}),
-        ...(recovery.serialRight ? { serialRight: recovery.serialRight } : {}),
-      });
-      patchHrSettings({
-        ...(recovery.iconId !== null ? { iconId: recovery.iconId } : {}),
-        ...(recovery.eqEnable !== null ? { eqEnable: recovery.eqEnable } : {}),
-      });
-      clearHrOtaRecovery();
-      setRecovery(null);
-      toast({
-        tone: "success",
-        title: "HR settings restored",
-        body: restored.length
-          ? `Restored ${restored.join(", ")}.`
-          : "No fields needed restoring.",
-      });
-    } catch (e) {
-      toast({
-        tone: "error",
-        title: "Restore failed",
-        body: errorMessage(e),
-      });
-    } finally {
-      setRestoring(false);
-    }
+  const waitingFor = (ready: boolean, ok: boolean) => (!ready ? "waiting" : ok ? "ok" : "failed");
+  const filesWhole = activeBins.every((b) => b.pkg.sha256Valid);
+  const compatReason = (mode === "dual" ? [leftCompat, rightCompat] : [unifiedCompat]).find((c) => c && !c.ok)?.reason;
+  const level = (v: number | null) => (v === null ? t("common.unknown") : `${v}%`);
+  const batteryLevels = [
+    t("firmware.batteryLevel", { label: t("common.left"), value: level(battL) }),
+    t("firmware.batteryLevel", { label: t("common.right"), value: level(battR) }),
+  ].join(" · ");
+  const boardDetail = !boardVerdict
+    ? undefined
+    : boardVerdict.status === "blocked"
+      ? t(
+          boardVerdict.kind === "not-hr"
+            ? "hrFota.boardNotHr"
+            : boardVerdict.kind === "other-family"
+              ? "hrFota.boardOtherFamily"
+              : "hrFota.boardTwoBoards",
+        )
+      : boardVerdict.status === "needs-confirmation"
+        ? boardOk
+          ? t("hrFota.boardConfirmedByYou", { token: boardVerdict.token })
+          : t("hrFota.boardNeedsConfirm")
+        : undefined;
+
+  const checks: FlashCheck[] = [
+    {
+      id: "buds",
+      title: t("fw.check.buds"),
+      state: waitingFor(raceReady, peerLinked),
+      detail: raceReady && !peerLinked ? t("fw.check.oneBud") : undefined,
+    },
+    {
+      id: "battery",
+      title: t("fw.check.battery", { min: MIN_BATTERY }),
+      state: batteryOk ? "ok" : raceReady || batteryKnown ? "failed" : "waiting",
+      detail: batteryKnown
+        ? batteryOk
+          ? batteryLevels
+          : t("fw.check.batteryLow", { levels: batteryLevels, min: MIN_BATTERY })
+        : battL !== null || battR !== null
+          ? t("fw.check.batteryOneMissing", { levels: batteryLevels, min: MIN_BATTERY })
+          : t("fw.check.batteryUnread"),
+    },
+    {
+      id: "model",
+      title: t("fw.check.model"),
+      state: waitingFor(packagesLoaded, (packagesOk || !filesWhole) && boardOk),
+      detail: !packagesLoaded
+        ? activeBins.length === 0 && (leftBin || rightBin) && mode === "dual"
+          ? t("hrFota.chooseBothBins")
+          : undefined
+        : packagesOk || !filesWhole
+          ? boardDetail
+          : t("firmware.projectMismatch"),
+      tech: packagesLoaded && !packagesOk ? compatReason : undefined,
+    },
+    {
+      id: "file",
+      title: t("fw.check.file"),
+      state: waitingFor(packagesLoaded, filesWhole),
+      detail: packagesLoaded && !filesWhole ? t("fw.problem.damaged") : undefined,
+    },
+  ];
+  if (mode === "dual") {
+    checks.push({
+      id: "sides",
+      title: t("hrFota.checkSides"),
+      state: waitingFor(raceReady, Boolean(raceProbe?.agentSide)),
+      detail: raceReady && !raceProbe?.agentSide ? t("hrFota.sidesBlocked") : undefined,
+    });
+  }
+  if (fotaUnconfirmed) {
+    checks.push({
+      id: "support",
+      title: t("fw.check.supported"),
+      state: "failed",
+      detail: t("hrFota.protocolUnconfirmed"),
+    });
+  }
+
+  const confirmations: Confirmation[] = [
+    {
+      id: "risk",
+      text: t("hrFota.ackBody"),
+      checked: ack,
+      disabled: fotaLock || packageLoading || !packagesLoaded,
+      onChange: (on) => {
+        // Anything typed for an earlier selection does not carry over.
+        if (!consentCurrent) setBoardConfirm("");
+        setAck(on);
+        setConsentFor(selectionKey);
+      },
+    },
+  ];
+
+  const flasher: Flasher = {
+    family: "hr",
+    chosen:
+      activeBins.length > 0
+        ? {
+            name,
+            entry: catalogEntry,
+            fileNames: activeBins.map((b) => b.file.name),
+            size: activeBins.reduce((sum, b) => sum + b.file.size, 0),
+            sha256: activeBins[0].pkg.headerSha256,
+          }
+        : null,
+    loading,
+    problem,
+    checks,
+    confirmations,
+    canInstall,
+    install,
+    loadBuild,
+    loadFiles,
+    forget,
+    recheck: raceReady
+      ? () => {
+          void refreshBattery();
+          void channel.probeAgain();
+        }
+      : null,
+    rechecking: channel.probing || Boolean(pending.battery),
+    files: { accept: ".bin,application/octet-stream", leftAndRight: true, demo: isDemo ? loadDemo : null },
+    maker: otaLookup ? maker : null,
   };
 
   return {
-    abortRef,
-    ack,
-    allOk,
-    battL,
-    battR,
-    batteryKnown,
-    batteryOk,
-    bleSupport,
-    boardConfirm,
-    boardOk,
-    boardVerdict,
-    busy,
-    checkBullsuperOta,
-    closeRaceChannel,
-    connectedDeviceType,
-    consentCurrent,
-    downloadOfficialBullsuper,
-    flash,
-    fotaUnconfirmed,
-    handleDropSlot,
-    handleLoadSlot,
-    handleRestoreRecovery,
-    hr,
+    flasher,
     isDemo,
-    isMacOs,
-    leftBin,
-    leftCompat,
-    leftInputRef,
-    loadDemoPackages,
-    loadedCatalogEntry,
-    mode,
-    openRaceChannel,
-    otaChecking,
-    otaDownloading,
-    otaError,
-    otaLookup,
-    otaResult,
-    packageLoading,
-    packagesLoaded,
-    packagesOk,
-    parseError,
-    parsing,
-    peerLinked,
-    raceConnecting,
-    raceError,
-    raceProbe,
-    raceReady,
-    recovery,
-    reprobeRace,
-    restoring,
-    rightBin,
-    rightCompat,
-    rightInputRef,
-    selectionKey,
-    serialSupport,
-    setAck,
-    setBoardConfirm,
-    setConsentFor,
-    setFlash,
-    setLeftBin,
-    setLoadedCatalogEntry,
-    setMode,
-    setRecovery,
-    setRightBin,
-    setUnifiedBin,
-    sideSwapWarning,
-    startFlash,
-    toast,
-    unifiedBin,
-    unifiedCompat,
-    unifiedInputRef,
+    channel,
+    channelReady: raceReady,
+    fotaUnconfirmed,
+    slots: {
+      mode,
+      left: leftBin,
+      right: rightBin,
+      unified: unifiedBin,
+      looksSwapped: sideSwapWarning,
+      setMode: (next: HrFileMode) => setFiles((f) => ({ ...f, mode: next })),
+      swap: () => setFiles((f) => ({ ...f, left: f.right, right: f.left })),
+      load: loadSlot,
+    },
+    /** The question to answer by typing, when nothing links this file to these earbuds. */
+    board:
+      boardVerdict?.status === "needs-confirmation"
+        ? {
+            verdict: boardVerdict,
+            typed: boardConfirm,
+            type: (text: string) => {
+              setBoardConfirm(text);
+              setAck(false);
+              setConsentFor(selectionKey);
+            },
+          }
+        : null,
   };
 }
+
+export type HrFlasher = NonNullable<ReturnType<typeof useHrFlasher>>;

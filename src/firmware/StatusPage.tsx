@@ -1,0 +1,299 @@
+import {
+  Bluetooth,
+  CircleCheck,
+  ChevronDown,
+  CloudDownload,
+  DatabaseBackup,
+  FileUp,
+  FlaskConical,
+  Layers,
+  Play,
+  ShieldCheck,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
+import { PostFlashRestore } from "../components/PostFlashRestore";
+import { Button, ListCard, ListRow } from "../components/ui";
+import { useI18n } from "../i18n";
+import { detectHostOs } from "../lib/connectGuidance";
+import { hasNewerIosUpdate } from "../lib/maxLayout";
+import type { CommunityFirmwareEntry } from "../lib/models";
+import { useSession, type Session } from "../session";
+import type { ChimePlayer } from "../useChimePlayer";
+import { cx } from "../util";
+import { Benefits } from "./Benefits";
+import { BuildDetails } from "./BuildDetails";
+import { olderBase, shortVersion } from "./builds";
+import { ChimeAudition } from "./ChimeAudition";
+import { pairFacts } from "./compatible";
+import { longDate } from "./dates";
+import { FirmwareAdvisories } from "./FirmwareAdvisories";
+import "./firmware.css";
+import type { Flashers } from "./flashers";
+import { HrRestoreNotice } from "./HrRestoreNotice";
+import { canCheckInstalled } from "./installedCheck";
+import type { FirmwareStatus } from "./summary";
+import { VersionPair } from "./VersionPair";
+
+function Notice({ icon: Icon, title, children }: { icon: LucideIcon; title?: string; children: ReactNode }) {
+  return (
+    <div className="notice notice-warn text-[13px]" role="status">
+      <Icon size={16} aria-hidden className="mt-0.5 flex-none" />
+      <div className="min-w-0">
+        {title && <div className="font-medium text-ink">{title}</div>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A fact about these earbuds that matters before any version is chosen. */
+function PairNotices({ session }: { session: Session }) {
+  const { t } = useI18n();
+  const info = session.chipset === "yfy" ? session.info : null;
+  const ble = session.chipset === "yfy" && session.kind === "webbluetooth";
+  return (
+    <>
+      {info?.isUnpatched86510 && (
+        <Notice icon={TriangleAlert} title={t("firmware.unpatchedTitle")}>
+          {t("firmware.unpatchedBody")}
+        </Notice>
+      )}
+      {hasNewerIosUpdate(pairFacts(session).project, info?.firmwareVersion) && (
+        <Notice icon={CloudDownload}>{t("firmware.officialNewerIosHint")}</Notice>
+      )}
+      {ble && detectHostOs() !== "ios" && <Notice icon={Bluetooth}>{t("fw.status.ble")}</Notice>}
+    </>
+  );
+}
+
+function Good({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="flex items-start gap-3">
+      <CircleCheck size={22} aria-hidden className="mt-0.5 flex-none text-ok" />
+      <div className="min-w-0">
+        <h2 className="text-[17px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
+        {children && <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{children}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** Whether an update with this build puts name and settings back to default. */
+const resetsSettings = (session: Session, build: CommunityFirmwareEntry) =>
+  session.chipset === "yfy" && !build.advisories?.includes("chimesOnly");
+
+/** One recommendation and one button, or the honest reason why there is none. */
+function Recommended({
+  session,
+  status,
+  chimes,
+  hasMaker,
+  locked,
+  onChoose,
+}: {
+  session: Session;
+  status: FirmwareStatus;
+  chimes: ChimePlayer;
+  /** The maker's server is one of the rows below. */
+  hasMaker: boolean;
+  locked: boolean;
+  onChoose: (build: CommunityFirmwareEntry) => void;
+}) {
+  const { t, locale } = useI18n();
+  const [listening, setListening] = useState(false);
+  const [everything, setEverything] = useState(false);
+  const chimesId = useId();
+  const detailsId = useId();
+  const { recommendation, noted, reported, channel } = status;
+  const { state, build } = recommendation;
+  if (!build) {
+    return (
+      <section className="card p-4 sm:p-6">
+        <VersionPair reported={reported} channel={channel} target={null} />
+        <h2 className="mt-5 text-[17px] leading-tight font-semibold tracking-[-0.02em]">
+          {t(state === "none" ? "fw.status.none" : "fw.status.choose")}
+        </h2>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
+          {t(state !== "none" ? "fw.status.chooseBody" : hasMaker ? "fw.status.noneBodyMaker" : "fw.status.noneBody")}
+        </p>
+      </section>
+    );
+  }
+
+  const older = state === "newer-base" ? olderBase(reported, build.version) : null;
+  const installedBefore = state === "update" && noted?.build.id === build.id;
+  const offer = state === "update" && !installedBefore;
+  const previews = build.chimePreviews ?? [];
+  const get = (
+    <Button
+      variant={offer ? "primary" : "secondary"}
+      size="lg"
+      className="flex-auto px-3.5"
+      disabled={locked}
+      onClick={() => onChoose(build)}
+    >
+      {t(offer ? "fw.status.get" : older ? "fw.status.getAnyway" : "fw.status.again")}
+    </Button>
+  );
+  return (
+    <section className="card grid grid-cols-1 gap-5 p-4 sm:p-6">
+      <VersionPair reported={reported} channel={channel} target={state === "installed" ? null : build} />
+      {state === "installed" && <Good title={t("fw.status.latest")}>{t("fw.status.latestBody")}</Good>}
+      {installedBefore && (
+        <Good title={t("fw.status.noted")}>
+          {t("fw.status.notedBody", { date: longDate(noted.at, locale), version: reported ?? "" })}
+        </Good>
+      )}
+      {older && (
+        <div className="notice notice-warn text-[13px]">
+          <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
+          <span>{t("fw.older.note", older)}</span>
+        </div>
+      )}
+      {!noted || installedBefore || state === "installed" ? null : (
+        <p className="text-[13px] leading-relaxed text-ink-3">
+          {t("fw.status.lastInstalled", { name: shortVersion(noted.build.version), date: longDate(noted.at, locale) })}
+        </p>
+      )}
+      {build.benefits && (
+        <div>
+          <h2 className="mb-3 text-[16px] leading-tight font-semibold tracking-[-0.02em]">
+            {t(state === "installed" ? "fw.status.have" : "fw.status.gets")}
+          </h2>
+          <Benefits benefits={build.benefits} />
+        </div>
+      )}
+      <FirmwareAdvisories advisories={build.advisories} />
+      <div>
+        <div className="flex flex-wrap gap-2.5">
+          {get}
+          {previews.length > 0 && (
+            <Button
+              size="lg"
+              className="flex-auto px-3.5"
+              icon={Play}
+              aria-expanded={listening}
+              aria-controls={chimesId}
+              onClick={() => setListening((v) => !v)}
+            >
+              {t("fw.status.listen")}
+            </Button>
+          )}
+        </div>
+        <div id={chimesId} hidden={!listening}>
+          <ChimeAudition previews={previews} player={chimes} className="mt-4" />
+        </div>
+        {offer && resetsSettings(session, build) && (
+          <p className="mt-3.5 text-[13px] leading-relaxed text-ink-3">{t("fw.status.resets")}</p>
+        )}
+      </div>
+      <div className="border-t border-line pt-1">
+        <button
+          type="button"
+          className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 text-start text-[14px] text-ink-2 hover:text-ink"
+          aria-expanded={everything}
+          aria-controls={detailsId}
+          onClick={() => setEverything((v) => !v)}
+        >
+          {t("fw.status.everything")}
+          <ChevronDown size={16} aria-hidden className={cx("transition-transform", everything && "rotate-180")} />
+        </button>
+        <div id={detailsId} hidden={!everything} className="pb-1">
+          <BuildDetails build={build} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function StatusPage({
+  session,
+  status,
+  flashers,
+  chimes,
+  onChoose,
+  onOpen,
+}: {
+  session: Session;
+  status: FirmwareStatus;
+  flashers: Flashers;
+  chimes: ChimePlayer;
+  onChoose: (build: CommunityFirmwareEntry) => void;
+  onOpen: (page: string) => void;
+}) {
+  const { t } = useI18n();
+  const { fotaLock } = useSession();
+  const { current, tb } = flashers;
+  const others = status.builds.filter((b) => b.id !== status.recommendation.build?.id).length;
+  const files = current?.files;
+  return (
+    <>
+      <PostFlashRestore />
+      <HrRestoreNotice />
+      <PairNotices session={session} />
+      <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <Recommended
+          session={session}
+          status={status}
+          chimes={chimes}
+          hasMaker={Boolean(current?.maker)}
+          locked={fotaLock}
+          onChoose={onChoose}
+        />
+        <ListCard>
+          {tb.maxOverride && (
+            <ListRow
+              icon={FlaskConical}
+              title={t("fw.row.headset")}
+              sub={t("fw.row.headsetSub", { version: tb.maxOverride.target.toVersion })}
+              onClick={() => onOpen("headset")}
+            />
+          )}
+          {others > 0 && (
+            <ListRow
+              icon={Layers}
+              title={t("fw.row.others")}
+              sub={t("fw.row.othersSub")}
+              value={others}
+              onClick={() => onOpen("versions")}
+            />
+          )}
+          {current?.maker && (
+            <ListRow
+              icon={CloudDownload}
+              title={t("fw.row.maker")}
+              sub={t("fw.row.makerSub", { maker: current.maker.name })}
+              onClick={() => onOpen("server")}
+            />
+          )}
+          {files && (
+            <ListRow
+              icon={FileUp}
+              title={t("fw.row.file")}
+              sub={files.accept.split(",")[0]}
+              onClick={() => onOpen("file")}
+            />
+          )}
+          {canCheckInstalled(session) && (
+            <ListRow
+              icon={ShieldCheck}
+              title={t("fw.row.check")}
+              sub={t("fw.row.checkSub")}
+              onClick={() => onOpen("installed")}
+            />
+          )}
+          {session.chipset === "huilian" && (
+            <ListRow
+              icon={DatabaseBackup}
+              title={t("fw.row.copy")}
+              sub={t("fw.row.copySub")}
+              onClick={() => onOpen("copy")}
+            />
+          )}
+        </ListCard>
+      </div>
+    </>
+  );
+}

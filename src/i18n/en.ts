@@ -18,7 +18,6 @@ export const EN = {
   "common.right": "Right",
   "common.case": "Case",
   "common.headphones": "Headphones",
-  "common.center": "Center",
   "common.primary": "Primary",
   "common.partner": "Partner",
   "common.headset": "Headset",
@@ -38,7 +37,6 @@ export const EN = {
   "common.dismiss": "Dismiss",
   "common.write": "Write",
   "common.read": "Read",
-  "common.clear": "Clear",
   "common.all": "All",
   "common.on": "ON",
   "common.off": "Off",
@@ -47,7 +45,6 @@ export const EN = {
   "common.notReported": "Not reported",
   "common.supported": "Supported",
   "common.notSupported": "Not supported",
-  "common.startOver": "Start over",
   "common.clipboardBlocked": "Clipboard blocked",
   "common.paste": "Paste",
 
@@ -1315,171 +1312,51 @@ export const EN = {
   "lab.consoleEmpty": "Frames appear here as the app talks to the earbuds.",
   "lab.consolePaused": "Paused. New frames are still captured.",
 
-  // Huilian firmware dump: resume after a disconnect
-  "huilianDump.partialBadge": "Partial dump kept",
-  "huilianDump.partialTitle": "Dump stopped at {percent}%",
+  // Copy of the firmware on Huilian earbuds, continued after a disconnect
+  "huilianDump.partialTitle": "The copy stopped at {percent} %",
   "huilianDump.partialBody":
-    "The {region} dump was cut off. The {bytes} read so far are kept on this page until you close it. Put the earbuds in the case for a moment to wake them, reconnect, then resume.",
-  "huilianDump.regionFull": "full flash",
-  "huilianDump.regionToneEq": "TONE + EQ2P",
-  "huilianDump.resume": "Resume dump",
+    "The {bytes} read so far stay on this page until you close it. Put the earbuds in the case for a moment to wake them, reconnect, then continue.",
+  "huilianDump.resume": "Continue the copy",
   "huilianDump.startOver": "Start over",
   "huilianDump.resumedAt":
-    "Resumed at {percent}%. The last chunk before the break was read again and matched.",
+    "Continued at {percent} %. The last part before the break was read again and matched.",
   "huilianDump.discardedIdentity":
-    "A partial dump from another unit was discarded. This dump starts from the beginning.",
+    "The unfinished copy was from other earbuds, so this one starts from the beginning.",
   "huilianDump.discardedLayout":
-    "The partition table or flash size changed since the partial dump, so it was discarded. This dump starts from the beginning.",
+    "The memory of these earbuds is divided differently than before, so the copy starts from the beginning.",
   "huilianDump.discardedVerify":
-    "The last chunk before the break read back differently, so the partial dump was discarded. This dump starts from the beginning.",
+    "The last part before the break read back differently, so the copy starts from the beginning.",
   "huilianDump.discardedNoIdentity":
-    "These earbuds report no Bluetooth address or serial, so a partial dump can't be matched to them. This dump starts from the beginning.",
+    "These earbuds report no address or serial number, so an unfinished copy cannot be matched to them. This one starts from the beginning.",
   "huilianDump.noResumeHint":
-    "These earbuds report no Bluetooth address or serial, so a cut-off dump can't be resumed.",
+    "These earbuds report no address or serial number, so a copy that was cut off cannot be continued.",
 
-  // Huilian FOTA Card
-  "huilianFota.eyebrow": "Huilian StarFun OTA · 55 AA protocol",
-  "huilianFota.title": "Huilian firmware flasher",
-  "huilianFota.discretionBadge": "Discretion Advised",
-  "huilianFota.bannerTitle":
-    "Discretion Advised · Experimental Huilian Flashing",
-  "huilianFota.bannerBody":
-    "Huilian OTA flashing carries higher risk than TigerBuilder / Airoha FOTA. StarFun flashes Huilian earbuds one bud at a time sequentially: after the first bud finishes and reboots, reconnect and flash the second bud with the exact same .up image (unless your firmware supports dual-sync). Flashing the wrong .up build, disconnecting mid-index write, or letting a bud lose power can brick the earbuds.",
-  "huilianFota.bannerTip":
-    "Disconnect the earbuds from any other phone/device (multipoint off), keep both buds out of the case, and keep this tab open until done.",
-  "huilianFota.step1": "1 · Huilian .up image",
-  "huilianFota.officialServer": "Official StarFun OTA server",
-  "huilianFota.checkOfficial": "Check official update",
-  "huilianFota.updateAvailable": "Official update available",
-  "huilianFota.alreadyLatest": "Already on latest StarFun build",
-  "huilianFota.downloading": "Downloading{pct}",
-  "huilianFota.downloadLoad": "Download & load {name}",
-  "huilianFota.dropTitle": "Drop a Huilian StarFun .up firmware file",
-  "huilianFota.dropDesc":
-    "Verified locally: CONFIG header, partition table (FIRM & OTAP), CRC-16/CCITT and SHA-256. Nothing is uploaded.",
-  "huilianFota.chooseUp": "Choose .up file",
-  "huilianFota.useDemoUp": "Use small demo .up package",
-  "huilianFota.parsing": "Parsing partitions & computing CRC-16 / SHA-256…",
-  "huilianFota.validImage": "Valid Huilian .up image ({magic} header)",
-  "huilianFota.copySha256": "Copy SHA-256",
-  "huilianFota.shaCopied": "SHA-256 copied",
-  "huilianFota.imageVersion": "Image version",
-  "huilianFota.fileSize": "File size",
-  "huilianFota.otaPayload": "OTA payload",
-  "huilianFota.transferChunks": "Transfer chunks",
+  // Firmware: Huilian earbuds
   "huilianFota.colPartition": "Partition",
   "huilianFota.colOffset": "Offset",
   "huilianFota.colLength": "Length",
-  "huilianFota.colCrc": "CRC",
-  "huilianFota.step2": "2 · Pre-flight",
-  "huilianFota.recheckEarbuds": "Re-check earbuds",
   "huilianFota.versionMismatch":
-    "Left and right buds report different firmware versions (C012 = 0x01). This is normal between Bud 1 and Bud 2 passes — finish flashing the remaining bud with the same .up file.",
-  "huilianFota.checkBothTitle": "Both buds out of the case & connected",
-  "huilianFota.connectFirst": "Connect Huilian earbuds first.",
-  "huilianFota.singleBudReported":
-    "Single-bud status reported (C012 = 0x02). Take both buds out.",
-  "huilianFota.bothDetected": "Left and right buds detected.",
-  "huilianFota.onlyOneBud":
-    "Only one bud is reporting — take both buds out of the case.",
-  "huilianFota.checkBatteryTitle": "Battery ≥ {min}% & not charging",
-  "huilianFota.readingBattery": "Reading live battery from earbuds…",
-  "huilianFota.chargingActive":
-    "Charging bit active (Left {l}% · Right {r}%). Take both buds out of the case.",
-  "huilianFota.batteryUnknown":
-    "Left {l} · Right {r}. Take both buds out of the case.",
-  "huilianFota.batteryLow":
-    "Left {l}% · Right {r}%. Charge both buds to at least {min}% before flashing.",
-  "huilianFota.checkOtaTitle": "Earbuds report OTA supported (C013)",
-  "huilianFota.checkImageTitle": "Valid Huilian .up firmware parsed",
-  "huilianFota.chooseUpHint": "Choose a Huilian .up file.",
-  "huilianFota.validationFailed": "Selected file failed validation.",
+    "The left and the right earbud run different versions. That is normal between the first and the second one: install the same version on the other earbud too.",
   "huilianFota.ackPrefix": "Discretion advised:",
   "huilianFota.ackBody":
     "I understand Huilian OTA flashing is experimental and riskier than TigerBuilder FOTA, that a wrong or interrupted .up flash can brick my earbuds, and that I must keep both buds out of the case and reconnect if a second bud pass is required.",
-  "huilianFota.step3": "3 · Flash",
-  "huilianFota.flashBtn": "Flash Huilian firmware (Discretion Advised)",
-  "huilianFota.stepPreflight": "Preflight",
-  "huilianFota.stepPrepare": "Prepare",
-  "huilianFota.stepTransfer": "Transfer",
-  "huilianFota.stepVerify": "Verify",
-  "huilianFota.stepReboot": "Reboot",
-  "huilianFota.abortTransfer": "Abort transfer",
-  "huilianFota.secondBudNotice":
-    "Sequential bud pass finished ({side}). Once it reboots, reconnect to update the other bud with the same .up image.",
-  "huilianFota.flashAnother": "Flash another bud / image",
 
-  // HR FOTA Card
-  "hrFota.eyebrow": "HR · BullSuper Dual-Bud FOTA",
-  "hrFota.title": "Update HR firmware",
-  "hrFota.loadDemoBins": "Load demo L+R bins",
-  "hrFota.backupSavedTitle": "Pre-update HR backup saved",
-  "hrFota.backupSavedHint": "Restore if your firmware update reset them.",
-  "hrFota.step1": "1 · HR Firmware Package(s)",
-  "hrFota.modeDual": "Dual L + R .bin",
-  "hrFota.modeSingle": "Single .bin",
-  "hrFota.leftBin": "Left earbud (.bin)",
-  "hrFota.rightBin": "Right earbud (.bin)",
-  "hrFota.unifiedBin": "Unified HR firmware (.bin)",
-  "hrFota.chooseBin": "Choose .bin",
-  "hrFota.dropBinDual":
-    "Drop an HR Airoha .bin here (or drop both L & R together).",
-  "hrFota.dropBinSingle": "Drop an HR Airoha .bin here.",
-  "hrFota.shaValid": "SHA-256 valid",
-  "hrFota.shaBad": "Bad SHA-256",
-  "hrFota.swappedWarn": "Filenames look swapped (L vs R).",
-  "hrFota.autoMapHint":
-    "Studio auto-maps Left/Right to Agent & Partner over RACE.",
-  "hrFota.swapLr": "Swap L ↔ R",
-  "hrFota.officialServer": "Official BullSuper OTA server",
-  "hrFota.officialFound": "Official firmware found",
-  "hrFota.noOfficial": "No official package listed",
-  "hrFota.downloadOfficialLr": "Download & load official L + R .bin",
-  "hrFota.downloadOfficialSingle": "Download & load official .bin",
-  "hrFota.copyDirectUrl": "Copy direct URL",
-  "hrFota.openRawJson": "Open raw JSON",
-  "hrFota.step2": "2 · Airoha RACE OTA Channel",
-  "hrFota.raceDesc":
-    "BullSuper sends controls over SPP 0x1101 and flashes firmware over the earbuds’ Airoha RACE channel (0099-aabbccddeeff). Open it below with both buds out of the case.",
-  "hrFota.openDemoRace": "Open demo RACE channel",
-  "hrFota.openRaceSpp": "Open RACE OTA (SPP)",
-  "hrFota.raceViaBle": "RACE via BLE",
-  "hrFota.macBridge": "macOS Bridge",
-  "hrFota.raceLive": "RACE channel live",
-  "hrFota.checkRaceLinked": "Both buds linked on RACE OTA channel",
-  "hrFota.openRaceAbove": "Open the RACE OTA channel above.",
-  "hrFota.partnerNotAnswering":
-    "Partner bud isn’t answering — take both buds out of the case and click Re-check.",
-  "hrFota.checkSides": "Left / Right bud sides identified",
-  "hrFota.sidesAuto": "Detected automatically when RACE opens.",
-  "hrFota.sidesConfirmed":
-    "Agent is {side} bud — L/R bins will route to the matching buds.",
+  // Firmware: HR earbuds
+  "hrFota.swappedWarn": "The names of the two files look swapped.",
+  "hrFota.swapLr": "Swap left and right",
+  "hrFota.checkSides": "Left and right recognized",
   "hrFota.sidesBlocked":
-    "Couldn’t confirm Agent side — dual L+R flashing is blocked for safety.",
-  "hrFota.checkBattery": "Battery ≥ {min}% on both buds",
-  "hrFota.batteryNotReported": "Battery not reported yet.",
-  "hrFota.checkPkgs": "HR package(s) verified & silicon compatible",
-  "hrFota.chooseBothBins": "Choose both Left and Right .bin files.",
-  "hrFota.chooseSingleBin": "Choose an HR .bin file.",
-  "hrFota.pkgsPassed":
-    "SHA-256 verified · TigerBuilder cross-flash guard passed.",
-  // Flash safety gates (HR flash card)
-  "hrFota.batteryUnknownBlocks":
-    "Battery level not read. Flashing stays blocked until both buds report it.",
-  "hrFota.checkBoard": "Package is for this board",
-  "hrFota.boardWaiting": "Load the firmware package first.",
-  "hrFota.boardViaCatalog": "Catalog build for {board}, matched by SHA-256.",
-  "hrFota.boardViaVendor": "Chosen by the vendor's update server for {board}.",
-  "hrFota.boardViaDemo": "Demo package on the simulated earbuds.",
+    "Studio could not tell which earbud is which, so it does not install two different files. Take both out of the case and check again.",
+  "hrFota.chooseBothBins": "Choose a file for the left and one for the right earbud.",
+  // Firmware: is the file made for these HR earbuds?
   "hrFota.boardTwoBoards":
-    "The two files are catalog builds for different boards. Load a matching pair.",
+    "The two files are made for different boards. Choose two that belong together.",
   "hrFota.boardNotHr":
-    "This file is a catalog build for a different product, not HR firmware. It cannot be flashed here.",
+    "This file is made for other earbuds, not for HR ones. It cannot be installed here.",
   "hrFota.boardOtherFamily":
-    "This file is a catalog build for another HR board line, not for these earbuds. It cannot be flashed here.",
+    "This file is made for another line of HR earbuds. It cannot be installed on these.",
   "hrFota.protocolUnconfirmed":
-    "Firmware updates for this HR board are not supported yet: Studio hasn't confirmed its update protocol. Reading and settings still work.",
-  "hrFota.protocolUnconfirmedShort": "updates not supported yet",
+    "Studio cannot update this kind of HR earbuds yet. Reading and settings still work.",
   "hrFota.boardNeedsConfirm":
     "Not confirmed for this board. Read the warning below.",
   "hrFota.boardConfirmedByYou":
@@ -1499,81 +1376,19 @@ export const EN = {
   "hrFota.boardConfirmInputLabel": "Board confirmation",
   "hrFota.ackBody":
     "I understand that flashing HR firmware is at my own risk. Studio will back up my name, serials & icon/EQ first, and I’ll keep both buds out of the case until reboot finishes.",
-  "hrFota.step3": "3 · Flash",
-  "hrFota.flashBtn": "Flash & reboot both HR buds",
-  "hrFota.stepVerify": "Verify",
-  "hrFota.stepErase": "Erase",
-  "hrFota.stepWrite": "Write",
-  "hrFota.stepIntegrity": "Integrity",
-  "hrFota.stepCommit": "Commit",
 
-  // Firmware Tab (owned by parent for wiring; full keys provided here)
-  "firmware.installedEyebrow": "Installed",
-  "firmware.currentFirmware": "Current firmware",
-  "firmware.chip": "Chip",
-  "firmware.product": "Product",
-  "firmware.protocol": "Protocol",
-  "firmware.hardware": "Hardware",
-  "firmware.otaVersion": "OTA version",
-  "firmware.project": "Project",
-  "firmware.sdk": "SDK",
-  "firmware.build": "Build",
-  "firmware.flyccFeed": "FlyCC feed",
-  "firmware.officialFlyccOta": "Official FlyCC OTA",
-  "firmware.checkOfficialUpdate": "Check official update",
-  "firmware.officialCheckHint":
-    "Checks FlyCC’s live server for official builds matching {project} (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).",
+  // Firmware
   "firmware.officialNewerIosHint":
-    "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. Press “Check official update” to get it.",
-  "firmware.officialUpdateAvailable": "Official update available",
-  "firmware.officialServerChecked": "Official server checked",
+    "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. You find it under “Check the maker’s server”.",
   "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
-  "firmware.upToDate": "Up to date",
-  "firmware.pkgDualLr": "Dual L+R package",
-  "firmware.pkgSingleRofs": "Single-unit headset package",
-  "firmware.pkgUnifiedTws": "Unified TWS package",
-  "firmware.downloadOfficialLr": "Download & load official L + R .bin",
-  "firmware.downloadOfficialSingle": "Download & load official .bin",
-  "firmware.downloading": "Downloading {label}{pct}",
-  "firmware.onBudSha256": "On-bud SHA-256",
-  "firmware.verifySha256": "Verify SHA-256",
-  "firmware.reverify": "Re-verify",
-  "firmware.hashingFlash": "Hashing flash…",
-  "firmware.verifyHint":
-    "Reads the active CM4 & ROFS flash hashes directly from both buds (RACE 0x0431) to confirm whether you’re on the latest community build.",
-  "firmware.statusLatest": "Up to date · latest community build",
-  "firmware.statusOutdated": "Update available · older build installed",
-  "firmware.statusStock": "Verified official stock build",
-  "firmware.statusTester": "Verified test build",
-  "firmware.statusUnrecognized": "Custom or unrecognized build",
-  "firmware.statusUnsupported": "On-bud SHA-256 check unavailable",
-  "firmware.bothBudsMatch": "Both buds match",
-  "firmware.partnerMismatch": "Partner bud mismatch",
-  "firmware.loadLatest": "Load latest {code}",
-  "firmware.partitionDigests": "Partition SHA-256 digests",
-  "firmware.bleWarning":
-    "Connected over BLE GATT (Beta). Settings, EQ, and SHA-256 verification work over BLE; for full 1.6 MB firmware flashing, use standard Bluetooth RFCOMM when available.",
-  "firmware.offlineHint":
-    "Connect your earbuds to read the installed version. You can still load and inspect firmware without earbuds.",
-  "firmware.unpatchedTitle":
-    "You’re on stock 865.10, so popup writes won’t stick.",
+  "firmware.unpatchedTitle": "Your version forgets the iPhone popup setting",
   "firmware.unpatchedBody":
-    "Load the recommended 865.10.ULTRA build below to restore the popup. It is checked against its SHA-256 and target chip before anything is written.",
-  "firmware.catalogEyebrow": "Catalog",
-  "firmware.catalogMatchedEyebrow": "Catalog · matched to {target}",
-  "firmware.catalogTitle": "Official & community builds",
-  "firmware.allModels": "All models",
-  "firmware.forMyBuds": "For my buds ({target})",
-  "firmware.noMatchingBuilds":
-    "No catalog builds match {target} yet. Builds for other chipsets or models are hidden to prevent accidental cross-model flashing.",
+    "The original 865.10 switches the popup off again. The recommended version keeps it on.",
   "firmware.recommended": "Recommended",
-  "firmware.officialStockRevert": "Official Stock / Revert",
+  "firmware.officialStockRevert": "From the maker",
   "firmware.testerBuilds": "Experimental · testers wanted",
-  "firmware.otherCommunityMods": "Other Community Mods",
-  "firmware.badgeOfficial": "Official",
-  "firmware.badgeCommunityMod": "Community mod",
-  "firmware.badgeMod": "Mod",
-  "firmware.badgeBeta": "Experimental Beta",
+  "firmware.otherCommunityMods": "Other community versions",
+  "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
     "Not confirmed on real hardware. A sibling build of this iCloud Connect module for AirPods Max V3 (H25) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
@@ -1601,80 +1416,22 @@ export const EN = {
     "Experimental: only two real headsets run this build so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterRough":
     "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
-  "firmware.advisoryBeforeFlash": "Before you flash this build",
-  "firmware.whatsNew": "What’s new in this build",
-  "firmware.auditionChimes": "Audition chimes",
-  "firmware.details": "Details",
-  "firmware.detailsWithChimes": "Details & {n} chime previews",
-  "firmware.useCustomUploader": "Use custom uploader",
-  "firmware.loadAndVerify": "Load & Verify Directly",
-  "firmware.loadedGoToFlash": "Loaded & verified · go to Flash",
-  "firmware.loadingPct": "Loading{pct}",
-  "firmware.forOtherModel": "For {model}",
-  "firmware.vendorMirror": "Original vendor mirror",
-  "firmware.showingMatchedOnly":
-    "Showing builds matched to {project} only ({count} builds for other models hidden to prevent cross-model flashing).",
-  "firmware.prNote":
-    "Builds are added by pull request to src/lib/models.ts with the version, target chip and SHA-256.",
-  "firmware.openPrs": "Open PRs",
-  "firmware.eyebrowMax": "Single-unit FOTA (AirPods Max)",
-  "firmware.eyebrowAb1562": "Dual-bud AB1562 TWS FOTA",
-  "firmware.eyebrowTws": "Dual-bud TWS FOTA",
-  "firmware.updateFirmware": "Update firmware",
-  "firmware.stepPackage": "1 · Package",
-  "firmware.dropOrPickTitle":
-    "Pick a build from the catalog above, or drop a custom .bin",
-  "firmware.dropOrPickDesc":
-    "Checked locally: SHA-256, target chip and mover regions. Nothing is uploaded.",
+  "firmware.advisoryBeforeFlash": "Good to know before you install it",
+  "firmware.auditionChimes": "Listen to the chimes",
   "firmware.chooseFile": "Choose file",
-  "firmware.useDemoPkg": "Use small demo package",
-  "firmware.fromCatalog": "From AirReps catalog",
-  "firmware.dualLrPaired": "Dual L + R paired",
-  "firmware.removePackage": "Remove package",
-  "firmware.hashingParsing": "Hashing and parsing…",
-  "firmware.shaMismatch": "SHA-256 mismatch: file is corrupt or modified",
-  "firmware.shaCatalogMismatch": "Doesn’t match the catalog SHA-256",
-  "firmware.shaVerifiedCatalog":
-    "SHA-256 verified · matches the AirReps catalog",
-  "firmware.shaVerified": "SHA-256 verified",
+  "firmware.useDemoPkg": "Use a demo file",
   "firmware.version": "Version",
   "firmware.targetChip": "Target chip",
   "firmware.board": "Board",
-  "firmware.compression": "Compression",
-  "firmware.regionHashes": "Region hashes",
   "firmware.colSource": "Source",
   "firmware.colLength": "Length",
   "firmware.colDestination": "Destination",
   "firmware.nvdmWarning":
-    "This package flags an NVDM layout change. Your earbud settings may reset after flashing.",
-  "firmware.stepPreflight": "2 · Pre-flight",
-  "firmware.checkMaxReady": "Single-unit headset ready (AirPods Max)",
-  "firmware.checkBothBudsLinked": "Both buds out of the case & linked",
-  "firmware.connectFirst": "Connect first.",
-  "firmware.needsTbConnection": "Needs a TigerBuilder (FlyCC) connection.",
-  "firmware.singleUnitActive": "Single-unit Airoha FOTA mode active.",
-  "firmware.partnerRelayUp": "Partner relay is up.",
-  "firmware.partnerNotAnswering":
-    "The other bud isn’t answering. Both buds must be connected: take both out of the case and wait until Studio shows both batteries.",
+    "This version stores settings in another way. Yours may go back to default.",
   "firmware.budsInCase":
-    "At least one bud is still charging in the case. Take both out and keep them out until the update finishes. In the case they go to sleep and the update stops.",
-  "firmware.checkBatteryMax": "Battery ≥ {min}%",
-  "firmware.checkBatteryBoth": "Battery ≥ {min}% on both buds",
-  "firmware.batteryNoReading":
-    "No battery reading from the earbuds yet. Both buds need one before flashing.",
-  "firmware.refreshBattery": "Refresh battery",
-  "firmware.checkChipAb1562": "Target chip matches (AB1562)",
-  "firmware.checkChipMax": "Target chip matches (Airoha FOTA)",
-  "firmware.checkChipAb1571": "Target chip matches (AB1571)",
-  "firmware.noChipTag": "No chip tag in package",
-  "firmware.choosePackage": "Choose a package.",
-  "firmware.checkProjectMatches": "Model / project matches ({project})",
-  "firmware.checkProjectValid": "Model / project code valid",
-  "firmware.packageVerified": "Package verified.",
+    "At least one earbud is still charging in the case. Take both out and leave them out until the update is finished. In the case they fall asleep and the update stops.",
   "firmware.projectMismatch":
-    "Project mismatch — cross-model flashing is blocked.",
-  "firmware.checkShaCatalog": "SHA-256 verified against catalog",
-  "firmware.checkSha": "SHA-256 verified",
+    "This file is made for another model. It cannot be installed on your earbuds.",
   "firmware.ackText":
     "I understand that flashing firmware, and especially modded firmware, is at my own risk. I’ll keep the buds out of the case and this tab open until it finishes.",
   "firmware.testerAck":
@@ -1690,8 +1447,6 @@ export const EN = {
   "firmware.testerVersionChangeLink": "How to save it",
   "firmware.testerAckRough":
     "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
-  "firmware.testerDone":
-    "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
@@ -1700,51 +1455,29 @@ export const EN = {
   "testerResult.title": "You installed a test build: {build}",
   "testerResult.body":
     "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
-  "firmware.stepFlash": "3 · Flash",
-  "firmware.flashRebootHeadset": "Flash & reboot headset",
-  "firmware.flashRebootBoth": "Flash & reboot both buds",
-  "firmware.flashFirmware": "Flash Firmware",
-  "firmware.stepVerify": "Verify",
-  "firmware.stepErase": "Erase",
-  "firmware.stepWrite": "Write",
-  "firmware.stepIntegrity": "Integrity",
-  "firmware.stepCommit": "Commit",
-  "firmware.pageWrites": "{written}/{total} page writes",
-  "firmware.stagedNotice":
-    "Staged and verified on both buds. Commit to swap it in and reboot.",
-  "firmware.discard": "Discard",
-  "firmware.commitReboot": "Commit & Reboot",
 
-  // Flash safety gates (TigerBuilder flash card)
-  "firmware.checkProjectConfirmed": "Model / project confirmed",
-  "firmware.projectNeedsDevice":
-    "Connect the earbuds so their model can be compared with the package.",
-  "firmware.projectMatchDetail": "Package and earbuds are both {project}.",
+  // Firmware: why a file cannot be installed on TigerBuilder earbuds
   "firmware.projectUnknownDevice":
-    "The earbuds did not report their model, so this {project} package cannot be matched to them. See the recovery step below.",
+    "The earbuds did not report their model, so Studio cannot tell whether this file for {project} belongs on them. See below.",
   "firmware.recoveryActive":
-    "Recovery override: flashing as {project} on your typed confirmation. The earbuds did not report a model.",
+    "You confirmed that these are {project}. The earbuds did not report a model.",
   "firmware.recoveryTitle": "The earbuds did not report their model",
   "firmware.recoveryBody":
     "Studio only flashes a package onto the model it was built for, and these earbuds did not say which model they are. That can happen after an interrupted or wrong update. This package is for {project}{model}. Models that share a chip accept each other’s packages, and the wrong one usually cannot be undone from this app.",
   "firmware.recoveryPrompt":
     "Only continue if you are recovering this exact model. Type {project} to confirm:",
   "firmware.recoveryInputLabel": "Model code of the earbuds you are recovering",
-  "firmware.checkSideLayout": "Left / right images match the device",
-  "firmware.sideLayoutPair":
-    "Left and right images are loaded and each goes to its own side.",
-  "firmware.sideLayoutSingle": "One image that is not tied to a side.",
   "firmware.gateSideSpecificLeft":
-    "This file is for the left bud only. Writing it to both buds would give the right bud the wrong image. Load the left and right pair from the catalog or the official download instead.",
+    "This file is for the left earbud only. The right one would get the wrong version. Choose a version from the list, or download the maker’s left and right pair.",
   "firmware.gateSideSpecificRight":
-    "This file is for the right bud only. Writing it to both buds would give the left bud the wrong image. Load the left and right pair from the catalog or the official download instead.",
+    "This file is for the right earbud only. The left one would get the wrong version. Choose a version from the list, or download the maker’s left and right pair.",
   "firmware.gateDualCupNeedsPair":
-    "This headset has a separate chip in each ear cup, and the two cups take different images. A single image would update only one cup. Load the left and right pair from the catalog or the official download.",
+    "The two ear cups of this headset need different files, and this is only one. Choose a version from the list, or download the maker’s left and right pair.",
   "firmware.gateDualCupNeedsPartner":
-    "The second ear cup is not answering. Both cups must be linked so each one receives its own image.",
+    "The second ear cup does not answer. Both have to be connected, so that each gets its own file.",
   "firmware.gatePairNeedsPartner":
-    "A left and right pair is loaded, but the other side is not answering. Both sides must be linked so each one receives its own image.",
-  "firmware.checkTesterVersion": "Device runs {version}, the version this test build is for",
+    "There is a file for each side, but the other side does not answer. Both have to be connected, so that each gets its own file.",
+  "firmware.checkTesterVersion": "Runs {version}, the version this test build is made for",
   "firmware.gateTesterVersion":
     "This test build only goes on a device that already runs {version}. Install the official firmware or the pack above for that version first, then reconnect.",
   "firmware.gateTesterVersionMax":
@@ -1752,62 +1485,27 @@ export const EN = {
   "firmware.gateTesterUnread":
     "Studio could not read which version this device runs. Reconnect and try again.",
   "firmware.gateWithheldBuild":
-    "This build has not been confirmed on real hardware yet, so it is not available to flash from this app. Load the official package or the chime pack for your model instead.",
+    "This version is not confirmed on real earbuds yet, so Studio does not install it. Choose another version for your model.",
   "firmware.gateBleIos":
     "Firmware updates are not available from an iPhone or iPad. Over Bluetooth LE the update can stall part-way, and the earbuds may then refuse to connect to Studio until they are reset. Open Studio in Chrome or Edge on a computer to update. Settings, EQ and the other tabs still work here.",
-  "firmware.checkTransport": "Connection suitable for flashing",
+  "firmware.checkTransport": "Connection that can carry an update",
   "firmware.transportBleIosDetail": "Not from an iPhone or iPad. Use a computer.",
 
-  // After a flash (post-flash checklist on the three flash cards)
-  "postFlash.title": "After the update: what to expect",
+  // After an update
   "postFlash.maxSmartCaseTitle": "AirPods Max: one more step",
   "postFlash.maxSmartCase":
     "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
-  "postFlash.yfyReconnect":
-    "The earbuds restart on their own. Give them about 15 seconds, then connect to Studio again.",
-  "postFlash.yfyReconnectHeadset":
-    "The headset restarts on its own. Give it about 15 seconds, then connect to Studio again.",
-  "postFlash.yfyCheckVersion": "Check that this tab shows the build you flashed.",
-  "postFlash.yfyShownVersion":
-    "This tab will then show version {version}. That is correct, even if it is the same as before or doesn’t match the file’s name: this model only reports a plain number, without additions such as ULTRA.",
-  "postFlash.yfyChimePack":
-    "A chime pack does not change the version number, so the version shown here stays the same. Listen for the new chimes to confirm it.",
   "postFlash.yfyCase":
     "If the two earbuds do not come back together, put both in the case and close the lid for 5 seconds.",
-  "postFlash.yfyIdentity":
-    "The update can reset the Bluetooth name and serial to their defaults. If that happened, open the {tab} tab after reconnecting: if Studio could save yours before the update, it offers a one-click {restore} there. If no offer appears, enter them again on that tab.",
-  "postFlash.yfySettings":
-    "The update also resets settings such as Hey Siri (Voice Control in FlyCC), gestures, noise control, chime volume and custom EQ. Bring them back with “{backup}” below if you exported a backup, or set them again on the {tab} tab.",
-  "postFlash.yfySettingsSaved":
-    "The update also resets settings such as Hey Siri (Voice Control in FlyCC), gestures, noise control and EQ. Studio saved yours right before the update: after reconnecting, the {controls} and {firmware} tabs list what was reset and offer “{restore}”.",
-  "postFlash.hrReconnect":
-    "Both earbuds restart on their own. Connect to Studio again and check the version.",
-  "postFlash.hrRestore":
-    "If the Bluetooth name, serial numbers, case icon or EQ switch were reset, press {restore} in the “{banner}” banner at the top of this card.",
   "postFlash.huilianCase":
     "When both earbuds are updated, put them in the case and close the lid for 5 seconds.",
-  "postFlash.huilianReconnect":
-    "Connect to Studio again and check the version on both earbuds.",
   "postFlash.repair":
-    "When to forget and re-pair: if your phone or computer does not reconnect, still shows the old name, or a feature is missing, forget the device in its Bluetooth settings and pair it again. Anything you had switched on for it on the phone goes back to its default after that, so switch it on again.",
+    "If they still do not connect, show the old name or miss a feature, forget them in the Bluetooth settings of your phone or computer and pair them again. What you had switched on for them there goes back to its default, so switch it on again.",
 
-  // Firmware tab toasts and flash status (TigerBuilder flash card and catalog loader)
+  // Firmware: AirPods Max and messages
   "firmware.toastChimeFailed": "Couldn’t play that chime",
-  "firmware.toastVerificationFailed": "Verification failed",
-  "firmware.dlLeftBud": "Left bud (.bin)",
-  "firmware.dlRightBud": "Right bud (.bin)",
   "firmware.errOfficialMissingSide":
     "The official download is missing the left or the right file.",
-  "firmware.errOfficialRightSha":
-    "Right-bud official firmware failed SHA-256 verification.",
-  "firmware.toastOfficialPairLoaded": "Official {version} L + R loaded",
-  "firmware.toastOfficialPairBody":
-    "Both Left and Right FlyCC binaries passed SHA-256 verification.",
-  "firmware.toastOfficialLoaded": "Official {version} loaded",
-  "firmware.toastOfficialSingleBody":
-    "Primary OS firmware verified and ready for single-unit flashing.",
-  "firmware.toastOfficialBody":
-    "Official FlyCC firmware passed SHA-256 verification.",
   "firmware.maxOverrideTitle": "Tester build: official {project} {version}",
   "firmware.maxOverrideBadge": "Tester",
   "firmware.maxOverrideIntro":
@@ -1827,9 +1525,6 @@ export const EN = {
     "The vendor didn't list my version ({current}) for this update. I understand this is a tester build, and that a Max can't be recovered from a failed flash.",
   "firmware.maxOverrideStep3": "3. Download the official package",
   "firmware.maxOverrideDownload": "Download official {version}",
-  "firmware.maxOverrideLoaded": "Official {version} loaded (tester build)",
-  "firmware.maxOverrideLoadedBody":
-    "SHA-256 matches the vendor's file. The layout is checked again right before anything is erased.",
   "firmware.maxOverrideCheckRunning":
     "Wait for the iPhone identity check to finish, then check the layout.",
   "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
@@ -1840,103 +1535,30 @@ export const EN = {
   "firmware.maxCandidateOptIn":
     "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
   "firmware.maxCandidateDownload": "Download {version} (iOS 27 fix)",
-  "firmware.maxCandidateLoaded": "{version} (iOS 27 fix) loaded",
-  "firmware.maxCandidateLoadedBody":
-    "SHA-256 matches the verified iOS 27 package. The layout is checked again right before anything is erased.",
   "firmware.checkMaxLayout": "Flash layout matches {version} (tester build)",
   "firmware.maxLayoutNeedsTester":
-    "Your version isn't on the vendor's list for this package. Install it through the tester steps above.",
-  "firmware.maxLayoutNeedsCheck": "Run the layout check above first.",
+    "Your version is not on the maker’s list for this file. Install it through “Update for your headset” on the Firmware page.",
+  "firmware.maxLayoutNeedsCheck":
+    "Run the check under “Update for your headset” on the Firmware page first.",
   "firmware.maxLayoutCheckHeaderIdentity": "Firmware header names this headset and version",
   "firmware.maxLayoutCheckHeaderRecords": "Partition records match the package",
   "firmware.maxLayoutCheckExtTable": "Secondary partition table matches",
   "firmware.maxLayoutCheckBootConfig": "Boot configuration fits every package destination",
   "firmware.maxLayoutCheckFotaPartition": "Update partition fits the package",
-  "firmware.maxLayoutNeedsOptIn": "Tick the confirmation above.",
+  "firmware.maxLayoutNeedsOptIn":
+    "Confirm the step under “Update for your headset” on the Firmware page first.",
   "firmware.maxLayoutReady":
     "Layout check passed. Studio checks it again before erasing anything.",
-  "firmware.toastDownloadShaFailed": "Downloaded firmware failed SHA-256 check.",
-  "firmware.toastOfficialDownloadFailed": "Official download failed",
-  "firmware.toastHashCopied": "{label} SHA-256 copied",
   "firmware.toastShaCopied": "SHA-256 copied",
-  "firmware.toastIncompatibleTitle": "Incompatible firmware blocked",
-  "firmware.toastIncompatibleHr":
-    "This HR patch strictly targets {target}, not {connected}.",
-  "firmware.toastIncompatibleHuilian":
-    "This Huilian build strictly targets {target}, not {connected}.",
-  "firmware.toastIncompatibleOther":
-    "This firmware targets a different model or chipset.",
-  "firmware.yourEarbuds": "your earbuds",
-  "firmware.errCatalogRightSha":
-    "Right-bud catalog binary failed SHA-256 verification. Don’t flash it.",
-  "firmware.toastPairLoadedVerified": "{version} L + R loaded & verified",
-  "firmware.toastPairCatalogBody":
-    "Both Left and Right SHA-256 hashes match the AirReps catalog.",
-  "firmware.toastLeftMismatch":
-    "Left-bud download doesn’t match the catalog hash. Don’t flash it.",
-  "firmware.toastLoadedVerified": "{version} loaded & verified",
-  "firmware.toastHuilianLoadedBody":
-    "SHA-256, CRC-16 & product_mode verified — loaded into the Huilian flasher above.",
-  "firmware.toastHuilianLoadedOffline":
-    "SHA-256, CRC-16 & product_mode verified. Connect your Huilian earbuds to flash.",
-  "firmware.toastHuilianMismatch":
-    "This Huilian .up download doesn’t match the catalog hash or product_mode. Don’t flash it.",
-  "firmware.toastHrLoadedBody":
-    "SHA-256 & HR board profile verified — loaded into the HR flasher below.",
-  "firmware.toastCatalogMatchBody": "SHA-256 matches the AirReps catalog.",
-  "firmware.toastCatalogMismatch":
-    "This download doesn’t match the catalog hash. Don’t flash it.",
-  "firmware.toastLoadFailed": "Couldn’t load firmware",
-  "firmware.errLoadHttp": "Couldn’t load the firmware (HTTP {status}).",
-  "firmware.statusStarting": "Starting…",
+  "firmware.errLoadHttp":
+    "The version could not be downloaded (HTTP {status}). Check your internet connection and try again.",
   "firmware.identityCheckRunningTitle": "Identity check still running",
   "firmware.identityCheckRunningBody":
     "Wait a few seconds for the iPhone identity check to finish, then start the update again.",
-  "firmware.statusDisconnectedBeforeCommit":
-    "The earbuds disconnected before the update was committed. Nothing was committed — your current firmware still runs. Reconnect and start the update again.",
-  "firmware.statusCommittingHeadset":
-    "Verified on headset — committing and rebooting automatically…",
-  "firmware.statusCommittingBoth":
-    "Verified on both buds — committing and rebooting automatically…",
-  "firmware.statusDoneFirmwareHeadset":
-    "Firmware installed and rebooting. Wait ~15 seconds for the headset to reconnect.",
-  "firmware.statusDoneFirmwareBuds":
-    "Firmware installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
-  "firmware.statusSavingSettings": "Saving your settings so they can be restored after the update…",
-  "firmware.statusDoneChimeHeadset":
-    "ROFS chime pack installed and rebooting. Wait ~15 seconds for the headset to reconnect.",
-  "firmware.statusDoneChimeBuds":
-    "ROFS chime pack installed and rebooting. Wait ~15 seconds for the earbuds to reconnect.",
-  "firmware.statusRofsNote":
-    "Note: ROFS-only chime packs leave the reported OS firmware version (0x1C07) unchanged — check the ROFS hash (0x0431) or listen for the new chimes.",
   "firmware.continueHint":
     "What was already written is usually kept. Start the same update again and Studio continues from there if it can.",
-  "firmware.statusCancelled":
-    "Update cancelled. Nothing was committed; your current firmware still runs.",
-  "firmware.statusCommitted":
-    "Firmware committed. Put both buds in the case and close the lid for 5 seconds.",
-  "firmware.statusCommittedChime":
-    "ROFS chime pack committed. Put both buds in the case and close the lid for 5 seconds. The reported OS firmware version (0x1C07) intentionally stays unchanged.",
-  "firmware.toastFirmwareInstalled": "Firmware installed",
-  "firmware.toastChimeInstalled": "Chime pack installed",
-  "firmware.toastRofsBody":
-    "ROFS verified and rebooting. The OS version string stays unchanged.",
-  "firmware.toastHeadsetBody":
-    "Headset verified and rebooting into the new firmware.",
-  "firmware.toastBudsBody":
-    "Both buds verified and rebooting into the new firmware.",
-  "firmware.toastFirmwareCommitted": "Firmware committed",
-  "firmware.toastChimeCommitted": "Chime pack committed",
-  "firmware.toastWillReboot": "The earbuds will reboot.",
-  "firmware.toastStagedDiscarded": "Staged update discarded",
+  "firmware.statusCancelled": "The update was stopped. Nothing was installed.",
   "firmware.batteryLevel": "{label} {value}",
-  "firmware.batteryReadAt": "{levels} · read {time}",
-  "firmware.batteryMissingDetail":
-    "{levels}. {buds} didn’t report a level, so it can’t pass. Take both buds out of the case.",
-  "firmware.batteryLowDetail": "{levels}. Charge {buds} to at least {min}%.",
-  "firmware.batteryNeedVerified":
-    "{levels}. Both buds need a verified reading before flashing.",
-  "firmware.listAnd": " and ",
 
   // Huilian custom EQ flash panel and preset picker (Equalizer tab)
   "hlEq.preGainFailed": "Pre-gain update failed",
@@ -1984,7 +1606,7 @@ export const EN = {
   "postFlashRestore.nameItem": "name (“{name}”)",
   "postFlashRestore.group.heySiri": "Hey Siri (Voice Control)",
   "postFlashRestore.group.inEarDetection": "in-ear detection",
-  "postFlashRestore.group.popup": "iOS popup",
+  "postFlashRestore.group.popup": "iPhone popup",
   "postFlashRestore.group.gestures": "stem gestures",
   "postFlashRestore.group.noiseControl": "noise control",
   "postFlashRestore.group.eq": "EQ preset",
@@ -2095,53 +1717,19 @@ export const EN = {
     "Bluetrum’s debug SPP protocol has no commands for these, so Studio can’t read or change them on this chipset. What it does expose is listed in the telemetry card.",
   "bt.idDocsLink": "Bluetrum protocol notes",
 
-  // Bluetrum FOT (dual-bud OTA)
-  "btFota.eyebrow": "Bluetrum FOT · dual-bud OTA",
-  "btFota.title": "Update Bluetrum firmware",
-  "btFota.statusEyebrow": "Earbuds",
-  "btFota.installed": "Installed",
-  "btFota.dualBudOta": "Dual-bud OTA",
-  "btFota.bothLinked": "Both buds linked",
-  "btFota.recheckFailed": "Couldn’t re-check the earbuds",
-  "btFota.riskTitle": "Read before flashing",
-  "btFota.riskNoRollback": "No stock .fot rollback package is public yet. A bad package can’t simply be undone.",
-  "btFota.riskWriteOnly": "Bluetrum OTA is write-only: there is no wireless firmware dump, so Studio can’t back up the current firmware first.",
-  "btFota.riskKeepLinked": "Keep both buds out of the case, linked and close to this computer until they reboot.",
-  "btFota.step1": "1 · Firmware package (.fot)",
-  "btFota.dropTitle": "Drop a Bluetrum .fot file here",
-  "btFota.dropDesc": "Header CRC-16 and MAC table checked locally; SHA-256 computed as a fingerprint. Nothing is uploaded.",
-  "btFota.chooseFile": "Choose .fot file",
-  "btFota.loadDemo": "Load demo package",
-  "btFota.tooLarge": "This file is larger than the 8 MB Bluetrum .fot limit.",
-  "btFota.valid": "Valid",
-  "btFota.invalid": "Invalid",
-  "btFota.clear": "Remove package",
-  "btFota.chipMagic": "Chip magic",
-  "btFota.headerCrc": "Header CRC-16",
-  "btFota.crcOk": "Matches",
-  "btFota.crcBad": "Mismatch",
-  "btFota.macTable": "MAC preserve",
-  "btFota.macOk": "{n} entries · checksum OK",
-  "btFota.macBad": "Checksum failed",
-  "btFota.macDisabled": "Not used",
-  "btFota.payload": "Payload",
-  "btFota.step2": "2 · Flash both buds",
+  // Firmware: Bluetrum earbuds
+  "btFota.recheckFailed": "The earbuds could not be checked again",
+  "btFota.riskTitle": "Read this before the update",
+  "btFota.riskNoRollback":
+    "There is no public file with the original firmware yet. A bad file cannot simply be undone.",
+  "btFota.riskWriteOnly":
+    "Studio cannot read the firmware from this model, so it cannot save a copy of what you have now.",
+  "btFota.riskKeepLinked":
+    "Leave both earbuds out of the case and close to this computer until they restart.",
+  "btFota.tooLarge": "This file is larger than 8 MB. Files for these earbuds are smaller.",
   "btFota.ack":
     "I understand there is no public stock rollback and no firmware backup for Bluetrum, and that I flash this package at my own risk. I’ll keep both buds linked until they reboot.",
-  "btFota.blockNoPackage": "Load a .fot package.",
-  "btFota.blockInvalid": "The package failed validation.",
-  "btFota.blockNoFot": "The earbuds didn’t answer the FOT info query. Re-check, then try again.",
-  "btFota.blockTws": "Both buds must be linked over TWS.",
-  "btFota.blockAck": "Tick the confirmation above.",
-  "btFota.flashBtn": "Flash & reboot both buds",
-  "btFota.cancel": "Cancel transfer",
-  "btFota.starting": "Starting…",
-  "btFota.keepOpen": "Keep this tab open and the buds linked. Navigation is locked until the transfer ends.",
-  "btFota.doneReboot": "Verified on both buds. They are rebooting.",
-  "btFota.doneNoReboot": "Transfer finished, but the earbuds didn’t confirm a reboot.",
-  "btFota.doneRebootTitle": "Firmware flashed. Both buds are rebooting",
-  "btFota.doneNoRebootTitle": "Transfer finished without a reboot confirmation",
-  "btFota.failedTitle": "Bluetrum update failed",
+  "btFota.blockNoFot": "The earbuds did not answer the question about updates. Check again.",
 
   // Battery history
   "battHist.toggle": "History",

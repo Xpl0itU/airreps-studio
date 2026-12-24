@@ -29,8 +29,7 @@ function render(
         error={null}
         optIn={false}
         onOptIn={() => {}}
-        downloading={null}
-        fetching={false}
+        downloading={false}
         onCheck={() => {}}
         onDownload={() => {}}
         {...props}

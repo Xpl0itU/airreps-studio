@@ -1,0 +1,127 @@
+import { ChevronRight } from "lucide-react";
+import { useId, useState } from "react";
+import { Button } from "../components/ui";
+import { useI18n } from "../i18n";
+import type { CommunityFirmwareEntry } from "../lib/models";
+import type { ChimePlayer } from "../useChimePlayer";
+import { cx } from "../util";
+import { BuildDetails } from "./BuildDetails";
+import { groupBuilds, olderBase, shortVersion, splitVersion } from "./builds";
+import { FirmwareAdvisories } from "./FirmwareAdvisories";
+
+function BuildRow({
+  build,
+  chimes,
+  installed,
+  reported,
+  locked,
+  onChoose,
+}: {
+  build: CommunityFirmwareEntry;
+  chimes: ChimePlayer;
+  installed: boolean;
+  /** Version on the connected earbuds, to warn about a step back. */
+  reported: string | null;
+  locked: boolean;
+  onChoose?: (build: CommunityFirmwareEntry) => void;
+}) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const detailsId = useId();
+  const nameId = useId();
+  const { code, subtitle } = splitVersion(build.version);
+  const older = olderBase(reported, build.version);
+  return (
+    <li className="px-4 py-3.5">
+      <div className="flex items-start gap-3">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={detailsId}
+          onClick={() => setOpen((v) => !v)}
+          className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-start gap-2 text-start"
+        >
+          <ChevronRight
+            size={16}
+            aria-hidden
+            className={cx("mt-0.5 flex-none text-ink-3 transition-transform rtl:rotate-180", open && "rotate-90 rtl:rotate-90")}
+          />
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span id={nameId} className="font-mono text-[15px] leading-tight font-medium text-ink">
+                {shortVersion(build.version)}
+              </span>
+              {installed && <span className="badge badge-ok">{t("fw.build.installed")}</span>}
+              {build.experimental && <span className="badge badge-warn">{t("firmware.badgeBeta")}</span>}
+            </span>
+            <span className="mt-1 block font-mono text-[12px] leading-snug [overflow-wrap:anywhere] text-ink-3">{code}</span>
+            {subtitle && (
+              <span lang="en" className="mt-1 block text-[13px] leading-snug text-ink-3">
+                {subtitle}
+              </span>
+            )}
+          </span>
+        </button>
+        {onChoose && (
+          <Button
+            className="flex-none"
+            disabled={locked}
+            aria-describedby={nameId}
+            onClick={() => onChoose(build)}
+          >
+            {t("fw.build.choose")}
+          </Button>
+        )}
+      </div>
+      <div className="ps-6">
+        <FirmwareAdvisories advisories={build.advisories} className="mt-2" />
+        {older && <p className="mt-2 text-[12px] leading-snug text-warn">{t("fw.older.note", older)}</p>}
+        <div id={detailsId} hidden={!open} className="pt-3">
+          {open && <BuildDetails build={build} chimes={chimes} />}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+/** The catalog for one model: our pick, the maker's own, the rest, and the builds for testers. */
+export function BuildList({
+  builds,
+  chimes,
+  installedId = null,
+  reported = null,
+  locked = false,
+  onChoose,
+}: {
+  builds: CommunityFirmwareEntry[];
+  chimes: ChimePlayer;
+  installedId?: string | null;
+  reported?: string | null;
+  locked?: boolean;
+  /** Leave out to only look around, without earbuds. */
+  onChoose?: (build: CommunityFirmwareEntry) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="grid gap-5">
+      {groupBuilds(builds).map((group) => (
+        <section key={group.key}>
+          <h2 className="mb-2 px-1 text-[14px] font-medium text-ink-2">{t(group.label)}</h2>
+          <ul className={cx("card list-card divide-y divide-line overflow-hidden", group.key === "tester" && "!border-warn/30")}>
+            {group.items.map((build) => (
+              <BuildRow
+                key={build.id}
+                build={build}
+                chimes={chimes}
+                installed={build.id === installedId}
+                reported={reported}
+                locked={locked}
+                onChoose={onChoose}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
