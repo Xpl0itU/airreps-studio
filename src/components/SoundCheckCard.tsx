@@ -18,9 +18,9 @@ const CHANNELS: ReadonlyArray<{ id: StereoChannel; label: MessageKey }> = [
   { id: "right", label: "common.right" },
 ];
 const NOISES: ReadonlyArray<{ id: NoiseProfile; label: MessageKey }> = [
-  { id: "cabin", label: "sound.rumble" },
-  { id: "cafe", label: "sound.cafe" },
-  { id: "white", label: "sound.hiss" },
+  { id: "cabin", label: "testSound.rumble" },
+  { id: "cafe", label: "testSound.cafe" },
+  { id: "white", label: "testSound.hiss" },
 ];
 
 const hertz = (hz: number) => (hz >= 1000 ? `${Math.round(hz / 100) / 10} kHz` : `${Math.round(hz)} Hz`);
@@ -63,11 +63,11 @@ export function SoundCheckCard() {
   const volume = Math.round((snap?.volume ?? DEFAULT_VOLUME) * 100);
 
   return (
-    <Card title={t("sound.title")} bodyClassName="grid gap-5">
-      <p className="text-[13.5px] leading-relaxed text-ink-3">{t("sound.desc")}</p>
+    <Card title={t("testSound.title")} bodyClassName="grid gap-5">
+      <p className="text-[13.5px] leading-relaxed text-ink-3">{t("testSound.desc")}</p>
       {failed && <p className="notice notice-warn">{t("check.soundFailed")}</p>}
 
-      <Group title={t("sound.sides")} help={t("sound.sidesHelp")}>
+      <Group title={t("testSound.sides")} help={t("testSound.sidesHelp")}>
         {CHANNELS.map(({ id, label }) => {
           const on = mode === "chime" && snap?.chimeChannel === id;
           return (
@@ -78,7 +78,7 @@ export function SoundCheckCard() {
         })}
       </Group>
 
-      <Group title={t("sound.sweep")} help={t("sound.sweepHelp")}>
+      <Group title={t("testSound.sweep")} help={t("testSound.sweepHelp")}>
         <SoundButton on={mode === "sweep"} onClick={() => toggle(mode === "sweep", (b) => b.startSweep())}>
           {mode === "sweep" ? (
             <span className="inline-flex items-center gap-2">
@@ -86,15 +86,15 @@ export function SoundCheckCard() {
               <span className="min-w-16 text-start tabular-nums">{hertz(snap!.sweepHz)}</span>
             </span>
           ) : (
-            t("sound.sweepPlay")
+            t("testSound.sweepPlay")
           )}
         </SoundButton>
         {mode === "sweep" && (
-          <ProgressBar className="min-w-40 flex-1 self-center" percent={snap!.sweepProgress * 100} label={t("sound.sweep")} />
+          <ProgressBar className="min-w-40 flex-1 self-center" percent={snap!.sweepProgress * 100} label={t("testSound.sweep")} />
         )}
       </Group>
 
-      <Group title={t("sound.steady")} help={t("sound.steadyHelp")}>
+      <Group title={t("testSound.steady")} help={t("testSound.steadyHelp")}>
         {NOISES.map(({ id, label }) => {
           const on = mode === "noise" && snap?.noiseProfile === id;
           return (
@@ -105,7 +105,7 @@ export function SoundCheckCard() {
         })}
       </Group>
 
-      <Group title={t("sound.tones")} help={t("sound.tonesHelp")}>
+      <Group title={t("testSound.tones")} help={t("testSound.tonesHelp")}>
         {DISCRETE_TEST_FREQS.map(({ hz }) => {
           const on = mode === "tone" && snap?.toneHz === hz;
           return (
@@ -120,7 +120,7 @@ export function SoundCheckCard() {
         <Volume2 size={18} aria-hidden className="flex-none text-ink-3" />
         <div className="min-w-0 flex-1">
           <RangeSlider
-            label={t("sound.volume")}
+            label={t("testSound.volume")}
             min={5}
             max={100}
             step={5}

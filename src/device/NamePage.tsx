@@ -83,12 +83,14 @@ export function NamePage({
           void save();
         }}
       >
-        <label htmlFor={inputId} className="mb-2 flex items-center justify-between text-[13px]">
-          <span className="font-medium text-ink-2">{t("identity.newName")}</span>
+        <div className="mb-2 flex items-center justify-between text-[13px]">
+          <label htmlFor={inputId} className="font-medium text-ink-2">
+            {t("identity.newName")}
+          </label>
           <span className={cx("font-mono text-[12px] tabular", used > NAME_MAX ? "text-bad" : "text-ink-3")}>
             {used}/{NAME_MAX}
           </span>
-        </label>
+        </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <input
             id={inputId}

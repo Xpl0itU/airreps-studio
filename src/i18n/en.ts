@@ -1062,8 +1062,6 @@ export const EN = {
     "Saved on one earbud: {serial}. The other one did not confirm it. Take both out of the case and save again.",
   "identity.serialIosHint":
     "The iPhone still shows the old one? Remove the earbuds from its Bluetooth list and pair them again.",
-  "identity.serialLeftHw": "Left earbud",
-  "identity.serialRightHw": "Right earbud",
   "identity.modelNumber": "Model number",
   "identity.serialBackupWarn": "Write down the original number before you change it: {serial}",
   "identity.caseSerialBackupWarn":
@@ -1110,7 +1108,6 @@ export const EN = {
   "identity.check.cellUnread": "Not read",
   "identity.check.cellModeOn": "On",
   "identity.check.cellModeOff": "Off",
-  "identity.check.cellNotChecked": "Not checked yet",
   "identity.check.cellNotReached": "Not reached",
   "identity.check.valuesHidden":
     "Studio only checks that the serial numbers and the build number are there and how long they are. It does not show them here, hides them in the packet console and never puts them into a problem report.",

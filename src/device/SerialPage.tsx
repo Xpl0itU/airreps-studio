@@ -129,8 +129,8 @@ function YfySerial({ session }: { session: YfySession }) {
         <h2 className="mb-2.5 text-[15px] font-semibold">{t("device.serial.fixedTitle")}</h2>
         <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-3">{t("device.serial.fixedBody")}</p>
         <FactList>
-          <FactRow label={t("identity.serialLeftHw")} value={info.serialLeft} copy={info.serialLeft} tech={hex16(YFY_NVKEY.SERIAL_LEFT)} />
-          <FactRow label={t("identity.serialRightHw")} value={info.serialRight} copy={info.serialRight} tech={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
+          <FactRow label={t("device.serial.left")} value={info.serialLeft} copy={info.serialLeft} tech={hex16(YFY_NVKEY.SERIAL_LEFT)} />
+          <FactRow label={t("device.serial.right")} value={info.serialRight} copy={info.serialRight} tech={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
           <FactRow label={t("identity.modelNumber")} value={info.modelNumber} copy={info.modelNumber} tech={hex16(YFY_NVKEY.MODEL_NUMBER)} />
         </FactList>
       </section>

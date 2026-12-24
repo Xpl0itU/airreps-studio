@@ -40,10 +40,12 @@ export function SerialInput({
   const count = value.trim().length;
   return (
     <div>
-      <label htmlFor={id} className="mb-2 flex items-center justify-between gap-3 text-[13px]">
-        <span className="font-medium text-ink-2">
-          {label}
-          {tech && <span className="ms-2 font-mono text-[12px] font-normal text-ink-3">{tech}</span>}
+      <div className="mb-2 flex items-center justify-between gap-3 text-[13px]">
+        <span>
+          <label htmlFor={id} className="font-medium text-ink-2">
+            {label}
+          </label>
+          {tech && <span className="ms-2 font-mono text-[12px] text-ink-3">{tech}</span>}
         </span>
         <span className="flex items-center gap-2.5">
           {note && <span className="text-warn">{note}</span>}
@@ -51,7 +53,7 @@ export function SerialInput({
             {count}/{max}
           </span>
         </span>
-      </label>
+      </div>
       <input
         id={id}
         className="input font-mono tracking-[0.04em]"
