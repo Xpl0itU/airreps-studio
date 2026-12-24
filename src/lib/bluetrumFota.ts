@@ -7,7 +7,17 @@
  * `bsp_fot.c` (BT8922B), and `app_fota.c` (BT893x).
  */
 
-import type { Said } from "./say";
+import {
+  FlashError,
+  hexAddress,
+  hexStatus,
+  noAnswer,
+  refusal,
+  refusalError,
+  whyOf,
+  type Refusal,
+} from "./flashText";
+import { say, type Said } from "./say";
 import {
   BLUETRUM_FOT_CMD,
   BluetrumClient,
@@ -18,26 +28,34 @@ export const BLUETRUM_FOT_HEADER_BYTES = 512;
 export const BLUETRUM_FOT_MAX_FILE_BYTES = 8 * 1024 * 1024;
 export const BLUETRUM_FOT_BLOCK_LEN = 512;
 
-export const BLUETRUM_FOT_ERRORS: Record<number, string> = {
-  0x00: "OK",
-  0x01: "Same firmware already installed (no update needed)",
-  0x02: "Firmware key mismatch (wrong board / user key)",
-  0x03: "Invalid .fot file format or header CRC mismatch",
-  0x04: "Chip / tag mismatch (wrong Bluetrum silicon family)",
-  0x05: "Corrupt DATA header in .fot package",
-  0x06: "Invalid MAC preserve table size",
-  0x07: "Invalid payload start offset",
-  0x08: "Firmware area size mismatch",
-  0x09: "Invalid head2 offset",
-  0x0a: "Invalid final 4 KB boot block offset",
-  0x0b: "On-chip CRC verification failed",
-  0x0c: "Flash partition size exceeded",
-  0x40: "FOT packet sequence mismatch",
-  0x41: "FOT block data length mismatch",
-  0x80: "TWS partner bud disconnected during update",
-  0xfd: "Update paused by earbuds",
-  0xfe: "Update resumed by earbuds",
-  0xff: "Update verified and committed — earbuds rebooting",
+type FotErrorKey =
+  | "flash.bt.sameVersion"
+  | "flash.bt.wrongFile"
+  | "flash.bt.badFile"
+  | "flash.bt.damaged"
+  | "flash.bt.partnerLost"
+  | "flash.bt.paused"
+  | "flash.bt.stopped";
+
+/** The status the earbuds send after a block: what to tell the owner, and the name for the log. */
+const FOT_ERRORS: Record<number, [FotErrorKey, string]> = {
+  0x01: ["flash.bt.sameVersion", "same firmware"],
+  0x02: ["flash.bt.wrongFile", "user key"],
+  0x03: ["flash.bt.badFile", "file format or header CRC"],
+  0x04: ["flash.bt.wrongFile", "chip tag"],
+  0x05: ["flash.bt.badFile", "DATA header"],
+  0x06: ["flash.bt.badFile", "MAC table size"],
+  0x07: ["flash.bt.badFile", "payload start"],
+  0x08: ["flash.bt.badFile", "firmware size"],
+  0x09: ["flash.bt.badFile", "head2 offset"],
+  0x0a: ["flash.bt.badFile", "boot block offset"],
+  0x0b: ["flash.bt.damaged", "CRC on the chip"],
+  0x0c: ["flash.bt.badFile", "partition size"],
+  0x40: ["flash.bt.damaged", "packet sequence"],
+  0x41: ["flash.bt.damaged", "block length"],
+  0x80: ["flash.bt.partnerLost", "partner disconnected"],
+  0xfd: ["flash.bt.paused", "paused"],
+  0xfe: ["flash.bt.stopped", "resumed"],
 };
 
 export interface BluetrumFotTlv {
@@ -72,8 +90,10 @@ export interface BluetrumFotPackage {
   tlvs: BluetrumFotTlv[];
   /** True when all structural and CRC checks pass. */
   valid: boolean;
-  /** Human-readable validation errors, empty when `valid === true`. */
+  /** Every check that failed, in English for the log. Empty when `valid === true`. */
   errors: string[];
+  /** What to tell the owner about it, or `null` when `valid === true`. */
+  refusal: Refusal | null;
 }
 
 export interface BluetrumFotProgress {
@@ -116,6 +136,7 @@ export async function parseBluetrumFotPackage(
   const sha256 = await sha256Hex(bytes);
 
   if (bytes.length < BLUETRUM_FOT_HEADER_BYTES) {
+    const tooSmall = `only ${bytes.length} bytes`;
     return {
       fileSize: bytes.length,
       sha256,
@@ -130,7 +151,8 @@ export async function parseBluetrumFotPackage(
       macChecksumValid: false,
       tlvs,
       valid: false,
-      errors: ["File is too small to be a Bluetrum .fot package (< 512 bytes)."],
+      errors: [tooSmall],
+      refusal: refusal("flash.bt.notAFotFile", {}, tooSmall),
     };
   }
   if (bytes.length > BLUETRUM_FOT_MAX_FILE_BYTES) {
@@ -138,12 +160,9 @@ export async function parseBluetrumFotPackage(
   }
 
   // Magic "FOT\0"
-  if (
-    bytes[0] !== 0x46 ||
-    bytes[1] !== 0x4f ||
-    bytes[2] !== 0x54 ||
-    bytes[3] !== 0x00
-  ) {
+  const isFot =
+    bytes[0] === 0x46 && bytes[1] === 0x4f && bytes[2] === 0x54 && bytes[3] === 0x00;
+  if (!isFot) {
     errors.push('Missing "FOT\\0" magic header.');
   }
 
@@ -255,6 +274,10 @@ export async function parseBluetrumFotPackage(
     tlvs,
     valid: errors.length === 0,
     errors,
+    refusal:
+      errors.length === 0
+        ? null
+        : refusal(isFot ? "flash.file.damaged" : "flash.bt.notAFotFile", {}, errors.join(" ")),
   };
 }
 
@@ -278,31 +301,37 @@ export async function flashBluetrumFot(
   } = {},
 ): Promise<{ rebooting: boolean; bytesWritten: number }> {
   const pkg = await parseBluetrumFotPackage(fotBytes);
-  if (!pkg.valid) {
-    throw new Error(`Refusing invalid .fot package: ${pkg.errors.join(" ")}`);
-  }
+  if (pkg.refusal) throw refusalError(pkg.refusal);
 
   const report = (
     phase: BluetrumFotProgress["phase"],
     bytesSent: number,
-    message: string,
+    line: Said,
   ) => {
     opts.onProgress?.({
       phase,
       bytesSent,
       totalBytes: fotBytes.length,
       percent: Math.min(100, Math.round((bytesSent / fotBytes.length) * 100)),
-      message,
+      ...line,
     });
   };
+  /** A question asked before the first block: when it fails, nothing has been written. */
+  const ask = async <T>(step: string, answer: Promise<T>): Promise<T> => {
+    try {
+      return await answer;
+    } catch (e) {
+      throw noAnswer(client.transport, "both", step, e);
+    }
+  };
 
-  report("auth", 0, "Unlocking Bluetrum FOT mode…");
-  await client.unlockFot();
+  report("auth", 0, say("flash.prepare.both"));
+  await ask("FOT auth", client.unlockFot());
 
   // Check TWS connection state before starting dual-bud transfer
-  report("preflight", 0, "Checking dual-bud TWS link & OTA parameters…");
+  report("preflight", 0, say("flash.bt.checkingLink"));
   const tlvSeq = client.nextFotSeq();
-  const tlvRsp = await client.request(
+  const tlvAnswer = client.request(
     new Uint8Array([BLUETRUM_FOT_CMD.GET_INFO_TLV, tlvSeq, 0x03, 0x00, 0x04, 0x00]),
     "FOT preflight TLV",
     (b) => {
@@ -321,6 +350,7 @@ export async function flashBluetrumFot(
     },
     2000,
   );
+  const tlvRsp = await ask("FOT 0x92", tlvAnswer);
   // Require explicit TWS connect flag (TLV 0x04, bit 0 == 1)
   let twsLinked = false;
   for (let i = 2; i + 2 <= tlvRsp.length; ) {
@@ -332,9 +362,7 @@ export async function flashBluetrumFot(
     i += 2 + len;
   }
   if (!twsLinked) {
-    throw new Error(
-      "Both earbuds must be connected together (TWS linked) before starting a Bluetrum OTA update.",
-    );
+    throw new FlashError("flash.needBoth", {}, "FOT 0x92: not linked");
   }
 
   // Send 0x91 type 0x02 update request
@@ -348,12 +376,13 @@ export async function flashBluetrumFot(
   // 32-bit hash from first 4 bytes of package SHA-256
   reqView.setUint32(5, parseInt(pkg.sha256.slice(0, 8), 16) >>> 0, true);
 
-  const reqRsp = await client.request(
+  const reqAnswer = client.request(
     req,
     "FOT 0x91 update req",
     (b) => (b.length >= 14 && b[0] === 0x91 && b[1] === reqSeq && b[2] === 0x02 ? 14 : null),
     3000,
   );
+  const reqRsp = await ask("FOT 0x91", reqAnswer);
   const rspView = new DataView(reqRsp.buffer, reqRsp.byteOffset, reqRsp.byteLength);
   const startAddr = rspView.getUint32(3, true);
   const blockLen = rspView.getUint32(7, true) || BLUETRUM_FOT_BLOCK_LEN;
@@ -361,82 +390,93 @@ export async function flashBluetrumFot(
   const needUpdate = reqRsp[13];
 
   if (needUpdate === 0) {
-    throw new Error("Earbuds reported this firmware version is already up to date (need_update = 0).");
+    throw new FlashError("flash.bt.sameVersion", {}, "FOT 0x91: need_update 0");
   }
   if (startAddr >= fotBytes.length) {
-    throw new Error(`Invalid resume offset 0x${startAddr.toString(16)} >= file length.`);
+    throw new FlashError("flash.badReply.both", {}, `FOT 0x91: start at ${hexAddress(startAddr)}`);
   }
+
+  /** Send one block and wait for the status the earbuds answer with. */
+  const sendBlock = async (start: number, end: number): Promise<number> => {
+    let answer: Promise<Uint8Array> | null = null;
+    const send = async (packet: Uint8Array, upTo: number, label: string) => {
+      if (upTo >= end) {
+        // Listen for the 3-byte 0x90 status before the last packet of the block is out.
+        answer = client.waitFor(
+          `FOT block @${hexAddress(start)}`,
+          (b) => (b.length >= 3 && b[0] === BLUETRUM_FOT_CMD.NOTIFY_STA ? 3 : null),
+          8000,
+        );
+        // The link can close while the packet is still being written; that error comes first.
+        answer.catch(() => {});
+      }
+      await client.sendRaw(packet, label);
+    };
+
+    // First packet: 0xA0 [seq] [addr u32 LE] [block_len u32 LE] [chunk0...]
+    let pos = start;
+    const chunk0Len = Math.min(packetLen - 10, end - pos);
+    const pkt0 = new Uint8Array(10 + chunk0Len);
+    const p0v = new DataView(pkt0.buffer);
+    pkt0[0] = BLUETRUM_FOT_CMD.OUT_DATA_START;
+    pkt0[1] = client.nextFotSeq();
+    p0v.setUint32(2, start, true);
+    p0v.setUint32(6, end - start, true);
+    pkt0.set(fotBytes.subarray(pos, pos + chunk0Len), 10);
+    pos += chunk0Len;
+    await send(pkt0, pos, `FOT 0xA0 @${hexAddress(start)}`);
+
+    // Continuation packets: 0x20 [seq] [chunk...]
+    while (pos < end) {
+      const cLen = Math.min(packetLen - 2, end - pos);
+      const cont = new Uint8Array(2 + cLen);
+      cont[0] = BLUETRUM_FOT_CMD.OUT_DATA_CONTINUE;
+      cont[1] = client.nextFotSeq();
+      cont.set(fotBytes.subarray(pos, pos + cLen), 2);
+      pos += cLen;
+      await send(cont, pos, `FOT 0x20 @${hexAddress(pos)}`);
+    }
+    return (await answer!)[2];
+  };
 
   let offset = startAddr;
   let rebooting = false;
 
   while (offset < fotBytes.length) {
     if (opts.signal?.aborted) {
-      throw new Error("Bluetrum OTA update cancelled.");
-    }
-    const thisBlockLen = Math.min(blockLen, fotBytes.length - offset);
-    const blockEnd = offset + thisBlockLen;
-    let pos = offset;
-
-    // First packet: 0xA0 [seq] [addr u32 LE] [block_len u32 LE] [chunk0...]
-    const chunk0Len = Math.min(packetLen - 10, blockEnd - pos);
-    const pkt0 = new Uint8Array(10 + chunk0Len);
-    const p0v = new DataView(pkt0.buffer);
-    pkt0[0] = BLUETRUM_FOT_CMD.OUT_DATA_START;
-    pkt0[1] = client.nextFotSeq();
-    p0v.setUint32(2, offset, true);
-    p0v.setUint32(6, thisBlockLen, true);
-    pkt0.set(fotBytes.subarray(pos, pos + chunk0Len), 10);
-    pos += chunk0Len;
-
-    // Prepare to listen for the 3-byte 0x90 commit status before sending the final packet of the block
-    let statusPromise: Promise<Uint8Array> | null = null;
-    if (pos >= blockEnd) {
-      statusPromise = client.waitFor(
-        `FOT block @0x${offset.toString(16)}`,
-        (b) => (b.length >= 3 && b[0] === BLUETRUM_FOT_CMD.NOTIFY_STA ? 3 : null),
-        8000,
+      throw new FlashError(
+        offset === startAddr ? "flash.cancelledEarly" : "flash.bt.cancelled",
+        {},
+        `block at ${hexAddress(offset)}`,
       );
     }
-    await client.sendRaw(pkt0, `FOT 0xA0 @0x${offset.toString(16)}`);
-
-    // Continuation packets: 0x20 [seq] [chunk...]
-    while (pos < blockEnd) {
-      const cLen = Math.min(packetLen - 2, blockEnd - pos);
-      const cont = new Uint8Array(2 + cLen);
-      cont[0] = BLUETRUM_FOT_CMD.OUT_DATA_CONTINUE;
-      cont[1] = client.nextFotSeq();
-      cont.set(fotBytes.subarray(pos, pos + cLen), 2);
-      pos += cLen;
-      if (pos >= blockEnd) {
-        statusPromise = client.waitFor(
-          `FOT block @0x${offset.toString(16)}`,
-          (b) => (b.length >= 3 && b[0] === BLUETRUM_FOT_CMD.NOTIFY_STA ? 3 : null),
-          8000,
-        );
-      }
-      await client.sendRaw(cont, `FOT 0x20 @0x${pos.toString(16)}`);
+    const blockEnd = Math.min(offset + blockLen, fotBytes.length);
+    let status: number;
+    try {
+      status = await sendBlock(offset, blockEnd);
+    } catch (e) {
+      const why = client.transport.connected ? "noAnswer" : "linkDropped";
+      // After the last block the earbuds finish on their own: silence does not mean failure.
+      throw new FlashError(
+        blockEnd === fotBytes.length ? "flash.bt.unsure" : `flash.bt.${why}`,
+        {},
+        `block at ${hexAddress(offset)}: ${whyOf(e)}`,
+      );
     }
 
-    const statusFrame = await statusPromise!;
-    const status = statusFrame[2];
+    if (status !== 0x00 && status !== 0xff) {
+      const [key, name] = FOT_ERRORS[status] ?? ["flash.bt.stopped", "unknown"];
+      const where = `block at ${hexAddress(offset)}`;
+      throw new FlashError(key, {}, `${where}: ${hexStatus(status)}, ${name}`);
+    }
     offset = blockEnd;
-
     if (status === 0xff) {
       rebooting = true;
-      report("done", fotBytes.length, "Verified on both earbuds — rebooting…");
+      report("done", fotBytes.length, say("flash.bt.done"));
       break;
     }
-    if (status !== 0x00) {
-      const desc = BLUETRUM_FOT_ERRORS[status] ?? `FOT error 0x${status.toString(16)}`;
-      throw new Error(`Bluetrum OTA failed at 0x${offset.toString(16)}: ${desc}`);
-    }
-
-    report(
-      "writing",
-      offset,
-      `Flashing both buds (${Math.round((offset / fotBytes.length) * 100)}%)…`,
-    );
+    const percent = Math.round((offset / fotBytes.length) * 100);
+    report("writing", offset, say("flash.bt.writing", { percent }));
   }
 
   return { rebooting, bytesWritten: offset };

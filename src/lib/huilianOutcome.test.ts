@@ -105,7 +105,7 @@ describe("what a stopped Huilian update means for the earbud", () => {
     const stop = new AbortController();
     stop.abort();
     await expect(cancelled.flash({ signal: stop.signal })).rejects.toEqual(
-      saying("flash.hl.cancelled"),
+      saying("flash.cancelledEarly"),
     );
     expect(cancelled.earbud.sent).toEqual([]);
 

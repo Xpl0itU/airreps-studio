@@ -1822,7 +1822,7 @@ function huilianStopped(
   if (state === "complete") {
     return new FlashError(`flash.hl.notRestarted.${earbud}`, {}, detail);
   }
-  if (why === "cancelled") return new FlashError("flash.hl.cancelled", {}, detail);
+  if (why === "cancelled") return new FlashError("flash.cancelledEarly", {}, detail);
   if (why === "linkDropped") return new FlashError("flash.linkDropped", {}, detail);
   return new FlashError(
     why === "noAnswer" ? "flash.noAnswer.both" : "flash.refused.both",

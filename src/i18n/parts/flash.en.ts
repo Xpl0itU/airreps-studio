@@ -144,6 +144,7 @@ export const FLASH_EN = {
     "Studio could not confirm that the same earbud is still connected, so it stopped. Nothing was installed. Take both earbuds out of the case, reconnect and start the update again.",
 
   // Never started
+  "flash.cancelledEarly": "The update was cancelled. Nothing was written.",
   "flash.needBoth":
     "Both earbuds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
   "flash.sideUnknown":
@@ -283,7 +284,6 @@ export const FLASH_EN = {
     "The update is on both earbuds and passed its check. The restart was not confirmed. Reconnect to check the version.",
 
   // Huilian earbuds: why an update did not start or stopped
-  "flash.hl.cancelled": "The update was cancelled. Nothing was written.",
   "flash.hl.partway.left":
     "The update stopped partway. The left earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
   "flash.hl.partway.right":
@@ -371,4 +371,32 @@ export const FLASH_EN = {
     "The earbuds sent an answer Studio does not understand, so it stopped reading. Nothing on them was changed. Reconnect and try again.",
   "flash.read.noSounds":
     "The earbuds do not list a separate area for voice prompts and EQ. Read the whole firmware instead.",
+
+  // Bluetrum earbuds
+  "flash.bt.checkingLink": "Checking that both earbuds are connected…",
+  "flash.bt.writing": "Writing the update to both earbuds ({percent}%)…",
+  "flash.bt.done": "Both earbuds checked the update and are restarting.",
+  "flash.bt.notAFotFile":
+    "This is not a firmware file for Bluetrum earbuds. Choose a file that ends in .fot.",
+  "flash.bt.sameVersion":
+    "This version is already on your earbuds, so there is nothing to install.",
+  "flash.bt.wrongFile":
+    "The earbuds refused this file, because it is not made for them. Choose a file for your model.",
+  "flash.bt.badFile":
+    "The earbuds refused this file, because they cannot use its contents. Choose another file.",
+  "flash.bt.damaged":
+    "A part of the update arrived damaged, so the earbuds stopped. Take both out of the case, reconnect and install the same file again.",
+  "flash.bt.partnerLost":
+    "The earbuds lost contact with each other, so the update stopped. Take both out of the case, reconnect and install the same file again.",
+  "flash.bt.paused": "The earbuds paused the update. Reconnect and start again.",
+  "flash.bt.stopped":
+    "The earbuds stopped the update. Take both out of the case, reconnect and install the same file again.",
+  "flash.bt.cancelled":
+    "The update was stopped partway. To finish it, take both earbuds out of the case, reconnect and install the same file again.",
+  "flash.bt.linkDropped":
+    "The Bluetooth link dropped partway through the update. Take both earbuds out of the case, reconnect and install the same file again.",
+  "flash.bt.noAnswer":
+    "The earbuds stopped answering partway through the update. Take both out of the case, reconnect and install the same file again.",
+  "flash.bt.unsure":
+    "Everything was sent, but the earbuds did not confirm the update. Reconnect and check the installed version before you do anything else.",
 } as const;

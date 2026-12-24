@@ -127,6 +127,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "Studio 无法确认当前连接的仍是同一只耳机，因此已停止。没有安装任何内容。请将两只耳机都从充电仓中取出，重新连接并再次开始更新。",
 
   // Never started
+  "flash.cancelledEarly": "更新已取消。没有写入任何内容。",
   "flash.needBoth":
     "两只耳机都必须处于连接状态。请将它们从充电仓中取出，等到 Studio 显示双耳电量。没有写入任何内容。",
   "flash.sideUnknown":
@@ -245,7 +246,6 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.doneUnconfirmed.both": "更新已写入双耳并通过校验，但重启未得到确认。请重新连接并检查版本。",
 
   // Huilian earbuds: why an update did not start or stopped
-  "flash.hl.cancelled": "更新已取消。没有写入任何内容。",
   "flash.hl.partway.left": "更新中途停止。在更新完成之前，左耳可能无法正常启动。请不要将耳机放回充电仓，重新连接后再次安装同一个文件。",
   "flash.hl.partway.right": "更新中途停止。在更新完成之前，右耳可能无法正常启动。请不要将耳机放回充电仓，重新连接后再次安装同一个文件。",
   "flash.hl.partway.connected": "更新中途停止。在更新完成之前，已连接的耳机可能无法正常启动。请不要将耳机放回充电仓，重新连接后再次安装同一个文件。",
@@ -300,4 +300,21 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.read.noAnswer": "Studio 读取时耳机停止响应。耳机上的内容没有改变。请重新连接后重试。",
   "flash.read.badReply": "耳机发来的数据 Studio 无法识别，因此已停止读取。耳机上的内容没有改变。请重新连接后重试。",
   "flash.read.noSounds": "耳机没有列出单独存放语音提示和 EQ 的区域。请改为读取完整固件。",
+
+  // Bluetrum earbuds
+  "flash.bt.checkingLink": "正在检查两只耳机是否都已连接…",
+  "flash.bt.writing": "正在将更新写入双耳（{percent}%）…",
+  "flash.bt.done": "双耳已校验更新，正在重启。",
+  "flash.bt.notAFotFile": "这不是适用于 Bluetrum 耳机的固件文件。请选择以 .fot 结尾的文件。",
+  "flash.bt.sameVersion": "你的耳机上已经是此版本，无需安装。",
+  "flash.bt.wrongFile": "耳机拒绝了此文件，因为它不适用于这副耳机。请选择适合你型号的文件。",
+  "flash.bt.badFile": "耳机拒绝了此文件，因为无法使用其中的内容。请选择其他文件。",
+  "flash.bt.damaged": "更新的一部分在传输中损坏，因此耳机停止了更新。请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.partnerLost": "两只耳机之间失去了联系，因此更新已停止。请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.paused": "耳机暂停了更新。请重新连接后再次开始。",
+  "flash.bt.stopped": "耳机停止了更新。请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.cancelled": "更新中途被停止。要完成更新，请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.linkDropped": "更新过程中蓝牙连接断开。请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.noAnswer": "更新过程中耳机停止响应。请将两只耳机都从充电仓中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.unsure": "全部内容已发送，但耳机没有确认更新。请先重新连接并检查已安装的版本，再进行其他操作。",
 };
