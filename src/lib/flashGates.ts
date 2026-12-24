@@ -8,13 +8,15 @@
  *   - a single image on the dual-cup H25 took the single-unit path and updated one cup.
  *
  * `planYfyFlash` makes the decision explicit and refuses instead of falling through.
- * It is pure so every refusal can be tested without a device.
+ * It is pure so every refusal can be tested without a device. A refusal is a code, not a
+ * sentence: the screen owns the wording, because it also knows what the owner can do about it.
  *
  * It also refuses the one transport that has failed in the field: a firmware write over
  * Web Bluetooth from an iPhone or iPad (Bluefy). See `"ble-ios"` below.
  */
 
 import type { HostOs } from "./connectGuidance";
+import { FlashError } from "./flashText";
 import {
   detectFotaSideHint,
   isDualCupProject,
@@ -83,8 +85,6 @@ export type YfyFlashPlan =
       dualCup: boolean;
       /** Side the single file is for, when `refusal` is `side-specific-file`. */
       side?: "left" | "right";
-      /** English fallback; the UI shows a translated message keyed on `refusal`. */
-      reason: string;
     };
 
 /** True for a firmware write that would go over Web Bluetooth from iOS or iPadOS. */
@@ -106,8 +106,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       ok: false,
       refusal: "ble-ios",
       dualCup,
-      reason:
-        "Firmware cannot be written over Bluetooth LE from an iPhone or iPad. The update can stall part-way, and the earbuds may then refuse to connect to Studio until they are reset. Use a computer (Chrome or Edge) instead. Nothing was written.",
     };
   }
   if (input.packageWithheld) {
@@ -115,8 +113,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       ok: false,
       refusal: "withheld-build",
       dualCup,
-      reason:
-        "This build has not been confirmed on real hardware yet and is not available to flash from this app.",
     };
   }
   if (input.testerBaseOk === false) {
@@ -124,8 +120,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       ok: false,
       refusal: "tester-other-version",
       dualCup,
-      reason:
-        "This test build only goes on a device that already runs the version it was made from. Nothing was written.",
     };
   }
   if (dualCup && !input.hasLeftRightPair) {
@@ -133,8 +127,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       ok: false,
       refusal: "dual-cup-needs-pair",
       dualCup,
-      reason:
-        "This headset has a separate chip in each ear cup, and the two cups take different images. A single image would update only one cup. Load the matching left and right pair.",
     };
   }
   if (dualCup && !input.partnerLinked) {
@@ -142,8 +134,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       ok: false,
       refusal: "dual-cup-needs-partner",
       dualCup,
-      reason:
-        "The second ear cup is not answering. Both cups must be linked so each one receives its own image. Nothing was written.",
     };
   }
   if (input.hasLeftRightPair) {
@@ -152,8 +142,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
         ok: false,
         refusal: "pair-needs-partner",
         dualCup,
-        reason:
-          "A left and right pair is loaded, but the partner bud is not answering. Both buds must be linked so each one receives its own image. Nothing was written.",
       };
     }
     return { ok: true, route: "left-right-pair", dualCup };
@@ -171,7 +159,6 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
         refusal: "side-specific-file",
         dualCup,
         side,
-        reason: `This file is for the ${side} bud only. Writing it to both buds would give the other bud the wrong image. Load the matching left and right pair instead.`,
       };
     }
     if (input.partnerLinked) {
@@ -250,9 +237,7 @@ export function assignLeftRightImages<T>(
   partnerSide: "left" | "right";
 } {
   if (!agentSide) {
-    throw new Error(
-      "Could not tell whether the connected earbud is left or right. Nothing was written. Reconnect and try again.",
-    );
+    throw new FlashError("flash.sideUnknown");
   }
   return agentSide === "right"
     ? { agent: pair.right, partner: pair.left, agentSide, partnerSide: "left" }

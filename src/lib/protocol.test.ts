@@ -1113,7 +1113,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       expect(res.cm4Sha256).toBe(res.matchedEntry?.activePartitions?.cm4.sha256);
       expect(res.rofsSha256).toBe(res.matchedEntry?.activePartitions?.rofs.sha256);
       expect(res.partnerMatchesAgent).toBe(true);
-      expect(res.detail).toMatch(/both earbuds match/i);
+      expect(res.partner?.text.key).toBe("flash.installed.bothMatch");
       await race.close();
     }
   });
@@ -1171,7 +1171,9 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(test2Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180t2-tester");
     expect(test2Res.latestRecommended?.id).toBe("s865-865.10-ultra");
     expect(test2Res.partnerMatchesAgent).toBe(true);
-    expect(test2Res.detail).toMatch(/^Verified test build .*To go back, flash V310\.1\.865\.10\.ULTRA\.v1\.7\.0 .*Both earbuds match\.$/);
+    expect(test2Res.text.key).toBe("flash.installed.testerBack");
+    expect(test2Res.text.params?.latest).toMatch(/^V310\.1\.865\.10\.ULTRA\.v1\.7\.0 /);
+    expect(test2Res.partner?.text.key).toBe("flash.installed.bothMatch");
     await test2Race.close();
 
     // Test 1 is no longer listed. Earbuds that run it are told about the newer one.
@@ -1184,7 +1186,8 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     });
     expect(test1Res.status).toBe("tester-build");
     expect(test1Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180-tester");
-    expect(test1Res.detail).toMatch(/A newer test build is in the catalog: V310\.1\.865\.10\.ULTRA\.v1\.8T2 /);
+    expect(test1Res.text.key).toBe("flash.installed.testerNewerBack");
+    expect(test1Res.text.params?.newer).toMatch(/^V310\.1\.865\.10\.ULTRA\.v1\.8T2 /);
     await test1Race.close();
 
     // The S705 test builds are recognized as well.
@@ -1276,7 +1279,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     const customRace = new RaceClient(custom);
     const customRes = await verifyInstalledFirmware(customRace);
     expect(customRes.status).toBe("unrecognized");
-    expect(customRes.detail).toMatch(/ROFS/i);
+    expect(customRes.text.key).toBe("flash.installed.otherChimes");
     await customRace.close();
   });
 
@@ -1292,11 +1295,12 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(mismatch.status).toBe("latest");
     expect(mismatch.matchedEntry?.id).toBe("s865-865.10-ultra");
     expect(mismatch.partnerMatchesAgent).toBe(false);
-    expect(mismatch.detail).toMatch(/partner bud/i);
+    expect(mismatch.partner?.text.key).toBe("flash.installed.differ");
 
     // Explicitly skipping partner check returns partnerMatchesAgent = null.
     const skipped = await dev.verifyInstalledFirmware({ checkPartner: false });
     expect(skipped.partnerMatchesAgent).toBeNull();
+    expect(skipped.partner?.text.key).toBe("flash.installed.oneChecked");
 
     // Single bud (no AWS peer) returns partnerMatchesAgent = null.
     transport.peerConnected = false;

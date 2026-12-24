@@ -217,9 +217,7 @@ describe("TigerBuilder flash routing gates", () => {
 
   it("never guesses which bud is left or right", () => {
     const pair = { left: "L-image", right: "R-image" };
-    expect(() => assignLeftRightImages(null, pair)).toThrow(
-      /Could not tell whether the connected earbud is left or right/i,
-    );
+    expect(() => assignLeftRightImages(null, pair)).toThrow(/which earbud is connected/i);
     expect(assignLeftRightImages("left", pair)).toEqual({
       agent: "L-image",
       partner: "R-image",
