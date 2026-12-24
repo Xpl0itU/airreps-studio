@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { closeTopDialog, onDialogOpened } from "./components/useDialog";
 
-export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab";
+export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab" | "help";
 
-/** Every addressable tab (`?tab=lab` still deep-links to the tucked-away Advanced Lab). */
-export const TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity", "lab"];
+/** Every addressable tab. `?tab=lab` and `?tab=help` have no place in the tab bars. */
+export const TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity", "lab", "help"];
 
 /** The five sections in the header and the phone tab bar. */
 export const MAIN_TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity"];

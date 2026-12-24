@@ -24,6 +24,7 @@ import {
   CopyableValue,
 } from "./ConnectHelp";
 import { IosConnectChecklist } from "./IosConnectChecklist";
+import { GoalNote } from "../help/GoalNote";
 import { StartGoals } from "../help/StartGoals";
 import "./ConnectPanel.css";
 
@@ -155,6 +156,8 @@ export function ConnectPanel() {
           </h1>
 
           <p>{t("connect.subtitle")}</p>
+
+          <GoalNote />
 
           <div className="studio-actions">
             {iosNoBluetooth ? (
