@@ -1596,7 +1596,7 @@ const EN = {
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: one owner has installed this build on real earbuds so far and says everything works. Help us confirm it.",
+    "Experimental: only one owner has reported on real earbuds so far. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
@@ -3733,7 +3733,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterOne":
-    "实验版：目前有一位用户在真实耳机上刷入，反馈一切正常。欢迎帮忙确认。",
+    "实验版：目前只有一位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":
