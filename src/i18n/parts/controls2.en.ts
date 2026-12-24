@@ -14,7 +14,6 @@ export const CONTROLS2_EN = {
   "controls2.unread": "Your earbuds did not report every setting.",
   "controls2.readAgain": "Read again",
   "controls2.on": "On",
-  "controls2.builtInSoundCustom": "Made in another app",
   "controls2.noiseUnknown": "These earbuds cannot tell Studio their mode, so none is marked until you choose one here.",
   "controls2.hearing.title": "Louder surroundings",
   "controls2.hearing.needsTransparency": "Hearing help works in Transparency. Your earbuds are in another noise mode now.",

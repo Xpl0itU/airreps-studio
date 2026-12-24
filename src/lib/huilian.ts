@@ -183,14 +183,6 @@ const SETTING_READS = [
   "C05A", "C05B", "C05C", "C05D", "C075", "C076", "C077",
 ];
 
-export const HUILIAN_DOUBLE_TAP_OPTIONS = [
-  { code: "01", label: "Off" },
-  { code: "02", label: "Voice Assistant" },
-  { code: "03", label: "Play / Pause" },
-  { code: "04", label: "Next Track" },
-  { code: "05", label: "Previous Track" },
-] as const;
-
 export const HUILIAN_LONG_PRESS_OPTIONS = [
   { code: "01", label: "Voice Assistant" },
   { code: "02", label: "Noise Control" },

@@ -50,7 +50,6 @@ export function yfyWriter(api: ControlsApi) {
     return holds(next);
   };
 }
-export type YfyWrite = ReturnType<typeof yfyWriter>;
 
 /** Huilian. The earbuds acknowledge every command; without that the write throws. */
 export function huilianWriter(api: ControlsApi) {

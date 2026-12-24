@@ -54,7 +54,7 @@ type T = ControlsApi["t"];
  */
 const MULTIPOINT_BUILTIN_FW = /865\.10\b|\bS865/i;
 
-export function isMultipointBuiltIn(info: YfySession["info"]): boolean {
+function isMultipointBuiltIn(info: YfySession["info"]): boolean {
   const tags = [info.firmwareVersion, info.fotaCompany, info.modelNumber, ...(info.buildInfo ?? [])];
   return MULTIPOINT_BUILTIN_FW.test(tags.filter(Boolean).join(" "));
 }

@@ -75,20 +75,6 @@ export const HR_EQ_PRESETS = [
 /** Index 6 is reported when custom Airoha SDK EQ is active (`CH=7` -> `7 - 1 = 6`). */
 export const HR_EQ_CUSTOM_ID = 6;
 
-/** Pro / ANC stem press options (`EarKeyActivity.java`). */
-export const HR_PRO_GESTURE_OPTIONS = [
-  { value: 5, label: "Noise Control" },
-  { value: 1, label: "Voice Assistant" },
-] as const;
-
-/** Non-ANC `02`-series double-tap options (`EarKey02Activity.java`). */
-export const HR_TAP_GESTURE_OPTIONS = [
-  { value: 1, label: "Voice Assistant" },
-  { value: 2, label: "Play / Pause" },
-  { value: 3, label: "Next Track" },
-  { value: 4, label: "Previous Track" },
-] as const;
-
 export interface HrBatteryState {
   left: number | null;
   right: number | null;

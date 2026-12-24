@@ -32,7 +32,7 @@ const DOUBLE_PRESS = [
 ] as const satisfies ReadonlyArray<readonly [string, MessageKey]>;
 
 /** What a long press changes depends on what the pair has (`HomeActivity2.java:3084-3177`). */
-export const huilianLongPress = (info: Pick<HuilianSession["info"], "supportsAdaptive" | "supportsSpatial">) =>
+const huilianLongPress = (info: Pick<HuilianSession["info"], "supportsAdaptive" | "supportsSpatial">) =>
   [
     ["01", "controls.actVoiceControl"],
     ["02", info.supportsAdaptive ? "controls2.gesture.hlNoiseAll" : "controls2.gesture.hlNoise"],

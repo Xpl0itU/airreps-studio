@@ -15,7 +15,6 @@ export const CONTROLS2_ZH: Record<keyof typeof CONTROLS2_EN, string> = {
   "controls2.unread": "耳机没有上报全部设置。",
   "controls2.readAgain": "重新读取",
   "controls2.on": "开启",
-  "controls2.builtInSoundCustom": "在其他应用中设置",
   "controls2.noiseUnknown": "这款耳机无法告知当前模式，因此在你选择之前不会标记任何模式。",
   "controls2.hearing.title": "放大周围声音",
   "controls2.hearing.needsTransparency": "听力辅助需在通透模式下使用，当前是其他降噪模式。",
