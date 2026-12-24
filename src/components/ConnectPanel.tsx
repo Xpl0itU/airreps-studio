@@ -252,6 +252,7 @@ export function ConnectPanel() {
     connectPaused,
     connectFailure,
     known,
+    lastChipset,
     canReconnect,
     reconnectLast,
     reconnecting,
@@ -261,6 +262,8 @@ export function ConnectPanel() {
   const { t } = useI18n();
   const [asking, setAsking] = useState(false);
   const busy = connecting !== null;
+  /** Versions before 2.0 only stored the chipset, so there may be no name to show. */
+  const returning = known !== null || lastChipset !== null;
   const here = {
     os: host.os,
     serial: support.supported,
@@ -336,7 +339,7 @@ export function ConnectPanel() {
               >
                 {busy
                   ? t("common.connecting")
-                  : t(known ? "connect2.connectAgain" : (ROUTE_LABEL[route] ?? "connect.connectEarbuds"))}
+                  : t(returning ? "connect2.connectAgain" : (ROUTE_LABEL[route] ?? "connect.connectEarbuds"))}
               </Button>
             )}
             <Button
@@ -444,7 +447,7 @@ export function ConnectPanel() {
       </div>
 
       {/* Who has connected before knows what Studio is for. */}
-      {known ? (
+      {returning ? (
         <details className="studio-what">
           <summary>
             {t("connect2.whatStudioDoes")} <ChevronDown size={14} aria-hidden="true" />
