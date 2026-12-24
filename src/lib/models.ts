@@ -570,6 +570,20 @@ export const S865_ULTRA_V180_TEST1_BUILD = {
   rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
+/**
+ * The first test build after ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), offered under "testers
+ * wanted". Made from v1.7.0: same sounds, DSP and settings, only the CM4 code and the version text
+ * differ. The earbuds report `V310.1.705.59.ULTRA.v1.7T1`. Never run on real earbuds when it was
+ * added.
+ */
+export const S705_ULTRA_V17T1_BUILD = {
+  file: "V310.1.705.59_ultra_v1.7T1_TEST1_fota.bin",
+  fileSha256: "99b9ee520dd91dddb20c13e23a749301f3ed52140f89c02576408b2591cc0401",
+  headerSha256: "024bcc9d01ffc6c06d8424b3b3bd31a81b1615c3190000b96c100240bc983a44",
+  cm4Sha256: "05f242de1fc81ac692bca42954215d9f19513ecbd53e08ff7f73fd00e9fa0309",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
 const v170Chime = (file: string) =>
   `./chimes/ultra-v170/${file}?v=${S865_ULTRA_V170_BUILD.rofsSha256.slice(0, 8)}`;
 
@@ -664,6 +678,76 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
           "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s705-705.59-ultra-v17t1-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.7T1 (ULTRA v1.7 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. One thing is new: when you switch Conversation Awareness in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. Sounds, noise cancelling and volume are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V17T1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V17T1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V17T1_BUILD.file}?v=${S705_ULTRA_V17T1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Conversation Awareness stays in step between Studio and the iPhone",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Conversation Awareness has a switch in Studio and one on the iPhone. In v1.7.0 the earbuds tell neither side when the other one changes it, so one of them can show the wrong state until you reconnect. This build tells the other side right away.",
+          "Not confirmed: we don't know yet whether the iPhone moves its switch while it is connected. That is the main question for this test.",
+          "Known limits: a change made at the very moment the earbuds hand over from one to the other isn't reported to the iPhone, and two Apple devices that are connected at once don't hear about each other's changes.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.7T1 in Studio after the update.",
+          "Open the noise controls in the iPhone's Control Center, then switch Conversation Awareness on and off in Studio. Does the iPhone follow?",
+          "Open the Controls page in Studio, then switch it on the iPhone. Does Studio follow by itself?",
+          "Put one earbud in the case, wait ten seconds and try both again. Then the same with the other earbud.",
+          "Music, noise control, volume swipes and a short call work as before.",
+        ],
+      },
+      {
+        title: "Stop and go back to v1.7.0 if",
+        items: [
+          "an earbud restarts or doesn't start, the switch flips by itself, or the iPhone no longer connects.",
         ],
       },
     ],

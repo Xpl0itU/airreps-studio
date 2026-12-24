@@ -1176,6 +1176,20 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(test1Res.detail).toMatch(/^Verified test build .*To go back, flash V310\.1\.865\.10\.ULTRA\.v1\.7\.0 .*Both earbuds match\.$/);
     await test1Race.close();
 
+    // So is the first S705 test build.
+    const s705 = new DemoTransport("705.59-ultra");
+    s705.setActiveFirmwareEntry(0, "s705-705.59-ultra-v17t1-tester");
+    s705.setActiveFirmwareEntry(1, "s705-705.59-ultra-v17t1-tester");
+    const s705Race = new RaceClient(s705);
+    const s705Res = await verifyInstalledFirmware(s705Race, {
+      firmwareVersion: "V310.1.705.59.ULTRA.v1.7T1",
+    });
+    expect(s705Res.status).toBe("tester-build");
+    expect(s705Res.matchedEntry?.id).toBe("s705-705.59-ultra-v17t1-tester");
+    expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra");
+    expect(s705Res.partnerMatchesAgent).toBe(true);
+    await s705Race.close();
+
     // An internal v1.7.0 test build reported the same version string with a different CM4
     // (and the same ROFS). The version alone must not make it count as the release.
     const earlier = new DemoTransport("865.10-ultra");

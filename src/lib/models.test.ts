@@ -9,6 +9,7 @@ import {
   COMMUNITY_FIRMWARES,
   SUPPORTED_MODELS,
   S705_ULTRA_V170_BUILD,
+  S705_ULTRA_V17T1_BUILD,
   S865_ULTRA_V170_BUILD,
   S865_ULTRA_V180_TEST1_BUILD,
   WITHHELD_FIRMWARES,
@@ -314,8 +315,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // ULTRA v1.8.0 Test 1, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      // ULTRA v1.8.0 Test 1 and v1.7 Test 1, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(7);
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(0);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -334,7 +335,7 @@ describe("tester builds", () => {
   const FEW_REAL = "h22-22.131-ios27-tester";
   const testers = COMMUNITY_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the nine builds for testers, each marked with what is known", () => {
+  it("lists exactly the ten builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -344,6 +345,7 @@ describe("tester builds", () => {
       "s505-505.190-chimes-tester",
       "s605-605.27-chimes-tester",
       "s65-65.6-chimes-tester",
+      "s705-705.59-ultra-v17t1-tester",
       "s865-865.10-ultra-v180-tester",
     ]);
     for (const f of testers) {
@@ -357,8 +359,10 @@ describe("tester builds", () => {
             ? "testerBuildMax"
             : "testerBuild",
       );
-      // The S865 build reports its own short tag; the field holds no more than v1.7.0's did.
-      expect(f.version, f.id).toContain(f.id.startsWith("s865-") ? ".v1.8T1" : ".TST1");
+      // The S865 and S705 builds report a short tag; the field holds no more than v1.7.0's did.
+      expect(f.version, f.id).toContain(
+        f.id.startsWith("s865-") ? ".v1.8T1" : f.id.startsWith("s705-") ? ".v1.7T1" : ".TST1",
+      );
       expect(f.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
@@ -759,6 +763,46 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(v170.sha256).toBe(build.headerSha256);
     expect(v170.activePartitions?.cm4.sha256).toBe(build.cm4Sha256);
     expect(v170.activePartitions?.rofs.sha256).toBe(build.rofsSha256);
+  });
+
+  it("offers v1.7 Test 1 next to it, pinned by its hashes and only to testers", async () => {
+    const build = S705_ULTRA_V17T1_BUILD;
+    const test1 = entry("s705-705.59-ultra-v17t1-tester");
+    const v170 = entry("s705-705.59-ultra");
+    expect(test1.bundledUrl).toBe(`./firmware/${build.file}?v=${build.headerSha256.slice(0, 8)}`);
+    expect(await fileSha256(test1.bundledUrl!)).toBe(build.fileSha256);
+    const pkg = await parseFotaPackage(new Uint8Array(fs.readFileSync(`public/firmware/${build.file}`)));
+    expect(pkg.sha256Valid).toBe(true);
+    expect(pkg.version).toBe("V310.1.705.59.ULTRA.v1.7T1");
+    expect(test1.version.startsWith(`${pkg.version} `)).toBe(true);
+    expect(pkg.targetProject).toBe("S705");
+    expect(pkg.headerSha256).toBe(build.headerSha256);
+    expect(pkg.regionShas[1]).toBe(build.cm4Sha256);
+    expect(pkg.regionShas[3]).toBe(build.rofsSha256);
+    // Same DSP, sounds and partition layout as v1.7.0; other code.
+    const old = await parseFotaPackage(
+      new Uint8Array(fs.readFileSync(`public/firmware/${S705_ULTRA_V170_BUILD.file}`)),
+    );
+    expect(pkg.movers).toEqual(old.movers);
+    expect(pkg.regionShas[0]).toBe(old.regionShas[0]);
+    expect(pkg.regionShas[3]).toBe(old.regionShas[3]);
+    expect(pkg.regionShas[1]).not.toBe(old.regionShas[1]);
+    expect(test1.chimePreviews).toEqual(v170.chimePreviews);
+    expect(testerBuildForSha(pkg.headerSha256)).toBe(test1);
+    // It goes on any S705 at 705.59, whatever ULTRA is on it, and the way back stays open.
+    for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.705.59.ULTRA.v1.7.0", pkg.version]) {
+      expect(runsTesterBase(test1, v), v!).toBe(true);
+      expect(checkFotaProjectMatch(v!, pkg.version, null, null).ok, v!).toBe(true);
+    }
+    expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok).toBe(true);
+    for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.605.27", "V31.6.505.190"]) {
+      expect(runsTesterBase(test1, v), v).toBe(false);
+      expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
+    }
+    // Says what nobody knows yet, and when to stop.
+    const text = catalogText("s705-705.59-ultra-v17t1-tester");
+    expect(text).toMatch(/Not confirmed: we don't know yet whether the iPhone moves its switch/);
+    expect(text).toMatch(/Stop and go back to v1\.7\.0 if/);
   });
 
   it("keeps shipped S705 v1.5.0 unchanged as rollback and uses v1.7.0 chime previews", async () => {

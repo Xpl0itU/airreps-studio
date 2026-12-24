@@ -426,6 +426,16 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
       parseYfyStatusEvent(new Uint8Array([0x0d, 0x00, 80, 82, 70, 5, 3, 1])),
     ).toEqual({ ancMode: "transparency", gameMode: true });
     expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x0f, 1]))).toBeNull();
+    // 0x0D subtype 0x21 = Conversation Awareness, sent by ULTRA v1.7T1 on the S705 (1=ON, 2=OFF)
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, 1]))).toEqual({
+      conversationAwareness: true,
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, 2]))).toEqual({
+      conversationAwareness: false,
+    });
+    for (const v of [0, 3, 0xff]) {
+      expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, v]))).toBeNull();
+    }
 
     // Gyro calibration result event (0x0D subtype 0x02: hi nibble L, lo nibble R)
     expect(parseYfyGyroCalEvent(new Uint8Array([0x0d, 0x02, 0x12]))).toEqual({

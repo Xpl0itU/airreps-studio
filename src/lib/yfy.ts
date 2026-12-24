@@ -521,9 +521,13 @@ export function parseYfyCheckDevice(payload: Uint8Array): YfyCapabilities | null
   };
 }
 
+export type YfyStatusPatch = Partial<
+  Pick<YfySettings, "ancMode" | "gameMode" | "empEnabled" | "conversationAwareness">
+>;
+
 export function parseYfyStatusEvent(
   payload: Uint8Array,
-): Partial<Pick<YfySettings, "ancMode" | "gameMode" | "empEnabled">> | null {
+): YfyStatusPatch | null {
   if (payload.length < 3 || payload[0] !== YFY_SUB.STATUS) return null;
   // Verified from FlyCC SettingFragment.UpdateOtherPacketListener:
   // bArr[6]=0x0D (payload[0]), bArr[7]=type (payload[1]), bArr[8]=value (payload[2]).
@@ -535,6 +539,14 @@ export function parseYfyStatusEvent(
   }
   if (payload[1] === 0x09 && (payload[2] === 1 || payload[2] === 2)) {
     return { empEnabled: payload[2] === 1 };
+  }
+  // Not a vendor type: ULTRA v1.7T1 for the S705 is the first firmware to send it, when a phone
+  // switches Conversation Awareness (type = setting 33, same values as the setting).
+  if (
+    payload[1] === YFY_SETTING_ID.CONVERSATION_AWARENESS &&
+    (payload[2] === 1 || payload[2] === 2)
+  ) {
+    return { conversationAwareness: payload[2] === 1 };
   }
   // Legacy combined battery/status 0x0D push (SettingFragment.java:4895-4919):
   // bArr[12] (payload[6]) = ANC mode 1..4, bArr[13] (payload[7]) = game mode 0..1.
@@ -1063,12 +1075,8 @@ export class YfyDevice {
     });
   }
 
-  /** Listen for unsolicited 0x2100/0x0D status notifications (ANC mode, game mode, EMP). */
-  onStatus(
-    callback: (
-      patch: Partial<Pick<YfySettings, "ancMode" | "gameMode" | "empEnabled">>,
-    ) => void,
-  ): () => void {
+  /** Listen for unsolicited 0x2100/0x0D status notifications (ANC mode, game mode, EMP, Conversation Awareness). */
+  onStatus(callback: (patch: YfyStatusPatch) => void): () => void {
     return this.race.onFrame((frame) => {
       if (frame.cmd !== RACE_CMD.YFY_VENDOR) return;
       const patch = parseYfyStatusEvent(frame.payload);
