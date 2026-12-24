@@ -271,11 +271,74 @@ byte-identical semantics either way per the campaign).
 
 ## §3 Item 3 — hook audit
 
-(pending)
+Audit (code reading): both runners install a per-instruction
+CODE hook, and both are load-bearing, not incidental:
+
+- run_vma's CODE hook IS the execution model: callee
+  abstraction (PC:=LR at every out-of-span address), the IT
+  guard, and arrival tracking for the FAULT_EQ registry.
+  Removing it changes the semantics the whole programme's
+  parity rests on.
+- cover's CODE hook produces the compared output itself
+  (the per-instruction hit set; the GN mutation battery
+  compares full hit sets). A BLOCK hook would report block
+  entries, not instruction hits — a different result, not
+  a conversion.
+- Both emu_start calls pass `count = cap` (40000, or the
+  record's raised cap). Micro-bench (examples/hookbench.rs,
+  ~600-instruction hot loop, 40 runs each): no hook +
+  count=0: 0.9 µs/run (1.42 ns/insn); count=40000 alone:
+  3.2 µs/run (5.30 ns/insn); empty CODE hook: 3.2 µs/run;
+  span-shaped hook: 3.2 µs/run. **Passing a count costs
+  exactly what a CODE hook costs** (the research FAQ's
+  claim, confirmed on the pinned version: the count path
+  IS the per-instruction path), the hook body itself is
+  free at this scale, and the count cannot be dropped —
+  DidNotReturn verdicts are defined by it, and Python
+  passes the same count.
+- The remaining hooks are event-driven (MEM_INVALID on
+  faults only, MEM_READ only in the env-advance shape) or
+  ranged (the MEM_WRITE hook item 2 added dispatches only
+  on image-window writes).
+
+Ceiling arithmetic: at ~3.9 ns/insn of dispatch tax and a
+40000-instruction cap, the hook costs at most ~0.16 ms of
+a ~10 ms median pooled run (~46 ms mean on the e2e
+sample). **Verdict: nothing to convert; the hooks are the
+model. Closed as audited, with the tax quantified.**
 
 ## §4 Item 4 — mem_map_ptr backing buffers
 
-(pending)
+Where FFI copies remain per pooled run: the 12 MB window
+fills (mem_write in) and the snapshot's 12 MB window
+readback (mem_read + compare). Isolated copy costs
+(examples/copybench.rs): mem_write 12 MB ≈ 3.0–3.3 ms,
+mem_read 12 MB ≈ 3.6–3.7 ms. But the in-situ phase split
+of a pooled run (256 runs of 0x081cf1f4, temporary
+instrumentation, since removed) says the copies are not
+where the time is:
+
+- setup (reset regs + fills write + overlay + stack/
+  scratch + pokes + entry regs): **median 0.99 ms**
+  (mean 3.14 ms — early-case wincache generation);
+- emu + snapshot: median 9.0 ms;
+- cleanup (image restore + unmaps + stub): median
+  0.01 ms — the item-2 reset bookkeeping is nearly free.
+
+So the fill write costs ~0.5 ms in situ (the copybench
+number is a cold-region worst case), and the only real
+mem_map_ptr target is the snapshot readback (~2–4 ms of
+the ~9 ms emu+snapshot block). Capturing it means
+ptr-backed pool windows plus a pool-specific snapshot
+(the campaign-proven take_snapshot reads via the engine)
+and a second parity campaign to re-prove it — for a
+~5–10% e2e effect at best. **Verdict: DROPPED as not
+large** (the brief's own threshold), with the numbers
+recorded. The bigger snapshot lever, if a future pass
+wants one, is a write-tracked snapshot (read back only
+guest-dirtied window pages instead of all 12 MB); it
+changes compared-data provenance and needs its own
+campaign, so it is named here, not smuggled in.
 
 ## §5 Item 5 — build configuration
 
