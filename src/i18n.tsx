@@ -507,7 +507,9 @@ const EN = {
   "controls.windNoise": "Wind Noise Reduction",
   "controls.windNoiseDesc": "Cuts wind rumble on the outer mics.",
   "controls.conversationAwareness": "Conversation Awareness",
-  "controls.conversationAwarenessDesc": "Lowers media when you start talking.",
+  // The iPhone isn't told about a change made here (#65, comment 8020427238).
+  "controls.conversationAwarenessDesc":
+    "Lowers media when you start talking. If you change it here, the iPhone may still show the old setting.",
   "controls.conversationAwarenessHlDesc":
     "Lowers media and boosts voices when you start talking.",
   "controls.conversationAwarenessHrDesc": "Lower media when you speak.",
@@ -2665,7 +2667,8 @@ const ZH: Record<MessageKey, string> = {
   "controls.windNoise": "抗风噪模式",
   "controls.windNoiseDesc": "抑制外部麦克风采集的风声轰鸣。",
   "controls.conversationAwareness": "对话感知",
-  "controls.conversationAwarenessDesc": "检测到你开口说话时自动降低媒体音量。",
+  "controls.conversationAwarenessDesc":
+    "检测到你开口说话时自动降低媒体音量。在这里更改后，iPhone 上可能仍显示旧的状态。",
   "controls.conversationAwarenessHlDesc":
     "说话时自动降低媒体音量并增强对方人声。",
   "controls.conversationAwarenessHrDesc": "检测到说话时自动压低媒体音量。",
