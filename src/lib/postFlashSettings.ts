@@ -2,24 +2,26 @@
  * Keeps the earbuds' settings across a firmware update.
  *
  * A YFY firmware update rewrites the settings area of NVDM from the package's template,
- * so everything stored there returns to its default: the name, and settings such as
- * Hey Siri (FlyCC's "Voice Control", setting 2, NVKEY 0xFB09, default off), gestures,
- * noise control and EQ. Studio saves a settings backup right before an update and, the
- * next time the same earbuds connect, names what the update reset and offers to restore
- * it. The backup stays in this browser only.
+ * so everything stored there returns to its default: the name, the sounds the owner saved,
+ * and settings such as Hey Siri (FlyCC's "Voice Control", setting 2, NVKEY 0xFB09, default
+ * off), gestures and noise control. Studio saves a settings backup right before an update
+ * and, the next time the same earbuds connect, names what the update reset and offers to
+ * restore it. The backup stays in this browser only.
  */
 
 import type { DeviceInfo, YfySettings } from "./yfy";
-import { extractProjectCode } from "./fota";
-import { detectPeqChipFamily } from "./peq";
+import type { PeqController } from "./peq";
+import type { RaceClient } from "./race";
 import {
+  backupDevice,
   backupSettingsFromCurrent,
   parseSettingsBackup,
+  readSavedSounds,
   SETTINGS_BACKUP_FORMAT,
   type SettingsBackupSettings,
   type SettingsBackupSnapshot,
 } from "./settingsBackup";
-import { isFactoryName } from "./identityGuard";
+import { isFactoryName, projectOf, usableSerial } from "./identityGuard";
 
 const KEY = "studio.settingsBeforeUpdate";
 /** An offer older than this belongs to a long-forgotten update. */
@@ -131,6 +133,9 @@ export function settingsResetReport(
     if (after === undefined) unsupported.add(group);
     else if (after !== before) reset.add(group);
   }
+  // Saved sounds can be gone while the sound that is on stays the same.
+  const { customPeqSlots, soundCount } = saved;
+  if (customPeqSlots && soundCount !== undefined && current.eqPresetCount < soundCount) reset.add("eq");
   // A control counts as unsupported only when none of its values can be written.
   for (const g of reset) unsupported.delete(g);
   const savedName = saved.device.bluetoothName;
@@ -157,37 +162,37 @@ type Identity = Pick<DeviceInfo, "serial" | "modelNumber" | "firmwareVersion" | 
 // in the page which captured it, never a new page whose counter also starts at 1.
 let origin: { id: string; session: number } | null = null;
 
-function projectOf(info: Identity): string | null {
-  const company = extractProjectCode(info.fotaCompany);
-  const version = extractProjectCode(info.firmwareVersion);
-  if (company && version && company !== version) return null;
-  return company ?? version;
-}
+/** Longest wait for the saved sounds. The owner has pressed the button and is watching. */
+const SOUND_READ_BUDGET_MS = 5000;
 
-function usableSerial(value: unknown): value is string {
-  return typeof value === "string" && /^[a-z0-9]{6,24}$/i.test(value) && !/^(.)\1+$/.test(value);
-}
-
-/** Snapshot only the controls listed in the offer. Avoid extra Bluetooth traffic
- * during preflight. Raw DSP and custom preset data stay in manual backups only. */
-export function capturePreFlashSettings(info: DeviceInfo, current: YfySettings): SettingsBackupSnapshot {
+/**
+ * What an update resets: the controls as this session last read them, and the saved sounds,
+ * which are read now. Call it before the update starts. It only reads and never fails:
+ * sounds that do not answer in time are missing from the backup, and the restore says so.
+ *
+ * Chime volume and the other expert settings stay in manual backups. After the update Studio
+ * could not tell a value that was reset from one the owner has chosen since.
+ */
+export async function capturePreFlashSettings(session: {
+  race: RaceClient;
+  peq: PeqController;
+  info: DeviceInfo;
+  settings: YfySettings;
+}): Promise<SettingsBackupSnapshot> {
+  const { race, peq, info, settings } = session;
+  const chipFamily = await peq.resolveChipFamily();
   return {
     format: SETTINGS_BACKUP_FORMAT,
     version: 1,
     createdAt: new Date().toISOString(),
-    device: {
-      chipset: "yfy",
-      chipFamily: detectPeqChipFamily([info.sdkVersion, ...info.buildInfo, info.fotaModule].join(" ")),
-      firmwareVersion: info.firmwareVersion,
-      sdkVersion: info.sdkVersion,
-      modelNumber: info.modelNumber,
-      bluetoothName: isFactoryName(info.bluetoothName) ? null : info.bluetoothName,
-    },
-    settings: backupSettingsFromCurrent(current),
+    device: backupDevice(info, chipFamily),
+    settings: backupSettingsFromCurrent(settings),
+    ...(await readSavedSounds(race, chipFamily, settings, SOUND_READ_BUDGET_MS)),
+    beforeUpdate: true,
   };
 }
 
-/** Publish the captured controls only after commit succeeds. Storage is optional. */
+/** Publish the captured settings only after commit succeeds. Storage is optional. */
 export function savePreFlashSettings(
   snapshot: SettingsBackupSnapshot,
   info: Identity,
@@ -224,8 +229,8 @@ export function loadPreFlashSettings(now = Date.now()): PreFlashSettings | null 
     if (!usableSerial(v.serial) || typeof v.id !== "string" || !v.id ||
         typeof v.project !== "string" || !v.project) return null;
     const snapshot = parseSettingsBackup(JSON.stringify(v.snapshot));
-    if (snapshot.dsp || snapshot.customPeqSlots || snapshot.device.modelNumber !== v.modelNumber) return null;
-    const versionProject = extractProjectCode(snapshot.device.firmwareVersion);
+    if (snapshot.dsp || snapshot.device.modelNumber !== v.modelNumber) return null;
+    const versionProject = projectOf(snapshot.device);
     if (versionProject && versionProject !== v.project) return null;
     return {
       id: v.id, savedAt: v.savedAt, serial: v.serial, project: v.project,

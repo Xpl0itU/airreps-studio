@@ -454,4 +454,75 @@ export const FLASH_EN = {
   "flash.online.checkFailed":
     "The update server has no answer for these earbuds right now. Try again later, or choose a version from the firmware list.",
   "flash.online.downloadFailed": "The firmware could not be downloaded. Try again later.",
+
+  // Settings backups: reading a file
+  "flash.backup.otherFile":
+    "This is not a settings backup from Studio. Choose a file whose name starts with “airreps-settings”.",
+  "flash.backup.otherFamily":
+    "This backup is from another kind of earbuds, so it does not fit these.",
+  "flash.backup.damaged":
+    "This backup file is damaged, so Studio did not use any of it. Choose another file or save a new backup.",
+  "flash.backup.notRead":
+    "The earbuds did not answer, so Studio could not read their settings. Keep both earbuds out of the case and try again.",
+
+  // Restoring settings: what each item is called
+  "flash.setting.popupEnabled": "Popup on nearby iPhones",
+  "flash.setting.caseChime": "Case chime",
+  "flash.setting.inEarDetection": "In-ear detection",
+  "flash.setting.heySiri": "Hey Siri",
+  "flash.setting.gameMode": "Game mode",
+  "flash.setting.windNoiseReduction": "Wind noise reduction",
+  "flash.setting.windSensitivity": "Wind noise reduction strength",
+  "flash.setting.conversationAwareness": "Conversation awareness",
+  "flash.setting.touchWhileWorn": "Touch only when worn",
+  "flash.setting.inEarSensitivityL": "In-ear sensor strength, left",
+  "flash.setting.inEarSensitivityR": "In-ear sensor strength, right",
+  "flash.setting.leftRightAdapt": "Left and right auto-switch",
+  "flash.setting.adaptiveAnc": "Adaptive ANC",
+  "flash.setting.vividTransparency": "Vivid transparency",
+  "flash.setting.headTracking": "Spatial audio",
+  "flash.setting.headGestures": "Head gestures",
+  "flash.setting.headGestureAcceptShake": "Nod or shake to answer",
+  "flash.setting.pressSensitivityL": "Press strength, left",
+  "flash.setting.pressSensitivityR": "Press strength, right",
+  "flash.setting.pressSpeed": "Press speed and hold time",
+  "flash.setting.endCall": "End call gesture",
+  "flash.setting.doubleTapL": "Double tap, left",
+  "flash.setting.doubleTapR": "Double tap, right",
+  "flash.setting.pressL": "Press and hold, left",
+  "flash.setting.pressR": "Press and hold, right",
+  "flash.setting.tripleTapL": "Triple tap, left",
+  "flash.setting.tripleTapR": "Triple tap, right",
+  "flash.setting.fiveTapL": "Five taps, left",
+  "flash.setting.fiveTapR": "Five taps, right",
+  "flash.setting.ancFilter": "ANC type",
+  "flash.setting.ancMode": "Noise control",
+  "flash.setting.empEnabled": "Two devices at once",
+  "flash.setting.empMode": "Switching between devices",
+  "flash.setting.activeSound": "The sound that was on",
+  "flash.setting.slot": "Saved sound in slot {slot}",
+  "flash.setting.sounds": "Your saved sounds",
+  "flash.setting.latency": "Sound delay",
+  "flash.setting.chimeVolume": "Chime volume",
+  "flash.setting.ancGain": "ANC and transparency level",
+  "flash.setting.expert": "Expert sound settings",
+  "flash.setting.bluetoothName": "Bluetooth name",
+
+  // Restoring settings: why something is not back
+  "flash.restore.notOffered": "The firmware on the earbuds does not have this setting.",
+  "flash.restore.notKept":
+    "The earbuds did not keep the saved value. Restore again, or set it yourself.",
+  "flash.restore.unconfirmed":
+    "The earbuds did not confirm it. Keep both earbuds out of the case and restore again.",
+  "flash.restore.oneEarbud":
+    "Saved on the connected earbud only. Take both earbuds out of the case and restore again.",
+  "flash.restore.otherChip":
+    "The backup is from earbuds with another chip, so this part does not fit here.",
+  "flash.restore.slotUsed": "Another sound is saved there now, so Studio did not replace it.",
+  "flash.restore.earlierSlot": "Studio stopped at the sound before this one. Restore again.",
+  "flash.restore.soundGone": "It could not be put back, so the sound that is on now stays on.",
+  "flash.restore.notInBackup":
+    "Not all of them are in this backup, because the earbuds did not answer when it was made. Save missing ones again on the Sound page.",
+  "flash.restore.disconnected":
+    "The earbuds disconnected before everything was restored. Connect them and restore again.",
 } as const;

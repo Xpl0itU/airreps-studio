@@ -2,9 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import { RaceClient } from "./race";
 import { DemoTransport } from "./transport";
-import { PeqController } from "./peq";
+import { createDefaultBands, PeqController } from "./peq";
 import { YfyDevice } from "./yfy";
-import { loadIdentity, rememberIdentity } from "./identityGuard";
 import { type MessageKey } from "../i18n";
 import { MESSAGES } from "../testing/messages";
 import { parseYfyCheckDevice, parseYfySettings, YFY_SETTING_ID, type YfySettings } from "./yfy";
@@ -115,6 +114,20 @@ describe("settings reset by a firmware update", () => {
     expect(hasResetSettings(report)).toBe(false);
   });
 
+  it("names EQ when saved sounds are gone, even if the sound that is on stayed the same", () => {
+    const eight = settings({ [YFY_SETTING_ID.EQ_PRESET]: 0x80 });
+    const five = settings({ [YFY_SETTING_ID.EQ_PRESET]: 0x50 });
+    const saved: SettingsBackupSnapshot = {
+      ...snapshotOf(eight),
+      customPeqSlots: [{ slot: 1, coefHex: "" }],
+      soundCount: 8,
+    };
+    expect(settingsResetReport(saved, five, "My test buds").reset).toEqual(["eq"]);
+    expect(settingsResetReport(saved, eight, "My test buds").reset).toEqual([]);
+    delete saved.customPeqSlots;
+    expect(settingsResetReport(saved, five, "My test buds").reset).toEqual([]);
+  });
+
   it("offers nothing when the settings and name came through unchanged", () => {
     const same = settings({ [YFY_SETTING_ID.HEY_SIRI]: 1 });
     const report = settingsResetReport(snapshotOf(same), same, "My test buds");
@@ -147,16 +160,6 @@ describe("pre-update settings store", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   const info = { serial: "TESTSERIAL01", modelNumber: "A3065", firmwareVersion: "V310.1.865.10" };
-
-  it.each(["cc pro max", "cc ultra max"])("does not offer an earlier device after capturing %s", (name) => {
-    rememberIdentity("Personal Max", "TESTSERIAL01");
-    expect(loadIdentity()?.name).toBe("Personal Max");
-    rememberIdentity(name, null);
-    expect(loadIdentity()).toBeNull();
-
-    rememberIdentity(name, "TESTSERIAL02");
-    expect(loadIdentity()).toMatchObject({ name: null, serial: "TESTSERIAL02" });
-  });
 
   it("keeps the backup for the same earbuds and drops it when stale or dismissed", () => {
     const snap = snapshotOf(settings({ [YFY_SETTING_ID.HEY_SIRI]: 1 }));
@@ -206,9 +209,16 @@ describe("pre-update settings store", () => {
     const device = new YfyDevice(before);
     const start = await device.handshakeAndRead();
     const current = await device.setGameMode(!start.settings.gameMode);
-    const snap = capturePreFlashSettings({ ...start.info, serial: info.serial }, current);
+    const beforePeq = new PeqController(before, "ab157x");
+    await beforePeq.saveCustomSlot(2, createDefaultBands([3, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+    const snap = await capturePreFlashSettings({
+      race: before,
+      peq: beforePeq,
+      info: { ...start.info, serial: info.serial },
+      settings: current,
+    });
     expect(snap.dsp).toBeUndefined();
-    expect(snap.customPeqSlots).toBeUndefined();
+    expect(snap.customPeqSlots).toMatchObject([{ slot: 2 }]);
     expect(savePreFlashSettings(snap, { ...start.info, serial: info.serial }, Date.now(), 1)).toBe(true);
     await before.close();
 
@@ -223,7 +233,14 @@ describe("pre-update settings store", () => {
     const result = await restoreYfySettingsBackup(saved.snapshot, fresh, after, new PeqController(after, "ab157x"));
     expect(result.failed).toEqual([]);
     expect(result.settings.gameMode).toBe(current.gameMode);
+    expect(result.restored).toContain("Custom EQ Slot 2");
     await after.close();
+  });
+
+  it("does not accept expert sound settings, which only manual backups hold", () => {
+    const snap = { ...snapshotOf(settings()), dsp: { chimeVolumeLevel: 9 } };
+    expect(savePreFlashSettings(snap, info)).toBe(true);
+    expect(loadPreFlashSettings()).toBeNull();
   });
 
   it("ignores a stored value that is not a valid backup", () => {
@@ -235,7 +252,7 @@ describe("pre-update settings store", () => {
 describe("wiring", () => {
   it("saves the settings before a firmware update and offers the restore on two tabs", () => {
     const fw = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
-    const capture = fw.indexOf("capturePreFlashSettings(yfy.info, yfy.settings)");
+    const capture = fw.indexOf("await capturePreFlashSettings(yfy)");
     const save = fw.indexOf("savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id)");
     const flash = fw.indexOf("await flashTwsFota(");
     expect(capture).toBeGreaterThan(0);

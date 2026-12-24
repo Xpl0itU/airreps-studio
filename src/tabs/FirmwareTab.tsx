@@ -1481,11 +1481,11 @@ export function FirmwareTab() {
       progress: { stage: "preflight", percent: 0, message: t("firmware.statusStarting") },
     });
     let last: FotaProgress | null = null;
-    // Snapshot the current session without adding any preflight reads. Publish
-    // the offer only after a successful firmware commit, never for a chime pack.
+    // Reads the saved sounds before the update starts. Publish the offer only after a
+    // successful firmware commit, never for a chime pack.
     settingsSavedRef.current = false;
     const snapshot = yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)
-      ? capturePreFlashSettings(yfy.info, yfy.settings)
+      ? await capturePreFlashSettings(yfy)
       : null;
     try {
       const flashOpts = {
