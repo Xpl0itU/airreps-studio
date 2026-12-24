@@ -286,11 +286,12 @@ const EN = {
     "On iPhone and iPad only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
   "guide.iosNoSystemLink":
     "This page can’t use the iPhone’s own connection to the earbuds. Bluefy has to reach them separately, over Bluetooth LE.",
-  // #60, comment 8022719830: worn and connected they are almost never found, in the case they are.
+  // From one owner's tests in #60: worn they are almost never found, in the open case at once.
+  // Disconnecting them in iOS didn't help; having Studio open before taking them out mostly did.
   "guide.iosCaseFirst":
     "Put both earbuds in the case and leave the lid open before you tap Connect. While you wear them, Bluefy often can’t find them.",
-  "guide.iosDisconnectNext":
-    "Still nothing? Take them out of the case, disconnect them in iOS Settings → Bluetooth (tap ⓘ, then Disconnect), and try again.",
+  "guide.iosTakeOutNext":
+    "Still nothing? Keep this page open, take both earbuds out of the case, and try again right away.",
   "guide.iosPickName":
     "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
@@ -317,8 +318,8 @@ const EN = {
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
   "connect.iosTileGenuineBody": "Genuine AirPods in their case",
-  "connect.iosTileDisconnectTitle": "Still nothing?",
-  "connect.iosTileDisconnectBody": "Take them out, then Settings → Bluetooth → ⓘ → Disconnect",
+  "connect.iosTileTakeOutTitle": "Still nothing?",
+  "connect.iosTileTakeOutBody": "Keep this page open, take them out and try again",
   "connect.iosTilePickTitle": "Pick the right row",
   "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
   "connect.iosWhy": "Why these steps?",
@@ -510,9 +511,9 @@ const EN = {
   "controls.windNoise": "Wind Noise Reduction",
   "controls.windNoiseDesc": "Cuts wind rumble on the outer mics.",
   "controls.conversationAwareness": "Conversation Awareness",
-  // Neither side learns about the other's change, not even after a reconnect (#74).
+  // Both share one state, but the iPhone isn't told about a change made here (#74).
   "controls.conversationAwarenessDesc":
-    "Lowers media when you start talking. The iPhone has its own switch for this, and neither one shows a change made with the other.",
+    "Lowers media when you start talking. The iPhone has its own switch for this and may not show a change you make here.",
   "controls.conversationAwarenessHlDesc":
     "Lowers media and boosts voices when you start talking.",
   "controls.conversationAwarenessHrDesc": "Lower media when you speak.",
@@ -2453,8 +2454,8 @@ const ZH: Record<MessageKey, string> = {
     "此页面无法使用 iPhone 自身与耳机的连接。Bluefy 必须另外通过低功耗蓝牙 (BLE) 连接耳机。",
   "guide.iosCaseFirst":
     "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。佩戴时 Bluefy 往往找不到耳机。",
-  "guide.iosDisconnectNext":
-    "仍然不行？请把耳机从充电盒中取出，在 iOS 设置 → 蓝牙中断开耳机（点 ⓘ，再点“断开连接”），然后重试。",
+  "guide.iosTakeOutNext":
+    "仍然不行？请保持此页面打开，把左右耳机都从充电盒中取出，然后立即重试。",
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
@@ -2480,8 +2481,8 @@ const ZH: Record<MessageKey, string> = {
   "connect.iosTileBudsBody": "左右耳都放入，盒盖打开",
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
   "connect.iosTileGenuineBody": "把正品 AirPods 放回充电盒",
-  "connect.iosTileDisconnectTitle": "仍然不行？",
-  "connect.iosTileDisconnectBody": "取出耳机，再到 设置 → 蓝牙 → ⓘ → 断开连接",
+  "connect.iosTileTakeOutTitle": "仍然不行？",
+  "connect.iosTileTakeOutBody": "保持此页面打开，取出耳机后重试",
   "connect.iosTilePickTitle": "选对那一行",
   "connect.iosTilePickBody": "不是 Sonos、手机或正品 AirPods",
   "connect.iosWhy": "为什么要这样做？",
@@ -2673,7 +2674,7 @@ const ZH: Record<MessageKey, string> = {
   "controls.windNoiseDesc": "抑制外部麦克风采集的风声轰鸣。",
   "controls.conversationAwareness": "对话感知",
   "controls.conversationAwarenessDesc":
-    "检测到你开口说话时自动降低媒体音量。iPhone 有自己的开关，任何一方都不会显示在另一方所做的更改。",
+    "检测到你开口说话时自动降低媒体音量。iPhone 有自己的开关，可能不会显示你在这里所做的更改。",
   "controls.conversationAwarenessHlDesc":
     "说话时自动降低媒体音量并增强对方人声。",
   "controls.conversationAwarenessHrDesc": "检测到说话时自动压低媒体音量。",

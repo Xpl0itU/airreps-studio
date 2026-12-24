@@ -144,8 +144,8 @@ describe("connect failures carry their reason", () => {
       const e = (await failure(() => WebBluetoothRaceTransport.connect())) as Error;
       expect(classifyConnectError(e)).toBe("ble-connect");
       expect(e.message).toContain(note);
-      // The open case first, out of it and disconnected second (#60).
-      expect(e.message).toMatch(/in the case with the lid open.*Take them out and disconnect/);
+      // The open case first, taken out with the page open second (#60).
+      expect(e.message).toMatch(/in the case with the lid open.*Keep this page open, take them out/);
       expect(e.message).not.toMatch(/Kim|Kitchen/);
     }
   });

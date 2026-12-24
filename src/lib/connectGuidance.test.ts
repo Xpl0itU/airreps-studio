@@ -412,7 +412,7 @@ describe("connectGuidance on phones", () => {
     expect(g.steps).toEqual([
       "guide.iosCaseFirst",
       "guide.iosPickName",
-      "guide.iosDisconnectNext",
+      "guide.iosTakeOutNext",
       "guide.phoneCloseApps",
       "guide.bleKeepClose",
       "guide.iosUseComputer",
@@ -421,13 +421,15 @@ describe("connectGuidance on phones", () => {
 
   it("starts with the open case on an iPhone, and never calls the case the problem (#60)", () => {
     // Worn and connected, one owner's S705 is almost never found; in the case it is.
-    expect(IOS_CONNECT_PREP.indexOf("guide.iosCaseFirst")).toBeLessThan(IOS_CONNECT_PREP.indexOf("guide.iosDisconnectNext"));
+    expect(IOS_CONNECT_PREP.indexOf("guide.iosCaseFirst")).toBeLessThan(IOS_CONNECT_PREP.indexOf("guide.iosTakeOutNext"));
     for (const locale of ["en", "zh"] as const) {
       expect(MESSAGES[locale]["guide.iosNothingFoundSummary"]).not.toMatch(/\bcase\b|充电盒/);
       expect(MESSAGES[locale]["connect.iosTileBudsBody"]).toMatch(/lid open|盒盖打开/);
     }
     for (const reason of ["picker-dismissed", "ble-nothing-found", "ble-connect", "handshake"] as const) {
       const g = guide({ os: "ios", transport: "webbluetooth", reason, serialSupported: false });
+      // Tested by that owner: disconnecting in iOS Settings doesn't make them show up.
+      expect(textOf(g), reason).not.toMatch(/disconnect them in iOS/i);
       expect(g.steps, reason).not.toContain("guide.stepBudsOut");
       expect(g.steps, reason).not.toContain("guide.bleStepPairingMode");
     }

@@ -255,7 +255,7 @@ export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosNoSystemLink",
   "guide.iosCaseFirst",
   "guide.iosPickName",
-  "guide.iosDisconnectNext",
+  "guide.iosTakeOutNext",
   "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
 ];
@@ -640,11 +640,11 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
             : "guide.genericSummary",
         steps: ios
           ? [
-              // In the case with the lid open first: the only route an owner has found to work
-              // again and again (#60). Out of the case and disconnected in iOS is the second try.
+              // Both routes come from one owner's tests (#60): the open case works again and
+              // again, taking them out with this page already open mostly does.
               "guide.iosCaseFirst",
               "guide.iosPickName",
-              "guide.iosDisconnectNext",
+              "guide.iosTakeOutNext",
               closeApps,
               "guide.bleKeepClose",
               "guide.iosUseComputer",
