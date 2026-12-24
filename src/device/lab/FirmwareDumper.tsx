@@ -230,6 +230,8 @@ function LeaveGuard({ percent }: { percent: number }) {
             variant="danger"
             onClick={() => {
               cancelDump();
+              // Closed first: with a dialog open, Back would only close that.
+              setLeave(null);
               leave?.();
             }}
           >
