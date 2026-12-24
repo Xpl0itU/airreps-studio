@@ -12,6 +12,7 @@ import {
   detectHostOs,
   isBraveNavigator,
   isChooserDismissal,
+  pickerNeverShown,
   isIosNavigator,
   probeBluetoothAvailability,
   shouldShowBraveBluetoothNotice,
@@ -165,6 +166,39 @@ describe("classifyConnectError", () => {
         "ble-unavailable",
       );
     }
+  });
+
+  it("tells a list that never appeared from one somebody closed, by the time it took", () => {
+    // Yandex Browser on Android (AR-C998KY, AR-KRXRTW); the quickest real one took 386 ms.
+    for (const ms of [20, 28, 84]) expect(pickerNeverShown(ms, "android"), String(ms)).toBe(true);
+    for (const ms of [386, 619, 1046, 4892]) expect(pickerNeverShown(ms, "windows"), String(ms)).toBe(false);
+    // A Mac leads to the Bridge either way, and Bluefy on iOS has codes of its own.
+    expect(pickerNeverShown(20, "macos")).toBe(false);
+    expect(pickerNeverShown(20, "ios")).toBe(false);
+  });
+
+  it("names another browser when no list appeared, not pairing steps", () => {
+    for (const transport of ["webserial", "webbluetooth"] as const) {
+      const android = guide({ os: "android", transport, reason: "picker-not-shown" });
+      expect(android.tone).toBe("error");
+      expect(android.title).toBe("guide.noListTitle");
+      expect(android.steps).toEqual([
+        "guide.noListChromeAndroid",
+        "guide.noListSettings",
+        "guide.androidPerms",
+      ]);
+      expect(android.actions).toContain(transport === "webserial" ? "serial" : "ble");
+      expect(textOf(android)).toMatch(/Open Studio in Google Chrome\. Some Android browsers, such as Yandex Browser/);
+      for (const os of ["windows", "linux", "chromeos"] as const) {
+        const g = guide({ os, transport, reason: "picker-not-shown" });
+        expect(g.steps, os).toEqual(["guide.noListChrome", "guide.noListSettings"]);
+        expect(textOf(g), os).not.toMatch(/Android|Pair the earbuds/);
+      }
+    }
+    expect(guide({ os: "android", reason: "picker-not-shown", bleSupported: false }).actions).toEqual(["serial"]);
+    expect(
+      guide({ os: "android", transport: "webbluetooth", reason: "picker-not-shown", serialSupported: false }).actions,
+    ).toEqual(["ble"]);
   });
 
   it("keeps the reason a transport already attached, and splits the rest by stage", () => {

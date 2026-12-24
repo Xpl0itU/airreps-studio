@@ -189,6 +189,16 @@ const EN = {
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
+  // The browser has the API but ended the request before a list could open
+  "guide.noListTitle": "Your browser didn’t show the device list",
+  "guide.noListSummary":
+    "It ended the search right away, so there was nothing to choose from. Your earbuds are not the problem, and nothing was changed on them.",
+  "guide.noListChromeAndroid":
+    "Open Studio in Google Chrome. Some Android browsers, such as Yandex Browser, don’t show this list.",
+  "guide.noListChrome":
+    "Open Studio in Google Chrome or Microsoft Edge. Some other browsers don’t show this list.",
+  "guide.noListSettings":
+    "Already in Chrome or Edge? Open the site settings from the icon next to the address, make sure Bluetooth and serial ports aren’t blocked for this page, and reload it.",
   // macOS: every browser-side failure leads to the Bridge
   "guide.macPickerTitle": "Earbuds not in the list? Use the macOS Bridge",
   "guide.macPickerSummary":
@@ -2367,6 +2377,15 @@ const ZH: Record<MessageKey, string> = {
     "已连接但不在列表里？那么它们很可能不是悦虎 (TigerBuilder) 耳机。慧联、HR 和 Bluetrum 耳机只会出现在“连接耳机”的列表中。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
+  // 浏览器有此接口，但在列表打开之前就结束了请求
+  "guide.noListTitle": "浏览器没有显示设备列表",
+  "guide.noListSummary": "浏览器立即结束了搜索，因此没有设备可选。这不是耳机的问题，耳机未被做任何改动。",
+  "guide.noListChromeAndroid":
+    "请使用 Google Chrome 打开 Studio。部分安卓浏览器（例如 Yandex 浏览器）不会显示这个列表。",
+  "guide.noListChrome":
+    "请使用 Google Chrome 或 Microsoft Edge 打开 Studio。部分其他浏览器不会显示这个列表。",
+  "guide.noListSettings":
+    "已经在使用 Chrome 或 Edge？请点击地址栏旁的图标打开网站设置，确认本页面的蓝牙和串行端口未被屏蔽，然后重新加载页面。",
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接
   "guide.macPickerTitle": "列表里没有耳机？请使用 macOS 蓝牙桥接",
   "guide.macPickerSummary":

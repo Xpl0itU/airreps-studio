@@ -72,6 +72,7 @@ import {
   detectHostOs,
   isChooserDismissal,
   isIosNavigator,
+  pickerNeverShown,
   probeBluetoothAvailability,
   type BluetoothAvailability,
   type ConnectFailureReason,
@@ -604,6 +605,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             ? `${kind} ${target} (${bleScan} list)`
             : `${kind} ${target}${kind === "webserial" && opts.target === "airoha" ? " (TigerBuilder list)" : ""}`,
       );
+      const startedAt = performance.now();
       let closer: (() => Promise<void>) | null = null;
       // True once a transport is open, so a later failure is a handshake failure.
       let linkOpened = false;
@@ -953,8 +955,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           body: next.info.firmwareVersion ?? undefined,
         });
       } catch (e) {
-        if (isUserCancel(e)) reportLog.event("connect.cancelled", `${kind}: device picker closed without a choice`);
-        else reportLog.error(`connect.${kind}`, errorMessage(e));
+        const closedAfterMs = Math.round(performance.now() - startedAt);
+        const noList = isUserCancel(e) && pickerNeverShown(closedAfterMs, host.os);
+        if (noList) {
+          reportLog.event("connect.no-list", `${kind}: browser ended the request after ${closedAfterMs} ms, no list shown`);
+        } else if (isUserCancel(e)) {
+          reportLog.event("connect.cancelled", `${kind}: device picker closed without a choice`);
+        } else reportLog.error(`connect.${kind}`, errorMessage(e));
         if (closer) {
           try {
             await closer();
@@ -971,10 +978,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           // transport-specific guidance in the Connect panel (see lib/connectGuidance.ts).
           setConnectFailure({
             transport: kind,
-            reason: isUserCancel(e)
-              ? "picker-dismissed"
-              : classifyConnectError(e, linkOpened, host.os),
-            detail: isUserCancel(e) ? "" : errorMessage(e),
+            reason: noList
+              ? "picker-not-shown"
+              : isUserCancel(e)
+                ? "picker-dismissed"
+                : classifyConnectError(e, linkOpened, host.os),
+            detail: noList
+              ? `The browser ended the device request after ${closedAfterMs} ms, before a list could open.`
+              : isUserCancel(e)
+                ? ""
+                : errorMessage(e),
             ...(kind === "webbluetooth" ? { bleScan } : {}),
             ...(serialEntry ? { serialEntry } : {}),
             ...(kind === "webserial" && opts.target === "airoha" ? { serialTbOnly: true } : {}),
