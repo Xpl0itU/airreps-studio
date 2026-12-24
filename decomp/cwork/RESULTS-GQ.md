@@ -400,9 +400,39 @@ a deliberate skip, not an omission.
 **Item 5 net: the shipped build configuration is
 unchanged.**
 
-## §6 Item 6 — allocators
+## §6 Item 6 — allocators (LD_PRELOAD): no winner, stock glibc kept
 
-(pending)
+mimalloc 2.1.7 and the snmalloc shim were built from
+source (neither is packaged on this box) and preloaded
+into the daemon — the only route that reaches Unicorn's
+C allocations, since the Rust `#[global_allocator]`
+does not cover them (research).
+
+Daemon bench (50 pooled run_vma + window generation;
+3 runs each, medians):
+
+| allocator | wall | peak RSS |
+|---|---|---|
+| stock glibc | 6.89 s | 509 MB |
+| mimalloc 2.1.7 | 7.90 s | 508 MB |
+| snmalloc shim | 7.30 s | 511 MB |
+
+Standard-sample e2e passes (one each, daemon peak RSS
+polled via VmHWM): stock 63.2 s / 1,545 MB; mimalloc
+56.4 s / 1,579 MB; snmalloc 50.3 s / 1,569 MB. All three
+e2e passes landed in the fast box-state band described
+in §5, so their absolute times are not comparable to
+the §8 table or cleanly to each other; the bench —
+interleaved, same conditions — is the allocator
+evidence of record, and on it both alternatives are
+SLOWER than glibc with identical RSS (the daemon's
+footprint is page mappings and the wincache, not malloc
+churn). On the e2e passes RSS is +2% for both
+alternatives, the wrong direction on a memory-bound
+box.
+
+**Verdict: keep stock glibc.** Neither allocator is
+adopted; no preload wrapper ships.
 
 ## §7 Item 7 — IPC reality check
 
