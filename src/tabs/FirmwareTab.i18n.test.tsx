@@ -13,7 +13,7 @@ vi.mock("../session", () => ({
 
 const SOURCES = ["src/tabs/FirmwareTab.tsx", "src/components/HuilianExtras.tsx"];
 
-describe("firmware tab and Huilian EQ panel messages are translated", () => {
+describe("firmware tab and Huilian panel messages are translated", () => {
   it("has no English-only toast, status or error literal left in the two files", () => {
     for (const file of SOURCES) {
       const lines = fs.readFileSync(file, "utf8").split("\n");
@@ -34,13 +34,11 @@ describe("firmware tab and Huilian EQ panel messages are translated", () => {
     const en = MESSAGES.en;
     const zh = MESSAGES.zh;
     const added = (Object.keys(en) as MessageKey[]).filter((key) =>
-      /^(?:firmware\.(?:toast|status(?:Starting|Disconnected|Committ|Done|RofsNote|Cancelled)|err|dl|battery(?:Level|ReadAt|MissingDetail|LowDetail|NeedVerified)|yourEarbuds|listAnd)|hlEq\.)/.test(
+      /^firmware\.(?:toast|status(?:Starting|Disconnected|Committ|Done|RofsNote|Cancelled)|err|dl|battery(?:Level|ReadAt|MissingDetail|LowDetail|NeedVerified)|yourEarbuds|listAnd)/.test(
         key,
       ),
     );
-    // 60 on the firmware tab and 22 on the Huilian EQ panel.
-    expect(added.filter((k) => k.startsWith("firmware.")).length).toBe(60);
-    expect(added.filter((k) => k.startsWith("hlEq.")).length).toBe(22);
+    expect(added.length).toBe(60);
     for (const key of added) {
       // A pure "{label} {value}" pattern is the same in both languages.
       if (key === "firmware.batteryLevel") continue;

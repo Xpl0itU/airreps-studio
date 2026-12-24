@@ -151,8 +151,7 @@ export const EN = {
   "connect.step3Body": "Quit FlyCC, StarFun or BullSuper on your phone.",
 
   // Connect guidance: platform- and transport-specific next steps chosen by
-  // lib/connectGuidance.ts, plus the Huilian custom-EQ capability gate (eq.hlCustom*).
-  // Kept together in one block on purpose.
+  // lib/connectGuidance.ts. Kept together in one block on purpose.
   "guide.pickerTitle": "Earbuds not in the list?",
   "guide.whatToTry": "What to try",
   "guide.otherOptions": "Other things to try",
@@ -370,19 +369,6 @@ export const EN = {
   "guide.bleOffTitle": "Web Bluetooth is switched off in this browser",
   "guide.bleOffSummary":
     "This browser has the Web Bluetooth API disabled, so the device list cannot open. Your earbuds are fine.",
-  // Huilian custom-EQ capability gate (Equalizer tab)
-  "eq.presetsOnly": "Presets only",
-  "eq.eyebrowHlPresetsOnly": "10-band curve editor · not sent to these earbuds",
-  "eq.hlCustomChecking": "Checking whether these earbuds support custom EQ…",
-  "eq.hlCustomUnsupportedTitle": "The firmware on these earbuds has no custom EQ",
-  "eq.hlCustomUnsupportedBody":
-    "Some Huilian firmware has a 10-band EQ and some only has presets, even on the same model. Yours reports no custom EQ, so Studio does not send the curve. Use the built-in presets below. The curve editor still works for share codes and Sound Check.",
-  "eq.hlCustomNoAnswerTitle": "The earbuds did not accept the custom EQ",
-  "eq.hlCustomNoAnswerBody":
-    "They stopped answering the custom EQ command, so live preview is paused instead of failing on every change. This model may only support the built-in presets below.",
-  "eq.hlCustomRecheck": "Check again",
-  "eq.hlCustomCapsLost":
-    "The earbuds did not answer when Studio asked which custom EQ settings they accept. Save to Flash needs that list.",
 
   // Device Hero
   "hero.demoSimulated": "Demo · simulated earbuds",
@@ -778,7 +764,6 @@ export const EN = {
   "extras.hrPressSens": "Press sensitivity",
   "extras.hrSensAria": "{side} sensitivity",
   "extras.hrSensDesc": "Higher values are more sensitive (a lighter press registers). Put the buds back in the case and take them out if a sensitivity change doesn’t apply right away.",
-  "extras.hrEqSet": "EQ set to {name}",
   "extras.infoProduct": "Product",
   "extras.infoMaker": "Maker",
   "extras.infoEarbudHw": "Earbud HW",
@@ -867,162 +852,6 @@ export const EN = {
   "dsp.ambientDb": "Ambient {db} dB",
   "dsp.windDetected": "Wind detected",
   "dsp.calmNoWind": "Calm (no wind)",
-
-  // Equalizer Tab
-  "eq.eyebrowHl": "10-band custom EQ · StarFun 0xC0 A3",
-  "eq.eyebrowYfy": "10-band parametric EQ · RACE 0x0E03",
-  "eq.eyebrowBt": "10-band parametric EQ · Bluetrum EQ0# (live, TWS-synced)",
-  "eq.applyBt": "Apply to both buds (live)",
-  "eq.btLiveNote":
-    "Bluetrum EQ runs live in RAM and is synced to both buds over TWS. It resets when the earbuds reboot, so keep your curve here or as a share code. There are no flash slots on this chipset.",
-  "eq.presetNameAria": "Preset name",
-  "eq.peak": "Peak {val} dB",
-  "eq.peakTitle": "Headroom is applied automatically",
-  "eq.onEarbuds": "On earbuds",
-  "eq.notApplied": "Not applied",
-  "eq.dragHint":
-    "Drag a node to move frequency and gain (hold Shift to lock frequency). Double-click a fader to zero it.",
-  "eq.freq": "Freq",
-  "eq.lowShelf": "Low shelf",
-  "eq.peakFilter": "Peak",
-  "eq.highShelf": "High shelf",
-  "eq.filterType": "Filter type",
-  "eq.resetBand": "Reset band",
-  "eq.curatedPresets": "Curated presets",
-  "eq.resetAll": "Reset all",
-  "eq.preset.flat": "Flat",
-  "eq.preset.flatDesc": "Neutral reference with 0 dB across all 10 bands",
-  "eq.preset.airpods-target": "Pro 3 Balanced",
-  "eq.preset.airpods-targetDesc":
-    "Tight sub-bass, clean mids, smooth upper treble",
-  "eq.preset.bass-boost": "Deep Bass",
-  "eq.preset.bass-boostDesc": "Punchy low end without muddying vocals",
-  "eq.preset.vocal": "Vocal Clarity",
-  "eq.preset.vocalDesc": "Forward voices and podcasts, reduced boominess",
-  "eq.preset.v-shape": "Energetic V",
-  "eq.preset.v-shapeDesc": "Lively lows and crisp sparkling highs",
-  "eq.preset.treble-smooth": "Warm & Smooth",
-  "eq.preset.treble-smoothDesc":
-    "Tames harsh sibilance for long listening sessions",
-  "eq.sendEyebrow": "Send to earbuds",
-  "eq.applyAndSave": "Apply & Save",
-  "eq.hrNotice":
-    "Custom 10-band EQ is available on TigerBuilder and Huilian earbuds.",
-  "eq.offlineNotice":
-    "Design freely without earbuds. Connect your earbuds to preview and save it.",
-  "eq.autoPreview": "Auto-preview as you drag",
-  "eq.autoPreviewDesc":
-    "Hear slider changes right away while music plays (temporary until you save).",
-  "eq.previewTemp": "Preview on Earbuds (Temporary)",
-  "eq.liveFailed": "Live EQ failed",
-  "eq.appliedLive": "EQ applied live",
-  "eq.rejectedCurve": "The earbuds did not accept the live preview",
-  "eq.rejectedCurveBody":
-    "Nothing was changed. Play some music and try again, or save the curve to a slot. Saving does not need the preview.",
-  "eq.builtInSoundPreset": "Built-in sound preset",
-  "eq.hlSoundPresetDesc":
-    "Switches the earbuds’ built-in sound profile. A live preview curve stays on top until you put the buds back in the case.",
-  "eq.savePermanently":
-    "Save permanently (stays after putting buds in case)",
-  "eq.slot": "Slot {n}",
-  "eq.saveToBuds": "Save to Buds",
-  "eq.saveFailed": "Save failed",
-  "eq.savedSlot": "Saved permanently to Slot {slot} on both buds",
-  "eq.savedSlotActive":
-    "Saved permanently to Slot {slot} (Preset {preset} active) on both buds",
-  "eq.rejectedSlot": "Earbuds rejected the slot write",
-  "eq.builtInEqPreset": "Built-in EQ preset",
-  "eq.default": "Default",
-  "eq.presetN": "Preset {n}",
-  "eq.presetSwitchFailed": "Preset switch failed",
-  "eq.builtInEqDesc":
-    "Switches between the earbuds’ built-in factory sound profiles (Default = stock tuning). Any temporary preview above overrides it until the buds go back in the case.",
-  "eq.shareEyebrow": "AirReps Discord",
-  "eq.shareTitle": "Share Code",
-  "tuning.eyebrow": "Hearing-based layer",
-  "tuning.title": "Personal Tuning",
-  "tuning.intro": "A short listening test (about 4 minutes) plays quiet tones in each ear. Studio turns the result into a gentle boost where you hear a little less, layered on top of whichever EQ you pick.",
-  "tuning.connectFirst": "Connect your earbuds first, so the result is saved for this pair.",
-  "tuning.start": "Start listening test",
-  "tuning.retake": "Retake test",
-  "tuning.layerOn": "Layer on",
-  "tuning.layerOff": "Layer off",
-  "tuning.summary": "Your layer adds up to {val} dB",
-  "tuning.measured": "Measured {date}",
-  "tuning.applyLayer": "Apply Personal Tuning",
-  "tuning.applyLayerDesc": "Adds your layer to the EQ you preview or save to the earbuds.",
-  "tuning.amount": "Amount",
-  "tuning.volumeTitle": "Set a moderate volume first",
-  "tuning.volumeBody": "Put both earbuds in, go somewhere quiet and set your device volume to about half. Play the sample tone: it should be clearly audible but comfortable. Do not change the volume during the test.",
-  "tuning.howItWorks": "You will hear short beeps in one ear at a time. Answer after each one. The beeps get quieter until you can just hear them.",
-  "tuning.sampleTone": "Play sample tone",
-  "tuning.volumeReady": "Volume is set, start",
-  "tuning.progress": "Tone {n} of {total}",
-  "tuning.playing": "Playing",
-  "tuning.listening": "Your answer",
-  "tuning.leftEar": "Left ear",
-  "tuning.rightEar": "Right ear",
-  "tuning.question": "Did you hear the beeps?",
-  "tuning.heard": "I hear it",
-  "tuning.notHeard": "I don't",
-  "tuning.playAgain": "Play again",
-  "tuning.noAudio": "Web Audio is unavailable in this browser.",
-  "tuning.disclaimer": "Not a medical hearing test. The layer only boosts, by at most +{max} dB, and is saved in this browser for the connected earbuds.",
-  "tuning.badge": "+ Personal Tuning",
-  "tuning.badgeTitle": "Your Personal Tuning layer is added to this curve when it is sent to the earbuds",
-  "tuning.noResult": "No tones were heard, so there was nothing to measure. Your previous result was kept. Check the volume and that both earbuds are in, then try again.",
-  "tuning.sessionOnly": "These earbuds don't report an address or serial, so the result can't be saved for this pair. It applies until you disconnect.",
-  "fms.eyebrow": "A/B listening",
-  "fms.title": "Find My Sound",
-  "fms.intro": "Compare two versions of the same music for 10 rounds and pick the one you like. Each pick narrows down your bass, mids, presence and treble until a personal EQ is left.",
-  "fms.source": "Music",
-  "fms.sourceReference": "Reference loop",
-  "fms.sourceFile": "Your track",
-  "fms.noFile": "No file chosen",
-  "fms.chooseFile": "Choose audio file",
-  "fms.fileTooLarge": "That file is too long to load here. Pick a shorter clip (2 minutes or less).",
-  "fms.decodeFailed": "This browser could not read that audio file.",
-  "fms.noSource": "No music to play.",
-  "fms.flatHint": "Tip: set the earbuds to a flat EQ first so they do not colour the comparison.",
-  "fms.start": "Start",
-  "fms.round": "Round {n} of {total}",
-  "fms.dim.bass": "Bass",
-  "fms.dim.mids": "Mids",
-  "fms.dim.presence": "Presence",
-  "fms.dim.treble": "Treble",
-  "fms.nowPlaying": "Playing",
-  "fms.tapToListen": "Tap to listen",
-  "fms.switchHint": "Switch between A and B as often as you like. Both play at matched loudness.",
-  "fms.preferA": "I prefer A",
-  "fms.preferB": "I prefer B",
-  "fms.noDifference": "No difference",
-  "fms.play": "Play",
-  "fms.pause": "Pause",
-  "fms.resultTitle": "Your sound",
-  "fms.yours": "Yours",
-  "fms.flat": "Flat",
-  "fms.again": "Start over",
-  "fms.save": "Use as my EQ",
-  "fms.saveHint": "Loads it into the editor above as your own curve. Preview it live or save it to an earbud slot like any custom EQ.",
-  "fms.presetName": "Find My Sound",
-  "fms.savedToast": "Loaded “{name}” into the editor",
-  "eq.shareDesc":
-    "Post your curve in the AirReps Discord as a single line. Anyone can paste it here to load the exact same 10 bands.",
-  "eq.shareCodeCopied": "Share code copied",
-  "eq.sharesAs":
-    "Shares as “{name}”, all 10 bands with frequency, gain, Q and on/off.",
-  "eq.importCode": "Import share code or AutoEQ .txt",
-  "eq.loadedToast": "Loaded “{name}”",
-  "eq.importModalTitle": "Import EQ curve",
-  "eq.loadCurve": "Load curve",
-  "eq.pastePrompt": "Paste an",
-  "eq.pastePromptAutoEq": "code or AutoEQ / Squiglink .txt filters:",
-  "eq.uploadTxt": "Upload .txt",
-  "eq.autoeqDetected": "AutoEQ / EqualizerAPO ({count} bands)",
-  "eq.autoeqPreamp": "Preamp {val} (auto-headroom handles clipping on buds)",
-  "eq.autoeqTruncated": "Loaded first 10 filters ({dropped} omitted)",
-  "eq.autoeqSkipped": "Skipped {count} unsupported filter(s)",
-  "eq.fileTooLarge": "File is too large (max 128 KB for EQ text files).",
 
   // Identity Tab
   "identity.passportEyebrow": "Device passport",
@@ -1938,34 +1767,6 @@ export const EN = {
     "{levels}. Both buds need a verified reading before flashing.",
   "firmware.listAnd": " and ",
 
-  // Huilian custom EQ flash panel and preset picker (Equalizer tab)
-  "hlEq.preGainFailed": "Pre-gain update failed",
-  "hlEq.readSavedFailed": "Could not read saved EQ",
-  "hlEq.readCurveToast": "Read {n}-band curve from earbud flash",
-  "hlEq.readCurveBody": "Pre-gain {gain} dB · {bytes} bytes",
-  "hlEq.saveFlashFailed": "Save to earbud flash failed",
-  "hlEq.saveFlashDone":
-    "Saved custom EQ to earbud flash ({bytes} B in {packets} packets)",
-  "hlEq.preGainTitle": "Pre-Gain · param 0xDD",
-  "hlEq.preGainAria": "Custom EQ pre-gain",
-  "hlEq.flashEyebrow": "Earbud Flash EQ · commands 0x93, 0x94, 0xA4",
-  "hlEq.checkingSaved": "Checking saved curve…",
-  "hlEq.savedInFlash": "Saved in flash:",
-  "hlEq.bands": "{n} bands",
-  "hlEq.preGainWord": "Pre-gain",
-  "hlEq.noCurve": "No custom curve stored in flash yet.",
-  "hlEq.saveToFlash": "Save to Flash",
-  "hlEq.flashHelp":
-    "Writes the 10-band curve above into the earbuds’ SLEQ flash storage so it survives reboots and activates the Custom preset.",
-  "hlEq.presetEyebrow": "Earbud EQ preset · commands 0x90 & 0xA0",
-  "hlEq.presetLabel": "Earbud EQ preset",
-  "hlEq.presetFallback": "Preset {id}",
-  "hlEq.presetSwitchFailed": "Preset switch failed",
-  "hlEq.customActive":
-    "Custom is active: the 10-band curve above is what you hear.",
-  "hlEq.pickCustom":
-    "Pick Custom to make the 10-band curve above the active EQ.",
-
   // Pre-flash settings backup & restore
   // Restore settings after a firmware update (PostFlashRestore)
   "postFlashRestore.title": "Restore your settings",
@@ -2195,12 +1996,6 @@ export const EN = {
   "setup.cap.firmwareDesc": "Check for and install firmware for this model.",
   "setup.cap.personalSound": "Personalise your sound",
   "setup.cap.personalSoundDesc": "Last step: tune the EQ to your ears in the Equalizer tab.",
-
-  // EQ best match
-  "eq.bestMatch": "Best match",
-  "eq.bestMatchHint": "Presets ranked by how close their shape is to your current curve. Overall volume differences are ignored.",
-  "eq.matchPct": "{pct}%",
-  "eq.bestMatchAria": "Best match {rank}: {name}, {pct}% match. Load this preset.",
 
   // A section crashed or could not be loaded
   "crash.title": "This section stopped working",

@@ -16,8 +16,6 @@ import {
 } from "lucide-react";
 import { asHr, useSession } from "../session";
 import {
-  HR_EQ_CUSTOM_ID,
-  HR_EQ_PRESETS,
   HR_PRO_GESTURE_OPTIONS,
   HR_TAP_GESTURE_OPTIONS,
   decodeAncCycleMask,
@@ -39,11 +37,6 @@ import {
 import { BudGlyph } from "./Earbuds";
 import { cx } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
-
-const EQ_OPTIONS: SelectOption<number>[] = HR_EQ_PRESETS.map((p) => ({
-  value: p.id,
-  label: p.label,
-}));
 
 const PRO_KEY_OPTIONS: SelectOption<number>[] = HR_PRO_GESTURE_OPTIONS.map(
   (o) => ({ value: o.value, label: o.label }),
@@ -241,10 +234,6 @@ export function HrExtras() {
   };
 
   const keyOptions = info.isTapLayout ? TAP_KEY_OPTIONS : PRO_KEY_OPTIONS;
-  const eqOptions: SelectOption<number>[] =
-    settings.eqPreset === HR_EQ_CUSTOM_ID
-      ? [{ value: HR_EQ_CUSTOM_ID, label: "Custom (from earbuds)" }, ...EQ_OPTIONS]
-      : EQ_OPTIONS;
 
   const showAncCycle =
     !info.isTapLayout &&
@@ -330,30 +319,9 @@ export function HrExtras() {
       <Card
         className={cx("min-w-0", info.supportsAnc ? "lg:col-span-5" : "lg:col-span-12")}
         icon={SlidersHorizontal}
-        eyebrow="BullSuper AT · CH / CK / CL / CO"
+        eyebrow="BullSuper AT · CK / CL / CO"
         title={t("extras.hrAudioExtrasTitle")}
       >
-        <div className="mb-4">
-          <div className="eyebrow mb-2">{t("eq.builtInEqPreset")} · AT+CH=</div>
-          <Select
-            label={t("eq.builtInEqPreset")}
-            value={settings.eqPreset}
-            options={eqOptions}
-            pending={pending.hrEq}
-            onChange={(id) => {
-              if (id === HR_EQ_CUSTOM_ID) return;
-              void write(
-                "hrEq",
-                { eqPreset: id },
-                (hr) => hr.setEqPreset(id),
-                t("extras.hrEqSet", {
-                  name: HR_EQ_PRESETS[id]?.label ?? `#${id}`,
-                }),
-              );
-            }}
-          />
-        </div>
-
         <div className="divide-y divide-line border-t border-line">
           <ToggleRow
             icon={Gamepad2}

@@ -32,8 +32,8 @@ describe("i18n dictionary & helpers", () => {
   });
 
   it("interpolates parameters and falls back cleanly on unknown locale or key", () => {
-    expect(translate("en", "eq.slot", { n: 2 })).toBe("Slot 2");
-    expect(translate("zh", "eq.slot", { n: 2 })).toBe("槽位 2");
+    expect(translate("en", "sound.saveToSlot", { n: 2 })).toBe("Save to slot 2");
+    expect(translate("zh", "sound.saveToSlot", { n: 2 })).toBe("保存到槽位 2");
 
     // Unknown locale falls back to en
     expect(
@@ -134,11 +134,10 @@ describe("i18n dictionary & helpers", () => {
     expect(translate("zh", "extras.infoCharging", { sides: "L / R" })).toBe("充电中 L / R");
   });
 
-  it("says a refused EQ preview is not a refused curve, and that saving still works", () => {
+  it("says a refused preview changed nothing, and offers a slot instead", () => {
     for (const locale of ["en", "zh"] as const) {
-      const body = translate(locale, "eq.rejectedCurveBody");
-      expect(body).toMatch(locale === "en" ? /save the curve to a slot/ : /保存到槽位/);
-      expect(translate(locale, "eq.rejectedCurve")).not.toMatch(/rejected the EQ curve|拒绝了该 EQ/);
+      expect(translate(locale, "sound.refusedFirst")).toMatch(locale === "en" ? /Nothing was changed/ : /没有任何改动/);
+      expect(translate(locale, "sound.refusedSlot")).toMatch(locale === "en" ? /slot 4/ : /槽位 4/);
     }
   });
 
