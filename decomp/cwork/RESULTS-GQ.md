@@ -342,7 +342,63 @@ campaign, so it is named here, not smuggled in.
 
 ## §5 Item 5 — build configuration
 
-(pending)
+**(a) unicorn-engine features: already optimal.**
+Cargo.toml already carries
+`default-features = false, features = ["arch_arm"]` with
+opt-level 3, fat LTO, codegen-units 1, panic = "abort".
+Verified, no change.
+
+**(b) target-cpu: no measurable delta.** Three builds of
+the identical source — generic (shipped), x86-64-v3,
+native — A/B'd on the standard sample (single passes,
+fresh daemons, verdicts and coverage checked identical
+in every run). Steady-state per-record times overlap
+completely (generic passes: 10.6–15.9 s; v3: 11.2–14.3;
+native controlled re-run: 10.7–16.1). As the research
+predicted, rustflags do not cross into the statically
+linked Unicorn C archive, and the Rust fraction is too
+small to move the e2e number. **Verdict: keep generic**
+(portable, and the research's SIGILL warning about
+native on other hardware stands).
+
+Measurement-integrity note: three isolated passes (the
+first native run, the PGO training run, the first
+PGO-use run) showed records 3–6 collapsing to ~4.1–4.7 s
+each (~57–60 s per set vs the usual ~83–101 s), with
+verdicts and coverage still exact. The collapse did not
+reproduce for the same binaries under back-to-back
+control (native re-run: normal band; PGO-use phase-split
+re-run: sem 10.9–14.7 s/record, normal band), and a
+same-binary A/B is the only comparison this box's
+contention leaves standing. The readings are recorded
+here as an unexplained box-state artefact, NOT credited
+to any build variant.
+
+**(c) PGO: the documented workaround works; no gain
+measured.** GL's attempt died in the unicorn-engine-sys
+build script. With the research's W1 recipe — `--target
+x86_64-unknown-linux-gnu` (so RUSTFLAGS stay out of the
+host build scripts), absolute profile directory,
+separate target dir — the instrumented build completed
+(3m09s), a training pass over the standard sample
+produced profiles, rustc's own llvm-profdata merged
+them, and the profile-use build completed (3m14s). Its
+controlled measurement sits in the same band as generic
+(above). Expected gain was only 5–15% of the Rust
+fraction; on this box that is inside the noise.
+**Verdict: not adopted** (no profile data or flags are
+committed; the recipe is recorded here for a future,
+quieter benchmarking pass). W3 (pre-built libunicorn)
+was not needed — W1 sufficed — and is not attempted.
+
+**(d) BOLT: skipped as a researched verdict.** The
+research puts BOLT's expected gain at ≈0 for
+JIT-dominated workloads (the hot code is Unicorn's
+generated TBs, not the daemon's own text). Recorded as
+a deliberate skip, not an omission.
+
+**Item 5 net: the shipped build configuration is
+unchanged.**
 
 ## §6 Item 6 — allocators
 
