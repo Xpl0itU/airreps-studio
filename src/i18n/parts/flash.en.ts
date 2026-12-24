@@ -11,6 +11,7 @@ export const FLASH_EN = {
   "flash.prepare.second": "Getting the second earbud ready…",
   "flash.prepare.both": "Getting the earbuds ready…",
   "flash.prepare.headset": "Getting the headset ready…",
+  "flash.prepare.connected": "Getting the connected earbud ready…",
   "flash.scan.left": "Checking what is already on the left earbud ({percent}%)…",
   "flash.scan.right": "Checking what is already on the right earbud ({percent}%)…",
   "flash.scan.first": "Checking what is already on the first earbud ({percent}%)…",
@@ -50,6 +51,8 @@ export const FLASH_EN = {
   "flash.write.first": "Writing the update to the first earbud ({done} of {total})…",
   "flash.write.second": "Writing the update to the second earbud ({done} of {total})…",
   "flash.write.headset": "Writing the update to the headset ({done} of {total})…",
+  "flash.write.both": "Writing the update to both earbuds ({done} of {total})…",
+  "flash.write.connected": "Writing the update to the connected earbud ({done} of {total})…",
   "flash.busy.left": "The left earbud is busy. Trying again ({attempt} of {attempts})…",
   "flash.busy.right": "The right earbud is busy. Trying again ({attempt} of {attempts})…",
   "flash.busy.first": "The first earbud is busy. Trying again ({attempt} of {attempts})…",
@@ -66,6 +69,7 @@ export const FLASH_EN = {
   "flash.verify.second": "The second earbud is checking its copy of the update…",
   "flash.verify.both": "Both earbuds are checking their copy of the update…",
   "flash.verify.headset": "The headset is checking its copy of the update…",
+  "flash.verify.connected": "The connected earbud is checking its copy of the update…",
   "flash.away.left":
     "The left earbud lost its connection. Take both earbuds out of the case and keep them close together. Waiting for it to come back…",
   "flash.away.right":
@@ -155,9 +159,9 @@ export const FLASH_EN = {
   "flash.batteryUnknown.headset":
     "The battery level could not be read. Nothing was written. Wake the headset, refresh the battery reading and try again.",
   "flash.batteryLow.both":
-    "The battery is too low ({lowest}%). Nothing was written. Charge both earbuds above {needed}% and start again.",
+    "The battery is too low ({lowest}%). Nothing was written. Charge both earbuds to at least {needed}% and start again.",
   "flash.batteryLow.headset":
-    "The battery is too low ({lowest}%). Nothing was written. Charge the headset above {needed}% and start again.",
+    "The battery is too low ({lowest}%). Nothing was written. Charge the headset to at least {needed}% and start again.",
   "flash.file.tooSmall": "This file is too small to be firmware for these earbuds.",
   "flash.file.withdrawn":
     "This iCloud Connect beta was withdrawn after reports of device problems. Choose a current version from the firmware list.",
@@ -246,4 +250,125 @@ export const FLASH_EN = {
     "Your earbuds did not report which board they have, and Studio does not know this file. Nothing shows that the two belong together.",
   "flash.hr.needsConfirmation":
     "Studio cannot confirm that this file is for your earbuds, and the wrong one can leave them unusable. Nothing was written. Type the board confirmation first.",
+
+  // Huilian earbuds: one earbud per pass, and no room for a second copy
+  "flash.earbud.left": "Left earbud",
+  "flash.earbud.right": "Right earbud",
+  "flash.earbud.both": "Both earbuds",
+  "flash.earbud.connected": "Connected earbud",
+  "flash.hl.checking": "Checking the firmware file and the earbuds…",
+  "flash.hl.restarting.left":
+    "The update is on the left earbud and passed its check. Restarting it…",
+  "flash.hl.restarting.right":
+    "The update is on the right earbud and passed its check. Restarting it…",
+  "flash.hl.restarting.connected":
+    "The update is on the connected earbud and passed its check. Restarting it…",
+  "flash.hl.restarting.both":
+    "The update is on both earbuds and passed its check. Restarting them…",
+  "flash.hl.done.left":
+    "The update is on the left earbud, and it is restarting. Reconnect when it is back, then install the same file on the right earbud.",
+  "flash.hl.done.right":
+    "The update is on the right earbud, and it is restarting. Reconnect when it is back, then install the same file on the left earbud.",
+  "flash.hl.done.connected":
+    "The update is on the connected earbud, and it is restarting. Reconnect when it is back, then install the same file on the other earbud.",
+  "flash.hl.done.both":
+    "The update is on both earbuds, and they are restarting. Put both in the case and close the lid for 5 seconds.",
+  "flash.hl.doneUnconfirmed.left":
+    "The update is on the left earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the right earbud.",
+  "flash.hl.doneUnconfirmed.right":
+    "The update is on the right earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the left earbud.",
+  "flash.hl.doneUnconfirmed.connected":
+    "The update is on the connected earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the other earbud.",
+  "flash.hl.doneUnconfirmed.both":
+    "The update is on both earbuds and passed its check. The restart was not confirmed. Reconnect to check the version.",
+
+  // Huilian earbuds: why an update did not start or stopped
+  "flash.hl.cancelled": "The update was cancelled. Nothing was written.",
+  "flash.hl.partway.left":
+    "The update stopped partway. The left earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.partway.right":
+    "The update stopped partway. The right earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.partway.connected":
+    "The update stopped partway. The connected earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.partway.both":
+    "The update stopped partway. The earbuds may not start normally until the update is finished. Keep both out of the case, reconnect and install the same file again.",
+  "flash.hl.checkFailed.left":
+    "The copy on the left earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.checkFailed.right":
+    "The copy on the right earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.checkFailed.connected":
+    "The copy on the connected earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+  "flash.hl.checkFailed.both":
+    "The copy on the earbuds did not pass its check. They may not start normally until the update is finished. Keep both out of the case, reconnect and install the same file again.",
+  "flash.hl.notRestarted.left":
+    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+  "flash.hl.notRestarted.right":
+    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+  "flash.hl.notRestarted.connected":
+    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+  "flash.hl.notRestarted.both":
+    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case, close the lid for 5 seconds, then reconnect and check the version.",
+  "flash.hl.otherDevice":
+    "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
+  "flash.hl.missing.left":
+    "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
+  "flash.hl.missing.right":
+    "The right earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
+  "flash.hl.missing.both":
+    "Neither earbud reports its battery. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
+  "flash.hl.inCase":
+    "An earbud is still charging in the case. Nothing was written. Take both earbuds out and start again.",
+  "flash.hl.noUpdates":
+    "These earbuds report that they do not take updates over Bluetooth. Nothing was written.",
+  "flash.hl.noUpdateReply":
+    "The earbuds did not say whether they take updates over Bluetooth, so the update did not start. Nothing was written. Reconnect and try again.",
+  "flash.hl.notAnUpFile":
+    "This is not a firmware file for Huilian earbuds. Choose a file that ends in .up.",
+
+  // Huilian earbuds: does this file belong on these earbuds?
+  "flash.hl.layout.ok": "The memory layout of your earbuds matches this file.",
+  "flash.hl.layout.other":
+    "This file is for earbuds with a different memory layout. Installing it would leave yours unusable. Choose a version for your model.",
+  "flash.hl.layoutUnreadable":
+    "Studio could not read the memory layout of your earbuds, so it cannot check that this file fits. Nothing was written. Keep both earbuds out of the case, reconnect and try again. If it keeps happening, send a problem report.",
+  "flash.hl.model.ok": "This file is for your model ({model}).",
+  "flash.hl.chip.ok": "This file is for the chip in your earbuds ({chip}).",
+  "flash.hl.chip.notReported":
+    "This file is for the {chip} chip. Your earbuds did not report which chip they have.",
+  "flash.hl.chip.other":
+    "This file is for the {chip} chip. Your earbuds only report the product code {earbudChip}.",
+  "flash.hl.file.ok": "The file is complete and undamaged.",
+  "flash.hl.version.ok": "The firmware on your earbuds ({version}) can take this update.",
+  "flash.hl.version.tooOld":
+    "The firmware on your earbuds ({version}) is too old for this update. Nothing was written.",
+  "flash.hl.version.unknown":
+    "Studio cannot tell whether the firmware on your earbuds can take this update. Nothing was written.",
+
+  // Huilian earbuds: the EQ calibration the factory stored on them
+  "flash.hl.eq.saving": "Reading the EQ calibration of your earbuds, so the update can keep it…",
+  "flash.hl.eq.interrupted":
+    "The EQ calibration cannot be kept, because the earbuds are still waiting for an interrupted update. The one in the file will be used.",
+  "flash.hl.eq.notOnEarbuds":
+    "Studio found no EQ calibration on the earbuds, so there is none to keep. The one in the file will be used.",
+  "flash.hl.eq.notInFile":
+    "This file has no place for an EQ calibration, so the one on your earbuds cannot be kept.",
+  "flash.hl.eq.noFit":
+    "The EQ calibration of your earbuds does not fit into this file. Nothing was written. Install without keeping it, or choose another version.",
+  "flash.hl.eq.unreadable":
+    "The EQ calibration on the earbuds could not be read without errors. Nothing was written. Try again, or install without keeping it.",
+
+  // Reading firmware from the earbuds. This never writes.
+  "flash.read.layout": "Reading the memory layout of the earbuds…",
+  "flash.read.layoutDone": "The memory layout was read.",
+  "flash.read.sounds": "Reading the voice prompts and the EQ calibration…",
+  "flash.read.everything": "Reading the whole firmware…",
+  "flash.read.cancelled": "Reading was cancelled. Nothing on the earbuds was changed.",
+  "flash.read.linkDropped":
+    "The Bluetooth link dropped while Studio was reading. Nothing on the earbuds was changed. Reconnect and try again.",
+  "flash.read.noAnswer":
+    "The earbuds stopped answering while Studio was reading. Nothing on them was changed. Reconnect and try again.",
+  "flash.read.badReply":
+    "The earbuds sent an answer Studio does not understand, so it stopped reading. Nothing on them was changed. Reconnect and try again.",
+  "flash.read.noSounds":
+    "The earbuds do not list a separate area for voice prompts and EQ. Read the whole firmware instead.",
 } as const;

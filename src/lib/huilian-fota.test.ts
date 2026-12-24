@@ -30,7 +30,9 @@ import {
   readHuilianLivePartitionTable,
   type HuilianOtaProgress,
 } from "./huilianFota";
+import { saying } from "./testing/flashLines";
 import { isCatalogEntryCompatible } from "./fota";
+import type { Refusal } from "./flashText";
 import { COMMUNITY_FIRMWARES } from "./models";
 
 async function demoUpBytes(opts?: {
@@ -40,6 +42,8 @@ async function demoUpBytes(opts?: {
   const file = await buildDemoHuilianUpPackage(opts);
   return new Uint8Array(await file.arrayBuffer());
 }
+
+const keysOf = (pre: { refusals: Refusal[] }) => pre.refusals.map((r) => r.text.key);
 
 describe("Huilian (StarFun) .up package parser & validator", () => {
   it("parses a valid .up image with partitions, CRC-16/CCITT, and SHA-256", async () => {
@@ -67,8 +71,8 @@ describe("Huilian (StarFun) .up package parser & validator", () => {
   });
 
   it("rejects truncated files, wrong magic headers, and corrupted partition tables", async () => {
-    await expect(parseHuilianUpPackage(new Uint8Array(100))).rejects.toThrow(
-      /too small/i,
+    await expect(parseHuilianUpPackage(new Uint8Array(100))).rejects.toEqual(
+      saying("flash.hl.notAnUpFile", "100 bytes"),
     );
 
     const badMagic = await demoUpBytes({ firmwareKb: 2 });
@@ -180,9 +184,9 @@ describe("Huilian OTA preflight safety checks", () => {
       await c.handshakeAndRead();
       const pre = await checkHuilianOtaPreflight(c);
       expect(pre.ok).toBe(false);
-      expect(pre.reasons.join(" ")).toMatch(/Battery too low/i);
+      expect(keysOf(pre)).toEqual(["flash.batteryLow.both"]);
       const raw = await demoUpBytes({ firmwareKb: 1 });
-      await expect(flashHuilianOta(c, raw)).rejects.toThrow(/Battery too low/i);
+      await expect(flashHuilianOta(c, raw)).rejects.toEqual(saying("flash.batteryLow.both", "L: 35%, R: 80%"));
       await c.close();
     }
 
@@ -195,7 +199,7 @@ describe("Huilian OTA preflight safety checks", () => {
       const pre = await checkHuilianOtaPreflight(c);
       expect(pre.ok).toBe(false);
       expect(pre.rightConnected).toBe(false);
-      expect(pre.reasons.join(" ")).toMatch(/Right bud not detected/i);
+      expect(keysOf(pre)).toEqual(["flash.hl.missing.right"]);
       await c.close();
     }
 
@@ -208,7 +212,7 @@ describe("Huilian OTA preflight safety checks", () => {
       const pre = await checkHuilianOtaPreflight(c);
       expect(pre.ok).toBe(false);
       expect(pre.rightCharging).toBe(true);
-      expect(pre.reasons.join(" ")).toMatch(/charging case/i);
+      expect(keysOf(pre)).toEqual(["flash.hl.inCase"]);
       await c.close();
     }
 
@@ -234,7 +238,7 @@ describe("Huilian OTA preflight safety checks", () => {
       expect(pre.ok).toBe(false);
       expect(pre.otaSupported).toBe(false);
       const raw = await demoUpBytes({ firmwareKb: 1 });
-      await expect(flashHuilianOta(c, raw)).rejects.toThrow(/OTA unsupported/i);
+      await expect(flashHuilianOta(c, raw)).rejects.toEqual(saying("flash.hl.noUpdates", "status 0x0"));
       await c.close();
     }
 
@@ -270,9 +274,9 @@ describe("Huilian OTA full flash state machine", () => {
     });
 
     expect(res.activeSide).toBe(HUILIAN_OTA_SIDE.LEFT);
-    expect(res.sideLabel).toBe("Left bud");
+    expect(res.earbud).toBe("left");
     expect(res.version).toBe("261212");
-    expect(res.rebooted).toBe(true);
+    expect(res.restart).toBe("acknowledged");
     expect(res.needsSecondBudPass).toBe(true);
     expect(stages).toEqual([
       "preflight",
@@ -314,7 +318,7 @@ describe("Huilian OTA full flash state machine", () => {
     });
 
     expect(res.version).toBe("261215");
-    expect(res.rebooted).toBe(true);
+    expect(res.restart).toBe("acknowledged");
     // 2 extra retries on chunk 0 echo mismatch + original writes
     expect(t.otaWrittenChunks.length).toBe(res.chunksSent + 2);
     await c.close();
@@ -328,7 +332,7 @@ describe("Huilian OTA full flash state machine", () => {
       const c = new HuilianClient(t);
       await c.handshakeAndRead();
       const raw = await demoUpBytes({ firmwareKb: 1 });
-      await expect(flashHuilianOta(c, raw)).rejects.toThrow(/multipoint/i);
+      await expect(flashHuilianOta(c, raw)).rejects.toEqual(saying("flash.hl.otherDevice"));
       await c.close();
     }
 
@@ -339,8 +343,8 @@ describe("Huilian OTA full flash state machine", () => {
       const c = new HuilianClient(t);
       await c.handshakeAndRead();
       const raw = await demoUpBytes({ firmwareKb: 1 });
-      await expect(flashHuilianOta(c, raw)).rejects.toThrow(
-        /CRC-16 verification failed/i,
+      await expect(flashHuilianOta(c, raw)).rejects.toEqual(
+        saying("flash.hl.checkFailed.left", "status 0x2"),
       );
       await c.close();
     }
@@ -364,7 +368,7 @@ describe("Huilian OTA full flash state machine", () => {
           }
         },
       }),
-    ).rejects.toThrow(/aborted|cancelled/i);
+    ).rejects.toEqual(saying("flash.hl.partway.left"));
 
     // Ensure the index table chunk (at indexPosition) was never written
     expect(
@@ -412,12 +416,12 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
     const tonePart = parsed.partitions.find((p) => p.tag === "TONE")!;
     const badTone = clean.slice();
     badTone[256 + tonePart.offset + 10] ^= 0x55;
-    await expect(parseHuilianUpPackage(badTone)).rejects.toThrow(/Partition CRC-16 mismatch on TONE/i);
+    await expect(parseHuilianUpPackage(badTone)).rejects.toThrow(/CRC-16 mismatch on TONE/i);
 
     // 6. Corrupt outer CONFIG@0x14 CRC only
     const badOuterCrc = clean.slice();
     badOuterCrc[0x14] ^= 0x01;
-    await expect(parseHuilianUpPackage(badOuterCrc)).rejects.toThrow(/Outer CONFIG CRC-16 mismatch/i);
+    await expect(parseHuilianUpPackage(badOuterCrc)).rejects.toThrow(/CONFIG CRC-16 mismatch/i);
   });
 
   it("enforces StarFun 50% battery floor and isVersionDateOk() date floor", async () => {
@@ -430,7 +434,10 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
       await c.handshakeAndRead();
       const pre = await checkHuilianOtaPreflight(c);
       expect(pre.ok).toBe(false);
-      expect(pre.reasons.join(" ")).toMatch(/at least 50%/i);
+      expect(pre.refusals[0].text).toEqual({
+        key: "flash.batteryLow.both",
+        params: { lowest: 45, needed: 50 },
+      });
       t.setState(0x09, new Uint8Array([50, 50, 80]));
       const preOk = await checkHuilianOtaPreflight(c);
       expect(preOk.ok).toBe(true);
@@ -554,7 +561,7 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
         expectedChipModel: "SL6801",
         expectedDeviceVersion: "2312191611",
       }),
-    ).rejects.toThrow(/Partition layout mismatch/i);
+    ).rejects.toEqual(saying("flash.hl.layout.other"));
 
     // 2. Switch live table to matching 2 MB layout, test product_mode & 377H3 chip lock
     t.setDemoPartitionTable({
@@ -579,7 +586,10 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
     });
     expect(badMode.ok).toBe(false);
     expect(badMode.productModeOk).toBe(false);
-    expect(badMode.productModeDetail).toMatch(/Product mode mismatch/i);
+    expect(badMode.gates.productMode.text).toEqual({
+      key: "flash.model.wrong",
+      params: { file: "H2S Ultra", device: "H2SPro" },
+    });
 
     // 377H3 chip lock blocked
     const badChip377 = checkHuilianSafetyGates({
@@ -591,7 +601,7 @@ describe("Huilian brick-proof container CRC, safety gates, C0 83 reader & dumper
     });
     expect(badChip377.ok).toBe(false);
     expect(badChip377.chipLockOk).toBe(false);
-    expect(badChip377.chipLockDetail).toMatch(/Chip lock blocked/i);
+    expect(badChip377.gates.chipLock.text.key).toBe("flash.file.wrongChip");
 
     // Matching 2 MB + H2S Ultra + SL6801 + valid date passes all gates!
     const allGood = checkHuilianSafetyGates({
