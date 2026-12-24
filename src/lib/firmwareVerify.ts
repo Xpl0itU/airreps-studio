@@ -26,6 +26,7 @@ import {
   COMMUNITY_FIRMWARES,
   type CommunityFirmwareEntry,
   SUPPORTED_MODELS,
+  replacementFor,
 } from "./models";
 
 const YFY_NVKEY_FW_VERSION = 0xfc06;
@@ -327,7 +328,10 @@ export async function verifyInstalledFirmware(
         : `Verified stock firmware (${matchedEntry.version}).`;
     } else if (matchedEntry.tester) {
       status = "tester-build";
+      const newer = replacementFor(matchedEntry);
       detail = `Verified test build (${matchedEntry.version}).${
+        newer ? ` A newer test build is in the catalog: ${newer.version}.` : ""
+      }${
         latestRecommended ? ` To go back, flash ${latestRecommended.version}.` : ""
       }`;
     } else if (latestRecommended && matchedEntry.id === latestRecommended.id) {

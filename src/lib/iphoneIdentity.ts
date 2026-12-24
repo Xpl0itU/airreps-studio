@@ -435,15 +435,15 @@ export function isS865UltraFirmware(
 }
 
 /**
- * True for S705 ULTRA v1.7.0 and the test builds made from it (`v1.7T1`), which load the identity
- * records with the same code. On official 705.59 the switch alone leaves the earbuds half
+ * True for S705 ULTRA v1.7.0 and later, test builds included (`v1.7T1`, `v1.8T1`): they all load the
+ * identity records with the same code. On official 705.59 the switch alone leaves the earbuds half
  * changed: `0xFB00` is on, but Bluetooth still describes a device that is not from Apple.
  */
-export function isS705UltraV17Firmware(
+export function isS705RepairableUltra(
   firmwareVersion: string | null | undefined,
   partnerFirmwareVersion?: string | null,
 ): boolean {
-  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.7(\.0|T\d+)\b/i.test(v.trim());
+  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.[78](\.\d+|T\d+)\b/i.test(v.trim());
   if (!isUltra(firmwareVersion ?? "")) return false;
   return !partnerFirmwareVersion?.trim() || isUltra(partnerFirmwareVersion);
 }
@@ -453,7 +453,7 @@ function repairFirmwareOk(input: {
   firmwareVersion: string | null | undefined;
   partnerFirmwareVersion?: string | null;
 }): boolean {
-  const check = input.project === "S705" ? isS705UltraV17Firmware : isS865UltraFirmware;
+  const check = input.project === "S705" ? isS705RepairableUltra : isS865UltraFirmware;
   return check(input.firmwareVersion, input.partnerFirmwareVersion);
 }
 
@@ -588,12 +588,12 @@ export async function enableAppleMode(
     );
   }
 
-  // On the S705 both buds must say that they run ULTRA v1.7: official firmware takes the
+  // On the S705 both buds must say that they run ULTRA v1.7 or later: official firmware takes the
   // switch only halfway.
   if (input.project === "S705") {
     stopIfAsked();
     const partner = await readPartnerFirmware(io, options);
-    if (!partner || !isS705UltraV17Firmware(input.firmwareVersion, partner)) {
+    if (!partner || !isS705RepairableUltra(input.firmwareVersion, partner)) {
       throw new Error(
         partner
           ? "The partner earbud runs different firmware. Flash ULTRA v1.7.0 on both earbuds first."

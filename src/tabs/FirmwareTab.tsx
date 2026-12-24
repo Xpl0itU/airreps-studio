@@ -90,7 +90,7 @@ import { rememberMaxLayout } from "../maxLayoutStore";
 import { rememberTesterInstall } from "../testerResultStore";
 import { openReport } from "../report/store";
 import {
-  COMMUNITY_FIRMWARES,
+  OFFERED_FIRMWARES,
   INFO_FIRMWARE_ADVISORIES,
   SUPPORTED_MODELS,
   isWithheldFirmwareSha,
@@ -628,7 +628,7 @@ export function FirmwareTab() {
           ? "Bluetrum"
           : null);
   const catalogModels = Array.from(
-    new Set(COMMUNITY_FIRMWARES.map((f) => f.modelId)),
+    new Set(OFFERED_FIRMWARES.map((f) => f.modelId)),
   );
   const isEntryCompatible = (entry: CommunityFirmwareEntry): boolean => {
     const model = modelOf(entry.modelId);
@@ -643,14 +643,14 @@ export function FirmwareTab() {
       entryHuilianProductMode: entry.huilianProductMode,
     });
   };
-  const visibleCatalog = COMMUNITY_FIRMWARES.filter((fw) => {
+  const visibleCatalog = OFFERED_FIRMWARES.filter((fw) => {
     if (connectedFilterLabel && modelFilter === "all")
       return isEntryCompatible(fw);
     if (modelFilter !== "all") return fw.modelId === modelFilter;
     return true;
   });
   const otherModelCount = connectedFilterLabel
-    ? COMMUNITY_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
+    ? OFFERED_FIRMWARES.filter((fw) => !isEntryCompatible(fw)).length
     : 0;
   const recommendedCatalog = visibleCatalog.filter((fw) => fw.recommended);
   const officialCatalog = visibleCatalog.filter(

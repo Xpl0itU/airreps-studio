@@ -9,7 +9,7 @@ import {
   enableAppleMode,
   identityRules,
   iphoneIdentityCheckApplies,
-  isS705UltraV17Firmware,
+  isS705RepairableUltra,
   isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
@@ -822,14 +822,15 @@ describe("Pro 2 V5.3 TB (S705)", () => {
   });
 
   it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {
-    expect(isS705UltraV17Firmware(V170, V170)).toBe(true);
-    // A test build made from it loads the records with the same code.
-    const T1 = "V310.1.705.59.ULTRA.v1.7T1";
-    expect(isS705UltraV17Firmware(T1, T1)).toBe(true);
-    expect(canRepairAppleModeOn("S705", T1)).toBe(true);
-    expect(identityRules("S705", T1).fillsGaps).toBe(true);
+    expect(isS705RepairableUltra(V170, V170)).toBe(true);
+    // Test builds made from it load the records with the same code.
+    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1"]) {
+      expect(isS705RepairableUltra(t, t), t).toBe(true);
+      expect(canRepairAppleModeOn("S705", t), t).toBe(true);
+      expect(identityRules("S705", t).fillsGaps, t).toBe(true);
+    }
     for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", ""]) {
-      expect(isS705UltraV17Firmware(v), v).toBe(false);
+      expect(isS705RepairableUltra(v), v).toBe(false);
       const { io, writes } = pair(bud(OFF, v), bud(OFF));
       await expect(enableAppleMode(io, { project: "S705", firmwareVersion: v }, FAST), v).rejects.toThrow(/ULTRA/);
       expect(writes).toEqual([]);
