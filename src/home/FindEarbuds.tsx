@@ -97,7 +97,7 @@ export function FindButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button icon={BellRing} className="home-action" onClick={() => setOpen(true)}>
+      <Button icon={BellRing} className="!px-2" onClick={() => setOpen(true)}>
         {t("home.find.button")}
       </Button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("home.find.title")}>
@@ -111,7 +111,7 @@ export function ShareButton() {
   const { t } = useI18n();
   const { setQcOpen } = useSession();
   return (
-    <Button icon={Share2} className="home-action" onClick={() => setQcOpen(true)}>
+    <Button icon={Share2} className="!px-2" onClick={() => setQcOpen(true)}>
       {t("home.share")}
     </Button>
   );

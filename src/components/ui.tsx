@@ -763,7 +763,7 @@ export function Subpage({
     <div className="subpage grid min-w-0 grid-cols-1 gap-3 sm:gap-5">
       <header>
         {onBack && (
-          <button type="button" className="btn btn-ghost -ms-3 mb-1 !h-10 !px-2.5" onClick={onBack}>
+          <button type="button" className="btn btn-ghost -ms-3 -mt-1.5 !h-10 !px-2.5" onClick={onBack}>
             <ChevronLeft size={18} aria-hidden className="rtl:rotate-180" /> {backLabel ?? t("common.back")}
           </button>
         )}

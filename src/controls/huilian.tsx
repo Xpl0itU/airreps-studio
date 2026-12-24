@@ -293,7 +293,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       key: "hearing",
       group: "hearing",
       icon: HeartPulse,
-      titleKey: "controls2.group.hearing",
+      titleKey: "controls2.hearing.title",
       keywordsKey: "controls2.find.hearing",
       value: "",
       control: { kind: "custom", bare: true, body: <HearingHelp key={session.id} session={session} /> },

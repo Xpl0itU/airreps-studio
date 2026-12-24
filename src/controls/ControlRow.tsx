@@ -37,7 +37,8 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
   const unread = isUnread(item);
   const disabled = item.disabled || unread;
   const notReported = <span className="flex-none text-[13px] text-ink-3">{t("common.notReported")}</span>;
-  const stack = control.kind === "custom" || (control.kind === "choice" && !control.list);
+  const buttons = control.kind === "choice" && !control.list;
+  const stack = control.kind === "custom" || buttons;
 
   let body: ReactNode = null;
   if (control.kind === "switch") {
@@ -82,15 +83,18 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
     );
   } else if (control.kind === "choice") {
     body = (
-      <Segmented
-        label={title}
-        options={control.options}
-        value={control.value}
-        tall={control.tall}
-        pending={busy}
-        disabled={disabled}
-        onChange={control.set}
-      />
+      <>
+        <Segmented
+          label={title}
+          options={control.options}
+          value={control.value}
+          tall={control.tall}
+          pending={busy}
+          disabled={disabled}
+          onChange={control.set}
+        />
+        {item.help && <div className="text-[13px] leading-snug text-ink-3">{item.help}</div>}
+      </>
     );
   } else if (control.kind === "custom") {
     body = control.body;
@@ -115,7 +119,8 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
             <DoneMark markKey={item.key} />
           </>
         }
-        help={item.help}
+        // Often about the option that is picked, so for buttons it comes after them.
+        help={buttons ? undefined : item.help}
         tech={item.tech}
         stack={stack}
       >

@@ -1,6 +1,5 @@
 import { useControlItems } from "../controls/useControlItems";
 import { describeSession } from "../deviceView";
-import { cx } from "../util";
 import { canChime, FindButton, FindCard, ShareButton } from "../home/FindEarbuds";
 import { FirmwareCard, SoundCard } from "../home/cards";
 import { Stage } from "../home/Stage";
@@ -29,7 +28,7 @@ export function HomeTab() {
             <FindCard />
           </div>
         )}
-        <div className={cx("home-actions grid gap-3", chime && "max-lg:grid-cols-2")}>
+        <div className="home-actions grid gap-3 max-lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
           {chime && (
             <div className="grid lg:hidden">
               <FindButton />

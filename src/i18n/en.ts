@@ -561,7 +561,6 @@ export const EN = {
   "extras.hearingSplitLr": "Set each ear separately",
   "extras.hearingPutBothIn": "Put both earbuds in your ears to hear the changes.",
   "extras.hearingSwitchTrans": "Switch to Transparency",
-  "extras.hearingCustomTrans": "Hearing help",
   "extras.hearingConvBoost": "Conversation boost",
   "extras.hearingConvBoostDesc": "Focuses on the person in front of you.",
   "extras.hearingTuningProfile": "Sound character",

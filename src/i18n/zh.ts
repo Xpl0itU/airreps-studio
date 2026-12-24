@@ -546,7 +546,6 @@ export const ZH: Record<MessageKey, string> = {
   "extras.hearingSplitLr": "左右耳分别设置",
   "extras.hearingPutBothIn": "请佩戴双耳以听到变化。",
   "extras.hearingSwitchTrans": "切换至通透模式",
-  "extras.hearingCustomTrans": "听力辅助",
   "extras.hearingConvBoost": "对话增强",
   "extras.hearingConvBoostDesc": "聚焦你面前的人。",
   "extras.hearingTuningProfile": "声音风格",

@@ -94,13 +94,13 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
   const busy = Boolean(pending.hlHearing);
   const onSwitch = (
     <SettingRow
-      title={t("extras.hearingCustomTrans")}
+      title={t("controls2.hearing.title")}
       badge={<DoneMark markKey="hearing" />}
       help={t("extras.hearingDesc")}
       tech="0x16 · 0x72 · 0x82"
     >
       <Switch
-        label={t("extras.hearingCustomTrans")}
+        label={t("controls2.hearing.title")}
         checked={held.enable}
         pending={busy}
         onChange={(enable) => void change({ enable })}
