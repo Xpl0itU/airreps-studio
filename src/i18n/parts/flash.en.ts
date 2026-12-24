@@ -373,10 +373,10 @@ export const FLASH_EN = {
     "The earbuds do not list a separate area for voice prompts and EQ. Read the whole firmware instead.",
   "flash.read.refused": "The earbuds refused to read this part. Nothing on them was changed.",
   "flash.read.end": "These earbuds only have {size} of memory, so there is nothing more to read.",
-  "flash.read.part.chimes": "Chimes and voice prompts (ROFS)",
+  "flash.read.part.chimes": "Chimes and voice prompts",
   "flash.read.part.chimesDesc":
     "{address} · {size}, about {time} seconds. Every sound the earbuds play themselves.",
-  "flash.read.part.settings": "Settings and ANC (NVKEY)",
+  "flash.read.part.settings": "Settings and ANC",
   "flash.read.part.settingsDesc":
     "{address} · {size}, about {time} seconds. The serial numbers, ANC, EQ and other settings.",
   "flash.read.part.boot": "Bootloader and partition table",
