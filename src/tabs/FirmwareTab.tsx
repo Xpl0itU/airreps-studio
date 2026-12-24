@@ -1588,10 +1588,10 @@ export function FirmwareTab() {
         },
       });
       await commit();
+      if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       // 865.10 installs reset the Bluetooth name (and some builds the serial);
       // remember them so the Identity tab can offer to put them back.
       rememberIdentity(yfy);
-      if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       if (snapshot) {
         settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
       }
