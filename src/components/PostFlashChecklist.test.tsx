@@ -229,7 +229,7 @@ describe("post-flash checklist", () => {
         expect(model.category, model.id).not.toBe("max");
       }
 
-      const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+      const source = fs.readFileSync("src/firmware/useTbFlasher.tsx", "utf8");
       expect(source).toMatch(
         /const isMaxHeadset = Boolean\(\s*yfy\?\.settings\.isAirPodsMax \|\| view\?\.model\?\.category === "max",?\s*\)/,
       );
@@ -239,7 +239,7 @@ describe("post-flash checklist", () => {
           /phase: "done",\s*after: \{\s*headset: isMaxHeadset,\s*chimePackOnly: rofsOnly,\s*settingsSaved: settingsSavedRef\.current,/g,
         ) ?? [];
       expect(finishes.length).toBe(2);
-      expect(source).toMatch(/<PostFlashChecklist\s+family="yfy"\s+headset=\{flash\.after\.headset\}/);
+      expect(fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8")).toMatch(/<PostFlashChecklist\s+family="yfy"\s+headset=\{flash\.after\.headset\}/);
     });
   });
 });

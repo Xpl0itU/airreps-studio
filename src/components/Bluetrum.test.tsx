@@ -10,7 +10,8 @@ import {
 } from "../lib/bluetrum";
 import { parseBluetrumFotPackage } from "../lib/bluetrumFota";
 import { BluetrumControls, BluetrumHeroStatus, formatTrimDb } from "./BluetrumExtras";
-import { BluetrumFotaCard, buildDemoBluetrumFot } from "./BluetrumFotaCard";
+import { BluetrumFotaCard } from "./BluetrumFotaCard";
+import { buildDemoBluetrumFot } from "../demoFota";
 import { CHIP_THEME, familyOf } from "./Chipset";
 import type { BluetrumSession } from "../session";
 

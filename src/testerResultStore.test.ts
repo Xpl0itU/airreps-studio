@@ -27,8 +27,8 @@ describe("asking a tester for the result later", () => {
   });
 
   it("is stored after both ways to finish an update, shown on every page and cleared once sent", () => {
-    const tab = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
-    expect(tab.match(/await commit\(\);\n\s+if \(testerBuild && yfy\??\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(2);
+    const flasher = fs.readFileSync("src/firmware/useTbFlasher.tsx", "utf8");
+    expect(flasher.match(/await commit\(\);\n\s+if \(testerBuild && yfy\??\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(2);
     // Outside the sections, so neither a restart of the headset nor another tab hides it.
     expect(fs.readFileSync("src/App.tsx", "utf8")).toMatch(/<TesterResultReminder \/>[\s\S]*<TabPanel \/>/);
     expect(fs.readFileSync("src/report/ReportDialog.tsx", "utf8")).toContain(

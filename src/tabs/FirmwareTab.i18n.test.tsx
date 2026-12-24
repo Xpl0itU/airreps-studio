@@ -11,10 +11,14 @@ vi.mock("../session", () => ({
   errorMessage: (e: unknown) => String(e),
 }));
 
-const SOURCES = ["src/tabs/FirmwareTab.tsx", "src/components/HuilianExtras.tsx"];
+const SOURCES = [
+  "src/tabs/FirmwareTab.tsx",
+  "src/firmware/useTbFlasher.tsx",
+  "src/components/HuilianExtras.tsx",
+];
 
 describe("firmware tab and Huilian EQ panel messages are translated", () => {
-  it("has no English-only toast, status or error literal left in the two files", () => {
+  it("has no English-only toast, status or error literal left in these files", () => {
     for (const file of SOURCES) {
       const lines = fs.readFileSync(file, "utf8").split("\n");
       const offenders = lines

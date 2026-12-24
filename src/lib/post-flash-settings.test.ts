@@ -234,7 +234,7 @@ describe("pre-update settings store", () => {
 
 describe("wiring", () => {
   it("saves the settings before a firmware update and offers the restore on two tabs", () => {
-    const fw = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const fw = fs.readFileSync("src/firmware/useTbFlasher.tsx", "utf8");
     const capture = fw.indexOf("capturePreFlashSettings(yfy.info, yfy.settings)");
     const save = fw.indexOf("savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id)");
     const flash = fw.indexOf("await flashTwsFota(");
@@ -244,7 +244,7 @@ describe("wiring", () => {
     expect(commit).toBeGreaterThan(flash);
     expect(save).toBeGreaterThan(commit);
     expect(fw).toContain('yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)');
-    expect(fw).toMatch(/<PostFlashRestore \/>/);
+    expect(fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8")).toMatch(/<PostFlashRestore \/>/);
     expect(fs.readFileSync("src/tabs/ControlsTab.tsx", "utf8")).toMatch(/<PostFlashRestore className=/);
   });
 });

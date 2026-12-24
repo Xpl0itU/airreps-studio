@@ -594,7 +594,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
 
     // The card stores what was typed against that key and reads it back only for the
     // selection it was typed for.
-    const card = fs.readFileSync("src/components/HrFotaCard.tsx", "utf8");
+    const card = fs.readFileSync("src/firmware/useHrFlasher.ts", "utf8");
     expect(card).toMatch(/const selectionKey = hrConsentKey\(/);
     expect(card).toMatch(/const consentCurrent = consentFor === selectionKey;/);
     expect(card).toMatch(/const boardConfirm = consentCurrent \? boardConfirmRaw : "";/);
@@ -678,7 +678,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     await race.close();
 
     // The card passes the list, built from the visible catalog and the withheld builds.
-    const card = fs.readFileSync("src/components/HrFotaCard.tsx", "utf8");
+    const card = fs.readFileSync("src/firmware/useHrFlasher.ts", "utf8");
     expect(card).toMatch(
       /hrForeignImagesFromCatalog\(\[\s*\.\.\.COMMUNITY_FIRMWARES,\s*\.\.\.WITHHELD_FIRMWARES,\s*\]\)/,
     );

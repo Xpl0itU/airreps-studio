@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
+import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import {
   CircleCheck,
   CircleX,
@@ -12,54 +12,15 @@ import {
   TriangleAlert,
   X,
 } from "lucide-react";
-import { asBluetrum, errorMessage, useSession } from "../session";
-import { BluetrumDemoTransport, bluetrumCrc16 } from "../lib/bluetrum";
-import {
-  BLUETRUM_FOT_MAX_FILE_BYTES,
-  flashBluetrumFot,
-  parseBluetrumFotPackage,
-  type BluetrumFotPackage,
-  type BluetrumFotProgress,
-} from "../lib/bluetrumFota";
-import { Button, Card, ProgressBar } from "./ui";
-import { BLUETRUM_DOCS_URL } from "./BluetrumExtras";
-import { copyText, cx } from "../util";
+import { buildDemoBluetrumFot } from "../demoFota";
+import { useBluetrumFlasher } from "../firmware/useBluetrumFlasher";
 import { useI18n } from "../i18n";
-
-type FlashState =
-  | { phase: "idle" }
-  | { phase: "flashing"; progress: BluetrumFotProgress | null }
-  | { phase: "done"; rebooting: boolean; bytesWritten: number }
-  | { phase: "error"; message: string };
+import { copyText, cx } from "../util";
+import { BLUETRUM_DOCS_URL } from "./BluetrumExtras";
+import { Button, Card, ProgressBar } from "./ui";
 
 const formatBytes = (n: number) =>
   n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} KB`;
-
-/**
- * Synthetic, structurally valid `.fot` for demo sessions only (header CRC + DATA/INFO TLVs,
- * random-looking payload). It never leaves the in-memory demo transport.
- */
-export function buildDemoBluetrumFot(payloadSize = 64 * 1024): Uint8Array {
-  const buf = new Uint8Array(512 + payloadSize);
-  const v = new DataView(buf.buffer);
-  buf.set([0x46, 0x4f, 0x54, 0x00], 0); // "FOT\0"
-  v.setUint32(4, 512 + payloadSize - 8, true);
-  let off = 8;
-  v.setUint32(off, 0xcfc6cec9, true); // INFO
-  v.setUint32(off + 4, 48, true);
-  for (let i = 0; i < 4; i++) buf[off + 8 + i] = "ZOOM".charCodeAt(i);
-  off += 8 + 48;
-  v.setUint32(off, 0xc1d4c1c4, true); // DATA
-  v.setUint32(off + 4, 24, true);
-  v.setUint32(off + 8, 512, true);
-  v.setUint32(off + 12, payloadSize, true);
-  v.setUint32(off + 20, 512 + payloadSize, true);
-  const crc = bluetrumCrc16(buf.subarray(0, 254), 0xffff);
-  buf[254] = crc & 0xff;
-  buf[255] = (crc >> 8) & 0xff;
-  for (let i = 0; i < payloadSize; i++) buf[512 + i] = (i * 31 + 7) & 0xff;
-  return buf;
-}
 
 function StatusRow({
   ok,
@@ -86,146 +47,39 @@ function StatusRow({
 }
 
 export function BluetrumFotaCard() {
-  const { session, setFotaLock, act, patchBluetrumInfo, pending, toast } = useSession();
   const { t } = useI18n();
-  const bt = session?.chipset === "bluetrum" ? session : null;
-
-  const [file, setFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
-  const [pkg, setPkg] = useState<BluetrumFotPackage | null>(null);
-  const [parsing, setParsing] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const flasher = useBluetrumFlasher();
   const [dragOver, setDragOver] = useState(false);
-  const [ack, setAck] = useState(false);
-  const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
   const inputRef = useRef<HTMLInputElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const loadGenRef = useRef(0);
-  const busyRef = useRef(false);
-
-  const busy = flash.phase === "flashing";
-  busyRef.current = busy;
-  useEffect(() => {
-    setFotaLock(busy);
-  }, [busy, setFotaLock]);
-  useEffect(() => () => setFotaLock(false), [setFotaLock]);
-
-  // A confirmation belongs to one device + one package; never carry it over.
-  const sessionId = bt?.id ?? null;
-  useEffect(() => {
-    setAck(false);
-    if (!busyRef.current) setFlash({ phase: "idle" });
-  }, [sessionId]);
-
-  if (!bt) return null;
-  const { info } = bt;
-  const fot = info.fot;
-
-  const loadBytes = async (name: string, bytes: Uint8Array, gen = ++loadGenRef.current) => {
-    if (busyRef.current || gen !== loadGenRef.current) return;
-    setLoadError(null);
-    setAck(false);
-    setFlash({ phase: "idle" });
-    setPkg(null);
-    if (bytes.length > BLUETRUM_FOT_MAX_FILE_BYTES) {
-      setFile(null);
-      setLoadError(t("btFota.tooLarge"));
-      return;
-    }
-    setFile({ name, bytes });
-    setParsing(true);
-    try {
-      const parsed = await parseBluetrumFotPackage(bytes);
-      if (busyRef.current || gen !== loadGenRef.current) return;
-      setPkg(parsed);
-    } catch (e) {
-      if (busyRef.current || gen !== loadGenRef.current) return;
-      setLoadError(errorMessage(e));
-    } finally {
-      if (gen === loadGenRef.current) setParsing(false);
-    }
-  };
-
-  const loadFile = async (f: File | undefined) => {
-    if (!f || busyRef.current) return;
-    const gen = ++loadGenRef.current;
-    if (f.size > BLUETRUM_FOT_MAX_FILE_BYTES) {
-      setFile(null);
-      setPkg(null);
-      setLoadError(t("btFota.tooLarge"));
-      return;
-    }
-    const buf = new Uint8Array(await f.arrayBuffer());
-    if (busyRef.current || gen !== loadGenRef.current) return;
-    await loadBytes(f.name, buf, gen);
-  };
+  if (!flasher) return null;
+  const {
+    abortRef,
+    ack,
+    blockers,
+    busy,
+    canFlash,
+    clear,
+    file,
+    flash,
+    fot,
+    info,
+    loadBytes,
+    loadError,
+    loadFile,
+    parsing,
+    pending,
+    pkg,
+    recheck,
+    session,
+    setAck,
+    start,
+    toast,
+  } = flasher;
 
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setDragOver(false);
     void loadFile(e.dataTransfer.files?.[0]);
-  };
-
-  const clear = () => {
-    if (busyRef.current) return;
-    loadGenRef.current++;
-    setFile(null);
-    setPkg(null);
-    setLoadError(null);
-    setAck(false);
-    setFlash({ phase: "idle" });
-  };
-
-  const recheck = async () => {
-    const fotInfo = await act("btRecheck", (s) => asBluetrum(s).bt.probeFotInfo(), {
-      errorTitle: t("btFota.recheckFailed"),
-    });
-    if (fotInfo) {
-      patchBluetrumInfo({
-        fot: fotInfo,
-        fotVersionCode: fotInfo.versionCode,
-        firmwareVersion: fotInfo.versionLabel,
-        twsConnected: fotInfo.twsConnected,
-        btAddress: fotInfo.edrAddress ?? info.btAddress,
-      });
-    }
-  };
-
-  const blockers: string[] = [];
-  if (!pkg) blockers.push(t("btFota.blockNoPackage"));
-  else if (!pkg.valid) blockers.push(t("btFota.blockInvalid"));
-  if (!fot) blockers.push(t("btFota.blockNoFot"));
-  if (!info.twsConnected) blockers.push(t("btFota.blockTws"));
-  if (!ack) blockers.push(t("btFota.blockAck"));
-  const canFlash = blockers.length === 0 && !busy && !pending.btRecheck && file !== null;
-
-  const start = async () => {
-    if (!canFlash || !file) return;
-    loadGenRef.current++;
-    busyRef.current = true;
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setFlash({ phase: "flashing", progress: null });
-    try {
-      // The demo transport only "reboots" once it has seen the whole file.
-      if (bt.bt.transport instanceof BluetrumDemoTransport) {
-        bt.bt.transport.fotSimulatedFileSize = file.bytes.length;
-      }
-      const res = await flashBluetrumFot(bt.bt, file.bytes, {
-        signal: controller.signal,
-        onProgress: (p) => setFlash({ phase: "flashing", progress: p }),
-      });
-      setFlash({ phase: "done", rebooting: res.rebooting, bytesWritten: res.bytesWritten });
-      setAck(false);
-      toast({
-        tone: res.rebooting ? "success" : "warning",
-        title: res.rebooting ? t("btFota.doneRebootTitle") : t("btFota.doneNoRebootTitle"),
-      });
-    } catch (e) {
-      setFlash({ phase: "error", message: errorMessage(e) });
-      toast({ tone: "error", title: t("btFota.failedTitle"), body: errorMessage(e) });
-    } finally {
-      abortRef.current = null;
-    }
   };
 
   const progress = flash.phase === "flashing" ? flash.progress : null;
