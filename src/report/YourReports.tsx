@@ -32,16 +32,19 @@ function bodyFor({ state, fixedIn }: MyReport): MessageKey {
   return STATE_UI[state].body;
 }
 
-function ReportItem({ report }: { report: MyReport }) {
+function ReportItem({ report, onRemove }: { report: MyReport; onRemove: () => void }) {
   const { t, locale } = useI18n();
   const { id, category, sentAt, state, news } = report;
   const ui = STATE_UI[state];
   const date = new Date(sentAt).toLocaleDateString(localeInfo(locale).htmlLang, { dateStyle: "medium" });
   return (
-    <li className={cx("report-mine", news && "report-mine-news")}>
+    <li className="report-mine">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <span className={cx("badge", ui.badge)}>{t(ui.label)}</span>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
+            <span className={cx("badge", ui.badge)}>{t(ui.label)}</span>
+            {news && <span className="report-news">{t("reports2.mine.new")}</span>}
+          </p>
           <p className="mt-2 text-[15px] leading-tight font-medium">{t(CATEGORY_UI[category].title)}</p>
           <p className="mt-1 flex flex-wrap gap-x-2 text-[12.5px] text-ink-3">
             <span className="font-mono select-all">{id}</span>
@@ -53,7 +56,7 @@ function ReportItem({ report }: { report: MyReport }) {
           className="icon-btn !size-10 -me-2 -mt-1.5 flex-none"
           aria-label={t("reports2.mine.remove", { id })}
           title={t("reports2.mine.remove", { id })}
-          onClick={() => forgetReport(id)}
+          onClick={onRemove}
         >
           <Trash2 size={16} />
         </button>
@@ -95,6 +98,11 @@ export function YourReports() {
     };
   }, []);
 
+  const remove = (id: string) => {
+    forgetReport(id);
+    listRef.current?.focus({ preventScroll: true });
+  };
+
   return (
     <div ref={listRef} tabIndex={-1} className="report-body scroll-thin outline-none">
       <p className="text-[13px] text-ink-3">{t("reports2.mine.intro", { days: REPORT_RETENTION_DAYS })}</p>
@@ -115,7 +123,7 @@ export function YourReports() {
       ) : (
         <ul className="mt-4 grid gap-3">
           {reports.map((report) => (
-            <ReportItem key={report.id} report={report} />
+            <ReportItem key={report.id} report={report} onRemove={() => remove(report.id)} />
           ))}
         </ul>
       )}

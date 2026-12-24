@@ -53,6 +53,21 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
     };
   }, []);
 
+  /** The button that was pressed is gone with its page, and would take the focus along. */
+  const focusOn = (selector: string) =>
+    requestAnimationFrame(() =>
+      (panelRef.current?.querySelector<HTMLElement>(selector) ?? panelRef.current)?.focus(),
+    );
+  const backToForm = () => {
+    setView("form");
+    focusOn(".report-mine-link");
+  };
+  const reportAnother = () => {
+    setOpening(null);
+    setSent(null);
+    focusOn("[data-autofocus]");
+  };
+
   const mine = view === "mine";
   const title = mine ? "reports2.mine.title" : sent ? "report.sentTitle" : "report.title";
   return (
@@ -72,7 +87,7 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
               type="button"
               className="icon-btn !size-10 -ms-2 flex-none"
               aria-label={t("common.back")}
-              onClick={() => setView("form")}
+              onClick={backToForm}
             >
               <ArrowLeft size={18} className="rtl:rotate-180" />
             </button>
@@ -92,16 +107,7 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
         </div>
 
         {mine && <YourReports />}
-        {!mine && sent && (
-          <SentView
-            sent={sent}
-            onAnother={() => {
-              setOpening(null);
-              setSent(null);
-            }}
-            onClose={closeReport}
-          />
-        )}
+        {!mine && sent && <SentView sent={sent} onAnother={reportAnother} onClose={closeReport} />}
         {!sent && (
           // Hidden, not removed, behind "Your reports": a chosen image would be lost.
           <div className={mine ? "hidden" : "flex min-h-0 flex-1 flex-col"}>

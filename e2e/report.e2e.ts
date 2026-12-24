@@ -111,8 +111,10 @@ describe("report a problem", () => {
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /There is news/ }).click();
     await dialog.getByText(/Fixed in Studio 1\.0\.0, and you have that version/).waitFor();
-    await dialog.getByRole("button", { name: "Back" }).click();
-    await dialog.getByRole("button", { name: /See what became of them/ }).waitFor();
+    await dialog.getByRole("button", { name: "Back" }).press("Enter");
+    // Seen, and the keyboard is back where it came from.
+    const link = dialog.getByRole("button", { name: /See what became of them/ });
+    await expect.poll(() => link.evaluate((el) => el === document.activeElement)).toBe(true);
     await close();
   });
 
@@ -152,6 +154,31 @@ describe("report a problem", () => {
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(SENT.id).waitFor();
     expect(seen.sent[0]).toContain('"answerShown":"iphone-browser"');
+    await close();
+  });
+
+  it("answers from how the last try ended, and leads back to connecting", async () => {
+    const { page, close } = await openStudio({ width: 360, height: 740, touch: true });
+    await page.evaluate(() => {
+      const serial = (navigator as unknown as { serial: { requestPort: () => Promise<never> } }).serial;
+      // A list that was open for a moment and then closed.
+      serial.requestPort = () =>
+        new Promise((_, reject) =>
+          setTimeout(() => {
+            reject(new DOMException("No port selected by the user.", "NotFoundError"));
+            document.documentElement.dataset.listClosed = "";
+          }, 300),
+        );
+    });
+    await page.getByRole("button", { name: "Connect earbuds" }).first().click();
+    await page.locator("html[data-list-closed]").waitFor();
+    await page.getByRole("button", { name: "Report a problem" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("radio", { name: "Won’t connect" }).check();
+    await dialog.getByText("Are your earbuds missing from the list?").waitFor();
+    await dialog.getByRole("button", { name: "Go to Connect" }).click();
+    await expect.poll(() => dialog.count()).toBe(0);
+    expect(await page.getByRole("button", { name: "Connect earbuds" }).first().isVisible()).toBe(true);
     await close();
   });
 
