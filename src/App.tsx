@@ -25,6 +25,7 @@ import {
 } from "./session";
 import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
+import { ReconnectPill } from "./connect/ReconnectPill";
 import { AppleModeHint } from "./components/AppleModeHint";
 import { TesterResultReminder } from "./components/TesterResultReminder";
 import { Button, EmptyState, Menu, type IconType } from "./components/ui";
@@ -116,7 +117,7 @@ function MoreMenu() {
 }
 
 function Header() {
-  const { setTab, tab, session, fotaLock } = useSession();
+  const { setTab, tab, session, fotaLock, reconnecting } = useSession();
   const { t } = useI18n();
   const device = useHeaderDevice();
   /** Phones: inside a section the header says whose settings these are. */
@@ -135,7 +136,7 @@ function Header() {
           <span
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
-              named && "max-lg:hidden",
+              (named || reconnecting) && "max-lg:hidden",
               session && "lg:max-[1199px]:hidden",
             )}
           >
@@ -178,6 +179,7 @@ function Header() {
             )}
           </button>
         )}
+        <ReconnectPill />
         <ReportHeaderButton />
         <MoreMenu />
       </div>
@@ -366,6 +368,18 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
                 <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
                   {item.body}
                 </div>
+              )}
+              {item.action && (
+                <Button
+                  size="sm"
+                  className="mt-2"
+                  onClick={() => {
+                    dismissToast(item.id);
+                    item.action!.run();
+                  }}
+                >
+                  {item.action.label}
+                </Button>
               )}
               {item.tone === "error" && (
                 <ReportThisButton

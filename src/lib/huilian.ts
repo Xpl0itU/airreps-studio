@@ -1,5 +1,5 @@
 /**
- * Huilian (StarFun / SmartLinkCore) protocol driver & Web Serial SPP transport.
+ * Huilian (StarFun / SmartLinkCore) protocol driver.
  *
  * Protocol, 16-bit LFSR handshake (`SmartLinkCore::CLFSR`, poly `0xD103`),
  * CRC-8/MAXIM (`0x8C`), CRC-16/CCITT (`0x1021`), and all `0xC0` commands verified
@@ -10,12 +10,8 @@
  * AirPods 4 / Gen 5.1 Huilian, and AirPods 2/3 Huilian (247).
  */
 
-import { checkWebSerialSupport } from "./transport";
 import { type ByteTransport, toHex } from "./race";
 import { StudioError } from "./say";
-
-/** Standard Bluetooth Classic SPP UUID used by StarFun (`BTConfig.SPP_UUID`). */
-export const HUILIAN_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
 
 /** Optional BLE GATT UUIDs declared in `BTConfig.java`. */
 export const HUILIAN_BLE_SERVICE = "0000fff0-0000-1000-8000-00805f9b34fb";
@@ -631,142 +627,6 @@ function decodeText(bytes: Uint8Array): string {
   let end = bytes.length;
   while (end > 0 && bytes[end - 1] === 0) end--;
   return new TextDecoder().decode(bytes.subarray(0, end)).trim();
-}
-
-interface SerialPortLike {
-  open(options: { baudRate: number }): Promise<void>;
-  close(): Promise<void>;
-  readable: ReadableStream<Uint8Array> | null;
-  writable: WritableStream<Uint8Array> | null;
-  addEventListener?: (event: string, cb: () => void) => void;
-  removeEventListener?: (event: string, cb: () => void) => void;
-}
-
-interface NavigatorSerialLike {
-  requestPort(options?: {
-    allowedBluetoothServiceClassIds?: string[];
-    filters?: Array<{ bluetoothServiceClassId?: string }>;
-  }): Promise<SerialPortLike>;
-}
-
-/**
- * Web Serial Classic SPP transport (`0x1101`) for Huilian earbuds in desktop Chrome/Edge.
- */
-export class HuilianSerialTransport implements ByteTransport {
-  readonly kind = "webserial" as const;
-  readonly name = "Huilian Bluetooth SPP (0x1101)";
-  private port: SerialPortLike;
-  private reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
-  private writeChain: Promise<void> = Promise.resolve();
-  private dataListeners = new Set<(chunk: Uint8Array) => void>();
-  private discListeners = new Set<() => void>();
-  private _connected = false;
-  private closing = false;
-
-  private constructor(port: SerialPortLike) {
-    this.port = port;
-  }
-
-  get connected(): boolean {
-    return this._connected;
-  }
-
-  static async connect(): Promise<HuilianSerialTransport> {
-    const support = checkWebSerialSupport();
-    if (!support.supported) {
-      throw new Error(support.reason);
-    }
-    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
-      .serial;
-    const port = await serial.requestPort({
-      allowedBluetoothServiceClassIds: [HUILIAN_SPP_UUID],
-      filters: [{ bluetoothServiceClassId: HUILIAN_SPP_UUID }],
-    });
-    await port.open({ baudRate: 115200 });
-    const t = new HuilianSerialTransport(port);
-    t.startReading();
-    return t;
-  }
-
-  private startReading(): void {
-    this._connected = true;
-    const onDisc = () => {
-      if (!this.closing) this.handleDisconnect();
-    };
-    this.port.addEventListener?.("disconnect", onDisc);
-    void (async () => {
-      try {
-        while (!this.closing && this.port.readable) {
-          this.reader = this.port.readable.getReader();
-          try {
-            while (true) {
-              const { value, done } = await this.reader.read();
-              if (done) break;
-              if (value && value.length > 0) {
-                for (const cb of this.dataListeners) cb(value);
-              }
-            }
-          } finally {
-            this.reader.releaseLock();
-            this.reader = null;
-          }
-        }
-      } catch {
-        // closed
-      } finally {
-        this.port.removeEventListener?.("disconnect", onDisc);
-        this.handleDisconnect();
-      }
-    })();
-  }
-
-  private handleDisconnect(): void {
-    if (!this._connected) return;
-    this._connected = false;
-    for (const cb of this.discListeners) cb();
-  }
-
-  onData(cb: (chunk: Uint8Array) => void): () => void {
-    this.dataListeners.add(cb);
-    return () => this.dataListeners.delete(cb);
-  }
-
-  onDisconnect(cb: () => void): () => void {
-    this.discListeners.add(cb);
-    return () => this.discListeners.delete(cb);
-  }
-
-  write(data: Uint8Array): Promise<void> {
-    if (!this._connected || !this.port.writable) {
-      return Promise.reject(new Error("Huilian SPP port is not open"));
-    }
-    const task = this.writeChain.then(async () => {
-      if (!this.port.writable) throw new Error("Port closed");
-      const writer = this.port.writable.getWriter();
-      try {
-        await writer.write(data);
-      } finally {
-        writer.releaseLock();
-      }
-    });
-    this.writeChain = task.catch(() => {});
-    return task;
-  }
-
-  async close(): Promise<void> {
-    this.closing = true;
-    try {
-      await this.reader?.cancel();
-    } catch {
-      // ignore
-    }
-    try {
-      await this.port.close();
-    } catch {
-      // ignore
-    }
-    this.handleDisconnect();
-  }
 }
 
 export interface HuilianLogEntry {

@@ -1,0 +1,410 @@
+/**
+ * From a click to a session: open the link, find out which chipset answers on it, read the
+ * earbuds. Knows nothing about React or about what happens on a failure.
+ */
+import {
+  BluetrumClient,
+  BluetrumDemoTransport,
+  tryReadBluetrumBleDeviceInfo,
+} from "../lib/bluetrum";
+import { LocalBridgeTransport } from "../lib/bridge";
+import { ConnectError, detectHostOs, type SerialEntry } from "../lib/connectGuidance";
+import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrace";
+import { HrClient, HrDemoTransport } from "../lib/hr";
+import { HuilianClient, HuilianDemoTransport } from "../lib/huilian";
+import { inspectH22Layout, wantsH22Layout } from "../lib/maxLayout";
+import { PeqController, detectPeqChipFamily } from "../lib/peq";
+import { RaceClient, type ByteTransport } from "../lib/race";
+import {
+  DemoTransport,
+  WebBluetoothRaceTransport,
+  WebSerialTransport,
+  type BleDevice,
+  type BleScanMode,
+  type DemoFirmwareProfile,
+  type SerialWay,
+} from "../lib/transport";
+import { YfyDevice } from "../lib/yfy";
+import { rememberMaxLayout } from "../maxLayoutStore";
+import type { Chipset, DemoProfile, LogEntry, Session } from "../session";
+import type { BridgeEntryKind } from "./known";
+
+/** `choosing`: the browser's list is open. `opening`: on the way to the earbuds. `reading`: they are there. */
+export type ConnectStage = "choosing" | "opening" | "reading";
+
+export type OpenRequest = { id: number } & (
+  | { kind: "demo"; profile: DemoProfile }
+  /** `way` goes back to an entry the browser already allows, without its list. */
+  | { kind: "webserial"; tbOnly?: boolean; way?: SerialWay }
+  | { kind: "webbluetooth"; scan?: BleScanMode; device?: BleDevice }
+  | { kind: "bridge"; deviceId: string; connectTimeoutMs?: number }
+);
+
+export interface OpenHooks {
+  signal?: AbortSignal;
+  onLog(entry: LogEntry): void;
+  onStage(stage: ConnectStage): void;
+  onBlePicked(device: BleDevice): void;
+  /** Something worth having in a problem report. */
+  onNote(tag: string, text: string): void;
+}
+
+/** How far an attempt got. Filled in along the way, so it also explains a failure. */
+export interface OpenTrace {
+  linkOpened: boolean;
+  serialEntry?: SerialEntry;
+  echo?: boolean;
+}
+
+export interface Opened {
+  session: Session;
+  transport: ByteTransport;
+  /** The way back to this entry while the page is open. */
+  way?: SerialWay;
+  service?: string;
+  bridgeEntry?: BridgeEntryKind;
+}
+
+export const CHIPSET_NAME: Record<Chipset, string> = {
+  yfy: "TigerBuilder (Airoha)",
+  huilian: "Huilian (StarFun)",
+  hr: "HR (BullSuper)",
+  bluetrum: "Bluetrum",
+};
+
+/**
+ * Borrow a shared byte transport for one protocol probe. `release()` drops every
+ * listener the probing client registered without closing the underlying port, so a
+ * failed TigerBuilder (RACE) probe can hand the same open port to the Huilian client
+ * (or vice versa) without a second device prompt.
+ */
+class LeasedTransport implements ByteTransport {
+  readonly kind: ByteTransport["kind"];
+  readonly name: string;
+  private offs = new Set<() => void>();
+
+  constructor(
+    private readonly inner: ByteTransport,
+    private readonly echo: EchoWatch,
+  ) {
+    this.kind = inner.kind;
+    this.name = inner.name;
+    this.track(inner.onData((chunk) => echo.noteReceived(chunk)));
+  }
+
+  get connected(): boolean {
+    return this.inner.connected;
+  }
+
+  private track(off: () => void): () => void {
+    this.offs.add(off);
+    return () => {
+      off();
+      this.offs.delete(off);
+    };
+  }
+
+  onData(cb: (chunk: Uint8Array) => void): () => void {
+    return this.track(this.inner.onData(cb));
+  }
+
+  onDisconnect(cb: () => void): () => void {
+    return this.track(this.inner.onDisconnect(cb));
+  }
+
+  write(data: Uint8Array): Promise<void> {
+    this.echo.noteSent(data);
+    return this.inner.write(data);
+  }
+
+  release(): void {
+    for (const off of this.offs) off();
+    this.offs.clear();
+  }
+
+  close(): Promise<void> {
+    this.release();
+    return this.inner.close();
+  }
+}
+
+/**
+ * The English log line when a port opened but none of the four chipsets answered its handshake.
+ * Includes the macOS IOBluetooth SL_SPP cause when a standard SPP (0x1101) port timed out on
+ * macOS (Issue #6), and points Mac users at the Bridge rather than at another operating system.
+ */
+export function formatAutoHandshakeError(
+  hint: SerialEntry,
+  failures: string[],
+  isMac = detectHostOs() === "macos",
+): string {
+  const macSppNote =
+    isMac && hint === "spp"
+      ? " On macOS, IOBluetooth misreads Huilian’s SL_SPP SDP record (opening RFCOMM channel 1 / Handsfree instead of channel 3), causing all handshakes to time out. Connect via macOS Bridge opens the right channel."
+      : "";
+  return (
+    "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), HR (BullSuper) or Bluetrum handshake, so nothing was modified." +
+    macSppNote +
+    (failures.length ? `\n${failures.join("\n")}` : "")
+  );
+}
+
+/** The earbuds went away while Studio was still reading them, whatever the client made of that. */
+export function linkDropped(details: readonly string[] = []): ConnectError {
+  return new ConnectError(
+    "link-dropped",
+    "connect2.droppedSummary",
+    {},
+    ["The Bluetooth link dropped before the earbuds were read.", ...details].join("\n"),
+  );
+}
+
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+interface PnpHint {
+  vendorId?: number | null;
+  productId?: number | null;
+  modelNumber?: string | null;
+}
+
+type Handshake = (transport: ByteTransport, name: string, pnp?: PnpHint) => Promise<Session>;
+
+/** The handshake and first full read of every chipset, for one attempt. */
+function handshakes(req: OpenRequest, onLog: OpenHooks["onLog"]): Record<Chipset, Handshake> {
+  const base = {
+    id: req.id,
+    kind: req.kind,
+    demoProfile: req.kind === "demo" ? req.profile : null,
+    connectedAt: Date.now(),
+  };
+  const direction = (dir: "TX" | "RX") => (dir === "TX" ? "tx" : "rx");
+  return {
+    yfy: async (transport, name) => {
+      const race = new RaceClient(transport);
+      race.onLog((e) => onLog({ ...e, proto: "race" }));
+      const yfy = new YfyDevice(race);
+      const { info, settings } = await yfy.handshakeAndRead();
+      const chip = detectPeqChipFamily([info.sdkVersion ?? "", ...info.buildInfo].join(" "));
+      return { ...base, chipset: "yfy", transportName: name, race, yfy, peq: new PeqController(race, chip), info, settings };
+    },
+    huilian: async (transport, name) => {
+      const hl = new HuilianClient(transport);
+      hl.onLog((e) =>
+        onLog({ ts: e.ts, dir: direction(e.dir), cmd: e.cmd ? parseInt(e.cmd, 16) : 0, type: 0, hex: e.hex, proto: "huilian" }),
+      );
+      const { info, settings } = await hl.handshakeAndRead();
+      return { ...base, chipset: "huilian", transportName: name, hl, info, settings };
+    },
+    hr: async (transport, name) => {
+      const hr = new HrClient(transport);
+      hr.onLog((e) => onLog({ ts: e.ts, dir: direction(e.dir), cmd: 0x4154, type: 0, hex: e.hex, proto: "hr" }));
+      const { info, settings } = await hr.handshakeAndRead();
+      return { ...base, chipset: "hr", transportName: name, hr, info, settings };
+    },
+    bluetrum: async (transport, name, pnp) => {
+      const bt = new BluetrumClient(transport);
+      bt.onLog((e) => onLog({ ts: e.ts, dir: direction(e.dir), cmd: 0x4551, type: 0, hex: e.hex, proto: "bluetrum" }));
+      const { info, settings } = await bt.handshakeAndRead();
+      const apple = pnp?.vendorId === undefined || pnp.vendorId === null || pnp.vendorId === 0x004c;
+      let appleProductId = apple ? (pnp?.productId ?? null) : null;
+      let modelNumber = pnp?.modelNumber ?? null;
+      // On Web Serial (no SDP PnP), silently check already-permitted BLE 0x180A devices (zero prompts).
+      if (appleProductId === null && modelNumber === null && req.kind === "webserial") {
+        const ble = await tryReadBluetrumBleDeviceInfo(700);
+        appleProductId = ble?.appleProductId ?? null;
+        modelNumber = ble?.modelNumber ?? null;
+      }
+      return { ...base, chipset: "bluetrum", transportName: name, bt, info: { ...info, appleProductId, modelNumber }, settings };
+    },
+  };
+}
+
+/** Try one chipset after the other on the same link until one answers. */
+async function detectChipset(
+  transport: ByteTransport,
+  order: readonly Chipset[],
+  open: (chip: Chipset, lease: ByteTransport) => Promise<Session>,
+  trace: OpenTrace,
+  nobody: (failures: string[]) => string,
+): Promise<Session> {
+  const failures: string[] = [];
+  const echo = new EchoWatch();
+  for (const chip of order) {
+    const lease = new LeasedTransport(transport, echo);
+    try {
+      return await open(chip, lease);
+    } catch (e) {
+      lease.release();
+      failures.push(`${CHIPSET_NAME[chip]}: ${messageOf(e)}`);
+      // Silence after a drop says nothing about the entry or the chip.
+      if (!transport.connected) throw linkDropped(failures);
+    }
+  }
+  trace.echo = echo.echoing;
+  if (trace.echo) failures.unshift(ECHO_NOTE);
+  const details = failures.join("\n");
+  throw new ConnectError("handshake", "connect2.errHandshake", { details }, nobody(failures));
+}
+
+function openDemo(profile: DemoProfile, chips: Record<Chipset, Handshake>): { transport: ByteTransport; read(): Promise<Session> } {
+  const start = (transport: ByteTransport, chip: Chipset, pnp?: PnpHint) => ({
+    transport,
+    read: () => chips[chip](transport, transport.name, pnp),
+  });
+  switch (profile) {
+    case "huilian-377h3":
+    case "huilian-presets-only":
+      return start(new HuilianDemoTransport({ customEq: profile === "huilian-377h3" }), "huilian");
+    case "hr-v53":
+      return start(new HrDemoTransport(), "hr");
+    case "bluetrum-pro3-se":
+      return start(new BluetrumDemoTransport(), "bluetrum", { vendorId: 0x004c, productId: 0x2027, modelNumber: "A3065" });
+    default:
+      return start(new DemoTransport(profile as DemoFirmwareProfile), "yfy");
+  }
+}
+
+const SERIAL_NAMES: Record<Chipset, string> = {
+  yfy: "Bluetooth RFCOMM · Airoha RACE",
+  huilian: "Bluetooth SPP · StarFun 0xC0",
+  hr: "Bluetooth SPP · BullSuper AT",
+  bluetrum: "Bluetooth SPP · Bluetrum",
+};
+
+const SPP_ORDER: readonly Chipset[] = ["huilian", "hr", "bluetrum", "yfy"];
+const AIROHA_ORDER: readonly Chipset[] = ["yfy", "huilian", "hr", "bluetrum"];
+
+/** The link that carries an attempt, and how to read the earbuds on it. */
+interface Link extends Omit<Opened, "session"> {
+  read(): Promise<Session>;
+  /** For the log: which way in, without anything that identifies the earbuds. */
+  label: string;
+}
+
+async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): Promise<Link> {
+  const chips = handshakes(req, hooks.onLog);
+  switch (req.kind) {
+    case "demo":
+      return { ...openDemo(req.profile, chips), label: "demo" };
+    case "webbluetooth": {
+      if (!req.device) hooks.onStage("choosing");
+      const transport = await WebBluetoothRaceTransport.connect({
+        scan: req.scan,
+        device: req.device,
+        signal: hooks.signal,
+        onPicked: (device) => {
+          hooks.onStage("opening");
+          hooks.onBlePicked(device);
+        },
+      });
+      return {
+        transport,
+        label: `ble ${transport.protocol}`,
+        read: () =>
+          transport.protocol === "huilian"
+            ? chips.huilian(transport, "Bluetooth LE GATT · StarFun 0xC0 (Beta)")
+            : chips.yfy(transport, "Bluetooth LE GATT · Airoha RACE (Beta)"),
+      };
+    }
+    case "bridge": {
+      hooks.onStage("opening");
+      const transport = await LocalBridgeTransport.connect({
+        deviceId: req.deviceId,
+        connectTimeoutMs: req.connectTimeoutMs,
+        signal: hooks.signal,
+        onNote: (note) => hooks.onNote("bridge", note),
+      });
+      const { name, mode, protocol, channel, pnpVendorId, pnpProductId } = transport;
+      const read = (chip: Chipset, over: ByteTransport) =>
+        chips[chip](over, name, { vendorId: pnpVendorId, productId: pnpProductId });
+      return {
+        transport,
+        bridgeEntry: { mode, protocol, channel },
+        label: `bridge ${describeBridgeEndpoint(transport)}`,
+        read: () =>
+          protocol === "spp"
+            ? detectChipset(transport, SPP_ORDER, read, trace, (failures) =>
+                [
+                  "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum, or TigerBuilder (YFY).",
+                  ...failures,
+                ].join("\n"),
+              )
+            : read(protocol === "huilian" ? "huilian" : "yfy", transport),
+      };
+    }
+    case "webserial": {
+      const onPicked = () => hooks.onStage("opening");
+      let transport: WebSerialTransport;
+      let hint: SerialEntry = "airoha";
+      if (req.way) {
+        onPicked();
+        ({ transport, hint } = await req.way.open());
+      } else {
+        hooks.onStage("choosing");
+        if (req.tbOnly) transport = await WebSerialTransport.connect({ onPicked });
+        else ({ transport, hint } = await WebSerialTransport.connectAuto({ onPicked }));
+      }
+      trace.serialEntry = hint;
+      return {
+        transport,
+        way: transport.way,
+        service: transport.serviceId ?? undefined,
+        label: `serial ${hint} entry`,
+        read: () =>
+          req.tbOnly
+            ? chips.yfy(transport, SERIAL_NAMES.yfy)
+            : detectChipset(
+                transport,
+                hint === "spp" ? SPP_ORDER : AIROHA_ORDER,
+                (chip, lease) => chips[chip](lease, SERIAL_NAMES[chip]),
+                trace,
+                (failures) => formatAutoHandshakeError(hint, failures),
+              ),
+      };
+    }
+  }
+}
+
+/**
+ * Opens the link, runs the handshake and reads the earbuds. Leaves nothing open when it throws.
+ * A link that dropped on the way is always reported as that: the clients can finish reading on a
+ * dead link, with every value missing.
+ */
+export async function openEarbuds(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): Promise<Opened> {
+  const { signal } = hooks;
+  const startedAt = performance.now();
+  const { read, label, ...opened } = await openLink(req, hooks, trace);
+  const { transport } = opened;
+  trace.linkOpened = true;
+  let close: (() => Promise<void>) | null = () => transport.close();
+  const abandon = () => void close?.();
+  if (signal?.aborted) abandon();
+  else signal?.addEventListener("abort", abandon);
+  try {
+    if (req.kind !== "demo") {
+      hooks.onStage("reading");
+      hooks.onNote("connect.opened", `${label} after ${Math.round(performance.now() - startedAt)} ms`);
+    }
+    const session = await read().catch((e: unknown) => {
+      throw e instanceof ConnectError || transport.connected ? e : linkDropped([messageOf(e)]);
+    });
+    if (!transport.connected) throw linkDropped();
+    // A dedicated diagnostic link only. Complete before exposing the session so a
+    // report opened immediately includes this connection's result. No auto-submit.
+    if (req.kind !== "demo" && session.chipset === "yfy" && wantsH22Layout(window.location.search, session.info)) {
+      // inspectH22Layout owns cleanup on failure. Do not await a stalled
+      // transport close a second time in the connection error handler.
+      close = null;
+      const layout = await inspectH22Layout(session.race, session.info.firmwareVersion);
+      close = () => transport.close();
+      if (!transport.connected) throw linkDropped();
+      rememberMaxLayout(req.id, layout);
+    }
+    return { ...opened, session };
+  } catch (e) {
+    await close?.().catch(() => {});
+    throw e;
+  } finally {
+    signal?.removeEventListener("abort", abandon);
+  }
+}

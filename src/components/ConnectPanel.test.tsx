@@ -36,7 +36,6 @@ describe("ConnectPanel on Apple devices", () => {
 
   it("offers BLE without Mac instructions in a Bluetooth-enabled iPad browser", () => {
     const html = renderPanel(5, true);
-    expect(html).toContain("Connect via BLE (Beta)");
     expect(html).not.toContain("macOS");
     // The main action opens the full list: in Bluefy the filtered one never found earbuds.
     expect(html).toContain("Find my earbuds");
@@ -47,7 +46,7 @@ describe("ConnectPanel on Apple devices", () => {
 
   it("limits Chinese macOS Bridge guidance to Macs", () => {
     expect(renderPanel(5, true, "zh")).not.toContain("macOS");
-    expect(renderPanel(0, true, "zh")).toContain("macOS 上老款 AB1562AE");
+    expect(renderPanel(0, true, "zh")).toContain(MESSAGES.zh["connect.connectBridge"]);
   });
 
   it("keeps the Bridge available on macOS", () => {

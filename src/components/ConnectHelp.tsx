@@ -1,26 +1,18 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  Bluetooth,
-  Check,
-  CircleHelp,
-  Copy,
-  ListFilter,
-  Terminal,
-  TriangleAlert,
-} from "lucide-react";
-import {
-  BRIDGE_VERSION,
-  LOCAL_BRIDGE_INSTALL_CMD,
-  isBridgeOutdated,
-} from "../lib/bridge";
-import type { BleScanMode } from "../lib/transport";
+import { useEffect, useRef } from "react";
+import { ChevronDown, CircleHelp, TriangleAlert } from "lucide-react";
+import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "../connect/BridgeSteps";
+import { ConnectHelper, helpReportText } from "../connect/ConnectHelper";
+import { helperCard, offerOtherDevice, type HelperCard } from "../connect/helper";
+import { useJournal } from "../connect/journal";
+import { OtherDevice } from "../connect/OtherDevice";
+import { useConnectAction } from "../connect/useConnectAction";
+import { isBridgeOutdated } from "../lib/bridge";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   IOS_CONNECT_PREP,
-  connectFailureReportText,
   connectGuidance,
   shouldShowBraveBluetoothNotice,
-  type ConnectAction,
+  type ConnectGuidance,
 } from "../lib/connectGuidance";
 import { useSession, type ConnectFailure } from "../session";
 import { useI18n, type MessageKey } from "../i18n";
@@ -28,79 +20,6 @@ import { cx } from "../util";
 import { Button } from "./ui";
 import { ReportThisButton } from "../report/ReportDialog";
 import { IosConnectChecklist } from "./IosConnectChecklist";
-
-/** A selectable monospace value with a copy button (Bridge command, Brave flag address). */
-export function CopyableValue({
-  value,
-  copyLabel,
-  copiedLabel,
-}: {
-  value: string;
-  copyLabel: string;
-  copiedLabel: string;
-}) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard blocked: the value is selectable, so it can still be copied by hand.
-    }
-  };
-  return (
-    <div className="mt-2 flex flex-wrap items-start gap-2">
-      <code className="min-w-0 flex-1 basis-[240px] rounded-lg border border-white/10 bg-black/35 px-2.5 py-2 font-mono text-[11.5px] break-all text-ink select-all">
-        {value}
-      </code>
-      <Button
-        size="sm"
-        variant="secondary"
-        icon={copied ? Check : Copy}
-        onClick={() => void copy()}
-      >
-        {copied ? copiedLabel : copyLabel}
-      </Button>
-    </div>
-  );
-}
-
-/** The exact steps to start the macOS Bridge, including the Terminal command. */
-export function BridgeSetupSteps() {
-  const { t } = useI18n();
-  return (
-    <ol className="mt-2.5 list-decimal space-y-2 pl-5 text-[12.5px] leading-relaxed text-ink-2">
-      <li>{t("guide.bridgeStep1")}</li>
-      <li>
-        {t("guide.bridgeStep2")}
-        <CopyableValue
-          value={LOCAL_BRIDGE_INSTALL_CMD}
-          copyLabel={t("connect.copyCmd")}
-          copiedLabel={t("connect.copiedCmd")}
-        />
-      </li>
-      <li>{t("guide.bridgeStep3")}</li>
-      <li>{t("guide.bridgeStep4")}</li>
-    </ol>
-  );
-}
-
-/** The running Bridge is an old version: how to replace it, with the new command. */
-export function BridgeUpdateSteps({ version }: { version: string }) {
-  const { t } = useI18n();
-  return (
-    <div className="mt-2.5 text-[12.5px] leading-relaxed text-ink-2">
-      <p>{t("guide.bridgeOutdated", { version, latest: BRIDGE_VERSION })}</p>
-      <p className="mt-1.5">{t("guide.bridgeUpdateStep")}</p>
-      <CopyableValue
-        value={LOCAL_BRIDGE_INSTALL_CMD}
-        copyLabel={t("connect.copyCmd")}
-        copiedLabel={t("connect.copiedCmd")}
-      />
-    </div>
-  );
-}
 
 function GuidanceSteps({
   heading,
@@ -119,7 +38,7 @@ function GuidanceSteps({
       <div className="eyebrow mt-3.5">{t(heading)}</div>
       <List
         className={cx(
-          "mt-2 space-y-1.5 pl-5 text-[12.5px] leading-relaxed text-ink-2",
+          "mt-2 space-y-1.5 ps-5 text-[13px] leading-relaxed text-ink-2",
           ordered ? "list-decimal" : "list-disc",
         )}
       >
@@ -131,118 +50,61 @@ function GuidanceSteps({
   );
 }
 
-/** The buttons a piece of guidance offers; the first one is the recommended next move. */
-function GuidanceActions({
-  actions,
-  attempted,
-  offerShowAll = false,
-  bleScan,
+/** Everything `connectGuidance()` knows about this failure at once, for people who prefer to read. */
+function AllTips({
+  failure,
+  guidance,
+  card,
 }: {
-  actions: ConnectAction[];
-  attempted: string | null;
-  /** The last Bluetooth list was filtered: lead with the full list. */
-  offerShowAll?: boolean;
-  /** "Try again" over Bluetooth reopens the same kind of list. */
-  bleScan?: BleScanMode;
+  failure: ConnectFailure;
+  guidance: ConnectGuidance;
+  card: HelperCard;
 }) {
-  const { support, bleSupport, connect, connecting } = useSession();
+  const { host, bridgeDetected } = useSession();
   const { t } = useI18n();
-  const busy = connecting !== null;
-  if (actions.length === 0 && !offerShowAll) return null;
+  const { run, disabled, repeats, icon, label } = useConnectAction(failure);
+  // iPhone and iPad: the prep points render as the visual checklist, not as text steps.
+  const iosChecklist = host.os === "ios" && guidance.steps.some((k) => IOS_CONNECT_PREP.includes(k));
+  const steps = iosChecklist ? guidance.steps.filter((k) => !IOS_CONNECT_PREP.includes(k)) : guidance.steps;
   return (
-    <div className="mt-3.5 flex flex-wrap items-center gap-2">
-      {offerShowAll && (
-        <Button
-          size="sm"
-          variant="primary"
-          icon={ListFilter}
-          loading={connecting === "ble"}
-          disabled={busy || !bleSupport.supported}
-          onClick={() => void connect("webbluetooth", { bleScan: "all" })}
-        >
-          {t("connect.showAllDevices")}
-        </Button>
+    <details className="helper-more">
+      <summary>
+        {t("connect2.allTips")} <ChevronDown size={14} aria-hidden="true" />
+      </summary>
+      {iosChecklist && <IosConnectChecklist className="mt-2" showWhy={false} />}
+      {card.kind !== "bridge" && guidance.bridge === "setup" && <BridgeSetupSteps />}
+      {card.kind !== "bridge" && guidance.bridge === "update" && bridgeDetected && (
+        <BridgeUpdateSteps version={bridgeDetected.version} />
       )}
-      {actions.map((action, i) => {
-        const variant = i === 0 && !offerShowAll ? "primary" : "secondary";
-        if (action === "bridge") {
-          return (
+      <GuidanceSteps
+        heading={guidance.bridge === "hidden" ? "guide.whatToTry" : "guide.otherOptions"}
+        steps={steps}
+        ordered={guidance.bridge === "hidden"}
+      />
+      {guidance.actions.length > 0 && (
+        <div className="helper-buttons">
+          {guidance.actions.map((action) => (
             <Button
               key={action}
               size="sm"
-              variant={variant}
-              icon={Terminal}
-              loading={connecting === "bridge"}
-              disabled={busy}
-              onClick={() => void connect("bridge")}
+              variant="secondary"
+              icon={icon(action)}
+              disabled={disabled(action)}
+              onClick={() => run(action)}
             >
-              {connecting === "bridge"
-                ? t("connect.connectingBridge")
-                : attempted === "bridge"
-                  ? t("connect.retryBridge")
-                  : t("connect.connectBridge")}
+              {t(repeats(action) ? "guide.tryAgain" : label[action])}
             </Button>
-          );
-        }
-        if (action === "ble") {
-          return (
-            <Button
-              key={action}
-              size="sm"
-              variant={variant}
-              icon={Bluetooth}
-              loading={connecting === "ble"}
-              disabled={busy || !bleSupport.supported}
-              onClick={() =>
-                void connect("webbluetooth", bleScan ? { bleScan } : {})
-              }
-            >
-              {connecting === "ble"
-                ? t("connect.connectingBle")
-                : attempted === "webbluetooth"
-                  ? t("guide.tryAgain")
-                  : t("connect.tryBle")}
-            </Button>
-          );
-        }
-        if (action === "serial-tb") {
-          return (
-            <Button
-              key={action}
-              size="sm"
-              variant={variant}
-              icon={ListFilter}
-              disabled={busy || !support.supported}
-              onClick={() => void connect("webserial", { target: "airoha" })}
-            >
-              {t("connect.filterTbOnly")}
-            </Button>
-          );
-        }
-        return (
-          <Button
-            key={action}
-            size="sm"
-            variant={variant}
-            icon={Bluetooth}
-            loading={connecting === "airoha" || connecting === "spp"}
-            disabled={busy || !support.supported}
-            onClick={() => void connect("webserial")}
-          >
-            {attempted === "webserial"
-              ? t("guide.tryAgain")
-              : t("guide.connectSerial")}
-          </Button>
-        );
-      })}
-    </div>
+          ))}
+        </div>
+      )}
+    </details>
   );
 }
 
 /**
- * The one place a failed or abandoned connect attempt is explained: what happened, what
- * to try next on this platform and transport, and the buttons to do it. A dismissed
- * device picker renders here too, as a neutral hint.
+ * The one place a failed or abandoned connect attempt is explained: what happened, and the
+ * next thing to do on this platform and transport. A dismissed device picker renders here
+ * too, as a neutral hint.
  */
 export function ConnectFailureNotice() {
   const { connectFailure } = useSession();
@@ -250,132 +112,105 @@ export function ConnectFailureNotice() {
   // The attempt may have been started from the help section further down the page:
   // bring the explanation into view instead of leaving it above the fold.
   useEffect(() => {
-    if (connectFailure) {
-      anchor.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    if (!connectFailure) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    anchor.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+    // The button that started the attempt went away with the previous help. Go on from here
+    // instead of from the top of the page.
+    if (document.activeElement === document.body) anchor.current?.focus({ preventScroll: true });
   }, [connectFailure]);
   return connectFailure ? (
-    <div ref={anchor} className="scroll-mt-24 scroll-mb-6">
+    <div ref={anchor} tabIndex={-1} className="scroll-mt-24 scroll-mb-6 outline-none">
       <ConnectFailureView connectFailure={connectFailure} />
     </div>
   ) : null;
 }
 
 /** Renders one failure for the current host (split out so tests can render any failure). */
-export function ConnectFailureView({
-  connectFailure,
-}: {
-  connectFailure: ConnectFailure;
-}) {
+export function ConnectFailureView({ connectFailure }: { connectFailure: ConnectFailure }) {
   const { host, support, bleSupport, bridgeDetected } = useSession();
   const { t } = useI18n();
+  const journal = useJournal();
+  const { transport, reason } = connectFailure;
   const guidance = connectGuidance({
     os: host.os,
     brave: host.brave,
-    transport: connectFailure.transport,
-    reason: connectFailure.reason,
+    transport,
+    reason,
     serialSupported: support.supported,
     bleSupported: bleSupport.supported,
     bridgeRunning: bridgeDetected !== null,
     bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version),
     serialEntry: connectFailure.serialEntry,
     serialTbOnly: connectFailure.serialTbOnly,
+    bridgeOther: connectFailure.bridgeOther !== undefined,
   });
+  const card: HelperCard | null =
+    transport === "demo"
+      ? null
+      : helperCard({
+          guidance,
+          transport,
+          reason,
+          os: host.os,
+          filtered: connectFailure.bleScan === "filtered",
+          journal,
+        });
   const isError = guidance.tone === "error";
   const Icon = isError ? TriangleAlert : CircleHelp;
-  // After a filtered list that didn't lead to earbuds, the full list is the next move.
-  const offerShowAll =
-    connectFailure.transport === "webbluetooth" &&
-    connectFailure.bleScan === "filtered" &&
-    (connectFailure.reason === "picker-dismissed" ||
-      connectFailure.reason === "ble-nothing-found" ||
-      connectFailure.reason === "ble-no-service");
-  // iPhone and iPad: the prep points render as the visual checklist, not as text steps.
-  const iosChecklist = host.os === "ios" && guidance.steps.some((k) => IOS_CONNECT_PREP.includes(k));
-  const steps = iosChecklist
-    ? guidance.steps.filter((k) => !IOS_CONNECT_PREP.includes(k))
-    : guidance.steps;
+  // These two cards end in a report themselves.
+  const reported = card?.kind === "end" || card?.kind === "unlikely";
+  // The card already says everything there is.
+  const moreTips = card?.kind !== "list" && !(card?.kind === "bridge" && guidance.steps.length === 0);
+  const otherDevice =
+    offerOtherDevice(host.os, journal) && !(card?.kind === "step" && card.action === "other-device");
   return (
-    <div
-      className={cx("notice mt-4 text-left", isError ? "notice-bad" : "notice-info")}
-      role={isError ? "alert" : "status"}
-    >
-      <Icon size={17} className="mt-0.5 flex-none" />
-      <div className="min-w-0 flex-1">
-        <div className="font-medium">{t(guidance.title)}</div>
-        <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
-        {offerShowAll && (
-          <>
-            <p className="mt-1.5 text-[12.5px] text-ink-2">{t("connect.filteredMissed")}</p>
-            {/* The likeliest fix comes first, before the checklist and the longer steps. */}
-            <GuidanceActions
-              actions={guidance.actions}
-              attempted={connectFailure.transport}
-              offerShowAll
-              bleScan={connectFailure.bleScan}
-            />
-          </>
-        )}
-        {iosChecklist && <IosConnectChecklist className="mt-3" showWhy={false} />}
+    <div className={cx("notice mt-4 flex-col !gap-0 text-start", isError ? "notice-bad" : "notice-info")}>
+      <div className="flex gap-3" role={isError ? "alert" : "status"}>
+        <Icon size={17} className="mt-0.5 flex-none" />
+        <div className="min-w-0 flex-1">
+          <div className="font-medium">{t(guidance.title)}</div>
+          <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
+        </div>
+      </div>
 
-        {guidance.bridge === "ready" && bridgeDetected && (
-          <p className="mt-2 text-[12.5px] text-ink-2">
-            {t("guide.bridgeReady", { version: bridgeDetected.version })}
-          </p>
-        )}
-        {guidance.bridge === "setup" && <BridgeSetupSteps />}
-        {guidance.bridge === "update" && bridgeDetected && (
-          <BridgeUpdateSteps version={bridgeDetected.version} />
-        )}
+      {card && <ConnectHelper failure={connectFailure} guidance={guidance} card={card} />}
 
-        <GuidanceSteps
-          heading={
-            guidance.bridge === "hidden"
-              ? "guide.whatToTry"
-              : "guide.otherOptions"
-          }
-          steps={steps}
-          ordered={guidance.bridge === "hidden"}
-        />
-        {guidance.braveFlag && (
-          <CopyableValue
-            value={BRAVE_WEB_BLUETOOTH_FLAG}
-            copyLabel={t("guide.braveCopy")}
-            copiedLabel={t("guide.braveCopied")}
-          />
-        )}
+      {otherDevice && (
+        <section className="helper-aside">
+          <h3>{t("connect2.handoffTitle")}</h3>
+          <OtherDevice />
+        </section>
+      )}
 
-        {!offerShowAll && (
-          <GuidanceActions
-            actions={guidance.actions}
-            attempted={connectFailure.transport}
-            bleScan={connectFailure.bleScan}
-          />
-        )}
+      {card && moreTips && <AllTips failure={connectFailure} guidance={guidance} card={card} />}
 
-        {connectFailure.detail && (
-          <div className="mt-3.5 border-t border-white/10 pt-2.5">
-            <div className="eyebrow">{t("guide.details")}</div>
-            <div className="mt-1.5 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-line text-ink-3">
-              {connectFailure.detail}
-            </div>
+      {connectFailure.detail && (
+        <details className="helper-more">
+          <summary>
+            {t("guide.details")} <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <div className="mt-1 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-line text-ink-3">
+            {connectFailure.text ? t(connectFailure.text.key, connectFailure.text.params) : connectFailure.detail}
           </div>
-        )}
+        </details>
+      )}
 
-        {/*
-          The single place a connect failure offers "Report a problem": every failed
-          connect, on every platform and transport, renders through this component. The
-          report carries what was attempted and how Studio classified it, so the
-          maintainers can see which guidance the user was shown.
-        */}
+      {/*
+        The single place a connect failure offers "Report a problem": every failed
+        connect, on every platform and transport, renders through this component. The
+        report carries what was attempted, how Studio classified it and what was tried
+        before, so the maintainers can see which guidance the user was shown.
+      */}
+      {!reported && (
         <ReportThisButton
-          className="mt-3"
+          className={cx("self-start", isError ? "mt-3" : "mt-1 min-h-10")}
           variant={isError ? "button" : "link"}
           source={isError ? "connect-error" : "connect-hint"}
           category="connect"
-          message={connectFailureReportText(connectFailure)}
+          message={helpReportText(connectFailure)}
         />
-      </div>
+      )}
     </div>
   );
 }
@@ -398,7 +233,7 @@ export function BraveBluetoothNotice() {
     });
   if (!show) return null;
   return (
-    <div className="notice notice-warn mt-4 text-left" role="status">
+    <div className="notice notice-warn mt-4 text-start" role="status">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1">
         <div className="font-medium">{t("guide.braveTitle")}</div>
@@ -439,42 +274,11 @@ export function BridgeUpdateNotice() {
 export function BridgeUpdateView({ version }: { version: string }) {
   const { t } = useI18n();
   return (
-    <div className="notice notice-warn mt-4 text-left" role="status">
+    <div className="notice notice-warn mt-4 text-start" role="status">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1">
         <div className="font-medium">{t("guide.bridgeUpdateTitle")}</div>
         <BridgeUpdateSteps version={version} />
-      </div>
-    </div>
-  );
-}
-
-/** Shown when the user asked for the Bridge and it is not running yet. */
-export function BridgeSetupNotice() {
-  const { bridgeNeedsSetup, connect, connecting } = useSession();
-  const { t } = useI18n();
-  if (!bridgeNeedsSetup) return null;
-  return (
-    <div className="notice mt-4 text-left" role="status">
-      <Terminal size={17} className="mt-0.5 flex-none" />
-      <div className="min-w-0 flex-1">
-        <div className="font-medium">{t("connect.bridgeTitle")}</div>
-        <p className="mt-0.5 text-[12.5px] text-ink-2">{t("guide.bridgeWhy")}</p>
-        <BridgeSetupSteps />
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <Button
-            size="sm"
-            variant="primary"
-            icon={Terminal}
-            loading={connecting === "bridge"}
-            disabled={connecting !== null}
-            onClick={() => void connect("bridge")}
-          >
-            {connecting === "bridge"
-              ? t("common.connecting")
-              : t("connect.retryBridge")}
-          </Button>
-        </div>
       </div>
     </div>
   );

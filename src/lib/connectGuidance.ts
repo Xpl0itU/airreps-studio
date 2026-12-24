@@ -9,6 +9,8 @@
  */
 
 import type { MessageKey } from "../i18n";
+import type { TextParams } from "../i18n/format";
+import { StudioError } from "./say";
 
 export type HostOs =
   | "macos"
@@ -32,6 +34,8 @@ export interface NavigatorLike {
 export interface HostEnv {
   os: HostOs;
   brave: boolean;
+  /** Major version of Firefox on a computer; absent in every other browser. */
+  firefox?: number;
 }
 
 function currentNavigator(): NavigatorLike | undefined {
@@ -87,10 +91,34 @@ export function isBraveNavigator(
   );
 }
 
+/** Firefox on a computer, by its major version. On phones it has neither API Studio needs. */
+export function desktopFirefoxVersion(
+  nav: NavigatorLike | undefined = currentNavigator(),
+): number | null {
+  const os = detectHostOs(nav);
+  if (os === "ios" || os === "android") return null;
+  const m = /\bFirefox\/(\d+)/.exec(nav?.userAgent ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Firefox has Web Serial since 151, after a prompt to install an add-on. Before 156 its list
+ * ignored the Bluetooth service filter Studio relies on, and on Linux it still does
+ * (bugzilla.mozilla.org 2036153, checked 2026-12-24). Nobody has connected earbuds with it yet.
+ */
+export function firefoxCanListEarbuds(version: number, os: HostOs): boolean {
+  return version >= 156 && (os === "windows" || os === "macos");
+}
+
 export function detectHostEnv(
   nav: NavigatorLike | undefined = currentNavigator(),
 ): HostEnv {
-  return { os: detectHostOs(nav), brave: isBraveNavigator(nav) };
+  const firefox = desktopFirefoxVersion(nav);
+  return {
+    os: detectHostOs(nav),
+    brave: isBraveNavigator(nav),
+    ...(firefox === null ? {} : { firefox }),
+  };
 }
 
 /**
@@ -136,12 +164,16 @@ export type ConnectFailureReason =
   | "port-open"
   /** The link opened but no supported chipset answered its handshake. */
   | "handshake"
+  /** The link opened and was lost again before the earbuds had been read. */
+  | "link-dropped"
   /** The browser has Web Bluetooth switched off for every site (Brave's default). */
   | "ble-disabled"
   /** Bluetooth is off, missing, or the browser may not use it. */
   | "ble-unavailable"
   /** A BLE device was chosen but the GATT connection failed or timed out. */
   | "ble-connect"
+  /** iOS (Bluefy): refused at once, after an earlier try on this page ran out of time. */
+  | "ble-refused"
   /** The chosen BLE device has neither the Airoha nor the Huilian control service. */
   | "ble-no-service"
   /**
@@ -149,20 +181,33 @@ export type ConnectFailureReason =
    * `NotFoundError`, i.e. nothing usable was found or picked.
    */
   | "ble-nothing-found"
+  /** iOS (Bluefy): the request ended at once, so its device list was never on screen. */
+  | "ios-list-never-opened"
+  /** Nothing answers on this Mac where the Bridge listens. */
+  | "bridge-not-running"
+  /** The browser may not reach programs on this Mac, so a running Bridge stays out of reach. */
+  | "bridge-blocked"
+  /** The Bridge runs but macOS keeps it away from Bluetooth, or Bluetooth is off. */
+  | "bridge-no-bluetooth"
   /** The macOS Bridge is running but sees no connected earbuds. */
   | "bridge-no-devices"
   /** The browser has no usable API for this transport. */
   | "unsupported"
   | "unknown";
 
-/** An error that already knows why the connect attempt failed. */
-export class ConnectError extends Error {
+/**
+ * An error that already knows why the connect attempt failed. On screen it reads as `key` in the
+ * owner's language. `log` replaces the English message for logs and problem reports, where more
+ * detail helps than an owner needs.
+ */
+export class ConnectError extends StudioError {
   readonly reason: ConnectFailureReason;
 
-  constructor(reason: ConnectFailureReason, message: string) {
-    super(message);
+  constructor(reason: ConnectFailureReason, key: MessageKey, params?: TextParams, log?: string) {
+    super(key, params);
     this.name = "ConnectError";
     this.reason = reason;
+    if (log) this.message = log;
   }
 }
 
@@ -219,10 +264,11 @@ export const PICKER_MIN_MS = 250;
  * if someone had closed the list, only the time gives it away: Yandex Browser on Android offers
  * both APIs and answers after 20 to 84 ms (AR-C998KY, AR-KRXRTW), while the quickest of 31 other
  * reports took 386 ms. A site that is blocked from Bluetooth or serial ports ends the same way.
- * Not used on a Mac, where every route leads to the Bridge, or on iOS, where Bluefy has its own codes.
+ * Bluefy on iOS does it too: 38 of 146 lists ended after 3 to 70 ms, the next one after 746 ms.
+ * Not used on a Mac, where every route leads to the Bridge.
  */
 export function pickerNeverShown(elapsedMs: number, os: HostOs): boolean {
-  return os !== "macos" && os !== "ios" && elapsedMs < PICKER_MIN_MS;
+  return os !== "macos" && elapsedMs < PICKER_MIN_MS;
 }
 
 /**
@@ -276,8 +322,22 @@ export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosNoBtBrowsers",
 ];
 
-/** `serial-tb` reopens the serial list with TigerBuilder control channels only. */
-export type ConnectAction = "serial" | "serial-tb" | "ble" | "bridge";
+/**
+ * `serial-tb` reopens the serial list with TigerBuilder control channels only, `ble-all` the
+ * Bluetooth LE list without its filter, `ble-same` goes to the device picked last without any list,
+ * `bridge-other` tries the next channel of the same earbuds, `other-device` hands Studio's address
+ * to a computer or an Android phone.
+ */
+export type ConnectAction =
+  | "serial"
+  | "serial-tb"
+  | "ble"
+  | "ble-all"
+  | "ble-same"
+  | "bridge"
+  | "bridge-other"
+  | "reload"
+  | "other-device";
 
 /**
  * Web Serial only: which kind of entry was opened. `spp` is the standard serial port (0x1101)
@@ -302,6 +362,8 @@ export interface ConnectGuidanceInput {
   serialEntry?: SerialEntry;
   /** The serial list only held TigerBuilder control channels. */
   serialTbOnly?: boolean;
+  /** The Bridge listed another channel of the same earbuds that has not been tried yet. */
+  bridgeOther?: boolean;
 }
 
 export interface ConnectGuidance {
@@ -312,6 +374,8 @@ export interface ConnectGuidance {
   summary: MessageKey;
   /** Ordered next steps for this platform and transport. */
   steps: MessageKey[];
+  /** The steps are one instruction in several parts, not alternatives to try one by one. */
+  together?: boolean;
   /**
    * macOS Bridge block: `setup` shows the exact Terminal steps and the command,
    * `ready` says the Bridge is already running, `update` says the running one is too old
@@ -341,6 +405,7 @@ function bluetoothDisabledGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       title: "guide.bleOffTitle",
       summary: "guide.bleOffSummary",
       steps: [serialWorks ? "guide.serialAlt" : "guide.useChromeEdge"],
+      together: true,
       bridge: "hidden",
       braveFlag: false,
       actions: serialWorks ? ["serial"] : [],
@@ -365,42 +430,85 @@ function bluetoothDisabledGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           ? "guide.braveAltSerial"
           : "guide.braveAltOther",
     ],
+    together: true,
     bridge: "hidden",
     braveFlag: true,
     actions,
   };
 }
 
+/** The Bridge itself was the way in, or was meant to be. */
+function bridgeGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const outdated = i.bridgeRunning && i.bridgeOutdated === true;
+  const base = { tone: "error", bridge: "hidden", braveFlag: false, actions: ["bridge"] } as const;
+  switch (i.reason) {
+    case "bridge-not-running":
+      return {
+        ...base,
+        tone: "hint",
+        title: "connect2.bridgeMissingTitle",
+        summary: "guide.bridgeWhy",
+        steps: [],
+        bridge: "setup",
+        actions: ["bridge"],
+      };
+    case "bridge-blocked":
+      return {
+        ...base,
+        title: "connect2.bridgeBlockedTitle",
+        summary: "connect2.bridgeBlockedSummary",
+        steps: ["connect2.bridgeBlockedStep1", "connect2.bridgeBlockedStep2", "connect2.bridgeBlockedStep3"],
+        together: true,
+        actions: ["reload", "bridge"],
+      };
+    case "bridge-no-bluetooth":
+      return {
+        ...base,
+        title: "connect2.bridgeNoBtTitle",
+        summary: "connect2.bridgeNoBtSummary",
+        steps: ["connect2.macBtOn", "connect2.macBtTerminal", "guide.bridgeRestartStep"],
+        together: true,
+        actions: ["bridge"],
+      };
+    case "bridge-no-devices":
+      return {
+        ...base,
+        title: "connect.couldntConnect",
+        summary: "guide.bridgeNoDevicesSummary",
+        steps: [
+          "guide.bridgeNoDevicesStep",
+          "guide.stepBudsOut",
+          "guide.stepCloseApps",
+          // An old Bridge lists nothing when macOS keeps Bluetooth from Terminal, without saying so.
+          "connect2.macBtTerminal",
+          "guide.bridgeOtherChipStep",
+        ],
+        bridge: outdated ? "update" : "hidden",
+        actions: ["bridge"],
+      };
+    default:
+      return {
+        ...base,
+        title: "connect.couldntConnect",
+        summary: "guide.bridgeFailedSummary",
+        steps: [
+          i.bridgeOther ? "connect2.bridgeOtherChannel" : "guide.stepBudsOut",
+          ...(i.bridgeOther ? (["guide.stepBudsOut"] as MessageKey[]) : []),
+          "guide.stepCloseApps",
+          ...(i.bridgeOther ? [] : (["guide.tryOtherEntry"] as MessageKey[])),
+          // Running the same old Bridge again would not help.
+          ...(outdated ? [] : (["guide.bridgeRestartStep"] as MessageKey[])),
+        ],
+        bridge: outdated ? "update" : "hidden",
+        actions: i.bridgeOther ? ["bridge-other", "bridge"] : ["bridge"],
+      };
+  }
+}
+
 /** macOS: every browser-side failure leads to the Bridge. */
 function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  if (i.transport === "bridge") return bridgeGuidance(i);
   const outdated = i.bridgeRunning && i.bridgeOutdated === true;
-  if (i.transport === "bridge") {
-    const noDevices = i.reason === "bridge-no-devices";
-    return {
-      tone: "error",
-      title: "connect.couldntConnect",
-      summary: noDevices
-        ? "guide.bridgeNoDevicesSummary"
-        : "guide.bridgeFailedSummary",
-      steps: noDevices
-        ? [
-            "guide.bridgeNoDevicesStep",
-            "guide.stepBudsOut",
-            "guide.stepCloseApps",
-            "guide.bridgeOtherChipStep",
-          ]
-        : [
-            "guide.stepBudsOut",
-            "guide.stepCloseApps",
-            "guide.tryOtherEntry",
-            // Running the same old Bridge again would not help.
-            ...(outdated ? [] : (["guide.bridgeRestartStep"] as MessageKey[])),
-          ],
-      bridge: outdated ? "update" : "hidden",
-      braveFlag: false,
-      actions: ["bridge"],
-    };
-  }
 
   const dismissed = i.reason === "picker-dismissed";
   const viaBle = i.transport === "webbluetooth";
@@ -447,10 +555,8 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       : "guide.linuxRepair";
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
   const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
-  const bleAlt: MessageKey[] = i.bleSupported ? ["guide.bleAlt"] : [];
-  const actions: ConnectAction[] = i.bleSupported
-    ? ["serial", "ble"]
-    : ["serial"];
+  // No Bluetooth LE here: outside the Mac it has not connected a single pair in the reports.
+  const actions: ConnectAction[] = ["serial"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
 
   switch (i.reason) {
@@ -479,7 +585,6 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           repair,
           closeApps,
           ...(android ? (["guide.androidOtherChip"] as MessageKey[]) : []),
-          ...bleAlt,
         ],
       };
     case "port-open":
@@ -493,7 +598,6 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           "guide.stepBudsOut",
           "guide.tryOtherEntry",
           repair,
-          ...bleAlt,
         ],
       };
     case "handshake":
@@ -522,7 +626,6 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           closeApps,
           "guide.handshakeWrongDevice",
           "guide.tryOtherEntry",
-          ...bleAlt,
         ],
       };
     case "unsupported":
@@ -532,6 +635,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.unsupportedSummary",
         steps: ["guide.useChromeEdge"],
+        together: true,
         actions: i.bleSupported ? ["ble"] : [],
       };
     default:
@@ -540,7 +644,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.genericSummary",
-        steps: ["guide.stepBudsOut", closeApps, repair, ...bleAlt],
+        steps: ["guide.stepBudsOut", closeApps, repair],
       };
   }
 }
@@ -553,7 +657,8 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const serialAlt: MessageKey[] = serialWorks
     ? [desktop ? "guide.serialAlt" : "guide.androidSerialAlt"]
     : [];
-  const actions: ConnectAction[] = serialWorks ? ["ble", "serial"] : ["ble"];
+  // Where the serial list exists it is the way that works, so it comes first.
+  const actions: ConnectAction[] = serialWorks ? ["serial", "ble"] : ["ble"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
   const ios = i.os === "ios";
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
@@ -578,13 +683,31 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
             ? "guide.iosNothingFoundSummary"
             : "guide.blePickerSummary",
         steps: dedupe([
+          ...serialAlt,
           ...mobilePrep,
           // iOS already says to pick the named row and to use the open case.
           ...(ios ? [] : (["guide.bleStepName"] as MessageKey[])),
           ...(ios ? [] : (["guide.bleStepPairingMode"] as MessageKey[])),
           "guide.bleStepChipsets",
-          ...serialAlt,
         ]),
+      };
+    case "ios-list-never-opened":
+      return {
+        ...base,
+        tone: "error",
+        title: "connect2.iosNoListTitle",
+        summary: "connect2.iosNoListSummary",
+        steps: ["connect2.iosReload", "connect2.iosAllowBluefy", "connect2.iosRestartBluefy", "guide.iosUseComputer"],
+        actions: ["reload", "ble"],
+      };
+    case "ble-refused":
+      return {
+        ...base,
+        tone: "error",
+        title: "connect2.iosRefusedTitle",
+        summary: "connect2.iosRefusedSummary",
+        steps: ["connect2.iosReload", "guide.iosCaseFirst", "connect2.iosRestartBluefy", "guide.iosUseComputer"],
+        actions: ["reload", "ble"],
       };
     case "ble-unavailable":
       return {
@@ -593,6 +716,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.bleUnavailableSummary",
         steps: ["guide.btOn", "guide.btPermission", ...serialAlt],
+        together: true,
       };
     case "ble-no-service":
       return {
@@ -600,7 +724,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         tone: "error",
         title: "connect.couldntConnect",
         summary: "guide.bleNoServiceSummary",
-        steps: ["guide.bleStepName", "guide.bleStepChipsets", ...serialAlt],
+        steps: [...serialAlt, "guide.bleStepName", "guide.bleStepChipsets"],
       };
     case "handshake":
       return {
@@ -609,11 +733,11 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.handshakeSummary",
         steps: [
+          ...serialAlt,
           // On an iPhone the case is where they connect, so don't send people out of it here.
           ios ? "guide.iosPickName" : i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
           closeApps,
           "guide.bleKeepClose",
-          ...serialAlt,
         ],
       };
     case "unsupported":
@@ -623,6 +747,7 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.unsupportedSummary",
         steps: ios ? ["guide.iosBluefy", ...IOS_CONNECT_PREP] : ["guide.useChromeEdge"],
+        together: true,
         actions: serialWorks ? ["serial"] : [],
       };
     default:
@@ -666,12 +791,14 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
               "guide.iosUseComputer",
             ]
           : dedupe([
+              ...serialAlt,
               i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
               closeApps,
               "guide.bleKeepClose",
               "guide.bleStepPairingMode",
-              ...serialAlt,
             ]),
+        // Opening Bluefy's list anew is the hard part, so go back to the same device first.
+        ...(ios ? { actions: ["ble-same", "ble"] as ConnectAction[] } : {}),
       };
   }
 }
@@ -711,14 +838,44 @@ function noListGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       "guide.noListSettings",
       ...(i.os === "android" ? (["guide.androidPerms"] as MessageKey[]) : []),
     ],
+    together: true,
     bridge: "hidden",
     braveFlag: false,
-    actions: ble ? ["ble", "serial"] : i.bleSupported ? ["serial", "ble"] : ["serial"],
+    actions: ble ? ["ble", "serial"] : ["serial"],
+  };
+}
+
+/** The link opened and went away again. The entry and the chip are not in question. */
+function droppedGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const phone = !isDesktop(i.os);
+  const again: ConnectAction =
+    i.transport === "bridge" && i.os === "macos"
+      ? "bridge"
+      : i.transport === "webbluetooth"
+        ? i.os === "ios"
+          ? "ble-same"
+          : "ble"
+        : "serial";
+  return {
+    tone: "error",
+    title: "connect2.droppedTitle",
+    summary: "connect2.droppedSummary",
+    steps: [
+      i.os === "ios" ? "guide.iosCaseFirst" : "connect2.droppedAwake",
+      phone ? "guide.phoneCloseApps" : "guide.stepCloseApps",
+      "connect2.droppedOtherDevice",
+      "connect2.droppedCharge",
+      ...(again === "serial" && i.os === "macos" ? (["guide.bridgeWhy"] as MessageKey[]) : []),
+    ],
+    bridge: "hidden",
+    braveFlag: false,
+    actions: again === "serial" && i.os === "macos" ? ["serial", "bridge"] : [again],
   };
 }
 
 function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (i.reason === "ble-disabled") return bluetoothDisabledGuidance(i);
+  if (i.reason === "link-dropped") return droppedGuidance(i);
   if (i.os === "macos") return macGuidance(i);
   if (i.reason === "picker-not-shown") return noListGuidance(i);
   if (i.transport === "webbluetooth") return bleGuidance(i);

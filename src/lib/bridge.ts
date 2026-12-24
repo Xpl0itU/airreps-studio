@@ -1,4 +1,6 @@
+import { ConnectError } from "./connectGuidance";
 import type { ByteTransport } from "./race";
+import { StudioError } from "./say";
 
 export const LOCAL_BRIDGE_URL = "ws://127.0.0.1:47321";
 // Studio releases can ship without a Bridge. Update the version and digest together.
@@ -42,9 +44,13 @@ export interface BridgeDeviceInfo {
   pnpProductId?: number | null;
 }
 
+/** Sent by Bridges newer than 1.14.1. Older ones list no earbuds and don't say why. */
+export type BridgeBluetoothState = "on" | "off" | "unauthorized" | "unknown";
+
 export interface BridgeProbeResult {
   version: string;
   devices: BridgeDeviceInfo[];
+  bluetooth: BridgeBluetoothState;
 }
 
 export interface WebSocketLike {
@@ -66,11 +72,47 @@ function defaultWsFactory(url: string): WebSocketLike {
   return new WebSocket(url) as unknown as WebSocketLike;
 }
 
-export class BridgeUnavailableError extends Error {
-  constructor(message: string) {
-    super(message);
+/** Nothing could be reached where the Bridge listens. */
+export class BridgeUnavailableError extends ConnectError {
+  constructor(blocked = false) {
+    super(
+      blocked ? "bridge-blocked" : "bridge-not-running",
+      blocked ? "connect2.errBridgeBlocked" : "connect2.errBridgeNotRunning",
+    );
     this.name = "BridgeUnavailableError";
   }
+}
+
+/** The Bridge answered, and there is nothing to connect to. */
+export function noBridgeDevices(bluetooth: BridgeBluetoothState = "unknown"): ConnectError {
+  return bluetooth === "off" || bluetooth === "unauthorized"
+    ? new ConnectError("bridge-no-bluetooth", "connect2.bridgeNoBtSummary", {}, `macOS Bridge: Bluetooth is ${bluetooth}.`)
+    : new ConnectError("bridge-no-devices", "connect2.errBridgeNoDevices");
+}
+
+export type LocalAccess = "granted" | "denied" | "prompt" | "unsupported";
+
+/** The permission has been renamed and split; newest name first (Chrome 147 and later). */
+const LOCAL_ACCESS_NAMES = ["loopback-network", "local-network-access"];
+
+/**
+ * Whether this page may reach programs on this computer, such as the Bridge. Asking does not
+ * open Chrome's prompt. `unsupported`: the browser has no such rule.
+ */
+export async function localAccess(
+  permissions: Pick<Permissions, "query"> | undefined = typeof navigator === "undefined"
+    ? undefined
+    : navigator.permissions,
+): Promise<LocalAccess> {
+  for (const name of LOCAL_ACCESS_NAMES) {
+    try {
+      const status = await permissions?.query({ name: name as PermissionName });
+      if (status) return status.state;
+    } catch {
+      // This browser doesn't know that name.
+    }
+  }
+  return "unsupported";
 }
 
 async function normalizeBinaryPayload(raw: unknown): Promise<Uint8Array | null> {
@@ -86,71 +128,52 @@ function openSocket(
   url: string,
   timeoutMs: number,
   factory: WebSocketFactory,
+  signal?: AbortSignal,
 ): Promise<WebSocketLike> {
   return new Promise<WebSocketLike>((resolve, reject) => {
-    let settled = false;
     let ws: WebSocketLike;
     try {
       ws = factory(url);
       ws.binaryType = "arraybuffer";
-    } catch (e) {
-      reject(
-        new BridgeUnavailableError(
-          `Could not open local macOS Bridge (${e instanceof Error ? e.message : String(e)}).`,
-        ),
-      );
+    } catch {
+      reject(new BridgeUnavailableError());
       return;
     }
-
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      try {
-        ws.close();
-      } catch {
-        // ignore
-      }
-      reject(
-        new BridgeUnavailableError(
-          "AirReps macOS Bridge isn’t running on 127.0.0.1:47321 yet.",
-        ),
-      );
-    }, timeoutMs);
-
-    ws.onopen = () => {
+    let settled = false;
+    const settle = (finish: () => void) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      resolve(ws);
+      signal?.removeEventListener("abort", fail);
+      finish();
     };
-
-    ws.onerror = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      try {
-        ws.close();
-      } catch {
-        // ignore
-      }
-      reject(
-        new BridgeUnavailableError(
-          "AirReps macOS Bridge isn’t running on 127.0.0.1:47321 yet.",
-        ),
-      );
-    };
-
-    ws.onclose = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      reject(
-        new BridgeUnavailableError(
-          "AirReps macOS Bridge closed before completing handshake.",
-        ),
-      );
-    };
+    const fail = () =>
+      settle(() => {
+        closeQuietly(ws);
+        // The browser reports a refused and a forbidden connection alike; only the permission tells.
+        void localAccess().then((access) => reject(new BridgeUnavailableError(access === "denied")));
+      });
+    const timer = setTimeout(fail, timeoutMs);
+    signal?.addEventListener("abort", fail);
+    ws.onopen = () => settle(() => resolve(ws));
+    ws.onerror = fail;
+    ws.onclose = fail;
   });
+}
+
+function closeQuietly(ws: WebSocketLike): void {
+  try {
+    ws.close();
+  } catch {
+    // Already closing.
+  }
+}
+
+class BridgeReplyTimeout extends ConnectError {
+  constructor(log: string) {
+    super("unknown", "connect2.errBridgeSilent", {}, log);
+    this.name = "BridgeReplyTimeout";
+  }
 }
 
 function waitForControlMessage(
@@ -176,7 +199,7 @@ function waitForControlMessage(
       if (done) return;
       done = true;
       cleanup();
-      reject(new Error(timeoutMsg));
+      reject(new BridgeReplyTimeout(timeoutMsg));
     }, timeoutMs);
 
     ws.onmessage = (ev: MessageEvent) => {
@@ -222,7 +245,19 @@ export interface BridgeConnectOptions {
   connectTimeoutMs?: number;
   openTimeoutMs?: number;
   wsFactory?: WebSocketFactory;
+  /** Give up at once, for a Cancel button. */
+  signal?: AbortSignal;
+  /** What the Bridge says about a running connection: write errors and why it ended. */
+  onNote?: (note: string) => void;
 }
+
+/**
+ * Opening an RFCOMM channel can keep the Bridge busy for 4.8 s, an `openConnection()` of unknown
+ * length and 6 s more. Two reports ended at Studio's old limit of 15 s, and the next try worked.
+ */
+const BRIDGE_OPEN_TIMEOUT_MS = 25_000;
+/** Time for the Bridge to let go of the first try. */
+const BRIDGE_RETRY_WAIT_MS = 1_000;
 
 /**
  * Probe the local macOS companion bridge (`ws://127.0.0.1:47321`) and list
@@ -234,7 +269,7 @@ export async function probeLocalBridge(
 ): Promise<BridgeProbeResult> {
   const url = opts.url ?? LOCAL_BRIDGE_URL;
   const factory = opts.wsFactory ?? defaultWsFactory;
-  const ws = await openSocket(url, opts.connectTimeoutMs ?? 2000, factory);
+  const ws = await openSocket(url, opts.connectTimeoutMs ?? 2000, factory, opts.signal);
   try {
     const replyPromise = waitForControlMessage(
       ws,
@@ -247,16 +282,14 @@ export async function probeLocalBridge(
     const devices = Array.isArray(reply.devices)
       ? (reply.devices as BridgeDeviceInfo[])
       : [];
+    const state = reply.bluetoothState;
     return {
       version: String(reply.version ?? "unknown"),
       devices,
+      bluetooth: state === "on" || state === "off" || state === "unauthorized" ? state : "unknown",
     };
   } finally {
-    try {
-      ws.close();
-    } catch {
-      // ignore
-    }
+    closeQuietly(ws);
   }
 }
 
@@ -293,6 +326,7 @@ export class LocalBridgeTransport implements ByteTransport {
       pnpVendorId: number | null;
       pnpProductId: number | null;
     },
+    onNote?: (note: string) => void,
   ) {
     this.ws = ws;
     this.deviceId = meta.id;
@@ -307,7 +341,12 @@ export class LocalBridgeTransport implements ByteTransport {
       if (typeof ev.data === "string") {
         try {
           const msg = JSON.parse(ev.data) as Record<string, unknown>;
+          if (msg.type === "error") onNote?.(String(msg.message ?? "error"));
           if (msg.type === "closed") {
+            onNote?.(`closed: ${String(msg.reason ?? "no reason given")}`);
+            // The Bridge keeps the socket open after the earbuds are gone; nothing else would close it.
+            this.closing = true;
+            closeQuietly(this.ws);
             this.handleDisconnect();
           }
         } catch {
@@ -336,9 +375,23 @@ export class LocalBridgeTransport implements ByteTransport {
   static async connect(
     opts: BridgeConnectOptions = {},
   ): Promise<LocalBridgeTransport> {
+    try {
+      return await LocalBridgeTransport.open(opts);
+    } catch (e) {
+      if (!(e instanceof BridgeReplyTimeout)) throw e;
+      opts.onNote?.("no answer in time, trying once more");
+      await new Promise((r) => setTimeout(r, BRIDGE_RETRY_WAIT_MS));
+      if (opts.signal?.aborted) throw e;
+      return LocalBridgeTransport.open(opts);
+    }
+  }
+
+  private static async open(opts: BridgeConnectOptions): Promise<LocalBridgeTransport> {
     const url = opts.url ?? LOCAL_BRIDGE_URL;
     const factory = opts.wsFactory ?? defaultWsFactory;
-    const ws = await openSocket(url, opts.connectTimeoutMs ?? 2000, factory);
+    const ws = await openSocket(url, opts.connectTimeoutMs ?? 2000, factory, opts.signal);
+    const abandon = () => closeQuietly(ws);
+    opts.signal?.addEventListener("abort", abandon);
 
     try {
       let targetDevice: BridgeDeviceInfo | null = null;
@@ -356,12 +409,7 @@ export class LocalBridgeTransport implements ByteTransport {
         const devices = Array.isArray(listReply.devices)
           ? (listReply.devices as BridgeDeviceInfo[])
           : [];
-        if (devices.length === 0) {
-          throw new Error(
-            "macOS Bridge is running, but no connected AirPods replicas were found. " +
-              "Connect your earbuds in macOS Bluetooth Settings with both buds out of the case, close FlyCC / StarFun / BullSuper on your phone, then retry.",
-          );
-        }
+        if (devices.length === 0) throw noBridgeDevices();
         targetDevice = devices[0];
         targetId = targetDevice.id;
       }
@@ -369,9 +417,7 @@ export class LocalBridgeTransport implements ByteTransport {
       const openPromise = waitForControlMessage(
         ws,
         (m) => m.type === "opened" || m.type === "closed",
-        // CoreBluetooth has a 12 s native timeout. Leave time for its
-        // stage-specific error to arrive before giving up on the socket.
-        opts.openTimeoutMs ?? 15_000,
+        opts.openTimeoutMs ?? BRIDGE_OPEN_TIMEOUT_MS,
         "Timed out opening earbuds through macOS Bridge.",
       );
       ws.send(JSON.stringify({ type: "open", id: targetId }));
@@ -429,14 +475,12 @@ export class LocalBridgeTransport implements ByteTransport {
         channel,
         pnpVendorId,
         pnpProductId,
-      });
+      }, opts.onNote);
     } catch (e) {
-      try {
-        ws.close();
-      } catch {
-        // ignore
-      }
+      closeQuietly(ws);
       throw e;
+    } finally {
+      opts.signal?.removeEventListener("abort", abandon);
     }
   }
 
@@ -452,7 +496,7 @@ export class LocalBridgeTransport implements ByteTransport {
 
   async write(data: Uint8Array): Promise<void> {
     if (!this.connected) {
-      throw new Error("macOS Bridge connection is closed.");
+      throw new StudioError("connect2.errLinkLost");
     }
     this.ws.send(data);
   }
@@ -467,11 +511,7 @@ export class LocalBridgeTransport implements ByteTransport {
     } catch {
       // ignore
     }
-    try {
-      this.ws.close();
-    } catch {
-      // ignore
-    }
+    closeQuietly(this.ws);
     this.handleDisconnect();
   }
 

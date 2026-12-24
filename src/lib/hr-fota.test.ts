@@ -1354,9 +1354,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     });
 
     try {
-      const primary = await WebSerialTransport.connectSpp(
-        "00001101-0000-1000-8000-00805f9b34fb",
-      );
+      const { transport: primary } = await WebSerialTransport.connectAuto();
       let primaryDisconnected = false;
       primary.onDisconnect(() => {
         primaryDisconnected = true;

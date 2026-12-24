@@ -8,82 +8,24 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  RaceClient,
-  type ByteTransport,
-  type PacketLogEntry,
-} from "./lib/race";
-import {
-  BridgeUnavailableError,
-  LocalBridgeTransport,
-  probeLocalBridge,
-  type BridgeDeviceInfo,
-} from "./lib/bridge";
-import {
-  ECHO_NOTE,
-  EchoWatch,
-  describeBridgeEndpoint,
-  describeBridgeProbe,
-} from "./lib/connectTrace";
-import {
-  DemoTransport,
-  WebBluetoothRaceTransport,
-  type BleScanMode,
-  WebSerialTransport,
-  checkWebBluetoothSupport,
-  checkWebSerialSupport,
-  type DemoFirmwareProfile,
-  type WebSerialSupport,
-} from "./lib/transport";
-import { textOf } from "./lib/say";
+import type { PacketLogEntry, RaceClient } from "./lib/race";
+import type { DemoFirmwareProfile } from "./lib/transport";
+import { StudioError, textOf } from "./lib/say";
 import { keepScreenAwake } from "./lib/wakeLock";
+import type { YfyDevice, DeviceInfo, YfySettings } from "./lib/yfy";
 import {
-  YfyDevice,
-  type DeviceInfo,
-  type YfySettings,
-} from "./lib/yfy";
-import {
-  HUILIAN_SPP_UUID,
-  HuilianClient,
-  HuilianDemoTransport,
   decodeHuilianBatteryPayload,
+  type HuilianClient,
   type HuilianDeviceInfo,
   type HuilianSettings,
 } from "./lib/huilian";
-import {
-  HrClient,
-  HrDemoTransport,
-  type HrDeviceInfo,
-  type HrSettings,
-} from "./lib/hr";
-import {
-  BluetrumClient,
-  BluetrumDemoTransport,
-  tryReadBluetrumBleDeviceInfo,
-  type BluetrumDeviceInfo,
-  type BluetrumSettings,
-} from "./lib/bluetrum";
-import { inspectH22Layout, wantsH22Layout } from "./lib/maxLayout";
-import { rememberMaxLayout } from "./maxLayoutStore";
-import { PeqController, detectPeqChipFamily } from "./lib/peq";
-import {
-  ConnectError,
-  classifyConnectError,
-  detectHostEnv,
-  detectHostOs,
-  isChooserDismissal,
-  isIosNavigator,
-  pickerNeverShown,
-  probeBluetoothAvailability,
-  type BluetoothAvailability,
-  type ConnectFailureReason,
-  type ConnectTransport,
-  type HostEnv,
-  type SerialEntry,
-} from "./lib/connectGuidance";
+import type { HrClient, HrDeviceInfo, HrSettings } from "./lib/hr";
+import type { BluetrumClient, BluetrumDeviceInfo, BluetrumSettings } from "./lib/bluetrum";
+import type { PeqController } from "./lib/peq";
+import { isIosNavigator } from "./lib/connectGuidance";
+import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
-import { readStore, writeStore } from "./util";
 import { reportLog } from "./report/sessionLog";
 
 export { MAIN_TAB_IDS, TAB_IDS, type TabId };
@@ -196,6 +138,8 @@ export interface Toast {
   tone: ToastTone;
   title: string;
   body?: string;
+  /** One button, for a message that leaves something to do. */
+  action?: { label: string; run(): void };
 }
 
 export interface ActOptions<T> {
@@ -212,58 +156,13 @@ export interface BatteryReading {
   partner: number | null;
 }
 
-/** Why the last connect attempt did not produce a session (also set for a dismissed picker). */
-export interface ConnectFailure {
-  transport: ConnectTransport | "demo";
-  reason: ConnectFailureReason;
-  /** Raw technical error text; empty for a dismissed picker. */
-  detail: string;
-  /** Web Bluetooth only: whether the device list was filtered to earbuds. */
-  bleScan?: BleScanMode;
-  /** Web Serial only: the kind of entry that was opened. */
-  serialEntry?: SerialEntry;
-  /** Web Serial only: the list held nothing but TigerBuilder control channels. */
-  serialTbOnly?: boolean;
-}
+export type { ConnectFailure } from "./connect/useConnection";
 
-/**
- * The device list a plain "Connect via BLE" opens. Android starts with the list filtered
- * to earbuds, because the unfiltered one shows every speaker, phone and genuine AirPods in
- * range. iPhone and iPad (Bluefy) start with the full list: in problem reports the filtered
- * list there never led to a picked device, also for people who saw their earbuds in the
- * full one. Computers keep the full list too (Bluetooth there is the fallback path, and its
- * users already know the earbuds' name).
- */
-export function defaultBleScan(os: HostEnv["os"]): BleScanMode {
-  return os === "android" ? "filtered" : "all";
-}
+/** Connecting, what went wrong, and getting back: see `connect/useConnection.ts`. */
+type Connection = ReturnType<typeof useConnection>;
 
-interface SessionContextValue {
-  support: WebSerialSupport;
-  bleSupport: WebSerialSupport;
-  /** Operating system and Brave detection, for platform-specific connect guidance. */
-  host: HostEnv;
-  /** Whether the browser says Web Bluetooth is usable right now (probed on Brave only). */
-  bleAvailability: BluetoothAvailability;
-  isMacOs: boolean;
-  /** The last failed or abandoned connect attempt; `connectGuidance()` turns it into next steps. */
-  connectFailure: ConnectFailure | null;
-  bridgeDetected: { version: string; deviceCount: number } | null;
-  bridgeNeedsSetup: boolean;
-  bridgeDevices: BridgeDeviceInfo[];
+interface SessionContextValue extends Connection {
   session: Session | null;
-  connecting: "airoha" | "spp" | "ble" | "bridge" | "demo" | null;
-  connectError: string | null;
-  connect(
-    kind: "webserial" | "webbluetooth" | "bridge" | "demo",
-    opts?: {
-      target?: ConnectTarget;
-      profile?: DemoProfile;
-      bridgeDeviceId?: string;
-      /** Web Bluetooth: filtered or full device list. Defaults to `defaultBleScan()`. */
-      bleScan?: BleScanMode;
-    },
-  ): Promise<void>;
   disconnect(): Promise<void>;
   /** Replace the YFY settings array (no-op on non-YFY sessions). */
   setSettings(settings: YfySettings): void;
@@ -300,8 +199,6 @@ interface SessionContextValue {
   setModelsOpen(open: boolean): void;
   qcOpen: boolean;
   setQcOpen(open: boolean): void;
-  /** Chipset detected on the last real connection, for friendlier copy. */
-  lastChipset: Chipset | null;
   /** True while a firmware update is writing / staged / committing: tabs, writes and disconnect are locked. */
   fotaLock: boolean;
   setFotaLock(locked: boolean): void;
@@ -328,74 +225,18 @@ export interface RestartNote {
 const SessionContext = createContext<SessionContextValue | null>(null);
 
 const LOG_CAP = 500;
+const TOAST_CAP = 4;
+
+/** The oldest toast makes way, but one that offers a button stays as long as another can go. */
+function makeRoom(toasts: Toast[]): Toast[] {
+  if (toasts.length < TOAST_CAP) return toasts;
+  const oldest = Math.max(toasts.findIndex((t) => !t.action), 0);
+  return toasts.filter((_, i) => i !== oldest);
+}
 
 function errorMessage(e: unknown): string {
   if (e instanceof Error) return e.message;
   return String(e);
-}
-
-/**
- * The device chooser was closed without a choice. Chromium also uses `NotFoundError` when
- * the chooser never opened (Web Bluetooth disabled, no adapter); those are real failures.
- */
-function isUserCancel(e: unknown): boolean {
-  return e instanceof DOMException && isChooserDismissal(e);
-}
-
-/**
- * Borrow a shared byte transport for one protocol probe. `release()` drops every
- * listener the probing client registered without closing the underlying port, so a
- * failed TigerBuilder (RACE) probe can hand the same open port to the Huilian client
- * (or vice versa) without a second device prompt.
- */
-class LeasedTransport implements ByteTransport {
-  readonly kind: ByteTransport["kind"];
-  readonly name: string;
-  private offs = new Set<() => void>();
-
-  constructor(
-    private readonly inner: ByteTransport,
-    private readonly echo?: EchoWatch,
-  ) {
-    this.kind = inner.kind;
-    this.name = inner.name;
-    if (echo) this.track(inner.onData((chunk) => echo.noteReceived(chunk)));
-  }
-
-  get connected(): boolean {
-    return this.inner.connected;
-  }
-
-  private track(off: () => void): () => void {
-    this.offs.add(off);
-    return () => {
-      off();
-      this.offs.delete(off);
-    };
-  }
-
-  onData(cb: (chunk: Uint8Array) => void): () => void {
-    return this.track(this.inner.onData(cb));
-  }
-
-  onDisconnect(cb: () => void): () => void {
-    return this.track(this.inner.onDisconnect(cb));
-  }
-
-  write(data: Uint8Array): Promise<void> {
-    this.echo?.noteSent(data);
-    return this.inner.write(data);
-  }
-
-  release(): void {
-    for (const off of this.offs) off();
-    this.offs.clear();
-  }
-
-  close(): Promise<void> {
-    this.release();
-    return this.inner.close();
-  }
 }
 
 // iPadOS in desktop mode reports MacIntel, but cannot run the macOS Bridge.
@@ -403,46 +244,10 @@ export function isIosHost(): boolean {
   return isIosNavigator();
 }
 
-function isMacOsHost(): boolean {
-  return detectHostOs() === "macos";
-}
-
-/**
- * Format the error shown when auto-connect opened a port but none of the three
- * chipsets answered its handshake. Includes the macOS IOBluetooth SL_SPP cause
- * when a standard SPP (0x1101) port timed out on macOS (Issue #6), and points
- * Mac users at the Bridge rather than at another operating system.
- */
-export function formatAutoHandshakeError(
-  hint: "airoha" | "spp",
-  failures: string[],
-  isMac = isMacOsHost(),
-): string {
-  const macSppNote =
-    isMac && hint === "spp"
-      ? " On macOS, IOBluetooth misreads Huilian’s SL_SPP SDP record (opening RFCOMM channel 1 / Handsfree instead of channel 3), causing all handshakes to time out. Connect via macOS Bridge opens the right channel."
-      : "";
-  return (
-    "These earbuds didn’t answer the TigerBuilder (YFY), Huilian (StarFun), HR (BullSuper) or Bluetrum handshake, so nothing was modified. " +
-    "Check that both buds are out of the case and FlyCC / StarFun / BullSuper is closed on your phone." +
-    macSppNote +
-    (failures.length ? `\n${failures.join("\n")}` : "")
-  );
-}
-
-const CHIPSET_NAME: Record<Chipset, string> = {
-  yfy: "TigerBuilder (Airoha)",
-  huilian: "Huilian (StarFun)",
-  hr: "HR (BullSuper)",
-  bluetrum: "Bluetrum",
-};
-
 /** Narrow a session to TigerBuilder / Airoha YFY, or throw a friendly error. */
 export function asYfy(s: Session): YfySession {
   if (s.chipset !== "yfy") {
-    throw new Error(
-      "This control needs a TigerBuilder / Airoha (YFY) connection.",
-    );
+    throw new StudioError("connect2.errOtherFamily", { family: "TigerBuilder" });
   }
   return s;
 }
@@ -450,7 +255,7 @@ export function asYfy(s: Session): YfySession {
 /** Narrow a session to Huilian StarFun, or throw a friendly error. */
 export function asHl(s: Session): HuilianSession {
   if (s.chipset !== "huilian") {
-    throw new Error("This control needs a Huilian (StarFun) connection.");
+    throw new StudioError("connect2.errOtherFamily", { family: "Huilian" });
   }
   return s;
 }
@@ -458,7 +263,7 @@ export function asHl(s: Session): HuilianSession {
 /** Narrow a session to HR BullSuper, or throw a friendly error. */
 export function asHr(s: Session): HrSession {
   if (s.chipset !== "hr") {
-    throw new Error("This control needs an HR (BullSuper) connection.");
+    throw new StudioError("connect2.errOtherFamily", { family: "HR" });
   }
   return s;
 }
@@ -466,7 +271,7 @@ export function asHr(s: Session): HrSession {
 /** Narrow a session to Bluetrum SPP, or throw a friendly error. */
 export function asBluetrum(s: Session): BluetrumSession {
   if (s.chipset !== "bluetrum") {
-    throw new Error("This control needs a Bluetrum connection.");
+    throw new StudioError("connect2.errOtherFamily", { family: "Bluetrum" });
   }
   return s;
 }
@@ -476,47 +281,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   // Messages are shown in the language of that moment without rebuilding every callback.
   const tRef = useRef(t);
   tRef.current = t;
-  const [support] = useState<WebSerialSupport>(() => checkWebSerialSupport());
-  const [bleSupport] = useState<WebSerialSupport>(() =>
-    checkWebBluetoothSupport(),
-  );
-  const [host] = useState<HostEnv>(() => detectHostEnv());
-  const isMacOs = host.os === "macos";
-  const [bleAvailability, setBleAvailability] =
-    useState<BluetoothAvailability>("unknown");
-  const [connectFailure, setConnectFailure] = useState<ConnectFailure | null>(
-    null,
-  );
-  // A dismissed picker is a hint, not an error, so it never shows as error text.
-  const connectError =
-    connectFailure && connectFailure.reason !== "picker-dismissed"
-      ? connectFailure.detail
-      : null;
-  const [bridgeDetected, setBridgeDetected] = useState<{
-    version: string;
-    deviceCount: number;
-  } | null>(null);
-  const [bridgeNeedsSetup, setBridgeNeedsSetup] = useState(false);
-  const [bridgeDevices, setBridgeDevices] = useState<BridgeDeviceInfo[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const sessionRef = useRef<Session | null>(null);
-  const [connecting, setConnecting] = useState<
-    "airoha" | "spp" | "ble" | "bridge" | "demo" | null
-  >(null);
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const logBuffer = useRef<LogEntry[]>([]);
   const logFrame = useRef<number | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const toastSeq = useRef(0);
-  const sessionSeq = useRef(0);
-  const manualDisconnect = useRef(false);
+  const lastToast = useRef({ text: "", at: 0 });
   const autoDemoStarted = useRef(false);
   const [modelsOpen, setModelsOpen] = useState(false);
   const [qcOpen, setQcOpen] = useState(false);
   const [fotaLock, setFotaLockState] = useState(false);
   const fotaLockRef = useRef(false);
+  const fotaUnlockedAt = useRef<number | null>(null);
   const setFotaLock = useCallback((locked: boolean) => {
+    if (fotaLockRef.current && !locked) fotaUnlockedAt.current = Date.now();
     fotaLockRef.current = locked;
     setFotaLockState(locked);
   }, []);
@@ -527,13 +308,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     restartingRef.current = note && { ...note, since: Date.now() };
     setRestarting(restartingRef.current);
   }, []);
-  const [lastChipset, setLastChipset] = useState<Chipset | null>(() => {
-    const v = readStore("airreps.chipset");
-    return v === "huilian" || v === "yfy" || v === "hr" || v === "bluetrum"
-      ? v
-      : null;
-  });
-
   const commitSession = useCallback((next: Session | null) => {
     sessionRef.current = next;
     setSession(next);
@@ -545,11 +319,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const toast = useCallback(
     (t: Omit<Toast, "id">) => {
+      const text = [t.title, t.body].filter(Boolean).join(": ");
+      const now = Date.now();
+      // Several requests that fail together say the same thing once.
+      if (text === lastToast.current.text && now - lastToast.current.at < 1000) return;
+      lastToast.current = { text, at: now };
       const id = ++toastSeq.current;
-      if (t.tone === "error") reportLog.error("toast", [t.title, t.body].filter(Boolean).join(": "));
-      else if (t.tone === "warning") reportLog.event("toast.warning", [t.title, t.body].filter(Boolean).join(": "));
-      setToasts((ts) => [...ts.slice(-3), { ...t, id }]);
-      const ttl = t.tone === "error" || t.tone === "warning" ? 7000 : 3600;
+      if (t.tone === "error") reportLog.error("toast", text);
+      else if (t.tone === "warning") reportLog.event("toast.warning", text);
+      setToasts((ts) => [...makeRoom(ts), { ...t, id }]);
+      const ttl = t.action ? 12_000 : t.tone === "error" || t.tone === "warning" ? 7000 : 3600;
       window.setTimeout(() => dismissToast(id), ttl);
     },
     [dismissToast],
@@ -586,450 +365,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setLogs([]);
   }, []);
 
-  const connect = useCallback(
-    async (
-      kind: "webserial" | "webbluetooth" | "bridge" | "demo",
-      opts: {
-        target?: ConnectTarget;
-        profile?: DemoProfile;
-        bridgeDeviceId?: string;
-        bleScan?: BleScanMode;
-      } = {},
-    ) => {
-      const bleScan = opts.bleScan ?? defaultBleScan(host.os);
-      if (sessionRef.current || connecting) return;
-      const profile: DemoProfile = opts.profile ?? "865.8";
-      const target: ConnectTarget =
-        kind === "webbluetooth"
-          ? "ble"
-          : kind === "bridge"
-            ? "bridge"
-            : (opts.target ?? "airoha");
-      setConnectFailure(null);
-      if (kind !== "bridge") {
-        setBridgeNeedsSetup(false);
-        setBridgeDevices([]);
-      }
-      setConnecting(kind === "demo" ? "demo" : target);
-      reportLog.event(
-        "connect.start",
-        kind === "demo"
-          ? `demo ${profile}`
-          : kind === "webbluetooth"
-            ? `${kind} ${target} (${bleScan} list)`
-            : `${kind} ${target}${kind === "webserial" && opts.target === "airoha" ? " (TigerBuilder list)" : ""}`,
-      );
-      const startedAt = performance.now();
-      let closer: (() => Promise<void>) | null = null;
-      // True once a transport is open, so a later failure is a handshake failure.
-      let linkOpened = false;
-      let serialEntry: SerialEntry | undefined;
-      try {
-        const id = ++sessionSeq.current;
-        const base: SessionBase = {
-          id,
-          kind,
-          transportName: "",
-          demoProfile: kind === "demo" ? profile : null,
-          connectedAt: Date.now(),
-        };
-
-        /** Run the StarFun 0xC0 handshake + full state read over `transport`. */
-        const openHuilian = async (
-          transport: ByteTransport,
-          name: string,
-        ): Promise<HuilianSession> => {
-          const hl = new HuilianClient(transport);
-          hl.onLog((e) =>
-            pushLog({
-              ts: e.ts,
-              dir: e.dir === "TX" ? "tx" : "rx",
-              cmd: e.cmd ? parseInt(e.cmd, 16) : 0,
-              type: 0,
-              hex: e.hex,
-              proto: "huilian",
-            }),
-          );
-          const { info, settings } = await hl.handshakeAndRead();
-          return {
-            ...base,
-            chipset: "huilian",
-            transportName: name,
-            hl,
-            info,
-            settings,
-          };
-        };
-
-        /** Run the BullSuper HR AT+CB handshake + full state read over `transport`. */
-        const openHr = async (
-          transport: ByteTransport,
-          name: string,
-        ): Promise<HrSession> => {
-          const hr = new HrClient(transport);
-          hr.onLog((e) =>
-            pushLog({
-              ts: e.ts,
-              dir: e.dir === "TX" ? "tx" : "rx",
-              cmd: 0x4154,
-              type: 0,
-              hex: e.hex,
-              proto: "hr",
-            }),
-          );
-          const { info, settings } = await hr.handshakeAndRead();
-          return {
-            ...base,
-            chipset: "hr",
-            transportName: name,
-            hr,
-            info,
-            settings,
-          };
-        };
-
-        /** Run the Bluetrum SPP (`EQ?#` + `ANC?` + `aec?` + `DR?#`) handshake over `transport`. */
-        const openBluetrum = async (
-          transport: ByteTransport,
-          name: string,
-          pnpHint?: { vendorId?: number | null; productId?: number | null; modelNumber?: string | null },
-        ): Promise<BluetrumSession> => {
-          const bt = new BluetrumClient(transport);
-          bt.onLog((e) =>
-            pushLog({
-              ts: e.ts,
-              dir: e.dir === "TX" ? "tx" : "rx",
-              cmd: 0x4551,
-              type: 0,
-              hex: e.hex,
-              proto: "bluetrum",
-            }),
-          );
-          const { info, settings } = await bt.handshakeAndRead();
-          let appleProductId: number | null =
-            pnpHint && (pnpHint.vendorId === undefined || pnpHint.vendorId === null || pnpHint.vendorId === 0x004c)
-              ? (pnpHint.productId ?? null)
-              : null;
-          let modelNumber: string | null = pnpHint?.modelNumber ?? null;
-          // On Web Serial (no SDP PnP), silently check already-permitted BLE 0x180A devices (zero prompts).
-          if (appleProductId === null && modelNumber === null && kind === "webserial") {
-            const bleInfo = await tryReadBluetrumBleDeviceInfo(700);
-            if (!transport.connected) {
-              throw new Error("Bluetooth SPP disconnected during handshake.");
-            }
-            if (bleInfo) {
-              appleProductId = bleInfo.appleProductId;
-              modelNumber = bleInfo.modelNumber;
-            }
-          }
-          return {
-            ...base,
-            chipset: "bluetrum",
-            transportName: name,
-            bt,
-            info: { ...info, appleProductId, modelNumber },
-            settings,
-          };
-        };
-
-        /** Run the YFY 0x2100 handshake + compatibility gate over `transport`. */
-        const openYfy = async (
-          transport: ByteTransport,
-          name: string,
-        ): Promise<YfySession> => {
-          const race = new RaceClient(transport);
-          race.onLog((e) => pushLog({ ...e, proto: "race" }));
-          const yfy = new YfyDevice(race);
-          const { info, settings } = await yfy.handshakeAndRead();
-          return {
-            ...base,
-            chipset: "yfy",
-            transportName: name,
-            race,
-            yfy,
-            peq: new PeqController(
-              race,
-              detectPeqChipFamily(
-                [info.sdkVersion ?? "", ...info.buildInfo].join(" "),
-              ),
-            ),
-            info,
-            settings,
-          };
-        };
-
-        let next: Session;
-        let transport: ByteTransport;
-
-        if (kind === "demo") {
-          if (
-            profile === "huilian-377h3" ||
-            profile === "huilian-presets-only"
-          ) {
-            transport = new HuilianDemoTransport({
-              customEq: profile !== "huilian-presets-only",
-            });
-            closer = () => transport.close();
-            next = await openHuilian(transport, transport.name);
-          } else if (profile === "hr-v53") {
-            transport = new HrDemoTransport();
-            closer = () => transport.close();
-            next = await openHr(transport, transport.name);
-          } else if (profile === "bluetrum-pro3-se") {
-            transport = new BluetrumDemoTransport();
-            closer = () => transport.close();
-            next = await openBluetrum(transport, transport.name, {
-              vendorId: 0x004c,
-              productId: 0x2027,
-              modelNumber: "A3065",
-            });
-          } else {
-            transport = new DemoTransport(profile as DemoFirmwareProfile);
-            closer = () => transport.close();
-            next = await openYfy(transport, transport.name);
-          }
-        } else if (kind === "bridge") {
-          let chosenId = opts.bridgeDeviceId;
-          if (!chosenId) {
-            const probe = await probeLocalBridge();
-            reportLog.noteBridgeDevices(probe.devices);
-            reportLog.event("connect.bridge-list", describeBridgeProbe(probe.version, probe.devices));
-            setBridgeDetected({
-              version: probe.version,
-              deviceCount: probe.devices.length,
-            });
-            setBridgeNeedsSetup(false);
-            if (probe.devices.length === 0) {
-              setBridgeDevices([]);
-              throw new ConnectError(
-                "bridge-no-devices",
-                "macOS Bridge is running, but no connected AirPods replicas were found. " +
-                  "Connect your earbuds in macOS Bluetooth Settings with both buds out of the case, close FlyCC / StarFun / BullSuper on your phone, then retry.",
-              );
-            }
-            if (probe.devices.length > 1) {
-              setBridgeDevices(probe.devices);
-              return;
-            }
-            chosenId = probe.devices[0].id;
-          }
-          const bridgeTransport = await LocalBridgeTransport.connect({
-            deviceId: chosenId,
-          });
-          setBridgeNeedsSetup(false);
-          setBridgeDevices([]);
-          transport = bridgeTransport;
-          closer = () => bridgeTransport.close();
-          linkOpened = true;
-          reportLog.event("connect.opened", `bridge ${describeBridgeEndpoint(bridgeTransport)}`);
-          if (bridgeTransport.protocol === "huilian") {
-            next = await openHuilian(bridgeTransport, bridgeTransport.name);
-          } else if (bridgeTransport.protocol === "airoha") {
-            next = await openYfy(bridgeTransport, bridgeTransport.name);
-          } else {
-            const failures: string[] = [];
-            const echo = new EchoWatch();
-            let found: Session | null = null;
-            for (const chip of ["huilian", "hr", "bluetrum", "yfy"] as Chipset[]) {
-              if (!bridgeTransport.connected) break;
-              const lease = new LeasedTransport(bridgeTransport, echo);
-              try {
-                found =
-                  chip === "huilian"
-                    ? await openHuilian(lease, bridgeTransport.name)
-                    : chip === "hr"
-                      ? await openHr(lease, bridgeTransport.name)
-                      : chip === "bluetrum"
-                        ? await openBluetrum(lease, bridgeTransport.name, {
-                            vendorId: bridgeTransport.pnpVendorId,
-                            productId: bridgeTransport.pnpProductId,
-                          })
-                        : await openYfy(lease, bridgeTransport.name);
-                break;
-              } catch (e) {
-                lease.release();
-                failures.push(`${CHIPSET_NAME[chip]}: ${errorMessage(e)}`);
-              }
-            }
-            if (!found) {
-              if (echo.echoing) failures.unshift(ECHO_NOTE);
-              throw new Error(
-                "Connected through macOS Bridge, but these earbuds didn’t answer Huilian (StarFun), HR (BullSuper), Bluetrum, or TigerBuilder (YFY).\n" +
-                  failures.join("\n"),
-              );
-            }
-            next = found;
-          }
-        } else if (kind === "webbluetooth") {
-          const bleTransport = await WebBluetoothRaceTransport.connect({
-            scan: bleScan,
-          });
-          transport = bleTransport;
-          closer = () => bleTransport.close();
-          linkOpened = true;
-          next =
-            bleTransport.protocol === "huilian"
-              ? await openHuilian(
-                  bleTransport,
-                  "Bluetooth LE GATT · StarFun 0xC0 (Beta)",
-                )
-              : await openYfy(
-                  bleTransport,
-                  "Bluetooth LE GATT · Airoha RACE (Beta)",
-                );
-        } else if (opts.target === "airoha") {
-          const serialTransport = await WebSerialTransport.connect();
-          transport = serialTransport;
-          closer = () => serialTransport.close();
-          linkOpened = true;
-          serialEntry = "airoha";
-          next = await openYfy(
-            serialTransport,
-            "Bluetooth RFCOMM · Airoha RACE",
-          );
-        } else {
-          // One device prompt for all chipsets; auto-detects TigerBuilder (YFY), Huilian (StarFun), and HR (BullSuper).
-          const auto = await WebSerialTransport.connectAuto(HUILIAN_SPP_UUID);
-          transport = auto.transport;
-          closer = () => auto.transport.close();
-          linkOpened = true;
-          serialEntry = auto.hint;
-          reportLog.event("connect.opened", `serial ${auto.hint} entry`);
-          const order: Chipset[] =
-            auto.hint === "spp"
-              ? ["huilian", "hr", "bluetrum", "yfy"]
-              : ["yfy", "huilian", "hr", "bluetrum"];
-          const failures: string[] = [];
-          const echo = new EchoWatch();
-          let found: Session | null = null;
-          for (const chip of order) {
-            if (!auto.transport.connected) break;
-            const lease = new LeasedTransport(auto.transport, echo);
-            try {
-              found =
-                chip === "huilian"
-                  ? await openHuilian(lease, "Bluetooth SPP · StarFun 0xC0")
-                  : chip === "hr"
-                    ? await openHr(lease, "Bluetooth SPP · BullSuper AT")
-                    : chip === "bluetrum"
-                      ? await openBluetrum(lease, "Bluetooth SPP · Bluetrum")
-                      : await openYfy(lease, "Bluetooth RFCOMM · Airoha RACE");
-              break;
-            } catch (e) {
-              lease.release();
-              failures.push(`${CHIPSET_NAME[chip]}: ${errorMessage(e)}`);
-            }
-          }
-          if (!found) {
-            if (echo.echoing) failures.unshift(ECHO_NOTE);
-            throw new Error(formatAutoHandshakeError(auto.hint, failures));
-          }
-          next = found;
-        }
-
-        // A dedicated diagnostic link only. Complete before exposing the session so a
-        // report opened immediately includes this connection's result. No auto-submit.
-        if (kind !== "demo" && next.chipset === "yfy" && wantsH22Layout(window.location.search, next.info)) {
-          // inspectH22Layout owns cleanup on failure. Do not await a stalled
-          // transport close a second time in the connection error handler.
-          const closeAfterCheck = closer;
-          closer = null;
-          const layout = await inspectH22Layout(next.race, next.info.firmwareVersion);
-          closer = closeAfterCheck;
-          if (!transport.connected) throw new Error("Bluetooth disconnected during the layout check.");
-          rememberMaxLayout(id, layout);
-        }
-
-        manualDisconnect.current = false;
-        transport.onDisconnect(() => {
-          if (sessionRef.current?.id !== id) return;
-          reportLog.event("disconnect", manualDisconnect.current ? "by user" : "link dropped");
-          commitSession(null);
-          setPending({});
-          // A restart at the end of an update is not a fault: Firmware shows what comes next.
-          if (!manualDisconnect.current && !restartingRef.current) {
-            toast({
-              tone: "warning",
-              title: "Earbuds disconnected",
-              body: "The Bluetooth link dropped. Take the buds out of the case and reconnect.",
-            });
-          }
-        });
-        commitSession(next);
-        expectRestart(null);
-        if (kind !== "demo") guardLeaving();
-        reportLog.event("connect.ok", `${next.chipset} via ${next.kind}`);
-        if (kind === "webserial" || kind === "webbluetooth" || kind === "bridge") {
-          setLastChipset(next.chipset);
-          writeStore("airreps.chipset", next.chipset);
-        }
-        toast({
-          tone: "success",
-          title:
-            kind === "demo"
-              ? "Demo earbuds connected"
-              : `${CHIPSET_NAME[next.chipset]} detected`,
-          body: next.info.firmwareVersion ?? undefined,
-        });
-      } catch (e) {
-        const closedAfterMs = Math.round(performance.now() - startedAt);
-        const noList = isUserCancel(e) && pickerNeverShown(closedAfterMs, host.os);
-        if (noList) {
-          reportLog.event("connect.no-list", `${kind}: browser ended the request after ${closedAfterMs} ms, no list shown`);
-        } else if (isUserCancel(e)) {
-          reportLog.event("connect.cancelled", `${kind}: device picker closed without a choice`);
-        } else reportLog.error(`connect.${kind}`, errorMessage(e));
-        if (closer) {
-          try {
-            await closer();
-          } catch {
-            // ignore
-          }
-        }
-        if (e instanceof BridgeUnavailableError) {
-          setBridgeDetected(null);
-          setBridgeNeedsSetup(true);
-          setBridgeDevices([]);
-        } else {
-          // Every failure, and a picker closed without a choice, becomes platform- and
-          // transport-specific guidance in the Connect panel (see lib/connectGuidance.ts).
-          setConnectFailure({
-            transport: kind,
-            reason: noList
-              ? "picker-not-shown"
-              : isUserCancel(e)
-                ? "picker-dismissed"
-                : classifyConnectError(e, linkOpened, host.os),
-            detail: noList
-              ? `The browser ended the device request after ${closedAfterMs} ms, before a list could open.`
-              : isUserCancel(e)
-                ? ""
-                : errorMessage(e),
-            ...(kind === "webbluetooth" ? { bleScan } : {}),
-            ...(serialEntry ? { serialEntry } : {}),
-            ...(kind === "webserial" && opts.target === "airoha" ? { serialTbOnly: true } : {}),
-          });
-          // On a Mac the guidance leads to the Bridge, so find out whether it is running.
-          if (isMacOs && (kind === "webserial" || kind === "webbluetooth")) {
-            void probeLocalBridge({ connectTimeoutMs: 450, openTimeoutMs: 1200 })
-              .then((res) => {
-                setBridgeDetected({
-                  version: res.version,
-                  deviceCount: res.devices.length,
-                });
-                setBridgeNeedsSetup(false);
-              })
-              .catch(() => {
-                setBridgeDetected(null);
-              });
-          }
-        }
-      } finally {
-        setConnecting(null);
-      }
-    },
-    [commitSession, connecting, expectRestart, guardLeaving, host.os, isMacOs, pushLog, toast],
-  );
+  const clearPending = useCallback(() => setPending({}), []);
+  const openStart = useCallback(() => setTab("home"), [setTab]);
+  const connection = useConnection({
+    sessionRef,
+    commitSession,
+    tRef,
+    toast,
+    pushLog,
+    clearPending,
+    openStart,
+    guardLeaving,
+    isFotaLocked,
+    fotaUnlockedAt,
+    restartingRef,
+    expectRestart,
+  });
+  const { connect } = connection;
 
   const disconnect = useCallback(async () => {
     const s = sessionRef.current;
@@ -1037,14 +389,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (fotaLockRef.current) {
       toast({
         tone: "warning",
-        title: "Firmware update in progress",
-        body: "Disconnecting now would interrupt the update. Cancel it first.",
+        title: tRef.current("session.updateRunning"),
+        body: tRef.current("connect2.disconnectLocked"),
       });
       return;
     }
-    manualDisconnect.current = true;
+    if (s.kind !== "demo") reportLog.event("disconnect", "by user");
     commitSession(null);
-    setPending({});
+    clearPending();
     setQcOpen(false);
     try {
       if (s.chipset === "huilian") await s.hl.close();
@@ -1054,7 +406,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore
     }
-  }, [commitSession, toast]);
+  }, [clearPending, commitSession, toast]);
 
   const setSettings = useCallback(
     (settings: YfySettings) => {
@@ -1157,6 +509,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (msg && !opts.quiet) toast({ tone: "success", title: msg });
         return result;
       } catch (e) {
+        // The link dropped under it. That is said once, not once for every request.
+        if (sessionRef.current?.id !== s.id) return undefined;
         toast({
           tone: "error",
           title: opts.errorTitle ?? tRef.current("session.writeFailed"),
@@ -1278,73 +632,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [fotaLock]);
   useEffect(() => (fotaLock ? keepScreenAwake() : undefined), [fotaLock]);
 
-  // On macOS, detect an already-running local AirReps Bridge once on mount & window focus
-  // so clicking the primary Connect button routes straight through Bridge instead of hitting
-  // Web Serial's IOBluetooth port-open error.
-  useEffect(() => {
-    if (!isMacOs || session) return;
-    let cancelled = false;
-    let inFlight = false;
-    const probe = async () => {
-      if (inFlight || cancelled) return;
-      inFlight = true;
-      try {
-        const res = await probeLocalBridge({
-          connectTimeoutMs: 450,
-          openTimeoutMs: 1200,
-        });
-        if (!cancelled) {
-          setBridgeDetected({
-            version: res.version,
-            deviceCount: res.devices.length,
-          });
-          setBridgeNeedsSetup(false);
-        }
-      } catch {
-        if (!cancelled) setBridgeDetected(null);
-      } finally {
-        inFlight = false;
-      }
-    };
-    void probe();
-    const onFocus = () => {
-      void probe();
-    };
-    window.addEventListener("focus", onFocus);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("focus", onFocus);
-    };
-  }, [isMacOs, session]);
-
-  // Brave ships with Web Bluetooth disabled; ask the browser up front so the Connect
-  // panel can say so before the first click instead of after a failed one.
-  useEffect(() => {
-    if (!host.brave) return;
-    let cancelled = false;
-    void probeBluetoothAvailability().then((availability) => {
-      if (!cancelled) setBleAvailability(availability);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [host.brave]);
-
   const value = useMemo<SessionContextValue>(
     () => ({
-      support,
-      bleSupport,
-      host,
-      bleAvailability,
-      isMacOs,
-      connectFailure,
-      bridgeDetected,
-      bridgeNeedsSetup,
-      bridgeDevices,
+      ...connection,
       session,
-      connecting,
-      connectError,
-      connect,
       disconnect,
       setSettings,
       patchHlSettings,
@@ -1370,7 +661,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setModelsOpen,
       qcOpen,
       setQcOpen,
-      lastChipset,
       fotaLock,
       setFotaLock,
       isFotaLocked,
@@ -1378,19 +668,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       expectRestart,
     }),
     [
-      support,
-      bleSupport,
-      host,
-      bleAvailability,
-      isMacOs,
-      connectFailure,
-      bridgeDetected,
-      bridgeNeedsSetup,
-      bridgeDevices,
+      connection,
       session,
-      connecting,
-      connectError,
-      connect,
       disconnect,
       setSettings,
       patchHlSettings,
@@ -1414,7 +693,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       goUp,
       modelsOpen,
       qcOpen,
-      lastChipset,
       fotaLock,
       setFotaLock,
       isFotaLocked,

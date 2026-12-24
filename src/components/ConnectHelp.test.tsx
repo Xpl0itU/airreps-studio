@@ -153,7 +153,8 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Huilian and HR earbuds use the other one");
     expect(html).toContain("No compatible devices found");
     expect(html).toContain("Try again");
-    expect(html).toContain("Try Connect via BLE (Beta)");
+    // Off the Mac, Bluetooth LE never got anybody connected, so nothing leads there.
+    expect(html).not.toContain("BLE");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
@@ -165,7 +166,7 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain("Unknown or unsupported device");
     expect(html).toContain("pairing mode");
-    expect(html).toContain("Connect earbuds (serial)");
+    expect(html).toContain("Connect earbuds is faster and more reliable");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
@@ -181,7 +182,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Brave has Web Bluetooth switched off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("Copy address");
-    expect(html).toContain("Connect earbuds (serial) works in Brave as it is");
+    expect(html).toContain("Connect earbuds works in Brave as it is");
   });
 
   it("warns Brave on Android before the first click, where Bluetooth is the only way in", () => {

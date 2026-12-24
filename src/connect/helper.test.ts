@@ -1,0 +1,260 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  connectGuidance,
+  type ConnectFailureReason,
+  type ConnectGuidanceInput,
+  type ConnectTransport,
+  type HostOs,
+} from "../lib/connectGuidance";
+import { BRIDGE_STEP, VERDICT_SEEN, helperCard, offerOtherDevice, type HelperCard } from "./helper";
+import { clearJournal, describeJournal, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
+import { STEP_LOOK } from "./steps";
+import { likelyUnsupported } from "./verdict";
+
+interface Failure extends Partial<ConnectGuidanceInput> {
+  os: HostOs;
+  transport: ConnectTransport;
+  reason: ConnectFailureReason;
+  filtered?: boolean;
+}
+
+/** The card after this failure, with whatever the journal holds. */
+function card({ filtered = false, ...f }: Failure): HelperCard {
+  const guidance = connectGuidance({
+    brave: false,
+    serialSupported: f.os !== "ios",
+    bleSupported: true,
+    bridgeRunning: false,
+    ...f,
+  });
+  return helperCard({ guidance, transport: f.transport, reason: f.reason, os: f.os, filtered, journal: readJournal() });
+}
+
+/** Marks one step after the other as done and lists what was shown. */
+function walk(failure: Failure): string[] {
+  const seen: string[] = [];
+  for (let i = 0; i < 20; i++) {
+    const c = card(failure);
+    if (c.kind === "step") {
+      seen.push(`${c.step} > ${c.action}`);
+      expect(STEP_LOOK[c.step], c.step).toBeDefined();
+      noteTried(c.step);
+    } else if (c.kind === "bridge") {
+      seen.push(`bridge ${c.mode}`);
+      noteTried(BRIDGE_STEP);
+    } else return [...seen, c.kind];
+  }
+  throw new Error(`never ends: ${seen.join(", ")}`);
+}
+
+const attempt = (over: Partial<Attempt>): Attempt => ({ transport: "webserial", reason: "handshake", ms: 5_000, ...over });
+
+beforeEach(() => {
+  const store = new Map<string, string>();
+  vi.stubGlobal("window", {
+    sessionStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    },
+  });
+  clearJournal();
+});
+afterEach(() => {
+  clearJournal();
+  vi.unstubAllGlobals();
+});
+
+describe("the step-by-step help", () => {
+  it("asks first whether the earbuds were in the list, and goes the matching way", () => {
+    const closed: Failure = { os: "windows", transport: "webserial", reason: "picker-dismissed" };
+    expect(card(closed)).toEqual({ kind: "ask" });
+    noteListed("webserial", false);
+    // Missing: picking the right entry can't help.
+    expect(walk(closed)).toEqual([
+      "guide.winPair > serial",
+      "guide.winRepair > serial",
+      "guide.stepCloseApps > serial",
+      "end",
+    ]);
+    restartSteps();
+    noteListed("webserial", true);
+    expect(card(closed)).toMatchObject({ kind: "step", step: "guide.pickEntry", number: 1, of: 4 });
+  });
+
+  it("remembers what was done when the next failure is another one", () => {
+    noteTried("guide.stepBudsOut");
+    expect(walk({ os: "windows", transport: "webserial", reason: "port-open" })).toEqual([
+      "guide.portBusy > serial",
+      "guide.tryOtherEntry > serial",
+      "guide.winRepair > serial",
+      "end",
+    ]);
+  });
+
+  it("goes for the TigerBuilder list once the standard entry stayed silent, then back to the full one", () => {
+    expect(walk({ os: "android", transport: "webserial", reason: "handshake", serialEntry: "spp" })).toEqual([
+      "guide.standardEntryTb > serial-tb",
+      "guide.stepBudsOut > serial",
+      "guide.phoneCloseApps > serial",
+      "end",
+    ]);
+  });
+
+  it("leads away from Bluetooth LE wherever the other way exists", () => {
+    const first = card({ os: "windows", transport: "webbluetooth", reason: "ble-connect" });
+    expect(first).toMatchObject({ kind: "step", step: "guide.serialAlt", action: "serial" });
+    const phone = card({ os: "android", transport: "webbluetooth", reason: "ble-connect" });
+    expect(phone).toMatchObject({ kind: "step", step: "guide.androidPair", action: "serial" });
+  });
+
+  it("opens the full list after a filtered one before anything else", () => {
+    const f: Failure = { os: "android", transport: "webbluetooth", reason: "picker-dismissed", serialSupported: false, filtered: true };
+    expect(card(f)).toMatchObject({ step: "connect.filteredMissed", action: "ble-all" });
+    noteTried("connect.filteredMissed");
+    expect(card(f)).toEqual({ kind: "ask" });
+  });
+
+  it("starts with the Bridge on a Mac, and does not let go of it while it is not running", () => {
+    expect(walk({ os: "macos", transport: "webserial", reason: "port-open" })).toEqual([
+      "bridge setup",
+      "guide.macBleAlt > ble",
+      "end",
+    ]);
+    // Skipped before, but now it is what is missing.
+    expect(card({ os: "macos", transport: "bridge", reason: "bridge-not-running" })).toEqual({
+      kind: "bridge",
+      mode: "setup",
+    });
+  });
+
+  it("tries the other channel of the same earbuds first on the Bridge", () => {
+    expect(card({ os: "macos", transport: "bridge", reason: "handshake", bridgeOther: true })).toMatchObject({
+      step: "connect2.bridgeOtherChannel",
+      action: "bridge-other",
+    });
+  });
+
+  it("shows instructions that belong together as one card", () => {
+    const blocked = card({ os: "macos", transport: "bridge", reason: "bridge-blocked" });
+    expect(blocked).toMatchObject({ kind: "list", action: "reload" });
+    const brave = card({ os: "android", brave: true, transport: "webbluetooth", reason: "ble-disabled" });
+    expect(brave.kind).toBe("list");
+  });
+
+  it("reloads the page on an iPhone that is refused, and ends at another device", () => {
+    const steps = walk({ os: "ios", transport: "webbluetooth", reason: "ble-refused" });
+    expect(steps[0]).toBe("connect2.iosReload > reload");
+    expect(steps.at(-2)).toBe("guide.iosUseComputer > other-device");
+    clearJournal();
+    // The same device again, without the list that is so hard to open.
+    expect(card({ os: "ios", transport: "webbluetooth", reason: "ble-connect" })).toMatchObject({
+      step: "guide.iosCaseFirst",
+      action: "ble-same",
+    });
+  });
+
+  it("offers another device on an iPhone after two failures, never elsewhere", () => {
+    noteAttempt(attempt({ transport: "webbluetooth", reason: "ble-connect" }));
+    expect(offerOtherDevice("ios", readJournal())).toBe(false);
+    noteAttempt(attempt({ transport: "webbluetooth", reason: "ble-connect" }));
+    expect(offerOtherDevice("ios", readJournal())).toBe(true);
+    expect(offerOtherDevice("windows", readJournal())).toBe(false);
+  });
+
+  it.each(["macos", "windows", "linux", "chromeos", "android", "ios"] as const)("always comes to an end on %s", (os) => {
+    const reasons: ConnectFailureReason[] = [
+      "picker-dismissed", "picker-not-shown", "port-open", "handshake", "link-dropped", "ble-connect", "ble-refused",
+      "ble-no-service", "ble-nothing-found", "ios-list-never-opened", "bridge-no-devices", "unsupported", "unknown",
+    ];
+    for (const transport of ["webserial", "webbluetooth", "bridge"] as const) {
+      for (const reason of reasons) {
+        clearJournal();
+        noteListed(transport, false);
+        expect(["end", "list"], `${transport} ${reason}`).toContain(walk({ os, transport, reason }).at(-1));
+      }
+    }
+  });
+});
+
+describe("earbuds that most likely can't work with Studio", () => {
+  const silent = attempt({ serialEntry: "spp" });
+  const noTigerBuilder = attempt({ reason: "picker-dismissed", tbOnly: true });
+
+  it("takes two different signs, not the same one twice", () => {
+    noteAttempt(silent);
+    noteAttempt(silent);
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteAttempt(noTigerBuilder);
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNoTbEntry"]);
+    const verdict: Failure = { os: "windows", transport: "webserial", reason: "handshake", serialEntry: "spp" };
+    expect(card(verdict).kind).toBe("unlikely");
+    // "Keep trying" leads on to the steps.
+    noteTried(VERDICT_SEEN);
+    expect(card(verdict).kind).toBe("step");
+  });
+
+  it("does not count what proves nothing", () => {
+    noteAttempt(silent);
+    // Closed too fast to have looked, a lost link, an entry that only echoes, a port that did not open.
+    noteAttempt(attempt({ reason: "picker-dismissed", tbOnly: true, ms: 400 }));
+    noteAttempt(attempt({ reason: "link-dropped" }));
+    noteAttempt(attempt({ serialEntry: "spp", echo: true }));
+    noteAttempt(attempt({ reason: "port-open" }));
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+  });
+
+  it("ignores silence in a Mac's browser, where macOS may have opened the wrong channel", () => {
+    noteAttempt(silent);
+    noteAttempt(noTigerBuilder);
+    expect(likelyUnsupported(readJournal(), true)).toBeNull();
+    noteAttempt(attempt({ transport: "bridge" }));
+    expect(likelyUnsupported(readJournal(), true)).toEqual(["connect2.signNoTbEntry", "connect2.signBridgeSilent"]);
+  });
+
+  it("only believes 'not in the list' after they were paired again", () => {
+    noteAttempt(silent);
+    noteAttempt(attempt({ reason: "picker-dismissed" }));
+    noteListed("webserial", false);
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.winRepair");
+    expect(likelyUnsupported(readJournal(), false)).toContain("connect2.signNotListed");
+  });
+});
+
+describe("the journal", () => {
+  it("survives a reload, because reloading is one of the steps", async () => {
+    noteAttempt(attempt({ transport: "webbluetooth", reason: "ble-connect", timedOut: true }));
+    noteTried("connect2.iosReload");
+    vi.resetModules();
+    const fresh = await import("./journal");
+    expect(fresh.readJournal().attempts).toHaveLength(1);
+    expect(fresh.readJournal().tried).toEqual(["connect2.iosReload"]);
+  });
+
+  it("puts everything that was tried into one line for a report", () => {
+    noteAttempt(attempt({ serialEntry: "spp" }));
+    noteAttempt(attempt({ serialEntry: "spp" }));
+    noteAttempt(attempt({ transport: "webbluetooth", reason: "ble-connect", timedOut: true }));
+    noteListed("webserial", true);
+    noteTried("guide.stepBudsOut");
+    expect(describeJournal(readJournal())).toBe(
+      "failed: 2x webserial handshake, spp entry; 1x webbluetooth ble-connect, timed out | in the list: webserial yes | steps done: stepBudsOut",
+    );
+  });
+
+  it("starts over without forgetting what failed", () => {
+    noteAttempt(attempt({ serialEntry: "spp" }));
+    noteTried("guide.stepBudsOut");
+    restartSteps();
+    expect(readJournal()).toMatchObject({ tried: [], listed: {} });
+    expect(readJournal().attempts).toHaveLength(1);
+  });
+
+  it("copes with damaged storage", async () => {
+    window.sessionStorage.setItem("airreps.connectJournal", "{not json");
+    vi.resetModules();
+    const fresh = await import("./journal");
+    expect(fresh.readJournal().attempts).toEqual([]);
+  });
+});

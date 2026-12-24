@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Bluetooth,
   ChevronDown,
@@ -7,29 +8,26 @@ import {
   Headphones,
   Laptop,
   Smartphone,
-  Terminal,
+  type LucideIcon,
 } from "lucide-react";
-import {
-  connectGuidance,
-  shouldShowBraveBluetoothNotice,
-} from "../lib/connectGuidance";
-import { defaultBleScan, isIosHost, useSession } from "../session";
-import { useI18n, type MessageKey } from "../i18n";
-import { Button } from "./ui";
-import {
-  BraveBluetoothNotice,
-  BridgeSetupNotice,
-  BridgeUpdateNotice,
-  ConnectFailureNotice,
-  CopyableValue,
-} from "./ConnectHelp";
-import { IosConnectChecklist } from "./IosConnectChecklist";
+import { bridgePairs } from "../connect/bridgeEntries";
+import { CopyableValue } from "../connect/BridgeSteps";
+import { ConnectProgress } from "../connect/ConnectProgress";
+import { BLUEFY_APP_STORE, STUDIO_URL } from "../connect/links";
+import { MacQuestion } from "../connect/MacQuestion";
+import { readMacRoute } from "../connect/macRoute";
+import { mainRoute, type MainRoute } from "../connect/mainRoute";
+import { defaultBleScan } from "../connect/useConnection";
 import { StartGoals } from "../help/StartGoals";
+import { useI18n, type MessageKey } from "../i18n";
+import { connectGuidance, shouldShowBraveBluetoothNotice } from "../lib/connectGuidance";
+import { useSession } from "../session";
+import { cx } from "../util";
+import { BraveBluetoothNotice, BridgeUpdateNotice, ConnectFailureNotice } from "./ConnectHelp";
+import { Glyph } from "./Earbuds";
+import { IosConnectChecklist } from "./IosConnectChecklist";
+import { Button } from "./ui";
 import "./ConnectPanel.css";
-
-const BLUEFY_APP_STORE =
-  "https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055";
-const STUDIO_URL = "https://studio.airpodsreplicas.com";
 
 // Subtle contour wave echoing the dual teal/coral rim lighting on the hardware.
 function StudioBackdrop() {
@@ -64,32 +62,140 @@ function StudioBackdrop() {
   );
 }
 
-export function ConnectPanel() {
-  const {
-    support,
-    bleSupport,
-    bleAvailability,
-    host,
-    isMacOs,
-    bridgeDetected,
-    bridgeDevices,
-    connect,
-    connecting,
-    connectError,
-    connectFailure,
-    setTab,
-  } = useSession();
+/** The three things that decide whether connecting works, right under the button. */
+function BeforeYouConnect() {
+  const { host, support } = useSession();
   const { t } = useI18n();
-  const isIos = isIosHost();
-  const busy = connecting !== null;
-  const preferBridge = isMacOs && bridgeDetected !== null;
-  const preferBle = !preferBridge && !support.supported && bleSupport.supported;
-  const serialDisabled = !support.supported || busy;
-  const bleDisabled = !bleSupport.supported || busy;
-  // Android opens a device list filtered to earbuds first; "Show all devices" is the way out.
-  const filteredFirst = preferBle && defaultBleScan(host.os) === "filtered";
-  // iPhone or iPad in Safari / Chrome: no Bluetooth at all, so the main action is Bluefy.
-  const iosNoBluetooth = isIos && !support.supported && !bleSupport.supported;
+  const android = host.os === "android";
+  // Over Web Serial the list holds only connected earbuds, so pairing comes first on Android
+  // too. Over Bluetooth LE it is the permissions that matter.
+  const pair: [MessageKey, MessageKey] = !android
+    ? ["connect.step1Title", "connect.step1Body"]
+    : support.supported
+      ? ["connect.step1AndroidPairTitle", "connect.step1AndroidPairBody"]
+      : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
+  const lines: ReadonlyArray<{ icon: LucideIcon; text: [MessageKey, MessageKey] }> = [
+    { icon: android ? Smartphone : Laptop, text: pair },
+    { icon: Headphones, text: ["connect.step2Title", "connect.step2Body"] },
+    { icon: Smartphone, text: ["connect.step3Title", android ? "connect.step3AndroidBody" : "connect.step3Body"] },
+  ];
+  return (
+    <section className="studio-prep" aria-labelledby="prep-heading">
+      <h2 id="prep-heading">{t("connect.beforeYouConnect")}</h2>
+      <ol>
+        {lines.map(({ icon: Icon, text: [title, body] }) => (
+          <li key={title}>
+            <Icon aria-hidden="true" />
+            <div>
+              <h3>{t(title)}</h3>
+              <p>{t(body)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/**
+ * "Can't find your earbuds?": the steps for this device's list, and the other ways in. After a
+ * failure the help above has the steps, so only the other ways are left.
+ */
+function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
+  const { host, support, bleSupport, isMacOs, connect, connecting, connectPaused } = useSession();
+  const { t } = useI18n();
+  const busy = connecting !== null || connectPaused;
+  const overBle = !support.supported;
+  // The same steps a dismissed picker would show here. A Mac has its own way, the Bridge.
+  const steps =
+    !failed && !isMacOs && (support.supported || bleSupport.supported)
+      ? connectGuidance({
+          os: host.os,
+          brave: host.brave,
+          transport: overBle ? "webbluetooth" : "webserial",
+          reason: "picker-dismissed",
+          serialSupported: support.supported,
+          bleSupported: bleSupport.supported,
+          bridgeRunning: false,
+        }).steps
+      : [];
+  const ways: Array<{ label: MessageKey; go(): Promise<void> }> = [];
+  if (isMacOs) ways.push({ label: "connect.connectBridge", go: () => connect("bridge") });
+  if (isMacOs && support.supported) ways.push({ label: "connect2.browserList", go: () => connect("webserial") });
+  if (support.supported) {
+    ways.push({ label: "connect.filterTbOnly", go: () => connect("webserial", { target: "airoha" }) });
+  }
+  const bleToo = bleSupport.supported && route !== "webbluetooth";
+  if (bleToo) ways.push({ label: "connect.connectBle", go: () => connect("webbluetooth") });
+  if (steps.length === 0 && ways.length === 0) return null;
+  return (
+    <details className="studio-help">
+      <summary>
+        <CircleHelp size={15} aria-hidden="true" /> {t(failed ? "connect2.otherWays" : "connect.cantFindBuds")}
+        <ChevronDown size={14} aria-hidden="true" />
+      </summary>
+      <div className="studio-help-body">
+        {steps.length > 0 && (
+          <ul>
+            {steps.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ul>
+        )}
+        {ways.length > 0 && (
+          <>
+            {!failed && <h3>{t("connect2.otherWays")}</h3>}
+            <p>
+              {t("connect.helpBody")}
+              {isMacOs && ` ${t("connect.helpMac")}`}
+            </p>
+            <div className="studio-help-ways">
+              {ways.map(({ label, go }) => (
+                <Button key={label} size="sm" variant="secondary" disabled={busy} onClick={() => void go()}>
+                  {t(label)}
+                </Button>
+              ))}
+            </div>
+            {bleToo && <p className="mt-2">{t(isMacOs ? "connect.bleTipMac" : "connect2.bleRare")}</p>}
+          </>
+        )}
+      </div>
+    </details>
+  );
+}
+
+/** Different earbuds are connected to this Mac, and only their owner knows which ones are meant. */
+function BridgeChoice() {
+  const { bridgeDevices, connect, connecting } = useSession();
+  const { t } = useI18n();
+  const pairs = bridgePairs(bridgeDevices);
+  if (pairs.length < 2) return null;
+  return (
+    <section className="studio-question" aria-labelledby="bridge-choice">
+      <h2 id="bridge-choice">{t("connect.chooseBridgeTitle")}</h2>
+      <div className="studio-help-ways">
+        {pairs.map(({ name, entries: [first] }) => (
+          <Button
+            key={first.id}
+            variant="secondary"
+            className="btn-wrap"
+            disabled={connecting !== null}
+            onClick={() => void connect("bridge", { bridgeDeviceId: first.id })}
+          >
+            {/* The channel only says something when two of them have the same name. */}
+            {pairs.some((p) => p.entries[0] !== first && p.name === name) ? `${name} · ${first.detail}` : name}
+          </Button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** One line under the button: whether this browser can do it. */
+function ReadyLine({ route }: { route: MainRoute }) {
+  const { host, support, bleSupport, bleAvailability, bridgeDetected, bridgeAccess, known } = useSession();
+  const { t } = useI18n();
+  if (route === "get-bluefy") return null;
   // Brave with Web Bluetooth switched off: the notice below explains it, so do not also
   // claim that this browser is ready.
   const braveBlocked = shouldShowBraveBluetoothNotice({
@@ -98,34 +204,86 @@ export function ConnectPanel() {
     bleSupported: bleSupport.supported,
     bleAvailability,
   });
-  // "Can't find your earbuds?" shows the same picker steps a dismissed picker would,
-  // for this platform. macOS keeps its Bridge-first copy below.
-  const pickerHelp =
-    !isMacOs && (support.supported || bleSupport.supported)
-      ? connectGuidance({
-          os: host.os,
-          brave: host.brave,
-          transport: preferBle ? "webbluetooth" : "webserial",
-          reason: "picker-dismissed",
-          serialSupported: support.supported,
-          bleSupported: bleSupport.supported,
-          bridgeRunning: false,
-        }).steps
-      : [];
+  if (braveBlocked) return null;
+  const again = route === "reconnect";
+  if ((route === "bridge" || (again && known?.via === "bridge")) && !bridgeDetected && bridgeAccess === "prompt") {
+    return <p className="studio-support">{t("connect2.bridgeWillAsk")}</p>;
+  }
+  if (again) return null;
+  const ready: MessageKey | null = bridgeDetected
+    ? "connect2.bridgeRunning"
+    : support.supported
+      ? host.firefox === undefined
+        ? "connect.readyInBrowser"
+        : null
+      : bleSupport.supported
+        ? "connect.readyInBleBrowser"
+        : null;
+  if (ready) {
+    return (
+      <p className="studio-support">
+        <span className="studio-ready" />
+        {t(ready)}
+      </p>
+    );
+  }
+  if (support.supported) return <p className="studio-support">{t("connect2.firefoxNew")}</p>;
+  const why = window.isSecureContext && host.firefox === undefined ? null : support.reason;
+  return (
+    <p className="studio-support" role="status">
+      {why ? t(why.key, why.params) : t("connect.unsupportedBrowser")}
+    </p>
+  );
+}
 
-  // Over Web Serial the list holds only connected earbuds, so pairing comes first on Android
-  // too. Over Bluetooth LE it is the permissions that matter.
-  const [step1Title, step1Body]: [MessageKey, MessageKey] =
-    host.os !== "android"
-      ? ["connect.step1Title", "connect.step1Body"]
-      : support.supported
-        ? ["connect.step1AndroidPairTitle", "connect.step1AndroidPairBody"]
-        : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
+const ROUTE_LABEL: Partial<Record<MainRoute, MessageKey>> = {
+  reconnect: "connect2.connectAgain",
+  webbluetooth: "connect.findBuds",
+};
 
-  const openFirmware = () => setTab("firmware");
+export function ConnectPanel() {
+  const {
+    support,
+    bleSupport,
+    host,
+    bridgeDetected,
+    connect,
+    connecting,
+    connectPaused,
+    connectFailure,
+    known,
+    canReconnect,
+    reconnectLast,
+    reconnecting,
+    stopReconnecting,
+    setTab,
+  } = useSession();
+  const { t } = useI18n();
+  const [asking, setAsking] = useState(false);
+  const busy = connecting !== null;
+  const here = {
+    os: host.os,
+    serial: support.supported,
+    ble: bleSupport.supported,
+    bridgeRunning: bridgeDetected !== null,
+  };
+  const route = mainRoute({ ...here, known, canReconnect, macRoute: readMacRoute() });
+  /** The way in for a pair Studio does not know yet. */
+  const freshRoute = mainRoute({ ...here, known: null, canReconnect: false, macRoute: null });
+  // Android opens a device list filtered to earbuds first; "Show all devices" is the way out.
+  const filteredFirst = route === "webbluetooth" && defaultBleScan(host.os) === "filtered";
+  /** Something below the button asks for attention, so it is no longer the next step. */
+  const answering = connectFailure !== null || (asking && !busy);
+
+  const go = (way: MainRoute) => {
+    if (way === "mac-question") return setAsking(true);
+    setAsking(false);
+    if (way === "reconnect") void reconnectLast();
+    else if (way === "webserial" || way === "webbluetooth" || way === "bridge") void connect(way);
+  };
 
   return (
-    <section className="studio-start" aria-labelledby="studio-headline">
+    <section className={cx("studio-start", busy && "studio-connecting")} aria-labelledby="studio-headline">
       <div className="studio-stage">
         <div className="studio-copy">
           <div
@@ -154,10 +312,10 @@ export function ConnectPanel() {
             </span>
           </h1>
 
-          <p>{t("connect.subtitle")}</p>
+          <p className="studio-lead">{t("connect.subtitle")}</p>
 
           <div className="studio-actions">
-            {iosNoBluetooth ? (
+            {route === "get-bluefy" ? (
               <a
                 href={BLUEFY_APP_STORE}
                 target="_blank"
@@ -169,36 +327,16 @@ export function ConnectPanel() {
               </a>
             ) : (
               <Button
-                icon={preferBridge ? Terminal : Bluetooth}
+                icon={Bluetooth}
                 size="lg"
-                className="studio-connect"
+                className={answering ? "studio-secondary" : "studio-connect"}
                 loading={busy}
-                disabled={
-                  preferBridge ? busy : preferBle ? bleDisabled : serialDisabled
-                }
-                onClick={() =>
-                  void connect(
-                    preferBridge
-                      ? "bridge"
-                      : preferBle
-                        ? "webbluetooth"
-                        : "webserial",
-                  )
-                }
+                disabled={connectPaused || route === "none"}
+                onClick={() => go(route)}
               >
                 {busy
-                  ? connecting === "bridge"
-                    ? t("connect.connectingBridge")
-                    : connecting === "ble"
-                      ? t("connect.connectingBle")
-                      : t("common.connecting")
-                  : preferBridge
-                    ? t("connect.connectBridge")
-                    : preferBle
-                      ? filteredFirst || host.os === "ios"
-                        ? t("connect.findBuds")
-                        : t("connect.connectBle")
-                      : t("connect.connectEarbuds")}
+                  ? t("common.connecting")
+                  : t(known ? "connect2.connectAgain" : (ROUTE_LABEL[route] ?? "connect.connectEarbuds"))}
               </Button>
             )}
             <Button
@@ -206,18 +344,41 @@ export function ConnectPanel() {
               size="lg"
               className="studio-secondary"
               disabled={busy}
-              onClick={openFirmware}
+              onClick={() => setTab("firmware")}
             >
               {t("connect.browseFirmware")}
             </Button>
           </div>
 
-          {filteredFirst && (
+          {busy && <ConnectProgress />}
+
+          {reconnecting && !busy && (
+            <div className="studio-progress">
+              <p role="status">{t("connect2.reconnectingTo", { name: reconnecting.name })}</p>
+              <Button size="sm" variant="ghost" onClick={stopReconnecting}>
+                {t("connect2.stop")}
+              </Button>
+            </div>
+          )}
+
+          {known && !busy && !reconnecting && (
+            <div className="studio-known">
+              <Glyph src={known.icon} width={22} height={22} className="flex-none text-ink" />
+              <span className="min-w-0">{known.name}</span>
+              {route === "reconnect" && freshRoute !== "none" && freshRoute !== "get-bluefy" && (
+                <Button size="sm" variant="ghost" disabled={connectPaused} onClick={() => go(freshRoute)}>
+                  {t("connect2.otherEarbuds")}
+                </Button>
+              )}
+            </div>
+          )}
+
+          {filteredFirst && !busy && (
             <p className="studio-showall">
               {t("connect.filteredHint")}{" "}
               <button
                 type="button"
-                disabled={bleDisabled}
+                disabled={connectPaused}
                 onClick={() => void connect("webbluetooth", { bleScan: "all" })}
               >
                 {t("connect.showAllDevices")}
@@ -225,99 +386,45 @@ export function ConnectPanel() {
             </p>
           )}
 
-          {preferBle && host.os === "ios" && (
-            <p className="studio-showall">{t("guide.iosPickName")}</p>
-          )}
+          {!busy && !answering && !reconnecting && <ReadyLine route={route} />}
 
-          <div className="studio-support">
-            {preferBridge ? (
-              <span>
-                <span className="studio-ready" />
-                {t("connect.bridgeDetectedReady", {
-                  version: bridgeDetected.version,
-                })}
-              </span>
-            ) : support.supported ? (
-              <span>
-                <span className="studio-ready" />
-                {t("connect.readyInBrowser")}
-              </span>
-            ) : braveBlocked || iosNoBluetooth ? null : preferBle ? (
-              <span>
-                <span className="studio-ready" />
-                {t("connect.readyInBleBrowser")}
-              </span>
-            ) : (
-              <span role="status">
-                {window.isSecureContext
-                  ? t("connect.unsupportedBrowser")
-                  : support.reason}
-              </span>
-            )}
-          </div>
-
-          {iosNoBluetooth && !connectError && (
-            <div className="notice mt-5 text-left" role="status">
+          {route === "get-bluefy" && !connectFailure && (
+            <div className="notice notice-info mt-5 text-start" role="status">
               <Smartphone size={17} className="mt-0.5 flex-none" />
               <div className="min-w-0 flex-1">
                 <div className="font-medium">{t("connect.iosBluefyTitle")}</div>
-                <p className="mt-0.5 text-[12.5px] text-ink-2">
-                  {t("connect.iosBluefyBody")}
-                </p>
+                <p className="mt-0.5 text-[13px] text-ink-2">{t("connect.iosBluefyBody")}</p>
                 <CopyableValue
                   value={STUDIO_URL}
                   copyLabel={t("connect.iosCopyLink")}
-                  copiedLabel={t("connect.copiedCmd")}
+                  copiedLabel={t("connect2.handoffCopied")}
                 />
               </div>
             </div>
           )}
 
-          {isIos && (bleSupport.supported || iosNoBluetooth) && !connectFailure && (
-            <IosConnectChecklist
-              className="mt-5"
-              title={t("connect.iosPrepTitle")}
-            />
-          )}
+          {asking && !busy && <MacQuestion onAnswer={() => setAsking(false)} />}
+
+          <BridgeChoice />
 
           <BraveBluetoothNotice />
 
           {/* Failed or abandoned connect: what happened and what to try next here. */}
           <ConnectFailureNotice />
 
-          <BridgeSetupNotice />
-
           <BridgeUpdateNotice />
 
-          {bridgeDevices.length > 1 && (
-            <div
-              className="notice mt-4"
-              role="region"
-              aria-label={t("connect.chooseBridgeAria")}
-            >
-              <Bluetooth size={17} className="mt-0.5 flex-none" />
-              <div className="min-w-0 flex-1">
-                <div className="font-medium">
-                  {t("connect.chooseBridgeTitle")}
-                </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {bridgeDevices.map((dev) => (
-                    <Button
-                      key={dev.id}
-                      size="sm"
-                      variant="secondary"
-                      disabled={busy}
-                      onClick={() =>
-                        void connect("bridge", { bridgeDeviceId: dev.id })
-                      }
-                    >
-                      {dev.name} · {dev.detail}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+          {!answering &&
+            (host.os === "ios" ? (
+              <>
+                <IosConnectChecklist className="mt-6" title={t("connect.iosPrepTitle")} />
+                {bleSupport.supported && <p className="studio-support">{t("connect2.iosWhatWorks")}</p>}
+              </>
+            ) : (
+              <BeforeYouConnect />
+            ))}
+
+          <FindingHelp route={route} failed={connectFailure !== null} />
         </div>
 
         <div className="studio-product">
@@ -336,105 +443,17 @@ export function ConnectPanel() {
         </div>
       </div>
 
-      <StartGoals />
-
-      <section className="studio-setup" aria-labelledby="setup-heading">
-        <div className="studio-setup-head">
-          <h2 id="setup-heading">{t("connect.beforeYouConnect")}</h2>
-          <details>
-            <summary>
-              <CircleHelp size={15} /> {t("connect.cantFindBuds")}{" "}
-              <ChevronDown size={14} />
-            </summary>
-            <div className="studio-help-body">
-              <p>
-                {t("connect.helpBody")}
-                {isMacOs && ` ${t("connect.helpMac")}`}
-              </p>
-              {pickerHelp.length > 0 && (
-                <ul className="studio-help-steps">
-                  {pickerHelp.map((key) => (
-                    <li key={key}>{t(key)}</li>
-                  ))}
-                </ul>
-              )}
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={serialDisabled}
-                  onClick={() => void connect("webserial", { target: "airoha" })}
-                >
-                  {t("connect.filterTbOnly")}
-                </button>
-                {bleSupport.supported && (
-                  <button
-                    type="button"
-                    disabled={bleDisabled}
-                    onClick={() => void connect("webbluetooth")}
-                  >
-                    {connecting === "ble"
-                      ? t("connect.connectingBle")
-                      : t("connect.connectBle")}
-                  </button>
-                )}
-                {filteredFirst && (
-                  <button
-                    type="button"
-                    disabled={bleDisabled}
-                    onClick={() => void connect("webbluetooth", { bleScan: "all" })}
-                  >
-                    {t("connect.showAllDevices")}
-                  </button>
-                )}
-                {isMacOs && (
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => void connect("bridge")}
-                  >
-                    {connecting === "bridge"
-                      ? t("connect.connectingBridge")
-                      : t("connect.connectBridge")}
-                  </button>
-                )}
-              </div>
-              {isMacOs && bleSupport.supported && (
-                <p className="mt-2 text-[12px] text-ink-3">
-                  {t("connect.bleTipMac")}
-                </p>
-              )}
-            </div>
-          </details>
-        </div>
-        {/* iPhone and iPad have the checklist next to the Connect button instead. */}
-        {!isIos && (
-          <ol>
-            <li>
-              {host.os === "android" ? <Smartphone /> : <Laptop />}
-              <div>
-                <h3>{t(step1Title)}</h3>
-                <p>{t(step1Body)}</p>
-              </div>
-            </li>
-            <li>
-              <Headphones />
-              <div>
-                <h3>{t("connect.step2Title")}</h3>
-                <p>{t("connect.step2Body")}</p>
-              </div>
-            </li>
-            <li>
-              <Smartphone />
-              <div>
-                <h3>{t("connect.step3Title")}</h3>
-                <p>
-                  {t(host.os === "android" ? "connect.step3AndroidBody" : "connect.step3Body")}
-                </p>
-              </div>
-            </li>
-          </ol>
-        )}
-      </section>
+      {/* Who has connected before knows what Studio is for. */}
+      {known ? (
+        <details className="studio-what">
+          <summary>
+            {t("connect2.whatStudioDoes")} <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <StartGoals />
+        </details>
+      ) : (
+        <StartGoals />
+      )}
     </section>
   );
 }

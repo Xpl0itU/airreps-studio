@@ -1,0 +1,123 @@
+/* The step-by-step help after a failed attempt, on the tinted notice of the start page. */
+.helper {
+  display: flex;
+  gap: 13px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.helper-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgb(92 169 190 / 0.14);
+  border: 1px solid rgb(92 169 190 / 0.24);
+  color: #8fd2e3;
+}
+
+.helper-count {
+  margin-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-ink-3);
+}
+
+.helper h3,
+.helper-aside h3 {
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.helper h3 + p {
+  margin-top: 4px;
+}
+
+.helper ul {
+  margin-block: 8px;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.helper-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.helper-aside {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.helper-more {
+  margin-top: 6px;
+}
+
+.helper-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-ink-2);
+  list-style: none;
+}
+
+.helper-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.helper-more summary:hover {
+  color: var(--color-ink);
+}
+
+.helper-more[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* In the header while Studio looks for earbuds whose link dropped. */
+.reconnect-pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  height: 40px;
+  padding-inline-start: 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: var(--color-ink);
+}
+
+.reconnect-pill .icon-btn {
+  flex: none;
+  border-radius: 999px;
+}
+
+/* Phones: one column, so the words get the full width. */
+@media (max-width: 479px) {
+  .helper {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .helper-buttons .btn {
+    flex: 1 1 100%;
+  }
+}

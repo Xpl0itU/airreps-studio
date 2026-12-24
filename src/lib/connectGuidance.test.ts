@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { CONCLUSIONS } from "../connect/helper";
+import { STEP_LOOK } from "../connect/steps";
 import { translate, type MessageKey } from "../i18n";
 import { MESSAGES } from "../testing/messages";
 import {
@@ -11,6 +13,7 @@ import {
   connectGuidance,
   detectHostEnv,
   detectHostOs,
+  firefoxCanListEarbuds,
   isBraveNavigator,
   isChooserDismissal,
   pickerNeverShown,
@@ -138,6 +141,29 @@ describe("host detection", () => {
   });
 });
 
+describe("Firefox", () => {
+  const firefox = (os: string, version: number): NavigatorLike => ({
+    userAgent: `Mozilla/5.0 (${os}; rv:${version}.0) Gecko/20100101 Firefox/${version}.0`,
+  });
+
+  it("is told apart by its version, on computers only", () => {
+    expect(detectHostEnv(firefox("Windows NT 10.0; Win64; x64", 156))).toEqual({
+      os: "windows",
+      brave: false,
+      firefox: 156,
+    });
+    expect(detectHostEnv(firefox("Android 15; Mobile", 156)).firefox).toBeUndefined();
+    expect(detectHostEnv(HOSTS.windowsChrome).firefox).toBeUndefined();
+  });
+
+  it("only counts as able to list earbuds where its filter for Bluetooth services works", () => {
+    expect(firefoxCanListEarbuds(156, "windows")).toBe(true);
+    expect(firefoxCanListEarbuds(160, "macos")).toBe(true);
+    expect(firefoxCanListEarbuds(155, "windows")).toBe(false);
+    expect(firefoxCanListEarbuds(160, "linux")).toBe(false);
+  });
+});
+
 describe("classifyConnectError", () => {
   const notFound = (message: string) => new DOMException(message, "NotFoundError");
 
@@ -173,9 +199,11 @@ describe("classifyConnectError", () => {
     // Yandex Browser on Android (AR-C998KY, AR-KRXRTW); the quickest real one took 386 ms.
     for (const ms of [20, 28, 84]) expect(pickerNeverShown(ms, "android"), String(ms)).toBe(true);
     for (const ms of [386, 619, 1046, 4892]) expect(pickerNeverShown(ms, "windows"), String(ms)).toBe(false);
-    // A Mac leads to the Bridge either way, and Bluefy on iOS has codes of its own.
+    // Bluefy on iOS: 38 of 146 lists ended after 3 to 70 ms, the quickest real one took 746 ms.
+    for (const ms of [3, 7, 70]) expect(pickerNeverShown(ms, "ios"), String(ms)).toBe(true);
+    for (const ms of [746, 3000]) expect(pickerNeverShown(ms, "ios"), String(ms)).toBe(false);
+    // A Mac leads to the Bridge either way.
     expect(pickerNeverShown(20, "macos")).toBe(false);
-    expect(pickerNeverShown(20, "ios")).toBe(false);
   });
 
   it("names another browser when no list appeared, not pairing steps", () => {
@@ -203,8 +231,8 @@ describe("classifyConnectError", () => {
   });
 
   it("keeps the reason a transport already attached, and splits the rest by stage", () => {
-    expect(classifyConnectError(new ConnectError("port-open", "x"))).toBe("port-open");
-    expect(classifyConnectError(new ConnectError("ble-no-service", "x"), true)).toBe(
+    expect(classifyConnectError(new ConnectError("port-open", "connect2.errLinkLost"))).toBe("port-open");
+    expect(classifyConnectError(new ConnectError("ble-no-service", "connect2.errNoGatt"), true)).toBe(
       "ble-no-service",
     );
     expect(classifyConnectError(new Error("Timeout waiting for response"), true)).toBe(
@@ -277,6 +305,29 @@ describe("connectGuidance on macOS", () => {
     expect(failed.steps).toContain("guide.bridgeRestartStep");
   });
 
+  it("tells a Bridge that is not running from one the browser may not reach", () => {
+    const missing = guide({ os: "macos", transport: "bridge", reason: "bridge-not-running" });
+    expect(missing.bridge).toBe("setup");
+    expect(missing.tone).toBe("hint");
+
+    // Starting it again would not help: the browser is the one saying no.
+    const blocked = guide({ os: "macos", transport: "bridge", reason: "bridge-blocked" });
+    expect(blocked.bridge).toBe("hidden");
+    expect(textOf(blocked)).not.toContain("paste this command");
+    expect(blocked.actions[0]).toBe("reload");
+
+    const noBluetooth = guide({ os: "macos", transport: "bridge", reason: "bridge-no-bluetooth" });
+    expect(noBluetooth.steps).toContain("connect2.macBtTerminal");
+  });
+
+  it("tries the other channel of the same earbuds before anything else", () => {
+    const g = guide({ os: "macos", transport: "bridge", reason: "handshake", bridgeOther: true });
+    expect(g.steps[0]).toBe("connect2.bridgeOtherChannel");
+    expect(g.actions[0]).toBe("bridge-other");
+    // Studio picks it, so the owner need not look for an entry.
+    expect(g.steps).not.toContain("guide.tryOtherEntry");
+  });
+
   it("asks for a newer Bridge when the running one is old, whatever failed", () => {
     for (const transport of ["bridge", "webserial", "webbluetooth"] as const) {
       const g = guide({
@@ -308,7 +359,8 @@ describe("connectGuidance on macOS", () => {
     for (const reason of ["picker-dismissed", "ble-connect", "handshake"] as const) {
       const g = guide({ os, transport: "webbluetooth", reason, serialSupported: false });
       expect(g.bridge, reason).toBe("hidden");
-      expect(g.actions, reason).toEqual(["ble"]);
+      // A device that was picked is tried again without the list, which is the hard part in Bluefy.
+      expect(g.actions, reason).toEqual(reason === "ble-connect" ? ["ble-same", "ble"] : ["ble"]);
       expect(textOf(g), reason).not.toMatch(/macOS|Bridge|Terminal/);
     }
   });
@@ -324,9 +376,9 @@ describe("connectGuidance on Windows and Linux", () => {
       "guide.pickEntry",
       "guide.winRepair",
       "guide.stepCloseApps",
-      "guide.bleAlt",
     ]);
-    expect(g.actions).toEqual(["serial", "ble"]);
+    // Bluetooth LE never connected a single pair off the Mac in the reports.
+    expect(g.actions).toEqual(["serial"]);
     expect(g.bridge).toBe("hidden");
 
     const text = textOf(g);
@@ -342,12 +394,12 @@ describe("connectGuidance on Windows and Linux", () => {
     const g = guide({ os: "windows", transport: "webbluetooth" });
     expect(g.tone).toBe("hint");
     expect(g.steps).toEqual([
+      "guide.serialAlt",
       "guide.bleStepName",
       "guide.bleStepPairingMode",
       "guide.bleStepChipsets",
-      "guide.serialAlt",
     ]);
-    expect(g.actions).toEqual(["ble", "serial"]);
+    expect(g.actions).toEqual(["serial", "ble"]);
     expect(textOf(g)).toContain("Unknown or unsupported device");
   });
 
@@ -402,7 +454,7 @@ describe("connectGuidance on Windows and Linux", () => {
     expect(g.actions[0]).toBe("serial");
   });
 
-  it("uses system-neutral wording on Linux and ChromeOS, and drops BLE when unavailable", () => {
+  it("uses system-neutral wording on Linux and ChromeOS", () => {
     for (const os of ["linux", "chromeos"] as const) {
       const g = guide({ os, bleSupported: false });
       expect(g.steps).toEqual([
@@ -414,6 +466,24 @@ describe("connectGuidance on Windows and Linux", () => {
       expect(g.actions).toEqual(["serial"]);
       expect(textOf(g)).not.toMatch(/Windows|macOS/);
     }
+  });
+});
+
+describe("a link that dropped while connecting", () => {
+  it("is not blamed on the chip or the entry, on any device", () => {
+    for (const [os, transport, again] of [
+      ["windows", "webserial", "serial"],
+      ["android", "webserial", "serial"],
+      ["ios", "webbluetooth", "ble-same"],
+      ["macos", "bridge", "bridge"],
+    ] as const) {
+      const g = guide({ os, transport, reason: "link-dropped" });
+      expect(g.title, os).toBe("connect2.droppedTitle");
+      expect(g.actions, os).toEqual([again]);
+      expect(textOf(g), os).not.toMatch(/TigerBuilder|entry|did not answer/);
+    }
+    // On a Mac the browser's own way is the shaky one, so the Bridge stays in reach.
+    expect(guide({ os: "macos", reason: "link-dropped" }).actions).toEqual(["serial", "bridge"]);
   });
 });
 
@@ -499,7 +569,6 @@ describe("connectGuidance on Android", () => {
       "guide.androidRepair",
       "guide.phoneCloseApps",
       "guide.androidOtherChip",
-      "guide.bleAlt",
     ]);
     for (const reason of ["picker-dismissed", "port-open", "handshake", "unknown"] as const) {
       const text = textOf(guide({ os, reason }));
@@ -512,8 +581,8 @@ describe("connectGuidance on Android", () => {
   it("offers the serial list after a failed Bluetooth LE connect when the phone has it", () => {
     for (const reason of ["picker-dismissed", "handshake"] as const) {
       const g = guide({ os: "android", transport: "webbluetooth", reason });
-      expect(g.actions, reason).toEqual(["ble", "serial"]);
-      expect(g.steps, reason).toContain("guide.androidSerialAlt");
+      expect(g.actions, reason).toEqual(["serial", "ble"]);
+      expect(g.steps[0], reason).toBe("guide.androidSerialAlt");
     }
   });
 
@@ -555,7 +624,6 @@ describe("connectGuidance on Android", () => {
 
   it("never sends HR or Bluetrum owners to Bluetooth LE without saying it cannot work", () => {
     const keys: MessageKey[] = [
-      "guide.bleAlt",
       "guide.macBleAlt",
       "guide.bleStepChipsets",
       "guide.bleNoServiceSummary",
@@ -695,13 +763,20 @@ describe("connectGuidance coverage", () => {
   const transports: ConnectTransport[] = ["webserial", "webbluetooth", "bridge"];
   const reasons: ConnectFailureReason[] = [
     "picker-dismissed",
+    "picker-not-shown",
     "port-open",
     "handshake",
+    "link-dropped",
     "ble-disabled",
     "ble-unavailable",
     "ble-connect",
     "ble-no-service",
     "ble-nothing-found",
+    "ble-refused",
+    "ios-list-never-opened",
+    "bridge-not-running",
+    "bridge-blocked",
+    "bridge-no-bluetooth",
     "bridge-no-devices",
     "unsupported",
     "unknown",
@@ -745,6 +820,12 @@ describe("connectGuidance coverage", () => {
                 }
                 // Never offer a button for an API this browser does not have.
                 if (!serialSupported) expect(g.actions, where).not.toContain("serial");
+                // The step-by-step help shows one step at a time, under a few words of its own.
+                if (!g.together) {
+                  for (const key of g.steps) {
+                    if (!CONCLUSIONS.includes(key)) expect(STEP_LOOK[key], `${where}: ${key}`).toBeDefined();
+                  }
+                }
               }
             }
           }
@@ -755,6 +836,16 @@ describe("connectGuidance coverage", () => {
 });
 
 describe("Bluefy on iOS", () => {
+  it("names Bluefy, not the earbuds, when its list never opened or it refuses at once", () => {
+    for (const reason of ["ios-list-never-opened", "ble-refused"] as const) {
+      const g = guide({ os: "ios", transport: "webbluetooth", reason, serialSupported: false });
+      expect(textOf(g), reason).toContain("Bluefy");
+      expect(g.steps[0], reason).toBe("connect2.iosReload");
+      expect(g.actions[0], reason).toBe("reload");
+      expect(g.steps.at(-1), reason).toBe("guide.iosUseComputer");
+    }
+  });
+
   it("treats a bare numeric requestDevice rejection on iOS as nothing usable found", () => {
     for (const e of ["2", 2, new Error("2"), { message: " 2 " }]) {
       expect(bareNumericRejectionCode(e)).toBe("2");
@@ -796,7 +887,6 @@ describe("Huilian over BLE copy", () => {
       "connect.readyInBleBrowser",
       "connect.iosBluefyBody",
       "guide.macBleAlt",
-      "guide.bleAlt",
       "guide.bleStepChipsets",
     ];
     for (const key of keys) {
