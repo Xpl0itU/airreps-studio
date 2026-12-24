@@ -73,6 +73,19 @@ If the connection fails or the device list is empty, Studio shows the next steps
 ### iPhone / iPad (via Bluefy — experimental, no computer needed)
 Apple blocks Web Bluetooth in Safari and all standard iOS browsers. If you don't have a computer, install the free **[Bluefy – Web BLE Browser](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055)** from the App Store, open `studio.airpodsreplicas.com` inside Bluefy, put both earbuds in the case with the lid open, and tap **Find my earbuds**. Not found? Take them out and try again right away: a few minutes later they usually can’t be found anymore. Controls, EQ and the other tabs work once it connects. **Expect it to fail on some iPhones**: many problem reports are from iPhones that see the earbuds but never get a connection, and the cause is still being looked into. A computer with Chrome or Edge is the reliable way. **Firmware updates are blocked on iPhone and iPad**: an update over BLE from iOS stalled part-way in a field report, after which the earbuds would not connect to Studio again until reset, so use Chrome or Edge on a computer to flash.
 
+### Links to help others
+
+Paste these when somebody asks. They work before anything is connected; a goal opens the right section once the earbuds are.
+
+| Link | Opens |
+|---|---|
+| `/?goal=pair` | "My iPhone won't pair with them" |
+| `/?goal=sound`, `/?goal=taps`, `/?goal=update` | Sound, touch controls or firmware, after connecting |
+| `/?goal=broken` | "Something is wrong", with the guided check |
+| `/?tab=help&section=iphone` | "Will my earbuds work with iOS 26 and 27?" Add `&for=152.6.23.41` to answer for one firmware number |
+| `/?tab=help&section=which` | "Which AirReps do I have?" from a firmware number |
+| `/?tab=help` | The ten most asked questions. Each answer has its own link |
+
 > **Offline tools:** The 10-band Equalizer, Acoustic Sound Check Lab, and Firmware catalog work in any modern browser even without earbuds connected.
 
 ---

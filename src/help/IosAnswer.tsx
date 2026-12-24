@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import {
   Bluetooth,
   CircleCheck,
@@ -6,7 +5,6 @@ import {
   FlaskConical,
   HardDriveDownload,
   LifeBuoy,
-  Monitor,
   Smartphone,
   Wrench,
 } from "lucide-react";
@@ -26,8 +24,7 @@ import {
   type BoardOption,
   type IosVerdict,
 } from "./iosPairing";
-import { shareLink } from "./params";
-import { ShareButton, Steps, SubjectHead, reportFromHelp, useOpenGoal } from "./parts";
+import { ComputerStep, Next, Steps, SubjectHead, reportFromHelp, useOpenGoal } from "./parts";
 import { decodeFirmwareText, subjectToken, type Subject } from "./subject";
 
 type T = I18nContextValue["t"];
@@ -109,11 +106,11 @@ function factsOf(t: T, v: IosVerdict, s: Subject): string[] {
   return facts;
 }
 
-function stepsOf(v: IosVerdict, s: Subject): { title: MessageKey | null; steps: MessageKey[] } | null {
+function stepsOf(v: IosVerdict, s: Subject): { title: MessageKey; steps: MessageKey[] } | null {
   const max = isMax(s);
   if (v.kind === "fine" || v.kind === "included") {
     return {
-      title: null,
+      title: "help.ios.startFresh",
       steps: ["help.step.forget", max ? "help.step.caseMax" : "help.step.case", max ? "help.step.pairMax" : "help.step.pair"],
     };
   }
@@ -126,6 +123,10 @@ function stepsOf(v: IosVerdict, s: Subject): { title: MessageKey | null; steps: 
   };
 }
 
+/** For the report form, in English like the rest of a report. */
+const aboutPair = (v: IosVerdict, s: Subject): string =>
+  `Looked up ${[s.models.map((m) => m.name).join(" or "), subjectToken(s)].filter(Boolean).join(", ")}. iOS 26/27 answer: ${v.kind}.`;
+
 /** The one thing to do now. */
 function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Subject; live: boolean }) {
   const { session, setTab } = useSession();
@@ -135,11 +136,14 @@ function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
   if (verdict.kind === "none") {
     return (
       <Next hint={t("help.ios.noneNext")}>
-        <Button variant="primary" icon={LifeBuoy} onClick={reportFromHelp}>
+        <Button variant="primary" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
           {t("help.do.report")}
         </Button>
       </Next>
     );
+  }
+  if (isIosHost() && (updates || verdict.kind === "depends")) {
+    return <ComputerStep hint={t("help.note.updateIos")} subject={subject} />;
   }
   if (updates && live) {
     return (
@@ -147,14 +151,6 @@ function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
         <Button variant="primary" icon={HardDriveDownload} onClick={() => setTab("firmware")}>
           {t("help.next.firmware")}
         </Button>
-      </Next>
-    );
-  }
-  if (updates && isIosHost()) {
-    const link = shareLink({ tab: "help", section: "iphone" }, { for: subjectToken(subject) });
-    return (
-      <Next hint={t("help.note.updateIos")}>
-        <ShareButton variant="primary" icon={Monitor} link={link} label={t("help.share.computer")} />
       </Next>
     );
   }
@@ -167,23 +163,23 @@ function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
       </Next>
     );
   }
-  if (verdict.kind === "fine" && live && iphoneIdentityCheckApplies(subject.board)) {
-    return (
-      <Next>
-        <Button icon={Smartphone} onClick={() => setTab("identity", "iphone")}>
-          {t("help.next.identity")}
-        </Button>
-      </Next>
-    );
-  }
   return null;
 }
 
-function Next({ hint, children }: { hint?: string; children: ReactNode }) {
+/** After starting fresh: say so, or look at what else the iPhone may be missing. */
+function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Subject; live: boolean }) {
+  const { setTab } = useSession();
+  const { t } = useI18n();
   return (
-    <div className="grid justify-items-start gap-2.5">
-      {hint && <p className="text-[13.5px] leading-snug text-ink-2">{hint}</p>}
-      {children}
+    <div className="-ms-4 mt-3 flex flex-wrap">
+      <Button variant="ghost" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
+        {t("help.ios.stillNot")}
+      </Button>
+      {live && iphoneIdentityCheckApplies(subject.board) && (
+        <Button variant="ghost" icon={Smartphone} onClick={() => setTab("identity", "iphone")}>
+          {t("help.next.identity")}
+        </Button>
+      )}
     </div>
   );
 }
@@ -274,12 +270,10 @@ export function IosAnswer({
       )}
       {steps && (
         <div>
-          {steps.title && <h3 className="mb-3 text-[14px] font-medium">{t(steps.title)}</h3>}
+          <h3 className="mb-3 text-[14px] font-medium">{t(steps.title)}</h3>
           <Steps items={steps.steps.map((key) => t(key))} />
-          {!steps.title && (
-            <Button variant="ghost" icon={LifeBuoy} className="-ms-4 mt-3" onClick={reportFromHelp}>
-              {t("help.ios.stillNot")}
-            </Button>
+          {(verdict.kind === "fine" || verdict.kind === "included") && (
+            <StillNot verdict={verdict} subject={subject} live={live} />
           )}
         </div>
       )}

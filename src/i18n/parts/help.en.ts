@@ -1,7 +1,8 @@
 export const HELP_EN = {
   // Start page: goals
   "help.start.title": "What do you want to do?",
-  "help.start.note": "No Android phone needed. Windows, Mac and Linux work too.",
+  "help.start.note": "You don’t need an Android phone. A Windows, Mac or Linux computer does it all.",
+  "help.start.noteIos": "Settings and sound can work on an iPhone. Updates need a computer or an Android phone.",
   "help.goal.pair": "My iPhone won’t pair with them",
   "help.goal.pairSub": "See if there is a fix for your pair",
   "help.goal.sound": "Better sound",
@@ -21,6 +22,7 @@ export const HELP_EN = {
   "help.note.updateIos":
     "An iPhone or iPad can’t update earbuds. Open this page on a computer in Chrome or Edge, or on an Android phone in Chrome.",
   "help.note.broken": "Connect your earbuds. Studio then goes through the check with you.",
+  "help.note.place": "Connect your earbuds. Studio then takes you to the right place.",
   "help.note.trySounds": "Look at the sounds first",
   "help.note.browse": "Look at all updates first",
   "help.share.computer": "Send this page to my computer",
@@ -31,7 +33,7 @@ export const HELP_EN = {
 
   // One line after landing
   "help.land.sound": "Pick a ready-made sound below, or draw your own.",
-  "help.land.noSound": "Studio can’t change the equalizer of these earbuds. This is what it can change.",
+  "help.land.builtInSounds": "Pick one of the sounds built into your earbuds. They can’t store a sound of your own.",
   "help.land.taps": "Choose a press, then what it should do.",
   "help.land.noTaps": "Studio can’t change what taps do on these earbuds. This is what it can change.",
   "help.land.update": "Look for what fits your pair. Nothing is installed until you confirm it.",
@@ -41,9 +43,18 @@ export const HELP_EN = {
 
   // News for the connected pair
   "help.news.title": "New for your earbuds",
-  "help.news.finished": "{build} now fits your exact pair.",
-  "help.news.experimental": "{build} now fits your exact pair. It is still experimental.",
+  "help.news.finished": "{build} is now available for your exact pair.",
+  "help.news.experimental": "{build} is now available for your exact pair. It is still experimental.",
   "help.news.test": "There is a new test build for your exact pair: {build}. It is not a finished one.",
+
+  "help.news.pairingFix": "There is now a fix for pairing with newer iPhones, made for your exact pair.",
+
+  // For a pair that is known to have trouble with newer iPhones
+  "help.hint.title": "Trouble with iOS 26 or 27?",
+  "help.hint.fix": "If your iPhone refuses this pair, Studio has a fix for it.",
+  "help.hint.test": "If your iPhone refuses this pair, there is a test build that may help. It is not a finished fix.",
+  "help.hint.maker": "If your iPhone refuses this pair, the maker has an update for it.",
+  "help.hint.open": "See what helps",
 
   // Help page
   "help.title": "Help and questions",
@@ -88,12 +99,13 @@ export const HELP_EN = {
   "help.ios.makerFirstBody":
     "Install the maker’s version {version} first. Connect again after that, and Studio offers the pairing fix for iOS 27.",
   "help.ios.includedBody":
-    "Version {version} is the one the maker adapted to newer iPhones. If pairing still fails, start fresh:",
+    "Version {version} is the one the maker adapted to newer iPhones. That is no promise for every iPhone.",
   "help.ios.noneBody":
     "Some copies turn newer iPhones away, and Studio can repair a few of them. For this number there is nothing yet.",
   "help.ios.noneNext": "Yours won’t pair? Report it, so we know that somebody needs this one.",
   "help.ios.fineBody":
-    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For this model Studio has no confirmed case. That is no promise for every pair or for the next iOS update. If yours won’t pair, start fresh:",
+    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For this model Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
+  "help.ios.startFresh": "If yours won’t pair, start fresh",
   "help.ios.stillNot": "It still won’t pair? Report it",
   "help.ios.dependsMax":
     "AirPods Max copies are built on different boards, and the number tells them apart. Tap yours, or type it in.",
@@ -120,9 +132,11 @@ export const HELP_EN = {
 
   "help.next.connect": "Connect to check yours",
   "help.next.connectBody": "Studio reads the exact version from the earbuds and offers only what fits.",
+  "help.next.computerBody":
+    "Your iPhone refuses them? Studio can still connect to them on a computer or an Android phone, and reads the exact version there.",
   "help.next.firmware": "Open Firmware",
   "help.next.firmwareBody": "You find it there for your pair, with everything to know before you start.",
-  "help.next.identity": "Check what the iPhone sees",
+  "help.next.identity": "Your iPhone shows “Unknown”? Check it",
   "help.next.after": "After the update",
 
   "help.step.forgetBoth": "On the iPhone and the Mac, open the Bluetooth settings and choose Forget This Device.",
@@ -168,6 +182,7 @@ export const HELP_EN = {
   "help.can.gestures": "Change what presses and taps do",
   "help.can.eq": "Shape the sound with an equalizer",
   "help.can.eqSome": "Shape the sound, on some firmware only with ready-made sounds",
+  "help.can.builtInSounds": "Choose between the sounds built into the earbuds",
   "help.can.findMe": "Let them play a sound so you can find them",
   "help.can.firmware": "Update the firmware",
 
@@ -175,12 +190,19 @@ export const HELP_EN = {
   "help.problems.title": "Something is wrong",
   "help.problems.sub": "Find out if it is broken or a setting",
   "help.problems.intro": "Often it is a setting, not a defect. Pick what fits best.",
+  "help.offer.title": "Let Studio check them",
+  "help.offer.body":
+    "Studio reads what it can, plays test sounds and asks what you hear. In the end you know if it is a setting or looks like a defect.",
+  "help.offer.connect": "Connect and start the check",
   "help.p.connect": "Studio can’t find or connect them",
   "help.p.connectA":
     "Close FlyCC, StarFun or BullSuper on your phone. Take both earbuds out of the case and try again. If it still fails, the start page shows the next steps for your device.",
   "help.p.side": "One side is quiet or silent",
   "help.p.sideA":
     "Put both earbuds in the closed case for about 10 seconds and try again. Then run the check. It plays left and right on their own, so you hear if one side is really quieter.",
+  "help.p.battery": "The battery runs out fast, or on one side first",
+  "help.p.batteryA":
+    "A small difference between left and right is normal. The battery history shows how fast each side really runs down. Use them for a while with Studio connected, then look there.",
   "help.p.hiss": "I hear hiss",
   "help.p.hissA":
     "Hiss often comes from Transparency. On TigerBuilder earbuds you can lower the Transparency strength by 2 to 4 dB in Controls.",
@@ -200,20 +222,21 @@ export const HELP_EN = {
   "help.q.ios27": "Can I update my iPhone to iOS 27?",
   "help.q.ios27A":
     "Look up your earbuds first. The known trouble is with some AirPods Max and HR copies. For other models Studio has no confirmed case, but that is no promise.",
-  "help.q.which": "Which AirReps do I have?",
-  "help.q.whichA": "The firmware number tells you. Type it in, and Studio names the model and the maker.",
   "help.q.android": "Do I need an Android phone?",
   "help.q.androidA":
-    "No. Chrome or Edge on a Windows, Mac or Linux computer does everything. Chrome on an Android phone works for most earbuds too, but updates take longer there.",
+    "No. Chrome or Edge on a Windows, Mac or Linux computer does everything. On a Mac some earbuds need a small helper program, and Studio shows you how to start it. Chrome on an Android phone works for most earbuds too, but updates can take longer there.",
   "help.q.iphone": "What can I do with only an iPhone?",
   "help.q.iphoneA":
     "With the Bluefy browser from the App Store you can change settings and sound. This is experimental and doesn’t work for everyone. For updates you need a computer or an Android phone.",
-  "help.q.latest": "The maker’s app says I have the latest version. Is there more?",
-  "help.q.latestA":
-    "Maybe. That app only knows the maker’s own versions. Studio also lists builds made by the AirReps community. Connect to see what fits your pair.",
+  "help.q.sound": "Where do I find good sound settings?",
+  "help.q.soundA":
+    "In Sound. You find ready-made sounds there, and you can hear them in the browser before anything goes to the earbuds. If somebody shared a sound with you, you load it there too.",
+  "help.q.app": "Which app do I need?",
+  "help.q.appA":
+    "None. Studio runs in your browser. The makers have phone apps of their own: FlyCC for TigerBuilder, StarFun for Huilian and BullSuper for HR. When such an app says you have the latest version, it only knows the maker’s versions. Studio also has builds made by the AirReps community.",
   "help.q.stay": "Do my changes stay when I go back to my phone?",
   "help.q.stayA":
-    "Yes. Most settings are saved in the earbuds and go with them to every phone. Only on Bluetrum earbuds the sound goes back to normal when they restart.",
+    "Yes. Settings and saved sounds are stored in the earbuds and go with them to every phone. A sound you only try out is gone when they go back in the case. Bluetrum earbuds are the exception: they forget every change when they restart.",
   "help.q.case": "How do I turn off the sounds of the case?",
   "help.q.caseA":
     "Connect them and open Controls. If your earbuds let Studio switch the case sounds off, the switch is there. Not every model does.",
@@ -221,13 +244,15 @@ export const HELP_EN = {
   "help.q.sideA": "It can be dirt, a setting or a defect. Studio helps you to find out which one it is.",
   "help.q.unknown": "My iPhone shows “Unknown”, or Live Translation is missing. Why?",
   "help.q.unknownA":
-    "Then the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it.",
+    "Often the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it.",
 
   "help.do.check": "Look up my earbuds",
   "help.do.which": "Find my model",
   "help.do.firmware": "Open Firmware",
   "help.do.controls": "Open Controls",
-  "help.do.device": "Open Device",
+  "help.do.sound": "Open Sound",
+  "help.do.iphoneCheck": "Open the iPhone check",
+  "help.do.battery": "Open the battery history",
   "help.do.soundCheck": "Start the check",
   "help.do.start": "Go to the start page",
   "help.do.problems": "Find the cause",

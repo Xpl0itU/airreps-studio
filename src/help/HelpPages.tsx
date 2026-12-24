@@ -1,22 +1,21 @@
 import { useEffect } from "react";
-import { CircleHelp, LifeBuoy, Smartphone, Wrench } from "lucide-react";
+import { Bluetooth, CircleHelp, LifeBuoy, Smartphone, Stethoscope, Wrench } from "lucide-react";
 import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
-import { cx } from "../util";
 import { CheckPage } from "./CheckPage";
 import { shareLink } from "./params";
-import { Question, ShareButton, reportFromHelp, useOpenGoal } from "./parts";
+import { Question, ShareButton, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
 import { PROBLEMS, QUESTIONS, type Action, type Entry } from "./questions";
 import { WhichPage } from "./WhichPage";
 
 const HEADING = "mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em]";
 
 function useAction(): (action: Action) => void {
-  const { setTab } = useSession();
+  const openPlace = useOpenPlace();
   const openGoal = useOpenGoal();
   return (action) => {
-    if ("place" in action) setTab(action.place.tab, action.place.section);
+    if ("place" in action) openPlace(action.place);
     else if ("goal" in action) openGoal(action.goal);
     else reportFromHelp();
   };
@@ -38,12 +37,12 @@ function EntryList({
       {entries.map(({ id, title, answer, action }) => (
         <Question key={id} id={id} title={t(title)} startOpen={id === open}>
           <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-ink-2">{t(answer)}</p>
-          <div className="mt-3.5 flex flex-wrap items-center gap-2 empty:hidden">
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 empty:hidden">
             {action && <Button onClick={() => run(action)}>{t(action.label)}</Button>}
             {linked && (
               <ShareButton
                 variant="ghost"
-                className={cx(!action && "-ms-4")}
+                className="-ms-2.5 !px-2.5"
                 link={shareLink({ tab: "help", section: id })}
                 label={t("help.copyAnswer")}
               />
@@ -55,13 +54,35 @@ function EntryList({
   );
 }
 
+/** The guided check under Device answers most of what people call broken, so it comes first. */
+function CheckOffer() {
+  const { session } = useSession();
+  const { t } = useI18n();
+  const openGoal = useOpenGoal();
+  return (
+    <section className="card p-5 sm:p-6 lg:col-start-2 lg:row-start-1">
+      <span className="grid size-11 place-items-center rounded-2xl bg-teal/14 text-teal max-lg:hidden">
+        <Stethoscope size={21} aria-hidden />
+      </span>
+      <h2 className="text-[17px] leading-snug font-semibold tracking-[-0.02em] lg:mt-4">{t("help.offer.title")}</h2>
+      <p className="mt-1.5 mb-4 max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t("help.offer.body")}</p>
+      <Button variant="primary" icon={session ? Stethoscope : Bluetooth} onClick={() => openGoal("broken")}>
+        {t(session ? "help.do.soundCheck" : "help.offer.connect")}
+      </Button>
+    </section>
+  );
+}
+
 function ProblemsPage() {
   const { goUp } = useSession();
   const { t } = useI18n();
   return (
     <Subpage title={t("help.problems.title")} intro={t("help.problems.intro")} onBack={goUp}>
-      <div className="lg:max-w-[760px]">
-        <EntryList entries={PROBLEMS} open={null} />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
+        <CheckOffer />
+        <div className="lg:col-start-1 lg:row-start-1">
+          <EntryList entries={PROBLEMS} open={null} />
+        </div>
       </div>
     </Subpage>
   );
@@ -107,7 +128,7 @@ function QuestionsPage({ open }: { open: string | null }) {
               icon={LifeBuoy}
               title={t("report.open")}
               sub={t("help.reportSub")}
-              onClick={reportFromHelp}
+              onClick={() => reportFromHelp()}
             />
           </ListCard>
         </section>

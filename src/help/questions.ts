@@ -16,29 +16,33 @@ export interface Entry {
 const page = (section: string): Place => ({ tab: "help", section });
 const LOOK_UP: Action = { label: "help.do.check", place: page("iphone") };
 const REPORT: Action = { label: "help.do.report", report: true };
+const UNKNOWN: Entry = {
+  id: "unknown",
+  title: "help.q.unknown",
+  answer: "help.q.unknownA",
+  action: { label: "help.do.iphoneCheck", place: { tab: "identity", section: "iphone" } },
+};
 
-/** The ten things people ask most in the AirReps community. */
+/**
+ * The ten things people ask most in the AirReps community, most asked first. "Which AirReps do I
+ * have?" is one of them too, but it has a page of its own right next to this list.
+ */
 export const QUESTIONS: readonly Entry[] = [
   { id: "wont-pair", title: "help.q.pair", answer: "help.q.pairA", action: LOOK_UP },
   { id: "ios27", title: "help.q.ios27", answer: "help.q.ios27A", action: LOOK_UP },
-  { id: "model", title: "help.q.which", answer: "help.q.whichA", action: { label: "help.do.which", place: page("which") } },
+  { id: "one-side", title: "help.q.side", answer: "help.q.sideA", action: { label: "help.do.problems", place: page("problems") } },
   { id: "android", title: "help.q.android", answer: "help.q.androidA" },
   { id: "only-iphone", title: "help.q.iphone", answer: "help.q.iphoneA" },
-  { id: "latest", title: "help.q.latest", answer: "help.q.latestA", action: { label: "help.do.firmware", goal: "update" } },
-  { id: "stay", title: "help.q.stay", answer: "help.q.stayA" },
+  { id: "sound", title: "help.q.sound", answer: "help.q.soundA", action: { label: "help.do.sound", place: { tab: "eq", section: null } } },
+  UNKNOWN,
   {
     id: "case-sounds",
     title: "help.q.case",
     answer: "help.q.caseA",
     action: { label: "help.do.controls", place: { tab: "controls", section: "wear" } },
   },
-  { id: "one-side", title: "help.q.side", answer: "help.q.sideA", action: { label: "help.do.problems", place: page("problems") } },
-  {
-    id: "unknown",
-    title: "help.q.unknown",
-    answer: "help.q.unknownA",
-    action: { label: "help.do.device", place: { tab: "identity", section: "iphone" } },
-  },
+  { id: "app", title: "help.q.app", answer: "help.q.appA", action: { label: "help.do.which", place: page("which") } },
+  { id: "stay", title: "help.q.stay", answer: "help.q.stayA" },
 ];
 
 /** "Something is wrong": the same shape, sorted by what people notice. */
@@ -52,6 +56,12 @@ export const PROBLEMS: readonly Entry[] = [
   },
   { id: "side", title: "help.p.side", answer: "help.p.sideA", action: { label: "help.do.soundCheck", goal: "broken" } },
   {
+    id: "battery",
+    title: "help.p.battery",
+    answer: "help.p.batteryA",
+    action: { label: "help.do.battery", place: { tab: "identity", section: "battery" } },
+  },
+  {
     id: "hiss",
     title: "help.p.hiss",
     answer: "help.p.hissA",
@@ -64,11 +74,6 @@ export const PROBLEMS: readonly Entry[] = [
     answer: "help.p.popupA",
     action: { label: "help.do.controls", place: { tab: "controls", section: "devices" } },
   },
-  {
-    id: "unknown",
-    title: "help.q.unknown",
-    answer: "help.q.unknownA",
-    action: { label: "help.do.device", place: { tab: "identity", section: "iphone" } },
-  },
+  UNKNOWN,
   { id: "other", title: "help.p.other", answer: "help.p.otherA", action: REPORT },
 ];

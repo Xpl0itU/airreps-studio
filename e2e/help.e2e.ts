@@ -8,6 +8,9 @@ afterAll(stopBrowser);
 
 const PHONE = { width: 390, height: 844, touch: true };
 
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+
 const query = (page: Page) => new URL(page.url()).searchParams;
 const place = (page: Page) => [query(page).get("tab"), query(page).get("section")].filter(Boolean).join("/");
 const hint = (page: Page) => page.getByTestId("goal-hint");
@@ -74,13 +77,41 @@ describe("goals", () => {
     await close();
   });
 
-  it.each<[Demo, string]>([
-    ["bluetrum", "goal=taps"],
-    ["hr", "goal=sound"],
-  ])("%s with %s: says what isn't possible instead of opening an empty section", async (demo, link) => {
+  it.each<[Demo, string, string, RegExp]>([
+    ["bluetrum", "goal=taps", "controls", /Studio can’t change/],
+    ["hr", "goal=sound", "eq", /built into your earbuds/],
+  ])("%s with %s: says what isn't possible", async (demo, link, landing, line) => {
     const { page, close } = await openStudio({ demo, query: link });
-    await expect.poll(() => place(page)).toBe("controls");
-    expect(await hint(page).innerText()).toMatch(/Studio can’t change/);
+    await expect.poll(() => place(page)).toBe(landing);
+    expect(await hint(page).innerText()).toMatch(line);
+    await close();
+  });
+
+  it("brings the keyboard along to the Connect button", async () => {
+    const { page, close } = await openStudio();
+    await page.getByRole("button", { name: /Change what taps do/ }).focus();
+    await page.keyboard.press("Enter");
+    const note = page.getByTestId("goal-note");
+    await expect.poll(() => note.evaluate((el) => el === document.activeElement)).toBe(true);
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Dismiss");
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Connect earbuds");
+    await close();
+  });
+
+  it("tells people on an iPhone what they need a computer for", async () => {
+    const { page, close } = await openStudio(PHONE);
+    await page.addInitScript((agent) => Object.defineProperty(navigator, "userAgent", { get: () => agent }), IPHONE);
+    const go = (link: string) => page.goto(new URL(`?${link}`, page.url()).href, { waitUntil: "load" });
+    const send = page.getByRole("button", { name: "Send this page to my computer" });
+    await go("goal=update");
+    await page.getByTestId("goal-note").getByText(/can’t update earbuds/).waitFor();
+    for (const link of ["goal=pair", "tab=help&section=iphone&for=152.6.23.41", "tab=help&section=iphone&for=max-v3-tb"]) {
+      await go(link);
+      await send.waitFor();
+      expect(await page.getByRole("button", { name: /Connect/ }).count(), link).toBe(0);
+    }
     await close();
   });
 
@@ -198,10 +229,10 @@ describe("Which AirReps do I have?", () => {
 
 describe("questions", () => {
   it("has ten, and a link opens one of them", async () => {
-    const { page, close } = await openStudio({ ...PHONE, tab: "help/latest" });
+    const { page, close } = await openStudio({ ...PHONE, tab: "help/app" });
     const entries = page.locator("main details");
     await expect.poll(() => entries.count()).toBe(10);
-    const linked = page.locator("#q-latest");
+    const linked = page.locator("#q-app");
     expect(await linked.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);
     expect(await entries.evaluateAll((all) => all.filter((el) => (el as HTMLDetailsElement).open).length)).toBe(1);
     await expect.poll(() => linked.evaluate((el) => el.getBoundingClientRect().top < window.innerHeight)).toBe(true);
@@ -210,11 +241,44 @@ describe("questions", () => {
 
   it("works with the keyboard alone", async () => {
     const { page, close } = await openStudio({ tab: "help" });
-    await page.locator("#q-model summary").focus();
+    await page.locator("#q-app summary").focus();
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect.poll(() => place(page)).toBe("help/which");
+    await close();
+  });
+});
+
+describe("an answer that leads to a setting", () => {
+  const CASE = { summary: "#q-case-sounds summary", button: "Open Controls", place: "controls/wear" };
+
+  it("waits on the start page until earbuds are connected", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, tab: "help" });
+    await page.locator(CASE.summary).tap();
+    await page.getByRole("button", { name: CASE.button }).tap();
+    await expect.poll(() => place(page)).toBe("");
+    expect(await page.getByTestId("goal-note").innerText()).toMatch(/takes you to the right place/);
+    // Going elsewhere means the owner changed their mind.
+    await page.getByRole("button", { name: "Browse firmware" }).tap();
+    await page.getByRole("navigation").getByRole("button", { name: "Home" }).tap();
+    await expect.poll(() => page.getByTestId("goal-note").count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("opens it right away with earbuds connected", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "help" });
+    await page.locator(CASE.summary).click();
+    await page.getByRole("button", { name: CASE.button }).click();
+    await expect.poll(() => place(page)).toBe(CASE.place);
+    await close();
+  });
+
+  it("starts the guided check from Something is wrong", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "help/problems" });
+    await page.getByRole("button", { name: "Start the check" }).first().click();
+    await expect.poll(() => place(page)).toBe("identity/check");
     await close();
   });
 });
@@ -231,14 +295,17 @@ describe("layout", () => {
     "tab=help&section=iphone&for=pro2-v53-hr",
   ];
   it.each([
-    [320, "en-US"],
-    [390, "en-US"],
-    [1440, "en-US"],
-    [320, "zh-CN"],
-  ])("cuts off nothing at %i (%s)", async (width, locale) => {
+    [320, "en-US", "ltr"],
+    [360, "en-US", "ltr"],
+    [390, "en-US", "ltr"],
+    [1440, "en-US", "ltr"],
+    [320, "zh-CN", "ltr"],
+    [390, "en-US", "rtl"],
+  ])("cuts off nothing at %i (%s, %s)", async (width, locale, dir) => {
     const { page, errors, close } = await openStudio({ width, height: 844, touch: width < 700, locale });
     for (const link of PAGES) {
       await page.goto(new URL(`?${link}`, page.url()).href, { waitUntil: "load" });
+      await page.evaluate((d) => void (document.documentElement.dir = d), dir);
       await page.locator("main h1, main h2").first().waitFor();
       for (const summary of await page.locator("main summary").all()) await summary.click();
       // Pages slide in, so the first look can be too early.

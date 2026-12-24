@@ -4,12 +4,13 @@ import { ModelIcon } from "../components/Chipset";
 import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { SUPPORTED_MODELS, type AirRepsModelSpec } from "../lib/models";
-import { useSession } from "../session";
+import { isIosHost, useSession } from "../session";
 import { cx } from "../util";
 import { IosAnswer } from "./IosAnswer";
 import { useLookup } from "./lookup";
-import { NumberInput, makerName, useOpenGoal } from "./parts";
+import { ComputerStep, NumberInput, makerName, useOpenGoal } from "./parts";
 import { subjectOfModel, subjectOfSession, type Subject } from "./subject";
+import { WhereToFindHint } from "./WhereToFind";
 
 const GROUPS: Array<{ category: AirRepsModelSpec["category"]; title: MessageKey }> = [
   { category: "max", title: "help.check.group.max" },
@@ -56,6 +57,14 @@ function ModelList({ picked, onPick }: { picked: Subject | null; onPick: (s: Sub
 function ConnectOffer() {
   const { t } = useI18n();
   const openGoal = useOpenGoal();
+  // Whoever reads this on the iPhone that refuses the earbuds gets no further on it.
+  if (isIosHost()) {
+    return (
+      <Card>
+        <ComputerStep hint={t("help.next.computerBody")} />
+      </Card>
+    );
+  }
   return (
     <Card>
       <p className="mb-3.5 text-[14px] leading-relaxed text-ink-2">{t("help.next.connectBody")}</p>
@@ -86,6 +95,7 @@ export function CheckPage() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
         <Card>
           <NumberInput value={lookup.number} example="152.6.23.50" onChange={lookup.type} />
+          <WhereToFindHint />
         </Card>
         <div ref={answer} className="scroll-mt-20 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {subject ? (

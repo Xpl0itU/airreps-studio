@@ -65,7 +65,7 @@ describe("landingFor", () => {
   });
 
   it("says so when these earbuds can't do it", () => {
-    expect(landingFor("sound", HR)).toEqual({ tab: "controls", section: null, hint: "help.land.noSound" });
+    expect(landingFor("sound", HR)).toEqual({ tab: "eq", section: null, hint: "help.land.builtInSounds" });
     expect(landingFor("taps", HR).hint).toBe("help.land.taps");
     expect(landingFor("taps", BLUETRUM)).toEqual({ tab: "controls", section: null, hint: "help.land.noTaps" });
   });

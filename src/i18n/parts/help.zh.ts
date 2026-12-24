@@ -3,7 +3,8 @@ import type { HELP_EN } from "./help.en";
 export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   // 首页：从目的出发
   "help.start.title": "你想做什么？",
-  "help.start.note": "不需要安卓手机，Windows、Mac 和 Linux 电脑也可以。",
+  "help.start.note": "不需要安卓手机，用 Windows、Mac 或 Linux 电脑就能全部完成。",
+  "help.start.noteIos": "在 iPhone 上可以尝试修改设置和声音。升级需要电脑或安卓手机。",
   "help.goal.pair": "iPhone 配对不上耳机",
   "help.goal.pairSub": "看看你的耳机有没有修复方法",
   "help.goal.sound": "让声音更好听",
@@ -23,6 +24,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.note.updateIos":
     "iPhone 和 iPad 无法给耳机升级。请在电脑上用 Chrome 或 Edge 打开本页，或在安卓手机上用 Chrome 打开。",
   "help.note.broken": "请连接耳机，Studio 会带你一步步检查。",
+  "help.note.place": "请连接耳机，Studio 会直接带你到对应的页面。",
   "help.note.trySounds": "先看看有哪些音效",
   "help.note.browse": "先看看所有固件",
   "help.share.computer": "把本页发送到我的电脑",
@@ -33,7 +35,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   // 连接后打开对应页面时的一句话
   "help.land.sound": "在下面选一个现成的音效，或自己画一条曲线。",
-  "help.land.noSound": "Studio 无法修改这副耳机的均衡器。这里是可以修改的设置。",
+  "help.land.builtInSounds": "选一个耳机自带的音效。这副耳机无法保存你自己的音效。",
   "help.land.taps": "先选一种按压方式，再选它要执行的功能。",
   "help.land.noTaps": "Studio 无法修改这副耳机的按压功能。这里是可以修改的设置。",
   "help.land.update": "看看哪些适合你的耳机。在你确认之前不会安装任何东西。",
@@ -42,9 +44,18 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   // 适合当前耳机的新内容
   "help.news.title": "你的耳机有新内容",
-  "help.news.finished": "{build} 现在正好适合你这副耳机。",
-  "help.news.experimental": "{build} 现在正好适合你这副耳机，但它仍是实验版。",
+  "help.news.finished": "适合你这副耳机的 {build} 现已提供。",
+  "help.news.experimental": "适合你这副耳机的 {build} 现已提供，但它仍是实验版。",
   "help.news.test": "有一个正好适合你这副耳机的新测试版：{build}。它还不是正式版。",
+
+  "help.news.pairingFix": "现在有了专门针对你这副耳机的修复，可以解决与较新 iPhone 的配对问题。",
+
+  // 已知与较新 iPhone 配对有问题的耳机
+  "help.hint.title": "与 iOS 26 或 27 配对有问题？",
+  "help.hint.fix": "如果你的 iPhone 拒绝这副耳机，Studio 有对应的修复。",
+  "help.hint.test": "如果你的 iPhone 拒绝这副耳机，有一个测试版也许能帮上忙。它还不是正式修复。",
+  "help.hint.maker": "如果你的 iPhone 拒绝这副耳机，厂家有对应的升级。",
+  "help.hint.open": "看看怎么解决",
 
   // 帮助页
   "help.title": "帮助与常见问题",
@@ -84,11 +95,12 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.fixExperimental": "在更多用户确认之前，它仍标为实验版。",
   "help.ios.makerBody": "{version} 版本加入了对较新 iPhone 的支持，Studio 会从厂家服务器获取它。",
   "help.ios.makerFirstBody": "请先安装厂家的 {version} 版本。之后重新连接，Studio 就会提供 iOS 27 配对修复。",
-  "help.ios.includedBody": "{version} 就是厂家适配较新 iPhone 的版本。如果仍然无法配对，请重新来一遍：",
+  "help.ios.includedBody": "{version} 就是厂家适配较新 iPhone 的版本。但这不能保证适用于每一部 iPhone。",
   "help.ios.noneBody": "有些复刻耳机会拒绝较新的 iPhone，Studio 只能修复其中一部分。这个版本号目前还没有对应的修复。",
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要这个版本。",
   "help.ios.fineBody":
-    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这一款目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。如果你的耳机配对不上，请重新来一遍：",
+    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这一款目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
+  "help.ios.startFresh": "如果配对不上，请重新来一遍",
   "help.ios.stillNot": "还是配对不上？告诉我们",
   "help.ios.dependsMax": "AirPods Max 复刻耳机使用不同的主板，要靠版本号来区分。请点选你的版本号，或直接输入。",
   "help.ios.dependsHr": "HR 耳机使用不同的主板，连接后 Studio 会自动读取。如果你已经知道，请在这里点选。",
@@ -111,9 +123,10 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   "help.next.connect": "连接耳机来确认",
   "help.next.connectBody": "Studio 会从耳机读取准确的版本，只提供适合它的内容。",
+  "help.next.computerBody": "你的 iPhone 拒绝这副耳机？在电脑或安卓手机上，Studio 仍然可以连接它，并读取准确的版本。",
   "help.next.firmware": "打开固件页面",
   "help.next.firmwareBody": "你可以在那里找到适合这副耳机的版本，以及开始前需要了解的一切。",
-  "help.next.identity": "检查 iPhone 读到的信息",
+  "help.next.identity": "iPhone 显示“未知”？检查一下",
   "help.next.after": "升级之后",
 
   "help.step.forgetBoth": "在 iPhone 和 Mac 上打开蓝牙设置，选择“忽略此设备”。",
@@ -158,6 +171,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.can.gestures": "修改按压和触控的功能",
   "help.can.eq": "用均衡器调整声音",
   "help.can.eqSome": "调整声音，部分固件只能使用现成的音效",
+  "help.can.builtInSounds": "选择耳机自带的音效",
   "help.can.findMe": "让耳机发出声音，方便寻找",
   "help.can.firmware": "升级固件",
 
@@ -165,12 +179,17 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.problems.title": "耳机不对劲",
   "help.problems.sub": "弄清楚是坏了还是设置问题",
   "help.problems.intro": "很多时候只是设置问题，并不是故障。请选择最符合的一项。",
+  "help.offer.title": "让 Studio 检查一下",
+  "help.offer.body": "Studio 会读取能读到的信息，播放测试音，并询问你听到了什么。最后你会知道这是设置问题，还是看起来像故障。",
+  "help.offer.connect": "连接并开始检查",
   "help.p.connect": "Studio 找不到或连接不上耳机",
   "help.p.connectA":
     "请关闭手机上的 FlyCC、StarFun 或 BullSuper，把两只耳机从充电盒里取出，再试一次。如果仍然失败，首页会显示适合你设备的后续步骤。",
   "help.p.side": "一侧声音很小或没有声音",
   "help.p.sideA":
     "把两只耳机放进充电盒并合上盖子约 10 秒，再试一次。然后运行检查：它会分别播放左右两侧，让你听出是否真的有一侧更小声。",
+  "help.p.battery": "电量掉得快，或者有一侧先没电",
+  "help.p.batteryA": "左右两侧有一点差别是正常的。电量记录会显示每一侧实际的耗电速度。请在连接 Studio 的情况下使用一段时间，再到那里查看。",
   "help.p.hiss": "我听到底噪",
   "help.p.hissA": "底噪往往来自通透模式。在悦虎 (TigerBuilder) 耳机上，你可以在“控制”里把通透强度降低 2 到 4 dB。",
   "help.p.update": "升级中断或失败",
@@ -187,31 +206,35 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.ios27": "我可以把 iPhone 更新到 iOS 27 吗？",
   "help.q.ios27A":
     "请先查询你的耳机。已知有问题的是部分 AirPods Max 和 HR 复刻耳机。其他型号目前没有确认过的案例，但这并不是保证。",
-  "help.q.which": "我的 AirReps 是哪一款？",
-  "help.q.whichA": "固件版本号会告诉你。输入它，Studio 就能说出型号和厂家。",
   "help.q.android": "一定要有安卓手机吗？",
   "help.q.androidA":
-    "不需要。在 Windows、Mac 或 Linux 电脑上用 Chrome 或 Edge 就能完成所有操作。安卓手机上的 Chrome 也支持大多数耳机，只是升级需要更长时间。",
+    "不需要。在 Windows、Mac 或 Linux 电脑上用 Chrome 或 Edge 就能完成所有操作。在 Mac 上，有些耳机需要一个小型辅助程序，Studio 会告诉你怎样启动它。安卓手机上的 Chrome 也支持大多数耳机，只是升级可能需要更长时间。",
   "help.q.iphone": "只有 iPhone 能做什么？",
   "help.q.iphoneA":
     "用 App Store 里的 Bluefy 浏览器，你可以修改设置和声音。这项功能仍是实验性的，并非对每个人都有效。升级需要电脑或安卓手机。",
-  "help.q.latest": "厂家的 App 说已经是最新版本，还有别的吗？",
-  "help.q.latestA": "也许有。那个 App 只知道厂家自己的版本，而 Studio 还收录了 AirReps 社区制作的固件。连接耳机，看看哪些适合你。",
+  "help.q.sound": "在哪里能找到好听的音效设置？",
+  "help.q.soundA":
+    "在“声音”页面。那里有现成的音效，你可以先在浏览器里试听，再决定要不要发送到耳机。别人分享给你的音效也可以在那里载入。",
+  "help.q.app": "我需要哪个 App？",
+  "help.q.appA":
+    "都不需要，Studio 直接在浏览器里运行。厂家也有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已经是最新版本时，指的只是厂家自己的版本。Studio 还收录了 AirReps 社区制作的固件。",
   "help.q.stay": "换回手机使用时，我的设置还在吗？",
-  "help.q.stayA": "在。大多数设置保存在耳机里，换到哪部手机都有效。只有中科蓝讯 (Bluetrum) 耳机重启后声音会恢复原样。",
+  "help.q.stayA": "在。设置和保存过的音效都存在耳机里，换到哪部手机都有效。只是试听的音效，耳机放回充电盒后就会消失。中科蓝讯 (Bluetrum) 耳机例外：重启后所有修改都会恢复原样。",
   "help.q.case": "怎样关闭充电盒的提示音？",
   "help.q.caseA": "连接耳机并打开“控制”。如果你的耳机允许 Studio 关闭充电盒提示音，开关就在那里。并不是每一款都支持。",
   "help.q.side": "一侧声音小，或者有底噪，是故障吗？",
   "help.q.sideA": "可能是脏了、设置问题，也可能是故障。Studio 会帮你找出原因。",
   "help.q.unknown": "iPhone 显示“未知”，或者没有实时翻译，为什么？",
   "help.q.unknownA":
-    "这说明耳机没有告诉 iPhone 自己是哪个型号。对于 Pro 3 V7 TB 和 Pro 2 V5.3 TB，Studio 可以检查这一点，有时还能修复。",
+    "这往往是因为耳机没有告诉 iPhone 自己是哪个型号。对于 Pro 3 V7 TB 和 Pro 2 V5.3 TB，Studio 可以检查这一点，有时还能修复。",
 
   "help.do.check": "查询我的耳机",
   "help.do.which": "查出我的型号",
   "help.do.firmware": "打开固件页面",
   "help.do.controls": "打开“控制”",
-  "help.do.device": "打开“设备”",
+  "help.do.sound": "打开“声音”",
+  "help.do.iphoneCheck": "打开 iPhone 检查",
+  "help.do.battery": "打开电量记录",
   "help.do.soundCheck": "开始检查",
   "help.do.start": "前往首页",
   "help.do.problems": "查找原因",

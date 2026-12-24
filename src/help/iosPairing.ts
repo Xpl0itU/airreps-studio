@@ -47,6 +47,8 @@ const PAIRING_BUILDS = OFFERED_FIRMWARES.filter((f) => /iOS ?2\d/.test(f.version
 
 const kindOf = (f: CommunityFirmwareEntry) => (f.tester ? ("test" as const) : ("fix" as const));
 
+const byNumber = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+
 /** Which Max numbers have an answer other than "nothing yet". */
 function maxBoards(): BoardOption[] {
   const tests = new Map<string, string[]>();
@@ -55,9 +57,9 @@ function maxBoards(): BoardOption[] {
   }
   const h23 = { board: H23_IOS27_CANDIDATE.project, kind: "fix" as const };
   return [
-    { ...h23, versions: [...new Set([...H23_IOS27_CANDIDATE.fromVersions, ...H23_OFFICIAL_50.listedSources])].sort() },
+    { ...h23, versions: [...new Set([...H23_IOS27_CANDIDATE.fromVersions, ...H23_OFFICIAL_50.listedSources])].sort(byNumber) },
     { board: "H230", kind: "maker", versions: ["1", "2", "3", "4"].map((n) => `152.6.230.${n}`) },
-    ...[...tests].map(([board, versions]) => ({ board, kind: "test" as const, versions: versions.sort() })),
+    ...[...tests].map(([board, versions]) => ({ board, kind: "test" as const, versions: versions.sort(byNumber) })),
   ];
 }
 

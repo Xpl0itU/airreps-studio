@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { AppWindow, HardDriveDownload, MonitorSmartphone, Smartphone } from "lucide-react";
+import { HardDriveDownload, Smartphone } from "lucide-react";
 import { CHIP_THEME } from "../components/Chipset";
 import { Card, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
@@ -13,6 +13,7 @@ import { verdictTitle } from "./IosAnswer";
 import { useLookup } from "./lookup";
 import { NumberInput, SubjectHead, Ticks, makerName } from "./parts";
 import { numberOf, subjectOfSession, type Subject } from "./subject";
+import { WhereToFind } from "./WhereToFind";
 
 const CAN: Partial<Record<CapabilityId, MessageKey>> = {
   noise: "help.can.noise",
@@ -30,9 +31,11 @@ function abilities({ maker, models }: Subject): MessageKey[] {
     deriveCapabilities({ chipset, model }).flatMap((c) => (c.available && CAN[c.id] ? [c.id] : [])),
   );
   const [first = [], ...rest] = perModel;
-  return first
+  const can = first
     .filter((id) => rest.every((ids) => ids.includes(id)))
     .map((id) => (id === "eq" && maker === "huilian" ? "help.can.eqSome" : CAN[id]!));
+  // HR earbuds have no equalizer of their own to set, which is all the capability list knows.
+  return maker === "airoha-hr" && models.length ? [...can, "help.can.builtInSounds"] : can;
 }
 
 type BuildState = "recommended" | "experimental" | "test" | "held";
@@ -128,24 +131,6 @@ function Result({ subject, live }: { subject: Subject; live: boolean }) {
         </div>
       </ListCard>
     </div>
-  );
-}
-
-function WhereToFind() {
-  const { t } = useI18n();
-  return (
-    <section>
-      <h2 className="mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em]">{t("help.where.title")}</h2>
-      <ListCard>
-        <ListRow icon={MonitorSmartphone} title={t("help.where.studio")} sub={t("help.where.studioBody")} />
-        <ListRow
-          icon={AppWindow}
-          title={t("help.where.app")}
-          sub={t("help.where.appBody", { example: "31.6.505.190" })}
-        />
-        <ListRow icon={Smartphone} title={t("help.where.iphone")} sub={t("help.where.iphoneBody")} />
-      </ListCard>
-    </section>
   );
 }
 

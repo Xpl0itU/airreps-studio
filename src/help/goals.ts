@@ -1,7 +1,7 @@
 /**
  * What the owner came for. A goal is picked on the start page, or arrives in a link
  * (`?goal=sound`), waits in the address until earbuds are connected, and then opens the section
- * that belongs to it.
+ * that belongs to it. A help answer that leads to a setting waits the same way, without an address.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { describeSession } from "../deviceView";
@@ -21,6 +21,8 @@ export interface Landing extends Place {
 
 interface GoalState {
   goal: GoalId | null;
+  /** The place a help answer leads to, while it waits for earbuds. */
+  place: Place | null;
   /** Set once earbuds were connected and the section was opened. */
   landed: Landing | null;
 }
@@ -31,10 +33,10 @@ export const GOAL_PAGE: Partial<Record<GoalId, string>> = { pair: "iphone", brok
 /** Going anywhere else without earbuds means the owner changed their mind. */
 const WAITING_TABS: TabId[] = ["home", "help"];
 
-const NONE: GoalState = { goal: null, landed: null };
+const NONE: GoalState = { goal: null, place: null, landed: null };
 const isGoal = (v: string | null): v is GoalId => (GOAL_IDS as readonly (string | null)[]).includes(v);
 const fromAddress = readParam("goal");
-let state: GoalState = isGoal(fromAddress) ? { goal: fromAddress, landed: null } : NONE;
+let state: GoalState = isGoal(fromAddress) ? { ...NONE, goal: fromAddress } : NONE;
 const listeners = new Set<() => void>();
 
 function set(next: GoalState): void {
@@ -49,14 +51,19 @@ function subscribe(l: () => void): () => void {
 }
 
 export function pickGoal(goal: GoalId): void {
-  set({ goal, landed: null });
+  set({ ...NONE, goal });
+}
+
+/** Opens this place as soon as earbuds are connected. */
+export function pickPlace(place: Place): void {
+  set({ ...NONE, place });
 }
 
 export function clearGoal(): void {
   set(NONE);
 }
 
-/** The goal, and the landing with its hint once the section is open. */
+/** What was picked, and the landing with its hint once the section is open. */
 export function useGoal(): GoalState {
   return useSyncExternalStore(subscribe, () => state, () => state);
 }
@@ -71,9 +78,7 @@ export function landingFor(goal: GoalId, session: Session): Landing {
     case "pair":
       return { tab: "help", section: "iphone", hint: null };
     case "sound":
-      return can(session, "eq")
-        ? { tab: "eq", section: null, hint: "help.land.sound" }
-        : { tab: "controls", section: null, hint: "help.land.noSound" };
+      return { tab: "eq", section: null, hint: can(session, "eq") ? "help.land.sound" : "help.land.builtInSounds" };
     case "taps":
       return can(session, "gestures")
         ? { tab: "controls", section: "touch", hint: "help.land.taps" }
@@ -88,7 +93,7 @@ export function landingFor(goal: GoalId, session: Session): Landing {
 /** Mounted once, in the shell: opens the right section when earbuds connect. */
 export function useGoalLanding(): void {
   const { session, tab, section, setTab } = useSession();
-  const { goal, landed } = useGoal();
+  const { goal, place, landed } = useGoal();
 
   // A shared link such as `?goal=pair` opens the goal's page, like the tile does.
   useEffect(() => {
@@ -97,17 +102,17 @@ export function useGoalLanding(): void {
   }, [setTab]);
 
   useEffect(() => {
-    if (!goal) {
+    if (!goal && !place) {
       // Back can return to an address that still carries a finished goal.
       writeParam("goal", null);
     } else if (landed) {
       if (landed.tab !== tab || landed.section !== section) clearGoal();
     } else if (session) {
-      const next = landingFor(goal, session);
-      set({ goal, landed: next });
+      const next = goal ? landingFor(goal, session) : { ...place!, hint: null };
+      set({ goal, place, landed: next });
       setTab(next.tab, next.section);
     } else if (!WAITING_TABS.includes(tab)) {
       clearGoal();
     }
-  }, [goal, landed, session, tab, section, setTab]);
+  }, [goal, place, landed, session, tab, section, setTab]);
 }

@@ -1,7 +1,7 @@
 import { AudioLines, CircleHelp, Hand, HardDriveDownload, MessageCircleQuestion, Smartphone, Wrench } from "lucide-react";
 import type { IconType } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
-import { useSession } from "../session";
+import { isIosHost, useSession } from "../session";
 import { cx } from "../util";
 import { GOAL_PAGE, pickGoal, useGoal, type GoalId } from "./goals";
 
@@ -28,7 +28,7 @@ export function StartGoals() {
       <h2 id="goals-heading" className="text-[19px] font-semibold tracking-[-0.03em]">
         {t("help.start.title")}
       </h2>
-      <p className="mt-1 text-[13.5px] text-balance text-ink-3">{t("help.start.note")}</p>
+      <p className="mt-1 text-[13.5px] text-balance text-ink-3">{t(isIosHost() ? "help.start.noteIos" : "help.start.note")}</p>
       <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3.5">
         {GOALS.map(({ id, icon: Icon, tone, title, sub }) => (
           <button

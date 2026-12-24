@@ -1,6 +1,6 @@
 /** Pieces the help pages share. */
 import { useState, type ReactNode } from "react";
-import { Check, ChevronDown, Link2, X } from "lucide-react";
+import { Check, ChevronDown, Link2, Monitor, X } from "lucide-react";
 import { ModelIcon } from "../components/Chipset";
 import { Button, type IconType } from "../components/ui";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
@@ -8,8 +8,10 @@ import type { ChipsetFamily } from "../lib/models";
 import { openReport } from "../report/store";
 import { useSession } from "../session";
 import { copyText, cx } from "../util";
-import { landingFor, pickGoal, type GoalId } from "./goals";
-import { decodeFirmwareText, type Decoded, type Subject } from "./subject";
+import type { Place, TabId } from "../navigation";
+import { landingFor, pickGoal, pickPlace, type GoalId } from "./goals";
+import { shareLink } from "./params";
+import { decodeFirmwareText, subjectToken, type Decoded, type Subject } from "./subject";
 
 /** The model, or both when the number fits two, or the honest "not known". */
 export function subjectName(t: I18nContextValue["t"], { models }: Subject): string {
@@ -135,6 +137,27 @@ export function ShareButton({
   );
 }
 
+/** A reason and the button to act on it. */
+export function Next({ hint, children }: { hint?: string; children: ReactNode }) {
+  return (
+    <div className="grid justify-items-start gap-2.5">
+      {hint && <p className="text-[13.5px] leading-snug text-ink-2">{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+/** On an iPhone: this check goes on with a computer, so the page travels there. */
+export function ComputerStep({ hint, subject }: { hint: string; subject?: Subject }) {
+  const { t } = useI18n();
+  const link = shareLink({ tab: "help", section: "iphone" }, subject && { for: subjectToken(subject) });
+  return (
+    <Next hint={hint}>
+      <ShareButton variant="primary" icon={Monitor} link={link} label={t("help.share.computer")} />
+    </Next>
+  );
+}
+
 /** Opens the section for a goal, or the start page first when nothing is connected yet. */
 export function useOpenGoal(): (goal: GoalId) => void {
   const { session, setTab } = useSession();
@@ -149,7 +172,24 @@ export function useOpenGoal(): (goal: GoalId) => void {
   };
 }
 
-export const reportFromHelp = () => openReport({ source: "help" });
+/** These show nothing but the wish to connect while there are no earbuds. */
+const NEEDS_EARBUDS: TabId[] = ["controls", "identity"];
+
+/** Opens the place an answer leads to, after connecting where that is needed. */
+export function useOpenPlace(): (place: Place) => void {
+  const { session, setTab } = useSession();
+  return (place) => {
+    if (session || !NEEDS_EARBUDS.includes(place.tab)) {
+      setTab(place.tab, place.section);
+    } else {
+      pickPlace(place);
+      setTab("home");
+    }
+  };
+}
+
+/** `about`: what the page just said, for people who write from a phone without earbuds connected. */
+export const reportFromHelp = (about?: string) => openReport({ source: "help", message: about });
 
 export function Steps({ items }: { items: ReactNode[] }) {
   return (
