@@ -41,6 +41,7 @@ import {
   type YfySession,
 } from "../session";
 import type { HrAncMode, HrClient, HrSettings } from "../lib/hr";
+import { watchReturn } from "../lib/watchReturn";
 import {
   PRESS_SENSITIVITY_DEFAULT,
   YFY_SETTING_ID,
@@ -431,8 +432,40 @@ function useYfyWriter() {
   return { write, pending };
 }
 
+/**
+ * Settings can also change outside Studio: the iPhone has its own Conversation Awareness switch,
+ * and the earbuds share one state between the two but tell neither side about the other's change
+ * (#74). So read them again when the tab opens and when someone comes back to the page.
+ */
+function useFreshYfySettings({ yfy, settings }: YfySession) {
+  const { setSettings, pending, fotaLock } = useSession();
+  const live = useRef({ settings, setSettings, busy: false });
+  useEffect(() => {
+    live.current = { settings, setSettings, busy: fotaLock || Object.keys(pending).length > 0 };
+  }, [settings, setSettings, fotaLock, pending]);
+  useEffect(() => {
+    let gone = false;
+    const refresh = async () => {
+      if (live.current.busy) return;
+      const next = await yfy.readSettings();
+      // A write that started meanwhile reads everything back itself.
+      if (!next || gone || live.current.busy) return;
+      const { raw } = live.current.settings;
+      const same = next.raw.length === raw.length && next.raw.every((b, i) => b === raw[i]);
+      if (!same) live.current.setSettings(next);
+    };
+    void refresh();
+    const stop = watchReturn(() => void refresh());
+    return () => {
+      gone = true;
+      stop();
+    };
+  }, [yfy]);
+}
+
 function YfyControls({ session }: { session: YfySession }) {
   const { setTab, toast } = useSession();
+  useFreshYfySettings(session);
   const { t } = useI18n();
   const { write, pending } = useYfyWriter();
   const [popupRejected, setPopupRejected] = useState(false);

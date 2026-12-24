@@ -9,6 +9,7 @@ import {
 } from "../identityCheckStore";
 import {
   IDENTITY_RECORDS,
+  identityRules,
   runIphoneIdentityCheck,
   type IdentityReader,
   type IphoneIdentityResult,
@@ -53,7 +54,11 @@ const GOOD: Record<number, Uint8Array> = {
   0xfb24: new Uint8Array([0, 0]),
 };
 
-async function check(connected: Stored = {}, partner: Stored | null = {}): Promise<IphoneIdentityResult> {
+async function check(
+  connected: Stored = {},
+  partner: Stored | null = {},
+  rules = identityRules(),
+): Promise<IphoneIdentityResult> {
   const read = (overrides: Stored, key: number) => {
     if (!(key in overrides)) return GOOD[key];
     const value = overrides[key];
@@ -65,7 +70,7 @@ async function check(connected: Stored = {}, partner: Stored | null = {}): Promi
     getPeerDestination: async () => (partner ? { type: 5, id: 6 } : null),
     readPeerNvkey: async (key) => read(partner ?? {}, key),
   };
-  return runIphoneIdentityCheck(reader, { timeoutMs: 10, partnerTimeoutMs: 10, peerRetryDelayMs: 1 });
+  return runIphoneIdentityCheck(reader, { rules, timeoutMs: 10, partnerTimeoutMs: 10, peerRetryDelayMs: 1 });
 }
 
 const session = (id: number, firmwareVersion = "V310.1.865.10.ULTRA") =>
@@ -192,7 +197,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(html, "identity.check.modeOffTitle")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
     expect(has(html, "identity.check.enableAppleModeHint")).toBe(false);
-    expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(true);
+    expect(html).toContain(fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA" }));
     expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
     expect(has(html, "identity.check.noRepair")).toBe(false);
   });
@@ -218,6 +223,53 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(html, "identity.check.enableAppleModeNeedsUltra")).toBe(false);
     expect(has(html, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
     expect(has(html, "identity.check.noRepair")).toBe(true);
+  });
+
+  it("says which records ULTRA v1.7.0 replaces, and that they stop nothing", async () => {
+    const firmwareVersion = "V310.1.705.59.ULTRA.v1.7.0";
+    const rules = identityRules("S705", firmwareVersion);
+    const short = { 0xfb17: ascii("TESTLEFT0001"), 0xfb18: ascii("TESTRIGHT002") };
+    const opts = { firmwareVersion, project: "S705" };
+    const html = render(locale, await check({}, { ...short, 0xfb24: new Uint8Array(0) }, rules), opts);
+    expect(has(html, "identity.check.okGapsTitle")).toBe(true);
+    expect(has(html, "identity.check.okGapsBody")).toBe(true);
+    expect(html).toContain(`${m["identity.check.rec.serialLeft"]} (0xFB17)`);
+    expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 18, max: 12 }));
+    expect(hasCell(html, "identity.check.cellMissing")).toBe(true);
+    for (const key of ["okTitle", "missingTitle", "tooLongTitle", "noRepair"] as const) {
+      expect(has(html, `identity.check.${key}`), key).toBe(false);
+    }
+
+    const needed = render(locale, await check({ ...short, 0xfb02: new Uint8Array(0) }, short, rules), opts);
+    expect(has(needed, "identity.check.missingTitle")).toBe(true);
+    expect(has(needed, "identity.check.neededBody")).toBe(true);
+    expect(has(needed, "identity.check.missingBody")).toBe(false);
+  });
+
+  it("offers the repair on the Pro 2 V5.3 TB with ULTRA v1.7.0 only, and says that it is new there", async () => {
+    const off = async (firmwareVersion: string) => {
+      const stored = {
+        0xfb00: new Uint8Array([0]),
+        0xfb17: ascii("TESTLEFT0001"),
+        0xfb18: ascii("TESTRIGHT002"),
+      };
+      const result = await check(stored, stored, identityRules("S705", firmwareVersion));
+      return render(locale, result, { firmwareVersion, project: "S705" });
+    };
+    const ultra = await off("V310.1.705.59.ULTRA.v1.7.0");
+    expect(has(ultra, "identity.check.enableAppleModeBtn")).toBe(true);
+    expect(has(ultra, "identity.check.enableAppleModeNew")).toBe(true);
+    for (const version of ["V310.1.705.59", "V310.1.705.59.ULTRA.v1.5.0"]) {
+      const html = await off(version);
+      expect(has(html, "identity.check.enableAppleModeBtn"), version).toBe(false);
+      expect(html).toContain(
+        fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.7.0" }),
+      );
+    }
+    // The note is about the Pro 2 V5.3 TB, so the other model does not show it.
+    const s865 = render(locale, await check({ 0xfb00: new Uint8Array([0]) }));
+    expect(has(s865, "identity.check.enableAppleModeBtn")).toBe(true);
+    expect(has(s865, "identity.check.enableAppleModeNew")).toBe(false);
   });
 
   it("names a serial that is too long and says how to fix the one Studio can write", async () => {
@@ -329,11 +381,12 @@ describe("Identity tab", () => {
     );
   };
 
-  it("offers the check on Pro 3 V7 TB (S865) and on no other model", () => {
+  it("offers the check on Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and on no other model", () => {
     const title = MESSAGES.en["identity.check.title"];
     expect(tab("V310.1.865.10.ULTRA")).toContain(title);
     expect(tab("V310.1.865.8")).toContain(title);
-    const other = tab("V310.1.705.59");
+    expect(tab("V310.1.705.59")).toContain(title);
+    const other = tab("V310.1.605.27");
     expect(other).toContain(MESSAGES.en["identity.serialNumber"]);
     expect(other).not.toContain(title);
   });

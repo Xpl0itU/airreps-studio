@@ -286,8 +286,12 @@ const EN = {
     "On iPhone and iPad only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
   "guide.iosNoSystemLink":
     "This page can’t use the iPhone’s own connection to the earbuds. Bluefy has to reach them separately, over Bluetooth LE.",
-  "guide.iosDisconnectFirst":
-    "Take the earbuds out of the case, then disconnect them in iOS Settings → Bluetooth (tap ⓘ, then Disconnect) before you tap Connect.",
+  // From one owner's tests in #60: in the open case they are found at once, just taken out
+  // usually, after three minutes of wearing not at all. Disconnecting them in iOS didn't help.
+  "guide.iosCaseFirst":
+    "Put both earbuds in the case and leave the lid open before you tap Connect. Bluefy can usually find them there, and for a short time after you take them out.",
+  "guide.iosTakeOutNext":
+    "Still nothing? Take both earbuds out of the case and try again right away. After a few minutes they usually can’t be found anymore.",
   "guide.iosPickName":
     "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
@@ -299,7 +303,7 @@ const EN = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome and Firefox on iPhone and iPad have no Bluetooth at all. Only Bluefy does.",
   "guide.iosNothingFoundSummary":
-    "Bluefy closed its list without finding earbuds it could use. On iPhone and iPad this usually means the earbuds are still connected to the phone or in the case, so they can’t be reached over Bluetooth LE.",
+    "Bluefy closed its list without finding earbuds it could use. Earbuds usually show up only while they’re in the open case, and for a short time after you take them out.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
   "connect.findBuds": "Find my earbuds",
   "connect.filteredHint": "Lists only devices that look like earbuds.",
@@ -310,12 +314,12 @@ const EN = {
   "connect.iosBluefyBody":
     "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it for controls and EQ (TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet). Firmware updates require Chrome or Edge on a computer.",
   "connect.iosCopyLink": "Copy link",
-  "connect.iosTileBudsTitle": "Earbuds out",
-  "connect.iosTileBudsBody": "Both out of the case",
+  "connect.iosTileBudsTitle": "Earbuds in the case",
+  "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
   "connect.iosTileGenuineBody": "Genuine AirPods in their case",
-  "connect.iosTileDisconnectTitle": "Disconnect in iOS",
-  "connect.iosTileDisconnectBody": "Settings → Bluetooth → ⓘ → Disconnect",
+  "connect.iosTileTakeOutTitle": "Still nothing?",
+  "connect.iosTileTakeOutBody": "Take them out and try again right away",
   "connect.iosTilePickTitle": "Pick the right row",
   "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
   "connect.iosWhy": "Why these steps?",
@@ -507,7 +511,9 @@ const EN = {
   "controls.windNoise": "Wind Noise Reduction",
   "controls.windNoiseDesc": "Cuts wind rumble on the outer mics.",
   "controls.conversationAwareness": "Conversation Awareness",
-  "controls.conversationAwarenessDesc": "Lowers media when you start talking.",
+  // Both share one state, but the iPhone isn't told about a change made here (#74).
+  "controls.conversationAwarenessDesc":
+    "Lowers media when you start talking. The iPhone has its own switch for this and may not show a change you make here.",
   "controls.conversationAwarenessHlDesc":
     "Lowers media and boosts voices when you start talking.",
   "controls.conversationAwarenessHrDesc": "Lower media when you speak.",
@@ -1104,11 +1110,11 @@ const EN = {
     "{label} read back as {actual} instead of {expected}. Check that both buds are out of the case and try again.",
   "identity.copiedToast": "{label} copied",
 
-  // iPhone identity check (Pro 3 V7 TB / S865 only)
+  // iPhone identity check (Pro 3 V7 TB / S865 and Pro 2 V5.3 TB / S705)
   "identity.check.title": "iPhone identity check",
   "identity.check.eyebrow": "NVKEY 0xFB00 – 0xFB24",
   "identity.check.intro":
-    "Does your iPhone show these earbuds’ model and serial number as unknown, or are features missing? The earbuds only introduce themselves to iOS when eight identity records are all stored and Apple mode is on. This check reads them from both earbuds and tells you what it finds. It changes nothing.",
+    "Does your iPhone show these earbuds’ model and serial number as unknown, or are features missing? The earbuds only introduce themselves to iOS when their identity records are stored and Apple mode is on. This check reads them from both earbuds and tells you what it finds. It changes nothing.",
   "identity.check.run": "Run check",
   "identity.check.rerun": "Check again",
   "identity.check.hint": "Takes a few seconds. Keep both earbuds out of the case.",
@@ -1138,6 +1144,11 @@ const EN = {
   "identity.check.okTitle": "All eight records are stored and Apple mode is on",
   "identity.check.okBody":
     "Both earbuds have everything iOS asks for, so your iPhone should show the model and serial number.",
+  "identity.check.okGapsTitle": "Your iPhone should get the model and serial number",
+  "identity.check.okGapsBody":
+    "The records this ULTRA version needs are stored, and Apple mode is on. For any other record that is missing or too long, it sends a default value instead.",
+  "identity.check.neededBody":
+    "This ULTRA version needs the Apple mode switch, the main serial number and the model number. When one of them is missing or too long, the earbuds do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.okStill":
     "If it still shows them as unknown, the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
@@ -1152,9 +1163,9 @@ const EN = {
   "identity.check.budMissing": "{bud}: missing {list}",
   "identity.check.budTooLong": "{bud}: too long: {list}",
   "identity.check.cellTooLong": "{n} bytes, max {max}",
-  "identity.check.tooLongTitle": "A stored serial number is too long",
+  "identity.check.tooLongTitle": "A stored record is too long",
   "identity.check.tooLongBody":
-    "When one serial number is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
+    "When one record is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.tooLongFix":
     "To fix it, write a main serial number with 10 characters under Serial Number on this page. Put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
@@ -1163,14 +1174,16 @@ const EN = {
   "identity.check.enableAppleModeBtn": "Enable Apple Mode (0xFB00)",
   "identity.check.enablingAppleMode": "Enabling Apple Mode…",
   "identity.check.enableAppleModeHint":
-    "All seven serial and model records are intact on both earbuds — only the Apple mode switch (0xFB00) is set to 0. Studio can safely flip 0xFB00 to 1 on both earbuds without touching your serials or custom name.",
+    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is set to 0. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
   "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
   "identity.check.enableAppleModeDoneBody":
     "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
   "identity.check.enableAppleModeNeedsUltra":
-    "One-click Apple Mode repair requires S865 ULTRA firmware on both earbuds. Update to ULTRA first, then re-run this check.",
+    "One-click Apple Mode repair needs {firmware} on both earbuds. Flash it first, then run this check again.",
   "identity.check.enableAppleModeNeedsPartner":
     "Connect both earbuds out of the case and re-run the check before enabling Apple Mode.",
+  "identity.check.enableAppleModeNew":
+    "This repair is new for the Pro 2 V5.3 TB. We checked it in the firmware, but nobody has tried it on a real pair yet. Please tell us how it went.",
   "identity.check.enableAppleModeFailed": "Could not enable Apple Mode",
   "identity.check.inconclusiveTitle": "Some records could not be read",
   "identity.check.inconclusiveBody":
@@ -2459,8 +2472,10 @@ const ZH: Record<MessageKey, string> = {
     "在 iPhone 和 iPad 上只有 Bluefy 浏览器可以使用蓝牙，Safari 和 Chrome 都不行。",
   "guide.iosNoSystemLink":
     "此页面无法使用 iPhone 自身与耳机的连接。Bluefy 必须另外通过低功耗蓝牙 (BLE) 连接耳机。",
-  "guide.iosDisconnectFirst":
-    "先把耳机从充电盒中取出，然后在 iOS 设置 → 蓝牙中断开耳机（点 ⓘ，再点“断开连接”），再点“连接”。",
+  "guide.iosCaseFirst":
+    "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。此时以及取出后的短时间内，Bluefy 通常能找到它们。",
+  "guide.iosTakeOutNext":
+    "仍然不行？请把左右耳机都从充电盒中取出，然后立即重试。几分钟后通常就找不到它们了。",
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
@@ -2471,7 +2486,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
-    "Bluefy 关闭了列表，没有找到可用的耳机。在 iPhone 和 iPad 上，这通常表示耳机仍连接着手机或还在充电盒里，因此无法通过低功耗蓝牙 (BLE) 连接。",
+    "Bluefy 关闭了列表，没有找到可用的耳机。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
   "connect.findBuds": "查找我的耳机",
   "connect.filteredHint": "列表只显示看起来像耳机的设备。",
@@ -2482,12 +2497,12 @@ const ZH: Record<MessageKey, string> = {
   "connect.iosBluefyBody":
     "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接以使用控制与均衡器（悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试）。固件更新需要在电脑上使用 Chrome 或 Edge。",
   "connect.iosCopyLink": "复制链接",
-  "connect.iosTileBudsTitle": "取出耳机",
-  "connect.iosTileBudsBody": "左右耳都从充电盒取出",
+  "connect.iosTileBudsTitle": "耳机放入充电盒",
+  "connect.iosTileBudsBody": "左右耳都放入，盒盖打开",
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
   "connect.iosTileGenuineBody": "把正品 AirPods 放回充电盒",
-  "connect.iosTileDisconnectTitle": "在 iOS 中断开",
-  "connect.iosTileDisconnectBody": "设置 → 蓝牙 → ⓘ → 断开连接",
+  "connect.iosTileTakeOutTitle": "仍然不行？",
+  "connect.iosTileTakeOutBody": "取出耳机后立即重试",
   "connect.iosTilePickTitle": "选对那一行",
   "connect.iosTilePickBody": "不是 Sonos、手机或正品 AirPods",
   "connect.iosWhy": "为什么要这样做？",
@@ -2678,7 +2693,8 @@ const ZH: Record<MessageKey, string> = {
   "controls.windNoise": "抗风噪模式",
   "controls.windNoiseDesc": "抑制外部麦克风采集的风声轰鸣。",
   "controls.conversationAwareness": "对话感知",
-  "controls.conversationAwarenessDesc": "检测到你开口说话时自动降低媒体音量。",
+  "controls.conversationAwarenessDesc":
+    "检测到你开口说话时自动降低媒体音量。iPhone 有自己的开关，可能不会显示你在这里所做的更改。",
   "controls.conversationAwarenessHlDesc":
     "说话时自动降低媒体音量并增强对方人声。",
   "controls.conversationAwarenessHrDesc": "检测到说话时自动压低媒体音量。",
@@ -3251,11 +3267,11 @@ const ZH: Record<MessageKey, string> = {
     "{label} 回读结果为 {actual}（预期 {expected}）。请确认双耳在仓外后重试。",
   "identity.copiedToast": "已复制 {label}",
 
-  // iPhone identity check (Pro 3 V7 TB / S865 only)
+  // iPhone identity check (Pro 3 V7 TB / S865 and Pro 2 V5.3 TB / S705)
   "identity.check.title": "iPhone 身份检查",
   "identity.check.eyebrow": "NVKEY 0xFB00 – 0xFB24",
   "identity.check.intro":
-    "iPhone 上这副耳机的型号和序列号显示为“未知”，或者少了某些功能？只有当八条身份记录全部存在、并且 Apple 模式已开启时，耳机才会向 iOS 报告自己的信息。本检查会从左右耳分别读取这些记录并告诉你结果，不会改动任何内容。",
+    "iPhone 上这副耳机的型号和序列号显示为“未知”，或者少了某些功能？只有当身份记录已存储、并且 Apple 模式已开启时，耳机才会向 iOS 报告自己的信息。本检查会从左右耳分别读取这些记录并告诉你结果，不会改动任何内容。",
   "identity.check.run": "开始检查",
   "identity.check.rerun": "重新检查",
   "identity.check.hint": "只需几秒钟。请把两只耳机都从充电仓中取出。",
@@ -3285,6 +3301,11 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.okTitle": "八条记录齐全，Apple 模式已开启",
   "identity.check.okBody":
     "两只耳机都具备 iOS 所需的全部信息，iPhone 应当能正常显示型号和序列号。",
+  "identity.check.okGapsTitle": "iPhone 应当能收到型号和序列号",
+  "identity.check.okGapsBody":
+    "此 ULTRA 版本所需的记录均已存储，Apple 模式也已开启。其他记录如有缺失或过长，固件会改为发送默认值。",
+  "identity.check.neededBody":
+    "此 ULTRA 版本需要 Apple 模式开关、主序列号和型号代码。只要其中一条缺失或过长，耳机就不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.okStill": "如果仍然显示为“未知”，说明原因在别处，请告诉我们：",
   "identity.check.okOneTitle": "当前连接的耳机一切正常",
   "identity.check.okOneBody":
@@ -3298,9 +3319,9 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.budMissing": "{bud}：缺少 {list}",
   "identity.check.budTooLong": "{bud}：过长：{list}",
   "identity.check.cellTooLong": "{n} 字节，最多 {max}",
-  "identity.check.tooLongTitle": "存储的序列号过长",
+  "identity.check.tooLongTitle": "存储的记录过长",
   "identity.check.tooLongBody":
-    "只要有一个序列号超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
+    "只要有一条记录超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.tooLongFix":
     "解决办法：在本页的“序列号”一栏写入一个 10 位的主序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
@@ -3309,14 +3330,16 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
   "identity.check.enablingAppleMode": "正在开启 Apple 模式…",
   "identity.check.enableAppleModeHint":
-    "两只耳机的七条序列号与型号记录均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可安全地将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
+    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
   "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
     "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",
   "identity.check.enableAppleModeNeedsUltra":
-    "一键开启 Apple 模式需要双耳运行 S865 ULTRA 固件。请先刷入 ULTRA，再重新检查。",
+    "一键开启 Apple 模式需要双耳运行 {firmware} 固件。请先刷入，再重新检查。",
   "identity.check.enableAppleModeNeedsPartner":
     "开启 Apple 模式前请取出双耳并确保两只耳机均已连接，然后重新检查。",
+  "identity.check.enableAppleModeNew":
+    "此修复功能刚刚支持 Pro 2 V5.3 TB。我们已在固件中核实，但还没有人在真实耳机上试过。试过后请告诉我们结果。",
   "identity.check.enableAppleModeFailed": "开启 Apple 模式失败",
   "identity.check.inconclusiveTitle": "部分记录未能读取",
   "identity.check.inconclusiveBody":
