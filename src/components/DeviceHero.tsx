@@ -33,7 +33,7 @@ import {
 import { CHIP_THEME, ChipBadge, ChipLogo } from "./Chipset";
 import { BluetrumHeroStatus } from "./BluetrumExtras";
 import { cx } from "../util";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
 import { useI18n, type MessageKey } from "../i18n";
 import { PHONE_QUERY, useMediaQuery } from "../useMediaQuery";
 

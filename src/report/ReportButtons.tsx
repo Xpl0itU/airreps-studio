@@ -1,26 +1,11 @@
-import { useEffect } from "react";
 import { LifeBuoy } from "lucide-react";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
-import { useSession } from "../session";
 import { cx } from "../util";
-import { REPORT_ENDPOINT } from "./config";
-import { sessionIdentifiers } from "./diagnostics";
-import { checkMyReports, isCheckDue, useMyReports } from "./myReports";
-import { ReportPanel } from "./ReportPanel";
-import { REPORT_CATEGORIES, type ReportCategory } from "./schema";
-import { installGlobalErrorCapture, reportLog } from "./sessionLog";
-import { openReport, useReportUi, type ReportOpenRequest } from "./store";
+import { useMyReports } from "./myReports";
+import { openReport, type ReportOpenRequest } from "./store";
 
-/** Records session identifiers and uncaught errors for later reports. Renders nothing. */
-function ReportRecorder() {
-  const { session } = useSession();
-  useEffect(() => installGlobalErrorCapture(), []);
-  useEffect(() => {
-    reportLog.noteIdentifiers(sessionIdentifiers(session));
-  }, [session]);
-  return null;
-}
+// The buttons are on every page, so nothing of the form behind them is imported here.
 
 /** Header entry point: one click from anywhere, connected or not. */
 export function ReportHeaderButton() {
@@ -97,28 +82,5 @@ export function ReportThisButton({
     <Button size="sm" variant="secondary" icon={LifeBuoy} aria-haspopup="dialog" onClick={open} className={className}>
       {t("report.reportThis")}
     </Button>
-  );
-}
-
-/** Mount once near the app root: records context for reports and renders the dialog. */
-export function ReportHost() {
-  const ui = useReportUi();
-  // Deep link for support replies and QA: `?report` opens the form on load.
-  useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("report");
-    if (param === null) return;
-    const category = (REPORT_CATEGORIES as readonly string[]).includes(param)
-      ? (param as ReportCategory)
-      : undefined;
-    openReport({ source: "link", category });
-  }, []);
-  useEffect(() => {
-    if (isCheckDue()) void checkMyReports(REPORT_ENDPOINT);
-  }, []);
-  return (
-    <>
-      <ReportRecorder />
-      {ui.open && <ReportPanel key={ui.nonce} request={ui.request} />}
-    </>
   );
 }

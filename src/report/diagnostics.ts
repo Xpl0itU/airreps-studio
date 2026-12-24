@@ -12,12 +12,8 @@ import type { BudIdentity, IphoneIdentityResult } from "../lib/iphoneIdentity";
 import type { HrRaceProbeSummary } from "../hrRaceProbeStore";
 import type { MaxLayoutRecord } from "../maxLayoutStore";
 import type { Chipset, ConnectFailure, Session } from "../session";
-import {
-  REDACTION_VERSION,
-  Redactor,
-  isGenericDeviceName,
-  type KnownIdentifiers,
-} from "./redact";
+import { sessionIdentifiers } from "./identifiers";
+import { REDACTION_VERSION, Redactor, isGenericDeviceName } from "./redact";
 import {
   REPORT_LIMITS,
   type JsonValue,
@@ -149,22 +145,6 @@ export function toJsonSnapshot(value: unknown, depth = 0): JsonValue | undefined
     return out;
   }
   return undefined;
-}
-
-/** Every identifier the current session exposes, for the known-value masking layer. */
-export function sessionIdentifiers(session: Session | null): KnownIdentifiers {
-  const out: KnownIdentifiers = { addresses: [], serials: [], names: [] };
-  if (!session) return out;
-  const info = session.info as unknown as Record<string, unknown>;
-  for (const key of ["serial", "serialLeft", "serialRight"]) {
-    const v = info[key];
-    if (typeof v === "string" && v.trim()) out.serials.push(v.trim());
-  }
-  const address = info.btAddress;
-  if (typeof address === "string" && address.trim()) out.addresses.push(address.trim());
-  const name = info.bluetoothName;
-  if (typeof name === "string" && !isGenericDeviceName(name)) out.names.push(name.trim());
-  return out;
 }
 
 function clip(value: string | null | undefined, max = 200): string | null {
