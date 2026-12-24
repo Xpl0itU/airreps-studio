@@ -899,7 +899,8 @@ async function restoreSettings(
         assertConnected();
         const target = snapshot.dsp.ancRuntimeGain;
         try {
-          const cur = await readAncRuntimeGain(race);
+          // No record: nothing has trimmed the gain on this firmware.
+          const cur = (await readAncRuntimeGain(race)) ?? { ancGainDb: 0, passthruGainDb: 0 };
           if (
             Math.abs(cur.ancGainDb - target.ancGainDb) < 0.05 &&
             Math.abs(cur.passthruGainDb - target.passthruGainDb) < 0.05

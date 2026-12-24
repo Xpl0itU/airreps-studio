@@ -99,13 +99,6 @@ export const WIND_SENSITIVITY_LABELS = ["Low", "Medium", "High"] as const;
 export const END_CALL_LABELS = ["Press Once", "Press Twice"] as const;
 /** FlyCC digital_crown_select (setting 24, AirPods Max). */
 export const DIGITAL_CROWN_LABELS = ["Back to Front", "Front to Back"] as const;
-/** FlyCC anc_button_select (setting 25, AirPods Max). */
-export const ANC_BUTTON_LABELS = [
-  "ANC / Off",
-  "Transparency / Off",
-  "ANC / Transparency",
-  "ANC / Off / Transparency",
-] as const;
 /** FlyCC max_color_select (setting 27, AirPods Max Gen 1). */
 export const MAX_COLOR_LABELS = [
   "Black",

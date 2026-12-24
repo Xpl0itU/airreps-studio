@@ -155,7 +155,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2027 || /^A306[345]$/.test(rawModel)) {
     return {
       name: "AirPods Pro 3 (Bluetrum)",
-      image: "./buds/airpods-pro-3.png",
+      image: "./buds/pro.webp",
       iconSvg: "./buds/airpods-pro.svg",
       modelNumber: rawModel || "A3065",
     };
@@ -163,7 +163,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2024 || /^A304[789]$/.test(rawModel)) {
     return {
       name: "AirPods Pro 2 USB-C (Bluetrum)",
-      image: "./buds/airpods-pro-2.png",
+      image: "./buds/pro.webp",
       iconSvg: "./buds/airpods-pro.svg",
       modelNumber: rawModel || "A3048",
     };
@@ -171,7 +171,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2014 || /^A269[89]$|^A2700$/.test(rawModel)) {
     return {
       name: "AirPods Pro 2 (Bluetrum)",
-      image: "./buds/airpods-pro-2.png",
+      image: "./buds/pro.webp",
       iconSvg: "./buds/airpods-pro.svg",
       modelNumber: rawModel || "A2698",
     };
@@ -179,7 +179,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x200e || /^A208[34]$/.test(rawModel)) {
     return {
       name: "AirPods Pro (Bluetrum)",
-      image: "./buds/airpods-pro-2.png",
+      image: "./buds/pro.webp",
       iconSvg: "./buds/airpods-pro.svg",
       modelNumber: rawModel || "A2084",
     };
@@ -187,7 +187,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2019 || pid === 0x201b || /^A305\d$/.test(rawModel)) {
     return {
       name: "AirPods 4 (Bluetrum)",
-      image: "./buds/airpods-4.png",
+      image: "./buds/airpods.webp",
       iconSvg: "./buds/airpods.svg",
       modelNumber: rawModel || (pid === 0x201b ? "A3056" : "A3053"),
     };
@@ -195,7 +195,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2013 || /^A256[456]$/.test(rawModel)) {
     return {
       name: "AirPods 3 (Bluetrum)",
-      image: "./buds/airpods.svg",
+      image: "./buds/airpods.webp",
       iconSvg: "./buds/airpods.svg",
       modelNumber: rawModel || "A2564",
     };
@@ -203,7 +203,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x200f || /^A203[12]$/.test(rawModel)) {
     return {
       name: "AirPods 2 (Bluetrum)",
-      image: "./buds/airpods.svg",
+      image: "./buds/airpods.webp",
       iconSvg: "./buds/airpods.svg",
       modelNumber: rawModel || "A2031",
     };
@@ -211,7 +211,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x2002 || /^A1523$|^A1722$/.test(rawModel)) {
     return {
       name: "AirPods (1st gen · Bluetrum)",
-      image: "./buds/airpods.svg",
+      image: "./buds/airpods.webp",
       iconSvg: "./buds/airpods.svg",
       modelNumber: rawModel || "A1523",
     };
@@ -219,7 +219,7 @@ export function resolveBluetrumAppleModel(opts: {
   if (pid === 0x200a || pid === 0x201f || rawModel === "A2096" || rawModel === "A3184") {
     return {
       name: "AirPods Max (Bluetrum)",
-      image: "./buds/airpods-max.svg",
+      image: "./buds/airpods-max.webp",
       iconSvg: "./buds/airpods-max.svg",
       modelNumber: rawModel || (pid === 0x201f ? "A3184" : "A2096"),
     };
@@ -320,8 +320,8 @@ export async function tryReadBluetrumBleDeviceInfo(
 }
 
 export interface BluetrumSettings {
-  /** Last ANC mode applied in this session (Bluetrum has no ANC mode readback opcode). */
-  ancMode: BluetrumAncMode;
+  /** The mode last set in this session; null before that, because Bluetrum can't be asked. */
+  ancMode: BluetrumAncMode | null;
   /** Last FF digital gain trim in 0.2 dB steps (-30..+30 = -6.0..+6.0 dB), RAM-only. */
   ancFfTrimSteps: number;
   /** Last FB digital gain trim in 0.2 dB steps (-30..+30 = -6.0..+6.0 dB), RAM-only. */
@@ -954,7 +954,7 @@ export class BluetrumClient {
     return {
       info,
       settings: {
-        ancMode: "off",
+        ancMode: null,
         ancFfTrimSteps: 0,
         ancFbTrimSteps: 0,
         aec,

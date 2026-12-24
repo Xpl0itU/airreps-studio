@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { RACE_CMD, RaceClient, RaceStreamParser, fromHex, toHex } from "./race";
 import { DemoTransport } from "./transport";
 import {
-  ANC_BUTTON_LABELS,
   ANC_SCENE_7X_LABELS,
   ANC_SCENE_LABELS,
   DIGITAL_CROWN_LABELS,
@@ -289,7 +288,6 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     // Verify FlyCC label tables match arrays.xml / strings.xml
     expect(END_CALL_LABELS).toEqual(["Press Once", "Press Twice"]);
     expect(DIGITAL_CROWN_LABELS).toEqual(["Back to Front", "Front to Back"]);
-    expect(ANC_BUTTON_LABELS).toHaveLength(4);
     expect(MAX_COLOR_LABELS).toHaveLength(5);
     expect(MAX2_COLOR_LABELS).toHaveLength(10);
     expect(ANC_SCENE_LABELS[2]).toBe("Indoor");

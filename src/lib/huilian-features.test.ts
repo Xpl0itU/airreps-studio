@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { resolveHuilianModel } from "../deviceView";
 import {
   HUILIAN_EQ_CUSTOM_ID,
@@ -651,4 +651,37 @@ describe("Huilian (StarFun) extended features", () => {
     expect(sent).toEqual(["c0850101", "c0850101"]);
     await client.close();
   }, 15_000);
+
+  it("leaves the model, the name and settings without an answer unread", async () => {
+    const transport = new HuilianDemoTransport();
+    // Model, name, popup, noise mode: the replies that used to become "Pro 3", "AirPods Pro", on, ANC.
+    for (const cmd of [0x04, 0x54, 0x50, 0x59]) transport.silentCommands.add(cmd);
+    const client = new HuilianClient(transport);
+    vi.useFakeTimers();
+    try {
+      const handshake = client.handshakeAndRead();
+      await vi.advanceTimersByTimeAsync(20_000);
+      const { info, settings } = await handshake;
+      expect(info.productModel).toBe("");
+      expect(info.bluetoothName).toBe("");
+      expect(resolveHuilianModel({ ...info, chipModel: "247B" })).toBeNull();
+      expect(settings.popupEnabled).toBeNull();
+      expect(settings.noiseMode).toBeNull();
+      expect(settings.inEarDetection).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      await client.close();
+    }
+  });
+
+  it("reads the settings again after they changed on the earbuds", async () => {
+    const transport = new HuilianDemoTransport();
+    const client = new HuilianClient(transport);
+    const { settings } = await client.handshakeAndRead();
+    const other = new HuilianClient(transport);
+    await other.handshakeAndRead();
+    await other.setGameMode(!settings.gameMode);
+    expect((await client.readSettings()).gameMode).toBe(!settings.gameMode);
+    await client.close();
+  });
 });

@@ -1081,6 +1081,18 @@ export function buildWebMcpTools(
             const patch: Partial<HrSettings> = {};
             const applied: string[] = [];
             const skipped: string[] = [];
+            const unconfirmed: string[] = [];
+            /** Keeps what the earbuds report, which can differ from what was asked for. */
+            const settle = async <K extends keyof HrSettings>(
+              name: string,
+              key: K,
+              requested: HrSettings[K],
+              write: Promise<Partial<HrSettings> | null>,
+            ) => {
+              const confirmed = (await write)?.[key];
+              if (confirmed !== undefined) patch[key] = confirmed as HrSettings[K];
+              (confirmed === requested ? applied : unconfirmed).push(name);
+            };
             try {
               if (parsed.ancMode !== undefined) {
                 checkAborted(options?.signal);
@@ -1090,47 +1102,44 @@ export function buildWebMcpTools(
                 ) {
                   skipped.push("ancMode");
                 } else {
-                  const confirmed = await session.hr.setAncModeChecked(
-                    parsed.ancMode as HrAncMode,
+                  const mode = parsed.ancMode as HrAncMode;
+                  await settle(
+                    "ancMode",
+                    "ancMode",
+                    mode,
+                    session.hr
+                      .setAncModeChecked(mode)
+                      .then((ancMode) => (ancMode === null ? null : { ancMode })),
                   );
-                  patch.ancMode = confirmed;
-                  applied.push("ancMode");
                 }
               }
               if (parsed.inEarDetection !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setInEarDetection(parsed.inEarDetection);
-                patch.inEarDetection = parsed.inEarDetection;
-                applied.push("inEarDetection");
+                await settle("inEarDetection", "inEarDetection", parsed.inEarDetection, session.hr.setInEarDetection(parsed.inEarDetection));
               }
               if (parsed.gameMode !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setGameMode(parsed.gameMode);
-                patch.gameMode = parsed.gameMode;
-                applied.push("gameMode");
+                await settle("gameMode", "gameMode", parsed.gameMode, session.hr.setGameMode(parsed.gameMode));
               }
               if (parsed.popupEnabled !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setPopup(parsed.popupEnabled);
-                patch.popupEnabled = parsed.popupEnabled;
-                applied.push("popupEnabled");
+                await settle("popupEnabled", "popupEnabled", parsed.popupEnabled, session.hr.setPopup(parsed.popupEnabled));
               }
               if (parsed.heySiri !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setVoiceWake(parsed.heySiri);
-                patch.voiceWake = parsed.heySiri;
-                applied.push("heySiri");
+                await settle("heySiri", "voiceWake", parsed.heySiri, session.hr.setVoiceWake(parsed.heySiri));
               }
               if (parsed.conversationAwareness !== undefined) {
                 checkAborted(options?.signal);
                 if (!session.info.supportsConversationAwareness) {
                   skipped.push("conversationAwareness");
                 } else {
-                  await session.hr.setConversationAwareness(
+                  await settle(
+                    "conversationAwareness",
+                    "conversationAwareness",
                     parsed.conversationAwareness,
+                    session.hr.setConversationAwareness(parsed.conversationAwareness),
                   );
-                  patch.conversationAwareness = parsed.conversationAwareness;
-                  applied.push("conversationAwareness");
                 }
               }
               if (parsed.headGestures !== undefined) {
@@ -1138,9 +1147,7 @@ export function buildWebMcpTools(
                 if (!session.info.supportsHeadGestures) {
                   skipped.push("headGestures");
                 } else {
-                  await session.hr.setHeadGestures(parsed.headGestures);
-                  patch.headGestures = parsed.headGestures;
-                  applied.push("headGestures");
+                  await settle("headGestures", "headGestures", parsed.headGestures, session.hr.setHeadGestures(parsed.headGestures));
                 }
               }
               if (parsed.eqPresetIndex !== undefined) {
@@ -1151,9 +1158,12 @@ export function buildWebMcpTools(
                     "HR eqPresetIndex must be between 0 and 5.",
                   );
                 }
-                await session.hr.setEqPreset(parsed.eqPresetIndex);
-                patch.eqPreset = parsed.eqPresetIndex;
-                applied.push("eqPresetIndex");
+                await settle(
+                  "eqPresetIndex",
+                  "eqPreset",
+                  parsed.eqPresetIndex,
+                  session.hr.setEqPreset(parsed.eqPresetIndex),
+                );
               }
             } finally {
               if (
@@ -1164,9 +1174,10 @@ export function buildWebMcpTools(
               }
             }
             return okResult({
-              ok: true,
+              ok: unconfirmed.length === 0,
               applied,
               skipped,
+              unconfirmed,
               settings: { ...session.settings, ...patch },
             });
           } catch (e) {

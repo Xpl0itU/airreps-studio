@@ -27,6 +27,7 @@ export type HuilianSpatialMode = "off" | "fixed" | "head-tracked";
 export interface HuilianDeviceInfo {
   chipset: "huilian";
   chipModel: string;
+  /** Empty when the earbuds did not answer. Never a guess: it names the device and locks updates. */
   productModel: string;
   firmwareVersion: string;
   productType: string;
@@ -41,6 +42,8 @@ export interface HuilianDeviceInfo {
   leftCharging?: boolean;
   rightCharging?: boolean;
   caseCharging?: boolean;
+  /** When the levels arrived. Unset or 0 while none have. */
+  batteryUpdatedAt?: number;
   supportsAnc: boolean;
   supportsAdaptive: boolean;
   supportsSpatial: boolean;
@@ -139,22 +142,46 @@ export function huilianProductTypeName(code: string): string {
   }
 }
 
+/** `null`: the earbuds have not said. Never replaced by a default that would look like a reading. */
 export interface HuilianSettings {
-  popupEnabled: boolean;
-  voiceWake: boolean;
-  inEarDetection: boolean;
-  gameMode: boolean;
-  noiseMode: HuilianNoiseMode;
-  spatialMode: HuilianSpatialMode;
-  audioPreset: number; // 1..4
-  longPressLeft: string; // "01" | "02" | "03"
-  longPressRight: string;
-  doubleTapLeft: string; // "01".."05"
-  doubleTapRight: string;
-  personalizedVolume: boolean;
-  conversationAwareness: boolean;
-  loudSoundReduction: boolean;
+  popupEnabled: boolean | null;
+  voiceWake: boolean | null;
+  inEarDetection: boolean | null;
+  gameMode: boolean | null;
+  noiseMode: HuilianNoiseMode | null;
+  spatialMode: HuilianSpatialMode | null;
+  audioPreset: number | null; // 1..4
+  longPressLeft: string | null; // "01" | "02" | "03"
+  longPressRight: string | null;
+  doubleTapLeft: string | null; // "01".."05"
+  doubleTapRight: string | null;
+  personalizedVolume: boolean | null;
+  conversationAwareness: boolean | null;
+  loudSoundReduction: boolean | null;
 }
+
+const UNREAD_SETTINGS: HuilianSettings = {
+  popupEnabled: null,
+  voiceWake: null,
+  inEarDetection: null,
+  gameMode: null,
+  noiseMode: null,
+  spatialMode: null,
+  audioPreset: null,
+  longPressLeft: null,
+  longPressRight: null,
+  doubleTapLeft: null,
+  doubleTapRight: null,
+  personalizedVolume: null,
+  conversationAwareness: null,
+  loudSoundReduction: null,
+};
+
+/** One read per setting; the replies decode like the frames the earbuds send on their own. */
+const SETTING_READS = [
+  "C050", "C052", "C055", "C056", "C057", "C058", "C059",
+  "C05A", "C05B", "C05C", "C05D", "C075", "C076", "C077",
+];
 
 export const HUILIAN_DOUBLE_TAP_OPTIONS = [
   { code: "01", label: "Off" },
@@ -832,6 +859,13 @@ export function decodeHuilianEvent(frame: Uint8Array): HuilianEvent | null {
   return { type: "raw", cmd, payload };
 }
 
+/** The settings a decoded frame states, or null when it is about something else. */
+export function huilianSettingsPatch(ev: HuilianEvent | null): Partial<HuilianSettings> | null {
+  if (ev?.type === "noiseMode") return { noiseMode: ev.mode };
+  if (ev?.type === "spatialMode") return { spatialMode: ev.mode };
+  return ev?.type === "settings" ? ev.patch : null;
+}
+
 /**
  * Reassembles fragmented or coalesced `0xC0` SPP frames while cleanly skipping
  * interleaved `55 AA` OTA frames and leading noise bytes.
@@ -1093,22 +1127,9 @@ export class HuilianClient {
     const spaceCap = await safeHex("C00D");
     const eqCap = await safeHex("C017");
 
-    const popup = await safeHex("C050");
     const sn = await safeHex("C051");
-    const voice = await safeHex("C052");
     const btName = await safeHex("C054");
-    const inEar = await safeHex("C055");
-    const audio = await safeHex("C056");
-    const game = await safeHex("C057");
-    const space = await safeHex("C058");
-    const noise = await safeHex("C059");
-    const lpL = await safeHex("C05A");
-    const lpR = await safeHex("C05B");
-    const dtL = await safeHex("C05C");
-    const dtR = await safeHex("C05D");
-    const pVol = await safeHex("C075");
-    const conv = await safeHex("C076");
-    const loud = await safeHex("C077");
+    const settings: HuilianSettings = { ...UNREAD_SETTINGS, ...(await this.readSettings()) };
 
     const byteHex = (buf: Uint8Array | null, fallback: string) =>
       buf && buf.length >= 4
@@ -1118,11 +1139,6 @@ export class HuilianClient {
     const battSnap = decodeHuilianBatteryPayload(this.data(batt));
 
     const ancCode = byteHex(ancCap, "01");
-    const noiseCode = byteHex(noise, "01");
-    const noiseMode = decodeNoiseModeByte(parseInt(noiseCode, 16));
-
-    const spaceCode = byteHex(space, "00");
-    const spatialMode = decodeSpatialModeByte(parseInt(spaceCode, 16));
 
     const macPayload = this.data(mac);
     const macStr =
@@ -1141,15 +1157,13 @@ export class HuilianClient {
     const info: HuilianDeviceInfo = {
       chipset: "huilian",
       chipModel: chipPayload && chipPayload.length ? decodeText(chipPayload) || "Huilian" : "Huilian",
-      productModel:
-        prodPayload && prodPayload.length ? decodeText(prodPayload) || "Pro 3 Huilian" : "Pro 3 Huilian",
+      productModel: prodPayload && prodPayload.length ? decodeText(prodPayload) : "",
       firmwareVersion:
         verPayload && verPayload.length ? decodeText(verPayload) || "Unknown" : "Unknown",
-      productType: byteHex(ptype, "03"),
+      productType: byteHex(ptype, ""),
       btAddress: macStr,
       serial: snPayload && snPayload.length ? decodeText(snPayload) : "",
-      bluetoothName:
-        namePayload && namePayload.length ? decodeText(namePayload) || "AirPods Pro" : "AirPods Pro",
+      bluetoothName: namePayload && namePayload.length ? decodeText(namePayload) : "",
       batteryLeft: battSnap.batteryLeft,
       batteryRight: battSnap.batteryRight,
       batteryCase: battSnap.batteryCase,
@@ -1158,30 +1172,29 @@ export class HuilianClient {
       leftCharging: battSnap.leftCharging,
       rightCharging: battSnap.rightCharging,
       caseCharging: battSnap.caseCharging,
+      batteryUpdatedAt: batt ? Date.now() : 0,
       supportsAnc: ancCode !== "00",
       supportsAdaptive: ancCode === "A1",
       supportsSpatial: byteHex(spaceCap, "01") === "01",
       supportsEq: byteHex(eqCap, "01") === "01",
     };
 
-    const settings: HuilianSettings = {
-      popupEnabled: byteHex(popup, "01") === "01",
-      voiceWake: byteHex(voice, "00") !== "00",
-      inEarDetection: byteHex(inEar, "01") !== "00",
-      gameMode: byteHex(game, "00") !== "00",
-      noiseMode,
-      spatialMode,
-      audioPreset: parseInt(byteHex(audio, "01"), 16) || 1,
-      longPressLeft: byteHex(lpL, "02"),
-      longPressRight: byteHex(lpR, "02"),
-      doubleTapLeft: byteHex(dtL, "03"),
-      doubleTapRight: byteHex(dtR, "04"),
-      personalizedVolume: byteHex(pVol, "00") === "01",
-      conversationAwareness: byteHex(conv, "00") === "01",
-      loudSoundReduction: byteHex(loud, "00") === "01",
-    };
-
     return { info, settings };
+  }
+
+  /** Read the settings again. Only what was answered is in the result. */
+  async readSettings(): Promise<Partial<HuilianSettings>> {
+    this.assertVerified();
+    const patch: Partial<HuilianSettings> = {};
+    for (const cmd of SETTING_READS) {
+      try {
+        Object.assign(patch, huilianSettingsPatch(decodeHuilianEvent(await this.sendHex(cmd, 1500))));
+      } catch (e) {
+        // One silent setting is no reason to give up on the others; a lost connection is.
+        if (!this.transport.connected) throw e;
+      }
+    }
+    return patch;
   }
 
   private assertVerified(): void {
