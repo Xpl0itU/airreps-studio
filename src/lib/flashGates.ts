@@ -17,13 +17,13 @@
 import type { HostOs } from "./connectGuidance";
 import {
   detectFotaSideHint,
-  isDualCupProject,
   type AirohaChipFamily,
   type FotaPackageInfo,
   type FotaProjectMatch,
 } from "./fota";
+import { isDualCupProject } from "./airohaProject";
 
-export { isDualCupProject } from "./fota";
+export { isDualCupProject } from "./airohaProject";
 
 export type YfyFlashRoute =
   /** Left and right images, each written to its own bud or cup (`flashHr1562TwsFota`). */

@@ -21,13 +21,13 @@ import {
   buildRaceFrame,
   toHex,
 } from "./race";
-import { extractProjectCode } from "./fota";
 import {
   COMMUNITY_FIRMWARES,
   type CommunityFirmwareEntry,
   SUPPORTED_MODELS,
   replacementFor,
 } from "./models";
+import { extractProjectCode } from "./airohaProject";
 
 const YFY_NVKEY_FW_VERSION = 0xfc06;
 

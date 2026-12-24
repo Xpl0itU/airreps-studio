@@ -1,10 +1,9 @@
 import { Smartphone } from "lucide-react";
-import { dismissAppleModeHint, useAppleModeHintDismissed } from "../appleModeHintStore";
+import { IDENTITY_CHECK_ID, dismissAppleModeHint, useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
 import { useI18n } from "../i18n";
 import { canRepairAppleModeOn } from "../lib/iphoneIdentity";
 import { useSession } from "../session";
-import { IDENTITY_CHECK_ID } from "./IPhoneIdentityCard";
 import { Button } from "./ui";
 
 /**

@@ -10,7 +10,6 @@
  */
 
 import type { DeviceInfo, YfySettings } from "./yfy";
-import { extractProjectCode } from "./fota";
 import { detectPeqChipFamily } from "./peq";
 import {
   backupSettingsFromCurrent,
@@ -20,6 +19,7 @@ import {
   type SettingsBackupSnapshot,
 } from "./settingsBackup";
 import { isFactoryName } from "./identityGuard";
+import { extractProjectCode } from "./airohaProject";
 
 const KEY = "studio.settingsBeforeUpdate";
 /** An offer older than this belongs to a long-forgotten update. */

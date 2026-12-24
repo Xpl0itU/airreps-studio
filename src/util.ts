@@ -1,6 +1,6 @@
 import { RACE_CMD } from "./lib/race";
-import { getFlyccFotaUrls } from "./lib/fota";
 import { SUPPORTED_MODELS, type AirRepsModelSpec } from "./lib/models";
+import { getFlyccFotaUrls } from "./lib/airohaProject";
 
 /** localStorage helpers — storage can be blocked, so every access is guarded. */
 export function readStore(key: string): string | null {

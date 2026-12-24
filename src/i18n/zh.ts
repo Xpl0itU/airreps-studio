@@ -2101,12 +2101,13 @@ export const ZH: Record<MessageKey, string> = {
 
   // A section crashed or could not be loaded
   "crash.title": "此部分出现故障",
-  "crash.body": "耳机没有问题，是页面出了故障。请重试，或打开其他部分。",
-  "crash.missingTitle": "无法加载此部分",
+  "crash.body": "这是页面故障，不是耳机的问题。请重试，或打开其他部分。",
+  "crash.missingTitle": "无法加载 Studio 的这一部分",
   "crash.missingBody": "您已离线，或此页面打开期间 Studio 已更新。请重试，或重新加载页面。",
-  "crash.reloadDisconnects": "重新加载会断开与耳机的连接。",
+  "crash.updating": "固件更新可能仍在进行。请保持此页面打开，不要把耳机放回充电盒，然后重试。",
   "crash.retry": "重试",
   "crash.reload": "重新加载页面",
+  "crash.disconnectReload": "断开连接并重新加载",
   ...REPORT_ZH,
   ...SHELL_ZH,
   ...HOME_ZH,

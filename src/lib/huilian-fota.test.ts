@@ -6,6 +6,7 @@ import {
   HuilianDemoTransport,
   crc16Ccitt,
   crc8Maxim,
+  normalizeHuilianProductMode,
 } from "./huilian";
 import {
   HUILIAN_MIN_BATTERY_PERCENT,
@@ -22,7 +23,6 @@ import {
   dumpHuilianFirmware,
   flashHuilianOta,
   isHuilianVersionDateOk,
-  normalizeHuilianProductMode,
   packHuilianOtaChunks,
   parseHuilianUpPackage,
   patchHuilianUpPartition,

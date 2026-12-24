@@ -2140,3 +2140,10 @@ export class HuilianDemoTransport implements ByteTransport {
     for (const cb of this.discListeners) cb();
   }
 }
+
+/** Normalize a Huilian `product_mode` string for strict comparison (`"H2S Ultra"` -> `"h2sultra"`). */
+export function normalizeHuilianProductMode(
+  mode: string | null | undefined,
+): string {
+  return (mode ?? "").replace(/[\s_-]+/g, "").toLowerCase();
+}

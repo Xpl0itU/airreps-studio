@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import {
   AudioLines,
   Bluetooth,
@@ -30,24 +30,20 @@ import { TesterResultReminder } from "./components/TesterResultReminder";
 import { Button, EmptyState, Menu, type IconType } from "./components/ui";
 import { describeSession } from "./deviceView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { lazyView, preloadViewsWhenIdle } from "./lazyView";
+import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
 import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
-import { registerWebMcpTools } from "./lib/webmcp";
-import {
-  ReportFooterLink,
-  ReportHeaderButton,
-  ReportHost,
-  ReportThisButton,
-} from "./report/ReportDialog";
+import { LazyDialog } from "./platform/LazyDialog";
+import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
+import { ReportHost } from "./report/ReportHost";
 import { APP_COMMIT, APP_VERSION } from "./report/config";
 
 const HomeTab = lazyView(() => import("./tabs/HomeTab").then((m) => m.HomeTab));
 const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.ControlsTab));
 const IdentityTab = lazyView(() => import("./tabs/IdentityTab").then((m) => m.IdentityTab));
 const EqTab = lazyView(() => import("./tabs/EqTab").then((m) => m.EqTab));
-const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab));
+const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab), { needsAll: true });
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
 const QcCardModal = lazyView(() => import("./components/QcCard").then((m) => m.QcCardModal));
@@ -133,6 +129,7 @@ function Header() {
         >
           <BrandMark size={30} className="flex-none drop-shadow-[0_4px_12px_rgba(236,100,93,0.28)] lg:!size-[34px]" />
           <span
+           
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
               named && "max-lg:hidden",
@@ -278,6 +275,20 @@ function TabSkeleton() {
   );
 }
 
+/** Catches a crash below the session, so the earbuds stay connected and a running update goes on. */
+function SafeArea({ resetKey, children }: { resetKey?: string; children: ReactNode }) {
+  const { session, disconnect, fotaLock } = useSession();
+  return (
+    <ErrorBoundary
+      resetKey={resetKey}
+      disconnect={session && session.kind !== "demo" ? disconnect : undefined}
+      updating={fotaLock}
+    >
+      {children}
+    </ErrorBoundary>
+  );
+}
+
 function TabPanel() {
   const { tab, session, setTab, connecting } = useSession();
   const { t } = useI18n();
@@ -326,9 +337,9 @@ function TabPanel() {
       key={tab}
       className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5"
     >
-      <ErrorBoundary resetKey={`${tab} ${session?.id ?? 0}`} connected={!!session && session.kind !== "demo"}>
+      <SafeArea resetKey={`${tab} ${session?.id ?? 0}`}>
         <Suspense fallback={<TabSkeleton />}>{content}</Suspense>
-      </ErrorBoundary>
+      </SafeArea>
     </div>
   );
 }
@@ -392,23 +403,14 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
   );
 }
 
-/** Loads a drawer or dialog the first time it opens, then keeps it for its closing animation. */
-function OnceOpened({ open, children }: { open: boolean; children: ReactNode }) {
-  const [opened, setOpened] = useState(open);
-  if (open && !opened) setOpened(true);
-  if (!opened) return null;
-  return (
-    <ErrorBoundary resetKey={String(open)}>
-      <Suspense fallback={null}>{children}</Suspense>
-    </ErrorBoundary>
-  );
-}
-
 function Shell() {
   const {
     session,
+    connecting,
     modelsOpen,
+    setModelsOpen,
     qcOpen,
+    setQcOpen,
     setTab,
     tab,
     fotaLock,
@@ -438,18 +440,34 @@ function Shell() {
     patchInfo,
   };
   useEffect(() => {
-    const reg = registerWebMcpTools({
-      getSession: () => mcpStateRef.current.session,
-      isFotaLocked: () => mcpStateRef.current.fotaLock,
-      setYfySettings: (s) => mcpStateRef.current.setSettings(s),
-      patchHlSettings: (p) => mcpStateRef.current.patchHlSettings(p),
-      patchHrSettings: (p) => mcpStateRef.current.patchHrSettings(p),
-      patchBluetrumSettings: (p) => mcpStateRef.current.patchBluetrumSettings(p),
-      patchYfyInfo: (p) => mcpStateRef.current.patchInfo(p),
-    });
-    return () => reg.cleanup();
+    // Only browsers with an AI agent of their own have this; nobody else fetches the tools.
+    if (!("modelContext" in document) && !("modelContext" in navigator)) return;
+    let cleanup: (() => void) | null = null;
+    let gone = false;
+    void import("./lib/webmcp")
+      .then(({ registerWebMcpTools }) => {
+        if (gone) return;
+        cleanup = registerWebMcpTools({
+          getSession: () => mcpStateRef.current.session,
+          isFotaLocked: () => mcpStateRef.current.fotaLock,
+          setYfySettings: (s) => mcpStateRef.current.setSettings(s),
+          patchHlSettings: (p) => mcpStateRef.current.patchHlSettings(p),
+          patchHrSettings: (p) => mcpStateRef.current.patchHrSettings(p),
+          patchBluetrumSettings: (p) => mcpStateRef.current.patchBluetrumSettings(p),
+          patchYfyInfo: (p) => mcpStateRef.current.patchInfo(p),
+        }).cleanup;
+      })
+      .catch(() => {});
+    return () => {
+      gone = true;
+      cleanup?.();
+    };
   }, []);
   useEffect(preloadViewsWhenIdle, []);
+  // Connecting takes a few seconds anyway, and what comes next needs every section.
+  useEffect(() => {
+    if (connecting) void preloadViews();
+  }, [connecting]);
   const start = !session && tab === "home";
   return (
     <>
@@ -503,12 +521,12 @@ function Shell() {
           <MobileTabBar />
         </>
       )}
-      <OnceOpened open={modelsOpen}>
+      <LazyDialog open={modelsOpen} onClose={() => setModelsOpen(false)}>
         <ModelsDrawer />
-      </OnceOpened>
-      <OnceOpened open={qcOpen}>
+      </LazyDialog>
+      <LazyDialog open={qcOpen} onClose={() => setQcOpen(false)}>
         <QcCardModal />
-      </OnceOpened>
+      </LazyDialog>
       <ReportHost />
       <Toasts aboveTabBar={!start} />
     </>
@@ -517,8 +535,12 @@ function Shell() {
 
 export default function App() {
   return (
-    <SessionProvider>
-      <Shell />
-    </SessionProvider>
+    <ErrorBoundary>
+      <SessionProvider>
+        <SafeArea>
+          <Shell />
+        </SafeArea>
+      </SessionProvider>
+    </ErrorBoundary>
   );
 }

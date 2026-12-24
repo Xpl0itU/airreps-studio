@@ -37,7 +37,6 @@ import {
   checkFotaProjectMatch,
   flashSingleFota,
   flashTwsFota,
-  getFlyccFotaUrls,
   isCatalogEntryCompatible,
   parseFotaPackage,
   isRofsOnlyFotaPackage,
@@ -57,7 +56,6 @@ import {
 import { canContinueLater } from "../lib/fotaResume";
 import { flashYfy1562TwsFota, getBullSuperOtaLookup } from "../lib/hrFota";
 import {
-  normalizeHuilianProductMode,
   parseHuilianUpPackage,
 } from "../lib/huilianFota";
 import {
@@ -122,7 +120,9 @@ import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { copyText, cx, formatBytes, hex32 } from "../util";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
+import { getFlyccFotaUrls } from "../lib/airohaProject";
+import { normalizeHuilianProductMode } from "../lib/huilian";
 
 type FlashState =
   | { phase: "idle" }

@@ -19,7 +19,6 @@ import {
   Download,
   HardDriveDownload,
   ImagePlus,
-  LifeBuoy,
   ShieldCheck,
   SlidersHorizontal,
   TriangleAlert,
@@ -36,11 +35,7 @@ import { maxLayoutFor } from "../maxLayoutStore";
 import { useSession, type Session } from "../session";
 import { copyText, cx, formatBytes } from "../util";
 import { APP_COMMIT, APP_VERSION, REPORT_ENDPOINT, TURNSTILE_SITE_KEY } from "./config";
-import {
-  collectDiagnostics,
-  sessionIdentifiers,
-  type CollectedDiagnostics,
-} from "./diagnostics";
+import { collectDiagnostics, type CollectedDiagnostics } from "./diagnostics";
 import { prepareScreenshot } from "./image";
 import "./report.css";
 import {
@@ -51,9 +46,9 @@ import {
   type ReportDiagnostics,
   type ReportPayload,
 } from "./schema";
-import { installGlobalErrorCapture, reportLog } from "./sessionLog";
+import { reportLog } from "./sessionLog";
 import { clearTesterResult } from "../testerResultStore";
-import { closeReport, openReport, useReportUi, type ReportOpenRequest } from "./store";
+import { closeReport, type ReportOpenRequest } from "./store";
 import {
   buildReportPayload,
   fallbackFileName,
@@ -178,89 +173,6 @@ function hexRange(start: number, length: number): string {
   return `${h(start)}-${h(start + length)}`;
 }
 
-/** Records session identifiers and uncaught errors for later reports. Renders nothing. */
-function ReportRecorder() {
-  const { session } = useSession();
-  useEffect(() => installGlobalErrorCapture(), []);
-  useEffect(() => {
-    reportLog.noteIdentifiers(sessionIdentifiers(session));
-  }, [session]);
-  return null;
-}
-
-/** Header entry point: one click from anywhere, connected or not. */
-export function ReportHeaderButton() {
-  const { t } = useI18n();
-  return (
-    <button
-      type="button"
-      className="btn btn-ghost btn-sm -ml-1.5 !px-2 sm:ml-0 lg:!px-[11px] !h-10"
-      aria-haspopup="dialog"
-      aria-label={t("report.open")}
-      title={t("report.open")}
-      onClick={() => openReport({ source: "header" })}
-    >
-      <LifeBuoy size={15} />
-      <span className="hidden lg:inline">{t("report.open")}</span>
-    </button>
-  );
-}
-
-/** Footer entry point. */
-export function ReportFooterLink() {
-  const { t } = useI18n();
-  return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={() => openReport({ source: "footer" })}
-      className="inline-flex cursor-pointer items-center gap-1.5 text-ink-2 hover:text-ink"
-    >
-      <LifeBuoy size={12} /> {t("report.open")}
-    </button>
-  );
-}
-
-/** Contextual entry point shown next to an error. Carries the error text into the report. */
-export function ReportThisButton({
-  source,
-  category,
-  message,
-  variant = "button",
-  className,
-  onOpen,
-}: ReportOpenRequest & {
-  variant?: "button" | "link";
-  className?: string;
-  onOpen?: () => void;
-}) {
-  const { t } = useI18n();
-  const open = () => {
-    openReport({ source, category, message });
-    onOpen?.();
-  };
-  if (variant === "link") {
-    return (
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={open}
-        className={cx(
-          "inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-ink-2 underline decoration-white/25 underline-offset-[3px] hover:text-ink",
-          className,
-        )}
-      >
-        <LifeBuoy size={12} /> {t("report.reportThis")}
-      </button>
-    );
-  }
-  return (
-    <Button size="sm" variant="secondary" icon={LifeBuoy} aria-haspopup="dialog" onClick={open} className={className}>
-      {t("report.reportThis")}
-    </Button>
-  );
-}
-
 function readEnvironment() {
   const nav = navigator as Navigator & { serial?: unknown; bluetooth?: unknown };
   return {
@@ -366,7 +278,7 @@ function Summary({ diagnostics }: { diagnostics: ReportDiagnostics }) {
   );
 }
 
-function ReportDialogPanel({
+export function ReportDialogPanel({
   request,
   nonce,
 }: {
@@ -1165,25 +1077,5 @@ function ReportDialogPanel({
         )}
       </div>
     </div>
-  );
-}
-
-/** Mount once near the app root: records context for reports and renders the dialog. */
-export function ReportHost() {
-  const ui = useReportUi();
-  // Deep link for support replies and QA: `?report` opens the form on load.
-  useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("report");
-    if (param === null) return;
-    const category = (REPORT_CATEGORIES as readonly string[]).includes(param)
-      ? (param as ReportCategory)
-      : undefined;
-    openReport({ source: "link", category });
-  }, []);
-  return (
-    <>
-      <ReportRecorder />
-      {ui.open && <ReportDialogPanel key={ui.nonce} request={ui.request} nonce={ui.nonce} />}
-    </>
   );
 }

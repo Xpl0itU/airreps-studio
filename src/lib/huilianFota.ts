@@ -30,6 +30,7 @@ import {
   crc8Maxim,
   type HuilianClient,
   type HuilianDeviceInfo,
+  normalizeHuilianProductMode,
 } from "./huilian";
 import {
   partialDumps,
@@ -344,13 +345,6 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 function alignUp(value: number, alignment = HUILIAN_SECTOR_SIZE): number {
   const rem = value % alignment;
   return rem === 0 ? value : value + (alignment - rem);
-}
-
-/** Normalize a Huilian `product_mode` string for strict comparison (`"H2S Ultra"` -> `"h2sultra"`). */
-export function normalizeHuilianProductMode(
-  mode: string | null | undefined,
-): string {
-  return (mode ?? "").replace(/[\s_-]+/g, "").toLowerCase();
 }
 
 /**

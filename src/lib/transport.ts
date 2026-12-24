@@ -12,8 +12,8 @@ import {
   RaceStreamParser,
   buildRaceFrame,
   fromHex,
+  crc8Airoha,
 } from "./race";
-import { crc8Airoha } from "./fota";
 import {
   DEFAULT_ANC_STATUS_RAW,
   ENV_DETECT_TYPE_WIND,

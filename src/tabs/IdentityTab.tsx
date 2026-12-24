@@ -29,7 +29,6 @@ import {
 } from "../session";
 import { BLUETRUM_DOCS_URL, bluetrumCapabilities } from "../components/BluetrumExtras";
 import { SERIAL_MAX_LEN, SERIAL_MIN_LEN, YFY_NVKEY, serialBlocksIdentity } from "../lib/yfy";
-import { extractProjectCode } from "../lib/fota";
 import { HR_SERIAL_MAX_LEN } from "../lib/hr";
 import { Button, Card } from "../components/ui";
 import { ProductRender } from "../components/Earbuds";
@@ -38,6 +37,7 @@ import { IPhoneIdentityCard } from "../components/IPhoneIdentityCard";
 import { describeSession } from "../deviceView";
 import { copyText, cx, hex16 } from "../util";
 import { useI18n, type I18nContextValue } from "../i18n";
+import { extractProjectCode } from "../lib/airohaProject";
 
 const NAME_MAX = 32;
 const PRINTABLE = /^[\x20-\x7e]*$/;

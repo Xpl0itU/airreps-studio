@@ -6,10 +6,10 @@ import {
   isGenericDeviceName,
   parseUserAgent,
   reportOsLabel,
-  sessionIdentifiers,
   toJsonSnapshot,
   type DiagnosticsInput,
 } from "./diagnostics";
+import { sessionIdentifiers } from "./identifiers";
 import { REPORT_LIMITS, REPORT_SCHEMA, validateReportPayload } from "./schema";
 import { SessionLog } from "./sessionLog";
 

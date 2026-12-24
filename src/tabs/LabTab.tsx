@@ -30,10 +30,10 @@ import {
   type DumpProgress,
   type DumpSide,
 } from "../lib/dumper";
-import { extractProjectCode, isDualCupProject } from "../lib/fota";
 import { Button, Card, ProgressBar, Segmented, Switch } from "../components/ui";
 import { copyText, cx, formatBytes, hex16, hex32, parseNvkeyId, raceCmdName } from "../util";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
+import { extractProjectCode, isDualCupProject } from "../lib/airohaProject";
 
 const QUICK_KEYS: Array<{ key: number; labelKey?: MessageKey; literal?: string }> = [
   { key: 0xfb01, labelKey: "lab.qkSerial" },

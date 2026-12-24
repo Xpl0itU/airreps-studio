@@ -26,7 +26,7 @@ import { useSession, type ConnectFailure } from "../session";
 import { useI18n, type MessageKey } from "../i18n";
 import { cx } from "../util";
 import { Button } from "./ui";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
 import { IosConnectChecklist } from "./IosConnectChecklist";
 
 /** A selectable monospace value with a copy button (Bridge command, Brave flag address). */

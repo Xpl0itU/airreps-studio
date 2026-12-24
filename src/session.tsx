@@ -63,7 +63,6 @@ import {
   type BluetrumDeviceInfo,
   type BluetrumSettings,
 } from "./lib/bluetrum";
-import { inspectH22Layout, wantsH22Layout } from "./lib/maxLayout";
 import { rememberMaxLayout } from "./maxLayoutStore";
 import { PeqController, detectPeqChipFamily } from "./lib/peq";
 import {
@@ -81,6 +80,7 @@ import {
   type HostEnv,
   type SerialEntry,
 } from "./lib/connectGuidance";
+import { fetchPart } from "./lazyView";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
 import { readStore, writeStore } from "./util";
@@ -929,15 +929,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
         // A dedicated diagnostic link only. Complete before exposing the session so a
         // report opened immediately includes this connection's result. No auto-submit.
-        if (kind !== "demo" && next.chipset === "yfy" && wantsH22Layout(window.location.search, next.info)) {
-          // inspectH22Layout owns cleanup on failure. Do not await a stalled
-          // transport close a second time in the connection error handler.
-          const closeAfterCheck = closer;
-          closer = null;
-          const layout = await inspectH22Layout(next.race, next.info.firmwareVersion);
-          closer = closeAfterCheck;
-          if (!transport.connected) throw new Error("Bluetooth disconnected during the layout check.");
-          rememberMaxLayout(id, layout);
+        const { search } = window.location;
+        if (kind !== "demo" && next.chipset === "yfy" && new URLSearchParams(search).has("tester")) {
+          const { inspectH22Layout, wantsH22Layout } = await fetchPart(() => import("./lib/maxLayout"));
+          if (wantsH22Layout(search, next.info)) {
+            // inspectH22Layout owns cleanup on failure. Do not await a stalled
+            // transport close a second time in the connection error handler.
+            const closeAfterCheck = closer;
+            closer = null;
+            const layout = await inspectH22Layout(next.race, next.info.firmwareVersion);
+            closer = closeAfterCheck;
+            if (!transport.connected) throw new Error("Bluetooth disconnected during the layout check.");
+            rememberMaxLayout(id, layout);
+          }
         }
 
         manualDisconnect.current = false;

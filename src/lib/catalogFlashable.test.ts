@@ -7,7 +7,6 @@ import {
 } from "./flashGates";
 import {
   checkFotaProjectMatch,
-  getFlyccFotaUrls,
   isCatalogEntryCompatible,
   parseFotaPackage,
   requireProjectMatch,
@@ -26,6 +25,7 @@ import {
   isWithheldFirmwareSha,
   type CommunityFirmwareEntry,
 } from "./models";
+import { getFlyccFotaUrls } from "./airohaProject";
 
 /**
  * Every TigerBuilder (FlyCC) package the catalog offers must pass the flash gates on the
