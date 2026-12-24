@@ -12,6 +12,7 @@
 
 import { checkWebSerialSupport } from "./transport";
 import { type ByteTransport, toHex } from "./race";
+import { StudioError } from "./say";
 
 /** Standard Bluetooth Classic SPP UUID used by StarFun (`BTConfig.SPP_UUID`). */
 export const HUILIAN_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
@@ -914,6 +915,7 @@ export class HuilianStreamParser {
  */
 export class HuilianClient {
   private unsubData: () => void;
+  private unsubDisc: () => void;
   private parser = new HuilianStreamParser();
   private waiters: Array<{
     cmdByte: number;
@@ -927,6 +929,18 @@ export class HuilianClient {
 
   constructor(public readonly transport: ByteTransport) {
     this.unsubData = transport.onData((chunk) => this.handleChunk(chunk));
+    // Without this, every request on a lost link would run into its timeout, and a timeout reads
+    // as "these earbuds don't know that setting".
+    this.unsubDisc = transport.onDisconnect(() => {
+      this.failWaiters(new StudioError("connect2.errLinkLost"));
+    });
+  }
+
+  private failWaiters(error: Error): void {
+    for (const w of this.waiters.splice(0)) {
+      clearTimeout(w.timer);
+      w.reject(error);
+    }
   }
 
   onLog(cb: (e: HuilianLogEntry) => void): () => void {
@@ -1653,12 +1667,9 @@ export class HuilianClient {
 
   async close(): Promise<void> {
     this.unsubData();
+    this.unsubDisc();
     this.parser.reset();
-    for (const w of this.waiters) {
-      clearTimeout(w.timer);
-      w.reject(new Error("Huilian connection closed"));
-    }
-    this.waiters = [];
+    this.failWaiters(new Error("Huilian connection closed"));
     this.eventListeners.clear();
     await this.transport.close();
   }
