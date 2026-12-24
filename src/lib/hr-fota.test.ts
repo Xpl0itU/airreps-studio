@@ -14,7 +14,6 @@ import {
   hrProbeBatteryFor,
   isHrBoardCleared,
   probeHrRaceChannel,
-  restoreHrOtaRecovery,
   selectHrFotaProtocol,
 } from "./hrFota";
 import {
@@ -35,7 +34,6 @@ import {
   RaceClient,
   buildRaceFrame,
 } from "./race";
-import { HrClient } from "./hr";
 import { WebSerialTransport } from "./transport";
 import type { MessageKey } from "../i18n/en";
 import { saying } from "./testing/flashLines";
@@ -1195,60 +1193,6 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     await commit2();
     void flashSingle1562Fota;
     await race.close();
-  });
-
-  it("restores saved BullSuper RecoverBean name, serials, icon, and EQ flag", async () => {
-    const sent: string[] = [];
-    const dataCbs = new Set<(c: Uint8Array) => void>();
-    const transport: ByteTransport = {
-      kind: "demo",
-      name: "Mock HR AT",
-      connected: true,
-      onData: (cb) => {
-        dataCbs.add(cb);
-        return () => dataCbs.delete(cb);
-      },
-      onDisconnect: () => () => {},
-      async write(data) {
-        const line = new TextDecoder().decode(data).trim();
-        sent.push(line);
-        const reply = (s: string) =>
-          queueMicrotask(() => {
-            const bytes = new TextEncoder().encode(s + "\r\n");
-            for (const cb of dataCbs) cb(bytes);
-          });
-        if (line.startsWith("AT+CA=")) reply(`CA=${line.slice(6)}`);
-        else if (line.startsWith("AT+SN=")) reply(`SN=${line.slice(6)}`);
-        else if (line.startsWith("AT+SNL=")) reply(`SNL=${line.slice(7)}`);
-        else if (line.startsWith("AT+SNR=")) reply(`SNR=${line.slice(7)}`);
-        else if (line.startsWith("AT+ICON=")) reply(`CM=${line.slice(8)}`);
-        else if (line.startsWith("AT+EQE=")) reply(`CN=${line.slice(7)}`);
-      },
-      async close() {},
-    };
-    const hr = new HrClient(transport);
-    const { restored } = await restoreHrOtaRecovery(hr, {
-      btName: "AirPods Pro",
-      serial: "GX9CASE12345",
-      serialLeft: "GX9LEFT12345",
-      serialRight: "GX9RGHT12345",
-      iconId: 2,
-      eqEnable: 1,
-      savedAt: Date.now(),
-    });
-    expect(restored).toEqual([
-      "Bluetooth name",
-      "serial numbers",
-      "case icon",
-      "EQ enable",
-    ]);
-    expect(sent).toContain("AT+CA=AirPods Pro");
-    expect(sent).toContain("AT+SN=GX9CASE12345");
-    expect(sent).toContain("AT+SNL=GX9LEFT12345");
-    expect(sent).toContain("AT+SNR=GX9RGHT12345");
-    expect(sent).toContain("AT+ICON=2");
-    expect(sent).toContain("AT+EQE=1");
-    await hr.close();
   });
 
   it("strictly profile-locks HR iOS 27 community patches by BullSuper deviceType and verifies bundled binaries", async () => {

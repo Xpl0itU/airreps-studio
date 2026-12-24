@@ -167,8 +167,8 @@ export function HrFotaCard({
   // Which selection (mode and exact images) the two values above were given for.
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
-  const [recovery, setRecovery] = useState<HrOtaRecoverySnapshot | null>(() =>
-    loadHrOtaRecovery(),
+  const [recovery, setRecovery] = useState<HrOtaRecoverySnapshot | null>(
+    () => (hr && loadHrOtaRecovery(hr)?.snapshot) ?? null,
   );
   const [restoring, setRestoring] = useState(false);
   const [otaChecking, setOtaChecking] = useState(false);
@@ -708,13 +708,9 @@ export function HrFotaCard({
       progress: {
         stage: "preflight",
         percent: 0,
-        message: "Saving HR identity backup & starting FOTA…",
+        message: t("firmware.statusStarting"),
       },
     });
-
-    // Save BullSuper RecoverBean identity snapshot before flashing!
-    const snap = saveHrOtaRecovery(hr.info, hr.settings);
-    setRecovery(snap);
 
     try {
       const input =
@@ -757,6 +753,8 @@ export function HrFotaCard({
             "Verified on both HR buds — committing and rebooting automatically…",
         },
       });
+      // Save the BullSuper RecoverBean identity: the update may reset it.
+      saveHrOtaRecovery(hr);
       await commit();
       setFlash({
         phase: "done",
@@ -787,7 +785,7 @@ export function HrFotaCard({
     if (!recovery || restoring) return;
     setRestoring(true);
     try {
-      const { restored } = await restoreHrOtaRecovery(hr.hr, recovery);
+      await restoreHrOtaRecovery(hr.hr, recovery);
       patchHrInfo({
         ...(recovery.btName ? { bluetoothName: recovery.btName } : {}),
         ...(recovery.serial ? { serial: recovery.serial } : {}),
@@ -798,15 +796,9 @@ export function HrFotaCard({
         ...(recovery.iconId !== null ? { iconId: recovery.iconId } : {}),
         ...(recovery.eqEnable !== null ? { eqEnable: recovery.eqEnable } : {}),
       });
-      clearHrOtaRecovery();
+      clearHrOtaRecovery(recovery);
       setRecovery(null);
-      toast({
-        tone: "success",
-        title: "HR settings restored",
-        body: restored.length
-          ? `Restored ${restored.join(", ")}.`
-          : "No fields needed restoring.",
-      });
+      toast({ tone: "success", title: "HR settings restored" });
     } catch (e) {
       toast({
         tone: "error",
@@ -989,7 +981,7 @@ export function HrFotaCard({
               size="sm"
               variant="ghost"
               onClick={() => {
-                clearHrOtaRecovery();
+                clearHrOtaRecovery(recovery);
                 setRecovery(null);
               }}
             >

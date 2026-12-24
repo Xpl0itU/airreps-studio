@@ -69,6 +69,7 @@ import {
   sayWith,
   whyOf,
 } from "./flashText";
+import { resetValues, usableSerial } from "./identityGuard";
 import { say } from "./say";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
@@ -363,17 +364,20 @@ export function isHrBoardCleared(
   return matchesRecoveryConfirmation(confirmation, verdict.token);
 }
 
-export interface HrOtaRecoverySnapshot {
+/** What an update can reset on HR earbuds. An empty value was not read, or not reset. */
+interface HrIdentity {
   btName: string;
   serial: string;
   serialLeft: string;
   serialRight: string;
   iconId: number | null;
   eqEnable: number | null;
+}
+
+export interface HrOtaRecoverySnapshot extends HrIdentity {
   savedAt: number;
 }
 
-const HR_RECOVERY_STORAGE_KEY = "airreps.hrOtaRecovery.v1";
 const SECTOR = 4096;
 
 /**
@@ -1761,89 +1765,164 @@ export async function flashHrTwsFota(
 /* BullSuper RecoverBean: pre-OTA backup & post-OTA restore                   */
 /* -------------------------------------------------------------------------- */
 
-export function saveHrOtaRecovery(
-  info: HrDeviceInfo,
-  settings?: Pick<HrSettings, "iconId" | "eqEnable"> | null,
-): HrOtaRecoverySnapshot {
-  const snapshot: HrOtaRecoverySnapshot = {
-    btName: info.bluetoothName,
-    serial: info.serial,
-    serialLeft: info.serialLeft,
-    serialRight: info.serialRight,
-    iconId: settings?.iconId ?? null,
-    eqEnable: settings?.eqEnable ?? null,
-    savedAt: Date.now(),
-  };
-  try {
-    localStorage.setItem(HR_RECOVERY_STORAGE_KEY, JSON.stringify(snapshot));
-  } catch {
-    // Ignore storage quota / SSR errors
-  }
-  return snapshot;
+const HR_RECOVERY_KEY = "airreps.hrOtaRecovery.v2";
+/** Version 1 named no pair, so nobody can tell whose name and serials it holds. */
+const HR_RECOVERY_KEY_V1 = "airreps.hrOtaRecovery.v1";
+const HR_RECOVERY_MAX_AGE_MS = 14 * 24 * 3600 * 1000;
+/** Pairs whose values are kept, newest first. */
+const HR_RECOVERY_MAX = 3;
+
+interface HrRecoveryRecord {
+  savedAt: number;
+  /** The board, which an update does not change. */
+  deviceType: string | null;
+  before: HrIdentity;
+  /** What this pair reported on the first connection after the update. */
+  after?: HrIdentity;
 }
 
-export function loadHrOtaRecovery(): HrOtaRecoverySnapshot | null {
+/** The parts of an HR session the recovery needs. */
+export interface HrRecoverySession {
+  id: number;
+  kind: string;
+  info: Pick<HrDeviceInfo, "otaVersion" | "bluetoothName" | "serial" | "serialLeft" | "serialRight">;
+  settings: Pick<HrSettings, "iconId" | "eqEnable">;
+}
+
+export interface HrOtaRecovery {
+  /** Only what the update reset. */
+  snapshot: HrOtaRecoverySnapshot;
+  /**
+   * False when the serial numbers differ: the update may have reset them, or this is another
+   * pair of the same model. HR earbuds report nothing else to tell. Ask the owner, with the
+   * saved name in the question, before anything is restored.
+   */
+  samePair: boolean;
+}
+
+const hrIdentityOf = ({ info, settings }: HrRecoverySession): HrIdentity => ({
+  btName: info.bluetoothName,
+  serial: info.serial,
+  serialLeft: info.serialLeft,
+  serialRight: info.serialRight,
+  iconId: settings.iconId,
+  eqEnable: settings.eqEnable,
+});
+
+const boardOf = ({ info }: HrRecoverySession) => getBullSuperOtaLookup(info.otaVersion)?.deviceType ?? null;
+
+function readHrRecords(): HrRecoveryRecord[] {
   try {
-    const raw = localStorage.getItem(HR_RECOVERY_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<HrOtaRecoverySnapshot>;
-    if (typeof parsed.savedAt !== "number") return null;
-    return {
-      btName: parsed.btName ?? "",
-      serial: parsed.serial ?? "",
-      serialLeft: parsed.serialLeft ?? "",
-      serialRight: parsed.serialRight ?? "",
-      iconId: typeof parsed.iconId === "number" ? parsed.iconId : null,
-      eqEnable: typeof parsed.eqEnable === "number" ? parsed.eqEnable : null,
-      savedAt: parsed.savedAt,
+    const records = JSON.parse(localStorage.getItem(HR_RECOVERY_KEY) ?? "[]") as HrRecoveryRecord[];
+    const oldest = Date.now() - HR_RECOVERY_MAX_AGE_MS;
+    return records.filter((r) => r.savedAt >= oldest && r.before);
+  } catch {
+    return [];
+  }
+}
+
+function writeHrRecords(records: HrRecoveryRecord[]): void {
+  try {
+    localStorage.setItem(HR_RECOVERY_KEY, JSON.stringify(records.slice(0, HR_RECOVERY_MAX)));
+    localStorage.removeItem(HR_RECOVERY_KEY_V1);
+  } catch {
+    // Storage unavailable: the offer just won't appear.
+  }
+}
+
+/** Whose record it is: this pair's, maybe this pair's, or (null) that of other earbuds. */
+function hrRecordOwner(record: HrRecoveryRecord, session: HrRecoverySession): "same" | "maybe" | null {
+  const { before } = record;
+  const now = hrIdentityOf(session);
+  const sameSerial = (["serial", "serialLeft", "serialRight"] as const).some(
+    (key) => usableSerial(before[key]) && before[key] === now[key],
+  );
+  if (record.deviceType !== boardOf(session)) return null;
+  if (sameSerial) return "same";
+  return record.deviceType === null ? null : "maybe";
+}
+
+/** What the update reset on this pair and the owner has not changed since. */
+function stillReset(record: HrRecoveryRecord, session: HrRecoverySession): Partial<HrIdentity> {
+  const now = hrIdentityOf(session);
+  return resetValues(record.before, record.after ?? now, now);
+}
+
+/** The connection the update ran on still reports the old values. */
+let hrSavedOn: number | null = null;
+
+/**
+ * Stores the name, serial numbers, icon and EQ switch of a pair, right before its update is
+ * installed. What an earlier update reset and nobody has restored keeps its old value: the
+ * earbuds only report the reset one now.
+ */
+export function saveHrOtaRecovery(session: HrRecoverySession): void {
+  if (session.kind === "demo") return;
+  const records = readHrRecords();
+  const own = records.find((r) => hrRecordOwner(r, session) === "same");
+  writeHrRecords([
+    {
+      savedAt: Date.now(),
+      deviceType: boardOf(session),
+      before: { ...hrIdentityOf(session), ...(own ? stillReset(own, session) : {}) },
+    },
+    ...records.filter((r) => r !== own),
+  ]);
+  hrSavedOn = session.id;
+}
+
+/** What the last update reset on the connected pair, as far as Studio can tell. */
+export function loadHrOtaRecovery(session: HrRecoverySession): HrOtaRecovery | null {
+  if (session.kind === "demo" || session.id === hrSavedOn) return null;
+  const records = readHrRecords();
+  const own = records.find((r) => hrRecordOwner(r, session) === "same");
+  if (own && !own.after) {
+    own.after = hrIdentityOf(session);
+    writeHrRecords(records);
+  }
+  const maybe = records.filter((r) => hrRecordOwner(r, session) === "maybe");
+  for (const record of own ? [own, ...maybe] : maybe) {
+    const reset = stillReset(record, session);
+    if (Object.keys(reset).length === 0) {
+      // This pair came through its update unchanged, or the owner has set it all again.
+      if (record === own) writeHrRecords(records.filter((r) => r !== own));
+      continue;
+    }
+    const nothing: HrIdentity = {
+      btName: "",
+      serial: "",
+      serialLeft: "",
+      serialRight: "",
+      iconId: null,
+      eqEnable: null,
     };
-  } catch {
-    return null;
+    return { snapshot: { ...nothing, ...reset, savedAt: record.savedAt }, samePair: record === own };
   }
+  return null;
 }
 
-export function clearHrOtaRecovery(): void {
-  try {
-    localStorage.removeItem(HR_RECOVERY_STORAGE_KEY);
-  } catch {
-    // Ignore
-  }
+/** Forgets one record: it was restored, or the owner does not want it. */
+export function clearHrOtaRecovery(snapshot: HrOtaRecoverySnapshot): void {
+  writeHrRecords(readHrRecords().filter((r) => r.savedAt !== snapshot.savedAt));
 }
 
 /**
- * Restore saved BullSuper identity & icon/EQ flags after an HR firmware reboot
- * (mirrors `OtaUpgradePresenter.saveRebootValues()` + reconnect recovery).
+ * Writes back what an update reset (mirrors `OtaUpgradePresenter.saveRebootValues()` and
+ * its recovery after the reconnect). Rejects when the earbuds report another name or
+ * serial number afterwards. The icon and the EQ switch cannot be read back.
  */
-export async function restoreHrOtaRecovery(
-  hr: HrClient,
-  snapshot: HrOtaRecoverySnapshot,
-): Promise<{ restored: string[] }> {
-  const restored: string[] = [];
-  if (snapshot.btName) {
-    await hr.setBluetoothName(snapshot.btName);
-    restored.push("Bluetooth name");
-  }
-  if (snapshot.serial) {
-    await hr.setSerial(snapshot.serial);
-  }
-  if (snapshot.serialLeft) {
-    await hr.setSerialLeft(snapshot.serialLeft);
-  }
-  if (snapshot.serialRight) {
-    await hr.setSerialRight(snapshot.serialRight);
-  }
-  if (snapshot.serial || snapshot.serialLeft || snapshot.serialRight) {
-    restored.push("serial numbers");
-  }
-  if (snapshot.iconId !== null) {
-    await hr.setIconId(snapshot.iconId);
-    restored.push("case icon");
-  }
-  if (snapshot.eqEnable !== null) {
-    await hr.setEqEnable(snapshot.eqEnable);
-    restored.push("EQ enable");
-  }
-  return { restored };
+export async function restoreHrOtaRecovery(hr: HrClient, saved: HrOtaRecoverySnapshot): Promise<void> {
+  const notKept: string[] = [];
+  const write = async (what: string, value: string, set: (value: string) => Promise<string>) => {
+    if (value && (await set(value)) !== value.trim()) notKept.push(what);
+  };
+  await write("Bluetooth name", saved.btName, (v) => hr.setBluetoothName(v));
+  await write("case serial", saved.serial, (v) => hr.setSerial(v));
+  await write("left serial", saved.serialLeft, (v) => hr.setSerialLeft(v));
+  await write("right serial", saved.serialRight, (v) => hr.setSerialRight(v));
+  if (saved.iconId !== null) await hr.setIconId(saved.iconId);
+  if (saved.eqEnable !== null) await hr.setEqEnable(saved.eqEnable);
+  if (notKept.length > 0) throw new FlashError("flash.restore.notKept", {}, notKept.join(", "));
 }
 
 /* -------------------------------------------------------------------------- */
