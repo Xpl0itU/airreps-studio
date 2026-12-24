@@ -1161,16 +1161,15 @@ export class DemoTransport implements ByteTransport {
     const enc = new TextEncoder();
     this.nvkeys.set(0xfb01, enc.encode("D499MQFGQ1"));
     this.nvkeys.set(0xfb02, enc.encode(isS705 ? "A3047" : "A3065"));
-    this.nvkeys.set(0xfb17, enc.encode("GMPHK302SKG0000UHZ"));
-    this.nvkeys.set(0xfb18, enc.encode("GFGHKW0B5A30000UHY"));
-    if (!isS705) {
-      // The rest of the identity set a fully provisioned S865 stores (1, 10, 8 and 2 bytes).
-      // Synthetic values: only their presence and length matter to the iPhone identity check.
-      this.nvkeys.set(0xfb00, new Uint8Array([0x01]));
-      this.nvkeys.set(0xfb07, enc.encode("DEMO BUDS "));
-      this.nvkeys.set(0xfb19, enc.encode("DEMO001\0"));
-      this.nvkeys.set(0xfb24, new Uint8Array([0x00, 0x00]));
-    }
+    // The S705 has room for 12 characters in its left and right serial, the S865 for 18.
+    this.nvkeys.set(0xfb17, enc.encode("GMPHK302SKG0000UHZ".slice(0, isS705 ? 12 : 18)));
+    this.nvkeys.set(0xfb18, enc.encode("GFGHKW0B5A30000UHY".slice(0, isS705 ? 12 : 18)));
+    // The rest of the identity set a fully provisioned pair stores (1, 10, 8 and 2 bytes).
+    // Synthetic values: only their presence and length matter to the iPhone identity check.
+    this.nvkeys.set(0xfb00, new Uint8Array([0x01]));
+    this.nvkeys.set(0xfb07, enc.encode("DEMO BUDS "));
+    this.nvkeys.set(0xfb19, enc.encode("DEMO001\0"));
+    this.nvkeys.set(0xfb24, new Uint8Array([0x00, 0x00]));
     const fwTag =
       profile === "865.8"
         ? "V310.1.865.8"

@@ -1110,11 +1110,11 @@ const EN = {
     "{label} read back as {actual} instead of {expected}. Check that both buds are out of the case and try again.",
   "identity.copiedToast": "{label} copied",
 
-  // iPhone identity check (Pro 3 V7 TB / S865 only)
+  // iPhone identity check (Pro 3 V7 TB / S865 and Pro 2 V5.3 TB / S705)
   "identity.check.title": "iPhone identity check",
   "identity.check.eyebrow": "NVKEY 0xFB00 – 0xFB24",
   "identity.check.intro":
-    "Does your iPhone show these earbuds’ model and serial number as unknown, or are features missing? The earbuds only introduce themselves to iOS when eight identity records are all stored and Apple mode is on. This check reads them from both earbuds and tells you what it finds. It changes nothing.",
+    "Does your iPhone show these earbuds’ model and serial number as unknown, or are features missing? The earbuds only introduce themselves to iOS when their identity records are stored and Apple mode is on. This check reads them from both earbuds and tells you what it finds. It changes nothing.",
   "identity.check.run": "Run check",
   "identity.check.rerun": "Check again",
   "identity.check.hint": "Takes a few seconds. Keep both earbuds out of the case.",
@@ -1144,6 +1144,11 @@ const EN = {
   "identity.check.okTitle": "All eight records are stored and Apple mode is on",
   "identity.check.okBody":
     "Both earbuds have everything iOS asks for, so your iPhone should show the model and serial number.",
+  "identity.check.okGapsTitle": "Your iPhone should get the model and serial number",
+  "identity.check.okGapsBody":
+    "The records this ULTRA version needs are stored, and Apple mode is on. For any other record that is missing or too long, it sends a default value instead.",
+  "identity.check.neededBody":
+    "This ULTRA version needs the Apple mode switch, the main serial number and the model number. When one of them is missing or too long, the earbuds do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.okStill":
     "If it still shows them as unknown, the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
@@ -1158,9 +1163,9 @@ const EN = {
   "identity.check.budMissing": "{bud}: missing {list}",
   "identity.check.budTooLong": "{bud}: too long: {list}",
   "identity.check.cellTooLong": "{n} bytes, max {max}",
-  "identity.check.tooLongTitle": "A stored serial number is too long",
+  "identity.check.tooLongTitle": "A stored record is too long",
   "identity.check.tooLongBody":
-    "When one serial number is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
+    "When one record is longer than the firmware accepts, the earbuds drop all eight records and do not send their details to the iPhone. iOS then shows the model and serial number as unknown and may hide features.",
   "identity.check.tooLongFix":
     "To fix it, write a main serial number with 10 characters under Serial Number on this page. Put both earbuds in the closed case for about 10 seconds, then connect them to the iPhone again.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
@@ -1169,14 +1174,16 @@ const EN = {
   "identity.check.enableAppleModeBtn": "Enable Apple Mode (0xFB00)",
   "identity.check.enablingAppleMode": "Enabling Apple Mode…",
   "identity.check.enableAppleModeHint":
-    "All seven serial and model records are intact on both earbuds — only the Apple mode switch (0xFB00) is set to 0. Studio can safely flip 0xFB00 to 1 on both earbuds without touching your serials or custom name.",
+    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is set to 0. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
   "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
   "identity.check.enableAppleModeDoneBody":
     "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
   "identity.check.enableAppleModeNeedsUltra":
-    "One-click Apple Mode repair requires S865 ULTRA firmware on both earbuds. Update to ULTRA first, then re-run this check.",
+    "One-click Apple Mode repair needs {firmware} on both earbuds. Flash it first, then run this check again.",
   "identity.check.enableAppleModeNeedsPartner":
     "Connect both earbuds out of the case and re-run the check before enabling Apple Mode.",
+  "identity.check.enableAppleModeNew":
+    "This repair is new for the Pro 2 V5.3 TB. We checked it in the firmware, but nobody has tried it on a real pair yet. Please tell us how it went.",
   "identity.check.enableAppleModeFailed": "Could not enable Apple Mode",
   "identity.check.inconclusiveTitle": "Some records could not be read",
   "identity.check.inconclusiveBody":
@@ -3247,11 +3254,11 @@ const ZH: Record<MessageKey, string> = {
     "{label} 回读结果为 {actual}（预期 {expected}）。请确认双耳在仓外后重试。",
   "identity.copiedToast": "已复制 {label}",
 
-  // iPhone identity check (Pro 3 V7 TB / S865 only)
+  // iPhone identity check (Pro 3 V7 TB / S865 and Pro 2 V5.3 TB / S705)
   "identity.check.title": "iPhone 身份检查",
   "identity.check.eyebrow": "NVKEY 0xFB00 – 0xFB24",
   "identity.check.intro":
-    "iPhone 上这副耳机的型号和序列号显示为“未知”，或者少了某些功能？只有当八条身份记录全部存在、并且 Apple 模式已开启时，耳机才会向 iOS 报告自己的信息。本检查会从左右耳分别读取这些记录并告诉你结果，不会改动任何内容。",
+    "iPhone 上这副耳机的型号和序列号显示为“未知”，或者少了某些功能？只有当身份记录已存储、并且 Apple 模式已开启时，耳机才会向 iOS 报告自己的信息。本检查会从左右耳分别读取这些记录并告诉你结果，不会改动任何内容。",
   "identity.check.run": "开始检查",
   "identity.check.rerun": "重新检查",
   "identity.check.hint": "只需几秒钟。请把两只耳机都从充电仓中取出。",
@@ -3281,6 +3288,11 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.okTitle": "八条记录齐全，Apple 模式已开启",
   "identity.check.okBody":
     "两只耳机都具备 iOS 所需的全部信息，iPhone 应当能正常显示型号和序列号。",
+  "identity.check.okGapsTitle": "iPhone 应当能收到型号和序列号",
+  "identity.check.okGapsBody":
+    "此 ULTRA 版本所需的记录均已存储，Apple 模式也已开启。其他记录如有缺失或过长，固件会改为发送默认值。",
+  "identity.check.neededBody":
+    "此 ULTRA 版本需要 Apple 模式开关、主序列号和型号代码。只要其中一条缺失或过长，耳机就不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.okStill": "如果仍然显示为“未知”，说明原因在别处，请告诉我们：",
   "identity.check.okOneTitle": "当前连接的耳机一切正常",
   "identity.check.okOneBody":
@@ -3294,9 +3306,9 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.budMissing": "{bud}：缺少 {list}",
   "identity.check.budTooLong": "{bud}：过长：{list}",
   "identity.check.cellTooLong": "{n} 字节，最多 {max}",
-  "identity.check.tooLongTitle": "存储的序列号过长",
+  "identity.check.tooLongTitle": "存储的记录过长",
   "identity.check.tooLongBody":
-    "只要有一个序列号超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
+    "只要有一条记录超过固件允许的长度，耳机就会放弃全部八条记录，不会把自己的信息发给 iPhone。iOS 会把型号和序列号显示为“未知”，并可能隐藏部分功能。",
   "identity.check.tooLongFix":
     "解决办法：在本页的“序列号”一栏写入一个 10 位的主序列号，将双耳放回充电仓并合盖约 10 秒，再重新连接 iPhone。",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
@@ -3305,14 +3317,16 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
   "identity.check.enablingAppleMode": "正在开启 Apple 模式…",
   "identity.check.enableAppleModeHint":
-    "两只耳机的七条序列号与型号记录均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可安全地将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
+    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
   "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
     "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",
   "identity.check.enableAppleModeNeedsUltra":
-    "一键开启 Apple 模式需要双耳运行 S865 ULTRA 固件。请先刷入 ULTRA，再重新检查。",
+    "一键开启 Apple 模式需要双耳运行 {firmware} 固件。请先刷入，再重新检查。",
   "identity.check.enableAppleModeNeedsPartner":
     "开启 Apple 模式前请取出双耳并确保两只耳机均已连接，然后重新检查。",
+  "identity.check.enableAppleModeNew":
+    "此修复功能刚刚支持 Pro 2 V5.3 TB。我们已在固件中核实，但还没有人在真实耳机上试过。试过后请告诉我们结果。",
   "identity.check.enableAppleModeFailed": "开启 Apple 模式失败",
   "identity.check.inconclusiveTitle": "部分记录未能读取",
   "identity.check.inconclusiveBody":

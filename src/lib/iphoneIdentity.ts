@@ -1,10 +1,12 @@
 /**
- * Read-only "iPhone identity check" for AirPods Pro 3 V7 TB (project S865).
+ * Read-only "iPhone identity check" for AirPods Pro 3 V7 TB (project S865) and
+ * AirPods Pro 2 V5.3 TB (project S705).
  *
  * At boot this firmware loads eight identity records as one set. If any one of them
- * is not stored, or the first one (the Apple mode switch) holds 0, the earbuds never
- * send their device-information message to the iPhone: iOS then shows the model and
- * serial number as unknown and may hide features.
+ * is not stored or too long, or the first one (the Apple mode switch) holds 0, the
+ * earbuds never send their device-information message to the iPhone: iOS then shows the
+ * model and serial number as unknown and may hide features. ULTRA v1.7.0 and later need
+ * only three of the eight (see `IdentityRules.fillsGaps`).
  *
  * This module reads those eight records from the connected bud, and from its partner
  * through the relay, and classifies what it finds. It never writes.
@@ -25,8 +27,8 @@ import {
   type RaceFrame,
 } from "./race";
 
-/** FlyCC project the finding is verified for. Other AB157x models are not offered the check. */
-export const IPHONE_IDENTITY_PROJECT = "S865";
+/** FlyCC projects the finding is verified for. Other AB157x models are not offered the check. */
+export const IPHONE_IDENTITY_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705"]);
 
 export type IdentityRecordId =
   | "mode"
@@ -52,6 +54,7 @@ export const IDENTITY_RECORDS = [
 
 const MODE_KEY = 0xfb00;
 const MODEL_KEY = 0xfb02;
+const FW_VERSION_KEY = 0xfc06;
 /**
  * What a model number looks like (`A3065`). The model record is the one value that is
  * shown and reported, so anything else stored there (a serial put in the wrong record,
@@ -74,27 +77,58 @@ export interface IdentityRecordResult {
   length: number | null;
 }
 
-/**
- * Room for each serial number in the firmware's copy of the set. When a stored value is longer
- * the read fails and the whole set is dropped, exactly as if a record were missing. Followed in
- * the 865.10 code and run in an emulator: 12 bytes in `0xFB01` are sent, 13 are not.
- */
-export const IDENTITY_MAX_LENGTH: Partial<Record<IdentityRecordId, number>> = {
-  serial: 12,
-  serialLeft: 18,
-  serialRight: 18,
-};
+export interface IdentityRules {
+  /**
+   * Room for each record in the firmware's copy of the set. When a stored value is longer the
+   * read fails, exactly as if the record were missing. Followed in the 865.10 and 705.59 code and
+   * run in an emulator: 12 bytes in `0xFB01` are sent, 13 are not.
+   */
+  maxLength: Record<IdentityRecordId, number>;
+  /**
+   * True for ULTRA v1.7.0 and later. They need only the records in `REQUIRED_RECORDS` and send a
+   * built-in default for any other one that is missing or too long. Every other firmware drops the
+   * whole set.
+   */
+  fillsGaps: boolean;
+}
 
-export function isIdentityRecordTooLong(record: IdentityRecordResult): boolean {
-  const max = IDENTITY_MAX_LENGTH[record.id];
-  return max !== undefined && record.length !== null && record.length > max;
+const REQUIRED_RECORDS: ReadonlySet<IdentityRecordId> = new Set(["mode", "serial", "model"]);
+
+/** What this model and firmware accept. Without a project: the Pro 3 V7 TB on official firmware. */
+export function identityRules(
+  project?: string | null,
+  firmwareVersion?: string | null,
+): IdentityRules {
+  const side = project === "S705" ? 12 : 18;
+  return {
+    maxLength: {
+      mode: 1,
+      serial: 12,
+      serialLeft: side,
+      serialRight: side,
+      model: 5,
+      maker: 10,
+      build: 8,
+      extra: 2,
+    },
+    fillsGaps: /^V?310\.1\.(865\.10|705\.59)\.ULTRA\.v1\.[78]/i.test((firmwareVersion ?? "").trim()),
+  };
+}
+
+export function isIdentityRecordTooLong(record: IdentityRecordResult, rules: IdentityRules): boolean {
+  return record.length !== null && record.length > rules.maxLength[record.id];
+}
+
+/** A record this firmware can do without: it sends a default in its place. */
+export function isIdentityRecordOptional(id: IdentityRecordId, rules: IdentityRules): boolean {
+  return rules.fillsGaps && !REQUIRED_RECORDS.has(id);
 }
 
 /**
- * - `ok`: all eight stored and the mode switch is on.
- * - `mode-off`: the mode switch is stored as 0, and no record is known to be missing or too long.
- * - `too-long`: a serial number is longer than the firmware accepts.
- * - `missing`: at least one record is not stored.
+ * - `ok`: every record this firmware needs is stored and the mode switch is on.
+ * - `mode-off`: the mode switch is stored as 0, and no needed record is known to be missing or too long.
+ * - `too-long`: a needed record is longer than the firmware accepts.
+ * - `missing`: at least one needed record is not stored.
  * - `inconclusive`: nothing wrong was found, but not every record could be read.
  */
 export type IdentityVerdict = "ok" | "mode-off" | "too-long" | "missing" | "inconclusive";
@@ -106,7 +140,7 @@ export interface BudIdentity {
   /** Model number when it is stored and looks like one (`A3065`). */
   model: string | null;
   missing: number[];
-  /** Serial numbers that do not fit (see `IDENTITY_MAX_LENGTH`). */
+  /** Records that do not fit (see `IdentityRules.maxLength`). */
   tooLong: number[];
   unreadable: number[];
   verdict: IdentityVerdict;
@@ -144,7 +178,7 @@ export interface IdentityReader {
   ): Promise<Uint8Array | null>;
 }
 
-/** Reader + guarded write interface for enabling Apple Mode (`0xFB00 = 0x01`) on S865 ULTRA. */
+/** Reader + guarded write interface for enabling Apple Mode (`0xFB00 = 0x01`) on ULTRA. */
 export interface IdentityWriter extends IdentityReader {
   writeNvkey(
     nvkey: number,
@@ -161,6 +195,8 @@ export interface IdentityWriter extends IdentityReader {
 }
 
 export interface IdentityCheckOptions {
+  /** What the connected model and firmware accept (see `identityRules`). */
+  rules?: IdentityRules;
   /** Per-read timeout for the connected bud. */
   timeoutMs?: number;
   /** Per-read timeout for the partner bud (the relay adds a hop). */
@@ -218,15 +254,18 @@ const PRIVATE_READ: NvkeyReadOptions = { privateReply: true };
 export function classifyBud(
   records: IdentityRecordResult[],
   mode: number | null,
+  rules: IdentityRules = identityRules(),
 ): IdentityVerdict {
-  // One missing record is enough for the firmware to drop the whole set, so this
-  // holds even when other records could not be read.
-  if (records.some((r) => r.state === "missing")) return "missing";
-  // A serial that does not fit has the same effect, and switching the mode on would not help.
-  if (records.some(isIdentityRecordTooLong)) return "too-long";
+  // Records the firmware replaces with a default keep nothing from being sent.
+  const needed = records.filter((r) => !isIdentityRecordOptional(r.id, rules));
+  // One missing record is enough for the firmware to send nothing, so this holds even
+  // when other records could not be read.
+  if (needed.some((r) => r.state === "missing")) return "missing";
+  // A record that does not fit has the same effect, and switching the mode on would not help.
+  if (needed.some((r) => isIdentityRecordTooLong(r, rules))) return "too-long";
   // Likewise a mode switch stored as 0 keeps the message from being sent regardless.
   if (mode === 0) return "mode-off";
-  if (records.some((r) => r.state === "unreadable")) return "inconclusive";
+  if (needed.some((r) => r.state === "unreadable")) return "inconclusive";
   return "ok";
 }
 
@@ -234,6 +273,7 @@ class RelayRefused extends Error {}
 
 async function readBud(
   read: (key: number) => Promise<Uint8Array | null>,
+  rules: IdentityRules,
   shouldStop: () => boolean,
 ): Promise<{ bud: BudIdentity; answered: boolean; relayRefused: boolean }> {
   const records: IdentityRecordResult[] = [];
@@ -280,9 +320,9 @@ async function readBud(
       mode,
       model,
       missing: records.filter((r) => r.state === "missing").map((r) => r.key),
-      tooLong: records.filter(isIdentityRecordTooLong).map((r) => r.key),
+      tooLong: records.filter((r) => isIdentityRecordTooLong(r, rules)).map((r) => r.key),
       unreadable: records.filter((r) => r.state === "unreadable").map((r) => r.key),
-      verdict: classifyBud(records, mode),
+      verdict: classifyBud(records, mode, rules),
     },
     answered,
     relayRefused,
@@ -301,6 +341,7 @@ export async function runIphoneIdentityCheck(
 ): Promise<IphoneIdentityResult> {
   const timeoutMs = options.timeoutMs ?? 1500;
   const partnerTimeoutMs = options.partnerTimeoutMs ?? 2500;
+  const rules = options.rules ?? identityRules();
   const now = options.now ?? Date.now;
   const shouldStop = options.shouldStop ?? (() => false);
   const stopIfAsked = () => {
@@ -308,7 +349,7 @@ export async function runIphoneIdentityCheck(
   };
 
   const connected = (
-    await readBud((key) => reader.readNvkey(key, timeoutMs, PRIVATE_READ), shouldStop)
+    await readBud((key) => reader.readNvkey(key, timeoutMs, PRIVATE_READ), rules, shouldStop)
   ).bud;
 
   stopIfAsked();
@@ -330,7 +371,7 @@ export async function runIphoneIdentityCheck(
         if (e instanceof PartnerRelayRejectedError) throw new RelayRefused();
         throw e;
       }
-    }, shouldStop);
+    }, rules, shouldStop);
     // A partner that never answered was not checked: its records are not "unreadable
     // findings", they are simply unknown.
     if (read.answered) partner = read.bud;
@@ -352,7 +393,7 @@ export async function runIphoneIdentityCheck(
 
 /** Whether the check applies to a device, by its resolved FlyCC project. */
 export function iphoneIdentityCheckApplies(project: string | null | undefined): boolean {
-  return project === IPHONE_IDENTITY_PROJECT;
+  return project != null && IPHONE_IDENTITY_PROJECTS.has(project);
 }
 
 /**
@@ -393,16 +434,41 @@ export function isS865UltraFirmware(
   return true;
 }
 
+/**
+ * True only for S705 ULTRA v1.7.0. On official 705.59 the switch alone leaves the earbuds half
+ * changed: `0xFB00` is on, but Bluetooth still describes a device that is not from Apple.
+ */
+export function isS705UltraV170Firmware(
+  firmwareVersion: string | null | undefined,
+  partnerFirmwareVersion?: string | null,
+): boolean {
+  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.7\.0\b/i.test(v.trim());
+  if (!isUltra(firmwareVersion ?? "")) return false;
+  return !partnerFirmwareVersion?.trim() || isUltra(partnerFirmwareVersion);
+}
+
+function repairFirmwareOk(input: {
+  project: string | null | undefined;
+  firmwareVersion: string | null | undefined;
+  partnerFirmwareVersion?: string | null;
+}): boolean {
+  const check = input.project === "S705" ? isS705UltraV170Firmware : isS865UltraFirmware;
+  return check(input.firmwareVersion, input.partnerFirmwareVersion);
+}
+
 export type AppleModeRepairEligibility =
   | { ok: true }
-  | { ok: false; reason: "not-s865" | "not-ultra" | "no-check" | "partner-unreachable" | "not-mode-off" };
+  | {
+      ok: false;
+      reason: "unsupported-model" | "not-ultra" | "no-check" | "partner-unreachable" | "not-mode-off";
+    };
 
 /**
  * Strict gate for the one-click "Enable Apple Mode (`0xFB00 = 0x01`)" repair:
- * - Project must be `S865` running S865 ULTRA (`v1.5.0` / `v1.7.0`, not stock `865.10`).
+ * - S865 on ULTRA (`v1.5.0` and later) or S705 on ULTRA `v1.7.0`, never official firmware.
  * - Both connected and partner buds must have been read (`partnerStatus === "checked"`).
- * - Verdict must be `"mode-off"` (all 7 identity records `0xFB01..0xFB24` verified present
- *   on both buds, zero missing, zero unreadable, and `0xFB00 === 0` on at least one bud).
+ * - Verdict must be `"mode-off"`: every other record this firmware needs was read on both buds
+ *   and fits, and `0xFB00 === 0` on at least one bud.
  */
 export function canEnableAppleMode(input: {
   project: string | null | undefined;
@@ -411,9 +477,9 @@ export function canEnableAppleMode(input: {
   result: IphoneIdentityResult | null;
 }): AppleModeRepairEligibility {
   if (!iphoneIdentityCheckApplies(input.project)) {
-    return { ok: false, reason: "not-s865" };
+    return { ok: false, reason: "unsupported-model" };
   }
-  if (!isS865UltraFirmware(input.firmwareVersion, input.partnerFirmwareVersion)) {
+  if (!repairFirmwareOk(input)) {
     return { ok: false, reason: "not-ultra" };
   }
   if (!input.result) {
@@ -436,10 +502,24 @@ export interface EnableAppleModeResult {
   verified: boolean;
 }
 
+/** The partner's own firmware version (`0xFC06`), or null when it does not say. */
+async function readPartnerFirmware(
+  io: IdentityReader,
+  options: IdentityCheckOptions,
+): Promise<string | null> {
+  try {
+    const peer = await io.getPeerDestination();
+    if (!peer) return null;
+    const bytes = await io.readPeerNvkey(FW_VERSION_KEY, peer, options.partnerTimeoutMs ?? 2500);
+    return bytes ? new TextDecoder().decode(bytes).split("\0")[0].trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Guarded one-click repair for S865 ULTRA units shipped with `0xFB00 = 0x00` (stealth /
- * non-Apple mode) while all 7 serial/model/build identity records (`0xFB01..0xFB24`) are
- * intact on both buds.
+ * Guarded one-click repair for ULTRA units with `0xFB00 = 0x00` (stealth / non-Apple mode)
+ * while the identity records the firmware needs are intact on both buds (`canEnableAppleMode`).
  *
  * Writes ONLY 1 byte `[0x01]` to `0xFB00` on whichever bud(s) read `mode !== 1`, never
  * touches `0xFB01..0xFB24` or BT names (`0xF202`/`0xF203`), and verifies via read-back.
@@ -451,17 +531,18 @@ export async function enableAppleMode(
     firmwareVersion: string | null | undefined;
     partnerFirmwareVersion?: string | null;
   },
-  options: IdentityCheckOptions = {},
+  opts: IdentityCheckOptions = {},
 ): Promise<EnableAppleModeResult> {
+  const options = { ...opts, rules: identityRules(input.project, input.firmwareVersion) };
   const shouldStop = options.shouldStop ?? (() => false);
   const stopIfAsked = () => {
     if (shouldStop()) throw new IdentityCheckStoppedError();
   };
   if (!iphoneIdentityCheckApplies(input.project)) {
-    throw new Error("Apple Mode repair is only available for Pro 3 V7 TB (S865).");
+    throw new Error("Apple Mode repair is only available for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705).");
   }
-  if (!isS865UltraFirmware(input.firmwareVersion, input.partnerFirmwareVersion)) {
-    throw new Error("Apple Mode repair requires S865 ULTRA firmware on both earbuds.");
+  if (!repairFirmwareOk(input)) {
+    throw new Error("Apple Mode repair requires ULTRA firmware on both earbuds.");
   }
 
   // Fresh live pre-check on both buds before writing a single byte.
@@ -478,6 +559,20 @@ export async function enableAppleMode(
         ? "Apple Mode is already enabled on both earbuds."
         : "Cannot enable Apple Mode automatically because one or more identity records are missing or unreadable.",
     );
+  }
+
+  // On the S705 both buds must say that they run ULTRA v1.7.0: official firmware takes the
+  // switch only halfway.
+  if (input.project === "S705") {
+    stopIfAsked();
+    const partner = await readPartnerFirmware(io, options);
+    if (!partner || !isS705UltraV170Firmware(input.firmwareVersion, partner)) {
+      throw new Error(
+        partner
+          ? "The partner earbud runs different firmware. Flash ULTRA v1.7.0 on both earbuds first."
+          : "The partner earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",
+      );
+    }
   }
 
   stopIfAsked();

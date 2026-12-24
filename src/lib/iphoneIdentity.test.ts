@@ -6,7 +6,9 @@ import {
   canEnableAppleMode,
   classifyBud,
   enableAppleMode,
+  identityRules,
   iphoneIdentityCheckApplies,
+  isS705UltraV170Firmware,
   isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
@@ -470,7 +472,8 @@ describe("iPhone identity check classification", () => {
         state: "present",
         length: stored.length,
       });
-      expect(result.connected.verdict).toBe("ok");
+      // The firmware has room for five characters and sends nothing when there are more.
+      expect(result.connected.verdict, stored).toBe(stored.length > 5 ? "too-long" : "ok");
       expect(JSON.stringify(result)).not.toContain(stored.trim());
     }
     const padded = scripted({ direct: { 0xfb02: ascii("A3065\0\0") } }).reader;
@@ -534,15 +537,17 @@ describe("iPhone identity check classification", () => {
 });
 
 describe("iPhone identity check availability", () => {
-  it("is offered for Pro 3 V7 TB (S865) and for nothing else", () => {
+  it("is offered for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and for nothing else", () => {
     expect(iphoneIdentityCheckApplies("S865")).toBe(true);
-    for (const other of ["S705", "S605", "S505", "H25", "", null, undefined]) {
+    expect(iphoneIdentityCheckApplies("S705")).toBe(true);
+    for (const other of ["S605", "S505", "H25", "", null, undefined]) {
       expect(iphoneIdentityCheckApplies(other), String(other)).toBe(false);
     }
     // Through the app's own model detection.
     expect(iphoneIdentityCheckApplies(resolveModel("V310.1.865.10.ULTRA")?.yfyProject)).toBe(true);
     expect(iphoneIdentityCheckApplies(resolveModel("V310.1.865.8")?.yfyProject)).toBe(true);
-    expect(iphoneIdentityCheckApplies(resolveModel("V310.1.705.59")?.yfyProject)).toBe(false);
+    expect(iphoneIdentityCheckApplies(resolveModel("V310.1.705.59")?.yfyProject)).toBe(true);
+    expect(iphoneIdentityCheckApplies(resolveModel("V310.1.605.27")?.yfyProject)).toBe(false);
     expect(iphoneIdentityCheckApplies(resolveModel(null)?.yfyProject)).toBe(false);
   });
 });
@@ -675,13 +680,19 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
       ),
     ).rejects.toThrow(/Both earbuds must be connected/i);
 
-    await expect(
-      enableAppleMode(
-        baseIo({ peer: { type: 5, id: 6 }, missingKey: 0xfb19 }),
-        { project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" },
-        FAST,
-      ),
-    ).rejects.toThrow(/missing or unreadable/i);
+    for (const [missingKey, version] of [
+      [0xfb19, "v1.5.0"],
+      [0xfb01, "v1.7.0"],
+      [0xfb02, "v1.7.0"],
+    ] as const) {
+      await expect(
+        enableAppleMode(
+          baseIo({ peer: { type: 5, id: 6 }, missingKey }),
+          { project: "S865", firmwareVersion: `V310.1.865.10.ULTRA.${version}` },
+          FAST,
+        ),
+      ).rejects.toThrow(/missing or unreadable/i);
+    }
 
     await expect(
       enableAppleMode(
@@ -692,5 +703,107 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
     ).rejects.toThrow(/ULTRA/i);
 
     expect(writes).toEqual([]);
+  });
+});
+
+describe("Pro 2 V5.3 TB (S705)", () => {
+  const V170 = "V310.1.705.59.ULTRA.v1.7.0";
+  /** Eight records as an S705 stores them, changed per bud, plus the bud's own firmware version. */
+  const bud = (changes: Record<number, Uint8Array> = {}, version = V170) =>
+    new Map<number, Uint8Array>([
+      [0xfb00, new Uint8Array([1])],
+      [0xfb01, ascii("SYN1234567")],
+      [0xfb17, ascii("SYNLEFT00001")],
+      [0xfb18, ascii("SYNRIGHT0002")],
+      [0xfb02, ascii("A3047")],
+      [0xfb07, ascii("SYN MAKER ")],
+      [0xfb19, ascii("SYNBUILD")],
+      [0xfb24, new Uint8Array([1, 2])],
+      [0xfc06, ascii(version)],
+      ...Object.entries(changes).map(([k, v]) => [Number(k), v] as const),
+    ]);
+  const pair = (connected = bud(), partner = bud()) => {
+    const writes: string[] = [];
+    const read = (store: Map<number, Uint8Array>, key: number) =>
+      store.get(key)?.slice() ?? new Uint8Array(0);
+    const io: IdentityWriter = {
+      readNvkey: async (key) => read(connected, key),
+      getPeerDestination: async () => ({ type: 5, id: 6 }),
+      readPeerNvkey: async (key) => read(partner, key),
+      async writeNvkey(key, value) {
+        writes.push(`connected ${key.toString(16)}=${[...value]}`);
+        connected.set(key, value.slice());
+        return true;
+      },
+      async relayFrame(inner) {
+        const key = inner[6] | (inner[7] << 8);
+        writes.push(`partner ${key.toString(16)}=${[...inner.slice(8)]}`);
+        partner.set(key, inner.slice(8));
+        return null;
+      },
+    };
+    return { io, writes };
+  };
+  const run = (version: string, connected = bud(), partner = bud()) =>
+    runIphoneIdentityCheck(pair(connected, partner).io, { ...FAST, rules: identityRules("S705", version) });
+  const OFF = { 0xfb00: new Uint8Array([0]) };
+
+  it("passes the demo pair, and allows 12 characters in the side serials where the S865 has 18", async () => {
+    const race = new RaceClient(new DemoTransport("705.59"));
+    clients.push(race);
+    const demo = await runIphoneIdentityCheck(race, { ...FAST, rules: identityRules("S705", "V310.1.705.59") });
+    expect(demo.verdict).toBe("ok");
+    expect(demo.connected.model).toBe("A3047");
+
+    const long = bud({ 0xfb17: ascii("SYNLEFT000013") });
+    const stock = await run("V310.1.705.59", long);
+    expect(stock.verdict).toBe("too-long");
+    expect(stock.connected.tooLong).toEqual([0xfb17]);
+    expect((await runIphoneIdentityCheck(pair(long).io, FAST)).verdict).toBe("ok");
+  });
+
+  it("knows which records ULTRA v1.7.0 can do without", async () => {
+    for (const key of [0xfb17, 0xfb18, 0xfb07, 0xfb19, 0xfb24]) {
+      for (const value of [new Uint8Array(0), new Uint8Array(19)]) {
+        const changed = bud({ [key]: value });
+        const what = value.length ? "too-long" : "missing";
+        expect((await run("V310.1.705.59", changed)).verdict, `${key} stock`).toBe(what);
+        expect((await run("V310.1.705.59.ULTRA.v1.5.0", changed)).verdict, `${key} v1.5.0`).toBe(what);
+        const ultra = await run(V170, changed);
+        expect(ultra.verdict, `${key} v1.7.0`).toBe("ok");
+        // Still listed, so the card can say what is replaced.
+        expect(value.length ? ultra.connected.tooLong : ultra.connected.missing).toEqual([key]);
+      }
+    }
+    for (const key of [0xfb00, 0xfb01, 0xfb02]) {
+      expect((await run(V170, bud({ [key]: new Uint8Array(0) }))).verdict, String(key)).toBe("missing");
+      expect((await run(V170, bud({ [key]: new Uint8Array(13).fill(1) }))).verdict, String(key)).toBe("too-long");
+    }
+    expect((await run(V170, bud(OFF))).verdict).toBe("mode-off");
+  });
+
+  it("switches Apple mode on with one byte, only on the bud where it is off", async () => {
+    const { io, writes } = pair(bud(), bud(OFF));
+    const res = await enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST);
+    expect(res.verified).toBe(true);
+    expect(writes).toEqual(["partner fb00=1"]);
+  });
+
+  it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {
+    expect(isS705UltraV170Firmware(V170, V170)).toBe(true);
+    for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", ""]) {
+      expect(isS705UltraV170Firmware(v), v).toBe(false);
+      const { io, writes } = pair(bud(OFF, v), bud(OFF));
+      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: v }, FAST), v).rejects.toThrow(/ULTRA/);
+      expect(writes).toEqual([]);
+    }
+    for (const [partnerVersion, message] of [
+      ["V310.1.705.59", /different firmware/],
+      ["", /did not report/],
+    ] as const) {
+      const { io, writes } = pair(bud(OFF), bud(OFF, partnerVersion));
+      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(message);
+      expect(writes).toEqual([]);
+    }
   });
 });
