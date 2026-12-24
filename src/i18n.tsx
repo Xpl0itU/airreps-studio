@@ -91,6 +91,7 @@ const EN = {
   "footer.disclaimer":
     "AirReps Studio · built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, BullSuper or Bluetrum.",
   "footer.sourceOnGithub": "Source on GitHub",
+  "footer.version": "Version {version}",
 
   // Connect Panel (Home)
   "connect.supportedChipsetsAria": "Supported chipsets",
@@ -1174,7 +1175,7 @@ const EN = {
   "identity.check.enableAppleModeBtn": "Enable Apple Mode (0xFB00)",
   "identity.check.enablingAppleMode": "Enabling Apple Mode…",
   "identity.check.enableAppleModeHint":
-    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is set to 0. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
+    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is off or not stored. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
   "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
   "identity.check.enableAppleModeDoneBody":
     "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
@@ -2273,6 +2274,7 @@ const ZH: Record<MessageKey, string> = {
   "footer.disclaimer":
     "AirReps Studio · 由 AirReps 社区开发，与 Apple、Airoha、FlyCC、StarFun、BullSuper 或中科蓝讯 (Bluetrum) 无隶属关系。",
   "footer.sourceOnGithub": "GitHub 源码",
+  "footer.version": "版本 {version}",
 
   // Connect Panel (Home)
   "connect.supportedChipsetsAria": "支持的方案芯片",
@@ -3317,7 +3319,7 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
   "identity.check.enablingAppleMode": "正在开启 Apple 模式…",
   "identity.check.enableAppleModeHint":
-    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
+    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）已关闭或未存储。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
   "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
     "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",

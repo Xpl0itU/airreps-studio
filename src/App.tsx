@@ -41,6 +41,7 @@ import {
   ReportHost,
   ReportThisButton,
 } from "./report/ReportDialog";
+import { APP_COMMIT, APP_VERSION } from "./report/config";
 
 const TABS: Record<
   TabId,
@@ -466,7 +467,15 @@ function Shell() {
       >
         <div className="divider mb-5" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span>{t("footer.disclaimer")}</span>
+          <span>
+            {t("footer.disclaimer")}{" "}
+            {/* Lets people see whether they already have a fix, without asking. */}
+            <span className="whitespace-nowrap">
+              {t("footer.version", {
+                version: APP_COMMIT ? `${APP_VERSION} (${APP_COMMIT})` : APP_VERSION,
+              })}
+            </span>
+          </span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <ReportFooterLink />
             <button

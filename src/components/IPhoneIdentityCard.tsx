@@ -20,6 +20,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
+  appleModeIsOnlyFault,
   canEnableAppleMode,
   enableAppleMode,
   identityRules,
@@ -300,10 +301,14 @@ function Verdict({
             !b.tooLong.includes(r.key),
         ),
     );
-  const canRepair = !missing && repairEligibility.ok;
-  const needsUltra = !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
+  const canRepair = repairEligibility.ok;
+  const blockedBy =
+    !repairEligibility.ok && appleModeIsOnlyFault(result, rules) ? repairEligibility.reason : null;
+  const needsUltra = blockedBy === "not-ultra";
+  // Records that gave no answer are read again the same way: with both earbuds out of the case.
   const needsPartner =
-    !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "partner-unreachable";
+    blockedBy === "partner-unreachable" ||
+    (result.verdict === "mode-off" && !canRepair && !needsUltra);
   return (
     <div className="notice notice-warn">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />

@@ -464,11 +464,27 @@ export type AppleModeRepairEligibility =
     };
 
 /**
+ * True when the Apple mode switch is the only thing that keeps the iPhone from getting the
+ * earbuds' details: it is 0 or not stored on at least one bud, and every other record this
+ * firmware needs was read there and fits. The vendor's own setter creates the record in the
+ * same way when it is not there yet.
+ */
+export function appleModeIsOnlyFault(result: IphoneIdentityResult, rules: IdentityRules): boolean {
+  const buds = [result.connected, result.partner].filter((b): b is BudIdentity => b !== null);
+  const othersFine = (bud: BudIdentity) =>
+    bud.records.every((r) => {
+      if (isIdentityRecordOptional(r.id, rules)) return true;
+      if (isIdentityRecordTooLong(r, rules) || r.state === "unreadable") return false;
+      return r.id === "mode" || r.state === "present";
+    });
+  return buds.every(othersFine) && buds.some((bud) => !bud.mode);
+}
+
+/**
  * Strict gate for the one-click "Enable Apple Mode (`0xFB00 = 0x01`)" repair:
  * - S865 on ULTRA (`v1.5.0` and later) or S705 on ULTRA `v1.7.0`, never official firmware.
  * - Both connected and partner buds must have been read (`partnerStatus === "checked"`).
- * - Verdict must be `"mode-off"`: every other record this firmware needs was read on both buds
- *   and fits, and `0xFB00 === 0` on at least one bud.
+ * - The switch must be the only fault (`appleModeIsOnlyFault`).
  */
 export function canEnableAppleMode(input: {
   project: string | null | undefined;
@@ -488,7 +504,8 @@ export function canEnableAppleMode(input: {
   if (input.result.partnerStatus !== "checked" || !input.result.partner) {
     return { ok: false, reason: "partner-unreachable" };
   }
-  if (input.result.verdict !== "mode-off") {
+  const rules = identityRules(input.project, input.firmwareVersion);
+  if (!appleModeIsOnlyFault(input.result, rules)) {
     return { ok: false, reason: "not-mode-off" };
   }
   return { ok: true };
@@ -518,7 +535,8 @@ async function readPartnerFirmware(
 }
 
 /**
- * Guarded one-click repair for ULTRA units with `0xFB00 = 0x00` (stealth / non-Apple mode)
+ * Guarded one-click repair for ULTRA units whose `0xFB00` is `0x00` (stealth / non-Apple mode)
+ * or not stored,
  * while the identity records the firmware needs are intact on both buds (`canEnableAppleMode`).
  *
  * Writes ONLY 1 byte `[0x01]` to `0xFB00` on whichever bud(s) read `mode !== 1`, never
