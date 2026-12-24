@@ -13,9 +13,11 @@ Probes:
  4. thrash mutants (random bit flips of one record's cand):
     per-mutant wall time, Rust vs Python, same verdict --
     the daemon must not be the slow side by >2x on any
- 5. window-cache corruption (same-length byte flips, then a
-    truncated CRC sidecar): a cover job afterwards must
-    still match Python ground truth (daemon rebuilds)
+ 5. stale disk-cache corruption: GN removed the GM disk
+    cache from the data path (fills are generated
+    in-daemon), so corrupting the leftover file must have
+    no effect -- a cover job afterwards must still match
+    Python ground truth
 
 Run with the decomp-tools venv python. Writes
 robust-results.json.
@@ -175,17 +177,21 @@ def main():
         ok = got == truth
         record(f"cache-{tag}", ok,
                f"cover results match Python truth: {ok}")
-    # corrupt: same-length flips inside the data file
-    data = bytearray(CACHE.read_bytes())
-    for off in (0, len(data) // 2, len(data) - 1):
-        data[off] ^= 0xFF
-    CACHE.write_bytes(bytes(data))
-    check_cover("corrupt-data")
-    # corrupt: truncate the CRC sidecar
-    crc = CACHE.with_suffix(".crc.bin")
-    if crc.exists():
-        crc.write_bytes(crc.read_bytes()[:8])
-    check_cover("corrupt-sidecar")
+    # GN removed the disk cache from the data path (fills
+    # are generated in-daemon); the stale GM-era file may
+    # still sit in target/. Corrupting it must have NO
+    # effect on cover results -- the daemon never reads it.
+    # (An earlier version of this probe loaded the 3.2 GB
+    # file into memory and got itself OOM-killed; corrupt
+    # in place, by offset.)
+    if CACHE.exists():
+        with open(CACHE, "r+b") as f:
+            for off in (0, 1 << 20, (1 << 31)):
+                f.seek(off)
+                b = f.read(1)
+                f.seek(off)
+                f.write(bytes([b[0] ^ 0xFF]))
+    check_cover("stale-cache-corrupted")
     print("robust probes done")
 
 

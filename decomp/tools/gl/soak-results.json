@@ -1,0 +1,14 @@
+{
+ "jobs": 2000,
+ "counts": {
+  "semantic": 678,
+  "pair": 691,
+  "cover": 631
+ },
+ "errors": [],
+ "wall_s": 900.2,
+ "alive_at_end": true,
+ "rss_kb_start": 5240,
+ "rss_kb_after_200": 237980,
+ "rss_kb_end": 314276
+}

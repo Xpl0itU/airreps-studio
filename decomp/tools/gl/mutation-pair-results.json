@@ -1,0 +1,5122 @@
+[
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_47958000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x0828e88e",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['page_2608c000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 0,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 1,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 2,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 3,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 4,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 5,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 6,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082ba8f8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 7,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch', 'page_7cba8000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 6,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082d9650",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 30,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 12,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 12,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 0,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 1,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 2,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 3,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 4,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 5,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 6,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 12,
+  "case": 7,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 12,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 0,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 1,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 2,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 3,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 4,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 5,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 6,
+  "py": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['win_00000000'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x082eb4c8",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 16,
+  "case": 7,
+  "py": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "rs": [
+   "fail",
+   "memory writes differ (['scratch'])"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 26,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 26,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 26,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 26,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cb500",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 22,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081cba16",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 24,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "rs": [
+   "nonreturn",
+   "did not return (instruction cap or wild branch)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 2,
+  "op": "swap_hw",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "fail",
+   "r6 differs"
+  ],
+  "rs": [
+   "fail",
+   "r6 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 8,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 0,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 1,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 2,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 3,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 4,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 5,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 6,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce440",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 108,
+  "case": 7,
+  "py": [
+   "pass",
+   ""
+  ],
+  "rs": [
+   "pass",
+   ""
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 0,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 1,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 2,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 3,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 4,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 5,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 6,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 0,
+  "op": "bitflip_first",
+  "off": 88,
+  "case": 7,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 0,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 1,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 2,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 3,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 4,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 5,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 6,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 1,
+  "op": "bitflip_last",
+  "off": 88,
+  "case": 7,
+  "py": [
+   "fail",
+   "r4 differs"
+  ],
+  "rs": [
+   "fail",
+   "r4 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 0,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 1,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 2,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 3,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 4,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 5,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 6,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 2,
+  "op": "nop_out",
+  "off": 88,
+  "case": 7,
+  "py": [
+   "fail",
+   "r0 differs"
+  ],
+  "rs": [
+   "fail",
+   "r0 differs"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 3,
+  "op": "imm_bump",
+  "off": 88,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 0,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 1,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 2,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 3,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 4,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 5,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 6,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ },
+ {
+  "address": "0x081ce970",
+  "mutant": 4,
+  "op": "bitflip_first",
+  "off": 60,
+  "case": 7,
+  "py": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "rs": [
+   "nonreturn",
+   "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  ],
+  "mismatches": []
+ }
+]

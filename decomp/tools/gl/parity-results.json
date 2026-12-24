@@ -7,8 +7,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 30.724251332999756,
-  "rs_ms": 579.657812,
+  "py_s": 34.18983927799991,
+  "rs_ms": 26068.991734,
   "py_cases": [
    {
     "case": 0,
@@ -9495,8 +9495,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 34.31865390500025,
-  "rs_ms": 601.978322,
+  "py_s": 32.90510769000002,
+  "rs_ms": 42619.225509,
   "py_cases": [
    {
     "case": 0,
@@ -18983,8 +18983,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 31.480541188999723,
-  "rs_ms": 495.385526,
+  "py_s": 33.37505601200019,
+  "rs_ms": 27619.386499,
   "py_cases": [
    {
     "case": 0,
@@ -28471,8 +28471,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 30.775167825999688,
-  "rs_ms": 517.226116,
+  "py_s": 39.81675532400004,
+  "rs_ms": 121115.721486,
   "py_cases": [
    {
     "case": 0,
@@ -37959,8 +37959,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.60578615200029,
-  "rs_ms": 778.307822,
+  "py_s": 40.48856089799983,
+  "rs_ms": 44429.65003,
   "py_cases": [
    {
     "case": 0,
@@ -47447,8 +47447,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 34.80366772299976,
-  "rs_ms": 713.3782789999999,
+  "py_s": 41.40386049600011,
+  "rs_ms": 32518.00515,
   "py_cases": [
    {
     "case": 0,
@@ -56935,8 +56935,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 34.882495714000015,
-  "rs_ms": 692.610748,
+  "py_s": 36.58134437700028,
+  "rs_ms": 47223.874033,
   "py_cases": [
    {
     "case": 0,
@@ -66423,8 +66423,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.28652204300033,
-  "rs_ms": 589.7342960000001,
+  "py_s": 40.409084197000084,
+  "rs_ms": 44793.497737000005,
   "py_cases": [
    {
     "case": 0,
@@ -75911,8 +75911,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.720444400999895,
-  "rs_ms": 793.525428,
+  "py_s": 38.10037660599937,
+  "rs_ms": 48802.247414,
   "py_cases": [
    {
     "case": 0,
@@ -85399,8 +85399,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.30213736099995,
-  "rs_ms": 589.8862740000001,
+  "py_s": 41.47489804399993,
+  "rs_ms": 51591.922457,
   "py_cases": [
    {
     "case": 0,
@@ -94887,8 +94887,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.633293322999634,
-  "rs_ms": 677.437009,
+  "py_s": 53.00776877000044,
+  "rs_ms": 44986.256148,
   "py_cases": [
    {
     "case": 0,
@@ -104375,8 +104375,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.586590729999898,
-  "rs_ms": 694.610187,
+  "py_s": 43.698206527000366,
+  "rs_ms": 55197.213244,
   "py_cases": [
    {
     "case": 0,
@@ -113863,8 +113863,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.03471136400003,
-  "rs_ms": 671.870238,
+  "py_s": 45.089054252000096,
+  "rs_ms": 30821.127338,
   "py_cases": [
    {
     "case": 0,
@@ -123351,8 +123351,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 36.51065261699978,
-  "rs_ms": 521.242951,
+  "py_s": 38.31204493699988,
+  "rs_ms": 58099.91127,
   "py_cases": [
    {
     "case": 0,
@@ -132839,8 +132839,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 34.28117654000016,
-  "rs_ms": 532.880768,
+  "py_s": 65.21526484700007,
+  "rs_ms": 55486.344847,
   "py_cases": [
    {
     "case": 0,
@@ -142327,8 +142327,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 34.68579240400004,
-  "rs_ms": 508.87400800000006,
+  "py_s": 75.3055946479999,
+  "rs_ms": 55711.075962,
   "py_cases": [
    {
     "case": 0,
@@ -151815,8 +151815,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.700990611999714,
-  "rs_ms": 626.20407,
+  "py_s": 43.20945534600014,
+  "rs_ms": 51494.286772,
   "py_cases": [
    {
     "case": 0,
@@ -161303,8 +161303,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.99855027800004,
-  "rs_ms": 601.6518229999999,
+  "py_s": 34.99765728999955,
+  "rs_ms": 51390.611362999996,
   "py_cases": [
    {
     "case": 0,
@@ -170791,8 +170791,8 @@
   "py_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
   "rs_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 30.69213276599976,
-  "rs_ms": 686.120223,
+  "py_s": 43.21955701099978,
+  "rs_ms": 47220.693174,
   "py_cases": [
    {
     "case": 0,
@@ -180167,8 +180167,8 @@
   "py_detail": "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note)",
   "rs_detail": "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 25.30245928300019,
-  "rs_ms": 499.687358,
+  "py_s": 31.39221099000042,
+  "rs_ms": 29097.241516000002,
   "py_cases": [
    {
     "case": 0,
@@ -184895,8 +184895,8 @@
   "py_detail": "92 seeded input cases (36 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 92 case(s) (not gated, see model note)",
   "rs_detail": "92 seeded input cases (36 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 92 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 29.58055561900028,
-  "rs_ms": 620.306013,
+  "py_s": 38.01978376199986,
+  "rs_ms": 43066.500209,
   "py_cases": [
    {
     "case": 0,
@@ -192367,8 +192367,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.26895853900032,
-  "rs_ms": 702.503036,
+  "py_s": 44.20277118499962,
+  "rs_ms": 59494.829196,
   "py_cases": [
    {
     "case": 0,
@@ -201855,8 +201855,8 @@
   "py_detail": "59 seeded input cases (69 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 59 case(s) (not gated, see model note)",
   "rs_detail": "59 seeded input cases (69 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 59 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 53.398262481000074,
-  "rs_ms": 1286.011154,
+  "py_s": 88.6227963249994,
+  "rs_ms": 38591.868735,
   "py_cases": [
    {
     "case": 0,
@@ -207479,8 +207479,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 39.60961744499991,
-  "rs_ms": 1004.311221,
+  "py_s": 74.00997324599939,
+  "rs_ms": 60000.591921,
   "py_cases": [
    {
     "case": 0,
@@ -216967,8 +216967,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.70766312399974,
-  "rs_ms": 901.237593,
+  "py_s": 49.79865028099994,
+  "rs_ms": 52998.666123,
   "py_cases": [
    {
     "case": 0,
@@ -226455,8 +226455,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 34.97836718799999,
-  "rs_ms": 1208.399468,
+  "py_s": 36.380117419999806,
+  "rs_ms": 47211.723437,
   "py_cases": [
    {
     "case": 0,
@@ -235943,8 +235943,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.705169004000254,
-  "rs_ms": 602.134497,
+  "py_s": 47.618587553,
+  "rs_ms": 52436.912178,
   "py_cases": [
    {
     "case": 0,
@@ -245431,8 +245431,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 31.410529362000034,
-  "rs_ms": 692.5236679999999,
+  "py_s": 39.4754105130005,
+  "rs_ms": 47199.180241,
   "py_cases": [
    {
     "case": 0,
@@ -254919,8 +254919,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.803238686999975,
-  "rs_ms": 613.540826,
+  "py_s": 45.59160238700042,
+  "rs_ms": 38712.908407999996,
   "py_cases": [
    {
     "case": 0,
@@ -264407,8 +264407,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.509346615999675,
-  "rs_ms": 520.543802,
+  "py_s": 38.603849037000145,
+  "rs_ms": 41512.448700999994,
   "py_cases": [
    {
     "case": 0,
@@ -273895,8 +273895,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 30.879858740000145,
-  "rs_ms": 714.379461,
+  "py_s": 42.69389037600013,
+  "rs_ms": 38289.018035,
   "py_cases": [
    {
     "case": 0,
@@ -283383,8 +283383,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.60944004800058,
-  "rs_ms": 674.193473,
+  "py_s": 37.789630579000004,
+  "rs_ms": 28115.57452,
   "py_cases": [
    {
     "case": 0,
@@ -292871,8 +292871,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.49581551400024,
-  "rs_ms": 810.046038,
+  "py_s": 31.098956836999605,
+  "rs_ms": 22817.236183999998,
   "py_cases": [
    {
     "case": 0,
@@ -302359,8 +302359,8 @@
   "py_detail": "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)",
   "rs_detail": "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 27.22518052600026,
-  "rs_ms": 597.673294,
+  "py_s": 27.694401431000188,
+  "rs_ms": 20699.104862,
   "py_cases": [
    {
     "case": 0,
@@ -308151,8 +308151,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.42976653700043,
-  "rs_ms": 701.9801530000001,
+  "py_s": 35.10825557800035,
+  "rs_ms": 29089.509863,
   "py_cases": [
    {
     "case": 0,
@@ -317639,8 +317639,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 39.480222195999886,
-  "rs_ms": 681.588175,
+  "py_s": 39.03318454199962,
+  "rs_ms": 27693.185438,
   "py_cases": [
    {
     "case": 0,
@@ -327127,8 +327127,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.817588795999654,
-  "rs_ms": 707.481755,
+  "py_s": 34.47622331100047,
+  "rs_ms": 28822.503310999997,
   "py_cases": [
    {
     "case": 0,
@@ -336615,8 +336615,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 36.08920863200001,
-  "rs_ms": 518.6273769999999,
+  "py_s": 32.59888118800063,
+  "rs_ms": 28412.989281000002,
   "py_cases": [
    {
     "case": 0,
@@ -346103,8 +346103,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 32.674643522000224,
-  "rs_ms": 701.8877540000001,
+  "py_s": 35.58011653699941,
+  "rs_ms": 41282.160214,
   "py_cases": [
    {
     "case": 0,
@@ -355591,8 +355591,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.10195858299994,
-  "rs_ms": 699.63186,
+  "py_s": 47.476904783000464,
+  "rs_ms": 45498.329223,
   "py_cases": [
    {
     "case": 0,
@@ -365079,8 +365079,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 31.73166589899938,
-  "rs_ms": 607.103199,
+  "py_s": 40.47934122600054,
+  "rs_ms": 37293.786904,
   "py_cases": [
    {
     "case": 0,
@@ -374567,8 +374567,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 33.61924129399995,
-  "rs_ms": 602.631432,
+  "py_s": 31.374001700999543,
+  "rs_ms": 26833.296882,
   "py_cases": [
    {
     "case": 0,
@@ -384055,8 +384055,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
   "detail_equal": true,
-  "py_s": 32.081263105999824,
-  "rs_ms": 705.573673,
+  "py_s": 31.52434481399996,
+  "rs_ms": 24332.02479,
   "py_cases": [
    {
     "case": 0,
@@ -393543,8 +393543,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 30.203488170999663,
-  "rs_ms": 601.4306310000001,
+  "py_s": 33.0848811650003,
+  "rs_ms": 27470.412479,
   "py_cases": [
    {
     "case": 0,
@@ -403031,8 +403031,8 @@
   "py_detail": "only 0 comparable cases completed (128 skipped)",
   "rs_detail": "only 0 comparable cases completed (128 skipped)",
   "detail_equal": true,
-  "py_s": 20.518618193999828,
-  "rs_ms": 300.708895,
+  "py_s": 20.510932947000583,
+  "rs_ms": 21387.125265000002,
   "py_cases": [
    {
     "case": 0,
@@ -405351,8 +405351,8 @@
   "py_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "rs_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
   "detail_equal": true,
-  "py_s": 34.00358111300011,
-  "rs_ms": 807.2539800000001,
+  "py_s": 34.20073933899948,
+  "rs_ms": 26917.566939,
   "py_cases": [
    {
     "case": 0,

@@ -276,9 +276,9 @@ def run_pair():
                        "op": m["op"], "off": m["off"], "case": ci}
                 try:
                     ps, pd = ft_formed.run_case(
-                        orig, m["bytes"], addr, regs, scratch, ci)
+                        orig, m["bytes"], addr, regs, scratch, None, ci)
                     rs, rd = run_case_rs(
-                        orig, m["bytes"], addr, regs, scratch, ci,
+                        orig, m["bytes"], addr, regs, scratch, None, ci,
                         frame_relativize=ft_formed.FRAME_RELATIVIZE,
                         entry_apsr=ft_formed.ENTRY_APSR)
                     row.update({"py": [ps, pd], "rs": [rs, rd],

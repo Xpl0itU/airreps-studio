@@ -1,0 +1,32 @@
+[
+ {
+  "probe": "bad-json",
+  "ok": true,
+  "detail": "reply={'error': 'bad json: key must be a string at line 1 column 2'}"
+ },
+ {
+  "probe": "oversize-scratch",
+  "ok": true,
+  "detail": "reply={'elapsed_ms': 0.23747500000000002, 'error': 'Invalid memory write (UC_ERR_WRITE_UNMAPPED)', 'id': 1}"
+ },
+ {
+  "probe": "alive-after-error",
+  "ok": true,
+  "detail": "reply={'detail': '', 'elapsed_ms': 790.812832, 'id': 1, 'status': 'pass'}"
+ },
+ {
+  "probe": "oversize-code",
+  "ok": true,
+  "detail": "verdict=INCONCLUSIVE in 0.5s"
+ },
+ {
+  "probe": "thrash-bound",
+  "ok": false,
+  "detail": "worst mutant 9: py 0.2s rs 0.6s ratio 3.05, all verdicts agreed"
+ },
+ {
+  "probe": "cache-stale-cache-corrupted",
+  "ok": true,
+  "detail": "cover results match Python truth: True"
+ }
+]
