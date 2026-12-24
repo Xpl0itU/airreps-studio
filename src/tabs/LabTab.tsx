@@ -37,6 +37,7 @@ import {
   type DumpSide,
 } from "../lib/dumper";
 import { extractProjectCode, isDualCupProject } from "../lib/fota";
+import { runParityHarvest } from "../lib/parityHarvest";
 import { Button, Card, ProgressBar, Segmented, Switch } from "../components/ui";
 import { copyText, cx, formatBytes, hex16, hex32, parseNvkeyId, raceCmdName } from "../util";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
@@ -958,6 +959,41 @@ export function EmulatorEvidenceDumpButton({
   );
 }
 
+/**
+ * One-click full parity evidence harvest (Task GO): snapshot of every
+ * readable setting + identity, both NVDM areas + boot region, a cycle
+ * of the reversible settings (ANC modes, EQ preset, toggles) with the
+ * Phase A snapshot restored and verified afterwards — one .zip bundle
+ * for the emulator / firmware parity work. The harvest module itself
+ * holds the no-flash-write contract.
+ */
+export function ParityHarvestButton({
+  disabled,
+  running,
+  detail,
+  onHarvest,
+}: {
+  disabled: boolean;
+  running: boolean;
+  detail: string;
+  onHarvest: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-4 rounded-xl border border-teal/45 bg-teal/[0.07] px-3.5 py-3">
+      <Button variant="primary" icon={Download} disabled={disabled} loading={running} onClick={onHarvest}>
+        {t("lab.harvestBtn")}
+      </Button>
+      <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+        {t("lab.harvestDesc")}
+      </p>
+      {running && detail && (
+        <p className="mt-1.5 text-[11.5px] leading-snug text-ink-2">{detail}</p>
+      )}
+    </div>
+  );
+}
+
 /** Read-only SPI flash dumper over RACE 0x0403 (never writes). */
 function FirmwareDumper() {
   const { session, toast } = useSession();
@@ -1266,6 +1302,38 @@ function FirmwareDumper() {
     void runDump(EVIDENCE_PRESET, EVIDENCE_BUNDLE_FILE_NAME, "evidence");
   };
 
+  const [harvest, setHarvest] = useState<
+    | { phase: "idle" }
+    | { phase: "running"; detail: string }
+    | { phase: "done"; partial: boolean; verified: boolean | null }
+  >({ phase: "idle" });
+  const startHarvest = async () => {
+    if (!yfy || harvest.phase === "running") return;
+    setHarvest({ phase: "running", detail: "" });
+    try {
+      const res = await runParityHarvest(
+        { yfy: yfy.yfy, race: yfy.race, peq: yfy.peq, info: yfy.info },
+        {
+          onProgress: (_phase, detail) =>
+            setHarvest({ phase: "running", detail }),
+        },
+      );
+      triggerDownload(res.bundle, res.fileName);
+      const verified = res.manifest.phases.revert.verifiedAll;
+      setHarvest({ phase: "done", partial: res.manifest.partial, verified });
+      toast({
+        tone: res.manifest.partial ? "info" : "success",
+        title: t(res.manifest.partial ? "lab.harvestPartial" : "lab.harvestDone"),
+        body: t("lab.harvestRevert", {
+          revert: verified === null ? "n/a" : verified ? "✓" : "✗",
+        }),
+      });
+    } catch (e) {
+      setHarvest({ phase: "idle" });
+      toast({ tone: "error", title: t("lab.harvestFailed"), body: errorMessage(e) });
+    }
+  };
+
   return (
     <Card
       icon={HardDrive}
@@ -1438,6 +1506,15 @@ function FirmwareDumper() {
 
       {usesDefault8MbPresets && (
         <EmulatorEvidenceDumpButton disabled={!yfy || running} onDump={startEvidence} />
+      )}
+
+      {usesDefault8MbPresets && (
+        <ParityHarvestButton
+          disabled={!yfy || running || harvest.phase === "running"}
+          running={harvest.phase === "running"}
+          detail={harvest.phase === "running" ? harvest.detail : ""}
+          onHarvest={() => void startHarvest()}
+        />
       )}
 
       {isCustom && (

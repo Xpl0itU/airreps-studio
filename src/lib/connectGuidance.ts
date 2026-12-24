@@ -259,7 +259,15 @@ export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosNoBtBrowsers",
 ];
 
-export type ConnectAction = "serial" | "ble" | "bridge";
+/** `serial-tb` reopens the serial list with TigerBuilder control channels only. */
+export type ConnectAction = "serial" | "serial-tb" | "ble" | "bridge";
+
+/**
+ * Web Serial only: which kind of entry was opened. `spp` is the standard serial port (0x1101)
+ * that many Bluetooth earbuds have, also ones Studio can't talk to. TigerBuilder earbuds list it
+ * next to their control channel (`airoha`) and never answer on it.
+ */
+export type SerialEntry = "airoha" | "spp";
 
 export interface ConnectGuidanceInput {
   os: HostOs;
@@ -273,6 +281,10 @@ export interface ConnectGuidanceInput {
   bridgeRunning: boolean;
   /** macOS only: that Bridge is older than the one Studio offers. */
   bridgeOutdated?: boolean;
+  /** The entry that was opened, once there is one. */
+  serialEntry?: SerialEntry;
+  /** The serial list only held TigerBuilder control channels. */
+  serialTbOnly?: boolean;
 }
 
 export interface ConnectGuidance {
@@ -426,6 +438,15 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 
   switch (i.reason) {
     case "picker-dismissed":
+      if (i.serialTbOnly) {
+        return {
+          ...base,
+          tone: "hint",
+          title: "guide.pickerTitle",
+          summary: "guide.tbListSummary",
+          steps: [pair, "guide.tbListEmpty", repair, "guide.unknownChip"],
+        };
+      }
       return {
         ...base,
         tone: "hint",
@@ -459,6 +480,21 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ],
       };
     case "handshake":
+      if (i.serialEntry === "spp") {
+        return {
+          ...base,
+          tone: "error",
+          title: "connect.couldntConnect",
+          summary: "guide.standardEntrySummary",
+          steps: [
+            "guide.standardEntryTb",
+            "guide.stepBudsOut",
+            closeApps,
+            "guide.unknownChip",
+          ],
+          actions: ["serial-tb", ...actions],
+        };
+      }
       return {
         ...base,
         tone: "error",
@@ -641,7 +677,7 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   // Never offer a button for an API this browser does not have.
   return i.serialSupported
     ? guidance
-    : { ...guidance, actions: guidance.actions.filter((a) => a !== "serial") };
+    : { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };
 }
 
 function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
@@ -677,9 +713,12 @@ export function connectFailureReportText(failure: {
   reason: ConnectFailureReason;
   detail: string;
   bleScan?: "filtered" | "all";
+  serialEntry?: SerialEntry;
+  serialTbOnly?: boolean;
 }): string {
-  const scan = failure.bleScan ? `, ${failure.bleScan} list` : "";
-  const tag = `[${failure.transport}: ${failure.reason}${scan}]`;
+  const scan = failure.bleScan ? `, ${failure.bleScan} list` : failure.serialTbOnly ? ", TigerBuilder list" : "";
+  const entry = failure.serialEntry ? `, ${failure.serialEntry} entry` : "";
+  const tag = `[${failure.transport}: ${failure.reason}${scan}${entry}]`;
   const detail = failure.detail.trim();
   return detail ? `${tag} ${detail}` : tag;
 }

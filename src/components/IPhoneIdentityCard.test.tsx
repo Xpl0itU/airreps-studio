@@ -220,6 +220,24 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(html, "identity.check.noRepair")).toBe(true);
   });
 
+  it("names a serial that is too long and says how to fix the one Studio can write", async () => {
+    const html = render(locale, await check({ 0xfb01: ascii("TESTSERIAL123") }, { 0xfb01: ascii("TESTSERIAL123") }));
+    expect(has(html, "identity.check.tooLongTitle")).toBe(true);
+    expect(has(html, "identity.check.tooLongBody")).toBe(true);
+    expect(has(html, "identity.check.tooLongFix")).toBe(true);
+    expect(html).toContain(`${m["identity.check.rec.serial"]} (0xFB01)`);
+    expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 13, max: 12 }));
+    expect(html).not.toContain("TESTSERIAL123");
+    for (const key of ["okTitle", "modeOffTitle", "missingTitle", "noRepair", "enableAppleModeBtn", "enableAppleModeNeedsUltra"] as const) {
+      expect(has(html, `identity.check.${key}`), key).toBe(false);
+    }
+    // Studio can't rewrite the serials of the single earbuds, so it doesn't promise to.
+    const left = render(locale, await check({ 0xfb17: ascii("TESTLEFTSERIAL00012") }));
+    expect(has(left, "identity.check.tooLongTitle")).toBe(true);
+    expect(has(left, "identity.check.tooLongFix")).toBe(false);
+    expect(has(left, "identity.check.noRepair")).toBe(true);
+  });
+
   it("does not call a record missing when its read got no answer", async () => {
     const html = render(locale, await check({ 0xfb07: undefined }));
     expect(has(html, "identity.check.inconclusiveTitle")).toBe(true);
@@ -318,5 +336,31 @@ describe("Identity tab", () => {
     const other = tab("V310.1.705.59");
     expect(other).toContain(MESSAGES.en["identity.serialNumber"]);
     expect(other).not.toContain(title);
+  });
+
+  it("explains a stored serial that keeps the iPhone from getting any, on the models that do that", () => {
+    const withSerial = (firmwareVersion: string, serial: string) => {
+      const s = session(nextId++, firmwareVersion) as { info: { serial: string } };
+      s.info.serial = serial;
+      state.session = s;
+      return renderToStaticMarkup(
+        <I18nProvider initialLocale="en">
+          <IdentityTab />
+        </I18nProvider>,
+      );
+    };
+    const notice = fill(MESSAGES.en["identity.serialStoredTooLong"], { count: 14, max: 12 });
+    for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.705.59", "V310.1.605.27"]) {
+      expect(withSerial(v, "TESTSERIAL1234"), v).toContain(notice);
+      expect(withSerial(v, "TESTSERIAL12"), v).not.toContain("the firmware takes no more than");
+    }
+    // The older chips cut a longer serial and keep the rest. S62 shares its model card with S605.
+    for (const v of ["31.6.62.15", "31.6.505.190"]) {
+      expect(withSerial(v, "TESTSERIAL1234"), v).not.toContain("the firmware takes no more than");
+    }
+    // What is already stored is not shown as an input error.
+    expect(withSerial("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
+    expect(withSerial("31.6.505.190", "SHORT")).not.toContain("Too short");
+    expect(withSerial("31.6.505.190", "SHORT")).toContain("10 to 12 letters and digits");
   });
 });

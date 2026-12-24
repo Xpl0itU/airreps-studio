@@ -4,6 +4,7 @@ import { RaceClient } from "./race";
 import { DemoTransport } from "./transport";
 import { PeqController } from "./peq";
 import { YfyDevice } from "./yfy";
+import { loadIdentity, rememberIdentity } from "./identityGuard";
 import { MESSAGES, type MessageKey } from "../i18n";
 import { parseYfyCheckDevice, parseYfySettings, YFY_SETTING_ID, type YfySettings } from "./yfy";
 import {
@@ -145,6 +146,16 @@ describe("pre-update settings store", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   const info = { serial: "TESTSERIAL01", modelNumber: "A3065", firmwareVersion: "V310.1.865.10" };
+
+  it.each(["cc pro max", "cc ultra max"])("does not offer an earlier device after capturing %s", (name) => {
+    rememberIdentity("Personal Max", "TESTSERIAL01");
+    expect(loadIdentity()?.name).toBe("Personal Max");
+    rememberIdentity(name, null);
+    expect(loadIdentity()).toBeNull();
+
+    rememberIdentity(name, "TESTSERIAL02");
+    expect(loadIdentity()).toMatchObject({ name: null, serial: "TESTSERIAL02" });
+  });
 
   it("keeps the backup for the same earbuds and drops it when stale or dismissed", () => {
     const snap = snapshotOf(settings({ [YFY_SETTING_ID.HEY_SIRI]: 1 }));

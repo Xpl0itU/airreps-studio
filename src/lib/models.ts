@@ -97,7 +97,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun 0xC0 parity over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, 3×3 Hearing Assistance, stem remapper, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
+        "Full StarFun 0xC0 parity over Web Serial SPP (0x1101): popup, ANC/Adaptive, Spatial Audio, 3×3 Hearing Assistance, stem remapper, SLEQ flash 10-band EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -167,7 +167,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun 0xC0 parity: ANC, Spatial Audio, 3×3 Hearing Assistance, popup toggle, rename, gestures, SLEQ flash 10-band EQ, and experimental .up OTA flashing.",
+        "Full StarFun 0xC0 parity: ANC, Spatial Audio, 3×3 Hearing Assistance, popup toggle, rename, gestures, SLEQ flash 10-band EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -261,7 +261,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
       fota: true,
       findMe: false,
       liveTranslationNote:
-        "Full StarFun Huilian parity: popup, rename, gestures, SLEQ flash custom EQ, and experimental .up OTA flashing.",
+        "Full StarFun Huilian parity: popup, rename, gestures, SLEQ flash custom EQ on firmware that has it, and experimental .up OTA flashing.",
     },
   },
   {
@@ -376,6 +376,7 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
+ *   - `testerBuildOne`: one owner runs this tester build on earbuds and says everything works.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
@@ -390,6 +391,7 @@ export type FirmwareAdvisory =
   | "nameFixOnly"
   | "previousRelease"
   | "testerBuild"
+  | "testerBuildOne"
   | "testerBuildMax"
   | "testerBuildMaxFew"
   | "testerRoughStart";
@@ -421,8 +423,9 @@ export interface CommunityFirmwareEntry {
   /**
    * A build nobody has confirmed on real hardware, offered to find testers. It needs its own
    * confirmation before flashing, and it only goes on a device that already runs one of
-   * these base versions, so nothing but the listed change is new on it. The first one is the
-   * version the file was made from; see `testerVersionChange` for the others.
+   * these base versions, so nothing but the listed change is new on it. Written the way the
+   * device reports it, which can differ from the file name (see `shownVersionAfterUpdate`).
+   * The first one is the version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
@@ -551,6 +554,19 @@ export const S865_ULTRA_V170_BUILD = {
   cm4Sha256: "6268a8a6feef894b65d07bf1fe287d20956281b11dcb17fe55d647a66e9a632c",
   /** Active ROFS (sounds) partition SHA-256 (FOTA mover[3]). */
   rofsSha256: "b35fefee1f0e331f6d7f15c7e66da4100707d0816d1f22da52c1f0067d41dd7a",
+} as const;
+
+/**
+ * The first test build of ULTRA v1.8.0 for Pro 3 V7 TB (S865), offered under "testers wanted".
+ * Made from v1.7.0: same sounds and DSP, only the CM4 code and the version text differ. The
+ * earbuds report `V310.1.865.10.ULTRA.v1.8T1`. Never run on real earbuds when it was added.
+ */
+export const S865_ULTRA_V180_TEST1_BUILD = {
+  file: "V310.1.865.10_ultra_v1.8.0_TEST1_fota.bin",
+  fileSha256: "0f8a1a067f21837c1894e274e8042b2ee6ea7ee741f62a8161452a7cacbdab1e",
+  headerSha256: "788f82d29a00b65fb585c2f7f0fade5b8bc1e2a96d990b59c88fbc7d5173b926",
+  cm4Sha256: "4b7435ad9a4f23ed6ad99558abab7e7c760a27cf7e719d5c36b683ca68f9c497",
+  rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
 const v170Chime = (file: string) =>
@@ -850,6 +866,70 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
           "Targets S865 (AirPods Pro 3 V7 TB) only. Flashing onto another model is blocked.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s865-865.10-ultra-v180-tester",
+    modelId: "pro3-v7-tb",
+    version: "V310.1.865.10.ULTRA.v1.8T1 (ULTRA v1.8.0 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.865.10"] },
+    advisories: ["testerBuild"],
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. Sounds, noise cancelling and volume are the same. New: earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, and an iPhone and a Mac can connect at the same moment. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    sha256: S865_ULTRA_V180_TEST1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256: S865_ULTRA_V180_TEST1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S865_ULTRA_V180_TEST1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST1_BUILD.file}?v=${S865_ULTRA_V180_TEST1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Apple mode repairs itself once",
+      "iPhone and Mac can connect at the same time",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T1 in Studio after the update.",
+          "The iPhone still connects, and shows model and serial number under Settings, Bluetooth, (i).",
+          "Music, volume swipes, noise cancelling, transparency and a short call work as before, without new hiss.",
+          "With an iPhone and a Mac or iPad: open the case next to both a few times. Does either fail to connect?",
         ],
       },
     ],
@@ -1467,7 +1547,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1562AE",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["310.6.505.190"] },
+    tester: { fromVersions: ["31.6.505.190"] },
     advisories: ["testerBuild", "chimesAndNameOnly"],
     notes:
       "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
@@ -1491,7 +1571,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1562AE",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["310.6.505.190"] },
+    tester: { fromVersions: ["31.6.505.190"] },
     advisories: ["testerRoughStart"],
     notes:
       "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
@@ -1537,7 +1617,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["31.6.62.15"] },
-    advisories: ["testerBuild", "chimesAndNameOnly"],
+    // AR-HX7R5K, 2026-12-23: a real S62 pair, both buds back and linked, "every thing works normally".
+    advisories: ["testerBuildOne", "chimesAndNameOnly"],
     notes:
       "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
     sha256: "d34e3cef0861fe7af7663eac6d9952f3f9b62f1b6e32a1c0a8b1e116873745c7",
@@ -2064,9 +2145,11 @@ export function testerAckKeyFor(
   build: Pick<CommunityFirmwareEntry, "advisories"> | null | undefined,
 ):
   | "firmware.testerAck"
+  | "firmware.testerAckOne"
   | "firmware.testerAckMax"
   | "firmware.testerAckMaxFew"
   | "firmware.testerAckRough" {
+  if (build?.advisories?.includes("testerBuildOne")) return "firmware.testerAckOne";
   if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
   if (build?.advisories?.includes("testerBuildMaxFew")) return "firmware.testerAckMaxFew";
   if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
@@ -2103,6 +2186,22 @@ export function testerVersionChange(
   const from = readBaseVersion(deviceVersion);
   const to = entry?.tester?.fromVersions[0];
   return entry && from && to && from !== to && runsTesterBase(entry, from) ? { from, to } : null;
+}
+
+/**
+ * The number Studio will show after installing this package, when that isn't simply the
+ * package's own version. Null when the package's version is what appears.
+ *
+ * The AB1571AM models (310.1.x) report their whole tag, `.ULTRA.v1.7.0` included. The older
+ * chips only report the bare number, so an installed ULTRA pack looks like the official build.
+ * The vendor also names some of those files 310.6.x while the earbuds say 31.6.x: the 505.190
+ * file and a pair showing 31.6.505.190 carry the same build time (AR-JJ4H9T), and so do 25.13's.
+ */
+export function shownVersionAfterUpdate(packageVersion: string | null | undefined): string | null {
+  const base = readBaseVersion(packageVersion);
+  if (!packageVersion || !base || base.startsWith("310.1.")) return null;
+  const shown = base.replace(/^310\.6\./, "31.6.");
+  return shown === packageVersion.trim().replace(/^V/i, "") ? null : shown;
 }
 
 /** `310.6.505.190` from `V310.6.505.190.ULTRA`, or null when there is no full version. */

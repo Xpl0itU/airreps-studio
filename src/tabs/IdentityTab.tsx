@@ -28,7 +28,8 @@ import {
   type YfySession,
 } from "../session";
 import { BLUETRUM_DOCS_URL, bluetrumCapabilities } from "../components/BluetrumExtras";
-import { SERIAL_MAX_LEN, YFY_NVKEY } from "../lib/yfy";
+import { SERIAL_MAX_LEN, SERIAL_MIN_LEN, YFY_NVKEY, serialBlocksIdentity } from "../lib/yfy";
+import { extractProjectCode } from "../lib/fota";
 import { HR_SERIAL_MAX_LEN } from "../lib/hr";
 import { Button, Card } from "../components/ui";
 import { ProductRender } from "../components/Earbuds";
@@ -47,6 +48,7 @@ function serialValidationError(
   raw: string,
   maxLen: number,
   t: I18nContextValue["t"],
+  minLen = 1,
 ): string | null {
   const trimmed = raw.trim();
   if (!trimmed.length) return null;
@@ -55,6 +57,9 @@ function serialValidationError(
   }
   if (trimmed.length > maxLen) {
     return t("identity.serialTooLong", { max: maxLen });
+  }
+  if (trimmed.length < minLen) {
+    return t("identity.serialTooShort", { min: minLen });
   }
   return null;
 }
@@ -381,7 +386,9 @@ function YfyIdentity({ session }: { session: YfySession }) {
     setRestoreOffer(null);
   };
   const trimmed = serial.trim();
-  const serialError = serialValidationError(serial, SERIAL_MAX_LEN, t);
+  // The serial that is already stored is not the user's mistake: only a changed one is judged.
+  const serialError =
+    trimmed === (info.serial ?? "") ? null : serialValidationError(serial, SERIAL_MAX_LEN, t, SERIAL_MIN_LEN);
   const serialInvalid = trimmed.length === 0 || serialError !== null;
   const serialUnchanged = trimmed === (info.serial ?? "");
 
@@ -461,6 +468,16 @@ function YfyIdentity({ session }: { session: YfySession }) {
           {info.serial && <CopyButton label={t("identity.serialNumber")} value={info.serial} />}
         </div>
 
+        {/* The version names the exact model; one model card can cover several. */}
+        {serialBlocksIdentity(extractProjectCode(info.firmwareVersion), info.serial) && (
+          <div className="notice notice-warn mb-5">
+            <TriangleAlert size={17} className="mt-0.5 flex-none" />
+            <span>
+              {t("identity.serialStoredTooLong", { count: info.serial?.length ?? 0, max: SERIAL_MAX_LEN })}
+            </span>
+          </div>
+        )}
+
         <label htmlFor="serial-input" className="mb-2 flex items-center justify-between text-[13px]">
           <span className="font-medium text-ink-2">{t("identity.newSerial")}</span>
           <span
@@ -499,7 +516,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
           <p className="mt-2 text-[12.5px] text-bad">{serialError}</p>
         ) : (
           <p className="mt-2 text-[12.5px] text-ink-3">
-            {t("identity.serialHelpYfy", { max: SERIAL_MAX_LEN })}
+            {t("identity.serialHelpYfy", { min: SERIAL_MIN_LEN, max: SERIAL_MAX_LEN })}
           </p>
         )}
 

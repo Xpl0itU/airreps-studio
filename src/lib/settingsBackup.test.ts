@@ -495,6 +495,25 @@ describe("Pre-flash settings backup & post-flash restore", () => {
 });
 
 describe("Backup name restore on a single-unit AirPods Max", () => {
+  it("omits the Max factory name and skips it in older backups", async () => {
+    const race = new RaceClient(new DemoTransport("865.8"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { info } = await yfy.handshakeAndRead();
+    const backup = await captureYfySettingsBackup(yfy, race, peq, {
+      ...info,
+      bluetoothName: " CC Pro Max ",
+    });
+    expect.soft(backup.device.bluetoothName).toBeNull();
+
+    backup.device.bluetoothName = "cc pro max";
+    const rename = vi.spyOn(yfy, "setBluetoothName");
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.bluetoothNameRestored).toBeNull();
+    expect(rename).not.toHaveBeenCalled();
+    await race.close();
+  });
+
   it("restores the name without a partner, then reports it unchanged", async () => {
     const srcRace = new RaceClient(new DemoTransport("865.8"));
     const srcYfy = new YfyDevice(srcRace);
