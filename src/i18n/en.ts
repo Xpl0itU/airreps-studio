@@ -2,6 +2,7 @@ import { CONNECT2_EN } from "./parts/connect2.en";
 import { CONTROLS2_EN } from "./parts/controls2.en";
 import { DEVICE_EN } from "./parts/device.en";
 import { FIRMWARE2_EN } from "./parts/firmware2.en";
+import { FLASH_EN } from "./parts/flash.en";
 import { HELP_EN } from "./parts/help.en";
 import { HOME_EN } from "./parts/home.en";
 import { OFFLINE_EN } from "./parts/offline.en";
@@ -2217,6 +2218,7 @@ export const EN = {
   ...SOUND_EN,
   ...FIRMWARE2_EN,
   ...CONNECT2_EN,
+  ...FLASH_EN,
   ...HELP_EN,
   ...DEVICE_EN,
   ...SETUPS_EN,

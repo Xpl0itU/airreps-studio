@@ -34,10 +34,10 @@ import {
   type FlashOptions,
   type FotaPackageInfo,
   type FotaProgress,
+  type InstallResult,
   classifyAirohaChipFamily,
   isDualCupProject,
   crc8Airoha,
-  FOTA_LINK_DROPPED_MSG,
   flashTwsFota,
   matchesRecoveryConfirmation,
   parseFotaPackage,
@@ -55,6 +55,21 @@ import {
   rejectStagedCopy,
   stagedPageReader,
 } from "./fotaResume";
+import {
+  type EarbudName,
+  FlashError,
+  type Refusal,
+  earbudNames,
+  hexAddress,
+  hexStatus,
+  noAnswer,
+  refusal,
+  refusalError,
+  refusedStep,
+  sayWith,
+  whyOf,
+} from "./flashText";
+import { say } from "./say";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
 /** Airoha RACE SPP UUID opened by BullSuper `BtOtaManager.AIROHA_SPP_UUID` for OTA. */
@@ -81,9 +96,9 @@ export interface HrFotaProbe {
   batteryPartner: number | null;
 }
 
-export interface HrFotaCompatibility {
+/** `reason` and `text` say why not. */
+export interface HrFotaCompatibility extends Partial<Refusal> {
   ok: boolean;
-  reason?: string;
 }
 
 export type HrFotaInput =
@@ -180,17 +195,16 @@ export type HrBoardVerdict =
    * - `not-hr`: a package is a catalog image for another product family, or one that
    *   is withheld.
    */
-  | {
+  | ({
       status: "blocked";
       /** - `other-family`: a catalog image for another HR board line (e.g. A5G on A6E). */
       kind: "two-boards" | "not-hr" | "other-family";
-      reason: string;
-    }
+    } & Refusal)
   /**
    * Studio cannot show that the package fits the connected board. The owner may still
    * proceed by typing `token`, which names the board they take responsibility for.
    */
-  | {
+  | ({
       status: "needs-confirmation";
       /**
        * - `other-board`: a catalog image for a board the earbuds do not report.
@@ -202,8 +216,7 @@ export type HrBoardVerdict =
       /** Board the package is known to be for (`other-board` only). */
       packageDeviceType: string | null;
       connectedDeviceType: string | null;
-      reason: string;
-    };
+    } & Refusal);
 
 /**
  * HR board line: the first three `VER=` / `deviceType` segments, e.g. `A5G_BY_G23` from
@@ -252,7 +265,7 @@ export function assessHrBoard(
       return {
         status: "blocked",
         kind: "not-hr",
-        reason: `This file is the catalog build "${foreign.label}", which is not firmware for HR earbuds. It cannot be flashed from the HR card.`,
+        ...refusal("flash.hr.notHr", { build: foreign.label }),
       };
     }
   }
@@ -270,7 +283,11 @@ export function assessHrBoard(
         return {
           status: "blocked",
           kind: "other-family",
-          reason: `This file is the catalog build "${known.label}" for ${known.deviceType}, a different board line from the earbuds (${connected}). It cannot be flashed onto them.`,
+          ...refusal("flash.hr.otherFamily", {
+            build: known.label,
+            fileBoard: known.deviceType,
+            earbudBoard: connected ?? connectedFamily,
+          }),
         };
       }
     }
@@ -295,7 +312,7 @@ export function assessHrBoard(
     return {
       status: "blocked",
       kind: "two-boards",
-      reason: `The loaded files are catalog builds for two different boards (${named.join(" and ")}). Load two files for the same board.`,
+      ...refusal("flash.hr.twoBoards", { first: named[0], second: named[1] }),
     };
   }
   const allKnown = boards.length > 0 && boards.every((b) => b !== null);
@@ -311,9 +328,9 @@ export function assessHrBoard(
       token: packageBoard,
       packageDeviceType: packageBoard,
       connectedDeviceType: connected,
-      reason: connected
-        ? `This is the catalog build for ${packageBoard}, but the earbuds report ${connected}.`
-        : `This is the catalog build for ${packageBoard}, and the earbuds did not report a board.`,
+      ...(connected
+        ? refusal("flash.hr.otherBoard", { fileBoard: packageBoard, earbudBoard: connected })
+        : refusal("flash.hr.boardNotReported", { fileBoard: packageBoard })),
     };
   }
   if (connected) {
@@ -323,7 +340,7 @@ export function assessHrBoard(
       token: connected,
       packageDeviceType: null,
       connectedDeviceType: connected,
-      reason: `This file is not a catalog build for ${connected}, and Studio cannot read which board it was built for.`,
+      ...refusal("flash.hr.unlisted", { earbudBoard: connected }),
     };
   }
   return {
@@ -332,8 +349,7 @@ export function assessHrBoard(
     token: HR_UNVERIFIED_BOARD_PHRASE,
     packageDeviceType: null,
     connectedDeviceType: null,
-    reason:
-      "The earbuds did not report a board and this file is not a catalog build, so nothing ties the two together.",
+    ...refusal("flash.hr.nothingKnown"),
   };
 }
 
@@ -380,10 +396,6 @@ export function getBullSuperOtaLookup(
   };
 }
 
-/** Shown when HR firmware updates are refused for a chip whose update method is unconfirmed. */
-export const HR_FOTA_UNCONFIRMED_MESSAGE =
-  "Firmware updates for this HR board are not supported yet: Studio hasn't confirmed its update protocol. Reading and settings still work.";
-
 /**
  * Which FOTA library an HR unit takes, or `null` to refuse flashing.
  *
@@ -419,16 +431,12 @@ export function checkHrFotaCompatibility(
   raceChipName?: string | null,
 ): HrFotaCompatibility {
   if (!pkg.sha256Valid) {
-    return {
-      ok: false,
-      reason:
-        "FOTA package failed SHA-256 verification — file may be corrupt or incomplete.",
-    };
+    return { ok: false, ...refusal("flash.file.damaged", {}, "SHA-256 mismatch") };
   }
   if (!pkg.isAirohaFotaCompatible) {
     return {
       ok: false,
-      reason: `Not a recognized Airoha FOTA package (target chip: ${pkg.targetChip ?? "unknown"}).`,
+      ...refusal("flash.hr.notFirmware", {}, `target chip: ${pkg.targetChip ?? "unknown"}`),
     };
   }
   // Hard block TigerBuilder / FlyCC builds (`V310.*` with YFY project code S865/S705/S605/F01).
@@ -439,13 +447,13 @@ export function checkHrFotaCompatibility(
   ) {
     return {
       ok: false,
-      reason: `Blocked: "${pkg.version}" is a TigerBuilder (FlyCC) build, not an HR (BullSuper) firmware. Flashing cross-vendor firmware will brick your earbuds.`,
+      ...refusal("flash.hr.tigerBuilder", { file: pkg.version }),
     };
   }
   if (pkg.targetBoard && /YFY/i.test(pkg.targetBoard)) {
     return {
       ok: false,
-      reason: `Blocked: package board "${pkg.targetBoard}" belongs to TigerBuilder (YFY), not HR (BullSuper).`,
+      ...refusal("flash.hr.tigerBuilder", { file: pkg.targetBoard }),
     };
   }
 
@@ -457,7 +465,14 @@ export function checkHrFotaCompatibility(
   ) {
     return {
       ok: false,
-      reason: `Chipset mismatch: package targets ${pkg.targetChip ?? pkg.chipFamily}, but your HR earbuds use ${raceChipName || hrChipModel} (${deviceFamily}).`,
+      ...refusal(
+        "flash.hr.otherChip",
+        {
+          fileChip: pkg.targetChip ?? pkg.chipFamily,
+          earbudChip: raceChipName || hrChipModel || deviceFamily,
+        },
+        deviceFamily,
+      ),
     };
   }
 
@@ -559,25 +574,25 @@ interface Partition1562Info {
   length: number;
 }
 
-function parse1562PartitionResp(payload: Uint8Array): Partition1562Info {
+function parse1562PartitionResp(payload: Uint8Array, name: EarbudName): Partition1562Info {
   // RespQueryPartitionInfo.extractRespPartitionInfo:
   // packet[6]=status, packet[7]=count, packet[8]=recipient, packet[9]=partId,
   // packet[10]=storageType, packet[11..14]=addr LE, packet[15..18]=len LE
   // (payload starts at packet[6])
   if (payload.length < 13) {
-    throw new Error(
-      `AB1562 partition query reply too short (${payload.length} bytes).`,
+    throw new FlashError(
+      "flash.badReply.both",
+      {},
+      `${name} earbud, query FOTA partition: ${payload.length} bytes`,
     );
   }
   const status = payload[0];
   if (status !== 0) {
-    throw new Error(
-      `AB1562 partition query rejected (status 0x${status.toString(16)}).`,
-    );
+    throw refusedStep(name, "Query FOTA partition", status);
   }
   const count = payload[1];
   if (count < 1) {
-    throw new Error("AB1562 earbuds reported zero FOTA partitions.");
+    throw new FlashError("flash.badReply.both", {}, `${name} earbud: no FOTA partitions`);
   }
   const dv = new DataView(
     payload.buffer,
@@ -610,7 +625,7 @@ export function requireCupPair(
     ? first[1] === second[1] && first[2][0].toUpperCase() !== second[2][0].toUpperCase()
     : !first && !second && a.version === b.version;
   if (!match || a.computedSha256 === b.computedSha256) {
-    throw new Error("H25 requires distinct left and right images from the same build. Nothing was written.");
+    throw new FlashError("flash.file.notAPair");
   }
 }
 
@@ -640,12 +655,7 @@ export async function flashYfy1562TwsFota(
   if (isDualCupProject(agentMatch.pkgProject) || isDualCupProject(partnerMatch.pkgProject)) {
     requireCupPair(agentPkg, partnerPkg);
   }
-  if (batteries.length === 0) {
-    throw new Error(
-      "Battery level could not be read. Nothing was written. Reconnect and try again.",
-    );
-  }
-  requireBatteryLevels(batteries, options.minBatteryPercent ?? 20, "earbuds");
+  requireBatteryLevels(batteries, options.minBatteryPercent ?? 20, "both");
   return flashHr1562TwsFota(race, agentData, partnerData, peer, {
     signal: options.signal,
     onProgress: options.onProgress,
@@ -656,12 +666,7 @@ export async function flashYfy1562TwsFota(
 }
 
 /** The other bud stopped answering, as opposed to answering with an error. */
-class PartnerLostError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "PartnerLostError";
-  }
-}
+class PartnerLostError extends FlashError {}
 
 /** How long to wait for the other bud to come back, and how often to ask. */
 const PARTNER_WAIT_MS = 120_000;
@@ -689,6 +694,7 @@ export async function flashHr1562TwsFota(
   options: {
     signal?: AbortSignal;
     onProgress: (p: FotaProgress) => void;
+    /** Names each earbud's record of an interrupted copy (`fotaResume.ts`). Never shown. */
     agentLabel?: string;
     partnerLabel?: string;
     /** The side `agentData` was picked for, when left and right get different files. */
@@ -697,7 +703,7 @@ export async function flashHr1562TwsFota(
 ): Promise<{
   agentPkg: FotaPackageInfo;
   partnerPkg: FotaPackageInfo;
-  commit: () => Promise<void>;
+  commit: () => Promise<InstallResult>;
 }> {
   const {
     signal,
@@ -705,28 +711,28 @@ export async function flashHr1562TwsFota(
     agentLabel = "first bud",
     partnerLabel = "second bud",
   } = options;
+  const [connectedBud, otherBud] = earbudNames(options.agentSide);
 
   const checkAbort = () => {
     if (signal?.aborted) {
-      throw new Error("Firmware update cancelled by user.");
+      throw new FlashError("flash.cancelled");
     }
   };
 
   onProgress({
     stage: "preflight",
     percent: 1,
-    message: "Verifying SHA-256 on HR FOTA package(s)…",
+    ...say("flash.checkingFile"),
   });
   const agentPkg = await parseFotaPackage(agentData);
   const partnerPkg =
     partnerData === agentData ? agentPkg : await parseFotaPackage(partnerData);
   if (!agentPkg.sha256Valid || !partnerPkg.sha256Valid) {
-    throw new Error("FOTA package failed SHA-256 verification.");
+    throw new FlashError("flash.file.damaged", {}, "SHA-256 mismatch");
   }
 
   // Match AB157x FOTA backoff so slow Windows RFCOMM links recover without spurious failure.
   const RETRY_WAITS_MS = [600, 2000, 5000, 9000];
-  const LINK_DROPPED_MSG = FOTA_LINK_DROPPED_MSG;
 
   // Confirm the partner link is live before touching agent flash (prevents wasting 5–7 min
   // flashing one bud when the partner relay already dropped before start).
@@ -740,7 +746,7 @@ export async function flashHr1562TwsFota(
   if (freshPeer) {
     activePeer = freshPeer;
   } else if (!race.transport.connected) {
-    throw new Error(LINK_DROPPED_MSG);
+    throw new FlashError("flash.linkDropped");
   }
   const partnerListed = freshPeer !== null;
 
@@ -769,7 +775,7 @@ export async function flashHr1562TwsFota(
   ): Promise<RaceFrame> => {
     checkAbort();
     if (!race.transport.connected) {
-      throw new Error(LINK_DROPPED_MSG);
+      throw new FlashError("flash.linkDropped");
     }
     const inner = buildRaceFrame(cmd, payload);
     const maxAttempts = isPartner ? 3 : 1;
@@ -777,7 +783,7 @@ export async function flashHr1562TwsFota(
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       checkAbort();
       if (!race.transport.connected) {
-        throw new Error(LINK_DROPPED_MSG);
+        throw new FlashError("flash.linkDropped");
       }
       try {
         if (isPartner) {
@@ -802,7 +808,7 @@ export async function flashHr1562TwsFota(
         lastErr = e;
         if (signal?.aborted) throw e;
         if (!race.transport.connected) {
-          throw new Error(LINK_DROPPED_MSG);
+          throw new FlashError("flash.linkDropped");
         }
         if (isPartner && e instanceof PartnerRelayRejectedError && attempt + 1 < maxAttempts) {
           await refreshPartnerPeer();
@@ -811,9 +817,12 @@ export async function flashHr1562TwsFota(
         break;
       }
     }
-    const why = lastErr instanceof Error ? lastErr.message : String(lastErr);
-    if (isPartner) throw new PartnerLostError(`${label}: ${why}`);
-    throw new Error(`${label}: ${why}`);
+    if (!isPartner) throw noAnswer(race.transport, connectedBud, label, lastErr);
+    throw new PartnerLostError(
+      `flash.noAnswer.${otherBud}`,
+      {},
+      `${label}: ${whyOf(lastErr)}`,
+    );
   };
 
   /**
@@ -821,17 +830,13 @@ export async function flashHr1562TwsFota(
    * bud" or "the other bud", so after a swap the file, its check and the commit would land on
    * different buds. The same question Airoha's own updater asks before it commits.
    */
-  const SWAPPED_MSG =
-    "The buds switched roles during the update, so Studio stopped. Nothing was installed. " +
-    "Take both buds out of the case, reconnect and start the update again.";
-  const UNSURE_MSG =
-    "Studio could not confirm that the same bud is still connected, so it stopped. Nothing was installed. " +
-    "Take both buds out of the case, reconnect and start the update again.";
+  const swapped = () => new FlashError("flash.swapped");
+  const unsure = () => new FlashError("flash.unsure");
   const leftAndRight = agentData !== partnerData;
   const readSide = async () => {
     const answer = await race.readAudioChannel(1500).catch(() => null);
     checkAbort();
-    if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+    if (!race.transport.connected) throw new FlashError("flash.linkDropped");
     return answer;
   };
   // With a left and a right file, one lost answer must not make the second-best source
@@ -842,14 +847,10 @@ export async function flashHr1562TwsFota(
       firstSide = (await readSide()) ?? firstSide;
     }
     if (!firstSide) {
-      throw new Error(
-        "Studio could not read which side is connected, so it can't tell which file goes where. Nothing was written. Take both buds out of the case, reconnect and try again.",
-      );
+      throw new FlashError("flash.sideUnknown");
     }
     if (options.agentSide && firstSide.side !== options.agentSide) {
-      throw new Error(
-        "The connected bud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
-      );
+      throw new FlashError("flash.sideChanged");
     }
   }
   let partnerWasLost = false;
@@ -864,11 +865,11 @@ export async function flashHr1562TwsFota(
       const now = await readSide();
       if (!now) continue;
       if (now.source === firstSide.source) {
-        if (now.side !== firstSide.side) throw new Error(SWAPPED_MSG);
+        if (now.side !== firstSide.side) throw swapped();
         return now.source;
       }
       if (leftAndRight && now.source === "0x0CD4") {
-        if (now.side !== firstSide.side) throw new Error(UNSURE_MSG);
+        if (now.side !== firstSide.side) throw unsure();
         return now.source;
       }
     }
@@ -884,14 +885,14 @@ export async function flashHr1562TwsFota(
     // 0xF2B5 is a stored setting, which can be the same on both buds. Look at the flash too.
     const agentHolds = (await holdsFile.agent?.()) ?? null;
     const partnerHolds = (await holdsFile.partner?.()) ?? null;
-    if (agentHolds === false || partnerHolds === false) throw new Error(SWAPPED_MSG);
+    if (agentHolds === false || partnerHolds === false) throw swapped();
     // A bud that was away can come back as the connected one: no answer is not enough then.
-    if (partnerWasLost && !fits && !agentHolds) throw new Error(UNSURE_MSG);
+    if (partnerWasLost && !fits && !agentHolds) throw unsure();
     return fits !== null || (leftAndRight && agentHolds === true);
   };
   /** Never write a left file to a bud that may be the right one. */
   const requireRightSide = async (): Promise<void> => {
-    if (leftAndRight && !(await requireSameBud())) throw new Error(UNSURE_MSG);
+    if (leftAndRight && !(await requireSameBud())) throw unsure();
   };
 
   /**
@@ -912,7 +913,7 @@ export async function flashHr1562TwsFota(
       return true;
     } catch {
       checkAbort();
-      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+      if (!race.transport.connected) throw new FlashError("flash.linkDropped");
       return false;
     }
   };
@@ -929,53 +930,54 @@ export async function flashHr1562TwsFota(
       onProgress({
         stage: "query-partition",
         percent: 50,
-        message: `The ${partnerLabel} lost its connection. Take both buds out of the case and keep them close together. Waiting for it to come back…`,
+        bud: 2,
+        ...say(`flash.away.${otherBud}`),
       });
       await new Promise((r) => setTimeout(r, PARTNER_POLL_MS));
       checkAbort();
-      if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
+      if (!race.transport.connected) throw new FlashError("flash.linkDropped");
     }
-    throw new Error(
-      `The ${partnerLabel} lost its connection and did not come back. Nothing was installed. ` +
-        "Take both buds out of the case and wait until Studio shows both batteries.",
-    );
+    throw new FlashError(`flash.gone.${otherBud}`);
   };
 
   if (!partnerListed && !(await partnerAnswers())) {
-    throw new Error(
-      "Both buds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
-    );
+    throw new FlashError("flash.needBoth");
   }
 
   const flashSingleSide = async (
     isPartner: boolean,
     data: Uint8Array,
-    budName: string,
+    unit: string,
     basePct: number,
     spanPct: number,
     allowResume = true,
   ): Promise<Partition1562Info> => {
-    onProgress({
+    const name = isPartner ? otherBud : connectedBud;
+    const report = (p: Omit<FotaProgress, "bud">) =>
+      onProgress({ ...p, bud: isPartner ? 2 : 1 });
+    report({
       stage: "query-partition",
       percent: basePct,
-      message: `Querying ${budName} FOTA flash partition…`,
+      ...sayWith("query partition", `flash.prepare.${name}`),
     });
     const partResp = await sendBudCmd(
       isPartner,
-      `Query ${budName} partition`,
+      `Query partition, ${name} earbud`,
       RACE_CMD.FOTA_PARTITION_INFO,
       new Uint8Array([0x01, 0xff, 0x00]),
       RACE_TYPE_INDICATION,
       5000,
     );
-    const part = parse1562PartitionResp(partResp.payload);
+    const part = parse1562PartitionResp(partResp.payload, name);
     if (part.storageType !== 1 && part.startAddr === 0) {
-      throw new Error(`${budName} reported an empty FOTA partition.`);
+      throw new FlashError("flash.badReply.both", {}, `${name} earbud: empty FOTA partition`);
     }
     const eraseLen = Math.ceil(data.length / SECTOR) * SECTOR;
     if (part.length > 0 && eraseLen > part.length) {
-      throw new Error(
-        `FOTA package (${data.length} B) exceeds ${budName} partition (${part.length} B).`,
+      throw new FlashError(
+        "flash.file.tooBig.both",
+        {},
+        `${name} earbud: ${data.length} of ${part.length} bytes`,
       );
     }
 
@@ -987,7 +989,6 @@ export async function flashHr1562TwsFota(
       signal,
       peer: isPartner ? () => activePeer : undefined,
       refreshPeer: isPartner ? refreshPartnerPeer : undefined,
-      linkDroppedMessage: LINK_DROPPED_MSG,
     });
     const who = isPartner ? "partner" : "agent";
     const holdsFirstPage = async () => {
@@ -995,45 +996,41 @@ export async function flashHr1562TwsFota(
       return got && pages[0].data.every((b, i) => got[i] === b);
     };
     let staged =
-      allowResume && mayResume(data, budName) ? await countStagedPages(pages, readPage) : 0;
+      allowResume && mayResume(data, unit) ? await countStagedPages(pages, readPage) : 0;
 
-    onProgress({
+    report({
       stage: "start-transaction",
       percent: basePct + 1,
-      message: `Starting AB1562 FOTA on ${budName}…`,
+      ...sayWith("AB1562, enter update mode", `flash.prepare.${name}`),
     });
     const startResp = await sendBudCmd(
       isPartner,
-      `Start FOTA on ${budName}`,
+      `Start FOTA, ${name} earbud`,
       RACE_CMD.FOTA_START,
       new Uint8Array([0x01, 0xff]),
       RACE_TYPE_INDICATION,
       5000,
     );
     if (startResp.payload.length > 0 && !is1562OkStatus(startResp.payload[0])) {
-      throw new Error(
-        `Start FOTA on ${budName} rejected (status 0x${startResp.payload[0].toString(16)}).`,
-      );
+      throw refusedStep(name, "Start FOTA", startResp.payload[0]);
     }
 
     const txResp = await sendBudCmd(
       isPartner,
-      `Start transaction on ${budName}`,
+      `Start transaction, ${name} earbud`,
       RACE_CMD.FOTA_START_TRANSACTION,
       new Uint8Array([0x01, part.recipient]),
       RACE_TYPE_INDICATION,
       5000,
     );
     if (txResp.payload.length > 0 && !is1562OkStatus(txResp.payload[0])) {
-      throw new Error(
-        `Start transaction on ${budName} rejected (status 0x${txResp.payload[0].toString(16)}).`,
-      );
+      throw refusedStep(name, "Start transaction", txResp.payload[0]);
     }
 
     // Unlock flash partition (0x0430: [count=1, recipient, storageType, 0=unlock])
     const unlockResp = await sendBudCmd(
       isPartner,
-      `Unlock flash on ${budName}`,
+      `Unlock flash, ${name} earbud`,
       RACE_CMD.STORAGE_LOCK_UNLOCK,
       new Uint8Array([0x01, part.recipient, part.storageType, 0x00]),
       RACE_TYPE_INDICATION,
@@ -1043,9 +1040,7 @@ export async function flashHr1562TwsFota(
       unlockResp.payload.length > 0 &&
       !is1562OkStatus(unlockResp.payload[0])
     ) {
-      throw new Error(
-        `Unlock flash on ${budName} rejected (status 0x${unlockResp.payload[0].toString(16)}).`,
-      );
+      throw refusedStep(name, "Unlock flash", unlockResp.payload[0]);
     }
 
     // Starting a transaction must not have cleared the staged pages: look again first.
@@ -1056,15 +1051,15 @@ export async function flashHr1562TwsFota(
       staged = 0;
     }
     let plan = planResume(pages, part.startAddr, sectors, staged);
-    if (!mayContinueFrom(data, budName, plan.firstPage)) {
+    if (!mayContinueFrom(data, unit, plan.firstPage)) {
       plan = planResume(pages, part.startAddr, sectors, 0);
     }
     const resumed = plan.firstPage > 0;
     if (resumed) {
-      onProgress({
+      report({
         stage: "start-transaction",
         percent: basePct + 1,
-        message: `${plan.keptPercent}% of this update is already on the ${budName}. Continuing from there…`,
+        ...say(`flash.resume.${name}`, { percent: plan.keptPercent }),
       });
     }
 
@@ -1072,8 +1067,8 @@ export async function flashHr1562TwsFota(
     const writeStartPct = basePct + 2 + eraseSpan;
     const writeSpan = Math.max(1, spanPct - eraseSpan - 5);
     let finishing = false;
-    const report: typeof onProgress = (p) => {
-      if (!finishing) onProgress(p);
+    const reportRange: typeof report = (p) => {
+      if (!finishing) report(p);
     };
     const writeRange = async (
       sectorFrom: number,
@@ -1100,19 +1095,22 @@ export async function flashHr1562TwsFota(
         for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
           if (attempt > 0) {
             if (!race.transport.connected) {
-              throw new Error(LINK_DROPPED_MSG);
+              throw new FlashError("flash.linkDropped");
             }
-            report({
+            reportRange({
               stage: "erase",
               percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
-              message: `Retrying ${budName} erase (${s + 1}/${sectors}, attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+              ...sayWith(`sector ${s + 1}/${sectors}, ${lastErr}`, `flash.busy.${name}`, {
+                attempt,
+                attempts: RETRY_WAITS_MS.length,
+              }),
             });
             await new Promise((r) => setTimeout(r, RETRY_WAITS_MS[attempt - 1]));
           }
           try {
             const resp = await sendBudCmd(
               isPartner,
-              `Erase ${budName} 0x${addr.toString(16)}`,
+              `Erase ${hexAddress(addr)}, ${name} earbud`,
               RACE_CMD.STORAGE_PARTITION_ERASE,
               erasePayload,
               RACE_TYPE_INDICATION,
@@ -1131,30 +1129,32 @@ export async function flashHr1562TwsFota(
               ok = true;
               break;
             }
-            lastErr = `status 0x${resp.payload[0].toString(16)}`;
+            lastErr = hexStatus(resp.payload[0]);
             unanswered = false;
           } catch (e) {
             if (signal?.aborted) throw e;
             if (!race.transport.connected) {
-              throw new Error(LINK_DROPPED_MSG);
+              throw new FlashError("flash.linkDropped");
             }
             unanswered = true;
-            lastErr = e instanceof Error ? e.message : String(e);
+            lastErr = whyOf(e);
           }
         }
         if (!ok) {
           checkAbort();
-          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
-          throw new (isPartner && unanswered ? PartnerLostError : Error)(
-            `Failed erasing ${budName} sector 0x${addr.toString(16)} (${lastErr}).`,
+          if (!race.transport.connected) throw new FlashError("flash.linkDropped");
+          throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
+            `flash.${unanswered ? "noAnswer" : "refused"}.${name}`,
+            {},
+            `Erase sector ${hexAddress(addr)} failed: ${lastErr}`,
           );
         }
         if (s % 8 === 0 || s + 1 === sectors) {
-          report({
+          reportRange({
             stage: "erase",
             percent:
               basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
-            message: `Erasing ${budName} staging flash (${s + 1}/${sectors})…`,
+            ...say(`flash.clear.${name}`, { done: s + 1, total: sectors }),
           });
         }
       }
@@ -1174,13 +1174,16 @@ export async function flashHr1562TwsFota(
         for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
           if (attempt > 0) {
             if (!race.transport.connected) {
-              throw new Error(LINK_DROPPED_MSG);
+              throw new FlashError("flash.linkDropped");
             }
-            report({
+            reportRange({
               stage: "program",
               percent:
                 writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
-              message: `Retrying ${budName} page ${i + 1}/${pages.length} (attempt ${attempt + 1}/${RETRY_WAITS_MS.length + 1})…`,
+              ...sayWith(`page ${i + 1}/${pages.length}, ${lastErr}`, `flash.busy.${name}`, {
+                attempt,
+                attempts: RETRY_WAITS_MS.length,
+              }),
               pagesWritten: i,
               pagesTotal: pages.length,
             });
@@ -1188,7 +1191,7 @@ export async function flashHr1562TwsFota(
           }
           checkAbort();
           if (!race.transport.connected) {
-            throw new Error(LINK_DROPPED_MSG);
+            throw new FlashError("flash.linkDropped");
           }
           try {
             const resp = isPartner
@@ -1235,38 +1238,37 @@ export async function flashHr1562TwsFota(
               ok = true;
               break;
             }
-            lastErr =
-              count === 0
-                ? "write queue full"
-                : `status 0x${resp.payload[0].toString(16)}`;
+            lastErr = count === 0 ? "write queue full" : hexStatus(resp.payload[0]);
             unanswered = false;
           } catch (e) {
             if (signal?.aborted) throw e;
             if (!race.transport.connected) {
-              throw new Error(LINK_DROPPED_MSG);
+              throw new FlashError("flash.linkDropped");
             }
             unanswered = true;
             if (isPartner && e instanceof PartnerRelayRejectedError) {
               await refreshPartnerPeer();
             }
-            lastErr = e instanceof Error ? e.message : String(e);
+            lastErr = whyOf(e);
           }
         }
         if (!ok) {
           checkAbort();
-          if (!race.transport.connected) throw new Error(LINK_DROPPED_MSG);
-          throw new (isPartner && unanswered ? PartnerLostError : Error)(
-            `Failed writing ${budName} page 0x${pg.addr.toString(16)} (${lastErr}).`,
+          if (!race.transport.connected) throw new FlashError("flash.linkDropped");
+          throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
+            `flash.${unanswered ? "noAnswer" : "refused"}.${name}`,
+            {},
+            `Write page ${hexAddress(pg.addr)} failed: ${lastErr}`,
           );
         }
         // Only of use on firmware that reads back what was just written.
         if (i === 0 && (await holdsFirstPage())) holdsFile[who] = holdsFirstPage;
         if (i % 16 === 0 || i + 1 === pages.length) {
-          report({
+          reportRange({
             stage: "program",
             percent:
               writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
-            message: `Writing ${budName} firmware (${i + 1}/${pages.length} pages)…`,
+            ...say(`flash.write.${name}`, { done: i + 1, total: pages.length }),
             pagesWritten: i + 1,
             pagesTotal: pages.length,
           });
@@ -1280,25 +1282,28 @@ export async function flashHr1562TwsFota(
       // matter which bud answered the reads above. The last sector alone can't prove that:
       // the S65 left and right packages end in the same 4 KB.
       const inFirstSector = pages.filter((p) => p.addr < part.startAddr + SECTOR).length;
-      onProgress({
+      report({
         stage: "program",
         percent: basePct + spanPct - 3,
-        message: `Finishing the ${budName} copy…`,
+        ...sayWith("first sector again, last", `flash.write.${name}`, {
+          done: pages.length,
+          total: pages.length,
+        }),
       });
       finishing = true;
       await writeRange(0, 1, 0, inFirstSector);
     }
 
     // Integrity check (`0x1C01`: [count=1, recipient, storageType])
-    onProgress({
+    report({
       stage: "integrity-check",
       percent: basePct + spanPct - 2,
-      message: `Verifying ${budName} staged firmware SHA-256…`,
+      ...say(`flash.verify.${name}`),
     });
     await requireSameBud();
     const checkResp = await sendBudCmd(
       isPartner,
-      `Verify ${budName} integrity`,
+      `Integrity check, ${name} earbud`,
       RACE_CMD.FOTA_INTEGRITY_CHECK,
       new Uint8Array([0x01, part.recipient, part.storageType]),
       RACE_TYPE_INDICATION,
@@ -1306,38 +1311,38 @@ export async function flashHr1562TwsFota(
     );
     if (checkResp.payload.length === 0 || checkResp.payload[0] !== 0) {
       if (resumed) {
-        rejectStagedCopy(data, budName);
+        rejectStagedCopy(data, unit);
         // A swap can be why the check failed.
         await requireSameBud();
-        onProgress({
+        report({
           stage: "start-transaction",
           percent: basePct,
-          message: `The continued copy on the ${budName} did not pass its check. Writing it again from the start…`,
+          ...say(`flash.again.${name}`),
         });
-        return flashSingleSide(isPartner, data, budName, basePct, spanPct, false);
+        return flashSingleSide(isPartner, data, unit, basePct, spanPct, false);
       }
-      throw new Error(
-        `${budName} rejected its staged firmware integrity check (status 0x${(checkResp.payload[0] ?? 0xff).toString(16)}).`,
+      throw new FlashError(
+        `flash.checkFailed.${name}`,
+        {},
+        `integrity check: ${hexStatus(checkResp.payload[0])}`,
       );
     }
 
     // An older complete package on the other bud passes the check too, if the buds swapped.
     await requireSameBud();
-    acceptStagedCopy(data, budName);
+    acceptStagedCopy(data, unit);
 
     // Write state `0x0311` (`785`, integrity verified — `0x1C06`: [count=1, recipient, 0x11, 0x03])
     const stateResp = await sendBudCmd(
       isPartner,
-      `Write ${budName} ready state`,
+      `Write ready state, ${name} earbud`,
       RACE_CMD.FOTA_WRITE_STATE,
       new Uint8Array([0x01, part.recipient, 0x11, 0x03]),
       RACE_TYPE_INDICATION,
       5000,
     );
     if (stateResp.payload.length > 0 && !is1562OkStatus(stateResp.payload[0])) {
-      throw new Error(
-        `Write state on ${budName} rejected (status 0x${stateResp.payload[0].toString(16)}).`,
-      );
+      throw refusedStep(name, "Write ready state", stateResp.payload[0]);
     }
 
     // Firmware may keep the ready state in the first page. The page says nothing after that.
@@ -1374,7 +1379,7 @@ export async function flashHr1562TwsFota(
   onProgress({
     stage: "ready-to-commit",
     percent: 98,
-    message: "Staged & verified on both HR buds. Committing…",
+    ...say("flash.ready.both"),
   });
 
   /** Last look before anything is installed. */
@@ -1383,35 +1388,37 @@ export async function flashHr1562TwsFota(
     const sure = await requireSameBud();
     if (sure && !partnerWasLost) return;
     // Roles may have moved, even there and back: let both buds check their copy again.
-    for (const [isPartner, part, label] of [
-      [false, agentPart, agentLabel],
-      [true, partnerPart, partnerLabel],
+    for (const [isPartner, part, name] of [
+      [false, agentPart, connectedBud],
+      [true, partnerPart, otherBud],
     ] as const) {
       const status = await sendBudCmd(
         isPartner,
-        `Verify ${label} integrity`,
+        `Last check before installing, ${name} earbud`,
         RACE_CMD.FOTA_INTEGRITY_CHECK,
         new Uint8Array([0x01, part.recipient, part.storageType]),
         RACE_TYPE_INDICATION,
         30000,
       ).then(
-        (r) => r.payload[0] ?? 0xff,
+        (r) => r.payload[0],
         async (e) => {
           checkAbort();
           // It passed once. That still counts if nothing went missing since.
           const missing = partnerWasLost || !race.transport.connected;
           if (!missing && (!isPartner || (await partnerAnswers()))) return 0;
-          throw new Error(
-            `The ${label} did not answer the last check before installing, so Studio stopped. Nothing was installed. ` +
-              "Take both buds out of the case, reconnect and start the update again.",
-            { cause: e },
+          throw noAnswer(
+            race.transport,
+            name,
+            "last check before installing",
+            e,
           );
         },
       );
       if (status !== 0) {
-        throw new Error(
-          `The ${label} did not pass the last check before installing, so Studio stopped. Nothing was installed. ` +
-            "Take both buds out of the case, reconnect and start the update again.",
+        throw new FlashError(
+          `flash.checkFailed.${name}`,
+          {},
+          `last check before installing: ${hexStatus(status)}`,
         );
       }
       checkAbort();
@@ -1428,10 +1435,10 @@ export async function flashHr1562TwsFota(
     onProgress({
       stage: "committing",
       percent: 99,
-      message: "Committing firmware on both buds — earbuds will reboot automatically…",
+      ...say("flash.installing.both"),
     });
     const COMMIT_WAIT_MS = 10 * 60_000;
-    const outcome = await new Promise<"rebooted" | Error>(
+    const outcome = await new Promise<InstallResult | FlashError>(
       (resolve) => {
         let settled = false;
         // A dropped link only means "rebooted into the new firmware" once both commit
@@ -1439,7 +1446,10 @@ export async function flashHr1562TwsFota(
         // decides what state the pair is in.
         let partnerCommit: "pending" | "writing" | "sent" = "pending";
         let agentCommit: "pending" | "writing" | "sent" = "pending";
-        const done = (v: "rebooted" | Error) => {
+        // Which earbuds answered that they accept it.
+        let partnerAccepted = false;
+        let agentAccepted = false;
+        const done = (v: InstallResult | FlashError) => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
@@ -1447,57 +1457,52 @@ export async function flashHr1562TwsFota(
           unsubDisc();
           resolve(v);
         };
-        const commitInterrupted = (cause?: unknown): Error => {
-          const why =
-            cause instanceof Error && cause.message ? ` (${cause.message})` : "";
-          if (agentCommit === "writing") {
-            return new Error(
-              `The connection dropped while the commit was being sent to the connected bud${why}. Studio cannot tell whether it arrived. Reconnect with both buds out of the case and check the installed version before doing anything else.`,
-            );
-          }
+        /** For the log. */
+        const sentSoFar = () =>
+          `${otherBud} earbud: ${partnerCommit}, ${connectedBud} earbud: ${agentCommit}`;
+        const commitInterrupted = (cause?: unknown): FlashError => {
+          const detail = cause ? `${sentSoFar()}; ${whyOf(cause)}` : sentSoFar();
+          if (agentCommit === "writing") return new FlashError("flash.commit.unknown", {}, detail);
           if (partnerCommit === "writing") {
-            return new Error(
-              `The connection dropped while the commit was being sent to the partner bud${why}. Studio cannot tell whether it arrived, and the connected bud was not committed. The two buds may now run different firmware. Reconnect with both buds out of the case and run the update again.`,
-            );
+            return new FlashError("flash.commit.oneUnknown", {}, detail);
           }
-          if (partnerCommit === "sent") {
-            return new Error(
-              `The connection dropped after the commit was sent to the partner bud but before it was sent to the connected bud${why}. The two buds may now run different firmware. Reconnect with both buds out of the case and run the update again.`,
-            );
-          }
-          return new Error(
-            `The connection dropped before the commit was sent${why}. The new firmware was not activated and the current firmware still runs. Reconnect and run the update again.`,
-          );
+          if (partnerCommit === "sent") return new FlashError("flash.commit.oneOnly", {}, detail);
+          return new FlashError("flash.commit.notSent", {}, detail);
         };
-        // At the deadline, say what was actually sent. No reply was seen either way, so
-        // none of these may claim that the earbuds accepted anything.
-        const commitTimedOut = (): Error => {
-          if (agentCommit === "sent") {
-            return new Error(
-              "Both commit commands were sent, but the earbuds did not reboot within 10 minutes and nothing confirmed the commit. Reconnect with both buds out of the case and check the installed version before doing anything else.",
-            );
-          }
-          const stuckOn =
-            agentCommit === "writing" ? "the connected bud" : "the partner bud";
-          return new Error(
-            `The commit for ${stuckOn} had still not left after 10 minutes. Studio cannot tell whether it arrived${agentCommit === "writing" ? "" : ", and the connected bud was not committed"}. Reconnect with both buds out of the case and check the installed version before doing anything else.`,
+        // At the deadline, say what was actually sent, and never that it was accepted.
+        const commitTimedOut = (): FlashError =>
+          new FlashError(
+            agentCommit === "sent"
+              ? "flash.commit.noRestartUnconfirmed.both"
+              : "flash.commit.stuck",
+            {},
+            sentSoFar(),
           );
-        };
         const timer = setTimeout(() => done(commitTimedOut()), COMMIT_WAIT_MS);
         const unsubDisc = race.transport.onDisconnect(() =>
-          done(agentCommit === "sent" ? "rebooted" : commitInterrupted()),
+          done(
+            agentCommit === "sent"
+              ? { outcome: partnerAccepted && agentAccepted ? "acknowledged" : "link-closed" }
+              : commitInterrupted(),
+          ),
         );
-        const commitRejected = (status: number): Error =>
-          new Error(
+        const commitRejected = (status: number): FlashError =>
+          new FlashError(
             status === 21
-              ? "Commit rejected: earbuds battery is too low."
-              : `Commit rejected by the earbuds (status 0x${status.toString(16)}).`,
+              ? "flash.commit.batteryLow.both"
+              : agentCommit === "pending"
+                ? "flash.commit.refused.both"
+                : "flash.commit.refusedOne",
+            {},
+            `${sentSoFar()}; ${hexStatus(status)}`,
           );
         const unsubFrame = race.onFrame((f) => {
           // The connected bud answers its own commit directly.
           if (f.cmd === RACE_CMD.FOTA_COMMIT) {
             if (f.payload.length > 0 && !is1562OkStatus(f.payload[0])) {
               done(commitRejected(f.payload[0]));
+            } else if (f.payload.length > 0 && f.type === RACE_TYPE_RESPONSE) {
+              agentAccepted = true;
             }
             return;
           }
@@ -1507,10 +1512,10 @@ export async function flashHr1562TwsFota(
           if (
             f.type === RACE_TYPE_INDICATION &&
             p.length >= 9 &&
-            (p[6] | (p[7] << 8)) === RACE_CMD.FOTA_COMMIT &&
-            !is1562OkStatus(p[8])
+            (p[6] | (p[7] << 8)) === RACE_CMD.FOTA_COMMIT
           ) {
-            done(commitRejected(p[8]));
+            if (is1562OkStatus(p[8])) partnerAccepted = true;
+            else done(commitRejected(p[8]));
             return;
           }
           // The connected bud refused to forward the partner's commit at all.
@@ -1522,9 +1527,7 @@ export async function flashHr1562TwsFota(
             agentCommit === "pending"
           ) {
             done(
-              new Error(
-                `The connected bud could not pass the commit on to the partner bud (relay status 0x${p[0].toString(16)}). Neither bud was committed and the current firmware still runs. Reconnect with both buds out of the case and run the update again.`,
-              ),
+              new FlashError("flash.commit.notPassedOn", {}, `relay ${hexStatus(p[0])}`),
             );
           }
         });
@@ -1540,7 +1543,7 @@ export async function flashHr1562TwsFota(
           new Uint8Array([0x01, agentPart.recipient]),
         );
         const requireLink = () => {
-          if (!race.transport.connected) throw new Error("link already closed");
+          if (!race.transport.connected) throw new FlashError("flash.linkDropped");
         };
         void (async () => {
           requireLink();
@@ -1558,12 +1561,15 @@ export async function flashHr1562TwsFota(
         })().catch((e) => done(commitInterrupted(e)));
       },
     );
-    if (outcome instanceof Error) throw outcome;
+    if (outcome instanceof FlashError) throw outcome;
     onProgress({
       stage: "complete",
       percent: 100,
-      message: "HR earbuds rebooted into the new firmware.",
+      ...say(
+        outcome.outcome === "acknowledged" ? "flash.done.both" : "flash.doneUnconfirmed.both",
+      ),
     });
+    return outcome;
   };
 
   return { agentPkg, partnerPkg, commit };
@@ -1627,29 +1633,29 @@ export async function flashHrTwsFota(
 ): Promise<{
   protocol: HrFotaProtocol;
   agentSide: "left" | "right" | null;
-  commit: () => Promise<void>;
+  commit: () => Promise<InstallResult>;
 }> {
   const { onProgress, signal, minBatteryPercent = 20, hrChipModel } = options;
 
   onProgress({
     stage: "preflight",
     percent: 0,
-    message: "Probing HR earbuds over Airoha RACE…",
+    ...sayWith("probe RACE", "flash.prepare.both"),
   });
   const probe =
     options.probe ?? (await probeHrRaceChannel(race, hrChipModel));
 
   // Before any other check or write: an unconfirmed update method is never tried.
   if (!probe.protocol) {
-    throw new Error(
-      `${HR_FOTA_UNCONFIRMED_MESSAGE} (Chip: ${probe.chipName ?? hrChipModel ?? "unknown"}.) Nothing was written.`,
+    throw new FlashError(
+      "flash.hr.notSupported",
+      {},
+      `chip: ${probe.chipName ?? hrChipModel ?? "unknown"}`,
     );
   }
 
   if (!probe.peer) {
-    throw new Error(
-      "Both earbuds must be out of the case and linked together before flashing HR firmware.",
-    );
+    throw new FlashError("flash.needBoth");
   }
 
   const effBattL = batteryLeft ?? hrProbeBatteryFor("left", probe);
@@ -1661,23 +1667,25 @@ export async function flashHrTwsFota(
       { label: "R", value: effBattR },
     ],
     minBatteryPercent,
-    "earbuds",
+    "both",
   );
 
+  const requireCompatible = (pkg: FotaPackageInfo) => {
+    const compat = checkHrFotaCompatibility(pkg, hrChipModel, probe.chipName);
+    if (!compat.ok) throw refusalError({ ...refusal("flash.hr.notFirmware"), ...compat });
+  };
   const requireBoardCleared = (pkgs: FotaPackageInfo[]) => {
     const gate = options.boardGate;
     if (!gate) {
-      throw new Error(
-        "HR flash refused: no board check was supplied for this package. Nothing was written.",
-      );
+      throw new FlashError("flash.hr.needsConfirmation", {}, "no board check was supplied");
     }
     const verdict = assessHrBoard(pkgs, gate);
-    if (verdict.status === "blocked") {
-      throw new Error(`${verdict.reason} Nothing was written.`);
-    }
+    if (verdict.status === "blocked") throw refusalError(verdict);
     if (!isHrBoardCleared(verdict, gate.confirmation)) {
-      throw new Error(
-        `${verdict.status === "needs-confirmation" ? verdict.reason : ""} A wrong HR build can leave the earbuds unusable, so this needs the typed board confirmation. Nothing was written.`.trim(),
+      throw new FlashError(
+        "flash.hr.needsConfirmation",
+        {},
+        verdict.status === "needs-confirmation" ? verdict.reason : undefined,
       );
     }
   };
@@ -1689,21 +1697,11 @@ export async function flashHrTwsFota(
 
   if (input.mode === "dual") {
     if (!probe.agentSide) {
-      throw new Error(
-        "Couldn't confirm which earbud is Left vs Right over RACE (0x0CD4 / NVKEY 0xF2B5). Dual L+R flashing was stopped for safety so Left/Right firmware cannot be swapped.",
-      );
+      throw new FlashError("flash.sideUnknown", {}, "0x0CD4 / NVKEY 0xF2B5");
     }
     const leftPkg = await parseFotaPackage(input.leftData);
     const rightPkg = await parseFotaPackage(input.rightData);
-    for (const [side, p] of [
-      ["Left", leftPkg],
-      ["Right", rightPkg],
-    ] as const) {
-      const compat = checkHrFotaCompatibility(p, hrChipModel, probe.chipName);
-      if (!compat.ok) {
-        throw new Error(`${side} package: ${compat.reason}`);
-      }
-    }
+    for (const pkg of [leftPkg, rightPkg]) requireCompatible(pkg);
     requireBoardCleared([leftPkg, rightPkg]);
     if (probe.agentSide === "right") {
       agentData = input.rightData;
@@ -1718,10 +1716,7 @@ export async function flashHrTwsFota(
     }
   } else {
     const pkg = await parseFotaPackage(input.data);
-    const compat = checkHrFotaCompatibility(pkg, hrChipModel, probe.chipName);
-    if (!compat.ok) {
-      throw new Error(compat.reason ?? "Incompatible HR FOTA package.");
-    }
+    requireCompatible(pkg);
     requireBoardCleared([pkg]);
     agentData = input.data;
     partnerData = input.data;
@@ -1754,6 +1749,7 @@ export async function flashHrTwsFota(
     onProgress,
     minBatteryPercent,
     partnerFotaData: partnerData,
+    agentSide: probe.agentSide,
     allowNonAB1571: true,
     // BullSuper packages carry no FlyCC project code; the HR board gate above replaces it.
     modelGate: "hr-board",
