@@ -17,7 +17,7 @@ import {
   parseFotaPackage,
   resolveDeviceChipFamily,
 } from "./fota";
-import { MESSAGES } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { resolveModel } from "../util";
 
 const base: YfyFlashPlanInput = {

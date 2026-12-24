@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES, type MessageKey } from "../i18n";
+import { I18nProvider, type MessageKey } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import {
   identityCheckFor,
   identityCheckRunning,

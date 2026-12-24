@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { MESSAGES } from "./i18n";
+import { MESSAGES } from "./testing/messages";
 import { COMMUNITY_FIRMWARES } from "./lib/models";
 import { parseTesterResult, TESTER_RESULT_KEEP_MS } from "./testerResultStore";
 

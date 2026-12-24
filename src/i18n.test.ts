@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  LOCALE_STORAGE_KEY,
-  MESSAGES,
-  detectInitialLocale,
-  translate,
-  type Locale,
-  type MessageKey,
-} from "./i18n";
+import { LOCALE_STORAGE_KEY, detectInitialLocale, translate, type Locale, type MessageKey } from "./i18n";
+import { LOCALE_IDS, matchLocale } from "./i18n/locales";
+import { MESSAGES } from "./testing/messages";
 
 function extractPlaceholders(s: string): string[] {
   const matches = s.match(/\{[a-zA-Z0-9_]+\}/g) ?? [];
@@ -15,28 +10,25 @@ function extractPlaceholders(s: string): string[] {
 
 describe("i18n dictionary & helpers", () => {
   const enKeys = Object.keys(MESSAGES.en) as MessageKey[];
-  const zhKeys = Object.keys(MESSAGES.zh) as MessageKey[];
 
-  it("has a non-empty zh translation for every en key (and matching key sets)", () => {
+  it.each(LOCALE_IDS)("%s has a text for every key, with the same placeholders", (locale) => {
     expect(enKeys.length).toBeGreaterThan(200);
-    expect(zhKeys.length).toBe(enKeys.length);
-
+    expect(Object.keys(MESSAGES[locale]).sort()).toEqual([...enKeys].sort());
     for (const key of enKeys) {
-      const enVal = MESSAGES.en[key];
-      const zhVal = MESSAGES.zh[key];
-      expect(typeof enVal, `en[${key}] should be a string`).toBe("string");
-      expect(enVal.trim().length, `en[${key}] should be non-empty`).toBeGreaterThan(0);
-      expect(typeof zhVal, `zh[${key}] should be a string`).toBe("string");
-      expect(zhVal.trim().length, `zh[${key}] should be non-empty`).toBeGreaterThan(0);
+      const text = MESSAGES[locale][key];
+      expect(typeof text, `${locale}[${key}] should be a string`).toBe("string");
+      expect(text.trim().length, `${locale}[${key}] should be non-empty`).toBeGreaterThan(0);
+      expect(extractPlaceholders(text), `Placeholder mismatch for "${key}"`).toEqual(
+        extractPlaceholders(MESSAGES.en[key]),
+      );
     }
   });
 
-  it("preserves interpolation placeholders identically between en and zh", () => {
-    for (const key of enKeys) {
-      const enParams = extractPlaceholders(MESSAGES.en[key]);
-      const zhParams = extractPlaceholders(MESSAGES.zh[key]);
-      expect(zhParams, `Placeholder mismatch for key "${key}"`).toEqual(enParams);
-    }
+  it("matches browser languages to the ones we have", () => {
+    expect(matchLocale("zh-Hant-TW")).toBe("zh");
+    expect(matchLocale("EN-gb")).toBe("en");
+    expect(matchLocale("xx")).toBeNull();
+    expect(matchLocale("")).toBeNull();
   });
 
   it("interpolates parameters and falls back cleanly on unknown locale or key", () => {

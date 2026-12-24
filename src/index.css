@@ -850,6 +850,19 @@ body::before {
   animation: stripes 0.9s linear infinite;
 }
 
+/* A section whose code is still loading. */
+.skeleton {
+  animation: skeleton-breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes skeleton-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

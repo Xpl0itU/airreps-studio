@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES } from "../i18n";
+import { I18nProvider } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import fs from "node:fs";
 import { confirmationKey, planYfyFlash } from "./flashGates";
 import { checkFotaProjectMatch, parseFotaPackage } from "./fota";

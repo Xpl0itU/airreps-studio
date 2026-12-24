@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Boxes,
   CircleCheck,
@@ -23,18 +23,13 @@ import { ConnectPanel } from "./components/ConnectPanel";
 import { DeviceHero } from "./components/DeviceHero";
 import { SetupGuide } from "./components/SetupGuide";
 import { AppleModeHint } from "./components/AppleModeHint";
-import { ModelsDrawer } from "./components/ModelsDrawer";
-import { QcCardModal } from "./components/QcCard";
 import { TesterResultReminder } from "./components/TesterResultReminder";
 import { EmptyState, type IconType } from "./components/ui";
-import { ControlsTab } from "./tabs/ControlsTab";
-import { IdentityTab } from "./tabs/IdentityTab";
-import { EqTab } from "./tabs/EqTab";
-import { FirmwareTab } from "./tabs/FirmwareTab";
-import { LabTab } from "./tabs/LabTab";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { lazyView, preloadViewsWhenIdle } from "./lazyView";
 import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
-import { LanguageToggle, useI18n, type MessageKey } from "./i18n";
+import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { registerWebMcpTools } from "./lib/webmcp";
 import {
   ReportFooterLink,
@@ -43,6 +38,14 @@ import {
   ReportThisButton,
 } from "./report/ReportDialog";
 import { APP_COMMIT, APP_VERSION } from "./report/config";
+
+const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.ControlsTab));
+const IdentityTab = lazyView(() => import("./tabs/IdentityTab").then((m) => m.IdentityTab));
+const EqTab = lazyView(() => import("./tabs/EqTab").then((m) => m.EqTab));
+const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab));
+const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
+const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
+const QcCardModal = lazyView(() => import("./components/QcCard").then((m) => m.QcCardModal));
 
 const TABS: Record<
   TabId,
@@ -149,7 +152,7 @@ function Header() {
           <span className="hidden min-[420px]:inline sm:hidden">{t("header.modelsShort")}</span>
         </button>
         <ReportHeaderButton />
-        <LanguageToggle />
+        <LanguageMenu />
       </div>
     </header>
   );
@@ -290,6 +293,16 @@ function MobileTabBar() {
   );
 }
 
+/** Holds the space of a section for the moment its code takes to arrive. */
+function TabSkeleton() {
+  return (
+    <div aria-hidden="true" className="grid gap-6">
+      <div className="card skeleton h-56" />
+      <div className="card skeleton h-72" />
+    </div>
+  );
+}
+
 function TabPanel() {
   const { tab, session } = useSession();
   const { t } = useI18n();
@@ -326,7 +339,9 @@ function TabPanel() {
       aria-label={tab === "lab" ? t("tabs.lab") : undefined}
       key={tab}
     >
-      {content}
+      <ErrorBoundary resetKey={tab} connected={!!session && session.kind !== "demo"}>
+        <Suspense fallback={<TabSkeleton />}>{content}</Suspense>
+      </ErrorBoundary>
     </div>
   );
 }
@@ -390,9 +405,23 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
   );
 }
 
+/** Loads a drawer or dialog the first time it opens, then keeps it for its closing animation. */
+function OnceOpened({ open, children }: { open: boolean; children: ReactNode }) {
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) setOpened(true);
+  if (!opened) return null;
+  return (
+    <ErrorBoundary resetKey={String(open)}>
+      <Suspense fallback={null}>{children}</Suspense>
+    </ErrorBoundary>
+  );
+}
+
 function Shell() {
   const {
     session,
+    modelsOpen,
+    qcOpen,
     setTab,
     tab,
     fotaLock,
@@ -433,6 +462,7 @@ function Shell() {
     });
     return () => reg.cleanup();
   }, []);
+  useEffect(preloadViewsWhenIdle, []);
   const home = !session && tab === "controls";
   return (
     <>
@@ -446,9 +476,11 @@ function Shell() {
           )}
         >
           <TesterResultReminder />
-          {session ? <DeviceHero /> : <ConnectPanel />}
-          {session && <AppleModeHint />}
-          {session && <SetupGuide />}
+          <ErrorBoundary resetKey={String(session?.id)} connected={!!session && session.kind !== "demo"}>
+            {session ? <DeviceHero /> : <ConnectPanel />}
+            {session && <AppleModeHint />}
+            {session && <SetupGuide />}
+          </ErrorBoundary>
           {home ? (
             <div className="sm:hidden">
               <OfflineTools />
@@ -511,8 +543,12 @@ function Shell() {
           <MobileTabBar />
         </>
       )}
-      <ModelsDrawer />
-      <QcCardModal />
+      <OnceOpened open={modelsOpen}>
+        <ModelsDrawer />
+      </OnceOpened>
+      <OnceOpened open={qcOpen}>
+        <QcCardModal />
+      </OnceOpened>
       <ReportHost />
       <Toasts aboveTabBar={!home} />
     </>

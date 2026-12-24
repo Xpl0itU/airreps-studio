@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { I18nProvider, MESSAGES, type MessageKey } from "../i18n";
+import { I18nProvider, type MessageKey } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import {
   PostFlashChecklist,

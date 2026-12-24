@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES, type Locale } from "../i18n";
+import { I18nProvider, type Locale } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { SessionProvider } from "../session";
 import { FirmwareTab } from "./FirmwareTab";
 

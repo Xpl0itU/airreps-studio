@@ -5,7 +5,8 @@ import { DemoTransport } from "./transport";
 import { PeqController } from "./peq";
 import { YfyDevice } from "./yfy";
 import { loadIdentity, rememberIdentity } from "./identityGuard";
-import { MESSAGES, type MessageKey } from "../i18n";
+import { type MessageKey } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { parseYfyCheckDevice, parseYfySettings, YFY_SETTING_ID, type YfySettings } from "./yfy";
 import {
   backupSettingsFromCurrent,

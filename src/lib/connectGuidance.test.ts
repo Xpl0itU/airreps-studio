@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MESSAGES, translate, type MessageKey } from "../i18n";
+import { translate, type MessageKey } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import {
   bareNumericRejectionCode,
   IOS_CONNECT_PREP,

@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES } from "../i18n";
+import { I18nProvider } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { RaceClient } from "../lib/race";
 import { DemoTransport } from "../lib/transport";
 import { YfyDevice } from "../lib/yfy";

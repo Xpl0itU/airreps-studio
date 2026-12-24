@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES } from "./i18n";
+import { I18nProvider } from "./i18n";
+import { MESSAGES } from "./testing/messages";
 import { isCatalogEntryCompatible } from "./lib/fota";
 import { checkHuilianSafetyGates, parseHuilianUpPackage } from "./lib/huilianFota";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./lib/models";
