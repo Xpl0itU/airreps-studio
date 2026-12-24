@@ -14,7 +14,8 @@ type Events = Pick<EventTarget, "addEventListener" | "removeEventListener">;
  * Calls `onReturn` when someone comes back to the page: the window gets focus, the page becomes
  * visible, or the pointer or a key is used again after a pause. That last one covers people who
  * changed something on their phone while Studio stayed open next to them, and iOS panels such as
- * Control Center, which don't hide the page. At most one call every `AWAY_MS`.
+ * Control Center, which don't hide the page. At most one call every `AWAY_MS`, except that coming
+ * back to a page that was hidden always counts: a setting may have changed in the meantime.
  */
 export function watchReturn(
   onReturn: () => void,
@@ -29,6 +30,7 @@ export function watchReturn(
     if (doc.visibilityState === "hidden") {
       clearTimeout(timer);
       timer = undefined;
+      lastCall = -Infinity;
       return;
     }
     if (timer !== undefined || t - lastCall < AWAY_MS) return;

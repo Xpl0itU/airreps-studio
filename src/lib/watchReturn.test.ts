@@ -59,6 +59,36 @@ describe("watchReturn", () => {
     expect(s.onReturn).toHaveBeenCalledTimes(1);
   });
 
+  it("reads again after every hide, also when the last read was seconds ago", () => {
+    const s = setup();
+    s.win("focus");
+    s.wait(1_000);
+    expect(s.onReturn).toHaveBeenCalledTimes(1);
+    s.visibility("hidden");
+    s.wait(2_000);
+    s.visibility("visible");
+    s.wait(SETTLE_MS);
+    expect(s.onReturn).toHaveBeenCalledTimes(2);
+    // Focus alone, without having been hidden, stays limited.
+    s.win("focus");
+    s.wait(SETTLE_MS);
+    expect(s.onReturn).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not pile up reads when the page is hidden and shown quickly", () => {
+    const s = setup();
+    for (let i = 0; i < 40; i++) {
+      s.visibility("hidden");
+      s.wait(100);
+      s.visibility("visible");
+      s.win("focus");
+      s.win("pointerdown");
+      s.wait(100);
+    }
+    s.wait(SETTLE_MS);
+    expect(s.onReturn).toHaveBeenCalledTimes(1);
+  });
+
   it("calls on the first touch, mouse move or key after a pause, not while someone is active", () => {
     const s = setup();
     for (let i = 0; i < 50; i++) {
