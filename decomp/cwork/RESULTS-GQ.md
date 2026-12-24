@@ -434,9 +434,28 @@ box.
 **Verdict: keep stock glibc.** Neither allocator is
 adopted; no preload wrapper ships.
 
-## §7 Item 7 — IPC reality check
+## §7 Item 7 — IPC reality check: measured, closed, no change
 
-(pending)
+Method: a proxy on the real client→daemon pipes during
+live chain calls, comparing each job's round-trip wall
+against the daemon's self-reported `elapsed_ms` (the
+difference is serialisation + IPC + client parse):
+
+| job kind | request | wall | daemon | overhead | share |
+|---|---|---|---|---|---|
+| semantic (128 cases) | ~0.4 KB | 11,540.8 ms | 11,540.5 ms | 0.20 ms | 0.00% |
+| cover (128 seeds) | ~18.9 KB | 803.8 ms | 803.2 ms | 0.65 ms | 0.08% |
+| pair (1 case) | ~131.6 KB | 102.6 ms | 102.3 ms | 0.35 ms | 0.34% |
+
+The pair job is the one bytes-in-JSON case the research
+warns about — the 64 KB formed scratch travels as
+~131 KB of hex per case — and even it costs 0.35 ms of
+a 102 ms job. The research arithmetic holds at these
+job sizes: JSON IPC is noise. The ordered fixes
+(ids/seeds, diffs, batching) would chase under 0.4% and
+are NOT applied; batching pair jobs remains the named
+lever if per-case job times ever fall toward the
+millisecond floor. **Item closed on measurement.**
 
 ## §8 Final table
 
