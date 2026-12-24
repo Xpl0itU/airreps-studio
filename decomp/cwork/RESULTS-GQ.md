@@ -459,4 +459,49 @@ millisecond floor. **Item closed on measurement.**
 
 ## §8 Final table
 
-(pending)
+Closing run, gn_e2e method (verify stage exactly as the
+chain runs it, 6 adjudicated records, both sides in one
+process run, all agree=True):
+
+| record | Python | Rust (post-GQ) |
+|---|---|---|
+| 0x0828e88e | 55.2 s | 27.3 s (cold) |
+| 0x082ba8f8 | 62.6 s | 11.7 s |
+| 0x082d9650 | 56.3 s | 4.3 s |
+| 0x082eb4c8 | 54.4 s | 4.2 s |
+| 0x081cb500 | 56.6 s | 4.4 s |
+| 0x081cba16 | 58.2 s | 4.5 s |
+
+Era table (steady-state per-record medians, standard
+sample):
+
+| build | s/record | vs Python |
+|---|---|---|
+| Python chain (original) | 73.3–78.6 (~75.7) | 1× |
+| Rust post-GN (fresh instances) | 26.3–42.3 (~27.8) | ~2.7× |
+| Rust post-GQ (pooled), normal band | 10.6–15.9 (~11.8) | ~6.4× |
+| Rust post-GQ, fast band (closing run) | 4.2–11.7 | ~13× within-run |
+
+The fast band is the §5 box-state artefact, now seen
+often enough to report as a band rather than an
+anomaly: it is daemon-specific (the Python side of the
+same closing run improved only ~1.3× over its morning
+baseline, the daemon side ~2.7× over its normal band),
+it never changes a verdict, and its mechanism was not
+isolated on this contended box. The conservative claim
+of record is the normal band: **pooling takes the
+verify stage from ~27.8 to ~11.8 s/record (~2.4× over
+post-GN, ~6.4× over Python)**, with the fast band as
+observed upside under lower contention.
+
+## Summary of verdicts
+
+| item | verdict |
+|---|---|
+| 1 mapping layout + TB discipline | kept (correctness; largest-first order, no per-job flush; no delta claimed) |
+| 2 instance pooling | KEPT — manual reset discipline (CoW contexts abandoned on the 2.1.4 MEM_INVALID segfault evidence); full parity campaign green; ~2.4× |
+| 3 hook audit | nothing convertible — CODE hooks are the execution model; count costs exactly a hook (5.3 ns/insn), body free |
+| 4 mem_map_ptr | dropped on measurement (setup is ~0.5 ms of a ~10 ms run; readback fork not worth a second campaign) |
+| 5 build config | unchanged — features already minimal; target-cpu indistinguishable; PGO W1 works, no gain, not adopted; BOLT skipped as researched |
+| 6 allocators | none adopted — mimalloc/snmalloc slower on the bench, RSS +2% e2e |
+| 7 IPC | closed on measurement — overhead ≤0.34% on every job kind |
