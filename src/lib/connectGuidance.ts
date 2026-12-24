@@ -253,8 +253,9 @@ export function classifyConnectError(
  */
 export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosNoSystemLink",
-  "guide.iosDisconnectFirst",
+  "guide.iosCaseFirst",
   "guide.iosPickName",
+  "guide.iosDisconnectNext",
   "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
 ];
@@ -562,9 +563,9 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
             : "guide.blePickerSummary",
         steps: dedupe([
           ...mobilePrep,
-          // iOS already says to pick the named row.
+          // iOS already says to pick the named row and to use the open case.
           ...(ios ? [] : (["guide.bleStepName"] as MessageKey[])),
-          "guide.bleStepPairingMode",
+          ...(ios ? [] : (["guide.bleStepPairingMode"] as MessageKey[])),
           "guide.bleStepChipsets",
           ...serialAlt,
         ]),
@@ -592,7 +593,8 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         title: "connect.couldntConnect",
         summary: "guide.handshakeSummary",
         steps: [
-          i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
+          // On an iPhone the case is where they connect, so don't send people out of it here.
+          ios ? "guide.iosPickName" : i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
           closeApps,
           "guide.bleKeepClose",
           ...serialAlt,
@@ -638,10 +640,11 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
             : "guide.genericSummary",
         steps: ios
           ? [
-              // One consistent route: out of the case and disconnected in iOS. Pairing mode
-              // (in the case, lid open) is the opposite and stays out of this list.
-              "guide.iosDisconnectFirst",
+              // In the case with the lid open first: the only route an owner has found to work
+              // again and again (#60). Out of the case and disconnected in iOS is the second try.
+              "guide.iosCaseFirst",
               "guide.iosPickName",
+              "guide.iosDisconnectNext",
               closeApps,
               "guide.bleKeepClose",
               "guide.iosUseComputer",

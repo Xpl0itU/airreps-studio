@@ -31,16 +31,16 @@ export const IOS_CHECKLIST: ReadonlyArray<{
     bodyKey: "connect.iosTileGenuineBody",
   },
   {
-    icon: BluetoothOff,
-    tone: "hl",
-    titleKey: "connect.iosTileDisconnectTitle",
-    bodyKey: "connect.iosTileDisconnectBody",
-  },
-  {
     icon: ListChecks,
     tone: "tb",
     titleKey: "connect.iosTilePickTitle",
     bodyKey: "connect.iosTilePickBody",
+  },
+  {
+    icon: BluetoothOff,
+    tone: "hl",
+    titleKey: "connect.iosTileDisconnectTitle",
+    bodyKey: "connect.iosTileDisconnectBody",
   },
 ];
 

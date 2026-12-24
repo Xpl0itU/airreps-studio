@@ -528,7 +528,7 @@ function bleRetryHint(os: HostOs): string {
   return os === "macos"
     ? "On macOS, some AB1562AE units (like Pro 2 V5.2 TB) stall inside Web Bluetooth gatt.connect(); Connect via macOS Bridge avoids this. To retry BLE, first disconnect the earbuds in macOS Bluetooth settings or open the case in pairing mode."
     : os === "ios"
-      ? "Take both earbuds out of the case, disconnect them in iOS Settings → Bluetooth (tap ⓘ), then retry."
+      ? "Put both earbuds in the case with the lid open, then retry. Still nothing? Take them out and disconnect them in iOS Settings → Bluetooth (tap ⓘ)."
       : os === "android" && checkWebSerialSupport().supported
         ? "On Android, connect the earbuds in the phone’s Bluetooth settings and use Connect earbuds instead of BLE."
         : "Put the earbuds in pairing mode (both buds in the case, lid open) or disconnect them in this device’s Bluetooth settings, then retry.";

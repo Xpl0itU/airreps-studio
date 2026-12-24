@@ -286,8 +286,11 @@ const EN = {
     "On iPhone and iPad only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
   "guide.iosNoSystemLink":
     "This page can’t use the iPhone’s own connection to the earbuds. Bluefy has to reach them separately, over Bluetooth LE.",
-  "guide.iosDisconnectFirst":
-    "Take the earbuds out of the case, then disconnect them in iOS Settings → Bluetooth (tap ⓘ, then Disconnect) before you tap Connect.",
+  // #60, comment 8022719830: worn and connected they are almost never found, in the case they are.
+  "guide.iosCaseFirst":
+    "Put both earbuds in the case and leave the lid open before you tap Connect. While you wear them, Bluefy often can’t find them.",
+  "guide.iosDisconnectNext":
+    "Still nothing? Take them out of the case, disconnect them in iOS Settings → Bluetooth (tap ⓘ, then Disconnect), and try again.",
   "guide.iosPickName":
     "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
   "guide.iosHrComputer":
@@ -299,7 +302,7 @@ const EN = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome and Firefox on iPhone and iPad have no Bluetooth at all. Only Bluefy does.",
   "guide.iosNothingFoundSummary":
-    "Bluefy closed its list without finding earbuds it could use. On iPhone and iPad this usually means the earbuds are still connected to the phone or in the case, so they can’t be reached over Bluetooth LE.",
+    "Bluefy closed its list without finding earbuds it could use. On iPhone and iPad this often happens while the earbuds are being worn and connected to the phone.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
   "connect.findBuds": "Find my earbuds",
   "connect.filteredHint": "Lists only devices that look like earbuds.",
@@ -310,12 +313,12 @@ const EN = {
   "connect.iosBluefyBody":
     "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it for controls and EQ (TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet). Firmware updates require Chrome or Edge on a computer.",
   "connect.iosCopyLink": "Copy link",
-  "connect.iosTileBudsTitle": "Earbuds out",
-  "connect.iosTileBudsBody": "Both out of the case",
+  "connect.iosTileBudsTitle": "Earbuds in the case",
+  "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
   "connect.iosTileGenuineBody": "Genuine AirPods in their case",
-  "connect.iosTileDisconnectTitle": "Disconnect in iOS",
-  "connect.iosTileDisconnectBody": "Settings → Bluetooth → ⓘ → Disconnect",
+  "connect.iosTileDisconnectTitle": "Still nothing?",
+  "connect.iosTileDisconnectBody": "Take them out, then Settings → Bluetooth → ⓘ → Disconnect",
   "connect.iosTilePickTitle": "Pick the right row",
   "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
   "connect.iosWhy": "Why these steps?",
@@ -507,9 +510,9 @@ const EN = {
   "controls.windNoise": "Wind Noise Reduction",
   "controls.windNoiseDesc": "Cuts wind rumble on the outer mics.",
   "controls.conversationAwareness": "Conversation Awareness",
-  // The iPhone isn't told about a change made here (#65, comment 8020427238).
+  // Neither side learns about the other's change, not even after a reconnect (#74).
   "controls.conversationAwarenessDesc":
-    "Lowers media when you start talking. If you change it here, the iPhone may still show the old setting.",
+    "Lowers media when you start talking. The iPhone has its own switch for this, and neither one shows a change made with the other.",
   "controls.conversationAwarenessHlDesc":
     "Lowers media and boosts voices when you start talking.",
   "controls.conversationAwarenessHrDesc": "Lower media when you speak.",
@@ -2448,8 +2451,10 @@ const ZH: Record<MessageKey, string> = {
     "在 iPhone 和 iPad 上只有 Bluefy 浏览器可以使用蓝牙，Safari 和 Chrome 都不行。",
   "guide.iosNoSystemLink":
     "此页面无法使用 iPhone 自身与耳机的连接。Bluefy 必须另外通过低功耗蓝牙 (BLE) 连接耳机。",
-  "guide.iosDisconnectFirst":
-    "先把耳机从充电盒中取出，然后在 iOS 设置 → 蓝牙中断开耳机（点 ⓘ，再点“断开连接”），再点“连接”。",
+  "guide.iosCaseFirst":
+    "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。佩戴时 Bluefy 往往找不到耳机。",
+  "guide.iosDisconnectNext":
+    "仍然不行？请把耳机从充电盒中取出，在 iOS 设置 → 蓝牙中断开耳机（点 ⓘ，再点“断开连接”），然后重试。",
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
@@ -2460,7 +2465,7 @@ const ZH: Record<MessageKey, string> = {
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
-    "Bluefy 关闭了列表，没有找到可用的耳机。在 iPhone 和 iPad 上，这通常表示耳机仍连接着手机或还在充电盒里，因此无法通过低功耗蓝牙 (BLE) 连接。",
+    "Bluefy 关闭了列表，没有找到可用的耳机。在 iPhone 和 iPad 上，这种情况常发生在正佩戴耳机并连接着手机时。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
   "connect.findBuds": "查找我的耳机",
   "connect.filteredHint": "列表只显示看起来像耳机的设备。",
@@ -2471,12 +2476,12 @@ const ZH: Record<MessageKey, string> = {
   "connect.iosBluefyBody":
     "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接以使用控制与均衡器（悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试）。固件更新需要在电脑上使用 Chrome 或 Edge。",
   "connect.iosCopyLink": "复制链接",
-  "connect.iosTileBudsTitle": "取出耳机",
-  "connect.iosTileBudsBody": "左右耳都从充电盒取出",
+  "connect.iosTileBudsTitle": "耳机放入充电盒",
+  "connect.iosTileBudsBody": "左右耳都放入，盒盖打开",
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
   "connect.iosTileGenuineBody": "把正品 AirPods 放回充电盒",
-  "connect.iosTileDisconnectTitle": "在 iOS 中断开",
-  "connect.iosTileDisconnectBody": "设置 → 蓝牙 → ⓘ → 断开连接",
+  "connect.iosTileDisconnectTitle": "仍然不行？",
+  "connect.iosTileDisconnectBody": "取出耳机，再到 设置 → 蓝牙 → ⓘ → 断开连接",
   "connect.iosTilePickTitle": "选对那一行",
   "connect.iosTilePickBody": "不是 Sonos、手机或正品 AirPods",
   "connect.iosWhy": "为什么要这样做？",
@@ -2668,7 +2673,7 @@ const ZH: Record<MessageKey, string> = {
   "controls.windNoiseDesc": "抑制外部麦克风采集的风声轰鸣。",
   "controls.conversationAwareness": "对话感知",
   "controls.conversationAwarenessDesc":
-    "检测到你开口说话时自动降低媒体音量。在这里更改后，iPhone 上可能仍显示旧的状态。",
+    "检测到你开口说话时自动降低媒体音量。iPhone 有自己的开关，任何一方都不会显示在另一方所做的更改。",
   "controls.conversationAwarenessHlDesc":
     "说话时自动降低媒体音量并增强对方人声。",
   "controls.conversationAwarenessHrDesc": "检测到说话时自动压低媒体音量。",
