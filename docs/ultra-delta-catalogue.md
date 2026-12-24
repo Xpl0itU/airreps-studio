@@ -1053,3 +1053,203 @@ adopted, deliberately kept-ours, or catalogued with a named
 revisit condition. The only residue is cosmetic — the (S)
 field labels in our module — which belongs to the cleanup
 pass, not to an implementation task.
+
+## 16. Addendum (2026-12-24): ULTRA v1.8.0 Test 1 — Studio v1.17.1
+
+Upstream Studio v1.17.1 (fork merge `9fd89f36`) adds ULTRA
+**v1.8.0 Test 1** for S865 only, as a tester package
+("testers wanted"; the catalog entry records it had never
+run on real earbuds when added). Measured with the repo
+unpacker; the package (whole-file SHA-256
+`0f8a1a067f21837c1894e274e8042b2ee6ea7ee741f62a8161452a7cacbdab1e`,
+1,616,128 B; in-tree copy
+`public/firmware/V310.1.865.10_ultra_v1.8.0_TEST1_fota.bin`)
+decrypts and verifies end to end: header SHA-256
+(`788f82d29a00b65fb585c2f7f0fade5b8bc1e2a96d990b59c88fbc7d5173b926`)
+and every per-segment SHA-256 valid after decryption.
+Identity is from the package itself, not the catalog text:
+header TLV 0x0013 reads `V310.1.865.10.ULTRA.v1.8T1` and the
+target-chip TLV reads `AB1571AM_Earbuds` — S865 /
+AB1571AM. The mover table is identical to v1.7.0's. The
+catalog block (`S865_ULTRA_V180_TEST1_BUILD`) carries the
+file, header and CM4 hashes separately, as with v1.6.0 and
+v1.7.0 (§14.7); all three match the measured values, and
+its ROFS field references the v1.7.0 block — which the
+segment comparison below confirms is exact.
+
+### 16.1 Segment delta (S865)
+
+| Segment | vs v1.7.0 | vs stock |
+|---|---|---|
+| DSP0 (688,128 B) | **byte-identical** | **byte-identical** (`3fcca1fd…`) |
+| CM4 (1,691,648 B, `4b7435ad…`) | 104 ranges, 2,951 B | 143 ranges, 8,048 B |
+| NVDM (131,072 B, `da203c3e…`) | 5 B, one range (FC06, §16.4) | the §5 four-record delta with the FC06 string updated |
+| ROFS (204,800 B) | **byte-identical** (`b35fefee…`) | the §6 set as re-encoded in §14.5 |
+
+The catalog claim — "made from v1.7.0: same sounds and
+DSP, only the CM4 code and the version text differ" — is
+**verified**, with one refinement: the version text lives
+in two places, the header TLV and the NVDM FC06 record
+(§16.4), and the CM4 delta is a cave recompile plus exactly
+one new hook (§16.2). A set comparison of the
+outside-cave diff ranges against stock proves the "made
+from v1.7.0" direction mechanically: every v1.7.0 patch
+site is present in v1.8.0, **none was dropped**, and
+exactly one outside-cave range is new.
+
+### 16.2 CM4 delta vs v1.7.0 — the cave recompiled again, one new hook
+
+The shape is §14.2's step repeated. Of the 2,951 diff
+bytes, all but a handful of retargeted hook encodings are
+inside the module cave:
+
+- The session span `0x0822F300–0x0822F6CF` is
+  **byte-identical to v1.7.0** — the CID 0x0030 dispatcher
+  (Task AP's site, 0x0822F600) included. The two words at
+  0x0822F6D0 / 0x0822F6D4 are cave-internal pointers,
+  retargeted +0x8C with the layout. The v1.6.0 session
+  rewrite remains absent; §14.3(a)'s closure stands.
+- The span `0x0822F9FE–0x08230647` is recompiled (the
+  v1.7.0 compile spanned `0x0822F7A4–0x08230418`; the
+  cave tail `0x08230648–0x08231280` is byte-identical to
+  v1.7.0). Every §14.2 hooked function is present at a
+  shifted address with an instruction stream identical
+  modulo branch and literal-pool targets:
+
+  | Function (§14.2) | v1.7.0 | v1.8.0 |
+  |---|---|---|
+  | (S) link-key-table lookup (E720 entry 0) | 0x082300D0 | 0x08230154 |
+  | (S) second table function (E720 entry 1) | 0x08230078 | 0x082300FC |
+  | Settings/identity-init replacement | 0x08230130 | 0x082301B4 |
+  | Dispatcher-loop const-true stub | 0x0823024C | 0x082302D8 |
+  | AACP send-0031 hook | 0x08230250 | 0x082302DC |
+  | (V) volume-pin predicate hook | 0x082302D4 | 0x08230504 |
+  | (S) record-read | 0x08230360 | 0x08230590 |
+  | (S) level-default getter | 0x082303B4 | 0x082305E4 |
+
+  The §14.4 / §15.4 (S) mechanism is verified unchanged
+  in the new compile, constants and all: remembered
+  level at state +0x136, host tag at +0x137, seed 0x5A,
+  `h = h*31 + byte` over the 6 address bytes (the
+  `rsb r3, r3, r3, lsl #5` loop), the same update
+  condition in the read and the same tag-verified
+  fallback in the getter. The settings/identity-init
+  replacement keeps its gate (body runs iff its state
+  byte at +0x9C is 0; it reads NVKEY 0xFB00 / 0xFB01 /
+  0xFB02 and loops 7 entries) — the new compile reaches
+  its exit through a shared tail trampoline at
+  0x082303A8 where v1.7.0 returned inline; the
+  instruction stream is otherwise identical. The stub
+  at 0x082302D8 is still `movs r0,#1; bx lr`
+  (`01207047` verified at target). All outside-cave
+  §14.2 hook encodings are retargeted to the new layout
+  (+0x84 early cave, +0x8C the stub, +0x230 the late
+  cave functions).
+- The cave function at v1.7.0 0x082301DC →
+  v1.8.0 0x08230268 — no stock-side hook in either
+  generation — is likewise instruction-identical: it
+  builds a 16-byte buffer on the stack from a global
+  struct (byte at +0x93, halfword at +0x94), calls
+  session-span helpers, tests a byte at object +0xD8,
+  and on that path increments a counter at object
+  +0xD4, capped at 0xFF. It matters here only because
+  of §16.3.
+
+As in §14, the unhooked handlers inside the recompiled
+span (SendKeys / DeleteKeys) cannot be read off a binary
+diff; nothing in this section claims their behaviour
+changed or did not. The session layer — the
+guardrail-relevant part — is byte-identical, not merely
+instruction-identical.
+
+### 16.3 The one new delta: a stock call wired into the cave counter block
+
+The BL at **0x08261C8A**, inside stock function
+**0x08261B58** (494 B; it builds a stack table of
+6-byte-address entries and iterates it), calls stock
+**0x08262624** in stock, v1.5.0, v1.6.0 and v1.7.0
+alike. In v1.8.0 it calls **0x082302BC**. Both callees,
+as measured:
+
+- Stock 0x08262624: an NVKEY reader — `movw r0,#0xF082`,
+  reads via the 0x081E63E0 / 0x081E649C helpers, then
+  tests a returned byte against 0x55.
+- Cave 0x082302BC: not a function entry — it is the
+  counter-increment block of the §16.2 cave function
+  (entry skips the `ldr.w r3,[r0,#212]` at 0x082302B8):
+  `adds r3,#1; cmp r3,#255; str.w r3,[r0,#212]`, then
+  control continues into that function's shared tail
+  (0x08230296 / 0x0823029C). The hook therefore routes
+  this stock call site into the middle of the
+  pre-existing cave function, at its +0xD4 counter.
+
+What the +0xD4 counter governs, what object the caller
+is expected to present in r0, and whether the mid-body
+entry is a deliberate second entry point are **not
+identifiable from the binary** — the same evidentiary
+position as §14.3(b)/(c). The byte-level facts above
+are the whole of what this catalogue claims.
+**Disposition: CATALOGUE-ONLY, and a lead for the
+MagicPairing/session track** — a harness run against
+the v1.8.0 cave (or the upstream source, if a v1.8.0
+source drop follows the v1.7.0 one) is the settling
+observation. Porting an uncharacterised mid-body entry
+is the class of change the safety review exists to
+stop (cf. §14.8 on the stubbed NVKEY routine).
+
+### 16.4 NVDM — the FC06 version string only
+
+Against v1.7.0 the NVDM delta is exactly 5 bytes in one
+range, all inside the FC06 record: the version string
+`V310.1.865.10.ULTRA.v1.7.0` → `V310.1.865.10.ULTRA.v1.8T1`
+(3 characters) plus the record's 2 checksum bytes.
+**No NVDM default changed in v1.8.0.** Against stock,
+the delta remains the §5 four-record set (3901 / F202 /
+F203 name records + FC06) with the FC06 string updated.
+
+### 16.5 The Apple-mode gate at 0x08263B0C — three states, follow-up closed
+
+The v1.15.0 sync flagged an upstream-documented ULTRA
+delta this catalogue had not recorded at the site
+itself. All three states, measured at the function
+entry (§3.1):
+
+| State | Bytes at 0x08263B0C |
+|---|---|
+| Stock | `73 b5 11 4c 23 78 ff 2b 04 d0 00 23` — the real gate getter (push {r0,r1,r4,r5,r6,lr}; ldr r4,[pc,#0x44]; ldrb r3,[r4] — the RAM cache byte; …) |
+| ULTRA v1.7.0 | `01 20 70 47` (`movs r0,#1; bx lr`), stock body intact from +4, unreachable |
+| ULTRA v1.8.0 Test 1 | **byte-identical to v1.7.0** |
+
+So the gate getter is replaced by the constant-true
+stub in both ULTRA generations measured here: on ULTRA
+builds the function at 0x08263B0C returns 1
+unconditionally, which is what lets NVKEY 0xFB00 = 0x01
+activate the AACP 0x1D path cleanly; stock runs the
+real FC04 check (§3.1). v1.8.0 changes nothing at this
+site. The follow-up is closed.
+
+### 16.6 Per-delta recommendations (standing adoption rule, 2026-12-15)
+
+| Delta (§) | Recommendation | Reason |
+|---|---|---|
+| Cave recompile; every hooked function instruction-identical (§16.2) | **KEEP-OURS** | No behavioural delta to port: the recompile moves code without changing any measured mechanism. Our source already implements the (S) mechanism (§14.8 PORT, §15.4) and the session framing |
+| Session layer = v1.5.0 framing, dispatcher span byte-identical (§16.2) | **KEEP-OURS** | The v1.6.0 rewrite stays absent and stays out, per the standing guardrail; nothing to adopt, nothing displaced |
+| (S) stem-swipe volume memory (§16.2) | **ALREADY-ADOPTED** | Mechanism verified unchanged in the new compile (state +0x136/+0x137, seed 0x5A ×31 hash, same conditions); DU's port already carries it |
+| New hook at 0x08261C8A into the cave counter block (§16.3) | **CATALOGUE-ONLY** | The release's only genuinely new code delta, and its semantics are not identifiable from the binary (mid-body entry, uncharacterised counter). Lead for the MagicPairing/session track; revisit on a harness observation or a v1.8.0 source drop — never as a blind port |
+| Apple-mode gate stub (§16.5) | — | No delta: byte-identical to v1.7.0. The three-state record closes the v1.15.0 follow-up |
+| Chimes / ROFS (§16.1) | **ALREADY-ADOPTED** | Segment byte-identical to v1.7.0's; the adopted set in `decomp/src/data/rofs/` (provenance `adopted-ultra-v170.json`, segment `b35fefee…`) remains byte-current — nothing to re-adopt |
+| NVDM FC06 version string (§16.4) | **CATALOGUE-ONLY** | Their build's version tag (`v1.8T1`); our builds carry their own tags. No behavioural content, and no other NVDM byte moved |
+| DSP0 (§16.1) | — | No delta in any generation: byte-identical to stock |
+
+**Package consequence: none.** No delta carries a PORT
+recommendation, so the S865 custom package stays at
+**.CUSTOM v3** (`032b10df…`) — no rebuild, no manifest
+change, no new audit. The one open item the release
+leaves is the §16.3 lead, which is a characterisation
+task, not an adoption gap.
+
+**Follow-on: one lead** — the §16.3 hook, queued for the
+MagicPairing/session track's harness work. Everything
+else in v1.8.0 Test 1 is already adopted, deliberately
+kept-ours, or catalogued with its revisit condition
+named.
