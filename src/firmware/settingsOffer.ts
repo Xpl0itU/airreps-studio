@@ -1,0 +1,78 @@
+/**
+ * Which settings an update really reset, and which of those can still be put back.
+ *
+ * Comparing the copy from before the update with what the earbuds report today is not enough:
+ * a week later the owner has changed things, and Studio would call their own choice a reset.
+ * So the first report after the update is kept too. Only what differed then, and has not been
+ * touched since, is offered.
+ */
+import {
+  settingsResetReport,
+  type SettingsResetReport,
+} from "../lib/postFlashSettings";
+import {
+  backupSettingsFromCurrent,
+  type SettingsBackupSettings,
+  type SettingsBackupSnapshot,
+} from "../lib/settingsBackup";
+import type { YfySettings } from "../lib/yfy";
+import { readStore, writeStore } from "../util";
+
+const KEY = "studio.settingsAfterUpdate";
+
+/** What the earbuds reported the first time they were connected after an update. */
+export interface FirstLook {
+  /** The backup it belongs to. */
+  id: string;
+  name: string | null;
+  settings: SettingsBackupSettings;
+}
+
+let memory: FirstLook | null = null;
+
+/** The first look for this backup. Takes it when there is none yet. */
+export function firstLook(id: string, current: YfySettings, name: string | null): FirstLook {
+  if (memory?.id !== id) memory = parseLook(readStore(KEY));
+  if (memory?.id !== id) {
+    memory = { id, name, settings: backupSettingsFromCurrent(current) };
+    writeStore(KEY, JSON.stringify(memory));
+  }
+  return memory;
+}
+
+function parseLook(raw: string | null): FirstLook | null {
+  try {
+    const v = JSON.parse(raw || "null") as FirstLook | null;
+    return typeof v?.id === "string" && typeof v.settings === "object" && v.settings !== null ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export interface SettingsOffer extends SettingsResetReport {
+  /** Only the values this offer is about: nothing else is written back. */
+  snapshot: SettingsBackupSnapshot;
+}
+
+export function settingsOffer(
+  before: SettingsBackupSnapshot,
+  look: FirstLook,
+  current: YfySettings,
+  name: string | null,
+): SettingsOffer {
+  const now = backupSettingsFromCurrent(current);
+  const untouched = <K extends keyof SettingsBackupSettings>(k: K) =>
+    look.settings[k] !== before.settings[k] && look.settings[k] === now[k];
+  const settings = Object.fromEntries(
+    Object.entries(before.settings).filter(
+      ([k, v]) => v !== undefined && untouched(k as keyof SettingsBackupSettings),
+    ),
+  ) as SettingsBackupSettings;
+  const snapshot = { ...before, settings };
+  const report = settingsResetReport(snapshot, current, name);
+  return {
+    ...report,
+    name: look.name === name ? report.name : null,
+    snapshot,
+  };
+}

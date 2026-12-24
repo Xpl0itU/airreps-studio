@@ -1,3 +1,11 @@
+import { stableDeviceKey } from "../lib/deviceKey";
+import { shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
+import { useSession, type Session } from "../session";
+import { recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
+import { buildsForPair, reportedVersion } from "./compatible";
+import { useInstalledCheck, type InstalledCheck } from "./installedCheck";
+import { useInstall } from "./installs";
+
 /** What the Home screen shows about the firmware. Filled by the Firmware section. */
 export interface FirmwareSummary {
   /** Short name of what is installed, e.g. "ULTRA v1.7.0" or "865.8". */
@@ -8,6 +16,70 @@ export interface FirmwareSummary {
   state: "update" | "latest" | "none" | "unknown";
 }
 
+export interface FirmwareStatus {
+  /** The version as the earbuds report it. */
+  reported: string | null;
+  /** Who made what is installed, when the version leaves no doubt. */
+  channel: CommunityFirmwareEntry["channel"] | null;
+  /** Every build made for this pair. */
+  builds: CommunityFirmwareEntry[];
+  recommendation: Recommendation;
+  /** What Studio installed here before. A note, not a reading. */
+  noted: { build: CommunityFirmwareEntry; at: number } | null;
+  check: InstalledCheck | null;
+}
+
+/** Whose build this is. Several builds can report the same number, and then nobody can tell. */
+function channelOf(
+  builds: CommunityFirmwareEntry[],
+  reported: string | null,
+  verified: CommunityFirmwareEntry | null,
+): FirmwareStatus["channel"] {
+  if (verified) return verified.channel;
+  const matching = builds.filter((b) =>
+    [b.version, shownVersionAfterUpdate(b.version)].some((v) => sameVersion(reported, v)),
+  );
+  const channels = new Set(matching.map((b) => b.channel));
+  return channels.size === 1 ? matching[0].channel : null;
+}
+
+export function firmwareStatus(
+  session: Session,
+  check: InstalledCheck | null,
+  noted: FirmwareStatus["noted"],
+): FirmwareStatus {
+  const reported = reportedVersion(session);
+  const builds = buildsForPair(session);
+  const verified = check?.result?.matchedEntry ?? null;
+  return {
+    reported,
+    channel: channelOf(builds, reported, verified),
+    builds,
+    recommendation: recommendFor(builds, reported, verified?.id ?? null),
+    // What the memory of the earbuds says beats what Studio remembers.
+    noted: verified ? null : noted,
+    check,
+  };
+}
+
+export function useFirmwareStatus(session: Session | null): FirmwareStatus | null {
+  const check = useInstalledCheck(session);
+  const reported = session ? reportedVersion(session) : null;
+  const noted = useInstall(session ? stableDeviceKey(session) : null, reported);
+  return session ? firmwareStatus(session, check, noted) : null;
+}
+
+export function summaryOf({ reported, recommendation, noted }: FirmwareStatus): FirmwareSummary {
+  const installed = reported && shortVersion(reported);
+  const { state, build } = recommendation;
+  if (state === "installed") return { installed, recommended: null, state: "latest" };
+  if (state === "none") return { installed, recommended: null, state: "none" };
+  // Installed by Studio before, or made from older firmware: nothing to push.
+  if (state !== "update" || noted?.build.id === build.id) return { installed, recommended: null, state: "unknown" };
+  return { installed, recommended: shortVersion(build.version), state: "update" };
+}
+
 export function useFirmwareSummary(): FirmwareSummary | null {
-  return null;
+  const status = useFirmwareStatus(useSession().session);
+  return status && summaryOf(status);
 }

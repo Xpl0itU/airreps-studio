@@ -1,4 +1,11 @@
-import { SUPPORTED_MODELS, type AirRepsModelSpec } from "../lib/models";
+import type { MessageKey } from "../i18n/en";
+import {
+  OFFERED_FIRMWARES,
+  SUPPORTED_MODELS,
+  readBaseVersion,
+  type AirRepsModelSpec,
+  type CommunityFirmwareEntry,
+} from "../lib/models";
 
 export const MIN_BATTERY = 20;
 
@@ -20,4 +27,125 @@ export function splitVersion(version: string): {
 } {
   const m = /^(.*?)\s*\((.+)\)\s*$/.exec(version);
   return m ? { code: m[1], subtitle: m[2] } : { code: version, subtitle: null };
+}
+
+/**
+ * The name people use for a version: "V310.1.865.8" → "865.8",
+ * "V310.1.865.10.ULTRA.v1.7.0 (…)" → "ULTRA 1.7.0". Works on catalog entries, on files and
+ * on what the earbuds report. A version in another format stays as it is.
+ */
+export function shortVersion(version: string): string {
+  const { code } = splitVersion(version.trim());
+  const hr = /V(\d+)\.iOS27$/i.exec(code);
+  if (hr) return `V${hr[1]} iOS 27`;
+  if (/^\d{8,}\.ULTRA$/i.test(code)) return code.replace(/\.ULTRA$/i, " ULTRA");
+  const m = /^V?\d+\.\d+\.(\d+\.\d+)(?:[._]+(.+))?$/i.exec(code);
+  if (!m) return code;
+  const [, number, tag = ""] = m;
+  if (!tag || /^CC$/i.test(tag)) return number;
+  const release = /^ULTRA\.v([\d.]+)(?:T(\d+))?$/i.exec(tag);
+  if (release) return `ULTRA ${release[1]}${release[2] ? ` Test ${release[2]}` : ""}`;
+  const test = /TST(\d+)$/i.exec(tag);
+  if (test) return `${number} Test ${test[1]}`;
+  if (/ICLOUD/i.test(tag)) return `${number} iCloud`;
+  if (/^ULTRA(_|$)/i.test(tag)) return `${number} ULTRA`;
+  return `${number} ${tag}`;
+}
+
+/** Older chips write the same version with 310.6 in the file and 31.6 on the earbuds. */
+const sameStyle = (base: string) => base.replace(/^310\.6\./, "31.6.");
+
+/** Two version texts that mean the same thing, whatever their spelling. */
+export function sameVersion(a: string | null | undefined, b: string | null | undefined): boolean {
+  // Files from the maker end in ".CC"; the earbuds leave that out.
+  const norm = (v: string) =>
+    sameStyle(splitVersion(v.trim()).code.replace(/^V(?=\d)/i, "").replace(/\.CC$/i, "")).toUpperCase();
+  return Boolean(a && b && norm(a) === norm(b));
+}
+
+/**
+ * Whether a build is made from older firmware than the earbuds run. Only an answer when both
+ * belong to the same model line; anything else is "unknown", never a guess.
+ */
+export function compareBaseVersion(
+  device: string | null | undefined,
+  build: string | null | undefined,
+): "older" | "same" | "newer" | "unknown" {
+  const parts = (v: string | null | undefined) => {
+    const base = readBaseVersion(v);
+    const at = base ? base.lastIndexOf(".") : -1;
+    return base ? { line: sameStyle(base).slice(0, sameStyle(base).lastIndexOf(".")), n: Number(base.slice(at + 1)) } : null;
+  };
+  const from = parts(device);
+  const to = parts(build);
+  if (!from || !to || from.line !== to.line) return "unknown";
+  return to.n === from.n ? "same" : to.n < from.n ? "older" : "newer";
+}
+
+/** The numbers to name in the warning about an older base, or null when there is nothing to warn about. */
+export function olderBase(
+  device: string | null | undefined,
+  build: string | null | undefined,
+): { from: string; to: string } | null {
+  if (compareBaseVersion(device, build) !== "older") return null;
+  const number = (v: string) => (readBaseVersion(v) ?? "").split(".").slice(2).join(".");
+  return { from: number(device!), to: number(build!) };
+}
+
+export interface BuildGroup {
+  key: "recommended" | "official" | "community" | "tester";
+  label: MessageKey;
+  items: CommunityFirmwareEntry[];
+}
+
+/** The catalog as people read it: our pick, the way back to the maker's firmware, the rest. */
+export function groupBuilds(builds: CommunityFirmwareEntry[]): BuildGroup[] {
+  const groups: BuildGroup[] = [
+    { key: "recommended", label: "firmware.recommended", items: builds.filter((b) => b.recommended) },
+    {
+      key: "official",
+      label: "firmware.officialStockRevert",
+      items: builds.filter((b) => !b.recommended && b.channel === "official"),
+    },
+    {
+      key: "community",
+      label: "firmware.otherCommunityMods",
+      items: builds.filter((b) => !b.recommended && b.channel !== "official" && !b.tester),
+    },
+    { key: "tester", label: "firmware.testerBuilds", items: builds.filter((b) => b.tester) },
+  ];
+  return groups.filter((g) => g.items.length > 0);
+}
+
+export type Recommendation =
+  /** `installed` only when the earbuds themselves say so. */
+  | { state: "update" | "installed"; build: CommunityFirmwareEntry }
+  /** The catalog's pick is made from older firmware than these earbuds run. */
+  | { state: "newer-base"; build: CommunityFirmwareEntry }
+  /** There are builds, but none the catalog recommends. */
+  | { state: "choose"; build: null }
+  | { state: "none"; build: null };
+
+/**
+ * What the catalog already recommends for this pair. The choice is the entry's `recommended`
+ * mark and nothing else; here it is only compared with what the earbuds report.
+ */
+export function recommendFor(
+  compatible: CommunityFirmwareEntry[],
+  reported: string | null,
+  /** The catalog build a check of the earbuds' memory found. */
+  verifiedId: string | null = null,
+): Recommendation {
+  const build = compatible.find((b) => b.recommended && !b.tester);
+  if (!build) return { state: compatible.length > 0 ? "choose" : "none", build: null };
+  if (verifiedId === build.id || (verifiedId === null && sameVersion(reported, build.version))) {
+    return { state: "installed", build };
+  }
+  if (compareBaseVersion(reported, build.version) === "older") return { state: "newer-base", build };
+  return { state: "update", build };
+}
+
+/** Builds for one model of the "Which earbuds do you have?" list. */
+export function buildsForModel(modelId: string): CommunityFirmwareEntry[] {
+  return OFFERED_FIRMWARES.filter((b) => b.modelId === modelId);
 }

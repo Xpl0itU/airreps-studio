@@ -1,17 +1,21 @@
-/** A bundled firmware download answered with an HTTP error; the caller words the message. */
-export class FirmwareHttpError extends Error {
-  constructor(readonly status: number) {
-    super(`Couldn’t load the firmware (HTTP ${status}).`);
+import { StudioError } from "../lib/say";
+
+type OnProgress = (loaded: number, total: number) => void;
+
+/** Download a bundled firmware with streaming progress (same-origin, no external host). */
+export async function fetchWithProgress(url: string, onProgress: OnProgress): Promise<Uint8Array<ArrayBuffer>> {
+  try {
+    return await download(url, onProgress);
+  } catch (e) {
+    // No connection, or one that broke off: browsers only say "Failed to fetch", in English.
+    if (e instanceof TypeError) throw new StudioError("fw.problem.offline");
+    throw e;
   }
 }
 
-/** Download a bundled firmware with streaming progress (same-origin, no external host). */
-export async function fetchWithProgress(
-  url: string,
-  onProgress: (loaded: number, total: number) => void,
-): Promise<Uint8Array<ArrayBuffer>> {
+async function download(url: string, onProgress: OnProgress): Promise<Uint8Array<ArrayBuffer>> {
   const res = await fetch(url, { cache: "no-cache" });
-  if (!res.ok) throw new FirmwareHttpError(res.status);
+  if (!res.ok) throw new StudioError("firmware.errLoadHttp", { status: res.status });
   const total = Number(res.headers.get("content-length")) || 0;
   if (!res.body) {
     const buf = new Uint8Array(await res.arrayBuffer());
