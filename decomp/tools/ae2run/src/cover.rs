@@ -170,15 +170,26 @@ pub fn run_cov_traced(
         Ok(u) => u,
         Err(_) => return ((false, HashSet::new()), Vec::new()),
     };
-    // _run_cov's map set, in its order: image window +
-    // image + code overlay, RAM windows with their fills,
-    // stack, scratch, sentinel.
+    // _run_cov's map SET (image window + image + code
+    // overlay, RAM windows with their fills, stack, scratch,
+    // sentinel), mapped strictly largest-first, identical
+    // for every run (Task GQ item 1, issue #2523 — see
+    // runner::RAM_WINDOWS note); the regions do not overlap,
+    // so map order is not guest-visible.
     uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
         .ok();
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok();
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok();
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok();
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .ok();
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL).ok();
     uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
     uc.mem_write(addr as u64, code).ok();
     for (wbase, wsize) in RAM_WINDOWS {
-        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok();
         if case.zero_ram {
             uc.mem_write(wbase as u64, &vec![0u8; wsize as usize]).ok();
         } else {
@@ -186,10 +197,7 @@ pub fn run_cov_traced(
                 .ok();
         }
     }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok();
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok();
     uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
-    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL).ok();
     uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
     for (paddr, data) in &opts.pokes {
         if uc.mem_write(*paddr as u64, data).is_err() {

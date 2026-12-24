@@ -30,6 +30,18 @@ pub const FLASH_OF_RAW0: u32 = 0x0812_2000;
 pub const IMG_WINDOW: (u32, u32) = (0x0800_0000, 0x100_0000);
 pub const RAM_WINDOWS: [(u32, u32); 3] =
     [(0x0000_0000, 0x4000), (0x0400_0000, 0x80_0000), (0x1400_0000, 0x40_0000)];
+/// Region map order (Task GQ item 1): strictly descending
+/// size, identical for every run — the workaround for
+/// Unicorn issue #2523 (2.1.4): a larger region mapped after
+/// a smaller one can be assigned a ram_addr range overlapping
+/// the smaller region's, after which guest stores to the data
+/// region invalidate the code region's TBs (reporter: 549k
+/// spurious invalidations/100 s; zero with largest-first).
+/// The full sequence in both runners: image window 16 MB,
+/// RAM 8 MB, RAM 4 MB, stack 64 KB, scratch 64 KB, RAM 16 KB,
+/// sentinel 4 KB; per-run extras (entry-regs / demand /
+/// poke-fallback pages, all 4 KB) come last.
+
 pub const VMA_STACK: u32 = 0x2000_0000;
 pub const VMA_SCRATCH: u32 = 0x3000_0000;
 pub const VMA_SENTINEL: u32 = 0x7000_0000;
@@ -243,18 +255,33 @@ pub fn run_vma_filled(
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
 
-    // Pre-mapped regions, in _run_vma's order: image window
-    // + image + code overlay, RAM windows with their seeded
-    // (or zero) fills, stack, scratch (with input), sentinel.
-    // The fills are kept for the snapshot's page diff.
+    // Pre-mapped regions: the same map SET as _run_vma
+    // (image window + image + code overlay, RAM windows with
+    // their seeded (or zero) fills, stack, scratch with
+    // input, sentinel), but mapped strictly largest-first
+    // (RAM_MAP_ORDER, issue #2523) and identical for every
+    // run; the regions do not overlap, so map order is not
+    // guest-visible. The fills are kept for the snapshot's
+    // page diff.
     uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    for wi in [1usize, 2] {
+        let (wbase, wsize) = RAM_WINDOWS[wi];
+        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL)
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    }
+    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
+        .map_err(|e| RunErr::Fault(err_str(&e)))?;
+    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
     uc.mem_write(addr as u64, code).ok();
     let mut fills: [Vec<u8>; 3] = [Vec::new(), Vec::new(), Vec::new()];
     for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
-        uc.mem_map(*wbase as u64, *wsize as u64, Prot::ALL)
-            .map_err(|e| RunErr::Fault(err_str(&e)))?;
         fills[wi] = if let Some(f) = fills_in {
             f[wi].clone()
         } else if zero_ram {
@@ -264,13 +291,7 @@ pub fn run_vma_filled(
         };
         uc.mem_write(*wbase as u64, &fills[wi]).ok();
     }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_write(VMA_SCRATCH as u64, scratch_in).ok();
-    uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
-        .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();
     for (paddr, data) in &opts.pokes {
         if uc.mem_write(*paddr as u64, data).is_err() {
