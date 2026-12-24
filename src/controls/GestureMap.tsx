@@ -1,0 +1,94 @@
+import { useState } from "react";
+import { Segmented, type SelectOption } from "../components/ui";
+import { useI18n } from "../i18n";
+import { WrapSelect } from "./WrapSelect";
+
+export type Side = "L" | "R";
+
+export interface Gesture<T extends string | number> {
+  id: string;
+  /** How often to press; "hold" is one long press. */
+  pattern: 2 | 3 | 5 | "hold";
+  title: string;
+  options: ReadonlyArray<SelectOption<T>>;
+  left: T | null;
+  right: T | null;
+  busy: boolean;
+  /** Resolves to true when the earbuds took it. */
+  set: (side: Side, value: T) => Promise<boolean>;
+}
+
+/** The press as a picture: dots for short ones, a bar for a long one. */
+function Pattern({ pattern }: { pattern: Gesture<string>["pattern"] }) {
+  return (
+    <span
+      aria-hidden
+      className="flex h-9 w-[52px] flex-none items-center justify-center gap-[3px] rounded-[11px] border border-line bg-well"
+    >
+      {pattern === "hold" ? (
+        <span className="h-[5px] w-[22px] rounded-full bg-teal" />
+      ) : (
+        Array.from({ length: pattern }, (_, i) => <span key={i} className="size-[5px] rounded-full bg-teal" />)
+      )}
+    </span>
+  );
+}
+
+const same = <T extends string | number>(g: Gesture<T>) => g.left === g.right;
+
+/**
+ * What each press does. Most people want both earbuds alike, so that is one choice per press;
+ * Left and Right show one side at a time.
+ */
+export function GestureMap<T extends string | number>({ gestures }: { gestures: Gesture<T>[] }) {
+  const { t } = useI18n();
+  const [side, setSide] = useState<Side | "both">(() => (gestures.every(same) ? "both" : "L"));
+
+  const pick = async (g: Gesture<T>, value: T) => {
+    if (side !== "both") {
+      await g.set(side, value);
+      return;
+    }
+    if (g.left !== value && !(await g.set("L", value))) return;
+    // Left took it and right did not: show the side that is different now.
+    if (g.right !== value && !(await g.set("R", value))) setSide("R");
+  };
+
+  return (
+    <div className="grid grid-cols-1">
+      <Segmented
+        label={t("controls2.gesture.sideAria")}
+        options={[
+          { value: "both", label: t("controls2.gesture.both") },
+          { value: "L", label: t("common.left") },
+          { value: "R", label: t("common.right") },
+        ]}
+        value={side}
+        onChange={setSide}
+      />
+      <div className="mt-1.5 divide-y divide-line">
+        {gestures.map((g) => {
+          const unread = g.left === null || g.right === null;
+          const value = side === "R" ? g.right : side === "L" || same(g) ? g.left : null;
+          return (
+            <div key={g.id} className="flex items-center gap-3 py-2.5">
+              <Pattern pattern={g.pattern} />
+              <span className="min-w-0 flex-1 text-[14px] leading-tight font-medium text-ink">{g.title}</span>
+              <div className="w-[43%] flex-none sm:w-1/2">
+                <WrapSelect
+                  label={g.title}
+                  options={g.options}
+                  value={value}
+                  placeholder={unread ? t("common.notReported") : t("controls2.gesture.differ")}
+                  pending={g.busy}
+                  disabled={unread}
+                  onChange={(v) => void pick(g, v)}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
