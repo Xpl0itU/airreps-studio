@@ -35,8 +35,12 @@ import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { registerWebMcpTools } from "./lib/webmcp";
-import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
-import { ReportHost } from "./report/ReportHost";
+import {
+  ReportFooterLink,
+  ReportHeaderButton,
+  ReportHost,
+  ReportThisButton,
+} from "./report/ReportDialog";
 import { APP_COMMIT, APP_VERSION } from "./report/config";
 
 const HomeTab = lazyView(() => import("./tabs/HomeTab").then((m) => m.HomeTab));

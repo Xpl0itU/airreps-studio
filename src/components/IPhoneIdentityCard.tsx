@@ -36,7 +36,7 @@ import {
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
 import { YFY_NVKEY } from "../lib/yfy";
-import { ReportThisButton } from "../report/ReportButtons";
+import { ReportThisButton } from "../report/ReportDialog";
 import { asYfy, errorMessage, useSession, type YfySession } from "../session";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";

@@ -122,7 +122,7 @@ import { buildDemoFotaPackage } from "../demoFota";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { copyText, cx, formatBytes, hex32 } from "../util";
-import { ReportThisButton } from "../report/ReportButtons";
+import { ReportThisButton } from "../report/ReportDialog";
 
 type FlashState =
   | { phase: "idle" }

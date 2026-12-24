@@ -2,7 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { RotateCw, TriangleAlert } from "lucide-react";
 import { useI18n } from "../i18n";
 import { ViewLoadError, retryFailedViews } from "../lazyView";
-import { ReportThisButton } from "../report/ReportButtons";
+import { ReportThisButton } from "../report/ReportDialog";
 import { reportLog } from "../report/sessionLog";
 
 interface Props {
