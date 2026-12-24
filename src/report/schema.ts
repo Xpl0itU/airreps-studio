@@ -27,6 +27,38 @@ export type ReportCategory = (typeof REPORT_CATEGORIES)[number];
 export const REPORT_STATUSES = ["new", "triaged", "closed"] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
+/**
+ * What a sender can see about their own report, and all they can see: the server never gives
+ * a report back. `closed` means the maintainers finished with it without marking it as fixed.
+ */
+export const SENDER_STATES = ["received", "looking", "needs-answer", "fixed", "closed"] as const;
+export type SenderState = (typeof SENDER_STATES)[number];
+
+/** The states a maintainer sets by hand. The others follow the inbox status. */
+export const PUBLIC_ANSWERS = ["looking", "needs-answer", "fixed"] as const;
+export type PublicAnswer = (typeof PUBLIC_ANSWERS)[number];
+
+/** The Studio version a `fixed` answer names. */
+export const FIXED_IN_PATTERN = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
+
+/** Handed to the sender's browser once, with the report ID. The server keeps only its hash. */
+export const STATUS_KEY_PATTERN = /^[0-9a-f]{32}$/;
+/** Reports one status request can ask about. */
+export const STATUS_MAX_REPORTS = 20;
+
+export interface ReportStatusQuery {
+  id: string;
+  key: string;
+}
+
+/** `gone`: deleted after its 90 days, or the key does not belong to that report. */
+export interface ReportStatusAnswer {
+  id: string;
+  state: SenderState | "gone";
+  /** Only with `fixed`. */
+  fixedIn?: string;
+}
+
 export const REPORT_FAMILIES = ["yfy", "huilian", "hr", "bluetrum"] as const;
 export type ReportFamily = (typeof REPORT_FAMILIES)[number];
 
@@ -55,6 +87,9 @@ export const REPORT_LIMITS = {
   objectKeysMax: 120,
   depthMax: 8,
 } as const;
+
+/** Any well-formed language tag (`en`, `zh`, `pt-BR`), so a new language needs no server change. */
+export const LANGUAGE_TAG_PATTERN = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}$/;
 
 /** Days a report (index row, JSON and attachments) is kept before it is deleted. */
 export const REPORT_RETENTION_DAYS = 90;
@@ -203,6 +238,17 @@ export interface ReportMaxLayout {
   readErrors: string[];
 }
 
+/** The last connect attempt that did not work, in Studio's own words. No device names. */
+export interface ReportConnectFailure {
+  transport: string;
+  /** Studio's classification, such as `ble-connect` or `picker-not-shown`. */
+  reason: string;
+  /** Bluetooth list: `filtered` to earbuds or `all`. Serial list: `tigerbuilder` when narrowed. */
+  list?: string;
+  /** The kind of serial entry that was opened. */
+  entry?: string;
+}
+
 export interface ReportDiagnostics {
   app: {
     version: string;
@@ -230,6 +276,8 @@ export interface ReportDiagnostics {
     demo: boolean;
     connectedForSec: number | null;
     lastError: string | null;
+    /** Absent in reports from Studio 1.x, null when the last attempt worked. */
+    failure?: ReportConnectFailure | null;
     lastFamily: ReportFamily | null;
     bridge: { version: string; deviceCount: number } | null;
     firmwareUpdateInProgress: boolean;
@@ -260,7 +308,8 @@ export interface ReportAttachmentManifestEntry {
 export interface ReportPayload {
   schema: typeof REPORT_SCHEMA;
   createdAt: string;
-  locale: "en" | "zh";
+  /** The language Studio was shown in. */
+  locale: string;
   category: ReportCategory;
   description: string;
   /** Optional way to reach the reporter. Never leaves private storage. */
@@ -388,8 +437,8 @@ export function validateReportPayload(input: unknown): ValidationResult<ReportPa
   if (!isIsoDate(input.createdAt)) {
     errors.push("report.createdAt: expected an ISO-8601 timestamp");
   }
-  if (input.locale !== "en" && input.locale !== "zh") {
-    errors.push('report.locale: expected "en" or "zh"');
+  if (typeof input.locale !== "string" || !LANGUAGE_TAG_PATTERN.test(input.locale)) {
+    errors.push("report.locale: expected a language tag");
   }
   if (!(REPORT_CATEGORIES as readonly unknown[]).includes(input.category)) {
     errors.push("report.category: unknown category");

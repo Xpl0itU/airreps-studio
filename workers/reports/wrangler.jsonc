@@ -33,12 +33,18 @@
   // "r2_buckets": [
   //   { "binding": "REPORTS_BUCKET", "bucket_name": "airreps-studio-reports" }
   // ],
-  // Per-IP burst limit. The key is a salted, day-scoped hash, never the address.
+  // Per sender and minute. The key is a salted, day-scoped hash, never the address.
+  // 4202 and 4203 belong to the OTA proxy.
   "ratelimits": [
     {
       "name": "SUBMIT_LIMITER",
       "namespace_id": "4201",
       "simple": { "limit": 4, "period": 60 }
+    },
+    {
+      "name": "STATUS_LIMITER",
+      "namespace_id": "4204",
+      "simple": { "limit": 20, "period": 60 }
     }
   ],
   // Hourly retention sweep (reports older than 90 days, expired rate counters).

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,9 +8,11 @@ import {
   REPORT_LIMITS,
   REPORT_RETENTION_DAYS,
   REPORT_SCHEMA,
+  STATUS_KEY_PATTERN,
+  STATUS_MAX_REPORTS,
   type ReportPayload,
 } from "../../../src/report/schema";
-import { handleRequest, hashIp, runRetention, secretsMatch, type ReportsEnv } from "./index";
+import { handleRequest, runRetention, secretsMatch, type ReportsEnv } from "./index";
 
 // Real SQLite under the fake D1, so the migration and every query are exercised as written.
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as {
@@ -24,14 +26,14 @@ const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as {
   };
 };
 
-const MIGRATION = readFileSync(
-  fileURLToPath(new URL("../migrations/0001_init.sql", import.meta.url)),
-  "utf8",
-);
+const MIGRATIONS_DIR = fileURLToPath(new URL("../migrations/", import.meta.url));
+const MIGRATIONS = readdirSync(MIGRATIONS_DIR)
+  .sort()
+  .map((name) => readFileSync(`${MIGRATIONS_DIR}${name}`, "utf8"));
 
 function fakeD1() {
   const db = new DatabaseSync(":memory:");
-  db.exec(MIGRATION);
+  for (const sql of MIGRATIONS) db.exec(sql);
   const prepare = (sql: string) => {
     const stmt = db.prepare(sql);
     const bound = (args: unknown[]) => ({
@@ -268,6 +270,227 @@ describe("report intake: accepting a report", () => {
   });
 });
 
+describe("report intake: a file that can't be kept", () => {
+  const withShot = () =>
+    [
+      payload({ attachments: [{ kind: "screenshot", contentType: "image/png", size: PNG.length }] }),
+      { files: { "attachment.screenshot": new Blob([PNG], { type: "image/png" }) } },
+    ] as const;
+
+  async function shown(env: ReportsEnv, id: unknown) {
+    const res = await admin(env, `/admin/reports/${String(id)}`);
+    return (await res.json()) as {
+      report: { bytes: number; attachments: Array<{ kind: string; dropped?: string }> };
+      payload: ReportPayload | null;
+    };
+  }
+
+  it("still keeps the report when the store refuses the file", async () => {
+    const { env, kv } = makeEnv();
+    const put = kv.put.bind(kv);
+    kv.put = async (key, value, opts) => {
+      if (key.endsWith(".png")) throw new Error("store is full");
+      return put(key, value, opts);
+    };
+    const { res, json } = await submit(env, ...withShot());
+    expect(res.status).toBe(201);
+    expect(json.dropped).toEqual(["screenshot"]);
+
+    const { report, payload: stored } = await shown(env, json.id);
+    expect(stored?.description).toBe(payload().description);
+    expect(report.attachments).toEqual([expect.objectContaining({ kind: "screenshot", dropped: "store-failed" })]);
+    expect((await admin(env, `/admin/reports/${String(json.id)}/attachments/screenshot.png`)).status).toBe(404);
+    expect(report.bytes).toBe(kv.map.get(`reports/${String(json.id)}/report.json`)!.value.byteLength);
+  });
+
+  it("stops keeping files when their space is used up, first for reports without the check", async () => {
+    const { env, kv, db } = makeEnv({ TURNSTILE_SECRET_KEY: "secret", FILE_BUDGET_MB: "3", FILE_BUDGET_MB_UNVERIFIED: "1" });
+    const verify = (success: boolean) =>
+      vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ success }));
+    const [body, files] = withShot();
+    const token = { "cf-turnstile-response": "tok" };
+
+    verify(false);
+    const first = await submit(env, body, { ...files, ip: "198.51.100.1" });
+    expect(first.json.dropped).toEqual([]);
+    db.raw.prepare("UPDATE reports SET bytes = ?").run(1024 * 1024);
+    const second = await submit(env, body, { ...files, ip: "198.51.100.2" });
+    expect(second.res.status).toBe(201);
+    expect(second.json.dropped).toEqual(["screenshot"]);
+    expect((await shown(env, second.json.id)).report.attachments[0].dropped).toBe("no-room");
+    expect(kv.map.has(`reports/${String(second.json.id)}/screenshot.png`)).toBe(false);
+
+    vi.mocked(globalThis.fetch).mockRestore();
+    verify(true);
+    const verified = await submit(env, body, { ...files, ip: "198.51.100.3", fields: token });
+    expect(verified.json.dropped).toEqual([]);
+    db.raw.prepare("UPDATE reports SET bytes = ?").run(1024 * 1024);
+    const late = await submit(env, body, { ...files, ip: "198.51.100.4", fields: token });
+    expect(late.res.status).toBe(201);
+    expect(late.json.dropped).toEqual(["screenshot"]);
+  });
+
+  it("fails when not even the text can be stored, and leaves nothing behind", async () => {
+    const { env, kv, db } = makeEnv();
+    kv.put = async () => {
+      throw new Error("store is down");
+    };
+    expect((await submit(env, ...withShot())).res.status).toBe(500);
+    expect(db.raw.prepare("SELECT COUNT(*) AS n FROM reports").get()).toEqual({ n: 0 });
+  });
+});
+
+describe("report intake: languages", () => {
+  it("takes a report in any language and lets the maintainers filter by it", async () => {
+    const { env } = makeEnv();
+    for (const [i, locale] of ["en", "zh", "vi", "pt-BR"].entries()) {
+      expect((await submit(env, payload({ locale }), { ip: `198.51.100.${i + 1}` })).res.status).toBe(201);
+    }
+    const list = await admin(env, "/admin/reports?locale=pt-BR");
+    expect(((await list.json()) as { reports: Array<{ locale: string }> }).reports.map((r) => r.locale)).toEqual(["pt-BR"]);
+    expect((await admin(env, "/admin/reports?locale=%27--")).status).toBe(400);
+  });
+
+  it.each(["", "english", "EN", "en_US", "en-<b>", "e"])("rejects %j as a language", async (locale) => {
+    const { env } = makeEnv();
+    expect((await submit(env, payload({ locale }))).res.status).toBe(422);
+  });
+});
+
+describe("report status for the sender", () => {
+  async function askStatus(env: ReportsEnv, reports: unknown, origin: string | null = ORIGIN) {
+    const res = await handleRequest(
+      new Request("https://reports.example/reports/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.7", ...(origin ? { Origin: origin } : {}) },
+        body: JSON.stringify({ reports }),
+      }),
+      env,
+      ctx,
+    );
+    return { res, json: (await res.json()) as { ok: boolean; reports?: unknown[] } };
+  }
+  const patch = (env: ReportsEnv, id: string, body: unknown) =>
+    admin(env, `/admin/reports/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+
+  async function sentReport(env: ReportsEnv, ip = "198.51.100.1") {
+    const { json } = await submit(env, payload({ contact: "discord: someone" }), { ip });
+    return { id: json.id as string, key: json.statusKey as string };
+  }
+
+  it("hands out a key once and stores only its hash", async () => {
+    const { env, db } = makeEnv();
+    const { id, key } = await sentReport(env);
+    expect(key).toMatch(STATUS_KEY_PATTERN);
+    expect(JSON.stringify(db.raw.prepare("SELECT * FROM reports").all())).not.toContain(key);
+    const seen = await (await admin(env, `/admin/reports/${id}`)).text();
+    expect(seen).not.toMatch(/key/i);
+  });
+
+  it("follows the inbox status until a maintainer gives an answer", async () => {
+    const { env } = makeEnv();
+    const mine = await sentReport(env);
+    const state = async () => (await askStatus(env, [mine])).json.reports;
+    expect(await state()).toEqual([{ id: mine.id, state: "received" }]);
+    await patch(env, mine.id, { status: "triaged" });
+    expect(await state()).toEqual([{ id: mine.id, state: "looking" }]);
+    await patch(env, mine.id, { answer: "needs-answer" });
+    expect(await state()).toEqual([{ id: mine.id, state: "needs-answer" }]);
+    await patch(env, mine.id, { answer: "fixed", fixedIn: "2.0.0", status: "closed" });
+    expect(await state()).toEqual([{ id: mine.id, state: "fixed", fixedIn: "2.0.0" }]);
+    await patch(env, mine.id, { answer: null });
+    expect(await state()).toEqual([{ id: mine.id, state: "closed" }]);
+  });
+
+  it("never returns anything else about a report", async () => {
+    const { env } = makeEnv();
+    const mine = await sentReport(env);
+    await patch(env, mine.id, { status: "triaged", issueUrl: "https://github.com/airpodsreplicas/airreps-studio/issues/123" });
+    const { json } = await askStatus(env, [mine]);
+    expect(json).toEqual({ ok: true, reports: [{ id: mine.id, state: "looking" }] });
+  });
+
+  it("gives a wrong key, an unknown report and a deleted one the same answer", async () => {
+    const { env, db } = makeEnv();
+    const mine = await sentReport(env);
+    const other = await sentReport(env, "198.51.100.2");
+    const old = await sentReport(env, "198.51.100.3");
+    db.raw.prepare("UPDATE reports SET status_key_hash = NULL WHERE id = ?").run(old.id);
+    await admin(env, `/admin/reports/${other.id}`, { method: "DELETE" });
+    const { json } = await askStatus(env, [
+      { id: mine.id, key: other.key },
+      { id: "AR-ZZZZZZ", key: mine.key },
+      other,
+      old,
+    ]);
+    expect(json.reports).toEqual([mine.id, "AR-ZZZZZZ", other.id, old.id].map((id) => ({ id, state: "gone" })));
+  });
+
+  it("rejects malformed questions, other sites and too many requests", async () => {
+    const { env } = makeEnv();
+    const key = "0".repeat(32);
+    for (const bad of [
+      null,
+      [],
+      [{ id: "AR-7F3K2Q" }],
+      [{ id: "AR-7F3K2Q", key: "short" }],
+      [{ id: "' OR 1=1 --", key }],
+      Array.from({ length: STATUS_MAX_REPORTS + 1 }, () => ({ id: "AR-7F3K2Q", key })),
+    ]) {
+      expect((await askStatus(env, bad)).res.status).toBe(400);
+    }
+    expect((await askStatus(env, [{ id: "AR-7F3K2Q", key }], null)).res.status).toBe(403);
+    expect((await askStatus(env, [{ id: "AR-7F3K2Q", key }], "https://evil.example")).res.status).toBe(403);
+    const limited = makeEnv({ STATUS_LIMITER: { limit: async () => ({ success: false }) } }).env;
+    expect((await askStatus(limited, [{ id: "AR-7F3K2Q", key }])).res.status).toBe(429);
+  });
+
+  it("only takes an answer it can show", async () => {
+    const { env } = makeEnv();
+    const { id } = await sentReport(env);
+    expect((await patch(env, id, { answer: "wontfix" })).status).toBe(400);
+    expect((await patch(env, id, { answer: "fixed" })).status).toBe(400);
+    expect((await patch(env, id, { answer: "fixed", fixedIn: "soon <b>" })).status).toBe(400);
+    // Another change leaves the answer alone.
+    await patch(env, id, { answer: "fixed", fixedIn: "2.0.1" });
+    const row = (await (await patch(env, id, { status: "closed" })).json()) as { report: Record<string, unknown> };
+    expect(row.report).toMatchObject({ status: "closed", answer: "fixed", fixedIn: "2.0.1" });
+  });
+});
+
+describe("database migrations", () => {
+  it("keep existing reports, and an older worker can still write", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(MIGRATIONS[0]);
+    const insertAsBefore = (id: string) =>
+      db.prepare("INSERT INTO reports (id, created_at, updated_at, category, locale) VALUES (?, 1, 1, 'connect', 'en')").run(id);
+    insertAsBefore("AR-222222");
+    for (const sql of MIGRATIONS.slice(1)) db.exec(sql);
+    insertAsBefore("AR-333333");
+    const rows = db.prepare("SELECT id, status, status_key_hash, public_answer, fixed_in FROM reports ORDER BY id").all();
+    expect(rows).toEqual(
+      ["AR-222222", "AR-333333"].map((id) => ({ id, status: "new", status_key_hash: null, public_answer: null, fixed_in: null })),
+    );
+  });
+});
+
+describe("what the log keeps", () => {
+  it("nothing that names a sender or quotes a report", async () => {
+    const { env, db } = makeEnv({ DAILY_LIMIT_GLOBAL: "1" });
+    await submit(env, payload({ contact: "discord: someone", description: "My name is Example Person" }));
+    await submit(env, payload(), { ip: "198.51.100.2" });
+    db.prepare = () => {
+      throw new Error("database is down");
+    };
+    await admin(env, "/admin/reports/AR-7F3K2Q?token=oops");
+    const lines = [...vi.mocked(console.log).mock.calls, ...vi.mocked(console.error).mock.calls].flat().join("\n");
+    expect(lines).toContain('"event":"report_stored"');
+    expect(lines).toContain('"event":"daily_cap_hit"');
+    expect(lines).toContain('"event":"unhandled_error","area":"admin"');
+    expect(lines).not.toMatch(/someone|Example Person|203\.0\.113|198\.51\.100|AR-7F3K2Q|oops/);
+  });
+});
+
 describe("report intake: rejecting abuse", () => {
   it("requires an allowed Origin", async () => {
     const { env } = makeEnv();
@@ -447,15 +670,18 @@ describe("report intake: rejecting abuse", () => {
   it("caps total reports per day", async () => {
     const { env } = makeEnv({ DAILY_LIMIT_GLOBAL: "1" });
     expect((await submit(env, payload(), { ip: "198.51.100.1" })).res.status).toBe(201);
-    expect((await submit(env, payload(), { ip: "198.51.100.2" })).res.status).toBe(429);
+    const full = await submit(env, payload(), { ip: "198.51.100.2" });
+    expect(full.res.status).toBe(429);
+    // Its own code: this sender did nothing too often.
+    expect(full.json.error).toBe("inbox_full");
   });
 
-  it("hashes the IP differently per day and per salt", async () => {
-    const a = await hashIp("pepper", "203.0.113.7", "2026-12-14");
-    expect(a).toMatch(/^[0-9a-f]{32}$/);
-    expect(await hashIp("pepper", "203.0.113.7", "2026-12-14")).toBe(a);
-    expect(await hashIp("pepper", "203.0.113.7", "2026-12-15")).not.toBe(a);
-    expect(await hashIp("other", "203.0.113.7", "2026-12-14")).not.toBe(a);
+  it("counts a whole IPv6 network as one sender", async () => {
+    const { env } = makeEnv({ DAILY_LIMIT_PER_IP: "2" });
+    expect((await submit(env, payload(), { ip: "2001:db8:1:2::1" })).res.status).toBe(201);
+    expect((await submit(env, payload(), { ip: "2001:db8:1:2:ffff::9" })).res.status).toBe(201);
+    expect((await submit(env, payload(), { ip: "2001:db8:1:2::abcd" })).res.status).toBe(429);
+    expect((await submit(env, payload(), { ip: "2001:db8:1:3::1" })).res.status).toBe(201);
   });
 
   it("fails closed when the hash salt is missing", async () => {
@@ -491,6 +717,25 @@ describe("report intake: Turnstile seam", () => {
     expect(first.res.status).toBe(201);
     expect((db.raw.prepare("SELECT verified FROM reports WHERE id = ?").get(first.json.id) as { verified: number }).verified).toBe(0);
     expect((await submit(env, payload())).res.status).toBe(429);
+  });
+
+  it("keeps room for verified reports when somebody floods the inbox without the check", async () => {
+    const { env } = makeEnv({
+      TURNSTILE_SECRET_KEY: "secret",
+      DAILY_LIMIT_GLOBAL: "5",
+      DAILY_LIMIT_GLOBAL_UNVERIFIED: "2",
+    });
+    mockVerify(false);
+    // Many senders, so no cap per sender is in the way.
+    const flood = [];
+    for (let i = 1; i <= 8; i++) flood.push((await submit(env, payload(), { ip: `2001:db8:${i}::1` })).json);
+    expect(flood.filter((r) => r.ok)).toHaveLength(2);
+    expect(flood[7].error).toBe("inbox_full");
+
+    vi.mocked(globalThis.fetch).mockRestore();
+    mockVerify(true);
+    const person = await submit(env, payload(), { ip: "198.51.100.30", fields: { "cf-turnstile-response": "tok" } });
+    expect(person.res.status).toBe(201);
   });
 
   it("required mode rejects a failed check", async () => {
@@ -630,9 +875,8 @@ describe("report intake: retention", () => {
     db.raw.prepare("UPDATE reports SET created_at = ? WHERE id = ?").run(expired, seed);
     // A backlog bigger than one batch: clone the expired row, oldest ids last.
     const clone = db.raw.prepare(
-      "INSERT INTO reports SELECT ?, ?, updated_at, status, category, locale, app_version, platform, transport, " +
-        "family, model, firmware, connected, demo, has_contact, verified, excerpt, attachments, bytes, issue_url " +
-        "FROM reports WHERE id = ?",
+      "INSERT INTO reports (id, created_at, updated_at, category, locale) " +
+        "SELECT ?, ?, updated_at, category, locale FROM reports WHERE id = ?",
     );
     const total = 131;
     for (let i = 1; i < total; i++) {

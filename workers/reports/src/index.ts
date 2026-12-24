@@ -7,13 +7,15 @@
  *
  * Public surface
  *   POST /reports                         multipart report from the Studio web app
+ *   POST /reports/status                  { reports: [{ id, key }] }, the state of the sender's
+ *                                         own reports and nothing else about them
  *   GET  /health
  *
  * Maintainer surface (Bearer token = the ADMIN_TOKEN secret, no CORS)
- *   GET    /admin/reports                 list, newest first (?status=&category=&since=&before=&limit=)
+ *   GET    /admin/reports                 list, newest first (?status=&category=&locale=&since=&before=&limit=)
  *   GET    /admin/reports/:id             index row + full report JSON
  *   GET    /admin/reports/:id/attachments/:name
- *   PATCH  /admin/reports/:id             { status?, issueUrl? }
+ *   PATCH  /admin/reports/:id             { status?, issueUrl?, answer?, fixedIn? }
  *   DELETE /admin/reports/:id
  *
  * Storage
@@ -26,31 +28,43 @@
  *   - hard caps per part and for the whole body (enforced while reading, not
  *     trusting Content-Length), strict schema validation, image magic bytes
  *   - honeypot field
- *   - per-IP burst limit (Workers rate limiting binding) and per-IP + global
- *     daily caps in D1; the IP is only ever used as a salted, day-scoped hash
- *   - optional Turnstile check (TURNSTILE_SECRET_KEY)
+ *   - per-sender burst limit (Workers rate limiting binding) and per-sender + global
+ *     daily caps in D1; the address is only ever used as a salted, day-scoped hash,
+ *     and an IPv6 sender is a whole /64
+ *   - optional Turnstile check (TURNSTILE_SECRET_KEY). Reports without it get only a
+ *     part of the day's room and of the file space, so they can't shut out the others
+ *   - a report whose files can't be kept is still kept, without them
  */
 
 import {
   ATTACHMENT_FIELD_PREFIX,
   ATTACHMENT_KINDS,
+  FIXED_IN_PATTERN,
   HONEYPOT_FIELD,
+  LANGUAGE_TAG_PATTERN,
+  PUBLIC_ANSWERS,
   REPORT_CATEGORIES,
   REPORT_ID_PATTERN,
   REPORT_LIMITS,
   REPORT_RETENTION_DAYS,
   REPORT_STATUSES,
+  STATUS_KEY_PATTERN,
+  STATUS_MAX_REPORTS,
   TURNSTILE_FIELD,
   reportIdFromBytes,
   sniffImageType,
   validateReportPayload,
   type AttachmentKind,
   type AttachmentKindSpec,
+  type PublicAnswer,
   type ReportPayload,
   type ReportStatus,
+  type ReportStatusAnswer,
+  type ReportStatusQuery,
 } from "../../../src/report/schema";
 import { buildWebhookBody, summarizeReport } from "../../../src/report/summary";
-import { createBlobStore } from "./storage";
+import { senderKey } from "../../shared/sender";
+import { createBlobStore, type BlobStore } from "./storage";
 
 export interface ReportsEnv {
   REPORTS_DB: D1Database;
@@ -59,6 +73,7 @@ export interface ReportsEnv {
   /** Preferred blob store. Bind it and new reports go here; old ones stay readable. */
   REPORTS_BUCKET?: R2Bucket;
   SUBMIT_LIMITER?: RateLimit;
+  STATUS_LIMITER?: RateLimit;
   ADMIN_TOKEN?: string;
   IP_HASH_SALT?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -69,6 +84,10 @@ export interface ReportsEnv {
   DAILY_LIMIT_PER_IP?: string;
   DAILY_LIMIT_PER_IP_UNVERIFIED?: string;
   DAILY_LIMIT_GLOBAL?: string;
+  DAILY_LIMIT_GLOBAL_UNVERIFIED?: string;
+  /** Room for attached files in MB, all of it and the part reports without the human check get. */
+  FILE_BUDGET_MB?: string;
+  FILE_BUDGET_MB_UNVERIFIED?: string;
 }
 
 export const ALLOWED_ORIGINS = new Set<string>([
@@ -91,6 +110,12 @@ const RETENTION_MAX_PER_RUN = 150;
 const DEFAULT_DAILY_PER_IP = 10;
 const DEFAULT_DAILY_PER_IP_UNVERIFIED = 4;
 const DEFAULT_DAILY_GLOBAL = 250;
+/** The rest of the day's room is only for senders who passed the human check. */
+const DEFAULT_DAILY_GLOBAL_UNVERIFIED = 60;
+/** Files stop being kept here, long before the store (1 GB) is too full for the text of a report. */
+const DEFAULT_FILE_BUDGET_MB = 700;
+const DEFAULT_FILE_BUDGET_MB_UNVERIFIED = 200;
+const STATUS_BODY_MAX_BYTES = 4 * 1024;
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const ALLOWED_FIELDS = new Set<string>([
   "report",
@@ -142,23 +167,6 @@ function toHex(bytes: Uint8Array): string {
   let out = "";
   for (const b of bytes) out += b.toString(16).padStart(2, "0");
   return out;
-}
-
-/**
- * Day-scoped, salted hash of the client IP. The raw address is never stored or
- * logged, and yesterday's hash cannot be linked to today's.
- */
-export async function hashIp(salt: string, ip: string, day: string): Promise<string> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(salt),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`${day}|${ip}`));
-  return toHex(new Uint8Array(mac).subarray(0, 16));
 }
 
 async function sha256(text: string): Promise<Uint8Array> {
@@ -391,9 +399,13 @@ interface ReportRow {
   attachments: string;
   bytes: number;
   issue_url: string | null;
+  status_key_hash: string | null;
+  public_answer: PublicAnswer | null;
+  fixed_in: string | null;
 }
 
-function publicRow(row: ReportRow): Record<string, unknown> {
+/** The index row as the maintainers see it. The key hash stays out of it. */
+function adminRow(row: ReportRow): Record<string, unknown> {
   let attachments: unknown = [];
   try {
     attachments = JSON.parse(row.attachments);
@@ -422,6 +434,8 @@ function publicRow(row: ReportRow): Record<string, unknown> {
     attachments,
     bytes: row.bytes,
     issueUrl: row.issue_url,
+    answer: row.public_answer,
+    fixedIn: row.fixed_in,
   };
 }
 
@@ -436,8 +450,116 @@ async function notifyWebhook(env: ReportsEnv, id: string, payload: ReportPayload
       signal: AbortSignal.timeout(5000),
     });
   } catch (err) {
-    console.error(JSON.stringify({ event: "webhook_failed", id, message: err instanceof Error ? err.message : "error" }));
+    console.error(JSON.stringify({ event: "webhook_failed", id, message: errorText(err) }));
   }
+}
+
+/** One attached file in the index. `dropped` says why it could not be kept. */
+interface ManifestEntry {
+  kind: AttachmentKind;
+  name: string;
+  contentType: string;
+  size: number;
+  note?: string;
+  dropped?: "no-room" | "store-failed";
+}
+
+async function limitBurst(limiter: RateLimit | undefined, key: string): Promise<void> {
+  if (!limiter) return;
+  const { success } = await limiter.limit({ key });
+  if (!success) {
+    throw new HttpError(429, "rate_limited", "Too many requests, try again in a minute", {}, { "Retry-After": "60" });
+  }
+}
+
+/** Counts this report against every daily cap that applies to it. Throws when one is used up. */
+async function claimDailyRoom(
+  env: ReportsEnv,
+  sender: { key: string; tight: boolean },
+  now: number,
+  day: string,
+): Promise<void> {
+  const db = env.REPORTS_DB;
+  const expiresAt = now + 2 * DAY_MS;
+  const headers = { "Retry-After": String(secondsUntilUtcMidnight(now)) };
+  const perSender = sender.tight
+    ? intVar(env.DAILY_LIMIT_PER_IP_UNVERIFIED, DEFAULT_DAILY_PER_IP_UNVERIFIED)
+    : intVar(env.DAILY_LIMIT_PER_IP, DEFAULT_DAILY_PER_IP);
+  if ((await bumpCounter(db, `ip:${day}:${sender.key}`, expiresAt)) > perSender) {
+    throw new HttpError(429, "rate_limited", "Daily report limit reached", {}, headers);
+  }
+  // `inbox_full` is about everybody's reports, so Studio must not blame this sender for it.
+  const inboxFull = (cap: string) => {
+    console.error(JSON.stringify({ event: "daily_cap_hit", cap, day }));
+    return new HttpError(429, "inbox_full", "The inbox is full for today, try again tomorrow", {}, headers);
+  };
+  if (sender.tight) {
+    const cap = intVar(env.DAILY_LIMIT_GLOBAL_UNVERIFIED, DEFAULT_DAILY_GLOBAL_UNVERIFIED);
+    if ((await bumpCounter(db, `unverified:${day}`, expiresAt)) > cap) throw inboxFull("unverified");
+  }
+  const cap = intVar(env.DAILY_LIMIT_GLOBAL, DEFAULT_DAILY_GLOBAL);
+  if ((await bumpCounter(db, `global:${day}`, expiresAt)) > cap) throw inboxFull("global");
+}
+
+/** Whether files of this report still fit, see DEFAULT_FILE_BUDGET_MB. */
+async function hasRoomForFiles(env: ReportsEnv, tight: boolean, size: number): Promise<boolean> {
+  const used = await env.REPORTS_DB.prepare(
+    "SELECT COALESCE(SUM(bytes), 0) AS total, COALESCE(SUM(CASE WHEN verified = 0 THEN bytes END), 0) AS unverified FROM reports",
+  ).first<{ total: number; unverified: number }>();
+  const mb = 1024 * 1024;
+  if ((used?.total ?? 0) + size > intVar(env.FILE_BUDGET_MB, DEFAULT_FILE_BUDGET_MB) * mb) return false;
+  const tightBudget = intVar(env.FILE_BUDGET_MB_UNVERIFIED, DEFAULT_FILE_BUDGET_MB_UNVERIFIED) * mb;
+  return !tight || (used?.unverified ?? 0) + size <= tightBudget;
+}
+
+/** What the index will say about the attached files. */
+function buildManifest(submission: ParsedSubmission, hasRoom: boolean): ManifestEntry[] {
+  return submission.attachments.map((file) => {
+    const note = submission.payload.attachments.find((entry) => entry.kind === file.kind)?.note;
+    return {
+      kind: file.kind,
+      name: file.name,
+      contentType: file.contentType,
+      size: file.bytes.byteLength,
+      ...(note ? { note } : {}),
+      ...(hasRoom ? {} : { dropped: "no-room" }),
+    };
+  });
+}
+
+/** Bytes the report takes up in the store. */
+function storedBytes(reportJson: string, manifest: ManifestEntry[]): number {
+  const files = manifest.reduce((sum, entry) => sum + (entry.dropped ? 0 : entry.size), 0);
+  return new TextEncoder().encode(reportJson).byteLength + files;
+}
+
+/** Stores the files one by one. One that fails is marked in the manifest and never costs the report. */
+async function storeFiles(
+  store: BlobStore,
+  id: string,
+  files: ParsedSubmission["attachments"],
+  manifest: ManifestEntry[],
+): Promise<void> {
+  for (const entry of manifest) {
+    const file = files.find((f) => f.kind === entry.kind);
+    if (!file || entry.dropped) continue;
+    try {
+      await store.put(blobKey(id, entry.name), file.bytes, entry.contentType);
+    } catch (err) {
+      entry.dropped = "store-failed";
+      console.error(JSON.stringify({ event: "file_dropped", id, kind: entry.kind, message: errorText(err) }));
+    }
+  }
+}
+
+function errorText(err: unknown): string {
+  return err instanceof Error ? err.message : "error";
+}
+
+/** The key the sender of a request is counted under today. */
+function countedAs(request: Request, env: ReportsEnv, day: string): Promise<string> {
+  if (!env.IP_HASH_SALT) throw new HttpError(503, "unavailable", "Report intake is not configured");
+  return senderKey(request, env.IP_HASH_SALT, day);
 }
 
 async function handleSubmit(
@@ -446,70 +568,44 @@ async function handleSubmit(
   ctx: ExecutionContext,
   origin: string,
 ): Promise<Response> {
-  if (!env.IP_HASH_SALT) {
-    throw new HttpError(503, "unavailable", "Report intake is not configured");
-  }
   const now = Date.now();
   const day = new Date(now).toISOString().slice(0, 10);
-  const ip = request.headers.get("CF-Connecting-IP") ?? "";
-  const ipHash = await hashIp(env.IP_HASH_SALT, ip || "unknown", day);
+  const key = await countedAs(request, env, day);
 
   // 1. Burst limit before any body is read.
-  if (env.SUBMIT_LIMITER) {
-    const { success } = await env.SUBMIT_LIMITER.limit({ key: ipHash });
-    if (!success) {
-      throw new HttpError(429, "rate_limited", "Too many reports, try again in a minute", {}, { "Retry-After": "60" });
-    }
-  }
+  await limitBurst(env.SUBMIT_LIMITER, key);
 
   // 2. Size caps, multipart parse, honeypot, schema.
   const submission = await parseSubmission(request);
 
   // 3. Turnstile (when configured).
   const mode = turnstileMode(env);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "";
   const verified = mode === "off" ? false : await verifyTurnstile(env, submission.turnstileToken, ip);
   if (mode === "required" && !verified) {
     throw new HttpError(403, "challenge_failed", "Could not confirm you are human, try again");
   }
 
-  // 4. Daily caps: per IP hash (tighter when unverified in soft mode) and global.
-  const retryAfter = String(secondsUntilUtcMidnight(now));
-  const expiresAt = now + 2 * DAY_MS;
-  const perIpLimit =
-    mode === "soft" && !verified
-      ? intVar(env.DAILY_LIMIT_PER_IP_UNVERIFIED, DEFAULT_DAILY_PER_IP_UNVERIFIED)
-      : intVar(env.DAILY_LIMIT_PER_IP, DEFAULT_DAILY_PER_IP);
-  const ipCount = await bumpCounter(env.REPORTS_DB, `ip:${day}:${ipHash}`, expiresAt);
-  if (ipCount > perIpLimit) {
-    throw new HttpError(429, "rate_limited", "Daily report limit reached", {}, { "Retry-After": retryAfter });
-  }
-  const globalCount = await bumpCounter(env.REPORTS_DB, `global:${day}`, expiresAt);
-  if (globalCount > intVar(env.DAILY_LIMIT_GLOBAL, DEFAULT_DAILY_GLOBAL)) {
-    console.error(JSON.stringify({ event: "global_daily_cap_hit", day }));
-    throw new HttpError(429, "rate_limited", "Report intake is busy, try again tomorrow", {}, { "Retry-After": retryAfter });
-  }
+  // 4. Daily caps, tighter for a sender who did not pass the check.
+  const tight = mode === "soft" && !verified;
+  await claimDailyRoom(env, { key, tight }, now, day);
 
   // 5. Claim an ID in the index, then write the blobs.
   const { payload } = submission;
   const summary = summarizeReport("", payload);
-  const manifest = submission.attachments.map((a) => {
-    const note = payload.attachments.find((entry) => entry.kind === a.kind)?.note;
-    return {
-      kind: a.kind,
-      name: a.name,
-      contentType: a.contentType,
-      size: a.bytes.byteLength,
-      ...(note ? { note } : {}),
-    };
-  });
+  const statusKey = toHex(crypto.getRandomValues(new Uint8Array(16)));
+  const size = submission.attachments.reduce((sum, a) => sum + a.bytes.byteLength, 0);
+  const hasRoom = size === 0 || (await hasRoomForFiles(env, tight, size));
+  if (!hasRoom) console.error(JSON.stringify({ event: "file_budget_hit", tight }));
+  const manifest = buildManifest(submission, hasRoom);
   let id: string | null = null;
   for (let attempt = 0; attempt < 4 && !id; attempt++) {
     const candidate = reportIdFromBytes(crypto.getRandomValues(new Uint8Array(16)));
     if (!candidate) continue;
     const result = await env.REPORTS_DB.prepare(
       "INSERT OR IGNORE INTO reports (id, created_at, updated_at, status, category, locale, app_version, platform, " +
-        "transport, family, model, firmware, connected, demo, has_contact, verified, excerpt, attachments, bytes) " +
-        "VALUES (?1, ?2, ?2, 'new', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)",
+        "transport, family, model, firmware, connected, demo, has_contact, verified, excerpt, attachments, bytes, status_key_hash) " +
+        "VALUES (?1, ?2, ?2, 'new', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
     )
       .bind(
         candidate,
@@ -528,7 +624,8 @@ async function handleSubmit(
         verified ? 1 : 0,
         summary.description,
         JSON.stringify(manifest),
-        submission.totalBytes,
+        storedBytes(submission.reportJson, manifest),
+        toHex(await sha256(statusKey)),
       )
       .run();
     if (result.meta.changes === 1) id = candidate;
@@ -538,14 +635,19 @@ async function handleSubmit(
   const store = createBlobStore(env);
   try {
     await store.put(blobKey(id, "report.json"), submission.reportJson, "application/json");
-    for (const a of submission.attachments) {
-      await store.put(blobKey(id, a.name), a.bytes, a.contentType);
-    }
   } catch (err) {
     await env.REPORTS_DB.prepare("DELETE FROM reports WHERE id = ?1").bind(id).run();
-    await store.delete([blobKey(id, "report.json"), ...submission.attachments.map((a) => blobKey(id!, a.name))]).catch(() => {});
-    console.error(JSON.stringify({ event: "store_failed", message: err instanceof Error ? err.message : "error" }));
+    console.error(JSON.stringify({ event: "store_failed", message: errorText(err) }));
     throw new HttpError(500, "server_error", "Could not store the report");
+  }
+
+  await storeFiles(store, id, submission.attachments, manifest);
+  const dropped = manifest.filter((entry) => entry.dropped).map((entry) => entry.kind);
+  const bytes = storedBytes(submission.reportJson, manifest);
+  if (hasRoom && dropped.length > 0) {
+    await env.REPORTS_DB.prepare("UPDATE reports SET attachments = ?1, bytes = ?2 WHERE id = ?3")
+      .bind(JSON.stringify(manifest), bytes, id)
+      .run();
   }
 
   console.log(
@@ -554,13 +656,63 @@ async function handleSubmit(
       id,
       category: payload.category,
       family: summary.family,
-      attachments: manifest.map((m) => m.kind),
-      bytes: submission.totalBytes,
+      attachments: manifest.map((entry) => entry.kind),
+      dropped,
+      bytes,
       verified,
     }),
   );
   ctx.waitUntil(notifyWebhook(env, id, payload));
-  return json({ ok: true, id, retentionDays: REPORT_RETENTION_DAYS }, 201, origin);
+  return json({ ok: true, id, statusKey, dropped, retentionDays: REPORT_RETENTION_DAYS }, 201, origin);
+}
+
+function parseStatusQuery(body: Uint8Array): ReportStatusQuery[] {
+  let list: unknown;
+  try {
+    list = (JSON.parse(new TextDecoder().decode(body)) as { reports?: unknown } | null)?.reports;
+  } catch {
+    list = null;
+  }
+  const valid = (entry: unknown): entry is ReportStatusQuery => {
+    const { id, key } = (entry ?? {}) as Partial<Record<keyof ReportStatusQuery, unknown>>;
+    return typeof id === "string" && REPORT_ID_PATTERN.test(id) && typeof key === "string" && STATUS_KEY_PATTERN.test(key);
+  };
+  if (!Array.isArray(list) || list.length === 0 || list.length > STATUS_MAX_REPORTS || !list.every(valid)) {
+    throw new HttpError(400, "bad_request", `Expected { reports: [{ id, key }] } with 1 to ${STATUS_MAX_REPORTS} entries`);
+  }
+  return list;
+}
+
+type StatusRow = Pick<ReportRow, "id" | "status" | "status_key_hash" | "public_answer" | "fixed_in">;
+
+function senderAnswer(row: StatusRow): Omit<ReportStatusAnswer, "id"> {
+  if (row.public_answer === "fixed") return { state: "fixed", ...(row.fixed_in ? { fixedIn: row.fixed_in } : {}) };
+  if (row.public_answer) return { state: row.public_answer };
+  const byStatus = { new: "received", triaged: "looking", closed: "closed" } as const;
+  return { state: byStatus[row.status] };
+}
+
+/**
+ * What became of the sender's own reports. A wrong key and a deleted report get the same
+ * answer, so report IDs, which people quote in public, can't be tried out here.
+ */
+async function handleStatus(request: Request, env: ReportsEnv, origin: string): Promise<Response> {
+  const day = new Date().toISOString().slice(0, 10);
+  await limitBurst(env.STATUS_LIMITER, await countedAs(request, env, day));
+  const queries = parseStatusQuery(await readBodyCapped(request, STATUS_BODY_MAX_BYTES));
+  const { results } = await env.REPORTS_DB.prepare(
+    "SELECT id, status, status_key_hash, public_answer, fixed_in FROM reports " +
+      `WHERE id IN (${queries.map((_, i) => `?${i + 1}`).join(", ")})`,
+  )
+    .bind(...queries.map((q) => q.id))
+    .all<StatusRow>();
+  const reports: ReportStatusAnswer[] = [];
+  for (const { id, key } of queries) {
+    const row = results.find((r) => r.id === id);
+    const mine = await secretsMatch(toHex(await sha256(key)), row?.status_key_hash ?? "");
+    reports.push(row && mine ? { id, ...senderAnswer(row) } : { id, state: "gone" });
+  }
+  return json({ ok: true, reports }, 200, origin);
 }
 
 async function requireAdmin(request: Request, env: ReportsEnv): Promise<void> {
@@ -593,8 +745,8 @@ async function loadRow(env: ReportsEnv, id: string): Promise<ReportRow> {
 function blobNames(row: ReportRow): string[] {
   const names = ["report.json"];
   try {
-    for (const a of JSON.parse(row.attachments) as Array<{ name?: unknown }>) {
-      if (typeof a.name === "string" && /^[A-Za-z0-9._-]{1,80}$/.test(a.name)) names.push(a.name);
+    for (const a of JSON.parse(row.attachments) as Array<{ name?: unknown; dropped?: unknown }>) {
+      if (!a.dropped && typeof a.name === "string" && /^[A-Za-z0-9._-]{1,80}$/.test(a.name)) names.push(a.name);
     }
   } catch {
     // index row without a readable manifest: report.json only
@@ -605,6 +757,43 @@ function blobNames(row: ReportRow): string[] {
 async function deleteReport(env: ReportsEnv, row: ReportRow): Promise<void> {
   await createBlobStore(env).delete(blobNames(row).map((n) => blobKey(row.id, n)));
   await env.REPORTS_DB.prepare("DELETE FROM reports WHERE id = ?1").bind(row.id).run();
+}
+
+type PatchedFields = Pick<ReportRow, "status" | "issue_url" | "public_answer" | "fixed_in">;
+
+/** The row with a maintainer's changes. A field that is left out stays as it is. */
+function applyPatch(row: ReportRow, body: Record<string, unknown>): PatchedFields {
+  const next: PatchedFields = {
+    status: row.status,
+    issue_url: row.issue_url,
+    public_answer: row.public_answer,
+    fixed_in: row.fixed_in,
+  };
+  if (body.status !== undefined) {
+    if (!(REPORT_STATUSES as readonly unknown[]).includes(body.status)) {
+      throw new HttpError(400, "bad_request", `status must be one of ${REPORT_STATUSES.join(", ")}`);
+    }
+    next.status = body.status as ReportStatus;
+  }
+  if (body.issueUrl !== undefined) {
+    const url = body.issueUrl;
+    if (url !== null && (typeof url !== "string" || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(url))) {
+      throw new HttpError(400, "bad_request", "issueUrl must be a GitHub issue URL or null");
+    }
+    next.issue_url = url;
+  }
+  if (body.answer !== undefined) {
+    const { answer, fixedIn } = body;
+    if (answer !== null && !(PUBLIC_ANSWERS as readonly unknown[]).includes(answer)) {
+      throw new HttpError(400, "bad_request", `answer must be one of ${PUBLIC_ANSWERS.join(", ")} or null`);
+    }
+    if (answer === "fixed" && (typeof fixedIn !== "string" || !FIXED_IN_PATTERN.test(fixedIn))) {
+      throw new HttpError(400, "bad_request", "fixedIn must be a Studio version such as 2.0.0");
+    }
+    next.public_answer = answer as PublicAnswer | null;
+    next.fixed_in = answer === "fixed" ? (fixedIn as string) : null;
+  }
+  return next;
 }
 
 async function handleAdmin(request: Request, env: ReportsEnv, url: URL): Promise<Response> {
@@ -628,6 +817,12 @@ async function handleAdmin(request: Request, env: ReportsEnv, url: URL): Promise
       binds.push(category);
       where.push(`category = ?${binds.length}`);
     }
+    const locale = url.searchParams.get("locale");
+    if (locale) {
+      if (!LANGUAGE_TAG_PATTERN.test(locale)) throw new HttpError(400, "bad_request", "Bad 'locale' value");
+      binds.push(locale);
+      where.push(`locale = ?${binds.length}`);
+    }
     const since = parseSince(url.searchParams.get("since"));
     if (since !== null) {
       binds.push(since);
@@ -648,7 +843,7 @@ async function handleAdmin(request: Request, env: ReportsEnv, url: URL): Promise
     return json(
       {
         ok: true,
-        reports: results.map(publicRow),
+        reports: results.map(adminRow),
         counts: Object.fromEntries(counts.results.map((r) => [r.status, r.n])),
         nextBefore: results.length === limit ? results[results.length - 1].created_at : null,
       },
@@ -689,34 +884,23 @@ async function handleAdmin(request: Request, env: ReportsEnv, url: URL): Promise
         payload = null;
       }
     }
-    return json({ ok: true, report: publicRow(row), payload }, 200, null);
+    return json({ ok: true, report: adminRow(row), payload }, 200, null);
   }
 
   if (request.method === "PATCH") {
-    let body: { status?: unknown; issueUrl?: unknown };
+    let body: Record<string, unknown>;
     try {
       body = (await request.json()) as typeof body;
     } catch {
       throw new HttpError(400, "bad_request", "Expected a JSON body");
     }
-    let status = row.status;
-    let issueUrl = row.issue_url;
-    if (body.status !== undefined) {
-      if (typeof body.status !== "string" || !(REPORT_STATUSES as readonly string[]).includes(body.status)) {
-        throw new HttpError(400, "bad_request", `status must be one of ${REPORT_STATUSES.join(", ")}`);
-      }
-      status = body.status as ReportStatus;
-    }
-    if (body.issueUrl !== undefined) {
-      if (body.issueUrl !== null && (typeof body.issueUrl !== "string" || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(body.issueUrl))) {
-        throw new HttpError(400, "bad_request", "issueUrl must be a GitHub issue URL or null");
-      }
-      issueUrl = body.issueUrl as string | null;
-    }
-    await env.REPORTS_DB.prepare("UPDATE reports SET status = ?1, issue_url = ?2, updated_at = ?3 WHERE id = ?4")
-      .bind(status, issueUrl, Date.now(), id)
+    const next = applyPatch(row, body);
+    await env.REPORTS_DB.prepare(
+      "UPDATE reports SET status = ?1, issue_url = ?2, public_answer = ?3, fixed_in = ?4, updated_at = ?5 WHERE id = ?6",
+    )
+      .bind(next.status, next.issue_url, next.public_answer, next.fixed_in, Date.now(), id)
       .run();
-    return json({ ok: true, report: publicRow(await loadRow(env, id)) }, 200, null);
+    return json({ ok: true, report: adminRow(await loadRow(env, id)) }, 200, null);
   }
 
   if (request.method === "DELETE") {
@@ -800,6 +984,11 @@ export async function handleRequest(
       if (origin === null) throw new HttpError(403, "forbidden", "Origin required");
       return await handleSubmit(request, env, ctx, origin);
     }
+    if (url.pathname === "/reports/status") {
+      if (request.method !== "POST") throw new HttpError(405, "method_not_allowed", "Method not allowed", {}, { Allow: "POST, OPTIONS" });
+      if (origin === null) throw new HttpError(403, "forbidden", "Origin required");
+      return await handleStatus(request, env, origin);
+    }
     throw new HttpError(404, "not_found", "Not found");
   } catch (err) {
     if (err instanceof HttpError) {
@@ -808,8 +997,8 @@ export async function handleRequest(
     console.error(
       JSON.stringify({
         event: "unhandled_error",
-        path: url.pathname,
-        message: err instanceof Error ? err.message : "Internal error",
+        area: isAdmin ? "admin" : "public",
+        message: errorText(err),
       }),
     );
     return json({ ok: false, error: "server_error", message: "Internal error" }, 500, errorOrigin);
