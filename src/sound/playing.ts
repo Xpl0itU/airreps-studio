@@ -1,0 +1,92 @@
+import { useEffect } from "react";
+import { HUILIAN_EQ_CUSTOM_ID } from "../lib/huilian";
+import { DEFAULT_FREQUENCIES, computeFrequencyResponse, type EqBand } from "../lib/peq";
+import type { Session } from "../session";
+import type { SendableCurve } from "./curve";
+import { readEarbudSounds, readHuilianEq, type EarbudSound, type EarbudState, type LiveCurve } from "./earbudSounds";
+import type { PairMemory } from "./pairMemory";
+
+/** What the earbuds play, as far as Studio has read it or sent it itself. */
+export type Playing =
+  | { kind: "checking" }
+  /** These earbuds can't be asked, and nothing was sent since they connected. */
+  | { kind: "unknown" }
+  | {
+      kind: "curve";
+      /** Null when Studio could not read or understand it. */
+      curve: SendableCurve | null;
+      temporary: boolean;
+      /** The entry of the list on the earbuds that is chosen. */
+      sound: EarbudSound | null;
+      /** Known for curves Studio sent; otherwise empty. */
+      name: string;
+    }
+  /** A sound style of the maker, of which only the number is known. */
+  | { kind: "style"; id: number };
+
+const sent = ({ curve, name, kept }: LiveCurve, sound: EarbudSound | null = null): Playing => ({
+  kind: "curve",
+  curve,
+  temporary: !kept && sound?.sig !== curve.sig,
+  sound,
+  name,
+});
+
+export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): Playing {
+  switch (s.chipset) {
+    case "yfy": {
+      const index = s.settings.eqPresetIndex;
+      const sound = (Array.isArray(sounds) && sounds.find((x) => x.presetIndex === index)) || null;
+      // A saved curve is judged by what the slot holds, as soon as that was read back.
+      if (live?.presetIndex === index && !(live.kept && sound?.sig)) return sent(live, sound);
+      if (sounds === null || sounds === "reading" || (sound && sound.curve === undefined)) return { kind: "checking" };
+      if (!sound) return { kind: "unknown" };
+      const { curve: stored, sig } = sound;
+      const curve = stored && sig ? { bands: stored.bands, coefs: stored.coefs, sig, levelDb: 0 } : null;
+      return { kind: "curve", curve, temporary: false, sound, name: "" };
+    }
+    case "huilian": {
+      if (!huilian || huilian === "reading") return { kind: "checking" };
+      const { presets, saved } = huilian;
+      if (presets && presets.current !== HUILIAN_EQ_CUSTOM_ID) return { kind: "style", id: presets.current };
+      if (live && !(live.kept && saved)) return sent({ ...live, kept: live.kept || saved?.sig === live.curve.sig });
+      return saved ? { kind: "curve", curve: saved, temporary: false, sound: null, name: "" } : { kind: "unknown" };
+    }
+    case "hr":
+      return { kind: "style", id: s.settings.eqPreset };
+    case "bluetrum":
+      return live ? sent(live) : { kind: "unknown" };
+  }
+}
+
+/** Where the curve in the editor is, compared with what plays. */
+export type CurveState = "saved" | "oneSide" | "trying" | "draft" | "checking" | "notSent" | "offline";
+
+export function curveState(playing: Playing | null, sig: string, memory?: PairMemory): CurveState {
+  if (!playing) return "offline";
+  if (playing.kind === "checking") return "checking";
+  if (playing.kind === "unknown") return "notSent";
+  if (playing.kind === "style" || playing.curve?.sig !== sig) return "draft";
+  if (playing.temporary) return "trying";
+  return playing.sound?.slot && memory?.oneSided[playing.sound.slot] ? "oneSide" : "saved";
+}
+
+/** Ten gains from low to high for a small picture. */
+export const gainsOf = (bands: readonly EqBand[]) => computeFrequencyResponse(bands, DEFAULT_FREQUENCIES);
+
+/** The picture of a stored sound: what the owner drew when that is known, else the whole curve. */
+export function soundGains({ slot, sig, curve }: EarbudSound, memory: PairMemory): number[] | null {
+  const kept = slot && memory.slots[slot];
+  if (kept && kept.sig === sig && kept.bands) return gainsOf(kept.bands);
+  return curve ? curve.responseDb(DEFAULT_FREQUENCIES) : null;
+}
+
+/** Reads what a page needs to say what plays. Safe to call from several pages. */
+export function useReadPlaying(session: Session | null, scope: "playing" | "all"): void {
+  const index = session?.chipset === "yfy" ? session.settings.eqPresetIndex : null;
+  useEffect(() => {
+    if (session?.chipset === "yfy") void readEarbudSounds(session, scope);
+    if (session?.chipset === "huilian") void readHuilianEq(session);
+    // Not on every settings change: only another connection or another sound needs a look.
+  }, [session?.id, index, scope]);
+}

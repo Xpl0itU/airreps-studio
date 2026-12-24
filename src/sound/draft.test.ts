@@ -1,0 +1,125 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createDefaultBands } from "../lib/peq";
+import { fakeStorage } from "../testing/soundSessions";
+import { draftBands, editor, isUntouched, loadSound, moveDraft, readDraft, resetEditorForTest, settleDraft, undoDraft } from "./draft";
+import { gallerySound } from "./gallery";
+import { NO_TONE, applyTone } from "./tone";
+
+const KEY = "airreps.eq.v1";
+let stored: Map<string, string>;
+beforeEach(() => {
+  stored = fakeStorage(vi.stubGlobal);
+  resetEditorForTest();
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe("reading the curve kept in the browser", () => {
+  it.each([
+    ["nothing", null],
+    ["cut off", '{"bands":[{"freq":32'],
+    ["another type", "7"],
+    ["no bands", '{"name":"x"}'],
+    ["an empty list", '{"bands":[]}'],
+    ["eleven bands", JSON.stringify({ bands: [...createDefaultBands(), createDefaultBands()[0]] })],
+    ["a number as text", JSON.stringify({ bands: createDefaultBands().map((b) => ({ ...b, gain: "3" })) })],
+    ["a gain the earbuds don't take", JSON.stringify({ bands: createDefaultBands().map((b) => ({ ...b, gain: 40 })) })],
+    ["no width", JSON.stringify({ bands: createDefaultBands().map((b) => ({ ...b, q: 0 })) })],
+    ["an empty band", JSON.stringify({ bands: [null, null] })],
+  ])("starts with a ready-made sound when it holds %s", (_what, text) => {
+    const draft = readDraft(text);
+    expect(isUntouched(draft)).toBe(true);
+    expect(draft.bands).toHaveLength(10);
+  });
+
+  it("keeps a curve from before 2.0 with its own name", () => {
+    const bands = createDefaultBands([3, 2, 0, 0, 0, 0, 0, 0, 1, 2]);
+    expect(readDraft(JSON.stringify({ name: "Deep Bass (edited)", bands }))).toEqual({
+      origin: null,
+      name: "Deep Bass",
+      bands,
+      tone: NO_TONE,
+      onTop: true,
+    });
+  });
+
+  it("fills a short curve up to ten bands without changing how it sounds", () => {
+    const { bands } = readDraft(JSON.stringify({ name: "x", bands: createDefaultBands([4]).slice(0, 1) }));
+    expect(bands).toHaveLength(10);
+    expect(bands.filter((b) => b.enabled)).toHaveLength(1);
+  });
+
+  it("drops a slider value outside its range", () => {
+    const text = JSON.stringify({ bands: createDefaultBands(), tone: { bass: 99, voices: -2, treble: null } });
+    expect(readDraft(text).tone).toEqual({ bass: 0, voices: -2, treble: 0 });
+  });
+});
+
+describe("changing the curve", () => {
+  const now = () => editor.get().now;
+
+  it("stores a change when it is finished, not while it moves", () => {
+    moveDraft({ tone: { ...NO_TONE, bass: 2 } });
+    expect(stored.has(KEY)).toBe(false);
+    expect(editor.get().settled.tone.bass).toBe(0);
+    settleDraft();
+    expect(JSON.parse(stored.get(KEY)!).tone.bass).toBe(2);
+    expect(editor.get().settled.tone.bass).toBe(2);
+  });
+
+  it("takes back one finished change at a time", () => {
+    const first = now();
+    for (const bass of [1, 2, 3]) {
+      moveDraft({ tone: { ...NO_TONE, bass } });
+      settleDraft();
+    }
+    undoDraft();
+    expect(now().tone.bass).toBe(2);
+    undoDraft();
+    undoDraft();
+    expect(now()).toEqual(first);
+    undoDraft();
+    expect(now()).toEqual(first);
+  });
+
+  it("doesn't count a tap that changed nothing", () => {
+    moveDraft({ tone: { ...NO_TONE } });
+    settleDraft();
+    expect(editor.get().undo).toHaveLength(0);
+  });
+
+  it("knows a ready-made sound from the owner's version of it", () => {
+    const { bands } = gallerySound("vocal")!;
+    loadSound({ origin: "vocal", bands });
+    expect(isUntouched(now())).toBe(true);
+    settleDraft({ tone: { ...NO_TONE, treble: 0.5 } });
+    expect(isUntouched(now())).toBe(false);
+    settleDraft({ tone: NO_TONE, name: "Mine" });
+    expect(isUntouched(now())).toBe(false);
+  });
+});
+
+describe("Bass, Voices and Treble", () => {
+  it("changes nothing at zero", () => {
+    const bands = createDefaultBands([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(applyTone(bands, NO_TONE)).toBe(bands);
+  });
+
+  it("lifts only its own part of the sound", () => {
+    const gains = applyTone(createDefaultBands(), { ...NO_TONE, bass: 6 }).map((b) => b.gain);
+    expect(gains.slice(0, 2)).toEqual([6, 6]);
+    expect(gains.slice(4)).toEqual([0, 0, 0, 0, 0, 0]);
+  });
+
+  it("never goes past what the editor allows", () => {
+    const strong = createDefaultBands([12, 12, 12, 12, 12, 12, 12, 12, 12, 12]);
+    const all = applyTone(strong, { bass: 6, voices: 6, treble: 6 });
+    expect(Math.max(...all.map((b) => b.gain))).toBe(12);
+  });
+
+  it("sounds the same after the ten bands take it over", () => {
+    settleDraft({ tone: { bass: 3, voices: -1.5, treble: 2 } });
+    const before = draftBands(editor.get().now);
+    settleDraft({ bands: before, tone: NO_TONE });
+    expect(draftBands(editor.get().now)).toEqual(before);
+  });
+});

@@ -24,6 +24,7 @@ import {
   buildRaceFrame,
   buildWriteNvkeyFrame,
 } from "./race";
+import { StudioError } from "./say";
 
 export type BandFilterType = "peaking" | "lowshelf" | "highshelf";
 
@@ -35,58 +36,34 @@ export interface EqBand {
   enabled: boolean;
 }
 
-export interface EqPreset {
-  id: string;
-  name: string;
-  description: string;
-  gains: number[]; // 10 band gains in dB
-}
-
 export const DEFAULT_FREQUENCIES = [
   32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000,
 ] as const;
 
-export const CURATED_PRESETS: EqPreset[] = [
-  {
-    id: "flat",
-    name: "Flat",
-    description: "Neutral reference with 0 dB across all 10 bands",
-    gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  },
-  {
-    id: "airpods-target",
-    name: "Pro 3 Balanced",
-    description: "Tight sub-bass, clean mids, smooth upper treble",
-    gains: [2.0, 1.5, 0.5, -1.0, -0.5, 0.5, 1.5, 1.0, 0.5, 1.0],
-  },
-  {
-    id: "bass-boost",
-    name: "Deep Bass",
-    description: "Punchy low end without muddying vocals",
-    gains: [5.5, 4.5, 2.5, 0.0, -1.0, 0.0, 0.5, 1.0, 1.0, 0.5],
-  },
-  {
-    id: "vocal",
-    name: "Vocal Clarity",
-    description: "Forward voices and podcasts, reduced boominess",
-    gains: [-2.0, -1.5, -0.5, 0.5, 2.0, 3.0, 3.5, 2.0, 0.5, 0.0],
-  },
-  {
-    id: "v-shape",
-    name: "Energetic V",
-    description: "Lively lows and crisp sparkling highs",
-    gains: [4.5, 3.5, 1.5, -1.5, -2.0, -1.0, 1.5, 3.0, 4.0, 3.0],
-  },
-  {
-    id: "treble-smooth",
-    name: "Warm & Smooth",
-    description: "Tames harsh sibilance for long listening sessions",
-    gains: [1.5, 2.0, 1.5, 1.0, 0.0, -0.5, -1.5, -2.5, -2.0, -1.5],
-  },
-];
+/** The ready-made sounds: gains in dB for the usual ten bands. Names: `sound.preset.<id>`. */
+export const CURATED_PRESETS = [
+  { id: "flat", gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { id: "airpods-target", gains: [2.0, 1.5, 0.5, -1.0, -0.5, 0.5, 1.5, 1.0, 0.5, 1.0] },
+  { id: "bass-boost", gains: [5.5, 4.5, 2.5, 0.0, -1.0, 0.0, 0.5, 1.0, 1.0, 0.5] },
+  { id: "vocal", gains: [-2.0, -1.5, -0.5, 0.5, 2.0, 3.0, 3.5, 2.0, 0.5, 0.0] },
+  { id: "v-shape", gains: [4.5, 3.5, 1.5, -1.5, -2.0, -1.0, 1.5, 3.0, 4.0, 3.0] },
+  { id: "treble-smooth", gains: [1.5, 2.0, 1.5, 1.0, 0.0, -0.5, -1.5, -2.5, -2.0, -1.5] },
+  { id: "soft-bass", gains: [3.0, 3.0, 2.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+  { id: "clean-bass", gains: [-1.0, -2.5, -3.5, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+  { id: "detail", gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.5, 2.5, 3.0, 2.5] },
+  { id: "less-sharp", gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.5, -3.0, -1.5] },
+  { id: "acoustic", gains: [0.5, 1.0, 1.5, 1.0, 0.0, 0.5, 1.0, 1.5, 2.0, 1.5] },
+  { id: "podcast", gains: [-6.0, -5.0, -2.5, 0.0, 1.5, 3.0, 3.5, 2.0, -1.0, -3.0] },
+  { id: "movies", gains: [4.0, 3.0, 1.0, -1.0, 0.0, 1.5, 2.5, 1.5, 0.5, 0.0] },
+  { id: "games", gains: [-2.0, -1.0, 0.0, -1.0, 0.0, 1.5, 3.0, 3.5, 2.0, 0.5] },
+  { id: "quiet", gains: [5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.5, 3.0] },
+  { id: "travel", gains: [3.5, 3.0, 1.5, 0.0, 0.5, 1.5, 2.0, 1.5, 0.5, 0.0] },
+] as const;
+
+export type PresetId = (typeof CURATED_PRESETS)[number]["id"];
 
 export function createDefaultBands(
-  gains: number[] = CURATED_PRESETS[0].gains,
+  gains: readonly number[] = CURATED_PRESETS[0].gains,
 ): EqBand[] {
   return DEFAULT_FREQUENCIES.map((freq, idx) => ({
     freq,
@@ -95,6 +72,11 @@ export function createDefaultBands(
     type: "peaking",
     enabled: true,
   }));
+}
+
+/** The editor always shows ten bands: a shorter curve gets the missing ones, switched off. */
+export function padBandsToTen(bands: readonly EqBand[]): EqBand[] {
+  return createDefaultBands().map((usual, i) => bands[i] ?? { ...usual, enabled: false });
 }
 
 export interface Biquad {
@@ -529,9 +511,6 @@ export async function readPeqGroupCount(
   }
 }
 
-const PEQ_READ_FAILED_HINT =
-  "Nothing was saved and the presets stored on the earbuds were left as they are. Try again, or reconnect first.";
-
 /** A successful empty read can initialize a group. A failed read must never replace it. */
 export async function preparePeqGroupUpdate(
   race: RaceClient,
@@ -540,23 +519,14 @@ export async function preparePeqGroupUpdate(
 ) {
   // A timeout, a rejected read and a malformed reply all mean "unknown", and writing a
   // list built from an unknown one would drop every preset already registered.
-  const read = async (nvkey: number, what: string): Promise<Uint8Array> => {
-    let raw: Uint8Array | null;
-    try {
-      raw = await race.readNvkey(nvkey);
-    } catch (e) {
-      const why = e instanceof Error && e.message ? ` (${e.message})` : "";
-      throw new Error(`Could not read the ${what}${why}. ${PEQ_READ_FAILED_HINT}`);
-    }
-    if (!raw) throw new Error(`Could not read the ${what}. ${PEQ_READ_FAILED_HINT}`);
+  const read = async (nvkey: number): Promise<Uint8Array> => {
+    const raw = await race.readNvkey(nvkey).catch(() => null);
+    if (!raw) throw new StudioError("sound.errListUnread");
     return raw;
   };
-  const path = await read(map.audioPath, "EQ audio path");
-  const subsetNvkey = parsePeqAudioPathSubsetKey(path, map.groupBase);
-  const subset = await read(subsetNvkey, "EQ preset list");
-  if (subset.length === 1) {
-    throw new Error(`Could not read the EQ preset list. ${PEQ_READ_FAILED_HINT}`);
-  }
+  const subsetNvkey = parsePeqAudioPathSubsetKey(await read(map.audioPath), map.groupBase);
+  const subset = await read(subsetNvkey);
+  if (subset.length === 1) throw new StudioError("sound.errListUnread");
   return { subsetNvkey, ...upsertPeqSubsetNvkey(subset, coefNvkey) };
 }
 
@@ -576,11 +546,17 @@ export interface SaveCustomSlotResult {
   /** True when `options.activate` succeeded in activating `groupIndex` via `0x0900`. */
   activated: boolean;
   /**
-   * `not-linked`: only the connected earbud was reachable, so left and right now differ. Also
+   * `missing`: only the connected earbud was reachable, so left and right now differ. Also
    * the answer of a headset that has no second half.
    */
-  partner: "written" | "not-linked";
+  partner: "written" | "missing";
 }
+
+/**
+ * `slots`: a save or restore ended, also a failed one, so the slots may hold something else.
+ * `choice`: the earbuds loaded a stored sound, which ends a temporary curve.
+ */
+export type PeqChange = "slots" | "choice";
 
 export class PeqController {
   private chipFamily: PeqChipFamily | null;
@@ -673,25 +649,28 @@ export class PeqController {
   }
 
   private presetWriteInProgress = false;
-  private readonly slotListeners = new Set<() => void>();
+  private readonly listeners = new Set<(what: PeqChange) => void>();
 
-  /** Called after every save or restore, also a failed one: what the slots hold may differ. */
-  onSlotsWritten(listener: () => void): () => void {
-    this.slotListeners.add(listener);
-    return () => this.slotListeners.delete(listener);
+  onChange(listener: (what: PeqChange) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private changed(what: PeqChange): void {
+    for (const listener of this.listeners) listener(what);
   }
 
   // RACE serializes individual commands, but saves and restores share a read-modify-write.
   async withPresetWrite<T>(write: () => Promise<T>): Promise<T> {
     if (this.presetWriteInProgress) {
-      throw new Error("An EQ save or restore is already in progress. Try again when it finishes.");
+      throw new StudioError("sound.errSaveBusy");
     }
     this.presetWriteInProgress = true;
     try {
       return await write();
     } finally {
       this.presetWriteInProgress = false;
-      for (const listener of this.slotListeners) listener();
+      this.changed("slots");
     }
   }
 
@@ -713,32 +692,26 @@ export class PeqController {
         : await preparePeqGroupUpdate(this.race, map, nvkey);
 
     const ok = await this.race.writeNvkey(nvkey, coefPayload);
-    if (!ok) return { ok: false, groupIndex: null, activated: false, partner: "not-linked" };
+    if (!ok) return { ok: false, groupIndex: null, activated: false, partner: "missing" };
 
     const peer = await this.race.getPeerDestination();
-    const partner = peer ? "written" : "not-linked";
-    if (peer) {
-      await this.race.relayFrame(
-        buildWriteNvkeyFrame(nvkey, coefPayload),
-        peer,
-        RACE_CMD.NVKEY_WRITE,
-        2000,
-      );
-    }
+    let partner: SaveCustomSlotResult["partner"] = peer ? "written" : "missing";
+    // The other earbud can go back into its case at any moment. This one already has the
+    // sound, so that is not a failed save, but the caller has to say it.
+    const copyToPartner = async (key: number, value: Uint8Array) => {
+      if (!peer || partner !== "written") return;
+      await this.race
+        .relayFrame(buildWriteNvkeyFrame(key, value), peer, RACE_CMD.NVKEY_WRITE, 2000)
+        .catch(() => (partner = "missing"));
+    };
+    await copyToPartner(nvkey, coefPayload);
 
     const groupIndex = updated?.groupIndex ?? null;
     if (updated?.added) {
       const { subsetNvkey } = updated;
       const subsetOk = await this.race.writeNvkey(subsetNvkey, updated.bytes);
       if (!subsetOk) return { ok: false, groupIndex: null, activated: false, partner };
-      if (peer) {
-        await this.race.relayFrame(
-          buildWriteNvkeyFrame(subsetNvkey, updated.bytes),
-          peer,
-          RACE_CMD.NVKEY_WRITE,
-          2000,
-        );
-      }
+      await copyToPartner(subsetNvkey, updated.bytes);
     }
 
     let activated = false;
@@ -760,7 +733,9 @@ export class PeqController {
       (f) => f.cmd === RACE_CMD.HOSTAUDIO_MMI_SET_ENUM,
       1500,
     );
-    return resp.payload.length >= 3 && resp.payload[2] === 0;
+    const chosen = resp.payload.length >= 3 && resp.payload[2] === 0;
+    if (chosen) this.changed("choice");
+    return chosen;
   }
 
   /** Query active hardware EQ group index (`HOSTAUDIO_MMI_GET_ENUM` module 0). */

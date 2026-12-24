@@ -21,7 +21,7 @@
  */
 
 import type { ByteTransport } from "./race";
-import { designBiquad, type EqBand } from "./peq";
+import { designBiquad, headroomDb, type EqBand } from "./peq";
 
 export const BLUETRUM_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
 
@@ -544,17 +544,8 @@ export function buildBluetrumEqFrame(
   const n = used.length;
   if (n < 1) throw new Error("Bluetrum EQ requires at least 1 band.");
 
-  // Compute safe master pre-gain in Q23 (`0x00800000 = 1.0 = 0 dB`) to prevent clipping on positive boosts.
-  const maxBoost = used.reduce(
-    (m, b) => (b.enabled && b.gain > m ? b.gain : m),
-    0,
-  );
-  const gainDb =
-    opts.preGainDb !== undefined
-      ? opts.preGainDb
-      : maxBoost > 0
-        ? -Math.min(12, maxBoost)
-        : 0;
+  // Overall level in Q23 (`0x00800000` = 0 dB), low enough that a boost never distorts.
+  const gainDb = opts.preGainDb ?? headroomDb(used);
   const totalGainQ23 = Math.max(
     1,
     Math.min(0x07ffffff, Math.round(Math.pow(10, gainDb / 20) * (1 << 23))),

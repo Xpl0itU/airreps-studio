@@ -63,7 +63,7 @@ describe("saving a sound switches on that sound", () => {
   it("says when only the connected earbud got the sound", async () => {
     const { buds, peq } = await connect();
     buds.peerConnected = false;
-    expect(await peq.saveCustomSlotDetailed(1, curve(2))).toMatchObject({ ok: true, partner: "not-linked" });
+    expect(await peq.saveCustomSlotDetailed(1, curve(2))).toMatchObject({ ok: true, partner: "missing" });
     expect(buds.peerNvkeys.has(PEQ_NVKEY_AB157X.customCoefBase)).toBe(false);
   });
 
@@ -78,17 +78,25 @@ describe("saving a sound switches on that sound", () => {
     expect(decodePeqCoefs(before)!.bands).toMatchObject([{ freq: 32, gain: 5 }]);
   });
 
+  it("says so when the other earbud leaves in the middle of a save", async () => {
+    const { race, peq } = await connect();
+    vi.spyOn(race, "relayFrame").mockRejectedValue(new Error("Timeout"));
+    expect(await peq.saveCustomSlotDetailed(1, curve(2))).toMatchObject({ ok: true, partner: "missing" });
+  });
+
   it("tells listeners after every write of a slot, also a failed one", async () => {
     const { race, peq } = await connect();
     const changed = vi.fn();
-    const stop = peq.onSlotsWritten(changed);
+    const stop = peq.onChange(changed);
     await peq.saveCustomSlot(1, curve(1));
     vi.spyOn(race, "writeNvkey").mockRejectedValueOnce(new Error("Timeout"));
     await expect(peq.saveCustomSlot(1, curve(1))).rejects.toThrow("Timeout");
-    expect(changed).toHaveBeenCalledTimes(2);
+    expect(changed.mock.calls).toEqual([["slots"], ["slots"]]);
+    await peq.saveCustomSlotDetailed(1, curve(1), undefined, { activate: true });
+    expect(changed.mock.calls.slice(2)).toEqual([["choice"], ["slots"]]);
     stop();
     await peq.saveCustomSlot(1, curve(1));
-    expect(changed).toHaveBeenCalledTimes(2);
+    expect(changed).toHaveBeenCalledTimes(4);
   });
 });
 

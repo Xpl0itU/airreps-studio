@@ -416,7 +416,7 @@ describe("Pre-flash settings backup & post-flash restore", () => {
   it("prevents a save from overwriting an overlapping restore and releases the guard", async () => {
     const { race, yfy, peq, backup } = await slotBackup(1);
     const restore = restoreYfySettingsBackup(backup, yfy, race, peq);
-    await expect(peq.saveCustomSlot(2, createDefaultBands())).rejects.toThrow(/in progress/i);
+    await expect(peq.saveCustomSlot(2, createDefaultBands())).rejects.toThrow(/being saved right now/);
     await restore;
     expect(await peq.saveCustomSlot(2, createDefaultBands())).toBe(true);
     await race.close();

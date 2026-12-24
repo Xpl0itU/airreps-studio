@@ -1,0 +1,260 @@
+/**
+ * Everything the Sound section sends to the earbuds: a temporary curve, a save, or the choice
+ * of a stored sound. Only commands Studio always used; a maker's own sound is never written.
+ */
+import { loudnessMatchDb } from "../lib/findMySound";
+import { HUILIAN_EQ_CUSTOM_ID, isHuilianTimeout } from "../lib/huilian";
+import { createDefaultBands, groupToPresetIndex, headroomDb, type EqBand } from "../lib/peq";
+import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
+import { StudioError } from "../lib/say";
+import type { YfySettings } from "../lib/yfy";
+import type { HuilianSession, Session, YfySession } from "../session";
+import { sendable, type SendableCurve } from "./curve";
+import { earbudState, readHuilianSaved, setEarbudState, type EarbudSound, type HuilianEq } from "./earbudSounds";
+import { originalAsLoudAs } from "./onTop";
+import {
+  SLOTS,
+  fromBase64,
+  pairMemory,
+  rememberPair,
+  rememberSlot,
+  toBase64,
+  type KeptSlot,
+  type Slot,
+} from "./pairMemory";
+
+/** The curve in the editor with what a slot remembers about it. */
+export interface NamedCurve {
+  curve: SendableCurve;
+  name: string;
+  /** What the owner drew, without Tune to my hearing. */
+  bands: EqBand[];
+  onTop: boolean;
+}
+
+const presetIndexOf = (s: Session) => (s.chipset === "yfy" ? s.settings.eqPresetIndex : null);
+
+const paramTypes = (s: HuilianSession) => {
+  const { huilian } = earbudState(s);
+  return huilian && huilian !== "reading" ? huilian.caps?.paramTypes : undefined;
+};
+
+function patchHuilian(s: HuilianSession, patch: Partial<HuilianEq>): void {
+  const { huilian } = earbudState(s);
+  if (huilian && huilian !== "reading") setEarbudState(s, { huilian: { ...huilian, ...patch } });
+}
+
+function notePreset(s: HuilianSession, current: number): void {
+  const { huilian } = earbudState(s);
+  const presets = huilian && huilian !== "reading" ? huilian.presets : null;
+  if (presets) patchHuilian(s, { presets: { ...presets, current } });
+}
+
+/** Huilian earbuds play a custom curve only while their preset "Custom" is chosen. */
+async function chooseHuilianPreset(s: HuilianSession, id: number): Promise<void> {
+  await s.hl.selectEqPreset(id);
+  notePreset(s, id);
+}
+
+/** One temporary curve. False when the earbuds refuse it. */
+async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
+  switch (s.chipset) {
+    case "yfy":
+      return s.peq.applyRealtimeCoefs(liveCoefs(curve.coefs!));
+    case "huilian": {
+      try {
+        await s.hl.applyCustomEqGains(curve.bands, { paramTypes: paramTypes(s) });
+      } catch (e) {
+        if (isHuilianTimeout(e)) return false;
+        throw e;
+      }
+      const { huilian } = earbudState(s);
+      const current = huilian && huilian !== "reading" ? huilian.presets?.current : undefined;
+      if (current !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
+      return true;
+    }
+    case "bluetrum":
+      await s.bt.applyLiveEq(curve.bands);
+      return true;
+    case "hr":
+      return false;
+  }
+}
+
+/** Plays a curve until the earbuds restart. False when the earbuds refuse it. */
+export async function tryCurve(s: Session, { curve, name }: NamedCurve): Promise<boolean> {
+  const presetIndex = presetIndexOf(s);
+  const ok = await transmit(s, curve);
+  setEarbudState(
+    s,
+    ok
+      ? { live: { curve, name, presetIndex, kept: false }, follow: true, refused: 0, original: false }
+      : { follow: false, refused: earbudState(s).refused + 1 },
+  );
+  return ok;
+}
+
+/** Something else sent a curve, such as an AI agent. The pages must know what plays now. */
+export function noteLive(s: Session, bands: EqBand[], name: string): void {
+  if (s.chipset === "huilian") notePreset(s, HUILIAN_EQ_CUSTOM_ID);
+  const curve = sendable(s, earbudState(s), bands, null);
+  setEarbudState(s, {
+    live: { curve, name, presetIndex: presetIndexOf(s), kept: false },
+    follow: false,
+    refused: 0,
+    original: false,
+  });
+}
+
+/** "Hold for original": the earbuds' own sound, or no equalizer, as loud as `playing`. */
+export async function playOriginal(s: Session, playing: SendableCurve, own: EarbudSound | null): Promise<boolean> {
+  const flat = createDefaultBands();
+  let ok: boolean;
+  if (s.chipset === "yfy") {
+    const coefs = originalAsLoudAs(own?.curve ?? null, decodePeqCoefs(playing.coefs)!);
+    ok = await s.peq.applyRealtimeCoefs(coefs);
+  } else if (s.chipset === "bluetrum") {
+    const louder = -loudnessMatchDb(playing.bands);
+    await s.bt.applyLiveEq(flat, Math.min(0, louder + headroomDb(playing.bands)));
+    ok = true;
+  } else {
+    ok = await transmit(s, { bands: flat, coefs: null, sig: "", levelDb: 0 });
+  }
+  if (ok) setEarbudState(s, { original: true });
+  return ok;
+}
+
+/** The end of "Hold for original". Tried twice, because the owner must get the curve back. */
+export async function playAgain(s: Session, playing: SendableCurve): Promise<boolean> {
+  const ok = (await transmit(s, playing).catch(() => false)) || (await transmit(s, playing));
+  if (ok) setEarbudState(s, { original: false });
+  return ok;
+}
+
+export interface SaveOutcome {
+  /** The new settings, or null when the earbuds did not switch to the slot. */
+  settings: YfySettings | null;
+  /** The only earbud that got it, or null when nothing is missing. */
+  onlyOn: "left" | "right" | "unknown" | null;
+}
+
+/** Saves to a slot, switches it on, and remembers its name. */
+export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): Promise<SaveOutcome> {
+  const { curve, name, bands, onTop } = sound;
+  const saved = await s.peq.saveSlotCoefs(slot, curve.coefs!, { activate: true });
+  if (!saved.ok || saved.groupIndex === null) throw new StudioError("sound.errSaveRefused");
+
+  const whole = saved.partner === "written" || s.yfy.isSingleUnitHeadset;
+  const onlyOn = whole ? null : ((await s.race.getAudioChannel().catch(() => null)) ?? "unknown");
+  rememberSlot(s, slot, { sig: curve.sig, name, bands, onTop, coefs: toBase64(curve.coefs!) });
+  const { [slot]: _, ...others } = pairMemory(s).oneSided;
+  rememberPair(s, { oneSided: onlyOn ? { ...others, [slot]: onlyOn } : others });
+
+  const presetIndex = groupToPresetIndex(saved.groupIndex);
+  const settings = await s.yfy.setEqPreset(presetIndex).catch(() => null);
+  if (settings?.eqPresetIndex !== presetIndex) return { settings: null, onlyOn };
+  const { refused } = earbudState(s);
+  setEarbudState(s, { live: { curve, name, presetIndex, kept: true }, follow: refused === 0, original: false });
+  return { settings, onlyOn };
+}
+
+/** Huilian earbuds have one place for a curve. False when they stored a different one. */
+export async function saveHuilian(s: HuilianSession, { curve, name }: NamedCurve): Promise<boolean> {
+  const params = paramTypes(s);
+  const { huilian } = earbudState(s);
+  const preGain = huilian && huilian !== "reading" ? huilian.preGainDb : 0;
+  await s.hl.saveCustomEq({ preGain, bands: curve.bands }, { paramTypes: params });
+  await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
+  const { saved } = await readHuilianSaved(s, params);
+  setEarbudState(s, {
+    live: { curve, name, presetIndex: null, kept: true },
+    follow: true,
+    refused: 0,
+    original: false,
+  });
+  patchHuilian(s, { saved });
+  return !saved || saved.sig === curve.sig;
+}
+
+/** The overall level of a curve on Huilian earbuds. It is stored with the next save. */
+export async function setHuilianLevel(s: HuilianSession, preGainDb: number): Promise<void> {
+  await s.hl.setCustomEqPreGain(preGainDb);
+  patchHuilian(s, { preGainDb });
+}
+
+/** Plays an entry of the list on the earbuds and drops a temporary curve on top of it. */
+export async function chooseSound(s: YfySession, sound: EarbudSound): Promise<YfySettings> {
+  const covered = earbudState(s).live !== null && s.settings.eqPresetIndex === sound.presetIndex;
+  const settings = await s.yfy.setEqPreset(sound.presetIndex);
+  setEarbudState(s, { live: null, follow: false, original: false });
+  // Choosing the sound that is already chosen changes nothing in the earbuds, so the
+  // temporary curve over it has to be replaced by hand.
+  if (covered && sound.curve) await s.peq.applyRealtimeCoefs(liveCoefs(sound.curve.coefs));
+  return settings;
+}
+
+export async function chooseHuilianStyle(s: HuilianSession, id: number): Promise<void> {
+  await chooseHuilianPreset(s, id);
+  setEarbudState(s, { live: null, follow: false, original: false });
+}
+
+export const TRIAL_SLOT: Slot = 4;
+
+const slotSound = (s: YfySession, slot: Slot) => {
+  const { sounds } = earbudState(s);
+  return Array.isArray(sounds) ? sounds.find((x) => x.slot === slot) : undefined;
+};
+
+/** A curve is in slot 4 only to be tried, also when Studio was closed in between. */
+export const trialRunning = (s: YfySession) => {
+  const { trial } = pairMemory(s);
+  return !!trial && slotSound(s, TRIAL_SLOT)?.sig === trial.sig;
+};
+
+/**
+ * For earbuds that refuse a temporary curve: saves it to slot 4 and remembers what was there
+ * and what played, before anything is written, so a lost link can still be undone.
+ */
+export async function tryInSlot(s: YfySession, sound: NamedCurve): Promise<SaveOutcome> {
+  const memory = pairMemory(s);
+  const { presetIndex, before } =
+    trialRunning(s) && memory.trial
+      ? memory.trial
+      : { presetIndex: s.settings.eqPresetIndex, before: slotSound(s, TRIAL_SLOT) ? (memory.slots[TRIAL_SLOT] ?? null) : null };
+  rememberPair(s, { trial: { sig: sound.curve.sig, presetIndex, before } });
+  return saveToSlot(s, TRIAL_SLOT, sound);
+}
+
+export const keepTrial = (s: YfySession) => rememberPair(s, { trial: null });
+
+/** Puts slot 4 back as it was and plays the sound from before. */
+export async function endTrial(s: YfySession): Promise<YfySettings> {
+  const { trial } = pairMemory(s);
+  if (trial?.before) await restoreSlot(s, TRIAL_SLOT, trial.before);
+  const settings = await s.yfy.setEqPreset(trial?.presetIndex ?? 0);
+  rememberPair(s, { trial: null });
+  setEarbudState(s, { live: null, follow: false });
+  return settings;
+}
+
+async function restoreSlot(s: YfySession, slot: Slot, kept: KeptSlot): Promise<void> {
+  const saved = await s.peq.saveSlotCoefs(slot, fromBase64(kept.coefs));
+  if (!saved.ok) throw new StudioError("sound.errSaveRefused");
+  rememberSlot(s, slot, kept);
+}
+
+/** Slots this pair had when Studio last looked and that are empty now, as after an update. */
+export function lostSlots(s: YfySession): Slot[] {
+  const { sounds } = earbudState(s);
+  if (!Array.isArray(sounds)) return [];
+  const { slots } = pairMemory(s);
+  return SLOTS.filter((slot) => slots[slot] && !sounds.some((x) => x.slot === slot));
+}
+
+export async function putSlotsBack(s: YfySession): Promise<void> {
+  for (const slot of lostSlots(s)) await restoreSlot(s, slot, pairMemory(s).slots[slot]!);
+}
+
+export function forgetLostSlots(s: YfySession): void {
+  for (const slot of lostSlots(s)) rememberSlot(s, slot, null);
+}

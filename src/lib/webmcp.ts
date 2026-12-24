@@ -41,11 +41,13 @@ import {
 import {
   CURATED_PRESETS,
   createDefaultBands,
+  padBandsToTen,
   groupToPresetIndex,
   type BandFilterType,
   type EqBand,
 } from "./peq";
 import { decodeSound } from "./eqShare";
+import { english } from "../i18n/format";
 import type {
   AncMode,
   DeviceInfo,
@@ -54,6 +56,7 @@ import type {
   YfySettings,
 } from "./yfy";
 import type { Session } from "../session";
+import { noteLive } from "../sound/send";
 
 export interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
@@ -282,13 +285,6 @@ function parseExplicitBands(raw: unknown): EqBand[] {
       enabled,
     };
   });
-}
-
-function padBandsToTen(bands: EqBand[]): EqBand[] {
-  const defaults = createDefaultBands();
-  return defaults.map(
-    (def, i) => bands[i] ?? { ...def, gain: 0, enabled: false },
-  );
 }
 
 /**
@@ -1366,7 +1362,7 @@ export function buildWebMcpTools(
     {
       name: "airreps_apply_eq",
       description:
-        "Apply a 10-band parametric EQ curve by curated preset id (flat, airpods-target, bass-boost, vocal, v-shape, treble-smooth), a Studio sound link or share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
+        "Apply a 10-band parametric EQ curve by curated preset id, a Studio sound link or share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
       inputSchema: {
         type: "object",
         properties: {
@@ -1427,7 +1423,7 @@ export function buildWebMcpTools(
           }
           const input = rawInput;
           let bands: EqBand[];
-          let label = "Custom";
+          let label = "";
           let saveToSlot: number | undefined;
           try {
             saveToSlot = parseOptionalInt(input, "saveToSlot", 1, 4);
@@ -1440,7 +1436,7 @@ export function buildWebMcpTools(
                 throw new Error(`Unknown presetId "${input.presetId}".`);
               }
               bands = createDefaultBands(preset.gains);
-              label = preset.name;
+              label = english(`sound.preset.${preset.id}`);
             } else if (input.shareCode !== undefined) {
               if (typeof input.shareCode !== "string") {
                 throw new Error('"shareCode" must be a string.');
@@ -1452,7 +1448,7 @@ export function buildWebMcpTools(
               }
               const decoded = decodeSound(input.shareCode);
               bands = decoded.bands;
-              label = decoded.name || label;
+              label = decoded.name;
             } else if (input.bands !== undefined) {
               bands = parseExplicitBands(input.bands);
             } else {
@@ -1464,6 +1460,7 @@ export function buildWebMcpTools(
               e instanceof Error ? e.message : String(e),
             );
           }
+          const name = label || "Custom";
 
           try {
             checkAborted(options?.signal);
@@ -1488,10 +1485,11 @@ export function buildWebMcpTools(
                 paramTypes: caps?.paramTypes,
               });
               await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
+              noteLive(session, padded, label);
               return okResult({
                 ok: true,
                 mode: "live",
-                name: label,
+                name,
                 bands: padded.length,
                 presetId: HUILIAN_EQ_CUSTOM_ID,
               });
@@ -1499,10 +1497,11 @@ export function buildWebMcpTools(
 
             if (session.chipset === "bluetrum") {
               await session.bt.applyLiveEq(bands);
+              noteLive(session, bands, label);
               return okResult({
                 ok: true,
                 mode: "live-ram",
-                name: label,
+                name,
                 bands: bands.length,
               });
             }
@@ -1539,12 +1538,12 @@ export function buildWebMcpTools(
               return okResult({
                 ok: true,
                 mode: "saved",
-                name: label,
+                name,
                 slot: saveToSlot,
                 groupIndex: saved.groupIndex,
                 activated: confirmedActive,
                 eqPresetIndex: nextSettings?.eqPresetIndex ?? null,
-                // `not-linked` on a pair: only the connected earbud got the sound.
+                // `missing` on a pair: only the connected earbud got the sound.
                 partner: session.yfy.isSingleUnitHeadset ? "single-unit" : saved.partner,
               });
             }
@@ -1553,10 +1552,11 @@ export function buildWebMcpTools(
             if (!liveOk) {
               return errResult("EQ_REJECTED", "Earbuds rejected live EQ curve.");
             }
+            noteLive(session, bands, label);
             return okResult({
               ok: true,
               mode: "live",
-              name: label,
+              name,
               bands: bands.length,
             });
           } catch (e) {

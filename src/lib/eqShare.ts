@@ -13,7 +13,7 @@ export interface SharedSound {
   bands: EqBand[];
   /** Made on top of the earbuds' own sound, or from zero. Null when it doesn't say. */
   onTop: boolean | null;
-  /** Short model id it was made on (see `sound/madeOn.ts`), if known. */
+  /** Id of the model it was made on (`lib/models.ts`), if known. */
   madeOn: string | null;
 }
 
