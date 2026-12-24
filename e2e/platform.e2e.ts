@@ -1,0 +1,517 @@
+import { isDeepStrictEqual } from "node:util";
+import { gzipSync } from "node:zlib";
+import type { Browser, BrowserContext, BrowserContextOptions, Page } from "playwright-core";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { connected, launchBrowser, type Demo } from "./harness";
+import { PagesServer, builtRelease, mainScript, nextRelease, type Release } from "./pages-server";
+
+const release: Release = builtRelease();
+const MAIN = `/${mainScript(release)}`;
+/** For one wait. Only ever used up by a real failure: busy machines take their time. */
+const PATIENCE_MS = 60_000;
+
+let browser: Browser;
+beforeAll(async () => {
+  // No other host can be reached. Not with `context.route`: that switches the browser's cache
+  // off, and half of this file is about what the cache does.
+  browser = await launchBrowser(["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]);
+});
+afterAll(() => browser.close());
+
+interface Fixtures {
+  server: PagesServer;
+  newPage: (options?: BrowserContextOptions) => Promise<Page>;
+}
+
+/** Every test has a server of its own, so they can run side by side: most of the time is waiting. */
+const it = test.extend<Fixtures>({
+  server: async ({ task: _ }, use) => {
+    const server = new PagesServer(release);
+    await server.start();
+    await use(server);
+    await server.stop();
+  },
+  newPage: async ({ task: _ }, use) => {
+    const contexts: BrowserContext[] = [];
+    await use(async (options = {}) => {
+      const context = await browser.newContext({ locale: "en-US", viewport: { width: 1280, height: 850 }, ...options });
+      context.setDefaultTimeout(PATIENCE_MS);
+      contexts.push(context);
+      return context.newPage();
+    });
+    await Promise.all(contexts.map((context) => context.close()));
+  },
+});
+
+/** Waits for a value. `expect.poll` mixes up tests that run side by side. */
+async function until<T>(read: () => T | Promise<T>, wanted: T): Promise<void> {
+  const giveUpAt = Date.now() + PATIENCE_MS;
+  for (;;) {
+    const value = await read();
+    if (isDeepStrictEqual(value, wanted) || Date.now() > giveUpAt) return expect(value).toEqual(wanted);
+    await new Promise((done) => setTimeout(done, 100));
+  }
+}
+
+const connectButton = (page: Page) => page.locator(".studio-connect");
+const mainRequests = (server: PagesServer) => server.requests.filter((url) => url === MAIN).length;
+const NOT_FOUND = { status: 404, headers: { "content-type": "text/html" }, body: "<h1>This page doesn't exist</h1>" };
+
+describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () => {
+  it("repairs itself when the main script is missing once", async ({ server, newPage }) => {
+    server.fault = (url) => (url === MAIN && mainRequests(server) === 1 ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.goto(server.base);
+    // Meanwhile the page is not blank.
+    expect(await page.locator("#boot-hero h1").innerText()).toContain("Your AirReps");
+    await connectButton(page).waitFor();
+    expect(await page.evaluate(() => sessionStorage.getItem("studio.boot"))).toBeNull();
+  });
+
+  it("repairs itself when a page was stored for a year under the script's name", async ({ server, newPage }) => {
+    server.fault = (url) =>
+      url === MAIN && mainRequests(server) === 1
+        ? { body: "<!doctype html>", headers: { "content-type": "text/html", "cache-control": "public, max-age=31536000, immutable" } }
+        : undefined;
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    expect(mainRequests(server)).toBeGreaterThan(1);
+  });
+
+  it("explains itself when it fails twice, and both buttons work", async ({ server, newPage }) => {
+    server.fault = (url) => (url === MAIN ? NOT_FOUND : undefined);
+    const page = await newPage({ permissions: ["clipboard-read", "clipboard-write"] });
+    await page.goto(server.base);
+    await page.getByRole("heading", { name: "Studio could not start" }).waitFor();
+    expect(await page.locator("#boot-countdown").innerText()).toMatch(/again by itself in \d+ s/);
+    await page.getByRole("button", { name: "Copy details" }).click();
+    await page.getByRole("button", { name: "Copied" }).waitFor();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/AirReps Studio \d.*\nscript missing: .*index-/s);
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await connectButton(page).waitFor();
+  });
+
+  it("says it in the reader's language, on a phone", async ({ server, newPage }) => {
+    server.fault = (url) => (url === MAIN ? NOT_FOUND : undefined);
+    const page = await newPage({ locale: "zh-CN", viewport: { width: 320, height: 640 } });
+    await page.goto(server.base);
+    expect(await page.evaluate(() => document.documentElement.lang)).toBe("zh-CN");
+    await page.getByRole("heading", { name: "Studio 无法启动" }).waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  it("starts while the fonts never arrive", async ({ server, newPage }) => {
+    server.fault = (url) => (url.endsWith(".woff2") ? "hang" : undefined);
+    const page = await newPage();
+    await page.goto(server.base, { waitUntil: "commit" });
+    await connectButton(page).waitFor();
+    expect(await connectButton(page).evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(40);
+  });
+
+  it("gets a missing stylesheet back without a reload", async ({ server, newPage }) => {
+    let asked = 0;
+    server.fault = (url) => (/index-.*\.css$/.test(url) && ++asked === 1 ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await until(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(21, 21, 21)");
+    expect(server.requests.filter((url) => url === "/")).toHaveLength(1);
+  });
+
+  it("starts in English when the language file is missing", async ({ server, newPage }) => {
+    server.fault = (url) => (/\/zh-[\w-]+\.js$/.test(url) ? NOT_FOUND : undefined);
+    const page = await newPage({ locale: "zh-CN" });
+    await page.goto(server.base);
+    await page.getByRole("button", { name: "Connect earbuds" }).waitFor();
+    // It arrives after all: the page changes over by itself.
+    server.fault = () => undefined;
+    await page.locator('html[lang="zh-CN"] .studio-connect').waitFor();
+  });
+});
+
+describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
+  it.for([
+    [390, 844],
+    [820, 1100],
+    [1440, 900],
+  ])("shows the headline where the app draws it (%i px)", async ([width, height], { server, newPage }) => {
+    const page = await newPage({ viewport: { width, height } });
+    let arrive = () => {};
+    const held = new Promise<void>((done) => (arrive = done));
+    await page.route(`**${MAIN}`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(server.base, { waitUntil: "commit" });
+    const places = () =>
+      page.evaluate(() => {
+        const at = (selector: string) => {
+          const { x, y, height } = document.querySelector(selector)!.getBoundingClientRect();
+          return [x, y, height].map(Math.round);
+        };
+        return { mark: at("header img"), headline: at("h1"), text: at("h1 + p"), product: at(".studio-product") };
+      });
+    await page.locator("#boot-hero h1").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await places();
+    arrive();
+    await connectButton(page).waitFor();
+    expect(await places()).toEqual(before);
+  });
+
+  it("does not promise the start page to someone who opens a section", async ({ server, newPage }) => {
+    server.fault = (url) => (url === MAIN ? "hang" : undefined);
+    const page = await newPage();
+    await page.goto(`${server.base}/?tab=eq`, { waitUntil: "commit" });
+    await page.locator("#boot-section").waitFor();
+    expect(await page.locator("#boot-hero").isVisible()).toBe(false);
+  });
+
+  it("keeps the main script small", () => {
+    // Everyone waits for it before Studio can be used. New sections and dialogs belong in
+    // files of their own: `lazyView` in src/lazyView.tsx.
+    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(180);
+  });
+});
+
+describe.concurrent("Firmware", { timeout: 3 * PATIENCE_MS }, () => {
+  it("does not open before every other part of Studio is in memory", async ({ server, newPage }) => {
+    server.fault = (url) => (/\/EqTab-.*\.js$/.test(url) ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.goto(`${server.base}/?demo=tb&tab=firmware`);
+    await page.getByText("This part of Studio could not be loaded").waitFor();
+    expect(await page.locator("#panel-firmware button").allInnerTexts()).toEqual(["Try again", "Reload page"]);
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await until(async () => (await page.locator("#panel-firmware button").count()) > 3, true);
+  });
+});
+
+/** Everything that says something about the connection to the server. */
+const notice = (page: Page) => page.locator("main > .notice-info").first();
+
+describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
+  /** Opens Studio and waits until this release is saved. */
+  async function visitAndSave(server: PagesServer, page: Page) {
+    await page.addInitScript(() => localStorage.setItem("airreps.offline", "1"));
+    await page.goto(server.base);
+    await savedReleases(page, 1);
+  }
+  const releases = (page: Page) =>
+    page.evaluate(async () => {
+      const names = (await caches.keys()).filter((name) => name.startsWith("studio-shell-"));
+      const complete = await Promise.all(names.map(async (name) => (await caches.open(name)).match("./__complete")));
+      return complete.filter(Boolean).length;
+    });
+  const savedReleases = (page: Page, count: number) => until(() => releases(page), count);
+  const controlled = (page: Page) => until(() => page.evaluate(() => !!navigator.serviceWorker.controller), true);
+  const nothingLeft = (page: Page) =>
+    until(
+      () => page.evaluate(async () => [(await navigator.serviceWorker.getRegistrations()).length, (await caches.keys()).length]),
+      [0, 0],
+    );
+  /** A mark that a reload would wipe. */
+  const mark = (page: Page) => page.evaluate(() => void ((window as { mark?: number }).mark = 1));
+  const marked = (page: Page) => page.evaluate(() => (window as { mark?: number }).mark === 1);
+
+  it("opens Studio without internet after one visit, with every section and the chimes", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await server.stop();
+    await page.context().setOffline(true);
+    await page.goto(`${server.base}/?demo=tb&tab=eq`);
+    await connected(page).waitFor();
+    expect(await notice(page).innerText()).toMatch(/^You are offline and using the saved copy, version \d/);
+    for (const tab of ["controls", "eq", "firmware", "identity", "home"]) {
+      await page.locator(`#tab-${tab}`).click();
+      await page.locator(`#panel-${tab}:not(:has(.skeleton))`).waitFor();
+      expect(await page.getByRole("alert").count()).toBe(0);
+    }
+    const chime = [...release.keys()].find((file) => file.startsWith("chimes/"))!;
+    expect(await page.evaluate(async (url) => (await fetch(url)).status, `./${chime}`)).toBe(200);
+  });
+
+  it("saves the reader's language with the first visit, and no other one", async ({ server, newPage }) => {
+    const english = await newPage();
+    await visitAndSave(server, english);
+    const languages = await english.evaluate(async () => {
+      const [cache] = await Promise.all((await caches.keys()).map((name) => caches.open(name)));
+      return (await cache.keys()).filter((request) => /\/zh-/.test(request.url)).length;
+    });
+    expect(languages).toBe(0);
+
+    const chinese = await newPage({ locale: "zh-CN" });
+    await visitAndSave(server, chinese);
+    await server.stop();
+    await chinese.context().setOffline(true);
+    await chinese.goto(server.base);
+    await chinese.getByRole("button", { name: "连接耳机" }).waitFor();
+    expect(await notice(chinese).innerText()).toMatch(/^您已离线/);
+  });
+
+  it("opens the saved copy when the server is broken or silent, and only then", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await controlled(page);
+    server.fault = (url) => (url === "/" ? { status: 503, body: "Service unavailable" } : undefined);
+    await page.reload();
+    await connectButton(page).waitFor();
+    expect(await notice(page).innerText()).toMatch(/^Studio’s server did not answer/);
+    server.fault = (url) => (url === "/" ? "hang" : undefined);
+    const start = Date.now();
+    await page.reload();
+    await connectButton(page).waitFor();
+    expect(Date.now() - start).toBeGreaterThan(3500);
+    // Back to normal: the page from the server again, without the notice.
+    server.fault = () => undefined;
+    await page.reload();
+    await connectButton(page).waitFor();
+    expect(await notice(page).count()).toBe(0);
+  });
+
+  it("shows a new version on the next visit and leaves open tabs alone", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await controlled(page);
+    await mark(page);
+    // The old files are gone from the server, as if the deploy did not keep them.
+    server.release = await nextRelease(release);
+    const visitor = await page.context().newPage();
+    await visitor.goto(server.base);
+    await connectButton(visitor).waitFor();
+    expect(await visitor.locator("script[type=module][src]").getAttribute("src")).toContain("NextOne1");
+    await savedReleases(visitor, 2);
+    expect(await marked(page)).toBe(true);
+    expect(
+      await page.evaluate(async (url) => (await fetch(url)).status, MAIN),
+      "the old tab still gets the files of its own version",
+    ).toBe(200);
+  });
+
+  it("does not save half a deploy, or a page under a script's name", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    const next = await nextRelease(release);
+    server.release = next;
+    const visit = async () => {
+      const visitor = await page.context().newPage();
+      await visitor.goto(server.base);
+      const result = await visitor.evaluate(async () => {
+        const registration = (await navigator.serviceWorker.getRegistration())!;
+        await registration.update();
+        const worker = registration.installing!;
+        await new Promise((done) => worker.addEventListener("statechange", done, { once: true }));
+        return worker.state;
+      });
+      const count = await releases(visitor);
+      await visitor.close();
+      return [result, count];
+    };
+    const lazy = [...next.keys()].find((file) => file.startsWith("assets/webmcp-"))!;
+    server.fault = (url) => (url === `/${lazy}` ? NOT_FOUND : undefined);
+    expect(await visit()).toEqual(["redundant", 1]);
+    server.fault = (url) => (url === `/${lazy}` ? { body: "<!doctype html>", headers: { "content-type": "text/javascript" } } : undefined);
+    expect(await visit()).toEqual(["redundant", 1]);
+  });
+
+  it("never answers for firmware or for the version check", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await controlled(page);
+    const fromWorker: Record<string, boolean> = {};
+    page.on("response", (response) => (fromWorker[new URL(response.url()).pathname] = response.fromServiceWorker()));
+    await page.evaluate(() =>
+      Promise.all(["./firmware/some.bin", "./version.json", "./sw.js", "./chips/flycc.png"].map((url) => fetch(url))),
+    );
+    expect(fromWorker).toEqual({
+      "/firmware/some.bin": false,
+      "/version.json": false,
+      "/sw.js": false,
+      "/chips/flycc.png": true,
+    });
+  });
+
+  it("goes away with the off switch, without reloading the page", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    server.release = await nextRelease(release, "off");
+    const visitor = await page.context().newPage();
+    await visitor.goto(server.base);
+    await connectButton(visitor).waitFor();
+    await mark(visitor);
+    await nothingLeft(visitor);
+    expect(await marked(visitor)).toBe(true);
+  });
+
+  it("goes away with the second switch, in the page itself", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    const html = new TextDecoder().decode(release.get("index.html"));
+    const off = html.replace('name="studio-offline" content="on"', 'name="studio-offline" content="off"');
+    expect(off).not.toBe(html);
+    server.release = new Map(release).set("index.html", new TextEncoder().encode(off));
+    await page.goto(server.base);
+    await nothingLeft(page);
+  });
+
+  it("is removed by the support link, settings are not", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await page.evaluate(() => localStorage.setItem("airreps.locale", "en"));
+    await page.goto(`${server.base}/?tab=eq&reset=1`);
+    await page.getByText("Studio was reset").waitFor();
+    expect(page.url()).toBe(`${server.base}/?tab=eq`);
+    expect(await page.evaluate(() => localStorage.getItem("airreps.locale"))).toBe("en");
+  });
+});
+
+describe.concurrent("a new version while Studio is open", { timeout: 3 * PATIENCE_MS }, () => {
+  it("is mentioned in one line, but not while earbuds are connected", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.clock.install();
+    await page.goto(`${server.base}/?demo=tb`);
+    await page.clock.runFor(5000);
+    await connected(page).waitFor();
+    server.release = await nextRelease(release);
+    const comeBack = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await comeBack();
+    expect(server.requests).not.toContain("/version.json");
+    await page.clock.fastForward("31:00");
+    await comeBack();
+    await until(() => server.requests.includes("/version.json"), true);
+    expect(await notice(page).count()).toBe(0);
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.getByRole("menuitem", { name: "Leave demo" }).click();
+    await page.getByText("A new version of Studio is ready").waitFor();
+    await notice(page).getByRole("button", { name: "Reload" }).click();
+    await page.locator(`script[type=module][src*="NextOne1"]`).waitFor({ state: "attached" });
+  });
+});
+
+describe.concurrent("installing", { timeout: 3 * PATIENCE_MS }, () => {
+  it("is a row in the menu, only when the browser offers it and nothing is connected", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.goto(server.base);
+    const menu = page.locator("header [aria-haspopup]").last();
+    const row = page.getByRole("menuitem", { name: "Install Studio" });
+    await menu.click();
+    expect(await page.getByRole("menuitem").count()).toBeGreaterThan(0);
+    expect(await row.count()).toBe(0);
+    await page.keyboard.press("Escape");
+    const shown = await page.evaluate(() => {
+      const offer = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+        prompt: async () => void document.body.setAttribute("data-asked", ""),
+      });
+      return window.dispatchEvent(offer);
+    });
+    expect(shown, "the browser's own banner").toBe(false);
+    await menu.click();
+    await row.click();
+    await page.locator("body[data-asked]").waitFor();
+    await menu.click();
+    expect(await row.count()).toBe(0);
+  });
+});
+
+/** What Google Translate does to a page: every text becomes `<font><font>…</font></font>`. */
+function translatePage() {
+  const mine = new WeakSet<Node>();
+  const translate = (node: Node) => {
+    const parent = node.parentElement;
+    if (!parent || mine.has(node) || !node.nodeValue?.trim()) return;
+    if (parent.closest("script, style, select, textarea, [translate=no]")) return;
+    const text = document.createTextNode(`ü${node.nodeValue}`);
+    mine.add(text);
+    const [outer, inner] = [document.createElement("font"), document.createElement("font")];
+    inner.append(text);
+    outer.append(inner);
+    (node as Text).replaceWith(outer);
+  };
+  const all = (root: Node) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const found: Node[] = [];
+    while (walker.nextNode()) found.push(walker.currentNode);
+    found.forEach(translate);
+  };
+  all(document.body);
+  new MutationObserver((records) => {
+    for (const { addedNodes } of records) {
+      for (const node of addedNodes) {
+        if (node.nodeType === Node.TEXT_NODE) translate(node);
+        else all(node);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
+describe.concurrent("a page translated by the browser", { timeout: 3 * PATIENCE_MS }, () => {
+  it("survives every section and every switch of the demo earbuds", async ({ server, newPage }) => {
+    const page = await newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto(`${server.base}/?demo=tb`);
+    await connected(page).waitFor();
+    await page.evaluate(translatePage);
+    await page.locator("#tab-home font").first().waitFor();
+    for (const tab of ["controls", "eq", "firmware", "identity", "home"]) {
+      await page.locator(`#tab-${tab}`).click();
+      const panel = page.locator(`#panel-${tab}:not(:has(.skeleton))`);
+      await panel.waitFor();
+      await panel.locator("font").first().waitFor();
+      const choices = panel.locator("button[role=switch]:enabled, button[role=radio]:enabled, .seg-btn:enabled");
+      for (let i = 0; i < Math.min(await choices.count(), 12); i++) {
+        await choices.nth(i).click({ timeout: 2000 }).catch(() => {});
+      }
+      expect(await page.locator("#root > header").count(), `after ${tab}`).toBe(1);
+      expect(await page.getByRole("heading", { name: "This section stopped working" }).count()).toBe(0);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("shows changing texts, removes old ones and keeps the order", async ({ server, newPage }) => {
+    // React itself against the guard, without waiting for a flash: the menu of languages
+    // changes every text of the page at once.
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await page.evaluate(translatePage);
+    await page.locator(".studio-connect font").first().waitFor();
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.locator("select").first().selectOption("zh");
+    await until(async () => /^ü[^A-Za-z]+$/.test(await connectButton(page).innerText()), true);
+    expect(await page.locator("h1").innerText()).not.toMatch(/Your/);
+  });
+});
+
+describe.concurrent("the content security policy", { timeout: 3 * PATIENCE_MS }, () => {
+  const DEMOS: Demo[] = ["tb", "huilian", "hr", "bluetrum"];
+  it.for(DEMOS)("would block nothing Studio needs (%s)", async (demo, { server, newPage }) => {
+    server.enforcePolicy = true;
+    const page = await newPage();
+    const complaints: string[] = [];
+    page.on("console", (message) => {
+      if (/policy|unrecognized feature|refused/i.test(message.text())) complaints.push(message.text());
+    });
+    await page.goto(`${server.base}/?demo=${demo}`);
+    await connected(page).waitFor();
+    for (const tab of ["controls", "eq", "firmware", "identity", "home"]) {
+      await page.locator(`#tab-${tab}`).click();
+      await page.locator(`#panel-${tab}:not(:has(.skeleton))`).waitFor();
+    }
+    await page.goto(`${server.base}/?report`);
+    await page.getByRole("dialog").waitFor();
+    expect(complaints).toEqual([]);
+  });
+
+  it("leaves Studio what it needs", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.goto(server.base);
+    const allowed = await page.evaluate(() => {
+      const policy = (document as unknown as { featurePolicy: { allowsFeature(name: string): boolean } }).featurePolicy;
+      return ["serial", "screen-wake-lock", "clipboard-read", "clipboard-write", "camera"].filter((f) => policy.allowsFeature(f));
+    });
+    expect(allowed).toEqual(["serial", "screen-wake-lock", "clipboard-read", "clipboard-write"]);
+  });
+});

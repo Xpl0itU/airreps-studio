@@ -42,8 +42,12 @@ export async function startBrowser(): Promise<void> {
     server = await preview({ preview: { port: 0, host: "127.0.0.1" }, logLevel: "error" });
     base = server.resolvedUrls!.local[0].replace(/\/$/, "");
   }
+  browser = await launchBrowser();
+}
+
+export function launchBrowser(args: string[] = []): Promise<Browser> {
   const path = process.env.CHROMIUM_PATH ?? ["/usr/bin/chromium", "/usr/bin/google-chrome"].find(existsSync);
-  browser = await chromium.launch({ executablePath: path, args: ["--no-sandbox"] });
+  return chromium.launch({ executablePath: path, args: ["--no-sandbox", ...args] });
 }
 
 export async function stopBrowser(): Promise<void> {
