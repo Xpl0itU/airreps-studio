@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { readFileSync } from "node:fs";
+import { studioPlatform } from "./src/platform/build";
 
 const pkg = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf8"),
@@ -9,12 +10,12 @@ const pkg = JSON.parse(
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss()],
-  // Stamped into problem reports so maintainers know the exact build.
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-    __APP_COMMIT__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? null),
-  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Version and commit go into problem reports, so maintainers know the exact build.
+    studioPlatform({ version: pkg.version, commit: process.env.GITHUB_SHA?.slice(0, 7) ?? null }),
+  ],
   build: {
     // Small pictures and fonts stay files: inside a script they delay the start for everyone.
     assetsInlineLimit: 0,

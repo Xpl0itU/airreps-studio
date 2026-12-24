@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { ChevronDown, Languages } from "lucide-react";
+import { fetchPart } from "./lazyView";
 import { cx } from "./util";
 import { EN, type MessageKey } from "./i18n/en";
 import { fill, type TextParams } from "./i18n/format";
@@ -42,7 +43,7 @@ export function loadLocale(locale: Locale): Promise<void> {
   if (MESSAGES[locale] || !load) return Promise.resolve();
   let job = loading.get(locale);
   if (!job) {
-    job = load()
+    job = fetchPart(load)
       .then((dict) => {
         MESSAGES[locale] = dict as Record<MessageKey, string>;
       })
@@ -130,36 +131,45 @@ export function I18nProvider({
   initialLocale,
 }: {
   children: ReactNode;
-  /** Load it first (`loadLocale`), or the page starts in English. */
+  /** Load it first (`loadLocale`), or the page starts in English and changes when it arrives. */
   initialLocale?: Locale;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    const wanted = initialLocale ?? detectInitialLocale();
-    return MESSAGES[wanted] ? wanted : "en";
-  });
+  const [initial] = useState(() => initialLocale ?? detectInitialLocale());
+  const [locale, setLocaleState] = useState<Locale>(() => (MESSAGES[initial] ? initial : "en"));
   const [loadingLocale, setLoadingLocale] = useState<Locale | null>(null);
   const wantedRef = useRef(locale);
 
-  const setLocale = useCallback((next: Locale) => {
+  /** Resolves to whether this is now the language on screen. */
+  const show = useCallback(async (next: Locale): Promise<boolean> => {
     wantedRef.current = next;
     setLoadingLocale(MESSAGES[next] ? null : next);
-    loadLocale(next)
-      .then(() => {
-        // A second pick while this one was loading wins.
-        if (wantedRef.current !== next) return;
-        setLocaleState(next);
-        setLoadingLocale(null);
-        try {
-          window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-        } catch {
-          // ignore storage errors
-        }
-      })
-      .catch(() => {
-        // Offline, or this version's files are gone after an update: keep the current language.
-        if (wantedRef.current === next) setLoadingLocale(null);
-      });
+    const loaded = await loadLocale(next).then(
+      () => true,
+      // Offline, or this version's files are gone after an update: keep the current language.
+      () => false,
+    );
+    // A second pick while this one was loading wins.
+    if (wantedRef.current !== next) return false;
+    if (loaded) setLocaleState(next);
+    setLoadingLocale(null);
+    return loaded;
   }, []);
+
+  const setLocale = useCallback(
+    async (next: Locale) => {
+      if (!(await show(next))) return;
+      try {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+    },
+    [show],
+  );
+
+  useEffect(() => {
+    if (!MESSAGES[initial]) void show(initial);
+  }, [initial, show]);
 
   useEffect(() => {
     if (typeof document !== "undefined") {

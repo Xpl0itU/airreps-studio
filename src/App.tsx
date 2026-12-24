@@ -5,6 +5,7 @@ import {
   Boxes,
   CircleCheck,
   CircleX,
+  Download,
   Ellipsis,
   FlaskConical,
   HardDriveDownload,
@@ -35,9 +36,11 @@ import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { LazyDialog } from "./platform/LazyDialog";
+import { PlatformNotices } from "./platform/Notices";
+import { useInstallOffer } from "./platform/install";
+import { APP_COMMIT, APP_VERSION } from "./platform/version";
 import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
 import { ReportHost } from "./report/ReportHost";
-import { APP_COMMIT, APP_VERSION } from "./report/config";
 
 const HomeTab = lazyView(() => import("./tabs/HomeTab").then((m) => m.HomeTab));
 const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.ControlsTab));
@@ -82,8 +85,9 @@ function useHeaderDevice() {
 }
 
 function MoreMenu() {
-  const { session, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
+  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
   const { t } = useI18n();
+  const install = useInstallOffer();
   return (
     <Menu
       label={t("header.more")}
@@ -92,6 +96,9 @@ function MoreMenu() {
       items={[
         { icon: Boxes, label: t("header.compatibleModels"), onSelect: () => setModelsOpen(true) },
         { icon: FlaskConical, label: t("tabs.lab"), disabled: fotaLock, onSelect: () => setTab("lab") },
+        ...(install && !session && !connecting && !restarting
+          ? [{ icon: Download, label: t("offline.install"), onSelect: install }]
+          : []),
         ...(session
           ? [
               {
@@ -129,7 +136,7 @@ function Header() {
         >
           <BrandMark size={30} className="flex-none drop-shadow-[0_4px_12px_rgba(236,100,93,0.28)] lg:!size-[34px]" />
           <span
-           
+            translate="no"
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
               named && "max-lg:hidden",
@@ -145,7 +152,7 @@ function Header() {
             <div className="mt-0.5 flex items-center gap-2 text-[12px] leading-none text-ink-3">
               {device.demo && <span className="font-medium text-warn">{t("header.demo")}</span>}
               {device.values.length > 0 && (
-                <span className="font-mono" aria-label={device.spoken}>
+                <span className="font-mono" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
                     ? `L ${device.values[0]} · R ${device.values[1]} · ${t("common.case")} ${device.values[2]}`
                     : `${device.values[0]} %`}
@@ -171,7 +178,7 @@ function Header() {
             )}
             <span className="max-w-[190px] truncate font-medium">{device.name}</span>
             {device.values.length > 0 && (
-              <span className="font-mono text-[12.5px] text-ink-2 max-[1199px]:hidden">{device.values.join(" · ")}</span>
+              <span translate="no" className="font-mono text-[12.5px] text-ink-2 max-[1199px]:hidden">{device.values.join(" · ")}</span>
             )}
           </button>
         )}
@@ -474,6 +481,7 @@ function Shell() {
       <Header />
       <div className="overflow-x-clip">
         <main className={cx(SHELL, "grid grid-cols-1 gap-3 pb-12 sm:gap-5", !start && "pt-3 sm:pt-6")}>
+          <PlatformNotices />
           <TesterResultReminder />
           {session && <AppleModeHint />}
           <TabPanel />
@@ -487,7 +495,7 @@ function Shell() {
           <span>
             {t("footer.disclaimer")}{" "}
             {/* Lets people see whether they already have a fix, without asking. */}
-            <span className="whitespace-nowrap">
+            <span className="whitespace-nowrap" translate="no">
               {t("footer.version", {
                 version: APP_COMMIT ? `${APP_VERSION} (${APP_COMMIT})` : APP_VERSION,
               })}
