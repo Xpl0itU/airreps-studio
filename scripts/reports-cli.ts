@@ -284,6 +284,8 @@ function printReport(row: ReportRow, payload: ReportPayload | null, fullLog: boo
   if (payload.contact) line("Contact", `${payload.contact}  (private: do not repost)`);
   if (payload.context) line("Opened from", `${payload.context.source}${payload.context.message ? `: ${payload.context.message}` : ""}`);
   const d = payload.diagnostics;
+  if (d.saidModel) line("They have", `${d.saidModel}  (picked from a list, not read)`);
+  if (d.answerShown) line("Answer shown", `${d.answerShown}  (they say it did not help)`);
   const { failure } = d.connection;
   if (failure) {
     const tried = [failure.transport, failure.list && `${failure.list} list`, failure.entry && `${failure.entry} entry`];

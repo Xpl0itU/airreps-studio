@@ -72,6 +72,20 @@ describe("buildReportPayload", () => {
     expect(buildReportPayload(draft({ contact: "   " }))).not.toHaveProperty("contact");
   });
 
+  it("drops invisible characters from pasted text, which the server refuses", () => {
+    const payload = buildReportPayload(
+      draft({
+        description: "It\u0000 will\u0007 not\u0085 connect.\nSecond line",
+        contact: "some\u001bone",
+        context: { source: "toast", message: "Failed\u0000" },
+      }),
+    );
+    expect(payload.description).toBe("It will not connect.\nSecond line");
+    expect(payload.contact).toBe("someone");
+    expect(payload.context?.message).toBe("Failed");
+    expect(validateReportPayload(payload).ok).toBe(true);
+  });
+
   it("caps an over-long description and context instead of failing validation", () => {
     const payload = buildReportPayload(
       draft({ description: "word ".repeat(2000), context: { source: "toast", message: "m".repeat(5000) } }),
@@ -122,16 +136,24 @@ describe("buildReportForm", () => {
 describe("submitReport", () => {
   it("posts to /reports without credentials or referrer and returns the report ID", async () => {
     const fetchImpl = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
-      jsonResponse(201, { ok: true, id: "AR-7F3K2Q", retentionDays: 90 }),
+      jsonResponse(201, { ok: true, id: "AR-7F3K2Q", statusKey: "a".repeat(32), dropped: ["screenshot"], retentionDays: 90 }),
     );
     const result = await submitReport(sampleReport(), [], { endpoint: `${ENDPOINT}//`, fetchImpl: fetchImpl as typeof fetch });
-    expect(result).toEqual({ ok: true, id: "AR-7F3K2Q" });
+    expect(result).toEqual({ ok: true, id: "AR-7F3K2Q", statusKey: "a".repeat(32), dropped: ["screenshot"] });
     const [url, init] = fetchImpl.mock.calls[0];
     expect(url).toBe(`${ENDPOINT}/reports`);
     expect(init?.method).toBe("POST");
     expect(init?.credentials).toBe("omit");
     expect(init?.referrerPolicy).toBe("no-referrer");
     expect(init?.body).toBeInstanceOf(FormData);
+  });
+
+  it("works with an intake that has no status key yet, and trusts no odd one", async () => {
+    for (const extra of [{}, { statusKey: "<b>", dropped: "screenshot" }, { statusKey: 5, dropped: ["passwords"] }]) {
+      const fetchImpl = async () => jsonResponse(201, { ok: true, id: "AR-7F3K2Q", ...extra });
+      const result = await submitReport(sampleReport(), [], { endpoint: ENDPOINT, fetchImpl: fetchImpl as typeof fetch });
+      expect(result).toEqual({ ok: true, id: "AR-7F3K2Q", statusKey: null, dropped: [] });
+    }
   });
 
   it("does not try the network when the browser says it is offline", async () => {
@@ -143,6 +165,7 @@ describe("submitReport", () => {
 
   it.each([
     [429, { ok: false, message: "Too many reports from this network today." }, "rate-limited", "Too many reports from this network today."],
+    [429, { ok: false, error: "inbox_full", message: "The inbox is full for today." }, "inbox-full", "The inbox is full for today."],
     [413, { ok: false, message: "Report is too large." }, "too-large", "Report is too large."],
     [400, { ok: false, errors: ["report.description: too short", "second"] }, "rejected", "report.description: too short"],
     [403, { ok: false, message: "Origin not allowed." }, "rejected", "Origin not allowed."],
@@ -217,7 +240,7 @@ describe("submitReport", () => {
 
 describe("fallback when a report cannot be sent", () => {
   it("serialises the whole report as readable JSON with a note on top", () => {
-    const payload = sampleConnectedReport({ contact: "discord: someone" });
+    const payload = sampleConnectedReport();
     const text = serializeReportForFallback(payload);
     const parsed = JSON.parse(text) as Record<string, unknown>;
     expect(Object.keys(parsed)[0]).toBe("note");
@@ -225,6 +248,19 @@ describe("fallback when a report cannot be sent", () => {
     expect(parsed.description).toBe(payload.description);
     expect(parsed.diagnostics).toEqual(payload.diagnostics);
     expect(text).toContain("\n  ");
+  });
+
+  it("leaves out the contact, and everything in the description that points to a person", () => {
+    const payload = sampleConnectedReport({
+      contact: "someone@example.com",
+      description: "The left one is silent.\nWrite to someone@example.com or discord: someone_01, see https://example.com/me",
+    });
+    const text = serializeReportForFallback(payload);
+    expect(text).not.toMatch(/someone|example\.com/);
+    const parsed = JSON.parse(text) as { description: string; note: string };
+    expect(parsed).not.toHaveProperty("contact");
+    expect(parsed.note).toMatch(/contact details are left out/);
+    expect(parsed.description).toMatch(/^The left one is silent\.\n/);
   });
 
   it("names the download after the time of the report", () => {

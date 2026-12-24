@@ -11,7 +11,7 @@ import type { HostOs } from "../lib/connectGuidance";
 import type { BudIdentity, IphoneIdentityResult } from "../lib/iphoneIdentity";
 import type { HrRaceProbeSummary } from "../hrRaceProbeStore";
 import type { MaxLayoutRecord } from "../maxLayoutStore";
-import type { Chipset, Session } from "../session";
+import type { Chipset, ConnectFailure, Session } from "../session";
 import {
   REDACTION_VERSION,
   Redactor,
@@ -21,6 +21,7 @@ import {
 import {
   REPORT_LIMITS,
   type JsonValue,
+  type ReportConnectFailure,
   type ReportDevice,
   type ReportDiagnostics,
   type ReportIdentityBud,
@@ -52,6 +53,8 @@ export interface DiagnosticsInput {
   session: Session | null;
   connecting: string | null;
   connectError: string | null;
+  /** The last attempt that did not lead to a connection, also when the list was just closed. */
+  connectFailure: ConnectFailure | null;
   lastChipset: Chipset | null;
   bridgeDetected: { version: string; deviceCount: number } | null;
   fotaLock: boolean;
@@ -212,6 +215,8 @@ function describeDevice(
     flags.nameMismatch = i.nameMismatch;
     flags.unpatched86510 = i.isUnpatched86510;
     flags.partnerLinked = Boolean(i.peer);
+    // Absent when it was never read, or the model has no such switch.
+    if (i.appleModeOff !== undefined) flags.appleModeOff = i.appleModeOff;
     flags.batterySource = i.batterySource ?? null;
     flags.airpodsMax = session.settings.isAirPodsMax;
   } else if (session.chipset === "huilian") {
@@ -424,6 +429,17 @@ function convertEntry(entry: RawLogEntry, now: number, redactor: Redactor): Repo
   return out;
 }
 
+/** Studio's own classification only: the raw error text is in `lastError`, masked. */
+function describeConnectFailure(failure: ConnectFailure): ReportConnectFailure {
+  const list = failure.bleScan ?? (failure.serialTbOnly ? "tigerbuilder" : undefined);
+  return {
+    transport: failure.transport,
+    reason: failure.reason,
+    ...(list ? { list } : {}),
+    ...(failure.serialEntry ? { entry: failure.serialEntry } : {}),
+  };
+}
+
 /** Build the diagnostics block. Never throws for a missing or half-read device. */
 export function collectDiagnostics(input: DiagnosticsInput): CollectedDiagnostics {
   const now = input.now ?? Date.now();
@@ -505,6 +521,7 @@ export function collectDiagnostics(input: DiagnosticsInput): CollectedDiagnostic
       lastError: input.connectError
         ? redactor.text(input.connectError).slice(0, REPORT_LIMITS.contextMessageMax)
         : null,
+      failure: input.connectFailure ? describeConnectFailure(input.connectFailure) : null,
       lastFamily: input.lastChipset,
       bridge: input.bridgeDetected
         ? {

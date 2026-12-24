@@ -283,6 +283,10 @@ export interface ReportDiagnostics {
     firmwareUpdateInProgress: boolean;
   };
   device: ReportDevice | null;
+  /** The model the sender picked from a list. Their words, not read from any earbuds. */
+  saidModel?: string;
+  /** The known problem Studio answered first, and the sender said that did not help. */
+  answerShown?: string;
   /** Present only when the iPhone identity check was run on this connection. */
   identityCheck?: ReportIdentityCheck;
   /** Present only when the Max flash-layout check was run on this connection. */

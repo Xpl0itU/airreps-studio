@@ -13,6 +13,8 @@ export interface ReportOpenRequest {
   category?: ReportCategory;
   /** The error on screen at that moment; sent (masked) with the report. */
   message?: string;
+  /** Text the form starts with. */
+  description?: string;
 }
 
 export interface ReportUiState {

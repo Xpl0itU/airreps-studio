@@ -35,6 +35,10 @@ Studio keeps the IDs of a person's own reports in their browser, each with a key
 
 An answer wins over the status. `answer <id> none` takes it back.
 
+## Problems with a known answer
+
+Before Studio takes a report it looks for a known problem and shows the answer first. The rules are in `src/report/knownProblems.ts`, the texts in `src/i18n/parts/reports2.*.ts`. A rule may only use facts Studio has recorded, such as how the last connect attempt ended. When someone sends the report anyway, `show` names the answer they saw. If many reports name the same one, the answer needs work.
+
 ## Limits
 
 | What | Limit |
