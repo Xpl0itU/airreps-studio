@@ -1,52 +1,68 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../i18n";
-import { MESSAGES } from "../testing/messages";
-import {
-  DUMP_PRESETS,
-  DUMP_PRESETS_AB1562F,
-  FlashDumpError,
-} from "../lib/dumper";
-import { YFY_NVKEY } from "../lib/yfy";
-import {
-  CustomDumpRangeFields,
-  DumpOutcomeNotice,
-  LabTab,
-  buildInterruptedDumpState,
-  buildPartialDumpFilename,
-  customDumpPresetId,
-  formatCustomHexLength,
-  formatCustomHexStart,
-  identityWriteGate,
-  nvkeyCautionKey,
-  nvkeyWriteOutcome,
-} from "./LabTab";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { I18nProvider, type Locale } from "../../i18n";
+import { RaceClient } from "../../lib/race";
+import { DemoTransport } from "../../lib/transport";
+import { DUMP_PRESETS, DUMP_PRESETS_AB1562F, FlashDumpError } from "../../lib/dumper";
+import { YFY_NVKEY } from "../../lib/yfy";
+import type { YfySession } from "../../session";
+import { LabTab } from "../../tabs/LabTab";
+import { MESSAGES } from "../../testing/messages";
+import { CustomDumpRangeFields } from "./CustomDumpRangeFields";
+import { buildPartialDumpFilename, customDumpPresetId, dumpRegionText, formatHexLength, formatHexStart } from "./dumpFiles";
+import { buildInterruptedDumpState, cancelDump, clearDump, currentDump, runDump } from "./dumpJob";
+import { DumpOutcomeNotice } from "./DumpOutcomeNotice";
+import { identityWriteGate, nvkeyCautionKey, nvkeyWriteOutcome } from "./nvkey";
 
 const state = vi.hoisted(() => ({
-  session: null,
+  session: null as unknown,
   pending: {},
-  fotaLock: false,
   logs: [],
   act: async () => undefined,
   toast: () => {},
   clearLogs: () => {},
   setTab: () => {},
 }));
-vi.mock("../session", () => ({
+vi.mock("../../session", () => ({
   useSession: () => state,
   asYfy: (s: unknown) => s,
-  errorMessage: (e: unknown) => String(e),
 }));
+
+let nextId = 1;
+/** Only what the Lab reads. */
+function pair(info: Partial<YfySession["info"]>, race: unknown = { getAudioChannel: async () => null }): YfySession {
+  return {
+    id: nextId++,
+    chipset: "yfy",
+    info: { sdkVersion: "", buildInfo: [], peer: null, ...info },
+    race,
+    settings: { extendedFlagsRaw: 0 },
+  } as unknown as YfySession;
+}
+
+const H25 = { fotaCompany: "H25_cc ultra max", fotaModule: "AB1562AE", firmwareVersion: "V310.6.25.13" };
+const S865 = { fotaCompany: "S865", fotaModule: "AB1571AM", firmwareVersion: "V310.1.865.10" };
+const S52 = { fotaCompany: "S52", fotaModule: "AB1562F_R", firmwareVersion: "130.6.52.128" };
+
+function lab(locale: Locale, session: YfySession | null): string {
+  state.session = session;
+  return renderToStaticMarkup(
+    <I18nProvider initialLocale={locale}>
+      <LabTab />
+    </I18nProvider>,
+  );
+}
+
+afterEach(() => {
+  state.session = null;
+  clearDump();
+});
 
 describe("Lab tab NVKEY 0xF204", () => {
   it.each(["en", "zh"] as const)(
     "labels the quick key as the AAC codec switch in %s",
     (locale) => {
-      const html = renderToStaticMarkup(
-        <I18nProvider initialLocale={locale}>
-          <LabTab />
-        </I18nProvider>,
-      );
+      const html = lab(locale, pair(S865));
       const chip = html
         .split("<button")
         .find((part) => part.includes("0xF204"));
@@ -76,35 +92,35 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
     }
     expect(nvkeyCautionKey(0xfaff)).toBeNull();
     expect(nvkeyCautionKey(0xfb25)).toBeNull();
-    expect(MESSAGES.en["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24.*Relay.*off.*typed/);
+    expect(MESSAGES.en["lab.identityKeyNotice"]).toMatch(
+      /0xFB00–0xFB24.*“Also write to the other earbud” starts off.*typed/,
+    );
     expect(MESSAGES.zh["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24/);
   });
 
   it("needs a read first, and the key typed out when the length changes", () => {
-    const serialRead = { key: 0xfb01, length: 10 };
+    const serialRead = { sessionId: 1, key: 0xfb01, length: 10 };
+    const gate = (over: Partial<Parameters<typeof identityWriteGate>[0]>) =>
+      identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "", ...over });
     // The community report: a 1-byte value written to the 10-byte serial.
-    expect(identityWriteGate({ key: 0xfb01, lastRead: null, newLength: 1, typed: "" })).toEqual({
-      needsRead: true,
-      needsTyped: false,
-      cleared: false,
-    });
-    expect(
-      identityWriteGate({ key: 0xfb01, lastRead: { key: 0xfc06, length: 10 }, newLength: 10, typed: "" })
-        .needsRead,
-    ).toBe(true);
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "" })).toEqual({
-      needsRead: false,
-      needsTyped: true,
-      cleared: false,
-    });
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "0xfb00" }).cleared).toBe(false);
-    for (const typed of ["0xFB01", "fb01", " FB01 "]) {
-      expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed }).cleared, typed).toBe(true);
-    }
+    expect(gate({ lastRead: null })).toEqual({ needsRead: true, needsTyped: false, cleared: false });
+    expect(gate({ lastRead: { ...serialRead, key: 0xfc06 }, newLength: 10 }).needsRead).toBe(true);
+    expect(gate({})).toEqual({ needsRead: false, needsTyped: true, cleared: false });
+    expect(gate({ typed: "0xfb00" }).cleared).toBe(false);
+    for (const typed of ["0xFB01", "fb01", " FB01 "]) expect(gate({ typed }).cleared, typed).toBe(true);
     // Same length: the usual two-step confirmation is enough.
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 10, typed: "" }).cleared).toBe(true);
+    expect(gate({ newLength: 10 }).cleared).toBe(true);
     // Other keys are not gated.
-    expect(identityWriteGate({ key: 0xf204, lastRead: null, newLength: 1, typed: "" }).cleared).toBe(true);
+    expect(gate({ key: 0xf204, lastRead: null }).cleared).toBe(true);
+  });
+
+  it("does not count a value read from the pair that was connected before", () => {
+    const lastRead = { sessionId: 1, key: 0xfb01, length: 10 };
+    const next = { key: 0xfb01, lastRead, newLength: 10, typed: "FB01" };
+    expect(identityWriteGate({ ...next, sessionId: 1 }).cleared).toBe(true);
+    for (const sessionId of [2, null]) {
+      expect(identityWriteGate({ ...next, sessionId })).toEqual({ needsRead: true, needsTyped: false, cleared: false });
+    }
   });
 
   it("only says the partner was written when it reads back the value", () => {
@@ -119,146 +135,55 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
   });
 });
 
-describe("Lab Firmware Dumper dual-cup H25 controls", () => {
-  it.each(["en", "zh"] as const)(
-    "shows Left/Right chip selectors for H25 and keeps non-H25 single-chip in %s",
-    (locale) => {
-      const prevSession = state.session;
-      try {
-        (state as { session: unknown }).session = {
-          id: "h25-session",
-          chipset: "yfy",
-          info: {
-            fotaCompany: "H25_cc ultra max",
-            fotaModule: "AB1562AE",
-            firmwareVersion: "V310.6.25.13",
-            sdkVersion: "",
-            buildInfo: [],
-            peer: null,
-          },
-          race: {
-            getAudioChannel: async () => null,
-          },
-          settings: {
-            extendedFlagsRaw: 0,
-          },
-        };
-        const h25Html = renderToStaticMarkup(
-          <I18nProvider initialLocale={locale}>
-            <LabTab />
-          </I18nProvider>,
-        );
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSidesTitle"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideLeft"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideRight"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideChecking"]);
+describe("Firmware dumper: what it offers", () => {
+  it.each(["en", "zh"] as const)("asks which cup to read on an H25 headset only, in %s", (locale) => {
+    const m = MESSAGES[locale];
+    const h25 = lab(locale, pair(H25));
+    for (const key of ["lab.dumpSidesTitle", "lab.dumpSideLeft", "lab.dumpSideRight", "lab.dumpSideChecking"] as const) {
+      expect(h25, key).toContain(m[key]);
+    }
+    expect(lab(locale, pair(S865))).not.toContain(m["lab.dumpSidesTitle"]);
+  });
 
-        (state as { session: unknown }).session = {
-          id: "s865-session",
-          chipset: "yfy",
-          info: {
-            fotaCompany: "S865",
-            fotaModule: "AB1571AM",
-            firmwareVersion: "V310.1.865.10",
-            sdkVersion: "",
-            buildInfo: [],
-            peer: { type: 5, id: 6 },
-          },
-          race: {
-            getAudioChannel: async () => "left",
-          },
-          settings: {
-            extendedFlagsRaw: 0,
-          },
-        };
-        const s865Html = renderToStaticMarkup(
-          <I18nProvider initialLocale={locale}>
-            <LabTab />
-          </I18nProvider>,
-        );
-        expect(s865Html).not.toContain(MESSAGES[locale]["lab.dumpSidesTitle"]);
-      } finally {
-        (state as { session: unknown }).session = prevSession;
+  it.each(["en", "zh"] as const)("names every region in %s, with the size of this chip", (locale) => {
+    const m = MESSAGES[locale];
+    for (const [info, size] of [[S52, "2 MB"], [H25, "4 MB"], [S865, "8 MB"]] as const) {
+      const html = lab(locale, pair(info));
+      expect(html).toContain(m["lab.dump.full"].replace("{size}", size));
+      for (const key of ["lab.dump.chimes", "lab.dump.settings", "lab.dump.boot", "lab.dump.custom"] as const) {
+        expect(html, key).toContain(m[key]);
       }
-    },
-  );
-});
+    }
+  });
 
-describe("Lab Firmware Dumper custom hex range and localized flash-size presets", () => {
-  it.each(["en", "zh"] as const)(
-    "renders the Custom option and localized full-2mb / full-4mb presets in %s",
-    (locale) => {
-      const prevSession = state.session;
-      try {
-        (state as { session: unknown }).session = {
-          id: "s52-session",
-          chipset: "yfy",
-          info: {
-            fotaCompany: "S52",
-            fotaModule: "AB1562F_R",
-            firmwareVersion: "130.6.52.128",
-            sdkVersion: "",
-            buildInfo: [],
-            peer: null,
-          },
-          race: {
-            getAudioChannel: async () => null,
-          },
-          settings: {
-            extendedFlagsRaw: 0,
-          },
-        };
-        const ab1562fHtml = renderToStaticMarkup(
-          <I18nProvider initialLocale={locale}>
-            <LabTab />
-          </I18nProvider>,
-        );
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.custom"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.customDesc"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mb"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mbDesc"]);
+  it("offers nothing to press without TigerBuilder earbuds", () => {
+    const m = MESSAGES.en;
+    expect(lab("en", null)).toContain(m["lab.dumperConnectFirst"]);
+    const other = lab("en", { ...pair({}), chipset: "huilian" } as unknown as YfySession);
+    expect(other).toContain(m["lab.dumperNeedsYfy"]);
+    expect(other).not.toContain('type="radio" name');
+    expect(other).not.toContain(m["common.write"]);
+  });
 
-        (state as { session: unknown }).session = {
-          id: "h25-session",
-          chipset: "yfy",
-          info: {
-            fotaCompany: "H25_cc ultra max",
-            fotaModule: "AB1562AE",
-            firmwareVersion: "V310.6.25.13",
-            sdkVersion: "",
-            buildInfo: [],
-            peer: null,
-          },
-          race: {
-            getAudioChannel: async () => null,
-          },
-          settings: {
-            extendedFlagsRaw: 0,
-          },
-        };
-        const ab1562Html = renderToStaticMarkup(
-          <I18nProvider initialLocale={locale}>
-            <LabTab />
-          </I18nProvider>,
-        );
-        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mb"]);
-        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mbDesc"]);
-      } finally {
-        (state as { session: unknown }).session = prevSession;
-      }
-    },
-  );
+  it("mentions the unexplained 865.10 keys on 865.10 only", () => {
+    const title = MESSAGES.en["lab.liveTransTitle"];
+    expect(lab("en", pair(S865))).toContain(title);
+    expect(lab("en", pair({ ...S865, firmwareVersion: "V310.1.865.8" }))).not.toContain(title);
+  });
 
   it("formats pre-populated hex inputs and custom preset IDs cleanly", () => {
     const rofs2mb = DUMP_PRESETS_AB1562F[0];
     const rofs8mb = DUMP_PRESETS[0];
-    expect(formatCustomHexStart(rofs2mb.startAddr)).toBe("0x1A6000");
-    expect(formatCustomHexLength(rofs2mb.length)).toBe("0x5A000");
-    expect(formatCustomHexStart(rofs8mb.startAddr)).toBe("0x46F000");
-    expect(formatCustomHexLength(rofs8mb.length)).toBe("0x30000");
+    expect(formatHexStart(rofs2mb.startAddr)).toBe("0x1A6000");
+    expect(formatHexLength(rofs2mb.length)).toBe("0x5A000");
+    expect(formatHexStart(rofs8mb.startAddr)).toBe("0x46F000");
+    expect(formatHexLength(rofs8mb.length)).toBe("0x30000");
     expect(customDumpPresetId(rofs2mb.startAddr, rofs2mb.length)).toBe(
       "custom-0x1A6000-0x5A000",
     );
+    const said = (length: number) => dumpRegionText({ startAddr: 0, length }, (key, p) => `${key} ${p?.n}`);
+    expect(said(0x30000)).toBe("lab.dump.regionSec 5");
+    expect(said(0x800000)).toBe("lab.dump.regionMin 4");
   });
 
   it.each(["en", "zh"] as const)(
@@ -421,26 +346,18 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
         pagesRead: 8,
         pagesTotal: 16,
       };
-      const targetLabel = (side: "left" | "right" | "single") =>
-        side === "left"
-          ? MESSAGES[locale]["lab.dumpSideLeft"]
-          : side === "right"
-            ? MESSAGES[locale]["lab.dumpSideRight"]
-            : "";
-
       const errorHtml = renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
           <DumpOutcomeNotice
             state={{
               phase: "error",
               preset,
-              message: "Flash read failed at 0x200000",
+              error: new Error("Flash read failed at 0x200000"),
               files: [completedCup],
               partial,
             }}
-            isDualCup
-            targetLabel={targetLabel}
-            onDownload={() => {}}
+            onSave={() => {}}
+            onClose={() => {}}
           />
         </I18nProvider>,
       );
@@ -448,7 +365,7 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
       expect(errorHtml).toContain("data-dump-partial");
       expect(errorHtml).toContain(partial.file.fileName);
       expect(errorHtml).toContain("2.0 KB");
-      expect(errorHtml).toContain("8/16");
+      expect(errorHtml).toContain(MESSAGES[locale]["lab.dumpPartialHint"].replace("{read}", "8").replace("{total}", "16"));
       expect(errorHtml).toContain(completedCup.fileName);
       expect(errorHtml).toContain(MESSAGES[locale]["lab.downloadAgain"]);
 
@@ -460,9 +377,9 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
               preset,
               partial,
             }}
-            isDualCup={false}
-            targetLabel={targetLabel}
-            onDownload={() => {}}
+            earlierPair="130.6.52.128"
+            onSave={() => {}}
+            onClose={() => {}}
           />
         </I18nProvider>,
       );
@@ -470,7 +387,60 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
       expect(cancelledHtml).toContain("data-dump-partial");
       expect(cancelledHtml).toContain(partial.file.fileName);
       expect(cancelledHtml).toContain("2.0 KB");
-      expect(cancelledHtml).toContain("8/16");
+      expect(cancelledHtml).toContain(MESSAGES[locale]["lab.dump.earlierPair"].replace("{version}", "130.6.52.128"));
     },
   );
+});
+
+describe("Firmware dumper: a dump outlives the page it was started on", () => {
+  const preset = { id: "test", label: "", description: "", startAddr: 0, length: 256 * 64 };
+
+  const demoPair = () => pair(S865, new RaceClient(new DemoTransport()));
+
+  it("saves a complete read and keeps it for saving again", async () => {
+    const session = demoPair();
+    const saved: string[] = [];
+    const end = await runDump(session, preset, [{ target: "single" }], (bytes, name) => saved.push(`${name} ${bytes.length}`));
+    expect(end.phase).toBe("done");
+    expect(saved).toEqual(["airreps-V310.1.865.10-test-0x00000000.bin 16384"]);
+    expect(currentDump()).toMatchObject({ sessionId: session.id, version: "V310.1.865.10", state: { phase: "done" } });
+    clearDump();
+    expect(currentDump().state.phase).toBe("idle");
+  });
+
+  it("keeps what was read when the owner stops it, and never saves half a file by itself", async () => {
+    const session = demoPair();
+    const save = vi.fn();
+    const running = runDump(session, { ...preset, length: 0x800000 }, [{ target: "single" }], save);
+    await vi.waitFor(() => {
+      const s = currentDump().state;
+      expect(s.phase === "running" && s.progress.pagesRead).toBeGreaterThan(0);
+    });
+    // A running read is not thrown away by closing a notice.
+    clearDump();
+    expect(currentDump().state.phase).toBe("running");
+    cancelDump();
+    const end = await running;
+    expect(end.phase).toBe("cancelled");
+    expect(end.phase === "cancelled" && end.partial?.file.bytes.length).toBeGreaterThan(0);
+    expect(currentDump().state).toBe(end);
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("keeps what was read when the connection drops", async () => {
+    const session = demoPair();
+    const running = runDump(session, { ...preset, length: 0x800000 }, [{ target: "single" }], () => {});
+    await vi.waitFor(() => {
+      const s = currentDump().state;
+      expect(s.phase === "running" && s.progress.pagesRead).toBeGreaterThan(0);
+    });
+    void session.race.close();
+    const end = await running;
+    expect(end.phase).toBe("error");
+    expect(end.phase === "error" && end.partial?.pagesRead).toBeGreaterThan(0);
+    // The next pair sees where it came from.
+    expect(lab("en", pair(S52))).toContain(
+      MESSAGES.en["lab.dump.earlierPair"].replace("{version}", "V310.1.865.10"),
+    );
+  });
 });
