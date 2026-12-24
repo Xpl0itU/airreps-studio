@@ -22,9 +22,9 @@ describe("shell", () => {
 
   it("closes an open dialog with Back instead of changing the section", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
-    await page.getByRole("button", { name: /import/i }).first().click();
+    await page.getByRole("button", { name: /Share or load a sound/ }).click();
     const dialog = page.getByRole("dialog");
-    await dialog.waitFor();
+    await dialog.locator("textarea").click();
     // Typing lands in the dialog, also after unrelated updates of the page behind it.
     await page.keyboard.type("Preamp: -3 dB", { delay: 40 });
     expect(await dialog.locator("textarea").inputValue()).toBe("Preamp: -3 dB");

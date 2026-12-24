@@ -8,7 +8,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
  * request to another host blocked. `CHROMIUM_PATH` picks a browser; `E2E_BASE` an app that
  * is already being served.
  */
-export type Demo = "tb" | "huilian" | "hr" | "bluetrum" | "huilian-presets-only" | "705.59-ultra";
+export type Demo = "tb" | "505" | "huilian" | "hr" | "bluetrum" | "huilian-presets-only" | "705.59-ultra";
 
 export interface OpenOptions {
   demo?: Demo;
@@ -90,7 +90,7 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
 }
 
 /** The "Demo" mark in the header, there as long as the demo earbuds are connected. */
-export const connected = (page: Page) => page.getByText("Demo", { exact: true }).filter({ visible: true }).first();
+export const connected = (page: Page) => page.getByText(/^(Demo|演示)$/).filter({ visible: true }).first();
 
 /** A one-finger swipe with real touch events, from a point in page coordinates. */
 export async function swipe(page: Page, from: { x: number; y: number }, dx: number, dy: number, steps = 12): Promise<void> {
