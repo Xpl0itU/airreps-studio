@@ -128,22 +128,22 @@ export const EN = {
   "guide.phoneCloseApps":
     "Close FlyCC, StarFun and BullSuper on this phone, but leave its Bluetooth on. Only one app can talk to the earbuds at a time.",
   "guide.genericSummary":
-    "The connection attempt failed before Studio could talk to the earbuds. Nothing was changed on them.",
+    "The connection attempt failed before Studio could talk to the earbuds.",
   "guide.handshakeSummary":
-    "The connection opened, but the earbuds did not answer as TigerBuilder, Huilian, HR or Bluetrum, so nothing was changed on them.",
+    "The connection opened, but the earbuds did not answer as TigerBuilder, Huilian, HR or Bluetrum.",
   "guide.handshakeWrongDevice":
     "Check that you picked your earbuds and not another Bluetooth device.",
   "guide.tryOtherEntry":
     "Are your earbuds in the list more than once? Pick the other one. Only one of them answers Studio.",
   // The standard serial entry (0x1101) was opened and stayed silent
   "guide.standardEntrySummary":
-    "Your earbuds connected but did not answer. They may be in the list twice, and only one of the two answers. Nothing was changed on them.",
+    "Your earbuds connected but did not answer. They may be in the list twice, and only one of the two answers.",
   "guide.standardEntryTb":
     "Press Show TigerBuilder only and pick your earbuds in that list. Not in it? Then close it, and Studio shows the next step.",
   "guide.unknownChip":
     "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.tbListSummary":
-    "This list only shows earbuds with a TigerBuilder chip. Nothing was changed on your earbuds.",
+    "This list only shows earbuds with a TigerBuilder chip.",
   "guide.tbListEmpty":
     "Connected, but not in that list? Then they most likely have another chip. Press Connect earbuds: that list shows all of them.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
@@ -152,7 +152,7 @@ export const EN = {
   // The browser has the API but ended the request before a list could open
   "guide.noListTitle": "Your browser didn’t show the device list",
   "guide.noListSummary":
-    "It ended the search right away, so there was nothing to choose from. Your earbuds are not the problem, and nothing was changed on them.",
+    "It ended the search right away, so there was nothing to choose from. Your earbuds are not the problem.",
   "guide.noListChromeAndroid":
     "Open Studio in Google Chrome. Some Android browsers, such as Yandex Browser, don’t show this list.",
   "guide.noListChrome":
@@ -166,7 +166,7 @@ export const EN = {
   "guide.macPortSummary":
     "macOS did not let the browser open the Bluetooth channel of your earbuds. That happens with many replicas on a Mac. The Bridge, a small helper that runs on this Mac, gets around it.",
   "guide.macHandshakeSummary":
-    "The port opened but the earbuds never answered, so nothing was changed on them. On a Mac this usually means macOS gave the browser the wrong Bluetooth channel. The Bridge, a small helper that runs on this Mac, opens the right one.",
+    "The port opened but the earbuds never answered. On a Mac this usually means macOS gave the browser the wrong Bluetooth channel. The Bridge, a small helper that runs on this Mac, opens the right one.",
   "guide.macBleSummary":
     "Bluetooth LE did not find or reach the earbuds. On a Mac the Bridge is more reliable: it is a small helper that talks to earbuds already connected to macOS.",
   "guide.macGenericSummary":
@@ -199,25 +199,25 @@ export const EN = {
   "guide.bridgeOtherChipStep":
     "Already shown as Connected, and still not found? Then they most likely use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.bridgeFailedSummary":
-    "The Bridge could not open a working connection to the earbuds. Nothing was changed on them.",
+    "The Bridge could not open a working connection to the earbuds.",
   "guide.bridgeRestartStep":
     "In the Terminal window press Ctrl+C to stop the Bridge, run the command again, then retry.",
   // Windows / Linux over Web Serial
   "guide.winPickerSummary":
-    "This list only shows earbuds that Windows has paired and connected. Nothing was changed on your earbuds.",
+    "This list only shows earbuds that Windows has paired and connected.",
   "guide.winPair":
     "Open Windows Settings → Bluetooth & devices and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
   "guide.winRepair":
     "In Windows Bluetooth settings choose Remove device, pair the earbuds again, then close and reopen the browser. This also helps when the list stays empty (“No compatible devices found”).",
   "guide.linuxPickerSummary":
-    "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings. Nothing was changed on your earbuds.",
+    "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings.",
   "guide.linuxPair":
     "Pair or connect the earbuds in your system’s Bluetooth settings and wait until they show as Connected, with both earbuds out of the case.",
   "guide.linuxRepair":
     "Remove the earbuds in your Bluetooth settings, pair them again, then close and reopen the browser. This also helps when the list stays empty.",
   // Android Chrome over Web Serial: the list holds only what the phone is connected to
   "guide.androidPickerSummary":
-    "This list only shows earbuds that are connected in this phone’s Bluetooth settings. Nothing was changed on your earbuds.",
+    "This list only shows earbuds that are connected in this phone’s Bluetooth settings.",
   "guide.androidPair":
     "Open Android’s Bluetooth settings and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
   "guide.androidRepair":
@@ -225,7 +225,7 @@ export const EN = {
   "guide.androidOtherChip":
     "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.androidBleConnectSummary":
-    "The Bluetooth LE connection did not complete. Nothing was changed on your earbuds. On Android, Connect earbuds is the way that works best.",
+    "The Bluetooth LE connection did not complete. On Android, Connect earbuds is the way that works best.",
   "guide.androidPortBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
   "guide.androidSerialAlt":
@@ -233,7 +233,7 @@ export const EN = {
   "guide.pickEntry":
     "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. Is it there twice? Try one, then the other. Only one of them answers. The long number tells them apart: with a TigerBuilder chip it is the one that ends in 0099-aabbccddeeff.",
   "guide.portOpenSummary":
-    "The browser found the earbuds but could not open the connection to them. Nothing was changed on them.",
+    "The browser found the earbuds but could not open the connection to them.",
   "guide.portBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers on this computer, and FlyCC / StarFun / BullSuper on your phone.",
   // Bluetooth LE (Web Bluetooth)
@@ -304,7 +304,7 @@ export const EN = {
   "guide.btPermission":
     "Allow the browser to use Bluetooth in this device’s settings (on Android: the Nearby devices permission), and check the browser’s site settings for this page.",
   "guide.bleConnectSummary":
-    "The earbuds were selected, but the Bluetooth LE connection did not complete. Nothing was changed on them.",
+    "The earbuds were selected, but the Bluetooth LE connection did not complete.",
   "guide.bleKeepClose":
     "Keep the earbuds awake and close to this device, then try again.",
   "guide.bleNoServiceSummary":
@@ -1120,7 +1120,7 @@ export const EN = {
   "backup.exportSuccess": "Backup saved",
   "backup.exportFailed": "The backup was not saved",
   "backup.restoreFailed": "The settings were not loaded",
-  "backup.loadedMeta": "Saved on {date} · {settings} settings · {eqSlots} equalizer slots",
+  "backup.loadedMeta": "Saved on {date} · Settings: {settings} · Equalizer slots: {eqSlots}",
   "backup.restoreNameOption": "Also bring back the name “{name}”",
   "backup.restoreBtn": "Write to the earbuds",
   "backup.fileTooLarge": "This file is too large for a backup. The limit is 256 KB.",

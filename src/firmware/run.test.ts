@@ -93,6 +93,21 @@ describe("a running update", () => {
     expect(run()).toMatchObject({ phase: "back", open: true, after: { sessionId: 8, version: "2" } });
   });
 
+  it("lets the version decide where nobody knew whether the update was installed", () => {
+    const unknown = { ...failure, aftermath: "unknown", canContinue: false } as const;
+    beginRun(start()).fail({ ...unknown, maybe: result });
+    markBack(8, "2");
+    expect(run()).toMatchObject({ phase: "back", result, failure: null, after: { sessionId: 8, version: "2" } });
+    // One earbud may have been left out: its partner cannot answer for it.
+    beginRun(start()).fail(unknown);
+    markBack(8, "2");
+    expect(run()).toMatchObject({ phase: "failed", after: { sessionId: 8, version: "2" } });
+    // The old version runs for certain, so nothing has to be found out.
+    beginRun(start()).fail(failure);
+    markBack(8, "2");
+    expect(run()).toMatchObject({ phase: "failed", after: null });
+  });
+
   it("keeps a failure on screen until it was seen", () => {
     beginRun(start()).fail(failure);
     expect(run()).toMatchObject({ phase: "failed", open: true });
@@ -164,6 +179,52 @@ describe("the picture of the earbuds", () => {
     expect(fillOf(run())).toEqual({ first: 1, second: 0.4 });
     expect(earbudParts(run())?.[0].status).toBe("fw.install.checked");
     expect(unitsLeft(run())).toBe(6);
+  });
+
+  // What the engines report, in their order. Several of these say nothing about pages.
+  const TIGERBUILDER = [
+    ["program", 30, 1, 50],
+    ["program", 55, 1, 100],
+    ["integrity-check", 55, 1],
+    ["program", 55, 2],
+    ["program", 56, 2, 1],
+    ["program", 91, 2, 100],
+    ["integrity-check", 92, 2],
+    ["integrity-check", 94],
+  ] as const;
+  const HR = [
+    ["program", 20, 1, 50],
+    ["program", 46, 1, 100],
+    ["integrity-check", 47, 1],
+    ["query-partition", 50, 2],
+    ["start-transaction", 51, 2],
+    ["erase", 61, 2],
+    ["program", 62, 2, 1],
+    ["program", 90, 2, 100],
+    ["integrity-check", 93, 2],
+  ] as const;
+
+  it.each([["TigerBuilder", TIGERBUILDER], ["HR", HR]])("never empties an earbud that was filled (%s)", (_, reports) => {
+    const { report } = beginRun(start());
+    let last = { first: 0, second: 0 };
+    for (const [stage, percent, bud, pages] of reports) {
+      const counted = pages === undefined ? {} : { pagesWritten: pages, pagesTotal: 100 };
+      report(airohaProgress({ stage, percent, bud, message: "", ...counted } as FotaProgress));
+      const now = fillOf(run());
+      expect(now.first, `${stage} ${percent}`).toBeGreaterThanOrEqual(last.first);
+      expect(now.second, `${stage} ${percent}`).toBeGreaterThanOrEqual(last.second);
+      last = now;
+      if (stage === "integrity-check" && bud === 1) expect(earbudParts(run())?.[0].status).toBe("fw.install.written");
+      if (bud === 2 && pages === undefined && percent < 90) expect(earbudParts(run())?.[1].status).toBe(0);
+    }
+    expect(last).toEqual({ first: 1, second: 1 });
+  });
+
+  it("empties an earbud whose copy is written once more", () => {
+    const { report } = beginRun(start());
+    report({ step: STEP.copy, percent: 60, bud: 1, done: 9, total: 10 });
+    report({ step: STEP.prepare, percent: 5, bud: 1 });
+    expect(fillOf(run()).first).toBe(0);
   });
 
   it("fills both together and names neither when the engine does not say", () => {

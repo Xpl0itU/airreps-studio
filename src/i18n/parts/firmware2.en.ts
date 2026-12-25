@@ -60,7 +60,7 @@ export const FIRMWARE2_EN = {
   "fw.benefit.tuningUnchanged": "Sound and noise cancelling stay as they are",
   "fw.benefit.calibrationKept": "Keeps the sound tuning your earbuds came with",
   "fw.benefit.appleModeRepair":
-    "Earbuds without a model or serial number on the iPhone repair that by themselves",
+    "Switches Apple mode on if that is all that hides the model and serial number on the iPhone",
   "fw.benefit.twoAppleDevices": "An iPhone and a Mac can be connected at the same time",
   "fw.benefit.conversationInStep": "Conversation Awareness shows the same in Studio and on the iPhone",
   "fw.benefit.appleTvVolume": "Should let an Apple TV control the volume",
@@ -306,8 +306,9 @@ export const FIRMWARE2_EN = {
     "Leave both earbuds out of the case for half a minute, close together, then connect again.",
   "fw.paused.sent": "{name} was sent to your earbuds",
   "fw.paused.sentBody": "Connect again to see whether it took over.",
-  "fw.paused.help": "Show the steps",
+  "fw.paused.help": "Show details",
   "fw.paused.failedBody": "{name} is not installed. You can go on from here.",
+  "fw.paused.partlyWritten": "This earbud may not work until the update is finished. Keep both out of the case and install the same version again.",
 
   // Receipt
   "fw.receipt.finished": "Update finished",
@@ -374,6 +375,9 @@ export const FIRMWARE2_EN = {
   "fw.fail.partlyWritten":
     "This earbud may not work until the update is finished. Leave both out of the case, connect again and install the same version.",
   "fw.fail.unknown": "Studio cannot tell whether the new version was installed. Connect again to read the version.",
+  "fw.fail.incomplete": "The update is not complete, so the new version is not installed.",
+  "fw.fail.askVersion": "Studio cannot tell whether the new version was installed. Your earbuds can say which version they run.",
+  "fw.fail.nowReports": "Your earbuds now report {version}.",
   "fw.fail.again": "Try again",
   "fw.fail.anyway": "Update this earbud again",
   "fw.fail.showVersion": "Show the version",

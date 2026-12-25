@@ -1795,7 +1795,7 @@ export async function flashTwsFota(
   if (!integrityOk(partnerCheck.payload)) {
     if (canStartOver()) return startOver();
     throw new FlashError(
-      `flash.checkFailed.${second}`,
+      partnerMatches ? "flash.buildRefused" : `flash.checkFailed.${second}`,
       {},
       `${hexStatus(partnerCheck.payload[0])}; ${readBack}`,
     );

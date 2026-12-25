@@ -88,6 +88,7 @@ export function useHrRestore() {
     /** False until the owner has said that `was` is this pair: nothing else can tell. */
     samePair: recovery.samePair || confirmed === saved.savedAt,
     was,
+    fromV1: recovery.fromV1,
     answer: (same: boolean) => {
       if (same) confirmed = saved.savedAt;
       else notThisHrPair(hr, saved);

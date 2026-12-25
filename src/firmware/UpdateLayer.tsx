@@ -20,6 +20,7 @@ export function UpdateLayer({
   session,
   onAgain,
   onAnyway,
+  onOtherVersion,
   onNextEarbud,
   onStatus,
   onDevice,
@@ -30,6 +31,7 @@ export function UpdateLayer({
   /** Back to the checks, with the same file. */
   onAgain: () => void;
   onAnyway: () => void;
+  onOtherVersion: () => void;
   onNextEarbud: () => void;
   /** The first page of the section, which shows what the earbuds run. */
   onStatus: () => void;
@@ -41,7 +43,8 @@ export function UpdateLayer({
   const { phase } = run;
   const close = () => {
     if (phase === "writing") return;
-    if (phase === "back") onDone();
+    // Nothing goes on after a build that the earbuds do not take.
+    if (phase === "back" || run.failure?.refused) onDone();
     else hideRun();
   };
   useDialog(panel, true, close);
@@ -74,8 +77,9 @@ export function UpdateLayer({
               session={session}
               onAgain={onAgain}
               onAnyway={onAnyway}
+              onOtherVersion={onOtherVersion}
               onStatus={onStatus}
-              onDone={hideRun}
+              onDone={close}
             />
           ) : (
             <ReceiptScreen

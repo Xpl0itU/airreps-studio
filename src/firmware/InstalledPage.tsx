@@ -8,7 +8,7 @@ import type { FirmwareVerificationResult } from "../lib/yfy";
 import { useSession, type Session } from "../session";
 import { useTechNames } from "../techNames";
 import { copyText } from "../util";
-import { shortVersion } from "./builds";
+import { buildLabel } from "./builds";
 import { runInstalledCheck, useInstalledCheck } from "./installedCheck";
 
 const VERDICT: Record<FirmwareVerificationResult["status"], { title: MessageKey; body: MessageKey; good: boolean }> = {
@@ -74,7 +74,7 @@ export function InstalledPage({
             <Icon size={22} aria-hidden className={verdict.good ? "mt-0.5 flex-none text-ok" : "mt-0.5 flex-none text-warn"} />
             <div>
               <h2 className="text-[17px] leading-tight font-semibold tracking-[-0.02em]">
-                {t(verdict.title, { name: known ? shortVersion(known.version) : "" })}
+                {t(verdict.title, { name: known ? buildLabel(known) : "" })}
               </h2>
               <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">{t(verdict.body)}</p>
               {!headset && result.partnerMatchesAgent !== null && (
@@ -111,7 +111,7 @@ export function InstalledPage({
         </Button>
         {suggestion && onChoose && (
           <Button variant="primary" disabled={fotaLock} onClick={() => onChoose(suggestion)}>
-            {t("fw.verify.get", { name: shortVersion(suggestion.version) })}
+            {t("fw.verify.get", { name: buildLabel(suggestion) })}
           </Button>
         )}
       </div>

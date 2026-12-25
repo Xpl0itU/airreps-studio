@@ -26,7 +26,7 @@ import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
 import { Benefits } from "./Benefits";
 import { BuildDetails } from "./BuildDetails";
-import { olderBase, shortVersion } from "./builds";
+import { buildLabel, olderBase } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
 import { pairFacts, resetsText, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
@@ -163,7 +163,7 @@ function Recommended({
       )}
       {!noted || installedBefore || state === "installed" ? null : (
         <p className="text-[13px] leading-relaxed text-ink-3">
-          {t("fw.status.lastInstalled", { name: shortVersion(noted.build.version), date: longDate(noted.at, locale) })}
+          {t("fw.status.lastInstalled", { name: buildLabel(noted.build), date: longDate(noted.at, locale) })}
         </p>
       )}
       {build.benefits && (

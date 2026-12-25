@@ -44,7 +44,10 @@ export class DetailedError extends Error implements Said {
 /** The earbuds did not answer in time. `message` says to what, for the log. */
 export const noReply = (message: string) => new DetailedError(message, "session.noAnswer");
 
-export const isNoReply = (e: unknown) => (e as Partial<Said> | null)?.text?.key === "session.noAnswer";
+/** Which text belongs to anything thrown, where it has one. */
+export const textKey = (e: unknown): MessageKey | undefined => (e as Partial<Said> | null)?.text?.key;
+
+export const isNoReply = (e: unknown) => textKey(e) === "session.noAnswer";
 
 type Translate = (key: MessageKey, params?: TextParams) => string;
 
@@ -57,4 +60,4 @@ export function textOf(t: Translate, x: unknown): string {
 
 /** The reason for a failed change. An error without a text is meant for developers, so only the log has it. */
 export const reasonOf = (t: Translate, e: unknown): string =>
-  (e as Partial<Said> | null)?.text?.key ? textOf(t, e) : t("session.unfinished");
+  textKey(e) ? textOf(t, e) : t("session.unfinished");

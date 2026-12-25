@@ -9,7 +9,7 @@ import {
   type BluetrumFotPackage,
   type BluetrumFotProgress,
 } from "../lib/bluetrumFota";
-import { StudioError, textOf } from "../lib/say";
+import { StudioError, textKey, textOf } from "../lib/say";
 import { asBluetrum, useSession } from "../session";
 import type { Flasher, FlashCheck } from "./flasher";
 import { beginRun, STEP, type RunProgress } from "./run";
@@ -148,7 +148,8 @@ export function useBluetrumFlasher() {
       run.fail({
         error,
         stopped: run.signal.aborted,
-        aftermath: wrote ? "unknown" : "nothing-written",
+        // The earbuds install on their own after the last block, so only a break there is unclear.
+        aftermath: textKey(error) === "flash.bt.unsure" ? "unknown" : wrote ? "incomplete" : "nothing-written",
         canContinue: false,
       });
     } finally {

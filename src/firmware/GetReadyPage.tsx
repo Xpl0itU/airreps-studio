@@ -5,7 +5,7 @@ import { useI18n } from "../i18n";
 import { COMMUNITY_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx } from "../util";
-import { shortVersion } from "./builds";
+import { buildLabel } from "./builds";
 import { CheckList } from "./CheckList";
 import { FileFacts } from "./FileFacts";
 import type { Confirmation, Flasher } from "./flasher";
@@ -65,7 +65,7 @@ function Problem({ text, onRetry, onBack }: { text: string; onRetry: () => void;
 const nameOf = (flasher: Flasher): string => {
   const { chosen, loading } = flasher;
   const build = COMMUNITY_FIRMWARES.find((b) => b.id === loading?.entryId);
-  return chosen?.name ?? (build ? shortVersion(build.version) : "");
+  return chosen?.name ?? (build ? buildLabel(build) : "");
 };
 
 /** One screen between choosing a version and installing it. */
@@ -126,7 +126,7 @@ function Ready({
   const wrongFile = failed.some((c) => c.id === "model" || c.id === "file" || c.id === "tester");
   const needsChannel = flasher.family === "hr" && hr !== null && !hr.channelReady && !hr.fotaUnconfirmed;
   const askNow = flasher.checks.some((c) => c.onDemand);
-  const canRecheck = (failed.length > 0 || askNow) && flasher.recheck !== null;
+  const canRecheck = (failed.length > 0 || askNow || flasher.rechecking) && flasher.recheck !== null;
   const unticked = flasher.confirmations.some((c) => !c.checked);
 
   let extras: ReactNode = null;
@@ -138,7 +138,7 @@ function Ready({
   return (
     <div className="grid max-w-[720px] gap-3 sm:gap-4">
       {needsChannel && <HrConnection hr={hr} />}
-      <CheckList checks={flasher.checks} onChoose={onChoose} />
+      <CheckList checks={flasher.checks} checking={flasher.rechecking} onChoose={onChoose} />
       {extras}
       <FileFacts flasher={flasher} flashers={flashers} />
       <div className="grid gap-2.5">

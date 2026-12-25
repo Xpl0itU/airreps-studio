@@ -516,7 +516,7 @@ describe("tester builds", () => {
     }
     const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     // The receipt compares the earbuds with this number, not with the name of the package.
-    expect(source).toContain("expected: expectedVersion(pkg?.version, soundsOnly),");
+    expect(source).toContain("const expected = expectedVersion(pkg?.version, soundsOnly);");
     expect(fs.readFileSync("src/firmware/receipt.ts", "utf8")).toContain("shownVersionAfterUpdate(");
   });
 

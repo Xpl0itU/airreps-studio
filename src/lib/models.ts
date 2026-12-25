@@ -462,6 +462,8 @@ export interface CommunityFirmwareEntry {
   /** Exact Huilian `product_mode` lock (`C0 04` / `FIRM` string table, e.g. `"H2S Ultra"`, `"H2SPro"`, `"A10"`, `"A8"`, `"A6 Pro"`). */
   huilianProductMode?: string;
   version: string;
+  /** Its name on screen, where the short form of `version` is also that of another build. */
+  label?: string;
   chip: string;
   channel: "official" | "community-mod";
   recommended?: boolean;
@@ -1869,6 +1871,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     modelId: "max-v3-tb",
     targetProject: "H230",
     version: "V152.6.230.5.ULTRA (AirPods Max V3P · Name Fix)",
+    label: "230.5 Name fix",
     chip: "AB1561M",
     channel: "community-mod",
     advisories: ["nameFixOnly"],
@@ -1950,6 +1953,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     modelId: "max-v3-tb",
     targetProject: "H20",
     version: "V152.6.20.126.ULTRA (AirPods Max V2 .126 · Name Fix)",
+    label: "20.126 Name fix",
     chip: "AB1561M",
     channel: "community-mod",
     advisories: ["nameFixOnly"],
@@ -2144,6 +2148,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     modelId: "airpods4-v3-tb",
     targetProject: "S62",
     version: "V31.6.62.15.ULTRA (AirPods 4 V2 TB AB1563E · Longer Chimes + Name)",
+    label: "62.15 ULTRA Long chimes",
     chip: "AB1563E",
     channel: "community-mod",
     advisories: ["chimesAndNameOnly"],

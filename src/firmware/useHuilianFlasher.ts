@@ -22,7 +22,7 @@ import { StudioError, textOf } from "../lib/say";
 import { useSession } from "../session";
 import { withGap } from "../util";
 import { bringsNewSounds } from "./benefits";
-import { shortVersion } from "./builds";
+import { buildLabel } from "./builds";
 import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
@@ -339,7 +339,7 @@ export function useHuilianFlasher() {
   const pair = huilian ? pairId(huilian) : null;
   const waitingHere = halfDone && pair && isSamePair(halfDone, pair) ? halfDone : null;
   const sideDone = doneSide(waitingHere, pkg?.sha256);
-  const name = catalogEntry ? shortVersion(catalogEntry.version) : (loaded?.file.name ?? "");
+  const name = catalogEntry ? buildLabel(catalogEntry) : (loaded?.file.name ?? "");
 
   const install = async () => {
     if (!huilian || !pair || !loaded || !pkg || !allOk || !ack || !tuningAnswered) return;

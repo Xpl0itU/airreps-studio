@@ -49,7 +49,7 @@ export function PausedUpdate({ run }: { run: FlashRun }) {
           </div>
         </div>
       </div>
-      {tries > 0 && !connecting && <ConnectFailureNotice />}
+      {tries > 0 && !connecting && <ConnectFailureNotice duringUpdate />}
     </>
   );
 }

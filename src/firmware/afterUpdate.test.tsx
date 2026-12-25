@@ -2,7 +2,8 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type MessageKey } from "../i18n";
-import { StudioError } from "../lib/say";
+import { asksToReconnect } from "../lib/flashText";
+import { say, StudioError } from "../lib/say";
 import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import type { Session } from "../session";
@@ -13,7 +14,13 @@ import { ReceiptScreen } from "./ReceiptScreen";
 import { RestartScreen, restartHelp } from "./RestartScreen";
 import { STEP, type FlashRun, type RunDevice, type RunFailure, type RunResult } from "./run";
 
-const state = vi.hoisted(() => ({ session: null as unknown, pending: {}, fotaLock: false, connecting: null }));
+const state = vi.hoisted(() => ({
+  session: null as unknown,
+  pending: {},
+  fotaLock: false,
+  connecting: null,
+  connectFailure: null,
+}));
 vi.mock("../session", () => ({ useSession: () => state }));
 
 const PAIR: RunDevice = {
@@ -191,7 +198,7 @@ describe("the receipt", () => {
 });
 
 describe("when an update fails", () => {
-  const failed = (failure: Partial<RunFailure>) =>
+  const failed = (failure: Partial<RunFailure>, patch: Partial<FlashRun> = {}) =>
     render(
       "en",
       <FailedScreen
@@ -199,17 +206,19 @@ describe("when an update fails", () => {
           phase: "failed",
           result: null,
           failure: { error: new StudioError("fw.problem.damaged"), stopped: false, aftermath: "unknown", canContinue: false, ...failure },
+          ...patch,
         })}
         session={state.session as Session}
         onAgain={nothing}
         onAnyway={nothing}
+        onOtherVersion={nothing}
         onStatus={nothing}
         onDone={nothing}
       />,
     );
 
   it("says what is certain about the earbuds, and never more", () => {
-    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, unknown: false } as const;
+    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, unknown: false } as const;
     for (const [aftermath, isGood] of Object.entries(good)) {
       const html = failed({ aftermath: aftermath as keyof typeof good });
       expect(html).toContain(`data-aftermath="${aftermath}"`);
@@ -237,6 +246,54 @@ describe("when an update fails", () => {
     expect(failed({ aftermath, canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
     expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
     expect(failed({ stopped: true })).toContain(MESSAGES.en["fw.fail.stopped"]);
+  });
+
+  it("offers another version, and nothing else, for a build the earbuds do not take", () => {
+    const html = failed({ aftermath: "old-version-runs", error: new StudioError("flash.buildRefused"), refused: true });
+    expect(html).toContain(MESSAGES.en["fw.ready.otherVersion"]);
+    for (const key of ["fw.continue", "fw.fail.again", "fw.restart.connect", "firmware.continueHint"] as const) {
+      expect(html, key).not.toContain(MESSAGES.en[key]);
+    }
+  });
+
+  it("offers a new connection where the text asks for one, even when the old one looks open", () => {
+    const connect = MESSAGES.en["fw.restart.connect"];
+    const goOn = MESSAGES.en["fw.continue"];
+    const silent = { aftermath: "old-version-runs", canContinue: true, error: new StudioError("flash.noAnswer.second") } as const;
+    state.session = { ...session, id: 1 };
+    expect(failed(silent)).toContain(connect);
+    expect(failed(silent)).not.toContain(goOn);
+    // The owner stopped it, and nothing says that the connection is bad.
+    expect(failed({ ...silent, stopped: true })).toContain(goOn);
+    state.session = session;
+    expect(failed(silent)).toContain(goOn);
+  });
+
+  it("keeps the button and the texts together: every error that says to reconnect is known", () => {
+    for (const [key, text] of Object.entries(MESSAGES.en) as [MessageKey, string][]) {
+      if (!key.startsWith("flash.") || key.startsWith("flash.read.")) continue;
+      expect(asksToReconnect(say(key)), key).toBe(/reconnect\b.*\bagain\b/i.test(text));
+    }
+  });
+
+  it("does not call a broken off Bluetrum update unclear, and says what to do after Stop", () => {
+    const error = new StudioError("flash.bt.cancelled");
+    state.session = { ...session, id: 1, chipset: "bluetrum" };
+    const html = failed({ aftermath: "incomplete", stopped: true, error }, { family: "bluetrum" });
+    expect(html).toContain(MESSAGES.en["flash.bt.cancelled"]);
+    expect(html).toContain(MESSAGES.en["fw.restart.connect"]);
+    expect(html).not.toContain(MESSAGES.en["fw.fail.unknown"]);
+    state.session = { ...session, chipset: "bluetrum" };
+    expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["fw.fail.again"]);
+  });
+
+  it("names the version once the earbuds report one, instead of asking for it again", () => {
+    const after = { sessionId: 2, version: "V310.1.865.10.ULTRA.v1.7.0" };
+    const told = failed({ error: new StudioError("flash.commit.oneOnly") }, { family: "yfy", after });
+    expect(told).toContain("Your earbuds now report ULTRA 1.7.0.");
+    expect(told).not.toContain(MESSAGES.en["fw.fail.unknown"]);
+    expect(told).not.toContain(MESSAGES.en["fw.receipt.finished"]);
+    expect(failed({}, { after: { sessionId: 2, version: null } })).toContain(MESSAGES.en["fw.fail.askVersion"]);
   });
 });
 
@@ -298,6 +355,12 @@ describe("while firmware is written", () => {
   it("shows no text of an engine that is not translated", () => {
     const report = { stage: "program", percent: 41, message: "RACE 0x1C08 page 12" };
     expect(writing({ progress: { step: STEP.copy, percent: 41, report } })).not.toContain("0x1C08");
+  });
+
+  it("leaves out the page counter, and nothing the owner has to know", () => {
+    const at = (report: object) => writing({ progress: { step: STEP.copy, percent: 41, bud: 1, report } });
+    expect(at(say("flash.write.first", { done: 754, total: 6297 }))).not.toContain("754");
+    expect(at(say("flash.away.second"))).toContain(MESSAGES.en["flash.away.second"]);
   });
 });
 

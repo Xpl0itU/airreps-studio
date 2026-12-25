@@ -3,7 +3,7 @@ import { useId, useState, type ReactNode } from "react";
 import { useI18n } from "../i18n";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { cx } from "../util";
-import { shortVersion, splitVersion } from "./builds";
+import { buildLabel, shortVersion, splitVersion } from "./builds";
 
 const CHANNEL = { official: "fw.channel.official", "community-mod": "fw.channel.community" } as const;
 
@@ -66,7 +66,7 @@ export function VersionPair({
             <Version
               accent
               label={t("fw.status.recommended")}
-              name={shortVersion(target.version)}
+              name={buildLabel(target)}
               sub={t(CHANNEL[target.channel])}
             />
           </>

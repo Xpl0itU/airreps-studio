@@ -7,11 +7,14 @@ import { helperCard, listWasOpen, offerOtherDevice, type HelperCard } from "../c
 import { useJournal } from "../connect/journal";
 import { OtherDevice } from "../connect/OtherDevice";
 import { useConnectAction } from "../connect/useConnectAction";
+import { useFlashRun } from "../firmware/run";
+import { useHalfDone } from "../firmware/secondEarbud";
 import { afterArrival } from "../help/page";
 import { isBridgeOutdated } from "../lib/bridge";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   IOS_CONNECT_PREP,
+  LEFT_ALONE,
   connectGuidance,
   shouldShowBraveBluetoothNotice,
   type ConnectAction,
@@ -19,7 +22,7 @@ import {
 } from "../lib/connectGuidance";
 import { useSession, type ConnectFailure } from "../session";
 import { useI18n, type MessageKey } from "../i18n";
-import { cx } from "../util";
+import { cx, sentences } from "../util";
 import { Button } from "./ui";
 import { ReportThisButton } from "../report/ReportButtons";
 import { IosConnectChecklist } from "./IosConnectChecklist";
@@ -111,7 +114,7 @@ function AllTips({
  * next thing to do on this platform and transport. A dismissed device picker renders here
  * too, as a neutral hint.
  */
-export function ConnectFailureNotice() {
+export function ConnectFailureNotice({ duringUpdate }: { duringUpdate?: boolean }) {
   const { connectFailure } = useSession();
   const anchor = useRef<HTMLDivElement>(null);
   // The attempt may have been started from another section or from the help further down the page:
@@ -126,16 +129,25 @@ export function ConnectFailureNotice() {
   }, [connectFailure]);
   return connectFailure ? (
     <div ref={anchor} tabIndex={-1} className="scroll-mt-24 scroll-mb-6 outline-none">
-      <ConnectFailureView connectFailure={connectFailure} />
+      <ConnectFailureView connectFailure={connectFailure} duringUpdate={duringUpdate} />
     </div>
   ) : null;
 }
 
 /** Renders one failure for the current host (split out so tests can render any failure). */
-export function ConnectFailureView({ connectFailure }: { connectFailure: ConnectFailure }) {
+export function ConnectFailureView({
+  connectFailure,
+  duringUpdate = false,
+}: {
+  connectFailure: ConnectFailure;
+  /** The page around it has the button that goes on with the update. */
+  duringUpdate?: boolean;
+}) {
   const { host, support, bleSupport, bridgeDetected } = useSession();
   const { t } = useI18n();
   const journal = useJournal();
+  const run = useFlashRun();
+  const halfDone = useHalfDone();
   const { transport, reason } = connectFailure;
   const guidance = connectGuidance({
     os: host.os,
@@ -169,6 +181,9 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
     guidance.title === "guide.pickerTitle" &&
     !connectFailure.serialTbOnly &&
     journal.listed[transport] !== false;
+  // An update that was sent, or that broke off, may well have changed them.
+  const leftAlone = (closed || LEFT_ALONE.has(guidance.summary)) && (!run || run.phase === "back") && !halfDone;
+  const summary = [!closed && t(guidance.summary), leftAlone && t("connect2.nothingChanged")].filter((s) => s !== false);
   /** The verdict takes the place of what this one attempt said. */
   const verdict = card?.kind === "unlikely";
   const isError = guidance.tone === "error" && !verdict;
@@ -186,12 +201,19 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
           <Icon size={17} className="mt-0.5 flex-none" />
           <div className="min-w-0 flex-1">
             <div className="font-medium">{t(closed ? "connect2.noPickTitle" : guidance.title)}</div>
-            <p className="mt-0.5 text-[13px]">{t(closed ? "connect2.noPickBody" : guidance.summary)}</p>
+            {summary.length > 0 && <p className="mt-0.5 text-[13px]">{sentences(summary)}</p>}
           </div>
         </div>
       )}
 
-      {card && <ConnectHelper failure={connectFailure} guidance={guidance} card={card} />}
+      {card && (
+        <ConnectHelper
+          failure={connectFailure}
+          guidance={guidance}
+          card={card}
+          mainVariant={duringUpdate ? "secondary" : "primary"}
+        />
+      )}
 
       {otherDevice && (
         <section className="helper-aside">

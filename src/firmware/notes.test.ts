@@ -5,6 +5,8 @@ import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/
 import type { Session } from "../session";
 import { findInstall, rememberInstall } from "./installs";
 import { cutOffNote, doneSide, isSamePair, parseHalfDone, sideAfter, type HalfDone } from "./secondEarbud";
+import { pausedUpdateText } from "./pausedUpdate";
+import type { FlashRun, RunFailure } from "./run";
 import { firstLook, settingsOffer } from "./settingsOffer";
 import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
@@ -48,6 +50,28 @@ describe("what Studio installed on a pair", () => {
     for (const broken of ["{", "[]", "null", '{"pair-1":{"entryId":3}}']) {
       expect(findInstall(broken, "pair-1", note.reported), broken).toBeNull();
     }
+  });
+});
+
+describe("an update that was put aside", () => {
+  const text = (aftermath: RunFailure["aftermath"], side?: "left" | "right" | "both", stopped = false) =>
+    pausedUpdateText({ phase: "failed", failure: { aftermath, stopped }, progress: { side } } as unknown as FlashRun);
+
+  it("keeps saying which earbud may not start, also after Close and after Stop", () => {
+    const body = "fw.paused.partlyWritten";
+    for (const stopped of [false, true]) {
+      expect(text("partly-written", "left", stopped)).toEqual({ title: "fw.second.cutOffLeft", body });
+      expect(text("partly-written", "right", stopped)).toEqual({ title: "fw.second.cutOffRight", body });
+    }
+    expect(text("partly-written")).toEqual({ title: "fw.fail.title", body });
+    expect(text("partly-written", "both", true)).toEqual({ title: "fw.fail.stopped", body });
+  });
+
+  it("says no more than that it is not installed where nothing is wrong with the earbuds", () => {
+    for (const aftermath of ["nothing-written", "old-version-runs", "incomplete"] as const) {
+      expect(text(aftermath, "left")).toEqual({ title: "fw.fail.title", body: "fw.paused.failedBody" });
+    }
+    expect(text("unknown").body).toBe("fw.fail.unknown");
   });
 });
 

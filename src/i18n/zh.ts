@@ -121,27 +121,27 @@ export const ZH: Record<MessageKey, string> = {
   "guide.phoneCloseApps":
     "关闭本手机上的 FlyCC、StarFun 和 BullSuper，但请保持手机蓝牙开启。同一时间只能有一个应用与耳机通信。",
   "guide.genericSummary":
-    "连接在 Studio 与耳机建立通信之前就失败了，耳机未被做任何改动。",
+    "连接在 Studio 与耳机建立通信之前就失败了。",
   "guide.handshakeSummary":
-    "连接已打开，但耳机没有以悦虎、慧联、洛达 HR 或中科蓝讯协议应答，因此未做任何改动。",
+    "连接已打开，但耳机没有以悦虎、慧联、洛达 HR 或中科蓝讯协议应答。",
   "guide.handshakeWrongDevice": "确认选中的是你的耳机，而不是其他蓝牙设备。",
   "guide.tryOtherEntry":
     "你的耳机在列表中出现了多次？请改选另一个，只有其中一个会应答 Studio。",
   "guide.standardEntrySummary":
-    "耳机已连接，但没有应答。它们可能在列表中出现了两次，而只有其中一个会应答。耳机上没有任何改动。",
+    "耳机已连接，但没有应答。它们可能在列表中出现了两次，而只有其中一个会应答。",
   "guide.standardEntryTb":
     "点击“只显示悦虎 (TigerBuilder)”，并在该列表中选择你的耳机。没有看到？关闭列表即可，Studio 会显示下一步。",
   "guide.unknownChip":
     "仍然没有反应？那么它们很可能是正品 AirPods，或使用了 Studio 无法通信的芯片（在非常便宜的仿品中很常见）。",
   "guide.tbListSummary":
-    "此列表只显示采用悦虎 (TigerBuilder) 芯片的耳机。耳机上没有任何改动。",
+    "此列表只显示采用悦虎 (TigerBuilder) 芯片的耳机。",
   "guide.tbListEmpty":
     "已连接，却不在该列表里？那么它们很可能使用其他芯片。请点击“连接耳机”，那里的列表会显示所有耳机。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
   // 浏览器有此接口，但在列表打开之前就结束了请求
   "guide.noListTitle": "浏览器没有显示设备列表",
-  "guide.noListSummary": "浏览器立即结束了搜索，因此没有设备可选。这不是耳机的问题，耳机未被做任何改动。",
+  "guide.noListSummary": "浏览器立即结束了搜索，因此没有设备可选。这不是耳机的问题。",
   "guide.noListChromeAndroid":
     "请使用 Google Chrome 打开 Studio。部分安卓浏览器（例如 Yandex 浏览器）不会显示这个列表。",
   "guide.noListChrome":
@@ -154,7 +154,7 @@ export const ZH: Record<MessageKey, string> = {
     "在 Mac 上，浏览器的列表经常不显示复刻耳机，而且 macOS 会阻止浏览器打开其中许多耳机的正确蓝牙通道。蓝牙桥接是在本机运行的小工具，可以同时绕过这两个问题。",
   "guide.macPortSummary": "macOS 不允许浏览器打开耳机的蓝牙通道。在 Mac 上，许多复刻耳机都会这样。蓝牙桥接是在本机运行的小工具，可以绕过它。",
   "guide.macHandshakeSummary":
-    "端口已打开，但耳机始终没有应答，因此未做任何改动。在 Mac 上这通常是因为 macOS 给了浏览器错误的蓝牙通道。蓝牙桥接是在本机运行的小工具，会打开正确的通道。",
+    "端口已打开，但耳机始终没有应答。在 Mac 上这通常是因为 macOS 给了浏览器错误的蓝牙通道。蓝牙桥接是在本机运行的小工具，会打开正确的通道。",
   "guide.macBleSummary":
     "低功耗蓝牙 (BLE) 没有找到或连上耳机。在 Mac 上蓝牙桥接更可靠：它是一个小工具，直接与已连接到 macOS 的耳机通信。",
   "guide.macGenericSummary":
@@ -184,37 +184,37 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bridgeOtherChipStep":
     "已显示“已连接”却仍找不到？那么耳机很可能使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
   "guide.bridgeFailedSummary":
-    "蓝牙桥接未能与耳机建立可用的连接，耳机未被做任何改动。",
+    "蓝牙桥接未能与耳机建立可用的连接。",
   "guide.bridgeRestartStep":
     "在终端窗口按 Ctrl+C 停止桥接，重新运行命令后再重试。",
   // Windows / Linux（Web Serial 串口）
   "guide.winPickerSummary":
-    "这个列表只显示已在 Windows 中配对并连接的耳机。你的耳机未被做任何改动。",
+    "这个列表只显示已在 Windows 中配对并连接的耳机。",
   "guide.winPair":
     "打开 Windows“设置 → 蓝牙和其他设备”，在那里配对或连接耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.winRepair": "在 Windows 蓝牙设置中选择“删除设备”，重新配对耳机，然后关闭并重新打开浏览器。列表一直为空（“未找到兼容设备”）时，这样做也有帮助。",
   "guide.linuxPickerSummary":
-    "这个列表只显示已在本机系统蓝牙设置中配对并连接的耳机。你的耳机未被做任何改动。",
+    "这个列表只显示已在本机系统蓝牙设置中配对并连接的耳机。",
   "guide.linuxPair":
     "在系统蓝牙设置中配对或连接耳机，将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.linuxRepair": "在蓝牙设置中移除耳机，重新配对，然后关闭并重新打开浏览器。列表一直为空时，这样做也有帮助。",
   // Android Chrome（Web Serial 串口）：列表只包含手机已连接的耳机
   "guide.androidPickerSummary":
-    "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。你的耳机未被做任何改动。",
+    "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。",
   "guide.androidPair":
     "打开 Android 的蓝牙设置，在那里配对或连接耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
   "guide.androidRepair": "在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。列表一直为空时，这样做也有帮助。",
   "guide.androidOtherChip":
     "Android 蓝牙设置中已显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
   "guide.androidBleConnectSummary":
-    "BLE 连接没有完成，耳机未被做任何改动。在 Android 上，使用“连接耳机”最可靠。",
+    "BLE 连接没有完成。在 Android 上，使用“连接耳机”最可靠。",
   "guide.androidPortBusy":
     "关闭其他可能占用耳机的程序：其他的 Studio 标签页或浏览器，以及这部手机上的 FlyCC / StarFun / BullSuper。",
   "guide.androidSerialAlt": "“连接耳机”更快也更稳定。请先在 Android 的蓝牙设置中连接耳机。",
   "guide.pickEntry":
     "在浏览器的列表中，选择以你耳机蓝牙名称显示的条目。同一名称出现了两次？先试一个，不行再试另一个，只有其中一个会应答。可以用后面的长编号区分：悦虎 (TigerBuilder) 芯片的耳机请选以 0099-aabbccddeeff 结尾的那一个。",
   "guide.portOpenSummary":
-    "浏览器找到了耳机，但无法打开与它的连接。耳机未被做任何改动。",
+    "浏览器找到了耳机，但无法打开与它的连接。",
   "guide.portBusy":
     "关闭其他可能占用耳机的程序：本机上其他的 Studio 标签页或浏览器，以及手机上的 FlyCC / StarFun / BullSuper。",
   // 低功耗蓝牙 (Web Bluetooth)
@@ -279,7 +279,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.btPermission":
     "在本设备的系统设置中允许浏览器使用蓝牙（Android 为“附近设备”权限），并检查浏览器中本页面的网站设置。",
   "guide.bleConnectSummary":
-    "已选中耳机，但 BLE 连接没有完成。耳机未被做任何改动。",
+    "已选中耳机，但 BLE 连接没有完成。",
   "guide.bleKeepClose": "保持耳机唤醒并靠近本设备，然后重试。",
   "guide.bleNoServiceSummary":
     "你选择的设备没有提供悦虎或慧联的控制服务。它可能是其他蓝牙设备，或是无法通过 BLE 连接的洛达 HR (BullSuper) 或中科蓝讯 (Bluetrum) 耳机。",

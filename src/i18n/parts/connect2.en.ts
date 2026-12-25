@@ -67,7 +67,7 @@ export const CONNECT2_EN = {
   "connect2.next": "I did that already",
   "connect2.previous": "Previous step",
   "connect2.noPickTitle": "No earbuds were picked",
-  "connect2.noPickBody": "Nothing was changed on them.",
+  "connect2.nothingChanged": "Nothing was changed on your earbuds.",
   "connect2.listAgain": "Open the list again",
   "connect2.askListTitle": "Were your earbuds in the list?",
   "connect2.askListBody": "Look for their Bluetooth name. Your answer decides what to try next.",
@@ -129,7 +129,7 @@ export const CONNECT2_EN = {
   // The link dropped while connecting
   "connect2.droppedTitle": "The connection was lost",
   "connect2.droppedSummary":
-    "The connection opened, but it dropped before Studio had read your earbuds. Nothing was changed on them.",
+    "The connection opened, but it dropped before Studio had read your earbuds.",
   "connect2.droppedAwake": "Keep the earbuds out of the case and close to this device while Studio connects.",
   "connect2.droppedOtherDevice":
     "Another phone or computer may be pulling them away. Switch its Bluetooth off for a moment, then try again.",
@@ -139,7 +139,7 @@ export const CONNECT2_EN = {
   // Known earbuds that are somewhere else right now
   "connect2.awayTitle": "Your earbuds are not connected to this device",
   "connect2.awaySummary":
-    "They may be in the case, or connected to another phone or computer. Nothing was changed on them.",
+    "They may be in the case, or connected to another phone or computer.",
 
   // iPhone and iPad
   "connect2.iosNoListTitle": "Bluefy did not open its list",
