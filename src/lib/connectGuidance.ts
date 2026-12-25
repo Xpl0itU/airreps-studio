@@ -130,6 +130,8 @@ export type ConnectTransport = "webserial" | "webbluetooth" | "bridge";
 export type ConnectFailureReason =
   /** The device chooser was closed without a selection (empty list, or the user cancelled). */
   | "picker-dismissed"
+  /** The browser ended the request at once, so a list never appeared (see `pickerNeverShown`). */
+  | "picker-not-shown"
   /** A serial port was chosen but `port.open()` failed. */
   | "port-open"
   /** The link opened but no supported chipset answered its handshake. */
@@ -207,6 +209,20 @@ export function isChooserDismissal(e: unknown): boolean {
     !isBluetoothGloballyDisabledMessage(message) &&
     !isBluetoothUnavailableMessage(message)
   );
+}
+
+/** A device list that "closed" sooner than this was never on screen. */
+export const PICKER_MIN_MS = 250;
+
+/**
+ * True when the browser ended a device request without ever showing its list. It rejects exactly as
+ * if someone had closed the list, only the time gives it away: Yandex Browser on Android offers
+ * both APIs and answers after 20 to 84 ms (AR-C998KY, AR-KRXRTW), while the quickest of 31 other
+ * reports took 386 ms. A site that is blocked from Bluetooth or serial ports ends the same way.
+ * Not used on a Mac, where every route leads to the Bridge, or on iOS, where Bluefy has its own codes.
+ */
+export function pickerNeverShown(elapsedMs: number, os: HostOs): boolean {
+  return os !== "macos" && os !== "ios" && elapsedMs < PICKER_MIN_MS;
 }
 
 /**
@@ -683,9 +699,28 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     : { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };
 }
 
+/** The browser never showed a list, so nothing about pairing or picking a device helps. */
+function noListGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const ble = i.transport === "webbluetooth";
+  return {
+    tone: "error",
+    title: "guide.noListTitle",
+    summary: "guide.noListSummary",
+    steps: [
+      i.os === "android" ? "guide.noListChromeAndroid" : "guide.noListChrome",
+      "guide.noListSettings",
+      ...(i.os === "android" ? (["guide.androidPerms"] as MessageKey[]) : []),
+    ],
+    bridge: "hidden",
+    braveFlag: false,
+    actions: ble ? ["ble", "serial"] : i.bleSupported ? ["serial", "ble"] : ["serial"],
+  };
+}
+
 function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (i.reason === "ble-disabled") return bluetoothDisabledGuidance(i);
   if (i.os === "macos") return macGuidance(i);
+  if (i.reason === "picker-not-shown") return noListGuidance(i);
   if (i.transport === "webbluetooth") return bleGuidance(i);
   // The Bridge only exists on macOS; anything else that reaches here is Web Serial.
   return serialGuidance(i);

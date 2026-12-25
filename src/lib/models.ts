@@ -63,6 +63,7 @@ export const SUPPORTED_MODELS: AirRepsModelSpec[] = [
     chipIcon: "./chips/flycc.png",
     image: "./buds/airpods-pro-3.png",
     iconSvg: "./buds/airpods-pro.svg",
+    yfyProject: "S82",
     status: "supported",
     capabilities: {
       popup: true,
@@ -376,8 +377,8 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
- *   - `testerBuildOne`: one owner runs this tester build on earbuds and says everything works.
- *     No build carries it right now; the next one with a first confirmation does.
+ *   - `testerBuildOne`: one owner runs this tester build on real earbuds. The release notes say
+ *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
@@ -429,6 +430,11 @@ export interface CommunityFirmwareEntry {
    * The first one is the version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
+  /**
+   * The id of the test build that replaced this one. It is no longer listed, but earbuds that run
+   * it are still recognised and told about the newer one.
+   */
+  supersededBy?: string;
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
   advisories?: FirmwareAdvisory[];
   notes: string;
@@ -570,6 +576,74 @@ export const S865_ULTRA_V180_TEST1_BUILD = {
   rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
+/**
+ * The first test build after ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), offered under "testers
+ * wanted". Made from v1.7.0: same sounds, DSP and settings, only the CM4 code and the version text
+ * differ. The earbuds report `V310.1.705.59.ULTRA.v1.7T1`. One owner runs it on a real pair (#74).
+ */
+export const S705_ULTRA_V17T1_BUILD = {
+  file: "V310.1.705.59_ultra_v1.7T1_TEST1_fota.bin",
+  fileSha256: "99b9ee520dd91dddb20c13e23a749301f3ed52140f89c02576408b2591cc0401",
+  headerSha256: "024bcc9d01ffc6c06d8424b3b3bd31a81b1615c3190000b96c100240bc983a44",
+  cm4Sha256: "05f242de1fc81ac692bca42954215d9f19513ecbd53e08ff7f73fd00e9fa0309",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * The first test build of ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): `S705_ULTRA_V17T1_BUILD` plus the
+ * Apple mode repair and the second handshake slot of `S865_ULTRA_V180_TEST1_BUILD`, from the same
+ * source. Unlike there, a factory reset does not clear the iCloud pairing. The earbuds report
+ * `V310.1.705.59.ULTRA.v1.8T1`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V180_TEST1_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T1_TEST1_fota.bin",
+  fileSha256: "3e951c9f90fd67bbfb979ce2a703af465810bb57fb01206bc336e4df14f07672",
+  headerSha256: "ffee981ea4ca5f32196e9d5ba049a6d7c116f67c3f16e52d0eafb731728b25c8",
+  cm4Sha256: "d38d8ffdc1baf10c0bddba8b9f3cecb2fd559bd64335f48ad4c334aba77c8956",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * The second test build of ULTRA v1.8.0 for Pro 3 V7 TB (S865), in place of the first. Test 1 plus
+ * the Conversation Awareness change of `S705_ULTRA_V17T1_BUILD`, which works on a real S705 (#74).
+ * The earbuds report `V310.1.865.10.ULTRA.v1.8T2`. Never run on real earbuds when it was added.
+ */
+export const S865_ULTRA_V180_TEST2_BUILD = {
+  file: "V310.1.865.10_ultra_v1.8T2_TEST2_fota.bin",
+  fileSha256: "8dd7ae8608f6afe698a4d288f0f803a4c64fdafee684d1f0395924c2071344ae",
+  headerSha256: "9272d64f6100280ea36b8e7a2388e3bac035fb641ab146a8cef4349a2fa475c1",
+  cm4Sha256: "245e1f87d1e5513dd2f0e17e6fe200566ab687de2f6fb1ef9a1cf529d5cf0854",
+  rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * The second test build of ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): the first plus two changes for
+ * #76. An Apple host of device class "Audio/Video" (an Apple TV) sets the volume itself instead of
+ * getting a fixed full level, and head movement goes to the iPhone every 40 ms instead of 100 ms.
+ * For the log only, the earbuds also send vendor status `0D 40` with the host's vendor, product and
+ * class. They report `V310.1.705.59.ULTRA.v1.8T2`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V180_TEST2_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T2_TEST2_fota.bin",
+  fileSha256: "f3a2ef9cb8c5999912078bc4213d21566e004e6896046889015212b27130e65a",
+  headerSha256: "a05d9d6027802330bb74b77ac5c634fedff375f10ebeab7cd889eb88f9c5ea90",
+  cm4Sha256: "9d0ee333abd05d52a96d5f674174f1e0725d8df34ab9be0762f36efcf7764f5a",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * The third test build of ULTRA v1.8.0 for Pro 3 V7 TB (S865), in place of the second. Test 2 plus
+ * the two changes of `S705_ULTRA_V180_TEST2_BUILD`, from the same source. The earbuds report
+ * `V310.1.865.10.ULTRA.v1.8T3`. Never run on real earbuds when it was added.
+ */
+export const S865_ULTRA_V180_TEST3_BUILD = {
+  file: "V310.1.865.10_ultra_v1.8T3_TEST3_fota.bin",
+  fileSha256: "21169ec3b18ee9d1f9d3c429f8f0a249d868380436856acd30d4b5d38660a45c",
+  headerSha256: "06051d7419b27533b9c6c20092104f5cce02073b36ede348df4c167ff714f89d",
+  cm4Sha256: "e655eb3516f64d703c2258ec6f3b8a0c58f2681082a0aa84390d72c4f61d7407",
+  rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
 const v170Chime = (file: string) =>
   `./chimes/ultra-v170/${file}?v=${S865_ULTRA_V170_BUILD.rofsSha256.slice(0, 8)}`;
 
@@ -646,6 +720,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
           "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (Identity → iPhone identity check shows both). Not confirmed: this has not been tested on an affected pair yet.",
+          "Live Translation works on a Pro 2 V5.3 TB once Apple mode is on, confirmed by an owner. If your iPhone shows \"unknown\", run Identity → iPhone identity check: it can switch Apple mode on without flashing.",
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation), popup unlocked and defaults ON, and default name fixed to \"AirPods Pro\".",
         ],
       },
@@ -663,6 +738,237 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
           "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s705-705.59-ultra-v180t2-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T2 (ULTRA v1.8.0 · Test 2)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    notes:
+      "Test build of the next ULTRA: v1.8.0 Test 1, which runs on one real pair, plus two changes. An Apple TV should now control the volume instead of playing everything at full level, and the iPhone gets head movement more often, so nodding to accept a call should work better. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 1, ULTRA v1.7.0 or the official firmware.",
+    sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST2_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST2_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST2_BUILD.file}?v=${S705_ULTRA_V180_TEST2_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.8.0 Test 1",
+      "Volume control on an Apple TV",
+      "Nodding should be recognised better",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Apple TV: in Apple mode the earbuds play an iPhone or Apple TV at a fixed level and expect it to lower the sound itself. The Apple TV doesn't seem to do that, so everything plays at full volume. If it identifies itself as a TV device, the earbuds now follow its volume. This can only make them quieter, never louder. iPhone, iPad and Mac behave as before.",
+          "Nodding: the iPhone recognises a nod from the head movement the earbuds send. They now send it 25 times a second instead of 10, but only while the iPhone asks for it.",
+          "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+        ],
+      },
+      {
+        title: "Not supported by these earbuds",
+        items: [
+          "Personalized Volume and Pause Media When Falling Asleep (the iPhone's switches turn themselves off again), the Ear Tip Fit Test and the Hearing Test. It is the same with the official firmware, so there is no need to report them.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T2 in Studio after the update.",
+          "iPhone: is music as loud as before, and does the volume follow?",
+          "Nodding: with Head Gestures on, how many of ten nods and ten shakes are recognised? Try it looking straight ahead and looking down.",
+          "Apple TV, if you have one: connect the earbuds from the Apple TV's own Bluetooth menu, set the volume low first, then change it. Does it follow? If it sounds too quiet even at the top, tell us.",
+          "With the Apple TV still playing, connect Studio, switch Conversation Awareness on and off and press Send your result. The log then shows how the Apple TV identifies itself.",
+          "Recording: turn Conversation Awareness off and record a voice memo. Are the first seconds silent?",
+          "Noise control, volume swipes and a short call work as before.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, anything plays louder than before, a switch flips by itself, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s705-705.59-ultra-v180t1-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T1 (ULTRA v1.8.0 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // First real pair: report of 2026-12-24, both earbuds, linked on #65.
+    advisories: ["testerBuildOne"],
+    notes:
+      "Test build of the next ULTRA: v1.7 Test 1, which works on one real pair, plus two changes. Earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, and an iPhone and a Mac can connect at the same moment. Sounds, noise cancelling and volume are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.7 Test 1, ULTRA v1.7.0 or the official firmware.",
+    sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST1_BUILD.file}?v=${S705_ULTRA_V180_TEST1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7 Test 1",
+      "Apple mode repairs itself once",
+      "iPhone and Mac can connect at the same time",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+          "From v1.7 Test 1: Conversation Awareness stays in step between Studio and the iPhone. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+        ],
+      },
+      {
+        title: "What one owner found",
+        items: [
+          "It runs on one real pair, on both earbuds, and a Conversation Awareness change made on the iPhone reached Studio.",
+          "Not supported by these earbuds, with any firmware we know: Personalized Volume and Pause Media When Falling Asleep (the iPhone's switches turn themselves off again), the Ear Tip Fit Test and the Hearing Test. The iPhone may show them, but the earbuds don't answer.",
+          "Nodding to accept a call rarely worked for that owner, shaking did. On an Apple TV the sound was always at full volume. Test 2 tries to improve both.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T1 in Studio after the update.",
+          "The iPhone still connects, and shows model and serial number under Settings, Bluetooth, (i).",
+          "With an iPhone and a Mac or iPad: open the case next to both a few times. Does either fail to connect?",
+          "Conversation Awareness still follows on both sides.",
+          "Music, noise control, volume swipes and a short call work as before.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, a switch flips by itself, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s705-705.59-ultra-v17t1-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.7T1 (ULTRA v1.7 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180t1-tester",
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. One thing is new: when you switch Conversation Awareness in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. Sounds, noise cancelling and volume are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V17T1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V17T1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V17T1_BUILD.file}?v=${S705_ULTRA_V17T1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Conversation Awareness stays in step between Studio and the iPhone",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Conversation Awareness has a switch in Studio and one on the iPhone. In v1.7.0 the earbuds tell neither side when the other one changes it, so one of them can show the wrong state until you reconnect. This build tells the other side right away.",
+          "Works on one real pair: Studio follows the iPhone right away. The iPhone gets changes from Studio too, but if its earbud controls are already open in Control Center, the button only shows them after you close and reopen them.",
+          "Known limits: a change made at the very moment the earbuds hand over from one to the other isn't reported to the iPhone, and two Apple devices that are connected at once don't hear about each other's changes.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.7T1 in Studio after the update.",
+          "Switch Conversation Awareness in Studio, then open the earbud controls in the iPhone's Control Center. Does the button show the right state?",
+          "Keep the Controls page open in Studio and switch it on the iPhone. Does Studio follow by itself?",
+          "Put one earbud in the case, wait ten seconds and try both again. Then the same with the other earbud.",
+          "Music, noise control, volume swipes and a short call work as before.",
+        ],
+      },
+      {
+        title: "Stop and go back to v1.7.0 if",
+        items: [
+          "an earbud restarts or doesn't start, the switch flips by itself, or the iPhone no longer connects.",
         ],
       },
     ],
@@ -872,6 +1178,161 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
   {
+    id: "s865-865.10-ultra-v180t3-tester",
+    modelId: "pro3-v7-tb",
+    version: "V310.1.865.10.ULTRA.v1.8T3 (ULTRA v1.8.0 · Test 3)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.865.10"] },
+    advisories: ["testerBuild"],
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. Sounds and noise cancelling are the same. New: an Apple TV should control the volume instead of playing everything at full level, nodding to accept a call should work better, earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone. Flashing resets the earbuds' name and settings to defaults; pairing stays. It replaces Test 2. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    sha256: S865_ULTRA_V180_TEST3_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256: S865_ULTRA_V180_TEST3_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S865_ULTRA_V180_TEST3_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST3_BUILD.file}?v=${S865_ULTRA_V180_TEST3_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Apple mode repairs itself once",
+      "iPhone and Mac can connect at the same time",
+      "Conversation Awareness stays in step between Studio and the iPhone",
+      "Volume control on an Apple TV",
+      "Nodding should be recognised better",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "New in Test 3, Apple TV: in Apple mode the earbuds play an iPhone or Apple TV at a fixed level and expect it to lower the sound itself. The Apple TV doesn't seem to do that, so everything plays at full volume. If it identifies itself as a TV device, the earbuds now follow its volume. This can only make them quieter, never louder. iPhone, iPad and Mac behave as before.",
+          "New in Test 3, nodding: the iPhone recognises a nod from the head movement the earbuds send. They now send it 25 times a second instead of 10, but only while the iPhone asks for it.",
+          "From Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+          "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T3 in Studio after the update.",
+          "The iPhone still connects, and shows model and serial number under Settings, Bluetooth, (i).",
+          "iPhone: is music as loud as before, and does the volume follow?",
+          "Nodding: with Head Gestures on, how many of ten nods and ten shakes are recognised? Try it looking straight ahead and looking down.",
+          "Apple TV, if you have one: connect the earbuds from the Apple TV's own Bluetooth menu, set the volume low first, then change it. Does it follow? If it sounds too quiet even at the top, tell us.",
+          "With the Apple TV still playing, connect Studio, switch Conversation Awareness on and off and press Send your result. The log then shows how the Apple TV identifies itself.",
+          "Conversation Awareness still follows on both sides, and it lowers your music when you start talking.",
+          "With an iPhone and a Mac or iPad: open the case next to both a few times. Does either fail to connect?",
+          "Noise cancelling, transparency, volume swipes and a short call work as before, without new hiss.",
+        ],
+      },
+      {
+        title: "Stop and go back to v1.7.0 if",
+        items: [
+          "an earbud restarts or doesn't start, anything plays louder than before, a switch flips by itself, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "s865-865.10-ultra-v180t2-tester",
+    modelId: "pro3-v7-tb",
+    version: "V310.1.865.10.ULTRA.v1.8T2 (ULTRA v1.8.0 · Test 2)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.865.10"] },
+    advisories: ["testerBuild"],
+    supersededBy: "s865-865.10-ultra-v180t3-tester",
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. Sounds, noise cancelling and volume are the same. New: earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone. Flashing resets the earbuds' name and settings to defaults; pairing stays. It replaces Test 1. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    sha256: S865_ULTRA_V180_TEST2_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256: S865_ULTRA_V180_TEST2_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S865_ULTRA_V180_TEST2_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST2_BUILD.file}?v=${S865_ULTRA_V180_TEST2_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { label: "Connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { label: "Disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { label: "ANC On", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { label: "ANC Off", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { label: "Transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { label: "Adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { label: "Low Battery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { label: "Find My", url: v170Chime("Doorbell.mp3") },
+      { label: "Volume up", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { label: "Volume down", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Apple mode repairs itself once",
+      "iPhone and Mac can connect at the same time",
+      "Conversation Awareness stays in step between Studio and the iPhone",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "New in Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+          "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T2 in Studio after the update.",
+          "The iPhone still connects, and shows model and serial number under Settings, Bluetooth, (i).",
+          "Switch Conversation Awareness in Studio, then open the earbud controls in Control Center. Then switch it on the iPhone with Studio's Controls page open. Is it right on both sides?",
+          "Music, volume swipes, noise cancelling, transparency and a short call work as before, without new hiss.",
+          "With an iPhone and a Mac or iPad: open the case next to both a few times. Does either fail to connect?",
+        ],
+      },
+      {
+        title: "Stop and go back to v1.7.0 if",
+        items: [
+          "an earbud restarts or doesn't start, the switch flips by itself, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  {
     id: "s865-865.10-ultra-v180-tester",
     modelId: "pro3-v7-tb",
     version: "V310.1.865.10.ULTRA.v1.8T1 (ULTRA v1.8.0 · Test 1)",
@@ -880,6 +1341,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild"],
+    supersededBy: "s865-865.10-ultra-v180t3-tester",
     notes:
       "Test build of the next ULTRA, made from v1.7.0 above. Sounds, noise cancelling and volume are the same. New: earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, and an iPhone and a Mac can connect at the same moment. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
     sha256: S865_ULTRA_V180_TEST1_BUILD.headerSha256,
@@ -2134,6 +2596,18 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     ],
   },
 ];
+
+/** What the catalog lists: every known build except the test builds a newer one replaced. */
+export const OFFERED_FIRMWARES: readonly CommunityFirmwareEntry[] = COMMUNITY_FIRMWARES.filter(
+  (f) => !f.supersededBy,
+);
+
+/** The build that replaced this one, or null. */
+export function replacementFor(
+  entry: Pick<CommunityFirmwareEntry, "supersededBy"> | null | undefined,
+): CommunityFirmwareEntry | null {
+  return COMMUNITY_FIRMWARES.find((f) => f.id === entry?.supersededBy) ?? null;
+}
 
 const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
   COMMUNITY_FIRMWARES.filter((f) => f.tester).flatMap((f) =>

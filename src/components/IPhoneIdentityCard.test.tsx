@@ -246,7 +246,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(needed, "identity.check.missingBody")).toBe(false);
   });
 
-  it("offers the repair on the Pro 2 V5.3 TB with ULTRA v1.7.0 only, and says that it is new there", async () => {
+  it("offers the repair on the Pro 2 V5.3 TB with ULTRA v1.7.0 only", async () => {
     const off = async (firmwareVersion: string) => {
       const stored = {
         0xfb00: new Uint8Array([0]),
@@ -258,7 +258,6 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     };
     const ultra = await off("V310.1.705.59.ULTRA.v1.7.0");
     expect(has(ultra, "identity.check.enableAppleModeBtn")).toBe(true);
-    expect(has(ultra, "identity.check.enableAppleModeNew")).toBe(true);
     for (const version of ["V310.1.705.59", "V310.1.705.59.ULTRA.v1.5.0"]) {
       const html = await off(version);
       expect(has(html, "identity.check.enableAppleModeBtn"), version).toBe(false);
@@ -266,10 +265,16 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
         fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.7.0" }),
       );
     }
-    // The note is about the Pro 2 V5.3 TB, so the other model does not show it.
-    const s865 = render(locale, await check({ 0xfb00: new Uint8Array([0]) }));
-    expect(has(s865, "identity.check.enableAppleModeBtn")).toBe(true);
-    expect(has(s865, "identity.check.enableAppleModeNew")).toBe(false);
+    // A switch that was never stored is repaired the same way.
+    const never = await check(
+      { 0xfb00: new Uint8Array(0), 0xfb17: ascii("TESTLEFT0001"), 0xfb18: ascii("TESTRIGHT002") },
+      { 0xfb17: ascii("TESTLEFT0001"), 0xfb18: ascii("TESTRIGHT002") },
+      identityRules("S705", "V310.1.705.59.ULTRA.v1.7.0"),
+    );
+    const html = render(locale, never, { firmwareVersion: "V310.1.705.59.ULTRA.v1.7.0", project: "S705" });
+    expect(has(html, "identity.check.missingTitle")).toBe(true);
+    expect(has(html, "identity.check.enableAppleModeBtn")).toBe(true);
+    expect(has(html, "identity.check.noRepair")).toBe(false);
   });
 
   it("names a serial that is too long and says how to fix the one Studio can write", async () => {

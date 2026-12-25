@@ -52,6 +52,7 @@ import {
   deviceProjectForChipCheck,
   isBleFlashOnIos,
   isPackageChipAccepted,
+  officialUpdateWipesSounds,
   planYfyFlash,
 } from "../lib/flashGates";
 import { canContinueLater } from "../lib/fotaResume";
@@ -90,7 +91,7 @@ import { rememberMaxLayout } from "../maxLayoutStore";
 import { rememberTesterInstall } from "../testerResultStore";
 import { openReport } from "../report/store";
 import {
-  COMMUNITY_FIRMWARES,
+  OFFERED_FIRMWARES,
   INFO_FIRMWARE_ADVISORIES,
   SUPPORTED_MODELS,
   isWithheldFirmwareSha,
@@ -636,7 +637,7 @@ export function FirmwareTab() {
         : bluetrum
           ? "Bluetrum"
           : null);
-  const catalogAll = [...COMMUNITY_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES];
+  const catalogAll = [...OFFERED_FIRMWARES, ...CUSTOM_FIRMWARE_ENTRIES];
   const catalogModels = Array.from(
     new Set(catalogAll.map((f) => f.modelId)),
   );
@@ -828,6 +829,8 @@ export function FirmwareTab() {
       setOtaChecking(false);
     }
   };
+
+  const otaWipesSounds = Boolean(otaResult && officialUpdateWipesSounds(otaResult));
 
   const downloadOfficialFlycc = async (res: FlyccOtaCheckResult) => {
     if (busy || fetching || otaDownloading || res.files.length === 0) return;
@@ -1997,7 +2000,13 @@ export function FirmwareTab() {
                           })}
                         </p>
                       )}
-                      {otaResult.files.length > 0 && (
+                      {otaResult.files.length > 0 && otaWipesSounds && (
+                        <div className="notice notice-warn mt-2.5 text-[12.5px]">
+                          <TriangleAlert size={15} className="mt-0.5 flex-none" />
+                          <span>{t("firmware.officialWipesSounds")}</span>
+                        </div>
+                      )}
+                      {otaResult.files.length > 0 && !otaWipesSounds && (
                         <div className="mt-2.5">
                           <Button
                             size="sm"

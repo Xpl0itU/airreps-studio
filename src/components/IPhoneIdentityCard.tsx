@@ -20,6 +20,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
+  appleModeIsOnlyFault,
   canEnableAppleMode,
   enableAppleMode,
   identityRules,
@@ -50,6 +51,9 @@ const RECORD_LABEL: Record<IdentityRecordId, MessageKey> = {
   build: "identity.check.rec.build",
   extra: "identity.check.rec.extra",
 };
+
+/** Where the Apple mode hint scrolls to. */
+export const IDENTITY_CHECK_ID = "iphone-identity-check";
 
 const byteHex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
 
@@ -300,10 +304,14 @@ function Verdict({
             !b.tooLong.includes(r.key),
         ),
     );
-  const canRepair = !missing && repairEligibility.ok;
-  const needsUltra = !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "not-ultra";
+  const canRepair = repairEligibility.ok;
+  const blockedBy =
+    !repairEligibility.ok && appleModeIsOnlyFault(result, rules) ? repairEligibility.reason : null;
+  const needsUltra = blockedBy === "not-ultra";
+  // Records that gave no answer are read again the same way: with both earbuds out of the case.
   const needsPartner =
-    !missing && !tooLong && !repairEligibility.ok && repairEligibility.reason === "partner-unreachable";
+    blockedBy === "partner-unreachable" ||
+    (result.verdict === "mode-off" && !canRepair && !needsUltra);
   return (
     <div className="notice notice-warn">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
@@ -349,9 +357,6 @@ function Verdict({
                 ? t("identity.check.enableAppleModeNeedsPartner")
                 : t("identity.check.noRepair")}
         </div>
-        {canRepair && project === "S705" && (
-          <div className="mt-1.5 opacity-85">{t("identity.check.enableAppleModeNew")}</div>
-        )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {canRepair && (
             <Button
@@ -393,7 +398,7 @@ export function IPhoneIdentityCard({
   partnerFirmwareVersion?: string | null;
   className?: string;
 }) {
-  const { act, pending, fotaLock, isFotaLocked } = useSession();
+  const { act, pending, fotaLock, isFotaLocked, patchInfo } = useSession();
   const { t } = useI18n();
   const result = useIdentityCheck(session.id);
   const [repairing, setRepairing] = useState(false);
@@ -414,6 +419,15 @@ export function IPhoneIdentityCard({
     partnerFirmwareVersion,
     result,
   });
+
+  const remember = (id: number, checked: IphoneIdentityResult) => {
+    rememberIdentityCheck(id, checked);
+    const mode = checked.connected.records.find((r) => r.id === "mode");
+    // Keeps the hint on the other pages in step with what was just read.
+    if (id === session.id && mode && mode.state !== "unreadable") {
+      patchInfo({ appleModeOff: !checked.connected.mode });
+    }
+  };
 
   const run = async () => {
     setRepairDone(false);
@@ -441,7 +455,7 @@ export function IPhoneIdentityCard({
       },
       { errorTitle: t("identity.check.failed") },
     );
-    if (out) rememberIdentityCheck(out.id, out.result);
+    if (out) remember(out.id, out.result);
   };
 
   const runEnableAppleMode = async () => {
@@ -463,7 +477,7 @@ export function IPhoneIdentityCard({
         },
         { shouldStop: isFotaLocked },
       );
-      rememberIdentityCheck(activeSessionId, res.after);
+      remember(activeSessionId, res.after);
       if (res.verified) {
         setRepairDone(true);
       } else {
@@ -483,10 +497,11 @@ export function IPhoneIdentityCard({
 
   return (
     <Card
+      id={IDENTITY_CHECK_ID}
       icon={Smartphone}
       eyebrow={t("identity.check.eyebrow")}
       title={t("identity.check.title")}
-      className={className}
+      className={cx("scroll-mt-20", className)}
       actions={
         <span className="badge badge-ok">
           <ShieldCheck size={12} /> {t("lab.readOnly")}
