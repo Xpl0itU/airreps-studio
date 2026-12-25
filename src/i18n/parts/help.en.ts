@@ -108,6 +108,7 @@ export const HELP_EN = {
   "help.ios.noneBody":
     "Some copies turn newer iPhones away, and Studio can repair a few of them. For this number there is nothing yet.",
   "help.ios.noneNext": "Yours won’t pair? Report it, so we know that somebody needs this one.",
+  "help.ios.noneKnown": "This problem is known, so there is no need to report it. GitHub has the details and how you can help.",
   "help.ios.fineBody":
     "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB. For these earbuds Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.fineBodyMaker":

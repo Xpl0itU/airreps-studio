@@ -191,8 +191,7 @@ export function OtherPair({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** `about`: what the page just said, for people who write from a phone without earbuds connected. */
-export const reportFromHelp = (about?: string) => openReport({ source: "help", message: about });
+export const reportFromHelp = () => openReport({ source: "help" });
 
 export function Steps({ items }: { items: ReactNode[] }) {
   return (

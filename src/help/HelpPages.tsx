@@ -127,7 +127,7 @@ function QuestionsPage({ open }: { open: string | null }) {
               icon={LifeBuoy}
               title={t("report.open")}
               sub={t("help.reportSub")}
-              onClick={() => reportFromHelp()}
+              onClick={reportFromHelp}
             />
           </ListCard>
         </section>

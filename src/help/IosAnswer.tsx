@@ -3,6 +3,7 @@ import {
   Bluetooth,
   CircleCheck,
   CircleDashed,
+  ExternalLink,
   FlaskConical,
   HardDriveDownload,
   LifeBuoy,
@@ -14,8 +15,9 @@ import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import { iphoneIdentityCheckApplies } from "../lib/appleModeBuilds";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
 import { testerVersionChange, type FirmwareAdvisory } from "../lib/models";
+import { openReport } from "../report/store";
 import { isIosHost, useSession } from "../session";
-import { cx } from "../util";
+import { cx, issueUrl } from "../util";
 import {
   H230_IOS_VERSION,
   IOS_FACTS_CHECKED,
@@ -25,7 +27,7 @@ import {
   type BoardOption,
   type IosVerdict,
 } from "./iosPairing";
-import { ComputerStep, Next, OtherPair, Steps, SubjectHead, reportFromHelp, useOpenGoal } from "./parts";
+import { ComputerStep, Next, OtherPair, Steps, SubjectHead, useOpenGoal } from "./parts";
 import { decodeFirmwareText, subjectToken, type Subject } from "./subject";
 
 type T = I18nContextValue["t"];
@@ -138,6 +140,9 @@ function stepsOf(v: IosVerdict, s: Subject): { title: MessageKey; steps: Message
 const aboutPair = (v: IosVerdict, s: Subject): string =>
   `Looked up ${[s.models.map((m) => m.name).join(" or "), subjectToken(s)].filter(Boolean).join(", ")}. iOS 26/27 answer: ${v.kind}.`;
 
+/** Not as `help`: the report form would send people who come from this answer straight back to it. */
+const reportPair = (v: IosVerdict, s: Subject) => openReport({ source: "help-iphone", message: aboutPair(v, s) });
+
 /** The one thing to do now. */
 function NextStep({
   verdict,
@@ -155,10 +160,20 @@ function NextStep({
   const openGoal = useOpenGoal();
   const updates = verdict.kind === "fix" || verdict.kind === "test" || verdict.kind === "maker";
   const unread = verdict.kind === "depends" && live;
+  if (verdict.kind === "none" && verdict.issue) {
+    return (
+      <Next hint={t("help.ios.noneKnown")}>
+        <a className="btn btn-primary" href={issueUrl(verdict.issue)} target="_blank" rel="noreferrer">
+          <ExternalLink size={16} aria-hidden />
+          {t("reports2.known.issue")}
+        </a>
+      </Next>
+    );
+  }
   if (verdict.kind === "none" || unread) {
     return (
       <Next hint={unread ? undefined : t("help.ios.noneNext")}>
-        <Button variant="primary" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
+        <Button variant="primary" icon={LifeBuoy} onClick={() => reportPair(verdict, subject)}>
           {t("help.do.report")}
         </Button>
       </Next>
@@ -194,7 +209,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
   const { t } = useI18n();
   return (
     <div className="-ms-4 mt-3 flex flex-wrap">
-      <Button variant="ghost" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
+      <Button variant="ghost" icon={LifeBuoy} onClick={() => reportPair(verdict, subject)}>
         {t("help.ios.stillNot")}
       </Button>
       {live && iphoneIdentityCheckApplies(subject.board) && (

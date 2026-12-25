@@ -3,10 +3,9 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
+import { issueUrl } from "../util";
 import type { KnownProblem } from "./knownProblems";
 import { closeReport } from "./store";
-
-const ISSUE_URL = "https://github.com/airpodsreplicas/airreps-studio/issues/";
 
 /** The answer to a known problem, in place of the rest of the form. */
 export function KnownProblemAnswer({ problem }: { problem: KnownProblem }) {
@@ -46,7 +45,7 @@ export function KnownProblemAnswer({ problem }: { problem: KnownProblem }) {
             </Button>
           )}
           {issue && (
-            <a className="report-link" href={`${ISSUE_URL}${issue}`} target="_blank" rel="noreferrer">
+            <a className="report-link" href={issueUrl(issue)} target="_blank" rel="noreferrer">
               {t("reports2.known.issue")} <ExternalLink size={13} aria-hidden />
             </a>
           )}
