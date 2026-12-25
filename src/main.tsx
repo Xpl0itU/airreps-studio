@@ -6,6 +6,7 @@ import App from "./App";
 import { I18nProvider, detectInitialLocale, loadLocale } from "./i18n";
 import { watchInstallOffer } from "./platform/install";
 import { removeOfflineCopyIfSwitchedOff } from "./platform/offline";
+import { watchPolicy } from "./platform/policy";
 import { installTranslateGuard } from "./platform/translateGuard";
 import { reportLog } from "./report/sessionLog";
 
@@ -19,15 +20,12 @@ function OnScreen({ children }: { children: ReactNode }) {
 }
 
 async function start() {
+  watchPolicy();
   installTranslateGuard();
   removeOfflineCopyIfSwitchedOff();
   watchInstallOffer();
   const trouble = globalThis.studioBoot?.trouble;
   if (trouble) reportLog.event("start.repaired", trouble);
-  // A rule in public/_headers that is too strict: worth knowing before it is enforced.
-  document.addEventListener("securitypolicyviolation", (e) => {
-    reportLog.event("csp", `${e.effectiveDirective} ${e.blockedURI}`);
-  });
 
   const initialLocale = detectInitialLocale();
   await Promise.race([
