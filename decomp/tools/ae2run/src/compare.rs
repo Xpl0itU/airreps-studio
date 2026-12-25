@@ -335,8 +335,12 @@ pub fn semantic_check(
 
     for case in 0..opts.cases {
         let (regs, scratch, zero_ram) = gen_case(&mut master, case);
-        let fills: [Vec<u8>; 3] = if zero_ram {
-            [Vec::new(), Vec::new(), Vec::new()]
+        let fills: [std::sync::Arc<Vec<u8>>; 3] = if zero_ram {
+            [
+                std::sync::Arc::new(Vec::new()),
+                std::sync::Arc::new(Vec::new()),
+                std::sync::Arc::new(Vec::new()),
+            ]
         } else {
             RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case))
         };

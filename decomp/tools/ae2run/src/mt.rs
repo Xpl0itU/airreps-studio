@@ -80,9 +80,13 @@ impl PyRandom {
     }
 
     fn twist(&mut self) {
+        // Task GS item 1: index arithmetic without the two
+        // per-word modulo operations (identical outputs).
         for i in 0..624 {
-            let y = (self.mt[i] & 0x8000_0000) | (self.mt[(i + 1) % 624] & 0x7FFF_FFFF);
-            let mut x = self.mt[(i + 397) % 624] ^ (y >> 1);
+            let next = if i == 623 { 0 } else { i + 1 };
+            let mid = if i >= 227 { i - 227 } else { i + 397 };
+            let y = (self.mt[i] & 0x8000_0000) | (self.mt[next] & 0x7FFF_FFFF);
+            let mut x = self.mt[mid] ^ (y >> 1);
             if y & 1 != 0 {
                 x ^= 2567483615;
             }
@@ -135,17 +139,23 @@ impl PyRandom {
     /// CPython randbytes(n) = getrandbits(n*8) little-endian.
     /// For whole-word counts this is the raw MT word stream.
     pub fn randbytes(&mut self, n: usize) -> Vec<u8> {
-        let mut out = Vec::with_capacity(n);
-        let mut remaining = n;
-        while remaining >= 4 {
-            out.extend_from_slice(&self.next_u32().to_le_bytes());
-            remaining -= 4;
-        }
-        if remaining > 0 {
-            let w = self.getrandbits((remaining * 8) as u32);
-            out.extend_from_slice(&w.to_le_bytes()[..remaining]);
-        }
+        let mut out = vec![0u8; n];
+        self.randbytes_into(&mut out);
         out
+    }
+
+    /// randbytes written into a caller buffer (Task GS
+    /// item 1: no per-page allocation on the window path).
+    pub fn randbytes_into(&mut self, out: &mut [u8]) {
+        let mut chunks = out.chunks_exact_mut(4);
+        for c in &mut chunks {
+            c.copy_from_slice(&self.next_u32().to_le_bytes());
+        }
+        let rem = chunks.into_remainder();
+        if !rem.is_empty() {
+            let w = self.getrandbits((rem.len() * 8) as u32);
+            rem.copy_from_slice(&w.to_le_bytes()[..rem.len()]);
+        }
     }
 
     /// CPython _randbelow_with_getrandbits.
@@ -178,11 +188,63 @@ pub fn seeded_page(page_addr: u32, case: u32) -> Vec<u8> {
 
 /// A whole seeded window: pages concatenated in order.
 pub fn seeded_window(wbase: u32, wsize: u32, case: u32) -> Vec<u8> {
-    let mut out = Vec::with_capacity(wsize as usize);
-    let mut off = 0u32;
-    while off < wsize {
-        out.extend_from_slice(&seeded_page(wbase + off, case));
+    let mut out = vec![0u8; wsize as usize];
+    seeded_window_into(wbase, wsize, case, &mut out);
+    out
+}
+
+/// seeded_window written into a caller buffer (Task GS
+/// item 1): each page is seeded and generated in place —
+/// the old path allocated one Vec per page (3,072
+/// allocations per 12 MB window set) and copied twice.
+/// Pages are independent (each reseeds from its own
+/// address), so large windows are generated in parallel
+/// page-range chunks on scoped threads; the byte stream
+/// is identical either way (golden-vector + parity gated).
+pub fn seeded_window_into(wbase: u32, wsize: u32, case: u32, out: &mut [u8]) {
+    debug_assert_eq!(out.len(), wsize as usize);
+    let pages = out.len() / 4096;
+    let threads = if pages >= 64 {
+        std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1)
+            .min(4)
+    } else {
+        1
+    };
+    if threads <= 1 {
+        fill_pages(wbase, case, 0, out.chunks_exact_mut(4096));
+        return;
+    }
+    let per = pages.div_ceil(threads);
+    std::thread::scope(|s| {
+        let mut rest = out;
+        let mut start = 0usize;
+        while !rest.is_empty() {
+            let take = (per * 4096).min(rest.len());
+            let (chunk, tail) = rest.split_at_mut(take);
+            let st = start;
+            s.spawn(move || {
+                fill_pages(wbase, case, st as u32 * 4096, chunk.chunks_exact_mut(4096))
+            });
+            rest = tail;
+            start += per;
+        }
+    });
+}
+
+fn fill_pages<'a>(
+    wbase: u32,
+    case: u32,
+    mut off: u32,
+    chunks: impl Iterator<Item = &'a mut [u8]>,
+) {
+    for chunk in chunks {
+        let seed = ((wbase + off) as u64)
+            .wrapping_mul(2654435761)
+            .wrapping_add((case as u64) * 97)
+            .wrapping_add(0xAE2);
+        PyRandom::seed_int(seed).randbytes_into(chunk);
         off += 4096;
     }
-    out
 }

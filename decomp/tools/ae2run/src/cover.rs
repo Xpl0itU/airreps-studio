@@ -63,7 +63,7 @@ use crate::runner::{
 pub(crate) mod wincache {
     use super::seeded_window;
     use std::collections::HashMap;
-    use std::sync::{Mutex, OnceLock};
+    use std::sync::{Arc, Mutex, OnceLock};
 
     /// The seeded window bytes for (wbase, case). A fill is
     /// a pure function of (wbase, case), and the tranche
@@ -73,10 +73,15 @@ pub(crate) mod wincache {
     /// case sets, ~1.8 GB worst case -- the same data the
     /// old disk cache held, at memory speed). Cache or not,
     /// the bytes are the seeded_window bytes.
-    static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Vec<u8>>>> = OnceLock::new();
+    ///
+    /// Task GS item 2: the cache hands out Arc handles --
+    /// the old API cloned the whole window (up to 12 MB)
+    /// on every hit, once per case in the check driver and
+    /// again inside the pools.
+    static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Arc<Vec<u8>>>>> = OnceLock::new();
     const MAX_SETS: usize = 144;
 
-    pub fn window(wbase: u32, wsize: u32, case: u32) -> Vec<u8> {
+    pub fn window(wbase: u32, wsize: u32, case: u32) -> Arc<Vec<u8>> {
         let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
         {
             let map = cache.lock().unwrap();
@@ -84,7 +89,7 @@ pub(crate) mod wincache {
                 return v.clone();
             }
         }
-        let v = seeded_window(wbase, wsize, case);
+        let v = Arc::new(seeded_window(wbase, wsize, case));
         let mut map = cache.lock().unwrap();
         let sets: std::collections::HashSet<u32> =
             map.keys().map(|k| k.1).collect();
@@ -93,6 +98,18 @@ pub(crate) mod wincache {
         }
         map.insert((wbase, case), v.clone());
         v
+    }
+
+    /// The shared all-zero fill for a window size (the
+    /// zero_ram fill), as an Arc so zero_ram runs take the
+    /// same handle path as seeded runs.
+    pub fn zero_window(wsize: u32) -> Arc<Vec<u8>> {
+        static ZEROS: OnceLock<Mutex<HashMap<u32, Arc<Vec<u8>>>>> = OnceLock::new();
+        let cache = ZEROS.get_or_init(|| Mutex::new(HashMap::new()));
+        let mut map = cache.lock().unwrap();
+        map.entry(wsize)
+            .or_insert_with(|| Arc::new(vec![0u8; wsize as usize]))
+            .clone()
     }
 }
 
@@ -224,6 +241,15 @@ struct CovPool {
     tag: u64,
     dirty: bool,
     runs: u32,
+    /// Task GS item 3: the ptr-backed regions (see
+    /// runner::PoolBufs).
+    bufs: crate::runner::PoolBufs,
+    /// The (seed, zero_ram) whose fills the buffers hold
+    /// pristine (dirty pages restored at cleanup by
+    /// content compare -- coverage produces no snapshot
+    /// diff to reuse). None = contents unknown.
+    cur_key: Option<(u32, bool)>,
+    cur_fills: Option<[std::sync::Arc<Vec<u8>>; 3]>,
 }
 
 fn build_cov_pool(image: &[u8], tag: u64) -> Option<CovPool> {
@@ -243,14 +269,9 @@ fn build_cov_pool(image: &[u8], tag: u64) -> Option<CovPool> {
     install_cov_hooks(&mut uc);
     uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
         .ok()?;
-    for wi in [1usize, 2] {
-        let (wbase, wsize) = RAM_WINDOWS[wi];
-        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok()?;
-    }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok()?;
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok()?;
-    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
-        .ok()?;
+    // Task GS item 3: ptr-backed RAM windows/stack/scratch.
+    let bufs = crate::runner::PoolBufs::new();
+    bufs.map_all(&mut uc).ok()?;
     uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
         .ok()?;
     uc.mem_write(FLASH_OF_RAW0 as u64, image).ok()?;
@@ -263,6 +284,9 @@ fn build_cov_pool(image: &[u8], tag: u64) -> Option<CovPool> {
         tag,
         dirty: false,
         runs: 0,
+        bufs,
+        cur_key: None,
+        cur_fills: None,
     })
 }
 
@@ -313,30 +337,56 @@ impl CovPool {
                 .ctl_remove_cache(first_page as u64, (last_page + PAGE) as u64)
                 .ok();
         }
-        for (wbase, wsize) in RAM_WINDOWS {
-            if case.zero_ram {
-                self.uc
-                    .mem_write(wbase as u64, &vec![0u8; wsize as usize])
-                    .ok();
-            } else {
-                self.uc
-                    .mem_write(wbase as u64, &wincache::window(wbase, wsize, case.seed))
-                    .ok();
+        // Task GS items 2+3: fills into the ptr-backed
+        // buffers on a (seed, zero_ram) change only; a
+        // repeat case finds pristine buffers (dirty pages
+        // were restored at the previous cleanup).
+        {
+            let key = (case.seed, case.zero_ram);
+            if self.cur_key != Some(key) {
+                let fills: [std::sync::Arc<Vec<u8>>; 3] = if case.zero_ram {
+                    RAM_WINDOWS.map(|(_, ws)| wincache::zero_window(ws))
+                } else {
+                    RAM_WINDOWS.map(|(wb, ws)| wincache::window(wb, ws, case.seed))
+                };
+                for wi in 0..3 {
+                    self.bufs.wins[wi]
+                        .as_mut_slice()
+                        .copy_from_slice(&fills[wi]);
+                }
+                self.cur_key = Some(key);
+                self.cur_fills = Some(fills);
             }
         }
-        static ZEROS: [u8; 0x10000] = [0; 0x10000];
-        self.uc.mem_write(VMA_STACK as u64, &ZEROS).ok();
-        self.uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
-        if case.scratch.len() < 0x10000 {
-            self.uc
-                .mem_write(
-                    VMA_SCRATCH as u64 + case.scratch.len() as u64,
-                    &ZEROS[..0x10000 - case.scratch.len()],
-                )
-                .ok();
+        self.bufs.stack.as_mut_slice().fill(0);
+        {
+            let sbuf = self.bufs.scratch.as_mut_slice();
+            sbuf[..case.scratch.len()].copy_from_slice(&case.scratch);
+            sbuf[case.scratch.len()..].fill(0);
         }
         apply_cov_pokes(&mut self.uc, opts, case.seed);
         let (result, emu_err) = cov_tail(&mut self.uc, addr, &case.regs);
+        // Restore the pages this case dirtied (content
+        // compare against the loaded fill; coverage has no
+        // snapshot diff to reuse). On an emu error the pool
+        // is recycled anyway; drop the key with it.
+        if !emu_err {
+            if let Some(fills) = &self.cur_fills {
+                for wi in 0..3 {
+                    let buf = self.bufs.wins[wi].as_mut_slice();
+                    for (off, chunk) in buf.chunks_exact_mut(PAGE as usize).enumerate() {
+                        let fill =
+                            &fills[wi][off * PAGE as usize..(off + 1) * PAGE as usize];
+                        if chunk != fill {
+                            chunk.copy_from_slice(fill);
+                        }
+                    }
+                }
+            }
+        } else {
+            self.cur_key = None;
+            self.cur_fills = None;
+        }
         let (mapped, host_img, img_dirty) = {
             let d = self.uc.get_data_mut();
             (
@@ -638,6 +688,7 @@ fn run_cov_fresh(
             uc.mem_write(wbase as u64, &wincache::window(wbase, wsize, case.seed))
                 .ok();
         }
+
     }
     uc.mem_write(VMA_SCRATCH as u64, &case.scratch).ok();
     uc.mem_write(VMA_SENTINEL as u64, &stub_page()).ok();

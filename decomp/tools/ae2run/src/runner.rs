@@ -46,6 +46,111 @@ pub const VMA_STACK: u32 = 0x2000_0000;
 pub const VMA_SCRATCH: u32 = 0x3000_0000;
 pub const VMA_SENTINEL: u32 = 0x7000_0000;
 pub const PAGE: u32 = 0x1000;
+
+/// A page-aligned host buffer backing one guest region via
+/// uc_mem_map_ptr (Task GS item 3). The pools own these for
+/// the RAM windows, the stack and the scratch: guest reads
+/// and writes land in the buffer directly, so fills and the
+/// snapshot move bytes in Rust instead of traversing
+/// libunicorn's flatview read/write paths per call (the
+/// profile's 18.9% + 10.9% leaf shares, RESULTS-GR §3).
+/// The API-mapped path remains for every other region and
+/// for the fresh-instance fallback.
+pub(crate) struct AlignedBuf {
+    ptr: *mut u8,
+    len: usize,
+}
+
+impl AlignedBuf {
+    pub fn new(len: usize) -> Self {
+        let layout = std::alloc::Layout::from_size_align(len, PAGE as usize)
+            .expect("region layout");
+        let ptr = unsafe { std::alloc::alloc_zeroed(layout) };
+        assert!(!ptr.is_null(), "region allocation failed");
+        AlignedBuf { ptr, len }
+    }
+
+    pub fn as_slice(&self) -> &[u8] {
+        unsafe { std::slice::from_raw_parts(self.ptr, self.len) }
+    }
+
+    pub fn as_mut_slice(&mut self) -> &mut [u8] {
+        unsafe { std::slice::from_raw_parts_mut(self.ptr, self.len) }
+    }
+
+    fn map_ptr(&self) -> *mut std::ffi::c_void {
+        self.ptr as *mut std::ffi::c_void
+    }
+}
+
+impl Drop for AlignedBuf {
+    fn drop(&mut self) {
+        let layout = std::alloc::Layout::from_size_align(self.len, PAGE as usize)
+            .expect("region layout");
+        unsafe { std::alloc::dealloc(self.ptr, layout) }
+    }
+}
+
+/// The ptr-backed regions of one pooled instance, in
+/// RAM_WINDOWS order plus stack and scratch.
+pub(crate) struct PoolBufs {
+    pub wins: [AlignedBuf; 3],
+    pub stack: AlignedBuf,
+    pub scratch: AlignedBuf,
+}
+
+impl PoolBufs {
+    pub(crate) fn new() -> Self {
+        PoolBufs {
+            wins: [
+                AlignedBuf::new(RAM_WINDOWS[0].1 as usize),
+                AlignedBuf::new(RAM_WINDOWS[1].1 as usize),
+                AlignedBuf::new(RAM_WINDOWS[2].1 as usize),
+            ],
+            stack: AlignedBuf::new(0x10000),
+            scratch: AlignedBuf::new(0x10000),
+        }
+    }
+
+    /// Map every buffer as its guest region (largest-first
+    /// order, as everywhere: image is mapped by the caller
+    /// before this, then 8 MB, 4 MB, stack, scratch, 16 KB).
+    pub(crate) fn map_all<D>(&self, uc: &mut Unicorn<D>) -> Result<(), RunErr> {
+        unsafe {
+            uc.mem_map_ptr(
+                RAM_WINDOWS[1].0 as u64,
+                RAM_WINDOWS[1].1 as u64,
+                Prot::ALL,
+                self.wins[1].map_ptr(),
+            )
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+            uc.mem_map_ptr(
+                RAM_WINDOWS[2].0 as u64,
+                RAM_WINDOWS[2].1 as u64,
+                Prot::ALL,
+                self.wins[2].map_ptr(),
+            )
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+            uc.mem_map_ptr(VMA_STACK as u64, 0x10000, Prot::ALL, self.stack.map_ptr())
+                .map_err(|e| RunErr::Fault(err_str(&e)))?;
+            uc.mem_map_ptr(
+                VMA_SCRATCH as u64,
+                0x10000,
+                Prot::ALL,
+                self.scratch.map_ptr(),
+            )
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+            uc.mem_map_ptr(
+                RAM_WINDOWS[0].0 as u64,
+                RAM_WINDOWS[0].1 as u64,
+                Prot::ALL,
+                self.wins[0].map_ptr(),
+            )
+            .map_err(|e| RunErr::Fault(err_str(&e)))?;
+        }
+        Ok(())
+    }
+}
 const IT_MASK: u32 = (0x3 << 25) | (0x3F << 10);
 
 #[derive(Clone, Debug)]
@@ -549,7 +654,7 @@ pub fn run_vma_filled(
     case: u32,
     zero_ram: bool,
     opts: &RunOpts,
-    fills_in: Option<&[Vec<u8>; 3]>,
+    fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
 ) -> Result<Snap, RunErr> {
     if pooling_enabled() {
         if let Some(r) = run_vma_pooled(
@@ -635,6 +740,16 @@ struct VmaPool {
     tag: u64,
     dirty: bool,
     runs: u32,
+    /// Task GS item 3: the ptr-backed regions.
+    bufs: PoolBufs,
+    /// The (case, zero_ram) whose fills the buffers
+    /// currently hold in pristine form (dirty pages are
+    /// restored at cleanup, so between runs the buffers
+    /// are always pristine for cur_key). None = contents
+    /// unknown (build, or a run that produced no snapshot):
+    /// the next run reloads the fills wholesale.
+    cur_key: Option<(u32, bool)>,
+    cur_fills: Option<[std::sync::Arc<Vec<u8>>; 3]>,
 }
 
 fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
@@ -659,14 +774,11 @@ fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
     install_vma_hooks(&mut uc, with_env).ok()?;
     uc.mem_map(IMG_WINDOW.0 as u64, IMG_WINDOW.1 as u64, Prot::ALL)
         .ok()?;
-    for wi in [1usize, 2] {
-        let (wbase, wsize) = RAM_WINDOWS[wi];
-        uc.mem_map(wbase as u64, wsize as u64, Prot::ALL).ok()?;
-    }
-    uc.mem_map(VMA_STACK as u64, 0x10000, Prot::ALL).ok()?;
-    uc.mem_map(VMA_SCRATCH as u64, 0x10000, Prot::ALL).ok()?;
-    uc.mem_map(RAM_WINDOWS[0].0 as u64, RAM_WINDOWS[0].1 as u64, Prot::ALL)
-        .ok()?;
+    // Task GS item 3: RAM windows, stack and scratch are
+    // ptr-backed by the pool's own buffers; the image
+    // window and the sentinel stay API-mapped.
+    let bufs = PoolBufs::new();
+    bufs.map_all(&mut uc).ok()?;
     uc.mem_map(VMA_SENTINEL as u64, PAGE as u64, Prot::ALL)
         .ok()?;
     uc.mem_write(FLASH_OF_RAW0 as u64, image).ok()?;
@@ -679,6 +791,9 @@ fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
         tag,
         dirty: false,
         runs: 0,
+        bufs,
+        cur_key: None,
+        cur_fills: None,
     })
 }
 
@@ -697,14 +812,10 @@ impl VmaPool {
         case: u32,
         zero_ram: bool,
         opts: &RunOpts,
-        fills_in: Option<&[Vec<u8>; 3]>,
+        fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
     ) -> Option<Result<Snap, RunErr>> {
-        let fills: [Vec<u8>; 3] = if zero_ram {
-            [
-                vec![0u8; RAM_WINDOWS[0].1 as usize],
-                vec![0u8; RAM_WINDOWS[1].1 as usize],
-                vec![0u8; RAM_WINDOWS[2].1 as usize],
-            ]
+        let fills: [std::sync::Arc<Vec<u8>>; 3] = if zero_ram {
+            RAM_WINDOWS.map(|(_, ws)| crate::cover::wincache::zero_window(ws))
         } else if let Some(f) = fills_in {
             [f[0].clone(), f[1].clone(), f[2].clone()]
         } else {
@@ -731,10 +842,21 @@ impl VmaPool {
             d.host_img.clear();
             d.img_dirty.clear();
         }
-        // RAM windows rewritten wholesale (zero_ram too:
-        // the previous run's dirt must not survive)
-        for (wi, (wbase, _)) in RAM_WINDOWS.iter().enumerate() {
-            self.uc.mem_write(*wbase as u64, &fills[wi]).ok();
+        // RAM windows (Task GS items 2+3): the buffers ARE
+        // the guest windows. On a (case, zero_ram) change
+        // the new fills are copied in wholesale (one memcpy
+        // per window, no flatview traversal); on a repeat
+        // the buffers already hold the pristine fills --
+        // the previous run's dirty pages were restored at
+        // its cleanup from its own snapshot diff.
+        if self.cur_key != Some((case, zero_ram)) {
+            for wi in 0..3 {
+                self.bufs.wins[wi]
+                    .as_mut_slice()
+                    .copy_from_slice(&fills[wi]);
+            }
+            self.cur_key = Some((case, zero_ram));
+            self.cur_fills = Some(fills.clone());
         }
         // code overlay: restore the pristine image pages
         // first — a previous run's longer code must not
@@ -763,17 +885,13 @@ impl VmaPool {
         }
         // stack re-zeroed; scratch rewritten (+ zero tail:
         // a previous run's longer scratch must not leak
-        // past this run's input)
-        static ZEROS: [u8; 0x10000] = [0; 0x10000];
-        self.uc.mem_write(VMA_STACK as u64, &ZEROS).ok();
-        self.uc.mem_write(VMA_SCRATCH as u64, scratch_in).ok();
-        if scratch_in.len() < 0x10000 {
-            self.uc
-                .mem_write(
-                    VMA_SCRATCH as u64 + scratch_in.len() as u64,
-                    &ZEROS[..0x10000 - scratch_in.len()],
-                )
-                .ok();
+        // past this run's input) -- straight into the
+        // ptr-backed buffers (Task GS item 3).
+        self.bufs.stack.as_mut_slice().fill(0);
+        {
+            let sbuf = self.bufs.scratch.as_mut_slice();
+            sbuf[..scratch_in.len()].copy_from_slice(scratch_in);
+            sbuf[scratch_in.len()..].fill(0);
         }
         apply_pokes(&mut self.uc, image, opts, zero_ram, case);
         if let Some(er_addr) = opts.entry_regs_addr {
@@ -830,8 +948,36 @@ impl VmaPool {
                 case,
                 zero_ram,
                 opts.observe_s0,
+                Some(&self.bufs),
             ))
         };
+        // Task GS item 4 (write-tracked reset): restore
+        // exactly the pages the snapshot diffed against the
+        // fill -- the run's whole dirty set, host-side
+        // writes included, since the diff is content-based.
+        // The buffers then hold pristine fills for cur_key
+        // again. A run with no snapshot leaves the contents
+        // unknown: cur_key is dropped and the next run
+        // reloads wholesale.
+        match &result {
+            Ok(snap) => {
+                for wi in 0..3 {
+                    let (wbase, _) = RAM_WINDOWS[wi];
+                    for (page, _) in &snap.wins[wi] {
+                        let off = (page - wbase) as usize;
+                        self.bufs.wins[wi].as_mut_slice()
+                            [off..off + PAGE as usize]
+                            .copy_from_slice(
+                                &fills[wi][off..off + PAGE as usize],
+                            );
+                    }
+                }
+            }
+            Err(_) => {
+                self.cur_key = None;
+                self.cur_fills = None;
+            }
+        }
         // Cleanup: restore the image-window pages this run
         // dirtied (guest or host side) to their pristine
         // bytes and evict their TBs; unmap the pages this
@@ -902,7 +1048,7 @@ fn run_vma_pooled(
     case: u32,
     zero_ram: bool,
     opts: &RunOpts,
-    fills_in: Option<&[Vec<u8>; 3]>,
+    fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
 ) -> Option<Result<Snap, RunErr>> {
     // The pools are keyed to the daemon's resident image:
     // set_image_tag runs on every image load, so a tag
@@ -968,7 +1114,7 @@ fn run_vma_fresh(
     case: u32,
     zero_ram: bool,
     opts: &RunOpts,
-    fills_in: Option<&[Vec<u8>; 3]>,
+    fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
 ) -> Result<Snap, RunErr> {
     let ctx = Ctx {
         span_lo: opts.lo.unwrap_or(addr),
@@ -1017,12 +1163,16 @@ fn run_vma_fresh(
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
     uc.mem_write(FLASH_OF_RAW0 as u64, image).ok();
     uc.mem_write(addr as u64, code).ok();
-    let mut fills: [Vec<u8>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    let mut fills: [std::sync::Arc<Vec<u8>>; 3] = [
+        std::sync::Arc::new(Vec::new()),
+        std::sync::Arc::new(Vec::new()),
+        std::sync::Arc::new(Vec::new()),
+    ];
     for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
         fills[wi] = if let Some(f) = fills_in {
             f[wi].clone()
         } else if zero_ram {
-            vec![0u8; *wsize as usize]
+            crate::cover::wincache::zero_window(*wsize)
         } else {
             crate::cover::wincache::window(*wbase, *wsize, case)
         };
@@ -1064,7 +1214,7 @@ fn run_vma_fresh(
         return Err(RunErr::DidNotReturn);
     }
 
-    Ok(take_snapshot(&mut uc, &fills, case, zero_ram, opts.observe_s0))
+    Ok(take_snapshot(&mut uc, &fills, case, zero_ram, opts.observe_s0, None))
 }
 
 /// The post-run snapshot (shared by the fresh path and the
@@ -1072,10 +1222,11 @@ fn run_vma_fresh(
 /// the window diff against the fills.
 fn take_snapshot(
     uc: &mut Unicorn<Ctx>,
-    fills: &[Vec<u8>; 3],
+    fills: &[std::sync::Arc<Vec<u8>>; 3],
     case: u32,
     zero_ram: bool,
     observe_s0: bool,
+    bufs: Option<&PoolBufs>,
 ) -> Snap {
     // ---- snapshot ----
     let mut regs = [0u32; 13];
@@ -1088,12 +1239,23 @@ fn take_snapshot(
         None
     };
     let sp = uc.reg_read(RegisterARM::SP).unwrap_or(0) as u32;
-    let scratch = uc
-        .mem_read_as_vec(VMA_SCRATCH as u64, 0x10000)
-        .unwrap_or_default();
-    let stack = uc
-        .mem_read_as_vec((VMA_STACK + 0x4000) as u64, 0x4000)
-        .unwrap_or_default();
+    // Task GS item 4: with ptr-backed regions the snapshot
+    // reads the host buffers directly -- no 12 MB of
+    // uc_mem_read through the flatview path, and the only
+    // window bytes copied out are the pages that differ
+    // from the fill (the sparse diff below, as before).
+    let scratch = match bufs {
+        Some(b) => b.scratch.as_slice().to_vec(),
+        None => uc
+            .mem_read_as_vec(VMA_SCRATCH as u64, 0x10000)
+            .unwrap_or_default(),
+    };
+    let stack = match bufs {
+        Some(b) => b.stack.as_slice()[0x4000..0x8000].to_vec(),
+        None => uc
+            .mem_read_as_vec((VMA_STACK + 0x4000) as u64, 0x4000)
+            .unwrap_or_default(),
+    };
     let demand: Vec<(u32, u8)> = uc.get_data().demand.clone();
     let mut wins: [Vec<(u32, Vec<u8>)>; 3] = [Vec::new(), Vec::new(), Vec::new()];
     let mut pages: Vec<(u32, Vec<u8>)> = Vec::new();
@@ -1104,9 +1266,16 @@ fn take_snapshot(
     // in it, and the poke fallback's K_CONTENT upserts land
     // on pre-mapped pages this readback already covers.
     for (wi, (wbase, wsize)) in RAM_WINDOWS.iter().enumerate() {
-        let content = uc
-            .mem_read_as_vec(*wbase as u64, *wsize as usize)
-            .unwrap_or_default();
+        let owned;
+        let content: &[u8] = match bufs {
+            Some(b) => b.wins[wi].as_slice(),
+            None => {
+                owned = uc
+                    .mem_read_as_vec(*wbase as u64, *wsize as usize)
+                    .unwrap_or_default();
+                &owned
+            }
+        };
         for (off, chunk) in content.chunks(PAGE as usize).enumerate() {
             let fill = &fills[wi][off * PAGE as usize..(off + 1) * PAGE as usize];
             if chunk != fill {
@@ -1355,7 +1524,7 @@ pub fn run_vma_orig_cached(
     case: u32,
     zero_ram: bool,
     opts: &RunOpts,
-    fills_in: Option<&[Vec<u8>; 3]>,
+    fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
 ) -> Result<Snap, RunErr> {
     let key = orig_key(code, addr, regs_in, scratch_in, case, zero_ram, opts);
     let bucket = fnv1a(&key);

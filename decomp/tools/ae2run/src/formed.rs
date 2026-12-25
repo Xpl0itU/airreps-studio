@@ -36,7 +36,7 @@ pub fn run_pair(
     c_opts: &RunOpts,
     frame_relativize: bool,
 ) -> PairResult {
-    let fills: [Vec<u8>; 3] =
+    let fills: [std::sync::Arc<Vec<u8>>; 3] =
         RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case));
     let o = match run_vma_orig_cached(image, orig, addr, regs, scratch, case, false, o_opts, Some(&fills)) {
         Ok(s) => s,
