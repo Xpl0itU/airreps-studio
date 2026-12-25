@@ -94,21 +94,87 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       },
     ],
   },
+  "s705-705.59-ultra-v180t5-tester": {
+    notes:
+      "Test build of the next ULTRA: v1.8.0 Test 4, which runs on the earbuds of two owners, plus one change. The earbuds should now remember the volume of an Apple TV, so it no longer jumps to about 85 % by itself, and swipes reach every level. Everything else is as in Test 4. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 4, ULTRA v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0 Test 4",
+      "Keeps the volume of an Apple TV (untested)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Apple TV: with Test 4 the volume went back to about 85 % whenever the sound stopped and started again, for example in a game, and swipes only moved between 80 and 95 %. The earbuds had no stored volume for an Apple TV that pairs through iCloud, so they took a fixed one each time. Now they should remember the last one. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
+          "For the log only: when a fourth device connects, the earbuds report which one they disconnect for it. That helps us when something keeps dropping out.",
+          "From Test 4: on the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. On a Mac, Voice Memos and Notes record only sometimes, and Messages doesn't.",
+          "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+        ],
+      },
+      {
+        title: "Three devices at once",
+        items: [
+          "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware. If a device keeps dropping out, turn off Bluetooth on one of the others, for example on an Apple Watch.",
+        ],
+      },
+      {
+        title: "Not supported by these earbuds",
+        items: [
+          "Personalized Volume and Pause Media When Falling Asleep (the iPhone's switches turn themselves off again), the Ear Tip Fit Test and the Hearing Test. It is the same with the official firmware, so there is no need to report them.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T5 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
+          "Apple TV: turn its volume down first, then play something. Is there still a loud moment at the start?",
+          "Set about 40 % and play a game or something with many short sounds for 20 minutes. Does the volume stay?",
+          "Swipe down six times, then up again. Does each swipe change the volume a little, also below 80 % and up to 100 %?",
+          "Take both earbuds out and put them back in, without the case. Is the volume the same?",
+          "While the Apple TV plays, put one earbud into the case, and another time the other one. Does the sound stay in your ear, as loud as before?",
+          "iPhone, iPad and Mac: is the volume as before?",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, anything plays louder than before, the Apple TV goes silent, a call loses the microphone, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
   "s705-705.59-ultra-v180t4-tester": {
     notes:
-      "Test build of the next ULTRA: v1.8.0 Test 2, which runs on the earbuds of two owners, plus two changes. It runs on the earbuds of two owners. On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. The volume control of an Apple TV works, but each start there begins with a short moment at full volume, and the Apple TV loses its connection now and then, which it didn't with Test 2. With an Apple TV, stay on Test 2 until the next test build. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 2, ULTRA v1.7.0 or the official firmware.",
+      "Test build of the next ULTRA: v1.8.0 Test 2 plus two changes. It runs on the earbuds of two owners. On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. The volume control of an Apple TV works, but the volume jumps to about 85 % again and again. Test 5 above should fix that. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 Test 2",
-      "Volume control on an Apple TV (works, but the Apple TV can disconnect)",
+      "Volume control on an Apple TV (works, but jumps to about 85 %)",
       "Recording in Voice Memos, Notes and Messages on the iPhone",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
-          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. An Apple TV 4K (3rd generation) introduces itself differently than we thought, so Test 2 didn't recognise it. This build does, and follows its volume. It can only make the sound quieter, never louder. iPhone, iPad and Mac behave as before. One owner tried it on 25 December 2026: the volume follows. But almost every start begins with a short burst at full volume and then goes to about 80 %, also after a phone call, and the Apple TV disconnects now and then. The next test build should fix both.",
-          "Recording: the earbuds told the iPhone that they have Apple's high-quality microphone, and then didn't answer when it asked for it. Messages waited 5 seconds, and Voice Memos recorded nothing. They no longer promise it, so both record at once, in call quality. One owner confirmed it on an iPhone. On a Mac, Voice Memos and Notes record only sometimes, and Messages doesn't.",
-          "For the log only: when you switch Conversation Awareness in Studio, the earbuds also report how they sit in the ear and the strongest head movement since the last time. This build changes nothing about nodding. It helps us find out why it works differently from pair to pair.",
+          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. An Apple TV 4K (3rd generation) introduces itself differently than we thought, so Test 2 didn't recognise it. This build does, and follows its volume. It can only make the sound quieter, never louder. iPhone, iPad and Mac behave as before.",
+          "Recording: the earbuds told the iPhone that they have Apple's high-quality microphone, and then didn't answer when it asked for it. Messages waited 5 seconds, and Voice Memos recorded nothing. They no longer promise it, so both record at once, in call quality.",
+          "From Test 2: the iPhone gets head movement 25 times a second instead of 10, but only while it asks for it. This has not made nodding reliable.",
+          "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+          "For the log only: when you switch Conversation Awareness in Studio, the earbuds also report how they sit in the ear and the strongest head movement since the last time.",
+        ],
+      },
+      {
+        title: "What two owners found",
+        items: [
+          "It runs on the earbuds of two owners.",
+          "Recording: one owner confirmed Messages, Voice Memos and Notes on the iPhone. On a Mac, Voice Memos and Notes record only sometimes, and Messages doesn't.",
+          "Apple TV: the volume follows. But a start can begin at full volume, the volume goes back to about 85 % by itself, and swipes on the earbuds only move between 80 and 95 %. If that gets too loud, don't use this build with an Apple TV.",
+          "Nodding differs from pair to pair. For one owner it works, for the other a straight nod is rarely recognised. Shaking works for both. We are looking for the cause.",
+        ],
+      },
+      {
+        title: "Three devices at once",
+        items: [
+          "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware. If a device keeps dropping out, turn off Bluetooth on one of the others, for example on an Apple Watch.",
         ],
       },
       {
@@ -121,23 +187,22 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Please check",
         items: [
           "Both earbuds show ULTRA.v1.8T4 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
-          "Recording on the iPhone: record 10 seconds in Voice Memos and a voice message in Messages. Is your voice there from the first second? If not, forget the earbuds on the iPhone, pair them again and try once more. Tell us which of the two helped, and whether a call and a WhatsApp voice message are as good as before.",
-          "Apple TV: start playing before you put the earbuds in, because the first moment can be at full volume. Then change the volume. Does the sound follow?",
+          "Recording: record 10 seconds in Voice Memos and a voice message in Messages. Is your voice there from the first second? If not, forget the earbuds on the iPhone, pair them again and try once more.",
           "iPhone and Mac: is the volume as before?",
-          "Nodding, if you like: connect Studio and open Head Gestures on the iPhone. Wear one earbud, leave the other in the case, and sit still for 3 seconds. Nod ten times, then switch Conversation Awareness in Studio. Do the same with ten shakes. Then press Send your result and say how many counted and how you wear the earbuds.",
+          "Noise control, volume swipes and a short call work as before.",
         ],
       },
       {
         title: "Stop and go back if",
         items: [
-          "an earbud restarts or doesn't start, the connection drops more often than with your last version, anything other than an Apple TV plays louder than before, a call loses the microphone, or a device no longer connects.",
+          "an earbud restarts or doesn't start, anything plays louder than before, a call loses the microphone, or a device no longer connects.",
         ],
       },
     ],
   },
   "s705-705.59-ultra-v180t2-tester": {
     notes:
-      "Test build of the next ULTRA: v1.8.0 Test 1 plus two changes. It runs on the earbuds of two owners. The iPhone gets head movement more often, which has not made nodding reliable. The volume control for the Apple TV does not work in this one: on the one it was tried with, everything still played at full volume. Test 4 above changes that, but the Apple TV can disconnect with it. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+      "Test build of the next ULTRA: v1.8.0 Test 1 plus two changes. It runs on the earbuds of two owners. The iPhone gets head movement more often, which has not made nodding reliable. The volume control for the Apple TV does not work in this one: on the one it was tried with, everything still played at full volume. Test 4 and Test 5 change that. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 Test 1",
       "Head movement sent to the iPhone more often",
@@ -146,7 +211,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "What is new",
         items: [
-          "Apple TV: in Apple mode the earbuds play an iPhone or Apple TV at a fixed level and expect it to lower the sound itself. The Apple TV doesn't seem to do that, so everything plays at full volume. The earbuds now follow the volume of an Apple device that says it is a TV or audio device. An Apple TV 4K (3rd generation) does not say that, so nothing changes there yet. Test 4 covers it, with new problems. iPhone, iPad and Mac behave as before.",
+          "Apple TV: in Apple mode the earbuds play an iPhone or Apple TV at a fixed level and expect it to lower the sound itself. The Apple TV doesn't seem to do that, so everything plays at full volume. The earbuds now follow the volume of an Apple device that says it is a TV or audio device. An Apple TV 4K (3rd generation) does not say that, so nothing changes there yet. Test 4 and Test 5 cover it. iPhone, iPad and Mac behave as before.",
           "Nodding: the iPhone recognises a nod from the head movement the earbuds send. They now send it 25 times a second instead of 10, but only while the iPhone asks for it.",
           "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
         ],
@@ -157,7 +222,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "It runs on the earbuds of two owners.",
           "Nodding differs from pair to pair. For one owner a straight nod is never recognised and only a diagonal one works. For the other it works when sitting still and is missed now and then while walking. Shaking always works. We are working on the cause.",
           "Apple TV: the volume bar moves, but the sound stays at full volume.",
-          "Voice Memos on the iPhone records nothing from the earbuds, and Messages only after 5 seconds. Calls are fine. The owner sees the same with the official firmware. Test 4 fixes it on the iPhone.",
+          "Voice Memos on the iPhone records nothing from the earbuds, and Messages only after 5 seconds. Calls are fine. The owner sees the same with the official firmware. Test 4 changed it on the iPhone.",
         ],
       },
       {
@@ -368,6 +433,61 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
           "Targets S865 (AirPods Pro 3 V7 TB) only. Flashing onto another model is blocked.",
+        ],
+      },
+    ],
+  },
+  "s865-865.10-ultra-v180t6-tester": {
+    notes:
+      "Test build of the next ULTRA, made from v1.7.0 above. Sounds and noise cancelling are the same. New: the volume should follow on an Apple TV and stay where you set it, Voice Memos and Messages should record from the first second, in call quality, earbuds that show no model or serial number on the iPhone because Apple mode is off switch it on by themselves, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone. Flashing resets the earbuds' name and settings to defaults; pairing stays. It replaces Test 5. To go back, flash ULTRA v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.7.0",
+      "Apple mode repairs itself once",
+      "iPhone and Mac can connect at the same time",
+      "Conversation Awareness stays in step between Studio and the iPhone",
+      "Head movement sent to the iPhone more often",
+      "Follows and keeps the volume of an Apple TV (untested)",
+      "Recording in Voice Memos and Messages on the iPhone (untested)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. They now follow its volume, and new in Test 6, they should remember it. On a real Pro 2 V5.3 TB without that last part, the volume went back to about 85 % again and again. While the earbuds don't know the volume yet, also after a night in the case, an Apple TV starts at about half. iPhone, iPad and Mac behave as before.",
+          "From Test 5, recording: the earbuds told the iPhone that they have Apple's high-quality microphone, and then didn't answer when it asked for it. They no longer promise it. On a real Pro 2 V5.3 TB, which has the same code, Messages, Voice Memos and Notes now record from the first second on the iPhone, in call quality. On a Mac it works only sometimes. This has not been tried on these earbuds yet.",
+          "For the log only: when a fourth device connects, the earbuds report which one they disconnect for it. That helps us when something keeps dropping out.",
+          "For the log only: when you switch Conversation Awareness in Studio, the earbuds also report how they sit in the ear and the strongest head movement since the last time. This build changes nothing about nodding. It helps us find out why it works differently from pair to pair.",
+          "From Test 3: the iPhone gets head movement 25 times a second instead of 10, but only while it asks for it. On two pairs of Pro 2 V5.3 TB this did not make nodding reliable.",
+          "From Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+          "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+        ],
+      },
+      {
+        title: "Three devices at once",
+        items: [
+          "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware. If a device keeps dropping out, turn off Bluetooth on one of the others, for example on an Apple Watch.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T6 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
+          "The iPhone still connects, and shows model and serial number under Settings, Bluetooth, (i).",
+          "iPhone and Mac: is music as loud as before, and does the volume follow?",
+          "Recording: record 10 seconds in Voice Memos and a voice message in Messages. Is your voice there from the first second? If not, forget the earbuds on the iPhone, pair them again and try once more. Tell us which of the two helped, and whether a call and a WhatsApp voice message are as good as before.",
+          "Apple TV: set its volume low first, play something, then change the volume. Does the sound follow, and does it stay there when something new starts? Do swipes on the earbuds change it step by step?",
+          "Nodding, if you like: connect Studio and open Head Gestures on the iPhone. Wear one earbud, leave the other in the case, and sit still for 3 seconds. Nod ten times, then switch Conversation Awareness in Studio. Do the same with ten shakes. Then press Send your result and say how many counted and how you wear the earbuds.",
+          "Conversation Awareness still follows on both sides, and it lowers your music when you start talking.",
+          "With an iPhone and a Mac or iPad: open the case next to both a few times. Does either fail to connect?",
+          "Noise cancelling, transparency, volume swipes and a short call work as before, without new hiss.",
+        ],
+      },
+      {
+        title: "Stop and go back to v1.7.0 if",
+        items: [
+          "an earbud restarts or doesn't start, anything plays louder than before, an Apple TV goes silent, a call loses the microphone, a switch flips by itself, or a device no longer connects.",
         ],
       },
     ],
