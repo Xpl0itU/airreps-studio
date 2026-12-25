@@ -94,7 +94,8 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.nothingToDo": "耳机已经是这样设置的。",
   "setups.nothingHere": "这副耳机没有这些设置。",
   "setups.apply": "应用",
-  "setups.applyHint": "在你点按“应用”之前，不会写入任何内容。在耳机断开连接之前都可以撤销。",
+  "setups.applyHint": "在你点按“应用”之前，不会写入任何内容。",
+  "setups.applyUndo": "在耳机断开连接之前都可以撤销。",
   "setups.arrow": "更改前：{from}。更改后：{to}。",
 
   // 分享的情景

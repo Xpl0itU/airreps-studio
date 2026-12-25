@@ -6,7 +6,7 @@ import { mySetups } from "./library";
 import { readyFor } from "./ready";
 import { openSetup } from "./state";
 import { UndoRow } from "./UndoRow";
-import { useSettings } from "./useSetups";
+import { useHasSetups, useSettings } from "./useSetups";
 
 /** The owner's newest setups come first, but not in front of all the others. */
 const MINE_ON_HOME = 2;
@@ -18,7 +18,8 @@ export function HomeSetups() {
   const settings = useSettings();
   const mine = mySetups.use().slice(0, MINE_ON_HOME);
   const ready = settings ? readyFor(settings) : [];
-  if (!settings || !ready.length) return null;
+  const any = useHasSetups();
+  if (!settings || !any) return null;
   const Icon = SETUPS_PAGE.icon;
   const chip = "btn btn-secondary !h-10 !px-3.5";
   return (
@@ -28,7 +29,7 @@ export function HomeSetups() {
         <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em]">{t("setups.title")}</span>
         <ChevronRight size={17} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />
       </button>
-      <div className="scroll-row flex gap-2 sm:flex-wrap">
+      <div className="scroll-row flex gap-2 empty:hidden sm:flex-wrap">
         {mine.map((s) => (
           <button key={s.id} type="button" className={chip} onClick={() => openSetup({ kind: "mine", id: s.id })}>
             <Bookmark size={16} className="flex-none text-ink-2" /> {s.name}

@@ -129,6 +129,7 @@ function Setups({ settings }: { settings: Setting[] }) {
     const { changes, same, leftOut } = plan(values);
     return same.length > 0 && !changes.length && !leftOut.length;
   };
+  const ready = readyFor(settings);
   const mine = mySetups.use();
   const full = mine.length >= MAX_MY_SETUPS;
   const [linking, setLinking] = useState(false);
@@ -175,18 +176,20 @@ function Setups({ settings }: { settings: Setting[] }) {
   return (
     <>
       <UndoRow settings={settings} />
-      <ListCard>
-        {readyFor(settings).map((ready) => (
-          <ListRow
-            key={ready.id}
-            icon={ready.icon}
-            title={t(ready.titleKey)}
-            sub={t(ready.aboutKey)}
-            value={isSet(readyValues(ready, settings)) && <AlreadySet />}
-            onClick={() => openSetup({ kind: "ready", id: ready.id })}
-          />
-        ))}
-      </ListCard>
+      {ready.length > 0 && (
+        <ListCard>
+          {ready.map((r) => (
+            <ListRow
+              key={r.id}
+              icon={r.icon}
+              title={t(r.titleKey)}
+              sub={t(r.aboutKey)}
+              value={isSet(readyValues(r, settings)) && <AlreadySet />}
+              onClick={() => openSetup({ kind: "ready", id: r.id })}
+            />
+          ))}
+        </ListCard>
+      )}
 
       <Heading help={t(mine.length ? "setups.mineHelp" : "setups.mineEmpty")}>{t("setups.mine")}</Heading>
       {rows.length > 0 && (

@@ -13,7 +13,7 @@ import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { SETUPS_PAGE } from "../setups/entry";
 import { SetupsPage } from "../setups/SetupsPage";
-import { useReadySetups } from "../setups/useSetups";
+import { useHasSetups, useReadySetups } from "../setups/useSetups";
 import { useMediaQuery } from "../useMediaQuery";
 import { cx } from "../util";
 
@@ -241,7 +241,8 @@ export function ControlsTab() {
   const summary = usePageSummary();
   useKeepFocus(".subpage");
 
-  const hasSetups = useReadySetups().length > 0;
+  // The open page stays when its last setup is deleted: it has the way back.
+  const hasSetups = useHasSetups() || section === SETUPS_PAGE.id;
   const pages = useMemo<Page[]>(
     () => [
       ...(hasSetups ? [{ ...SETUPS_PAGE, items: [] }] : []),

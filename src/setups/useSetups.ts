@@ -109,8 +109,16 @@ export function useUndoable(settings: Setting[] | null): Undo | null {
   return id === undefined || !settings ? null : undoable(all, id, settings);
 }
 
-/** Ready-made setups for the connected pair. Without any, Studio does not mention setups. */
+/** Ready-made setups for the connected pair. */
 export function useReadySetups() {
   const settings = useSettings();
   return settings ? readyFor(settings) : [];
+}
+
+/** There is a setup for the connected pair, or one to undo. Otherwise Studio does not mention setups. */
+export function useHasSetups(): boolean {
+  const settings = useSettings();
+  const mine = mySetups.use();
+  const last = useUndoable(settings);
+  return settings !== null && (mine.length > 0 || last !== null || readyFor(settings).length > 0);
 }

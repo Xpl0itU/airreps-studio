@@ -98,8 +98,8 @@ export const SETUPS_EN = {
   "setups.nothingToDo": "Your earbuds are already set like this.",
   "setups.nothingHere": "Your earbuds have none of these settings.",
   "setups.apply": "Apply",
-  "setups.applyHint":
-    "Nothing is written before you press “Apply”. You can undo it until the earbuds disconnect.",
+  "setups.applyHint": "Nothing is written before you press “Apply”.",
+  "setups.applyUndo": "You can undo it until the earbuds disconnect.",
   "setups.arrow": "Before: {from}. After: {to}.",
 
   // A shared setup
