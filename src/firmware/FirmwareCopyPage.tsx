@@ -76,7 +76,9 @@ export function FirmwareCopyPage({
         <div className="grid gap-2">
           <div className="flex items-baseline justify-between gap-3 text-[14px] text-ink-2">
             <span>{t("fw.copy.running")}</span>
-            <span className="font-mono text-ink">{progress?.percent ?? 0}%</span>
+            <span translate="no" className="font-mono text-ink">
+              {progress?.percent ?? 0}%
+            </span>
           </div>
           <ProgressBar percent={progress?.percent ?? 0} label={t("fw.copy.running")} animated />
           <p className="text-[13px] text-ink-3">{t("fw.copy.keepOut")}</p>

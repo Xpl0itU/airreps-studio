@@ -250,6 +250,22 @@ describe("while firmware is written", () => {
     expect(html).toMatch(/role="status"[^>]*>Copy, 40 percent/);
   });
 
+  it("keeps the numbers that count out of the hands of a page translator", () => {
+    const counting = /^\d+%?$/;
+    const loose = (html: string) =>
+      html
+        .replace(/<(\w+)[^>]*translate="no"[^>]*>.*?<\/\1>/g, "")
+        .split(/<[^>]*>/)
+        .filter((text) => counting.test(text));
+    const html = writing();
+    expect(html).toMatch(/translate="no"[^>]*>41</);
+    expect(loose(html)).toEqual([]);
+    vi.useFakeTimers({ now: 1_000 });
+    const restarting = restart("en", run({ restartedAt: 1_000 }));
+    expect(restarting).toMatch(/translate="no"[^>]*>2</);
+    expect(loose(restarting)).toEqual([]);
+  });
+
   it("offers to stop until the update is being installed", () => {
     expect(writing()).toContain(MESSAGES.en["fw.install.stop"]);
     expect(writing({ installing: true })).not.toContain(MESSAGES.en["fw.install.stop"]);

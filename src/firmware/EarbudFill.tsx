@@ -75,7 +75,7 @@ function Label({ part }: { part: Part }) {
     <span className="block text-center">
       <span className="block text-[14px] leading-tight font-medium text-ink">{t(part.title)}</span>
       <span className="mt-0.5 block text-[13px] leading-snug text-ink-2">
-        {typeof part.status === "number" ? `${part.status}%` : t(part.status)}
+        {typeof part.status === "number" ? <span translate="no">{part.status}%</span> : t(part.status)}
       </span>
     </span>
   );

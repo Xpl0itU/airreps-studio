@@ -185,11 +185,13 @@ function DumpProgressView({ state }: { state: Extract<DumpState, { phase: "runni
           {label}
           {target !== "single" && <span className="block text-[12.5px] text-ink-3">{targetLabel(target, t)}</span>}
         </span>
-        <span className="flex-none font-mono tabular-nums">{progress.percent}%</span>
+        <span translate="no" className="flex-none font-mono tabular-nums">
+          {progress.percent}%
+        </span>
       </div>
       <ProgressBar percent={progress.percent} label={label} animated />
       <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-[12px] text-ink-3">
-        <span>
+        <span translate="no">
           {formatBytes(progress.bytesRead)} / {formatBytes(progress.bytesTotal)}
         </span>
         <span>{timeLeft(progress, t)}</span>

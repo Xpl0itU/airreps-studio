@@ -57,7 +57,9 @@ function Ring({ seconds, total }: { seconds: number; total: number }) {
         )}
       </svg>
       {seconds > 0 ? (
-        <span className="font-mono text-[26px] text-ink">{seconds}</span>
+        <span translate="no" className="font-mono text-[26px] text-ink">
+          {seconds}
+        </span>
       ) : (
         <Bluetooth size={30} className="text-teal" />
       )}
