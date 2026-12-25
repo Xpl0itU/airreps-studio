@@ -35,6 +35,10 @@ describe("iosVerdict", () => {
     ["V310.1.865.10", "fine"],
     ["31.6.82.8", "fine"],
     ["31.6.305.162", "none"],
+    // The V5.2 TB on the other board: iOS 27 refuses it, and nothing can be installed (#78).
+    ["130.6.52.29", "none"],
+    ["31.6.505.190", "fine"],
+    ["S505", "fine"],
     ["31.6.999.1", "none"],
     ["2307011406", "fine"],
   ])("%s: %s", (text, expected) => expect(short(verdict(text))).toBe(expected));
@@ -55,9 +59,12 @@ describe("iosVerdict", () => {
 
   it("answers for every other model without asking", () => {
     for (const m of SUPPORTED_MODELS) {
-      if (m.category === "max" || m.chipset === "airoha-hr") continue;
+      if (m.category === "max" || m.chipset === "airoha-hr" || m.id === "pro2-v52-tb") continue;
       expect(iosVerdict(subjectOfModel(m)).kind, m.id).toBe("fine");
     }
+    // Two boards, one of them refused by iOS 27, and no build to pick a number for.
+    const v52 = SUPPORTED_MODELS.find((m) => m.id === "pro2-v52-tb")!;
+    expect(iosVerdict(subjectOfModel(v52))).toEqual({ kind: "depends", boards: [] });
   });
 
   it("covers every pairing build in the catalog, and says test exactly when the catalog does", () => {

@@ -155,6 +155,9 @@ describe("known problems with connected earbuds", () => {
     expect(idFor(connected("connect", max))).toBe("iphone-refuses");
     expect(idFor(connected("connect", { family: "hr", flags: { singleUnit: false } }))).toBe("iphone-refuses");
     expect(idFor(connected("firmware", max))).toBeNull();
+    const s52 = { firmware: { version: "130.6.52.29" }, flags: { singleUnit: false, airpodsMax: false } };
+    expect(findKnownProblem(connected("connect", s52))).toMatchObject({ id: "iphone-refuses-earbuds", issue: 78 });
+    expect(idFor(connected("sound", s52))).toBeNull();
     // No report says an iPhone refuses these.
     expect(idFor(connected("connect", { flags: { singleUnit: false, airpodsMax: false } }))).toBeNull();
   });

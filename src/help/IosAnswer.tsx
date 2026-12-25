@@ -67,6 +67,7 @@ export function verdictTitle(v: IosVerdict, s: Subject): MessageKey {
 function dependsBody(s: Subject, live: boolean): MessageKey {
   if (live) return "help.ios.dependsUnread";
   if (isMax(s)) return "help.ios.dependsMax";
+  if (s.maker === "airoha-yfy") return "help.ios.dependsS52";
   return s.version ? "help.ios.dependsHrNumber" : "help.ios.dependsHr";
 }
 
@@ -164,7 +165,8 @@ function NextStep({
     );
   }
   if (!updates && verdict.kind !== "depends") return null;
-  if (isIosHost()) {
+  const nothingToInstall = verdict.kind === "depends" && verdict.boards.length === 0;
+  if (isIosHost() && !nothingToInstall) {
     return <ComputerStep hint={t("help.note.updateIos")} subject={subject} />;
   }
   if (live) {
@@ -298,7 +300,7 @@ export function IosAnswer({
           </div>
         </div>
       </div>
-      {boards && (
+      {boards && boards.length > 0 && (
         <BoardChoice
           boards={boards}
           notListed={isMax(subject) ? "help.ios.notListed" : "help.ios.notListedHr"}
