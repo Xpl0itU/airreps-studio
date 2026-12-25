@@ -27,6 +27,7 @@ const button = (page: Page, key: MessageKey) => page.getByRole("button", { name:
 const said = (page: Page, key: MessageKey, params?: Record<string, string | number>) =>
   page.locator("main").getByText(fill(EN[key], params), { exact: true });
 const heading = (page: Page, key: MessageKey) => page.getByRole("heading", { name: EN[key], exact: true });
+const focused = (page: Page) => page.evaluate(() => document.activeElement?.textContent?.trim());
 
 /** S52 earbuds as an update leaves them, connected to Studio. Or with all their sounds, and their volume. */
 async function connectS52(open: OpenOptions, silent = true) {
@@ -169,8 +170,7 @@ describe("the check for chimes", () => {
     await form.getByRole("button", { name: EN["report.done"], exact: true }).click();
     await heading(page, "sounds.check.sent").waitFor(until);
     expect(await button(page, "sounds.check.send").count()).toBe(0);
-    const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim());
-    await expect.poll(focused, until).toBe(EN["sounds.check.sendAgain"]);
+    await expect.poll(() => focused(page), until).toBe(EN["sounds.check.sendAgain"]);
     await atRest(page);
     expect(await problems(page, true)).toEqual([]);
     await button(page, "reports2.mine.title").click();
@@ -178,7 +178,7 @@ describe("the check for chimes", () => {
     // Back leads to the page and not to an empty form.
     await page.goBack();
     await expect.poll(() => form.count(), until).toBe(0);
-    await expect.poll(focused, until).toBe(EN["reports2.mine.title"]);
+    await expect.poll(() => focused(page), until).toBe(EN["reports2.mine.title"]);
     expect(errors).toEqual([]);
     await close();
   }, TIMEOUT);
@@ -207,17 +207,16 @@ describe("the check for chimes", () => {
     await said(page, "sounds.check.reading", { bud: 1 }).waitFor(until);
     // Where it stands still: two checksums before the pieces, then 38 of the 97 on this earbud.
     await expect.poll(() => page.locator("main [role=progressbar]").getAttribute("aria-valuenow"), until).toBe("27");
-    const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim());
-    expect(await focused()).toBe(EN["sounds.check.stop"]);
+    expect(await focused(page)).toBe(EN["sounds.check.stop"]);
     await page.keyboard.press("Enter");
     await said(page, "sounds.check.stopped").waitFor(until);
-    expect(await focused()).toBe(EN["sounds.check.start"]);
+    expect(await focused(page)).toBe(EN["sounds.check.start"]);
 
     gate.after = Infinity;
     gate.open();
     await page.keyboard.press("Enter");
     await heading(page, "sounds.check.missing").waitFor(until);
-    expect(await focused()).toBe(EN["sounds.check.again"]);
+    expect(await focused(page)).toBe(EN["sounds.check.again"]);
     await close();
   }, TIMEOUT);
 

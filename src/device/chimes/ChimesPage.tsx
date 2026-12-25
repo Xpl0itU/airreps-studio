@@ -138,7 +138,7 @@ export function ChimesPage({ session }: { session: YfySession }) {
 
   const start = async () => {
     const answer = await startChimeCheck(session);
-    // Here it is in plain sight, and a lost connection is announced as such everywhere.
+    // On this page it is in plain sight, and a lost connection is announced everywhere as it is.
     if (!answer || lostItsLink(answer) || currentPlace().section === "chimes") return;
     toast({
       tone: "info",
