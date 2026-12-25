@@ -20,6 +20,7 @@ import {
 import { Button, RangeSlider, Segmented } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { formatDb } from "../util";
+import { oneAtATime } from "./deviceValue";
 import { setMark } from "./marks";
 import { NotThere } from "./NotThere";
 import { DeviceSlider } from "./SidePair";
@@ -222,15 +223,17 @@ export function ChimeVolume({ session }: Props) {
   const { t } = useI18n();
   const { act } = useSession();
   const { value, setValue, reload } = useStoredTable(session, (s) => readChimeVolume(s.race));
+  const [turn] = useState(oneAtATime);
   if (!value) return <NotThere value={value} onRetry={() => void reload()} />;
-  const write = async (level: number) => {
-    const next = await act("chimeVolume", () => setChimeVolume(session.race, session.info.peer, level), {
-      errorTitle: t("dsp.chimeFailed"),
+  const write = (level: number) =>
+    turn(async () => {
+      const next = await act("chimeVolume", () => setChimeVolume(session.race, session.info.peer, level), {
+        errorTitle: t("dsp.chimeFailed"),
+      });
+      if (!next) return;
+      setValue(next);
+      setMark("chimeVolume", "done");
     });
-    if (!next) return;
-    setValue(next);
-    setMark("chimeVolume", "done");
-  };
   return (
     <div className="grid grid-cols-1 gap-1">
       <DeviceSlider

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RangeSlider } from "../components/ui";
 import { BudGlyph } from "../components/Earbuds";
 import { useI18n } from "../i18n";
-import { useDeviceValue } from "./deviceValue";
+import { oneAtATime, useDeviceValue } from "./deviceValue";
 
 interface SliderProps {
   label: string;
@@ -44,6 +44,9 @@ export function DeviceSlider({ label, stored, min, max, step, ends, format = Str
   );
 }
 
+/** The sides to change. One that is missing stays as the earbuds have it. */
+export type SideChange = { left?: number; right?: number };
+
 /**
  * One slider for both earbuds, or one for each. It opens as two when the earbuds hold different
  * values: one slider can't show those.
@@ -60,7 +63,8 @@ export function SidePair({
   right: number;
   /** The factory value, when it is known. */
   standard?: number;
-  write: (left: number, right: number) => Promise<unknown>;
+  /** Updates the stored values and never rejects. Not called again before it is done. */
+  write: (change: SideChange) => Promise<unknown>;
 }) {
   const { t } = useI18n();
   const [split, setSplit] = useState(left !== right);
@@ -68,14 +72,17 @@ export function SidePair({
   // While both are written one after the other they differ for a moment.
   const two = split || (left !== right && !writing);
 
-  const send = async (l: number, r: number) => {
-    setWriting(true);
-    await write(l, r);
-    setWriting(false);
-  };
-  const link = async () => {
+  const [turn] = useState(oneAtATime);
+  const send = (change: SideChange) =>
+    turn(async () => {
+      setWriting(true);
+      await write(change);
+      setWriting(false);
+    });
+  const both = (v: number) => send({ left: v, right: v });
+  const link = () => {
     setSplit(false);
-    if (left !== right) await send(left, left);
+    if (left !== right) void send({ right: left });
   };
   const format = slider.format ?? String;
   const atStandard = standard === undefined || (left === standard && right === standard);
@@ -94,19 +101,19 @@ export function SidePair({
               {...slider}
               label={t(side === "L" ? "controls2.pair.leftAria" : "controls2.pair.rightAria", { setting: label })}
               stored={side === "L" ? left : right}
-              write={(v) => (side === "L" ? send(v, right) : send(left, v))}
+              write={(v) => send(side === "L" ? { left: v } : { right: v })}
             />
           </div>
         ))
       ) : (
-        <DeviceSlider {...slider} label={label} stored={left} write={(v) => send(v, v)} />
+        <DeviceSlider {...slider} label={label} stored={left} write={both} />
       )}
       <div className="flex flex-wrap items-center gap-x-4 text-[13px]">
-        <button type="button" className={textButton} onClick={() => (two ? void link() : setSplit(true))}>
+        <button type="button" className={textButton} onClick={() => (two ? link() : setSplit(true))}>
           {two ? t("controls2.pair.link") : t("controls2.pair.split")}
         </button>
         {!atStandard && (
-          <button type="button" className={textButton} onClick={() => void send(standard, standard)}>
+          <button type="button" className={textButton} onClick={() => void both(standard)}>
             {t("controls2.pair.standard", { value: format(standard) })}
           </button>
         )}

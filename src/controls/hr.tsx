@@ -326,9 +326,15 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
           max={100}
           ends={[t("controls.firm"), t("controls.light")]}
           format={percent}
-          write={(l, r) =>
-            write("hrPress", { pressSensitivityLeft: l, pressSensitivityRight: r }, (hr) =>
-              hr.setPressSensitivity(l, r),
+          write={({ left, right }) =>
+            write(
+              "hrPress",
+              {
+                ...(left !== undefined && { pressSensitivityLeft: left }),
+                ...(right !== undefined && { pressSensitivityRight: right }),
+              },
+              // One command holds both sides, so the other one is sent along as it is.
+              (hr, now) => hr.setPressSensitivity(left ?? now.pressSensitivityLeft!, right ?? now.pressSensitivityRight!),
             )
           }
         />

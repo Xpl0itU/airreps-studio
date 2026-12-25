@@ -1,6 +1,9 @@
+import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { translate, type Locale } from "../i18n";
+import type { HrSettings } from "../lib/hr";
 import { HUILIAN_HEARING_TUNES } from "../lib/huilian";
+import type { YfySettings } from "../lib/yfy";
 import type { Session, YfySession } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { bluetrumItems, formatTrimDb } from "./bluetrum";
@@ -8,6 +11,7 @@ import { hearingProfile } from "./HearingHelp";
 import { hrItems } from "./hr";
 import { huilianItems } from "./huilian";
 import { searchControls } from "./search";
+import type { SideChange } from "./SidePair";
 import { CONTROL_GROUPS, isUnread, type ControlItem } from "./types";
 import type { ControlsApi } from "./writers";
 import { yfyItems } from "./yfy";
@@ -179,6 +183,24 @@ describe("a change", () => {
     expect(kept.mark).toBe("refused");
     expect(kept.toasts).toHaveLength(1);
     expect(session.settings.inEarDetection).toBe(inEarDetection);
+  });
+
+  it("to one earbud leaves the other as it is now, not as the page was drawn", async () => {
+    for (const { session } of [await tigerBuilderDemo(), await hrDemo()]) {
+      const { control } = get(list(session), "pressStrength");
+      const { write } = (control as { body: ReactElement<{ write: (c: SideChange) => Promise<unknown> }> }).body.props;
+      const sides = () => {
+        const s = session.settings as Partial<YfySettings & HrSettings>;
+        return [s.pressSensitivityL ?? s.pressSensitivityLeft, s.pressSensitivityR ?? s.pressSensitivityRight];
+      };
+      // All from one drawing of the page, as when somebody is faster than the earbuds.
+      const [drawn] = sides() as number[];
+      await write({ left: 41 });
+      await write({ right: 62 });
+      expect(sides()).toEqual([41, 62]);
+      await write({ left: drawn, right: drawn });
+      expect(sides()).toEqual([drawn, drawn]);
+    }
   });
 
   it("on Huilian keeps the old value when the earbuds do not confirm", async () => {

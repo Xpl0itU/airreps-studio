@@ -38,7 +38,7 @@ import {
 import type { MessageKey } from "../i18n";
 import type { IconType } from "../components/ui";
 import { GestureMap, type Gesture, type Side } from "./GestureMap";
-import { DeviceSlider, SidePair } from "./SidePair";
+import { DeviceSlider, SidePair, type SideChange } from "./SidePair";
 import { noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { SwitchSetup } from "./SwitchSetup";
@@ -111,6 +111,12 @@ const PRESSES = [
   { id: "triple", pattern: 3, titleKey: "controls.tripleTap", table: TRIPLE_PRESS, fields: ["tripleTapL", "tripleTapR"], first: 12, keys: ["ttL", "ttR"] },
   { id: "five", pattern: 5, titleKey: "controls.fiveTaps", table: FIVE_PRESS, fields: ["fiveTapL", "fiveTapR"], first: 14, keys: ["ftL", "ftR"] },
 ] as const;
+
+/** Each side is a setting of its own. Stops when the first one was refused. */
+async function eachSide({ left, right }: SideChange, write: (side: Side, v: number) => Promise<boolean>) {
+  if (left !== undefined && !(await write("L", left))) return;
+  if (right !== undefined) await write("R", right);
+}
 
 const setting = (t: T, ...ids: number[]) => t("controls2.tech.setting", { id: ids.join(", ") });
 
@@ -329,7 +335,6 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       const percent = (v: number) => t("controls2.percent", { value: v });
       const side = (which: Side, v: number) => {
         const field = which === "L" ? "pressSensitivityL" : "pressSensitivityR";
-        if (settings[field] === v) return Promise.resolve(true);
         return write(`press${which}`, (y) => y.setPressSensitivity(which, v), (next) => next[field] === v, {
           mark: "press",
           refusal: (next) => ({
@@ -362,7 +367,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
               max={100}
               ends={[t("controls.firm"), t("controls.light")]}
               format={percent}
-              write={async (l, r) => (await side("L", l)) && side("R", r)}
+              write={(change) => eachSide(change, side)}
             />
           ),
         },
@@ -731,7 +736,6 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
     const title = t("extras.inEarSensTitle");
     const side = (which: Side, v: number) => {
       const field = which === "L" ? "inEarSensitivityL" : "inEarSensitivityR";
-      if (settings[field] === v) return Promise.resolve(true);
       return write(`inEarSens${which}`, (y) => y.setInEarSensitivity(which, v), (next) => next[field] === v, {
         mark: "inEarSens",
       });
@@ -766,7 +770,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
             left={settings.inEarSensitivityL}
             right={settings.inEarSensitivityR}
             standard={IN_EAR_SENSITIVITY_DEFAULT}
-            write={async (l, r) => (await side("L", l)) && side("R", r)}
+            write={(change) => eachSide(change, side)}
           />
         ),
       },
