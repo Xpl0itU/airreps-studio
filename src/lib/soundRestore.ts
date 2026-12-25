@@ -486,8 +486,17 @@ async function readHeader(ask: Ask, which: Which) {
   return { sector, names };
 }
 
-async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise<EarbudSounds> {
+/** How much of the reading is done, from 0 to 1. */
+type OnPart = (part: number) => void;
+
+async function inspectEarbud(
+  ask: Ask,
+  which: Which,
+  image: SoundImage,
+  onPart: OnPart = () => {},
+): Promise<EarbudSounds> {
   const { sector, names: header } = await readHeader(ask, which);
+  onPart(0.15);
   const info = await ask(
     buildRaceFrame(RACE_CMD.FOTA_GET_AE_INFO, new Uint8Array([0x01, 0xff])),
     { type: RACE_TYPE_INDICATION, timeoutMs: 3000 },
@@ -510,10 +519,11 @@ async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise
     updateState: state.length >= 5 && state[0] === 0 ? state[3] | (state[4] << 8) : null,
     hashFits: (await hashFlash(ask, HEADER_START, SECTOR)) === (await sha256(sector)),
   };
+  onPart(0.25);
   if ((await hashFlash(ask, SOUND_START, image.bytes.length)) === image.sha256) {
     return { ...facts, found: "present", wrong: [] };
   }
-  const wrong = await wrongSectors(ask, image);
+  const wrong = await wrongSectors(ask, image, (part) => onPart(0.25 + 0.75 * part));
   const lists = await soundLists((at) => readFlash(ask, SOUND_START + at, PAGE));
   const found = !lists
     ? "missing"
@@ -523,18 +533,25 @@ async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise
   return { ...facts, found, wrong };
 }
 
-async function wrongSectors(ask: Ask, image: SoundImage): Promise<number[]> {
+async function wrongSectors(ask: Ask, image: SoundImage, onPart?: OnPart): Promise<number[]> {
   const wrong: number[] = [];
   for (let i = 0; i < image.sectors.length; i++) {
     const got = await hashFlash(ask, SOUND_START + i * SECTOR, SECTOR);
     if (got !== image.sectors[i].sha256) wrong.push(i);
+    onPart?.((i + 1) / image.sectors.length);
   }
   return wrong;
 }
 
-async function inspectPair(pair: Record<Which, Ask>, image: SoundImage): Promise<SoundCheck> {
+async function inspectPair(
+  pair: Record<Which, Ask>,
+  image: SoundImage,
+  onPart?: (which: Which, part: number) => void,
+): Promise<SoundCheck> {
   const earbuds: EarbudSounds[] = [];
-  for (const which of BOTH) earbuds.push(await inspectEarbud(pair[which], which, image));
+  for (const which of BOTH) {
+    earbuds.push(await inspectEarbud(pair[which], which, image, (part) => onPart?.(which, part)));
+  }
   let refusal = earbuds.map(whyNot).find((r) => r !== null) ?? null;
   // Left and right carry their side in flash. The same side twice means that one earbud
   // answered for both, so nothing written to the other one could be checked.
@@ -557,7 +574,12 @@ export async function checkSounds(
 ): Promise<SoundCheck> {
   const sounds = await openSoundImage(image);
   onProgress?.(progress("preflight", 1, say("sounds.checking")));
-  return inspectPair(await openPair(race, signal), sounds);
+  return inspectPair(await openPair(race, signal), sounds, (which, part) =>
+    onProgress?.({
+      ...progress("preflight", Math.floor((BOTH.indexOf(which) + part) * 50), say("sounds.checking")),
+      bud: which === "connected" ? 1 : 2,
+    }),
+  );
 }
 
 /** Read-only: what is in the sound area now, to save before a repair erases it. */

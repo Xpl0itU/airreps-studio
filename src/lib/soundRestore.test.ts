@@ -72,7 +72,8 @@ async function quickly<T>(action: Promise<T>): Promise<T> {
 
 const restore = (link: S52Link, options: SoundOptions = {}, battery = BATTERY) =>
   quickly(restoreSounds(new RaceClient(link), IMAGE, battery, options));
-const check = (link: S52Link) => quickly(checkSounds(new RaceClient(link), IMAGE));
+const check = (link: S52Link, options: SoundOptions = {}) =>
+  quickly(checkSounds(new RaceClient(link), IMAGE, options));
 
 /** The reason an action was refused, as the key of its text. */
 async function reasonOf(action: Promise<unknown>): Promise<string> {
@@ -200,6 +201,29 @@ describe("checking the sounds, without writing", () => {
     expect(result).toMatchObject({ complete: false, refusal: null });
     expect(result.earbuds.map((e) => e.found)).toEqual(["missing", "missing"]);
     expect(link.changes).toEqual([]);
+  });
+
+  it("says how far it is, on each earbud", async () => {
+    const seen: { bud?: number; percent: number }[] = [];
+    await check(new S52Link(silentPair()), { onProgress: ({ bud, percent }) => seen.push({ bud, percent }) });
+    const percents = seen.map((p) => p.percent);
+    expect(percents).toEqual([...percents].sort((a, b) => a - b));
+    expect(seen.filter((p) => p.bud === 1).at(-1)?.percent).toBe(50);
+    expect(seen.filter((p) => p.bud === 2).at(-1)?.percent).toBe(100);
+    // Never still for long: every tenth of the way shows.
+    expect(new Set(percents.map((p) => Math.floor(p / 10))).size).toBe(11);
+  });
+
+  it("stops when it is told to", async () => {
+    const stop = new AbortController();
+    const link = new S52Link(silentPair());
+    const stopped = check(link, {
+      signal: stop.signal,
+      onProgress: ({ percent }) => percent > 40 && stop.abort(),
+    });
+    expect(await reasonOf(stopped)).toBe("sounds.err.stopped");
+    // Without a look at the other earbud.
+    expect(link.count(RACE_CMD.STORAGE_PARTITION_SHA256, 1)).toBe(0);
   });
 
   it("tells a damaged set of its own sounds from somebody else's", async () => {
