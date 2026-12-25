@@ -15,9 +15,9 @@ export const SESSION_CHIPSET = {
   bluetrum: "bluetrum",
 } as const;
 
-/** The same match the Firmware section uses. Without an exact board, the model has to do. */
+/** The same match the Firmware section uses, which takes a TigerBuilder pair without a board for any. */
 function fits(f: CommunityFirmwareEntry, s: Subject): boolean {
-  if (!s.board && !s.hrProfile && !s.huilianMode) return s.models.some((m) => m.id === f.modelId);
+  if (s.maker === "airoha-yfy" && !s.board) return false;
   const model = SUPPORTED_MODELS.find((m) => m.id === f.modelId);
   return isCatalogEntryCompatible({
     sessionChipset: SESSION_CHIPSET[s.maker],
@@ -39,6 +39,12 @@ export function listedFor(s: Subject): CommunityFirmwareEntry[] {
 /** The part of it these earbuds can take: test builds only go on the version they are made for. */
 export function buildsFor(s: Subject): CommunityFirmwareEntry[] {
   return listedFor(s).filter((f) => !f.tester || !s.version || runsTesterBase(f, s.version));
+}
+
+/** The model has builds, but each is for one board or version, and this subject names none. */
+export function dependsOnVersion(s: Subject): boolean {
+  if (s.board || s.hrProfile || s.huilianMode) return false;
+  return OFFERED_FIRMWARES.some((f) => !isFallback(f) && s.models.some((m) => m.id === f.modelId));
 }
 
 /** Builds that exist but are not offered until someone has confirmed them on real earbuds. */

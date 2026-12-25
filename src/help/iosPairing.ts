@@ -95,7 +95,7 @@ export function isMax(s: Subject): boolean {
   return Boolean(s.board?.startsWith("H")) || s.models.some((m) => m.category === "max");
 }
 
-/** Without the exact version or board a build can't be promised, so it isn't. */
+/** Without the exact version or HR board a build can't be promised, so it isn't. */
 function catalogVerdict(s: Subject): IosVerdict | null {
   if (!s.version && !s.hrProfile) return null;
   const entry = buildsFor(s).find((f) => PAIRING_BUILDS.includes(f));

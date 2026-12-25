@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { OFFERED_FIRMWARES, WITHHELD_FIRMWARES } from "../lib/models";
-import { buildName, buildsFor, heldBackFor, isFallback } from "./builds";
-import { decodeFirmwareText } from "./subject";
+import { OFFERED_FIRMWARES, SUPPORTED_MODELS, WITHHELD_FIRMWARES } from "../lib/models";
+import { buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { decodeFirmwareText, subjectOfModel } from "./subject";
 
 const subject = (text: string) => {
   const d = decodeFirmwareText(text);
@@ -19,6 +19,19 @@ describe("buildsFor", () => {
   it("leaves out test builds made for another version", () => {
     expect(buildsFor(subject("310.1.865.8")).filter((f) => f.tester)).toEqual([]);
     expect(buildsFor(subject("310.1.865.10")).filter((f) => f.tester)).not.toEqual([]);
+  });
+
+  it("lists nothing, and says why, while the board or version is unknown", () => {
+    const hr = subject("03E_HR_V53_1_1_100503_20250901_L");
+    const max = subjectOfModel(SUPPORTED_MODELS.find((m) => m.id === "max-v3-tb")!);
+    for (const s of [hr, subject("2307011406"), max]) {
+      expect(buildsFor(s)).toEqual([]);
+      expect(heldBackFor(s)).toEqual([]);
+      expect(dependsOnVersion(s)).toBe(true);
+    }
+    for (const text of ["A5G_BY_G23_M05_ST", "2312191611", "152.6.22.33", "31.6.999.1", "2508141530"]) {
+      expect(dependsOnVersion(subject(text)), text).toBe(false);
+    }
   });
 
   it("keeps withheld builds apart", () => {

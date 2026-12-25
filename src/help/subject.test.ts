@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
-import { buildsFor } from "./builds";
-import { decodeFirmwareText, subjectFromToken, subjectOfModel, subjectToken, type Subject } from "./subject";
+import type { Session } from "../session";
+import { buildsFor, dependsOnVersion } from "./builds";
+import {
+  decodeFirmwareText,
+  numberOf,
+  subjectFromToken,
+  subjectOfModel,
+  subjectOfSession,
+  subjectToken,
+  type Subject,
+} from "./subject";
 
 const pair = (text: string): Subject => {
   const d = decodeFirmwareText(text);
@@ -51,6 +60,37 @@ describe("decodeFirmwareText", () => {
     expect(pair("15E_HR_V60_20250901")).toMatchObject({ maker: "airoha-hr", models: [] });
   });
 
+  it("knows that the version HR pairs show names no board, and keeps it", () => {
+    const shown = "03E_HR_V53_1_1_100503_20250901_L";
+    expect(pair(shown)).toMatchObject({ hrProfile: null, version: shown });
+    expect(numberOf(pair(shown))).toBe(shown);
+  });
+
+  it("reads letters that look like digits, and refuses a number with any other letter in it", () => {
+    for (const [typed, meant] of [
+      ["152.6.23.5O", "152.6.23.50"],
+      ["152.6.23.4l", "152.6.23.41"],
+      ["3I0.1.865.1o", "310.1.865.10"],
+      ["865.1O", "310.1.865.10"],
+    ]) {
+      expect(pair(typed).version, typed).toBe(meant);
+    }
+    for (const text of ["152.6.23.5x", "152.6.23.50x", "865.1x"]) {
+      expect(decodeFirmwareText(text), text).toEqual({ kind: "unknown" });
+    }
+  });
+
+  it("knows a number that isn't finished, and doesn't take it for one of Apple's", () => {
+    const numbers = ["152.6.23.50", "31.6.505.190", "V310.1.865.10", "A5G_BY_G23_M05_ST", "03E_HR_V53", "2312191611"];
+    for (const number of numbers) {
+      for (let n = 4; n < number.length; n++) {
+        const { kind } = decodeFirmwareText(number.slice(0, n));
+        expect(["pair", "unfinished"], number.slice(0, n)).toContain(kind);
+      }
+    }
+    expect(decodeFirmwareText("31.6.505")).toEqual({ kind: "unfinished" });
+  });
+
   it("reads Huilian build times and product modes, and says when two models share one", () => {
     expect(ids(pair("2312191611"))).toEqual(["pro2-v54-huilian"]);
     expect(pair("2312191611").huilianMode).toBe("H2S Ultra");
@@ -77,8 +117,27 @@ describe("decodeFirmwareText", () => {
     for (const f of COMMUNITY_FIRMWARES) {
       const s = pair(f.hrDeviceType ?? f.version);
       expect(ids(s), f.id).toContain(f.modelId);
-      if (!f.supersededBy) expect(buildsFor(s).map((b) => b.id), f.id).toContain(f.id);
+      // One Huilian number is two builds for two versions of the earbuds, so it finds neither.
+      if (!f.supersededBy && !dependsOnVersion(s)) expect(buildsFor(s).map((b) => b.id), f.id).toContain(f.id);
     }
+  });
+});
+
+describe("subjectOfSession", () => {
+  const connected = (session: object) =>
+    subjectOfSession({ id: 1, kind: "webserial", settings: {}, ...session } as unknown as Session);
+
+  it("names a Bluetrum pair as the header does, and doesn't take its equalizer for a firmware number", () => {
+    const s = connected({ chipset: "bluetrum", info: { eqCaps: {}, modelNumber: "A3064", firmwareVersion: "EQv1 (12-band)" } });
+    expect(s).toMatchObject({ models: [], name: "AirPods Pro 3 (Bluetrum)", version: null });
+    expect(numberOf(s)).toBe("");
+  });
+
+  it("only names the board of an HR pair that says which one it is", () => {
+    const hr = (otaVersion: string | null) => connected({ chipset: "hr", info: { chipCode: "03E", firmwareVersion: "HR", otaVersion } });
+    expect(hr("A5G_BY_G23_M05_ST_007_20260122_L").hrProfile).toBe("A5G_BY_G23_M05_ST");
+    expect(hr("03E_HR_V53_1_1_100503_20250901_L").hrProfile).toBeNull();
+    expect(hr(null)).toMatchObject({ hrProfile: null, version: "HR" });
   });
 });
 
@@ -90,6 +149,8 @@ describe("links to one answer", () => {
     const s = pair("S/N ABCDEF1234 firmware V152.6.23.41.CC");
     expect(subjectToken(s)).toBe("152.6.23.41");
     expect(subjectFromToken("152.6.23.41")).toEqual(s);
+    const hr = pair("03E_HR_V53_1_1_100503_20250901_L");
+    expect(subjectFromToken(subjectToken(hr))).toEqual(hr);
     expect(subjectFromToken("nonsense")).toBeNull();
     expect(subjectFromToken(null)).toBeNull();
   });
