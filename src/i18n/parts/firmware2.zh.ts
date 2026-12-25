@@ -129,6 +129,9 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.file.right": "右耳机",
   "fw.file.none": "尚未选择文件",
   "fw.file.name": "文件",
+  "fw.sides.title": "哪个文件用于哪只耳机",
+  "fw.sides.unclear": "两个文件没有都标明各自用于哪一侧。请核对每个文件是否对应正确的耳机。",
+  "fw.sides.confirm": "我已核对：{left} 用于左耳机，{right} 用于右耳机。",
 
   "fw.verify.intro": "Studio 只会读取耳机内容并进行比对，不会更改任何内容。",
   "fw.verify.start": "立即检查",

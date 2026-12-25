@@ -51,17 +51,27 @@ function SideSlot({ slots, side, disabled }: { slots: HrFlasher["slots"]; side: 
   );
 }
 
+/** Says so when the two files may lie the wrong way round. */
+export function SidesWarning({ slots }: { slots: HrFlasher["slots"] }) {
+  const { t } = useI18n();
+  const { sides, left, right } = slots;
+  // One file alone is not finished yet, but one that says the other side is wrong already.
+  if (sides !== "swapped" && !(sides === "unclear" && left && right)) return null;
+  return (
+    <p className="flex items-start gap-2 text-[13px] leading-relaxed text-warn">
+      <TriangleAlert size={15} aria-hidden className="mt-[3px] flex-none" />
+      {t(sides === "swapped" ? "hrFota.swappedWarn" : "fw.sides.unclear")}
+    </p>
+  );
+}
+
 function LeftAndRight({ slots, disabled, onReady }: { slots: HrFlasher["slots"]; disabled: boolean; onReady: () => void }) {
   const { t } = useI18n();
   return (
     <div className="grid gap-2.5">
       <SideSlot slots={slots} side="left" disabled={disabled} />
       <SideSlot slots={slots} side="right" disabled={disabled} />
-      {slots.looksSwapped && (
-        <p className="flex items-start gap-2 text-[13px] text-warn">
-          <TriangleAlert size={15} aria-hidden className="mt-0.5 flex-none" /> {t("hrFota.swappedWarn")}
-        </p>
-      )}
+      <SidesWarning slots={slots} />
       <div className="flex flex-wrap gap-2.5">
         <Button variant="primary" disabled={disabled || !slots.left || !slots.right} onClick={onReady}>
           {t("fw.continue")}

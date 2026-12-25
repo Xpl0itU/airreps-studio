@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildDemoFotaPackage } from "../src/demoFota";
+import { buildDemoHrFotaPackage } from "../src/lib/hrFota";
 import { MESSAGES } from "../src/testing/messages";
 import "../src/testing/setup";
 import { openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions } from "./harness";
@@ -330,6 +331,47 @@ describe("firmware update", () => {
     await page.goBack();
     await button(page, new RegExp(text["fw.row.file"])).click();
     expect(await page.getByText(text["flash.online.unreachable"]).count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
+  it("does not guess which of two HR files is for which earbud", async () => {
+    const { page, errors, close } = await open({ demo: "hr", ...PHONE });
+    const hrFile = async (name: string, fillByte: number) => ({
+      name,
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from(await buildDemoHrFotaPackage({ fillByte })),
+    });
+    await button(page, /Use my own file/).click();
+    await page
+      .locator("main input[type=file]")
+      .setInputFiles([await hrFile("fw_right.bin", 0x52), await hrFile("fw_other.bin", 0x4c)]);
+    // Only one says its side. Both are put where they seem to belong, and the owner looks first.
+    await page.getByText(MESSAGES.en["fw.sides.unclear"]).waitFor();
+    await expectPlainScreen(page);
+    await button(page, "Continue").click();
+    await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
+    await button(page, "Open the connection").click();
+    await page.getByRole("textbox").waitFor();
+    const typed = async () => {
+      const token = /type (\S+)/i.exec(await page.locator("label", { has: page.getByRole("textbox") }).innerText())![1];
+      await page.getByRole("textbox").fill(token.replace(/[^\w-]+$/, ""));
+    };
+    await typed();
+    const box = (words: RegExp) => page.locator("main label", { hasText: words }).getByRole("checkbox");
+    const boxes = page.locator("main input[type=checkbox]");
+    await boxes.last().check();
+    expect(await button(page, "Install now").isDisabled()).toBe(true);
+    await box(/fw_other\.bin is for the left earbud and fw_right\.bin is for the right/).check();
+    await expect.poll(() => button(page, "Install now").isDisabled()).toBe(false);
+    await expectPlainScreen(page);
+
+    // The other way round is another choice: it looks wrong, and nothing agreed to still counts.
+    await button(page, MESSAGES.en["hrFota.swapLr"]).click();
+    await page.getByText(MESSAGES.en["hrFota.swappedWarn"]).waitFor();
+    expect(await page.getByRole("button", { name: "Install now", disabled: false }).count()).toBe(0);
+    expect(await page.getByRole("textbox").inputValue()).toBe("");
+    expect(await boxes.evaluateAll((all) => all.some((b) => (b as HTMLInputElement).checked))).toBe(false);
     expect(errors).toEqual([]);
     await close();
   }, TIMEOUT);

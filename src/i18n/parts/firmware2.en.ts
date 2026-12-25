@@ -139,6 +139,9 @@ export const FIRMWARE2_EN = {
   "fw.file.right": "Right earbud",
   "fw.file.none": "No file chosen",
   "fw.file.name": "File",
+  "fw.sides.title": "Which file goes where",
+  "fw.sides.unclear": "The two files do not both say which side they are for. Check that each one is with the correct earbud.",
+  "fw.sides.confirm": "I checked it: {left} is for the left earbud and {right} is for the right earbud.",
 
   "fw.verify.intro": "Studio reads from the earbuds and compares. Nothing is changed.",
   "fw.verify.start": "Check now",
