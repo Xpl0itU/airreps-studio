@@ -119,7 +119,7 @@ export async function playOriginal(s: Session, playing: SendableCurve, own: Earb
     await s.bt.applyLiveEq(flat, Math.min(0, louder + headroomDb(playing.bands)));
     ok = true;
   } else {
-    ok = await transmit(s, { bands: flat, coefs: null, sig: "", levelDb: 0 });
+    ok = await transmit(s, { bands: flat, coefs: null, sig: "" });
   }
   setEarbudState(s, ok ? { original: true, refused: 0 } : { refused: earbudState(s).refused + 1 });
   return ok;

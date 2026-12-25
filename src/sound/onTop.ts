@@ -6,7 +6,7 @@
 import { loudnessGrid, loudnessOffsetDb } from "../lib/findMySound";
 import { EQ_RATES, buildSavePeqCoefPayload, computeFrequencyResponse, peakDb, sectionResponseDb, type EqBand } from "../lib/peq";
 import { storedPeakDb, type StoredCurve } from "../lib/peqDecode";
-import { FIT_FREQS, MAX_FIT_BANDS, fitBands } from "../lib/peqFit";
+import { MAX_FIT_BANDS, fitBands } from "../lib/peqFit";
 
 /** Below this a band changes nothing anyone can hear or see. */
 const SILENT_DB = 0.05;
@@ -18,11 +18,31 @@ export const activeBands = (bands: readonly EqBand[]) =>
 
 export const isFlat = (bands: readonly EqBand[]) => activeBands(bands).length === 0;
 
+/** How far these bands and the maker's fixed filters would go over the maker's own peak, or over 0 dB. */
+function overshootDb(own: StoredCurve, bands: readonly EqBand[]): number {
+  const peaks = EQ_RATES.map(({ hz }) =>
+    peakDb((freqs) => {
+      const fixed = sectionResponseDb(own.other[hz], freqs, hz);
+      return computeFrequencyResponse(bands, freqs, hz).map((v, i) => v + fixed[i]);
+    }, bands.map((b) => b.freq)),
+  );
+  return own.gainDb + Math.max(...peaks) - Math.max(0, storedPeakDb(own));
+}
+
+/** How much quieter the maker's sound has to play with `change` on top, in dB (0 or less). */
+export const onTopLevelDb = (own: StoredCurve, change: readonly EqBand[]) =>
+  isFlat(change) ? 0 : Math.min(0, -overshootDb(own, [...own.bands, ...activeBands(change)]));
+
 export interface Combined {
   coefs: Uint8Array;
+  /** How much quieter it plays than the maker's sound, in dB (0 or less). */
+  levelDb: number;
   /** Furthest the result is from the exact sum; 0 when every filter fits as it is. */
-  maxErrorDb: number;
+  errorDb: number;
 }
+
+/** Drawing the sum again takes a moment, and the page asks for the same one several times. */
+const last = new WeakMap<StoredCurve, { key: string; combined: Combined }>();
 
 /**
  * The record for the maker's own sound with `change` on top. The level stays the maker's as
@@ -31,26 +51,22 @@ export interface Combined {
  */
 export function combineOnTop(own: StoredCurve, change: readonly EqBand[]): Combined {
   const added = activeBands(change);
-  if (added.length === 0) return { coefs: own.coefs, maxErrorDb: 0 };
+  if (added.length === 0) return { coefs: own.coefs, levelDb: 0, errorDb: 0 };
+  const key = JSON.stringify(added);
+  const known = last.get(own);
+  if (known?.key === key) return known.combined;
 
   const all = [...own.bands, ...added];
-  const room = MAX_FIT_BANDS - own.other[48000].length;
-  const { bands, offsetDb, maxErrorDb } =
-    all.length <= room
-      ? { bands: all, offsetDb: 0, maxErrorDb: 0 }
-      : fitBands(computeFrequencyResponse(all, FIT_FREQS), all, { maxGainDb: MAX_SUM_GAIN_DB, maxBands: room });
-
-  const peak = Math.max(
-    ...EQ_RATES.map(({ hz }) =>
-      peakDb((freqs) => {
-        const fixed = sectionResponseDb(own.other[hz], freqs, hz);
-        return computeFrequencyResponse(bands, freqs, hz).map((v, i) => v + fixed[i]);
-      }, bands.map((b) => b.freq)),
-    ),
-  );
-  const ceiling = Math.max(0, storedPeakDb(own));
-  const level = Math.min(own.gainDb + offsetDb, ceiling - peak);
-  return { coefs: buildSavePeqCoefPayload(bands, level, own.other), maxErrorDb };
+  const maxBands = MAX_FIT_BANDS - own.other[48000].length;
+  const { bands, offsetDb, errorDb } =
+    all.length <= maxBands
+      ? { bands: all, offsetDb: 0, errorDb: 0 }
+      : fitBands((freqs) => computeFrequencyResponse(all, freqs), all, { maxGainDb: MAX_SUM_GAIN_DB, maxBands });
+  const levelDb = Math.min(0, -overshootDb(own, bands) - offsetDb);
+  const coefs = buildSavePeqCoefPayload(bands, own.gainDb + offsetDb + levelDb, own.other);
+  const combined = { coefs, levelDb, errorDb };
+  last.set(own, { key, combined });
+  return combined;
 }
 
 const GRID = loudnessGrid();

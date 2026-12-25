@@ -5,7 +5,7 @@ import { Button, Menu, Spinner } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { padBandsToTen, type EqBand } from "../lib/peq";
 import type { StoredCurve } from "../lib/peqDecode";
-import { FIT_FREQS, fitBands } from "../lib/peqFit";
+import { fitBands } from "../lib/peqFit";
 import type { YfySession } from "../session";
 import { cx } from "../util";
 import { NameDialog } from "./dialogs";
@@ -20,7 +20,7 @@ import type { Sound } from "./useSound";
 /** A stored curve as ten bands: as it is when they are ordinary ones, else drawn again. */
 function editableBands(curve: StoredCurve): EqBand[] {
   const plain = curve.other[48000].length === 0 && curve.bands.length <= 10;
-  const bands = plain ? curve.bands : fitBands(curve.responseDb(FIT_FREQS), curve.bands).bands;
+  const bands = plain ? curve.bands : fitBands(curve.responseDb, curve.bands).bands;
   return padBandsToTen(
     bands.map((b) => ({ ...b, gain: Math.max(-12, Math.min(12, Math.round(b.gain * 10) / 10)), q: Math.max(0.3, Math.min(10, b.q)) })),
   );

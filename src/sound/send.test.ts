@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PEQ_NVKEY_AB157X, computeFrequencyResponse, createDefaultBands, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
-import { FIT_FREQS } from "../lib/peqFit";
 import type { Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
 import { ownSound, sendable } from "./curve";
@@ -29,6 +28,7 @@ import {
   type NamedCurve,
 } from "./send";
 
+const FREQS = Array.from({ length: 120 }, (_, i) => 30 * (16000 / 30) ** (i / 119));
 const SLOT_KEY = PEQ_NVKEY_AB157X.customCoefBase;
 const vocal = gallerySound("vocal")!.bands;
 const deep = gallerySound("bass-boost")!.bands;
@@ -175,8 +175,8 @@ describe("adding to the sound the earbuds came with", () => {
     const { session } = await connected();
     const own = ownSound(earbudState(session), pairMemory(session))!;
     const { curve } = named(session, vocal);
-    const sent = decodePeqCoefs(curve.coefs)!.responseDb(FIT_FREQS);
-    const exact = own.curve!.responseDb(FIT_FREQS).map((v, i) => v + computeFrequencyResponse(vocal, FIT_FREQS)[i]);
+    const sent = decodePeqCoefs(curve.coefs)!.responseDb(FREQS);
+    const exact = own.curve!.responseDb(FREQS).map((v, i) => v + computeFrequencyResponse(vocal, FREQS)[i]);
     const gap = sent.map((v, i) => v - exact[i]);
     const mean = gap.reduce((a, b) => a + b, 0) / gap.length;
     expect(Math.max(...gap.map((g) => Math.abs(g - mean)))).toBeLessThan(0.5);
@@ -225,7 +225,7 @@ describe("Hold for original", () => {
     await playOriginal(session, sound.curve, own);
     expect(earbudState(session).original).toBe(true);
     const heard = decodePeqCoefs(buds.livePeq)!;
-    const level = heard.responseDb(FIT_FREQS).map((v, i) => v - own.curve!.responseDb(FIT_FREQS)[i]);
+    const level = heard.responseDb(FREQS).map((v, i) => v - own.curve!.responseDb(FREQS)[i]);
     expect(Math.max(...level) - Math.min(...level)).toBeLessThan(0.05);
 
     await playAgain(session, sound.curve);

@@ -3,7 +3,7 @@
  * text files other equalizer apps write (Equalizer APO, Peace, AutoEq, Squiglink).
  */
 import { DEFAULT_FREQUENCIES, createDefaultBands, computeFrequencyResponse, type BandFilterType, type EqBand } from "./peq";
-import { FIT_FREQS, MAX_FIT_BANDS, fitBands } from "./peqFit";
+import { MAX_FIT_BANDS, fitBands } from "./peqFit";
 import { StudioError } from "./say";
 
 /** A curve somebody shared. */
@@ -150,6 +150,8 @@ export interface ImportedSound extends SharedSound {
   preampDb: number | null;
   /** Filters or points in the file when Studio had to redraw the curve with ten bands. */
   redrawnFrom: number | null;
+  /** How far the redrawn curve is from the file at most, in dB. */
+  errorDb: number;
   /** Filters left out because the earbuds have no such type (low-pass, notch and so on). */
   skipped: number;
 }
@@ -191,13 +193,15 @@ function nameFromFile(raw: string | null | undefined): string {
 }
 
 /** The curve drawn again with ten ordinary bands. */
-function redrawn(target: number[], hint: EqBand[]): EqBand[] {
-  return fitBands(target, hint).bands.map((b) => ({
+function redrawn(curve: (freqs: readonly number[]) => number[], known: EqBand[]) {
+  const { bands, errorDb } = fitBands(curve, known);
+  const rounded = bands.map((b) => ({
     ...b,
     freq: Math.round(b.freq),
     gain: Math.round(b.gain * 10) / 10,
     q: Math.round(b.q * 100) / 100,
   }));
+  return { bands: rounded, errorDb };
 }
 
 /** `GraphicEQ: 20 -1.2; 25 -0.8; …` as the curve through those points. */
@@ -211,15 +215,14 @@ function graphicEqPoints(line: string): Array<[number, number]> {
     .sort((a, b) => a[0] - b[0]);
 }
 
-function curveThrough(points: Array<[number, number]>): number[] {
-  return FIT_FREQS.map((f) => {
+const curveThrough = (points: Array<[number, number]>) => (freqs: readonly number[]) =>
+  freqs.map((f) => {
     const next = points.findIndex(([hz]) => hz >= f);
     if (next === 0) return points[0][1];
     if (next < 0) return points[points.length - 1][1];
     const [[f0, d0], [f1, d1]] = [points[next - 1], points[next]];
     return d0 + ((d1 - d0) * Math.log(f / f0)) / Math.log(f1 / f0);
   });
-}
 
 /**
  * Reads the text files of AutoEq, Squiglink, Equalizer APO and Peace. A file with more than
@@ -358,11 +361,12 @@ export function decodeEqFile(text: string, fallbackName?: string): ImportedSound
   const file = { name: nameFromFile(fallbackName) || commentName, onTop: null, madeOn: null, source: "file" as const, preampDb, skipped };
   const [on, off] = [parsed.filter((b) => b.enabled), parsed.filter((b) => !b.enabled)];
   if (on.length > MAX_FIT_BANDS) {
-    return { ...file, bands: redrawn(computeFrequencyResponse(on, FIT_FREQS), on), redrawnFrom: on.length };
+    return { ...file, ...redrawn((freqs) => computeFrequencyResponse(on, freqs), on), redrawnFrom: on.length };
   }
-  if (parsed.length > MAX_FIT_BANDS) return { ...file, bands: [...on, ...off].slice(0, MAX_FIT_BANDS), redrawnFrom: null };
-  if (parsed.length > 0) return { ...file, bands: parsed, redrawnFrom: null };
-  if (points.length > 1) return { ...file, bands: redrawn(curveThrough(points), []), redrawnFrom: points.length };
+  const asItIs = { ...file, errorDb: 0, redrawnFrom: null };
+  if (parsed.length > MAX_FIT_BANDS) return { ...asItIs, bands: [...on, ...off].slice(0, MAX_FIT_BANDS) };
+  if (parsed.length > 0) return { ...asItIs, bands: parsed };
+  if (points.length > 1) return { ...file, ...redrawn(curveThrough(points), []), redrawnFrom: points.length };
   throw new StudioError(skipped > 0 ? "sound.errOnlyOtherFilters" : "sound.errNotACode");
 }
 
@@ -370,5 +374,5 @@ export function decodeEqFile(text: string, fallbackName?: string): ImportedSound
 export function decodeEqImport(input: string, fallbackName?: string): ImportedSound {
   if (input.length > MAX_EQ_IMPORT_CHARS) throw new StudioError("sound.errTooLarge");
   if (!codeIn(input)) return decodeEqFile(input, fallbackName);
-  return { ...decodeSound(input), source: "studio", preampDb: null, redrawnFrom: null, skipped: 0 };
+  return { ...decodeSound(input), source: "studio", preampDb: null, redrawnFrom: null, errorDb: 0, skipped: 0 };
 }

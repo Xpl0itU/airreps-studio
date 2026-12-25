@@ -43,7 +43,7 @@ export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): P
       if (sounds === null || sounds === "reading" || (sound && sound.curve === undefined)) return { kind: "checking" };
       if (!sound) return { kind: "unknown" };
       const { curve: stored, sig } = sound;
-      const curve = stored && sig ? { bands: stored.bands, coefs: stored.coefs, sig, levelDb: 0 } : null;
+      const curve = stored && sig ? { bands: stored.bands, coefs: stored.coefs, sig } : null;
       return { kind: "curve", curve, temporary: false, sound, name: "" };
     }
     case "huilian": {

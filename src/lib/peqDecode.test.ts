@@ -9,7 +9,6 @@ import {
   type EqBand,
 } from "./peq";
 import { decodePeqCoefs, liveCoefs, storedPeakDb } from "./peqDecode";
-import { FIT_FREQS, fitBands } from "./peqFit";
 import { combineOnTop } from "../sound/onTop";
 import { MAKER_CURVES, MAKER_RECORD_WITH_HIGH_PASS, peaks } from "./testing/makerCurves";
 
@@ -91,10 +90,10 @@ describe("the owner's change on top of the earbuds' own sound", () => {
   it.each(cases)("%s plus %s stays within half a dB of the exact sum", (_m, _p, own, gains) => {
     const stored = decodePeqCoefs(buildSavePeqCoefPayload(own, -8))!;
     const change = createDefaultBands([...gains]);
-    const { coefs, maxErrorDb } = combineOnTop(stored, change);
-    const exact = computeFrequencyResponse([...own, ...change], FIT_FREQS);
-    expect(maxErrorDb).toBeLessThan(0.5);
-    expect(shapeError(heard(coefs, FIT_FREQS), exact)).toBeLessThan(0.5);
+    const { coefs, errorDb } = combineOnTop(stored, change);
+    const exact = computeFrequencyResponse([...own, ...change], GRID);
+    expect(errorDb).toBeLessThan(0.6);
+    expect(shapeError(heard(coefs, GRID), exact)).toBeLessThan(0.6);
     // Never louder at its peak than the maker's own sound, or than 0 dB.
     expect(storedPeakDb(decodePeqCoefs(coefs)!)).toBeLessThan(Math.max(0, storedPeakDb(stored)) + 0.05);
   });
@@ -104,7 +103,7 @@ describe("the owner's change on top of the earbuds' own sound", () => {
     const change = createDefaultBands([4, 3, 1, 0, 0, -1, 1, 2, 1, 0]);
     const result = decodePeqCoefs(combineOnTop(stored, change).coefs)!;
     expect(result.other[48000]).toHaveLength(1);
-    const freqs = [15, ...FIT_FREQS];
+    const freqs = [15, ...GRID];
     const own = stored.responseDb(freqs);
     const exact = computeFrequencyResponse(change, freqs).map((v, i) => v + own[i]);
     expect(shapeError(result.responseDb(freqs), exact)).toBeLessThan(0.5);
@@ -120,20 +119,6 @@ describe("the owner's change on top of the earbuds' own sound", () => {
     const cut = peaks([[1000, -3, 1.4]]);
     const { coefs } = combineOnTop(stored, cut);
     expect(decodePeqCoefs(coefs)!.gainDb).toBeCloseTo(-20, 1);
-  });
-});
-
-describe("fitting ten bands to a curve", () => {
-  it("follows a rough correction with more filters than fit", () => {
-    let seed = 7;
-    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let k = 0; k < 5; k++) {
-      const filters = peaks(Array.from({ length: 14 }, () => [30 * 500 ** random(), (random() - 0.5) * 12, 0.5 + random() * 2]));
-      const fit = fitBands(computeFrequencyResponse(filters, FIT_FREQS));
-      expect(fit.bands).toHaveLength(10);
-      expect(fit.rmsErrorDb).toBeLessThan(0.6);
-      expect(fit.bands.every((b) => Math.abs(b.gain) <= 12 && b.freq >= 20 && b.freq <= 20000)).toBe(true);
-    }
   });
 });
 

@@ -228,7 +228,7 @@ export async function readHuilianSaved(
   const stored = await s.hl.readCustomEq().catch(() => null);
   if (!stored) return { saved: null, preGainDb: 0 };
   const bands = stored.bands.map((b): EqBand => ({ ...b, type: typeof b.type === "string" ? b.type : "peaking" }));
-  return { saved: { bands, coefs: null, sig: bandsSig(bands, params), levelDb: 0 }, preGainDb: stored.preGain };
+  return { saved: { bands, coefs: null, sig: bandsSig(bands, params) }, preGainDb: stored.preGain };
 }
 
 export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
