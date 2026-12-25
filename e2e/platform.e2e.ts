@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { gzipSync } from "node:zlib";
 import type { Browser, BrowserContext, BrowserContextOptions, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { EN } from "../src/i18n/en";
 import { connected, launchBrowser, type Demo } from "./harness";
 import { PagesServer, builtRelease, mainScript, nextRelease, type Release } from "./pages-server";
 
@@ -219,7 +220,11 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
     const page = await newPage({ locale });
     await page.goto(server.base);
     await connectButton(page).waitFor();
-    const bareKeys = async () => (await page.locator("body").innerText()).match(/\b[a-z]+[a-z0-9]*\.[a-z]\w+/gi) ?? [];
+    // A text that is not there yet would show as its key.
+    const bareKeys = async () => {
+      const shown = (await page.locator("#root").textContent())!;
+      return Object.keys(EN).filter((key) => shown.includes(key));
+    };
     expect(await bareKeys()).toEqual([]);
     // Everything that can be said about a connection that fails, too.
     await page.evaluate(() => {
@@ -228,11 +233,8 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
       };
       Object.defineProperty(navigator, "serial", { value: { requestPort, getPorts: async () => [] } });
     });
-    const copy = page.locator(".studio-copy");
-    const before = await copy.innerText();
     await connectButton(page).click();
-    // The explanation is longer than what it takes the place of.
-    await until(async () => (await copy.innerText()).length > before.length + 100, true);
+    await page.locator(".studio-copy .notice").first().waitFor();
     await page.locator("header [aria-haspopup]").last().click();
     await page.getByRole("menuitem").first().waitFor();
     expect(await bareKeys()).toEqual([]);
