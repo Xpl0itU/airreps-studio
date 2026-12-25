@@ -445,6 +445,7 @@ describe("questions", () => {
 
   it("shows the whole answer to the lowest question on the screen", async () => {
     const { page, close } = await openStudio({ ...PHONE, tab: "help/problems" });
+    await page.locator("main details").first().waitFor();
     const bar = (await page.locator(".mobile-tabbar").boundingBox())!.y;
     const lowest = page.locator(
       `#${await page.locator("main details").evaluateAll(
