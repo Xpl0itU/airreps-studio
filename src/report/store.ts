@@ -16,6 +16,8 @@ export interface ReportOpenRequest {
    * the report this one adds to.
    */
   message?: string;
+  /** First words for the report, for a button that knows what it is about. Can be changed. */
+  description?: string;
 }
 
 export interface ReportUiState {
