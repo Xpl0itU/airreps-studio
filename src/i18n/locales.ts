@@ -19,6 +19,11 @@ export const LOCALES = {
     htmlLang: "zh-CN",
     load: () => import("./zh").then((m) => m.ZH),
   },
+  es: {
+    name: "Español",
+    htmlLang: "es",
+    load: () => import("./es").then((m) => m.ES),
+  },
 } as const satisfies Record<string, LocaleInfo>;
 
 export type Locale = keyof typeof LOCALES;

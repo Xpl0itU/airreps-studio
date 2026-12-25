@@ -267,8 +267,8 @@ export function Segmented<T extends string | number>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending]);
   // Where the marker stands. On a phone the options of a `tall` one are as wide as their words
-  // need: "Transparency" gets the room that "Off" leaves.
-  const words = options.map((o) => o.label.length + 6);
+  // need: "Transparency" gets the room that "Off" leaves. Two words may stand on two lines.
+  const words = options.map(({ label }) => Math.max(label.length / 2, ...label.split(" ").map((w) => w.length)) + 6);
   const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
   const places = {
     "--from": at / options.length,
