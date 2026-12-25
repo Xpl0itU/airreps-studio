@@ -28,7 +28,7 @@ describe("asking a tester for the result later", () => {
 
   it("is stored after both ways to finish an update, asked on Home and cleared once sent", () => {
     const tab = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
-    expect(tab.match(/await commit\(\);\n\s+if \(testerBuild && yfy\??\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(2);
+    expect(tab.match(/await (?:commit\(\)|installUpdate\([^)]*\));\n\s+if \(testerBuild && yfy\??\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(2);
     // In the shell, so that it is asked without earbuds too: they restart after an update.
     expect(fs.readFileSync("src/App.tsx", "utf8")).toMatch(/<AttentionSlot \/>[\s\S]*<TabPanel \/>/);
     expect(fs.readFileSync("src/report/ReportForm.tsx", "utf8")).toContain(
