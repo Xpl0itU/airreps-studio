@@ -1,4 +1,5 @@
 import type { DeviceView } from "../deviceView";
+import type { Together } from "../home/pair";
 import type { I18nContextValue, MessageKey } from "../i18n";
 import { modelLabel } from "./modelLabel";
 
@@ -35,7 +36,7 @@ export function shortSerial(serial: string): string {
 
 export function qcCardContent(
   view: DeviceView,
-  opts: { showSerial: boolean; when: Date; checked?: string | null; locale?: string },
+  opts: { showSerial: boolean; when: Date; together: Together; checked?: string | null; locale?: string },
   t: I18nContextValue["t"],
 ): QcCardContent {
   const { battery: b, isDemo: demo } = view;
@@ -44,8 +45,9 @@ export function qcCardContent(
     { label: t("identity.chip"), value: view.chipLabel },
   ];
   if (view.buildDate) rows.push({ label: t("identity.built"), value: view.buildDate });
-  if (!view.singleUnit && !view.linkGuessed) {
-    rows.push({ label: t("qc.link"), value: t(view.linked ? "qc.linked" : "qc.notLinked") });
+  const { together } = opts;
+  if (together !== "single" && together !== "unknown") {
+    rows.push({ label: t("qc.link"), value: t(together === "both" ? "qc.linked" : "qc.notLinked") });
   }
   if (view.serial) {
     rows.push({
@@ -77,7 +79,8 @@ export function qcCardContent(
     demo,
     rows,
     battery,
-    checked: opts.checked ?? null,
+    // Both passed the check. The card is about now, and now one of them may not answer.
+    checked: together === "both" || together === "single" ? (opts.checked ?? null) : null,
     footer: t(demo ? "qc.footerDemo" : "qc.footer", { date }),
     fileName: cardFileName(model, opts.when),
   };
