@@ -1512,6 +1512,8 @@ export const EN = {
     "Checks FlyCC’s live server for official builds matching {project} (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).",
   "firmware.officialNewerIosHint":
     "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. Press “Check official update” to get it.",
+  "firmware.officialWipesSounds":
+    "Studio doesn’t install updates on this model for now. An update erases the chimes and all other sounds on these earbuds, and Studio can’t put them back yet. Your earbuds keep working as they are.",
   "firmware.officialUpdateAvailable": "Official update available",
   "firmware.officialServerChecked": "Official server checked",
   "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
