@@ -1,0 +1,17 @@
+#!/bin/bash
+# libunicorn C-core PGO wrapper (Task GS phase 0): one
+# wrapper path for both PGO passes, phase selected by
+# AE2RUN_PGO_PHASE (gen|use). A single path matters:
+# CMake refuses a compiler change inside an existing
+# build dir, and the gen->use transition must not trip
+# it. Profile data lives in the crate's target/pgo-data;
+# gcc keys .gcda by object path, so both passes build in
+# the same target dir. The -use phase carries
+# -fprofile-correction plus the missing-profile
+# demotions RESULTS-GR found necessary (QEMU's configure
+# probes compile with -Werror).
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+if [ "$AE2RUN_PGO_PHASE" = "use" ]; then
+  exec /usr/bin/cc "$@" -O3 -march=native -fprofile-use="$DIR/target/pgo-data" -fprofile-correction -Wno-error=missing-profile -Wno-missing-profile
+fi
+exec /usr/bin/cc "$@" -O3 -march=native -fprofile-generate="$DIR/target/pgo-data"

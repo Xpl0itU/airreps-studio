@@ -1,7 +1,0 @@
-#!/bin/bash
-# PGO pass 1 (instrumented): see cc-native for why a
-# wrapper. Profile data lives in the crate's
-# target/pgo-data; gcc keys .gcda files by object path,
-# so pass 2 MUST build in the same target dir.
-DIR=$(cd "$(dirname "$0")/.." && pwd)
-exec /usr/bin/cc "$@" -O3 -march=native -fprofile-generate="$DIR/target/pgo-data"
