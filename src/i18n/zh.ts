@@ -400,18 +400,18 @@ export const ZH: Record<MessageKey, string> = {
   // Models Drawer
   "models.title": "支持机型列表",
   "models.intro":
-    "连接时 AirReps Studio 会自动识别芯片方案；未通过协议握手的耳机绝不会被写入任何数据。",
+    "连接后，Studio 会自动识别以下机型。对于无法识别的耳机，Studio 不会更改任何内容。",
   "models.statusSupported": "已支持",
   "models.statusBeta": "测试版",
   "models.statusPlanned": "即将支持",
   "models.capPopup": "iOS 弹窗",
-  "models.capSerial": "序列号读写",
+  "models.capSerial": "序列号",
   "models.capEq": "10 段均衡器",
   "models.capEqSome": "10 段均衡器（部分固件）",
-  "models.capMultipoint": "一拖二",
+  "models.capMultipoint": "同时连接两台设备",
   "models.capAnc": "降噪控制",
   "models.capStem": "耳柄手势",
-  "models.capFota": "固件刷机 (FOTA)",
+  "models.capFota": "固件更新",
   "models.capFindMe": "查找耳机",
   "models.groupTbBlurb":
     "洛达 RACE 协议悦虎 (YFY) 固件 · 需响应 0x2100 设置通道",
@@ -422,7 +422,7 @@ export const ZH: Record<MessageKey, string> = {
   "models.groupBtBlurb":
     "SPP 0x1101 上运行中科蓝讯调试协议 · 实时 EQ、降噪增益微调、通话麦克风与双耳 OTA",
   "models.footerNote":
-    "有其他机型需要适配？机型数据均配置在 models.ts 中，欢迎附上固件版本和高级实验室的数据包日志前往 GitHub 提交 PR。",
+    "没有您的机型？请先尝试连接，然后点按“反馈问题”，告诉我们您的耳机型号。反馈中会包含耳机提供给 Studio 的信息。",
 
   // QC Card Modal
   "qc.title": "导出 QC 质检卡",

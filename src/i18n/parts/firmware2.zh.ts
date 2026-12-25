@@ -188,7 +188,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.hr.item.icon": "iPhone 上的充电仓图片",
   "fw.hr.item.eq": "均衡器开关",
 
-  "fw.huilian.riskTitle": "风险高于其他型号",
+  "fw.huilian.riskTitle": "实验性功能，风险高于其他型号",
   "fw.huilian.risk":
     "这款耳机没有空间存放第二份固件。新版本会在写入时直接替换旧版本，并且两只耳机依次进行。文件错误、连接中断或电量耗尽都可能使耳机失去可用的固件。",
   "fw.huilian.tip": "请断开耳机与所有其他设备的连接，将两只耳机放在充电仓外，并保持本页面打开，直到两只都完成。",

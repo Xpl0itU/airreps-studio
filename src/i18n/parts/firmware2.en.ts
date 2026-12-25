@@ -204,7 +204,7 @@ export const FIRMWARE2_EN = {
   "fw.hr.item.icon": "case picture on the iPhone",
   "fw.hr.item.eq": "EQ switch",
 
-  "fw.huilian.riskTitle": "Riskier than on other models",
+  "fw.huilian.riskTitle": "Experimental, and riskier than on other models",
   "fw.huilian.risk":
     "These earbuds have no room for a second copy. The new version replaces the old one while it is written, one earbud after the other. The wrong file, a lost connection or an empty battery can leave an earbud without working firmware.",
   "fw.huilian.tip":

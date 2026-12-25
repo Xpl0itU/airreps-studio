@@ -107,7 +107,7 @@ export function FailedScreen({
           category="firmware"
           message={textOf(t, failure.error)}
           variant="link"
-          className="justify-self-center"
+          className="min-h-10 justify-self-center"
         />
       )}
     </div>

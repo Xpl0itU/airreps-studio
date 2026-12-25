@@ -87,7 +87,7 @@ export function MakerServerPage({
         )}
         {maker.canAsk && (
           <Button
-            variant={canGet ? "ghost" : "primary"}
+            variant={canGet ? "ghost" : answer ? "secondary" : "primary"}
             icon={answer ? RefreshCw : undefined}
             loading={asking}
             disabled={fotaLock || asking || downloading !== null}

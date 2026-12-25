@@ -414,18 +414,18 @@ export const EN = {
   // Models Drawer
   "models.title": "Compatible models",
   "models.intro":
-    "AirReps Studio auto-detects the chipset when you connect. Earbuds that don’t pass their chipset’s handshake are never written to.",
+    "Studio recognises these models when you connect them. It never changes anything on earbuds it does not recognise.",
   "models.statusSupported": "Supported",
   "models.statusBeta": "Beta",
   "models.statusPlanned": "Coming soon",
   "models.capPopup": "iOS popup",
-  "models.capSerial": "Serial",
+  "models.capSerial": "Serial number",
   "models.capEq": "10-band EQ",
   "models.capEqSome": "10-band EQ (some firmware)",
-  "models.capMultipoint": "Multipoint",
+  "models.capMultipoint": "Two devices at once",
   "models.capAnc": "Noise control",
-  "models.capStem": "Stem remap",
-  "models.capFota": "Firmware (FOTA)",
+  "models.capStem": "Stem gestures",
+  "models.capFota": "Firmware updates",
   "models.capFindMe": "Find My Buds",
   "models.groupTbBlurb":
     "YFY firmware over Airoha RACE · must answer the 0x2100 settings channel",
@@ -436,7 +436,7 @@ export const EN = {
   "models.groupBtBlurb":
     "Bluetrum debug protocol over SPP 0x1101 · live EQ, ANC trims, call mic & dual-bud OTA",
   "models.footerNote":
-    "Have a different model? Model support is plain data in models.ts. Open a pull request on the GitHub repo with your firmware version and a packet log from the Lab tab.",
+    "Is your model missing? Try to connect it, then choose “Report a problem” and tell us which one you have. The report includes what your earbuds told Studio.",
 
   // QC Card Modal
   "qc.title": "Share QC Card",

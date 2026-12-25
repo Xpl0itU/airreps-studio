@@ -22,15 +22,18 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
 /** Known limits of a catalog build, always visible and never truncated. */
 export function FirmwareAdvisories({
   advisories,
+  inNotice = false,
   className,
 }: {
   advisories: FirmwareAdvisory[] | undefined;
+  /** The notice around it has the warning sign already. */
+  inNotice?: boolean;
   className?: string;
 }) {
   const { t } = useI18n();
   if (!advisories?.length) return null;
   return (
-    <ul className={cx("space-y-1 text-[12px] leading-snug", className)}>
+    <ul className={cx("space-y-1", inNotice ? "leading-relaxed" : "text-[12px] leading-snug", className)}>
       {advisories.map((a) => (
         <li
           key={a}
@@ -39,7 +42,7 @@ export function FirmwareAdvisories({
             INFO_FIRMWARE_ADVISORIES.has(a) ? "text-ink-2" : "text-warn",
           )}
         >
-          {!INFO_FIRMWARE_ADVISORIES.has(a) && (
+          {!inNotice && !INFO_FIRMWARE_ADVISORIES.has(a) && (
             <TriangleAlert size={12} className="mt-[2px] flex-none" />
           )}
           <span>{t(ADVISORY_KEYS[a])}</span>

@@ -62,7 +62,7 @@ export function TbExtras({ tb }: { tb: TbFlasher }) {
     <>
       {limits.length > 0 && (
         <Warning title={t("firmware.advisoryBeforeFlash")}>
-          <FirmwareAdvisories advisories={limits} className="mt-1" />
+          <FirmwareAdvisories advisories={limits} inNotice className="mt-1" />
         </Warning>
       )}
       {tb.pkg?.nvdmIncompatible && <Warning>{t("firmware.nvdmWarning")}</Warning>}
