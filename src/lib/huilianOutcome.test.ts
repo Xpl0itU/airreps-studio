@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { HuilianClient, HuilianDemoTransport } from "./huilian";
 import {
   HUILIAN_OTA_CMD,
@@ -112,6 +112,16 @@ describe("what a stopped Huilian update means for the earbud", () => {
     const dropped = await setUp();
     dropped.earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.ENTER, when: "after" };
     await expect(dropped.flash()).rejects.toEqual(saying("flash.linkDropped"));
+  });
+
+  it("blames the link, not the battery, when it drops while Studio checks the earbuds", async () => {
+    const { client, earbud, flash } = await setUp();
+    vi.spyOn(client, "sendHex").mockImplementation(async () => {
+      await earbud.close();
+      throw new Error("GATT server is disconnected.");
+    });
+    await expect(flash()).rejects.toEqual(saying("flash.linkDropped", "preflight"));
+    expect(earbud.sent).toEqual([]);
   });
 
   it("nothing was written when the update is cancelled right before the prepare command", async () => {

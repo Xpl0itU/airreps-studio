@@ -1887,6 +1887,8 @@ export async function flashHuilianOta(
     minBatteryPercent,
   });
   if (!preflight.ok) {
+    // Without a link every check comes back empty, which would read as a battery fault.
+    if (!client.transport.connected) throw stopped("linkDropped", "preflight: not connected");
     throw refusalError(preflight.refusals[0]);
   }
   // Left behind by an update that was cut off: stopping now does not make it whole.
