@@ -54,6 +54,7 @@ import {
   isCatalogEntryCompatible,
   parseFlyccFotaManifest,
   parseFotaPackage,
+  updateWipesSounds,
 } from "./fota";
 import {
   HuilianClient,
@@ -644,6 +645,19 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       }),
     ).rejects.toEqual(saying("flash.model.wrong"));
     await race.close();
+  });
+
+  it("never takes small earbuds for an AirPods Max with the same number", () => {
+    // Both numbers are real: the maker has an S230 and an H230 project.
+    expect(extractProjectCode("130.6.230.10")).toBe("S230");
+    expect(extractProjectCode("152.6.230.5")).toBe("H230");
+    expect(extractProjectCode("152.6.20.126")).toBe("H20");
+    expect(extractProjectCode("152.6.22.131")).toBe("H22");
+    expect(extractProjectCode("31.6.25.13")).toBe("H25");
+    expect(extractProjectCode("130.6.25.10")).toBe("S25");
+    const wrong = checkFotaProjectMatch("130.6.230.10", "152.6.230.5");
+    expect(wrong.ok).toBe(false);
+    expect(updateWipesSounds(wrong.deviceProject)).toBe(true);
   });
 
   it("computes FlyCC's bit-reversed page CRC-8 (com.airoha.libutils.CRC8)", () => {

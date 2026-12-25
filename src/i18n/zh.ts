@@ -838,7 +838,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterOne":
-    "实验版：目前只有一位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
+    "实验版：目前只有一两位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":
@@ -860,7 +860,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.ackText":
     "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
-  "firmware.testerAckOne": "我了解这是目前只有一副真实耳机在使用的实验版，愿意作为测试者刷入。",
+  "firmware.testerAckOne": "我了解这是目前只有几副真实耳机在使用的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerAckMaxFew":

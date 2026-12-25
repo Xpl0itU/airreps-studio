@@ -916,7 +916,7 @@ export const EN = {
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: only one owner has reported on real earbuds so far. The notes say what they found. Help us confirm it.",
+    "Experimental: only one or two owners have reported on real earbuds so far. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
@@ -942,7 +942,7 @@ export const EN = {
   "firmware.testerAck":
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckOne":
-    "I understand this is an experimental build that only one real pair runs so far, and I want to test it.",
+    "I understand this is an experimental build that only a few real pairs run so far, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerAckMaxFew":
