@@ -49,6 +49,7 @@ export const SOUND_EN = {
   "sound.nameTitle": "Name this sound",
   "sound.nameLabel": "Name",
   "sound.nameSave": "Save name",
+  "sound.nameFull": "A name can have {max} characters.",
   "sound.state.saved": "On your earbuds",
   "sound.state.oneSide": "On one earbud only",
   "sound.state.trying": "Trying it out",

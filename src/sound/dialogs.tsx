@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { Button, Modal } from "../components/ui";
 import { useDialog } from "../components/useDialog";
@@ -30,30 +30,28 @@ export function QuestionDialog({ question, answer }: { question: Question | null
   );
 }
 
-/** Asks for a name. `onDone` gets clean text, or an empty string when the field was emptied. */
-export function NameDialog({
-  open,
-  name,
-  onDone,
-  onClose,
-}: {
-  open: boolean;
+interface Naming {
   name: string;
   onDone: (name: string) => void;
   onClose: () => void;
-}) {
+}
+
+/** Asks for a name. `onDone` gets clean text, or an empty string when the field was emptied. */
+export function NameDialog({ open, ...naming }: Naming & { open: boolean }) {
+  // Made anew each time: the field has to hold the name before the dialog selects it.
+  return open && <NameForm {...naming} />;
+}
+
+function NameForm({ name, onDone, onClose }: Naming) {
   const { t } = useI18n();
   const [text, setText] = useState(name);
-  useEffect(() => {
-    if (open) setText(name);
-  }, [open, name]);
   const done = () => {
     onDone(cleanSoundName(text));
     onClose();
   };
   return (
     <Modal
-      open={open}
+      open
       onClose={onClose}
       title={t("sound.nameTitle")}
       width={420}
@@ -85,6 +83,9 @@ export function NameDialog({
           }}
         />
       </label>
+      <p className="mt-2 min-h-[18px] text-[12.5px] leading-snug text-ink-3" role="status">
+        {text.length >= MAX_SOUND_NAME && t("sound.nameFull", { max: MAX_SOUND_NAME })}
+      </p>
     </Modal>
   );
 }

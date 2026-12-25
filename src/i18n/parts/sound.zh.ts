@@ -51,6 +51,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.nameTitle": "给这个声音起名",
   "sound.nameLabel": "名称",
   "sound.nameSave": "保存名称",
+  "sound.nameFull": "名称最多 {max} 个字符。",
   "sound.state.saved": "已在耳机上",
   "sound.state.oneSide": "只在一只耳机上",
   "sound.state.trying": "正在试听",
