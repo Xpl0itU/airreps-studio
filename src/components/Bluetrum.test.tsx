@@ -92,7 +92,7 @@ describe("Bluetrum controls", () => {
   });
 
   it("holds the fine levels back until a mode is on, because they can only be sent with one", async () => {
-    for (const ancMode of [null, "off", "anc"] as const) {
+    for (const ancMode of ["off", "anc"] as const) {
       const s = await demoSession({ settings: { ancMode } });
       for (const id of ["outerMics", "innerMics"]) {
         const slider = setting(s, id).match(/<input type="range"[^>]*>/)?.[0] ?? "";
@@ -101,6 +101,10 @@ describe("Bluetrum controls", () => {
         else expect(slider, id).toMatch(/disabled/);
       }
     }
+    // Before that nobody knows what they are, so no level is shown at all.
+    const unknown = setting(await demoSession(), "outerMics");
+    expect(unknown).toContain(MESSAGES.en["controls2.trimUnknown"]);
+    expect(unknown).not.toMatch(/type="range"| dB/);
   });
 
   it("keeps the microphone values until something changed", async () => {
