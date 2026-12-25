@@ -6,10 +6,10 @@ import {
   isGenericDeviceName,
   parseUserAgent,
   reportOsLabel,
-  sessionIdentifiers,
   toJsonSnapshot,
   type DiagnosticsInput,
 } from "./diagnostics";
+import { sessionIdentifiers } from "./identifiers";
 import { REPORT_LIMITS, REPORT_SCHEMA, validateReportPayload } from "./schema";
 import { SessionLog } from "./sessionLog";
 
@@ -150,6 +150,7 @@ function input(overrides: Partial<DiagnosticsInput> = {}): DiagnosticsInput {
     session: null,
     connecting: null,
     connectError: null,
+    connectFailure: null,
     lastChipset: null,
     bridgeDetected: null,
     fotaLock: false,
@@ -219,9 +220,35 @@ describe("collectDiagnostics with zero device data", () => {
     expect(diagnostics.redaction.masked).toBe(3);
     expectNoIdentifiers(diagnostics);
   });
+
+  it("names how the last attempt ended, and nothing the device said", () => {
+    const failure = (connectFailure: DiagnosticsInput["connectFailure"]) =>
+      collectDiagnostics(input({ connectFailure })).diagnostics.connection.failure;
+    expect(failure(null)).toBeNull();
+    // A closed list leaves no error text, so this is the only trace of it.
+    expect(failure({ transport: "webbluetooth", reason: "picker-dismissed", detail: "", bleScan: "filtered" })).toEqual({
+      transport: "webbluetooth",
+      reason: "picker-dismissed",
+      list: "filtered",
+    });
+    expect(
+      failure({ transport: "webserial", reason: "handshake", detail: `No answer from ${ADDRESS}`, serialEntry: "spp", serialTbOnly: true }),
+    ).toEqual({ transport: "webserial", reason: "handshake", list: "tigerbuilder", entry: "spp" });
+  });
 });
 
 describe("collectDiagnostics with a connected device", () => {
+  it("says whether Apple mode is off only when that was read", () => {
+    const flags = (appleModeOff?: boolean) => {
+      const session = yfySession();
+      Object.assign(session.info, { appleModeOff });
+      return collectDiagnostics(input({ session })).diagnostics.device?.flags;
+    };
+    expect(flags(true)).toMatchObject({ appleModeOff: true });
+    expect(flags(false)).toMatchObject({ appleModeOff: false });
+    expect(flags()).not.toHaveProperty("appleModeOff");
+  });
+
   it.each([false, true])("reports Smart only when the device reports its mode (%s)", (supported) => {
     const session = yfySession();
     Object.assign(session.settings, {

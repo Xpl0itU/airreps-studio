@@ -4,6 +4,7 @@ import {
   Bluetooth,
   Boxes,
   CircleCheck,
+  CircleHelp,
   CircleX,
   Ellipsis,
   FlaskConical,
@@ -25,9 +26,11 @@ import {
 } from "./session";
 import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
-import { AppleModeHint } from "./components/AppleModeHint";
-import { TesterResultReminder } from "./components/TesterResultReminder";
+import { GoalHint } from "./help/GoalHint";
+import { useLiveState } from "./controls/liveState";
+import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, EmptyState, Menu, type IconType } from "./components/ui";
+import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { lazyView, preloadViewsWhenIdle } from "./lazyView";
@@ -48,6 +51,7 @@ const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.Co
 const IdentityTab = lazyView(() => import("./tabs/IdentityTab").then((m) => m.IdentityTab));
 const EqTab = lazyView(() => import("./tabs/EqTab").then((m) => m.EqTab));
 const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab));
+const HelpPages = lazyView(() => import("./help/HelpPages").then((m) => m.HelpPages));
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
 const QcCardModal = lazyView(() => import("./components/QcCard").then((m) => m.QcCardModal));
@@ -59,6 +63,7 @@ const TABS: Record<TabId, { labelKey: MessageKey; icon: IconType; needsDevice: b
   firmware: { labelKey: "tabs.firmware", icon: HardDriveDownload, needsDevice: false },
   identity: { labelKey: "tabs.device", icon: Headphones, needsDevice: true },
   lab: { labelKey: "tabs.lab", icon: FlaskConical, needsDevice: false },
+  help: { labelKey: "help.title", icon: CircleHelp, needsDevice: false },
 };
 
 /** Shared page gutter — wide enough that cards feel substantial on desktop. */
@@ -76,7 +81,7 @@ function useHeaderDevice() {
   const known = left !== null || right !== null || cup !== null;
   const values = view.singleUnit ? [primary ?? left] : [left, right, cup];
   return {
-    name: view.modelName,
+    name: productName(view, t).title,
     demo: session.kind === "demo",
     values: known || primary !== null ? values.map(percent) : [],
     spoken: known
@@ -94,6 +99,7 @@ function MoreMenu() {
       trigger={<Ellipsis size={19} />}
       triggerClassName="icon-btn !size-10"
       items={[
+        { icon: CircleHelp, label: t("help.title"), disabled: fotaLock, onSelect: () => setTab("help") },
         { icon: Boxes, label: t("header.compatibleModels"), onSelect: () => setModelsOpen(true) },
         { icon: FlaskConical, label: t("tabs.lab"), disabled: fotaLock, onSelect: () => setTab("lab") },
         ...(session
@@ -221,7 +227,7 @@ function TabBar() {
             id={`tab-${id}`}
             aria-selected={selected}
             aria-controls={selected ? `panel-${id}` : undefined}
-            tabIndex={selected || (tab === "lab" && id === "home") ? 0 : -1}
+            tabIndex={selected || (!MAIN_TAB_IDS.includes(tab) && id === "home") ? 0 : -1}
             className={cx("tab cursor-pointer", item.needsDevice && !session && !selected && "opacity-60", frozen && "cursor-not-allowed !opacity-40")}
             disabled={frozen}
             title={frozen ? t("tabs.fotaLockHint") : undefined}
@@ -311,13 +317,15 @@ function TabPanel() {
           <EqTab />
         ) : tab === "firmware" ? (
           <FirmwareTab />
+        ) : tab === "help" ? (
+          <HelpPages />
         ) : (
           <LabTab />
         )}
       </>
     );
   }
-  const inTabs = tab !== "lab";
+  const inTabs = MAIN_TAB_IDS.includes(tab);
   return (
     <div
       role={inTabs ? "tabpanel" : undefined}
@@ -419,6 +427,7 @@ function Shell() {
     patchInfo,
   } = useSession();
   const { t } = useI18n();
+  useLiveState();
   const mcpStateRef = useRef({
     session,
     fotaLock,
@@ -456,8 +465,8 @@ function Shell() {
       <Header />
       <div className="overflow-x-clip">
         <main className={cx(SHELL, "grid grid-cols-1 gap-3 pb-12 sm:gap-5", !start && "pt-3 sm:pt-6")}>
-          <TesterResultReminder />
-          {session && <AppleModeHint />}
+          <GoalHint />
+          <AttentionSlot />
           <TabPanel />
         </main>
       </div>

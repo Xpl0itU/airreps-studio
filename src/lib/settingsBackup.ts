@@ -1042,7 +1042,8 @@ async function restoreSettings(
     }
     if (ancRuntimeGain) {
       await run(named("ANC / Transparency gain trim", "flash.setting.ancGain"), async () => {
-        const now = await readAncRuntimeGain(race);
+        // No record: nothing has trimmed the gain on this firmware.
+        const now = (await readAncRuntimeGain(race)) ?? { ancGainDb: 0, passthruGainDb: 0 };
         return Math.abs(now.ancGainDb - ancRuntimeGain.ancGainDb) < 0.05 &&
           Math.abs(now.passthruGainDb - ancRuntimeGain.passthruGainDb) < 0.05
           ? "unchanged"

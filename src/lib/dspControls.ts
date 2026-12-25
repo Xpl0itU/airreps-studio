@@ -489,15 +489,15 @@ export function parseAncRuntimeGainResponse(payload: Uint8Array): {
   };
 }
 
-/** Read persisted ANC & Transparency runtime gains from `NVKEY 0xE1E0`. */
+/**
+ * Read persisted ANC & Transparency runtime gains from `NVKEY 0xE1E0`. Null when the earbuds
+ * have no such record, or one with another chip's layout: `setAncRuntimeGain` refuses both.
+ */
 export async function readAncRuntimeGain(
   race: RaceClient,
-): Promise<AncRuntimeGain> {
+): Promise<AncRuntimeGain | null> {
   const raw = await race.readNvkey(NVKEY_ANC_STATUS, 1500);
-  if (!raw || raw.length < 8) {
-    return parseAncRuntimeGain(DEFAULT_ANC_STATUS_RAW);
-  }
-  return parseAncRuntimeGain(raw);
+  return raw && isAb157xAncStatusLayout(raw) ? parseAncRuntimeGain(raw) : null;
 }
 
 /**

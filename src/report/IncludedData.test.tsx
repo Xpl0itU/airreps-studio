@@ -1,0 +1,34 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
+import { IncludedData } from "./IncludedData";
+import type { ReportDiagnostics } from "./schema";
+import { sampleConnectedReport } from "./testFixtures";
+
+/** What someone reads before they open the details. */
+function closedView(extra: Partial<ReportDiagnostics>) {
+  const payload = sampleConnectedReport();
+  return renderToStaticMarkup(
+    <I18nProvider initialLocale="en">
+      <IncludedData payload={{ ...payload, diagnostics: { ...payload.diagnostics, ...extra } }} />
+    </I18nProvider>,
+  );
+}
+
+describe("what is sent along", () => {
+  it("names battery and error messages without being asked", () => {
+    const html = closedView({});
+    expect(html).toMatch(/error messages/);
+    expect(html).toMatch(/battery/);
+    expect(html).not.toContain("iPhone identity check");
+    expect(html).not.toContain("Max memory check");
+  });
+
+  it("never tucks away the result of a check", () => {
+    const identityCheck = { verdict: "ok" } as ReportDiagnostics["identityCheck"];
+    const maxLayout = { ok: false } as ReportDiagnostics["maxLayout"];
+    const html = closedView({ identityCheck, maxLayout });
+    expect(html).toContain("which details are stored and how long each is");
+    expect(html).toContain("also its first bytes");
+  });
+});

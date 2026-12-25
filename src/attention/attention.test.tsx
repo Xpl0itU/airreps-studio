@@ -1,0 +1,169 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describeSession } from "../deviceView";
+import { I18nProvider } from "../i18n";
+import type { Session, YfySession } from "../session";
+import { huilianDemo, tigerBuilderDemo } from "../testing/demo";
+import { MESSAGES } from "../testing/messages";
+import { COMMUNITY_FIRMWARES } from "../lib/models";
+import { attentionFor, type AttentionFacts } from "./attention";
+import { AttentionSlot, shortBuildName } from "./AttentionSlot";
+
+const studio = vi.hoisted(() => ({
+  session: null as unknown,
+  tab: "home",
+  fotaLock: false,
+  setTab: () => {},
+  act: async () => undefined,
+}));
+vi.mock("../session", () => ({
+  useSession: () => studio,
+  asHl: (s: unknown) => s,
+  asYfy: (s: unknown) => s,
+}));
+
+const S705 = "V310.1.705.59.ULTRA.v1.7.0";
+
+const facts = (session: Session | null, more: Partial<AttentionFacts> = {}): AttentionFacts => ({
+  session,
+  view: session && describeSession(session),
+  huilian: null,
+  settingsReset: false,
+  appleModeDismissed: false,
+  testerBuild: false,
+  news: false,
+  fotaLock: false,
+  putAway: new Set(),
+  ...more,
+});
+async function tigerBuilder(info: Partial<YfySession["info"]> = {}): Promise<YfySession> {
+  const { session } = await tigerBuilderDemo();
+  return { ...session, info: { ...session.info, ...info } };
+}
+
+describe("what asks for attention", () => {
+  it("is nothing when nothing is wrong", async () => {
+    expect(attentionFor(facts(await tigerBuilder()))).toEqual([]);
+    expect(attentionFor(facts((await huilianDemo()).session))).toEqual([]);
+    expect(attentionFor(facts(null))).toEqual([]);
+  });
+
+  it("puts what can break the earbuds before what is only useful", async () => {
+    const { session } = await huilianDemo();
+    session.info = { ...session.info, rightConnected: false, batteryLeft: 9 };
+    const huilian = { inOtaMode: true, versionMismatch: true, singleBudOnly: true };
+    const all = facts(session, { huilian, settingsReset: true, testerBuild: true, news: true });
+    expect(attentionFor(all)).toEqual([
+      "unfinishedUpdate",
+      "differentFirmware",
+      "settingsReset",
+      "earbudMissing",
+      "lowBattery",
+      "testerResult",
+      "news",
+    ]);
+    expect(attentionFor({ ...all, putAway: new Set(["lowBattery"]) })).not.toContain("lowBattery");
+    // Nothing gets in the way while firmware is written.
+    expect(attentionFor({ ...all, fotaLock: true })).toEqual([]);
+  });
+
+  it("says that an earbud is missing only when the earbuds said so", async () => {
+    const { session } = await huilianDemo();
+    const single = { inOtaMode: false, versionMismatch: false, singleBudOnly: true };
+    session.info = { ...session.info, leftConnected: false, rightConnected: false };
+    expect(attentionFor(facts(session))).toEqual([]);
+    expect(attentionFor(facts(session, { huilian: single }))).toEqual(["earbudMissing"]);
+    // They have both come back since Studio asked.
+    session.info = { ...session.info, leftConnected: true, rightConnected: true };
+    expect(attentionFor(facts(session, { huilian: single }))).toEqual([]);
+  });
+
+  it("says it of TigerBuilder earbuds as long as their battery report does, and can be told to stop", async () => {
+    const one = await tigerBuilder({ batteryLeft: null });
+    expect(attentionFor(facts(one))).toEqual(["earbudMissing"]);
+    expect(attentionFor(facts(one, { putAway: new Set(["earbudMissing"]) }))).toEqual([]);
+    // Not found while connecting, but reported since.
+    expect(attentionFor(facts(await tigerBuilder({ peer: null })))).toEqual([]);
+  });
+
+  it("leaves a low battery alone while it charges", async () => {
+    const low = await tigerBuilder({ batteryLeft: 12, batteryCharging: { left: false, right: false, case: null } });
+    expect(attentionFor(facts(low))).toEqual(["lowBattery"]);
+    const charging = await tigerBuilder({ batteryLeft: 12, batteryCharging: { left: true, right: false, case: null } });
+    expect(attentionFor(facts(charging))).toEqual([]);
+  });
+
+  it("brings up Apple mode only where it is off and the identity check can switch it on", async () => {
+    const asks = async (firmwareVersion: string, appleModeOff: boolean | undefined, more = {}) =>
+      attentionFor(facts(await tigerBuilder({ firmwareVersion, appleModeOff }), more)).includes("appleMode");
+    for (const v of [S705, "V310.1.865.10.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0"]) {
+      expect(await asks(v, true), v).toBe(true);
+    }
+    for (const [v, off] of [
+      [S705, false],
+      [S705, undefined],
+      ["V310.1.705.59", true],
+      ["V310.1.705.59.ULTRA.v1.5.0", true],
+      ["V310.1.865.10", true],
+      ["V310.1.605.27", true],
+    ] as const) {
+      expect(await asks(v, off), `${v} ${off}`).toBe(false);
+    }
+    expect(await asks(S705, true, { appleModeDismissed: true })).toBe(false);
+  });
+});
+
+describe("the notice on Home", () => {
+  const render = (locale: "en" | "zh" = "en") =>
+    renderToStaticMarkup(
+      <I18nProvider initialLocale={locale}>
+        <AttentionSlot />
+      </I18nProvider>,
+    );
+  beforeEach(() => void (studio.tab = "home"));
+
+  it("shows the most important one, and that there are more", async () => {
+    studio.session = await tigerBuilder({
+      firmwareVersion: S705,
+      appleModeOff: true,
+      batteryLeft: 12,
+      batteryCharging: { left: false, right: false, case: null },
+    });
+    for (const locale of ["en", "zh"] as const) {
+      const html = render(locale);
+      expect(html.match(/data-attention="\w+"/g)).toEqual(['data-attention="lowBattery"']);
+      expect(html).toContain(MESSAGES[locale]["home.attention.more"].replace("{count}", "1"));
+    }
+  });
+
+  it("names a test build by the words people know", () => {
+    expect(shortBuildName("V1.2.3 (ULTRA v1.8.0 · Test 1)")).toBe("ULTRA v1.8.0 · Test 1");
+    expect(shortBuildName("V1.2.3")).toBe("V1.2.3");
+    for (const { version } of COMMUNITY_FIRMWARES.filter((f) => f.tester)) {
+      expect(shortBuildName(version).length, version).toBeLessThan(50);
+    }
+  });
+
+  it("stays on Home", async () => {
+    studio.session = await tigerBuilder({ firmwareVersion: S705, appleModeOff: true });
+    expect(render()).toContain(MESSAGES.en["appleModeHint.title"]);
+    studio.tab = "controls";
+    expect(render()).toBe("");
+  });
+});
+
+describe("Apple mode on the connected earbud", () => {
+  it("is off without the stored key, and not known when nobody answered", async () => {
+    const read = async (stored: number | null, silent = false) => {
+      const { session, transport } = await tigerBuilderDemo("705.59-ultra");
+      if (stored === null) transport.nvkeys.delete(0xfb00);
+      else transport.nvkeys.set(0xfb00, new Uint8Array([stored]));
+      if (silent) transport.silentNvkeyReads.add(0xfb00);
+      return (await session.yfy.handshakeAndRead()).info.appleModeOff;
+    };
+    expect(await read(1)).toBe(false);
+    expect(await read(0)).toBe(true);
+    expect(await read(null)).toBe(true);
+    expect(await read(0, true)).toBeUndefined();
+  });
+});

@@ -11,16 +11,13 @@ import type { HostOs } from "../lib/connectGuidance";
 import type { BudIdentity, IphoneIdentityResult } from "../lib/iphoneIdentity";
 import type { HrRaceProbeSummary } from "../hrRaceProbeStore";
 import type { MaxLayoutRecord } from "../maxLayoutStore";
-import type { Chipset, Session } from "../session";
-import {
-  REDACTION_VERSION,
-  Redactor,
-  isGenericDeviceName,
-  type KnownIdentifiers,
-} from "./redact";
+import type { Chipset, ConnectFailure, Session } from "../session";
+import { sessionIdentifiers } from "./identifiers";
+import { REDACTION_VERSION, Redactor, isGenericDeviceName } from "./redact";
 import {
   REPORT_LIMITS,
   type JsonValue,
+  type ReportConnectFailure,
   type ReportDevice,
   type ReportDiagnostics,
   type ReportIdentityBud,
@@ -52,6 +49,8 @@ export interface DiagnosticsInput {
   session: Session | null;
   connecting: string | null;
   connectError: string | null;
+  /** The last attempt that did not lead to a connection, also when the list was just closed. */
+  connectFailure: ConnectFailure | null;
   lastChipset: Chipset | null;
   bridgeDetected: { version: string; deviceCount: number } | null;
   fotaLock: boolean;
@@ -148,22 +147,6 @@ export function toJsonSnapshot(value: unknown, depth = 0): JsonValue | undefined
   return undefined;
 }
 
-/** Every identifier the current session exposes, for the known-value masking layer. */
-export function sessionIdentifiers(session: Session | null): KnownIdentifiers {
-  const out: KnownIdentifiers = { addresses: [], serials: [], names: [] };
-  if (!session) return out;
-  const info = session.info as unknown as Record<string, unknown>;
-  for (const key of ["serial", "serialLeft", "serialRight"]) {
-    const v = info[key];
-    if (typeof v === "string" && v.trim()) out.serials.push(v.trim());
-  }
-  const address = info.btAddress;
-  if (typeof address === "string" && address.trim()) out.addresses.push(address.trim());
-  const name = info.bluetoothName;
-  if (typeof name === "string" && !isGenericDeviceName(name)) out.names.push(name.trim());
-  return out;
-}
-
 function clip(value: string | null | undefined, max = 200): string | null {
   if (value === null || value === undefined) return null;
   const clean = String(value).trim();
@@ -212,6 +195,8 @@ function describeDevice(
     flags.nameMismatch = i.nameMismatch;
     flags.unpatched86510 = i.isUnpatched86510;
     flags.partnerLinked = Boolean(i.peer);
+    // Absent when it was never read, or the model has no such switch.
+    if (i.appleModeOff !== undefined) flags.appleModeOff = i.appleModeOff;
     flags.batterySource = i.batterySource ?? null;
     flags.airpodsMax = session.settings.isAirPodsMax;
   } else if (session.chipset === "huilian") {
@@ -239,8 +224,11 @@ function describeDevice(
     flags.supportsAnc = i.ancSupported;
     flags.supportsAec = i.aecSupported;
     flags.supportsDrc = i.drcCaps !== null;
-    flags.fotSuperTws = i.fot?.superTws ?? false;
-    flags.twsConnected = i.twsConnected;
+    // Only the firmware info says these, and Studio reads it on the Firmware page.
+    if (i.fot) {
+      flags.fotSuperTws = i.fot.superTws;
+      flags.twsConnected = i.fot.twsConnected;
+    }
   } else {
     const i = session.info;
     firmware.reported = clip(i.firmwareVersion);
@@ -424,6 +412,17 @@ function convertEntry(entry: RawLogEntry, now: number, redactor: Redactor): Repo
   return out;
 }
 
+/** Studio's own classification only: the raw error text is in `lastError`, masked. */
+function describeConnectFailure(failure: ConnectFailure): ReportConnectFailure {
+  const list = failure.bleScan ?? (failure.serialTbOnly ? "tigerbuilder" : undefined);
+  return {
+    transport: failure.transport,
+    reason: failure.reason,
+    ...(list ? { list } : {}),
+    ...(failure.serialEntry ? { entry: failure.serialEntry } : {}),
+  };
+}
+
 /** Build the diagnostics block. Never throws for a missing or half-read device. */
 export function collectDiagnostics(input: DiagnosticsInput): CollectedDiagnostics {
   const now = input.now ?? Date.now();
@@ -505,6 +504,7 @@ export function collectDiagnostics(input: DiagnosticsInput): CollectedDiagnostic
       lastError: input.connectError
         ? redactor.text(input.connectError).slice(0, REPORT_LIMITS.contextMessageMax)
         : null,
+      failure: input.connectFailure ? describeConnectFailure(input.connectFailure) : null,
       lastFamily: input.lastChipset,
       bridge: input.bridgeDetected
         ? {

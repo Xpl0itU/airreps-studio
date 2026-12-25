@@ -167,6 +167,8 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "此文件没有说明适用的型号，因此 Studio 无法确认它是否适合你的耳机（{device}）。没有写入任何内容。",
   "flash.model.wrong":
     "此固件适用于其他型号（{file}），而你的耳机是 {device}。安装后耳机可能无法使用。",
+  "flash.model.wipesSounds":
+    "安装此文件会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。没有写入任何内容。",
   "flash.maxLayout.checking": "正在检查此更新是否适合这款头戴耳机，暂不写入任何内容…",
   "flash.maxLayout.failed": "这款头戴耳机未通过 {version} 的检查。没有写入任何内容。",
   "flash.maxLayout.wrongRoute": "此更新所需的检查无法在这款头戴耳机上运行。没有写入任何内容。",

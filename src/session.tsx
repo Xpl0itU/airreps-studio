@@ -1157,6 +1157,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (msg && !opts.quiet) toast({ tone: "success", title: msg });
         return result;
       } catch (e) {
+        // The link dropped under it. That is said once, not once for every request.
+        if (sessionRef.current?.id !== s.id) return undefined;
         toast({
           tone: "error",
           title: opts.errorTitle ?? tRef.current("session.writeFailed"),
@@ -1213,6 +1215,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           batteryRight: result.right,
           batteryCase: result.case,
           batteryCharging: result.charging,
+          batteryUpdatedAt: Date.now(),
           leftConnected: result.left !== null,
           rightConnected: result.right !== null,
         });
@@ -1232,7 +1235,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         { errorTitle: "Battery read failed" },
       );
       if (snap && previous.id === sessionRef.current?.id) {
-        patchHlInfo(snap);
+        patchHlInfo({ ...snap, batteryUpdatedAt: Date.now() });
       }
       return;
     }
