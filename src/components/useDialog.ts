@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 
 /** Open dialogs, the topmost last. Only that one answers Escape, Tab and the Back button. */
-const open: { close: () => void }[] = [];
+const open: { close: () => void; panel: RefObject<HTMLElement | null> }[] = [];
 
 /** Closes the topmost dialog. False when none is open. Used by the browser's Back button. */
 export function closeTopDialog(): boolean {
@@ -36,7 +36,7 @@ export function useDialog(panel: RefObject<HTMLElement | null>, isOpen: boolean,
 
   useEffect(() => {
     if (!isOpen) return;
-    const me = { close: () => closeRef.current() };
+    const me = { close: () => closeRef.current(), panel };
     const before = document.activeElement as HTMLElement | null;
     open.push(me);
     document.documentElement.dataset.dialog = "open";
@@ -78,4 +78,11 @@ export function useDialog(panel: RefObject<HTMLElement | null>, isOpen: boolean,
       before?.focus?.({ preventScroll: true });
     };
   }, [isOpen, panel]);
+
+  // The button that was pressed can be gone by now, and the page behind picks up a lost focus.
+  useEffect(() => {
+    const root = panel.current;
+    if (!isOpen || !root || open.at(-1)?.panel !== panel || root.contains(document.activeElement)) return;
+    root.focus({ preventScroll: true });
+  });
 }

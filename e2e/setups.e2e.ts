@@ -331,13 +331,19 @@ describe("a setup link", () => {
     });
     await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
     await says(page, /^Connect your earbuds to see what it would change/);
+    // The button makes room for what is going on. The page behind must not pick up the focus.
+    const inSheet = () => sheet(page).evaluate((el) => el.contains(document.activeElement));
     await press(page, "Connect earbuds");
+    await sheet(page).locator(".connect-progress").waitFor();
+    expect(await inSheet()).toBe(true);
     // A closed list leaves the setup where it is, with the help one press away.
     await says(page, "No earbuds were picked");
+    expect(await inSheet()).toBe(true);
     expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
     await fake.set(page, { list: "pick" });
     await press(page, "Connect earbuds");
     await says(page, "What changes");
+    expect(await inSheet()).toBe(true);
     expect(errors).toEqual([]);
     await close();
   });
