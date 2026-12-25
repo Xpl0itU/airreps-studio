@@ -6,6 +6,7 @@ import { FLASH_EN } from "../i18n/parts/flash.en";
 import { FLASH_ZH } from "../i18n/parts/flash.zh";
 
 const ENGINE_FILES = [
+  "afterUpdate",
   "bluetrumFota",
   "dumper",
   "firmwareVerify",
@@ -60,7 +61,12 @@ describe("the texts of the firmware engines", () => {
 
   it("has no text that nobody uses", () => {
     const reached = new Set(used.flatMap(matches));
-    expect(keys.filter((key) => !reached.has(key))).toEqual([]);
+    const src = path.join(__dirname, "..");
+    const screens = (fs.readdirSync(src, { recursive: true }) as string[])
+      .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+      .map((file) => fs.readFileSync(path.join(src, file), "utf8"))
+      .join("\n");
+    expect(keys.filter((key) => !reached.has(key) && !screens.includes(`"${key}"`))).toEqual([]);
   });
 
   it("speaks plainly", () => {

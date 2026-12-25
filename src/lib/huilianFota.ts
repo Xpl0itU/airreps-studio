@@ -350,7 +350,7 @@ export interface HuilianOtaResult {
 /** `connected`: the earbud did not say which side it is. */
 export type HuilianEarbud = "left" | "right" | "both" | "connected";
 
-export function huilianEarbud(side: number): HuilianEarbud {
+function huilianEarbud(side: number): HuilianEarbud {
   if (side === HUILIAN_OTA_SIDE.LEFT) return "left";
   if (side === HUILIAN_OTA_SIDE.RIGHT) return "right";
   if (side === HUILIAN_OTA_SIDE.BOTH) return "both";
