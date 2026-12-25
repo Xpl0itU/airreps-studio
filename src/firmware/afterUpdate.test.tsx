@@ -7,6 +7,7 @@ import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import type { Session } from "../session";
 import { FailedScreen } from "./FailedScreen";
+import { runInstalledCheck } from "./installedCheck";
 import { InstallingScreen } from "./InstallingScreen";
 import { ReceiptScreen } from "./ReceiptScreen";
 import { RestartScreen, restartHelp } from "./RestartScreen";
@@ -62,10 +63,10 @@ const render = (locale: "en" | "zh", node: React.ReactNode) =>
     .replaceAll("&amp;", "&");
 const nothing = () => {};
 const restart = (locale: "en" | "zh", r: FlashRun) => render(locale, <RestartScreen run={r} onLeave={nothing} />);
-const receipt = (locale: "en" | "zh", r: FlashRun) =>
+const receipt = (locale: "en" | "zh", r: FlashRun, on: Session | null = session) =>
   render(
     locale,
-    <ReceiptScreen run={r} session={session} onDone={nothing} onDevice={nothing} onNextEarbud={nothing} onTryAgain={nothing} />,
+    <ReceiptScreen run={r} session={on} onDone={nothing} onDevice={nothing} onNextEarbud={nothing} onTryAgain={nothing} />,
   );
 const back = (version: string | null, patch: Partial<FlashRun> = {}) =>
   run({ phase: "back", after: { sessionId: 2, version }, ...patch });
@@ -118,6 +119,36 @@ describe("the receipt", () => {
     expect(says("V310.1.705.59")).toEqual(["other"]);
     // A sound pack: the number stays, so listening is the only proof.
     expect(says("V310.1.865.8", { result: { ...RESULT, expected: null } })).toEqual(["back"]);
+  });
+
+  it("believes the comparison of what is stored more than an unchanged number", async () => {
+    const ultra = "s865-865.10-ultra";
+    const unsure = MESSAGES.en["fw.receipt.back"];
+    const finished = MESSAGES.en["fw.receipt.finished"];
+    const sent = back("V310.1.865.8", {
+      result: { ...RESULT, expected: null },
+      build: { ...run().build, newSounds: false },
+    });
+    expect(receipt("en", sent)).toContain(MESSAGES.en["fw.receipt.compare"]);
+    const compared = async (id: string, partnerMatchesAgent: boolean | null) => {
+      const answer = { matchedEntry: COMMUNITY_FIRMWARES.find((b) => b.id === id), partnerMatchesAgent };
+      const on = { ...session, yfy: { verifyInstalledFirmware: async () => answer } } as unknown as Session;
+      await runInstalledCheck(on);
+      return receipt("en", sent, on);
+    };
+    expect(await compared(ultra, true)).toContain(finished);
+    expect(await compared(ultra, null)).toContain(finished);
+    // Another build, or only one of the two earbuds.
+    expect(await compared("s865-865.10-official", true)).toContain(unsure);
+    expect(await compared(ultra, false)).toContain(unsure);
+  });
+
+  it("stays when the earbuds are disconnected, without offering what needs them", () => {
+    const old = receipt("en", back("V310.1.865.8"), null);
+    expect(old).toContain(MESSAGES.en["fw.receipt.old"]);
+    expect(old).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(old).toContain(MESSAGES.en["fw.receipt.done"]);
+    expect(old).not.toContain(MESSAGES.en["fw.receipt.check"] + "</");
   });
 
   it("goes on with the other earbud instead of calling a half updated pair finished", () => {

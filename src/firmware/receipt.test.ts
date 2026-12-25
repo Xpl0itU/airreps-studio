@@ -24,5 +24,8 @@ describe("what the reported version proves about an update", () => {
     ["unread", { before, after: null, expected: ultra }],
     // Nothing to compare with: a number alone is no news.
     ["unread", { before: null, after: "261212", expected: null }],
+    // What is stored on the earbuds counts more than any number.
+    ["confirmed", { before: "31.6.505.190", after: "31.6.505.190", expected: "V310.6.505.190", matches: true }],
+    ["same-number", { before: "31.6.505.190", after: "31.6.505.190", expected: "V310.6.505.190", matches: false }],
   ] as const)("%s", (verdict, versions) => expect(judgeUpdate(versions)).toBe(verdict));
 });

@@ -65,7 +65,7 @@ export function UpdateLayer({
             <RestartScreen run={run} onLeave={hideRun} />
           ) : phase === "failed" ? (
             <FailedScreen run={run} session={session} onAgain={onAgain} onAnyway={onAnyway} onDone={hideRun} />
-          ) : session ? (
+          ) : (
             <ReceiptScreen
               run={run}
               session={session}
@@ -77,7 +77,7 @@ export function UpdateLayer({
                 onAgain();
               }}
             />
-          ) : null}
+          )}
         </div>
       </div>
     </div>

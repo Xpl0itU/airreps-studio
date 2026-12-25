@@ -33,7 +33,7 @@ export function useInstalledCheck(session: Session | null): InstalledCheck | nul
       return () => listeners.delete(l);
     },
     () => check,
-    () => null,
+    () => check,
   );
   return current && current.sessionId === session?.id ? current : null;
 }

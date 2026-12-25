@@ -282,6 +282,7 @@ export const FIRMWARE2_EN = {
   "fw.receipt.sameNumber":
     "{name} was sent. Your earbuds show the same version number before and after it, so the number alone cannot confirm it.",
   "fw.receipt.listen": "Listen for the new sounds: they tell you that it worked.",
+  "fw.receipt.compare": "To be sure, tap Check below: Studio then compares what is stored on them.",
   "fw.receipt.unread":
     "{name} was sent. Studio has no version number to compare, so it cannot confirm the update.",
   "fw.receipt.old": "The old version still runs",

@@ -255,6 +255,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.receipt.back": "耳机已恢复连接",
   "fw.receipt.sameNumber": "{name} 已发送。更新前后耳机显示的版本号相同，因此仅凭版本号无法确认。",
   "fw.receipt.listen": "请听一听新的提示音：听到即表示更新成功。",
+  "fw.receipt.compare": "如需确认，请点按下方的“检查”：Studio 会比对耳机内存储的内容。",
   "fw.receipt.unread": "{name} 已发送。Studio 没有可比较的版本号，因此无法确认更新结果。",
   "fw.receipt.old": "仍在运行旧版本",
   "fw.receipt.oldBody": "{name} 已发送，但耳机报告的仍是 {version}。耳机可照常使用，您可以再试一次。",

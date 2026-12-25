@@ -107,7 +107,8 @@ export function ReceiptScreen({
   onTryAgain,
 }: {
   run: FlashRun;
-  session: Session;
+  /** Null once they are disconnected again, for example because a headset went into its case. */
+  session: Session | null;
   onDone: () => void;
   /** The serial number is put back in the Device section. */
   onDevice: () => void;
@@ -120,11 +121,16 @@ export function ReceiptScreen({
   const before = run.device.versionBefore;
   const after = run.after?.version ?? null;
   const next = run.result?.nextSide;
-  const verdict = judgeUpdate({ before, after, expected: run.result?.expected ?? null });
+  const compared = useInstalledCheck(session)?.result ?? null;
+  const matches =
+    run.build.entryId !== null &&
+    compared?.matchedEntry?.id === run.build.entryId &&
+    compared.partnerMatchesAgent !== false;
+  const verdict = judgeUpdate({ before, after, expected: run.result?.expected ?? null, matches });
   const { title, body, tone } = VERDICT[verdict];
   const headset = run.device.units === "headset";
-  const { serial, btName } = describeSession(session);
-  const lostSerial = run.family === "yfy" && identityDrift(loadIdentity(), btName, serial)?.serial;
+  const view = session && describeSession(session);
+  const lostSerial = run.family === "yfy" && view && identityDrift(loadIdentity(), view.btName, view.serial)?.serial;
   const lostCopy =
     run.family === "yfy" && run.link.kind !== "demo" && run.result?.settings.snapshot && !run.result.settings.kept;
   const params = { name: run.build.name, version: after ? shortVersion(after) : "" };
@@ -154,6 +160,8 @@ export function ReceiptScreen({
   }
 
   const confirmed = verdict === "confirmed";
+  const canCompare = !headset && canCheckInstalled(session);
+  const again = verdict === "old" && session !== null;
   return (
     <div className="grid gap-5">
       <div className="grid justify-items-center gap-5 text-center">
@@ -163,8 +171,10 @@ export function ReceiptScreen({
             {t(title)}
           </h1>
           <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">{t(body, params)}</p>
-          {verdict === "same-number" && run.build.newSounds && (
-            <p className="mx-auto mt-2 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">{t("fw.receipt.listen")}</p>
+          {verdict === "same-number" && (run.build.newSounds || (canCompare && !compared)) && (
+            <p className="mx-auto mt-2 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
+              {t(run.build.newSounds ? "fw.receipt.listen" : "fw.receipt.compare")}
+            </p>
           )}
         </div>
       </div>
@@ -182,7 +192,7 @@ export function ReceiptScreen({
             </span>
           </span>
         </Row>
-        {!headset && canCheckInstalled(session) && <SidesRow session={session} />}
+        {canCompare && <SidesRow session={session} />}
         {offer?.name && <Row label={t("fw.receipt.name")}>{t("fw.receipt.nameReset")}</Row>}
         {offer && offer.count > 0 && (
           <Row label={t("fw.receipt.settings")}>{t("fw.receipt.settingsReset", { n: offer.count })}</Row>
@@ -207,7 +217,7 @@ export function ReceiptScreen({
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.receipt.noCopy")}</p>
       )}
       <div className="grid gap-2.5">
-        {verdict === "old" ? (
+        {again ? (
           <Button variant="primary" size="lg" className="w-full" onClick={onTryAgain}>
             {t("fw.fail.again")}
           </Button>
@@ -237,9 +247,9 @@ export function ReceiptScreen({
             </Button>
           </>
         ) : null}
-        {(!offer || verdict === "old") && (
+        {(!offer || again) && (
           <Button
-            variant={verdict === "old" ? "ghost" : "primary"}
+            variant={again ? "ghost" : "primary"}
             size="lg"
             className="w-full"
             onClick={onDone}

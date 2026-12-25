@@ -42,8 +42,9 @@ function useReturn(run: FlashRun | null, session: Session | null) {
   useEffect(() => {
     if (!run) return;
     if (run.phase === "back" && session?.id !== run.after?.sessionId) {
-      // The receipt was for a connection that is gone.
-      clearRun();
+      // The receipt stays when the connection drops, for example because a headset goes into its
+      // case. It ends with the next earbuds, and before a second earbud, which has its own note.
+      if (session || run.result?.nextSide) clearRun();
       return;
     }
     if (run.phase !== "restarting" || !session) return;

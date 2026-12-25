@@ -3,7 +3,7 @@ import { sameVersion } from "./builds";
 
 /**
  * What the reported version says about an update that was sent.
- * - `confirmed`: the earbuds report the new version.
+ * - `confirmed`: the earbuds report the new version, or their memory was compared and holds it.
  * - `changed`: another number than before, for a file whose own number Studio cannot foresee.
  * - `same-number`: this build shows the same number before and after, so it proves nothing.
  * - `old`: this build brings a new number, and the earbuds still report the old one.
@@ -22,8 +22,15 @@ export function expectedVersion(packageVersion: string | null | undefined, sound
   return shownVersionAfterUpdate(packageVersion) ?? packageVersion;
 }
 
-export function judgeUpdate(v: { before: string | null; after: string | null; expected: string | null }): Verdict {
-  const { before, after, expected } = v;
+export function judgeUpdate(v: {
+  before: string | null;
+  after: string | null;
+  expected: string | null;
+  /** The memory of the earbuds was compared with this build, and it is the same. */
+  matches?: boolean;
+}): Verdict {
+  const { before, after, expected, matches } = v;
+  if (matches) return "confirmed";
   if (!after) return "unread";
   if (sameVersion(before, after)) return !expected || sameVersion(after, expected) ? "same-number" : "old";
   if (expected) return sameVersion(after, expected) ? "confirmed" : "other";
