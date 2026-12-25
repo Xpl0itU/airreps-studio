@@ -101,6 +101,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
 
   // 支持的功能
   "setup.cap.renameDesc": "给耳机取一个你想在手机上看到的名字。",
+  "setup.cap.styles": "声音风格",
   "setup.cap.stylesDesc": "选择耳机自带的一种声音。",
 
   // 电量记录

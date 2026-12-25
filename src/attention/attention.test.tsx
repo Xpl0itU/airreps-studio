@@ -182,7 +182,7 @@ describe("the notice on Home", () => {
   it("knows on the next visit what the comparison found on this pair", async () => {
     fakeStorage(vi.stubGlobal);
     const old = { firmwareVersion: "V310.1.865.10", isUnpatched86510: true };
-    const visit = async (id: number, info = old) => ({ ...(await tigerBuilder(info)), id });
+    const visit = async (id: number, info = old) => ({ ...(await tigerBuilder(info)), kind: "webserial" as const, id });
     const patched = COMMUNITY_FIRMWARES.find((f) => f.id === "s865-865.10-patched")!;
     const found = async (session: YfySession, partnerMatchesAgent: boolean) => {
       session.yfy.verifyInstalledFirmware = async () =>
@@ -194,7 +194,7 @@ describe("the notice on Home", () => {
     await found(await visit(903), true);
     expect(lacksPopup(await visit(904))).toBe(false);
     // Another pair may still run the official one.
-    expect(lacksPopup({ ...(await visit(905)), kind: "webserial", info: { ...(await visit(905)).info, serial: "TESTSERIAL9" } })).toBe(true);
+    expect(lacksPopup({ ...(await visit(905)), info: { ...(await visit(905)).info, serial: "TESTSERIAL9" } })).toBe(true);
     vi.unstubAllGlobals();
   });
 

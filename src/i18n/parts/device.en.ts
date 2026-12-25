@@ -99,6 +99,7 @@ export const DEVICE_EN = {
 
   // What this pair supports
   "setup.cap.renameDesc": "Give the earbuds the name you want to see on your phone.",
+  "setup.cap.styles": "Sound styles",
   "setup.cap.stylesDesc": "Choose one of the sounds built into the earbuds.",
 
   // Battery history

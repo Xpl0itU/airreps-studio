@@ -10,6 +10,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useKeepFocus } from "../controls/keepFocus";
 import { describeSession } from "../deviceView";
 import {
   identityCheckStarted,
@@ -492,6 +493,8 @@ export function IPhoneIdentityCard({
   const { t } = useI18n();
   const techNames = useTechNames();
   const result = useIdentityCheck(session.id);
+  // Every button here goes away or switches off once it was pressed.
+  useKeepFocus(".subpage");
 
   const resolvedProject = project ?? describeSession(session).model?.yfyProject ?? null;
   const rules = identityRules(resolvedProject, session.info.firmwareVersion);

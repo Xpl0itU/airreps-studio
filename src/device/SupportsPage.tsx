@@ -7,17 +7,14 @@ import { useReadPlaying } from "../sound/playing";
 import { reachOf } from "../sound/useSound";
 import { capabilitiesForSession, iphoneGaps, withSound, type SupportItem } from "./capabilities";
 
-/**
- * Called what the setting or the page is called that the row opens. `missing`: the name on earbuds
- * without it, where the page is there all the same.
- */
-const TEXT: Record<SupportItem["id"], { title: MessageKey; desc: MessageKey; missing?: MessageKey }> = {
+/** Settings and pages have the names they have where the row leads. */
+const TEXT: Record<SupportItem["id"], { title: MessageKey; desc: MessageKey }> = {
   noise: { title: "controls.noiseControl", desc: "setup.cap.noiseDesc" },
   popup: { title: "controls.popupTitle", desc: "setup.cap.popupDesc" },
   gestures: { title: "controls2.group.touch", desc: "setup.cap.gesturesDesc" },
   inEar: { title: "controls.inEarDetection", desc: "controls.inEarDetectionDesc" },
-  eq: { title: "tabs.sound", desc: "setup.cap.eqDesc", missing: "setup.cap.eq" },
-  styles: { title: "tabs.sound", desc: "setup.cap.stylesDesc" },
+  eq: { title: "setup.cap.eq", desc: "setup.cap.eqDesc" },
+  styles: { title: "setup.cap.styles", desc: "setup.cap.stylesDesc" },
   soundChecking: { title: "tabs.sound", desc: "sound.state.checking" },
   findMe: { title: "home.find.button", desc: "setup.cap.findMeDesc" },
   battery: { title: "device.battery.title", desc: "setup.cap.batteryDesc" },
@@ -57,7 +54,7 @@ export function SupportsPage({ session }: { session: Session }) {
               <ListRow
                 key={id}
                 icon={Minus}
-                title={<span className="text-ink-2">{t(TEXT[id].missing ?? TEXT[id].title)}</span>}
+                title={<span className="text-ink-2">{t(TEXT[id].title)}</span>}
               />
             ))}
           </ListCard>

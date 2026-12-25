@@ -304,7 +304,7 @@ describe("Home and Controls", () => {
     await page.getByRole("heading", { name: "What this pair supports" }).waitFor();
     await page.getByText("The earbuds never send what it waits for.").waitFor();
     // The rows have the names of what they open.
-    expect(await page.locator("main").innerText()).toMatch(/Pause when removed[\s\S]*Sound[\s\S]*Tune to my hearing/);
+    expect(await page.locator("main").innerText()).toMatch(/Pause when removed[\s\S]*Tune to my hearing/);
     await close();
   });
 
