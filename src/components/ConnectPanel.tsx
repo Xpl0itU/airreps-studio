@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Bluetooth,
   ChevronDown,
@@ -64,7 +64,7 @@ function StudioBackdrop() {
 
 /** The three things that decide whether connecting works, right under the button. */
 function BeforeYouConnect() {
-  const { host, support } = useSession();
+  const { host, support, known } = useSession();
   const { t } = useI18n();
   const android = host.os === "android";
   // Over Web Serial the list holds only connected earbuds, so pairing comes first on Android
@@ -76,7 +76,12 @@ function BeforeYouConnect() {
       : ["connect.step1AndroidTitle", "connect.step1AndroidBody"];
   const lines: ReadonlyArray<{ icon: LucideIcon; text: [MessageKey, MessageKey] }> = [
     { icon: android ? Smartphone : Laptop, text: pair },
-    { icon: Headphones, text: ["connect.step2Title", "connect.step2Body"] },
+    {
+      icon: Headphones,
+      text: known?.headset
+        ? ["connect2.headsetOnTitle", "connect2.headsetOnBody"]
+        : ["connect.step2Title", "connect.step2Body"],
+    },
     { icon: Smartphone, text: ["connect.step3Title", android ? "connect.step3AndroidBody" : "connect.step3Body"] },
   ];
   return (
@@ -262,6 +267,15 @@ export function ConnectPanel() {
   const { t } = useI18n();
   const [asking, setAsking] = useState(false);
   const busy = connecting !== null;
+  const actions = useRef<HTMLDivElement>(null);
+  const wasBusy = useRef(false);
+  useEffect(() => {
+    // Cancel is gone together with the attempt. Its place in the page is the button that started it.
+    if (wasBusy.current && !busy && !connectFailure && document.activeElement === document.body) {
+      actions.current?.querySelector("button")?.focus({ preventScroll: true });
+    }
+    wasBusy.current = busy;
+  }, [busy, connectFailure]);
   /** Versions before 2.0 only stored the chipset, so there may be no name to show. */
   const returning = known !== null || lastChipset !== null;
   const here = {
@@ -286,7 +300,7 @@ export function ConnectPanel() {
   };
 
   return (
-    <section className={cx("studio-start", busy && "studio-connecting")} aria-labelledby="studio-headline">
+    <section className={cx("studio-start", (busy || reconnecting) && "studio-connecting")} aria-labelledby="studio-headline">
       <div className="studio-stage">
         <div className="studio-copy">
           <div
@@ -317,7 +331,7 @@ export function ConnectPanel() {
 
           <p className="studio-lead">{t("connect.subtitle")}</p>
 
-          <div className="studio-actions">
+          <div ref={actions} className="studio-actions">
             {route === "get-bluefy" ? (
               <a
                 href={BLUEFY_APP_STORE}
@@ -356,7 +370,7 @@ export function ConnectPanel() {
           {busy && <ConnectProgress />}
 
           {reconnecting && !busy && (
-            <div className="studio-progress">
+            <div className="connect-progress">
               <p role="status">{t("connect2.reconnectingTo", { name: reconnecting.name })}</p>
               <Button size="sm" variant="ghost" onClick={stopReconnecting}>
                 {t("connect2.stop")}

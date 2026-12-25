@@ -12,6 +12,11 @@
   line-height: 1.5;
 }
 
+/* The verdict stands alone in the notice. */
+.notice > .helper:first-child {
+  margin-top: 0;
+}
+
 .helper-icon {
   flex: none;
   display: grid;
@@ -90,6 +95,17 @@
 
 .helper-more[open] summary svg {
   transform: rotate(180deg);
+}
+
+/* One line about what is going on, and the way to stop it. */
+.connect-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-ink-2);
 }
 
 /* In the header while Studio looks for earbuds whose link dropped. */

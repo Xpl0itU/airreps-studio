@@ -328,16 +328,19 @@
 }
 
 /* Under the main action: what is going on, or which earbuds it leads to. */
-.studio-progress,
+.studio-start .connect-progress,
+.studio-known {
+  margin-top: 14px;
+  color: #e4e5ea;
+}
+
 .studio-known {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 40px;
-  margin-top: 14px;
   font-size: 14px;
   line-height: 1.4;
-  color: #e4e5ea;
 }
 
 /* A question before the device list opens. */
@@ -713,7 +716,7 @@
     max-width: 345px;
     margin: 14px auto 0;
   }
-  .studio-progress,
+  .studio-start .connect-progress,
   .studio-known {
     justify-content: center;
   }

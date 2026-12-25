@@ -1,7 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   AudioLines,
-  Bluetooth,
   Boxes,
   CircleCheck,
   CircleX,
@@ -25,10 +24,11 @@ import {
 } from "./session";
 import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
+import { NeedsEarbuds } from "./connect/NeedsEarbuds";
 import { ReconnectPill } from "./connect/ReconnectPill";
 import { AppleModeHint } from "./components/AppleModeHint";
 import { TesterResultReminder } from "./components/TesterResultReminder";
-import { Button, EmptyState, Menu, type IconType } from "./components/ui";
+import { Button, Menu, type IconType } from "./components/ui";
 import { describeSession } from "./deviceView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { lazyView, preloadViewsWhenIdle } from "./lazyView";
@@ -281,26 +281,23 @@ function TabSkeleton() {
 }
 
 function TabPanel() {
-  const { tab, session, setTab, connecting } = useSession();
+  const { tab, session } = useSession();
   const { t } = useI18n();
+  const panel = useRef<HTMLDivElement>(null);
+  // The button that connected them is gone. Go on here instead of from the top of the page.
+  const connection = session && session.kind !== "demo" ? session.id : null;
+  useEffect(() => {
+    if (connection !== null && document.activeElement === document.body) {
+      panel.current?.focus({ preventScroll: true });
+    }
+  }, [connection]);
   const item = TABS[tab];
   const label = t(item.labelKey);
   let content;
   if (tab === "home") {
     content = session ? <HomeTab /> : <ConnectPanel />;
   } else if (item.needsDevice && !session) {
-    content = (
-      <EmptyState
-        icon={item.icon}
-        title={t("tabs.needsDeviceTitle", { tab: label })}
-        body={t("tabs.needsDeviceBody")}
-        action={
-          <Button variant="primary" icon={Bluetooth} loading={connecting !== null} onClick={() => setTab("home")}>
-            {t("connect.connectEarbuds")}
-          </Button>
-        }
-      />
-    );
+    content = <NeedsEarbuds icon={item.icon} section={label} />;
   } else {
     content = (
       <>
@@ -322,11 +319,13 @@ function TabPanel() {
   const inTabs = tab !== "lab";
   return (
     <div
+      ref={panel}
+      tabIndex={-1}
       role={inTabs ? "tabpanel" : undefined}
       id={`panel-${tab}`}
       aria-label={label}
       key={tab}
-      className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5"
+      className="grid min-w-0 grid-cols-1 gap-3 outline-none sm:gap-5"
     >
       <ErrorBoundary resetKey={`${tab} ${session?.id ?? 0}`} connected={!!session && session.kind !== "demo"}>
         <Suspense fallback={<TabSkeleton />}>{content}</Suspense>
