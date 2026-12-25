@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Sheet } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
+import { holdLink } from "./link";
 import { runTitle } from "./outcome";
 import { RunView } from "./RunView";
 import { AskingEarbuds, BrokenSetup, OfflineSetup, SetupPreview } from "./SetupPreview";
@@ -27,6 +28,10 @@ export function SetupSheet() {
     waiting.set(null);
     openSetup(next.source);
   }, [free, next]);
+
+  const link = [next?.source, open && !now ? source : null].find((s) => s?.kind === "link");
+  const held = link?.kind === "link" ? link.text : null;
+  useEffect(() => holdLink(held), [held]);
 
   const title = now ? runTitle(t, now) : setup?.name;
   return (

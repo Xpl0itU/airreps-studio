@@ -8,12 +8,12 @@ import { useMainRoute } from "../connect/useMainRoute";
 import { useReconnectLine } from "../connect/useReconnectLine";
 import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
-import { isIosHost, useSession } from "../session";
+import { useSession } from "../session";
 import { copyLink } from "../sound/share";
 import { ChangeText } from "./ChangeText";
 import { encodeSetup, type NamedValues } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups } from "./library";
-import { setupLink } from "./link";
+import { holdLink, setupLink } from "./link";
 import { chosen, type Change, type LeftOut } from "./plan";
 import { readyById } from "./ready";
 import { apply } from "./run";
@@ -50,8 +50,10 @@ function KeepButton({ setup }: { setup: NamedValues }) {
   }
   const keep = () => {
     const name = keepSetup({ ...setup, shared: true });
-    if (name) setKept(name);
-    else toast({ tone: "warning", title: t("setups.full", { max: MAX_MY_SETUPS }) });
+    if (name) {
+      setKept(name);
+      holdLink(null);
+    } else toast({ tone: "warning", title: t("setups.full", { max: MAX_MY_SETUPS }) });
   };
   return (
     <Button icon={BookmarkPlus} className="btn-wrap !min-h-11 w-full" onClick={keep}>
@@ -131,25 +133,21 @@ function ConnectForSetup({ source, name }: { source: Source; name: string }) {
 /** Without earbuds nobody can say what would change, only what the setup is about. */
 export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }) {
   const { t } = useI18n();
-  const { bleSupport, toast } = useSession();
+  const { toast } = useSession();
+  const { route } = useMainRoute();
   const reconnectLine = useReconnectLine();
   const { name, values } = setup;
+  // Where nothing can be connected, the link has to go to a place that can.
+  const elsewhere = { "get-bluefy": "sound.incomingIphone", none: "setups.otherBrowser" } as const;
+  const why = values && (route === "get-bluefy" || route === "none") ? elsewhere[route] : null;
   return (
     <div className="flex min-h-full flex-col">
       <p className="text-[14px] leading-relaxed text-ink-2">{setup.about}</p>
-      <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{t("setups.sharedOffline")}</p>
+      <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{t(why ?? "setups.sharedOffline")}</p>
       {reconnectLine && (
         <p role="status" className="mt-2 text-[14px] leading-relaxed text-ink-2">
           {reconnectLine}
         </p>
-      )}
-      {values && isIosHost() && !bleSupport.supported && (
-        <div className="notice notice-info mt-3 flex-wrap items-center">
-          <span className="min-w-0 basis-52 grow">{t("sound.incomingIphone")}</span>
-          <Button icon={Copy} className="!h-10" onClick={() => void copyLink(setupLink(encodeSetup({ name, values })), t, toast)}>
-            {t("sound.copyLink")}
-          </Button>
-        </div>
       )}
       {values && (
         <Part title={t("setups.sets")}>
@@ -163,7 +161,18 @@ export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }
       <div className="h-5" />
       <SheetFooter>
         <div className="grid gap-2">
-          <ConnectForSetup source={source} name={name} />
+          {why && values ? (
+            <Button
+              variant="primary"
+              icon={Copy}
+              className="btn-wrap !min-h-12"
+              onClick={() => void copyLink(setupLink(encodeSetup({ name, values })), t, toast)}
+            >
+              {t("sound.copyLink")}
+            </Button>
+          ) : (
+            <ConnectForSetup source={source} name={name} />
+          )}
           {source.kind === "link" && values && <KeepButton setup={{ name, values }} />}
         </div>
       </SheetFooter>

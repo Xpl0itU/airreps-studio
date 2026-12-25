@@ -384,6 +384,59 @@ describe("a setup link", () => {
     await mac.close();
   });
 
+  it("keeps the keyboard while its code is on the way", async () => {
+    const { page, close } = await openStudio();
+    let arrive = () => {};
+    const onTheWay = new Promise<void>((done) => (arrive = done));
+    await page.route(/SetupSheet-[\w-]+\.js/, (route) => onTheWay.then(() => route.continue()));
+    await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
+    await page.getByRole("dialog").waitFor();
+    const inDialog = () => page.evaluate(() => Boolean(document.activeElement?.closest("[role=dialog]")));
+    await expect.poll(inDialog).toBe(true);
+    for (const key of ["Tab", "Tab", "Shift+Tab"]) {
+      await page.keyboard.press(key);
+      expect(await inDialog(), key).toBe(true);
+    }
+    arrive();
+    await says(page, /^Connect your earbuds to see what it would change/);
+    await close();
+  });
+
+  it("is still there after the page was dropped, until somebody closes it", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "android", list: "close" }));
+    const intro = /^Connect your earbuds to see what it would change/;
+    await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
+    await says(page, intro);
+    await page.reload();
+    await says(page, intro);
+    // Also while it waits behind the start page.
+    await press(page, "Connect earbuds");
+    await press(page, "What to try");
+    await gone(page);
+    await page.reload();
+    await says(page, intro);
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await page.reload();
+    await page.getByRole("button", { name: "Connect earbuds" }).waitFor();
+    expect(await page.locator("[role=dialog]").count()).toBe(0);
+    await close();
+  });
+
+  it.each([
+    ["iphoneSafari", /only the Bluefy app can reach the earbuds/],
+    ["firefox", /^This browser cannot reach earbuds/],
+  ] as const)("can be taken along where nothing can be connected (%s)", async (device, why) => {
+    const { page, close } = await openStudio({ width: 320, height: 640, touch: true, ...withBluetooth({ device }) });
+    await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
+    await says(page, why);
+    expect(await sheet(page).getByRole("button", { name: "Connect earbuds" }).count()).toBe(0);
+    await sheet(page).locator(".btn-primary", { hasText: "Copy link" }).waitFor();
+    await sheet(page).getByRole("button", { name: "Keep in My setups" }).waitFor();
+    expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
+    await close();
+  });
+
   it("shows the preview as soon as earbuds that are on their way answer", async () => {
     const { page, close } = await openStudio();
     // The demo earbuds connect after a moment, and here that has to last until the sheet was read.
