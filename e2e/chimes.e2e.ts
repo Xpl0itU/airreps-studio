@@ -144,8 +144,8 @@ describe("the check for chimes", () => {
     await said(page, "sounds.check.readsOnly").waitFor(until);
     await button(page, "sounds.check.start").click();
     await heading(page, "sounds.check.missing").waitFor(until);
-    for (const side of ["left", "right"]) {
-      const row = page.locator("main dl > div").filter({ hasText: EN[`sounds.check.${side}` as MessageKey] });
+    for (const side of ["common.leftEarbud", "common.rightEarbud"] as const) {
+      const row = page.locator("main dl > div").filter({ hasText: EN[side] });
       expect(await row.innerText()).toContain(EN["sounds.check.has.missing"]);
     }
     await atRest(page);
@@ -284,6 +284,7 @@ describe("the check for chimes", () => {
     await said(page, "sounds.err.needBoth").waitFor(until);
 
     other.away = false;
+    await page.waitForTimeout(600); // A second tap on the same spot this soon is not taken.
     await button(page, "common.checkAgain").click();
     await heading(page, "sounds.check.missing").waitFor(until);
     await close();
