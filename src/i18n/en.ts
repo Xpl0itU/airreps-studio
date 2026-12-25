@@ -1201,23 +1201,14 @@ export const EN = {
     "Only stored on this device. Studio notes what the earbuds report by themselves, so this costs no battery.",
 
   // First-run capabilities overview
-  "setup.cap.noise": "Noise control",
   "setup.cap.noiseDesc": "Switch noise cancelling, transparency and the other modes.",
-  "setup.cap.popup": "iPhone popup",
   "setup.cap.popupDesc": "Show or hide the picture on the iPhone when you open the case.",
-  "setup.cap.gestures": "Taps and presses",
   "setup.cap.gesturesDesc": "Choose what taps and presses do on each side.",
-  "setup.cap.inEar": "Pause when taken out",
-  "setup.cap.inEarDesc": "The music stops when you take an earbud out.",
   "setup.cap.eq": "Equalizer",
   "setup.cap.eqDesc": "Change the sound with ready-made or your own settings.",
-  "setup.cap.findMe": "Find my earbuds",
   "setup.cap.findMeDesc": "Play a loud tone to find a lost earbud.",
-  "setup.cap.battery": "Battery",
   "setup.cap.batteryDesc": "See the level of each side and how fast it drains.",
-  "setup.cap.firmware": "Firmware updates",
   "setup.cap.firmwareDesc": "See what is installed and what is new for this model.",
-  "setup.cap.personalSound": "Sound made for your ears",
   "setup.cap.personalSoundDesc": "A short listening test that sets the equalizer for you.",
 
   // A section crashed or could not be loaded

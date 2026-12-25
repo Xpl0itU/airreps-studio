@@ -93,7 +93,6 @@ export const DEVICE_EN = {
   "identity.repair.undoFailed": "The earbuds did not confirm that it is off again. Take both out of the case and undo it once more.",
 
   // What this pair supports
-  "setup.cap.rename": "Your own name",
   "setup.cap.renameDesc": "Give the earbuds the name you want to see on your phone.",
 
   // Battery history

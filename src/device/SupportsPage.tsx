@@ -5,17 +5,21 @@ import type { CapabilityId } from "../lib/capabilities";
 import { useSession, type Session } from "../session";
 import { capabilitiesForSession, iphoneGaps } from "./capabilities";
 
-const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
-  noise: { title: "setup.cap.noise", desc: "setup.cap.noiseDesc" },
-  popup: { title: "setup.cap.popup", desc: "setup.cap.popupDesc" },
-  gestures: { title: "setup.cap.gestures", desc: "setup.cap.gesturesDesc" },
-  inEar: { title: "setup.cap.inEar", desc: "setup.cap.inEarDesc" },
-  eq: { title: "setup.cap.eq", desc: "setup.cap.eqDesc" },
-  findMe: { title: "setup.cap.findMe", desc: "setup.cap.findMeDesc" },
-  battery: { title: "setup.cap.battery", desc: "setup.cap.batteryDesc" },
-  rename: { title: "setup.cap.rename", desc: "setup.cap.renameDesc" },
-  firmware: { title: "setup.cap.firmware", desc: "setup.cap.firmwareDesc" },
-  personalSound: { title: "setup.cap.personalSound", desc: "setup.cap.personalSoundDesc" },
+/**
+ * Called what the setting or the page is called that the row opens. `missing`: the name on earbuds
+ * without it, where the page is there all the same.
+ */
+const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey; missing?: MessageKey }> = {
+  noise: { title: "controls.noiseControl", desc: "setup.cap.noiseDesc" },
+  popup: { title: "controls.popupTitle", desc: "setup.cap.popupDesc" },
+  gestures: { title: "controls2.group.touch", desc: "setup.cap.gesturesDesc" },
+  inEar: { title: "controls.inEarDetection", desc: "controls.inEarDetectionDesc" },
+  eq: { title: "tabs.sound", desc: "setup.cap.eqDesc", missing: "setup.cap.eq" },
+  findMe: { title: "home.find.button", desc: "setup.cap.findMeDesc" },
+  battery: { title: "device.battery.title", desc: "setup.cap.batteryDesc" },
+  rename: { title: "device.name.title", desc: "setup.cap.renameDesc" },
+  firmware: { title: "tabs.firmware", desc: "setup.cap.firmwareDesc" },
+  personalSound: { title: "sound.hearing.title", desc: "setup.cap.personalSoundDesc" },
 };
 
 export function SupportsPage({ session }: { session: Session }) {
@@ -48,7 +52,7 @@ export function SupportsPage({ session }: { session: Session }) {
               <ListRow
                 key={id}
                 icon={Minus}
-                title={<span className="text-ink-2">{t(TEXT[id].title)}</span>}
+                title={<span className="text-ink-2">{t(TEXT[id].missing ?? TEXT[id].title)}</span>}
               />
             ))}
           </ListCard>

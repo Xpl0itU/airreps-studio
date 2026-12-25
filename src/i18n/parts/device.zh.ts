@@ -95,7 +95,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "identity.repair.undoFailed": "耳机没有确认它已重新关闭。请把两只都从充电盒取出，再撤销一次。",
 
   // 支持的功能
-  "setup.cap.rename": "自定义名称",
   "setup.cap.renameDesc": "给耳机取一个你想在手机上看到的名字。",
 
   // 电量记录
