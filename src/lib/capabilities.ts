@@ -51,10 +51,10 @@ export function deriveCapabilities(input: CapabilityInput): CapabilityItem[] {
   const firmware = yfy ? (caps?.fota ?? true) : true;
 
   return [
-    { id: "noise", available: noise, tab: "controls" },
-    { id: "popup", available: popup, tab: "controls" },
+    { id: "noise", available: noise, tab: "controls", section: "noise" },
+    { id: "popup", available: popup, tab: "controls", section: "devices" },
     { id: "gestures", available: gestures, tab: "controls", section: "touch" },
-    { id: "inEar", available: inEar, tab: "controls" },
+    { id: "inEar", available: inEar, tab: "controls", section: "wear" },
     { id: "eq", available: eq, tab: "eq" },
     // The questions that tune the curve to your ears need a curve to tune.
     ...(eq ? [{ id: "personalSound", available: true, tab: "eq" } as const] : []),

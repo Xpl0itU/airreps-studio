@@ -48,6 +48,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosWorkedTell": "告诉我们",
   "connect2.reconnecting": "正在重新连接",
   "connect2.reconnectingTo": "连接已断开。Studio 正在尝试重新连接 {name}。",
+  "connect2.reconnectingHead": "正在重新连接 {name}",
   "connect2.gaveUp": "Studio 未能重新连接 {name}。请将左右耳机都从充电盒中取出，然后点击“重新连接”。",
   "connect2.gaveUpHeadset": "Studio 未能重新连接 {name}。请确认头戴耳机已开机并在你身边，然后点击“重新连接”。",
   "connect2.stop": "停止",

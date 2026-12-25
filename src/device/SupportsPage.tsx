@@ -1,16 +1,21 @@
-import { Check, Minus } from "lucide-react";
+import { AudioLines, Check, Minus } from "lucide-react";
 import { ListCard, ListRow } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
-import type { CapabilityId } from "../lib/capabilities";
 import { useSession, type Session } from "../session";
-import { capabilitiesForSession, iphoneGaps } from "./capabilities";
+import { useEarbudState } from "../sound/earbudSounds";
+import { useReadPlaying } from "../sound/playing";
+import { reachOf } from "../sound/useSound";
+import { capabilitiesForSession, iphoneGaps, withSound, type SupportItem } from "./capabilities";
 
-const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
-  noise: { title: "setup.cap.noise", desc: "setup.cap.noiseDesc" },
-  popup: { title: "setup.cap.popup", desc: "setup.cap.popupDesc" },
-  gestures: { title: "setup.cap.gestures", desc: "setup.cap.gesturesDesc" },
-  inEar: { title: "setup.cap.inEar", desc: "setup.cap.inEarDesc" },
+/** Settings have the names they have in Controls. */
+const TEXT: Record<SupportItem["id"], { title: MessageKey; desc: MessageKey }> = {
+  noise: { title: "controls.noiseControl", desc: "setup.cap.noiseDesc" },
+  popup: { title: "controls.popupTitle", desc: "setup.cap.popupDesc" },
+  gestures: { title: "controls2.group.touch", desc: "setup.cap.gesturesDesc" },
+  inEar: { title: "controls.inEarDetection", desc: "setup.cap.inEarDesc" },
   eq: { title: "setup.cap.eq", desc: "setup.cap.eqDesc" },
+  styles: { title: "setup.cap.styles", desc: "setup.cap.stylesDesc" },
+  soundChecking: { title: "tabs.sound", desc: "sound.state.checking" },
   findMe: { title: "setup.cap.findMe", desc: "setup.cap.findMeDesc" },
   battery: { title: "setup.cap.battery", desc: "setup.cap.batteryDesc" },
   rename: { title: "setup.cap.rename", desc: "setup.cap.renameDesc" },
@@ -21,7 +26,8 @@ const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
 export function SupportsPage({ session }: { session: Session }) {
   const { setTab, fotaLock } = useSession();
   const { t } = useI18n();
-  const items = capabilitiesForSession(session);
+  useReadPlaying(session, "playing");
+  const items = withSound(capabilitiesForSession(session), reachOf(session, useEarbudState(session)));
   const missing = items.filter((i) => !i.available);
   const iphone = iphoneGaps(session);
   return (
@@ -32,7 +38,7 @@ export function SupportsPage({ session }: { session: Session }) {
           .map(({ id, tab, section }) => (
             <ListRow
               key={id}
-              icon={Check}
+              icon={id === "soundChecking" ? AudioLines : Check}
               title={t(TEXT[id].title)}
               sub={t(TEXT[id].desc)}
               disabled={fotaLock && tab !== "firmware"}

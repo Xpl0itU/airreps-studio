@@ -18,6 +18,7 @@ import {
   S865_ULTRA_V180_TEST1_BUILD,
   S865_ULTRA_V180_TEST3_BUILD,
   WITHHELD_FIRMWARES,
+  type ChimeId,
   isWithheldFirmwareSha,
   readBaseVersion,
   replacementFor,
@@ -236,8 +237,8 @@ describe("firmware catalog honesty", () => {
     expect(s605.recommended).toBeFalsy();
     expect(s605.notes).toMatch(/directional up\/down volume clicks/i);
     expect(s605.features).toContain("Directional up/down volume clicks");
-    expect(s605.chimePreviews?.map((c) => c.label)).toEqual(
-      expect.arrayContaining(["Volume click", "Volume max", "Volume min"]),
+    expect(s605.chimePreviews?.map((c) => c.chime)).toEqual(
+      expect.arrayContaining(["volumeClick", "volumeMax", "volumeMin"]),
     );
     // Same ROFS image as the S865 v1.5.0 and S705 v1.5.0 ULTRA builds, so the same previews apply.
     expect(s605.activePartitions?.rofs?.sha256).toBe(
@@ -748,18 +749,18 @@ describe("ULTRA v1.7.0 for Pro 3 V7 TB, with v1.5.0 kept as the rollback", () =>
     const v170 = entry("s865-865.10-ultra");
     const v150 = entry("s865-865.10-ultra-v150");
     // The same set as v1.5.0, except that swipe up and swipe down each get a preview:
-    // v1.7.0 plays the same tick for both, and v1.5.0's "Volume click" was the down tick only.
-    expect(v170.chimePreviews?.map((c) => c.label)).toEqual(
+    // v1.7.0 plays the same tick for both, and v1.5.0's click was the down tick only.
+    expect(v170.chimePreviews?.map((c) => c.chime)).toEqual(
       v150.chimePreviews?.flatMap((c) =>
-        c.label === "Volume click" ? ["Volume up", "Volume down"] : [c.label],
+        c.chime === "volumeClick" ? ["volumeUp", "volumeDown"] : [c.chime],
       ),
     );
-    const tick = (label: string) =>
-      v170.chimePreviews?.find((c) => c.label === label)?.url.split("?")[0];
-    expect(tick("Volume up")).toBe("./chimes/ultra-v170/YFY_NT_Slide_up.mp3");
-    expect(tick("Volume down")).toBe("./chimes/ultra-v170/YFY_NT_Slide_normal.mp3");
-    expect(tick("Volume max")).toBe("./chimes/ultra-v170/YFY_NT_Slide_max.mp3");
-    expect(tick("Volume min")).toBe("./chimes/ultra-v170/YFY_NT_Slide_min.mp3");
+    const tick = (chime: ChimeId) =>
+      v170.chimePreviews?.find((c) => c.chime === chime)?.url.split("?")[0];
+    expect(tick("volumeUp")).toBe("./chimes/ultra-v170/YFY_NT_Slide_up.mp3");
+    expect(tick("volumeDown")).toBe("./chimes/ultra-v170/YFY_NT_Slide_normal.mp3");
+    expect(tick("volumeMax")).toBe("./chimes/ultra-v170/YFY_NT_Slide_max.mp3");
+    expect(tick("volumeMin")).toBe("./chimes/ultra-v170/YFY_NT_Slide_min.mp3");
     for (const c of v170.chimePreviews ?? []) {
       expect(c.url).toMatch(/^\.\/chimes\/ultra-v170\/.+\.mp3\?v=[0-9a-f]{8}$/);
       expect(c.url.endsWith(`?v=${S865_ULTRA_V170_BUILD.rofsSha256.slice(0, 8)}`)).toBe(true);

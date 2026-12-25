@@ -52,6 +52,7 @@ export const CONNECT2_EN = {
   "connect2.iosWorkedTell": "Tell us",
   "connect2.reconnecting": "Reconnecting",
   "connect2.reconnectingTo": "Connection lost. Studio is trying to get back to {name}.",
+  "connect2.reconnectingHead": "Reconnecting to {name}",
   "connect2.gaveUp":
     "Studio could not get back to {name}. Take both earbuds out of the case, then press Connect again.",
   "connect2.gaveUpHeadset":

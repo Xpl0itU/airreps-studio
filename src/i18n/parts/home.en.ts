@@ -65,5 +65,5 @@ export const HOME_EN = {
   "home.attention.lowBattery": "Low battery",
   "home.attention.lowPart": "{part} {value}%",
   "home.attention.popup": "The iPhone popup switch needs a firmware update",
-  "home.attention.popupBody": "Firmware 865.10 does not store that setting. A patched version does.",
+  "home.attention.popupBody": "Your version forgets this setting. The recommended version keeps it.",
 } as const;

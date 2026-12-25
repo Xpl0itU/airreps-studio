@@ -149,6 +149,7 @@ export const SETUPS_EN = {
   "setups.undoTitle": "Undo “{name}”",
   "setups.applied": "“{name}” was applied",
   "setups.appliedPart": "Part of “{name}” was applied",
+  "setups.appliedSent": "“{name}” was sent, but not confirmed",
   "setups.undonePart": "“{name}” is only partly undone",
   "setups.stays.unknown": "“{setting}” stays as it is, because the earbuds never said what it was before.",
   "setups.stays.changed": "“{setting}” stays as it is, because it was changed again since then.",

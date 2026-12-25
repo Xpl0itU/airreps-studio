@@ -90,7 +90,7 @@ export function testedRows(
   }
   if (problem === "noise") setting("check.t.noiseMode", "noise-off", choice(facts.noiseOff, "check.v.off", "check.v.on"));
   if (problem === "drops") {
-    setting("check.t.inEar", "in-ear", choice(facts.inEar, "check.v.on", "check.v.off"));
+    setting("controls.inEarDetection", "in-ear", choice(facts.inEar, "check.v.on", "check.v.off"));
     setting("check.t.talking", "talking", choice(facts.quietWhenTalking, "check.v.on", "check.v.off"));
   }
   if (about("taps") && !facts.headset) {

@@ -9,7 +9,7 @@ import type { Session, YfySession } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { formatTrimDb } from "./bluetrum";
 import type { Gesture } from "./GestureMap";
-import { hearingProfile } from "./HearingHelp";
+import { asOne, earsDiffer, hearingProfile } from "./HearingHelp";
 import { OTHER_SECTIONS, searchControls } from "./search";
 import type { SideChange } from "./SidePair";
 import { CONTROL_GROUPS, isUnread, type ControlItem } from "./types";
@@ -151,6 +151,27 @@ describe("the list of settings", () => {
     );
   });
 
+  it("offers no noise mode for a long press on Huilian earbuds without any, unless it is set", async () => {
+    const { session } = await huilianDemo();
+    const codes = (longPressRight: string) => {
+      const items = list({
+        ...session,
+        info: { ...session.info, supportsAnc: false },
+        settings: { ...session.settings, longPressLeft: "01", longPressRight },
+      });
+      return gesturesOf(items).find((g) => g.id === "hold")!.options.map((o) => o.value);
+    };
+    expect(codes("03")).toEqual(["01", "03"]);
+    expect(codes("02")).toEqual(["01", "02", "03"]);
+  });
+
+  it("offers hearing help only on Huilian earbuds that have it", async () => {
+    const { session } = await huilianDemo();
+    const has = (supportsHearing: boolean) =>
+      list({ ...session, info: { ...session.info, supportsHearing } }).some((i) => i.id === "hearing");
+    expect([has(true), has(false)]).toEqual([true, false]);
+  });
+
   it("names both sides when they are set differently", async () => {
     const tb = (await tigerBuilderDemo()).session;
     tb.settings = { ...tb.settings, pressSensitivityL: 40, pressSensitivityR: 75, inEarSensitivityL: 30, inEarSensitivityR: 30 };
@@ -216,6 +237,34 @@ describe("a change", () => {
     expect(toasts).toHaveLength(1);
     expect(item.value).toBe("On");
     expect(item.blocked?.open).toBe("firmware");
+  });
+
+  it("blames the 865.10 only on that version when the popup stays as it was", async () => {
+    for (const profile of ["705.59", "865.10-ultra", "865.10"] as const) {
+      const { session } = await tigerBuilderDemo(profile);
+      session.yfy.setPopup = async () => ({ settings: session.settings }) as never;
+      const { mark, toasts } = await change(session, "popup", !session.settings.popupEnabled);
+      expect(mark).toBe("refused");
+      expect(toasts[0].body, profile).toBe(
+        translate("en", profile === "865.10" ? "controls.popupUnpatchedBody" : "controls2.keptBody"),
+      );
+    }
+  });
+
+  it("names the earbud that did not take a press", async () => {
+    const tb = (await tigerBuilderDemo()).session;
+    tb.yfy.setSetting = async () => tb.settings;
+    const { session: hr, transport } = await hrDemo();
+    transport.dropReplyFor = "AT+CI=";
+    for (const session of [tb, hr]) {
+      const { api, toasts } = fakeStudio(session);
+      const press = gesturesOf(controlItems(api, session))[0];
+      const other = press.options.find((o) => o.value !== press.right)!.value;
+      expect(await press.set("R", other)).toBe(false);
+      expect(toasts).toMatchObject([
+        { title: "Right: the press setting did not change", body: translate("en", "controls2.keptBody") },
+      ]);
+    }
   });
 
   it("on HR is done only when the earbuds say the new value", async () => {
@@ -299,6 +348,50 @@ describe("search", () => {
   });
 });
 
+describe("search with other names", () => {
+  const finder = async () => {
+    const { session } = await tigerBuilderDemo("865.10-ultra");
+    return (query: string, locale: Locale) =>
+      searchControls([...OTHER_SECTIONS, ...list(session, locale)], query, locale).map((i) => i.id);
+  };
+
+  it("finds the settings of Studio 1 by the names they had there", async () => {
+    const found = await finder();
+    for (const [name, id] of [
+      ["Stem Controls & Remapper", "gestures"],
+      ["Five taps", "gestures"],
+      ["Press Sensitivity & Timing", "pressStrength"],
+      ["Press-and-hold duration", "holdTime"],
+      ["Touch Only When Worn", "touchWorn"],
+      ["Auto-Switch L/R", "eitherLeads"],
+      ["In-Ear Detection Sensitivity", "earSensor"],
+      ["Wind sensitivity", "windStrength"],
+      ["Hey Siri (Voice Control)", "siri"],
+      ["End call gesture", "endCall"],
+      ["Head Gestures", "headAnswer"],
+      ["Global Chime & Prompt Volume", "chimeVolume"],
+      ["A2DP Audio Latency Tuner", "soundDelay"],
+      ["Smart EMP", "switching"],
+      ["iOS Connect Popup", "popup"],
+      ["Settings Backup & Restore", "identity"],
+      ["Find My Buds", "home"],
+    ]) {
+      expect(found(name, "en"), name).toContain(id);
+    }
+  });
+
+  it("finds a setting by the Chinese words people type for it", async () => {
+    const found = await finder();
+    for (const [query, id] of [
+      ["充电盒", "caseSound"], ["充电仓", "caseSound"], ["充电盒提示音", "caseSound"],
+      ["嘿siri", "siri"], ["触控", "gestures"], ["按压灵敏度", "pressStrength"],
+      ["防风", "wind"], ["接电话", "headAnswer"], ["双设备", "twoDevices"], ["低延时", "soundDelay"],
+    ]) {
+      expect(found(query, "zh"), query).toContain(id);
+    }
+  });
+});
+
 describe("search for more than settings", () => {
   it("finds pages by their name and what has a section of its own", async () => {
     const { session } = await huilianDemo();
@@ -324,5 +417,19 @@ describe("hearing help", () => {
       strength: "Strong",
     });
     expect(hearingProfile([9, 9, 9])).toBeNull();
+  });
+
+  it("shows both ears when one row of sliders can't say it, and makes them one without a surprise", async () => {
+    const { session } = await huilianDemo();
+    const h = (await session.hl.readHearing())!;
+    const same = { ...h, aGain: 0.2, bGain: 0.6, bTone: h.aTone, bAmbientNr: h.aAmbientNr, bConvBoost: h.aConvBoost };
+    expect(earsDiffer(same)).toBe(false);
+    // Balance keeps them apart.
+    expect({ ...same, ...asOne(same) }.bGain).toBeCloseTo(0.6);
+    for (const other of [{ bTone: same.aTone + 0.3 }, { bAmbientNr: same.aAmbientNr + 0.3 }, { bConvBoost: !same.aConvBoost }, { aGain: -0.5, bGain: 0.9 }]) {
+      const apart = { ...same, ...other };
+      expect(earsDiffer(apart)).toBe(true);
+      expect(earsDiffer({ ...apart, ...asOne(apart) })).toBe(false);
+    }
   });
 });

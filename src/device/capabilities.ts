@@ -2,6 +2,7 @@ import { describeSession } from "../deviceView";
 import { deriveCapabilities, type CapabilityId, type CapabilityItem } from "../lib/capabilities";
 import type { MessageKey } from "../i18n";
 import type { Session } from "../session";
+import type { Reach } from "../sound/useSound";
 import { isUnknownModel } from "./modelLabel";
 
 export function capabilitiesForSession(session: Session): CapabilityItem[] {
@@ -18,6 +19,20 @@ export function capabilitiesForSession(session: Session): CapabilityItem[] {
       session.chipset === "yfy"
         ? { inEarDetectionSupported: session.settings.inEarDetectionSupported }
         : null,
+  });
+}
+
+/** The equalizer as these earbuds answer about it: some have only the maker's own sound styles. */
+export type SupportItem = Omit<CapabilityItem, "id"> & { id: CapabilityId | "styles" | "soundChecking" };
+
+export function withSound(items: CapabilityItem[], reach: Reach): SupportItem[] {
+  if (reach !== "styles" && reach !== "checking") return items;
+  return items.flatMap((item): SupportItem[] => {
+    // The listening test sets an equalizer.
+    if (item.id === "personalSound") return [];
+    if (item.id !== "eq") return [item];
+    if (reach === "checking") return [{ ...item, id: "soundChecking" }];
+    return [{ id: "styles", available: true, tab: item.tab }, { ...item, available: false }];
   });
 }
 

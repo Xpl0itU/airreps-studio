@@ -62,9 +62,9 @@ export const HOME_ZH: Record<keyof typeof HOME_EN, string> = {
   "home.attention.missingLeft": "左耳没有应答",
   "home.attention.missingRight": "右耳没有应答",
   "home.attention.missingOne": "有一只耳机没有应答",
-  "home.attention.missingBody": "请将双耳从充电仓中取出。在此之前，更改只会作用于已连接的那一只。",
+  "home.attention.missingBody": "请将双耳从充电盒中取出。在此之前，更改只会作用于已连接的那一只。",
   "home.attention.lowBattery": "电量低",
   "home.attention.lowPart": "{part} {value}%",
   "home.attention.popup": "iPhone 弹窗开关需要更新固件",
-  "home.attention.popupBody": "865.10 固件不会保存此设置，修补版可以。",
+  "home.attention.popupBody": "你的版本不会保存此设置。推荐版本可以。",
 };

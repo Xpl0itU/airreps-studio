@@ -18,7 +18,7 @@ export const ZH: Record<MessageKey, string> = {
   // Common / shared
   "common.left": "左耳",
   "common.right": "右耳",
-  "common.case": "充电仓",
+  "common.case": "充电盒",
   "common.headphones": "耳机",
   "common.primary": "主耳",
   "common.partner": "副耳",
@@ -49,6 +49,11 @@ export const ZH: Record<MessageKey, string> = {
   "chipset.hrFull": "洛达 HR (BullSuper)",
   "chipset.bluetrum": "中科蓝讯 (Bluetrum)",
   "chipset.btFull": "中科蓝讯 (Bluetrum) · SPP",
+  "chipset.short.tb": "悦虎",
+  "chipset.short.hl": "慧联",
+  "chipset.short.hr": "洛达 HR",
+  "chipset.short.bt": "中科蓝讯",
+  "app.title": "AirReps Studio：AirReps 耳机的固件、声音与控制",
 
   // Header & navigation
   "header.homeAria": "AirReps Studio 首页",
@@ -76,7 +81,7 @@ export const ZH: Record<MessageKey, string> = {
   "connect.supports": "支持方案",
   "connect.headlineTop": "你的 AirReps 耳机，",
   "connect.headlineAccent": "全部功能一键解锁。",
-  "connect.subtitle": "恢复 iPhone 弹窗、调节声音、更改轻触操作，并为你的 AirPods 复刻耳机更新固件。",
+  "connect.subtitle": "恢复 iPhone 弹窗、调节声音、更改轻点操作，并为你的 AirPods 复刻耳机更新固件。",
   "connect.connectEarbuds": "连接耳机",
   "connect.browseFirmware": "浏览固件库",
   "connect.readyInBrowser": "当前浏览器已就绪，无需安装任何软件。",
@@ -220,7 +225,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bleStepPairingMode":
     "没有出现？让耳机进入配对模式（左右耳机放入充电盒并打开盒盖），然后重新打开列表。如果仍未出现，请在本机蓝牙设置中断开耳机后再试一次。",
   "guide.bleStepChipsets":
-    "“通过 BLE 连接”支持悦虎耳机。慧联耳机尚未用这种方式测试过。洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum) 耳机无法这样连接：请在电脑或安卓手机的 Chrome 或 Edge 中使用“连接耳机”。",
+    "通过低功耗蓝牙连接支持悦虎耳机。慧联耳机尚未用这种方式测试过。洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum) 耳机无法这样连接，需要在电脑或安卓手机上使用 Chrome 或 Edge。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更稳定。",
   "guide.androidPerms":
     "打开蓝牙和定位，并在 Android 询问时允许浏览器查找附近设备。",
@@ -235,15 +240,15 @@ export const ZH: Record<MessageKey, string> = {
     "仍然不行？请把左右耳机都从充电盒中取出，然后立即重试。几分钟后通常就找不到它们了。",
   "guide.iosPickName":
     "在 Bluefy 的列表中选择显示耳机名称的那一行，不要选“Unknown”（未知）行、Sonos 音箱、手机或正品 AirPods。",
-  "guide.iosHrComputer": "洛达 HR (BullSuper) 耳机需要使用装有 Chrome 或 Edge 的电脑。",
+  "guide.iosHrComputer": "洛达 HR (BullSuper) 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
   "guide.iosFirmwareComputer":
-    "iPhone 和 iPad 上禁止更新固件（低功耗蓝牙传输可能在中途卡住）。请在电脑上使用 Chrome 或 Edge 更新固件。",
+    "iPhone 或 iPad 无法更新固件，因为连接可能会中途断开。请使用电脑上的 Chrome 或 Edge，或安卓手机上的 Chrome。",
   "guide.iosUseComputer":
     "仍然无法连接？iPhone 支持仍处于实验阶段，并非对所有人都有效。在电脑上使用 Chrome 或 Edge 是最可靠的方式。",
   "guide.iosNoBtBrowsers":
     "iPhone 和 iPad 上的 Safari、Chrome 和 Firefox 都完全无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
-    "Bluefy 关闭了列表，没有找到可用的耳机。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。",
+    "Bluefy 没有找到可用的耳机。耳机已连接 iPhone 也不算，Bluefy 必须自己找到它们。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
   "connect.findBuds": "查找我的耳机",
   "connect.filteredHint": "列表只显示看起来像耳机的设备。",
@@ -252,7 +257,7 @@ export const ZH: Record<MessageKey, string> = {
     "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
   "connect.iosGetBluefy": "获取 Bluefy（免费）",
   "connect.iosBluefyBody":
-    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用；慧联耳机尚未在其中测试过。固件更新需要在电脑或安卓手机上使用 Chrome 或 Edge。",
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用；慧联耳机尚未在其中测试过。洛达 HR 和中科蓝讯耳机无法在其中连接，需要在电脑或安卓手机上使用 Chrome 或 Edge；所有固件更新也是如此。",
   "connect.iosCopyLink": "复制链接",
   "connect.iosTileBudsTitle": "耳机放入充电盒",
   "connect.iosTileBudsBody": "左右耳都放入，盒盖打开",
@@ -318,7 +323,7 @@ export const ZH: Record<MessageKey, string> = {
   "models.capEq": "10 段均衡器",
   "models.capEqSome": "10 段均衡器（部分固件）",
   "models.capMultipoint": "同时连接两台设备",
-  "models.capAnc": "降噪控制",
+  "models.capAnc": "噪声控制",
   "models.capStem": "耳柄手势",
   "models.capFota": "固件更新",
   "models.capFindMe": "查找耳机",
@@ -331,7 +336,7 @@ export const ZH: Record<MessageKey, string> = {
   "models.groupBtBlurb":
     "SPP 0x1101 上运行中科蓝讯调试协议 · 实时 EQ、降噪增益微调、通话麦克风与双耳 OTA",
   "models.footerNote":
-    "没有您的机型？请先尝试连接，然后点按“反馈问题”，告诉我们您的耳机型号。反馈中会包含耳机提供给 Studio 的信息。",
+    "没有你的机型？请先尝试连接，然后点按“反馈问题”，告诉我们你的耳机型号。反馈中会包含耳机提供给 Studio 的信息。",
 
   // QC Card Modal
   "qc.copySpecs": "复制为文字",
@@ -353,10 +358,8 @@ export const ZH: Record<MessageKey, string> = {
 
   "controls.popupTitle": "iPhone 弹窗",
   "controls.popupIgnoredToast": "弹窗设置未更改",
-  "controls.popupIgnoredToastBody": "865.10 固件不会保存此设置。「固件刷机」中的修补版可以。",
   "controls.popupRejectedTitle": "耳机保留了原来的设置。",
-  "controls.popupUnpatchedTitle": "865.10 固件不会保存此设置。",
-  "controls.popupUnpatchedBody": "Studio 可以发送更改，但耳机不会记住。安装修补版 865.10 或回退到 865.8 后即可使用此开关。",
+  "controls.popupUnpatchedBody": "「固件刷机」中的推荐版本可以保存它。",
   "controls.openFirmwareUpdater": "前往「固件刷机」",
 
   "controls.noiseControl": "噪声控制",
@@ -439,8 +442,8 @@ export const ZH: Record<MessageKey, string> = {
   "controls.heySiriDesc": "耳机会聆听“嘿 Siri”。",
   "controls.voiceWake": "嘿 Siri",
   "controls.voiceWakeDesc": "耳机会聆听“嘿 Siri”。",
-  "controls.caseChime": "充电仓提示音",
-  "controls.caseChimeDesc": "打开充电仓或充电时会发出提示音。更改后请将双耳放入充电仓一次，充电仓才会生效。",
+  "controls.caseChime": "充电盒提示音",
+  "controls.caseChimeDesc": "打开充电盒或充电时会发出提示音。更改后请将双耳放入充电盒一次，充电盒才会生效。",
   "controls.autoSwitchLr": "任一耳机均可作主耳",
   "controls.autoSwitchLrDesc": "左耳或右耳都可以单独使用。",
   "controls.touchOnlyWhenWorn": "仅佩戴时响应按压",
@@ -465,7 +468,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.holdDefault": "标准",
   "controls.holdShorter": "较短",
   "controls.holdShortest": "最短",
-  "controls.hrUpdateFailed": "设置未更改",
+  "controls.updateFailed": "设置未更改",
 
   // Hearing help, AirPods Max, in-ear sensor and HR settings
   "extras.hearingDesc": "放大周围的人声和细小声音，也可为左右耳分别设置。需使用通透模式。",
@@ -519,7 +522,7 @@ export const ZH: Record<MessageKey, string> = {
   "extras.hrCycleModes": "长按切换的模式",
   "extras.hrCycleDesc": "长按耳柄会在你勾选的模式之间切换。",
   "extras.hrTapSens": "轻点力度",
-  "extras.hrSensDesc": "数值越高，所需力度越轻。如果更改无效，请将耳机放回充电仓后再取出。",
+  "extras.hrSensDesc": "数值越高，所需力度越轻。如果更改无效，请将耳机放回充电盒后再取出。",
   "extras.hearingNotSaved": "听力辅助设置未保存",
   "extras.hearingEarA": "主耳",
   "extras.hearingEarB": "副耳",
@@ -612,8 +615,8 @@ export const ZH: Record<MessageKey, string> = {
   "identity.productType": "产品形态",
   "identity.manufacturer": "方案商 / 厂商",
   "identity.earbudHw": "耳机硬件版本",
-  "identity.caseHw": "充电仓硬件版本",
-  "identity.caseFw": "充电仓固件版本",
+  "identity.caseHw": "充电盒硬件版本",
+  "identity.caseFw": "充电盒固件版本",
   "identity.otaVersion": "OTA 版本标识",
   "identity.hrSerialVerified": "{label}已保存：{val}",
   "identity.hrSerialMismatch": "{label}：耳机仍然报告 {actual}，而不是 {expected}。请把两只都从充电盒取出，再试一次。",
@@ -624,7 +627,7 @@ export const ZH: Record<MessageKey, string> = {
     "如果耳机没有正确地“自我介绍”，iPhone 会隐藏一些功能，并显示“未知”。Studio 会从两只耳机读取 iPhone 需要的信息，并告诉你缺少什么。这一步只读取，不会改变任何东西。",
   "identity.check.run": "开始检查",
   "identity.check.rerun": "重新检查",
-  "identity.check.hint": "只需几秒钟。请把两只耳机都从充电仓中取出。",
+  "identity.check.hint": "请先把两只耳机都从充电盒中取出，并留在外面。检查只需几秒钟。",
   "identity.check.failed": "检查没有完成",
   "identity.check.colRecord": "记录",
   "identity.check.colConnected": "当前连接的耳机",
@@ -679,7 +682,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeFailed": "Apple 模式没有打开",
   "identity.check.inconclusiveTitle": "有些内容没有读到",
   "identity.check.inconclusiveBody":
-    "有 {count} 项没有得到回应，所以还没有结果。这并不表示缺少什么。请让两只耳机都留在充电盒外并靠近这台设备，再检查一次。",
+    "有 {count} 项没有得到回应，所以还没有结果。这并不表示缺少什么。请把两只耳机都从充电盒中取出并靠近这台设备，再检查一次。",
   "identity.check.inconclusiveStill": "如果再次出现同样的情况，请告诉我们：",
   "identity.check.partnerNotChecked": "联系不上另一只耳机，所以只检查了已连接的那一只。",
 
@@ -762,7 +765,7 @@ export const ZH: Record<MessageKey, string> = {
 
   // Copy of the firmware on Huilian earbuds, continued after a disconnect
   "huilianDump.partialTitle": "副本在 {percent} % 处中断",
-  "huilianDump.partialBody": "已读取的 {bytes} 会保留在此页面中，直到关闭页面。请把耳机放回充电仓片刻以唤醒，重新连接后继续。",
+  "huilianDump.partialBody": "已读取的 {bytes} 会保留在此页面中，直到关闭页面。请把耳机放回充电盒片刻以唤醒，重新连接后继续。",
   "huilianDump.resume": "继续复制",
   "huilianDump.startOver": "重新开始",
   "huilianDump.resumedAt": "已从 {percent} % 处继续。中断前的最后一部分已重新读取并核对一致。",
@@ -779,13 +782,13 @@ export const ZH: Record<MessageKey, string> = {
   "huilianFota.versionMismatch": "左右耳机的版本不同。在更新完第一只、尚未更新第二只时，这是正常现象：请为另一只耳机安装相同版本。",
   "huilianFota.ackPrefix": "风险确认：",
   "huilianFota.ackBody":
-    "我已了解慧联 OTA 刷机属实验性功能且风险高于悦虎 FOTA，刷错包或中断可能导致变砖；刷机全程我将保持双耳在仓外，并在需要时重连刷写第二只耳机。",
+    "我已了解慧联 OTA 刷机属实验性功能且风险高于悦虎 FOTA，刷错包或中断可能导致变砖；刷机全程我将保持双耳在充电盒外，并在需要时重连刷写第二只耳机。",
 
   // Firmware: HR earbuds
   "hrFota.swappedWarn": "两个文件的名称看起来左右颠倒了。",
   "hrFota.swapLr": "互换左右",
   "hrFota.checkSides": "已识别左右耳机",
-  "hrFota.sidesBlocked": "Studio 无法区分左右耳机，因此不会安装两个不同的文件。请将两只耳机从充电仓取出后重新检查。",
+  "hrFota.sidesBlocked": "Studio 无法区分左右耳机，因此不会安装两个不同的文件。请将两只耳机从充电盒取出后重新检查。",
   "hrFota.chooseBothBins": "请分别为左耳机和右耳机选择文件。",
   // Firmware: is the file made for these HR earbuds?
   "hrFota.boardTwoBoards": "两个文件适用于不同的主板，请选择配套的一对。",
@@ -808,15 +811,15 @@ export const ZH: Record<MessageKey, string> = {
   "hrFota.boardConfirmPrompt": "如仍要继续，请输入 {token}",
   "hrFota.boardConfirmInputLabel": "主板确认",
   "hrFota.ackBody":
-    "我已了解刷入 HR 固件的风险。刷机前系统会自动备份名称、序列号与 EQ 设置，刷机完成重启前我将保持双耳在仓外。",
+    "我知道刷入 HR 固件的风险由我自行承担。Studio 会先备份名称、序列号以及图标和 EQ 设置。在耳机重启完成前，我会把两只耳机放在充电盒外。",
 
   // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
   "firmware.officialNewerIosHint":
     "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。请在“查询厂商服务器”中获取。",
   "firmware.officialWipesSounds":
-    "Studio 暂时不为此型号安装更新。更新会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。您的耳机可以照常使用。",
+    "Studio 暂时不为此型号安装更新。更新会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。你的耳机可以照常使用。",
   "firmware.officialShownAs": "更新后，此版本在这里会显示为 {version}。",
-  "firmware.unpatchedTitle": "您的版本无法保存 iPhone 弹窗设置",
+  "firmware.unpatchedTitle": "你的版本无法保存 iPhone 弹窗设置",
   "firmware.unpatchedBody": "原厂 865.10 会再次关闭弹窗。推荐版本可以让它保持开启。",
   "firmware.recommended": "推荐版本",
   "firmware.officialStockRevert": "来自厂商",
@@ -859,10 +862,10 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.colSource": "源偏移",
   "firmware.colLength": "长度",
   "firmware.colDestination": "目标地址",
-  "firmware.budsInCase": "至少有一只耳机仍在充电仓中充电。请将两只都取出，更新完成前不要放回。在充电仓中耳机会休眠，更新会中断。",
-  "firmware.projectMismatch": "此文件适用于其他型号，不能安装到您的耳机上。",
+  "firmware.budsInCase": "至少有一只耳机仍在充电盒中充电。请将两只都取出，更新完成前不要放回。在充电盒中耳机会休眠，更新会中断。",
+  "firmware.projectMismatch": "此文件适用于其他型号，不能安装到你的耳机上。",
   "firmware.ackText":
-    "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
+    "我知道刷入固件（尤其是社区修改版固件）的风险由我自行承担。更新完成前，我会把两只耳机放在充电盒外，并保持本页面打开。",
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
   "firmware.testerAckOne": "我了解这是目前只有几副真实耳机在使用的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
@@ -884,7 +887,7 @@ export const ZH: Record<MessageKey, string> = {
 
   // Firmware: why a file cannot be installed on TigerBuilder earbuds
   "firmware.projectUnknownDevice": "耳机没有报告型号，因此 Studio 无法判断这个 {project} 文件是否适合。请查看下方说明。",
-  "firmware.recoveryActive": "您已确认这是 {project}。耳机没有报告型号。",
+  "firmware.recoveryActive": "你已确认这是 {project}。耳机没有报告型号。",
   "firmware.recoveryTitle": "耳机没有报告自身机型",
   "firmware.recoveryBody":
     "Studio 只会把固件包刷入它对应的机型，而这副耳机没有报告自己是哪个机型。更新中断或刷错固件后可能出现这种情况。此固件包适用于 {project}{model}。使用同款芯片的机型会接受彼此的固件包，一旦刷错，通常无法在本应用内撤销。",
@@ -902,18 +905,18 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateTesterVersionMax":
     "此实验版仅适用于 {version}，而这副耳机正在运行 {current}。请只使用与你的版本对应的实验版，不要仅为了测试而更换其他版本。",
   "firmware.gateTesterUnread": "Studio 无法读取此设备的固件版本。请重新连接后再试。",
-  "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为您的型号选择其他版本。",
+  "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为你的型号选择其他版本。",
   "firmware.gateBleIos":
-    "无法在 iPhone 或 iPad 上更新固件。通过蓝牙 LE 更新可能在中途卡住，之后耳机可能无法再连接 Studio，需要重置耳机。请在电脑上使用 Chrome 或 Edge 打开 Studio 进行更新。设置、均衡器等其他标签页在这里仍可使用。",
+    "iPhone 或 iPad 无法更新耳机固件，因为连接可能会中途断开。请使用电脑上的 Chrome 或 Edge，或安卓手机上的 Chrome。",
   "firmware.checkTransport": "连接方式支持更新",
-  "firmware.transportBleIosDetail": "不能在 iPhone 或 iPad 上刷机，请使用电脑。",
+  "firmware.transportBleIosDetail": "不能在 iPhone 或 iPad 上更新。请使用电脑或安卓手机。",
 
   // After an update
   "postFlash.maxSmartCaseTitle": "AirPods Max：还需要一步",
   "postFlash.maxSmartCase":
     "请把 AirPods Max 放入 Smart Case 几秒钟，然后再取出。在此之前，按键、降噪和佩戴检测可能没有反应。",
   "postFlash.yfyCase":
-    "如果两只耳机没有一起恢复连接，请把它们都放回充电仓并合盖 5 秒。",
+    "如果两只耳机没有一起恢复连接，请把它们都放回充电盒并合盖 5 秒。",
   "postFlash.repair": "如果仍无法连接、仍显示旧名称或缺少某项功能，请在手机或电脑的蓝牙设置中忽略此设备，然后重新配对。之前在那里为它开启的选项会恢复默认，请重新开启。",
 
   // Firmware: AirPods Max and messages
@@ -933,7 +936,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.maxOverrideReportHint":
     "刷写前请先发送报告，并把报告编号（AR-…）告诉我们。报告包含这次检查的结果，不含序列号或蓝牙地址。",
   "firmware.maxCandidatePassedHint":
-    "您的头戴耳机适用此更新。无需发送报告，也无需等待答复。请继续第 2 步。",
+    "你的头戴耳机适用此更新。无需发送报告，也无需等待答复。请继续第 2 步。",
   "firmware.maxCandidateFailedHint":
     "请不要安装此更新。请发送报告，方便我们查看哪里不同。报告不含序列号或蓝牙地址。",
   "firmware.maxOverrideStep2": "2. 确认",
@@ -951,14 +954,14 @@ export const ZH: Record<MessageKey, string> = {
     "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",
   "firmware.maxCandidateDownload": "下载 {version}（iOS 27 修复版）",
   "firmware.checkMaxLayout": "闪存布局与 {version} 一致（测试版本）",
-  "firmware.maxLayoutNeedsTester": "您的版本不在厂商为此文件列出的范围内。请通过固件页面上的“适用于您头戴耳机的更新”安装。",
-  "firmware.maxLayoutNeedsCheck": "请先在固件页面的“适用于您头戴耳机的更新”中运行检查。",
+  "firmware.maxLayoutNeedsTester": "你的版本不在厂商为此文件列出的范围内。请通过固件页面上的“适用于你头戴耳机的更新”安装。",
+  "firmware.maxLayoutNeedsCheck": "请先在固件页面的“适用于你头戴耳机的更新”中运行检查。",
   "firmware.maxLayoutCheckHeaderIdentity": "固件头与这台耳机及版本一致",
   "firmware.maxLayoutCheckHeaderRecords": "分区记录与固件包一致",
   "firmware.maxLayoutCheckExtTable": "次级分区表一致",
   "firmware.maxLayoutCheckBootConfig": "启动配置能容纳固件包的每个写入位置",
   "firmware.maxLayoutCheckFotaPartition": "升级分区能容纳固件包",
-  "firmware.maxLayoutNeedsOptIn": "请先在固件页面的“适用于您头戴耳机的更新”中勾选确认。",
+  "firmware.maxLayoutNeedsOptIn": "请先在固件页面的“适用于你头戴耳机的更新”中勾选确认。",
   "firmware.maxLayoutReady": "布局检查已通过。擦除之前 Studio 会再检查一次。",
   "firmware.toastShaCopied": "已复制 SHA-256",
   "firmware.errLoadHttp": "无法下载此版本（HTTP {status}）。请检查网络连接后重试。",
@@ -969,12 +972,12 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.batteryLevel": "{label} {value}",
 
   // Pre-flash settings backup & restore
-  "postFlashRestore.title": "恢复您的设置",
+  "postFlashRestore.title": "恢复你的设置",
   "postFlashRestore.resetList": "固件更新重置了：{items}。",
   "postFlashRestore.heySiriNote":
     "嘿 Siri（FlyCC 中的「语音唤醒」）已重新关闭。通过耳机麦克风录音的应用可能需要开启它。",
   "postFlashRestore.unsupported": "此版本不支持你之前的全部设置，以下项目不会恢复：{items}。",
-  "postFlashRestore.restoreBtn": "恢复您的设置",
+  "postFlashRestore.restoreBtn": "恢复你的设置",
   "postFlashRestore.dismissBtn": "保留新的默认值",
   "postFlashRestore.restoreDone": "设置已恢复",
   "postFlashRestore.restorePartial": "部分设置未能恢复",
@@ -982,25 +985,25 @@ export const ZH: Record<MessageKey, string> = {
   "postFlashRestore.offerChanged": "已保存的设置已更改（例如在另一个 Studio 标签页中）。未写入任何内容，请重新查看此提示。",
   "postFlashRestore.listSep": "、",
   "postFlashRestore.nameItem": "名称（「{name}」）",
-  "postFlashRestore.group.heySiri": "嘿 Siri（语音唤醒）",
-  "postFlashRestore.group.inEarDetection": "入耳检测",
+  "postFlashRestore.group.heySiri": "嘿 Siri",
+  "postFlashRestore.group.inEarDetection": "摘下时暂停",
   "postFlashRestore.group.popup": "iPhone 弹窗",
-  "postFlashRestore.group.gestures": "耳柄手势",
+  "postFlashRestore.group.gestures": "每种按压的作用",
   "postFlashRestore.group.noiseControl": "降噪模式",
   "postFlashRestore.group.eq": "EQ 预设",
   "postFlashRestore.group.savedSounds": "已保存的声音",
   "postFlashRestore.group.gameMode": "游戏模式",
   "postFlashRestore.group.windNoise": "抗风噪",
-  "postFlashRestore.group.pressFeel": "按压灵敏度与时长",
+  "postFlashRestore.group.pressFeel": "按压力度和时长",
   "postFlashRestore.group.spatial": "空间音频",
   "postFlashRestore.group.caseChime": "充电盒提示音",
-  "postFlashRestore.group.endCall": "挂断手势",
-  "postFlashRestore.group.touchWhileWorn": "仅佩戴时响应触控",
-  "postFlashRestore.group.inEarSensitivity": "入耳传感器灵敏度",
-  "postFlashRestore.group.leftRightAdapt": "左右耳自动切换",
+  "postFlashRestore.group.endCall": "挂断通话",
+  "postFlashRestore.group.touchWhileWorn": "仅佩戴时响应按压",
+  "postFlashRestore.group.inEarSensitivity": "佩戴检测灵敏度",
+  "postFlashRestore.group.leftRightAdapt": "任一耳机均可作主耳",
   "postFlashRestore.group.conversationAwareness": "对话感知",
-  "postFlashRestore.group.headGestures": "头部手势",
-  "postFlashRestore.group.multipoint": "多点连接",
+  "postFlashRestore.group.headGestures": "用头部动作接听",
+  "postFlashRestore.group.multipoint": "同时连接两台设备",
 
   "backup.desc": "把声音设置、手势、提示音音量、降噪微调、自定义均衡器和名称保存到一个文件。安装更新前请先保存一份，因为有些更新会重置它们。",
   "backup.exportBtn": "保存到文件",
@@ -1060,8 +1063,8 @@ export const ZH: Record<MessageKey, string> = {
   "btFota.recheckFailed": "无法重新检查耳机",
   "btFota.riskTitle": "更新前请阅读",
   "btFota.riskNoRollback": "目前还没有公开的原厂固件文件，装入错误的文件后无法直接撤销。",
-  "btFota.riskWriteOnly": "Studio 无法从此型号读取固件，因此无法为您保存当前版本的副本。",
-  "btFota.riskKeepLinked": "在耳机重启之前，请将两只耳机放在充电仓外，并靠近本设备。",
+  "btFota.riskWriteOnly": "Studio 无法从此型号读取固件，因此无法为你保存当前版本的副本。",
+  "btFota.riskKeepLinked": "在耳机重启之前，请将两只耳机放在充电盒外，并靠近本设备。",
   "btFota.tooLarge": "此文件超过 8 MB，这款耳机的文件不会这么大。",
   "btFota.ack":
     "我了解中科蓝讯目前没有公开的原厂回滚包，也无法备份固件，刷入此固件包的风险由我自行承担。在耳机重启完成前，我会保持两只耳机互联。",
@@ -1086,13 +1089,9 @@ export const ZH: Record<MessageKey, string> = {
   "battHist.passiveNote": "只保存在这台设备上。Studio 只记录耳机自己报告的内容，不会额外耗电。",
 
   // First-run capabilities overview
-  "setup.cap.noise": "降噪控制",
   "setup.cap.noiseDesc": "切换降噪、通透和其他模式。",
-  "setup.cap.popup": "iPhone 弹窗",
   "setup.cap.popupDesc": "打开充电盒时，在 iPhone 上显示或隐藏弹窗。",
-  "setup.cap.gestures": "点按与按压",
-  "setup.cap.gesturesDesc": "为左右两边选择点按和按压的作用。",
-  "setup.cap.inEar": "取下时暂停",
+  "setup.cap.gesturesDesc": "为左右两边选择轻点和按压的作用。",
   "setup.cap.inEarDesc": "取下耳机时音乐会停止。",
   "setup.cap.eq": "均衡器",
   "setup.cap.eqDesc": "用现成的或自己的设置改变声音。",
@@ -1111,7 +1110,7 @@ export const ZH: Record<MessageKey, string> = {
   "crash.missingTitle": "无法加载 Studio 的这一部分",
   "crash.pageBody": "这是页面故障，不是耳机的问题。请重试。如果仍然不行，请重新加载页面。",
   "crash.missingBody": "此页面打开期间，Studio 可能已更新。请重试，或重新加载页面。",
-  "crash.offlineBody": "您已离线。恢复网络后，Studio 会立即加载这一部分。",
+  "crash.offlineBody": "你已离线。恢复网络后，Studio 会立即加载这一部分。",
   "crash.updating": "固件更新可能仍在进行。请保持此页面打开，不要把耳机放回充电盒，然后重试。",
   "crash.retry": "重试",
   "crash.reload": "重新加载页面",
