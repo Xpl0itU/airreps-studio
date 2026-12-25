@@ -1,14 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
+import { useSettingsOffer } from "../firmware/useSettingsOffer";
 import { useNewsForPair } from "../help/news";
 import type { HuilianExtraInfo } from "../lib/huilian";
-import {
-  hasResetSettings,
-  loadPreFlashSettings,
-  preFlashSettingsMatch,
-  settingsResetReport,
-} from "../lib/postFlashSettings";
 import { asHl, useSession } from "../session";
 import { usePendingTesterResult } from "../testerResultStore";
 import type { AttentionFacts } from "./attention";
@@ -32,36 +27,14 @@ function useHuilianStatus(): HuilianExtraInfo | null {
   return status;
 }
 
-/** Whether `PostFlashRestore` has something to offer. It says itself when its offer changes. */
-function useSettingsReset(): boolean {
-  const { session, fotaLock } = useSession();
-  const [version, setVersion] = useState(0);
-  useEffect(() => {
-    const again = () => setVersion((v) => v + 1);
-    const events = ["storage", "studio:pre-flash-settings-changed"];
-    events.forEach((e) => window.addEventListener(e, again));
-    return () => events.forEach((e) => window.removeEventListener(e, again));
-  }, []);
-  const yfy = session?.chipset === "yfy" && session.kind !== "demo" ? session : null;
-  const id = yfy?.id;
-  // Read again for every connection, after an update, and when the offer changes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const saved = useMemo(() => (id === undefined ? null : loadPreFlashSettings()), [id, fotaLock, version]);
-  return Boolean(
-    yfy &&
-      saved &&
-      preFlashSettingsMatch(saved, yfy.info, yfy.id) &&
-      hasResetSettings(settingsResetReport(saved.snapshot, yfy.settings, yfy.info.bluetoothName)),
-  );
-}
-
 export function useAttentionFacts(): Omit<AttentionFacts, "putAway"> {
   const { session, fotaLock } = useSession();
   return {
     session,
     view: session && describeSession(session),
     huilian: useHuilianStatus(),
-    settingsReset: useSettingsReset(),
+    // The same question `PostFlashRestore` asks, so this place is never taken by an empty note.
+    settingsReset: useSettingsOffer() !== null,
     appleModeDismissed: useAppleModeHintDismissed(),
     testerBuild: usePendingTesterResult() !== null,
     news: useNewsForPair() !== null,
