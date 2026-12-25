@@ -34,14 +34,23 @@ export function usableSerial(value: unknown): value is string {
 }
 
 /**
- * Serial numbers that a package brings along, as `fnv1a` of each: some for the AirPods Max with
- * 152.6 firmware write one over the headset's own. It looks real and says nothing about whose
- * headset it is. `packageSerials.test.ts` reads them out of the packages.
+ * Serial numbers that packages of the maker bring along, as `fnv1a` of each. The settings in
+ * such a package replace the serial and model number of the pair. Both look real and say nothing
+ * about whose earbuds these are. Read out of every AB156x package that was on the maker's server
+ * in November and December 2026; `packageSerials.test.ts` does it again for those in Studio.
  */
-const PACKAGE_SERIALS = new Set(["ab2a2591"]);
+const PACKAGE_SERIALS = new Set([
+  "ab2a2591", // H20, H21 and H22
+  "b0b1e183", // S235 before 235.138, S305, and S23, S25, S32 and S230
+  "1499ae75", // S505 before 505.152, and S52
+  "1fb6c225", // S45 before 45.153, and S40, S41 and S400
+  "f256b3e6", // S30
+]);
+
+const isFromPackage = (serial: string | null): boolean => serial !== null && PACKAGE_SERIALS.has(fnv1a(serial));
 
 /** A serial number that says which pair this is: it reads like one, and no update wrote it. */
-const tellsApart = (serial: string | null): serial is string => usableSerial(serial) && !PACKAGE_SERIALS.has(fnv1a(serial));
+const tellsApart = (serial: string | null): serial is string => usableSerial(serial) && !isFromPackage(serial);
 
 /** Studio 1 also stored what its demo earbuds reported. Nobody owns those. */
 const DEMO_SERIALS = ["D499MQFGQ1", "TH54W71MW1"];
@@ -138,7 +147,9 @@ function write(saved: SavedIdentity): void {
 
 /** Whose record it is: this pair's, maybe this pair's, or (null) that of other earbuds. */
 function ownerOf(saved: SavedIdentity, { info }: IdentitySession): "same" | "maybe" | null {
-  if (saved.project && (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber)) return null;
+  if (saved.project && saved.project !== projectOf(info)) return null;
+  // A package that brings a serial number brings a model number with it.
+  if (saved.project && saved.modelNumber !== info.modelNumber && !isFromPackage(info.serial)) return null;
   if (saved.serial && saved.serial === info.serial) return "same";
   return tellsApart(info.serial) ? null : "maybe";
 }

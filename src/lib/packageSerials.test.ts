@@ -5,27 +5,32 @@ import { identityDrift, type IdentitySession, loadIdentity, rememberIdentity } f
 
 /**
  * The settings template of a package can hold a serial number of its own (NVKEY 0xFB01). It
- * replaces the one of the pair, and looks just as real. This reads it out of the packages
- * themselves. They are packed with LZMA, which Node can't open.
+ * replaces the one of the pair, and looks just as real. This reads it out of the packages that
+ * come with Studio. They are packed with LZMA, which Node can't open. Those for AB157x are
+ * encrypted on top of that, so this says nothing about them.
  */
 const DIR = new URL("../../public/firmware/", import.meta.url);
-const RECORD = Buffer.from([0x0f, 0x0c, 0x00, 0x01, 0xfb, 0xff]);
+const RECORD = /\x0f(.)\x00\x01\xfb\xff+([0-9A-Za-z]+)/s;
 
-function serialIn(file: string): string | null {
+/** Null when the package brings none, undefined when it can't be opened. */
+function serialIn(file: string): string | null | undefined {
   const packed = readFileSync(new URL(file, DIR)).subarray(0x1000);
-  const { stdout } = spawnSync("xz", ["--format=lzma", "-dc"], { input: packed, maxBuffer: 32 << 20 });
-  const at = stdout.indexOf(RECORD);
-  return at < 0 ? null : stdout.toString("latin1", at + RECORD.length, at + RECORD.length + 12);
+  const { stdout, status } = spawnSync("xz", ["--format=lzma", "-dc"], { input: packed, maxBuffer: 32 << 20 });
+  if (status !== 0) return undefined;
+  const [, length, serial] = RECORD.exec(stdout.toString("latin1")) ?? [];
+  return serial?.slice(0, length.charCodeAt(0)) ?? null;
 }
 
 const canUnpack = spawnSync("xz", ["--version"]).status === 0;
 
 describe.skipIf(!canUnpack)("a package that brings its own serial number", () => {
   const brought = new Map<string, string>();
+  const closed: string[] = [];
   beforeAll(() => {
-    for (const file of readdirSync(DIR)) {
-      const serial = file.endsWith("_fota.bin") ? serialIn(file) : null;
-      if (serial) brought.set(file, serial);
+    for (const file of readdirSync(DIR).filter((f) => f.endsWith("_fota.bin"))) {
+      const serial = serialIn(file);
+      if (serial === undefined) closed.push(file);
+      else if (serial) brought.set(file, serial);
     }
   }, 120_000);
 
@@ -44,7 +49,8 @@ describe.skipIf(!canUnpack)("a package that brings its own serial number", () =>
     info: { bluetoothName, serial, firmwareVersion, modelNumber: "A2096", fotaCompany: null },
   });
 
-  it("is known, for every package Studio installs", () => {
+  it("is known, for every package in Studio that can be opened", () => {
+    expect(closed.filter((f) => !f.startsWith("V310.1."))).toEqual([]);
     expect([...brought.keys()].filter((f) => /^H2[02]_/.test(f))).toHaveLength(brought.size);
     expect(brought.size).toBeGreaterThan(0);
     for (const [file, serial] of brought) {
