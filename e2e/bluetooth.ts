@@ -46,6 +46,13 @@ export interface FakeBluetooth {
   entry?: "airoha" | "spp";
   /** Earbuds with a chip Studio doesn't know: the link opens and nothing answers. */
   silent?: boolean;
+  /** What the earbuds call their firmware. */
+  firmware?: string;
+  /**
+   * Answers what this stand-in has no answer for: the name of a function in the page, set up with
+   * `exposeFunction()`, that gets a command and returns what the earbuds send back.
+   */
+  earbuds?: string;
   /** The link breaks at this write, counted from opening the port. */
   dropAt?: number;
   /** What the earbuds do with a Bluetooth LE connection. */
@@ -116,11 +123,14 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
     if (cmd === 0x2100 && d[6] === 9) return answer(cmd, [9, 0, 0xbd, 0, 0, 34, 0, 0, 0, 84, 88, 76, 0x85]);
     if (cmd === 0x2100 && d[6] === 0x0a) return answer(cmd, SETTINGS);
     if (cmd === 0x0a00) {
-      const text = new TextEncoder().encode("V310.1.865.10.ULTRA");
+      const text = new TextEncoder().encode(o.firmware ?? "V310.1.865.10.ULTRA");
       return answer(cmd, [text.length, 0, ...text]);
     }
     return null;
   };
+
+  const ask = (name: string, command: Uint8Array) =>
+    (window as unknown as Record<string, (bytes: number[]) => Promise<number[][]>>)[name](Array.from(command));
 
   class Port extends EventTarget {
     readable: ReadableStream<Uint8Array> | null = null;
@@ -147,8 +157,11 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
             this.drop();
             throw lost();
           }
-          const r = o.silent ? null : reply(d);
-          if (r) setTimeout(() => this.readable && this.controller?.enqueue(r), 5);
+          if (o.silent) return;
+          const say = (r: Uint8Array) => this.readable && this.controller?.enqueue(r);
+          const r = reply(d);
+          if (r) setTimeout(() => say(r), 5);
+          else if (o.earbuds) void ask(o.earbuds, d).then((all) => all.forEach((bytes) => say(new Uint8Array(bytes))));
         },
       });
     }
