@@ -682,7 +682,8 @@
 
 /* Phones: full-width thumb-reach actions and a smaller hero render. */
 @media (max-width: 639px) {
-  /* What people come for belongs on the first screen. The picture closes the page instead. */
+  /* What decides whether connecting works comes right after the button, and the question what people
+     came for still starts on the first screen. The picture closes the page instead. */
   .studio-start {
     display: flex;
     flex-direction: column;
@@ -695,7 +696,7 @@
     margin-top: 28px;
   }
   .studio-copy {
-    padding: 14px 0 28px;
+    padding: 12px 0 10px;
   }
   .studio-chip-pill {
     padding: 5px 12px 5px 10px;
@@ -719,12 +720,12 @@
   }
   .studio-lead {
     font-size: 14.5px;
-    margin: 12px auto 20px;
+    margin: 12px auto 18px;
   }
   .studio-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
   }
   .studio-actions .btn {
     width: 100%;
@@ -738,8 +739,12 @@
     margin-top: 10px;
   }
   .studio-prep {
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  .studio-prep ol {
+    gap: 10px;
+    margin-top: 10px;
   }
   .ios-check-grid {
     gap: 7px;
