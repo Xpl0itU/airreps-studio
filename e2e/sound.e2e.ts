@@ -450,7 +450,7 @@ describe("sharing", () => {
     await tenBands(first.page);
     const sent = await gains(first.page);
     await first.page.getByRole("button", { name: /Share or load a sound/ }).click();
-    await first.page.getByRole("button", { name: "Copy link" }).click();
+    await first.page.getByRole("button", { name: "Copy the link" }).click();
     await first.page.getByText("Link copied").waitFor();
     const link = await first.page.evaluate(() => navigator.clipboard.readText());
     await first.close();
@@ -493,14 +493,14 @@ describe("sharing", () => {
     const { page, close } = await openStudio({ tab: "eq" });
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.getByRole("button", { name: /Share or load a sound/ }).click();
-    await page.getByRole("button", { name: "Copy link" }).click();
+    await page.getByRole("button", { name: "Copy the link" }).click();
     await page.getByText("Link copied").waitFor();
     const link = new URL(await page.evaluate(() => navigator.clipboard.readText()));
     await page.goto(`${link.origin}/?demo=tb&tab=eq${link.hash}`);
     await connected(page).waitFor({ timeout: 20_000 });
     await page.getByRole("dialog").getByRole("button", { name: "Use this sound" }).click();
     await tenBands(page);
-    await page.getByRole("switch", { name: "Build on your earbuds' own sound", checked: true }).waitFor();
+    await page.getByRole("switch", { name: "Build on the original sound", checked: true }).waitFor();
     await card(page).getByText("Shared with you").waitFor();
     await close();
   });
@@ -522,7 +522,7 @@ describe("sharing", () => {
     await page.getByRole("button", { name: /Share or load a sound/ }).click();
     const dialog = page.getByRole("dialog");
     await dialog.locator("textarea").fill("Preamp: -4 dB\nFilter 1: ON PK Fc 250 Hz Gain -3.0 dB Q 1.41");
-    await dialog.getByText("Made for another headphone?").waitFor();
+    await dialog.getByText("Was it made for other headphones?").waitFor();
     await dialog.locator("textarea").fill("hello");
     await dialog.getByRole("alert").waitFor();
     await close();
@@ -571,7 +571,7 @@ describe("My sounds", () => {
     await dialog.locator(".overflow-y-auto").evaluate((el) => (el.scrollTop = 300));
     expect(await scrolled()).toBe(300);
     await dialog.getByRole("button", { name: "Close" }).click();
-    await page.getByRole("button", { name: "Show in My sounds" }).click();
+    await page.getByRole("button", { name: "Show in “My sounds”" }).click();
     expect(await scrolled()).toBe(0);
     await close();
   });
@@ -622,7 +622,7 @@ describe("a long list of My sounds", () => {
 describe("earbuds without an equalizer of the owner's", () => {
   it.each(["hr", "huilian-presets-only"] as const)("%s starts with the maker's sound styles", async (demo) => {
     const { page, errors, close } = await openStudio({ demo, tab: "eq", width: 390, height: 844, touch: true });
-    const styles = page.getByRole("radiogroup", { name: "Sound style" });
+    const styles = page.getByRole("radiogroup", { name: "Built-in sound" });
     await styles.waitFor();
     expect((await styles.boundingBox())!.y).toBeLessThan(220);
     expect(await page.getByRole("button", { name: "Save", exact: true }).count()).toBe(0);
@@ -700,7 +700,7 @@ describe("a link nobody can read", () => {
     const code = encodeSound({ name: "Evening", bands: createDefaultBands([2, 1, 0, 0, 0, 0, 0, 0, 0, 0]), onTop: true, madeOn: null });
     await page.evaluate((hash) => (window.location.hash = hash), `eq=${code.slice(0, -6)}`);
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("heading", { name: "This sound can't be opened" }).waitFor();
+    await dialog.getByRole("heading", { name: "This sound can’t be opened" }).waitFor();
     await dialog.getByRole("button", { name: "Close" }).last().click();
     expect(await card(page).getByRole("heading").first().textContent()).toBe("Balanced");
     expect(errors).toEqual([]);

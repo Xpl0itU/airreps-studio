@@ -21,7 +21,7 @@ export interface Entry {
 
 const page = (section: string): Place => ({ tab: "help", section });
 const LOOK_UP: Action = { label: "help.do.check", place: page("iphone") };
-const REPORT: Action = { label: "help.do.report", report: true };
+const REPORT: Action = { label: "report.open", report: true };
 const UNKNOWN: Entry = {
   id: "unknown",
   title: "help.q.unknown",
@@ -33,7 +33,7 @@ const POPUP: Entry = {
   id: "popup",
   title: "help.p.popup",
   answer: "help.p.popupA",
-  action: { label: "help.do.controls", goal: "popup" },
+  action: { label: "common.openControls", goal: "popup" },
 };
 
 /**
@@ -53,7 +53,7 @@ export const QUESTIONS: readonly Entry[] = [
     id: "case-sounds",
     title: "help.q.case",
     answer: "help.q.caseA",
-    action: { label: "help.do.controls", place: { tab: "controls", section: "wear" } },
+    action: { label: "common.openControls", place: { tab: "controls", section: "wear" } },
   },
   { id: "app", title: "help.q.app", answer: "help.q.appA", answerIos: "help.q.appIosA", action: { label: "help.do.which", place: page("which") } },
   { id: "stay", title: "help.q.stay", answer: "help.q.stayA" },
@@ -87,9 +87,9 @@ export const PROBLEMS: readonly Entry[] = [
     id: "hiss",
     title: "help.p.hiss",
     answer: "help.p.hissA",
-    action: { label: "help.do.controls", place: { tab: "controls", section: "expert" } },
+    action: { label: "common.openControls", place: { tab: "controls", section: "expert" } },
   },
-  { id: "update", title: "help.p.update", answer: "help.p.updateA", answerIos: "help.p.updateIosA", action: { label: "help.do.firmware", goal: "update" } },
+  { id: "update", title: "help.p.update", answer: "help.p.updateA", answerIos: "help.p.updateIosA", action: { label: "common.openFirmware", goal: "update" } },
   POPUP,
   UNKNOWN,
   { id: "other", title: "help.p.other", answer: "help.p.otherA", action: REPORT },

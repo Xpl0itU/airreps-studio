@@ -25,7 +25,6 @@ import type { CommunityFirmwareEntry } from "../lib/models";
 import { checkStarfunOfficialOta, downloadOtaBinary, type StarfunOtaCheckResult } from "../lib/otaClient";
 import { StudioError, textKey, textOf } from "../lib/say";
 import { useSession } from "../session";
-import { withGap } from "../util";
 import { bringsNewSounds } from "./benefits";
 import { buildLabel } from "./builds";
 import { fitsPair } from "./compatible";
@@ -616,7 +615,7 @@ export function useHuilianFlasher() {
   const confirmations: Confirmation[] = [
     {
       id: "risk",
-      text: withGap(t("huilianFota.ackPrefix")) + t("huilianFota.ackBody"),
+      text: t("huilianFota.ackBody"),
       checked: ack,
       disabled: fotaLock || packageLoading || !loaded,
       onChange: setAck,

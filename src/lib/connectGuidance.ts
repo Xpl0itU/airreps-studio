@@ -492,7 +492,7 @@ function bridgeGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ...base,
         title: "connect2.bridgeNoBtTitle",
         summary: "connect2.bridgeNoBtSummary",
-        steps: ["connect2.macBtOn", "connect2.macBtTerminal", "guide.bridgeRestartStep"],
+        steps: ["guide.btOn", "connect2.macBtTerminal", "guide.bridgeRestartStep"],
         together: true,
         actions: ["bridge"],
       };

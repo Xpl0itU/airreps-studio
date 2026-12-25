@@ -148,8 +148,8 @@ describe("the check for missing chimes", () => {
     const { link, text, primary } = await pageAfter(buds());
     expect(text).toContain(en[title]);
     expect(primary).toEqual(title === "sounds.check.present" ? [] : [en["sounds.check.send"]]);
-    expect(text).toContain(`${en["sounds.check.left"]}\n${en[left]}`);
-    expect(text).toContain(`${en["sounds.check.right"]}\n${en[right]}`);
+    expect(text).toContain(`${en["common.leftEarbud"]}\n${en[left]}`);
+    expect(text).toContain(`${en["common.rightEarbud"]}\n${en[right]}`);
     expect(text).toContain(en["sounds.check.send"]);
     expect(link.changes).toEqual([]);
     expect(link.count(RACE_CMD.FOTA_START)).toBe(0);
@@ -159,20 +159,20 @@ describe("the check for missing chimes", () => {
     const buds = oneSilent();
     buds.connected = 1;
     const { text } = await pageAfter(buds);
-    expect(text).toContain(`${en["sounds.check.left"]}\n${en["sounds.check.has.present"]}`);
-    expect(text).toContain(`${en["sounds.check.right"]}\n${en["sounds.check.has.missing"]}`);
+    expect(text).toContain(`${en["common.leftEarbud"]}\n${en["sounds.check.has.present"]}`);
+    expect(text).toContain(`${en["common.rightEarbud"]}\n${en["sounds.check.has.missing"]}`);
   });
 
   it("promises no repair: it is not offered, and why", async () => {
     const { text } = await pageAfter(silentPair());
-    expect(text).toContain("This has not been tried on real earbuds yet, so it is not offered here.");
-    expect(text).toContain(en["sounds.check.again"]);
+    expect(text).toContain("This has not been tried on real earbuds yet, so Studio does not offer it here.");
+    expect(text).toContain(en["common.checkAgain"]);
   });
 
   it("sends owners of complete sounds to the volume of the chimes, where there is one", async () => {
     const { text, primary } = await pageAfter(new S52Buds(IMAGE), {}, WithVolume);
     expect(text).toContain(en["dsp.chimeTitle"]);
-    expect(text).toContain(en["help.do.controls"]);
+    expect(text).toContain(en["common.openControls"]);
     expect(text).not.toContain(en["sounds.check.send"]);
     expect(primary).toEqual([]);
   });
@@ -181,7 +181,7 @@ describe("the check for missing chimes", () => {
     const { text, primary } = await pageAfter(new S52Buds(IMAGE));
     expect(text).toContain(en["sounds.check.stillQuietSend"]);
     expect(text).not.toContain(en["dsp.chimeTitle"]);
-    expect(text).not.toContain(en["help.do.controls"]);
+    expect(text).not.toContain(en["common.openControls"]);
     expect(primary).toEqual([]);
   });
 
@@ -211,14 +211,14 @@ describe("the check for missing chimes", () => {
     const { link, text, primary } = await pageAfter(buds);
     expect(text).toContain(en[title]);
     expect(text).toContain(en[why]);
-    const [first, second] = [en["sounds.check.send"], en["sounds.check.again"]];
+    const [first, second] = [en["sounds.check.send"], en["common.checkAgain"]];
     const buttons = why === "sounds.check.why.sides" ? [second, first] : [first, second];
     expect(primary).toEqual([buttons[0]]);
     // What to do now comes first.
     expect(text).toMatch(new RegExp(`\\n${buttons.join("\\n+")}\\n`));
     expect(text).not.toContain(en["sounds.check.outlook"]);
     // No list of what each earbud has when that can't be relied on.
-    expect(text.includes(en["sounds.check.left"])).toBe(title !== "sounds.check.unsure");
+    expect(text.includes(en["common.leftEarbud"])).toBe(title !== "sounds.check.unsure");
     // Nobody asked to write anything, so no text says that nothing was written.
     expect(text).not.toContain("Nothing was written");
     expect(link.changes).toEqual([]);
@@ -246,8 +246,8 @@ describe("the check for missing chimes", () => {
   it.each(away)("needs both earbuds, and says so when one is %s", async (how, says) => {
     const { text, primary } = await pageAfter(silentPair(), { partnerAway: () => how });
     expect(text).toContain(en[says]);
-    expect(primary).toEqual([en["sounds.check.again"]]);
-    expect(text).not.toContain(en["sounds.check.left"]);
+    expect(primary).toEqual([en["common.checkAgain"]]);
+    expect(text).not.toContain(en["common.leftEarbud"]);
   });
 
   const sending: [string, (b: S52Buds) => void, MessageKey[]][] = [
@@ -269,7 +269,7 @@ describe("the check for missing chimes", () => {
     expect(after.text).toContain("AR-7F3K2Q");
     // It can be sent once more, but nothing on the page leads there first.
     expect(after.primary).toEqual([]);
-    expect(after.text).toMatch(new RegExp(`${en["sounds.check.again"]}\\n+${en["sounds.check.sendAgain"]}`));
+    expect(after.text).toMatch(new RegExp(`${en["common.checkAgain"]}\\n+${en["sounds.check.sendAgain"]}`));
     // A new check has a result of its own.
     await ended(startChimeCheck(session));
     expect(show(session).text).toContain(en["sounds.check.send"]);
@@ -310,7 +310,7 @@ describe("the check for missing chimes", () => {
   it("stops at once, and a late answer changes nothing", async () => {
     const { link, session } = connect(silentPair());
     const running = startChimeCheck(session);
-    expect(show(session).text).toContain(en["sounds.check.stop"]);
+    expect(show(session).text).toContain(en["common.stop"]);
     while (show(session).check?.state !== "reading") await vi.advanceTimersToNextTimerAsync();
     expect(show(session).text).toContain("Reading earbud 1 of 2");
     // A phone that locks its screen would lose the connection.

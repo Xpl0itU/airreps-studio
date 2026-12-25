@@ -101,7 +101,7 @@ function AllTips({
               disabled={disabled(action)}
               onClick={() => run(action)}
             >
-              {t(opensList(action) ? "connect2.listAgain" : repeats(action) ? "guide.tryAgain" : label[action])}
+              {t(opensList(action) ? "connect2.listAgain" : repeats(action) ? "common.tryAgain" : label[action])}
             </Button>
           ))}
         </div>

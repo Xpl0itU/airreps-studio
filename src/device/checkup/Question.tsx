@@ -173,7 +173,7 @@ function SoundButton({ sound, onPlayed }: { sound: SoundId; onPlayed: () => void
         <span className="grid size-12 flex-none place-items-center rounded-full bg-coral text-[#1a0f0e]">
           {playing ? <Square size={18} fill="currentColor" /> : <Play size={20} fill="currentColor" className="ms-0.5" />}
         </span>
-        <span className="text-[16px] font-medium">{t(playing ? "check.stopSound" : "check.playSound")}</span>
+        <span className="text-[16px] font-medium">{t(playing ? "common.stop" : "check.playSound")}</span>
         {playing && (
           <span aria-hidden className="eq-bars ms-auto text-coral">
             <i />

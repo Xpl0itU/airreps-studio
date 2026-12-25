@@ -91,7 +91,7 @@ export function EqTab() {
         <span className="flex flex-wrap gap-2">
           {sound.curveUnclear && (
             <Button icon={RefreshCw} className="!h-11" onClick={sound.checkAgain}>
-              {t("sound.checkAgain")}
+              {t("common.checkAgain")}
             </Button>
           )}
           {!editing && (
@@ -233,7 +233,7 @@ function Notices({ sound }: { sound: Sound }) {
           <TriangleAlert size={17} className="flex-none" />
           <span className="min-w-0 basis-52 grow">{t("sound.refusedHuilian")}</span>
           <Button icon={RefreshCw} className="!h-10" onClick={sound.checkAgain}>
-            {t("sound.checkAgain")}
+            {t("common.checkAgain")}
           </Button>
         </div>
       )}

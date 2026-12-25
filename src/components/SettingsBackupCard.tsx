@@ -150,7 +150,7 @@ export function SettingsBackupCard() {
           type="file"
           accept=".json,application/json"
           className="hidden"
-          aria-label={t("backup.loadBtn")}
+          aria-label={t("common.chooseFile")}
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
@@ -158,7 +158,7 @@ export function SettingsBackupCard() {
           }}
         />
         <Button className="mt-4 max-sm:w-full" icon={FileUp} disabled={busy} onClick={() => fileRef.current?.click()}>
-          {t("backup.loadBtn")}
+          {t("common.chooseFile")}
         </Button>
 
         {loadError && (

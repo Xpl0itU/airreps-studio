@@ -27,7 +27,7 @@ describe("sounds on the earbuds that could not be listed", () => {
   it("can still be switched by their number, which the settings know", () => {
     const html = list({ sounds: "unreadable", live: null });
     expect(html).toContain(en["sound.listUnread"]);
-    expect(html).toContain(en["sound.checkAgain"]);
+    expect(html).toContain(en["common.checkAgain"]);
     expect(chips(html)).toEqual([1, 2, 3, 4, 5].map((n) => [`Sound ${n}`, String(n === 3), false]));
   });
 

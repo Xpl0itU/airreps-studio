@@ -84,7 +84,7 @@ function Help({ steps }: { steps: MessageKey[] }) {
   useEffect(() => place.current?.focus({ preventScroll: true }), [at]);
   return (
     <section ref={place} tabIndex={-1} className="card grid gap-3 p-4 outline-none">
-      <p className="text-[13px] text-ink-3">{t("fw.restart.helpStep", { n: at + 1, total: steps.length })}</p>
+      <p className="text-[13px] text-ink-3">{t("common.stepOf", { n: at + 1, total: steps.length })}</p>
       <p className="text-[14px] leading-relaxed text-ink-2">{t(steps[at])}</p>
       {at < steps.length - 1 && (
         <Button variant="ghost" className="-ms-3 justify-self-start" onClick={() => setAt(at + 1)}>
@@ -164,7 +164,7 @@ export function RestartScreen({
         disabled={!ready}
         onClick={() => void reconnect()}
       >
-        {t(connecting ? "common.connecting" : "fw.restart.connect")}
+        {t(connecting ? "common.connecting" : "common.connectAgain")}
       </Button>
       {failed ? (
         <div>

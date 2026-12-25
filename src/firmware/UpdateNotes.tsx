@@ -32,7 +32,7 @@ export function PausedUpdate({ run }: { run: FlashRun }) {
             {waits ? (
               <>
                 <Button variant="primary" icon={Bluetooth} loading={connecting} onClick={() => void reconnect()}>
-                  {t(connecting ? "common.connecting" : "fw.restart.connect")}
+                  {t(connecting ? "common.connecting" : "common.connectAgain")}
                 </Button>
                 <Button variant="ghost" onClick={showRun}>
                   {t("fw.paused.help")}

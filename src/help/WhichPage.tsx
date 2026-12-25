@@ -50,7 +50,7 @@ const STATE: Record<BuildState, { cls: string; key: MessageKey }> = {
   fix: { cls: "badge-ok", key: "help.badge.fix" },
   maker: { cls: "badge-teal", key: "help.badge.maker" },
   recommended: { cls: "badge-ok", key: "help.badge.recommended" },
-  experimental: { cls: "badge-warn", key: "help.badge.experimental" },
+  experimental: { cls: "badge-warn", key: "firmware.badgeBeta" },
   test: { cls: "badge-warn", key: "help.badge.test" },
   held: { cls: "", key: "help.badge.held" },
 };

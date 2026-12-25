@@ -196,7 +196,7 @@ export function ReportForm({
       if (answers) markAnswered(answers);
       const remembered = statusKey !== null && rememberReport({ id, key: statusKey, category });
       request?.onSent?.(id);
-      onSent({ id, category, remembered, dropped, dumpError });
+      onSent({ id, category, remembered, dropped, dumpFailed: dumpError !== null });
       return;
     }
     turnstile.refresh();
@@ -402,7 +402,7 @@ export function ReportForm({
             {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" loading={sending}>
-            {sending ? t("report.sending") : failure ? t("report.retry") : t("report.send")}
+            {sending ? t("report.sending") : failure ? t("common.tryAgain") : t("report.send")}
           </Button>
         </div>
       )}

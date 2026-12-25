@@ -196,7 +196,7 @@ Filter 2: ON PK Fc 4kHz Gain +2.0 dB BW Oct 0.5
 
   it("says what is wrong with a file it can't use", () => {
     expect(() => decodeEqFile("Filter 1: ON LPQ Fc 18000 Hz Q 0.71")).toThrow(/filter types/i);
-    expect(() => decodeEqFile("GraphicEQ: 25")).toThrow(/can't read/i);
-    expect(() => decodeEqFile("not an eq file")).toThrow(/can't read/i);
+    expect(() => decodeEqFile("GraphicEQ: 25")).toThrow(/can’t read/i);
+    expect(() => decodeEqFile("not an eq file")).toThrow(/can’t read/i);
   });
 });

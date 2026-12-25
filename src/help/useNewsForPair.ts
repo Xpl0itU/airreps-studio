@@ -109,7 +109,7 @@ export function useNewsForPair(): PairNews | null {
   return {
     title: t("help.news.title"),
     body: name === null ? t("help.news.pairingFix") : t(`help.news.${kind}`, { build: name }),
-    action: t("help.do.firmware"),
+    action: t("common.openFirmware"),
     open: open(() => setTab("firmware")),
     dismiss,
   };

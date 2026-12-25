@@ -331,7 +331,7 @@ export function ConnectPanel() {
   /** Something below the button asks for attention, so it is no longer the next step. */
   const answering = connectFailure !== null || askingMac;
   let label: MessageKey = route === "webbluetooth" ? "connect.findBuds" : "connect.connectEarbuds";
-  if (returning) label = "connect2.connectAgain";
+  if (returning) label = "common.connectAgain";
   if (busy) label = "common.connecting";
 
   return (
@@ -392,7 +392,7 @@ export function ConnectPanel() {
             )}
             {reconnecting && (
               <Button size="lg" className="studio-secondary" onClick={stopReconnecting}>
-                {t("connect2.stop")}
+                {t("common.stop")}
               </Button>
             )}
             {!lost && (
@@ -445,8 +445,8 @@ export function ConnectPanel() {
                 <p className="mt-0.5 text-[13px] text-ink-2">{t("connect.iosBluefyBody")}</p>
                 <CopyableValue
                   value={link}
-                  copyLabel={t("connect.iosCopyLink")}
-                  copiedLabel={t("connect2.handoffCopied")}
+                  copyLabel={t("common.copyLink")}
+                  copiedLabel={t("common.linkCopied")}
                 />
               </div>
             </div>

@@ -29,7 +29,7 @@ export function ConnectBar({ hint }: { hint: string }) {
         </p>
         {reconnecting ? (
           <Button size="sm" onClick={stopReconnecting}>
-            {t("connect2.stop")}
+            {t("common.stop")}
           </Button>
         ) : (
           <ConnectButton size="sm" />

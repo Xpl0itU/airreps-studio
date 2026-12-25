@@ -24,7 +24,7 @@ const GOALS: ReadonlyArray<{ id: GoalId; icon: IconType; tone: string; title: Me
   { id: "sound", icon: AudioLines, tone: "border-teal/25 bg-teal/14 text-[#8fd2e3]", title: "help.goal.sound", sub: "help.goal.soundSub" },
   { id: "taps", icon: Hand, tone: "border-hl/25 bg-hl/14 text-[#8cc2ff]", title: "help.goal.taps", sub: "help.goal.tapsSub" },
   { id: "update", icon: HardDriveDownload, tone: "border-tb/25 bg-tb/14 text-[#f8cd73]", title: "help.goal.update", sub: "help.goal.updateSub" },
-  { id: "broken", icon: Wrench, tone: "border-line-strong bg-white/[0.06] text-ink-2", title: "help.goal.broken", sub: "help.goal.brokenSub" },
+  { id: "broken", icon: Wrench, tone: "border-line-strong bg-white/[0.06] text-ink-2", title: "help.problems.title", sub: "help.goal.brokenSub" },
 ];
 
 /** `?section=connect`: the start page with "Can't find your earbuds?" open and in view. */

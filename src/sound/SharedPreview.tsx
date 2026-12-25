@@ -40,7 +40,7 @@ export function SharedPreview({ sound, madeOn }: { sound: SharedSound; madeOn: s
       )}
       <div className="mt-3 flex items-center gap-2">
         <Button icon={state === "off" ? Play : Pause} loading={state === "loading"} className="!h-11 flex-none" onClick={play}>
-          {t(state === "off" ? "sound.listen" : "sound.stop")}
+          {t(state === "off" ? "sound.listen" : "common.stop")}
         </Button>
         <Segmented
           className="min-w-0 flex-1"

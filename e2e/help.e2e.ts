@@ -64,7 +64,7 @@ const GOALS: Array<{ goal: string; tile: RegExp; page?: string; landing: string;
   { goal: "popup", tile: /popup doesn’t appear/, landing: "controls/devices", hint: null },
   { goal: "sound", tile: /Better sound/, landing: "eq", hint: /ready-made sound/ },
   { goal: "taps", tile: /Change what taps do/, landing: "controls/touch", hint: /Choose a press/ },
-  { goal: "update", tile: /Update them/, landing: "firmware", hint: /fits your pair/ },
+  { goal: "update", tile: /Update them/, landing: "firmware", hint: /fits your earbuds/ },
   { goal: "broken", tile: /Something is wrong/, page: "help/problems", landing: "identity/check", hint: /Start with the check/ },
 ];
 
@@ -125,7 +125,7 @@ describe("goals", () => {
     const note = page.getByTestId("goal-note");
     await expect.poll(() => note.evaluate((el) => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Dismiss");
+    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Hide");
     await page.keyboard.press("Tab");
     expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Connect earbuds");
     await close();
@@ -173,7 +173,7 @@ describe("goals", () => {
     expect(await icon.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
     // The same advice as on the start page, which wants them in the case.
     await go("tab=help&section=problems");
-    await page.getByText("Studio can’t find or connect them").tap();
+    await page.getByText("Studio can’t find them or connect to them").tap();
     await page.getByText(/Put both earbuds in the case, leave the lid open/).waitFor();
     await close();
   });
@@ -310,7 +310,7 @@ describe("iOS 26 and 27", () => {
     await field(page).fill("152.6.23.41");
     await expect.poll(() => answer(page).getAttribute("data-verdict")).toBe("fix");
     expect(await answer(page).getByRole("button", { name: "Open Firmware" }).count()).toBe(0);
-    await answer(page).getByRole("button", { name: "Check the connected pair" }).click();
+    await answer(page).getByRole("button", { name: "Check the connected earbuds" }).click();
     await expect.poll(() => answer(page).innerText()).toMatch(/Connected now/);
     expect(await field(page).inputValue()).toBe("");
     await close();
@@ -344,7 +344,7 @@ describe("iOS 26 and 27", () => {
     const shown = "03E_HR_V53_1_1_100503_20250901_L";
     const { page, close } = await openStudio({ tab: "help/iphone" });
     await field(page).fill(shown);
-    await expect.poll(() => answer(page).innerText()).toMatch(/this number doesn’t name yours/);
+    await expect.poll(() => answer(page).innerText()).toMatch(/this number doesn’t say which one is in yours/);
     expect(await answer(page).innerText()).not.toMatch(/Type it in|A5G_BY/);
     await page.reload();
     await expect.poll(() => field(page).inputValue()).toBe(shown);
@@ -354,7 +354,7 @@ describe("iOS 26 and 27", () => {
 
   it.each<[Demo, RegExp]>([
     ["hr", /could not read which board[\s\S]*Report a problem/],
-    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No confirmed pairing fault[\s\S]*earbuds from this maker/],
+    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No confirmed pairing problem[\s\S]*earbuds from this maker/],
   ])("doesn't pretend to know a connected %s pair better than it does", async (demo, said) => {
     const { page, close } = await openStudio({ demo, query: "goal=pair" });
     await expect.poll(() => answer(page).innerText()).toMatch(said);
@@ -391,7 +391,7 @@ describe("Which AirReps do I have?", () => {
   it("says so when it is the number of the imitated AirPods, or none at all", async () => {
     const { page, close } = await openStudio({ tab: "help/which" });
     await field(page).fill("8B40");
-    await expect.poll(() => page.getByRole("status").allInnerTexts()).toContainEqual(expect.stringMatching(/imitates/));
+    await expect.poll(() => page.getByRole("status").allInnerTexts()).toContainEqual(expect.stringMatching(/your earbuds imitate/));
     await field(page).fill("31.6.505");
     await expect.poll(() => page.getByRole("status").allInnerTexts()).toContainEqual(expect.stringMatching(/end of this number/));
     await field(page).fill("hello there");
@@ -403,7 +403,7 @@ describe("Which AirReps do I have?", () => {
   it.each([
     ["152.6.23.41", /There is a fix[\s\S]*Pairing fix for iOS 27/],
     ["152.6.23.50", /There is a fix[\s\S]*Pairing fix for iOS 27/],
-    ["152.6.23.45", /The maker’s update first[\s\S]*Version 152\.6\.23\.50/],
+    ["152.6.23.45", /First the maker’s update[\s\S]*Version 152\.6\.23\.50/],
     ["152.6.230.2", /The maker has an update[\s\S]*Version 152\.6\.230\.5/],
     ["03E_HR_V53_1_1_100503_20250901_L", /It depends on the board[\s\S]*each fits only one version/],
   ])("lists updates for %s that agree with the iPhone answer", async (number, said) => {
@@ -512,7 +512,7 @@ describe("an answer that leads to a setting", () => {
 
   it("opens the help for finding earbuds, without a goal left over", async () => {
     const { page, close } = await openStudio({ ...PHONE, query: "goal=broken" });
-    await page.getByText("Studio can’t find or connect them").tap();
+    await page.getByText("Studio can’t find them or connect to them").tap();
     await page.getByRole("button", { name: "Show the next steps" }).tap();
     const help = page.locator("#connect-help");
     await expect.poll(() => help.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);

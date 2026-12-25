@@ -20,8 +20,8 @@ describe("what is sent along", () => {
     const html = closedView({});
     expect(html).toMatch(/error messages/);
     expect(html).toMatch(/battery/);
-    expect(html).not.toContain("iPhone identity check");
-    expect(html).not.toContain("Max memory check");
+    expect(html).not.toContain("iPhone check");
+    expect(html).not.toContain("Memory check of the headset");
     expect(html).not.toContain("The result for each earbud");
   });
 
@@ -29,7 +29,7 @@ describe("what is sent along", () => {
     const identityCheck = { verdict: "ok" } as ReportDiagnostics["identityCheck"];
     const maxLayout = { ok: false } as ReportDiagnostics["maxLayout"];
     const html = closedView({ identityCheck, maxLayout });
-    expect(html).toContain("which details are stored and how long each is");
+    expect(html).toContain("which details are stored, how long each one is");
     expect(html).toContain("also its first bytes");
     const soundCheck = (source: string) => closedView({}, { source, message: "from the check" });
     expect(soundCheck("sound-check")).toContain("The result for each earbud");

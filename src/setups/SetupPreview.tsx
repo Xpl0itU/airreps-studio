@@ -169,7 +169,7 @@ export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }
               className="btn-wrap !min-h-12"
               onClick={() => void copyLink(setupLink(encodeSetup({ name, values })), t, toast)}
             >
-              {t("sound.copyLink")}
+              {t("common.copyLink")}
             </Button>
           ) : (
             <ConnectForSetup source={source} name={name} />

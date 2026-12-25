@@ -95,7 +95,7 @@ describe("the list of settings", () => {
       const { control } = get(list(s), "headsetStyle");
       return control.kind === "choice" ? control.options.length : 0;
     };
-    expect(get(list(session), "headsetStyle").value).toBe("Blue (2024)");
+    expect(get(list(session), "headsetStyle").value).toBe("Blue, 2024");
     expect(styles(session)).toBe(10);
     expect(styles({ ...session, settings: { ...session.settings, maxColorIsGen2: false } })).toBe(5);
   });
@@ -404,7 +404,7 @@ describe("search for more than settings", () => {
     for (const query of ["bass", "equalizer", "EQ", "treble"]) expect(found(query)[0], query).toBe("Sound");
     for (const query of ["update", "version", "firmware"]) expect(found(query)[0], query).toBe("Firmware");
     for (const query of ["rename", "serial", "battery"]) expect(found(query)[0], query).toBe("Device");
-    for (const [query, title] of [["均衡", "声音"], ["固件", "固件刷机"], ["更新", "固件刷机"], ["序列号", "设备"], ["名称", "设备"]]) {
+    for (const [query, title] of [["均衡", "声音"], ["固件", "固件"], ["更新", "固件"], ["序列号", "设备"], ["名称", "设备"]]) {
       expect(found(query, "zh")[0], query).toBe(title);
     }
   });

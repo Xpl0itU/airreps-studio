@@ -91,7 +91,7 @@ export function MaxOverrideCard({
           })}
         </h2>
         <span className="badge badge-warn">
-          {t(modified ? "firmware.maxCandidateBadge" : "firmware.maxOverrideBadge")}
+          {t(modified ? "firmware.maxCandidateBadge" : "help.badge.test")}
         </span>
       </div>
       <p className="mt-1.5 leading-relaxed text-ink-2">

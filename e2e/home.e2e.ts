@@ -303,7 +303,7 @@ describe("Home and Controls", () => {
     await expect
       .poll(() => row.allInnerTexts())
       .toEqual([
-        expect.stringMatching(/Hearing Test\s+iPhone features these earbuds don’t have/),
+        expect.stringMatching(/Hearing Test\s+iPhone features these earbuds do not have/),
         expect.stringMatching(/^Sound\s/),
       ]);
     await row.first().click();
@@ -597,7 +597,7 @@ describe("The keyboard focus", () => {
     await page.getByRole("button", { name: /more/ }).click();
     expect(await notices.count()).toBe(2);
     for (const next of ["Open Firmware", "ANC"]) {
-      await notices.first().getByRole("button", { name: "Dismiss" }).focus();
+      await notices.first().getByRole("button", { name: "Hide" }).focus();
       await page.keyboard.press("Enter");
       await expect.poll(() => focused(page)).toBe(next);
     }

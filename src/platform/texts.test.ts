@@ -6,14 +6,14 @@ import { dictionaryFiles, keysNamedIn, keysOfTheStart } from "./texts";
 
 describe("texts for the start", () => {
   it("finds keys that are written out and keys that are put together", () => {
-    const keys = ["bar.home", "bar.eq", "crash.retry", "crash.reload", "lab.title"];
-    const code = 't(ready ? "crash.retry" : x); t(`bar.${tab}`); // lab';
-    expect([...keysNamedIn(code, keys)]).toEqual(["bar.home", "bar.eq", "crash.retry"]);
+    const keys = ["bar.home", "bar.eq", "common.tryAgain", "crash.reload", "lab.title"];
+    const code = 't(ready ? "common.tryAgain" : x); t(`bar.${tab}`); // lab';
+    expect([...keysNamedIn(code, keys)]).toEqual(["bar.home", "bar.eq", "common.tryAgain"]);
   });
 
   it("has what the first screens say, and leaves out what only a section says", () => {
     const start = keysOfTheStart(Object.keys(EN));
-    const needed: MessageKey[] = ["connect.connectEarbuds", "guide.pickEntry", "crash.retry", "offline.title", "header.more"];
+    const needed: MessageKey[] = ["connect.connectEarbuds", "guide.pickEntry", "common.tryAgain", "offline.title", "header.more"];
     for (const key of needed) expect(start).toContain(key);
     // Everyone waits for these. If this grows, something big became part of the start.
     expect(start.size).toBeLessThan(Object.keys(EN).length / 2);

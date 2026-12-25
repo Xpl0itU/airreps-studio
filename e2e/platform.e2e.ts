@@ -180,7 +180,7 @@ describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () 
     await page.route(/version\.json/, (route) => route.abort());
     await page.goto(server.base);
     await page.getByRole("heading", { name: "Studio could not start" }).waitFor();
-    await page.getByText("There is no answer from Studio’s server yet.").waitFor();
+    await page.getByText("Studio’s server has not answered yet.").waitFor();
     // By hand it is the same: the browser's own error page would not come back by itself.
     await page.context().setOffline(true);
     await page.unroute(/version\.json/);
@@ -251,7 +251,7 @@ describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
     await page.locator("#boot-hero h1").waitFor();
     await page.clock.pauseAt(600_000);
     await page.getByRole("button", { name: "Try again" }).click();
-    await page.getByText("There is no answer from Studio’s server yet.").waitFor();
+    await page.getByText("Studio’s server has not answered yet.").waitFor();
     arrive();
     await connectButton(page).waitFor();
     await mark(page);
@@ -291,7 +291,7 @@ describe.concurrent("a crash of Firmware while an update runs", { timeout: 3 * P
       } as typeof map;
       Object.assign(window, { mend: () => (Array.prototype.map = map) });
     });
-    await page.getByRole("heading", { name: "This section stopped working" }).waitFor();
+    await page.getByRole("heading", { name: "This page stopped working" }).waitFor();
     // Longer than it takes to clean up after the crash.
     await page.waitForTimeout(500);
     const panel = page.locator("#panel-firmware");
@@ -312,9 +312,9 @@ describe.concurrent("a section that gets no answer", { timeout: 3 * PATIENCE_MS 
     await connected(page).waitFor();
     await mark(page);
     await page.locator("#tab-controls").click();
-    await page.getByRole("status").getByText("Loading this section").waitFor();
+    await page.getByRole("status").getByText("Loading this page").waitFor();
     await page.getByRole("heading", { name: "This part of Studio could not be loaded" }).waitFor();
-    expect(await page.locator("#panel-controls").innerText()).toContain("There is no answer from Studio’s server yet.");
+    expect(await page.locator("#panel-controls").innerText()).toContain("Studio’s server has not answered yet.");
   }
   const opened = async (page: Page) => {
     await until(async () => (await page.locator("#panel-controls button").count()) > 10, true);
@@ -344,7 +344,7 @@ describe.concurrent("a dialog whose code is missing", { timeout: 3 * PATIENCE_MS
   const isDrawer = (url: string) => /\/ModelsDrawer-.*\.js$/.test(url);
   const openModels = async (page: Page) => {
     await page.locator("header [aria-haspopup]").last().click();
-    await page.getByRole("menuitem", { name: "Compatible models" }).click();
+    await page.getByRole("menuitem", { name: "Supported models" }).click();
   };
 
   it("says so in a dialog, and leaves nothing behind when it is closed", async ({ server, newPage }) => {
@@ -365,7 +365,7 @@ describe.concurrent("a dialog whose code is missing", { timeout: 3 * PATIENCE_MS
     expect(await page.getByRole("alert").count()).toBe(0);
     server.fault = () => undefined;
     await openModels(page);
-    await page.getByRole("dialog", { name: "Compatible models" }).waitFor();
+    await page.getByRole("dialog", { name: "Supported models" }).waitFor();
   });
 
   it("can be given up on while it is still loading", async ({ server, newPage }) => {
@@ -532,7 +532,7 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await page.context().setOffline(true);
     await page.goto(`${server.base}/?demo=tb&tab=eq`);
     await connected(page).waitFor();
-    expect(await notice(page).innerText()).toMatch(/^You are offline and using the saved copy, version \d/);
+    expect(await notice(page).innerText()).toMatch(/^You are offline\. This is the saved copy, version \d/);
     for (const tab of ["controls", "eq", "firmware", "identity", "home"]) {
       await page.locator(`#tab-${tab}`).click();
       await page.locator(`#panel-${tab}:not(:has(.skeleton))`).waitFor();
@@ -830,7 +830,7 @@ describe.concurrent("a page translated by the browser", { timeout: 3 * PATIENCE_
         await choices.nth(i).click({ timeout: 2000 }).catch(() => {});
       }
       expect(await page.locator("#root > header").count(), `after ${tab}`).toBe(1);
-      expect(await page.getByRole("heading", { name: "This section stopped working" }).count()).toBe(0);
+      expect(await page.getByRole("heading", { name: "This page stopped working" }).count()).toBe(0);
     }
     expect(errors).toEqual([]);
   });

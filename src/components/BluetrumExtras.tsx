@@ -27,7 +27,7 @@ export function bluetrumCapabilities(
     },
     { key: "anc", labelKey: "bt.capAnc", on: info.ancSupported },
     { key: "aec", labelKey: "bt.capAec", on: info.aecSupported },
-    { key: "fot", labelKey: "bt.capFot", on: Boolean(info.fot?.superTws) },
+    { key: "fot", labelKey: "bt.idDualBudOta", on: Boolean(info.fot?.superTws) },
   ];
 }
 

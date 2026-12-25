@@ -223,8 +223,8 @@ describe("a setup", () => {
     await page.locator("header [aria-haspopup=menu]").evaluate((el: HTMLElement) => el.click());
     await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => el.click());
     await slowDown(page, 1);
-    await says(page, "The earbuds disconnected");
-    await says(page, "The earbuds were gone before they answered.");
+    await says(page, /^The earbuds disconnected$/);
+    await says(page, "The earbuds disconnected before they answered.");
     expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
     // The sheet has said it all.
     expect(await page.getByText("Connect your earbuds first").count()).toBe(0);
@@ -263,7 +263,7 @@ describe("a setup", () => {
     await page.getByRole("button", { name: /^Office/ }).waitFor();
 
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await menu("Share link")();
+    await menu("Share the link")();
     await page.getByText("Link copied").waitFor();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(link).toMatch(/#setup=1\.[\w-]+$/);
@@ -308,7 +308,7 @@ describe("a setup link", () => {
     ]);
     for (const title of ["Personalized Volume", "ANC strength"]) await says(page, title);
     await press(page, "Keep in My setups");
-    await says(page, "“Night train” is in My setups");
+    await says(page, "“Night train” is in “My setups”");
     await page.keyboard.press("Escape");
     await gone(page);
     await page.getByRole("tab").filter({ hasText: "Controls" }).first().click();
@@ -424,14 +424,14 @@ describe("a setup link", () => {
   });
 
   it.each([
-    ["iphoneSafari", /only the Bluefy app can reach the earbuds/],
-    ["firefox", /^This browser cannot reach earbuds/],
+    ["iphoneSafari", /only the Bluefy browser can reach the earbuds/],
+    ["firefox", /^This browser cannot connect to earbuds/],
   ] as const)("can be taken along where nothing can be connected (%s)", async (device, why) => {
     const { page, close } = await openStudio({ width: 320, height: 640, touch: true, ...withBluetooth({ device }) });
     await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
     await says(page, why);
     expect(await sheet(page).getByRole("button", { name: "Connect earbuds" }).count()).toBe(0);
-    await sheet(page).locator(".btn-primary", { hasText: "Copy link" }).waitFor();
+    await sheet(page).locator(".btn-primary", { hasText: "Copy the link" }).waitFor();
     await sheet(page).getByRole("button", { name: "Keep in My setups" }).waitFor();
     expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
     await close();
@@ -475,7 +475,7 @@ describe("a setup link", () => {
   ])("says so when it %s", async (_, broken, text) => {
     const { page, errors, close } = await openStudio({ demo: "tb" });
     await page.goto(linkTo(page, broken));
-    await says(page, "This setup can't be opened");
+    await says(page, "This setup can’t be opened");
     await says(page, text);
     await closeSheet(page);
     await gone(page);
@@ -564,7 +564,7 @@ describe("one setup after another", () => {
     await sheet(page).getByRole("checkbox", { name: /^Save my settings first/ }).waitFor();
     await press(page, "Apply");
     await says(page, "Your earbuds have the new settings");
-    await says(page, "“My usual setup” in My setups has your settings from before.");
+    await says(page, "“My usual setup” in “My setups” has your settings from before.");
     await press(page, "Done");
     await gone(page);
 

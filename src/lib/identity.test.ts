@@ -61,7 +61,7 @@ describe("TB identity read-back", () => {
     vi.spyOn(race, "relayFrame").mockImplementation(async (...args) =>
       args[2] === RACE_CMD.NVKEY_WRITE ? null : relay(...args));
     vi.spyOn(race, "writeNvkey").mockResolvedValue(true);
-    await expect(dev.setBluetoothName("New name")).rejects.toThrow("still have the old name");
+    await expect(dev.setBluetoothName("New name")).rejects.toThrow("still have the old one");
     await race.close();
   });
 

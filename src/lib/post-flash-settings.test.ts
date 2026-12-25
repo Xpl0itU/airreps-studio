@@ -150,7 +150,7 @@ describe("settings reset by a firmware update", () => {
       expect(MESSAGES.en[key], key).toBeTruthy();
       expect(MESSAGES.zh[key], key).toMatch(/[一-鿿]|Siri|EQ|iOS/);
     }
-    expect(MESSAGES.en["postFlashRestore.heySiriNote"]).toMatch(/Voice Control in FlyCC/);
+    expect(MESSAGES.en["postFlashRestore.heySiriNote"]).toMatch(/FlyCC calls it Voice Control/);
   });
 });
 

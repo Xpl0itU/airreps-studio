@@ -18,7 +18,7 @@ export function productName(
   const code = view.unrecognizedModelCode;
   if (code === null) return splitModelName(modelLabel(view, t));
   if (view.chipset === "hr") {
-    return { title: code ? t("hero.hrUnknownModel", { code }) : t("hero.hrUnknownModelNoCode"), detail: "" };
+    return { title: code ? t("hero.hrUnknownModel", { code }) : t("device.unknown.hr"), detail: "" };
   }
-  return { title: code ? t("hero.huilianUnknownModel", { code }) : t("hero.huilianUnknownModelNoCode"), detail: "" };
+  return { title: code ? t("hero.huilianUnknownModel", { code }) : t("device.unknown.huilian"), detail: "" };
 }

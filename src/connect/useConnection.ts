@@ -601,7 +601,7 @@ export function useConnection(host: ConnectionHost) {
       // During an update the firmware engine decides what happens to the earbuds next.
       action: demo || isFotaLocked()
         ? undefined
-        : { label: t("connect2.connectAgain"), run: () => void connectVia("reconnect") },
+        : { label: t("common.connectAgain"), run: () => void connectVia("reconnect") },
     });
   };
   const onDropRef = useRef(onDrop);

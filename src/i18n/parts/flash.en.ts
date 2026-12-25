@@ -88,88 +88,88 @@ export const FLASH_EN = {
   "flash.done.both": "The earbuds accepted the update and restarted.",
   "flash.done.headset": "The headset accepted the update and restarted.",
   "flash.doneUnconfirmed.both":
-    "The update was sent and the earbuds disconnected to restart. Reconnect to check the version.",
+    "The update was sent, and the earbuds disconnected to restart. Connect again to check the version.",
   "flash.doneUnconfirmed.headset":
-    "The update was sent and the headset disconnected to restart. Reconnect to check the version.",
+    "The update was sent, and the headset disconnected to restart. Connect again to check the version.",
 
   // Stopped before the install: nothing changed for the owner
   "flash.cancelled": "The update was cancelled. Nothing was installed.",
   "flash.linkDropped":
-    "The Bluetooth link dropped mid-update. Nothing was installed. Reconnect and start the same update again.",
+    "The Bluetooth connection was lost during the update. Nothing was installed. Connect again and start the same update again.",
   "flash.noAnswer.left":
-    "The left earbud stopped answering. Nothing was installed. Take both earbuds out of the case, reconnect and start the same update again.",
+    "The left earbud stopped answering. Nothing was installed. Take both earbuds out of the case, connect again and start the same update again.",
   "flash.noAnswer.right":
-    "The right earbud stopped answering. Nothing was installed. Take both earbuds out of the case, reconnect and start the same update again.",
+    "The right earbud stopped answering. Nothing was installed. Take both earbuds out of the case, connect again and start the same update again.",
   "flash.noAnswer.first":
-    "The first earbud stopped answering. Nothing was installed. Take both earbuds out of the case, reconnect and start the same update again.",
+    "The first earbud stopped answering. Nothing was installed. Take both earbuds out of the case, connect again and start the same update again.",
   "flash.noAnswer.second":
-    "The second earbud stopped answering. Nothing was installed. Take both earbuds out of the case, reconnect and start the same update again.",
+    "The second earbud stopped answering. Nothing was installed. Take both earbuds out of the case, connect again and start the same update again.",
   "flash.noAnswer.both":
-    "The earbuds stopped answering. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start the same update again.",
+    "The earbuds stopped answering. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the same update again.",
   "flash.noAnswer.headset":
-    "The headset stopped answering. Nothing was installed. Reconnect and start the same update again.",
+    "The headset stopped answering. Nothing was installed. Connect again and start the same update again.",
   "flash.refused.left":
-    "The left earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The left earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.refused.right":
-    "The right earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The right earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.refused.first":
-    "The first earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The first earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.refused.second":
-    "The second earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The second earbud refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.refused.both":
-    "The earbuds refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The earbuds refused a step of the update. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.refused.headset":
-    "The headset refused a step of the update. Nothing was installed. Reconnect and start again.",
+    "The headset refused a step of the update. Nothing was installed. Connect again and start the update again.",
   "flash.checkFailed.left":
-    "The copy on the left earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The copy on the left earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.checkFailed.right":
-    "The copy on the right earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The copy on the right earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.checkFailed.first":
-    "The copy on the first earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The copy on the first earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.checkFailed.second":
-    "The copy on the second earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The copy on the second earbud did not pass its check. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.checkFailed.headset":
-    "The copy on the headset did not pass its check. Nothing was installed. Reconnect and start again.",
+    "The copy on the headset did not pass its check. Nothing was installed. Connect again and start the update again.",
   "flash.gone.left":
-    "The left earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case, wait until Studio shows both batteries and start the same update again.",
+    "The left earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case and wait until Studio shows both batteries. Then start the same update again.",
   "flash.gone.right":
-    "The right earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case, wait until Studio shows both batteries and start the same update again.",
+    "The right earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case and wait until Studio shows both batteries. Then start the same update again.",
   "flash.gone.second":
-    "The second earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case, wait until Studio shows both batteries and start the same update again.",
+    "The second earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case and wait until Studio shows both batteries. Then start the same update again.",
   "flash.gone.headset":
-    "One side of the headset lost its connection and did not come back. Nothing was installed. Reconnect and start the same update again.",
+    "One side of the headset lost its connection and did not come back. Nothing was installed. Connect again and start the same update again.",
   "flash.buildRefused":
-    "The earbuds do not accept this firmware, although the copy on them is complete. Nothing was installed. Choose another version.",
+    "The copy on the earbuds is complete, but they do not accept this version. Nothing was installed. Choose another version.",
   "flash.notReady":
-    "The earbuds did not get ready to install. Nothing was installed. Put both earbuds in the case for 5 seconds, take them out, reconnect and start again.",
+    "The earbuds did not get ready to install. Nothing was installed. Put both earbuds in the case for 5 seconds and take them out. Then connect again and start the update again.",
   "flash.swapped":
-    "The earbuds switched roles during the update, so Studio stopped. Nothing was installed. Take both earbuds out of the case, reconnect and start the update again.",
+    "The earbuds switched roles during the update, so Studio stopped. Nothing was installed. Take both earbuds out of the case, connect again and start the update again.",
   "flash.unsure":
-    "Studio could not confirm that the same earbud is still connected, so it stopped. Nothing was installed. Take both earbuds out of the case, reconnect and start the update again.",
+    "Studio could not confirm that the same earbud is still connected, so it stopped. Nothing was installed. Take both earbuds out of the case, connect again and start the update again.",
   "flash.swapped.headset":
-    "The two sides of the headset switched roles during the update, so Studio stopped. Nothing was installed. Reconnect and start the update again.",
+    "The two sides of the headset switched roles during the update, so Studio stopped. Nothing was installed. Connect again and start the update again.",
   "flash.unsure.headset":
-    "Studio could not confirm that the same side of the headset is still connected, so it stopped. Nothing was installed. Reconnect and start the update again.",
+    "Studio could not confirm that the same side of the headset is still connected, so it stopped. Nothing was installed. Connect again and start the update again.",
 
   // Never started
   "flash.cancelledEarly": "The update was cancelled. Nothing was written.",
   "flash.needBoth":
     "Both earbuds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
   "flash.needBoth.headset":
-    "One side of the headset did not answer, and the update needs both. Nothing was written. Reconnect and try again.",
+    "One side of the headset did not answer, and the update needs both. Nothing was written. Connect again and try again.",
   "flash.sideUnknown":
-    "Studio could not read which earbud is connected, so it cannot tell which file goes where. Nothing was written. Take both earbuds out of the case, reconnect and try again.",
+    "Studio could not read which earbud is connected, so it cannot tell which file goes where. Nothing was written. Take both earbuds out of the case, connect again and try again.",
   "flash.sideChanged":
-    "The connected earbud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
+    "The connected earbud is not the one that was checked before. Nothing was written. Connect again and start the update again.",
   "flash.sideUnknown.headset":
-    "Studio could not read which side of the headset is connected, so it cannot tell which file goes where. Nothing was written. Reconnect and try again.",
+    "Studio could not read which side of the headset is connected, so it cannot tell which file goes where. Nothing was written. Connect again and try again.",
   "flash.sideChanged.headset":
-    "The connected side of the headset is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
+    "The connected side of the headset is not the one that was checked before. Nothing was written. Connect again and start the update again.",
   // Where the two are updated one after the other, the second answers after the first is written.
   "flash.badReply.both":
-    "Studio does not understand what the earbuds answered, so it stopped. Nothing was installed. Reconnect and try again.",
+    "Studio does not understand what the earbuds answered, so it stopped. Nothing was installed. Connect again and try again.",
   "flash.badReply.headset":
-    "Studio does not understand what the headset answered, so it stopped. Nothing was installed. Reconnect and try again.",
+    "Studio does not understand what the headset answered, so it stopped. Nothing was installed. Connect again and try again.",
   "flash.batteryUnknown.both":
     "The battery level could not be read. Nothing was written. Take both earbuds out of the case, refresh the battery reading and try again.",
   "flash.batteryUnknown.headset":
@@ -180,7 +180,7 @@ export const FLASH_EN = {
     "The battery is too low ({lowest}%). Nothing was written. Charge the headset to at least {needed}% and start again.",
   "flash.file.tooSmall": "This file is too small to be firmware for these earbuds.",
   "flash.file.withdrawn":
-    "This iCloud Connect beta was withdrawn after reports of device problems. Choose a current version from the firmware list.",
+    "This test build with iCloud Connect was withdrawn after reports of problems with the earbuds. Choose another version from the list.",
   "flash.file.damaged":
     "The firmware file is damaged or incomplete. Nothing was written. Download it again.",
   "flash.file.wrongChip":
@@ -194,11 +194,11 @@ export const FLASH_EN = {
   "flash.file.notAPair":
     "These two files are not a left and a right file of the same version. Nothing was written.",
   "flash.model.bothUnknown":
-    "Neither the earbuds nor this file say which model they are, so Studio cannot check that they belong together. Nothing was written.",
+    "Neither the earbuds nor this file say which model they are for. So Studio cannot check that they belong together. Nothing was written.",
   "flash.model.deviceUnknown":
-    "The earbuds did not report their model, so Studio cannot confirm that this file for {file} is for them. Nothing was written.",
+    "The earbuds did not report their model. So Studio cannot confirm that this file for {file} is for them. Nothing was written.",
   "flash.model.fileUnknown":
-    "This file does not say which model it is for, so Studio cannot confirm that it fits your earbuds ({device}). Nothing was written.",
+    "This file does not say which model it is for. So Studio cannot confirm that it fits your earbuds ({device}). Nothing was written.",
   "flash.model.wrong":
     "This firmware is for another model ({file}). Your earbuds are {device}. Installing it could leave them unusable.",
   "flash.model.wipesSounds":
@@ -211,77 +211,77 @@ export const FLASH_EN = {
 
   // The install itself
   "flash.commit.notSent":
-    "The connection dropped before the install started. Nothing was installed and your current firmware still runs. Reconnect and start the same update again.",
+    "The connection was lost before the install started. Nothing was installed and your current firmware still runs. Connect again and start the same update again.",
   "flash.commit.unknown":
-    "The connection dropped while the install was being started. Studio cannot tell whether it began. Reconnect and check the installed version before you do anything else.",
+    "The connection was lost while the install was being started. Studio cannot tell whether it began. Connect again and check the installed version before you do anything else.",
   "flash.commit.oneOnly":
-    "The connection dropped after only one earbud was told to install. The two earbuds may now run different firmware. Take both out of the case, reconnect and run the update again.",
+    "The connection was lost after only one earbud was told to install. The two earbuds may now run different versions. Take both out of the case, connect again and run the update again.",
   "flash.commit.oneUnknown":
-    "The connection dropped while the first of the two earbuds was being told to install. Studio cannot tell whether it began, and the other earbud was not told. The two may now run different firmware. Take both out of the case, reconnect and run the update again.",
+    "The connection was lost while Studio told the first earbud to install. Studio cannot tell whether it began. The other earbud was not told. The two may now run different versions. Take both out of the case, connect again and run the update again.",
   "flash.commit.notPassedOn":
-    "The connected earbud could not reach the other one to start the install. Nothing was installed and your current firmware still runs. Take both earbuds out of the case, reconnect and run the update again.",
+    "The connected earbud could not reach the other one to start the install. Nothing was installed and your current firmware still runs. Take both earbuds out of the case, connect again and run the update again.",
   "flash.commit.refused.both":
-    "The earbuds refused to install the update. Your previous firmware is untouched. Reconnect and start the same update again.",
+    "The earbuds refused to install the update. Your old firmware is untouched. Connect again and start the same update again.",
   "flash.commit.refused.headset":
-    "The headset refused to install the update. Your previous firmware is untouched. Reconnect and start the same update again.",
+    "The headset refused to install the update. Your old firmware is untouched. Connect again and start the same update again.",
   "flash.commit.refusedLater":
-    "The earbuds refused to install the update. They waited too long or lost contact with each other. Your previous firmware is untouched. Start the same update again.",
+    "The earbuds refused to install the update. They waited too long or lost contact with each other. Your old firmware is untouched. Start the same update again.",
   "flash.commit.refusedOne":
-    "One of the earbuds refused to install the update. The two may now run different firmware. Take both out of the case, reconnect and run the update again.",
+    "One of the earbuds refused to install the update. The two may now run different versions. Take both out of the case, connect again and run the update again.",
   "flash.commit.refusedOneBattery":
-    "One of the earbuds refused to install the update because its battery is too low. The other one may have installed it, so the two may now run different firmware. Charge both earbuds, reconnect and run the update again.",
+    "The battery of one earbud is too low, so it refused to install the update. The other one may have installed it. The two may now run different versions. Charge both earbuds, connect again and run the update again.",
   "flash.commit.oneOnly.headset":
-    "The connection dropped after only one side of the headset was told to install. The two sides may now run different firmware. Reconnect and run the update again.",
+    "The connection was lost after only one side of the headset was told to install. The two sides may now run different versions. Connect again and run the update again.",
   "flash.commit.oneUnknown.headset":
-    "The connection dropped while the first side of the headset was being told to install. Studio cannot tell whether it began, and the other side was not told. The two may now run different firmware. Reconnect and run the update again.",
+    "The connection was lost while Studio told the first side of the headset to install. Studio cannot tell whether it began. The other side was not told. The two may now run different versions. Connect again and run the update again.",
   "flash.commit.notPassedOn.headset":
-    "The connected side of the headset could not reach the other one to start the install. Nothing was installed and your current firmware still runs. Reconnect and run the update again.",
+    "The connected side of the headset could not reach the other one to start the install. Nothing was installed and your current firmware still runs. Connect again and run the update again.",
   "flash.commit.refusedOne.headset":
-    "One side of the headset refused to install the update. The two sides may now run different firmware. Reconnect and run the update again.",
+    "One side of the headset refused to install the update. The two sides may now run different versions. Connect again and run the update again.",
   "flash.commit.refusedOneBattery.headset":
-    "One side of the headset refused to install the update because its battery is too low. The other side may have installed it, so the two may now run different firmware. Charge the headset, reconnect and run the update again.",
+    "The battery of one side of the headset is too low, so it refused to install the update. The other side may have installed it. The two may now run different versions. Charge the headset, connect again and run the update again.",
   "flash.commit.batteryLow.both":
-    "The earbuds refused to install the update because the battery is too low. Charge both earbuds and start the same update again.",
+    "The battery is too low, so the earbuds refused to install the update. Charge both earbuds and start the same update again.",
   "flash.commit.batteryLow.headset":
-    "The headset refused to install the update because the battery is too low. Charge it and start the same update again.",
+    "The battery is too low, so the headset refused to install the update. Charge it and start the same update again.",
   "flash.commit.noRestart.both":
-    "The earbuds accepted the update but did not restart within 10 minutes. Reconnect with both earbuds out of the case and check the installed version before you do anything else.",
+    "The earbuds accepted the update but did not restart within 10 minutes. Leave both out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestart.headset":
-    "The headset accepted the update but did not restart within 10 minutes. Reconnect and check the installed version before you do anything else.",
+    "The headset accepted the update but did not restart within 10 minutes. Connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestartUnconfirmed.both":
-    "The install was started, but the earbuds did not restart within 10 minutes and nothing confirmed it. Reconnect with both earbuds out of the case and check the installed version before you do anything else.",
+    "The install was started, but the earbuds did not restart within 10 minutes, and nothing confirmed it. Leave both out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestartUnconfirmed.headset":
-    "The install was started, but the headset did not restart within 10 minutes and nothing confirmed it. Reconnect and check the installed version before you do anything else.",
+    "The install was started, but the headset did not restart within 10 minutes, and nothing confirmed it. Connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck":
-    "The install did not start within 10 minutes. Studio cannot tell whether it began. Reconnect with both earbuds out of the case and check the installed version before you do anything else.",
+    "The install did not start within 10 minutes. Studio cannot tell whether it began. Leave both earbuds out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck.headset":
-    "The install did not start within 10 minutes. Studio cannot tell whether it began. Reconnect and check the installed version before you do anything else.",
+    "The install did not start within 10 minutes. Studio cannot tell whether it began. Connect again and check the installed version before you do anything else.",
 
   // HR earbuds: does this file belong on this board?
   "flash.hr.notSupported":
-    "Studio cannot update this HR board yet, because it does not know how the board takes updates. Nothing was written. Settings still work.",
+    "Studio does not know yet how this HR board takes updates, so it cannot update it. Nothing was written. Settings still work.",
   "flash.hr.notFirmware":
     "Studio does not recognize this file as firmware for these earbuds. Nothing was written.",
   "flash.hr.notHr":
-    "This file is {build}, which is not made for HR earbuds. It cannot be installed on them.",
+    "This file is {build}. It is not made for HR earbuds and cannot be installed on them.",
   "flash.hr.tigerBuilder":
     "This is TigerBuilder firmware ({file}). It is not made for HR earbuds and would leave them unusable.",
   "flash.hr.otherChip":
     "This firmware is made for the {fileChip} chip, but your earbuds have {earbudChip}. Choose a version for your model.",
   "flash.hr.otherFamily":
-    "This file is {build}, made for the board {fileBoard}. Your earbuds have a different kind of board ({earbudBoard}), so it cannot be installed on them.",
+    "This file is {build}, made for the board {fileBoard}. Your earbuds have a different kind of board ({earbudBoard}). It cannot be installed on them.",
   "flash.hr.twoBoards":
     "The two files are for different boards ({first} and {second}). Choose two files for the same board.",
   "flash.hr.otherBoard":
     "This file is for the board {fileBoard}, but your earbuds report {earbudBoard}.",
   "flash.hr.boardNotReported":
-    "This file is for the board {fileBoard}, and your earbuds did not report which board they have.",
+    "This file is for the board {fileBoard}. Your earbuds did not report which board they have.",
   "flash.hr.unlisted":
     "Studio does not know this file, so it cannot confirm that it is for your board ({earbudBoard}).",
   "flash.hr.nothingKnown":
     "Your earbuds did not report which board they have, and Studio does not know this file. Nothing shows that the two belong together.",
   "flash.hr.needsConfirmation":
-    "Studio cannot confirm that this file is for your earbuds, and the wrong one can leave them unusable. Nothing was written. Type the board confirmation first.",
+    "Studio cannot confirm that this file is for your earbuds. The wrong one can leave them unusable. Nothing was written. Type the board confirmation first.",
 
   // Huilian earbuds: one earbud per pass, and no room for a second copy
   "flash.earbud.left": "Left earbud",
@@ -298,57 +298,57 @@ export const FLASH_EN = {
   "flash.hl.restarting.both":
     "The update is on both earbuds and passed its check. Restarting them…",
   "flash.hl.done.left":
-    "The update is on the left earbud, and it is restarting. Reconnect when it is back, then install the same file on the right earbud.",
+    "The update is on the left earbud, and it is restarting. Connect again when it is back, then install the same file on the right earbud.",
   "flash.hl.done.right":
-    "The update is on the right earbud, and it is restarting. Reconnect when it is back, then install the same file on the left earbud.",
+    "The update is on the right earbud, and it is restarting. Connect again when it is back, then install the same file on the left earbud.",
   "flash.hl.done.connected":
-    "The update is on the connected earbud, and it is restarting. Reconnect when it is back, then install the same file on the other earbud.",
+    "The update is on the connected earbud, and it is restarting. Connect again when it is back, then install the same file on the other earbud.",
   "flash.hl.done.both":
     "The update is on both earbuds, and they are restarting. Put both in the case and close the lid for 5 seconds.",
   "flash.hl.doneUnconfirmed.left":
-    "The update is on the left earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the right earbud.",
+    "The update is on the left earbud and passed its check. The restart was not confirmed. Connect again to check the version, then install the same file on the right earbud.",
   "flash.hl.doneUnconfirmed.right":
-    "The update is on the right earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the left earbud.",
+    "The update is on the right earbud and passed its check. The restart was not confirmed. Connect again to check the version, then install the same file on the left earbud.",
   "flash.hl.doneUnconfirmed.connected":
-    "The update is on the connected earbud and passed its check. The restart was not confirmed. Reconnect to check the version, then install the same file on the other earbud.",
+    "The update is on the connected earbud and passed its check. The restart was not confirmed. Connect again to check the version, then install the same file on the other earbud.",
   "flash.hl.doneUnconfirmed.both":
-    "The update is on both earbuds and passed its check. The restart was not confirmed. Reconnect to check the version.",
+    "The update is on both earbuds and passed its check. The restart was not confirmed. Connect again to check the version.",
 
   // Huilian earbuds: why an update did not start or stopped
   "flash.hl.partway.left":
-    "The update stopped partway. The left earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The update stopped partway. The left earbud may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.partway.right":
-    "The update stopped partway. The right earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The update stopped partway. The right earbud may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.partway.connected":
-    "The update stopped partway. The connected earbud may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The update stopped partway. The connected earbud may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.partway.both":
-    "The update stopped partway. The earbuds may not start normally until the update is finished. Keep both out of the case, reconnect and install the same file again.",
+    "The update stopped partway. The earbuds may not start normally until the update is finished. Keep both out of the case, connect again and install the same file again.",
   "flash.hl.checkFailed.left":
-    "The copy on the left earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The copy on the left earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.checkFailed.right":
-    "The copy on the right earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The copy on the right earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.checkFailed.connected":
-    "The copy on the connected earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, reconnect and install the same file again.",
+    "The copy on the connected earbud did not pass its check. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.checkFailed.both":
-    "The copy on the earbuds did not pass its check. They may not start normally until the update is finished. Keep both out of the case, reconnect and install the same file again.",
+    "The copy on the earbuds did not pass its check. They may not start normally until the update is finished. Keep both out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.left":
-    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
   "flash.hl.notRestarted.right":
-    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
   "flash.hl.notRestarted.connected":
-    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case, close the lid for 5 seconds, then reconnect and check the version.",
+    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
   "flash.hl.notRestarted.both":
-    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case, close the lid for 5 seconds, then reconnect and check the version.",
+    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case and close the lid for 5 seconds. Then connect again and check the version.",
   "flash.hl.otherDevice":
     "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
   "flash.hl.finishLow":
-    "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case, and the one whose update was cut off may not start again after that. If you charge them, take both out afterwards, reconnect and install the same file again. If that earbud no longer answers, send a problem report.",
+    "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case. The one whose update was interrupted may not start again after that. If you charge them, take both out afterwards, connect again and install the same file again. If that earbud no longer answers, report the problem.",
   "flash.hl.otherLow.left":
-    "The left earbud answered, but it is the update of the right one that was cut off. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, reconnect and start again.",
+    "The left earbud answered, but the interrupted update is on the right one. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, connect again and start again.",
   "flash.hl.otherLow.right":
-    "The right earbud answered, but it is the update of the left one that was cut off. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, reconnect and start again.",
+    "The right earbud answered, but the interrupted update is on the left one. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, connect again and start again.",
   "flash.hl.otherLow.connected":
-    "An update was cut off, but the connected earbud does not seem to be the one that waits for the rest. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, reconnect and start again.",
+    "An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, connect again and start again.",
   "flash.hl.missing.left":
     "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
   "flash.hl.missing.right":
@@ -360,7 +360,7 @@ export const FLASH_EN = {
   "flash.hl.noUpdates":
     "These earbuds report that they do not take updates over Bluetooth. Nothing was written.",
   "flash.hl.noUpdateReply":
-    "The earbuds did not say whether they take updates over Bluetooth, so the update did not start. Nothing was written. Reconnect and try again.",
+    "The earbuds did not say whether they take updates over Bluetooth, so the update did not start. Nothing was written. Connect again and try again.",
   "flash.hl.notAnUpFile":
     "This is not a firmware file for Huilian earbuds. Choose a file that ends in .up.",
 
@@ -369,7 +369,7 @@ export const FLASH_EN = {
   "flash.hl.layout.other":
     "This file is for earbuds with a different memory layout. Installing it would leave yours unusable. Choose a version for your model.",
   "flash.hl.layoutUnreadable":
-    "Studio could not read the memory layout of your earbuds, so it cannot check that this file fits. Nothing was written. Keep both earbuds out of the case, reconnect and try again. If it keeps happening, send a problem report.",
+    "Studio could not read the memory layout of your earbuds, so it cannot check that this file fits. Nothing was written. Keep both earbuds out of the case, connect again and try again. If it keeps happening, report the problem.",
   "flash.hl.model.ok": "This file is for your model ({model}).",
   "flash.hl.chip.ok": "This file is for the chip in your earbuds ({chip}).",
   "flash.hl.chip.notReported":
@@ -384,32 +384,32 @@ export const FLASH_EN = {
     "Studio cannot tell whether the firmware on your earbuds can take this update. Nothing was written.",
 
   // Huilian earbuds: the EQ calibration the factory stored on them
-  "flash.hl.eq.saving": "Reading the EQ calibration of your earbuds, so the update can keep it…",
+  "flash.hl.eq.saving": "Reading the factory tuning of your earbuds, so the update can keep it…",
   "flash.hl.eq.interrupted":
-    "The EQ calibration cannot be kept, because the earbuds are still waiting for an interrupted update. The one in the file will be used.",
+    "The factory tuning cannot be kept, because the earbuds are still waiting for an interrupted update. The tuning in the file will be used.",
   "flash.hl.eq.notOnEarbuds":
-    "Studio found no EQ calibration on the earbuds, so there is none to keep. The one in the file will be used.",
+    "Studio found no factory tuning on the earbuds, so there is none to keep. The tuning in the file will be used.",
   "flash.hl.eq.notInFile":
-    "This file has no place for an EQ calibration, so the one on your earbuds cannot be kept.",
+    "This file has no place for a factory tuning, so the one on your earbuds cannot be kept.",
   "flash.hl.eq.noFit":
-    "The EQ calibration of your earbuds does not fit into this file. Nothing was written. Install without keeping it, or choose another version.",
+    "The factory tuning of your earbuds does not fit into this file. Nothing was written. Install without keeping it, or choose another version.",
   "flash.hl.eq.unreadable":
-    "The EQ calibration on the earbuds could not be read without errors. Nothing was written. Try again, or install without keeping it.",
+    "The factory tuning on the earbuds could not be read without errors. Nothing was written. Try again, or install without keeping it.",
 
   // Reading firmware from the earbuds. This never writes.
   "flash.read.layout": "Reading the memory layout of the earbuds…",
   "flash.read.layoutDone": "The memory layout was read.",
-  "flash.read.sounds": "Reading the voice prompts and the EQ calibration…",
+  "flash.read.sounds": "Reading the voice prompts and the factory tuning…",
   "flash.read.everything": "Reading the whole firmware…",
   "flash.read.cancelled": "Reading was cancelled. Nothing on the earbuds was changed.",
   "flash.read.linkDropped":
-    "The Bluetooth link dropped while Studio was reading. Nothing on the earbuds was changed. Reconnect and try again.",
+    "The Bluetooth connection was lost while Studio was reading. Nothing on the earbuds was changed. Connect again and try again.",
   "flash.read.noAnswer":
-    "The earbuds stopped answering while Studio was reading. Nothing on them was changed. Reconnect and try again.",
+    "The earbuds stopped answering while Studio was reading. Nothing on them was changed. Connect again and try again.",
   "flash.read.badReply":
-    "The earbuds sent an answer Studio does not understand, so it stopped reading. Nothing on them was changed. Reconnect and try again.",
+    "The earbuds sent an answer Studio does not understand, so it stopped reading. Nothing on them was changed. Connect again and try again.",
   "flash.read.noSounds":
-    "The earbuds do not list a separate area for voice prompts and EQ. Read the whole firmware instead.",
+    "The earbuds do not list a separate area for voice prompts and factory tuning. Read the whole firmware instead.",
   "flash.read.refused": "The earbuds refused to read this part. Nothing on them was changed.",
   "flash.read.end": "These earbuds only have {size} of memory, so there is nothing more to read.",
   "flash.read.part.chimes": "Chimes and voice prompts",
@@ -443,29 +443,29 @@ export const FLASH_EN = {
   "flash.bt.badFile":
     "The earbuds refused this file, because they cannot use its contents. Choose another file.",
   "flash.bt.damaged":
-    "A part of the update arrived damaged, so the earbuds stopped. Take both out of the case, reconnect and install the same file again.",
+    "A part of the update arrived damaged, so the earbuds stopped. Take both out of the case, connect again and install the same file again.",
   "flash.bt.partnerLost":
-    "The earbuds lost contact with each other, so the update stopped. Take both out of the case, reconnect and install the same file again.",
-  "flash.bt.paused": "The earbuds paused the update. Reconnect and start again.",
+    "The earbuds lost contact with each other, so the update stopped. Take both out of the case, connect again and install the same file again.",
+  "flash.bt.paused": "The earbuds paused the update. Connect again and start the update again.",
   "flash.bt.stopped":
-    "The earbuds stopped the update. Take both out of the case, reconnect and install the same file again.",
+    "The earbuds stopped the update. Take both out of the case, connect again and install the same file again.",
   "flash.bt.cancelled":
-    "The update was stopped partway. To finish it, take both earbuds out of the case, reconnect and install the same file again.",
+    "The update was stopped partway. To finish it, take both earbuds out of the case, connect again and install the same file again.",
   "flash.bt.linkDropped":
-    "The Bluetooth link dropped partway through the update. Take both earbuds out of the case, reconnect and install the same file again.",
+    "The Bluetooth connection was lost partway through the update. Take both earbuds out of the case, connect again and install the same file again.",
   "flash.bt.noAnswer":
-    "The earbuds stopped answering partway through the update. Take both out of the case, reconnect and install the same file again.",
+    "The earbuds stopped answering partway through the update. Take both out of the case, connect again and install the same file again.",
   "flash.bt.unsure":
-    "Everything was sent, but the earbuds did not confirm the update. Reconnect and check the installed version before you do anything else.",
+    "Everything was sent, but the earbuds did not confirm the update. Connect again. Check the installed version before you do anything else.",
 
   // Which build is installed?
-  "flash.installed.latest": "The recommended firmware is installed: {version}.",
+  "flash.installed.latest": "The recommended version is installed: {version}.",
   "flash.installed.older":
-    "Community firmware is installed: {version}. The recommended version is {latest}.",
-  "flash.installed.community": "Community firmware is installed: {version}.",
-  "flash.installed.stock": "Stock firmware is installed: {version}.",
+    "A community version is installed: {version}. The recommended version is {latest}.",
+  "flash.installed.community": "A community version is installed: {version}.",
+  "flash.installed.stock": "The maker’s version is installed: {version}.",
   "flash.installed.stockUpdate":
-    "Stock firmware is installed: {version}. The recommended community version is {latest}.",
+    "The maker’s version is installed: {version}. The recommended community version is {latest}.",
   "flash.installed.tester": "A test build is installed: {version}.",
   "flash.installed.testerBack":
     "A test build is installed: {version}. To go back, install {latest}.",
@@ -474,13 +474,13 @@ export const FLASH_EN = {
   "flash.installed.testerNewerBack":
     "A test build is installed: {version}. There is a newer one: {newer}. To go back, install {latest}.",
   "flash.installed.otherChimes":
-    "The firmware is {version}, but the chimes are not the ones that came with it. They may be a custom chime pack.",
+    "The firmware is {version}, but it has other chimes than the ones it came with. Someone may have changed them.",
   "flash.installed.unknownBuild":
-    "The firmware on the earbuds is not one of the {model} builds Studio knows.",
+    "The firmware on the earbuds is not one of the {model} versions Studio knows.",
   "flash.installed.notListed":
-    "Studio has no list of builds for this model, so it cannot tell which one is installed.",
+    "Studio has no list of versions for this model, so it cannot tell which one is installed.",
   "flash.installed.noAnswer":
-    "The earbuds did not answer this check, so Studio cannot tell which build is installed. Not every version supports it.",
+    "The earbuds did not answer this check, so Studio cannot tell which version is installed. Not every version supports it.",
   "flash.installed.bothMatch": "Both earbuds have the same firmware.",
   "flash.installed.differ":
     "The other earbud has different firmware. Install the update again, so both have the same.",
@@ -493,7 +493,7 @@ export const FLASH_EN = {
     "The download was interrupted. Check your internet connection and try again.",
   "flash.online.busy": "The update server got too many requests. Wait a minute, then try again.",
   "flash.online.checkFailed":
-    "The update server has no answer for these earbuds right now. Try again later, or choose a version from the firmware list.",
+    "The update server has no answer for these earbuds right now. Try again later, or choose a version from the list in “Firmware”.",
   "flash.online.downloadFailed": "The firmware could not be downloaded. Try again later.",
 
   // Settings backups: reading a file
@@ -509,14 +509,14 @@ export const FLASH_EN = {
     "The earbuds did not answer, so Studio could not read their settings. Keep both earbuds out of the case and try again.",
 
   "flash.soundsNotSaved":
-    "Studio could not save all of your own sounds before the update, because the earbuds did not answer in time. Save the missing ones again on the Sound page.",
+    "Studio could not save all of your own sounds before the update, because the earbuds did not answer in time. Save the missing ones again in “Sound”.",
 
   // A saved name or serial number that may belong to other earbuds of the same model
   "flash.whose.name": "Are these the earbuds that were called “{name}”?",
   "flash.whose.serial": "Are these the earbuds with the serial number {serial}?",
   "flash.whose.why":
     "Studio saved this before the last update. It cannot tell by itself whether these are the same earbuds.",
-  "flash.whose.yes": "Yes, the same pair",
+  "flash.whose.yes": "Yes, the same earbuds",
   "flash.whose.no": "No, other earbuds",
 
   // Restoring settings: what each item is called
@@ -566,7 +566,7 @@ export const FLASH_EN = {
   "flash.restore.line": "{item}: {reason}",
   "flash.restore.notOffered": "The firmware on the earbuds does not have this setting.",
   "flash.restore.notKept":
-    "The earbuds did not keep the saved value, or did not confirm it. Restore again, or set it yourself.",
+    "The earbuds did not keep the saved value, or did not confirm it. Restore it again, or set it yourself.",
   "flash.restore.unconfirmed":
     "The earbuds did not confirm it. Keep both earbuds out of the case and restore again.",
   "flash.restore.oneEarbud":
@@ -577,7 +577,7 @@ export const FLASH_EN = {
   "flash.restore.earlierSlot": "Studio stopped at the sound before this one. Restore again.",
   "flash.restore.soundGone": "It could not be put back, so the sound that is on now stays on.",
   "flash.restore.notInBackup":
-    "Not all of them are in this backup, because the earbuds did not answer when it was made. Save missing ones again on the Sound page.",
+    "This backup does not have all of them, because the earbuds did not answer when it was made. Save the missing ones again in “Sound”.",
   "flash.restore.disconnected":
     "The earbuds disconnected before everything was restored. Connect them and restore again.",
   "postFlashRestore.savedList": "Studio saved this before an earlier update, and your earbuds report something else now: {items}.",

@@ -113,7 +113,7 @@ describe("firmware update", () => {
     await button(page, "Get this update").waitFor();
     await expectPlainScreen(page);
     await openDemoFile(page);
-    await page.getByText("4 checks passed").waitFor();
+    await page.getByText("Checks passed: 4").waitFor();
     await expectPlainScreen(page);
 
     expect(await button(page, "Install now").isDisabled()).toBe(true);
@@ -223,7 +223,7 @@ describe("firmware update", () => {
     await openDemoFile(page);
     if (demo === "hr") await button(page, "Open the connection").click();
     else await button(page, "Check my earbuds").click();
-    await page.getByText(/^\d checks passed$/).waitFor();
+    await page.getByText(/^Checks passed: \d$/).waitFor();
     await expectPlainScreen(page);
     await install(page);
     await watchUpdate(page);
@@ -290,16 +290,16 @@ describe("firmware update", () => {
     await stop();
     expect(await note()).toMatchObject({ done: "left", cutOff: "right" });
 
-    // This earbud cannot give its sound tuning away any more. The browser kept a copy of it.
+    // This earbud cannot give its factory tuning away any more. The browser kept a copy of it.
     await nextTap(page);
     await button(page, "Try again").click();
     await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
     await expectPlainScreen(page);
-    expect(await page.getByText("The sound tuning of this earbud cannot be read").count()).toBe(0);
+    expect(await page.getByText("The factory tuning of this earbud cannot be read").count()).toBe(0);
     await install(page);
     await reconnect(page, 150_000);
     await page.getByRole("heading", { name: "Update finished" }).waitFor();
-    expect(await layer(page).getByText(/^The sound tuning in the file is in use now/).count()).toBe(0);
+    expect(await layer(page).getByText(/^The earbud now uses the tuning in the file/).count()).toBe(0);
     expect(await note()).toBeNull();
     expect(errors).toEqual([]);
     await close();
@@ -328,7 +328,7 @@ describe("firmware update", () => {
     await button(page, text["fw.server.ask"]).click();
     await button(page, text["fw.server.get"]).click();
     await page.getByText(text["flash.online.unreachable"]).waitFor();
-    await button(page, text["fw.fail.again"]).waitFor();
+    await button(page, text["common.tryAgain"]).waitFor();
     expect(await page.locator("main").innerText()).not.toMatch(/Failed to fetch|HTTP|Error/);
     // It is about that file only.
     await page.goBack();

@@ -59,7 +59,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
     <div className="notice notice-warn mt-3 flex-wrap items-center" role="status">
       <span className="min-w-0 basis-52 grow">{t(sounds ? "sound.someUnread" : "sound.listUnread")}</span>
       <Button icon={RefreshCw} className="!h-10" onClick={sound.checkAgain}>
-        {t("sound.checkAgain")}
+        {t("common.checkAgain")}
       </Button>
     </div>
   );

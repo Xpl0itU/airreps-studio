@@ -142,7 +142,7 @@ export function IncludedData({ payload }: { payload: ReportPayload }) {
                 if (await copyText(json)) flashCopied();
               }}
             >
-              {copied ? t("common.copied") : t("report.previewCopy")}
+              {copied ? t("common.copied") : t("common.copy")}
             </Button>
           </div>
           <pre className="report-preview scroll-thin mt-2" tabIndex={0} aria-label={t("report.previewAria")}>

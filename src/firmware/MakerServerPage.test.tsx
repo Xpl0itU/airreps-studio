@@ -42,7 +42,7 @@ describe("what the maker's server offers", () => {
   it("says why the download failed and offers to try again", () => {
     const html = page({}, undefined, "The firmware could not be downloaded.");
     expect(html).toContain("The firmware could not be downloaded.");
-    expect(html).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(html).toContain(MESSAGES.en["common.tryAgain"]);
   });
 
   it("does not push the version that is on the earbuds already", () => {

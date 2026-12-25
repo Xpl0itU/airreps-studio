@@ -63,7 +63,7 @@ export function IncomingSound({ madeOn, reach, onUsed }: { madeOn: string | null
             <div className="notice notice-info mt-3 flex-wrap items-center">
               <span className="min-w-0 basis-52 grow">{t("sound.incomingIphone")}</span>
               <Button icon={Copy} className="!h-10" onClick={() => void copySoundLink(sound, t, toast)}>
-                {t("sound.copyLink")}
+                {t("common.copyLink")}
               </Button>
             </div>
           )}

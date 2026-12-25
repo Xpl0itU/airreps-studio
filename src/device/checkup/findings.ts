@@ -12,7 +12,7 @@ interface FindingView {
   noTips?: MessageKey;
 }
 
-/** The texts of each verdict. `{earbud}` is "left earbud", `{where}` is "left". */
+/** The texts of each verdict. `{earbud}` is "Left earbud" and stands in front of a colon, `{where}` is "left". */
 const FINDING_VIEW: Record<FindingId, FindingView> = {
   "spatial-fixed": { title: "check.f.spatial", body: "check.f.spatialBody" },
   "noise-off": { title: "check.f.noiseOff", body: "check.f.noiseOffBody" },
@@ -96,8 +96,8 @@ export const KIND_LABEL: Record<VerdictKind, MessageKey> = {
 };
 
 function sideWords(side: Finding["side"], headset: boolean, t: Translate): { earbud: string; where: string } {
-  if (side === "left") return { earbud: t(headset ? "check.side.leftCup" : "check.side.leftEarbud"), where: t("check.side.left") };
-  if (side === "right") return { earbud: t(headset ? "check.side.rightCup" : "check.side.rightEarbud"), where: t("check.side.right") };
+  if (side === "left") return { earbud: t(headset ? "check.side.leftCup" : "common.leftEarbud"), where: t("check.side.left") };
+  if (side === "right") return { earbud: t(headset ? "check.side.rightCup" : "common.rightEarbud"), where: t("check.side.right") };
   return { earbud: "", where: t("check.side.both") };
 }
 

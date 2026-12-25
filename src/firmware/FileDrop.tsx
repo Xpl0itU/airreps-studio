@@ -69,7 +69,7 @@ export function FileDrop({
       <FileUp size={24} aria-hidden className="text-ink-3" />
       <p className="max-w-[42ch] text-[14px] leading-relaxed text-ink-2">{t("fw.file.drop", { kind })}</p>
       <Button variant="primary" loading={loading} disabled={disabled} onClick={() => input.current?.click()}>
-        {t(loading ? "fw.file.reading" : "firmware.chooseFile")}
+        {t(loading ? "fw.file.reading" : "common.chooseFile")}
       </Button>
       <FileInput accept={accept} multiple={multiple} input={input} onFiles={onFiles} />
     </div>

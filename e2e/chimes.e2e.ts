@@ -144,8 +144,8 @@ describe("the check for chimes", () => {
     await said(page, "sounds.check.readsOnly").waitFor(until);
     await button(page, "sounds.check.start").click();
     await heading(page, "sounds.check.missing").waitFor(until);
-    for (const side of ["left", "right"]) {
-      const row = page.locator("main dl > div").filter({ hasText: EN[`sounds.check.${side}` as MessageKey] });
+    for (const side of ["common.leftEarbud", "common.rightEarbud"] as const) {
+      const row = page.locator("main dl > div").filter({ hasText: EN[side] });
       expect(await row.innerText()).toContain(EN["sounds.check.has.missing"]);
     }
     await atRest(page);
@@ -167,7 +167,7 @@ describe("the check for chimes", () => {
     await takeReports(page, id);
     await form.getByRole("button", { name: EN["report.send"], exact: true }).click();
     await form.getByText(id, { exact: true }).waitFor(until);
-    await form.getByRole("button", { name: EN["report.done"], exact: true }).click();
+    await form.getByRole("button", { name: EN["common.done"], exact: true }).click();
     await heading(page, "sounds.check.sent").waitFor(until);
     expect(await button(page, "sounds.check.send").count()).toBe(0);
     await expect.poll(() => focused(page), until).toBe(EN["sounds.check.sendAgain"]);
@@ -188,7 +188,7 @@ describe("the check for chimes", () => {
     await button(page, "sounds.check.start").click();
     await heading(page, "sounds.check.present").waitFor(until);
     expect(await button(page, "sounds.check.send").count()).toBe(0);
-    await button(page, "help.do.controls").click();
+    await button(page, "common.openControls").click();
     const slider = page.locator("main").getByRole("slider", { name: EN["dsp.chimeTitle"], exact: true });
     await slider.waitFor(until);
     expect(page.url()).toContain("tab=controls&section=wear");
@@ -207,7 +207,7 @@ describe("the check for chimes", () => {
     await said(page, "sounds.check.reading", { bud: 1 }).waitFor(until);
     // Where it stands still: two checksums before the pieces, then 38 of the 97 on this earbud.
     await expect.poll(() => page.locator("main [role=progressbar]").getAttribute("aria-valuenow"), until).toBe("27");
-    expect(await focused(page)).toBe(EN["sounds.check.stop"]);
+    expect(await focused(page)).toBe(EN["common.stop"]);
     await page.keyboard.press("Enter");
     await said(page, "sounds.check.stopped").waitFor(until);
     expect(await focused(page)).toBe(EN["sounds.check.start"]);
@@ -216,7 +216,7 @@ describe("the check for chimes", () => {
     gate.open();
     await page.keyboard.press("Enter");
     await heading(page, "sounds.check.missing").waitFor(until);
-    expect(await focused(page)).toBe(EN["sounds.check.again"]);
+    expect(await focused(page)).toBe(EN["common.checkAgain"]);
     await close();
   }, TIMEOUT);
 
@@ -263,7 +263,7 @@ describe("the check for chimes", () => {
     gate.after = Infinity;
     gate.open();
     await said(page, "sounds.check.err.linkDropped").waitFor({ timeout: 40_000 });
-    await button(page, "sounds.check.again").click();
+    await button(page, "common.checkAgain").click();
     await heading(page, "sounds.check.missing").waitFor(until);
     expect(errors).toEqual([]);
     await close();
@@ -280,11 +280,12 @@ describe("the check for chimes", () => {
 
     await page.unroute(soundFile);
     other.away = true;
-    await button(page, "sounds.check.again").click();
+    await button(page, "common.checkAgain").click();
     await said(page, "sounds.err.needBoth").waitFor(until);
 
     other.away = false;
-    await button(page, "sounds.check.again").click();
+    await page.waitForTimeout(600); // A second tap on the same spot this soon is not taken.
+    await button(page, "common.checkAgain").click();
     await heading(page, "sounds.check.missing").waitFor(until);
     await close();
   }, TIMEOUT);

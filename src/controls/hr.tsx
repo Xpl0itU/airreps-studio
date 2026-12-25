@@ -266,7 +266,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       noiseModes(t, ["off", "anc", "transparency", "adaptive"])
         .filter((m) => decodeAncCycleMask(mask)[m.value])
         .map((m) => m.label)
-        .join(", ");
+        .join(t("common.listSep"));
     const setCycle = (mask: number) =>
       write("hrKeyMask", { ancCycleMask: mask }, (hr, now) => hr.setKeyMapping(now.keyLeft!, now.keyRight!, mask));
     items.push({
@@ -383,8 +383,8 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       "voiceWake",
       "AT+CK",
       {
-        titleKey: "controls.voiceWake",
-        help: t("controls.voiceWakeDesc"),
+        titleKey: "controls.heySiri",
+        help: t("controls.heySiriDesc"),
         keywordsKey: "controls2.find.siri",
       },
       (hr, on) => hr.setVoiceWake(on),

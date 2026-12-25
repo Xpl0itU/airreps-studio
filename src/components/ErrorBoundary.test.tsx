@@ -48,11 +48,11 @@ describe("ErrorBoundary", () => {
     expect(shown(crash).buttons).toContain("Reload page");
   });
 
-  it("doesn't send anyone to another section when all of the page is gone", () => {
+  it("doesn't send anyone to another page when all of the page is gone", () => {
     const { html, buttons } = shown(crash, { wholePage: true });
     expect(html).toContain("Studio stopped working");
-    expect(html).not.toContain("section stopped");
-    expect(html).not.toContain("another section");
+    expect(html).not.toContain("This page stopped");
+    expect(html).not.toContain("another page");
     expect(buttons).toContain("Report this problem");
   });
 
@@ -64,16 +64,16 @@ describe("ErrorBoundary", () => {
     expect(buttons).toContain("Try again");
   });
 
-  it("knows no other section to go to from a dialog", () => {
+  it("knows no other page to go to from a dialog", () => {
     const { html, buttons } = shown(crash, { dialog: { open: true, onClose: () => {} } });
-    expect(html).not.toContain("another section");
+    expect(html).not.toContain("another page");
     // The report form is a dialog itself.
     expect(buttons).not.toContain("Report this problem");
   });
 
   it("says that a silent server may still answer", () => {
     const { html } = shown(new ViewLoadError("no answer", new Promise(() => {})));
-    expect(html).toContain("There is no answer");
+    expect(html).toContain("has not answered yet");
     expect(html).not.toContain("updated while this page was open");
   });
 });

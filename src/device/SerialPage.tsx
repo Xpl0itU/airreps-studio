@@ -143,8 +143,8 @@ function YfySerial({ session }: { session: YfySession }) {
         <h2 className="mb-2.5 text-[15px] font-semibold">{t("device.serial.fixedTitle")}</h2>
         <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-3">{t("device.serial.fixedBody")}</p>
         <FactList>
-          <FactRow label={t("device.serial.left")} value={info.serialLeft} copy={info.serialLeft} tech={hex16(YFY_NVKEY.SERIAL_LEFT)} />
-          <FactRow label={t("device.serial.right")} value={info.serialRight} copy={info.serialRight} tech={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
+          <FactRow label={t("common.leftEarbud")} value={info.serialLeft} copy={info.serialLeft} tech={hex16(YFY_NVKEY.SERIAL_LEFT)} />
+          <FactRow label={t("common.rightEarbud")} value={info.serialRight} copy={info.serialRight} tech={hex16(YFY_NVKEY.SERIAL_RIGHT)} />
           <FactRow label={t("identity.modelNumber")} value={info.modelNumber} copy={info.modelNumber} tech={hex16(YFY_NVKEY.MODEL_NUMBER)} />
         </FactList>
       </section>
@@ -164,8 +164,8 @@ function HuilianSerial({ session }: { session: HuilianSession }) {
 
 const HR_FIELD: Record<HrSerialField, { label: MessageKey; tech: string }> = {
   case: { label: "common.case", tech: "AT+SN" },
-  left: { label: "device.serial.left", tech: "AT+SNL" },
-  right: { label: "device.serial.right", tech: "AT+SNR" },
+  left: { label: "common.leftEarbud", tech: "AT+SNL" },
+  right: { label: "common.rightEarbud", tech: "AT+SNR" },
 };
 
 function HrSerials({ session }: { session: HrSession }) {

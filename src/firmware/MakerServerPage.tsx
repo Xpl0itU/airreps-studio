@@ -92,7 +92,7 @@ export function MakerServerPage({
             disabled={fotaLock}
             onClick={() => void get()}
           >
-            {t(downloading ? "fw.server.getting" : loadProblem ? "fw.fail.again" : same ? "fw.status.again" : "fw.server.get")}
+            {t(downloading ? "fw.server.getting" : loadProblem ? "common.tryAgain" : same ? "fw.status.again" : "fw.server.get")}
           </Button>
         )}
         {maker.canAsk && (
@@ -103,7 +103,7 @@ export function MakerServerPage({
             disabled={fotaLock || downloading !== null}
             onClick={() => void maker.ask()}
           >
-            {t(asking ? "common.checking" : answer ? "fw.server.askAgain" : "fw.server.ask")}
+            {t(asking ? "common.checking" : answer ? "common.checkAgain" : "fw.server.ask")}
           </Button>
         )}
       </div>

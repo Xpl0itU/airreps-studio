@@ -189,7 +189,7 @@ describe("report a problem", () => {
     await page.getByRole("button", { name: /There is news about a report/ }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /There is news/ }).click();
-    await dialog.getByText(/Fixed in Studio 1\.0\.0, and you have that version/).waitFor();
+    await dialog.getByText(/Fixed in Studio 1\.0\.0\. You have that version/).waitFor();
     await dialog.getByRole("button", { name: "Back" }).press("Enter");
     // Seen, and the keyboard is back where it came from.
     const link = dialog.getByRole("button", { name: /See what became of them/ });
@@ -210,15 +210,15 @@ describe("report a problem", () => {
   it("says so when the server can't be asked, and keeps the last state", async () => {
     const { dialog, close } = await openForm({ storage: { "airreps.myReports": myReport("looking") } });
     await dialog.getByRole("button", { name: /Your reports/ }).click();
-    await dialog.getByText(/can’t be reached/).waitFor();
-    expect(await dialog.getByText("Being looked at").isVisible()).toBe(true);
+    await dialog.getByText(/could not reach the report server/).waitFor();
+    expect(await dialog.getByText("We are looking at it").isVisible()).toBe(true);
     // The bin can be taken back until the page is left.
     const bin = dialog.getByRole("button", { name: "Remove AR-7F3K2Q from this list" });
     await bin.click();
     await dialog.getByRole("button", { name: "Undo" }).press("Enter");
-    expect(await dialog.getByText("Being looked at").isVisible()).toBe(true);
+    expect(await dialog.getByText("We are looking at it").isVisible()).toBe(true);
     await bin.click();
-    await dialog.getByText("AR-7F3K2Q removed from this list").waitFor();
+    await dialog.getByText("Removed from this list: AR-7F3K2Q").waitFor();
     await dialog.getByRole("button", { name: "Back" }).click();
     expect(await dialog.getByRole("button", { name: /Your reports/ }).count()).toBe(0);
     await close();
@@ -292,12 +292,12 @@ describe("report a problem", () => {
   it("offers a copy without the contact when the server does not answer", async () => {
     const { page, dialog, close } = await openForm({});
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await dialog.getByRole("radio", { name: "The app itself" }).check();
+    await dialog.getByRole("radio", { name: "Studio itself" }).check();
     await dialog.locator("textarea").fill("The page stays empty.");
     await dialog.getByLabel("How can we reach you?").fill("someone_01");
     await dialog.getByRole("button", { name: "Send report" }).click();
-    await dialog.getByRole("alert").getByText(/wasn’t sent/).waitFor();
-    await dialog.getByRole("button", { name: "Copy report" }).click();
+    await dialog.getByRole("alert").getByText(/was not sent/).waitFor();
+    await dialog.getByRole("button", { name: "Copy the report" }).click();
     await dialog.getByRole("button", { name: "Report copied" }).waitFor();
     const copy = await page.evaluate(() => navigator.clipboard.readText());
     expect(copy).toContain("The page stays empty.");
@@ -307,7 +307,7 @@ describe("report a problem", () => {
 
   it("says what to do when no more reports are taken today", async () => {
     const { dialog, close } = await openForm({}, { send: [429, { ok: false, error: "daily_limit" }] });
-    await dialog.getByRole("radio", { name: "The app itself" }).check();
+    await dialog.getByRole("radio", { name: "Studio itself" }).check();
     await dialog.locator("textarea").fill("The page stays empty.");
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(/You can send more tomorrow\. Copy or download the report now\./).waitFor();
@@ -319,9 +319,9 @@ describe("report a problem", () => {
     const send = dialog.getByRole("button", { name: "Send report" });
     await send.click();
     await eventually(() => inView(dialog.getByText("Choose the kind of problem first."))).toBe(true);
-    await dialog.getByRole("radio", { name: "The app itself" }).check();
+    await dialog.getByRole("radio", { name: "Studio itself" }).check();
     await send.click();
-    await eventually(() => inView(dialog.getByText("Describe what happened in a few words."))).toBe(true);
+    await eventually(() => inView(dialog.getByText("Describe in a few words what happened."))).toBe(true);
     await eventually(() => inView(dialog.locator("textarea"))).toBe(true);
     await close();
   });
@@ -330,7 +330,7 @@ describe("report a problem", () => {
     const { page, dialog, close } = await openForm({});
     // A server that takes its time.
     await page.route(INTAKE, () => {});
-    await dialog.getByRole("radio", { name: "The app itself" }).check();
+    await dialog.getByRole("radio", { name: "Studio itself" }).check();
     await dialog.locator("textarea").fill("The page stays empty.");
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByRole("button", { name: "Sending…" }).waitFor();
@@ -353,7 +353,7 @@ describe("report a problem", () => {
     await page.waitForTimeout(450);
     await page.getByRole("button", { name: "Report a problem" }).first().click();
     await dialog.getByText(/Image ready/).waitFor();
-    await dialog.getByRole("button", { name: "Remove image" }).click();
+    await dialog.getByRole("button", { name: "Remove the image" }).click();
     await dialog.getByRole("button", { name: "Add a screenshot or photo" }).waitFor();
     await close();
   });
@@ -361,7 +361,7 @@ describe("report a problem", () => {
   it("says so when a dropped file is no image", async () => {
     const { page, dialog, close } = await openForm({ height: 600 });
     expect(await hand(page, "drop", { pdf: true })).toBe(true);
-    const message = dialog.getByText(/couldn’t be read as an image/);
+    const message = dialog.getByText(/could not read this file as an image/);
     await message.waitFor();
     await eventually(() => inView(message)).toBe(true);
     await close();

@@ -153,7 +153,7 @@ function CrashMessage({
       <p className="max-w-[60ch] text-[13.5px] leading-relaxed text-ink-2">{t(body)}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="primary" size="sm" onClick={onRetry}>
-          {t("crash.retry")}
+          {t("common.tryAgain")}
         </Button>
         {!updating && !offline && (
           <Button variant="secondary" size="sm" icon={RotateCw} loading={leaving} onClick={() => void reload()}>

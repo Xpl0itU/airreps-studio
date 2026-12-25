@@ -157,7 +157,7 @@ function WhichSide({ slots }: { slots: HrFlasher["slots"] }) {
     <section className="card grid gap-3 p-4 sm:p-6">
       <h2 className="text-[15px] leading-tight font-medium">{t("fw.sides.title")}</h2>
       <dl className="grid gap-2 text-[14px]">
-        {([["fw.file.left", left], ["fw.file.right", right]] as const).map(([side, bin]) => (
+        {([["common.leftEarbud", left], ["common.rightEarbud", right]] as const).map(([side, bin]) => (
           <div key={side}>
             <dt className="text-[13px] text-ink-3">{t(side)}</dt>
             <dd className="[overflow-wrap:anywhere]">{bin.file.name}</dd>

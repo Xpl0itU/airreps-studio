@@ -80,11 +80,11 @@ describe("firmware catalog honesty", () => {
     // damage nor promises the build back.
     const en = MESSAGES.en["firmware.advisoryIcloudBeta"];
     expect(en).toMatch(
-      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. One headset lost its button, ANC and head detection after it\. A community report later traced that to the case state, which every Max update resets, and the case step fixes that\. That version stays unavailable until it has been tested again on an H25 with the case step\.$/,
+      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. After it, the button, ANC and wearing detection stopped working on one headset\. A community report later found the cause: every Max update resets the case state\. Putting the headset in its Smart Case fixes that\. That version stays unavailable until it has been tested again on an H25 with this step\.$/,
     );
     expect(en).not.toMatch(/lasting|damage|did not restore|will return|coming back/i);
     const zh = MESSAGES.zh["firmware.advisoryIcloudBeta"];
-    expect(zh).toMatch(/暂停提供.*等待验证.*按键.*降噪.*佩戴检测.*社区报告.*入盒状态重置.*Smart Case.*仍不提供/);
+    expect(zh).toMatch(/暂停提供.*等待验证.*按钮.*降噪.*佩戴检测.*社区报告.*重置入盒状态.*智能耳机套.*仍不提供/);
     expect(zh).not.toMatch(/无法恢复|损坏|刷回原厂固件后也没有恢复/);
   });
 
@@ -139,13 +139,13 @@ describe("firmware catalog honesty", () => {
     }
     const en = MESSAGES.en;
     expect(en["firmware.advisoryChimesAndNameOnly"]).toMatch(
-      /^Contains new chimes and the default-name fix, nothing else\. It does not include iCloud Connect/,
+      /^Contains new chimes and the fix for the default name, nothing else\. It does not include iCloud Connect/,
     );
     expect(en["firmware.advisoryChimesOnly"]).toMatch(
       /^Contains new chimes, nothing else\. It does not include iCloud Connect/,
     );
     expect(en["firmware.advisoryNameFixOnly"]).toMatch(
-      /^Contains the default-name fix, nothing else\. It does not include iCloud Connect or new chimes/,
+      /^Contains the fix for the default name, nothing else\. It does not include iCloud Connect or new chimes/,
     );
     for (const key of [
       "firmware.advisoryChimesAndNameOnly",
@@ -257,7 +257,7 @@ describe("firmware catalog honesty", () => {
     expect(arcade.bundledUrl).toBeTruthy();
     expect(arcade.advisories).toContain("arcadeLoudChimes");
     expect(MESSAGES.en["firmware.advisoryArcadeChimes"]).toMatch(
-      /before the chime fixes.*without a lead-in.*7 dB louder/,
+      /older than the fixes for the chimes.*without a short silence.*7 dB louder/,
     );
   });
 
@@ -297,7 +297,7 @@ describe("firmware catalog honesty", () => {
     expect(patched.advisories).toContain("patchedFallback");
     expect(notesOf(patched).notes).toMatch(/without the iCloud Connect pairing module/);
     expect(MESSAGES.en["firmware.advisoryPatchedFallback"]).toMatch(
-      /fallback if ULTRA misbehaves.*without the iCloud Connect pairing module/,
+      /if ULTRA causes problems.*does not include iCloud Connect/,
     );
   });
 
@@ -327,7 +327,7 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesAndNameOnly"), locale).toBe(11);
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
-      const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
+      const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
       // ULTRA v1.8.0 on S865 and S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(7);
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
@@ -609,7 +609,7 @@ describe("tester builds", () => {
       const max = MESSAGES[locale]["firmware.gateTesterVersionMax"];
       expect(max).toContain("{version}");
       expect(max).toContain("{current}");
-      expect(max).toMatch(/Don’t install another version|不要仅为了测试而更换/);
+      expect(max).toMatch(/Don’t install another version|不要只为了这次测试而安装其他版本/);
       expect(MESSAGES[locale]["firmware.gateTesterUnread"]).not.toMatch(/nstall|安装/);
     }
     expect(readBaseVersion("V310.6.505.190.ULTRA")).toBe("310.6.505.190");

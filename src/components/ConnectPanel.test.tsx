@@ -30,7 +30,7 @@ describe("ConnectPanel on Apple devices", () => {
   it("offers Bluefy without the macOS Bridge on iPadOS in desktop mode", () => {
     const html = renderPanel(5);
     // Without Bluetooth the main action is Bluefy itself, plus the link to open in it.
-    expect(html).toContain("Get Bluefy (free)");
+    expect(html).toContain("Get Bluefy for free");
     expect(html).toContain("https://studio.airpodsreplicas.com");
     expect(html).not.toContain("Connect via macOS Bridge");
   });
@@ -40,7 +40,7 @@ describe("ConnectPanel on Apple devices", () => {
     expect(html).not.toContain("macOS");
     // The main action opens the full list: in Bluefy the filtered one never found earbuds.
     expect(html).toContain("Find my earbuds");
-    expect(html).toContain("pick the row with the earbuds’ name");
+    expect(html).toContain("pick the row with the name of your earbuds");
     expect(html).not.toContain("Show all devices");
     expect(html).not.toContain("Lists only devices that look like earbuds.");
   });
@@ -52,9 +52,9 @@ describe("ConnectPanel on Apple devices", () => {
 
   it("keeps the Bridge available on macOS", () => {
     const html = renderPanel(0, true);
-    expect(html).toContain("BLE tip (macOS)");
+    expect(html).toContain("Bluetooth LE on a Mac");
     expect(html).toContain("Connect via macOS Bridge");
-    expect(html).not.toContain("Get Bluefy (free)");
+    expect(html).not.toContain("Get Bluefy for free");
     // Computers keep the full device list and no filtered-list hint.
     expect(html).not.toContain("Show all devices");
   });

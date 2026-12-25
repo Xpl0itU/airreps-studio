@@ -198,7 +198,7 @@ export function ConnectHelper({
                 disabled={disabled(action)}
                 onClick={() => run(action)}
               >
-                {t(repeats(action) ? "guide.tryAgain" : label[action])}
+                {t(repeats(action) ? "common.tryAgain" : label[action])}
               </Button>
             ))}
           </div>
@@ -214,7 +214,7 @@ export function ConnectHelper({
         <Frame
           id={step}
           icon={look.icon}
-          eyebrow={t("connect2.stepOf", { n: number, total: of })}
+          eyebrow={t("common.stepOf", { n: number, total: of })}
           title={t(look.title)}
           buttons={
             <>

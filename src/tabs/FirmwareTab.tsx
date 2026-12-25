@@ -26,6 +26,7 @@ import { useI18n } from "../i18n";
 import { detectHostOs } from "../lib/connectGuidance";
 import { stableDeviceKey } from "../lib/deviceKey";
 import { COMMUNITY_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
+import { reportLog } from "../report/sessionLog";
 import { useSession, type Session } from "../session";
 import { useChimePlayer } from "../useChimePlayer";
 
@@ -143,7 +144,14 @@ export function FirmwareTab() {
   const status = useFirmwareStatus(session);
   const run = useFlashRun();
   const chimes = useChimePlayer(
-    useCallback((body: string) => toast({ tone: "error", title: t("firmware.toastChimeFailed"), body }), [toast, t]),
+    useCallback(
+      (why: string) => {
+        // The reason is the browser's own English.
+        reportLog.error("chime.play", why);
+        toast({ tone: "error", title: t("firmware.toastChimeFailed") });
+      },
+      [toast, t],
+    ),
   );
 
   const { tb, hr, huilian, bluetrum, current } = flashers;

@@ -111,10 +111,7 @@ function RecordCell({
     text = bud.model;
   } else {
     // Presence and size are all that is known about this record: its bytes were not kept.
-    text =
-      record.length === 1
-        ? t("identity.check.cellOneByte")
-        : t("identity.check.cellBytes", { n: record.length ?? 0 });
+    text = t("identity.check.cellBytes", { n: record.length ?? 0 });
   }
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -168,7 +165,7 @@ function Verdict({
   repairDisabled: boolean;
   onEnableAppleMode: () => void;
 }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const techNames = useTechNames();
   const partnerChecked = result.partnerStatus === "checked";
   const buds: Array<[string, BudIdentity | null]> = [
@@ -190,7 +187,7 @@ function Verdict({
       findings.push(
         t("identity.check.budMissing", {
           bud: label,
-          list: bud.missing.map(recordName).join(locale === "zh" ? "、" : ", "),
+          list: bud.missing.map(recordName).join(t("common.listSep")),
         }),
       );
     }
@@ -198,7 +195,7 @@ function Verdict({
       findings.push(
         t("identity.check.budTooLong", {
           bud: label,
-          list: bud.tooLong.map(recordName).join(locale === "zh" ? "、" : ", "),
+          list: bud.tooLong.map(recordName).join(t("common.listSep")),
         }),
       );
     }
@@ -598,7 +595,7 @@ export function IPhoneIdentityCard({
             disabled={busy}
             onClick={() => void run()}
           >
-            {t(result ? "identity.check.rerun" : "identity.check.run")}
+            {t(result ? "common.checkAgain" : "identity.check.run")}
           </Button>
           <span className="text-[13px] text-ink-3 max-sm:order-first">{t("identity.check.hint")}</span>
         </div>
@@ -671,6 +668,6 @@ export function iphoneRowState(
 ): string | undefined {
   // "All fine" is about both earbuds, so not after a check that reached only one.
   if (result?.verdict === "ok") return result.partner ? t("identity.check.rowOk") : undefined;
-  if (session.chipset === "yfy" && session.info.appleModeOff) return t("identity.check.rowModeOff");
+  if (session.chipset === "yfy" && session.info.appleModeOff) return t("identity.check.modeOffTitle");
   return result && result.verdict !== "inconclusive" ? t("identity.check.rowProblem") : undefined;
 }

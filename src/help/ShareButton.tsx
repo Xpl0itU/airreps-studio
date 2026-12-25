@@ -31,7 +31,7 @@ export function ShareButton({
         if (e instanceof DOMException && e.name === "AbortError") return;
       }
     }
-    if (await copyText(link)) toast({ tone: "success", title: t("help.share.copied"), body: t("help.share.copiedBody") });
+    if (await copyText(link)) toast({ tone: "success", title: t("common.linkCopied"), body: t("help.share.copiedBody") });
     else toast({ tone: "warning", title: t("help.share.failed"), body: t("help.share.failedBody", { link }) });
   };
   return (

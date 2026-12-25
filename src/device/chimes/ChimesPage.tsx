@@ -131,9 +131,9 @@ export function ChimesPage({ session }: { session: YfySession }) {
   const running = isRunning(check);
   const ended = check?.state === "done" || check?.state === "failed" ? check : null;
   const button: { label: MessageKey; icon: IconType } = running
-    ? { label: "sounds.check.stop", icon: X }
+    ? { label: "common.stop", icon: X }
     : ended
-      ? { label: "sounds.check.again", icon: RotateCcw }
+      ? { label: "common.checkAgain", icon: RotateCcw }
       : { label: "sounds.check.start", icon: ScanSearch };
 
   const start = async () => {
@@ -173,7 +173,7 @@ export function ChimesPage({ session }: { session: YfySession }) {
     next =
       fine && hasVolume ? (
         <Button key="next" icon={SlidersHorizontal} disabled={fotaLock} onClick={openVolume}>
-          {t("help.do.controls")}
+          {t("common.openControls")}
         </Button>
       ) : (
         // Sounds that are all there ask for nothing, but some owners still hear none.

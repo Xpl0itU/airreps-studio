@@ -186,7 +186,7 @@ export function ReceiptScreen({
           ? "flash.soundsNotSaved"
           : null;
   const params = { name: run.build.name, version: after ? shortVersion(after) : "" };
-  const list = (items: string[]) => items.join(t("postFlashRestore.listSep"));
+  const list = (items: string[]) => items.join(t("common.listSep"));
   const problems = notRestored(restored?.result ?? []);
   const tuning = run.result?.tuningLost && (
     <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.receipt.tuningFile")}</p>
@@ -295,7 +295,7 @@ export function ReceiptScreen({
       <div className="grid gap-2.5">
         {again ? (
           <Button variant="primary" size="lg" className="w-full" onClick={onTryAgain}>
-            {t("fw.fail.again")}
+            {t("common.tryAgain")}
           </Button>
         ) : offer ? (
           <>
@@ -334,7 +334,7 @@ export function ReceiptScreen({
             className="w-full"
             onClick={onDone}
           >
-            {t("fw.receipt.done")}
+            {t("common.done")}
           </Button>
         )}
       </div>

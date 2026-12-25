@@ -111,7 +111,7 @@ describe("while the earbuds restart", () => {
     for (const locale of ["en", "zh"] as const) {
       const html = restart(locale, run());
       expect(html).not.toContain(MESSAGES[locale]["fw.receipt.finished"]);
-      expect(html).toContain(MESSAGES[locale]["fw.restart.connect"]);
+      expect(html).toContain(MESSAGES[locale]["common.connectAgain"]);
       expect(html).not.toMatch(/\{[a-z]+\}/i);
     }
     const unsure = restart("en", run({ result: { ...RESULT, restartConfirmed: false } }));
@@ -121,7 +121,7 @@ describe("while the earbuds restart", () => {
   it("goes on waiting while the earbuds are connected and say what they run", () => {
     const html = restart("en", run({ restartedAt: 1_000 }), true);
     expect(html).toContain(MESSAGES.en["common.connecting"]);
-    expect(html).not.toContain(MESSAGES.en["fw.restart.connect"]);
+    expect(html).not.toContain(MESSAGES.en["common.connectAgain"]);
   });
 
   it("asks for both Huilian earbuds to go into the case together, once both are done", () => {
@@ -194,8 +194,8 @@ describe("the receipt", () => {
   it("stays when the earbuds are disconnected, without offering what needs them", () => {
     const old = receipt("en", back("V310.1.865.8"), null);
     expect(old).toContain(MESSAGES.en["fw.receipt.old"]);
-    expect(old).not.toContain(MESSAGES.en["fw.fail.again"]);
-    expect(old).toContain(MESSAGES.en["fw.receipt.done"]);
+    expect(old).not.toContain(MESSAGES.en["common.tryAgain"]);
+    expect(old).toContain(MESSAGES.en["common.done"]);
     expect(old).not.toContain(MESSAGES.en["fw.receipt.check"] + "</");
   });
 
@@ -296,7 +296,7 @@ describe("when an update fails", () => {
   });
 
   it("asks for a new connection where only that shows how it stands", () => {
-    const connect = MESSAGES.en["fw.restart.connect"];
+    const connect = MESSAGES.en["common.connectAgain"];
     // Still on the connection the update was sent over.
     state.session = { ...session, id: 1 };
     expect(failed({ aftermath: "unknown" })).toContain(connect);
@@ -305,32 +305,32 @@ describe("when an update fails", () => {
     state.session = session;
     const back = failed({ aftermath: "unknown" });
     expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
-    expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(back).not.toContain(MESSAGES.en["common.tryAgain"]);
     expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
   });
 
   it("sends the update again when only one earbud may have it, instead of asking for the version", () => {
     const error = new StudioError("flash.commit.refusedOneBattery");
     state.session = { ...session, id: 1 };
-    expect(failed({ aftermath: "one-of-two", error })).toContain(MESSAGES.en["fw.restart.connect"]);
+    expect(failed({ aftermath: "one-of-two", error })).toContain(MESSAGES.en["common.connectAgain"]);
     state.session = session;
     const html = failed({ aftermath: "one-of-two", error });
     expect(html).toContain(MESSAGES.en["fw.fail.oneOfTwo"]);
-    expect(html).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(html).toContain(MESSAGES.en["common.tryAgain"]);
     expect(html).not.toContain(MESSAGES.en["fw.fail.showVersion"]);
   });
 
   it("offers to continue only where the written part is kept", () => {
     const aftermath = "old-version-runs";
     expect(failed({ aftermath, canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
-    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["common.tryAgain"]);
     expect(failed({ stopped: true })).toContain(MESSAGES.en["fw.fail.stopped"]);
   });
 
   it("offers another version, and nothing else, for a build the earbuds do not take", () => {
     const html = failed({ aftermath: "old-version-runs", error: new StudioError("flash.buildRefused"), refused: true });
     expect(html).toContain(MESSAGES.en["fw.ready.otherVersion"]);
-    for (const key of ["fw.continue", "fw.fail.again", "fw.restart.connect", "firmware.continueHint"] as const) {
+    for (const key of ["fw.continue", "common.tryAgain", "common.connectAgain", "firmware.continueHint"] as const) {
       expect(html, key).not.toContain(MESSAGES.en[key]);
     }
     // There are no versions to choose from for these earbuds, only files.
@@ -340,11 +340,11 @@ describe("when an update fails", () => {
     );
     expect(file).toContain(MESSAGES.en["fw.fail.otherFile"]);
     expect(file).not.toContain(MESSAGES.en["fw.ready.otherVersion"]);
-    expect(file).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(file).not.toContain(MESSAGES.en["common.tryAgain"]);
   });
 
   it("offers a new connection where the text asks for one, even when the old one looks open", () => {
-    const connect = MESSAGES.en["fw.restart.connect"];
+    const connect = MESSAGES.en["common.connectAgain"];
     const goOn = MESSAGES.en["fw.continue"];
     const silent = { aftermath: "old-version-runs", canContinue: true, error: new StudioError("flash.noAnswer.second") } as const;
     state.session = { ...session, id: 1 };
@@ -356,10 +356,10 @@ describe("when an update fails", () => {
     expect(failed(silent)).toContain(goOn);
   });
 
-  it("keeps the button and the texts together: every error that says to reconnect is known", () => {
+  it("keeps the button and the texts together: every error that says to connect again is known", () => {
     for (const [key, text] of Object.entries(MESSAGES.en) as [MessageKey, string][]) {
       if (!key.startsWith("flash.") || key.startsWith("flash.read.")) continue;
-      expect(asksToReconnect(say(key)), key).toBe(/reconnect\b.*\bagain\b/i.test(text));
+      expect(asksToReconnect(say(key)), key).toBe(/connect again\b.*\bagain\b/i.test(text));
     }
   });
 
@@ -368,10 +368,10 @@ describe("when an update fails", () => {
     state.session = { ...session, id: 1, chipset: "bluetrum" };
     const html = failed({ aftermath: "incomplete", stopped: true, error }, { family: "bluetrum" });
     expect(html).toContain(MESSAGES.en["flash.bt.cancelled"]);
-    expect(html).toContain(MESSAGES.en["fw.restart.connect"]);
+    expect(html).toContain(MESSAGES.en["common.connectAgain"]);
     expect(html).not.toContain(MESSAGES.en["fw.fail.unknown"]);
     state.session = { ...session, chipset: "bluetrum" };
-    expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["common.tryAgain"]);
   });
 
   it("ends on the finish page when the link closed during the install command and the new version answers", () => {
@@ -492,9 +492,9 @@ describe("AirPods Max: Smart Case step after an update", () => {
 
   it("says what to do and why, in both languages", () => {
     expect(MESSAGES.en["postFlash.maxSmartCase"]).toBe(
-      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
+      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and wearing detection may not work.",
     );
-    expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*Smart Case.*按键.*降噪.*佩戴检测/);
+    expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*智能耳机套.*按钮.*降噪.*佩戴检测/);
     expect(MESSAGES.zh["postFlash.maxSmartCaseTitle"]).toMatch(/AirPods Max/);
   });
 
