@@ -3,7 +3,7 @@ import { ListCard, ListRow } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import type { CapabilityId } from "../lib/capabilities";
 import { useSession, type Session } from "../session";
-import { capabilitiesForSession } from "./capabilities";
+import { capabilitiesForSession, iphoneGaps } from "./capabilities";
 
 const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   noise: { title: "setup.cap.noise", desc: "setup.cap.noiseDesc" },
@@ -18,11 +18,19 @@ const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   personalSound: { title: "setup.cap.personalSound", desc: "setup.cap.personalSoundDesc" },
 };
 
+const IPHONE_FEATURES = [
+  ["controls.personalizedVolume", "device.supports.volumeWhy"],
+  ["device.supports.sleep", "device.supports.sleepWhy"],
+  ["device.supports.tips", "device.supports.tipsWhy"],
+  ["device.supports.hearing", "device.supports.hearingWhy"],
+] as const satisfies ReadonlyArray<readonly [MessageKey, MessageKey]>;
+
 export function SupportsPage({ session }: { session: Session }) {
   const { setTab, fotaLock } = useSession();
   const { t } = useI18n();
   const items = capabilitiesForSession(session);
   const missing = items.filter((i) => !i.available);
+  const gaps = iphoneGaps(session);
   return (
     <>
       <ListCard>
@@ -49,6 +57,17 @@ export function SupportsPage({ session }: { session: Session }) {
                 icon={Minus}
                 title={<span className="text-ink-2">{t(TEXT[id].title)}</span>}
               />
+            ))}
+          </ListCard>
+        </section>
+      )}
+      {gaps && (
+        <section>
+          <h2 className="text-[15px] font-semibold">{t("device.supports.iphone")}</h2>
+          <p className="mt-1 mb-2.5 max-w-[62ch] text-[13.5px] leading-relaxed text-ink-2">{t(gaps)}</p>
+          <ListCard>
+            {IPHONE_FEATURES.map(([title, why]) => (
+              <ListRow key={title} icon={Minus} title={<span className="text-ink-2">{t(title)}</span>} sub={t(why)} />
             ))}
           </ListCard>
         </section>

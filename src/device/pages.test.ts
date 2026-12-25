@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { demoSession } from "../testing/demoSession";
+import { tigerBuilderDemo } from "../testing/demo";
+import { iphoneGaps } from "./capabilities";
 import { devicePageGroups, readDevicePage } from "./pages";
 
 vi.mock("../session", () => ({}));
@@ -22,5 +24,15 @@ describe("the pages in Device", () => {
     const { session } = await demoSession("huilian");
     expect(readDevicePage(session, "serial")).toBe("serial");
     for (const section of ["iphone", "backup", "nope", null]) expect(readDevicePage(session, section)).toBeNull();
+  });
+});
+
+describe("iPhone features the earbuds don't have", () => {
+  it("are named only for the boards whose firmware was read, and as sure as that is", async () => {
+    const tigerBuilder = async (profile: Parameters<typeof tigerBuilderDemo>[0]) => iphoneGaps((await tigerBuilderDemo(profile)).session);
+    for (const v of ["705.59", "705.59-ultra"] as const) expect(await tigerBuilder(v)).toBe("device.supports.iphoneNone");
+    for (const v of ["865.8", "865.10-ultra"] as const) expect(await tigerBuilder(v)).toBe("device.supports.iphoneLikelyNone");
+    expect(await tigerBuilder("505.190")).toBeNull();
+    for (const chipset of ["huilian", "hr", "bluetrum"] as const) expect(iphoneGaps((await demoSession(chipset)).session)).toBeNull();
   });
 });
