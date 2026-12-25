@@ -1472,7 +1472,7 @@ export function buildWebMcpTools(
                 );
               }
               // `supportsEq` (C0 17) only says the earbuds have EQ presets. The custom EQ
-              // has its own capability read (C0 92), the same gate the Equalizer tab uses.
+              // has its own capability read (C0 92), the same gate the Sound page uses.
               const caps = await session.hl.readCustomEqCapabilities();
               if (huilianCustomEqSupport(caps) !== "supported") {
                 return errResult(

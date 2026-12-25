@@ -112,7 +112,8 @@ export function useSound() {
 
   const refusal = () => {
     const again = state.refused === 0;
-    if (reach === "one") say("warning", "sound.refusedTitle", "sound.refusedHuilian");
+    // The page itself explains it for these, next to "Check again".
+    if (reach === "one") say("warning", "sound.refusedTitle");
     else if (again) say("warning", "sound.refusedTitle", "sound.refusedFirst");
     else say("warning", "sound.refusedTitle", yfy ? "sound.refusedSlot" : "sound.refusedFirst");
   };
@@ -146,18 +147,17 @@ export function useSound() {
   const sounds = Array.isArray(state.sounds) ? state.sounds : null;
   const inSlot = (slot: Slot): EarbudSound | undefined => sounds?.find((x) => x.slot === slot);
 
-  const reportSave = (out: SaveOutcome, slot: Slot) => {
+  const store = async (key: "soundSave" | "soundTry", slot: Slot, write: (s: YfySession) => Promise<SaveOutcome>) => {
+    await queue.settled();
+    const out = await act(key, (s) => write(s as YfySession), { errorTitle: t("sound.saveFailed") });
+    if (!out) return;
     if (out.settings) setSettings(out.settings);
     const params = { name: title, n: slot };
     if (out.onlyOn) say("warning", ONLY_ON[out.onlyOn], "sound.onlyOnBody", params);
     else if (!out.settings) say("warning", "sound.savedNotPlaying", "sound.savedNotPlayingBody", params);
-    else say("success", "sound.savedTo", yfy?.yfy.isSingleUnitHeadset ? "sound.savedStaysOne" : "sound.savedStays", params);
-  };
-
-  const store = async (key: string, slot: Slot, write: (s: YfySession) => Promise<SaveOutcome>) => {
-    await queue.settled();
-    const out = await act(key, (s) => write(s as YfySession), { errorTitle: t("sound.saveFailed") });
-    if (out) reportSave(out, slot);
+    // A trial that worked has its own "Keep it?" on the page.
+    else if (key === "soundSave")
+      say("success", "sound.savedTo", yfy?.yfy.isSingleUnitHeadset ? "sound.savedStaysOne" : "sound.savedStays", params);
   };
 
   /** Asks first when the slot holds a different sound. */
