@@ -259,7 +259,7 @@ describe("firmware update", () => {
 
   it("keeps track of both Huilian earbuds when the second one is cut off", async () => {
     const { page, errors, close } = await open({ demo: "huilian", ...PHONE });
-    const note = () => page.evaluate(() => JSON.parse(localStorage.getItem("airreps.huilianUpdate") || "null"));
+    const note = () => page.evaluate(() => JSON.parse(localStorage.getItem("airreps.huilianUpdate") || "[]")[0] ?? null);
     const stop = async () => {
       await written(page, 6);
       await button(page, "Stop the update").click();
@@ -273,7 +273,7 @@ describe("firmware update", () => {
     expect(await note()).toMatchObject({ done: null, cutOff: "left" });
 
     // As if the left one had been finished. Writing it takes the demo a while.
-    await page.evaluate((left) => localStorage.setItem("airreps.huilianUpdate", JSON.stringify(left)), {
+    await page.evaluate((left) => localStorage.setItem("airreps.huilianUpdate", JSON.stringify([left])), {
       ...(await note()),
       done: "left",
       cutOff: null,

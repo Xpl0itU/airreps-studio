@@ -209,6 +209,8 @@ export const FIRMWARE2_EN = {
   "fw.check.batteryLow": "{levels}. Charge to at least {min}% first.",
   "fw.check.batteryFinish":
     "{levels}. Finishing the update takes at least {min}%. Earbuds only charge in the case, and the one whose update was cut off may not start again after that. If you charge them, take both out afterwards, connect again and finish the update. If that earbud no longer answers, send a problem report.",
+  "fw.check.batteryOther":
+    "{levels}. An update was cut off, but the connected earbud does not seem to be the one that waits for the rest. Updating this one takes at least {min}%. To finish the other one first, put this one in the case, leave the other one out and connect again.",
   "fw.oneBud.why": "Why is this blocked?",
   "fw.oneBud.interrupted":
     "This try wrote nothing. An earlier try was interrupted, so reconnect both earbuds and continue it.",
@@ -253,6 +255,10 @@ export const FIRMWARE2_EN = {
   "fw.huilian.tuningLostTitle": "The sound tuning of this earbud cannot be read",
   "fw.huilian.tuningLost":
     "An earlier update was cut off, and in this state the earbud does not give its tuning away. This browser has no copy of it either. If that update was started in another browser or on another computer, finish it there. Finished here, the earbud comes back to life with the tuning in the file.",
+  "fw.huilian.tuningUnsure":
+    "An earlier update was cut off, and in this state the earbud does not give its tuning away. This browser has a copy of a sound tuning, but nothing shows that it is from this earbud, so Studio does not use it. If that update was started in another browser or on another computer, finish it there. Finished here, the earbud comes back to life with the tuning in the file.",
+  "fw.huilian.onlyAsked":
+    "The connected earbud still waits for an update, because Studio told it to and then wrote nothing. A few seconds in the case restart it.",
   "fw.huilian.tuningNotThere": "Studio found no sound tuning of its own on these earbuds. They use the one in the file.",
   "fw.huilian.dropTuning":
     "I understand that this earbud gets the sound tuning in the file, because its own cannot be read any more.",

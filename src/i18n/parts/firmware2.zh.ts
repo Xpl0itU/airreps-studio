@@ -195,6 +195,8 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.check.batteryLow": "{levels}。请先充电至 {min}% 以上。",
   "fw.check.batteryFinish":
     "{levels}。完成更新至少需要 {min}% 的电量。耳机只能在充电盒中充电，而更新被中断的那只放回去之后可能无法再启动。如果你给它们充电，充好后请将两只都取出，重新连接并完成更新。如果那只耳机不再响应，请发送问题报告。",
+  "fw.check.batteryOther":
+    "{levels}。之前有一次更新中断了，但当前连接的耳机似乎不是等待继续更新的那只。更新这只耳机至少需要 {min}% 的电量。如果想先完成另一只，请将这只放入充电盒，只留另一只在外面，然后重新连接。",
   "fw.oneBud.why": "为什么无法继续？",
   "fw.oneBud.interrupted": "这次尝试没有写入任何内容。之前有一次更新中断了，请重新连接两只耳机并继续完成。",
   "fw.oneBud.asleep":
@@ -233,6 +235,9 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.huilian.tuningLostTitle": "无法读取这只耳机的声音校准",
   "fw.huilian.tuningLost":
     "之前的更新中断了，耳机在这种状态下无法提供自己的校准，而此浏览器中也没有保存副本。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。在这里完成更新后，耳机会恢复工作，并使用文件中的校准。",
+  "fw.huilian.tuningUnsure":
+    "之前的更新中断了，耳机在这种状态下无法提供自己的校准。此浏览器中保存了一份声音校准，但无法确定它是否来自这只耳机，因此 Studio 不会使用它。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。在这里完成更新后，耳机会恢复工作，并使用文件中的校准。",
+  "fw.huilian.onlyAsked": "已连接的耳机仍在等待更新，因为 Studio 向它发出了更新指令，但之后没有写入任何内容。放入充电盒几秒钟即可让它重启。",
   "fw.huilian.tuningNotThere": "Studio 在这副耳机上没有找到自带的声音校准，将使用文件中的校准。",
   "fw.huilian.dropTuning": "我了解：由于已无法读取这只耳机自己的声音校准，它将使用文件中的校准。",
   "fw.bluetrum.notAsked": "Studio 尚未询问耳机。",

@@ -6,9 +6,25 @@ import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/
 import type { Session } from "../session";
 import { findInstall, installedOn, rememberFound, rememberInstall } from "./installs";
 import { forgetTuning, keepTuning, keptTuning } from "./earbudTuning";
-import { isSamePair, nextEarbud, parseHalfDone, stateFor, whenWritten, whileWriting, type HalfDone } from "./secondEarbud";
+import {
+  askedEarbud,
+  findNote,
+  forgetAsked,
+  isOtherPair,
+  maybeCutOff,
+  nextEarbud,
+  NOTHING,
+  parseNotes,
+  rememberAsked,
+  replaceNote,
+  stateFor,
+  whenWritten,
+  whileWriting,
+  type HalfDone,
+  type PairId,
+} from "./secondEarbud";
 import { pausedUpdateText } from "./pausedUpdate";
-import type { RunFailure } from "./run";
+import type { RunFailure, WhichEarbud } from "./run";
 import { firstLook, settingsOffer } from "./settingsOffer";
 import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
@@ -100,21 +116,21 @@ describe("the earbud that still waits for its turn", () => {
     pair: { key: "k1", product: "H2S Ultra" },
     at: 100 * HOUR,
   };
-  const raw = JSON.stringify(note);
-  const NOTHING = { done: null, cutOff: null };
+  const raw = JSON.stringify([note]);
+  const about = (n: HalfDone) => ({ note: n, match: "same" as const });
 
   it("is remembered over a reload, for two weeks", () => {
-    expect(parseHalfDone(raw, note.at + HOUR)).toEqual(note);
-    expect(parseHalfDone(raw, note.at + 15 * 24 * HOUR)).toBeNull();
+    expect(parseNotes(raw, note.at + HOUR)).toEqual([note]);
+    expect(parseNotes(raw, note.at + 15 * 24 * HOUR)).toEqual([]);
     const both = { ...note, done: null, cutOff: "both" };
-    expect(parseHalfDone(JSON.stringify(both), note.at)).toEqual(both);
-    const broken = [{ done: "both" }, { cutOff: "none" }, NOTHING, { pair: null }].map((b) => JSON.stringify({ ...note, ...b }));
-    for (const text of [null, "", "{", "{}", ...broken]) expect(parseHalfDone(text, note.at), String(text)).toBeNull();
+    const broken = [{ done: "both" }, { cutOff: "none" }, NOTHING, { pair: null }].map((b) => ({ ...note, ...b }));
+    expect(parseNotes(JSON.stringify([...broken, null, 3, both]), note.at)).toEqual([both]);
+    for (const text of [null, "", "{", "{}", "null"]) expect(parseNotes(text, note.at), String(text)).toEqual([]);
   });
 
   it("still knows the finished side after the other one was cut off", () => {
     // Left is done. Right starts, and the connection drops.
-    const cutOff = whileWriting(stateFor(note, "aa"), "right");
+    const cutOff = whileWriting(stateFor(about(note), "aa"), "right");
     expect(cutOff).toEqual({ done: "left", cutOff: "right" });
     expect(nextEarbud(cutOff)).toBe("right");
     // Right is finished: both have it, nothing is asked for any more.
@@ -125,7 +141,7 @@ describe("the earbud that still waits for its turn", () => {
     const left = whileWriting(NOTHING, "left");
     expect(left).toEqual({ done: null, cutOff: "left" });
     // Also with another file: what was cut off stays cut off.
-    const start = stateFor({ ...note, ...left }, "bb");
+    const start = stateFor(about({ ...note, ...left }), "bb");
     expect(start).toEqual(left);
     expect(whileWriting(start, "right")).toEqual({ done: null, cutOff: "both" });
     expect(whenWritten(start, "right", false)).toEqual({ done: "right", cutOff: "left" });
@@ -141,10 +157,10 @@ describe("the earbud that still waits for its turn", () => {
   it("asks for the other side whenever that one has not got the file", () => {
     expect(nextEarbud(whenWritten(NOTHING, "left", false))).toBe("right");
     // The finished one was updated once more, or that was cut off.
-    expect(nextEarbud(whenWritten(stateFor(note, "aa"), "left", false))).toBe("right");
-    expect(whileWriting(stateFor(note, "aa"), "left")).toEqual({ done: null, cutOff: "left" });
+    expect(nextEarbud(whenWritten(stateFor(about(note), "aa"), "left", false))).toBe("right");
+    expect(whileWriting(stateFor(about(note), "aa"), "left")).toEqual({ done: null, cutOff: "left" });
     // Another file makes both sides start over.
-    expect(stateFor(note, "bb")).toEqual(NOTHING);
+    expect(stateFor(about(note), "bb")).toEqual(NOTHING);
     expect(stateFor(null, "aa")).toEqual(NOTHING);
   });
 
@@ -157,96 +173,212 @@ describe("the earbud that still waits for its turn", () => {
     // One was cut off. The one that is finished next is only that one when it said that it waited.
     expect(whenWritten({ done: null, cutOff: "one" }, "one", false)).toEqual({ done: "one", cutOff: "one" });
     expect(whenWritten({ done: null, cutOff: "one" }, "one", true)).toEqual({ done: "one", cutOff: null });
+    // The finished one once more: it said that it was not waiting, so the other one still is.
+    const half = { done: "one", cutOff: "one" } as const;
+    expect(whenWritten(half, "one", false)).toEqual(half);
+    for (const waited of [true, null]) expect(whenWritten(half, "one", waited)).toBeNull();
   });
 
+  const [K1, K2] = ["huilian-a00000001", "huilian-a00000002"];
+  const known = { ...note, pair: { key: K1, product: "H2S Ultra" } };
+  const cutOff: HalfDone = { ...known, done: null, cutOff: "left" };
+  const match = (n: HalfDone, key: string | null, hours: number, product = "H2S Ultra") =>
+    findNote([n], { key, product }, n.at + hours * HOUR)?.match ?? null;
+
   it("is only about the same pair", () => {
-    const later = note.at + 24 * HOUR;
-    expect(isSamePair(note, { key: "k1", product: "H2S Ultra" }, later)).toBe(true);
+    expect(match(known, K1, 24)).toBe("same");
     // The other earbud can report an address of its own; right afterwards that is expected.
-    expect(isSamePair(note, { key: "k2", product: "H2S Ultra" }, note.at + HOUR)).toBe(true);
-    expect(isSamePair(note, { key: "k2", product: "H2S Ultra" }, later)).toBe(false);
-    expect(isSamePair(note, { key: null, product: "H2S Ultra" }, later)).toBe(false);
-    expect(isSamePair(note, { key: "k1", product: "H2S Pro" }, note.at)).toBe(false);
+    expect(match(known, K2, 1)).toBe("maybe");
+    expect(match(known, null, 1)).toBe("likely");
+    expect(match(known, "huilian-s00000003", 1)).toBe("likely");
+    for (const key of [K2, null]) expect(match(known, key, 24)).toBeNull();
+    expect(match(known, K1, 0, "H2S Pro")).toBeNull();
+  });
+
+  it("warns about a half-written earbud as long as the model fits", () => {
+    for (const key of [K2, null]) expect(match(cutOff, key, 24)).toBe("model");
+    expect(match(cutOff, K1, 24, "H2S Pro")).toBeNull();
+    // Which earbud is done is not known that long: then both need the file.
+    const later = findNote([{ ...cutOff, done: "right" }], { key: K2, product: "H2S Ultra" }, note.at + 24 * HOUR);
+    expect(stateFor(later, "aa")).toEqual({ done: null, cutOff: "left" });
+  });
+
+  it("warns about it as well when another note fits better", () => {
+    const [left, right] = [K1, K2].map((key) => ({ key, product: "H2S Ultra" }));
+    const done: HalfDone = { ...known, pair: right, done: "right" };
+    const warns = (notes: HalfDone[], pair: PairId, hours: number) => {
+      const found = findNote(notes, pair, note.at + hours * HOUR);
+      return [found?.note.done ?? null, maybeCutOff(notes, pair, found)];
+    };
+    expect(warns([done, cutOff], right, 24)).toEqual(["right", "left"]);
+    expect(warns([done, cutOff], left, 24)).toEqual([null, "left"]);
+    // Two notes that fit equally well.
+    expect(warns([done, cutOff], { ...left, key: "huilian-a00000003" }, 1)).toEqual([null, "left"]);
+    // The right one is done, so another right one is from another pair.
+    expect(warns([done, { ...cutOff, cutOff: "right" }], right, 24)).toEqual(["right", null]);
+    expect(warns([{ ...done, done: "one" }, { ...cutOff, cutOff: "one" }], right, 24)).toEqual(["one", "one"]);
+    expect(warns([cutOff], { ...right, product: "H2S Pro" }, 1)).toEqual([null, null]);
+  });
+
+  it("is about another pair when a whole earbud answers on the side of the half-written one", () => {
+    const isOther = (n: HalfDone, key: string | null, which: WhichEarbud, waits: boolean | null = false, hours = 1) => {
+      const pair = { key, product: "H2S Ultra" };
+      return isOtherPair(findNote([n], pair, n.at + hours * HOUR)!, pair, which, waits);
+    };
+    expect(isOther(cutOff, K2, "left")).toBe(true);
+    expect(isOther(cutOff, K2, "right")).toBe(false);
+    expect(isOther(cutOff, K2, "one")).toBe(false);
+    expect(isOther(cutOff, K1, "left")).toBe(false);
+    expect(isOther(known, K2, "left")).toBe(false);
+    expect(isOther(cutOff, null, "left", false, 24)).toBe(true);
+    // Without an address, one that does not say that it is whole is taken for the half-written one.
+    expect(isOther(cutOff, null, "left")).toBe(true);
+    expect(isOther(cutOff, null, "left", null)).toBe(false);
+    expect(isOther(cutOff, K2, "left", null)).toBe(true);
+    // One that waits as well is only told apart by its address.
+    expect(isOther(cutOff, K2, "left", true)).toBe(true);
+    expect(isOther(cutOff, null, "left", true, 24)).toBe(false);
+    // Of two that were cut off, the note has the address of only one.
+    expect(isOther({ ...cutOff, cutOff: "both" }, K2, "right")).toBe(true);
+    expect(isOther({ ...cutOff, cutOff: "both" }, K2, "right", true)).toBe(false);
+  });
+
+  it("is kept for each pair", () => {
+    const stored = () => parseNotes(store.get("airreps.huilianUpdate") ?? null);
+    const first = { ...cutOff, at: Date.now() };
+    const second = { ...first, done: "left" as const, cutOff: null, pair: { ...known.pair, key: K2 } };
+    replaceNote(null, first);
+    replaceNote(null, second);
+    expect(findNote(stored(), first.pair)).toEqual({ note: first, match: "same" });
+    expect(findNote(stored(), second.pair)).toEqual({ note: second, match: "same" });
+    replaceNote(first, { ...first, cutOff: "both" });
+    expect(stored().map((n) => n.cutOff)).toEqual(["both", null]);
+    // The right earbud of the first pair, or of a pair with two addresses, of which left was done.
+    const third = { ...second, done: "right" as const, pair: first.pair, at: first.at + 1 };
+    replaceNote(null, third);
+    expect(stored()).toMatchObject([third, { cutOff: "both" }]);
+    replaceNote(third, null);
+    expect(stored().map((n) => n.cutOff)).toEqual(["both"]);
+  });
+});
+
+describe("an earbud that was only told to wait for an update", () => {
+  const pair = { key: "huilian-a00000001", product: "H2S Ultra" };
+
+  it("is known until something is written on it, or the case restarted it", () => {
+    expect(askedEarbud(pair)).toBeNull();
+    rememberAsked(pair, "left");
+    expect(askedEarbud(pair)).toBe("left");
+    expect(askedEarbud({ ...pair, key: "huilian-a00000002" })).toBeNull();
+    expect(askedEarbud({ ...pair, product: "H2S Pro" })).toBeNull();
+    // Its battery does not last that long, and then it was in the case.
+    expect(askedEarbud(pair, Date.now() + 5 * HOUR)).toBe("left");
+    expect(askedEarbud(pair, Date.now() + 7 * HOUR)).toBeNull();
+    forgetAsked(pair, "left");
+    expect(askedEarbud(pair)).toBeNull();
+    for (const broken of ["{", "{}", "3", '[null,{"which":"left"}]']) {
+      store.set("airreps.huilianAsked", broken);
+      expect(askedEarbud(pair), broken).toBeNull();
+    }
+  });
+
+  it("is kept apart from other pairs and from the other earbud", () => {
+    const other = { ...pair, key: "huilian-a00000002" };
+    rememberAsked(pair, "left");
+    rememberAsked(other, "right");
+    forgetAsked(other, "right");
+    expect(askedEarbud(other)).toBeNull();
+    expect(askedEarbud(pair)).toBe("left");
+    // The right one was written, and an earbud that does not say which one it is does not wait.
+    forgetAsked(pair, "right");
+    forgetAsked(pair, "one");
+    expect(askedEarbud(pair)).toBe("left");
+    rememberAsked(pair, "right");
+    expect(askedEarbud(pair)).toBe("both");
+    forgetAsked(pair, "left");
+    expect(askedEarbud(pair)).toBe("right");
+    // The start command got no answer: that can have been either of them.
+    rememberAsked(pair, "one");
+    expect(askedEarbud(pair)).toBe("both");
+    forgetAsked(pair, "both");
+    rememberAsked(pair, "one");
+    expect(askedEarbud(pair)).toBe("one");
+    forgetAsked(pair, "one");
+    expect(askedEarbud(pair)).toBeNull();
   });
 });
 
 describe("the sound tuning read before an update was cut off", () => {
-  const pair = { key: "k1", product: "H2S Ultra" };
+  const pair = { key: "huilian-a00000001", product: "H2S Ultra" };
+  const other = { ...pair, key: "huilian-a00000002" };
+  const noAddress = { ...pair, key: null };
   const [L, R] = [Uint8Array.of(1, 2, 3), Uint8Array.of(4, 5, 6)];
 
   it("belongs to one earbud and is never given to the other one", () => {
-    expect(keptTuning(pair)).toBeNull();
-    keepTuning(pair, null, L);
+    expect(keptTuning(pair)("left", true)).toBeNull();
     keepTuning(pair, "left", L);
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
-    expect(keptTuning(pair)!("right", true)).toBeNull();
-    keepTuning(pair, null, R);
+    expect(keptTuning(pair)("left", true)).toEqual(L);
+    expect(keptTuning(pair)("right", true)).toBeNull();
     keepTuning(pair, "right", R);
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
-    expect(keptTuning(pair)!("right", true)).toEqual(R);
+    expect(keptTuning(pair)("left", true)).toEqual(L);
+    expect(keptTuning(pair)("right", true)).toEqual(R);
     forgetTuning(pair, "right", R);
-    expect(keptTuning(pair)!("right", true)).toBeNull();
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    expect(keptTuning(pair)("right", true)).toBeNull();
+    expect(keptTuning(pair)("left", true)).toEqual(L);
   });
 
-  it("counts for an earbud that had not said its side yet, unless there are two of those", () => {
-    keepTuning(pair, null, L);
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
-    expect(keptTuning(pair)!("one", true)).toEqual(L);
-    keepTuning(pair, null, R);
-    expect(keptTuning(pair)!("left", true)).toBeNull();
+  it("is not guessed where a side is missing", () => {
+    keepTuning(pair, "one", L);
+    expect(keptTuning(pair)("one", true)).toEqual(L);
+    for (const named of ["left", "right"] as const) expect(keptTuning(pair)(named, true)).toBe("unsure");
+    keepTuning(pair, "one", R);
+    expect(keptTuning(pair)("one", true)).toBe("unsure");
     // The one that has the update again is out of the way.
     forgetTuning(pair, "one", R);
-    expect(keptTuning(pair)!("one", true)).toEqual(L);
+    expect(keptTuning(pair)("one", true)).toEqual(L);
   });
 
-  it("takes the same address and side for an earbud that does not wait for an update", () => {
-    keepTuning(pair, null, L);
-    expect(keptTuning(pair)!("left", false)).toBeNull();
+  it("is not that of another pair", () => {
     keepTuning(pair, "left", L);
-    expect(keptTuning(pair)!("left", false)).toEqual(L);
-    expect(keptTuning(pair)!("right", false)).toBeNull();
-    for (const key of ["k2", null]) expect(keptTuning({ ...pair, key })!("left", false)).toBeNull();
-  });
-
-  it("is not guessed when two pairs of the same model were cut off", () => {
-    keepTuning(pair, "left", L);
-    keepTuning({ ...pair, key: "k2" }, "left", R);
-    expect(keptTuning({ ...pair, key: null })!("left", true)).toBeNull();
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    // Right after it was cut off, an earbud that waits is recognized without its address.
+    expect(keptTuning(noAddress)("left", true)).toEqual(L);
+    expect(keptTuning(noAddress)("left", false)).toBe("unsure");
+    expect(keptTuning(other)("left", true)).toBe("unsure");
+    keepTuning(other, "left", R);
+    expect(keptTuning(noAddress)("left", true)).toBe("unsure");
+    expect(keptTuning(pair)("left", true)).toEqual(L);
+    expect(keptTuning(other)("left", true)).toEqual(R);
   });
 
   it("stays when an earbud of another pair is updated in between", () => {
     keepTuning(pair, "left", L);
-    keepTuning({ ...pair, key: "k2" }, "left", R);
-    forgetTuning({ ...pair, key: "k2" }, "left", R);
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    keepTuning(other, "left", R);
+    forgetTuning(other, "left", R);
+    expect(keptTuning(pair)("left", true)).toEqual(L);
     // Two earbuds with the same tuning are still two.
     keepTuning(pair, "right", L);
     forgetTuning(pair, "right", L);
-    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    expect(keptTuning(pair)("left", true)).toEqual(L);
     forgetTuning(pair, "left", null);
-    expect(keptTuning(pair)).toBeNull();
+    expect(keptTuning(pair)("left", true)).toBeNull();
   });
 
-  it("is only about the same pair", () => {
+  it("is still named after a day, but only used for the same address", () => {
     keepTuning(pair, "left", L);
     const later = Date.now() + 24 * HOUR;
-    expect(keptTuning(pair, later)!("left", true)).toEqual(L);
-    expect(keptTuning({ key: null, product: "H2S Ultra" })!("left", true)).toEqual(L);
-    expect(keptTuning({ key: null, product: "H2S Ultra" }, later)).toBeNull();
-    expect(keptTuning({ key: "k2", product: "H2S Ultra" }, later)).toBeNull();
-    expect(keptTuning({ key: "k1", product: "H2S Pro" }, later)).toBeNull();
+    expect(keptTuning(pair, later)("left", true)).toEqual(L);
+    for (const p of [noAddress, other]) expect(keptTuning(p, later)("left", true)).toBe("unsure");
+    expect(keptTuning({ ...pair, product: "H2S Pro" }, later)("left", true)).toBeNull();
   });
 
   it("survives a broken store and keeps no more than a few", () => {
     for (const broken of ["{", "{}", "null", '[{"eq2p":3},null,{"eq2p":"AA=="}]']) {
       store.set("airreps.huilianTuning", broken);
-      expect(keptTuning(pair), broken).toBeNull();
+      expect(keptTuning(pair)("left", true), broken).toBeNull();
     }
     for (let i = 0; i < 10; i++) keepTuning({ ...pair, key: `p${i}` }, "left", L);
     expect(JSON.parse(store.get("airreps.huilianTuning")!)).toHaveLength(6);
-    expect(keptTuning({ ...pair, key: "p9" })!("left", true)).toEqual(L);
+    expect(keptTuning({ ...pair, key: "p9" })("left", true)).toEqual(L);
   });
 });
 

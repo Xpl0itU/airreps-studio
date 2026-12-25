@@ -1,6 +1,6 @@
 import type { MessageKey } from "../i18n";
 import { useFlashRun, type FlashRun, type WhichEarbud } from "./run";
-import { useHalfDone } from "./secondEarbud";
+import { useNotes } from "./secondEarbud";
 
 /** An earbud that is half-written, and what it means for its owner. */
 export const CUT_OFF: Record<WhichEarbud, MessageKey> = {
@@ -19,8 +19,8 @@ export const MAY_NOT_START: Record<WhichEarbud, MessageKey> = {
 /** Whether an earbud may not start until its update is finished, so that none may go into the case. */
 export function useKeepOutOfCase(): boolean {
   const run = useFlashRun();
-  const note = useHalfDone();
-  return Boolean(run?.failure?.halfWritten || note?.cutOff);
+  const notes = useNotes();
+  return Boolean(run?.failure?.halfWritten) || notes.some((note) => note.cutOff);
 }
 
 /** What to say about an update that was put aside. Also on the first page of Studio. */

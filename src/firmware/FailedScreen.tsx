@@ -25,7 +25,8 @@ const RESTART_FAILED = /^flash\.hl\.notRestarted\./;
 /** Whether the error on the screen already says which earbuds must stay out of the case. */
 function namesHalfWritten(said: string, { halfWritten }: RunFailure): boolean {
   const earbud = halfWritten === "one" ? "connected" : halfWritten;
-  return said === "flash.hl.finishLow" || new RegExp(`^flash\\.hl\\.(partway|checkFailed)\\.${earbud}$`).test(said);
+  // `otherLow.connected`: without sides, "leave both out of the case" is wrong for the whole one.
+  return said === "flash.hl.finishLow" || new RegExp(`^flash\\.hl\\.(partway|checkFailed|otherLow)\\.${earbud}$`).test(said);
 }
 
 export function FailedScreen({

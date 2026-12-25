@@ -12,6 +12,7 @@ import { textKey } from "../lib/say";
 import type { Session } from "../session";
 import { mountHook } from "../testing/mountHook";
 import { clearRun, currentRun, stopRun } from "./run";
+import { parseNotes, replaceNote } from "./secondEarbud";
 import { useHuilianFlasher } from "./useHuilianFlasher";
 
 const studio = vi.hoisted(() => ({
@@ -154,6 +155,22 @@ const cutOff = (earbud: Earbud) => {
 };
 const silentTo = (wanted: number) => (cmd: number) => (cmd === wanted ? ("swallow" as const) : undefined);
 const check = (id: string) => hook.now.flasher.checks.find((c) => c.id === id)!;
+const levels = (left: number, right: number) => ({ 0x09: [right, left, 78] });
+const WAITS = { 0x11: [1] };
+/** Another pair, or an earbud with an address of its own. */
+const OTHER_ADDRESS = { 0x06: [0x4c, 0x77, 0x37, 1, 2, 3] };
+const NO_ADDRESS = { 0x06: [0, 0, 0, 0, 0, 0] };
+const UPDATE = "airreps.huilianUpdate";
+const TUNING = "airreps.huilianTuning";
+
+/** As if everything that the browser kept was from some time ago. */
+function letPass(hours: number) {
+  for (const key of [UPDATE, TUNING, "airreps.huilianAsked"]) {
+    const kept = JSON.parse(window.localStorage.getItem(key) || "null");
+    const older = (k: { at: number }) => ({ ...k, at: k.at - hours * 3600_000 });
+    if (kept) window.localStorage.setItem(key, JSON.stringify(kept.map(older)));
+  }
+}
 
 beforeEach(() => {
   const store = new Map<string, string>();
@@ -245,20 +262,22 @@ describe("the tuning of an earbud that was cut off", () => {
     expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false, nextSide: "right" });
     expect(left.written).toBe("own");
     // It holds it again, so the next update reads it from there.
-    expect(window.localStorage.getItem("airreps.huilianTuning")).toBe("[]");
+    expect(window.localStorage.getItem(TUNING)).toBe("[]");
   });
 
   it("is only called lost when nobody has it, and never replaced by that of the other earbud", async () => {
     // Cut off by something else: Studio never read this one.
-    const left = await connect(new Earbud(LEFT, 1), { 0x11: [1] });
+    const left = await connect(new Earbud(LEFT, 1), WAITS);
     expect(hook.now).toMatchObject({ cutOff: "one", tuningLost: "interrupted" });
     expect(hook.now.flasher.canInstall).toBe(false);
 
     const right = await connect(new Earbud(RIGHT, 2));
     cutOff(right);
     await install();
-    // There is a copy, but it turns out to be from the other one.
-    await connect(left, { 0x11: [1] });
+    // There is a copy, but it is from the other one.
+    await connect(left, WAITS);
+    await hook.during(() => replaceNote(hook.now.halfDone, null));
+    expect(hook.now).toMatchObject({ cutOff: "one", tuningLost: null });
     expect(await install()).toMatchObject({ aftermath: "partly-written", error: "fw.huilian.tuningLost" });
     expect(left.sent).toEqual([ENTER]);
     await settle();
@@ -272,13 +291,15 @@ describe("the tuning of an earbud that was cut off", () => {
     const left = await connect(new Earbud(LEFT, 1));
     cutOff(left);
     await install();
-    const other = await connect(new Earbud(LEFT, 3), { 0x06: [0x4c, 0x77, 0x37, 1, 2, 3] });
-    await install();
+    const other = await connect(new Earbud(LEFT, 3), OTHER_ADDRESS);
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "right" });
     expect(other.written).toBe("own");
 
-    // Only the first pair says that it waits. Its left earbud is not the one that is done.
+    // Both pairs are remembered. The left earbud of the first one is not the one that is done.
+    await connect(new Earbud(RIGHT, 4), OTHER_ADDRESS);
+    expect(hook.now).toMatchObject({ halfDone: { done: "left", cutOff: null }, cutOff: null });
     await connect(left);
-    expect(hook.now).toMatchObject({ cutOff: "one", tuningLost: null });
+    expect(hook.now).toMatchObject({ halfDone: { done: null, cutOff: "left" }, tuningLost: null });
     expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
     expect(left.written).toBe("own");
   });
@@ -289,7 +310,7 @@ describe("the tuning of an earbud that was cut off", () => {
     await install();
     const other = new Earbud(LEFT, 3);
     other.setDemoFlashBytes(0x7000, Uint8Array.of(9, 9, 9));
-    await connect(other, { 0x06: [0x4c, 0x77, 0x37, 1, 2, 3] });
+    await connect(other, OTHER_ADDRESS);
     expect(await install()).toMatchObject({ phase: "failed", error: "flash.hl.eq.unreadable" });
     expect(other.sent).toEqual([ENTER]);
   });
@@ -323,6 +344,71 @@ describe("an earbud that Studio only told to wait for an update", () => {
     expect(left.written).toBe("own");
   });
 
+  it("is not called cut off either after a new connection without the case", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    expect(await install()).toMatchObject({ nextSide: "right" });
+    await connect(left);
+    expect(await install()).toMatchObject({ sameSide: "left" });
+
+    await connect(left, levels(30, 30));
+    expect(hook.now).toMatchObject({ cutOff: null, onlyAsked: true, tuningLost: null });
+    expect(check("battery")).toMatchObject({ state: "failed", title: expect.stringContaining("50%") });
+    expect(check("buds").keepOut).toBe(false);
+    await connect(left, levels(90, 90));
+    expect(await install()).toMatchObject({ sameSide: "left", aftermath: "update-mode" });
+    expect(left.sent).toEqual([ENTER]);
+
+    // A few seconds in the case.
+    await connect(left, { 0x11: [0] });
+    expect(hook.now.onlyAsked).toBe(false);
+  });
+
+  it("is still known after the other one was updated", async () => {
+    const right = await connect(new Earbud(RIGHT, 2));
+    expect(await install()).toMatchObject({ nextSide: "left" });
+    await connect(right);
+    expect(await install()).toMatchObject({ sameSide: "right", aftermath: "update-mode" });
+    await connect(new Earbud(LEFT, 1));
+    expect(hook.now).toMatchObject({ cutOff: null, onlyAsked: false });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(hook.now.halfDone).toBeNull();
+
+    await connect(right);
+    expect(hook.now).toMatchObject({ cutOff: null, onlyAsked: true, tuningLost: null });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(right.written).toBe("own");
+    expect(hook.now.onlyAsked).toBe(false);
+  });
+
+  it.each([
+    ["an early Stop", (cmd: number) => void (cmd === ENTER && stopRun())],
+    ["a start command without an answer", silentTo(ENTER)],
+  ])("is not called cut off after %s and a new connection", async (_, on) => {
+    const left = await connect(new Earbud(LEFT, 1));
+    left.on = on;
+    await install();
+    await connect(left, { ...WAITS, ...levels(30, 30) });
+    expect(hook.now).toMatchObject({ cutOff: null, onlyAsked: true, tuningLost: null });
+    expect(hook.now.flasher.canInstall).toBe(false);
+    await connect(left, levels(90, 90));
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(left.written).toBe("own");
+    expect(hook.now.onlyAsked).toBe(false);
+  });
+
+  it("does not lose its tuning because the other one was cut off", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    const right = await connect(new Earbud(RIGHT, 2));
+    right.on = (cmd) => void (cmd === ENTER && stopRun());
+    expect(await install()).toMatchObject({ stopped: true, halfWritten: "left" });
+    await connect(right);
+    expect(hook.now).toMatchObject({ cutOff: "left", onlyAsked: false, tuningLost: null });
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "left", tuningLost: false });
+    expect(right.written).toBe("own");
+  });
+
   it("counts as cut off again once something was written", async () => {
     const left = await connect(new Earbud(LEFT, 1));
     left.on = (cmd) => void (cmd === ENTER && stopRun());
@@ -331,15 +417,13 @@ describe("an earbud that Studio only told to wait for an update", () => {
     left.on = (cmd) => void (cmd === DATA && stopRun());
     expect(await install()).toMatchObject({ aftermath: "partly-written", halfWritten: "left" });
     // Without the note as well.
-    window.localStorage.setItem("airreps.huilianUpdate", "");
+    await hook.during(() => replaceNote(hook.now.halfDone, null));
     await settle();
     expect(hook.now.cutOff).toBe("one");
   });
 });
 
 describe("the battery", () => {
-  const levels = (left: number, right: number) => ({ 0x09: [right, left, 78] });
-
   it("may be lower to finish an update that was cut off", async () => {
     const left = await connect(new Earbud(LEFT, 1));
     cutOff(left);
@@ -368,10 +452,163 @@ describe("the battery", () => {
     expect(right.sent).toEqual([ENTER]);
 
     clearRun();
-    window.localStorage.setItem("airreps.huilianUpdate", "");
+    window.localStorage.setItem(UPDATE, "");
     await connect(new Earbud(RIGHT, 2), levels(48, 51));
     expect(hook.now.flasher.canInstall).toBe(false);
     expect(check("battery")).toMatchObject({ state: "failed", detail: expect.stringContaining("at least 50%") });
+  });
+});
+
+describe("a copy of the tuning that may be from another earbud", () => {
+  /** The left one is half-written, and this browser has no copy of its tuning. */
+  async function leftWithoutCopy() {
+    const left = await connect(new Earbud(LEFT, 1), WAITS);
+    await agree("tuning");
+    cutOff(left);
+    expect(await install()).toMatchObject({ halfWritten: "left" });
+    return left;
+  }
+
+  it.each([
+    ["had too little battery", levels(45, 45), () => {}, "flash.hl.otherLow.right"],
+    ["did not answer", {}, silentTo(ENTER), "flash.hl.partway.left"],
+  ])("is not made of the right one, which %s", async (_, state, on, error) => {
+    const left = await leftWithoutCopy();
+    const right = await connect(new Earbud(RIGHT, 2), state);
+    right.on = on;
+    expect(await install()).toMatchObject({ error });
+
+    await connect(left, WAITS);
+    if (hook.now.tuningLost === null) {
+      // Either of them can be the one that waits, until it says which one it is.
+      expect(await install()).toMatchObject({ error: "fw.huilian.tuningLost", halfWritten: "left" });
+      expect(left.sent).toEqual([ENTER]);
+      await settle();
+    }
+    expect(hook.now.tuningLost).toBe("interrupted");
+    expect(hook.now.flasher.canInstall).toBe(false);
+    await agree("tuning");
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: true });
+    expect(left.written).toBe("file");
+  });
+
+  it("is named, but not used, when the address does not fit", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    // Another pair that waits for the rest of an update, started somewhere else.
+    await connect(new Earbud(LEFT, 3), { ...WAITS, ...OTHER_ADDRESS });
+    expect(hook.now.tuningLost).toBe("unsure");
+    expect(hook.now.flasher.canInstall).toBe(false);
+    await agree("tuning");
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: true, nextSide: "right" });
+
+    // Finishing that one does not finish this one. Its own earbud, without an address: right afterwards that is enough.
+    await connect(left, NO_ADDRESS);
+    expect(hook.now.tuningLost).toBeNull();
+    letPass(3);
+    await connect(left);
+    expect(hook.now).toMatchObject({ cutOff: "left", tuningLost: "unsure" });
+  });
+});
+
+describe("a note that may be about another pair", () => {
+  it("keeps warning, and lets a whole earbud wait for 50 %", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    const other = await connect(new Earbud(LEFT, 3), { ...OTHER_ADDRESS, ...levels(25, 25) });
+    expect(hook.now.cutOff).toBe("left");
+    expect(check("battery")).toMatchObject({
+      state: "failed",
+      title: expect.stringContaining("50%"),
+      detail: expect.stringContaining("does not seem to be the one"),
+    });
+    expect(hook.now.flasher.canInstall).toBe(false);
+
+    await connect(other, levels(90, 90));
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "right" });
+    const notes = parseNotes(window.localStorage.getItem(UPDATE));
+    expect(notes).toMatchObject([{ done: "left", cutOff: null }, { done: null, cutOff: "left" }]);
+  });
+
+  it("does not let a whole earbud start lower because the note has no address", async () => {
+    const left = await connect(new Earbud(LEFT, 1), NO_ADDRESS);
+    cutOff(left);
+    await install();
+    const other = await connect(new Earbud(LEFT, 3), { ...OTHER_ADDRESS, ...levels(25, 90) });
+    expect(hook.now.cutOff).toBe("left");
+    expect(check("battery")).toMatchObject({ state: "failed", title: expect.stringContaining("50%") });
+
+    await connect(other, levels(90, 90));
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "right" });
+    expect(other.written).toBe("own");
+    // The one that waits is recognized by that alone, and by what happened a moment ago.
+    await connect(left, levels(25, 90));
+    expect(check("battery")).toMatchObject({ state: "ok", title: expect.stringContaining("20%") });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(left.written).toBe("own");
+  });
+
+  it("still counts hours later, for an earbud with an address of its own", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    letPass(3);
+    const right = await connect(new Earbud(RIGHT, 2), OTHER_ADDRESS);
+    right.on = silentTo(ENTER);
+    expect(await install()).toMatchObject({
+      aftermath: "partly-written",
+      halfWritten: "left",
+      error: "flash.hl.partway.left",
+    });
+    right.on = () => {};
+    await connect(right);
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "left" });
+
+    // The first one is recognized by its own address, and then both are done.
+    await connect(left, levels(30, 30));
+    expect(check("battery")).toMatchObject({ state: "ok", title: expect.stringContaining("20%") });
+    const last = await install();
+    expect(last).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(last.nextSide).toBeUndefined();
+    expect(left.written).toBe("own");
+    expect(hook.now.halfDone).toBeNull();
+  });
+});
+
+describe("two earbuds with an address each", () => {
+  it("are one pair when one is done and the other one was cut off hours later", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    expect(await install()).toMatchObject({ nextSide: "right" });
+    letPass(3);
+    const right = await connect(new Earbud(RIGHT, 2), OTHER_ADDRESS);
+    cutOff(right);
+    await install();
+    letPass(3);
+    await connect(left);
+    expect(hook.now).toMatchObject({ cutOff: "right", halfDone: { done: "left", cutOff: null } });
+    expect(check("battery").title).toContain("50%");
+    left.on = silentTo(ENTER);
+    const failed = { aftermath: "partly-written", halfWritten: "right" };
+    expect(await install()).toMatchObject({ ...failed, error: "flash.hl.partway.right" });
+    left.on = () => {};
+    await connect(left);
+    expect(await install()).toMatchObject({ ...failed, sameSide: "left" });
+  });
+
+  it("are one pair, also when the second one comes hours later", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    expect(await install()).toMatchObject({ nextSide: "right" });
+    letPass(3);
+    const right = await connect(new Earbud(RIGHT, 2), OTHER_ADDRESS);
+    expect(await install()).toMatchObject({ phase: "restarting", nextSide: "left" });
+    // Nobody can tell that this was the same pair, so the left one is asked for once more.
+    await connect(left);
+    const last = await install();
+    expect(last).toMatchObject({ phase: "restarting" });
+    expect(last.nextSide).toBeUndefined();
+    expect([left.written, right.written]).toEqual(["own", "own"]);
   });
 });
 
@@ -387,6 +624,33 @@ describe("which earbud it was", () => {
     expect(both.nextSide).toBeUndefined();
     expect([first.written, second.written]).toEqual(["own", "own"]);
     expect(hook.now.halfDone).toBeNull();
+  });
+
+  it("does not keep the one that was cut off from being finished", async () => {
+    const one = new Earbud(UNNAMED, 1);
+    one.silentCommands.add(0x11);
+    await connect(one);
+    cutOff(one);
+    await install();
+    await connect(one, levels(45, 45));
+    expect(check("battery")).toMatchObject({ state: "ok", title: expect.stringContaining("20%") });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(one.written).toBe("own");
+  });
+
+  it("is the other one when it says that it does not wait", async () => {
+    const one = await connect(new Earbud(UNNAMED, 1));
+    cutOff(one);
+    await install();
+    const other = await connect(new Earbud(UNNAMED, 2), levels(45, 45));
+    expect(check("battery")).toMatchObject({ state: "failed", title: expect.stringContaining("50%") });
+    // The page can be older than what the earbuds say now.
+    other.setState(0x09, Uint8Array.of(90, 90, 78));
+    await hook.during(() => hook.now.flasher.recheck!());
+    await settle();
+    other.setState(0x09, Uint8Array.of(45, 45, 78));
+    expect(await install()).toMatchObject({ error: "flash.hl.otherLow.connected", halfWritten: "one" });
+    expect(other.sent).toEqual([]);
   });
 
   it("is noted when both were written at once", async () => {

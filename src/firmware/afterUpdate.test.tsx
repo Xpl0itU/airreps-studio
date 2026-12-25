@@ -250,10 +250,14 @@ describe("when an update fails", () => {
       expect(says(half("left", key), HALF.left), key).toBe(false);
     }
     expect(says(half("one", "flash.hl.partway.connected"), HALF.one)).toBe(false);
+    // The connected one may go into the case then.
+    expect(says(half("one", "flash.hl.otherLow.connected"), HALF.one)).toBe(false);
     // It speaks of something else, or only of one of the two.
     for (const [which, key] of [
       ["left", "flash.hl.otherDevice"],
       ["left", "flash.hl.inCase"],
+      ["left", "flash.hl.otherLow.right"],
+      ["left", "flash.hl.otherLow.connected"],
       ["one", "fw.huilian.tuningLost"],
       ["both", "flash.hl.checkFailed.right"],
     ] as const) {

@@ -180,7 +180,7 @@ export function HrExtras({ hr }: { hr: HrFlasher }) {
 export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
   const { t, locale } = useI18n();
   const { fotaLock } = useSession();
-  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, cutOff, answered } = huilian;
+  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, cutOff, onlyAsked, answered } = huilian;
   return (
     <>
       {halfDone?.cutOff ? (
@@ -194,14 +194,17 @@ export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
         // No note about it. With its tuning gone, the text below says it.
         cutOff && !tuningLost && <Warning title={t(CUT_OFF[cutOff])}>{t(MAY_NOT_START[cutOff])}</Warning>
       )}
+      {onlyAsked && <Warning>{t("fw.huilian.onlyAsked")}</Warning>}
       <Warning title={t("fw.huilian.riskTitle")}>
         <p>{t("fw.huilian.risk")}</p>
         <p className="mt-1">{t("fw.huilian.tip")}</p>
       </Warning>
       {preflightError && <Warning>{preflightError}</Warning>}
       {versionsDiffer && <Warning>{t("huilianFota.versionMismatch")}</Warning>}
-      {tuningLost === "interrupted" ? (
-        <Warning title={t("fw.huilian.tuningLostTitle")}>{t("fw.huilian.tuningLost")}</Warning>
+      {tuningLost === "interrupted" || tuningLost === "unsure" ? (
+        <Warning title={t("fw.huilian.tuningLostTitle")}>
+          {t(tuningLost === "unsure" ? "fw.huilian.tuningUnsure" : "fw.huilian.tuningLost")}
+        </Warning>
       ) : tuningLost === "not-there" ? (
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.huilian.tuningNotThere")}</p>
       ) : answered ? (

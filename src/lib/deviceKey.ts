@@ -55,6 +55,9 @@ export function stableDeviceKeyFrom(d: DeviceKeyInput): string | null {
   return null;
 }
 
+/** Whether a key was made from an address. Two of those that differ are from two devices. */
+export const isAddressKey = (key: string | null): boolean => /-a[0-9a-f]{8}$/.test(key ?? "");
+
 function sessionIdentifiers(s: Session): { mac: string | null; serial: string | null } {
   switch (s.chipset) {
     case "huilian":

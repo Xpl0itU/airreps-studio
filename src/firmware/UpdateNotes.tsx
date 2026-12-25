@@ -7,7 +7,7 @@ import { withGap } from "../util";
 import { longDate } from "./dates";
 import { CUT_OFF, pausedUpdateText } from "./pausedUpdate";
 import { clearRun, showRun, type FlashRun, type NextEarbud } from "./run";
-import { clearHalfDone, nextEarbud, type HalfDone } from "./secondEarbud";
+import { nextEarbud, replaceNote, type HalfDone } from "./secondEarbud";
 import { useReconnect } from "./useReconnect";
 
 /** Brings back an update that was put aside while the earbuds restart, or after it failed. */
@@ -92,7 +92,7 @@ export function SecondEarbudNote({
               {t(button)}
             </Button>
           )}
-          <Button variant="ghost" icon={X} disabled={locked} onClick={clearHalfDone}>
+          <Button variant="ghost" icon={X} disabled={locked} onClick={() => replaceNote(note, null)}>
             {t("common.dismiss")}
           </Button>
         </div>

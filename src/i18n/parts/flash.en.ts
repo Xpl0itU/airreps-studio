@@ -319,6 +319,8 @@ export const FLASH_EN = {
     "The left earbud answered, but it is the update of the right one that was cut off. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, reconnect and start again.",
   "flash.hl.otherLow.right":
     "The right earbud answered, but it is the update of the left one that was cut off. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, reconnect and start again.",
+  "flash.hl.otherLow.connected":
+    "An update was cut off, but the connected earbud does not seem to be the one that waits for the rest. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, reconnect and start again.",
   "flash.hl.missing.left":
     "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
   "flash.hl.missing.right":
