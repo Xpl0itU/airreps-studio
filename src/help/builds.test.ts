@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OFFERED_FIRMWARES, SUPPORTED_MODELS, WITHHELD_FIRMWARES } from "../lib/models";
-import { buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { decodeFirmwareText, subjectOfModel } from "./subject";
 
 const subject = (text: string) => {
@@ -45,20 +45,16 @@ describe("buildsFor", () => {
   });
 });
 
-describe("buildName", () => {
-  const name = (id: string) => buildName(OFFERED_FIRMWARES.find((f) => f.id === id)!);
-  it("is short and says what the build is", () => {
-    expect(name("s865-865.10-ultra")).toBe("ULTRA v1.7.0");
-    expect(buildName({ version: "V310.1.865.10.ULTRA.v1.8T2 (ULTRA v1.8.0 · Test 2)" })).toBe("ULTRA v1.8.0 · Test 2");
-    expect(name("s865-865.10-ultra-v150")).toBe("ULTRA v1.5.0");
-    expect(name("h22-22.131-ios27-tester")).toBe("iOS 26/27 pairing");
-    expect(name("s505-505.190-ultra-chimes")).toBe("Chimes + Name");
-    for (const f of OFFERED_FIRMWARES) expect(buildName(f), f.id).not.toMatch(/^V?\d+\.\d|[()]/);
-  });
+describe("what Help points at", () => {
+  const pointed = OFFERED_FIRMWARES.filter((f) => !isFallback(f));
 
-  it("never points at official, old or fallback builds", () => {
-    const pointed = OFFERED_FIRMWARES.filter((f) => !isFallback(f));
+  it("never is an official, old or fallback build", () => {
     expect(pointed.some((f) => /Rollback|Stock|ARCADE/.test(f.version))).toBe(false);
     expect(pointed.filter((f) => f.recommended).length).toBe(OFFERED_FIRMWARES.filter((f) => f.recommended && f.channel !== "official").length);
+  });
+
+  it("says what each build brings, and that a test build is experimental", () => {
+    for (const f of pointed) expect(f.benefits?.length, f.id).toBeGreaterThan(0);
+    for (const f of pointed.filter((b) => b.tester)) expect(f.experimental, f.id).toBe(true);
   });
 });

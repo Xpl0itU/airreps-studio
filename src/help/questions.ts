@@ -15,6 +15,11 @@ export interface Entry {
   /** Where an iPhone or iPad needs other advice. */
   answerIos?: MessageKey;
   action?: Action;
+  /**
+   * Not for an earbud that has only half an update: it must stay out of the case and get the rest
+   * first. "ios": only the advice for an iPhone or iPad would send it there.
+   */
+  notHalfWritten?: "all" | "ios";
   /** Something only some earbuds have. Shown when such a pair is connected. */
   onlyFor?: (session: Session | null) => boolean;
 }
@@ -22,6 +27,7 @@ export interface Entry {
 const page = (section: string): Place => ({ tab: "help", section });
 const LOOK_UP: Action = { label: "help.do.check", place: page("iphone") };
 const REPORT: Action = { label: "report.open", report: true };
+export const FINISH_UPDATE: Action = { label: "common.openFirmware", goal: "update" };
 const UNKNOWN: Entry = {
   id: "unknown",
   title: "help.q.unknown",
@@ -33,6 +39,8 @@ const POPUP: Entry = {
   id: "popup",
   title: "help.p.popup",
   answer: "help.p.popupA",
+  answerIos: "help.p.popupIosA",
+  notHalfWritten: "all",
   action: { label: "common.openControls", goal: "popup" },
 };
 
@@ -68,8 +76,15 @@ export const PROBLEMS: readonly Entry[] = [
     answer: "help.p.connectA",
     answerIos: "help.p.connectIosA",
     action: { label: "help.do.connectHelp", place: { tab: "home", section: "connect" } },
+    notHalfWritten: "ios",
   },
-  { id: "side", title: "help.p.side", answer: "help.p.sideA", action: { label: "help.do.soundCheck", goal: "broken" } },
+  {
+    id: "side",
+    title: "help.p.side",
+    answer: "help.p.sideA",
+    action: { label: "help.do.soundCheck", goal: "broken" },
+    notHalfWritten: "all",
+  },
   {
     id: "chimes",
     title: "sounds.check.help",
@@ -89,7 +104,14 @@ export const PROBLEMS: readonly Entry[] = [
     answer: "help.p.hissA",
     action: { label: "common.openControls", place: { tab: "controls", section: "expert" } },
   },
-  { id: "update", title: "help.p.update", answer: "help.p.updateA", answerIos: "help.p.updateIosA", action: { label: "common.openFirmware", goal: "update" } },
+  {
+    id: "update",
+    title: "help.p.update",
+    answer: "help.p.updateA",
+    answerIos: "help.p.updateIosA",
+    action: FINISH_UPDATE,
+    notHalfWritten: "all",
+  },
   POPUP,
   UNKNOWN,
   { id: "other", title: "help.p.other", answer: "help.p.otherA", action: REPORT },

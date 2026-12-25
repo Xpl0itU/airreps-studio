@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
+import { buildLabel } from "../firmware/builds";
 import { COMMUNITY_FIRMWARES, OFFERED_FIRMWARES } from "../lib/models";
-import { buildName } from "./builds";
 
 vi.mock("../session", () => ({ isIosHost: () => false, useSession: () => ({}) }));
 const { knownMarks, lineFor, marksAfter, newBuilds } = await import("./news");
@@ -36,7 +36,7 @@ describe("newBuilds", () => {
 
   it("names what was added since, finished builds before test builds", () => {
     const seen = allBut("310.1.865.10", ULTRA, TEST);
-    expect(news("310.1.865.10", seen)).toEqual(["finished ULTRA v1.7.0", `test ${buildName(NEXT)}`]);
+    expect(news("310.1.865.10", seen)).toEqual(["finished ULTRA 1.7.0", `test ${buildLabel(NEXT)}`]);
   });
 
   it("leaves out a test build made for another version", () => {
@@ -65,7 +65,7 @@ describe("newBuilds", () => {
 
   it("calls a test build news again when it becomes a finished one, and never the other way round", () => {
     const before = allBut("310.1.865.10", ULTRA);
-    expect(news("310.1.865.10", [...before, `${file(ULTRA)}:test`])).toEqual(["finished ULTRA v1.7.0"]);
+    expect(news("310.1.865.10", [...before, `${file(ULTRA)}:test`])).toEqual(["finished ULTRA 1.7.0"]);
     expect(news("310.1.865.10", [...allBut("310.1.865.10", TEST), `${file(TEST)}:finished`])).toEqual([]);
   });
 });

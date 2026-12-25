@@ -3,6 +3,8 @@ import { DoubleTapGuard } from "../../components/DoubleTapGuard";
 import { SoundCheckCard } from "../../components/SoundCheckCard";
 import { ListCard, ListRow, Spinner, type IconType } from "../../components/ui";
 import { describeSession } from "../../deviceView";
+import { HalfWrittenNotice } from "../../firmware/HalfWrittenNotice";
+import { useHalfWritten } from "../../firmware/pausedUpdate";
 import { useI18n, type MessageKey } from "../../i18n";
 import type { BatteryPoint } from "../../lib/batteryHistory";
 import { useSession, type Session } from "../../session";
@@ -55,7 +57,11 @@ export function CheckupPage({ session, points }: { session: Session; points: Bat
   const checkup = useCheckupState(session);
   const changes = useChanges(session);
   const start = useStartCheckup(session, points);
+  const { setTab } = useSession();
+  const half = useHalfWritten();
   const facts = checkup?.facts;
+  // Most of its steps begin with a rest in the case.
+  if (half) return <HalfWrittenNotice side={half} onUpdate={() => setTab("firmware")} />;
 
   let screen = "choose";
   let content = <Choose session={session} changes={changes} onStart={(problem) => void start(problem)} />;

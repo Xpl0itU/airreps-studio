@@ -26,6 +26,7 @@ export const HELP_EN = {
   "help.note.place": "Connect your earbuds. Studio then takes you to the right place.",
   "help.note.bluefy": "This browser can’t connect to earbuds. Open this page in the Bluefy app, then connect.",
   "help.note.trySounds": "Look at the sounds first",
+  "help.note.tryPopup": "Try this first",
   "help.note.browse": "Look at all updates first",
   "help.share.computer": "Send this page to my computer",
   "help.share.copiedBody": "Paste it wherever you need it.",
@@ -138,7 +139,6 @@ export const HELP_EN = {
   "help.ios.know": "Good to know",
 
   "help.badge.fix": "Fix available",
-  "help.badge.test": "Test build",
   "help.badge.maker": "Maker’s update",
   "help.badge.recommended": "Recommended",
   "help.badge.held": "Held back",
@@ -249,11 +249,14 @@ export const HELP_EN = {
     "Hiss often comes from Transparency. On TigerBuilder earbuds, open “Controls” and lower the Transparency strength by 2 to 4 dB.",
   "help.p.update": "An update stopped or failed",
   "help.p.updateA":
-    "Connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped.",
-  "help.p.updateIosA": "An iPhone or iPad can’t install updates. Open Studio on a computer or an Android phone, connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped.",
+    "Connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped. On Huilian earbuds, leave the earbud that was being updated out of the case until its update is finished.",
+  "help.p.updateIosA":
+    "An iPhone or iPad can’t install updates. Open Studio on a computer or an Android phone, connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped. On Huilian earbuds, leave the earbud that was being updated out of the case until its update is finished.",
   "help.p.popup": "The iPhone popup doesn’t appear",
   "help.p.popupA":
     "Look in “Controls” first: the iPhone popup must be on. Some earbuds get it back only with an update. If it is on, put both earbuds in the case and close the lid for about 10 seconds. Then open the lid right next to the unlocked iPhone with Bluetooth on. If that iPhone already knows them, choose “Forget This Device” in its Bluetooth settings first. Still nothing? On some earbuds the popup stays away. Everything else keeps working.",
+  "help.p.popupIosA":
+    "Choose “Forget This Device” for the earbuds in the iPhone’s Bluetooth settings. Put both earbuds in the case and close the lid for about 10 seconds. Then open the lid right next to the unlocked iPhone with Bluetooth on. Still nothing? The popup may be switched off in “Controls”, or your earbuds may need an update. Updates need a computer or an Android phone. On some earbuds the popup stays away. Everything else keeps working.",
   "help.p.other": "Something else",
   "help.p.otherA": "Tell us what happens. The report already contains the technical details, with your serial number hidden.",
 

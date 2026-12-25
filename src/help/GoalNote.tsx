@@ -58,6 +58,9 @@ export function GoalNote() {
               label={t("help.share.computer")}
             />
           )}
+          {goal === "popup" && needsBluefy && (
+            <Aside label={t("help.note.tryPopup")} onClick={() => setTab("help", "popup")} />
+          )}
           {goal === "sound" && <Aside label={t("help.note.trySounds")} onClick={() => setTab("eq")} />}
           {goal === "update" && !needsComputer && (
             <Aside label={t("help.note.browse")} onClick={() => setTab("firmware")} />

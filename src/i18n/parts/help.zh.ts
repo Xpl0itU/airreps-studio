@@ -21,12 +21,13 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.note.popup": "请连接耳机。Studio 会直接打开弹窗开关。",
   "help.note.sound": "请连接耳机。Studio 会直接打开“声音”。",
   "help.note.taps": "请连接耳机。Studio 会直接打开“轻点和按压”。",
-  "help.note.update": "请连接耳机。Studio 会显示适合它们的更新。",
+  "help.note.update": "请连接耳机。Studio 会显示适合这款耳机的更新。",
   "help.note.updateIos": "iPhone 和 iPad 无法给耳机更新。请在电脑上用 Chrome 或 Edge 打开本页，或在安卓手机上用 Chrome 打开。",
   "help.note.broken": "请连接耳机。Studio 会带你一步步检查。",
   "help.note.place": "请连接耳机。Studio 会直接带你到对应的页面。",
   "help.note.bluefy": "这个浏览器无法连接耳机。请在 Bluefy App 中打开本页，再连接耳机。",
   "help.note.trySounds": "先看看有哪些声音",
+  "help.note.tryPopup": "先试试这个方法",
   "help.note.browse": "先看看所有更新",
   "help.share.computer": "把本页发送到我的电脑",
   "help.share.copiedBody": "请粘贴到需要的地方。",
@@ -104,15 +105,15 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要修复。",
   "help.ios.noneKnown": "这个问题已经知道，不需要再反馈。GitHub 上有详细说明，也写了你可以怎样帮忙。",
   "help.ios.fineBody":
-    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这款耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
+    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分洛达 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这款耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
   "help.ios.fineBodyMaker":
-    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂商的耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
+    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分洛达 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂商的耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
   "help.ios.startFresh": "如果配对不上，请从头再来一次",
   "help.ios.stillNot": "还是配对不上？反馈给我们",
   "help.ios.noPopup": "能配对，但弹窗不出现？",
   "help.ios.dependsMax": "AirPods Max 复刻耳机内部的主板不同，要靠版本号来区分。请选择你的版本号，或直接输入。",
-  "help.ios.dependsHr": "HR 耳机内部的主板不同。连接后，Studio 会读取你的主板型号。如果你已经知道，请在这里选择。",
-  "help.ios.dependsHrNumber": "HR 耳机内部的主板不同，这个版本号看不出你的是哪一种。连接后，Studio 会读取主板型号。",
+  "help.ios.dependsHr": "洛达 HR 耳机内部的主板不同。连接后，Studio 会读取你的主板型号。如果你已经知道，请在这里选择。",
+  "help.ios.dependsHrNumber": "洛达 HR 耳机内部的主板不同，这个版本号看不出你的是哪一种。连接后，Studio 会读取主板型号。",
   "help.ios.dependsS52":
     "这一款有两种不同的主板。大多数在较新的 iPhone 上没有已知问题。如果你的版本号以 130.6.52 开头，iOS 27 可能会拒绝它，而且还没有修复。请输入你的版本号，或连接耳机。",
   "help.ios.dependsUnread":
@@ -122,7 +123,6 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.know": "请注意",
 
   "help.badge.fix": "有修复",
-  "help.badge.test": "测试版",
   "help.badge.maker": "厂商的更新",
   "help.badge.recommended": "推荐",
   "help.badge.held": "暂不提供",
@@ -137,7 +137,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.other.back": "查看已连接的耳机",
 
   "help.next.connect": "连接并检查你的耳机",
-  "help.next.connectBody": "Studio 会从耳机读取准确的版本，只提供适合它们的更新。",
+  "help.next.connectBody": "Studio 会从耳机读取准确的版本，只提供适合这款耳机的更新。",
   "help.next.computerBody": "iPhone 拒绝这副耳机？在电脑或安卓手机上，Studio 仍然可以连接，并读取准确的版本。",
   "help.next.firmwareBody": "你可以在那里找到适合这副耳机的版本，以及开始前需要知道的一切。",
   "help.next.identity": "iPhone 显示“未知”？检查一下",
@@ -170,7 +170,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.which.cantSay": "请连接耳机，看看 Studio 能做什么。",
   "help.which.sure": "版本号是很有力的线索。要完全确定，请连接耳机。",
   "help.which.ios": "与 iOS 26 和 27 配对",
-  "help.which.builds": "适合它们的更新",
+  "help.which.builds": "适合这款耳机的更新",
   "help.which.buildsSub": "来自 AirReps 社区或厂商",
   "help.which.pairingFix": "iOS 27 配对修复",
   "help.which.makerBuild": "{version} 版本",
@@ -214,22 +214,24 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.p.hiss": "我听到底噪",
   "help.p.hissA": "底噪往往来自通透模式。对于悦虎 (TigerBuilder) 耳机，请打开“控制”，把通透模式强度降低 2 到 4 dB。",
   "help.p.update": "更新中断或失败",
-  "help.p.updateA": "请重新连接，再次开始同一个更新。对于悦虎 (TigerBuilder) 和 HR 耳机，Studio 会从停下的地方继续。",
+  "help.p.updateA":
+    "请重新连接，再次开始同一个更新。对于悦虎 (TigerBuilder) 和洛达 HR 耳机，Studio 会从停下的地方继续。对于慧联 (Huilian) 耳机，在更新完成之前，请把正在更新的那只耳机放在充电盒外。",
   "help.p.updateIosA":
-    "iPhone 和 iPad 无法安装更新。请在电脑或安卓手机上打开 Studio，重新连接，再次开始同一个更新。对于悦虎 (TigerBuilder) 和 HR 耳机，Studio 会从停下的地方继续。",
+    "iPhone 和 iPad 无法安装更新。请在电脑或安卓手机上打开 Studio，重新连接，再次开始同一个更新。对于悦虎 (TigerBuilder) 和洛达 HR 耳机，Studio 会从停下的地方继续。对于慧联 (Huilian) 耳机，在更新完成之前，请把正在更新的那只耳机放在充电盒外。",
   "help.p.popup": "iPhone 弹窗不出现",
   "help.p.popupA":
     "请先在“控制”里确认 iPhone 弹窗已开启。有些耳机要更新后才能恢复弹窗。如果已开启，请把两只耳机放入充电盒，合上盒盖约 10 秒。然后在已解锁并开启蓝牙的 iPhone 旁边打开盒盖。如果这部 iPhone 已经认识它们，请先在蓝牙设置中选择“忽略此设备”。还是没有？有些耳机始终不显示弹窗，其他功能不受影响。",
+  "help.p.popupIosA":
+    "请在 iPhone 的蓝牙设置中，对这副耳机选择“忽略此设备”。把两只耳机放入充电盒，合上盒盖约 10 秒。然后在已解锁并开启蓝牙的 iPhone 旁边打开盒盖。还是没有？弹窗可能在“控制”里被关闭了，也可能你的耳机需要更新。更新需要电脑或安卓手机。有些耳机始终不显示弹窗，其他功能不受影响。",
   "help.p.other": "其他问题",
   "help.p.otherA": "告诉我们发生了什么。反馈已包含技术信息，并隐藏你的序列号。",
 
   // 常见问题
   "help.q.pair": "iPhone 再也配对不上耳机，是坏了吗？",
-  "help.q.pairA":
-    "多半没有坏。较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其中好几款已有修复。请查询你的耳机。",
+  "help.q.pairA": "多半没有坏。较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分洛达 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其中好几款已有修复。请查询你的耳机。",
   "help.q.ios27": "我可以把 iPhone 更新到 iOS 27 吗？",
   "help.q.ios27A":
-    "请先查询你的耳机。已知 iOS 27 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其他型号目前没有已确认的案例，但这不是保证。",
+    "请先查询你的耳机。已知 iOS 27 会拒绝部分 AirPods Max 复刻耳机、部分洛达 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其他型号目前没有已确认的案例，但这不是保证。",
   "help.q.android": "我需要安卓手机吗？",
   "help.q.androidA":
     "不需要。在 Windows、Mac 或 Linux 电脑上，用 Chrome 或 Edge 就能完成一切。在 Mac 上，有些耳机需要一个小型辅助程序，Studio 会告诉你怎样启动它。安卓手机上的 Chrome 也支持大多数耳机，但更新可能需要更长时间。",
@@ -239,9 +241,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.soundA": "在“声音”里。那里有预设声音，你可以先在浏览器里试听，之后再发送到耳机。别人分享给你的声音，也可以在那里载入。",
   "help.q.app": "我需要哪个 App？",
   "help.q.appA":
-    "都不需要。Studio 在浏览器里运行。厂商有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已是最新版本时，它们只知道厂商的版本。Studio 还有 AirReps 社区制作的版本。",
+    "都不需要。Studio 在浏览器里运行。厂商有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，洛达 HR 用 BullSuper。这些 App 说已是最新版本时，它们只知道厂商的版本。Studio 还有 AirReps 社区制作的版本。",
   "help.q.appIosA":
-    "在 iPhone 或 iPad 上需要 Bluefy，它是 App Store 里的免费浏览器。Safari 和 Chrome 在那里无法连接耳机。厂商有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已是最新版本时，它们只知道厂商的版本。Studio 还有 AirReps 社区制作的版本。",
+    "在 iPhone 或 iPad 上需要 Bluefy，它是 App Store 里的免费浏览器。Safari 和 Chrome 在那里无法连接耳机。厂商有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，洛达 HR 用 BullSuper。这些 App 说已是最新版本时，它们只知道厂商的版本。Studio 还有 AirReps 社区制作的版本。",
   "help.q.stay": "重新连接手机后，我的更改还在吗？",
   "help.q.stayA":
     "还在。设置和已保存的声音都存储在耳机里，换到哪部手机都有效。只是试听的声音，耳机放回充电盒后就会消失。中科蓝讯 (Bluetrum) 耳机例外：重启后，所有更改都会丢失。",

@@ -59,15 +59,3 @@ export function isFallback(f: CommunityFirmwareEntry): boolean {
     Boolean(f.advisories?.some((a) => a === "previousRelease" || a === "patchedFallback" || a === "arcadeLoudChimes"))
   );
 }
-
-/**
- * "ULTRA v1.7.0" from `V310.1.865.10.ULTRA.v1.7.0 (...)`, or else what the brackets say the build
- * is. Names stay English, as they are printed in the Firmware section.
- */
-export function buildName(f: Pick<CommunityFirmwareEntry, "version">): string {
-  const about = /\((.+)\)\s*$/.exec(f.version)?.[1] ?? "";
-  if (/^ULTRA v\d/.test(about)) return about;
-  const release = /\.ULTRA\.v(\d+(?:\.\d+)+)/.exec(f.version)?.[1];
-  if (release) return `ULTRA v${release}`;
-  return about.split(" · ").at(-1) || f.version;
-}

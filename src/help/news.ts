@@ -7,10 +7,11 @@
  * This needs the catalog rules of the flash engines, so it is only loaded for connected earbuds:
  * see useNewsForPair.ts.
  */
+import { buildLabel } from "../firmware/builds";
 import type { MessageKey } from "../i18n";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
 import { readBaseVersion, shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
-import { buildName, buildsFor, isFallback, listedFor } from "./builds";
+import { buildsFor, isFallback, listedFor } from "./builds";
 import { iosVerdict, type IosVerdict } from "./iosPairing";
 import type { Subject } from "./subject";
 
@@ -74,7 +75,7 @@ export function newBuilds(s: Subject, reported: string | null, seen: readonly st
     .filter((f) => !isFallback(f) && !isInstalled(f, reported) && !isOlderBase(f, s.version))
     .filter((f) => !wasSeen(buildMark(f), seen))
     .sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
-    .map((f) => ({ name: buildName(f), kind: kindOf(f), pairing: f === repair }));
+    .map((f) => ({ name: buildLabel(f), kind: kindOf(f), pairing: f === repair }));
   if (verdict.kind === "fix" && !verdict.entry && !wasSeen(H23_FIX_MARK, seen)) {
     builds.unshift({ name: null, kind: "finished", pairing: true });
   }

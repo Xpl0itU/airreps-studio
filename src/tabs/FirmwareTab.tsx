@@ -4,7 +4,7 @@ import { ProgressBar, Subpage } from "../components/ui";
 import { describeSession, reportedVersion } from "../deviceView";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { BuildList } from "../firmware/BuildList";
-import { buildsForModel, modelName } from "../firmware/builds";
+import { MODEL_PAGE, buildsForModel, modelName } from "../firmware/builds";
 import { modelUnread } from "../firmware/compatible";
 import { FirmwareCopyPage } from "../firmware/FirmwareCopyPage";
 import { useFlashers, type Flashers } from "../firmware/flashers";
@@ -30,9 +30,6 @@ import { COMMUNITY_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models"
 import { reportLog } from "../report/sessionLog";
 import { useSession, type Session } from "../session";
 import { useChimePlayer } from "../useChimePlayer";
-
-/** Pages of this section, as in `?section=`. A model without earbuds is `m-` and its id. */
-const MODEL_PAGE = "m-";
 
 /** Whether to remember this build as installed, by what the earbuds report. */
 function tookOver({ device, result, failure }: FlashRun, after: string): boolean {

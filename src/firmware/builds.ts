@@ -212,6 +212,9 @@ export function testerBase(
   return fits.find((b) => b.recommended) ?? fits.find((b) => b.channel === "official") ?? fits[0];
 }
 
+/** Start of the page of one model in this section, as in `?section=m-pro3-v7-tb`. */
+export const MODEL_PAGE = "m-";
+
 /** Builds for one model of the "Which earbuds do you have?" list. */
 export function buildsForModel(modelId: string): CommunityFirmwareEntry[] {
   return OFFERED_FIRMWARES.filter((b) => b.modelId === modelId);

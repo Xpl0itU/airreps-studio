@@ -1,13 +1,15 @@
 import { Bluetooth, HardDriveDownload, Smartphone } from "lucide-react";
 import { CHIP_THEME } from "../components/Chipset";
 import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
+import { BENEFIT_TEXT } from "../firmware/benefits";
+import { MODEL_PAGE, buildLabel, buildsForModel } from "../firmware/builds";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import { deriveCapabilities, type CapabilityId } from "../lib/capabilities";
 import { updateWipesSounds } from "../lib/fota";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx, withGap } from "../util";
-import { SESSION_CHIPSET, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { SESSION_CHIPSET, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { iosVerdict } from "./iosPairing";
 import { verdictTitle } from "./IosAnswer";
 import { useLookup } from "./lookup";
@@ -45,24 +47,24 @@ function abilities({ maker, models, board }: Subject, live: boolean): MessageKey
   return maker === "airoha-hr" && candidates.length ? [...can, "help.can.builtInSounds"] : can;
 }
 
-type BuildState = "fix" | "maker" | "recommended" | "experimental" | "test" | "held";
+type BuildState = "fix" | "maker" | "recommended" | "experimental" | "held";
 const STATE: Record<BuildState, { cls: string; key: MessageKey }> = {
   fix: { cls: "badge-ok", key: "help.badge.fix" },
   maker: { cls: "badge-teal", key: "help.badge.maker" },
   recommended: { cls: "badge-ok", key: "help.badge.recommended" },
   experimental: { cls: "badge-warn", key: "firmware.badgeBeta" },
-  test: { cls: "badge-warn", key: "help.badge.test" },
   held: { cls: "", key: "help.badge.held" },
 };
 
 function stateOf(f: CommunityFirmwareEntry): BuildState | null {
-  if (f.tester) return "test";
   if (f.experimental) return "experimental";
   return f.recommended ? "recommended" : null;
 }
 
 interface BuildLine {
   name: string;
+  /** What it brings, in small below the name. */
+  about?: MessageKey;
   state: BuildState | null;
 }
 
@@ -77,14 +79,17 @@ function pairingLines(t: T, s: Subject): BuildLine[] {
 /** Community builds, finished ones first. The same pack for two product codes counts once. */
 function buildLines(s: Subject): BuildLine[] {
   const offered = buildsFor(s).filter((f) => !isFallback(f));
-  const rank = (state: BuildState | null) => ["recommended", null, "experimental", "test", "held"].indexOf(state);
+  const rank = (f: CommunityFirmwareEntry) => (f.tester ? 3 : f.experimental ? 2 : f.recommended ? 0 : 1);
+  const line = (f: CommunityFirmwareEntry, state: BuildState | null): BuildLine => ({
+    name: buildLabel(f),
+    about: f.benefits?.[0] && BENEFIT_TEXT[f.benefits[0]],
+    state,
+  });
   const lines = [
-    ...offered.map((f) => ({ name: buildName(f), state: stateOf(f) })),
-    ...heldBackFor(s).map((f) => ({ name: buildName(f), state: "held" as const })),
+    ...offered.sort((a, b) => rank(a) - rank(b)).map((f) => line(f, stateOf(f))),
+    ...heldBackFor(s).map((f) => line(f, "held")),
   ];
-  return lines
-    .filter((l, i) => lines.findIndex((o) => o.name === l.name && o.state === l.state) === i)
-    .sort((a, b) => rank(a.state) - rank(b.state));
+  return lines.filter((l, i) => lines.findIndex((o) => o.name === l.name && o.state === l.state) === i);
 }
 
 function Builds({ subject, live }: { subject: Subject; live: boolean }) {
@@ -99,9 +104,12 @@ function Builds({ subject, live }: { subject: Subject; live: boolean }) {
   return (
     <>
       <ul className="grid gap-2.5">
-        {lines.map(({ name, state }) => (
-          <li key={name + state} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[14px]">
-            <span className="min-w-0">{name}</span>
+        {lines.map(({ name, about, state }) => (
+          <li key={name + state} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-[14px]">
+            <span className="min-w-0">
+              {name}
+              {about && <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{t(about)}</span>}
+            </span>
             {state && <span className={cx("badge", STATE[state].cls)}>{t(STATE[state].key)}</span>}
           </li>
         ))}
@@ -131,6 +139,9 @@ function Result({ subject, live, onBack }: { subject: Subject; live: boolean; on
   const maker = makerName(t, subject.maker);
   // Bluetrum has no phone app of its own.
   const app = subject.maker === "bluetrum" ? null : CHIP_THEME[subject.maker].app;
+  // Firmware has a list for each model. Connected earbuds have their own page there.
+  const [model] = subject.models;
+  const list = !session && subject.models.length === 1 && buildsForModel(model.id).length > 0 ? MODEL_PAGE + model.id : null;
   return (
     <div className="grid gap-3 sm:gap-4" aria-live="polite">
       <Card>
@@ -161,7 +172,7 @@ function Result({ subject, live, onBack }: { subject: Subject; live: boolean; on
           icon={HardDriveDownload}
           title={t("help.which.builds")}
           sub={t("help.which.buildsSub")}
-          onClick={() => setTab("firmware")}
+          onClick={() => setTab("firmware", list)}
         />
         <div className="pt-1 pe-4 pb-4 ps-[63px]">
           <Builds subject={subject} live={live} />

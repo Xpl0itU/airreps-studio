@@ -215,7 +215,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
         {t("help.ios.stillNot")}
       </Button>
       {(live || !session) && (
-        <Button variant="ghost" icon={SmartphoneNfc} onClick={() => openGoal("popup")}>
+        <Button variant="ghost" icon={SmartphoneNfc} onClick={() => (live ? openGoal("popup") : setTab("help", "popup"))}>
           {t("help.ios.noPopup")}
         </Button>
       )}
@@ -230,7 +230,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
 
 const OPTION_BADGE: Record<BoardOption["kind"], { cls: string; key: MessageKey }> = {
   fix: { cls: "badge-ok", key: "help.badge.fix" },
-  test: { cls: "badge-warn", key: "help.badge.test" },
+  test: { cls: "badge-warn", key: "firmware.badgeBeta" },
   maker: { cls: "badge-teal", key: "help.badge.maker" },
 };
 
