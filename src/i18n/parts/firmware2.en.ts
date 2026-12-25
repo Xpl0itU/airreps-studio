@@ -28,6 +28,10 @@ export const FIRMWARE2_EN = {
   "fw.status.noted": "You installed this version",
   "fw.status.notedBody":
     "Studio put it on this pair on {date}. Your earbuds report {version} before and after it, so this is a note from this browser, not a reading.",
+  "fw.status.found": "This version was on them",
+  "fw.status.foundBody":
+    "Studio found it on {date}, when it compared the memory of this pair. Your earbuds report {version} with and without it, so this is a note from this browser, not a new reading.",
+  "fw.status.lastFound": "Studio found {name} on this pair on {date}.",
   "fw.status.lastInstalled": "Studio last installed {name} on this pair, on {date}.",
   "fw.status.none": "There is no AirReps build for this pair yet",
   "fw.status.noneBody": "Studio only offers versions made for exactly your model.",

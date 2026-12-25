@@ -61,7 +61,10 @@ function useReturn(run: FlashRun | null, session: Session | null) {
         pretend({ firmwareVersion: expected });
         version = expected;
       }
-    } else if (entryId && version && !run.result?.nextSide && tookOver(run, version)) {
+    } else if (!entryId) {
+      // A file of one's own can report the same number as what was there before.
+      rememberInstall(stableDeviceKey(session), null);
+    } else if (version && !run.result?.nextSide && tookOver(run, version)) {
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);
