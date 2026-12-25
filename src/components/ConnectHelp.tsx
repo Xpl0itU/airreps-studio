@@ -123,7 +123,7 @@ export function ConnectFailureNotice({ duringUpdate }: { duringUpdate?: boolean 
     if (!connectFailure) return;
     // The button that started the attempt went away with the previous help, or takes no presses for a
     // moment. Go on from here instead of from the top of the page.
-    if (document.activeElement?.matches("body, :disabled")) anchor.current?.focus({ preventScroll: true });
+    if (document.activeElement?.matches("body, [data-section], :disabled")) anchor.current?.focus({ preventScroll: true });
     // Opening the start page scrolls to its top, so a failure on another page has to wait for that.
     return afterArrival(() => bringIntoView(anchor.current));
   }, [connectFailure]);
