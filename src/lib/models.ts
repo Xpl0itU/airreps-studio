@@ -749,9 +749,10 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, both earbuds, 2026-12-25 (#76): runs, nodding no better.
+    advisories: ["testerBuildOne"],
     notes:
-      "Test build of the next ULTRA: v1.8.0 Test 1, which runs on one real pair, plus two changes. An Apple TV should now control the volume instead of playing everything at full level, and the iPhone gets head movement more often, so nodding to accept a call should work better. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 1, ULTRA v1.7.0 or the official firmware.",
+      "Test build of the next ULTRA: v1.8.0 Test 1, which runs on one real pair, plus two changes. An Apple TV should now control the volume instead of playing everything at full level, and the iPhone gets head movement more often. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 1, ULTRA v1.7.0 or the official firmware.",
     sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -783,7 +784,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     features: [
       "Everything in ULTRA v1.8.0 Test 1",
       "Volume control on an Apple TV",
-      "Nodding should be recognised better",
+      "Head movement sent to the iPhone more often",
     ],
     releaseNotes: [
       {
@@ -792,6 +793,12 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Apple TV: in Apple mode the earbuds play an iPhone or Apple TV at a fixed level and expect it to lower the sound itself. The Apple TV doesn't seem to do that, so everything plays at full volume. If it identifies itself as a TV device, the earbuds now follow its volume. This can only make them quieter, never louder. iPhone, iPad and Mac behave as before.",
           "Nodding: the iPhone recognises a nod from the head movement the earbuds send. They now send it 25 times a second instead of 10, but only while the iPhone asks for it.",
           "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+        ],
+      },
+      {
+        title: "What one owner found",
+        items: [
+          "It runs on one real pair. Nodding straight up and down is still rarely recognised, so sending the movement more often is not enough. A diagonal nod, from the upper left to the lower right, works easily, and so does shaking. We are working on the cause.",
         ],
       },
       {
