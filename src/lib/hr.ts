@@ -259,9 +259,9 @@ export function ancCodeFromMode(mode: HrAncMode): number {
 }
 
 /** BullSuper `DevFragmentPresenter.java:136`: `CH=` reports 1-based (`1..7`), subtract 1 -> `0..6`. */
-export function parseHrEqRead(raw: string): number {
+export function parseHrEqRead(raw: string): number | null {
   const n = parseInt(raw.trim(), 10);
-  if (Number.isNaN(n)) return 0;
+  if (Number.isNaN(n)) return null;
   const zeroBased = n - 1;
   if (zeroBased <= 0) return 0;
   if (zeroBased >= HR_EQ_CUSTOM_ID) return HR_EQ_CUSTOM_ID;
