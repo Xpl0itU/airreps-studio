@@ -1,0 +1,6741 @@
+{
+ "0x081e44c0": {
+  "address": "0x081e44c0",
+  "size": 168,
+  "census_row": true,
+  "origin": "Task FS",
+  "probe_source": "cwork/fp-band1/sim/fn_081e44c0__081e44c0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 34,
+  "fail_detail": null,
+  "blocks_total": 14,
+  "blocks_covered": 14,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 6,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081e44d2:arg0=0x0,arg1=0xd",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44d2",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xd"
+    }
+   },
+   {
+    "case": "joint@081e44e0:arg0=0x0,arg1=0x4",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44e0",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x4"
+    }
+   },
+   {
+    "case": "joint@081e44ea:arg0=0x0,arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44ea",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x5"
+    }
+   },
+   {
+    "case": "joint@081e44f0:arg0=0x0,arg1=0x9",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44f0",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x9"
+    }
+   },
+   {
+    "case": "joint@081e44f8:arg0=0x0,arg1=0xa",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44f8",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xa"
+    }
+   },
+   {
+    "case": "joint@081e44fc:arg0=0x0,arg1=0xd,ret0x81e44b8@0x81e450c=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e44fc",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xd",
+     "ret0x81e44b8@0x81e450c": "0xffffffff"
+    }
+   }
+  ],
+  "secs": 1.5
+ },
+ "0x081e46cc": {
+  "address": "0x081e46cc",
+  "size": 118,
+  "census_row": true,
+  "origin": "Task FR",
+  "probe_source": "cwork/fp-band1/sim/fn_081e46cc__081e46cc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 46,
+  "fail_detail": null,
+  "blocks_total": 16,
+  "blocks_covered": 16,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 9,
+  "steering_tries": 9,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=6",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14230328=16",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081e46dc:arg0=0x0,arg1=0xe",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e46dc",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xe"
+    }
+   },
+   {
+    "case": "joint@081e46fc:arg0=0x0,arg1=0x4",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e46fc",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x4"
+    }
+   },
+   {
+    "case": "joint@081e4704:arg0=0x0,arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e4704",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x5"
+    }
+   },
+   {
+    "case": "joint@081e470a:arg0=0x0,arg1=0x6",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e470a",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x6"
+    }
+   },
+   {
+    "case": "joint@081e4710:arg0=0x0,arg1=0x6,ret0x81e45d8@0x81e470a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e4710",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x6",
+     "ret0x81e45d8@0x81e470a": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@081e4716:arg0=0x0,arg1=0x6,ret0x81e45d8@0x81e470a=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e4716",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x6",
+     "ret0x81e45d8@0x81e470a": "0x0"
+    }
+   },
+   {
+    "case": "joint@081e471a:arg0=0x0,arg1=0x9",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e471a",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0x9"
+    }
+   },
+   {
+    "case": "joint@081e4722:arg0=0x0,arg1=0xa",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e4722",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xa"
+    }
+   },
+   {
+    "case": "joint@081e4736:arg0=0x0,arg1=0xd",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081e4736",
+    "assignments": {
+     "arg0": "0x0",
+     "arg1": "0xd"
+    }
+   }
+  ],
+  "secs": 0.8
+ },
+ "0x081eab00": {
+  "address": "0x081eab00",
+  "size": 110,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081eab00__081eab00.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 104,
+  "fail_detail": null,
+  "blocks_total": 10,
+  "blocks_covered": 10,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 1,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830ee",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83110",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83155",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830ee58",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83101f7",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8310250",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831104c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83155ec",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x104c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830ee",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83110",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83155",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830ee58",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83101f7",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8310250",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831104c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83155ec",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x104c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830ee",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83110",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83155",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830ee58",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83101f7",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8310250",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831104c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83155ec",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x104c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830ee",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83110",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83155",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830ee58",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83101f7",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8310250",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831104c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83155ec",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x104c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081eab3e:arg0=0xffffffff,glob0x142304dc=0xfffe,ret0x820c214@0x81eab38=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081eab3e",
+    "assignments": {
+     "arg0": "0xffffffff",
+     "glob0x142304dc": "0xfffe",
+     "ret0x820c214@0x81eab38": "0x0"
+    }
+   }
+  ],
+  "secs": 3.8
+ },
+ "0x081ec4e0": {
+  "address": "0x081ec4e0",
+  "size": 96,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081ec4e0__081ec4e0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 109,
+  "fail_detail": null,
+  "blocks_total": 9,
+  "blocks_covered": 9,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 6,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x54",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5452",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x325041",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x444d43",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x454c42",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x474843",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x505053",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x54524f",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830e325",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x54",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5452",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x325041",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x444d43",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x454c42",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x474843",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x505053",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x54524f",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830e325",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x54",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5452",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x325041",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x444d43",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x454c42",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x474843",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x505053",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x54524f",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830e325",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x54",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5452",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x325041",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x444d43",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x454c42",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x474843",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x505053",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x54524f",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830e325",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081ec4f4:retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81ebeb8@0x81ec4e6=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec4f4",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1"
+    }
+   },
+   {
+    "case": "joint@081ec512:retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81ebeb8@0x81ec4e6=0xffffffff,ret0x81ec024@0x81ec50a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec512",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1",
+     "ret0x81ec024@0x81ec50a": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@081ec524:retobj0x81ebeb8@0x81ec4e6+32=0x0,retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81ebeb8@0x81ec4e6=0xffffffff,ret0x81ec024@0x81ec50a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec524",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1",
+     "ret0x81ec024@0x81ec50a": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+32": "0x0"
+    }
+   },
+   {
+    "case": "joint@081ec52c:retobj0x81ebeb8@0x81ec4e6+32=0x0,retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81e2818@0x81ec526=0xffffffff,ret0x81ebeb8@0x81ec4e6=0xffffffff,ret0x81ec024@0x81ec50a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec52c",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1",
+     "ret0x81ec024@0x81ec50a": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+32": "0x0",
+     "ret0x81e2818@0x81ec526": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@081ec530:retobj0x81ebeb8@0x81ec4e6+32=0x0,retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81e2818@0x81ec526=0x8,ret0x81ebeb8@0x81ec4e6=0xffffffff,ret0x81ec024@0x81ec50a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec530",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1",
+     "ret0x81ec024@0x81ec50a": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+32": "0x0",
+     "ret0x81e2818@0x81ec526": "0x8"
+    }
+   },
+   {
+    "case": "joint@081ec536:retobj0x81ebeb8@0x81ec4e6+32=0x0,retobj0x81ebeb8@0x81ec4e6+8=0x1,ret0x81e2818@0x81ec526=0x0,ret0x81ebeb8@0x81ec4e6=0xffffffff,ret0x81ec024@0x81ec50a=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081ec536",
+    "assignments": {
+     "ret0x81ebeb8@0x81ec4e6": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+8": "0x1",
+     "ret0x81ec024@0x81ec50a": "0xffffffff",
+     "retobj0x81ebeb8@0x81ec4e6+32": "0x0",
+     "ret0x81e2818@0x81ec526": "0x0"
+    }
+   }
+  ],
+  "secs": 0.8
+ },
+ "0x081f0e18": {
+  "address": "0x081f0e18",
+  "size": 94,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081f0e18__081f0e18.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 105,
+  "fail_detail": null,
+  "blocks_total": 9,
+  "blocks_covered": 9,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 2,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83155ce",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b13",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b20",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b29",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8329b2e",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x13040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x14202a4d",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2029a500",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83155ce",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b13",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b20",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b29",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8329b2e",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x13040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x14202a4d",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2029a500",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83155ce",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b13",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b20",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b29",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8329b2e",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x13040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x14202a4d",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2029a500",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x832",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83155ce",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b13",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b20",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b29",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8329b2e",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x13040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x14202a4d",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2029a500",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081f0e5e:arg2=0xffffffff,arg3=0x20,ret0x823ad20@0x81f0e58=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081f0e5e",
+    "assignments": {
+     "arg2": "0xffffffff",
+     "arg3": "0x20",
+     "ret0x823ad20@0x81f0e58": "0x0"
+    }
+   },
+   {
+    "case": "joint@081f0e6a:arg2=0xffffffff,arg3=0x20,ret0x823ad20@0x81f0e58=0x0,ret0x8306434@0x81f0e64=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081f0e6a",
+    "assignments": {
+     "arg2": "0xffffffff",
+     "arg3": "0x20",
+     "ret0x823ad20@0x81f0e58": "0x0",
+     "ret0x8306434@0x81f0e64": "0x0"
+    }
+   }
+  ],
+  "secs": 0.7
+ },
+ "0x081f0f5c": {
+  "address": "0x081f0f5c",
+  "size": 46,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081f0f5c__081f0f5c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "fail_detail": null,
+  "blocks_total": 8,
+  "blocks_covered": 8,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 1,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081f0f74:arg0=0x3,ret0x81f0efc@0x81f0f6e=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081f0f74",
+    "assignments": {
+     "arg0": "0x3",
+     "ret0x81f0efc@0x81f0f6e": "0x0"
+    }
+   }
+  ],
+  "secs": 0.3
+ },
+ "0x081f70f8": {
+  "address": "0x081f70f8",
+  "size": 66,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081f70f8__081f70f8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "fail_detail": null,
+  "blocks_total": 8,
+  "blocks_covered": 8,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 3,
+  "steering_tries": 7,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=16",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 16)=32",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081f710c:fld0:16=0x1,ptr(arg0)+0=0x30000100,ret0x81f5cd4@0x81f7106=0xffffffff",
+    "status": "skip",
+    "detail": "fault: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+    "joint": true,
+    "target": "0x081f710c",
+    "assignments": {
+     "ptr(arg0)+0": "0x30000100",
+     "fld0:16": "0x1",
+     "ret0x81f5cd4@0x81f7106": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@081f710c:fld0:16=0x1,ptr(arg0)+0=0x30000100,ret0x81f5cd4@0x81f7106=0xffffffff [per-callsite]",
+    "status": "skip",
+    "detail": "fault: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+    "joint": true,
+    "target": "0x081f710c",
+    "assignments": {
+     "ptr(arg0)+0": "0x30000100",
+     "fld0:16": "0x1",
+     "ret0x81f5cd4@0x81f7106": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@081f711c:retobj0x81f5cd4@0x81f7106+0=0x1,fld0:16=0x1,ptr(arg0)+0=0x30000100,ret0x81f5cd4@0x81f7106=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081f711c",
+    "assignments": {
+     "ptr(arg0)+0": "0x30000100",
+     "fld0:16": "0x1",
+     "ret0x81f5cd4@0x81f7106": "0xffffffff",
+     "retobj0x81f5cd4@0x81f7106+0": "0x1"
+    }
+   }
+  ],
+  "secs": 0.4
+ },
+ "0x081f9894": {
+  "address": "0x081f9894",
+  "size": 68,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081f9894__081f9894.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "fail_detail": null,
+  "blocks_total": 12,
+  "blocks_covered": 12,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 1,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081f98c4:retobj0x8259824@0x81f9896+1=0x0,retobj0x8259824@0x81f9896+3=0x0,retobj0x8259824@0x81f9896+5=0x0,ret0x8225ed0@0x81f989e=0x0,ret0x8259824@0x81f9896=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081f98c4",
+    "assignments": {
+     "ret0x8259824@0x81f9896": "0xffffffff",
+     "retobj0x8259824@0x81f9896+1": "0x0",
+     "retobj0x8259824@0x81f9896+3": "0x0",
+     "retobj0x8259824@0x81f9896+5": "0x0",
+     "ret0x8225ed0@0x81f989e": "0x0"
+    }
+   }
+  ],
+  "secs": 0.3
+ },
+ "0x081fbb1c": {
+  "address": "0x081fbb1c",
+  "size": 94,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_081fbb1c__081fbb1c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 29,
+  "fail_detail": null,
+  "blocks_total": 6,
+  "blocks_covered": 6,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 1,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@081fbb52:fld3:2=0x1e,ret0x81fb1d0@0x81fbb42=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x081fbb52",
+    "assignments": {
+     "ret0x81fb1d0@0x81fbb42": "0x0",
+     "fld3:2": "0x1e"
+    }
+   }
+  ],
+  "secs": 0.3
+ },
+ "0x0820a70c": {
+  "address": "0x0820a70c",
+  "size": 66,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_0820a70c__0820a70c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 115,
+  "fail_detail": null,
+  "blocks_total": 6,
+  "blocks_covered": 6,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 3,
+  "steering_tries": 9,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830fe",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83101",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x11c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830f9d9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830fec5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831011c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83101e0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83155c1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830fe",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83101",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x11c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830f9d9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830fec5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831011c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83101e0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83155c1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830fe",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83101",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x11c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830f9d9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830fec5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831011c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83101e0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83155c1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830fe",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83101",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x11c0400",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830f9d9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830fec5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831011c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83101e0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83155c1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029f9",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=6",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-gscalar0x14232998=16",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@0820a722:ret0x8209c20@0x820a71c=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0820a722",
+    "assignments": {
+     "ret0x8209c20@0x820a71c": "0x0"
+    }
+   },
+   {
+    "case": "joint@0820a72c:glob0x14232a1c=0x4,ret0x8209c20@0x820a71c=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0820a72c",
+    "assignments": {
+     "ret0x8209c20@0x820a71c": "0x0",
+     "glob0x14232a1c": "0x4"
+    }
+   },
+   {
+    "case": "joint@0820a732:glob0x14232998=0x0,glob0x14232a1c=0x4,ret0x8209c20@0x820a71c=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0820a732",
+    "assignments": {
+     "ret0x8209c20@0x820a71c": "0x0",
+     "glob0x14232a1c": "0x4",
+     "glob0x14232998": "0x0"
+    }
+   }
+  ],
+  "secs": 0.8
+ },
+ "0x0820e42c": {
+  "address": "0x0820e42c",
+  "size": 62,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_0820e42c__0820e42c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 105,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 4,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 2,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830e4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83108",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83168",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x338f003",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x830e494",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x83108fb",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x831680c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0xc040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1280f8d2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830e4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83108",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83168",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x338f003",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x830e494",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x83108fb",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x831680c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xc040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1280f8d2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830e4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83108",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83168",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x338f003",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x830e494",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x83108fb",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x831680c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xc040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1280f8d2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x100",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830e4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83108",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83168",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x397114",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1000000",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x338f003",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4003971",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x830e494",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x83108fb",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x831680c",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xc040039",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1280f8d2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x142029a5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@0820e44a:retobj0x821a1f0@0x820e440+4=0x4",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0820e44a",
+    "assignments": {
+     "retobj0x821a1f0@0x820e440+4": "0x4"
+    }
+   },
+   {
+    "case": "joint@0820e44e:retobj0x821a1f0@0x820e440+4=0x4,arg0=0x4",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0820e44e",
+    "assignments": {
+     "retobj0x821a1f0@0x820e440+4": "0x4",
+     "arg0": "0x4"
+    }
+   }
+  ],
+  "secs": 0.8
+ },
+ "0x0821133c": {
+  "address": "0x0821133c",
+  "size": 44,
+  "census_row": true,
+  "origin": "Task FZ",
+  "probe_source": "cwork/fv/cand/sim/fn_0821133c__0821133c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "C-semantic",
+  "comparable": 38,
+  "fail_detail": null,
+  "blocks_total": 5,
+  "blocks_covered": 5,
+  "blocks_uncovered": [],
+  "joint_diag": {},
+  "joint_tries": 3,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg0=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@08211344:arg0=0x1000010f",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x08211344",
+    "assignments": {
+     "arg0": "0x1000010f"
+    }
+   },
+   {
+    "case": "joint@0821134c:arg0=0x1000010f,ret0x8212ec4@0x8211344=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x0821134c",
+    "assignments": {
+     "arg0": "0x1000010f",
+     "ret0x8212ec4@0x8211344": "0xffffffff"
+    }
+   },
+   {
+    "case": "joint@08211356:retobj0x8212ec4@0x8211344+20=0x80,arg0=0x1000010f,ret0x8212ec4@0x8211344=0xffffffff",
+    "status": "pass",
+    "detail": "",
+    "joint": true,
+    "target": "0x08211356",
+    "assignments": {
+     "arg0": "0x1000010f",
+     "ret0x8212ec4@0x8211344": "0xffffffff",
+     "retobj0x8212ec4@0x8211344+20": "0x80"
+    }
+   }
+  ],
+  "secs": 0.3
+ }
+}

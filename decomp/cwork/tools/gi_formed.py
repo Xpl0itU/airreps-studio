@@ -455,10 +455,21 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
                             B, "joint assignment already drawn")
                         continue
                     seen_specs.add(key)
-                    regs_j, image_j, pokes_j, cm_j = \
-                        _joint_case(struct, assignments, regs0,
-                                    img, gi=ft.GI_EXT)
-                    if image_j is None:
+                    # Task GW additive M1 (see ft_formed):
+                    # per-target variant first (pre-GW
+                    # semantics), per-callsite variant
+                    # second when the draw carries
+                    # callee-return locations and M1 is on.
+                    variants = [_joint_case(
+                        struct, assignments, regs0, img,
+                        gi=ft.GI_EXT, m1v=False)]
+                    if ft.M1 and any(
+                            k2[0] in ("r", "R")
+                            for k2 in assignments):
+                        variants.append(_joint_case(
+                            struct, assignments, regs0, img,
+                            gi=ft.GI_EXT, m1v=True))
+                    if all(v[1] is None for v in variants):
                         note(B, "joint assignment not "
                              "materialisable (callret "
                              "return-buffer space or seed "
@@ -473,75 +484,94 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
                         else:
                             parts.append(f"{_loc_str(k2)}={v2:#x}")
                     name = f"joint@{B:08x}:" + ",".join(parts)
-                    idx_j = 20000 + joint_tries
-                    st, detail = run_case(orig, cand, addr, regs_j,
-                                          image_j, pokes_j, idx_j,
-                                          call_model=cm_j)
-                    joint_tries += 1
-                    entry = {"case": name, "status": st,
-                             "detail": detail, "joint": True,
-                             "target": f"0x{B:08x}",
-                             "assignments": {
-                                 _loc_str(k2): (
-                                     "NULL" if k2[0] in
-                                     ("null", "gn", "pa")
-                                     else f"{v2:#x}")
-                                 for k2, v2 in
-                                 assignments.items()}}
-                    results.append(entry)
-                    if st == "fail":
-                        fail_detail = (f"joint steering {name}: "
-                                       f"{detail}")
-                        break
-                    if st == "nonreturn":
-                        st2, detail2 = run_case(
+                    passed_any = False
+                    hit_b = False
+                    for vi, (regs_j, image_j, pokes_j,
+                             cm_j) in enumerate(variants):
+                        if image_j is None:
+                            continue
+                        vname = name if vi == 0 else \
+                            name + " [per-callsite]"
+                        idx_j = 20000 + joint_tries
+                        st, detail = run_case(
                             orig, cand, addr, regs_j, image_j,
-                            pokes_j, idx_j, cap=300000,
-                            call_model=cm_j)
-                        if st2 == "nonreturn":
+                            pokes_j, idx_j, call_model=cm_j)
+                        joint_tries += 1
+                        entry = {"case": vname, "status": st,
+                                 "detail": detail, "joint": True,
+                                 "target": f"0x{B:08x}",
+                                 "assignments": {
+                                     _loc_str(k2): (
+                                         "NULL" if k2[0] in
+                                         ("null", "gn", "pa")
+                                         else f"{v2:#x}")
+                                     for k2, v2 in
+                                     assignments.items()}}
+                        results.append(entry)
+                        if st == "fail":
                             fail_detail = (
-                                f"joint steering {name}: "
-                                f"candidate did not return at "
-                                f"cap 300000")
+                                f"joint steering {vname}: "
+                                f"{detail}")
                             break
-                        st = st2
-                        entry["status"] = st
-                    if st == "pass":
-                        comparable += 1
-                        vb._run_cov(orig, addr, regs_j, image_j,
-                                    idx_j, False, hit,
-                                    pokes=pokes_j,
-                                    call_model=cm_j)
-                        if trace is not None:
-                            trace.append({
-                                "target": f"0x{B:08x}",
-                                "path": [[f"0x{s:08x}",
-                                          f"0x{d:08x}"]
-                                         for (s, e, d) in path],
-                                "assignments": {
-                                    _loc_str(k2): (
-                                        "NULL" if k2[0] in
-                                        ("null", "gn", "pa")
-                                        else f"{v2:#x}")
-                                    for k2, v2 in
-                                    assignments.items()},
-                                "status": st,
-                                "hits": sorted(
-                                    f"0x{h:08x}" for h in hit)})
-                        covered = covered_now()
-                        progressed = True
-                        if B not in covered:
-                            note(B, "joint case satisfied its "
-                                 "derived predicates and "
-                                 "passed, but the target block "
-                                 "was not entered — a further "
-                                 "condition on the path is "
-                                 "not modelled", len(path))
+                        if st == "nonreturn":
+                            st2, detail2 = run_case(
+                                orig, cand, addr, regs_j,
+                                image_j, pokes_j, idx_j,
+                                cap=300000, call_model=cm_j)
+                            if st2 == "nonreturn":
+                                fail_detail = (
+                                    f"joint steering {vname}: "
+                                    f"candidate did not return "
+                                    f"at cap 300000")
+                                break
+                            st = st2
+                            entry["status"] = st
+                        if st == "pass":
+                            passed_any = True
+                            comparable += 1
+                            vb._run_cov(orig, addr, regs_j,
+                                        image_j, idx_j, False,
+                                        hit, pokes=pokes_j,
+                                        call_model=cm_j)
+                            if trace is not None:
+                                trace.append({
+                                    "target": f"0x{B:08x}",
+                                    "path": [[f"0x{s:08x}",
+                                              f"0x{d:08x}"]
+                                             for (s, e, d)
+                                             in path],
+                                    "assignments": {
+                                        _loc_str(k2): (
+                                            "NULL" if k2[0] in
+                                            ("null", "gn", "pa")
+                                            else f"{v2:#x}")
+                                        for k2, v2 in
+                                        assignments.items()},
+                                    "status": st,
+                                    "hits": sorted(
+                                        f"0x{h:08x}"
+                                        for h in hit)})
+                            covered = covered_now()
+                            progressed = True
+                            if B in covered:
+                                hit_b = True
+                                break
+                            note(B, "joint case satisfied "
+                                 "its derived predicates "
+                                 "and passed, but the "
+                                 "target block was not "
+                                 "entered — a further "
+                                 "condition on the path "
+                                 "is not modelled",
+                                 len(path))
+                        else:
+                            note(B, "joint assignment drawn "
+                                 "but the original does not "
+                                 "complete on it (not "
+                                 "completable under the full "
+                                 "contract)", len(path))
+                    if fail_detail is not None or passed_any:
                         break
-                    note(B, "joint assignment drawn but the "
-                         "original does not complete on it "
-                         "(not completable under the full "
-                         "contract)", len(path))
             if not progressed:
                 break
         for b in sorted(fn_blocks):

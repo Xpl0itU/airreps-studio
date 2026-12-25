@@ -254,6 +254,16 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
     o_opts.it_arms = arms("it_arms_orig");
     let mut c_opts = base;
     c_opts.it_arms = arms("it_arms_cand");
+    // Task GW (M1 fix): a pair job may carry a separate
+    // candidate-side call model ("call_model_cand") — the
+    // steering layer's per-callsite specs translated to
+    // the candidate's own callsite addresses (callsite
+    // keys are layout-variant; see ft_formed's
+    // _translate_model). Absent = the shared model, as
+    // before.
+    if let Some(cm) = job.get("call_model_cand") {
+        c_opts.call_model = parse_call_model(cm);
+    }
     let res = formed::run_pair(
         image,
         &orig,

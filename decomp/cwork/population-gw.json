@@ -1,0 +1,5520 @@
+{
+ "task": "GW",
+ "rule": "GU coverage-partial records with priors whose recorded joint draws used a callee-return location AND whose recorded diagnosis carries a collapsed-location (no-common-value) or not-entered note, or whose retobj draws place one target at >=2 callsites",
+ "functions": [
+  {
+   "address": "0x081cb884",
+   "size": 336,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cb884__081cb884.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ce67c",
+   "size": 368,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ce67c__081ce67c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081cf498",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cf498__081cf498.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d08dc",
+   "size": 348,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d08dc__081d08dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d1260",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d1260__081d1260.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d1498",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d1498__081d1498.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d3c24",
+   "size": 302,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d3c24__081d3c24.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d6ed4",
+   "size": 216,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d6ed4__081d6ed4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d6fcc",
+   "size": 58,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d6fcc__081d6fcc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d7a14",
+   "size": 2260,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d7a14__081d7a14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 1568,
+     "adjudicated_span": 2260,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081d8328",
+   "size": 1238,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d8328__081d8328.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081dcb14",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081dcb14__081dcb14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e3348",
+   "size": 480,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e3348__081e3348.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e3b78",
+   "size": 314,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e3b78__081e3b78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e3d78",
+   "size": 276,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e3d78__081e3d78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x081e3ea0",
+   "size": 326,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e3ea0__081e3ea0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x081e4000",
+   "size": 278,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e4000__081e4000.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x081e4284",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e4284__081e4284.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e4824",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e4824__081e4824.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e4880",
+   "size": 72,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e4880__081e4880.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e4b64",
+   "size": 420,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e4b64__081e4b64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e74c0",
+   "size": 116,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e74c0__081e74c0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e8b04",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e8b04__081e8b04.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e9384",
+   "size": 308,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e9384__081e9384.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e97a4",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e97a4__081e97a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081e9c8c",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e9c8c__081e9c8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ea2d0",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ea2d0__081ea2d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ea548",
+   "size": 382,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ea548__081ea548.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ea6ec",
+   "size": 248,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ea6ec__081ea6ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081eb7dc",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081eb7dc__081eb7dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x081ebae0",
+   "size": 174,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ebae0__081ebae0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ec3e8",
+   "size": 222,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ec3e8__081ec3e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ec54c",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ec54c__081ec54c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ecc94",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ecc94__081ecc94.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081edac4",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081edac4__081edac4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081edbe2",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081edbe2__081edbe2.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081edda8",
+   "size": 234,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081edda8__081edda8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081eef8c",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081eef8c__081eef8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f0694",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f0694__081f0694.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f0720",
+   "size": 268,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f0720__081f0720.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f0830",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f0830__081f0830.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f0918",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081f0918__081f0918.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f096c",
+   "size": 288,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f096c__081f096c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f1788",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1788__081f1788.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f2014",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f2014__081f2014.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f2320",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f2320__081f2320.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f3040",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f3040__081f3040.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f3318",
+   "size": 1702,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f3318__081f3318.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f4c28",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081f4c28__081f4c28.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f54e4",
+   "size": 200,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f54e4__081f54e4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f5e18",
+   "size": 198,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f5e18__081f5e18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f6030",
+   "size": 502,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6030__081f6030.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f6304",
+   "size": 416,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6304__081f6304.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f690c",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f690c__081f690c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f6a50",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6a50__081f6a50.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f7834",
+   "size": 370,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f7834__081f7834.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081f9670",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f9670__081f9670.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081fc114",
+   "size": 158,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fc114__081fc114.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081fd0d4",
+   "size": 78,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fd0d4__081fd0d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x081fe3ec",
+   "size": 190,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fe3ec__081fe3ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081fee80",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fee80__081fee80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ff084",
+   "size": 282,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ff084__081ff084.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x081ff53c",
+   "size": 362,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ff53c__081ff53c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08203998",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08203998__08203998.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082051ac",
+   "size": 386,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082051ac__082051ac.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820548c",
+   "size": 1544,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820548c__0820548c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 146,
+     "adjudicated_span": 1544,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082077cc",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082077cc__082077cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08207880",
+   "size": 520,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08207880__08207880.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08207aa8",
+   "size": 382,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08207aa8__08207aa8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08207c3c",
+   "size": 358,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08207c3c__08207c3c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08208498",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08208498__08208498.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x082087c4",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082087c4__082087c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08208b5c",
+   "size": 368,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08208b5c__08208b5c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08208f20",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08208f20__08208f20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820901c",
+   "size": 156,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820901c__0820901c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08209208",
+   "size": 138,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08209208__08209208.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082095e8",
+   "size": 194,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082095e8__082095e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082096f4",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082096f4__082096f4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08209990",
+   "size": 78,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08209990__08209990.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08209de0",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08209de0__08209de0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820a7b0",
+   "size": 308,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820a7b0__0820a7b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820ba88",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820ba88__0820ba88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820c12c",
+   "size": 72,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820c12c__0820c12c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820f688",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820f688__0820f688.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820f828",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820f828__0820f828.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820fabc",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820fabc__0820fabc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0820fb54",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820fb54__0820fb54.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082122d0",
+   "size": 180,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082122d0__082122d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082123c4",
+   "size": 194,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082123c4__082123c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082125e8",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082125e8__082125e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821265c",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0821265c__0821265c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08212ed0",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08212ed0__08212ed0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082133dc",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082133dc__082133dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08213548",
+   "size": 838,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08213548__08213548.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 244,
+     "adjudicated_span": 838,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis",
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x082148cc",
+   "size": 1300,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082148cc__082148cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 166,
+     "adjudicated_span": 1300,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "same-target retobj draws at >=2 callsites"
+   ]
+  },
+  {
+   "address": "0x08215254",
+   "size": 138,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08215254__08215254.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821632c",
+   "size": 148,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821632c__0821632c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082175c0",
+   "size": 132,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082175c0__082175c0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08218958",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08218958__08218958.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08219510",
+   "size": 364,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08219510__08219510.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08219cec",
+   "size": 126,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08219cec__08219cec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821af70",
+   "size": 430,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821af70__0821af70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821b4a8",
+   "size": 312,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821b4a8__0821b4a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821c5f0",
+   "size": 498,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c5f0__0821c5f0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821de9c",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821de9c__0821de9c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821ea24",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821ea24__0821ea24.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0821eacc",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821eacc__0821eacc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08222044",
+   "size": 84,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08222044__08222044.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08222cfc",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08222cfc__08222cfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08222dec",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08222dec__08222dec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08222e58",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08222e58__08222e58.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08223084",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08223084__08223084.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 29826,
+     "adjudicated_span": 76,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822316c",
+   "size": 102,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0822316c__0822316c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082239a0",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082239a0__082239a0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08224908",
+   "size": 494,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08224908__08224908.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08228da4",
+   "size": 216,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08228da4__08228da4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822a32c",
+   "size": 182,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822a32c__0822a32c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822b738",
+   "size": 430,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822b738__0822b738.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822c970",
+   "size": 334,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822c970__0822c970.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822caec",
+   "size": 1784,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822caec__0822caec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822d444",
+   "size": 1746,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822d444__0822d444.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822dc44",
+   "size": 1358,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822dc44__0822dc44.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822e338",
+   "size": 250,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822e338__0822e338.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822e720",
+   "size": 1260,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822e720__0822e720.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822ed00",
+   "size": 458,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822ed00__0822ed00.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0822f0e0",
+   "size": 6734,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822f0e0__0822f0e0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08230bf4",
+   "size": 50,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08230bf4__08230bf4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08231520",
+   "size": 752,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08231520__08231520.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08231f64",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08231f64__08231f64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08232fb0",
+   "size": 254,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08232fb0__08232fb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082337e4",
+   "size": 304,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082337e4__082337e4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08233f50",
+   "size": 502,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08233f50__08233f50.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08234638",
+   "size": 514,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08234638__08234638.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08234a18",
+   "size": 450,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08234a18__08234a18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08234f88",
+   "size": 278,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08234f88__08234f88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08236e94",
+   "size": 86,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08236e94__08236e94.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823a03c",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823a03c__0823a03c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823bb20",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0823bb20__0823bb20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823bc10",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823bc10__0823bc10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823d728",
+   "size": 74,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0823d728__0823d728.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823decc",
+   "size": 140,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823decc__0823decc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823ea20",
+   "size": 188,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823ea20__0823ea20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0823ee88",
+   "size": 160,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823ee88__0823ee88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824012c",
+   "size": 210,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824012c__0824012c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082402c0",
+   "size": 138,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082402c0__082402c0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082406d0",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082406d0__082406d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824574c",
+   "size": 364,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824574c__0824574c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08248fdc",
+   "size": 294,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08248fdc__08248fdc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08249120",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249120__08249120.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824920c",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824920c__0824920c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08249360",
+   "size": 282,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249360__08249360.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824a40c",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824a40c__0824a40c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824aa70",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824aa70__0824aa70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824d120",
+   "size": 210,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824d120__0824d120.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824daf8",
+   "size": 342,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824daf8__0824daf8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824e0dc",
+   "size": 402,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824e0dc__0824e0dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824f188",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824f188__0824f188.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824f478",
+   "size": 226,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824f478__0824f478.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824fae0",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824fae0__0824fae0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0824fd48",
+   "size": 200,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824fd48__0824fd48.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08251738",
+   "size": 132,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08251738__08251738.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08251898",
+   "size": 278,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08251898__08251898.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08251f6c",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08251f6c__08251f6c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08252344",
+   "size": 328,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08252344__08252344.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825380c",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825380c__0825380c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08253b68",
+   "size": 86,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08253b68__08253b68.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08253d70",
+   "size": 290,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08253d70__08253d70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08253eb0",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08253eb0__08253eb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082550bc",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082550bc__082550bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825527c",
+   "size": 94,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825527c__0825527c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082553a4",
+   "size": 370,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082553a4__082553a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08255e14",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08255e14__08255e14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082561b4",
+   "size": 584,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082561b4__082561b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 3512,
+     "adjudicated_span": 584,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825650c",
+   "size": 96,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825650c__0825650c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082569b8",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082569b8__082569b8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08256cfc",
+   "size": 232,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08256cfc__08256cfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825a30c",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825a30c__0825a30c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825c84c",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825c84c__0825c84c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825caf8",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825caf8__0825caf8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825d1f0",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825d1f0__0825d1f0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825e3fc",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825e3fc__0825e3fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 212,
+     "adjudicated_span": 220,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825e5d4",
+   "size": 242,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825e5d4__0825e5d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0825e994",
+   "size": 78,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825e994__0825e994.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082602f0",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082602f0__082602f0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08260a90",
+   "size": 230,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08260a90__08260a90.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082620e8",
+   "size": 414,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082620e8__082620e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082636fc",
+   "size": 78,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082636fc__082636fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08264350",
+   "size": 282,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08264350__08264350.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082645d8",
+   "size": 330,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082645d8__082645d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08264730",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08264730__08264730.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082647b4",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082647b4__082647b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08264868",
+   "size": 490,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08264868__08264868.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08264aa8",
+   "size": 178,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08264aa8__08264aa8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082654bc",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082654bc__082654bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08266040",
+   "size": 272,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08266040__08266040.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826720c",
+   "size": 806,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826720c__0826720c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 250,
+     "adjudicated_span": 806,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082678b0",
+   "size": 236,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082678b0__082678b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082685dc",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082685dc__082685dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826aa5c",
+   "size": 286,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826aa5c__0826aa5c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826acd4",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826acd4__0826acd4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826bad4",
+   "size": 178,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826bad4__0826bad4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826e820",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e820__0826e820.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826e914",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e914__0826e914.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0826fcd8",
+   "size": 236,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826fcd8__0826fcd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827014c",
+   "size": 256,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827014c__0827014c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08272514",
+   "size": 504,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08272514__08272514.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08274f8c",
+   "size": 78,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08274f8c__08274f8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827512c",
+   "size": 158,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827512c__0827512c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 13764,
+     "adjudicated_span": 158,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827609c",
+   "size": 126,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0827609c__0827609c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08279f18",
+   "size": 84,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08279f18__08279f18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827b8f4",
+   "size": 280,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827b8f4__0827b8f4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827c06c",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827c06c__0827c06c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0827d408",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0827d408__0827d408.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08281cfc",
+   "size": 158,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08281cfc__08281cfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082888c4",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082888c4__082888c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828c62c",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828c62c__0828c62c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828c728",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828c728__0828c728.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828c924",
+   "size": 96,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828c924__0828c924.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828cc18",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828cc18__0828cc18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828dce0",
+   "size": 118,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828dce0__0828dce0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828dd64",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828dd64__0828dd64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828ee68",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828ee68__0828ee68.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0828f33c",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828f33c__0828f33c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08290f84",
+   "size": 272,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08290f84__08290f84.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082915ec",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082915ec__082915ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08291648",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08291648__08291648.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08293c70",
+   "size": 1254,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08293c70__08293c70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 216,
+     "adjudicated_span": 1254,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08294178",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08294178__08294178.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08296f9c",
+   "size": 180,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08296f9c__08296f9c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08297070",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08297070__08297070.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08298adc",
+   "size": 66,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08298adc__08298adc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0829b5fc",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0829b5fc__0829b5fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0829ea14",
+   "size": 100,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0829ea14__0829ea14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0829ec1c",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0829ec1c__0829ec1c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0829ed74",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0829ed74__0829ed74.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a05e8",
+   "size": 128,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a05e8__082a05e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a0690",
+   "size": 330,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a0690__082a0690.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a0f04",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a0f04__082a0f04.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a104e",
+   "size": 268,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a104e__082a104e.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a12b4",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a12b4__082a12b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a14ae",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a14ae__082a14ae.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a1c0c",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a1c0c__082a1c0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a1ca8",
+   "size": 102,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a1ca8__082a1ca8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a1d10",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a1d10__082a1d10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a1d80",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a1d80__082a1d80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a2c84",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a2c84__082a2c84.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a4178",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a4178__082a4178.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a4204",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a4204__082a4204.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a4558",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a4558__082a4558.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a4c98",
+   "size": 264,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a4c98__082a4c98.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a4ea0",
+   "size": 770,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a4ea0__082a4ea0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a63b0",
+   "size": 88,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a63b0__082a63b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a6624",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a6624__082a6624.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a68cc",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a68cc__082a68cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a6fd0",
+   "size": 296,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a6fd0__082a6fd0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a7130",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a7130__082a7130.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a72d4",
+   "size": 202,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a72d4__082a72d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a753c",
+   "size": 274,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a753c__082a753c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a7846",
+   "size": 246,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a7846__082a7846.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a793c",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a793c__082a793c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a7f70",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a7f70__082a7f70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082a8094",
+   "size": 136,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a8094__082a8094.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ab264",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ab264__082ab264.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ab4e8",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ab4e8__082ab4e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082acef0",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082acef0__082acef0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ae874",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ae874__082ae874.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082af12a",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082af12a__082af12a.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082af18c",
+   "size": 138,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082af18c__082af18c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b0714",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082b0714__082b0714.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b0778",
+   "size": 84,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082b0778__082b0778.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b0bbc",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b0bbc__082b0bbc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b2110",
+   "size": 182,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b2110__082b2110.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b289c",
+   "size": 306,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b289c__082b289c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b3d54",
+   "size": 232,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b3d54__082b3d54.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b45e8",
+   "size": 328,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b45e8__082b45e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 180,
+     "adjudicated_span": 328,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b4b38",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b4b38__082b4b38.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082b4f58",
+   "size": 264,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b4f58__082b4f58.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ba224",
+   "size": 294,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ba224__082ba224.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bade4",
+   "size": 470,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bade4__082bade4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bb024",
+   "size": 420,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bb024__082bb024.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bbbcc",
+   "size": 578,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bbbcc__082bbbcc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 82238,
+     "adjudicated_span": 578,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bc0b4",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bc0b4__082bc0b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bd2a0",
+   "size": 406,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bd2a0__082bd2a0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bd45c",
+   "size": 308,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bd45c__082bd45c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bd5a0",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bd5a0__082bd5a0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bf62c",
+   "size": 780,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bf62c__082bf62c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bf940",
+   "size": 322,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bf940__082bf940.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082bfe8c",
+   "size": 408,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082bfe8c__082bfe8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c19c0",
+   "size": 528,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c19c0__082c19c0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 176,
+     "adjudicated_span": 528,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c2630",
+   "size": 442,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c2630__082c2630.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c2f80",
+   "size": 406,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c2f80__082c2f80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c4234",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c4234__082c4234.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c4a34",
+   "size": 436,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c4a34__082c4a34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c50b0",
+   "size": 554,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c50b0__082c50b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c52ec",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c52ec__082c52ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c5460",
+   "size": 174,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c5460__082c5460.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c5880",
+   "size": 416,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c5880__082c5880.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c600c",
+   "size": 418,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c600c__082c600c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c71d0",
+   "size": 496,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c71d0__082c71d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c7b6c",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c7b6c__082c7b6c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c7f54",
+   "size": 620,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c7f54__082c7f54.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c836c",
+   "size": 300,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c836c__082c836c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c8504",
+   "size": 642,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c8504__082c8504.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c87a8",
+   "size": 354,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c87a8__082c87a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 346,
+     "adjudicated_span": 354,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c8c10",
+   "size": 374,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c8c10__082c8c10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c90d4",
+   "size": 482,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c90d4__082c90d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c92c8",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c92c8__082c92c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c9428",
+   "size": 418,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9428__082c9428.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c95e4",
+   "size": 470,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c95e4__082c95e4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c97d8",
+   "size": 594,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c97d8__082c97d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c9a58",
+   "size": 366,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9a58__082c9a58.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c9bf0",
+   "size": 366,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9bf0__082c9bf0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c9d7c",
+   "size": 252,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9d7c__082c9d7c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 214,
+     "adjudicated_span": 252,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082c9ff8",
+   "size": 320,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9ff8__082c9ff8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cb520",
+   "size": 620,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cb520__082cb520.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cbbd8",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cbbd8__082cbbd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cc2c8",
+   "size": 204,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cc2c8__082cc2c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cc42c",
+   "size": 840,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cc42c__082cc42c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cce0c",
+   "size": 1386,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cce0c__082cce0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ce68c",
+   "size": 296,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ce68c__082ce68c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ceeb4",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ceeb4__082ceeb4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cf234",
+   "size": 162,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cf234__082cf234.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cf750",
+   "size": 158,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cf750__082cf750.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082cf880",
+   "size": 370,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cf880__082cf880.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d0d34",
+   "size": 48,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d0d34__082d0d34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d0ea4",
+   "size": 222,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d0ea4__082d0ea4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d0ff4",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d0ff4__082d0ff4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d1f40",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d1f40__082d1f40.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d2190",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d2190__082d2190.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d2340",
+   "size": 512,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d2340__082d2340.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d2976",
+   "size": 86,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d2976__082d2976.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d2cc6",
+   "size": 114,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d2cc6__082d2cc6.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d31c8",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d31c8__082d31c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d542c",
+   "size": 234,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d542c__082d542c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d6580",
+   "size": 94,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d6580__082d6580.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d6648",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d6648__082d6648.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d8bcc",
+   "size": 476,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d8bcc__082d8bcc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d8dd0",
+   "size": 568,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d8dd0__082d8dd0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082d9cf8",
+   "size": 270,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d9cf8__082d9cf8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082da560",
+   "size": 542,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082da560__082da560.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082daacc",
+   "size": 230,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082daacc__082daacc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082de2f8",
+   "size": 360,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082de2f8__082de2f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 179650,
+     "adjudicated_span": 360,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082df998",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082df998__082df998.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x082e2c08",
+   "size": 298,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082e2c08__082e2c08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x082ec35c",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082ec35c__082ec35c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08302b14",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08302b14__08302b14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08303788",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08303788__08303788.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0830679c",
+   "size": 328,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0830679c__0830679c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08307954",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08307954__08307954.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833a774",
+   "size": 344,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833a774__0833a774.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833aac4",
+   "size": 390,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833aac4__0833aac4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833ac70",
+   "size": 366,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833ac70__0833ac70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833ae00",
+   "size": 126,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833ae00__0833ae00.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833af84",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833af84__0833af84.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833bf2c",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833bf2c__0833bf2c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833c750",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833c750__0833c750.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 11668,
+     "adjudicated_span": 120,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0833edd8",
+   "size": 200,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833edd8__0833edd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08342e1c",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08342e1c__08342e1c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08342ef8",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08342ef8__08342ef8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08345d64",
+   "size": 396,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08345d64__08345d64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08346004",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08346004__08346004.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08346e74",
+   "size": 136,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08346e74__08346e74.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08347bfc",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08347bfc__08347bfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x083487b0",
+   "size": 426,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083487b0__083487b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08348afc",
+   "size": 1022,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08348afc__08348afc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x083499f4",
+   "size": 2258,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083499f4__083499f4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0834bf0c",
+   "size": 344,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834bf0c__0834bf0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0834c1d8",
+   "size": 268,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834c1d8__0834c1d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08353e8c",
+   "size": 446,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08353e8c__08353e8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08354058",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08354058__08354058.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x083548f8",
+   "size": 396,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083548f8__083548f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08355af0",
+   "size": 188,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08355af0__08355af0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08356558",
+   "size": 718,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08356558__08356558.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x083570dc",
+   "size": 382,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083570dc__083570dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08358220",
+   "size": 266,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08358220__08358220.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08358614",
+   "size": 728,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08358614__08358614.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08358a10",
+   "size": 290,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08358a10__08358a10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x0835946a",
+   "size": 46,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0835946a__0835946a.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08359800",
+   "size": 176,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08359800__08359800.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0835caa8",
+   "size": 2560,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0835caa8__0835caa8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 594,
+     "adjudicated_span": 2560,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis",
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x0835f7b4",
+   "size": 116,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0835f7b4__0835f7b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08361790",
+   "size": 712,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361790__08361790.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  },
+  {
+   "address": "0x08361f18",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361f18__08361f18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08362084",
+   "size": 392,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08362084__08362084.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08362654",
+   "size": 84,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08362654__08362654.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + collapsed-location no-common-value diagnosis"
+   ]
+  },
+  {
+   "address": "0x08364830",
+   "size": 178,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08364830__08364830.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "gw_selection": [
+    "callret draws + not-entered diagnosis"
+   ]
+  }
+ ]
+}

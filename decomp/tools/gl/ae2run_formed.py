@@ -29,8 +29,11 @@ from ae2run_client import run_job, _spec_json  # noqa: E402
 
 def run_case_rs(orig, cand, addr, regs, image, pokes, case,
                 cap=40000, call_model=None, entry_apsr=None,
-                frame_relativize=False):
-    """run_case twin: -> (status, detail)."""
+                frame_relativize=False, call_model_cand=None):
+    """run_case twin: -> (status, detail). call_model_cand
+    (Task GW): the candidate-side call model (per-callsite
+    specs translated to the candidate's own callsites);
+    None = the shared call_model for both sides."""
     job = {
         "kind": "pair", "id": 1,
         "orig": bytes(orig).hex(), "cand": bytes(cand).hex(),
@@ -50,6 +53,11 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
             (k if isinstance(k, str) else f"0x{k:08x}"):
                 [_spec_json(s) for s in v]
             for k, v in call_model.items()}
+    if call_model_cand:
+        job["call_model_cand"] = {
+            (k if isinstance(k, str) else f"0x{k:08x}"):
+                [_spec_json(s) for s in v]
+            for k, v in call_model_cand.items()}
     r = run_job(job)
     if "error" in r:
         # The daemon surfaces Python's unguarded-write

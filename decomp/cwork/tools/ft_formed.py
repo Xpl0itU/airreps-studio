@@ -72,6 +72,7 @@ vb = _load("verify_band", "verify_band.py")
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS  # noqa: E402
 from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM  # noqa: E402
+from capstone.arm import ARM_INS_BL, ARM_INS_BLX  # noqa: E402
 
 MD = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
 MD.detail = True
@@ -892,6 +893,94 @@ FRAME_RELATIVIZE = False
 ENTRY_APSR = None
 
 
+# ------------------------------------------------------------ Task GW fix
+# M1_TRANSLATE (default True; the A/B control in
+# gw_m1_check turns it off): per-callsite ("site:") model
+# keys name call instructions in the ORIGINAL's layout.
+# The candidate is recompiled code whose callsites sit at
+# different addresses, so an untranslated site model
+# silently misses on the candidate side and the pair runs
+# under MISMATCHED environments — GW's first pool run
+# convicted this shape (100+ manufactured FAILs on
+# records that were zero-failure stays; RESULTS-GW).
+# _translate_model rebuilds the model for the candidate:
+# for each target, the original's callsites (ascending)
+# pair ordinally with the candidate's callsites to the
+# same target (ascending), and the spec list moves to the
+# candidate's callsite key. Per-target and "indirect"
+# keys are layout-invariant and copy verbatim. Unpaired
+# callsites on either side fall back to the per-target /
+# default model, exactly as an unmodelled site does on
+# the original side. The correspondence is declared in
+# every M1 promotion's proof header; a FAIL whose failing
+# case carries a site draw is inspected individually
+# before it is believed (the programme's
+# compare-environment discipline).
+M1_TRANSLATE = True
+
+_translate_cache = {}
+
+
+def _span_callsites(code, addr):
+    """{target: [site addresses ascending]} for BL/BLX
+    immediate calls in the span whose target lies outside
+    the span (only those are abstracted by the runner)."""
+    out = {}
+    lo, hi = addr, addr + len(code)
+    for ins in MD.disasm(code, addr):
+        if ins.id in (ARM_INS_BL, ARM_INS_BLX) and \
+                ins.operands and \
+                ins.operands[0].type == ARM_OP_IMM:
+            tgt = ins.operands[0].imm
+            if not (lo <= tgt < hi):
+                out.setdefault(tgt, []).append(ins.address)
+    return out
+
+
+def _translate_model(model, orig, cand, addr):
+    """The candidate-side twin of an M1 call_model (see
+    above). Returns None when the model carries no site
+    keys (nothing to translate)."""
+    site_keys = [k for k in model
+                 if isinstance(k, str) and
+                 k.startswith("site:")]
+    if not site_keys:
+        return None
+    # Only the callsite LISTS are cached (they depend on
+    # the byte images alone). The mapping itself depends
+    # on the model — GW's second pool run convicted a
+    # cache keyed without it: the first case's translated
+    # model was replayed for every later case of the
+    # record (RESULTS-GW).
+    cache_key = (hash(orig), hash(cand), addr)
+    if cache_key in _translate_cache:
+        o_sites, c_sites = _translate_cache[cache_key]
+    else:
+        o_sites = _span_callsites(orig, addr)
+        c_sites = _span_callsites(cand, addr)
+        _translate_cache[cache_key] = (o_sites, c_sites)
+    site_target = {}
+    for tgt, sites in o_sites.items():
+        for s in sites:
+            site_target[s] = tgt
+    out = {k: v for k, v in model.items()
+           if not (isinstance(k, str) and
+                   k.startswith("site:"))}
+    used = {}
+    for k in site_keys:
+        s = int(k[5:], 16)
+        tgt = site_target.get(s)
+        if tgt is None:
+            out[k] = model[k]
+            continue
+        idx = o_sites[tgt].index(s)
+        cs = c_sites.get(tgt, [])
+        if idx < len(cs):
+            out[f"site:0x{cs[idx]:08x}"] = model[k]
+            used.setdefault(tgt, set()).add(idx)
+    return out
+
+
 def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
              call_model=None):
     """-> (status, detail): pass / fail / skip (original
@@ -921,6 +1010,10 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
             "daemon layer raises naming the problem. "
             "Ground-truth harnesses set "
             "AE2RUN_GROUND_TRUTH=1.")
+    model_cand = None
+    if call_model and M1_TRANSLATE:
+        model_cand = _translate_model(call_model, orig, cand,
+                                      addr)
     if _os.environ.get("AE2RUN_CHAIN", "1") != "0":
         sys.path.insert(0, str(DECOMP / "tools" / "gl"))
         from ae2run_formed import run_case_rs
@@ -929,7 +1022,8 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
                                pokes, case, cap=cap,
                                call_model=call_model,
                                entry_apsr=ENTRY_APSR,
-                               frame_relativize=FRAME_RELATIVIZE)
+                               frame_relativize=FRAME_RELATIVIZE,
+                               call_model_cand=model_cand)
         except RuntimeError as e:
             # Task GU: an oversize formed scratch image
             # (> the 64 KB modelled VMA_SCRATCH window)
@@ -960,6 +1054,9 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     o, oerr, _ = ae2._run_vma(orig, addr, regs, image, case, **kw)
     if o is None:
         return "skip", oerr
+    if model_cand is not None:
+        kw = dict(kw)
+        kw["call_model"] = model_cand
     c, cerr, _ = ae2._run_vma(cand, addr, regs, image, case, **kw)
     if c is None:
         return "nonreturn", cerr
@@ -1929,7 +2026,8 @@ def _paths_to(pred, reached, target, maxdepth, maxpaths):
     return found
 
 
-def _joint_case(struct, assignments, regs0, img, gi=False):
+def _joint_case(struct, assignments, regs0, img, gi=False,
+                m1v=None):
     """Build the formed case for a solved joint assignment:
     -> (regs, image, pokes, call_model). gi=True (Task GI)
     additionally materialises: ('pv', base, delta) pointer
@@ -1938,7 +2036,14 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
     callsite, off, w, sgn) callret-object fields via a
     per-(target, callsite) return buffer seeded into the
     image plus a call_model entry; ('poke', addr, width)
-    absolute writes (global-array steering)."""
+    absolute writes (global-array steering). m1v (Task GW
+    additive fix): override for the M1 materialisation of
+    'r'/'R' locations in THIS build only — the joint loop
+    builds the per-target variant (m1v=False, the pre-GW
+    semantics) and the per-callsite variant (m1v=True) of
+    one assignment set and tries them in that order, so
+    M1 widens the search instead of replacing it."""
+    M1V = M1 if m1v is None else m1v
     scalar_overrides = {}
     nested_overrides = {}
     null_fields = set()
@@ -1966,7 +2071,7 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
         elif key[0] == "pa":
             regs[key[1]] = 0
         elif key[0] == "r":
-            if M1 and len(key) > 2 and key[2] is not None:
+            if M1V and len(key) > 2 and key[2] is not None:
                 # Task GW: steer this callsite's return
                 # only; a conflicting spec for the same
                 # site in one draw is unsolvable.
@@ -1998,7 +2103,7 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
             # callsites of one target may hold different
             # object fields in one draw; the sentinel then
             # only fires within one callsite's buffer.
-            site = key[2] if M1 else None
+            site = key[2] if M1V else None
             rk = (key[1], site) if site is not None \
                 else key[1]
             if rk not in rbuf:
@@ -2385,8 +2490,25 @@ def adjudicate(addr_s, prior, img, md):
                             B, "joint assignment already drawn")
                         continue
                     seen_specs.add(key)
-                    regs_j, image_j, pokes_j, cm_j = \
-                        _joint_case(struct, assignments, regs0, img)
+                    # Task GW additive M1: build the
+                    # per-target variant first (the pre-GW
+                    # materialisation — verdicts for draws
+                    # it wins are unchanged), then, when the
+                    # draw carries callee-return locations
+                    # and M1 is on, the per-callsite variant
+                    # as a second attempt on the same
+                    # assignment set. A fail on either
+                    # variant is a drawn case diverging
+                    # (record FAIL, as any steering fail);
+                    # the site variant is only reached when
+                    # the target variant did not pass-and-hit.
+                    variants = [_joint_case(struct, assignments,
+                                            regs0, img, m1v=False)]
+                    if M1 and any(k2[0] in ("r", "R")
+                                  for k2 in assignments):
+                        variants.append(_joint_case(
+                            struct, assignments, regs0, img,
+                            m1v=True))
                     parts = []
                     for k2, v2 in sorted(
                             assignments.items(),
@@ -2396,59 +2518,76 @@ def adjudicate(addr_s, prior, img, md):
                         else:
                             parts.append(f"{_loc_str(k2)}={v2:#x}")
                     name = f"joint@{B:08x}:" + ",".join(parts)
-                    idx_j = 20000 + joint_tries
-                    st, detail = run_case(orig, cand, addr, regs_j,
-                                          image_j, pokes_j, idx_j,
-                                          call_model=cm_j)
-                    joint_tries += 1
-                    entry = {"case": name, "status": st,
-                             "detail": detail, "joint": True,
-                             "target": f"0x{B:08x}",
-                             "assignments": {
-                                 _loc_str(k2): (
-                                     "NULL" if k2[0] in
-                                     ("null", "gn", "pa")
-                                     else f"{v2:#x}")
-                                 for k2, v2 in
-                                 assignments.items()}}
-                    results.append(entry)
-                    if st == "fail":
-                        fail_detail = (f"joint steering {name}: "
-                                       f"{detail}")
-                        break
-                    if st == "nonreturn":
-                        st2, detail2 = run_case(
+                    hit_b = False
+                    passed_any = False
+                    for vi, (regs_j, image_j, pokes_j,
+                             cm_j) in enumerate(variants):
+                        if regs_j is None:
+                            continue
+                        vname = name if vi == 0 else \
+                            name + " [per-callsite]"
+                        idx_j = 20000 + joint_tries
+                        st, detail = run_case(
                             orig, cand, addr, regs_j, image_j,
-                            pokes_j, idx_j, cap=300000,
-                            call_model=cm_j)
-                        if st2 == "nonreturn":
+                            pokes_j, idx_j, call_model=cm_j)
+                        joint_tries += 1
+                        entry = {"case": vname, "status": st,
+                                 "detail": detail, "joint": True,
+                                 "target": f"0x{B:08x}",
+                                 "assignments": {
+                                     _loc_str(k2): (
+                                         "NULL" if k2[0] in
+                                         ("null", "gn", "pa")
+                                         else f"{v2:#x}")
+                                     for k2, v2 in
+                                     assignments.items()}}
+                        results.append(entry)
+                        if st == "fail":
                             fail_detail = (
-                                f"joint steering {name}: "
-                                f"candidate did not return at "
-                                f"cap 300000")
+                                f"joint steering {vname}: "
+                                f"{detail}")
                             break
-                        st = st2
-                        entry["status"] = st
-                    if st == "pass":
-                        comparable += 1
-                        vb._run_cov(orig, addr, regs_j, image_j,
-                                    idx_j, False, hit,
-                                    pokes=pokes_j,
-                                    call_model=cm_j)
-                        covered = covered_now()
-                        progressed = True
-                        if B not in covered:
-                            attempted[B] = "joint case " \
-                                "satisfied its derived " \
-                                "predicates and passed, but " \
-                                "the target block was not " \
-                                "entered — a further condition " \
-                                "on the path is not modelled"
+                        if st == "nonreturn":
+                            st2, detail2 = run_case(
+                                orig, cand, addr, regs_j,
+                                image_j, pokes_j, idx_j,
+                                cap=300000, call_model=cm_j)
+                            if st2 == "nonreturn":
+                                fail_detail = (
+                                    f"joint steering {vname}: "
+                                    f"candidate did not return "
+                                    f"at cap 300000")
+                                break
+                            st = st2
+                            entry["status"] = st
+                        if st == "pass":
+                            passed_any = True
+                            comparable += 1
+                            vb._run_cov(orig, addr, regs_j,
+                                        image_j, idx_j, False,
+                                        hit, pokes=pokes_j,
+                                        call_model=cm_j)
+                            covered = covered_now()
+                            progressed = True
+                            if B in covered:
+                                hit_b = True
+                                break
+                            attempted[B] = \
+                                "joint case satisfied its " \
+                                "derived predicates and " \
+                                "passed, but the target block " \
+                                "was not entered — a further " \
+                                "condition on the path is " \
+                                "not modelled"
+                        else:
+                            attempted[B] = \
+                                "joint assignment drawn but " \
+                                "the original does not " \
+                                "complete on it (not " \
+                                "completable under the full " \
+                                "contract)"
+                    if fail_detail is not None or passed_any:
                         break
-                    attempted[B] = "joint assignment drawn " \
-                        "but the original does not complete " \
-                        "on it (not completable under the " \
-                        "full contract)"
             if not progressed:
                 break
         for b in sorted(fn_blocks):
