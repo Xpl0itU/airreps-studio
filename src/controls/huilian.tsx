@@ -18,6 +18,7 @@ import type { MessageKey } from "../i18n";
 import type { IconType } from "../components/ui";
 import { GestureMap, type Gesture, type Side } from "./GestureMap";
 import { HearingHelp } from "./HearingHelp";
+import { gestureHoldings } from "./holdings";
 import { noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
@@ -66,7 +67,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
     control: {
       kind: "switch",
       checked: settings[field],
-      set: (on) => void write(key, { [field]: on }, (hl) => send(hl, on)),
+      set: (on) => write(key, { [field]: on }, (hl) => send(hl, on)),
     },
   });
 
@@ -128,7 +129,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
         control: choice(
           modes,
           settings.noiseMode,
-          (m) => void write("hlNoise", { noiseMode: m }, (hl) => hl.setNoiseMode(m)),
+          (m) => write("hlNoise", { noiseMode: m }, (hl) => hl.setNoiseMode(m)),
           { tall: true },
         ),
         card: true,
@@ -188,6 +189,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       tech: "0x6A–0x6D",
       value: gestures.every((g) => g.left !== null && g.right !== null) ? "" : null,
       control: { kind: "custom", body: <GestureMap key={session.id} gestures={gestures} /> },
+      holds: gestureHoldings(gestures),
       below: <p className="text-[13px] leading-snug text-ink-3">{t("controls.remapCaveat")}</p>,
       card: true,
     },
@@ -231,7 +233,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       ["fixed", "controls.htFixed"],
     ]);
     const set = (m: (typeof modes)[number]["value"]) =>
-      void write("hlSpatial", { spatialMode: m }, (hl) => hl.setSpatialMode(m));
+      write("hlSpatial", { spatialMode: m }, (hl) => hl.setSpatialMode(m));
     items.push({
       id: "spatial",
       key: "hlSpatial",

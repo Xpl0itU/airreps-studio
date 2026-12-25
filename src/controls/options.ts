@@ -16,11 +16,14 @@ export type NoiseMode = keyof typeof NOISE_MODES;
 export const noiseModes = <M extends NoiseMode>(t: ControlsApi["t"], modes: readonly M[]): SegOption<M>[] =>
   modes.map((value) => ({ value, label: t(NOISE_MODES[value][0]), icon: NOISE_MODES[value][1] }));
 
+/** An option that still knows which text it is: that is the same in every family and language. */
+export type KeyedOption<T extends string | number> = SegOption<T> & { key: MessageKey };
+
 /** Options from a table of value and text. */
 export const options = <T extends string | number>(
   t: ControlsApi["t"],
   table: ReadonlyArray<readonly [T, MessageKey]>,
-): SegOption<T>[] => table.map(([value, key]) => ({ value, label: t(key) }));
+): KeyedOption<T>[] => table.map(([value, key]) => ({ value, label: t(key), key }));
 
 export const onOff = (t: ControlsApi["t"], on: boolean | null): string | null =>
   on === null ? null : t(on ? "controls2.on" : "common.off");

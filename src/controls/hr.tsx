@@ -25,15 +25,16 @@ import type { MessageKey } from "../i18n";
 import { useI18n } from "../i18n";
 import type { IconType } from "../components/ui";
 import { cx } from "../util";
-import { GestureMap, type Side } from "./GestureMap";
-import { DeviceSlider, SidePair } from "./SidePair";
+import { GestureMap, type Gesture, type Side } from "./GestureMap";
+import { DeviceSlider, SidePair, type SideChange } from "./SidePair";
+import { gestureHoldings, levels } from "./holdings";
 import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
 import { hrWriter, type ControlsApi } from "./writers";
 
 /** Pro stems: what a long press does (`EarKeyActivity.java`). 5 is "change the noise mode". */
-const NOISE_ACTION = 5;
+export const NOISE_ACTION = 5;
 const HOLD = [
   [NOISE_ACTION, "controls2.gesture.changeNoise"],
   [1, "controls.actVoiceControl"],
@@ -100,6 +101,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
   const { settings, info } = session;
   const write = hrWriter(api);
   const percent = (v: number) => t("controls2.percent", { value: v });
+  const range = { min: 0, max: 100, format: percent };
 
   const toggle = (
     id: string,
@@ -121,7 +123,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
     control: {
       kind: "switch",
       checked: settings[field],
-      set: (on) => void write(key, { [field]: on }, (hr) => send(hr, on)),
+      set: (on) => write(key, { [field]: on }, (hr) => send(hr, on)),
     },
   });
 
@@ -130,7 +132,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
   if (info.supportsAnc) {
     const modes = noiseModes(t, ["off", "anc", "transparency", "adaptive"]);
     const setMode = (m: HrAncMode) =>
-      void write(
+      write(
         "hrAnc",
         { ancMode: m },
         async (hr) => {
@@ -155,6 +157,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       send: (hr: HrClient, v: number) => Promise<Partial<HrSettings> | null>,
     ): ControlItem => {
       const stored = settings[field];
+      const set = (v: number) => write(key, { [field]: v }, (hr) => send(hr, v));
       return {
         id,
         key,
@@ -170,16 +173,15 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
           body: stored !== null && (
             <DeviceSlider
               key={session.id}
+              {...range}
               label={t(titleKey)}
-              min={0}
-              max={100}
               stored={stored}
               ends={[t(ends[0]), t(ends[1])]}
-              format={percent}
-              write={(v) => write(key, { [field]: v }, (hr) => send(hr, v))}
+              write={set}
             />
           ),
         },
+        holds: [levels({ id, title: t(titleKey) }, stored === null ? null : [stored], range, ({ left }) => set(left!))],
       };
     };
     items.push(
@@ -227,6 +229,23 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
   const mapped = keyLeft !== null && keyRight !== null && ancCycleMask !== null;
   // On pairs without noise modes a long press has nothing to choose from.
   if (info.isTapLayout || info.supportsAnc) {
+    const gesture: Gesture<number> = {
+      id: "main",
+      pattern: info.isTapLayout ? 2 : "hold",
+      title: t(info.isTapLayout ? "controls2.gesture.tapTwice" : "controls.pressHold"),
+      options: options<number>(t, info.isTapLayout ? DOUBLE_TAP : HOLD),
+      left: mapped ? keyLeft : null,
+      right: mapped ? keyRight : null,
+      busy: Boolean(studio.pending.hrKeyL || studio.pending.hrKeyR || studio.pending.hrKeyMask),
+      set: (side: Side, v) =>
+        write(
+          `hrKey${side}`,
+          side === "L" ? { keyLeft: v } : { keyRight: v },
+          (hr, now) =>
+            hr.setKeyMapping(side === "L" ? v : now.keyLeft!, side === "R" ? v : now.keyRight!, now.ancCycleMask!),
+          { mark: "gestures" },
+        ),
+    };
     items.push({
       id: "gestures",
       key: "gestures",
@@ -237,41 +256,19 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       tech: "AT+CI",
       value: mapped ? "" : null,
       busyWith: "hrKeyMask",
-      control: {
-        kind: "custom",
-        body: (
-          <GestureMap
-            key={session.id}
-            gestures={[
-              {
-                id: "main",
-                pattern: info.isTapLayout ? 2 : "hold",
-                title: t(info.isTapLayout ? "controls2.gesture.tapTwice" : "controls.pressHold"),
-                options: options<number>(t, info.isTapLayout ? DOUBLE_TAP : HOLD),
-                left: mapped ? keyLeft : null,
-                right: mapped ? keyRight : null,
-                busy: Boolean(studio.pending.hrKeyL || studio.pending.hrKeyR || studio.pending.hrKeyMask),
-                set: (side: Side, v) =>
-                  write(
-                    `hrKey${side}`,
-                    side === "L" ? { keyLeft: v } : { keyRight: v },
-                    (hr, now) =>
-                      hr.setKeyMapping(
-                        side === "L" ? v : now.keyLeft!,
-                        side === "R" ? v : now.keyRight!,
-                        now.ancCycleMask!,
-                      ),
-                    { mark: "gestures" },
-                  ),
-              },
-            ]}
-          />
-        ),
-      },
+      control: { kind: "custom", body: <GestureMap key={session.id} gestures={[gesture]} /> },
+      holds: gestureHoldings([gesture]),
       card: true,
     });
   }
   if (mapped && !info.isTapLayout && info.supportsAnc && (keyLeft === NOISE_ACTION || keyRight === NOISE_ACTION)) {
+    const inCycle = (mask: number) =>
+      noiseModes(t, ["off", "anc", "transparency", "adaptive"])
+        .filter((m) => decodeAncCycleMask(mask)[m.value])
+        .map((m) => m.label)
+        .join(", ");
+    const setCycle = (mask: number) =>
+      write("hrKeyMask", { ancCycleMask: mask }, (hr, now) => hr.setKeyMapping(now.keyLeft!, now.keyRight!, mask));
     items.push({
       id: "holdCycle",
       key: "hrKeyMask",
@@ -282,28 +279,29 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       help: t("extras.hrCycleDesc"),
       keywordsKey: "controls2.find.gestures",
       tech: "AT+CI",
-      value: noiseModes(t, ["off", "anc", "transparency", "adaptive"])
-        .filter((m) => decodeAncCycleMask(ancCycleMask)[m.value])
-        .map((m) => m.label)
-        .join(", "),
-      control: {
-        kind: "custom",
-        body: (
-          <HoldCycle
-            mask={ancCycleMask}
-            onChange={(mask) =>
-              void write("hrKeyMask", { ancCycleMask: mask }, (hr, now) =>
-                hr.setKeyMapping(now.keyLeft!, now.keyRight!, mask),
-              )
-            }
-          />
+      value: inCycle(ancCycleMask),
+      control: { kind: "custom", body: <HoldCycle mask={ancCycleMask} onChange={(mask) => void setCycle(mask)} /> },
+      // Four modes, one bit each. At least one has to stay.
+      holds: [
+        levels({ id: "holdCycle", title: t("extras.hrCycleModes") }, [ancCycleMask], { min: 1, max: 15, format: inCycle }, ({ left }) =>
+          setCycle(left!),
         ),
-      },
+      ],
       card: true,
     });
   }
   const { pressSensitivityLeft: pressL, pressSensitivityRight: pressR } = settings;
   const pressTitle = info.isTapLayout ? "extras.hrTapSens" : "controls.pressSensTiming";
+  const setPress = ({ left, right }: SideChange) =>
+    write(
+      "hrPress",
+      {
+        ...(left !== undefined && { pressSensitivityLeft: left }),
+        ...(right !== undefined && { pressSensitivityRight: right }),
+      },
+      // One command holds both sides, so the other one is sent along as it is.
+      (hr, now) => hr.setPressSensitivity(left ?? now.pressSensitivityLeft!, right ?? now.pressSensitivityRight!),
+    );
   items.push({
     id: "pressStrength",
     key: "hrPress",
@@ -319,27 +317,18 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       body: pressL !== null && pressR !== null && (
         <SidePair
           key={session.id}
+          {...range}
           label={t(pressTitle)}
           left={pressL}
           right={pressR}
-          min={0}
-          max={100}
           ends={[t("controls.firm"), t("controls.light")]}
-          format={percent}
-          write={({ left, right }) =>
-            write(
-              "hrPress",
-              {
-                ...(left !== undefined && { pressSensitivityLeft: left }),
-                ...(right !== undefined && { pressSensitivityRight: right }),
-              },
-              // One command holds both sides, so the other one is sent along as it is.
-              (hr, now) => hr.setPressSensitivity(left ?? now.pressSensitivityLeft!, right ?? now.pressSensitivityRight!),
-            )
-          }
+          write={setPress}
         />
       ),
     },
+    holds: [
+      levels({ id: "pressStrength", title: t(pressTitle) }, pressL === null || pressR === null ? null : [pressL, pressR], range, setPress),
+    ],
     card: true,
   });
 
@@ -380,7 +369,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
         writeOnly: true,
         disabled: settings.headGestures === false,
         control: choice(accept, settings.headGestureAccept, (action) =>
-          void write("hrHeadAction", { headGestureAccept: action }, (hr) => hr.setHeadGestureAccept(action)),
+          write("hrHeadAction", { headGestureAccept: action }, (hr) => hr.setHeadGestureAccept(action)),
         ),
       },
     );

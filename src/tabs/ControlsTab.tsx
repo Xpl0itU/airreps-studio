@@ -9,6 +9,9 @@ import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from ".
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
+import { SETUPS_PAGE } from "../setups/entry";
+import { SetupsPage } from "../setups/SetupsPage";
+import { useReadySetups } from "../setups/useSetups";
 import { useMediaQuery } from "../useMediaQuery";
 import { cx } from "../util";
 
@@ -116,21 +119,21 @@ function SearchField({ query, onChange }: { query: string; onChange: (q: string)
   );
 }
 
-type Page = ControlGroup & { items: ControlItem[] };
+/** Setups are a page without settings of its own. */
+type Page = (ControlGroup | typeof SETUPS_PAGE) & { items: ControlItem[] };
 type Found = Page | (typeof OTHER_SECTIONS)[number] | ControlItem;
 
 /** A page and a setting on it may have the same id. */
 const resultId = (found: Found) => `controls-found-${"items" in found ? "page-" : ""}${found.id}`;
 
-/** The first settings of a page, by name. */
+/** The first settings or setups of a page, by name. */
 function usePageSummary() {
   const { t } = useI18n();
-  return (page: Page) =>
-    page.items
-      .filter((i) => !i.minor)
-      .slice(0, 2)
-      .map((i) => t(i.titleKey))
-      .join(" · ");
+  const setups = useReadySetups();
+  return (page: Page) => {
+    const names = page.id === SETUPS_PAGE.id ? setups.slice(0, 3) : page.items.filter((i) => !i.minor).slice(0, 2);
+    return names.map((i) => t(i.titleKey)).join(" · ");
+  };
 }
 
 function Results({ found, onPick }: { found: Found[]; onPick: (found: Found) => void }) {
@@ -163,7 +166,7 @@ function Results({ found, onPick }: { found: Found[]; onPick: (found: Found) => 
 }
 
 /** The one setting of a page worth showing in the list. */
-const PAGE_VALUE: Partial<Record<ControlGroup["id"], string>> = { noise: "noise", devices: "popup" };
+const PAGE_VALUE: Partial<Record<Page["id"], string>> = { noise: "noise", devices: "popup" };
 
 function usePageValue(wide: boolean) {
   const { t } = useI18n();
@@ -206,6 +209,7 @@ function UnreadNotice() {
 }
 
 function PageBody({ page, found }: { page: Page; found: string | null }) {
+  if (page.id === SETUPS_PAGE.id) return <SetupsPage />;
   return (
     <>
       {page.items.some(isUnread) && <UnreadNotice />}
@@ -233,14 +237,17 @@ export function ControlsTab() {
   const summary = usePageSummary();
   useKeepFocus(".subpage");
 
+  const hasSetups = useReadySetups().length > 0;
   const pages = useMemo<Page[]>(
-    () =>
-      CONTROL_GROUPS.map((g) => ({ ...g, items: items.filter((i) => i.group === g.id) })).filter(
+    () => [
+      ...(hasSetups ? [{ ...SETUPS_PAGE, items: [] }] : []),
+      ...CONTROL_GROUPS.map((g) => ({ ...g, items: items.filter((i) => i.group === g.id) })).filter(
         (g) => g.items.length > 0,
       ),
-    [items],
+    ],
+    [items, hasSetups],
   );
-  const open = pages.find((p) => p.id === section) ?? (wide ? pages[0] : undefined);
+  const open = pages.find((p) => p.id === section) ?? (wide ? pages.find((p) => p.items.length > 0) : undefined);
   const pressed = useFocusOnReturn(open?.id);
   if (!session) return null;
 
@@ -258,13 +265,23 @@ export function ControlsTab() {
   if (!wide) {
     if (open) {
       return (
-        <Subpage title={t(open.titleKey)} intro={open.introKey && t(open.introKey)} onBack={goUp} backLabel={t("tabs.controls")}>
+        <Subpage
+          title={t(open.titleKey)}
+          intro={open.introKey && t(open.introKey)}
+          onBack={goUp}
+          // Setups are opened from Home as well.
+          backLabel={open.id === SETUPS_PAGE.id ? t("common.back") : t("tabs.controls")}
+        >
           <PageBody page={open} found={found} />
         </Subpage>
       );
     }
-    const main = pages.filter((p) => p.id !== "expert");
-    const expert = pages.filter((p) => p.id === "expert");
+    // Setups and expert settings have a card of their own, before and after the rest.
+    const cards = [
+      pages.filter((p) => p.id === "setups"),
+      pages.filter((p) => p.id !== "setups" && p.id !== "expert"),
+      pages.filter((p) => p.id === "expert"),
+    ];
     return (
       <div className="grid grid-cols-1 gap-3 sm:gap-5">
         <h1 className="text-[20px] leading-tight font-semibold tracking-[-0.025em]">{t("tabs.controls")}</h1>
@@ -272,7 +289,7 @@ export function ControlsTab() {
         {results ? (
           <Results found={results} onPick={pick} />
         ) : (
-          [main, expert]
+          cards
             .filter((list) => list.length > 0)
             .map((list) => (
               <ListCard key={list[0].id}>

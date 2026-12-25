@@ -37,12 +37,13 @@ const TYPES: BandFilterType[] = ["peaking", "lowshelf", "highshelf"];
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-function toBase64Url(text: string): string {
+export function toBase64Url(text: string): string {
   const binary = Array.from(new TextEncoder().encode(text), (b) => String.fromCharCode(b)).join("");
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromBase64(code: string): string {
+/** Reads both alphabets. Throws when it is not the code of a text. */
+export function fromBase64(code: string): string {
   const binary = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
   return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
 }

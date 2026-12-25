@@ -20,7 +20,6 @@ import { useStoredName } from "./identityWrites";
 import { isUnknownModel, modelLabel } from "./modelLabel";
 import { NamePage } from "./NamePage";
 import { DEVICE_PAGES, devicePageGroups, iphoneCheckProject, readDevicePage, type DevicePageId } from "./pages";
-import { PairArt } from "./PairArt";
 import { MAKER_KEYS } from "./qcCardContent";
 import { RestoreIdentityNotice } from "./RestoreIdentityNotice";
 import { SerialPage } from "./SerialPage";
@@ -73,9 +72,14 @@ function DeviceHeader({ session }: { session: Session }) {
   const unknown = isUnknownModel(view);
   return (
     <section className="card flex items-center gap-4 p-4 sm:gap-5 sm:p-5">
-      <span className="grid w-[112px] flex-none place-items-center">
-        <PairArt view={view} height={78} />
-      </span>
+      <img
+        src={view.image}
+        alt=""
+        width={96}
+        height={96}
+        draggable={false}
+        className="size-24 flex-none object-contain drop-shadow-[0_8px_16px_rgb(0_0_0/0.5)] select-none"
+      />
       <div className="min-w-0 flex-1">
         <h1 className="text-[17px] leading-snug font-semibold tracking-[-0.02em] text-balance">{modelLabel(view, t)}</h1>
         <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{t(MAKER_KEYS[session.chipset])}</p>

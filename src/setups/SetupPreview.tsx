@@ -1,0 +1,245 @@
+import { useId, useState, type ReactNode } from "react";
+import { Bluetooth, BookmarkPlus, CircleCheck, Copy } from "lucide-react";
+import { Button, Spinner } from "../components/ui";
+import { useI18n } from "../i18n";
+import { textOf } from "../lib/say";
+import { isIosHost, useSession } from "../session";
+import { copyLink } from "../sound/share";
+import { ChangeText } from "./ChangeText";
+import { encodeSetup, type NamedValues } from "./code";
+import { keepSetup, MAX_MY_SETUPS } from "./library";
+import { setupLink } from "./link";
+import { chosen, planFor, type Change } from "./plan";
+import { readyById } from "./ready";
+import { apply } from "./run";
+import { idsOf, kindOf, type Setting, type SettingId } from "./settings";
+import { SheetFooter } from "./SheetFooter";
+import { closeSetup, waiting, type Source } from "./state";
+import { useEarbuds, type Setup } from "./useSetups";
+
+function Part({ title, help, children }: { title: string; help?: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section aria-labelledby={id} className="mt-5">
+      <h3 id={id} className="text-[15px] font-semibold">
+        {title}
+      </h3>
+      {help && <p className="mt-1 text-[13px] leading-snug text-ink-3">{help}</p>}
+      <ul className="mt-1 divide-y divide-line">{children}</ul>
+    </section>
+  );
+}
+
+/** Keeps a shared setup without applying it. */
+function KeepButton({ setup }: { setup: NamedValues }) {
+  const { t } = useI18n();
+  const { toast } = useSession();
+  const [kept, setKept] = useState<string | null>(null);
+  if (kept) {
+    return (
+      <p role="status" className="flex min-h-11 items-center gap-2 text-[13.5px] text-ink-2">
+        <CircleCheck size={16} aria-hidden className="flex-none text-ok" />
+        <span className="min-w-0 wrap-anywhere">{t("setups.kept", { name: kept })}</span>
+      </p>
+    );
+  }
+  const keep = () => {
+    const name = keepSetup(setup);
+    if (name) setKept(name);
+    else toast({ tone: "warning", title: t("setups.full", { max: MAX_MY_SETUPS }) });
+  };
+  return (
+    <Button icon={BookmarkPlus} className="btn-wrap !min-h-11 w-full" onClick={keep}>
+      {t("setups.keep")}
+    </Button>
+  );
+}
+
+/** A link that is cut off, or from a version that knows more. */
+export function BrokenSetup({ error }: { error: unknown }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex min-h-full flex-col">
+      <p role="alert" className="mb-5 text-[14px] leading-relaxed text-ink-2">
+        {textOf(t, error)}
+      </p>
+      <SheetFooter>
+        <Button className="!h-12 w-full" onClick={closeSetup}>
+          {t("common.close")}
+        </Button>
+      </SheetFooter>
+    </div>
+  );
+}
+
+/** Without earbuds nobody can say what would change, only what the setup is about. */
+export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }) {
+  const { t } = useI18n();
+  const { bleSupport, setTab, toast } = useSession();
+  const { name, values } = setup;
+  const connect = () => {
+    waiting.set(source);
+    closeSetup();
+    setTab("home");
+  };
+  return (
+    <div className="flex min-h-full flex-col">
+      <p className="text-[14px] leading-relaxed text-ink-2">{setup.about}</p>
+      <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{t("setups.sharedOffline")}</p>
+      {values && isIosHost() && !bleSupport.supported && (
+        <div className="notice notice-info mt-3 flex-wrap items-center">
+          <span className="min-w-0 basis-52 grow">{t("sound.incomingIphone")}</span>
+          <Button icon={Copy} className="!h-10" onClick={() => void copyLink(setupLink(encodeSetup({ name, values })), t, toast)}>
+            {t("sound.copyLink")}
+          </Button>
+        </div>
+      )}
+      {values && (
+        <Part title={t("setups.sets")}>
+          {idsOf(values).map((id) => (
+            <li key={id} className="py-2.5 text-[14px] leading-snug">
+              {t(kindOf(id).titleKey)}
+            </li>
+          ))}
+        </Part>
+      )}
+      <div className="h-5" />
+      <SheetFooter>
+        <div className="grid gap-2">
+          <Button variant="primary" icon={Bluetooth} className="btn-wrap !min-h-12" onClick={connect}>
+            {t("connect.connectEarbuds")}
+          </Button>
+          {source.kind === "link" && values && <KeepButton setup={{ name, values }} />}
+        </div>
+      </SheetFooter>
+    </div>
+  );
+}
+
+export function AskingEarbuds() {
+  const { t } = useI18n();
+  return (
+    <p role="status" className="flex min-h-24 items-center justify-center gap-2.5 text-[14px] text-ink-3">
+      <Spinner /> {t("common.reading")}
+    </p>
+  );
+}
+
+function ChangeRow({
+  change,
+  why,
+  on,
+  locked,
+  onToggle,
+}: {
+  change: Change;
+  why: string | null;
+  on: boolean;
+  /** Does nothing, because the switch it needs is not ticked. */
+  locked: boolean;
+  onToggle: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <li>
+      <label className="flex min-h-14 cursor-pointer items-start gap-3 py-3 has-disabled:cursor-default has-disabled:opacity-50">
+        <input
+          type="checkbox"
+          className="mt-px size-[18px] flex-none accent-coral"
+          checked={on && !locked}
+          disabled={locked}
+          onChange={onToggle}
+        />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14.5px] leading-tight font-medium">{change.title}</span>
+          <ChangeText lines={change.lines} />
+          {why && <span className="mt-1 block text-[13px] leading-snug text-ink-3">{why}</span>}
+          {!change.from && <span className="mt-1 block text-[13px] leading-snug text-warn">{t("setups.noUndo")}</span>}
+        </span>
+      </label>
+    </li>
+  );
+}
+
+/** What a setup would change on this pair. Writes nothing until Apply is pressed. */
+export function SetupPreview({ setup, source, settings }: { setup: Setup; source: Source; settings: Setting[] }) {
+  const { t } = useI18n();
+  const earbuds = useEarbuds();
+  const [off, setOff] = useState<ReadonlySet<SettingId>>(new Set());
+  const { name, values } = setup;
+  if (!values) return null;
+  const { changes, same, leftOut } = planFor(t, values, settings);
+  const picked = chosen(changes, off);
+  const wishes = source.kind === "ready" ? readyById(source.id).wishes : [];
+  const why = (id: SettingId) => {
+    const wish = wishes.find((w) => w.id === id);
+    return wish ? t(wish.whyKey) : null;
+  };
+  const toggle = (id: SettingId) => {
+    const next = new Set(off);
+    if (!next.delete(id)) next.add(id);
+    setOff(next);
+  };
+  return (
+    <div className="flex min-h-full flex-col">
+      {setup.about && <p className="text-[14px] leading-relaxed text-ink-2">{setup.about}</p>}
+      {changes.length > 0 ? (
+        <Part title={t("setups.changes")} help={t("setups.changesHelp")}>
+          {changes.map((c) => (
+            <ChangeRow
+              key={c.id}
+              change={c}
+              why={why(c.id)}
+              on={!off.has(c.id)}
+              locked={c.needs !== null && off.has(c.needs)}
+              onToggle={() => toggle(c.id)}
+            />
+          ))}
+        </Part>
+      ) : (
+        <p className="notice notice-ok mt-4">{t(same.length ? "setups.nothingToDo" : "setups.nothingHere")}</p>
+      )}
+      {leftOut.length > 0 && (
+        <Part title={t("setups.leftOut")}>
+          {leftOut.map((l) => (
+            <li key={l.id} className="py-2.5">
+              <span className="block text-[14px] leading-snug text-ink-2">{l.title}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{l.why}</span>
+            </li>
+          ))}
+        </Part>
+      )}
+      {same.length > 0 && (
+        <Part title={t("setups.same")}>
+          {same.map((s) => (
+            <li key={s.id} className="flex items-baseline justify-between gap-4 py-2.5 text-[14px] leading-snug">
+              <span className="min-w-0 text-ink-2">{s.title}</span>
+              <span className="max-w-[55%] text-end text-[13px] text-ink-3">{s.text}</span>
+            </li>
+          ))}
+        </Part>
+      )}
+      <div className="h-5" />
+      <SheetFooter>
+        {changes.length > 0 && <p className="mb-3 text-[13px] leading-snug text-ink-3">{t("setups.applyHint")}</p>}
+        <div className="grid gap-2">
+          {changes.length > 0 ? (
+            <Button
+              variant="primary"
+              className="!h-12"
+              disabled={!picked.length}
+              onClick={() => earbuds && void apply(earbuds, name, picked)}
+            >
+              {t("setups.apply")}
+            </Button>
+          ) : (
+            <Button className="!h-12" onClick={closeSetup}>
+              {t("common.close")}
+            </Button>
+          )}
+          {source.kind === "link" && <KeepButton setup={{ name, values }} />}
+        </div>
+      </SheetFooter>
+    </div>
+  );
+}

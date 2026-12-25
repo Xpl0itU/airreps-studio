@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Segmented, type SelectOption } from "../components/ui";
+import { Segmented } from "../components/ui";
 import { useI18n } from "../i18n";
+import type { KeyedOption } from "./options";
 import { WrapSelect } from "./WrapSelect";
 
 export type Side = "L" | "R";
@@ -10,7 +11,7 @@ export interface Gesture<T extends string | number> {
   /** How often to press; "hold" is one long press. */
   pattern: 2 | 3 | 5 | "hold";
   title: string;
-  options: ReadonlyArray<SelectOption<T>>;
+  options: ReadonlyArray<KeyedOption<T>>;
   left: T | null;
   right: T | null;
   busy: boolean;

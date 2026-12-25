@@ -1,0 +1,468 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Locator, Page } from "playwright-core";
+import { encodeSetup } from "../src/setups/code";
+import { connected, openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions, type Studio } from "./harness";
+import { atRest, problems } from "./layout";
+
+beforeAll(startBrowser);
+afterAll(stopBrowser);
+
+const READY = ["Commute", "Gym", "Sleep", "Calls", "Quiet home"];
+const OPEN_SHEET = "[role=dialog][data-open=true]";
+
+const sheet = (page: Page) => page.locator(OPEN_SHEET);
+const press = (page: Page, name: string | RegExp) => sheet(page).getByRole("button", { name }).click();
+const says = (page: Page, text: string | RegExp) => sheet(page).getByText(text).waitFor();
+const closeSheet = (page: Page) => sheet(page).locator(".btn", { hasText: "Close" }).click();
+const pick = (page: Page, name: string) => page.locator("main button.list-row").filter({ hasText: name }).click();
+const gone = (page: Page) => sheet(page).waitFor({ state: "detached" });
+const linkTo = (page: Page, code: string) => `${new URL(page.url()).origin}/?demo=tb#setup=${code}`;
+
+/** The changes in the sheet: what is set, on which earbud, from what to what. */
+const changes = (page: Page) =>
+  sheet(page)
+    .locator("label:has(input[type=checkbox])")
+    .evaluateAll((rows) =>
+      rows.flatMap((row) => {
+        const [title, lines] = row.querySelectorAll<HTMLElement>(":scope > span > span");
+        return [...lines.children].map((line) => {
+          const [from, to] = [...line.querySelectorAll("[aria-hidden] > span")].map((s) => s.textContent!);
+          const side = line.children.length > 2 ? line.children[0].textContent! : null;
+          return { title: title.textContent!, side, from, to };
+        });
+      }),
+    );
+
+/** Every setting on the pages of Controls, with what its control shows. */
+async function controls(page: Page): Promise<Record<string, string>> {
+  const read = (side: string) =>
+    page.evaluate((side) => {
+      const name = (el: Element) =>
+        el.getAttribute("aria-label") ?? document.getElementById(el.getAttribute("aria-labelledby") ?? "")?.textContent ?? "";
+      const all = <E extends Element>(of: string, value: (el: E) => string | null | undefined) =>
+        [...document.querySelectorAll<E>(`main .setting-item ${of}`)].map((el) => [name(el), value(el) ?? ""]);
+      return [
+        ...all("[role=switch]", (el) => (el.getAttribute("aria-checked") === "true" ? "On" : "Off")),
+        ...all("[role=radiogroup]", (el) => el.querySelector("[aria-checked=true]")?.textContent),
+        ...all<HTMLInputElement>("input[type=range]", (el) => el.value),
+        ...all<HTMLSelectElement>("select", (el) => el.selectedOptions[0]?.textContent).map(([n, v]) => [`${n}, ${side}`, v]),
+      ].filter(([n]) => n !== "Which earbud");
+    }, side);
+  const shown: string[][] = [];
+  const pages = page.locator("main .side-link").filter({ hasNotText: "Setups" });
+  await pages.first().waitFor();
+  for (let i = 0; i < (await pages.count()); i++) {
+    await pages.nth(i).click();
+    await page.locator("main .setting-item").first().waitFor();
+    // Some are asked for when their page opens.
+    await expect.poll(() => page.locator("main .setting-item .spin").count()).toBe(0);
+    const sides = page.getByRole("radiogroup", { name: "Which earbud" });
+    for (const side of (await sides.count()) ? ["Left", "Right"] : [""]) {
+      if (side) await sides.getByRole("radio", { name: side }).click();
+      shown.push(...(await read(side)));
+    }
+  }
+  return Object.fromEntries(shown);
+}
+
+const toSetups = (page: Page) => page.locator("main .side-link").filter({ hasText: "Setups" }).click();
+
+/** Demo HR earbuds that don't answer one command. The app has no switch for that. */
+async function openDeaf(command: string, opts: OpenOptions = {}): Promise<Studio> {
+  const studio = await openStudio(opts);
+  const { page } = studio;
+  let found = 0;
+  await page.context().route("**/assets/*.js", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/"dropReplyFor",\s*null/g, () => {
+      found++;
+      return `"dropReplyFor","${command}"`;
+    });
+    await route.fulfill({ response, body });
+  });
+  await page.goto(`${new URL(page.url()).origin}/?demo=hr&tab=controls&section=setups`, { waitUntil: "load" });
+  await connected(page).waitFor({ timeout: 20_000 });
+  expect(found, '"dropReplyFor" in the built app').toBeGreaterThan(0);
+  return studio;
+}
+
+describe.each(["tb", "huilian", "hr"] as const satisfies readonly Demo[])("a ready-made setup on %s", (demo) => {
+  it("writes exactly what it showed, and undo returns every value", { timeout: 240_000 }, async () => {
+    const { page, errors, close } = await openStudio({ demo, tab: "controls" });
+    const before = await controls(page);
+    for (const name of READY) {
+      await toSetups(page);
+      await pick(page, name);
+      await says(page, /^(What changes|Your earbuds are already set like this\.)$/);
+      const wanted = await changes(page);
+      if (!wanted.length) {
+        await closeSheet(page);
+        continue;
+      }
+      await press(page, "Apply");
+      await says(page, "Your earbuds have the new settings");
+      await press(page, "Done");
+      await gone(page);
+
+      const expected = { ...before };
+      for (const { title, side, from, to } of wanted) {
+        const names = Object.keys(before).filter((n) => n === title || n === `${title}, ${side ?? "Left"}` || (!side && n === `${title}, Right`));
+        expect(names.length, `"${title}" in Controls`).toBeGreaterThan(0);
+        for (const n of names) {
+          expect(before[n], `${name}: ${n}`).toBe(from.replace("%", ""));
+          expected[n] = to.replace("%", "");
+        }
+      }
+      expect(await controls(page), name).toEqual(expected);
+
+      await toSetups(page);
+      await page.getByText(`“${name}” was applied`).waitFor();
+      await page.getByRole("button", { name: "Undo" }).click();
+      await says(page, "The old settings are back");
+      await press(page, "Done");
+      await gone(page);
+      expect(await page.getByRole("button", { name: "Undo" }).count()).toBe(0);
+      expect(await controls(page), `${name}, undone`).toEqual(before);
+    }
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("a setup", () => {
+  it("writes only what is ticked, and nothing without Apply", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls" });
+    const before = await controls(page);
+    await toSetups(page);
+    await pick(page, "Sleep");
+    await says(page, "What changes");
+    await page.keyboard.press("Escape");
+    await gone(page);
+    expect(await controls(page)).toEqual(before);
+
+    await toSetups(page);
+    await pick(page, "Sleep");
+    const boxes = sheet(page).getByRole("checkbox");
+    await boxes.first().waitFor();
+    for (const box of await boxes.all()) await box.uncheck();
+    expect(await sheet(page).getByRole("button", { name: "Apply" }).isDisabled()).toBe(true);
+    await sheet(page).getByRole("checkbox", { name: /^Case sounds/ }).check();
+    await press(page, "Apply");
+    await says(page, "Your earbuds have the new settings");
+    await press(page, "Done");
+    await gone(page);
+    expect(await controls(page)).toEqual({ ...before, "Case sounds": "Off" });
+    await close();
+  });
+
+  it("stops at a change the earbuds do not take, and says what was done and what was not", { timeout: 120_000 }, async () => {
+    const { page, errors, close } = await openDeaf("AT+CE=");
+    const before = await controls(page);
+    await toSetups(page);
+    await pick(page, "Gym");
+    await says(page, "What changes");
+    expect((await changes(page)).map((c) => c.title)).toEqual(["Pause when removed", "Noise mode", "How hard to press"]);
+    await press(page, "Apply");
+    await says(page, "Stopped at “Noise mode”");
+    await says(page, "Changed: 1 of 3. The others are as they were.");
+    await says(page, "Your earbuds did not switch to Transparency");
+    const states = () => sheet(page).locator("li[data-state]").evaluateAll((all) => all.map((el) => el.getAttribute("data-state")));
+    expect(await states()).toEqual(["done", "failed", "waiting"]);
+
+    // The same again, then without it.
+    await press(page, "Try again");
+    await says(page, "Stopped at “Noise mode”");
+    await press(page, "Skip it and go on");
+    await says(page, "Done, without what was skipped");
+    expect(await states()).toEqual(["done", "skipped", "done"]);
+    await press(page, "Done");
+    await gone(page);
+    expect(await controls(page)).toEqual({ ...before, "Pause when removed": "Off", "How hard to press": "40" });
+
+    await toSetups(page);
+    await page.getByText("Part of “Gym” was applied").waitFor();
+    await page.getByRole("button", { name: "Undo" }).click();
+    await says(page, "The old settings are back");
+    await press(page, "Done");
+    await gone(page);
+    expect(await controls(page)).toEqual(before);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("says what is known when the earbuds disconnect halfway", async () => {
+    const { page, errors, close } = await openStudio({ demo: "huilian", tab: "controls/setups", width: 390, height: 844, touch: true });
+    await pick(page, "Gym");
+    await says(page, "What changes");
+    // From here on the demo earbuds take their time, until they are gone.
+    await page.evaluate(() => {
+      const real = window.setTimeout;
+      const wait = Object.assign(window, { slow: 25 });
+      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
+    });
+    await press(page, "Apply");
+    await sheet(page).locator("li[data-state=done]").first().waitFor();
+    // The menu is behind the sheet, where only a script can reach it.
+    await page.locator("header [aria-haspopup=menu]").evaluate((el: HTMLElement) => el.click());
+    await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => {
+      el.click();
+      Object.assign(window, { slow: 1 });
+    });
+    await says(page, "The earbuds disconnected");
+    await says(page, "The earbuds were gone before they answered.");
+    expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
+    // The sheet has said it all.
+    expect(await page.getByText("Connect your earbuds first").count()).toBe(0);
+    await press(page, "Done");
+    await gone(page);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("does not call a change confirmed that the earbuds did not answer", async () => {
+    const { page, close } = await openDeaf("AT+VAD");
+    await pick(page, "Quiet home");
+    await press(page, "Apply");
+    await says(page, "Sent to your earbuds");
+    await sheet(page).locator("li[data-state=sent]").filter({ hasText: "Conversation Awareness" }).waitFor();
+    await close();
+  });
+
+  // TigerBuilder earbuds tell the volume of their chimes only when asked for it.
+  it.each(["huilian", "tb"] as const)("can be saved, renamed, shared, deleted and brought back on %s", async (demo) => {
+    const { page, errors, close } = await openStudio({ demo, tab: "controls/setups" });
+    await page.getByRole("button", { name: "Save my settings" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("textbox").fill("Work");
+    await page.keyboard.press("Enter");
+    const mine = page.getByRole("button", { name: /^Work/ });
+    await mine.filter({ hasText: "Already set" }).waitFor();
+
+    const menu = (item: string) => async () => {
+      await page.getByRole("button", { name: /^More for/ }).click();
+      await page.getByRole("menuitem", { name: item }).click();
+    };
+    await menu("Rename")();
+    await dialog.getByRole("textbox").fill("Office");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: /^Office/ }).waitFor();
+
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await menu("Share link")();
+    await page.getByText("Link copied").waitFor();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(link).toMatch(/#setup=1\.[\w-]+$/);
+
+    await menu("Delete")();
+    await page.getByText("“Office” was deleted").waitFor();
+    await page.getByRole("button", { name: "Undo" }).click();
+    await page.getByRole("button", { name: /^Office/ }).waitFor();
+
+    // It is still there after a reload, and on Home.
+    await page.reload();
+    await page.getByRole("button", { name: /^Office/ }).waitFor();
+    await page.getByRole("tab").filter({ hasText: "Home" }).first().click();
+    await page.getByRole("region", { name: "Setups" }).getByRole("button", { name: "Office" }).click();
+    await says(page, "Your earbuds are already set like this.");
+    await page.keyboard.press("Escape");
+
+    await page.goto("about:blank");
+    await page.goto(link);
+    await says(page, "Somebody shared this setup with you.");
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("a setup link", () => {
+  const code = encodeSetup({
+    name: "Night train",
+    values: { siri: [true], personalVolume: [true], "press.2": ["nothing", "playPause"], ancStrength: [80] },
+  });
+
+  it("only shows what it would change, and what these earbuds do not have", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls" });
+    const before = await controls(page);
+    await page.goto(linkTo(page, code));
+    await says(page, "Somebody shared this setup with you.");
+    await says(page, "What changes");
+    expect(page.url()).not.toContain("setup=");
+    expect(await changes(page)).toEqual([
+      { title: "Press twice", side: "Left", from: "Next track", to: "Nothing" },
+      { title: "Hey Siri", side: null, from: "Off", to: "On" },
+    ]);
+    for (const title of ["Personalized Volume", "ANC strength"]) await says(page, title);
+    await press(page, "Keep in My setups");
+    await says(page, "“Night train” is in My setups");
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await page.getByRole("tab").filter({ hasText: "Controls" }).first().click();
+    expect(await controls(page)).toEqual(before);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it.each([[390, 844], [1440, 900]])("keeps its buttons free of messages at %i px", async (width, height) => {
+    const full = Array.from({ length: 20 }, (_, i) => ({ id: `${i}`, name: `Night ${i}`, values: { siri: [true] } }));
+    const storage = { "airreps.setups.v1": JSON.stringify(full) };
+    const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage });
+    await page.goto(linkTo(page, code));
+    await press(page, "Keep in My setups");
+    const note = page.locator(".toasts [role=status]").filter({ hasText: "There is room for 20 setups" });
+    await note.waitFor();
+    await atRest(page);
+    const box = async (of: Locator) => (await of.boundingBox())!;
+    const over = await box(note);
+    for (const button of await sheet(page).locator(".sheet-footer .btn").all()) {
+      const { x, y, width, height } = await box(button);
+      const apart = over.x + over.width <= x || over.x >= x + width || over.y + over.height <= y || over.y >= y + height;
+      expect(apart, `the message and "${await button.textContent()}"`).toBe(true);
+    }
+    await close();
+  });
+
+  it("waits for the earbuds, and then shows the preview", async () => {
+    const { page, close } = await openStudio();
+    // The demo earbuds connect after a moment, and here that has to last until the button is pressed.
+    await page.addInitScript(() => {
+      const real = window.setTimeout;
+      const wait = Object.assign(window, { slow: 30 });
+      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
+    });
+    await page.goto(linkTo(page, code));
+    await says(page, /^Connect your earbuds to see what it would change/);
+    await press(page, "Connect earbuds");
+    await gone(page);
+    await page.evaluate(() => Object.assign(window, { slow: 1 }));
+    await says(page, "What changes");
+    await close();
+  });
+
+  it.each([
+    ["is cut off", code.slice(0, -7), /^The link is incomplete or was changed on the way/],
+    ["is nonsense", "hello", /^The link is incomplete or was changed on the way/],
+    ["comes from a newer Studio", `9${code.slice(1)}`, /^This setup was made with a newer version of Studio/],
+  ])("says so when it %s", async (_, broken, text) => {
+    const { page, errors, close } = await openStudio({ demo: "tb" });
+    await page.goto(linkTo(page, broken));
+    await says(page, "This setup can't be opened");
+    await says(page, text);
+    await closeSheet(page);
+    await gone(page);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("can be pasted where links open in another app", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/setups" });
+    await page.getByRole("button", { name: "Open a setup link" }).click();
+    const dialog = page.getByRole("dialog", { name: "Open a setup link" });
+    await dialog.getByRole("textbox").fill("https://example.org/");
+    await dialog.getByRole("button", { name: "Show setup" }).click();
+    await dialog.getByRole("alert").waitFor();
+    await dialog.getByRole("textbox").fill(`Here: https://example.org/#setup=${code}`);
+    await dialog.getByRole("button", { name: "Show setup" }).click();
+    await says(page, "Somebody shared this setup with you.");
+    await close();
+  });
+});
+
+describe("setups with a keyboard and the Back button", () => {
+  it("keep the focus in the sheet, also when its buttons change", async () => {
+    const { page, close } = await openStudio({ demo: "huilian", tab: "controls/setups" });
+    await page.getByRole("button", { name: /^Gym/ }).focus();
+    await page.keyboard.press("Enter");
+    await says(page, "What changes");
+    const inside = () => page.evaluate((s) => document.querySelector(s)!.contains(document.activeElement), OPEN_SHEET);
+    expect(await inside()).toBe(true);
+    await sheet(page).getByRole("button", { name: "Apply" }).focus();
+    await page.keyboard.press("Enter");
+    await says(page, "Your earbuds have the new settings");
+    expect(await inside()).toBe(true);
+    await sheet(page).getByRole("button", { name: "Done" }).focus();
+    await page.keyboard.press("Enter");
+    await gone(page);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.textContent)).toMatch(/^Gym/);
+    await close();
+  });
+
+  it("closes the sheet with Back, and comes back to where it was opened", async () => {
+    const { page, close } = await openStudio({ demo: "tb", width: 390, height: 844, touch: true });
+    await page.getByRole("region", { name: "Setups" }).getByRole("button", { name: "Setups" }).click();
+    await page.getByRole("heading", { level: 1, name: "Setups" }).waitFor();
+    expect(page.url()).toContain("section=setups");
+    await pick(page, "Gym");
+    await says(page, "What changes");
+    await page.goBack();
+    await gone(page);
+    await page.getByRole("heading", { level: 1, name: "Setups" }).waitFor();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await page.locator("main .stage").waitFor();
+    await close();
+  });
+
+  it("are not mentioned for earbuds with too few settings", async () => {
+    const { page, close } = await openStudio({ demo: "bluetrum", tab: "controls" });
+    await page.locator("main .side-link").first().waitFor();
+    expect(await page.getByText("Setups", { exact: true }).count()).toBe(0);
+    await close();
+  });
+});
+
+describe.each([
+  [320, "en-US"],
+  [320, "zh-CN"],
+  [390, "en-US"],
+  [390, "zh-CN"],
+  [1440, "en-US"],
+] as const)("at %i px in %s", (width, locale) => {
+  it("everything fits", { timeout: 120_000 }, async () => {
+    const phone = width < 640;
+    const { page, close } = await openDeaf("AT+CE=", { width, height: phone ? 700 : 900, touch: phone, locale });
+    const found: Record<string, string[]> = {};
+    const look = async (name: string, part?: string) => {
+      await atRest(page);
+      const list = await problems(page, phone, part);
+      if (list.length) found[name] = list;
+    };
+    const { origin } = new URL(page.url());
+    const main = page.locator("main .subpage");
+    await main.locator("button.list-row").first().waitFor();
+    await look("page");
+    await main.locator("button.list-row").nth(1).click();
+    await sheet(page).getByRole("checkbox").first().waitFor();
+    await look("preview", OPEN_SHEET);
+    await sheet(page).locator(".btn-primary").click();
+    await sheet(page).locator("li[data-state=failed]").waitFor();
+    await look("failed", OPEN_SHEET);
+    await sheet(page).locator(".btn").nth(2).waitFor();
+
+    const long = encodeSetup({
+      name: "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      values: {
+        "press.2": ["next", "playPause"],
+        "press.hold": ["ancOffTransparency", "offTransparencyAdaptive"],
+        pressStrength: [10, 90],
+        ancStrength: [10],
+        caseSound: [true],
+      },
+    });
+    for (const [name, query] of [["link", "?demo=tb"], ["link without earbuds", ""], ["link on HR", "?demo=hr"]]) {
+      await page.goto("about:blank");
+      await page.goto(`${origin}/${query}#setup=${long}`);
+      await sheet(page).locator(".btn-primary").waitFor();
+      await look(name, OPEN_SHEET);
+      await sheet(page).locator(".btn").last().click();
+      await look(`${name}, kept`, OPEN_SHEET);
+    }
+    await page.keyboard.press("Escape");
+    await page.goto(`${origin}/?demo=hr`);
+    await page.locator("main .home-setups .btn").nth(3).waitFor();
+    await look("home");
+    await page.goto(`${origin}/?demo=hr&tab=controls&section=setups`);
+    await main.locator("li.list-row").first().waitFor();
+    await look("own setups");
+    expect(found).toEqual({});
+    await close();
+  });
+});

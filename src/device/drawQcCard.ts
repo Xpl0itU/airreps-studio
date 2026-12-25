@@ -2,7 +2,6 @@ import { LOGO_256 } from "../brand";
 import { CHIP_THEME } from "../components/Chipset";
 import type { DeviceView } from "../deviceView";
 import { font, fitText, INK, INK_2, INK_3, LINE, loadFonts, loadImage, prepareCanvas, type Ctx } from "./canvasKit";
-import { hasProArt, PRO_BUD_ART } from "./PairArt";
 import type { QcCardContent } from "./qcCardContent";
 
 /**
@@ -32,35 +31,14 @@ function glow(ctx: Ctx, x: number, y: number, r: number, rgb: string, alpha: num
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 }
 
-function drawBuds(ctx: Ctx, art: HTMLImageElement, pro: boolean) {
-  const cx = 276;
-  const cy = 338;
+/** Both earbuds, on one square picture. */
+function drawBuds(ctx: Ctx, art: HTMLImageElement) {
+  const size = 430;
   ctx.save();
   ctx.shadowColor = "rgba(0,0,0,0.6)";
   ctx.shadowBlur = 40;
   ctx.shadowOffsetY = 22;
-  if (pro) {
-    const h = 330;
-    const w = h * (art.naturalWidth / art.naturalHeight);
-    ctx.drawImage(art, cx - w - 8, cy - h / 2, w, h);
-    ctx.translate(cx * 2, 0);
-    ctx.scale(-1, 1);
-    ctx.drawImage(art, cx - w - 8, cy - h / 2, w, h);
-  } else {
-    // The model's line drawing is black: tint it to a soft white first.
-    const size = 512;
-    const tinted = document.createElement("canvas");
-    tinted.width = tinted.height = size;
-    const o = tinted.getContext("2d")!;
-    const k = Math.min(size / (art.naturalWidth || size), size / (art.naturalHeight || size));
-    const w = (art.naturalWidth || size) * k;
-    const h = (art.naturalHeight || size) * k;
-    o.drawImage(art, (size - w) / 2, (size - h) / 2, w, h);
-    o.globalCompositeOperation = "source-in";
-    o.fillStyle = "#e9e9ec";
-    o.fillRect(0, 0, size, size);
-    ctx.drawImage(tinted, cx - 150, cy - 150, 300, 300);
-  }
+  ctx.drawImage(art, 276 - size / 2, 338 - size / 2, size, size);
   ctx.restore();
 }
 
@@ -102,11 +80,10 @@ function drawBattery(ctx: Ctx, battery: QcCardContent["battery"], y: number) {
 }
 
 export async function drawQcCard(view: DeviceView, content: QcCardContent, checkedLabel: string): Promise<HTMLCanvasElement> {
-  const pro = hasProArt(view);
   const theme = CHIP_THEME[view.family];
   const [logo, art] = await Promise.all([
     loadImage(LOGO_256),
-    loadImage(pro ? PRO_BUD_ART : view.iconSvg),
+    loadImage(view.image),
     loadFonts(),
   ]);
 
@@ -125,7 +102,7 @@ export async function drawQcCard(view: DeviceView, content: QcCardContent, check
   ctx.fillStyle = INK;
   ctx.fillText("AirReps Studio", MARGIN + 70, MARGIN + 28);
   drawBadge(ctx, content);
-  if (art) drawBuds(ctx, art, pro);
+  if (art) drawBuds(ctx, art);
 
   // Name and maker
   let px = 54;

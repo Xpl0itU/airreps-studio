@@ -3,6 +3,7 @@ import { Ear, Hand, Headphones, Phone, SlidersVertical, Smartphone, Waves } from
 import type { IconType, SegOption } from "../components/ui";
 import type { MessageKey } from "../i18n";
 import type { TabId } from "../navigation";
+import type { Holding } from "./holdings";
 
 /** The pages of Controls, in the order of the list. The id is the `?section=` in the address. */
 export const CONTROL_GROUPS = [
@@ -23,14 +24,14 @@ export const CONTROL_GROUPS = [
 export type ControlGroup = (typeof CONTROL_GROUPS)[number];
 export type ControlGroupId = ControlGroup["id"];
 
-/** How a setting is changed. */
+/** How a setting is changed. `set` resolves to true unless the earbuds kept the old value. */
 export type Control =
-  | { kind: "switch"; checked: boolean | null; set: (next: boolean) => void }
+  | { kind: "switch"; checked: boolean | null; set: (next: boolean) => Promise<boolean> }
   | {
       kind: "choice";
       options: SegOption<string | number>[];
       value: string | number | null;
-      set: (next: string | number) => void;
+      set: (next: string | number) => Promise<boolean>;
       /** Icons above the words: for the noise mode. */
       tall?: boolean;
       /** A list to pick from instead of buttons side by side. */
@@ -75,6 +76,11 @@ export interface ControlItem {
   below?: ReactNode;
   /** For Home when the setting itself is a choice: what the tile's switch does. */
   tile?: { checked: boolean | null; set: (next: boolean) => void };
+  /**
+   * The same as plain values, for setups. Only for a control with its own drawing, or when the
+   * number of a choice means something else on another pair. Empty: these earbuds ignore it.
+   */
+  holds?: Holding[];
   /** Can't work until something else is done: what Home says, and where to do it. */
   blocked?: { state: string; open: TabId };
 }
@@ -88,7 +94,7 @@ type Choice = Extract<Control, { kind: "choice" }>;
 export function choice<T extends string | number>(
   options: SegOption<T>[],
   value: T | null,
-  set: (next: T) => void,
+  set: (next: T) => Promise<boolean>,
   look: Pick<Choice, "tall" | "list"> = {},
 ): Choice {
   return { kind: "choice", options, value, set: (v) => set(v as T), ...look };

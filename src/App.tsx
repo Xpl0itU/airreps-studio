@@ -47,6 +47,8 @@ import { followShortcuts, useInstallOffer } from "./platform/install";
 import { APP_COMMIT, APP_VERSION } from "./platform/version";
 import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
 import { ReportHost } from "./report/ReportHost";
+import { useSetupLinks } from "./setups/link";
+import { closeSetup, sheet as setupSheet } from "./setups/state";
 
 const HomeTab = lazyView(() => import("./tabs/HomeTab").then((m) => m.HomeTab));
 const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.ControlsTab));
@@ -57,6 +59,7 @@ const HelpPages = lazyView(() => import("./help/HelpPages").then((m) => m.HelpPa
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
 const BatteryRecorder = lazyView(() => import("./device/battery").then((m) => m.BatteryRecorder));
+const SetupSheet = lazyView(() => import("./setups/SetupSheet").then((m) => m.SetupSheet));
 
 const TABS: Record<TabId, { labelKey: MessageKey; icon: IconType; needsDevice: boolean }> = {
   home: { labelKey: "tabs.home", icon: House, needsDevice: false },
@@ -376,7 +379,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
   return (
     <div
       className={cx(
-        "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6",
+        "toasts pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6",
         aboveTabBar && "max-lg:bottom-[calc(64px+var(--action-bar,0px)+env(safe-area-inset-bottom))] max-lg:pb-3",
       )}
       aria-live="polite"
@@ -500,6 +503,8 @@ function Shell() {
   useEffect(() => {
     if (connecting) void preloadViews();
   }, [connecting]);
+  useSetupLinks();
+  const setupOpen = setupSheet.use().open;
   const start = !session && tab === "home";
   return (
     <>
@@ -556,6 +561,9 @@ function Shell() {
       )}
       <LazyDialog open={modelsOpen} onClose={() => setModelsOpen(false)}>
         <ModelsDrawer />
+      </LazyDialog>
+      <LazyDialog open={setupOpen} onClose={closeSetup}>
+        <SetupSheet />
       </LazyDialog>
       {session && (
         <Suspense fallback={null}>

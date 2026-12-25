@@ -327,7 +327,7 @@ describe("firmware update", () => {
     // That is the one thing wrong. Nothing else is judged by such a file, or asked about it.
     expect(await page.getByText("Not passed", { exact: true }).count()).toBe(demo === "huilian" ? 0 : 1);
     expect(await page.locator("main").getByRole("textbox").count()).toBe(0);
-    expect(await page.getByRole("button", { name: "Install now" }).isEnabled().catch(() => false)).toBe(false);
+    expect(await page.getByRole("button", { name: "Install now", disabled: false }).count()).toBe(0);
     await expectPlainScreen(page);
     expect(errors).toEqual([]);
     await close();

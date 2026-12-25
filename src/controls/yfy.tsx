@@ -29,7 +29,9 @@ import type { YfySession } from "../session";
 import {
   IN_EAR_SENSITIVITY_DEFAULT,
   PRESS_SENSITIVITY_DEFAULT,
+  YFY_865_10_NOOP_SETTING_IDS,
   YFY_SETTING_ID,
+  isYfy86510,
   type AncButtonMode,
   type AncMode,
   type HeadTrackingMode,
@@ -39,10 +41,11 @@ import type { MessageKey } from "../i18n";
 import type { IconType } from "../components/ui";
 import { GestureMap, type Gesture, type Side } from "./GestureMap";
 import { DeviceSlider, SidePair, type SideChange } from "./SidePair";
+import { gestureHoldings, levels, namedChoice } from "./holdings";
 import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { SwitchSetup } from "./SwitchSetup";
-import { ChimeVolume, FineLevel, FitTest, OutsideNoise, SoundDelay } from "./tigerBuilderExpert";
+import { ChimeVolume, FineLevel, FitTest, OutsideNoise, SoundDelay, chimeVolumeHolding } from "./tigerBuilderExpert";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
 import { yfyWriter, type ControlsApi } from "./writers";
 
@@ -113,9 +116,12 @@ const PRESSES = [
 ] as const;
 
 /** Each side is a setting of its own. Stops when the first one was refused. */
-async function eachSide({ left, right }: SideChange, write: (side: Side, v: number) => Promise<boolean>) {
-  if (left !== undefined && !(await write("L", left))) return;
-  if (right !== undefined) await write("R", right);
+async function eachSide(
+  { left, right }: SideChange,
+  write: (side: Side, v: number) => Promise<boolean>,
+): Promise<boolean> {
+  if (left !== undefined && !(await write("L", left))) return false;
+  return right === undefined || write("R", right);
 }
 
 const setting = (t: T, ...ids: number[]) => t("controls2.tech.setting", { id: ids.join(", ") });
@@ -126,6 +132,8 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
   const write = yfyWriter(api);
   /** Settings without a flag of their own say 0xFF, or nothing, when the firmware does not have them. */
   const has = (id: number) => settings.raw.length > id && settings.raw[id] !== 0xff;
+  /** 865.10 answers these as if all was well and does nothing. */
+  const ignores = (id: number) => isYfy86510(info.firmwareVersion) && YFY_865_10_NOOP_SETTING_IDS.includes(id);
 
   /** A plain on/off setting. */
   const toggle = (
@@ -136,8 +144,8 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
     field: { [K in keyof YfySettings]: YfySettings[K] extends boolean ? K : never }[keyof YfySettings],
     settingId: number,
     texts: Pick<ControlItem, "titleKey" | "keywordsKey" | "help">,
-    set: (on: boolean) => void = (on) =>
-      void write(key, (y) => y.setSetting(settingId, on ? 1 : 0), (next) => next[field] === on),
+    set: (on: boolean) => Promise<boolean> = (on) =>
+      write(key, (y) => y.setSetting(settingId, on ? 1 : 0), (next) => next[field] === on),
   ): ControlItem => ({
     id,
     key,
@@ -147,6 +155,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
     tech: setting(t, settingId),
     value: onOff(t, settings[field]),
     control: { kind: "switch", checked: settings[field], set },
+    holds: ignores(settingId) ? [] : undefined,
   });
 
   // In the order of the pages; the functions below are one page each.
@@ -198,7 +207,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         keywordsKey: "controls2.find.noise",
         tech: setting(t, YFY_SETTING_ID.ANC_MODE),
         value: labelOf(modes, settings.ancMode),
-        control: choice(modes, settings.ancMode, (m) => void setMode(m), { tall: true }),
+        control: choice(modes, settings.ancMode, setMode, { tall: true }),
         card: true,
       });
     }
@@ -243,7 +252,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         value: labelOf(wind, settings.windSensitivity),
         disabled: !settings.windNoiseReduction,
         control: choice(wind, settings.windSensitivity, (v) =>
-          void write("windSens", (y) => y.setWindSensitivity(v), (next) => next.windSensitivity === v),
+          write("windSens", (y) => y.setWindSensitivity(v), (next) => next.windSensitivity === v),
         ),
       });
     }
@@ -262,7 +271,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
             keywordsKey: "controls2.find.conversation",
           },
           (on) =>
-            void write("conv", (y) => y.setConversationAwareness(on), (next) => next.conversationAwareness === on, {
+            write("conv", (y) => y.setConversationAwareness(on), (next) => next.conversationAwareness === on, {
               refusal: () => ({
                 title: t("controls.conversationAwarenessFailed"),
                 body: t("controls.conversationAwarenessKept"),
@@ -272,6 +281,13 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       );
     }
     if (!settings.adaptiveAnc && has(YFY_SETTING_ID.ANC_FILTER)) {
+      const setType = (v: number) =>
+        write("ancFilter", (y) => y.setAncFilter(v as 1 | 2 | 3), (next) => next.ancFilter === v, {
+          refusal: () => ({
+            title: t("controls.ancSceneNotChanged"),
+            body: t("controls.ancSceneNotChangedBody"),
+          }),
+        });
       items.push({
         id: "ancType",
         key: "ancFilter",
@@ -282,14 +298,11 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         keywordsKey: "controls2.find.ancType",
         tech: setting(t, YFY_SETTING_ID.ANC_FILTER),
         value: labelOf(types, settings.ancFilter),
-        control: choice(types, settings.ancFilter, (v) =>
-          void write("ancFilter", (y) => y.setAncFilter(v as 1 | 2 | 3), (next) => next.ancFilter === v, {
-            refusal: () => ({
-              title: t("controls.ancSceneNotChanged"),
-              body: t("controls.ancSceneNotChangedBody"),
-            }),
-          }),
-        ),
+        control: choice(types, settings.ancFilter, setType),
+        // The same number is another type on another chip.
+        holds: [
+          namedChoice({ id: "ancType", title: t("controls.ancScene") }, types, [settings.ancFilter], (_, v) => setType(v)),
+        ],
       });
     }
     return items;
@@ -328,12 +341,16 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         tech: setting(t, ...presses.flatMap((p) => [p.first, p.first + 1])),
         value: "",
         control: { kind: "custom", body: <GestureMap key={session.id} gestures={gestures} /> },
+        holds: gestureHoldings(gestures.filter((_, i) => !ignores(presses[i].first))),
         below: <p className="text-[13px] leading-snug text-ink-3">{t("controls.remapCaveat")}</p>,
         card: true,
       });
     }
     if (settings.pressSensitivitySupported) {
       const percent = (v: number) => t("controls2.percent", { value: v });
+      // 1% = firmest press, 100% = lightest press (FlyCC, verified on Pro 3 V7 TB).
+      const range = { min: 1, max: 100, format: percent };
+      const title = t("controls.pressSensTiming");
       const side = (which: Side, v: number) => {
         const field = which === "L" ? "pressSensitivityL" : "pressSensitivityR";
         return write(`press${which}`, (y) => y.setPressSensitivity(which, v), (next) => next[field] === v, {
@@ -359,19 +376,21 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           body: (
             <SidePair
               key={session.id}
-              label={t("controls.pressSensTiming")}
+              {...range}
+              label={title}
               left={settings.pressSensitivityL}
               right={settings.pressSensitivityR}
               standard={PRESS_SENSITIVITY_DEFAULT}
-              // 1% = firmest press, 100% = lightest press (FlyCC, verified on Pro 3 V7 TB).
-              min={1}
-              max={100}
               ends={[t("controls.firm"), t("controls.light")]}
-              format={percent}
               write={(change) => eachSide(change, side)}
             />
           ),
         },
+        holds: [
+          levels({ id: "pressStrength", title }, [settings.pressSensitivityL, settings.pressSensitivityR], range, (change) =>
+            eachSide(change, side),
+          ),
+        ],
         card: true,
       });
     }
@@ -400,7 +419,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           // Both halves of one setting: one change has to be stored before the next.
           busyWith: "holdTime",
           control: choice(speeds, settings.pressSpeed, (v) =>
-            void write("pressTiming", (y, now) => y.setPressTiming(v, now.holdDuration), (next) => next.pressSpeed === v),
+            write("pressTiming", (y, now) => y.setPressTiming(v, now.holdDuration), (next) => next.pressSpeed === v),
           ),
         },
         {
@@ -415,7 +434,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           value: labelOf(holds, settings.holdDuration),
           busyWith: "pressTiming",
           control: choice(holds, settings.holdDuration, (v) =>
-            void write("holdTime", (y, now) => y.setPressTiming(now.pressSpeed, v), (next) => next.holdDuration === v),
+            write("holdTime", (y, now) => y.setPressTiming(now.pressSpeed, v), (next) => next.holdDuration === v),
           ),
         },
       );
@@ -455,7 +474,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
               keywordsKey: "controls2.find.headGestures",
             },
             (on) =>
-              void write(
+              write(
                 "headGestures",
                 (y, now) => y.setHeadGestures(on, now.headGesturesRaw),
                 (next) => next.headGestures === on,
@@ -478,7 +497,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           busyWith: "headGestures",
           disabled: !settings.headGestures,
           control: choice(accept, answer, (v) =>
-            void write(
+            write(
               "gestureAccept",
               (y, now) => y.setHeadGestureAccept(v === "shake", now.headGesturesRaw),
               (next) => next.headGestureAcceptShake === (v === "shake"),
@@ -503,7 +522,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         tech: setting(t, YFY_SETTING_ID.END_CALL),
         value: labelOf(presses, settings.endCall),
         control: choice(presses, settings.endCall, (v) =>
-          void write("endCall", (y) => y.setEndCall(v === 1 ? 1 : 0), (next) => next.endCall === v),
+          write("endCall", (y) => y.setEndCall(v === 1 ? 1 : 0), (next) => next.endCall === v),
         ),
       });
     }
@@ -536,7 +555,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           kind: "switch",
           checked: settings.popupEnabled,
           set: (on) =>
-            void write("popup", async (y) => (await y.setPopup(on)).settings, (next) => next.popupEnabled === on, {
+            write("popup", async (y) => (await y.setPopup(on)).settings, (next) => next.popupEnabled === on, {
               refusal: () => ({
                 title: t("controls.popupIgnoredToast"),
                 body: t("controls.popupIgnoredToastBody"),
@@ -570,7 +589,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           ? {
               kind: "switch",
               checked: settings.empEnabled,
-              set: (on) => void write("emp", (y) => y.setEmpMultipoint(on), (next) => next.empEnabled === on),
+              set: (on) => write("emp", (y) => y.setEmpMultipoint(on), (next) => next.empEnabled === on),
             }
           : {
               kind: "note",
@@ -620,7 +639,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         busyWith: "switchSetup",
         disabled: off,
         control: choice(modes, settings.empMode, (m) =>
-          void write("empMode", (y) => y.setEmpMode(m === "smart" ? "smart" : "normal"), (next) => next.empMode === m),
+          write("empMode", (y) => y.setEmpMode(m === "smart" ? "smart" : "normal"), (next) => next.empMode === m),
         ),
       });
     }
@@ -636,7 +655,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         ["fixed", "controls.htFixed"],
       ]);
       const set = (m: HeadTrackingMode) =>
-        void write("ht", (y) => y.setHeadTracking(m), (next) => next.headTracking === m, {
+        write("ht", (y) => y.setHeadTracking(m), (next) => next.headTracking === m, {
           refusal: (next) => ({
             title: t("controls.htNotSwitched", { label: labelOf(modes, m) ?? m }),
             body: t("controls.htNotSwitchedBody", { kept: labelOf(modes, next.headTracking) ?? next.headTracking }),
@@ -710,6 +729,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       tech: "NVKEY 0xE084",
       value: "",
       control: { kind: "custom", body: <ChimeVolume key={session.id} session={session} /> },
+      holds: [chimeVolumeHolding(api, session)],
     });
     if (settings.leftRightAdaptSupported) {
       items.push(
@@ -725,7 +745,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
             help: t("controls.autoSwitchLrDesc"),
             keywordsKey: "controls2.find.eitherLeads",
           },
-          (on) => void write("lr", (y) => y.setLeftRightAdapt(on, true), (next) => next.leftRightAdapt === on),
+          (on) => write("lr", (y) => y.setLeftRightAdapt(on, true), (next) => next.leftRightAdapt === on),
         ),
       );
     }
@@ -741,13 +761,13 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         mark: "inEarSens",
       });
     };
+    const range = { min: 0, max: 100, format: percent };
     const slider = {
+      ...range,
       label: title,
-      min: 0,
-      max: 100,
       ends: [t("extras.lessSensitive"), t("extras.moreSensitive")] as const,
-      format: percent,
     };
+    const { inEarSensitivityL: left, inEarSensitivityR: right } = settings;
     return {
       id: "earSensor",
       key: "inEarSens",
@@ -759,24 +779,29 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       keywordsKey: "controls2.find.inEar",
       tech: setting(t, YFY_SETTING_ID.IN_EAR_SENSITIVITY_L, YFY_SETTING_ID.IN_EAR_SENSITIVITY_R),
       // Headphones have one sensor, stored as the left one.
-      value: settings.isAirPodsMax
-        ? percent(settings.inEarSensitivityL)
-        : bothSides(t, settings.inEarSensitivityL, settings.inEarSensitivityR, percent),
+      value: settings.isAirPodsMax ? percent(left) : bothSides(t, left, right, percent),
       control: {
         kind: "custom",
         body: settings.isAirPodsMax ? (
-          <DeviceSlider key={session.id} {...slider} stored={settings.inEarSensitivityL} write={(v) => side("L", v)} />
+          <DeviceSlider key={session.id} {...slider} stored={left} write={(v) => side("L", v)} />
         ) : (
           <SidePair
             key={session.id}
             {...slider}
-            left={settings.inEarSensitivityL}
-            right={settings.inEarSensitivityR}
+            left={left}
+            right={right}
             standard={IN_EAR_SENSITIVITY_DEFAULT}
             write={(change) => eachSide(change, side)}
           />
         ),
       },
+      holds: ignores(YFY_SETTING_ID.IN_EAR_SENSITIVITY_L)
+        ? []
+        : [
+            levels({ id: "earSensor", title }, settings.isAirPodsMax ? [left] : [left, right], range, (change) =>
+              eachSide(change, side),
+            ),
+          ],
     };
   }
 
@@ -798,7 +823,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         tech: setting(t, YFY_SETTING_ID.DIGITAL_CROWN),
         value: labelOf(ways, settings.digitalCrown),
         control: choice(ways, settings.digitalCrown, (v) =>
-          void write("crown", (y) => y.setDigitalCrown(v === 1 ? 1 : 0), (next) => next.digitalCrown === v),
+          write("crown", (y) => y.setDigitalCrown(v === 1 ? 1 : 0), (next) => next.digitalCrown === v),
         ),
       });
     }
@@ -817,7 +842,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         control: choice(
           cycles,
           settings.ancButton,
-          (v) => void write("ancBtn", (y) => y.setAncButton(v), (next) => next.ancButton === v),
+          (v) => write("ancBtn", (y) => y.setAncButton(v), (next) => next.ancButton === v),
           { list: true },
         ),
       });
@@ -837,7 +862,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         control: choice(
           styles,
           settings.maxColor,
-          (v) => void write("maxColor", (y) => y.setMaxColor(v), (next) => next.maxColor === v),
+          (v) => write("maxColor", (y) => y.setMaxColor(v), (next) => next.maxColor === v),
           { list: true },
         ),
       });
