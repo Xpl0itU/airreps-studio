@@ -88,13 +88,16 @@ function useFreshSettings() {
         if (changed && !outdated()) patchHlSettings(next);
       } else if (s.chipset === "hr") {
         // Every answer arrives as an event, in the order the earbuds gave it.
-        await s.hr.readSettings({ answeredBefore: true });
+        await s.hr.readSettings("answering");
       }
     };
     /** Nobody asked for this read. A lost connection shows up on its own. */
     const quietly = () => void refresh().catch(() => {});
-    // One request on TigerBuilder. The others need one per setting and also report changes.
-    if (live.current.session?.chipset === "yfy") quietly();
+    // One request on TigerBuilder. The others need one per setting and also report changes, so
+    // on HR only a setting whose answer was lost is worth it: without a value it stays locked.
+    const { session: opened, busy } = live.current;
+    if (opened?.chipset === "yfy") quietly();
+    else if (opened?.chipset === "hr" && !busy) void opened.hr.readSettings("missing").catch(() => {});
     const stop = watchReturn(quietly);
     return () => {
       gone = true;
