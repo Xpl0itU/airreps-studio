@@ -141,7 +141,8 @@ export interface HrSettings {
   conversationAwareness: boolean;
   headGestures: boolean;
   headGestureAccept: HrHeadGestureAction;
-  eqPreset: number;
+  /** null: the earbuds did not say which one plays. */
+  eqPreset: number | null;
   voiceWake: boolean;
   gameMode: boolean;
   popupEnabled: boolean;
@@ -244,9 +245,9 @@ export function ancCodeFromMode(mode: HrAncMode): number {
 }
 
 /** BullSuper `DevFragmentPresenter.java:136`: `CH=` reports 1-based (`1..7`), subtract 1 -> `0..6`. */
-export function parseHrEqRead(raw: string): number {
+export function parseHrEqRead(raw: string): number | null {
   const n = parseInt(raw.trim(), 10);
-  if (Number.isNaN(n)) return 0;
+  if (Number.isNaN(n)) return null;
   const zeroBased = n - 1;
   if (zeroBased <= 0) return 0;
   if (zeroBased >= HR_EQ_CUSTOM_ID) return HR_EQ_CUSTOM_ID;
@@ -587,7 +588,7 @@ export class HrClient {
       conversationAwareness: parseBoolFlag(vadRaw, false),
       headGestures: parseBoolFlag(headRaw, false),
       headGestureAccept,
-      eqPreset: chRaw !== null ? parseHrEqRead(chRaw) : 0,
+      eqPreset: chRaw !== null ? parseHrEqRead(chRaw) : null,
       voiceWake: parseBoolFlag(ckRaw, false),
       gameMode: parseBoolFlag(clRaw, false),
       popupEnabled: parseBoolFlag(coRaw, true),

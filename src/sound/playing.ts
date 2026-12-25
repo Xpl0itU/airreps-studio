@@ -53,7 +53,7 @@ export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): P
       return saved ? { kind: "curve", curve: saved, temporary: false, sound: null, name: "" } : { kind: "unknown" };
     }
     case "hr":
-      return { kind: "style", id: s.settings.eqPreset };
+      return s.settings.eqPreset === null ? { kind: "unknown" } : { kind: "style", id: s.settings.eqPreset };
     case "bluetrum":
       return live ? sent(live) : { kind: "unknown" };
   }

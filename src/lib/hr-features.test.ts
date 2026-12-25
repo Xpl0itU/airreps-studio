@@ -102,6 +102,7 @@ describe("HR (BullSuper) codecs & protocol mappings", () => {
     expect(parseHrEqRead("6")).toBe(5); // Treble & Bass
     expect(parseHrEqRead("7")).toBe(HR_EQ_CUSTOM_ID); // Custom
     expect(parseHrEqRead("0")).toBe(0);
+    expect(parseHrEqRead("")).toBeNull();
   });
 
   it("decodes BullSuper IC codes from CB= version strings", () => {
@@ -167,6 +168,14 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     expect(settings.pressSensitivityLeft).toBe(50);
     expect(settings.pressSensitivityRight).toBe(50);
 
+    await hr.close();
+  });
+
+  it("does not claim a sound preset the earbuds did not name", async () => {
+    const transport = new HrDemoTransport();
+    transport.state.ch = Number.NaN;
+    const hr = new HrClient(transport);
+    expect((await hr.handshakeAndRead()).settings.eqPreset).toBeNull();
     await hr.close();
   });
 
