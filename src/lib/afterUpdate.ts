@@ -1,0 +1,58 @@
+import type { Session } from "../session";
+import { FlashError } from "./flashText";
+import type { InstallResult } from "./fota";
+import { loadHrOtaRecovery, saveHrOtaRecovery } from "./hrFota";
+import { loadIdentity, rememberIdentity } from "./identityGuard";
+import { findLostSounds, savePreFlashSettings } from "./postFlashSettings";
+import type { SettingsBackupSnapshot } from "./settingsBackup";
+import { keepUpdateRecords } from "./updateRecords";
+import type { MessageKey } from "../i18n/en";
+
+/** Errors of the install step after which the previous firmware runs for certain. */
+const NOTHING_INSTALLED = new Set<MessageKey>([
+  "flash.cancelled",
+  "flash.commit.notSent",
+  "flash.commit.notPassedOn",
+  "flash.commit.refused.both",
+  "flash.commit.refused.headset",
+  "flash.commit.refusedLater",
+  "flash.commit.batteryLow.headset",
+]);
+
+/**
+ * Runs `commit`, the last step of an update, and before it stores what the update may reset:
+ * the name, the serial numbers and, with a `snapshot`, the settings. Nobody can ask for them
+ * afterwards, and an install that ends in an error may have happened all the same. Only an
+ * error that rules that out takes the records back.
+ */
+export async function installUpdate(
+  session: Extract<Session, { chipset: "yfy" | "hr" }>,
+  commit: () => Promise<InstallResult>,
+  snapshot: SettingsBackupSnapshot | null = null,
+): Promise<InstallResult & { settingsSaved: boolean }> {
+  const putBack = keepUpdateRecords();
+  let settingsSaved = false;
+  if (session.chipset === "hr") saveHrOtaRecovery(session);
+  else {
+    rememberIdentity(session);
+    if (snapshot) settingsSaved = savePreFlashSettings(snapshot, session.info, Date.now(), session.id);
+  }
+  try {
+    return { ...(await commit()), settingsSaved };
+  } catch (e) {
+    if (e instanceof FlashError && NOTHING_INSTALLED.has(e.text.key)) putBack();
+    throw e;
+  }
+}
+
+/**
+ * Looks at earbuds that have just been connected, in case the last update ran on them. What
+ * it reset has to be settled now: later it could be the owner's own change.
+ */
+export async function lookAfterUpdate(session: Session): Promise<void> {
+  if (session.kind === "demo") return;
+  if (session.chipset === "hr") loadHrOtaRecovery(session);
+  if (session.chipset !== "yfy") return;
+  loadIdentity(session);
+  await findLostSounds(session);
+}

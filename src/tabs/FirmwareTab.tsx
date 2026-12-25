@@ -66,8 +66,10 @@ import {
   downloadOtaBinary,
   type FlyccOtaCheckResult,
 } from "../lib/otaClient";
-import { rememberIdentity } from "../lib/identityGuard";
-import { capturePreFlashSettings, savePreFlashSettings } from "../lib/postFlashSettings";
+import { installUpdate } from "../lib/afterUpdate";
+import { capturePreFlashSettings } from "../lib/postFlashSettings";
+import { textOf } from "../lib/say";
+import type { SettingsBackupSnapshot } from "../lib/settingsBackup";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { identityCheckRunning } from "../identityCheckStore";
 import {
@@ -134,7 +136,13 @@ type FlashState =
       phase: "done";
       progress: FotaProgress;
       /** Captured at the moment of success: the session is gone once the device reboots. */
-      after: { headset: boolean; chimePackOnly: boolean; settingsSaved: boolean; shownVersion: string | null };
+      after: {
+        headset: boolean;
+        chimePackOnly: boolean;
+        settingsSaved: boolean;
+        soundsMissing: boolean;
+        shownVersion: string | null;
+      };
     }
   | { phase: "error"; message: string; progress: FotaProgress | null };
 
@@ -576,7 +584,6 @@ export function FirmwareTab() {
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const settingsSavedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
@@ -1484,15 +1491,18 @@ export function FirmwareTab() {
       progress: { stage: "preflight", percent: 0, message: t("firmware.statusStarting") },
     });
     let last: FotaProgress | null = null;
-    // 865.10 installs reset the Bluetooth name (and some builds the serial);
-    // remember them so the Identity tab can offer a one-click restore.
-    rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
-    // Snapshot the current session without adding any preflight reads. Publish
-    // the offer only after a successful firmware commit, never for a chime pack.
-    settingsSavedRef.current = false;
-    const snapshot = yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)
-      ? capturePreFlashSettings(yfy.info, yfy.settings)
-      : null;
+    // The saved sounds are read before the update starts. A chime pack resets nothing.
+    let snapshot: SettingsBackupSnapshot | null = null;
+    if (yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)) {
+      try {
+        snapshot = await capturePreFlashSettings(yfy, ctrl.signal);
+      } catch (e) {
+        // Cancelled. No update was started, so there is none to stop on the earbuds.
+        abortRef.current = null;
+        setFlash({ phase: "error", message: textOf(t, e), progress: null });
+        return;
+      }
+    }
     try {
       const flashOpts = {
         signal: ctrl.signal,
@@ -1593,11 +1603,8 @@ export function FirmwareTab() {
             : t("firmware.statusCommittingBoth"),
         },
       });
-      await commit();
+      const { outcome, settingsSaved } = await installUpdate(yfy, commit, snapshot);
       if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
-      if (snapshot) {
-        settingsSavedRef.current = savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id);
-      }
       const rofsOnly = isRofsOnlyFotaPackage(pkg);
       const rofsSuffix = rofsOnly ? ` ${t("firmware.statusRofsNote")}` : "";
       setFlash({
@@ -1605,7 +1612,8 @@ export function FirmwareTab() {
         after: {
           headset: isMaxHeadset,
           chimePackOnly: rofsOnly,
-          settingsSaved: settingsSavedRef.current,
+          settingsSaved,
+          soundsMissing: settingsSaved && Boolean(snapshot?.soundsNotRead),
           shownVersion: shownVersionAfterUpdate(pkg?.version),
         },
         progress: {
@@ -1613,16 +1621,22 @@ export function FirmwareTab() {
           percent: 100,
           message:
             t(
-              isMaxHeadset
-                ? rofsOnly
-                  ? "firmware.statusDoneChimeHeadset"
-                  : "firmware.statusDoneFirmwareHeadset"
-                : rofsOnly
-                  ? "firmware.statusDoneChimeBuds"
-                  : "firmware.statusDoneFirmwareBuds",
+              // They disconnected without an answer: probably restarting, but not confirmed.
+              outcome === "link-closed"
+                ? isMaxHeadset
+                  ? "flash.doneUnconfirmed.headset"
+                  : "flash.doneUnconfirmed.both"
+                : isMaxHeadset
+                  ? rofsOnly
+                    ? "firmware.statusDoneChimeHeadset"
+                    : "firmware.statusDoneFirmwareHeadset"
+                  : rofsOnly
+                    ? "firmware.statusDoneChimeBuds"
+                    : "firmware.statusDoneFirmwareBuds",
             ) + rofsSuffix,
         },
       });
+      if (outcome === "link-closed") return;
       toast({
         tone: "success",
         title: rofsOnly
@@ -1662,7 +1676,8 @@ export function FirmwareTab() {
         after: {
           headset: isMaxHeadset,
           chimePackOnly: rofsOnly,
-          settingsSaved: settingsSavedRef.current,
+          settingsSaved: false,
+          soundsMissing: false,
           shownVersion: shownVersionAfterUpdate(pkg?.version),
         },
         progress: {
@@ -3259,6 +3274,7 @@ export function FirmwareTab() {
                     headset={flash.after.headset}
                     chimePackOnly={flash.after.chimePackOnly}
                     settingsSaved={flash.after.settingsSaved}
+                    soundsMissing={flash.after.soundsMissing}
                     shownVersion={flash.after.shownVersion}
                   />
                   {testerBuild && (

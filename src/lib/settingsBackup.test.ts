@@ -213,6 +213,9 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     const { info } = await yfy.handshakeAndRead();
     for (let slot = 1; slot <= count; slot++) await peq.saveCustomSlot(slot, createDefaultBands());
     const backup = await captureYfySettingsBackup(yfy, race, peq, info);
+    // These tests are about backups from older versions of Studio: only the number of the
+    // sound that was on is known. `settingsRestore.test.ts` covers the slot itself.
+    delete backup.activeSlot;
     return { race, yfy, peq, backup, transport };
   }
 

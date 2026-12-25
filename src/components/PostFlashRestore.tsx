@@ -3,14 +3,18 @@ import { RotateCcw, X } from "lucide-react";
 import { asYfy, useSession, type Session } from "../session";
 import { restoreYfySettingsBackup } from "../lib/settingsBackup";
 import {
+  announceSettingsOffer,
   clearPreFlashSettings,
   hasResetSettings,
   loadPreFlashSettings,
   preFlashSettingsMatch,
+  SETTINGS_OFFER_CHANGED,
   settingsResetReport,
+  settlePreFlashSettings,
   type PreFlashSettings,
   type ResetGroup,
 } from "../lib/postFlashSettings";
+import { restoreToast } from "./RestoreProblems";
 import { Button } from "./ui";
 import { cx } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
@@ -22,6 +26,7 @@ const GROUP_LABEL: Record<ResetGroup, MessageKey> = {
   gestures: "postFlashRestore.group.gestures",
   noiseControl: "postFlashRestore.group.noiseControl",
   eq: "postFlashRestore.group.eq",
+  savedSounds: "postFlashRestore.group.savedSounds",
   gameMode: "postFlashRestore.group.gameMode",
   windNoise: "postFlashRestore.group.windNoise",
   pressFeel: "postFlashRestore.group.pressFeel",
@@ -35,10 +40,6 @@ const GROUP_LABEL: Record<ResetGroup, MessageKey> = {
   headGestures: "postFlashRestore.group.headGestures",
   multipoint: "postFlashRestore.group.multipoint",
 };
-
-/** Same-window signal: storage events only reach other tabs. */
-const OFFER_CHANGED = "studio:pre-flash-settings-changed";
-const announceOfferChanged = () => window.dispatchEvent(new Event(OFFER_CHANGED));
 
 /**
  * After a firmware update, the next time the same earbuds connect: names the settings
@@ -62,10 +63,10 @@ export function PostFlashRestore({ className }: { className?: string }) {
   useEffect(() => {
     const refresh = () => setOfferVersion((v) => v + 1);
     window.addEventListener("storage", refresh);
-    window.addEventListener(OFFER_CHANGED, refresh);
+    window.addEventListener(SETTINGS_OFFER_CHANGED, refresh);
     return () => {
       window.removeEventListener("storage", refresh);
-      window.removeEventListener(OFFER_CHANGED, refresh);
+      window.removeEventListener(SETTINGS_OFFER_CHANGED, refresh);
     };
   }, []);
 
@@ -98,7 +99,7 @@ export function PostFlashRestore({ className }: { className?: string }) {
   };
   const offerChanged = () => {
     toast({ tone: "info", title: t("postFlashRestore.offerChanged") });
-    announceOfferChanged();
+    announceSettingsOffer();
   };
 
   const dismiss = () => {
@@ -108,7 +109,7 @@ export function PostFlashRestore({ className }: { className?: string }) {
       return;
     }
     clearPreFlashSettings(current);
-    announceOfferChanged();
+    announceSettingsOffer();
   };
 
   const restore = async () => {
@@ -134,18 +135,8 @@ export function PostFlashRestore({ className }: { className?: string }) {
     if (res.bluetoothNameRestored) {
       patchInfo({ bluetoothName: res.bluetoothNameRestored, nameMismatch: false });
     }
-    toast({
-      tone: res.failed.length > 0 ? "warning" : "success",
-      title:
-        res.failed.length > 0 ? t("postFlashRestore.restorePartial") : t("postFlashRestore.restoreDone"),
-      body:
-        res.failed.length > 0
-          ? res.failed.map((f) => `${f.item}: ${f.error}`).join(" · ")
-          : undefined,
-    });
-    // Clears only the backup that was restored, never one saved since.
-    if (res.failed.length === 0) clearPreFlashSettings(saved);
-    announceOfferChanged();
+    toast(restoreToast(t, res.items));
+    settlePreFlashSettings(saved, res);
   };
 
   const busy = Boolean(pending.postFlashRestore || pending.backupRestore);

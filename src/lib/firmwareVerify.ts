@@ -12,6 +12,8 @@
  * Never writes to flash or NVDM.
  */
 
+import { sayWith } from "./flashText";
+import { say, type Said } from "./say";
 import {
   type PeerDestination,
   RACE_CMD,
@@ -49,6 +51,11 @@ export interface FirmwareVerificationResult {
   partnerMatchesAgent: boolean | null;
   partnerCm4Sha256?: string | null;
   partnerRofsSha256?: string | null;
+  /** What was found on the connected earbud, for the screen. */
+  text: Said["text"];
+  /** What was found on the other one, or `null` when the check did not get that far. */
+  partner: Said | null;
+  /** Both of these in English with the technical reason, for the log. */
   detail: string;
 }
 
@@ -220,9 +227,7 @@ export async function verifyInstalledFirmware(
       cm4Sha256: null,
       rofsSha256: null,
       partnerMatchesAgent: null,
-      detail: projectCode
-        ? `No active-flash SHA-256 catalog entries are available for project ${projectCode}.`
-        : "Could not identify a supported AB1571AM model (S865 / S705) for SHA-256 verification.",
+      ...found(sayWith(`project ${projectCode ?? "not reported"}`, "flash.installed.notListed")),
     };
   }
 
@@ -246,8 +251,7 @@ export async function verifyInstalledFirmware(
       cm4Sha256: null,
       rofsSha256: null,
       partnerMatchesAgent: null,
-      detail:
-        "Earbuds did not support RACE 0x0431 active-flash SHA-256 hashing.",
+      ...found(sayWith("0x0431: no ROFS hash", "flash.installed.noAnswer")),
     };
   }
 
@@ -266,8 +270,7 @@ export async function verifyInstalledFirmware(
       cm4Sha256: null,
       rofsSha256,
       partnerMatchesAgent: null,
-      detail:
-        "Earbuds hashed ROFS but did not return a valid CM4 SHA-256 over RACE 0x0431.",
+      ...found(sayWith("0x0431: ROFS hash, but no CM4 hash", "flash.installed.noAnswer")),
     };
   }
 
@@ -318,52 +321,55 @@ export async function verifyInstalledFirmware(
   }
 
   let status: FirmwareVerificationStatus;
-  let detail: string;
+  let line: Said;
+  const latest = latestRecommended?.version ?? "";
 
   if (matchedEntry) {
+    const { version } = matchedEntry;
     if (matchedEntry.channel === "official") {
       status = "stock";
-      detail = latestRecommended
-        ? `Verified stock firmware (${matchedEntry.version}). Recommended community update available: ${latestRecommended.version}.`
-        : `Verified stock firmware (${matchedEntry.version}).`;
+      line = latest
+        ? say("flash.installed.stockUpdate", { version, latest })
+        : say("flash.installed.stock", { version });
     } else if (matchedEntry.tester) {
       status = "tester-build";
-      const newer = replacementFor(matchedEntry);
-      detail = `Verified test build (${matchedEntry.version}).${
-        newer ? ` A newer test build is in the catalog: ${newer.version}.` : ""
-      }${
-        latestRecommended ? ` To go back, flash ${latestRecommended.version}.` : ""
-      }`;
-    } else if (latestRecommended && matchedEntry.id === latestRecommended.id) {
+      const newer = replacementFor(matchedEntry)?.version ?? "";
+      line = say(
+        `flash.installed.tester${newer ? "Newer" : ""}${latest ? "Back" : ""}`,
+        { version, newer, latest },
+      );
+    } else if (matchedEntry.id === latestRecommended?.id) {
       status = "latest";
-      detail = `Verified latest recommended community firmware (${matchedEntry.version}).`;
+      line = say("flash.installed.latest", { version });
     } else {
       status = "outdated-community";
-      detail = latestRecommended
-        ? `Verified older/alternate community firmware (${matchedEntry.version}). Latest recommended build is ${latestRecommended.version}.`
-        : `Verified community firmware (${matchedEntry.version}).`;
+      line = latest
+        ? say("flash.installed.older", { version, latest })
+        : say("flash.installed.community", { version });
     }
   } else {
     status = "unrecognized";
     const cm4OnlyMatch = knownBuilds.find(
       (e) => e.activePartitions!.cm4.sha256.toLowerCase() === cm4Sha256,
     );
-    if (cm4OnlyMatch) {
-      detail = `CM4 matches ${cm4OnlyMatch.version}, but ROFS chimes SHA-256 is unrecognized (custom chime pack or older revision).`;
-    } else {
-      const verSuffix = firmwareVersion
-        ? ` (reported version: ${firmwareVersion})`
-        : "";
-      detail = `Active flash SHA-256 did not match any cataloged ${modelName} build${verSuffix}.`;
-    }
+    line = cm4OnlyMatch
+      ? sayWith("CM4 matches, ROFS does not", "flash.installed.otherChimes", {
+          version: cm4OnlyMatch.version,
+        })
+      : sayWith(
+          firmwareVersion ? `reported version: ${firmwareVersion}` : undefined,
+          "flash.installed.unknownBuild",
+          { model: modelName },
+        );
   }
 
-  if (partnerMatchesAgent === false) {
-    detail +=
-      " Warning: partner bud flash SHA-256 does not match the primary bud — re-flash both buds to sync.";
-  } else if (partnerMatchesAgent === true) {
-    detail += " Both earbuds match.";
-  }
+  const partner = say(
+    partnerMatchesAgent === null
+      ? "flash.installed.oneChecked"
+      : partnerMatchesAgent
+        ? "flash.installed.bothMatch"
+        : "flash.installed.differ",
+  );
 
   return {
     status,
@@ -374,6 +380,12 @@ export async function verifyInstalledFirmware(
     partnerMatchesAgent,
     partnerCm4Sha256,
     partnerRofsSha256,
-    detail,
+    ...found(line, partner),
   };
 }
+
+const found = (line: Said, partner: Said | null = null) => ({
+  text: line.text,
+  partner,
+  detail: partner ? `${line.message} ${partner.message}` : line.message,
+});

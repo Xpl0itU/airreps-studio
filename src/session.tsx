@@ -27,6 +27,7 @@ import { focusConnect } from "./connect/focusConnect";
 import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
+import { hasUpdateRecords } from "./lib/updateRecords";
 import { reportLog } from "./report/sessionLog";
 
 export { MAIN_TAB_IDS, TAB_IDS, type TabId };
@@ -314,6 +315,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     sessionRef.current = next;
     setSession(next);
   }, []);
+
+  const sessionId = session?.id;
+  useEffect(() => {
+    const connected = sessionRef.current;
+    if (!connected || !hasUpdateRecords()) return;
+    // Without it, what an update reset is settled when the page that offers it opens.
+    void import("./lib/afterUpdate").then((m) => m.lookAfterUpdate(connected)).catch(() => {});
+  }, [sessionId]);
 
   const dismissToast = useCallback((id: number) => {
     setToasts((ts) => ts.filter((t) => t.id !== id));

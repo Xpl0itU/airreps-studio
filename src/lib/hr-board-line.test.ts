@@ -19,6 +19,7 @@ import { isCatalogEntryCompatible, parseFotaPackage } from "./fota";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./models";
 import { RaceClient } from "./race";
 import { HR_PROFILE_FAMILY_MODELS, resolveHrModel } from "../deviceView";
+import { saying } from "./testing/flashLines";
 
 // A community report: HiCity "Gen 4 V2 HR", AT+CB chip code 15E, this OTA profile.
 const A6E_VER = "A6E_BY_G02_A6F_ST_009_20250705_L";
@@ -175,7 +176,7 @@ describe("HR board-line lock: A6E never gets an A5G iOS 27 patch", () => {
         boardGate: gate,
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/different board line.*Nothing was written/i);
+    ).rejects.toEqual(saying("flash.hr.otherFamily"));
     expect(write).not.toHaveBeenCalled();
     await race.close();
   });

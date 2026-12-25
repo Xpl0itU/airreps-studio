@@ -54,6 +54,7 @@ import {
 } from "../lib/huilianFota";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { partialDumps, type ResumeEvent } from "../lib/partialDump";
+import { textOf } from "../lib/say";
 import { Button, Card, CheckItem, ProgressBar, Spinner } from "./ui";
 import { PostFlashChecklist } from "./PostFlashChecklist";
 import { copyText, cx, formatBytes, hex16, hex32 } from "../util";
@@ -290,7 +291,6 @@ export function HuilianFotaCard({
       const res = await checkStarfunOfficialOta(
         huilian.info.productModel || huilian.info.chipModel || "h2sultra",
         huilian.info.firmwareVersion || "0",
-        huilian.info.btAddress,
       );
       setOtaResult(res);
     } catch (e) {
@@ -533,14 +533,8 @@ export function HuilianFotaCard({
           : `${result.eq2pPreserved ? "Live EQ2P calibration preserved. " : ""}Place both buds in the case and close the lid for 5 seconds.`,
       });
     } catch (e) {
-      const cancelled = ctrl.signal.aborted;
-      setFlash({
-        phase: "error",
-        message: cancelled
-          ? "Huilian update cancelled. If cancelled before the final index chunk, your previous firmware remains intact."
-          : errorMessage(e),
-        progress: last,
-      });
+      // How far it got decides whether this earbud still starts, and only the engine knows.
+      setFlash({ phase: "error", message: textOf(t, e), progress: last });
     } finally {
       abortRef.current = null;
     }

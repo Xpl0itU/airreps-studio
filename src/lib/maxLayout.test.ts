@@ -45,6 +45,7 @@ import { describeMaxLayout } from "../report/diagnostics";
 import { Redactor } from "../report/redact";
 import { validateReportPayload } from "../report/schema";
 import { sampleConnectedReport } from "../report/testFixtures";
+import { saying } from "./testing/flashLines";
 
 // Synthetic flash contents built from the layout every official Max build uses. No vendor
 // binaries or device dumps are checked in.
@@ -725,8 +726,8 @@ describe("single-unit flasher with the layout guard", () => {
 
   it("refuses before FOTA start when the layout does not match", async () => {
     const { bytes, target, race, sent } = await setup({ version: [152, 6, 23, 45] });
-    await expect(flashSingle1562Fota(race, bytes, 90, options(target))).rejects.toThrow(
-      /layout check failed.*Nothing was written/i,
+    await expect(flashSingle1562Fota(race, bytes, 90, options(target))).rejects.toEqual(
+      saying("flash.maxLayout.failed"),
     );
     expect(sent).not.toContain(RACE_CMD.FOTA_START);
     expect(sent.filter((c) => c !== RACE_CMD.FOTA_PARTITION_INFO && c !== 0x0403)).toEqual([]);
@@ -744,7 +745,7 @@ describe("single-unit flasher with the layout guard", () => {
     const { bytes, target, race, sent } = await setup();
     await expect(
       flashSingleFota(race, bytes, 90, { ...options(target), singleProtocol: "ab1562" }),
-    ).rejects.toThrow(/FOTA start rejected/i);
+    ).rejects.toEqual(saying("flash.refused.headset", "FOTA start"));
     expect(sent).toContain(0x0403);
     expect(sent[sent.length - 1]).toBe(RACE_CMD.FOTA_START);
   });
@@ -757,7 +758,7 @@ describe("single-unit flasher with the layout guard", () => {
         expectedDeviceVersion: "152.6.23.50",
         singleProtocol: "ab1562",
       }),
-    ).rejects.toThrow(/FOTA start rejected/i);
+    ).rejects.toEqual(saying("flash.refused.headset", "FOTA start"));
     expect(onFifty.sent[onFifty.sent.length - 1]).toBe(RACE_CMD.FOTA_START);
 
     const onFortyNine = await setup({ version: [152, 6, 23, 49] }, H23_IOS27_CANDIDATE);
@@ -766,7 +767,7 @@ describe("single-unit flasher with the layout guard", () => {
         ...options(onFortyNine.target),
         expectedDeviceVersion: "152.6.23.49",
       }),
-    ).rejects.toThrow(/layout check failed.*Nothing was written/i);
+    ).rejects.toEqual(saying("flash.maxLayout.failed"));
     expect(onFortyNine.sent).not.toContain(RACE_CMD.FOTA_START);
   });
 
@@ -780,7 +781,7 @@ describe("single-unit flasher with the layout guard", () => {
         fallbackPkgHint: "S865_x.bin",
         singleProtocol: "ab1568",
       }),
-    ).rejects.toThrow(/only runs on the AB1561M single-unit route/i);
+    ).rejects.toEqual(saying("flash.maxLayout.wrongRoute"));
   });
 
   it("checks the pinned package itself", async () => {
@@ -912,7 +913,7 @@ describe("the H22 .131 tester build", () => {
     const before = buds.flash[0].slice();
     await expect(
       flashSingleFota(race, file(), 90, { ...options, expectedDeviceVersion: version }),
-    ).rejects.toThrow(/layout check failed.*Nothing was written/i);
+    ).rejects.toEqual(saying("flash.maxLayout.failed"));
     expect(Buffer.from(buds.flash[0]).equals(Buffer.from(before))).toBe(true);
     expect(link.log.some((e) => e.cmd === RACE_CMD.FOTA_START)).toBe(false);
     await race.close();
