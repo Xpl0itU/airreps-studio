@@ -1,5 +1,5 @@
 /** "My sounds": curves the owner kept, in this browser only. */
-import { MAX_SOUND_NAME, cleanSoundName } from "../lib/eqShare";
+import { MAX_SOUND_NAME, cleanSoundName, cutName } from "../lib/eqShare";
 import type { EqBand } from "../lib/peq";
 import { asRecord, parseJson, readBands } from "./storedBands";
 import { createKeptStore, type KeptStore } from "./store";
@@ -43,7 +43,7 @@ export function freeName(name: string, all: ReadonlyArray<{ name: string }>): st
   const taken = new Set(all.map((s) => s.name));
   if (!taken.has(name)) return name;
   const base = name.replace(/ \d+$/, "");
-  const numbered = (n: number) => `${[...base].slice(0, MAX_SOUND_NAME - ` ${n}`.length).join("")} ${n}`;
+  const numbered = (n: number) => `${cutName(base, MAX_SOUND_NAME - ` ${n}`.length)} ${n}`;
   let n = 2;
   while (taken.has(numbered(n))) n++;
   return numbered(n);

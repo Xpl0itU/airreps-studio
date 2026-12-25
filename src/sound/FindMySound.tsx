@@ -26,6 +26,7 @@ import {
 import { createDefaultBands, type EqBand } from "../lib/peq";
 import { StudioError, textOf } from "../lib/say";
 import { cx } from "../util";
+import { useAskBeforeClosing } from "./dialogs";
 import { GALLERY } from "./gallery";
 
 type SourceKind = "reference" | "file";
@@ -71,6 +72,13 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
   const getPlayer = () => (player.current ??= new AbPlayer());
 
   useEffect(() => () => player.current?.dispose(), []);
+
+  const asking = useAskBeforeClosing(phase === "setup" || !past.length ? null : phase === "result" ? "sound" : "answers");
+  useEffect(() => {
+    // `playing` stays as it was, to go on afterwards.
+    if (asking) player.current?.stop();
+    else if (playing) player.current?.play();
+  }, [asking]);
 
   useEffect(() => {
     if (playing) setHeard((was) => (was[side] ? was : { ...was, [side]: true }));

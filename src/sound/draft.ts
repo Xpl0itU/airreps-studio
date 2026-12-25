@@ -100,6 +100,14 @@ export function settleDraft(patch: Partial<Draft> = {}): void {
   editor.set({ now: next, settled: next, undo: [...e.undo, e.settled].slice(-UNDO_STEPS) });
 }
 
+/** A name is no step to undo: the curve is the same one. */
+export function renameDraft(name: string): void {
+  const e = editor.get();
+  if (name === e.settled.name) return;
+  writeStore(KEY, JSON.stringify({ ...e.settled, name }));
+  editor.set({ ...e, now: { ...e.now, name }, settled: { ...e.settled, name } });
+}
+
 export function undoDraft(): void {
   const e = editor.get();
   const last = e.undo.at(-1);

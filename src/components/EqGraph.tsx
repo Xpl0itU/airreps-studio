@@ -377,7 +377,8 @@ export function VerticalFader({
       aria-valuetext={valueText}
       aria-orientation="vertical"
       aria-disabled={disabled || undefined}
-      className={cx("group relative w-full touch-pan-y rounded-lg outline-none", disabled && "opacity-35")}
+      // The margin brings the name of the band along, which stands below it.
+      className={cx("group relative w-full touch-pan-y scroll-mb-6 rounded-lg outline-none", disabled && "opacity-35")}
       style={{ height }}
       onFocus={onSelect}
       onClick={onSelect}

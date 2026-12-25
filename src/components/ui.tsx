@@ -557,7 +557,7 @@ export function Modal({
         </div>
         <div className="px-6 pt-4 pb-6">{children}</div>
         {footer && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">
+          <div className="modal-footer flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">
             {footer}
           </div>
         )}

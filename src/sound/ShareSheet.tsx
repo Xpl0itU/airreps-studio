@@ -10,6 +10,7 @@ import { INEXACT_DB } from "./curve";
 import { loadSound } from "./draft";
 import { SharedPreview } from "./SharedPreview";
 import { copySoundLink, shareSound } from "./share";
+import { UNNAMED } from "./titles";
 
 type Read = { sound: ImportedSound } | { error: unknown };
 
@@ -36,13 +37,14 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
   };
   const use = () => {
     if (!found) return;
-    loadSound({ ...found, from: found.source === "file" ? "file" : "link", bands: padBandsToTen(found.bands) });
+    const from = found.source === "file" ? "file" : "link";
+    loadSound({ ...found, from, bands: padBandsToTen(found.bands) });
     close();
-    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t("sound.found") }), body: t("sound.loadedBody") });
+    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t(UNNAMED[from]) }), body: t("sound.loadedBody") });
   };
   return (
     <Sheet open={open} onClose={close} title={t("sound.shareTitle")}>
-      <h3 className="text-[15px] font-semibold">{t("sound.shareThis", { name: current.name })}</h3>
+      <h3 tabIndex={-1} data-autofocus className="text-[15px] font-semibold outline-none">{t("sound.shareThis", { name: current.name })}</h3>
       <p className="mt-1 text-[13px] leading-snug text-ink-3">{t("sound.shareHelp")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {"share" in navigator && (

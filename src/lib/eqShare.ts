@@ -19,12 +19,25 @@ export interface SharedSound {
 
 export const MAX_SOUND_NAME = 32;
 
+/**
+ * Control characters and the marks that turn the reading direction around. The two joiners stay
+ * between visible characters: scripts and emoji need them.
+ */
+const NOT_PLAIN =
+  /([\p{L}\p{M}\p{Extended_Pictographic}\p{Emoji_Modifier}][\u200c\u200d](?=[\p{L}\p{M}\p{Extended_Pictographic}]))|[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
+
+/** The start of a name, without a joiner or a space left hanging at the cut. */
+export const cutName = (name: string, max: number): string =>
+  [...name].slice(0, max).join("").replace(/[\s\u200c\u200d]+$/u, "");
+
 /** A name from anywhere, as one line of plain text. */
 export function cleanSoundName(raw: unknown): string {
   if (typeof raw !== "string") return "";
-  // Control characters and the marks that turn the reading direction around.
-  const plain = raw.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, " ").replace(/\s+/g, " ").trim();
-  return [...plain].slice(0, MAX_SOUND_NAME).join("").trim();
+  const plain = raw
+    .replace(NOT_PLAIN, (_, joined?: string) => joined ?? " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return cutName(plain, MAX_SOUND_NAME);
 }
 
 const PREFIX_V1 = "AIRREPS-EQ1:";
@@ -132,9 +145,9 @@ function decodeV1(base64: string): SharedSound {
   return { name: cleanSoundName(n), bands: complete(bands), onTop: false, madeOn: null };
 }
 
-/** The code in a link, a message around it, or the bare code. */
+/** The code in a link, a message around it, or the bare code. A full stop or bracket right after it is no part of it. */
 function codeIn(text: string): string | null {
-  const linked = /[#&]eq=([^&\s]+)/.exec(text)?.[1] ?? /AIRREPS-EQ1:\S+/.exec(text)?.[0] ?? text.trim();
+  const linked = /[#&]eq=(2\.[\w-]+)/.exec(text)?.[1] ?? /AIRREPS-EQ1:[\w+/=-]+/.exec(text)?.[0] ?? text.trim();
   return linked.startsWith(PREFIX_V1) || /^2\.[\w-]+$/.test(linked) ? linked : null;
 }
 
@@ -375,6 +388,9 @@ export function decodeEqFile(text: string, fallbackName?: string): ImportedSound
 /** Whatever somebody pasted or picked: a Studio link or code, or an equalizer file. */
 export function decodeEqImport(input: string, fallbackName?: string): ImportedSound {
   if (input.length > MAX_EQ_IMPORT_CHARS) throw new StudioError("sound.errTooLarge");
-  if (!codeIn(input)) return decodeEqFile(input, fallbackName);
+  if (!codeIn(input)) {
+    if (/[#&]setup=/.test(input)) throw new StudioError("sound.errSetup");
+    return decodeEqFile(input, fallbackName);
+  }
   return { ...decodeSound(input), source: "studio", preampDb: null, redrawnFrom: null, errorDb: 0, skipped: 0 };
 }

@@ -42,6 +42,7 @@ import {
 import { draftTitle, playingTitle, soundTitle } from "./titles";
 import { NO_TONE } from "./tone";
 import { refusedToast } from "./refused";
+import { renameCurve } from "./rename";
 import { useTuning, withTuning } from "./tuning";
 
 /**
@@ -315,7 +316,8 @@ export function useSound() {
 
   /** Another sound than the one on the page, which these earbuds never played. */
   const neverPlayed = (last: Draft) => {
-    if (last.origin === draft.origin && last.name === draft.name) return false;
+    // The same ready-made sound can have got its name since.
+    if (last.origin === draft.origin && (last.name === draft.name || (last.origin && !last.name))) return false;
     const { sig } = sendable(session, state, withTuning(draftBands(last), tuned), last.onTop ? own : null);
     return !state.played.includes(sig);
   };
@@ -397,6 +399,10 @@ export function useSound() {
       if (name) say("success", "sound.kept", undefined, { name });
       else if (problem === "full") say("warning", "sound.libraryFull", "sound.libraryFullBody");
       else toast(refusedToast(t));
+    },
+    rename: (name: string) => {
+      const shown = { sig: current().curve.sig, title, bands: draftBands(draft), onTop: draft.onTop };
+      if (!renameCurve(t, session, shown, name)) toast(refusedToast(t));
     },
     choose: (x: Choice) => void choose(x),
     chooseStyle: (id: number) => void chooseStyle(id),

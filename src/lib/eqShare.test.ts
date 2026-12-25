@@ -46,6 +46,27 @@ describe("sounds as a link", () => {
     expect(decodeSound(`mine: ${v1({ v: 1, n: "Old", b: [[1000, 2, 1, 1]] })} enjoy`).name).toBe("Old");
   });
 
+  const wrapped = (link: string) => [
+    `${link}.`,
+    `${link}, nice`,
+    `<${link}>`,
+    `(${link})`,
+    `[Bass](${link}).`,
+    `"${link}"`,
+    `试试${link}。很好`,
+  ];
+
+  it("is found with a full stop or a bracket right after it", () => {
+    for (const text of wrapped(`https://example.org/#eq=${encodeSound(sound)}`)) expect(decodeEqImport(text).name, text).toBe(sound.name);
+    for (const text of wrapped(v1({ v: 1, n: "Old", b: [[1000, 2, 1, 1]] }))) expect(decodeEqImport(text).name, text).toBe("Old");
+    const damaged = encodeSound(sound).replace(/(.{40})./, "$1.");
+    expect(() => decodeEqImport(`https://example.org/#eq=${damaged}`)).toThrow(/incomplete/i);
+  });
+
+  it("is told apart from the link of a setup", () => {
+    expect(() => decodeEqImport("Try https://example.org/#setup=1.abc")).toThrow(/for a setup/);
+  });
+
   it.each([
     ["cut off", encodeSound(sound).slice(0, 40)],
     ["not JSON", "2.AAAA"],
@@ -71,6 +92,28 @@ describe("sounds as a link", () => {
     expect(cleanSoundName({ n: 1 })).toBe("");
     expect([...cleanSoundName("🎧".repeat(80))]).toHaveLength(MAX_SOUND_NAME);
     expect(decodeSound(v2({ n: 42, g: [0], m: "<b>x</b>" }))).toMatchObject({ name: "", madeOn: null });
+  });
+
+  it("keeps names whole that are made of joined characters", () => {
+    const family = "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}";
+    for (const name of [
+      `${family} Family`,
+      "\u{1F3C3}\u200D\u2642\uFE0F run",
+      "\u{1F3CB}\u{1F3FD}\u200D\u2640\uFE0F Gym",
+      "\u{1F3F3}\uFE0F\u200D\u{1F308}",
+      "\u2764\uFE0F\u200D\u{1F525}",
+      "\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645",
+    ]) {
+      expect(cleanSoundName(name)).toBe(name);
+      expect(decodeSound(encodeSound({ ...sound, name })).name).toBe(name);
+    }
+    expect(cleanSoundName("\u200D\u200C\u200D")).toBe("");
+    expect(cleanSoundName("Rock\u200D")).toBe("Rock");
+    // The cut leaves no joiner behind, so reading a stored name again changes nothing.
+    const long = cleanSoundName(family.repeat(12));
+    expect([...long].length).toBeLessThanOrEqual(MAX_SOUND_NAME);
+    expect(cleanSoundName(long)).toBe(long);
+    expect(long.endsWith("\u200D")).toBe(false);
   });
 });
 

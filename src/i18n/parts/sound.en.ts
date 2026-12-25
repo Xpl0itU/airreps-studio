@@ -272,6 +272,7 @@ export const SOUND_EN = {
   "sound.loadTitle": "Load a sound",
   "sound.loadHelp": "Paste a Studio link, an older share code, or the text of an AutoEQ, Squiglink or Equalizer APO file.",
   "sound.found": "Sound found",
+  "sound.loadedNoName": "Loaded curve",
   "sound.useThis": "Use this sound",
   "sound.loaded": "“{name}” is in the editor",
   "sound.loadedBody": "Try it on your earbuds, or save it.",
@@ -302,6 +303,7 @@ export const SOUND_EN = {
     "This link or code is incomplete or was changed on the way. Ask for it again.",
   "sound.errNotACode":
     "Studio can’t read this. Paste a Studio sound link, or the text of an equalizer file with lines like “Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41”.",
+  "sound.errSetup": "This link is for a setup, not for a sound. Open it under Controls, Setups.",
   "sound.errTooLarge": "This text is too long to be a sound. Studio reads up to 128 KB.",
   "sound.errOnlyOtherFilters":
     "This file only has filter types the earbuds do not know, such as low-pass or notch. Studio reads peak and shelf filters.",
@@ -373,4 +375,10 @@ export const SOUND_EN = {
   "sound.hearing.amount": "Strength",
   "sound.hearing.disclaimer":
     "This is not a medical hearing test. It only makes tones louder, by {max} dB at most.",
+  "sound.leave.test": "Stop the test?",
+  "sound.leave.testBody": "Your answers are lost.",
+  "sound.leave.goOn": "Go on",
+  "sound.leave.stop": "Stop the test",
+  "sound.leave.sound": "Close without using this sound?",
+  "sound.leave.soundBody": "It isn’t kept anywhere yet, so you would have to take the test again.",
 } as const;
