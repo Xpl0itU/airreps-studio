@@ -812,7 +812,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     advisories: ["testerBuild"],
     notes:
-      "Test build of the next ULTRA: v1.8.0 Test 4, which runs on the earbuds of two owners, plus one change. The earbuds now remember the volume of an Apple TV, so it should no longer jump to about 85 % by itself, and swipes should reach every level. Everything else is as in Test 4. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 4, ULTRA v1.7.0 or the official firmware.",
+      "Test build of the next ULTRA: v1.8.0 Test 4, which runs on the earbuds of two owners, plus one change. The earbuds should now remember the volume of an Apple TV, so it no longer jumps to about 85 % by itself, and swipes reach every level. Everything else is as in Test 4. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 4, ULTRA v1.7.0 or the official firmware.",
     sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -849,7 +849,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       {
         title: "What is new",
         items: [
-          "Apple TV: with Test 4 the volume went back to about 85 % whenever the sound stopped and started again, for example in a game, and swipes only moved between 80 and 95 %. The earbuds had no stored volume for an Apple TV that pairs through iCloud, so they took a fixed one each time. Now they remember the last one. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
+          "Apple TV: with Test 4 the volume went back to about 85 % whenever the sound stopped and started again, for example in a game, and swipes only moved between 80 and 95 %. The earbuds had no stored volume for an Apple TV that pairs through iCloud, so they took a fixed one each time. Now they should remember the last one. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
           "For the log only: when a fourth device connects, the earbuds report which one they disconnect for it. That helps us when something keeps dropping out.",
           "From Test 4: on the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. On a Mac, Voice Memos and Notes record only sometimes, and Messages doesn't.",
           "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
@@ -1476,7 +1476,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       {
         title: "What is new",
         items: [
-          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. They now follow its volume, and new in Test 6, they remember it. On a real Pro 2 V5.3 TB without that last part, the volume went back to about 85 % again and again. While the earbuds don't know the volume yet, also after a night in the case, an Apple TV starts at about half. iPhone, iPad and Mac behave as before.",
+          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. They now follow its volume, and new in Test 6, they should remember it. On a real Pro 2 V5.3 TB without that last part, the volume went back to about 85 % again and again. While the earbuds don't know the volume yet, also after a night in the case, an Apple TV starts at about half. iPhone, iPad and Mac behave as before.",
           "From Test 5, recording: the earbuds told the iPhone that they have Apple's high-quality microphone, and then didn't answer when it asked for it. They no longer promise it. On a real Pro 2 V5.3 TB, which has the same code, Messages, Voice Memos and Notes now record from the first second on the iPhone, in call quality. On a Mac it works only sometimes. This has not been tried on these earbuds yet.",
           "For the log only: when a fourth device connects, the earbuds report which one they disconnect for it. That helps us when something keeps dropping out.",
           "For the log only: when you switch Conversation Awareness in Studio, the earbuds also report how they sit in the ear and the strongest head movement since the last time. This build changes nothing about nodding. It helps us find out why it works differently from pair to pair.",
