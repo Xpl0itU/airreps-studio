@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { closeTopDialog, onDialogOpened } from "./components/useDialog";
 
-export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab";
+export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab" | "help";
 
-/** Every addressable tab (`?tab=lab` still deep-links to the tucked-away Advanced Lab). */
-export const TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity", "lab"];
+/** Every addressable tab. `?tab=lab` and `?tab=help` have no place in the tab bars. */
+export const TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity", "lab", "help"];
 
 /** The five sections in the header and the phone tab bar. */
 export const MAIN_TAB_IDS: TabId[] = ["home", "controls", "eq", "firmware", "identity"];
@@ -26,9 +26,10 @@ interface Entry extends Place {
 
 export function readPlace(search: string): Place | null {
   const params = new URLSearchParams(search);
-  const tab = params.get("tab");
-  if (!tab || !(TAB_IDS as string[]).includes(tab)) return null;
   const section = params.get("section");
+  // `?section=connect` is a page of Home, which is not named in the address.
+  const tab = params.get("tab") ?? (section && "home");
+  if (!tab || !(TAB_IDS as string[]).includes(tab)) return null;
   return { tab: tab as TabId, section: section && /^[a-z0-9-]{1,40}$/.test(section) ? section : null };
 }
 
@@ -47,6 +48,55 @@ export function placeSearch(place: Place, search: string): string {
 function entryOf(state: unknown): Entry | null {
   const s = state as Partial<Entry> | null;
   return s && s.studio === true && typeof s.index === "number" ? (s as Entry) : null;
+}
+
+const START: Place = { tab: "home", section: null };
+
+/** The place in the address. */
+export const currentPlace = (): Place => readPlace(window.location.search) ?? START;
+
+/**
+ * The history entry on screen. The one a visitor arrives on is marked by whoever needs it first:
+ * a component can open another section before `useNavigation` has run its own effect.
+ */
+const currentEntry = (): Entry =>
+  entryOf(history.state) ?? { ...currentPlace(), studio: true, index: 0, scrollY: 0 };
+
+/** Where the last tap was, and where and when one opened something. */
+let lastTap = { x: 0, y: 0 };
+let openedBy = { x: 0, y: 0, at: -Infinity };
+const rememberTap = () => {
+  openedBy = { ...lastTap, at: performance.now() };
+};
+
+function push(next: Place): void {
+  const current = currentEntry();
+  if (!samePlace(next, current)) rememberTap();
+  history.replaceState({ ...current, scrollY: window.scrollY }, "");
+  const entry: Entry = { ...next, studio: true, index: current.index + 1, scrollY: 0 };
+  history.pushState(entry, "", window.location.pathname + placeSearch(next, window.location.search));
+}
+
+/** One step at the same place, for something Back should undo, such as a picked goal. */
+export function pushStep(): void {
+  rememberTap();
+  push(currentPlace());
+}
+
+/** A second tap on the same spot this soon was not meant for what has just opened under it. */
+const DOUBLE_TAP_MS = 400;
+const DOUBLE_TAP_PX = 24;
+
+function stopDoubleTap(e: MouseEvent): void {
+  // The keyboard presses buttons without a place on the screen.
+  if (e.detail === 0) return;
+  const near = Math.hypot(e.clientX - openedBy.x, e.clientY - openedBy.y) < DOUBLE_TAP_PX;
+  if (near && e.timeStamp - openedBy.at < DOUBLE_TAP_MS) {
+    e.preventDefault();
+    e.stopPropagation();
+  } else {
+    lastTap = { x: e.clientX, y: e.clientY };
+  }
 }
 
 const samePlace = (a: Place, b: Place) => a.tab === b.tab && a.section === b.section;
@@ -69,9 +119,7 @@ export function useNavigation(opts: {
 }) {
   const optsRef = useRef(opts);
   optsRef.current = opts;
-  const [place, setPlace] = useState<Place>(
-    () => readPlace(window.location.search) ?? { tab: "home", section: null },
-  );
+  const [place, setPlace] = useState<Place>(currentPlace);
   const placeRef = useRef(place);
   /** A `popstate` we caused ourselves with `history.go(1)`. */
   const ignorePop = useRef(false);
@@ -85,10 +133,7 @@ export function useNavigation(opts: {
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    if (!entryOf(history.state)) {
-      const entry: Entry = { ...placeRef.current, studio: true, index: 0, scrollY: 0 };
-      history.replaceState(entry, "");
-    }
+    history.replaceState(currentEntry(), "");
     let rearm: number | undefined;
     const goForwardAgain = () => {
       ignorePop.current = true;
@@ -99,6 +144,7 @@ export function useNavigation(opts: {
         ignorePop.current = false;
         return;
       }
+      openedBy.at = -Infinity;
       if (optsRef.current.isLocked()) {
         goForwardAgain();
         return;
@@ -119,18 +165,13 @@ export function useNavigation(opts: {
       show({ tab: entry.tab, section: entry.section }, entry.scrollY);
     };
     window.addEventListener("popstate", onPop);
+    window.addEventListener("click", stopDoubleTap, true);
     return () => {
       window.clearTimeout(rearm);
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener("click", stopDoubleTap, true);
     };
   }, [show]);
-
-  const push = useCallback((next: Place) => {
-    const current = entryOf(history.state);
-    if (current) history.replaceState({ ...current, scrollY: window.scrollY }, "");
-    const entry: Entry = { ...next, studio: true, index: (current?.index ?? 0) + 1, scrollY: 0 };
-    history.pushState(entry, "", window.location.pathname + placeSearch(next, window.location.search));
-  }, []);
 
   /** Opens a section, always at its top. Leaving Firmware during an update is refused. */
   const go = useCallback(
@@ -140,12 +181,12 @@ export function useNavigation(opts: {
       if (!samePlace(next, placeRef.current)) push(next);
       show(next, 0);
     },
-    [push, show],
+    [show],
   );
 
   /** One step back inside a section: real Back when that is where we came from. */
   const up = useCallback(() => {
-    if ((entryOf(history.state)?.index ?? 0) > 0) history.back();
+    if (currentEntry().index > 0) history.back();
     else go(placeRef.current.tab, null);
   }, [go]);
 
@@ -154,8 +195,8 @@ export function useNavigation(opts: {
    * Studio: it warns while earbuds are connected, or closes the open dialog.
    */
   const guardLeaving = useCallback(() => {
-    if ((entryOf(history.state)?.index ?? 0) === 0) push(placeRef.current);
-  }, [push]);
+    if (currentEntry().index === 0) push(currentPlace());
+  }, []);
   useEffect(() => onDialogOpened(guardLeaving), [guardLeaving]);
 
   return { place, go, up, guardLeaving };

@@ -73,6 +73,8 @@ export interface MakerUpdate {
   isNewer: boolean;
   notes: string | null;
   fileNames: string[];
+  /** Why Studio does not install this update; null when it can. */
+  blocked: string | null;
 }
 
 /** The server the earbuds' maker puts its own updates on. */

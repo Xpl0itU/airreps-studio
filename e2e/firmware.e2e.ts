@@ -177,6 +177,32 @@ describe("firmware update", () => {
     await close();
   }, TIMEOUT);
 
+  it("shows an update of the maker that would erase the sounds, but does not fetch it", async () => {
+    const { page, errors, close } = await open({ demo: "tb", ...PHONE });
+    const side = (role: string) => ({ role, filename: `${role}.bin`, proxyPath: `/${role}.bin` });
+    await page.route("**/flycc/check?*", (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*" },
+        json: {
+          ok: true,
+          project: "S865",
+          latestVersion: "V310.1.865.11",
+          isUpdateAvailable: true,
+          mode: "dual-lr",
+          files: [side("left"), side("right"), side("filesystem")],
+        },
+      }),
+    );
+    await button(page, /Check the maker’s server/).click();
+    await button(page, "Check for updates").click();
+    await page.getByText(/An update erases the chimes/).waitFor();
+    expect(await page.getByText("865.11", { exact: true }).isVisible()).toBe(true);
+    expect(await button(page, "Get this version").count()).toBe(0);
+    await expectPlainScreen(page);
+    expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
   it("asks for the model before it shows versions, without earbuds", async () => {
     const { page, close } = await open(PHONE);
     await page.getByRole("heading", { name: "Which earbuds do you have?" }).waitFor();

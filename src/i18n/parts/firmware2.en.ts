@@ -59,6 +59,7 @@ export const FIRMWARE2_EN = {
     "Earbuds without a model or serial number on the iPhone repair that by themselves",
   "fw.benefit.twoAppleDevices": "An iPhone and a Mac can be connected at the same time",
   "fw.benefit.conversationInStep": "Conversation Awareness shows the same in Studio and on the iPhone",
+  "fw.benefit.appleTvVolume": "Should let an Apple TV control the volume",
   "fw.benefit.iosPairing": "Fixes pairing and playback with iOS 27",
   "fw.benefit.newerIphonesTest": "Should let iPhones with iOS 26 and 27 pair",
   "fw.benefit.previousUltra": "The previous ULTRA, if you want to go back",

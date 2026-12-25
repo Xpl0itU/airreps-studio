@@ -137,6 +137,7 @@ describe("what a build brings", () => {
       volumeTicks: /volume|tick/i,
       iosPairing: /ios/i,
       newerIphonesTest: /ios (26\/)?27/i,
+      appleTvVolume: /apple tv/i,
     } as const;
     for (const b of OFFERED_FIRMWARES) {
       const notes = [b.version, b.notes, ...b.features, ...(b.releaseNotes ?? []).flatMap((r) => [r.title, ...r.items])].join(" ");

@@ -118,19 +118,6 @@ export const EN = {
   "connect.retryBridge": "Retry macOS Bridge",
   "connect.chooseBridgeAria": "Select earbuds from macOS Bridge",
   "connect.chooseBridgeTitle": "Choose earbuds from macOS Bridge",
-  "connect.pillarsAria": "Key capabilities",
-  "connect.pillar1Title": "Firmware & iOS Popup",
-  "connect.pillar1Body":
-    "Flash community builds like Ultra, restore the native iOS popup, and keep both buds in sync.",
-  "connect.pillar2Title": "10-Band Parametric EQ",
-  "connect.pillar2Body":
-    "Sculpt sound live with a real-time curve, curated presets, shareable codes, and Huilian profiles.",
-  "connect.pillar3Title": "ANC, Spatial & Gestures",
-  "connect.pillar3Body":
-    "Tune noise control, wind filters, hearing assistance, head tracking, press timing, and call nods.",
-  "connect.pillar4Title": "Identity & Live Battery",
-  "connect.pillar4Body":
-    "Verify chipset and firmware, repair Bluetooth names on both buds, track charge, and export QC cards.",
   "connect.beforeYouConnect": "Before you connect",
   "connect.cantFindBuds": "Can’t find your earbuds?",
   "connect.helpBody":
@@ -1380,6 +1367,8 @@ export const EN = {
   // Firmware
   "firmware.officialNewerIosHint":
     "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. You find it under “Check the maker’s server”.",
+  "firmware.officialWipesSounds":
+    "Studio doesn’t install updates on this model for now. An update erases the chimes and all other sounds on these earbuds, and Studio can’t put them back yet. Your earbuds keep working as they are.",
   "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
   "firmware.unpatchedTitle": "Your version forgets the iPhone popup setting",
   "firmware.unpatchedBody":
@@ -1409,7 +1398,7 @@ export const EN = {
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: one owner has installed this build on real earbuds so far and says everything works. Help us confirm it.",
+    "Experimental: only one owner has reported on real earbuds so far. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":

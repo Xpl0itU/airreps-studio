@@ -23,6 +23,7 @@ export function MakerServerPage({
   const tech = useTechNames();
   const { answer, asking, downloading, problem } = maker;
   const has = answer !== null && answer.fileNames.length > 0;
+  const canGet = has && !answer.blocked;
   const shownAs = answer?.isNewer ? shownVersionAfterUpdate(answer.version) : null;
   const older = olderBase(reported, answer?.version);
   const same = sameVersion(reported, answer?.version);
@@ -59,6 +60,12 @@ export function MakerServerPage({
           )}
         </div>
       )}
+      {answer?.blocked && (
+        <div className="notice notice-warn text-[13px]" role="note">
+          <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
+          <span>{answer.blocked}</span>
+        </div>
+      )}
       {problem && (
         <div className="notice notice-bad text-[13px]" role="alert">
           <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
@@ -67,7 +74,7 @@ export function MakerServerPage({
       )}
       {downloading && <ProgressBar percent={downloading.percent ?? 0} label={t("fw.server.getting")} animated />}
       <div className="flex flex-wrap gap-2.5">
-        {has && (
+        {canGet && (
           <Button
             variant="primary"
             icon={CloudDownload}
@@ -80,7 +87,7 @@ export function MakerServerPage({
         )}
         {maker.canAsk && (
           <Button
-            variant={has ? "ghost" : "primary"}
+            variant={canGet ? "ghost" : "primary"}
             icon={answer ? RefreshCw : undefined}
             loading={asking}
             disabled={fotaLock || asking || downloading !== null}

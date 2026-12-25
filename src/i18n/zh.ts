@@ -116,19 +116,6 @@ export const ZH: Record<MessageKey, string> = {
   "connect.retryBridge": "重试 macOS 蓝牙桥接",
   "connect.chooseBridgeAria": "从 macOS 蓝牙桥接选择耳机",
   "connect.chooseBridgeTitle": "选择 macOS 蓝牙桥接发现的耳机",
-  "connect.pillarsAria": "核心功能",
-  "connect.pillar1Title": "固件刷机与 iOS 弹窗",
-  "connect.pillar1Body":
-    "刷入 Ultra 等社区固件、修复原生 iOS 弹窗，双耳版本保持同步。",
-  "connect.pillar2Title": "10 段参量均衡器 (EQ)",
-  "connect.pillar2Body":
-    "实时拖拽频响曲线调音，内置精选预设、分享码导入及慧联音效配置。",
-  "connect.pillar3Title": "主动降噪、空间音频与手势",
-  "connect.pillar3Body":
-    "精细调节降噪、抗风噪、听力辅助 (助听)、头部追踪、按压灵敏度与点头接听。",
-  "connect.pillar4Title": "设备信息、改名与 QC 质检卡",
-  "connect.pillar4Body":
-    "核验芯片方案与固件版本、同步修复双耳蓝牙名称、实时查看电量并导出 QC 质检卡。",
   "connect.beforeYouConnect": "连接前准备",
   "connect.cantFindBuds": "找不到耳机？",
   "connect.helpBody":
@@ -1316,6 +1303,8 @@ export const ZH: Record<MessageKey, string> = {
   // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
   "firmware.officialNewerIosHint":
     "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。请在“查询厂商服务器”中获取。",
+  "firmware.officialWipesSounds":
+    "Studio 暂时不为此型号安装更新。更新会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。您的耳机可以照常使用。",
   "firmware.officialShownAs": "更新后，此版本在这里会显示为 {version}。",
   "firmware.unpatchedTitle": "您的版本无法保存 iPhone 弹窗设置",
   "firmware.unpatchedBody": "原厂 865.10 会再次关闭弹窗。推荐版本可以让它保持开启。",
@@ -1343,7 +1332,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterOne":
-    "实验版：目前有一位用户在真实耳机上刷入，反馈一切正常。欢迎帮忙确认。",
+    "实验版：目前只有一位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":

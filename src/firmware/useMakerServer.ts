@@ -51,12 +51,14 @@ export function useMakerServer<R>({
     }
   };
 
+  const answer = raw === null ? null : read(raw);
+
   return {
     name,
     canAsk: ask !== null,
     raw,
     asking,
-    answer: raw === null ? null : read(raw),
+    answer,
     problem,
     downloading,
     ask: async () => {
@@ -69,7 +71,7 @@ export function useMakerServer<R>({
       });
     },
     download: async () => {
-      if (raw === null || downloading) return false;
+      if (raw === null || answer?.blocked || downloading) return false;
       return run(
         (on) => setDownloading(on ? { percent: null } : null),
         () =>

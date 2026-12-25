@@ -11,6 +11,7 @@ import {
   deviceProjectForChipCheck,
   isBleFlashOnIos,
   isPackageChipAccepted,
+  officialUpdateWipesSounds,
   planYfyFlash,
 } from "../lib/flashGates";
 import {
@@ -22,6 +23,7 @@ import {
   isRofsOnlyFotaPackage,
   parseFotaPackage,
   resolveDeviceChipFamily,
+  updateWipesSounds,
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
@@ -249,6 +251,7 @@ export function useTbFlasher() {
       isNewer: r.isUpdateAvailable,
       notes: r.releaseNotes ?? null,
       fileNames: r.files.map((f) => f.filename),
+      blocked: officialUpdateWipesSounds(r) ? t("firmware.officialWipesSounds") : null,
     }),
     fetchFiles: (r, onProgress) =>
       load(null, async (report) => {
@@ -517,7 +520,11 @@ export function useTbFlasher() {
           : !projectOk
             ? recoveryToken
               ? t("firmware.projectUnknownDevice", { project: recoveryToken })
-              : t("firmware.projectMismatch")
+              : t(
+                  updateWipesSounds(projectMatch?.deviceProject ?? projectMatch?.pkgProject)
+                    ? "firmware.officialWipesSounds"
+                    : "firmware.projectMismatch",
+                )
             : planIsAboutTheFile
               ? flashPlanMessage
               : projectMatch?.viaRecoveryOverride

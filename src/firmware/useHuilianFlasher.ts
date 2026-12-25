@@ -223,6 +223,7 @@ export function useHuilianFlasher() {
       isNewer: r.isUpdateAvailable,
       notes: r.comment ?? null,
       fileNames: r.file ? [r.file.filename] : [],
+      blocked: null,
     }),
     fetchFiles: (r, onProgress) =>
       load(null, async (report) => {

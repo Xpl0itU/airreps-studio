@@ -227,6 +227,7 @@ export function useHrFlasher() {
       isNewer: r.isUpdateAvailable,
       notes: r.remark ?? null,
       fileNames: r.files.map((f) => f.filename),
+      blocked: null,
     }),
     fetchFiles: (r, onProgress) =>
       load(null, async (report) => {
