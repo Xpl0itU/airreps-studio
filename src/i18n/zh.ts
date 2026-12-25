@@ -1171,7 +1171,7 @@ export const ZH: Record<MessageKey, string> = {
   "lab.liveTransBody":
     "固件 865.10 新增了设置项 {settingId}（当前为 {hex}）以及 0xFC08、0xFC0C 附近的新键，目前没有人确认它们的作用。写入前请先读取并保存原始字节，并把你的发现连同数据包日志一起分享出来。",
   "lab.consoleTitle": "数据包控制台",
-  "lab.consoleEyebrow": "数据包：{count} · 最新的在底部",
+  "lab.consoleEyebrow": "数据包：{count}",
   "lab.pause": "暂停",
   "lab.resume": "继续",
   "lab.copyLog": "复制日志",

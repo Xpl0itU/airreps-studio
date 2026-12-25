@@ -5,6 +5,7 @@ import {
   HISTORY_STORAGE_PREFIX,
   appendBatteryPoint,
   compareDrain,
+  drainsAlike,
   estimateBudsDrain,
   estimateDrain,
   loadBatteryHistory,
@@ -171,6 +172,12 @@ describe("comparing both sides", () => {
     // One earbud always works a little harder: 24 against 18 points is normal.
     expect(compareDrain(run(6, 4, 3))?.faster).toBeNull();
     expect(compareDrain(run(6, 3, 3))).toEqual({ left: 18, right: 18, faster: null });
+  });
+
+  it("calls both sides the same only when they are", () => {
+    expect(drainsAlike(compareDrain(run(6, 3, 3))!)).toBe(true);
+    // Not a weak side yet, but nobody would call 24 against 18 the same.
+    expect(drainsAlike(compareDrain(run(6, 4, 3))!)).toBe(false);
   });
 
   it("does not take one step of a coarse level for a difference", () => {

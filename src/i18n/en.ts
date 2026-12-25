@@ -1239,7 +1239,7 @@ export const EN = {
   "lab.liveTransBody":
     "Firmware 865.10 added setting {settingId} (now {hex}) and new keys around 0xFC08 and 0xFC0C. Nobody has confirmed what they do. Read the original bytes and keep a copy before you write, and share what you find together with a packet log.",
   "lab.consoleTitle": "Packet console",
-  "lab.consoleEyebrow": "Packets: {count} · newest at the bottom",
+  "lab.consoleEyebrow": "Packets: {count}",
   "lab.pause": "Pause",
   "lab.resume": "Resume",
   "lab.copyLog": "Copy log",

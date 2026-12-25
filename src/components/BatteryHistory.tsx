@@ -3,6 +3,7 @@ import {
   DRAIN_MAX_GAP_MS,
   appendBatteryPoint,
   compareDrain,
+  drainsAlike,
   estimateBudsDrain,
   estimateDrain,
   loadBatteryHistory,
@@ -148,7 +149,7 @@ function DrainText({
                 left: rateText(comparison.left),
                 right: rateText(comparison.right),
               })
-            : t("battHist.even")}
+            : t(drainsAlike(comparison) ? "battHist.even" : "battHist.unclear")}
         </p>
       )}
     </div>

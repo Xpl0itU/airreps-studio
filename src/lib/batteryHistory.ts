@@ -293,6 +293,10 @@ export function compareDrain(points: BatteryPoint[]): DrainComparison | null {
   return { left: left / hours, right: right / hours, faster: uneven ? (left > right ? "l" : "r") : null };
 }
 
+/** Close enough to call it the same. Between this and `faster` nothing can be said yet. */
+export const drainsAlike = ({ left, right }: DrainComparison): boolean =>
+  Math.max(left, right) <= 1.25 * Math.min(left, right);
+
 /** Split an estimate into whole hours and minutes (at least one minute) for display. */
 export function splitHoursMinutes(hours: number): { h: number; m: number } {
   const totalMin = Math.max(1, Math.round(hours * 60));

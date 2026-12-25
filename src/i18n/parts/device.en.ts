@@ -78,6 +78,7 @@ export const DEVICE_EN = {
   "battHist.unevenLeft": "The left one drains faster: {left} % an hour against {right} % on the right.",
   "battHist.unevenRight": "The right one drains faster: {right} % an hour against {left} % on the left.",
   "battHist.even": "Both sides drain about the same.",
+  "battHist.unclear": "The difference is still too small to say that one side is weaker.",
 
   // Backup
   "backup.saveTitle": "Save a copy",
@@ -351,8 +352,8 @@ export const DEVICE_EN = {
   "check.f.dropsOtherBody": "The setting that does this is off, or Studio could not read it. Try another app and another phone.",
   "check.f.batteryShort": "2 to 3 hours is on the short side",
   "check.f.batteryShortBody": "Noise cancelling, calls and a high volume use the most power. Charge both fully and play music with noise cancelling off. If they are empty in less than 3 hours again, ask your seller.",
-  "check.f.drainEven": "Both sides drain about the same",
-  "check.f.drainEvenBody": "The readings on this device show no weak side. Use both earbuds together from full to empty with Studio connected now and then, and check again.",
+  "check.f.drainEven": "The readings show no weak side",
+  "check.f.drainEvenBody": "The battery readings on this device show no clear difference between left and right. Use both earbuds together from full to empty with Studio connected now and then, and check again.",
   "check.f.drainUneven": "The {earbud} drains faster",
   "check.f.drainUnevenBody": "The last readings show it. One stretch is not proof yet: charge both fully, use them together and look at the battery history again.",
   "check.f.notTested": "Nothing was tested",

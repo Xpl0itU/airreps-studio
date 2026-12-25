@@ -306,6 +306,32 @@ describe("Lab", () => {
     await close();
   });
 
+  it("shows one tool at a time on a phone, and a read goes on meanwhile", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "lab", width: 360, height: 780, touch: true });
+    const tool = (key: MessageKey) => page.getByRole("radio", { name: EN[key], exact: true });
+    const running = page.locator("[data-dump-running]");
+    await page.getByRole("radio", { name: /8 MB/ }).click();
+    await button(page, "lab.dumpBtn", { size: "8 MB" }).click();
+    await running.waitFor();
+    for (const [key, title] of [
+      ["lab.tool.values", "lab.nvkeyTitle"],
+      ["lab.tool.packets", "lab.consoleTitle"],
+    ] as const) {
+      await tool(key).click();
+      await page.getByText(EN[title], { exact: true }).waitFor();
+      expect(await running.isVisible()).toBe(false);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight), title).toBeLessThanOrEqual(1700);
+    }
+    // Still reading, and still guarded.
+    await page.getByRole("navigation", { name: EN["tabs.mobileNavAria"] }).getByText(EN["tabs.controls"], { exact: true }).click();
+    await page.getByRole("dialog", { name: EN["lab.leave.title"] }).waitFor();
+    await button(page, "lab.leave.stay").click();
+    await tool("lab.tool.firmware").click();
+    await running.waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("asks on the Back button of the browser too", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "identity" });
     await page.getByRole("navigation", { name: EN["device.listAria"] }).getByText(EN["tabs.lab"], { exact: true }).click();

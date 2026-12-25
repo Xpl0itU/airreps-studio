@@ -80,6 +80,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "battHist.unevenLeft": "左边耗电更快：每小时 {left} %，右边为 {right} %。",
   "battHist.unevenRight": "右边耗电更快：每小时 {right} %，左边为 {left} %。",
   "battHist.even": "两边耗电差不多。",
+  "battHist.unclear": "差别还太小，不能说明哪一边较弱。",
 
   // 备份
   "backup.saveTitle": "保存一份",
@@ -353,8 +354,8 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.f.dropsOtherBody": "会造成这种情况的设置已关闭，或者 Studio 读不到它。请换一个应用和另一部手机试试。",
   "check.f.batteryShort": "2 到 3 小时偏短",
   "check.f.batteryShortBody": "降噪、通话和高音量最耗电。请把两只都充满，然后关闭降噪播放音乐。如果仍然不到 3 小时就没电，请询问卖家。",
-  "check.f.drainEven": "两边耗电差不多",
-  "check.f.drainEvenBody": "这台设备上的记录没有显示哪一边较弱。请把两只一起从满电用到没电，期间不时连接 Studio，然后再检查一次。",
+  "check.f.drainEven": "记录中没有较弱的一边",
+  "check.f.drainEvenBody": "这台设备上的电量记录显示左右没有明显差别。请把两只一起从满电用到没电，期间不时连接 Studio，然后再检查一次。",
   "check.f.drainUneven": "{earbud}耗电更快",
   "check.f.drainUnevenBody": "最近的记录显示了这一点。只有一段记录还不能证明什么：请把两只都充满，一起使用，再看看电量记录。",
   "check.f.notTested": "没有测试任何项目",
