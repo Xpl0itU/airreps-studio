@@ -53,6 +53,8 @@ async function controls(page: Page): Promise<Record<string, string>> {
   await pages.first().waitFor();
   for (let i = 0; i < (await pages.count()); i++) {
     await pages.nth(i).click();
+    // Until then the page before it is still there, with settings of its own.
+    await page.locator("main .side-link[aria-current=page]").and(pages.nth(i)).waitFor();
     await page.locator("main .setting-item").first().waitFor();
     // Some are asked for when their page opens.
     await expect.poll(() => page.locator("main .setting-item .spin").count()).toBe(0);
