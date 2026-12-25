@@ -12,6 +12,9 @@ import { QUICK_KEYS, identityWriteGate, nvkeyCautionKey, nvkeyWriteOutcome, type
 
 type Mode = "hex" | "ascii";
 
+/** "Press again" needs a second look. The second click of a double click is none. */
+const CONFIRM_AFTER_MS = 700;
+
 export function NvkeyInspector() {
   const { session } = useSession();
   const { t } = useI18n();
@@ -37,10 +40,13 @@ function Inspector({ session }: { session: YfySession }) {
   const [read, setRead] = useState<(NvkeyRead & { bytes: Uint8Array }) | null>(null);
   const [mode, setMode] = useState<Mode>("hex");
   const [edit, setEdit] = useState("");
+  /** `edit` came from a read. It belongs to that key only, unlike what somebody typed. */
+  const [fromRead, setFromRead] = useState(false);
   const [relay, setRelay] = useState(true);
   const [armed, setArmed] = useState(false);
   const [typedKey, setTypedKey] = useState("");
   const armTimer = useRef<number | null>(null);
+  const armedAt = useRef(0);
 
   const key = parseNvkeyId(keyText);
   const keyName = hex16(key ?? 0);
@@ -58,10 +64,19 @@ function Inspector({ session }: { session: YfySession }) {
   const editBytes = useMemo(() => parseValue(edit, mode), [edit, mode]);
   const newLength = editBytes?.length ?? 0;
   const gate = identityWriteGate({ sessionId: session.id, key, lastRead: read, newLength, typed: typedKey });
+  const blocked = key === null || newLength === 0 || !gate.cleared;
+
+  const retarget = (text: string) => {
+    if (parseNvkeyId(text) !== key) {
+      // The confirmation and the value that was read are for one key.
+      setArmed(false);
+      if (fromRead) setEdit("");
+    }
+    setKeyText(text);
+  };
 
   const doRead = async (k: number) => {
-    if (k !== key) setArmed(false);
-    setKeyText(hex16(k));
+    retarget(hex16(k));
     const bytes = await act("nvRead", (s) => asYfy(s).yfy.readCustomNvkey(k), {
       errorTitle: t("lab.readFailed", { key: hex16(k) }),
     });
@@ -69,15 +84,18 @@ function Inspector({ session }: { session: YfySession }) {
     const b = bytes ?? new Uint8Array(0);
     setRead({ sessionId: session.id, key: k, length: b.length, bytes: b });
     setEdit(mode === "hex" ? toHex(b) : new TextDecoder().decode(b));
+    setFromRead(true);
   };
 
   const doWrite = async () => {
-    if (key === null || !editBytes || !gate.cleared) return;
+    if (blocked || key === null || !editBytes) return;
     if (!armed) {
       setArmed(true);
+      armedAt.current = performance.now();
       armTimer.current = window.setTimeout(() => setArmed(false), 3500);
       return;
     }
+    if (performance.now() - armedAt.current < CONFIRM_AFTER_MS) return;
     setArmed(false);
     const res = await act("nvWrite", (s) => asYfy(s).yfy.writeCustomNvkey(key, editBytes, relay), {
       errorTitle: t("lab.writeFailed", { key: keyName }),
@@ -129,11 +147,7 @@ function Inspector({ session }: { session: YfySession }) {
           aria-invalid={key === null || undefined}
           autoCapitalize="none"
           spellCheck={false}
-          onChange={(e) => {
-            setKeyText(e.target.value);
-            // The confirmation is for one key: retargeting the write cancels it.
-            setArmed(false);
-          }}
+          onChange={(e) => retarget(e.target.value)}
         />
         <Button type="submit" loading={pending.nvRead} disabled={key === null}>
           {t("common.read")}
@@ -193,6 +207,7 @@ function Inspector({ session }: { session: YfySession }) {
         placeholder={mode === "hex" ? "01 00 ff" : undefined}
         onChange={(e) => {
           setEdit(e.target.value);
+          setFromRead(false);
           setArmed(false);
         }}
       />
@@ -232,7 +247,7 @@ function Inspector({ session }: { session: YfySession }) {
           variant={armed ? "danger" : "secondary"}
           icon={armed ? TriangleAlert : undefined}
           loading={pending.nvWrite}
-          disabled={key === null || !editBytes || !gate.cleared}
+          disabled={blocked}
           onClick={() => void doWrite()}
         >
           {armed ? t("lab.clickAgainWrite", { key: keyName }) : t("common.write")}

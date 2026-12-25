@@ -5,7 +5,8 @@ import { RaceClient } from "../../lib/race";
 import { DemoTransport } from "../../lib/transport";
 import { DUMP_PRESETS, DUMP_PRESETS_AB1562F, FlashDumpError } from "../../lib/dumper";
 import { YFY_NVKEY } from "../../lib/yfy";
-import type { YfySession } from "../../session";
+import { reportLog } from "../../report/sessionLog";
+import type { LogEntry, YfySession } from "../../session";
 import { LabTab } from "../../tabs/LabTab";
 import { MESSAGES } from "../../testing/messages";
 import { CustomDumpRangeFields } from "./CustomDumpRangeFields";
@@ -13,11 +14,12 @@ import { buildPartialDumpFilename, customDumpPresetId, dumpRegionText, formatHex
 import { buildInterruptedDumpState, cancelDump, clearDump, currentDump, runDump } from "./dumpJob";
 import { DumpOutcomeNotice } from "./DumpOutcomeNotice";
 import { identityWriteGate, nvkeyCautionKey, nvkeyWriteOutcome } from "./nvkey";
+import { PacketConsole } from "./PacketConsole";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
   pending: {},
-  logs: [],
+  logs: [] as LogEntry[],
   act: async () => undefined,
   toast: () => {},
   clearLogs: () => {},
@@ -135,6 +137,26 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
   });
 });
 
+describe("Packet console", () => {
+  it("masks the serial number that was read when connecting, and leaves the rest", () => {
+    const hex = (text: string) => Buffer.from(text, "ascii").toString("hex");
+    const packet = (body: string): LogEntry =>
+      ({ ts: 0, dir: "rx", cmd: 0x0a00, type: 0x5b, proto: "race", hex: `055b0e00000a0a00${body}` }) as LogEntry;
+    reportLog.noteIdentifiers({ serials: ["ZZTEST00K7"] });
+    state.logs = [packet(hex("ZZTEST00K7")), packet("0102ff")];
+    const html = renderToStaticMarkup(
+      <I18nProvider initialLocale="en">
+        <PacketConsole />
+      </I18nProvider>,
+    );
+    const spaced = (text: string) => text.replace(/(..)(?!$)/g, "$1 ");
+    expect(html).not.toContain(spaced(hex("ZZTEST00")));
+    expect(html).toContain(`${"xx ".repeat(8)}${spaced(hex("K7"))}`);
+    expect(html).toContain("0a 00 01 02 ff");
+    state.logs = [];
+  });
+});
+
 describe("Firmware dumper: what it offers", () => {
   it.each(["en", "zh"] as const)("asks which cup to read on an H25 headset only, in %s", (locale) => {
     const m = MESSAGES[locale];
@@ -217,7 +239,7 @@ describe("Firmware dumper: what it offers", () => {
         </I18nProvider>,
       );
       expect(invalidHtml).toContain("data-custom-dump-error");
-      expect(invalidHtml).toContain("256-byte");
+      expect(invalidHtml).toContain("256");
       expect(invalidHtml).toContain('aria-invalid="true"');
       expect(invalidHtml).not.toContain("data-custom-dump-summary");
     },

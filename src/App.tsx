@@ -64,6 +64,9 @@ const TABS: Record<TabId, { labelKey: MessageKey; icon: IconType; needsDevice: b
 /** Shared page gutter — wide enough that cards feel substantial on desktop. */
 const SHELL = "mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10";
 
+/** The section the menus mark. The Lab has no place of its own there, it belongs to Device. */
+const menuTab = (tab: TabId): TabId => (tab === "lab" ? "identity" : tab);
+
 const percent = (v: number | null) => (v === null ? "–" : String(v));
 
 /** Name and battery of the connected pair, in the header of every section. */
@@ -192,7 +195,7 @@ function TabBar() {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const onKey = (e: KeyboardEvent) => {
     if (fotaLock || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-    const at = Math.max(MAIN_TAB_IDS.indexOf(tab), 0);
+    const at = Math.max(MAIN_TAB_IDS.indexOf(menuTab(tab)), 0);
     const next = MAIN_TAB_IDS[(at + (e.key === "ArrowRight" ? 1 : -1) + MAIN_TAB_IDS.length) % MAIN_TAB_IDS.length];
     e.preventDefault();
     setTab(next);
@@ -208,7 +211,7 @@ function TabBar() {
       {MAIN_TAB_IDS.map((id) => {
         const item = TABS[id];
         const Icon = item.icon;
-        const selected = tab === id;
+        const selected = menuTab(tab) === id;
         const frozen = fotaLock && id !== "firmware";
         return (
           <button
@@ -220,8 +223,8 @@ function TabBar() {
             role="tab"
             id={`tab-${id}`}
             aria-selected={selected}
-            aria-controls={selected ? `panel-${id}` : undefined}
-            tabIndex={selected || (tab === "lab" && id === "home") ? 0 : -1}
+            aria-controls={selected ? `panel-${tab}` : undefined}
+            tabIndex={selected ? 0 : -1}
             className={cx("tab cursor-pointer", item.needsDevice && !session && !selected && "opacity-60", frozen && "cursor-not-allowed !opacity-40")}
             disabled={frozen}
             title={frozen ? t("tabs.fotaLockHint") : undefined}
@@ -245,7 +248,7 @@ function MobileTabBar() {
       {MAIN_TAB_IDS.map((id) => {
         const item = TABS[id];
         const Icon = item.icon;
-        const selected = tab === id;
+        const selected = menuTab(tab) === id;
         const frozen = fotaLock && id !== "firmware";
         return (
           <button

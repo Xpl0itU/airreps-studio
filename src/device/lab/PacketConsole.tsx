@@ -3,6 +3,8 @@ import { Copy, Pause, Play, Terminal, Trash2 } from "lucide-react";
 import { Card, Segmented, type IconType } from "../../components/ui";
 import { useI18n } from "../../i18n";
 import { RACE_TYPE_INDICATION, RACE_TYPE_REQUEST, RACE_TYPE_RESPONSE } from "../../lib/race";
+import { Redactor, type KnownIdentifiers } from "../../report/redact";
+import { reportLog } from "../../report/sessionLog";
 import { useSession, type LogEntry } from "../../session";
 import { copyText, cx, hex16, raceCmdName } from "../../util";
 
@@ -31,8 +33,25 @@ function formatTime(ts: number): string {
   return `${d.toTimeString().slice(0, 8)}.${String(d.getMilliseconds()).padStart(3, "0")}`;
 }
 
-const logLine = (e: LogEntry): string =>
-  `${formatTime(e.ts)} ${e.dir.toUpperCase()} ${hex16(e.cmd)} ${protocolOf(e).command} ${e.hex}`;
+const logLine = (e: LogEntry, hex: string): string =>
+  `${formatTime(e.ts)} ${e.dir.toUpperCase()} ${hex16(e.cmd)} ${protocolOf(e).command} ${hex}`;
+
+/**
+ * The bytes of a packet as they are shown and copied. Connecting reads the serial numbers, the
+ * name and the Bluetooth address, so they are in here too: masked, as in a problem report.
+ */
+function useMaskedHex(): (e: LogEntry) => string {
+  const known = JSON.stringify(reportLog.knownIdentifiers());
+  return useMemo(() => {
+    const redactor = new Redactor(JSON.parse(known) as KnownIdentifiers);
+    const done = new WeakMap<LogEntry, string>();
+    return (e) => {
+      const hex = done.get(e) ?? redactor.hex(e.hex);
+      done.set(e, hex);
+      return hex;
+    };
+  }, [known]);
+}
 
 export function PacketConsole() {
   const { logs, clearLogs, toast } = useSession();
@@ -42,6 +61,7 @@ export function PacketConsole() {
   const [frozen, setFrozen] = useState<LogEntry[] | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  const maskedHex = useMaskedHex();
 
   const source = frozen ?? logs;
   const shown = useMemo(() => (filter === "all" ? source : source.filter((l) => l.dir === filter)), [source, filter]);
@@ -68,7 +88,7 @@ export function PacketConsole() {
             label={t("lab.copyLog")}
             disabled={shown.length === 0}
             onClick={async () => {
-              if (await copyText(shown.map(logLine).join("\n")))
+              if (await copyText(shown.map((e) => logLine(e, maskedHex(e))).join("\n")))
                 toast({ tone: "info", title: t("lab.copiedFrames", { n: shown.length }) });
             }}
           />
@@ -115,7 +135,7 @@ export function PacketConsole() {
             {t("lab.consoleEmpty")}
           </p>
         ) : (
-          shown.map((e, i) => <Packet key={`${e.ts}-${i}`} entry={e} />)
+          shown.map((e, i) => <Packet key={`${e.ts}-${i}`} entry={e} hex={maskedHex(e)} />)
         )}
       </div>
     </Card>
@@ -131,7 +151,7 @@ function Tool({ icon: Icon, label, disabled, onClick }: { icon: IconType; label:
 }
 
 /** One row on computers. On phones the bytes get a line of their own. */
-function Packet({ entry: e }: { entry: LogEntry }) {
+function Packet({ entry: e, hex }: { entry: LogEntry; hex: string }) {
   const { kind, command } = protocolOf(e);
   return (
     <div className="flex gap-x-2.5 px-3 py-[3px] hover:bg-white/[0.03] max-sm:flex-wrap max-sm:border-b max-sm:border-line max-sm:py-1.5">
@@ -143,7 +163,7 @@ function Packet({ entry: e }: { entry: LogEntry }) {
       <span className="min-w-0 truncate text-ink-2 max-sm:basis-full sm:w-[150px] sm:flex-none" title={command}>
         {hex16(e.cmd)} {command}
       </span>
-      <span className="min-w-0 text-ink [overflow-wrap:anywhere] max-sm:basis-full">{e.hex.replace(/(..)(?!$)/g, "$1 ")}</span>
+      <span className="min-w-0 text-ink [overflow-wrap:anywhere] max-sm:basis-full">{hex.replace(/(..)(?!$)/g, "$1 ")}</span>
     </div>
   );
 }
