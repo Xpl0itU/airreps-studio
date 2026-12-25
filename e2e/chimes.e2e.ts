@@ -31,7 +31,9 @@ const heading = (page: Page, key: MessageKey) => page.getByRole("heading", { nam
 async function connectS52(open: OpenOptions, silent = true) {
   const buds = new S52Buds(IMAGE);
   if (silent) buds.update();
-  const link = new S52Link(buds);
+  /** Whether the other earbud is out of reach. */
+  const other = { away: false };
+  const link = new S52Link(buds, { partnerAway: () => (other.away ? "gone" : undefined) });
   /** Holds back the checksums, so that a test can look at a check that is running. */
   const gate = { after: Infinity, open: () => {} };
   let sums = 0;
@@ -62,7 +64,7 @@ async function connectS52(open: OpenOptions, silent = true) {
   await page.getByRole("button", { name: "Connect earbuds", exact: true }).first().click();
   // Reading a pair for the first time takes a while.
   await page.getByText(/^Connected to /).waitFor({ timeout: 40_000 });
-  return { ...studio, link, gate };
+  return { ...studio, link, gate, other };
 }
 
 /** The page, from an address: how it is reached has a test of its own. */
@@ -156,7 +158,8 @@ describe("the check for chimes", () => {
     await button(page, "sounds.check.start").focus();
     await page.keyboard.press("Enter");
     await said(page, "sounds.check.reading", { bud: 1 }).waitFor(until);
-    await expect.poll(() => page.locator("main [role=progressbar]").getAttribute("aria-valuenow"), until).toBe("21");
+    // Where it stands still: two checksums before the pieces, then 38 of the 97 on this earbud.
+    await expect.poll(() => page.locator("main [role=progressbar]").getAttribute("aria-valuenow"), until).toBe("27");
     const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim());
     expect(await focused()).toBe(EN["sounds.check.stop"]);
     await page.keyboard.press("Enter");
@@ -198,6 +201,26 @@ describe("the check for chimes", () => {
     await button(page, "sounds.check.again").click();
     await heading(page, "sounds.check.missing").waitFor(until);
     expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
+  it("says what is in the way, and finishes once that is gone", async () => {
+    const { page, other, close } = await connectS52({ ...PHONE, ...ON_THE_PAGE });
+    const soundFile = `**/${S52_SOUND_IMAGE.file}*`;
+    await page.route(soundFile, (route) => route.abort());
+    await button(page, "sounds.check.start").click();
+    await said(page, "sounds.err.download").waitFor(until);
+    await atRest(page);
+    expect(await problems(page, true)).toEqual([]);
+
+    await page.unroute(soundFile);
+    other.away = true;
+    await button(page, "sounds.check.again").click();
+    await said(page, "sounds.err.needBoth").waitFor(until);
+
+    other.away = false;
+    await button(page, "sounds.check.again").click();
+    await heading(page, "sounds.check.missing").waitFor(until);
     await close();
   }, TIMEOUT);
 
