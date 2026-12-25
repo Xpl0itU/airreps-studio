@@ -1,0 +1,765 @@
+{
+ "census_size": 76,
+ "functions": [
+  {
+   "address": "0x081caea8",
+   "size": 706,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081caea8__081caea8.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081d8f20",
+   "size": 592,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081d8f20__081d8f20.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081dadb4",
+   "size": 1952,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081dadb4__081dadb4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081dce68",
+   "size": 516,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081dce68__081dce68.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081e6ec0",
+   "size": 1414,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081e6ec0__081e6ec0.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081e87d8",
+   "size": 614,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081e87d8__081e87d8.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081f1460",
+   "size": 732,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081f1460__081f1460.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081f99ae",
+   "size": 4,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081f99ae__081f99ae.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081fdd20",
+   "size": 282,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081fdd20__081fdd20.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081fde74",
+   "size": 342,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081fde74__081fde74.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x081fff24",
+   "size": 1082,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_081fff24__081fff24.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08201284",
+   "size": 410,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08201284__08201284.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0820a0f4",
+   "size": 586,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0820a0f4__0820a0f4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0820cdbc",
+   "size": 3828,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0820cdbc__0820cdbc.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08210bcc",
+   "size": 658,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08210bcc__08210bcc.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08217088",
+   "size": 4,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08217088__08217088.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0821ac20",
+   "size": 820,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0821ac20__0821ac20.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082208f4",
+   "size": 738,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082208f4__082208f4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08224b48",
+   "size": 4748,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08224b48__08224b48.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082336dc",
+   "size": 6,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082336dc__082336dc.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0823e0a8",
+   "size": 680,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0823e0a8__0823e0a8.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082411a4",
+   "size": 1078,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082411a4__082411a4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08245c34",
+   "size": 892,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08245c34__08245c34.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08246728",
+   "size": 614,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08246728__08246728.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0824c12c",
+   "size": 1928,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0824c12c__0824c12c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0824d5d4",
+   "size": 530,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0824d5d4__0824d5d4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08258f30",
+   "size": 6,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08258f30__08258f30.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08266c34",
+   "size": 542,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08266c34__08266c34.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082681ec",
+   "size": 954,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082681ec__082681ec.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0826c668",
+   "size": 580,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0826c668__0826c668.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082745ac",
+   "size": 456,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082745ac__082745ac.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08274788",
+   "size": 598,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08274788__08274788.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0827590c",
+   "size": 728,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0827590c__0827590c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0827ad60",
+   "size": 732,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0827ad60__0827ad60.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0827f500",
+   "size": 3908,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0827f500__0827f500.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08280480",
+   "size": 3928,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08280480__08280480.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08289b0c",
+   "size": 614,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08289b0c__08289b0c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0828fb28",
+   "size": 784,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0828fb28__0828fb28.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08290670",
+   "size": 696,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08290670__08290670.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08295158",
+   "size": 522,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08295158__08295158.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08295798",
+   "size": 444,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08295798__08295798.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0829c930",
+   "size": 654,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0829c930__0829c930.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0829dd78",
+   "size": 1584,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0829dd78__0829dd78.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0829efb8",
+   "size": 726,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0829efb8__0829efb8.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082a386c",
+   "size": 654,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082a386c__082a386c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082a3b30",
+   "size": 594,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082a3b30__082a3b30.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082aa388",
+   "size": 684,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082aa388__082aa388.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082c076a",
+   "size": 4,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082c076a__082c076a.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082c0baa",
+   "size": 4,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082c0baa__082c0baa.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082c1210",
+   "size": 1070,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082c1210__082c1210.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082ca640",
+   "size": 698,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082ca640__082ca640.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082cfd14",
+   "size": 750,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082cfd14__082cfd14.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082d3ab0",
+   "size": 736,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082d3ab0__082d3ab0.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082dad6c",
+   "size": 840,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082dad6c__082dad6c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082e1c4c",
+   "size": 1974,
+   "census_row": true,
+   "origin": "Task FI2",
+   "prior": {
+    "probe_source": "cwork/dp/func_082e1c4c__082e1c4c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082e61a4",
+   "size": 518,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082e61a4__082e61a4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082e752c",
+   "size": 1010,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082e752c__082e752c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082e7a30",
+   "size": 2356,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082e7a30__082e7a30.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082ef4a4",
+   "size": 5332,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082ef4a4__082ef4a4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082f0978",
+   "size": 4868,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082f0978__082f0978.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082f539c",
+   "size": 1340,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082f539c__082f539c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x082f94c0",
+   "size": 536,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_082f94c0__082f94c0.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x083011c0",
+   "size": 3236,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_083011c0__083011c0.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08301ef8",
+   "size": 2250,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08301ef8__08301ef8.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08305838",
+   "size": 1132,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08305838__08305838.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0830603e",
+   "size": 674,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0830603e__0830603e.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08347d26",
+   "size": 10,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08347d26__08347d26.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08348554",
+   "size": 578,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08348554__08348554.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0834af24",
+   "size": 1318,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0834af24__0834af24.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0834f230",
+   "size": 1156,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0834f230__0834f230.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0834fb00",
+   "size": 1776,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0834fb00__0834fb00.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08350ed4",
+   "size": 534,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08350ed4__08350ed4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x083540dc",
+   "size": 666,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_083540dc__083540dc.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0835c668",
+   "size": 692,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_0835c668__0835c668.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08362888",
+   "size": 4,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08362888__08362888.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x083653f0",
+   "size": 1090,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_083653f0__083653f0.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  }
+ ]
+}
