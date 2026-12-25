@@ -80,9 +80,9 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.left.notHere": "这副耳机不支持。",
   "setups.left.noChoice": "这副耳机没有这个选项。",
   "setups.left.unread": "耳机没有告知当前的设置。",
-  "setups.left.needsOn": "只有开启「{setting}」时才有效。",
-  "setups.left.needsOff": "只有关闭「{setting}」时才有效。",
-  "setups.left.needsChoice": "只有「{setting}」设为「{value}」时才有效。",
+  "setups.left.needsOn": "只有开启“{setting}”时才有效。",
+  "setups.left.needsOff": "只有关闭“{setting}”时才有效。",
+  "setups.left.needsChoice": "只有“{setting}”设为“{value}”时才有效。",
   "setups.scale": "{min} = {low}，{max} = {high}",
   "setups.leftBy": "“{name}”留下的设置",
   "setups.leftByHelp": "这个情景用不到这些设置，因此会恢复到之前的状态。",
@@ -93,7 +93,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.nothingToDo": "耳机已经是这样设置的。",
   "setups.nothingHere": "这副耳机没有这些设置。",
   "setups.apply": "应用",
-  "setups.applyHint": "在你点按「应用」之前，不会写入任何内容。在耳机断开连接之前都可以撤销。",
+  "setups.applyHint": "在你点按“应用”之前，不会写入任何内容。在耳机断开连接之前都可以撤销。",
   "setups.arrow": "{from}，将改为{to}",
 
   // 分享的情景
@@ -109,7 +109,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.errBroken": "链接不完整，或在传递中被改动。请重新索取链接，并完整复制。",
   "setups.errNoLink": "这不是情景链接。请完整复制收到的链接，再粘贴到这里。",
   "setups.errSound": "这个链接是声音，不是情景。请在“声音”里打开。",
-  "setups.errNewer": "这个情景来自更新版本的 Studio。请重新加载此页面，然后再次打开链接。",
+  "setups.errNewer": "这个情景来自更新版本的 Studio。请重新加载本页，然后再次打开链接。",
 
   // 写入时与写入后
   "setups.busy": "正在更改设置",
@@ -124,7 +124,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.undone": "已恢复原来的设置",
   "setups.undoneNone": "没有恢复任何设置",
   "setups.undoneNotAll": "有些设置没有恢复",
-  "setups.failed": "停在「{setting}」",
+  "setups.failed": "停在“{setting}”",
   "setups.stopped": "已停止",
   "setups.lost": "耳机已断开连接",
   "setups.lostBody": "打勾的设置已更改。重新连接耳机，即可查看其余设置。",
@@ -137,13 +137,13 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.step.sent": "已发送，但耳机没有确认。",
   "setups.step.waiting": "未更改",
   "setups.step.skipped": "已跳过",
-  "setups.step.unsure": "耳机在答复之前就断开了。",
+  "setups.step.unsure": "耳机在回应之前就断开了。",
   "setups.goOn": "继续",
   "setups.again": "重试",
   "setups.skip": "跳过并继续",
   "setups.finish": "完成",
   "setups.show": "查看结果",
-  "setups.then.case": "请将双耳放回充电盒一次，让充电盒获知这项更改。",
+  "setups.then.case": "请将两只耳机放回充电盒一次，让充电盒获知这项更改。",
   "setups.then.press": "如果感觉没有变化，请将耳机放回充电盒，再重新取出。",
 
   // 撤销
@@ -152,7 +152,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.appliedPart": "已应用“{name}”的一部分",
   "setups.appliedSent": "“{name}”已发送，但未确认",
   "setups.undonePart": "“{name}”只撤销了一部分",
-  "setups.stays.unknown": "「{setting}」保持不变，因为耳机从未告知它之前的设置。",
-  "setups.stays.changed": "「{setting}」保持不变，因为它在此之后又被更改过。",
-  "setups.stays.silent": "「{setting}」没有恢复，因为耳机没有答复。",
+  "setups.stays.unknown": "“{setting}”保持不变，因为耳机从未告知它之前的设置。",
+  "setups.stays.changed": "“{setting}”保持不变，因为它在此之后又被更改过。",
+  "setups.stays.silent": "“{setting}”没有恢复，因为耳机没有回应。",
 };

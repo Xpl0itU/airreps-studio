@@ -48,7 +48,7 @@ export const SOUND_EN = {
   "sound.aboutTunedOnly": "Only your hearing result is added",
   "sound.tuned": "Tuned to your hearing",
   "sound.playingInstead": "Your earbuds play “{name}” now.",
-  "sound.musicWithout": "You don't hear “{name}” yet. Try it on your earbuds.",
+  "sound.musicWithout": "You don’t hear “{name}” yet. Try it on your earbuds.",
   "sound.tryingHint": "It plays until the earbuds restart. Save it to keep it.",
   "sound.graph": "Curve of {name}, from bass on the left to treble on the right",
   "sound.rename": "Rename",
@@ -95,14 +95,15 @@ export const SOUND_EN = {
   "sound.mayDistort": "A boost this strong can distort on these earbuds.",
   "sound.reduceBoost": "Reduce boost",
   "sound.hearingLowered": "“Tune to my hearing” was lowered too",
-  "sound.hearingLoweredBody": "It is at {percent} % now. You can change it there.",
+  "sound.hearingLoweredBody": "It is at {percent}% now. You can change it there.",
   "sound.inexact": "These earbuds take ten filters, so this curve can be up to {db} dB off in places.",
   "sound.keepOwn": "Build on your earbuds' own sound",
   "sound.keepOwnHelp": "Adds your changes to the tuning they came with, the grey line. Turn it off to start from zero.",
   "sound.keepOwnOff": "Your curve replaces the tuning they came with. Turn it on to add to that tuning instead.",
   "sound.ownUnreadable":
-    "Studio can't read the sound these earbuds came with. Your curve replaces it instead of adding to it.",
-  "sound.temporaryOnly": "These earbuds can't store a curve. Yours stays until they go back in the case.",
+    "Studio can’t read the sound these earbuds came with. Your curve replaces it instead of adding to it.",
+  "sound.temporaryOnly":
+    "These earbuds can’t store a curve. Yours stays until they go back in the case.",
 
   // Action bar
   "sound.actions": "Listen and save",
@@ -130,7 +131,7 @@ export const SOUND_EN = {
   "sound.refusedTitle": "The earbuds did not take the curve",
   "sound.refusedFirst": "Nothing was changed. Play some music on the earbuds and try again.",
   "sound.refusedSlot":
-    "These earbuds only play curves that are stored on them. You can try yours in slot 4 and go back if you don't like it.",
+    "These earbuds only play curves that are stored on them. You can try yours in slot 4 and go back if you don’t like it.",
   "sound.refusedHuilian":
     "The earbuds do not answer when Studio sends a curve. This model may only have its built-in styles.",
   "sound.checkAgain": "Check again",
@@ -138,7 +139,7 @@ export const SOUND_EN = {
   "sound.chooseFailed": "The earbuds did not switch",
   "sound.replaceTitle": "Replace “{name}”?",
   "sound.replaceBody": "“{name}” is in slot {n} now. Your new sound takes its place on both earbuds.",
-  "sound.trySlotBody": "Slot {n} holds “{name}”. Studio puts it back when you tap “Go back”.",
+  "sound.trySlotBody": "Slot {n} holds “{name}”. Studio puts it back when you press “Go back”.",
   "sound.replaceUnread": "Save to slot {n}?",
   "sound.replaceUnreadBody":
     "Studio could not read what is in slot {n}. If a sound is there, yours takes its place on both earbuds.",
@@ -162,8 +163,8 @@ export const SOUND_EN = {
   "sound.errSaveRefused": "The earbuds refused to store the sound. Put them in the case, take them out and try again.",
   "sound.errSaveBusy": "Another sound is being saved right now. Try again when it is done.",
   "sound.errListUnread":
-    "Studio could not read the list of sounds on the earbuds, so nothing was saved and what is stored there is unchanged. Try again, or reconnect first.",
-  "sound.errNoAudio": "This browser can't play sound for Studio.",
+    "Studio could not read the list of sounds on the earbuds, so nothing was saved and what is stored there is unchanged. Try again, or connect again first.",
+  "sound.errNoAudio": "This browser can’t play sound for Studio.",
   "sound.trial": "You are trying “{name}” in slot 4.",
   "sound.trialKeep": "Keep it",
   "sound.trialEnd": "Go back",
@@ -204,7 +205,7 @@ export const SOUND_EN = {
   "sound.browserTitle": "Try curves in this browser",
   "sound.browserHelp": "Music from this browser plays the curve. You can keep it in My sounds, but not on these earbuds.",
   "sound.noCurveHr":
-    "HR earbuds can't store your own curve. You can still try curves with music playing from this browser.",
+    "HR earbuds can’t store your own curve. You can still try curves with music playing from this browser.",
   "sound.noCurveHuilian":
     "The firmware on these earbuds has no equalizer of your own. You can still try curves with music playing from this browser.",
   "sound.curveUnclear":
@@ -273,7 +274,7 @@ export const SOUND_EN = {
   "sound.loadedBody": "Try it on your earbuds, or save it.",
   "sound.redrawn": "The file has {count} points or filters. Studio redrew the curve with ten bands.",
   "sound.redrawnOff": "In places it is up to {db} dB off.",
-  "sound.skipped": "Left out because the earbuds don't have them: {count} filters.",
+  "sound.skipped": "Left out because the earbuds don’t have them: {count} filters.",
   "sound.otherHeadphone": "Made for another headphone? Then it will not fit yours exactly.",
   "sound.madeOn": "Made on {model}.",
   "sound.madeOnOther": "Made on top of the sound of {model}. On yours it can turn out a little different.",
@@ -287,17 +288,17 @@ export const SOUND_EN = {
   "sound.incomingOffline":
     "Somebody shared this sound with you. You can listen to it here, and save it once your earbuds are connected.",
   "sound.incomingStyles":
-    "Somebody shared this sound with you. These earbuds can't take a curve, but you can listen to it here and keep it in My sounds.",
+    "Somebody shared this sound with you. These earbuds can’t take a curve, but you can listen to it here and keep it in My sounds.",
   "sound.incomingIphone": "On an iPhone or iPad, only the Bluefy app can reach the earbuds. Copy the link and open it there.",
   "sound.incomingNoName": "A shared sound",
-  "sound.incomingBroken": "This sound can't be opened",
+  "sound.incomingBroken": "This sound can’t be opened",
   "sound.keepMine": "Keep mine",
   "sound.errBrokenCode": "This sound code is incomplete or was changed on the way. Ask for the link again.",
   "sound.errNotACode":
-    "Studio can't read this. Paste a Studio sound link, or the text of an equalizer file with lines like “Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41”.",
+    "Studio can’t read this. Paste a Studio sound link, or the text of an equalizer file with lines like “Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41”.",
   "sound.errTooLarge": "This text is too long to be a sound. Studio reads up to 128 KB.",
   "sound.errOnlyOtherFilters":
-    "This file only has filter types the earbuds don't know, such as low-pass or notch. Studio reads peak and shelf filters.",
+    "This file only has filter types the earbuds don’t know, such as low-pass or notch. Studio reads peak and shelf filters.",
 
   // Find my sound
   "sound.find.title": "Find my sound",
@@ -305,7 +306,7 @@ export const SOUND_EN = {
   "sound.find.intro":
     "You hear the same music in two versions and pick the one you like better. After 10 rounds Studio has a curve that fits your taste.",
   "sound.find.source": "Music to compare with",
-  "sound.find.sourceStudio": "Studio's music",
+  "sound.find.sourceStudio": "Studio’s music",
   "sound.find.sourceFile": "A song of mine",
   "sound.find.noFile": "The song stays on this device.",
   "sound.find.fileTooLong": "This song is too long to load here. Pick a clip of 2 minutes or less.",
@@ -352,7 +353,7 @@ export const SOUND_EN = {
   "sound.hearing.playing": "Listen",
   "sound.hearing.question": "Did you hear the beeps?",
   "sound.hearing.yes": "I hear it",
-  "sound.hearing.no": "I don't hear it",
+  "sound.hearing.no": "I don’t hear it",
   "sound.hearing.repeat": "Play it again",
   "sound.hearing.noResult":
     "No tone was heard, so there is nothing to work with, and an earlier result stays as it was. Check the volume and that both earbuds are in.",

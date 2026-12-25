@@ -16,7 +16,7 @@ export const REPORTS2_EN = {
   "reports2.known.pairFirst":
     "Open this device’s Bluetooth settings and connect the earbuds there. They must show as Connected.",
   "reports2.known.otherChip":
-    "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to. That is common in very cheap copies.",
+    "Still nothing? Then they are probably real AirPods, or use a chip Studio can’t talk to. That is common in very cheap copies.",
 
   "reports2.known.iphoneBrowser.title": "This browser can’t connect on an iPhone or iPad",
   "reports2.known.iphoneBrowser.body":

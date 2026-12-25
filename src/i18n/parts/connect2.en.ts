@@ -79,7 +79,7 @@ export const CONNECT2_EN = {
   "connect2.unlikelyBody":
     "Studio can talk to earbuds with a TigerBuilder, Huilian, HR or Bluetrum chip. Yours have shown no sign of one:",
   "connect2.unlikelyCheck":
-    "Look at the shop listing to be sure. It may name the chip, for example TB or Huilian. Genuine AirPods can’t work with Studio either.",
+    "Look at the shop listing to be sure. It may name the chip, for example TB or Huilian. Real AirPods can’t work with Studio either.",
   "connect2.signSilent": "The connection opened, and nothing answered.",
   "connect2.signNoTbEntry": "The list of TigerBuilder earbuds was closed without a choice.",
   "connect2.signNotListed": "They stayed out of the browser’s list, also after pairing them again.",

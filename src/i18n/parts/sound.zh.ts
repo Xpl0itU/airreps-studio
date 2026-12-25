@@ -124,7 +124,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   // 结果提示
   "sound.tryFailed": "曲线没有送达耳机",
   "sound.backFailed": "你的曲线没有恢复",
-  "sound.backFailedBody": "耳机仍在播放原声。请再点一次按钮。",
+  "sound.backFailedBody": "耳机仍在播放原声。请再点按一次按钮。",
   "sound.holdRefused": "耳机没有切换到原声",
   "sound.holdRefusedBody": "这副耳机只播放存储在耳机里的声音。想对比时，先点一个出厂自带的声音，再点你自己的声音。",
   "sound.refusedTitle": "耳机没有接受这条曲线",

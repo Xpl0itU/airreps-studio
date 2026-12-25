@@ -30,7 +30,7 @@ export const EN = {
   "common.checking": "Checking…",
   "common.connecting": "Connecting…",
   "common.reading": "Reading…",
-  "common.dismiss": "Dismiss",
+  "common.dismiss": "Hide",
   "common.write": "Write",
   "common.read": "Read",
   "common.all": "All",
@@ -38,7 +38,7 @@ export const EN = {
   "common.unknown": "unknown",
   "common.notReported": "Not reported",
   "common.notSupported": "Not supported",
-  "common.clipboardBlocked": "Clipboard blocked",
+  "common.clipboardBlocked": "Studio could not copy it",
 
   // Chipset display names
   "chipset.tigerbuilder": "TigerBuilder",
@@ -58,7 +58,7 @@ export const EN = {
   // Header & navigation
   "header.homeAria": "AirReps Studio home",
   "header.connected": "Connected",
-  "header.compatibleModels": "Compatible models",
+  "header.compatibleModels": "Supported models",
   "header.language": "Language",
 
   // Tabs
@@ -77,41 +77,41 @@ export const EN = {
   "footer.version": "Version {version}",
 
   // Connect Panel (Home)
-  "connect.supportedChipsetsAria": "Supported chipsets",
+  "connect.supportedChipsetsAria": "Supported chips",
   "connect.supports": "Supports",
   "connect.headlineTop": "Your AirReps,",
   "connect.headlineAccent": "fully unlocked.",
   "connect.subtitle":
-    "Bring back the iPhone popup, tune the sound, change what taps do and update your replica AirPods.",
+    "Bring back the iPhone popup, tune the sound, change what presses do and update your replica AirPods.",
   "connect.connectEarbuds": "Connect earbuds",
   "connect.browseFirmware": "Browse firmware",
   "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "Ready for TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "TigerBuilder earbuds can connect here. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
-    "Open Studio in Chrome or Edge on a computer or an Android phone to connect. Sound and Firmware open in any browser.",
-  "connect.iosBluefyTitle": "No computer? Try Bluefy on iPhone / iPad",
+    "To connect, open Studio in Chrome or Edge on a computer or an Android phone. Sound and Firmware open in any browser.",
+  "connect.iosBluefyTitle": "No computer? Try Bluefy on your iPhone or iPad",
   "connect.couldntConnect": "Couldn’t connect",
-  "connect.connectBle": "Connect via BLE (Beta)",
+  "connect.connectBle": "Connect via Bluetooth LE",
   "connect.connectBridge": "Connect via macOS Bridge",
   "connect.bridgeTitle": "Start the AirReps macOS Bridge",
-  "connect.copiedCmd": "Copied command",
+  "connect.copiedCmd": "Command copied",
   "connect.copyCmd": "Copy command",
   "connect.chooseBridgeTitle": "Which earbuds do you want to connect?",
   "connect.beforeYouConnect": "Before you connect",
   "connect.cantFindBuds": "Can’t find your earbuds?",
   "connect.helpBody":
-    "Studio finds out by itself which chip your earbuds have. These are the ways to reach them from here.",
+    "Studio finds out by itself which chip your earbuds have. From here you can connect in these ways:",
   "connect.helpMac":
-    "On a Mac the Bridge also reaches earbuds the browser can’t open, such as Huilian and some TigerBuilder ones.",
+    "On a Mac, the Bridge also reaches earbuds the browser can’t open, such as Huilian and some TigerBuilder ones.",
   "connect.filterTbOnly": "Show TigerBuilder only",
   "connect.bleTipMac":
-    "BLE tip (macOS): disconnect your earbuds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
+    "Bluetooth LE on a Mac: first disconnect your earbuds in the Bluetooth settings, or put them in the case and open the lid. Then they show up in the browser’s list.",
   "connect.step1Title": "Pair with your computer",
   "connect.step1Body": "Connect your earbuds in Bluetooth settings first.",
   "connect.step2Title": "Take both earbuds out",
   "connect.step2Body": "Keep them out while you connect. AirPods Max: switch them on.",
-  "connect.step3Title": "Close the companion app",
+  "connect.step3Title": "Close the maker’s app",
   "connect.step3Body": "Quit FlyCC, StarFun or BullSuper on your phone.",
 
   // Connect guidance: platform- and transport-specific next steps chosen by
@@ -122,13 +122,12 @@ export const EN = {
   "guide.details": "Technical details",
   "guide.tryAgain": "Try again",
   "guide.stepBudsOut":
-    "Take both earbuds out of the case so they stay awake and linked to each other. Switch AirPods Max on.",
+    "Take both earbuds out of the case so they stay awake and linked. Switch AirPods Max on.",
   "guide.stepCloseApps":
-    "Close FlyCC / StarFun / BullSuper on your phone, or switch the phone’s Bluetooth off for a moment. Only one app can talk to the earbuds at a time.",
+    "Close FlyCC, StarFun and BullSuper on your phone, or switch the phone’s Bluetooth off for a moment. Only one app can talk to the earbuds at a time.",
   "guide.phoneCloseApps":
     "Close FlyCC, StarFun and BullSuper on this phone, but leave its Bluetooth on. Only one app can talk to the earbuds at a time.",
-  "guide.genericSummary":
-    "The connection attempt failed before Studio could talk to the earbuds.",
+  "guide.genericSummary": "The connection failed before Studio could talk to the earbuds.",
   "guide.handshakeSummary":
     "The connection opened, but the earbuds did not answer as TigerBuilder, Huilian, HR or Bluetrum.",
   "guide.handshakeWrongDevice":
@@ -139,122 +138,121 @@ export const EN = {
   "guide.standardEntrySummary":
     "Your earbuds connected but did not answer. They may be in the list twice, and only one of the two answers.",
   "guide.standardEntryTb":
-    "Press Show TigerBuilder only and pick your earbuds in that list. Not in it? Then close it, and Studio shows the next step.",
+    "Press “Show TigerBuilder only” and pick your earbuds in that list. Not in it? Close the list, and Studio shows the next step.",
   "guide.unknownChip":
-    "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+    "Still nothing? Then they are probably real AirPods, or they use a chip Studio does not support. That is common in very cheap replicas.",
   "guide.tbListSummary":
     "This list only shows earbuds with a TigerBuilder chip.",
   "guide.tbListEmpty":
-    "Connected, but not in that list? Then they most likely have another chip. Press Connect earbuds: that list shows all of them.",
+    "Connected, but not in that list? Then they most likely have another chip. Press “Connect earbuds”: that list shows all of them.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
   // The browser has the API but ended the request before a list could open
-  "guide.noListTitle": "Your browser didn’t show the device list",
+  "guide.noListTitle": "Your browser did not show the device list",
   "guide.noListSummary":
     "It ended the search right away, so there was nothing to choose from. Your earbuds are not the problem.",
   "guide.noListChromeAndroid":
-    "Open Studio in Google Chrome. Some Android browsers, such as Yandex Browser, don’t show this list.",
+    "Open Studio in Google Chrome. Some Android browsers, such as Yandex Browser, do not show this list.",
   "guide.noListChrome":
-    "Open Studio in Google Chrome or Microsoft Edge. Some other browsers don’t show this list.",
+    "Open Studio in Google Chrome or Microsoft Edge. Some other browsers do not show this list.",
   "guide.noListSettings":
-    "Already in Chrome or Edge? Open the site settings from the icon next to the address, make sure Bluetooth and serial ports aren’t blocked for this page, and reload it.",
+    "Already in Chrome or Edge? Press the icon next to the address and open the site settings. Make sure Bluetooth and serial ports are not blocked for this page, then reload it.",
   // macOS: every browser-side failure leads to the Bridge
   "guide.macPickerTitle": "Earbuds not in the list? Use the macOS Bridge",
   "guide.macPickerSummary":
-    "On a Mac the browser’s list often leaves replicas out, and macOS keeps the browser away from the right Bluetooth channel on many of them. The Bridge, a small helper that runs on this Mac, gets around both.",
+    "On a Mac, the browser’s list often leaves replicas out. With many of them, macOS also keeps the browser away from the right Bluetooth channel. The Bridge gets around both. It is a small helper that runs on this Mac.",
   "guide.macPortSummary":
-    "macOS did not let the browser open the Bluetooth channel of your earbuds. That happens with many replicas on a Mac. The Bridge, a small helper that runs on this Mac, gets around it.",
+    "macOS did not let the browser open the Bluetooth channel of your earbuds. That happens with many replicas on a Mac. The Bridge gets around it. It is a small helper that runs on this Mac.",
   "guide.macHandshakeSummary":
-    "The port opened but the earbuds never answered. On a Mac this usually means macOS gave the browser the wrong Bluetooth channel. The Bridge, a small helper that runs on this Mac, opens the right one.",
+    "The connection opened, but the earbuds never answered. On a Mac this usually means the browser got the wrong Bluetooth channel. The Bridge opens the right one. It is a small helper that runs on this Mac.",
   "guide.macBleSummary":
-    "Bluetooth LE did not find or reach the earbuds. On a Mac the Bridge is more reliable: it is a small helper that talks to earbuds already connected to macOS.",
+    "Bluetooth LE did not find or reach the earbuds. On a Mac, the Bridge is more reliable. It is a small helper that talks to earbuds already connected to the Mac.",
   "guide.macGenericSummary":
-    "On a Mac, the most reliable way to connect is the Bridge, a small helper that runs on this Mac.",
+    "On a Mac, the Bridge is the most reliable way to connect. It is a small helper that runs on this Mac.",
   "guide.macBtPermission":
-    "If the list says Bluetooth is off or not allowed, open System Settings → Privacy & Security → Bluetooth, switch your browser on, then quit and reopen the browser.",
+    "Does the list say Bluetooth is off or not allowed? Open System Settings → Privacy & Security → Bluetooth and switch your browser on. Then quit the browser and open it again.",
   "guide.macBleAlt":
-    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
+    "No Terminal? Try “Connect via Bluetooth LE”. First disconnect the earbuds in the Bluetooth settings of your Mac, or put them in the case and open the lid. Then they show up in the list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
   "guide.bridgeWhy":
-    "macOS stops browsers from opening the right Bluetooth channel on many of these earbuds. The Bridge is a small helper that runs only on this Mac and passes the Bluetooth data to this page.",
+    "With many of these earbuds, macOS keeps the browser away from the right Bluetooth channel. The Bridge is a small helper that runs only on this Mac and passes the Bluetooth data to this page.",
   "guide.bridgeReady":
-    "The macOS Bridge (v{version}) is already running on this Mac. Connect through it.",
+    "The macOS Bridge v{version} is already running on this Mac. Connect through it.",
   "guide.bridgeUpdateTitle": "Update the macOS Bridge",
   "guide.bridgeOutdated":
-    "The Bridge running on this Mac is an old version (v{version}). Older versions can open the wrong Bluetooth channel. v{latest} fixes that.",
+    "The Bridge on this Mac is an old version, v{version}. It can open the wrong Bluetooth channel. Version {latest} fixes that.",
   "guide.bridgeUpdateStep":
-    "In the Terminal window where it is running, press Ctrl+C to stop it. Then paste this command:",
+    "Go to the Terminal window where it is running and press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":
-    "Connect the earbuds in macOS Bluetooth settings. Take both out of the case, or switch your AirPods Max on.",
+    "Connect the earbuds in the Bluetooth settings of your Mac. Take both out of the case, or switch your AirPods Max on.",
   "guide.bridgeStep2":
-    "Open Terminal (press ⌘ Space, type Terminal, press Return) and paste this command:",
+    "Open Terminal: press ⌘ Space, type Terminal and press Return. Then paste this command:",
   "guide.bridgeStep3":
     "Leave that Terminal window open. If macOS asks whether Terminal may use Bluetooth, choose Allow.",
-  "guide.bridgeStep4":
-    "Come back to this page and press Connect via macOS Bridge.",
+  "guide.bridgeStep4": "Come back to this page and press “Connect via macOS Bridge”.",
   "guide.bridgeNoDevicesSummary":
     "The Bridge is running, but it found no earbuds connected to this Mac.",
   "guide.bridgeNoDevicesStep":
-    "Open System Settings → Bluetooth and connect the earbuds there. They must show as Connected.",
+    "Open System Settings → Bluetooth and connect the earbuds there. They must show as “Connected”.",
   "guide.bridgeOtherChipStep":
-    "Already shown as Connected, and still not found? Then they most likely use a chip Studio can’t talk to, which is common in very cheap copies.",
+    "Shown as “Connected” and still not found? Then they most likely use a chip Studio does not support. That is common in very cheap replicas.",
   "guide.bridgeFailedSummary":
     "The Bridge could not open a working connection to the earbuds.",
   "guide.bridgeRestartStep":
-    "In the Terminal window press Ctrl+C to stop the Bridge, run the command again, then retry.",
+    "Press Ctrl+C in the Terminal window to stop the Bridge. Run the command again, then try again here.",
   // Windows / Linux over Web Serial
   "guide.winPickerSummary":
     "This list only shows earbuds that Windows has paired and connected.",
   "guide.winPair":
-    "Open Windows Settings → Bluetooth & devices and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
+    "Open Windows Settings → Bluetooth & devices and pair or connect the earbuds there. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.winRepair":
-    "In Windows Bluetooth settings choose Remove device, pair the earbuds again, then close and reopen the browser. This also helps when the list stays empty (“No compatible devices found”).",
+    "Choose “Remove device” in the Windows Bluetooth settings and pair the earbuds again. Then close the browser and open it again. This also helps when the list says “No compatible devices found”.",
   "guide.linuxPickerSummary":
     "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings.",
   "guide.linuxPair":
-    "Pair or connect the earbuds in your system’s Bluetooth settings and wait until they show as Connected, with both earbuds out of the case.",
+    "Pair or connect the earbuds in the Bluetooth settings of your computer. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.linuxRepair":
-    "Remove the earbuds in your Bluetooth settings, pair them again, then close and reopen the browser. This also helps when the list stays empty.",
+    "Remove the earbuds in your Bluetooth settings and pair them again. Then close the browser and open it again. This also helps when the list stays empty.",
   // Android Chrome over Web Serial: the list holds only what the phone is connected to
   "guide.androidPickerSummary":
     "This list only shows earbuds that are connected in this phone’s Bluetooth settings.",
   "guide.androidPair":
-    "Open Android’s Bluetooth settings and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
+    "Open Android’s Bluetooth settings and pair or connect the earbuds there. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.androidRepair":
-    "Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser. This also helps when the list stays empty.",
+    "Forget the earbuds in Android’s Bluetooth settings and pair them again. Then close the browser and open it again. This also helps when the list stays empty.",
   "guide.androidOtherChip":
-    "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
+    "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be real AirPods, or they use a chip Studio does not support. That is common in very cheap replicas.",
   "guide.androidBleConnectSummary":
-    "The Bluetooth LE connection did not complete. On Android, Connect earbuds is the way that works best.",
+    "The Bluetooth LE connection did not complete. On Android, “Connect earbuds” works best.",
   "guide.androidPortBusy":
-    "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
+    "Close everything else that may be using the earbuds: other Studio tabs, other browsers, and FlyCC, StarFun and BullSuper on this phone.",
   "guide.androidSerialAlt":
-    "Connect earbuds is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
+    "“Connect earbuds” is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
   "guide.pickEntry":
-    "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. Is it there twice? Try one, then the other. Only one of them answers. The long number tells them apart: with a TigerBuilder chip it is the one that ends in 0099-aabbccddeeff.",
+    "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. Is it there twice? Try one, then the other. Only one of them answers. The long number tells them apart: with a TigerBuilder chip, it is the one that ends in 0099-aabbccddeeff.",
   "guide.portOpenSummary":
     "The browser found the earbuds but could not open the connection to them.",
   "guide.portBusy":
-    "Close anything else that may be using the earbuds: other Studio tabs or browsers on this computer, and FlyCC / StarFun / BullSuper on your phone.",
+    "Close everything else that may be using the earbuds: other Studio tabs and browsers on this computer, and FlyCC, StarFun and BullSuper on your phone.",
   // Bluetooth LE (Web Bluetooth)
   "guide.blePickerSummary":
-    "The Bluetooth LE list shows every device nearby. Entries called “Unknown or unsupported device” are devices that do not broadcast a name, so there is no telling which is which.",
+    "The Bluetooth LE list shows every device nearby. “Unknown or unsupported device” is a device that does not send a name, so nobody can tell which one it is.",
   "guide.bleStepName":
-    "Look for your earbuds’ own Bluetooth name. The list keeps scanning while it is open, so give it a few seconds.",
+    "Look for the Bluetooth name of your earbuds. The list keeps searching while it is open, so give it a few seconds.",
   "guide.bleStepPairingMode":
-    "Not there? Put the earbuds in pairing mode (both earbuds in the case, lid open) and open the list again. If they still do not appear, disconnect them in this device’s Bluetooth settings and try once more.",
+    "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Connecting over Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR (BullSuper) and Bluetrum earbuds can’t connect this way. They need Chrome or Edge on a computer or an Android phone.",
+    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone.",
   "guide.serialAlt":
-    "Connect earbuds is faster and more reliable once the earbuds are paired with this computer.",
+    "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
-    "Turn on Bluetooth and Location, and allow the browser to find nearby devices when Android asks.",
+    "Turn on Bluetooth and location. When Android asks, allow the browser to find nearby devices.",
   "guide.androidBuds":
-    "Take both earbuds out of the case and close FlyCC / StarFun on this phone.",
+    "Take both earbuds out of the case and close FlyCC, StarFun and BullSuper on this phone.",
   "guide.iosBluefy":
-    "On iPhone and iPad only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
+    "On an iPhone or iPad, only the Bluefy browser can use Bluetooth. Safari and Chrome cannot.",
   "guide.iosNoSystemLink":
-    "This page can’t use the iPhone’s own connection to the earbuds. Bluefy has to reach them separately, over Bluetooth LE.",
+    "This page can’t use the connection your iPhone already has with the earbuds. Bluefy has to find them again by itself.",
   // From one owner's tests in #60: in the open case they are found at once, just taken out
   // usually, after three minutes of wearing not at all. Disconnecting them in iOS didn't help.
   "guide.iosCaseFirst":
@@ -262,73 +260,71 @@ export const EN = {
   "guide.iosTakeOutNext":
     "Still nothing? Take both earbuds out of the case and try again right away. After a few minutes they usually can’t be found anymore.",
   "guide.iosPickName":
-    "In Bluefy’s list, pick the row with the earbuds’ name, not an “Unknown” row, a Sonos speaker, a phone or genuine AirPods.",
+    "In Bluefy’s list, pick the row with the name of your earbuds. Do not pick an “Unknown” row, a speaker, a phone or real AirPods.",
   "guide.iosHrComputer":
-    "HR (BullSuper) and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "guide.iosFirmwareComputer":
-    "Firmware updates don’t work on an iPhone or iPad, because the connection can stop part-way. Use Chrome or Edge on a computer, or Chrome on an Android phone.",
+    "Firmware updates do not work on an iPhone or iPad, because the connection can stop partway. Use Chrome or Edge on a computer, or Chrome on an Android phone.",
   "guide.iosUseComputer":
-    "Still no connection? iPhone support is experimental and doesn’t work for everyone. Chrome or Edge on a computer is the reliable way.",
+    "Still no connection? iPhone support is experimental and does not work for everyone. Chrome or Edge on a computer is the reliable way.",
   "guide.iosNoBtBrowsers":
-    "Safari, Chrome and Firefox on iPhone and iPad have no Bluetooth at all. Only Bluefy does.",
+    "Safari, Chrome and Firefox can’t use Bluetooth on an iPhone or iPad. Only Bluefy can.",
   "guide.iosNothingFoundSummary":
-    "Bluefy found no earbuds it could use. Being connected to your iPhone doesn’t count: Bluefy has to find them itself. Earbuds usually show up only while they’re in the open case, and for a short time after you take them out.",
+    "Bluefy did not find your earbuds. It does not help that they are connected to your iPhone: Bluefy has to find them itself. Earbuds usually show up only while they are in the open case, and for a short time after you take them out.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
   "connect.findBuds": "Find my earbuds",
   "connect.filteredHint": "Lists only devices that look like earbuds.",
   "connect.showAllDevices": "Show all devices",
   "connect.filteredMissed":
-    "That list only showed devices that look like earbuds. If yours weren’t in it, open the full list and pick the row that isn’t a speaker, a phone or genuine AirPods.",
-  "connect.iosGetBluefy": "Get Bluefy (free)",
+    "That list only showed devices that look like earbuds. If yours were not in it, open the full list and pick the row that is not a speaker, a phone or real AirPods.",
+  "connect.iosGetBluefy": "Get Bluefy for free",
   "connect.iosBluefyBody":
-    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. HR and Bluetrum earbuds can’t connect there. They need Chrome or Edge on a computer or an Android phone, and so do all firmware updates.",
+    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
   "connect.iosCopyLink": "Copy link",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
-  "connect.iosTileGenuineBody": "Genuine AirPods in their case",
+  "connect.iosTileGenuineBody": "Real AirPods in their case",
   "connect.iosTileTakeOutTitle": "Still nothing?",
   "connect.iosTileTakeOutBody": "Take them out and try again right away",
   "connect.iosTilePickTitle": "Pick the right row",
-  "connect.iosTilePickBody": "Not your Sonos, phone or real AirPods",
+  "connect.iosTilePickBody": "Not a speaker, a phone or real AirPods",
   "connect.iosWhy": "Why these steps?",
   "connect.step1AndroidTitle": "Turn on Bluetooth",
-  "connect.step1AndroidBody": "Allow nearby devices and Location when Android asks.",
+  "connect.step1AndroidBody": "Allow nearby devices and location when Android asks.",
   "connect.step1AndroidPairTitle": "Pair with this phone",
   "connect.step1AndroidPairBody": "Connect your earbuds in Android’s Bluetooth settings first.",
   "connect.step3AndroidBody": "Quit FlyCC, StarFun or BullSuper on this phone.",
-  "tabs.mobileNavAria": "Studio sections",
+  "tabs.mobileNavAria": "Studio pages",
   "guide.bleUnavailableSummary":
     "The browser could not use Bluetooth, so no device list was shown.",
   "guide.btOn": "Make sure Bluetooth is switched on.",
   "guide.btPermission":
-    "Allow the browser to use Bluetooth in this device’s settings (on Android: the Nearby devices permission), and check the browser’s site settings for this page.",
+    "Allow the browser to use Bluetooth in the settings of this device. On Android, that is the permission for nearby devices. Also check the browser’s site settings for this page.",
   "guide.bleConnectSummary":
     "The earbuds were selected, but the Bluetooth LE connection did not complete.",
   "guide.bleKeepClose":
     "Keep the earbuds awake and close to this device, then try again.",
   "guide.bleNoServiceSummary":
-    "The device you picked does not offer the TigerBuilder or Huilian control service. It may be a different Bluetooth device, or HR (BullSuper) or Bluetrum earbuds, which cannot connect over Bluetooth LE.",
+    "The device you picked does not offer the connection that TigerBuilder and Huilian earbuds have. It may be something else, or HR or Bluetrum earbuds, which can’t connect over Bluetooth LE.",
   // Brave: Web Bluetooth is disabled by default
   "guide.braveTitle": "Brave has Web Bluetooth switched off",
   "guide.braveSummary":
-    "Brave ships with the Web Bluetooth API disabled, so the device list cannot open. Your earbuds are fine. To switch it on:",
+    "Brave switches Web Bluetooth off, so the device list cannot open. Your earbuds are fine. To switch it on:",
   "guide.braveProactiveSummary":
-    "Brave ships with the Web Bluetooth API disabled, and this page cannot use Bluetooth right now. Switch it on before you connect:",
-  "guide.braveStep1":
-    "Open a new tab and go to {flag} (Brave does not let pages link to it, so use Copy address).",
-  "guide.braveStep2": "Set “Web Bluetooth API” to Enabled, then press Relaunch.",
+    "Brave switches Web Bluetooth off, so this page cannot use Bluetooth right now. Switch it on before you connect:",
+  "guide.braveStep1": "Press “Copy address”, open a new tab and paste it: {flag}",
+  "guide.braveStep2": "Set “Web Bluetooth API” to “Enabled”, then press “Relaunch”.",
   "guide.braveStep3": "Come back to this page and connect again.",
-  "guide.braveAltSerial": "Or skip all this: Connect earbuds works in Brave as it is.",
-  "guide.braveAltBridge":
-    "Or use Connect via macOS Bridge, which does not need Web Bluetooth.",
+  "guide.braveAltSerial": "Or skip all this: “Connect earbuds” works in Brave as it is.",
+  "guide.braveAltBridge": "Or use “Connect via macOS Bridge”. It does not need Web Bluetooth.",
   "guide.braveAltOther":
-    "Or open Studio in Chrome or Edge, where Web Bluetooth is on by default.",
+    "Or open Studio in Chrome or Edge, where Web Bluetooth is on from the start.",
   "guide.braveCopy": "Copy address",
   "guide.braveCopied": "Address copied",
   "guide.bleOffTitle": "Web Bluetooth is switched off in this browser",
   "guide.bleOffSummary":
-    "This browser has the Web Bluetooth API disabled, so the device list cannot open. Your earbuds are fine.",
+    "Web Bluetooth is off in this browser, so the device list cannot open. Your earbuds are fine.",
 
   // Device Hero
   "hero.huilianUnknownModel": "Huilian earbuds ({code})",
@@ -337,31 +333,30 @@ export const EN = {
   "hero.hrUnknownModelNoCode": "HR earbuds",
 
   // Models Drawer
-  "models.title": "Compatible models",
+  "models.title": "Supported models",
   "models.intro":
-    "Studio recognises these models when you connect them. It never changes anything on earbuds it does not recognise.",
+    "Studio recognizes these models when you connect them. It never changes anything on earbuds it does not recognize.",
   "models.statusSupported": "Supported",
-  "models.statusBeta": "Beta",
+  "models.statusBeta": "Experimental",
   "models.statusPlanned": "Coming soon",
-  "models.capPopup": "iOS popup",
+  "models.capPopup": "iPhone popup",
   "models.capSerial": "Serial number",
   "models.capEq": "10-band EQ",
-  "models.capEqSome": "10-band EQ (some firmware)",
+  "models.capEqSome": "10-band EQ on some firmware",
   "models.capMultipoint": "Two devices at once",
   "models.capAnc": "Noise control",
-  "models.capStem": "Stem gestures",
+  "models.capStem": "Taps and presses",
   "models.capFota": "Firmware updates",
-  "models.capFindMe": "Find My Buds",
+  "models.capFindMe": "Find my earbuds",
   "models.groupTbBlurb":
     "YFY firmware over Airoha RACE · must answer the 0x2100 settings channel",
   "models.groupHlBlurb":
     "StarFun 0xC0 protocol over SPP 0x1101 · must pass the LFSR handshake",
-  "models.groupHrBlurb":
-    "BullSuper AT protocol over SPP 0x1101 · serial numbers, ANC & sensors",
+  "models.groupHrBlurb": "BullSuper AT protocol over SPP 0x1101 · serial numbers, ANC and sensors",
   "models.groupBtBlurb":
-    "Bluetrum debug protocol over SPP 0x1101 · live EQ, ANC trims, call mic & dual-bud OTA",
+    "Bluetrum debug protocol over SPP 0x1101 · live EQ, ANC levels, call microphone and updates of both earbuds",
   "models.footerNote":
-    "Is your model missing? Try to connect it, then choose “Report a problem” and tell us which one you have. The report includes what your earbuds told Studio.",
+    "Is your model missing? Try to connect it, then press “Report a problem” and tell us which one you have. The report includes what your earbuds told Studio.",
 
   // QC Card Modal
   "qc.copySpecs": "Copy as text",
@@ -383,15 +378,16 @@ export const EN = {
 
   "controls.popupTitle": "iPhone popup",
   "controls.popupIgnoredToast": "The popup setting did not change",
-  "controls.popupRejectedTitle": "The earbuds kept the old setting.",
-  "controls.popupUnpatchedBody": "The recommended version in Firmware keeps it.",
+  "controls.popupRejectedTitle": "The earbuds kept the old setting",
+  "controls.popupUnpatchedBody": "The recommended version under Firmware keeps it.",
   "controls.openFirmwareUpdater": "Open Firmware",
 
   "controls.noiseControl": "Noise control",
   "controls.noiseControlMode": "Noise mode",
   "controls.ancNotSwitched": "Your earbuds did not switch to {label}",
-  "controls.ancNotSwitchedInEar": "Put at least one earbud in your ear, or turn off “Pause when removed” in Listening and wearing.",
-  "controls.ancNotSwitchedKept": "They kept their current noise mode.",
+  "controls.ancNotSwitchedInEar":
+    "Put at least one earbud in your ear, or turn off “Pause when removed” under “Listening and wearing”.",
+  "controls.ancNotSwitchedKept": "They stayed in the old noise mode.",
   "controls.adaptiveAnc": "Adaptive ANC",
   "controls.adaptiveAncDesc": "Adjusts noise cancelling to your surroundings.",
   "controls.vividTransparency": "Vivid Transparency",
@@ -400,7 +396,8 @@ export const EN = {
   "controls.windNoiseDesc": "Reduces wind noise from the outer microphones.",
   "controls.conversationAwareness": "Conversation Awareness",
   // Both share one state, but the iPhone isn't told about a change made here (#74).
-  "controls.conversationAwarenessDesc": "Turns the volume down when you start talking. Your iPhone has its own switch for this and may not show a change you make here.",
+  "controls.conversationAwarenessDesc":
+    "Turns the volume down when you start talking. Your iPhone has its own switch for this. It may not show a change you make here.",
   "controls.conversationAwarenessHlDesc": "Turns the volume down and makes voices clearer when you start talking.",
   "controls.conversationAwarenessHrDesc": "Turns the volume down when you start talking.",
   "controls.conversationAwarenessFailed": "Conversation Awareness did not change",
@@ -416,7 +413,8 @@ export const EN = {
   "controls.ancScene": "Noise cancelling type",
   "controls.ancSceneNotChanged": "The noise cancelling type did not change",
   "controls.ancSceneNotChangedBody": "Wear both earbuds, switch to ANC and try again. Some firmware does not allow this change.",
-  "controls.ancSceneHint": "How the noise cancelling is tuned. Try which one suits your surroundings.",
+  "controls.ancSceneHint":
+    "How the noise cancelling is tuned. Try which one suits the place you are in.",
   "controls.ancSceneDefault": "Standard",
   "controls.ancSceneDeep": "Deep",
   "controls.ancSceneBalanced": "Balanced",
@@ -425,11 +423,12 @@ export const EN = {
   "controls.ancSceneOutdoor": "Outdoor",
 
   "controls.multipoint": "Two devices at once",
-  "controls.multipointDesc": "The earbuds stay connected to two devices, for example your phone and your laptop. This is not the automatic switching Apple has.",
+  "controls.multipointDesc":
+    "The earbuds stay connected to two devices, for example your phone and your laptop. This is not Apple’s automatic switching.",
   "controls.empAlwaysOn": "Always on",
   "controls.empBuiltInNotice": "This firmware always allows two or three devices at once. To add one, pair the earbuds in the Bluetooth settings of that device.",
   "controls.switchingSetupDesc": "One press turns on two devices at once and lets the earbuds switch by themselves.",
-  "controls.setUpSwitching": "Set up both",
+  "controls.setUpSwitching": "Turn both on",
   "controls.empUnknownNotice": "This firmware does not say whether it can stay connected to two devices. The Bluetooth settings of your devices show which ones are connected.",
   "controls.switchingMode": "Switching between devices",
   "controls.smartEmp": "By itself",
@@ -437,7 +436,8 @@ export const EN = {
   "controls.smartEmpHint": "The earbuds try to follow the device that starts playing.",
   "controls.normalEmpHint": "The earbuds stay with one device until you pause it.",
 
-  "controls.remapCaveat": "Some firmware follows the press settings on your iPhone instead. If nothing changes here, set it in iPhone Settings › Bluetooth › your earbuds.",
+  "controls.remapCaveat":
+    "Some firmware follows the press settings on your iPhone instead. If nothing changes here, open Settings → Bluetooth → your earbuds on your iPhone.",
   "controls.doubleTap": "Press twice",
   "controls.pressHold": "Press and hold",
   "controls.tripleTap": "Press 3 times",
@@ -456,8 +456,9 @@ export const EN = {
   "controls.htHeadTracked": "Follows your head",
   "controls.htFixed": "Fixed",
   "controls.htBothBudsHint": "Wear both earbuds first. They ignore changes to spatial audio while one is out of your ear.",
-  "controls.htNotSwitched": "Spatial audio didn’t switch to {label}",
-  "controls.htNotSwitchedBody": "It is still set to {kept}. Put both earbuds in your ears and try again.",
+  "controls.htNotSwitched": "Spatial audio did not switch to {label}",
+  "controls.htNotSwitchedBody":
+    "It is still set to “{kept}”. Put both earbuds in your ears and try again.",
   "controls.headGestures": "Answer calls with your head",
   "controls.headGesturesDesc": "Nod or shake your head to answer or decline a call.",
   "controls.gameMode": "Game mode",
@@ -469,7 +470,8 @@ export const EN = {
   "controls.voiceWake": "Hey Siri",
   "controls.voiceWakeDesc": "The earbuds listen for “Hey Siri”.",
   "controls.caseChime": "Case sounds",
-  "controls.caseChimeDesc": "The case makes a sound when you open or charge it. After a change, put both earbuds in the case once so the case knows about it.",
+  "controls.caseChimeDesc":
+    "The case makes a sound when you open or charge it. After a change, put both earbuds in the case once so the case learns about it.",
   "controls.autoSwitchLr": "Either earbud can lead",
   "controls.autoSwitchLrDesc": "You can use the left or the right earbud on its own.",
   "controls.touchOnlyWhenWorn": "Presses only while worn",
@@ -482,7 +484,8 @@ export const EN = {
   "controls.pressSensTiming": "How hard to press",
   "controls.pressSensDesc": "Higher % = more sensitive, so a lighter press is enough. The standard is 75%.",
   "controls.pressNotApplied": "{side}: the press setting did not change",
-  "controls.pressNotAppliedBody": "The earbuds still report {value}%. Make sure both earbuds are connected, then try again.",
+  "controls.pressNotAppliedBody":
+    "The earbuds still report {value}%. Check that both earbuds are connected, then try again.",
   "controls.light": "Light",
   "controls.firm": "Firm",
   "controls.pressSpeed": "Speed of repeated presses",
@@ -527,8 +530,10 @@ export const EN = {
   "extras.endCallOnce": "Press once",
   "extras.endCallTwice": "Press twice",
   "extras.endCallOnceDesc": "Press the stem once to hang up.",
-  "extras.endCallTwiceDesc": "Press the stem twice to hang up, so a touch by accident does not end the call.",
-  "extras.inEarSensDesc": "Higher values detect the ear more easily. The standard is {value}%.",
+  "extras.endCallTwiceDesc":
+    "Press the stem twice to hang up. A touch by accident does not end the call.",
+  "extras.inEarSensDesc":
+    "Higher values notice sooner that you wear the earbud. The standard is {value}%.",
   "extras.lessSensitive": "Low",
   "extras.moreSensitive": "High",
   "extras.crownEyebrow": "Digital Crown direction",
@@ -536,31 +541,34 @@ export const EN = {
   "extras.crownFrontToBack": "Front to back",
   "extras.crownDesc": "Turning it this way makes the sound louder.",
   "extras.ancBtnEyebrow": "Noise control button",
-  "extras.ancBtnDesc": "The modes one press switches between.",
-  "extras.maxStyleEyebrow": "Headphone colour",
-  "extras.maxStyleAria": "The colour your iPhone shows in its pictures of the headphones.",
+  "extras.ancBtnDesc": "The noise modes that one press switches between.",
+  "extras.maxStyleEyebrow": "Headset color",
+  "extras.maxStyleAria": "The color your iPhone shows in its pictures of the headset",
   "extras.hrKeepOneMode": "Keep at least one mode",
-  "extras.hrKeepOneModeBody": "A long press needs a mode to switch to.",
+  "extras.hrKeepOneModeBody": "Press and hold needs a mode to switch to.",
   "extras.hrGentle": "Gentle",
   "extras.hrMaximum": "Maximum",
   "extras.hrSubtle": "Subtle",
   "extras.hrFullPassThrough": "Full",
   "extras.hrCycleModes": "Modes for press and hold",
-  "extras.hrCycleDesc": "Holding the stem goes through the modes you tick here.",
+  "extras.hrCycleDesc": "Press and hold the stem to go through the modes you tick here.",
   "extras.hrTapSens": "How hard to tap",
-  "extras.hrSensDesc": "Higher values need a lighter press. If a change does nothing, put the earbuds in the case and take them out again.",
+  "extras.hrSensDesc":
+    "Higher values need less force. If a change does nothing, put the earbuds in the case and take them out again.",
   "extras.hearingNotSaved": "The hearing settings were not saved",
   "extras.hearingEarA": "Main earbud",
   "extras.hearingEarB": "Second earbud",
 
   // Expert settings (TigerBuilder)
   "dsp.gainTitle": "Fine level",
-  "dsp.gainDesc": "Makes ANC and Transparency a little stronger or weaker. Turn Transparency down by 2 to 4 dB if you hear a hiss.",
+  "dsp.gainDesc":
+    "Makes ANC and Transparency a little stronger or weaker. If you hear a hiss, turn Transparency down by 2 to 4 dB.",
   "dsp.transGain": "Transparency",
   "dsp.ancGain": "ANC",
   "dsp.gainFailed": "The fine level was not saved",
   "dsp.latencyTitle": "Sound delay",
-  "dsp.latencyDesc": "How long the earbuds wait before they play. Less delay suits games and videos, but the sound can break up sooner when your phone is far away. Pause and play again to hear a change.",
+  "dsp.latencyDesc":
+    "How long the earbuds wait before they play. A shorter delay suits games and videos. The sound can then break up sooner when your phone is far away. Pause and play again to hear a change.",
   "dsp.presetStock": "Standard",
   "dsp.presetLowLatency": "Low",
   "dsp.presetUltraGaming": "Lowest",
@@ -568,7 +576,8 @@ export const EN = {
   "dsp.gameLatency": "In game mode",
   "dsp.latencyFailed": "The delay was not saved",
   "dsp.chimeTitle": "Chime volume",
-  "dsp.chimeDesc": "How loud the earbuds’ own sounds are, for example when they connect. Switch the noise mode to hear the new level.",
+  "dsp.chimeDesc":
+    "How loud the chimes of the earbuds are, for example when they connect. Switch the noise mode to hear the new level.",
   "dsp.chimeQuiet": "Quiet",
   "dsp.chimeLoud": "Loud",
   "dsp.chimeFailed": "The chime volume was not saved",
@@ -576,12 +585,13 @@ export const EN = {
   "dsp.fitDesc": "Checks whether the ear tips close well. Wear both earbuds.",
   "dsp.testingSeal": "Testing the fit…",
   "dsp.runFitTest": "Start the fit test",
-  "dsp.fitExperimental": "This test is experimental. On some firmware it ended the Bluetooth connection and it may change a setting. Only start it if you can pair the earbuds again.",
+  "dsp.fitExperimental":
+    "This test is experimental. On some firmware it ended the Bluetooth connection, and it may change a setting. Only start it if you can pair the earbuds again.",
   "dsp.fitRunAnyway": "Start anyway",
   "dsp.readAmbientWind": "Measure now",
   "dsp.goodSeal": "Good fit",
   "dsp.adjustFit": "Try another ear tip size",
-  "dsp.notDetected": "Not detected",
+  "dsp.notDetected": "No result",
   "dsp.fitStopped": "The fit test stopped",
   "dsp.envUnavailableBody": "Nothing to measure yet. Wear both earbuds and switch to ANC or Transparency.",
   "dsp.envFailed": "The microphones could not be read",
@@ -827,13 +837,13 @@ export const EN = {
   "lab.consolePaused": "Paused. New packets are still recorded.",
 
   // Copy of the firmware on Huilian earbuds, continued after a disconnect
-  "huilianDump.partialTitle": "The copy stopped at {percent} %",
+  "huilianDump.partialTitle": "The copy stopped at {percent}%",
   "huilianDump.partialBody":
-    "The {bytes} read so far stay on this page until you close it. Put the earbuds in the case for a moment to wake them, reconnect, then continue.",
+    "The {bytes} read so far stay on this page until you close it. Put the earbuds in the case for a moment to wake them, connect again, then continue.",
   "huilianDump.resume": "Continue the copy",
   "huilianDump.startOver": "Start over",
   "huilianDump.resumedAt":
-    "Continued at {percent} %. The last part before the break was read again and matched.",
+    "Continued at {percent}%. The last part before the break was read again and matched.",
   "huilianDump.discardedIdentity":
     "The unfinished copy was from other earbuds, so this one starts from the beginning.",
   "huilianDump.discardedLayout":
@@ -853,7 +863,7 @@ export const EN = {
     "The left and the right earbud run different versions. That is normal between the first and the second one: install the same version on the other earbud too.",
   "huilianFota.ackPrefix": "Discretion advised:",
   "huilianFota.ackBody":
-    "I understand Huilian OTA flashing is experimental and riskier than TigerBuilder FOTA, that a wrong or interrupted .up flash can brick my earbuds, and that I must keep both buds out of the case and reconnect if a second bud pass is required.",
+    "I understand Huilian OTA flashing is experimental and riskier than TigerBuilder FOTA, that a wrong or interrupted .up flash can brick my earbuds, and that I must keep both buds out of the case and connect again if a second bud pass is required.",
 
   // Firmware: HR earbuds
   "hrFota.swappedWarn": "The names of the two files look swapped.",
@@ -997,11 +1007,11 @@ export const EN = {
   "firmware.gateTesterVersionMax":
     "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
   "firmware.gateTesterUnread":
-    "Studio could not read which version this device runs. Reconnect and try again.",
+    "Studio could not read which version this device runs. Connect again and try again.",
   "firmware.gateWithheldBuild":
     "This version is not confirmed on real earbuds yet, so Studio does not install it. Choose another version for your model.",
   "firmware.gateBleIos":
-    "An iPhone or iPad can’t update earbuds, because the connection can stop part-way. Use Chrome or Edge on a computer, or Chrome on an Android phone.",
+    "An iPhone or iPad can’t update earbuds, because the connection can stop partway. Use Chrome or Edge on a computer, or Chrome on an Android phone.",
   "firmware.checkTransport": "Connection that can carry an update",
   "firmware.transportBleIosDetail": "Not from an iPhone or iPad. Use a computer or an Android phone.",
 
@@ -1021,24 +1031,24 @@ export const EN = {
   "firmware.maxOverrideTitle": "Tester build: official {project} {version}",
   "firmware.maxOverrideBadge": "Tester",
   "firmware.maxOverrideIntro":
-    "The vendor didn't list your version ({current}) as an upgrade source for {version}, so the normal check offers nothing. {version} is the vendor's own, unmodified build, and its changelog says it adds support for the new iOS. Studio offers it here only to testers, and only after your headset's flash layout matches the package.",
+    "The vendor didn’t list your version ({current}) as an upgrade source for {version}, so the normal check offers nothing. {version} is the vendor’s own, unmodified build, and its changelog says it adds support for the new iOS. Studio offers it here only to testers, and only after your headset’s flash layout matches the package.",
   "firmware.maxOverrideStep1": "1. Check the flash layout (read-only)",
   "firmware.maxOverrideStep1Body":
     "Reads the boot configuration, the firmware header and the update partition. Nothing is written.",
   "firmware.maxOverrideRunCheck": "Check flash layout",
   "firmware.maxOverrideChecking": "Reading layout…",
   "firmware.maxOverridePassed": "Layout matches the package",
-  "firmware.maxOverrideFailed": "Layout does not match: don't flash",
+  "firmware.maxOverrideFailed": "Layout does not match: don’t flash",
   "firmware.maxOverrideSendReport": "Send layout report",
   "firmware.maxOverrideReportHint":
     "Send the report first and give us its ID (AR-…) before you flash. The report includes this check, with no serial numbers or Bluetooth addresses.",
   "firmware.maxCandidatePassedHint":
-    "Your headset fits this update. You don't need to send a report or wait for an answer. Go on with step 2.",
+    "Your headset fits this update. You don’t need to send a report or wait for an answer. Go on with step 2.",
   "firmware.maxCandidateFailedHint":
-    "Don't install this update. Send the report, so we can see what is different. It has no serial numbers or Bluetooth addresses.",
+    "Don’t install this update. Send the report, so we can see what is different. It has no serial numbers or Bluetooth addresses.",
   "firmware.maxOverrideStep2": "2. Confirm",
   "firmware.maxOverrideOptIn":
-    "The vendor didn't list my version ({current}) for this update. I understand this is a tester build, and that a Max can't be recovered from a failed flash.",
+    "The vendor didn’t list my version ({current}) for this update. I understand this is a tester build, and that a Max can’t be recovered from a failed flash.",
   "firmware.maxOverrideStep3": "3. Download the official package",
   "firmware.maxOverrideDownload": "Download official {version}",
   "firmware.maxOverrideCheckRunning":
@@ -1046,10 +1056,10 @@ export const EN = {
   "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
   "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
   "firmware.maxCandidateIntro":
-    "Official {version} with the vendor's one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, choose Forget This Device on iPhone and Mac, then pair the iPhone first and the Mac second, so switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
+    "Official {version} with the vendor’s one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, choose Forget This Device on iPhone and Mac, then pair the iPhone first and the Mac second, so switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
   "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
   "firmware.maxCandidateOptIn":
-    "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can't recover from a failed flash.",
+    "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can’t recover from a failed flash.",
   "firmware.maxCandidateDownload": "Download {version} (iOS 27 fix)",
   "firmware.checkMaxLayout": "Flash layout matches {version} (tester build)",
   "firmware.maxLayoutNeedsTester":
@@ -1129,20 +1139,23 @@ export const EN = {
   // Bluetrum (AirPods Pro 3 SE): hero, controls, identity
   "bt.capEq": "Parametric EQ",
   "bt.capDrc": "4-band DRC",
-  "bt.capAnc": "ANC / Transparency",
+  "bt.capAnc": "ANC and Transparency",
   "bt.capAec": "Call mic (AEC)",
-  "bt.capFot": "Dual-bud OTA",
-  "bt.twsLinked": "Both buds linked",
-  "bt.twsNotLinked": "Partner bud not linked",
+  "bt.capFot": "Updates both earbuds together",
+  "bt.twsLinked": "Both earbuds linked",
+  "bt.twsNotLinked": "Other earbud not linked",
   "bt.ancFailed": "The noise mode did not change",
-  "bt.ancNoReadback": "These earbuds cannot tell Studio their mode. This is the last one set here.",
+  "bt.ancNoReadback":
+    "These earbuds cannot tell Studio their mode. You see the one that was last set here.",
   "bt.ancUnsupported": "These earbuds did not answer when Studio asked about noise control, so there is nothing to set here.",
   "bt.trimFf": "Outer microphones",
   "bt.trimFb": "Inner microphones",
-  "bt.trimDesc": "Makes noise cancelling a little weaker or stronger than the factory level.",
-  "bt.trimNeedsMode": "Choose ANC or Transparency under Noise control first.",
+  "bt.trimDesc":
+    "Makes noise cancelling a little weaker or stronger than it was when the earbuds left the factory.",
+  "bt.trimNeedsMode": "First choose ANC or Transparency under “Noise control”.",
   "bt.aecTitle": "Call microphone",
-  "bt.aecDesc": "How your voice is picked up during a phone call. After Apply, Studio reads the values back.",
+  "bt.aecDesc":
+    "How your voice is picked up during a call. After you press “Apply”, Studio reads the values back.",
   "bt.aecAnalog": "Microphone volume, first stage",
   "bt.aecAnalogDesc": "0 to 31. Higher is louder.",
   "bt.aecDigital": "Microphone volume, second stage",
@@ -1154,7 +1167,7 @@ export const EN = {
   "bt.aecFarOffset": "Echo timing",
   "bt.aecFarOffsetDesc": "0 to 255. Lines the echo removal up with the sound.",
   "bt.aecNoise": "Noise threshold",
-  "bt.aecNoiseDesc": "0 to 65535. Sounds below it count as noise.",
+  "bt.aecNoiseDesc": "0 to 65535. Anything quieter counts as noise.",
   "bt.aecRevert": "Undo changes",
   "bt.aecApply": "Apply",
   "bt.aecWriteFailed": "The microphone settings were not saved",
@@ -1164,9 +1177,9 @@ export const EN = {
   "bt.idBands": "{n} bands",
   "bt.idAncEq": "ANC EQ",
   "bt.idDrc": "Dynamic range control",
-  "bt.idDualBudOta": "Dual-bud OTA",
-  "bt.idSingleBudOta": "Single bud only",
-  "bt.idTwsLink": "TWS link",
+  "bt.idDualBudOta": "Updates both earbuds together",
+  "bt.idSingleBudOta": "Updates one earbud only",
+  "bt.idTwsLink": "Link between the earbuds",
   "bt.idDocsLink": "Bluetrum protocol notes",
 
   // Firmware: Bluetrum earbuds
@@ -1186,12 +1199,12 @@ export const EN = {
   "battHist.range24h": "24 h",
   "battHist.range7d": "7 days",
   "battHist.rangeAria": "History range",
-  "battHist.charging": "Charging. You see how fast they drain once they run on battery again.",
+  "battHist.charging": "Charging. How fast they drain shows once they run on battery again.",
   "battHist.noEstimate":
     "Not enough readings yet to say how fast they drain. Keep Studio connected while you listen.",
-  "battHist.drainShort": "~{rate}%/h · ~{time} left",
+  "battHist.drainShort": "About {rate}% an hour, {time} left",
   "battHist.estimateNote":
-    "An estimate from the latest readings. The side that runs out first counts.",
+    "An estimate from the latest readings. The earbud that runs out first counts.",
   "battHist.durHM": "{h} h {m} min",
   "battHist.durH": "{h} h",
   "battHist.durM": "{m} min",
@@ -1201,28 +1214,29 @@ export const EN = {
   "battHist.time": "Time",
   "battHist.clear": "Clear history",
   "battHist.passiveNote":
-    "Only stored on this device. Studio notes what the earbuds report by themselves, so this costs no battery.",
+    "Only stored on this device. Studio notes what the earbuds report by themselves, so it costs no extra battery.",
 
   // First-run capabilities overview
-  "setup.cap.noiseDesc": "Switch noise cancelling, transparency and the other modes.",
-  "setup.cap.popupDesc": "Show or hide the picture on the iPhone when you open the case.",
-  "setup.cap.gesturesDesc": "Choose what taps and presses do on each side.",
+  "setup.cap.noiseDesc": "Switch between ANC, Transparency and the other noise modes.",
+  "setup.cap.popupDesc": "Show or hide the popup on the iPhone when you open the case.",
+  "setup.cap.gesturesDesc": "Choose what taps and presses do on each earbud.",
   "setup.cap.eq": "Equalizer",
-  "setup.cap.eqDesc": "Change the sound with ready-made or your own settings.",
+  "setup.cap.eqDesc": "Change the sound with presets or settings of your own.",
   "setup.cap.findMeDesc": "Play a loud tone to find a lost earbud.",
-  "setup.cap.batteryDesc": "See the level of each side and how fast it drains.",
+  "setup.cap.batteryDesc": "See the level of each earbud and how fast it drains.",
   "setup.cap.firmwareDesc": "See what is installed and what is new for this model.",
   "setup.cap.personalSoundDesc": "A short listening test that sets the equalizer for you.",
 
   // A section crashed or could not be loaded
-  "crash.title": "This section stopped working",
-  "crash.body": "This is a fault in the page, not in your earbuds. Try again, or open another section.",
+  "crash.title": "This page stopped working",
+  "crash.body": "This is a fault in Studio, not in your earbuds. Try again, or open another page.",
   "crash.missingTitle": "This part of Studio could not be loaded",
-  "crash.pageBody": "This is a fault in the page, not in your earbuds. Try again. If that does not help, reload the page.",
+  "crash.pageBody":
+    "This is a fault in Studio, not in your earbuds. Try again. If that does not help, reload the page.",
   "crash.missingBody": "Studio may have been updated while this page was open. Try again, or reload the page.",
   "crash.offlineBody": "You are offline. Studio loads it as soon as you have internet again.",
   "crash.updating":
-    "The firmware update may still be running. Keep this page open and leave the earbuds out of the case, then try again.",
+    "The firmware update may still be running. Keep this page open and leave the earbuds out of the case. Then try again.",
   "crash.retry": "Try again",
   "crash.reload": "Reload page",
   "crash.disconnectReload": "Disconnect and reload",

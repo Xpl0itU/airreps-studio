@@ -47,12 +47,12 @@ export const FIRMWARE2_EN = {
     "I understand that my earbuds run {from}, that this version is made from the older {to}, and that fixes from the newer version may be lost.",
 
   // What a build does for an owner
-  "fw.benefit.icloud": "Pairs through iCloud like genuine AirPods",
+  "fw.benefit.icloud": "Pairs through iCloud like real AirPods",
   "fw.benefit.popup": "The iPhone popup works and is on from the start",
   "fw.benefit.chimesQuieter": "Quieter chimes that sound like the real ones",
   "fw.benefit.chimesRingOut": "Quieter chimes that ring out instead of stopping short",
   "fw.benefit.chimesLonger": "Chimes that ring out instead of stopping short",
-  "fw.benefit.chimesAirPods": "The chimes of genuine AirPods",
+  "fw.benefit.chimesAirPods": "The chimes of real AirPods",
   "fw.benefit.chimesAirPodsPro": "The chimes of AirPods Pro",
   "fw.benefit.chimesUnchanged": "The chimes stay as they are",
   "fw.benefit.retroSounds": "Sounds from an 8-bit arcade game",
@@ -119,7 +119,7 @@ export const FIRMWARE2_EN = {
   "fw.server.before":
     "Studio asks {maker} for updates and sends the version of your earbuds for that. Nothing is installed.",
   "fw.server.cannot":
-    "Your earbuds did not report what the server of {maker} needs to know. Reconnect them and try again.",
+    "Your earbuds did not report what the server of {maker} needs to know. Connect them again and try again.",
   "fw.server.ask": "Check for updates",
   "fw.server.askAgain": "Check again",
   "fw.server.newer": "The maker has a newer version",
@@ -209,7 +209,7 @@ export const FIRMWARE2_EN = {
   "fw.check.batteryLow": "{levels}. Charge to at least {min}% first.",
   "fw.oneBud.why": "Why is this blocked?",
   "fw.oneBud.interrupted":
-    "This try wrote nothing. An earlier try was interrupted, so reconnect both earbuds and continue it.",
+    "This try wrote nothing. An earlier try was interrupted, so connect again both earbuds and continue it.",
   "fw.oneBud.asleep":
     "The other earbud is in the case or asleep. Take both out, wait until Studio shows both batteries, then check again.",
   "fw.oneBud.unlinked":
@@ -227,9 +227,9 @@ export const FIRMWARE2_EN = {
     "These earbuds take updates over a second Bluetooth connection. Leave both out of the case and choose the same earbuds again in the list.",
   "fw.hr.connect": "Open the connection",
   "fw.hr.connectBle": "Use Bluetooth LE instead",
-  "fw.hr.connectBridge": "Use the Mac Bridge",
+  "fw.hr.connectBridge": "Use the macOS Bridge",
   "fw.hr.bridgeNoChannel":
-    "The Mac Bridge does not see the update connection of these earbuds. Take both out of the case and try again.",
+    "The macOS Bridge does not see the update connection of these earbuds. Take both out of the case and try again.",
   "fw.hr.item.serials": "serial numbers",
   "fw.hr.item.icon": "case picture on the iPhone",
   "fw.hr.item.eq": "EQ switch",
@@ -240,11 +240,12 @@ export const FIRMWARE2_EN = {
   "fw.huilian.tip":
     "Disconnect the earbuds from every other device, leave both out of the case and keep this page open until both are done.",
   "fw.huilian.layoutUnread":
-    "Studio could not read how the memory of your earbuds is divided, so it cannot tell whether this file fits. Reconnect and check again.",
+    "Studio could not read how the memory of your earbuds is divided, so it cannot tell whether this file fits. Connect again and check again.",
   "fw.huilian.otherLayout": "This file divides the memory differently from your earbuds. It cannot be installed on them.",
   "fw.huilian.tooOld": "The version on your earbuds is too old to be updated this way.",
   "fw.huilian.noUpdates": "Your earbuds say that they do not take updates.",
-  "fw.huilian.noAnswer": "Your earbuds did not say whether they take updates. Reconnect and check again.",
+  "fw.huilian.noAnswer":
+    "Your earbuds did not say whether they take updates. Connect again and check again.",
   "fw.huilian.keepTuning": "Keep my earbuds’ own sound tuning",
   "fw.huilian.keepTuningHelp":
     "It was measured for your pair at the factory. Without it the earbuds use the tuning in the file.",

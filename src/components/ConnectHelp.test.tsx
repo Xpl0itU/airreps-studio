@@ -121,7 +121,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Couldn’t connect");
     expect(html).toContain("macOS did not let the browser open");
     // The exact steps, including the Terminal command, without a second click.
-    expect(html).toContain("press ⌘ Space, type Terminal, press Return");
+    expect(html).toContain("press ⌘ Space, type Terminal and press Return");
     expect(html).toContain(BRIDGE_DOWNLOAD);
     expect(html).toContain("Copy command");
     expect(html).toContain("Leave that Terminal window open");
@@ -147,7 +147,7 @@ describe("connect failure guidance", () => {
       { transport: "webserial", reason: "picker-dismissed", detail: "" },
       "zh",
     );
-    expect(zh).toContain("列表里没有耳机？请使用 macOS 蓝牙桥接");
+    expect(zh).toContain("列表里没有你的耳机？请使用 macOS Bridge");
     expect(zh).toContain(BRIDGE_DOWNLOAD);
   });
 
@@ -212,8 +212,8 @@ describe("connect failure guidance", () => {
       detail: "",
     });
     expect(html).toContain("Unknown or unsupported device");
-    expect(html).toContain("pairing mode");
-    expect(html).toContain("Connect earbuds is faster and more reliable");
+    expect(html).toContain("leave the lid open");
+    expect(html).toContain("“Connect earbuds” is faster and more reliable");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
@@ -229,7 +229,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Brave has Web Bluetooth switched off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("Copy address");
-    expect(html).toContain("Connect earbuds works in Brave as it is");
+    expect(html).toContain("“Connect earbuds” works in Brave as it is");
   });
 
   it("warns Brave on Android before the first click, where Bluetooth is the only way in", () => {
@@ -251,7 +251,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Connect your earbuds in Android’s Bluetooth settings first.");
     // Without Web Serial the list is a Bluetooth LE scan, which needs the permissions.
     const ble = renderPanel({ ...NAV.androidBrave, bluetooth: {} });
-    expect(ble).toContain("Allow nearby devices and Location");
+    expect(ble).toContain("Allow nearby devices and location");
     expect(ble).not.toContain("Pair with this phone");
   });
 

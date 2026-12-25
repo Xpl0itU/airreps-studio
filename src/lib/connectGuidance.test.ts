@@ -619,7 +619,7 @@ describe("connectGuidance on Android", () => {
       serialSupported: false,
     });
     expect(g.summary).toBe("guide.bleNoServiceSummary");
-    expect(textOf(g)).toContain("HR (BullSuper)");
+    expect(textOf(g)).toContain("HR or Bluetrum");
   });
 
   it("never sends HR or Bluetrum owners to Bluetooth LE without saying it cannot work", () => {
@@ -630,7 +630,7 @@ describe("connectGuidance on Android", () => {
     ];
     for (const locale of Object.keys(MESSAGES) as (keyof typeof MESSAGES)[]) {
       for (const key of keys) {
-        expect(translate(locale, key), `${locale} ${key}`).toMatch(/HR.*Bluetrum/);
+        expect(translate(locale, key), `${locale} ${key}`).toMatch(/HR.*(Bluetrum|中科蓝讯)/);
       }
     }
   });
@@ -891,7 +891,7 @@ describe("Huilian over BLE copy", () => {
     ];
     for (const key of keys) {
       expect(MESSAGES.en[key], key).toMatch(/Huilian earbuds have not been tested (this way|there) yet/);
-      expect(MESSAGES.zh[key], key).toMatch(/慧联耳机尚未.*测试过/);
+      expect(MESSAGES.zh[key], key).toMatch(/慧联耳机还没有.*测试过/);
     }
   });
 

@@ -122,5 +122,5 @@ export const SOUNDS_EN = {
   "sounds.refuse.other":
     "These earbuds already have a set of sounds, but not one that Studio knows. It leaves them alone. Nothing was written.",
   "sounds.refuse.sides":
-    "Both earbuds report the same side, so Studio can't tell them apart. Nothing was written.",
+    "Both earbuds report the same side, so Studio can’t tell them apart. Nothing was written.",
 } as const;

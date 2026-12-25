@@ -37,7 +37,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.write.first": "正在将更新写入第一只耳机（{done}/{total}）…",
   "flash.write.second": "正在将更新写入第二只耳机（{done}/{total}）…",
   "flash.write.headset": "正在将更新写入头戴耳机（{done}/{total}）…",
-  "flash.write.both": "正在将更新写入双耳（{done}/{total}）…",
+  "flash.write.both": "正在将更新写入两只耳机（{done}/{total}）…",
   "flash.write.connected": "正在将更新写入已连接的耳机（{done}/{total}）…",
   "flash.busy.left": "左耳正忙，正在重试（第 {attempt} 次，共 {attempts} 次）…",
   "flash.busy.right": "右耳正忙，正在重试（第 {attempt} 次，共 {attempts} 次）…",
@@ -53,7 +53,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.verify.right": "右耳正在校验收到的更新…",
   "flash.verify.first": "第一只耳机正在校验收到的更新…",
   "flash.verify.second": "第二只耳机正在校验收到的更新…",
-  "flash.verify.both": "双耳正在校验收到的更新…",
+  "flash.verify.both": "两只耳机正在校验收到的更新…",
   "flash.verify.headset": "头戴耳机正在校验收到的更新…",
   "flash.verify.connected": "已连接的耳机正在校验收到的更新…",
   "flash.away.left":
@@ -62,7 +62,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "右耳失去了连接。请将两只耳机都从充电盒中取出并放在一起。正在等待它恢复连接…",
   "flash.away.second":
     "第二只耳机失去了连接。请将两只耳机都从充电盒中取出并放在一起。正在等待它恢复连接…",
-  "flash.ready.both": "更新已写入双耳并通过校验，可以安装。",
+  "flash.ready.both": "更新已写入两只耳机并通过校验，可以安装。",
   "flash.ready.headset": "更新已写入头戴耳机并通过校验，可以安装。",
   "flash.installing.both": "正在安装。耳机会自动重启，请勿将其放入充电盒。",
   "flash.installing.headset": "正在安装。头戴耳机会自动重启。",
@@ -77,18 +77,12 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   // Stopped before the install: nothing changed for the owner
   "flash.cancelled": "更新已取消。没有安装任何内容。",
   "flash.linkDropped": "更新过程中蓝牙连接断开。没有安装任何内容。请重新连接并再次开始同一个更新。",
-  "flash.noAnswer.left":
-    "左耳停止响应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
-  "flash.noAnswer.right":
-    "右耳停止响应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
-  "flash.noAnswer.first":
-    "第一只耳机停止响应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
-  "flash.noAnswer.second":
-    "第二只耳机停止响应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
-  "flash.noAnswer.both":
-    "耳机停止响应。没有安装任何内容。请将两只耳机放入充电盒 5 秒后取出，重新连接并再次开始同一个更新。",
-  "flash.noAnswer.headset":
-    "头戴耳机停止响应。没有安装任何内容。请重新连接并再次开始同一个更新。",
+  "flash.noAnswer.left": "左耳停止回应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
+  "flash.noAnswer.right": "右耳停止回应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
+  "flash.noAnswer.first": "第一只耳机停止回应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
+  "flash.noAnswer.second": "第二只耳机停止回应。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始同一个更新。",
+  "flash.noAnswer.both": "耳机停止回应。没有安装任何内容。请将两只耳机放入充电盒 5 秒后取出，重新连接并再次开始同一个更新。",
+  "flash.noAnswer.headset": "头戴耳机停止回应。没有安装任何内容。请重新连接并再次开始同一个更新。",
   "flash.refused.left":
     "左耳拒绝了更新中的一个步骤。没有安装任何内容。请将两只耳机放入充电盒 5 秒后取出，重新连接并再次开始。",
   "flash.refused.right":
@@ -111,12 +105,9 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "第二只耳机上的更新未通过校验。没有安装任何内容。请将两只耳机放入充电盒 5 秒后取出，重新连接并再次开始。",
   "flash.checkFailed.headset":
     "头戴耳机上的更新未通过校验。没有安装任何内容。请重新连接并再次开始。",
-  "flash.gone.left":
-    "左耳失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示双耳电量后再次开始同一个更新。",
-  "flash.gone.right":
-    "右耳失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示双耳电量后再次开始同一个更新。",
-  "flash.gone.second":
-    "第二只耳机失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示双耳电量后再次开始同一个更新。",
+  "flash.gone.left": "左耳失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示两只耳机电量后再次开始同一个更新。",
+  "flash.gone.right": "右耳失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示两只耳机电量后再次开始同一个更新。",
+  "flash.gone.second": "第二只耳机失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示两只耳机电量后再次开始同一个更新。",
   "flash.buildRefused":
     "耳机上的固件内容完整，但耳机不接受此固件。没有安装任何内容。请选择其他版本。",
   "flash.notReady":
@@ -128,8 +119,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Never started
   "flash.cancelledEarly": "更新已取消。没有写入任何内容。",
-  "flash.needBoth":
-    "两只耳机都必须处于连接状态。请将它们从充电盒中取出，等到 Studio 显示双耳电量。没有写入任何内容。",
+  "flash.needBoth": "两只耳机都必须处于连接状态。请将它们从充电盒中取出，等到 Studio 显示两只耳机电量。没有写入任何内容。",
   "flash.sideUnknown":
     "Studio 无法读取当前连接的是哪一只耳机，因此无法判断哪个文件对应哪一侧。没有写入任何内容。请将两只耳机都从充电盒中取出，重新连接后再试。",
   "flash.sideChanged":
@@ -232,21 +222,21 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   // Huilian earbuds: one earbud per pass, and no room for a second copy
   "flash.earbud.left": "左耳",
   "flash.earbud.right": "右耳",
-  "flash.earbud.both": "双耳",
+  "flash.earbud.both": "两只耳机",
   "flash.earbud.connected": "已连接的耳机",
   "flash.hl.checking": "正在检查固件文件和耳机…",
   "flash.hl.restarting.left": "更新已写入左耳并通过校验，正在重启它…",
   "flash.hl.restarting.right": "更新已写入右耳并通过校验，正在重启它…",
   "flash.hl.restarting.connected": "更新已写入已连接的耳机并通过校验，正在重启它…",
-  "flash.hl.restarting.both": "更新已写入双耳并通过校验，正在重启…",
+  "flash.hl.restarting.both": "更新已写入两只耳机并通过校验，正在重启…",
   "flash.hl.done.left": "更新已写入左耳，它正在重启。待它恢复后重新连接，然后在右耳上安装同一个文件。",
   "flash.hl.done.right": "更新已写入右耳，它正在重启。待它恢复后重新连接，然后在左耳上安装同一个文件。",
   "flash.hl.done.connected": "更新已写入已连接的耳机，它正在重启。待它恢复后重新连接，然后在另一只耳机上安装同一个文件。",
-  "flash.hl.done.both": "更新已写入双耳，它们正在重启。请将两只耳机放入充电盒并合上盖子 5 秒。",
+  "flash.hl.done.both": "更新已写入两只耳机，它们正在重启。请将两只耳机放入充电盒并合上盒盖 5 秒。",
   "flash.hl.doneUnconfirmed.left": "更新已写入左耳并通过校验，但重启未得到确认。请重新连接并检查版本，然后在右耳上安装同一个文件。",
   "flash.hl.doneUnconfirmed.right": "更新已写入右耳并通过校验，但重启未得到确认。请重新连接并检查版本，然后在左耳上安装同一个文件。",
   "flash.hl.doneUnconfirmed.connected": "更新已写入已连接的耳机并通过校验，但重启未得到确认。请重新连接并检查版本，然后在另一只耳机上安装同一个文件。",
-  "flash.hl.doneUnconfirmed.both": "更新已写入双耳并通过校验，但重启未得到确认。请重新连接并检查版本。",
+  "flash.hl.doneUnconfirmed.both": "更新已写入两只耳机并通过校验，但重启未得到确认。请重新连接并检查版本。",
 
   // Huilian earbuds: why an update did not start or stopped
   "flash.hl.partway.left": "更新中途停止。在更新完成之前，左耳可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
@@ -257,11 +247,11 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.checkFailed.right": "右耳上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
   "flash.hl.checkFailed.connected": "已连接的耳机上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
   "flash.hl.checkFailed.both": "耳机上的内容未通过校验。在更新完成之前，耳机可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.notRestarted.left": "更新已写入左耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盖子 5 秒，然后重新连接并检查版本。",
-  "flash.hl.notRestarted.right": "更新已写入右耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盖子 5 秒，然后重新连接并检查版本。",
+  "flash.hl.notRestarted.left": "更新已写入左耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
+  "flash.hl.notRestarted.right": "更新已写入右耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
   "flash.hl.notRestarted.connected":
-    "更新已写入已连接的耳机并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盖子 5 秒，然后重新连接并检查版本。",
-  "flash.hl.notRestarted.both": "更新已写入双耳并通过校验，但 Studio 无法重启它们。请将两只耳机放入充电盒并合上盖子 5 秒，然后重新连接并检查版本。",
+    "更新已写入已连接的耳机并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
+  "flash.hl.notRestarted.both": "更新已写入两只耳机并通过校验，但 Studio 无法重启它们。请将两只耳机放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
   "flash.hl.otherDevice": "耳机还连接着另一部手机或电脑，因此不接受更新。没有写入任何内容。请在那台设备上断开耳机，然后重试。",
   "flash.hl.missing.left": "左耳未连接。没有写入任何内容。请将两只耳机都从充电盒中取出，等待 Studio 显示两侧电量。",
   "flash.hl.missing.right": "右耳未连接。没有写入任何内容。请将两只耳机都从充电盒中取出，等待 Studio 显示两侧电量。",
@@ -300,7 +290,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.read.everything": "正在读取完整固件…",
   "flash.read.cancelled": "读取已取消，耳机上的内容没有改变。",
   "flash.read.linkDropped": "Studio 读取时蓝牙连接断开。耳机上的内容没有改变。请重新连接后重试。",
-  "flash.read.noAnswer": "Studio 读取时耳机停止响应。耳机上的内容没有改变。请重新连接后重试。",
+  "flash.read.noAnswer": "Studio 读取时耳机停止回应。耳机上的内容没有改变。请重新连接后重试。",
   "flash.read.badReply": "耳机发来的数据 Studio 无法识别，因此已停止读取。耳机上的内容没有改变。请重新连接后重试。",
   "flash.read.noSounds": "耳机没有列出单独存放语音提示和 EQ 的区域。请改为读取完整固件。",
   "flash.read.refused": "耳机拒绝读取这一部分。耳机上的内容没有改变。",
@@ -321,8 +311,8 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Bluetrum earbuds
   "flash.bt.checkingLink": "正在检查两只耳机是否都已连接…",
-  "flash.bt.writing": "正在将更新写入双耳（{percent}%）…",
-  "flash.bt.done": "双耳已校验更新，正在重启。",
+  "flash.bt.writing": "正在将更新写入两只耳机（{percent}%）…",
+  "flash.bt.done": "两只耳机已校验更新，正在重启。",
   "flash.bt.notAFotFile": "这不是适用于 Bluetrum 耳机的固件文件。请选择以 .fot 结尾的文件。",
   "flash.bt.sameVersion": "你的耳机上已经是此版本，无需安装。",
   "flash.bt.wrongFile": "耳机拒绝了此文件，因为它不适用于这副耳机。请选择适合你型号的文件。",
@@ -333,7 +323,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.bt.stopped": "耳机停止了更新。请将两只耳机都从充电盒中取出，重新连接后再次安装同一个文件。",
   "flash.bt.cancelled": "更新中途被停止。要完成更新，请将两只耳机都从充电盒中取出，重新连接后再次安装同一个文件。",
   "flash.bt.linkDropped": "更新过程中蓝牙连接断开。请将两只耳机都从充电盒中取出，重新连接后再次安装同一个文件。",
-  "flash.bt.noAnswer": "更新过程中耳机停止响应。请将两只耳机都从充电盒中取出，重新连接后再次安装同一个文件。",
+  "flash.bt.noAnswer": "更新过程中耳机停止回应。请将两只耳机都从充电盒中取出，重新连接后再次安装同一个文件。",
   "flash.bt.unsure": "全部内容已发送，但耳机没有确认更新。请先重新连接并检查已安装的版本，再进行其他操作。",
 
   // Which build is installed?
@@ -342,14 +332,14 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.installed.community": "已安装社区固件：{version}。",
   "flash.installed.stock": "已安装原厂固件：{version}。",
   "flash.installed.stockUpdate": "已安装原厂固件：{version}。推荐的社区版本是 {latest}。",
-  "flash.installed.tester": "已安装测试版本：{version}。",
-  "flash.installed.testerBack": "已安装测试版本：{version}。如需恢复，请安装 {latest}。",
-  "flash.installed.testerNewer": "已安装测试版本：{version}。有更新的测试版本：{newer}。",
-  "flash.installed.testerNewerBack": "已安装测试版本：{version}。有更新的测试版本：{newer}。如需恢复，请安装 {latest}。",
+  "flash.installed.tester": "已安装测试版：{version}。",
+  "flash.installed.testerBack": "已安装测试版：{version}。如需恢复，请安装 {latest}。",
+  "flash.installed.testerNewer": "已安装测试版：{version}。有更新的测试版：{newer}。",
+  "flash.installed.testerNewerBack": "已安装测试版：{version}。有更新的测试版：{newer}。如需恢复，请安装 {latest}。",
   "flash.installed.otherChimes": "固件是 {version}，但提示音不是它自带的，可能是自定义提示音包。",
   "flash.installed.unknownBuild": "耳机上的固件不是 Studio 已知的 {model} 版本。",
   "flash.installed.notListed": "Studio 没有此型号的版本列表，因此无法判断已安装的是哪个版本。",
-  "flash.installed.noAnswer": "耳机没有响应此检查，因此 Studio 无法判断已安装的是哪个版本。并非所有版本都支持此检查。",
+  "flash.installed.noAnswer": "耳机没有回应此检查，因此 Studio 无法判断已安装的是哪个版本。并非所有版本都支持此检查。",
   "flash.installed.bothMatch": "两只耳机的固件相同。",
   "flash.installed.differ": "另一只耳机的固件不同。请重新安装更新，使两只耳机保持一致。",
   "flash.installed.oneChecked": "只检查了已连接的耳机。",
@@ -366,9 +356,9 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.backup.incomplete": "此备份文件已损坏或不完整。请重新下载或导出，然后载入新文件。",
   "flash.backup.otherFamily": "此备份来自另一类耳机，不适用于当前耳机。",
   "flash.backup.damaged": "此备份文件已损坏，Studio 没有使用其中的任何内容。请选择其他文件，或重新保存备份。",
-  "flash.backup.notRead": "耳机没有响应，Studio 无法读取设置。请将双耳都留在充电盒外，然后重试。",
+  "flash.backup.notRead": "耳机没有回应，Studio 无法读取设置。请将两只耳机都留在充电盒外，然后重试。",
 
-  "flash.soundsNotSaved": "更新前耳机没有及时响应，Studio 未能保存你的全部声音。请在“声音”页面重新保存缺少的声音。",
+  "flash.soundsNotSaved": "更新前耳机没有及时回应，Studio 未能保存你的全部声音。请在“声音”页面重新保存缺少的声音。",
 
   // A saved name or serial number that may belong to other earbuds of the same model
   "flash.whose.name": "这副耳机原来的名称是“{name}”吗？",
@@ -424,13 +414,13 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.restore.line": "{item}：{reason}",
   "flash.restore.notOffered": "耳机上的固件没有此设置。",
   "flash.restore.notKept": "耳机没有保留或没有确认备份中的值。请再次恢复，或自行设置。",
-  "flash.restore.unconfirmed": "耳机没有确认。请将双耳都留在充电盒外，然后再次恢复。",
-  "flash.restore.oneEarbud": "仅保存到了已连接的耳机。请将双耳都从充电盒中取出，然后再次恢复。",
+  "flash.restore.unconfirmed": "耳机没有确认。请将两只耳机都留在充电盒外，然后再次恢复。",
+  "flash.restore.oneEarbud": "仅保存到了已连接的耳机。请将两只耳机都从充电盒中取出，然后再次恢复。",
   "flash.restore.otherChip": "此备份来自使用其他芯片的耳机，这部分不适用于当前耳机。",
   "flash.restore.slotUsed": "该槽位现在保存着另一个声音，Studio 没有替换它。",
   "flash.restore.earlierSlot": "Studio 在恢复上一个声音时停下了。请再次恢复。",
   "flash.restore.soundGone": "无法恢复，耳机会继续使用当前的声音。",
-  "flash.restore.notInBackup": "制作备份时耳机没有响应，因此备份中的声音不完整。请在“声音”页面重新保存缺少的声音。",
+  "flash.restore.notInBackup": "制作备份时耳机没有回应，因此备份中的声音不完整。请在“声音”页面重新保存缺少的声音。",
   "flash.restore.disconnected": "耳机在恢复完成前断开了连接。请重新连接，然后再次恢复。",
   "postFlashRestore.savedList": "Studio 在之前的更新前保存了以下内容，而耳机现在报告的内容不同：{items}。",
 };

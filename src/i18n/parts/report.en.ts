@@ -25,7 +25,7 @@ export const REPORT_EN = {
   "report.descPlaceholder.firmware":
     "Example: The update stopped at 40% and now the right earbud won’t turn on.",
   "report.descPlaceholder.settings":
-    "Example: I turn on the iPhone popup, but it is off again after I reconnect.",
+    "Example: I turn on the iPhone popup, but it is off again after I connect again.",
   "report.descPlaceholder.sound":
     "Example: After saving my EQ the left earbud sounds much quieter.",
   "report.descPlaceholder.app":
@@ -60,7 +60,7 @@ export const REPORT_EN = {
   "report.value.maxLayoutOk":
     "Your last check (passed): where the memory areas are and how big, firmware version and chip. No serial numbers or addresses.",
   "report.value.maxLayoutFailed":
-    "Your last check (did not pass): where the memory areas are and how big, firmware version and chip. If the start-up area wasn’t recognised, also its first bytes, which list the memory areas. No serial numbers or addresses.",
+    "Your last check (did not pass): where the memory areas are and how big, firmware version and chip. If the start-up area wasn’t recognized, also its first bytes, which list the memory areas. No serial numbers or addresses.",
   "report.value.activity": "Log lines: {lines}, errors: {errors}",
   "report.value.activityEmpty": "Nothing recorded yet",
   "report.value.lastError": "Last error: {message}",
