@@ -1431,6 +1431,9 @@ h1:focus-visible,
       line-height: 1.1;
       white-space: normal;
     }
+    html:has(.action-bar) {
+      scroll-padding-bottom: calc(64px + 66px + env(safe-area-inset-bottom) + 12px);
+    }
     /* The page ends with the footer, so the room for the bar goes under it. */
     body:has(.action-bar) {
       --action-bar: 66px;
@@ -1673,6 +1676,11 @@ body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
 
 @layer components {
   /* Phone tab bar: fixed to the bottom edge, above the home indicator. */
+  @media (max-width: 1023.98px) {
+    html {
+      scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom) + 12px);
+    }
+  }
   .mobile-tabbar {
     position: fixed;
     inset-inline: 0;

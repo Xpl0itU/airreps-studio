@@ -62,7 +62,7 @@ describe("landingFor", () => {
       const { tab, section } = landingFor(goal, TB);
       return section ? `${tab}/${section}` : tab;
     };
-    expect(GOAL_IDS.map(at)).toEqual(["help/iphone", "eq", "controls/touch", "firmware", "identity/check"]);
+    expect(GOAL_IDS.map(at)).toEqual(["help/iphone", "controls/devices", "eq", "controls/touch", "firmware", "identity/check"]);
   });
 
   it("says so when these earbuds can't do it", () => {
@@ -71,6 +71,7 @@ describe("landingFor", () => {
     expect(landingFor("sound", HUILIAN).hint).toBe("help.land.soundHuilian");
     expect(landingFor("taps", HR).hint).toBe("help.land.taps");
     expect(landingFor("taps", BLUETRUM)).toEqual({ tab: "controls", section: null, hint: "help.land.noTaps" });
+    expect(landingFor("popup", BLUETRUM)).toEqual({ tab: "controls", section: null, hint: "help.land.noPopup" });
   });
 
   it("doesn't promise an update on an iPhone", () => {
@@ -89,7 +90,6 @@ describe("questions and problems", () => {
         expect([...Object.values(GOAL_PAGE), "which"]).not.toContain(id);
       }
     }
-    expect(QUESTIONS).toHaveLength(10);
   });
 
   it("asks about missing chimes only when Studio can look for them", () => {

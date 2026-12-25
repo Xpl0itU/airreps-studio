@@ -36,7 +36,7 @@ import { Button, Menu, type IconType } from "./components/ui";
 import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
-import { cx } from "./util";
+import { cx, withGap } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { useSoundLinks } from "./sound/link";
@@ -169,7 +169,7 @@ function Header() {
               {device.values.length > 0 && (
                 <span className="truncate tabular-nums" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
-                    ? `L ${device.values[0]} · R ${device.values[1]} · ${t("common.case")} ${device.values[2]}`
+                    ? t("header.batteryShort", { left: device.values[0], right: device.values[1], case: device.values[2] })
                     : `${device.values[0]} %`}
                 </span>
               )}
@@ -533,7 +533,7 @@ function Shell() {
         <div className="divider mb-5" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
-            {t("footer.disclaimer")}{" "}
+            {withGap(t("footer.disclaimer"))}
             {/* Lets people see whether they already have a fix, without asking. */}
             <span className="whitespace-nowrap" translate="no">
               {t("footer.version", {

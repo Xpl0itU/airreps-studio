@@ -894,4 +894,11 @@ describe("Huilian over BLE copy", () => {
       expect(MESSAGES.zh[key], key).toMatch(/慧联耳机尚未.*测试过/);
     }
   });
+
+  it("names both makers that a phone can only reach with an Android browser", () => {
+    for (const key of ["connect.iosBluefyBody", "connect.readyInBleBrowser", "guide.iosHrComputer"] as const) {
+      expect(MESSAGES.en[key], key).toMatch(/HR.*Bluetrum.*Chrome or Edge on a computer or an Android phone/);
+      expect(MESSAGES.zh[key], key).toMatch(/HR.*中科蓝讯.*安卓手机/);
+    }
+  });
 });

@@ -538,7 +538,7 @@ export function IPhoneIdentityCard({
           >
             {t(result ? "identity.check.rerun" : "identity.check.run")}
           </Button>
-          <span className="text-[13px] text-ink-3">{t("identity.check.hint")}</span>
+          <span className="text-[13px] text-ink-3 max-sm:order-first">{t("identity.check.hint")}</span>
         </div>
       </Card>
 

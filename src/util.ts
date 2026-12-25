@@ -156,3 +156,8 @@ export function parseNvkeyId(text: string): number | null {
   if (!/^[0-9a-f]{1,4}$/i.test(t)) return null;
   return parseInt(t, 16);
 }
+
+/** A sentence with the space that goes before the next one. A Chinese full stop brings its own. */
+export const withGap = (sentence: string): string => (/[。！？：]$/.test(sentence) ? sentence : `${sentence} `);
+
+export const sentences = (parts: readonly string[]): string => parts.map(withGap).join("").trimEnd();

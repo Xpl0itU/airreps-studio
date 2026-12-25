@@ -557,7 +557,7 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await chinese.context().setOffline(true);
     await chinese.goto(server.base);
     await chinese.getByRole("button", { name: "连接耳机" }).waitFor();
-    expect(await notice(chinese).innerText()).toMatch(/^您已离线/);
+    expect(await notice(chinese).innerText()).toMatch(/^你已离线/);
     await chinese.goto(`${server.base}/?tab=firmware`);
     await chinese.locator("#panel-firmware:not(:has(.skeleton)) button").first().waitFor();
     expect(await chinese.getByRole("alert").count()).toBe(0);

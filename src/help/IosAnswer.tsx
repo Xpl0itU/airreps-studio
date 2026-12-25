@@ -7,6 +7,7 @@ import {
   HardDriveDownload,
   LifeBuoy,
   Smartphone,
+  SmartphoneNfc,
   Wrench,
 } from "lucide-react";
 import { Button, type IconType } from "../components/ui";
@@ -15,7 +16,7 @@ import { iphoneIdentityCheckApplies } from "../lib/appleModeBuilds";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
 import { testerVersionChange, type FirmwareAdvisory } from "../lib/models";
 import { isIosHost, useSession } from "../session";
-import { cx } from "../util";
+import { cx, sentences } from "../util";
 import {
   H230_IOS_VERSION,
   IOS_FACTS_CHECKED,
@@ -76,7 +77,7 @@ function bodyOf(t: T, v: IosVerdict, s: Subject, live: boolean): string {
     case "fix":
       return v.entry ? t("help.ios.fixBody") : t("help.ios.fixH23Body", { version: H23_IOS27_CANDIDATE.toVersion });
     case "test":
-      return v.entry.advisories?.flatMap((a) => (TEST_FACTS[a] ? [t(TEST_FACTS[a])] : [])).join(" ") ?? "";
+      return sentences(v.entry.advisories?.flatMap((a) => (TEST_FACTS[a] ? [t(TEST_FACTS[a])] : [])) ?? []);
     case "maker":
       return t(v.thenFix ? "help.ios.makerFirstBody" : "help.ios.makerBody", { version: v.version });
     case "included":
@@ -190,13 +191,19 @@ function NextStep({
 
 /** After starting fresh: say so, or look at what else the iPhone may be missing. */
 function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Subject; live: boolean }) {
-  const { setTab } = useSession();
+  const { session, setTab } = useSession();
   const { t } = useI18n();
+  const openGoal = useOpenGoal();
   return (
     <div className="-ms-4 mt-3 flex flex-wrap">
       <Button variant="ghost" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
         {t("help.ios.stillNot")}
       </Button>
+      {(live || !session) && (
+        <Button variant="ghost" icon={SmartphoneNfc} onClick={() => openGoal("popup")}>
+          {t("help.ios.noPopup")}
+        </Button>
+      )}
       {live && iphoneIdentityCheckApplies(subject.board) && (
         <Button variant="ghost" icon={Smartphone} onClick={() => setTab("identity", "iphone")}>
           {t("help.next.identity")}

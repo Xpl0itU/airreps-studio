@@ -61,7 +61,6 @@ export const CONCLUSIONS: readonly MessageKey[] = [
   "guide.bridgeOtherChipStep",
   "guide.bleStepChipsets",
   "guide.iosNoSystemLink",
-  "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
   "guide.bridgeWhy",
 ];

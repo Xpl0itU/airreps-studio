@@ -231,6 +231,7 @@ export function I18nProvider({
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.lang = localeInfo(locale).htmlLang;
+      document.title = translate(locale, "app.title");
     }
   }, [locale]);
 

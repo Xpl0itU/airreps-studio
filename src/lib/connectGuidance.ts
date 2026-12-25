@@ -320,7 +320,6 @@ export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosCaseFirst",
   "guide.iosPickName",
   "guide.iosTakeOutNext",
-  "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
 ];
 

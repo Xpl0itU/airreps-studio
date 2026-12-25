@@ -9,6 +9,7 @@ import { ShareButton } from "./ShareButton";
 /** What the Connect button does for this goal. */
 const NOTE: Record<GoalId, MessageKey> = {
   pair: "help.note.pair",
+  popup: "help.note.popup",
   sound: "help.note.sound",
   taps: "help.note.taps",
   update: "help.note.update",

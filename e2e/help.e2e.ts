@@ -60,6 +60,7 @@ const cutOff = (page: Page) =>
 
 const GOALS: Array<{ goal: string; tile: RegExp; page?: string; landing: string; hint: RegExp | null }> = [
   { goal: "pair", tile: /won’t pair with them/, page: "help/iphone", landing: "help/iphone", hint: null },
+  { goal: "popup", tile: /popup doesn’t appear/, landing: "controls/devices", hint: null },
   { goal: "sound", tile: /Better sound/, landing: "eq", hint: /ready-made sound/ },
   { goal: "taps", tile: /Change what taps do/, landing: "controls/touch", hint: /Choose a press/ },
   { goal: "update", tile: /Update them/, landing: "firmware", hint: /fits your pair/ },
@@ -106,6 +107,7 @@ describe("goals", () => {
 
   it.each<[Demo, string, string, RegExp]>([
     ["bluetrum", "goal=taps", "controls", /Studio can’t change/],
+    ["bluetrum", "goal=popup", "controls", /no switch for the iPhone popup/],
     ["hr", "goal=sound", "eq", /built into your earbuds/],
     ["huilian-presets-only", "goal=sound", "eq", /shows if these earbuds take one of your own/],
   ])("%s with %s: says what isn't possible", async (demo, link, landing, line) => {

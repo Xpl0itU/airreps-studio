@@ -58,6 +58,22 @@
   background: rgb(255 255 255 / 0.12);
 }
 
+/* One row on every phone: what only decorates goes first. */
+@media (max-width: 389.98px) {
+  .studio-chip-pill {
+    padding-inline: 12px;
+  }
+  .studio-chip-icon {
+    display: none;
+  }
+}
+@media (max-width: 339.98px) {
+  .studio-chip-label,
+  .studio-chip-sep {
+    display: none;
+  }
+}
+
 .studio-chip-names {
   display: inline-flex;
   align-items: center;
@@ -91,6 +107,26 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* The link was lost: only what is being done about it. */
+.studio-lost {
+  margin-bottom: 26px;
+}
+
+.studio-copy .studio-lost h1 {
+  margin-top: 14px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.studio-lost p {
+  max-width: 490px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--studio-muted);
 }
 
 .studio-lead {

@@ -1,17 +1,20 @@
 import { useEffect, useRef } from "react";
 import { ChevronDown, CircleHelp, TriangleAlert } from "lucide-react";
+import { bringIntoView } from "../connect/bringIntoView";
 import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "../connect/BridgeSteps";
 import { ConnectHelper, helpReportText } from "../connect/ConnectHelper";
 import { helperCard, listWasOpen, offerOtherDevice, type HelperCard } from "../connect/helper";
 import { useJournal } from "../connect/journal";
 import { OtherDevice } from "../connect/OtherDevice";
 import { useConnectAction } from "../connect/useConnectAction";
+import { afterArrival } from "../help/page";
 import { isBridgeOutdated } from "../lib/bridge";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   IOS_CONNECT_PREP,
   connectGuidance,
   shouldShowBraveBluetoothNotice,
+  type ConnectAction,
   type ConnectGuidance,
 } from "../lib/connectGuidance";
 import { useSession, type ConnectFailure } from "../session";
@@ -66,6 +69,8 @@ function AllTips({
   // iPhone and iPad: the prep points render as the visual checklist, not as text steps.
   const iosChecklist = host.os === "ios" && guidance.steps.some((k) => IOS_CONNECT_PREP.includes(k));
   const steps = iosChecklist ? guidance.steps.filter((k) => !IOS_CONNECT_PREP.includes(k)) : guidance.steps;
+  // Next to "Try again" with the same earbuds, a second one that opens the list needs its own name.
+  const opensList = (action: ConnectAction) => action === "ble" && guidance.actions.includes("ble-same");
   return (
     <details className="helper-more">
       <summary>
@@ -88,11 +93,11 @@ function AllTips({
               key={action}
               size="sm"
               variant="secondary"
-              icon={icon(action)}
+              icon={icon(opensList(action) ? "ble-all" : action)}
               disabled={disabled(action)}
               onClick={() => run(action)}
             >
-              {t(repeats(action) ? "guide.tryAgain" : label[action])}
+              {t(opensList(action) ? "connect2.listAgain" : repeats(action) ? "guide.tryAgain" : label[action])}
             </Button>
           ))}
         </div>
@@ -109,15 +114,15 @@ function AllTips({
 export function ConnectFailureNotice() {
   const { connectFailure } = useSession();
   const anchor = useRef<HTMLDivElement>(null);
-  // The attempt may have been started from the help section further down the page:
-  // bring the explanation into view instead of leaving it above the fold.
+  // The attempt may have been started from another section or from the help further down the page:
+  // bring the explanation into view instead of leaving it out of sight.
   useEffect(() => {
     if (!connectFailure) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    anchor.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
     // The button that started the attempt went away with the previous help, or takes no presses for a
     // moment. Go on from here instead of from the top of the page.
     if (document.activeElement?.matches("body, :disabled")) anchor.current?.focus({ preventScroll: true });
+    // Opening the start page scrolls to its top, so a failure on another page has to wait for that.
+    return afterArrival(() => bringIntoView(anchor.current));
   }, [connectFailure]);
   return connectFailure ? (
     <div ref={anchor} tabIndex={-1} className="scroll-mt-24 scroll-mb-6 outline-none">

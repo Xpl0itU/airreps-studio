@@ -6,7 +6,7 @@ import { deriveCapabilities, type CapabilityId } from "../lib/capabilities";
 import { updateWipesSounds } from "../lib/fota";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
-import { cx } from "../util";
+import { cx, withGap } from "../util";
 import { SESSION_CHIPSET, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { iosVerdict } from "./iosPairing";
 import { verdictTitle } from "./IosAnswer";
@@ -136,7 +136,7 @@ function Result({ subject, live, onBack }: { subject: Subject; live: boolean; on
       <Card>
         <SubjectHead subject={subject} over={t(live ? "help.which.connected" : "help.which.you")} />
         <p className="mt-4 text-[14px] leading-relaxed text-ink-2">
-          {app ? t("help.which.madeByApp", { maker, app }) : t("help.which.madeBy", { maker })}{" "}
+          {withGap(app ? t("help.which.madeByApp", { maker, app }) : t("help.which.madeBy", { maker }))}
           {!live && numberOf(subject) && t("help.which.sure")}
         </p>
         <div className="divider my-5" />

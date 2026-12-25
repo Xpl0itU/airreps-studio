@@ -19,12 +19,13 @@ const STEPS: { step: Step; label: MessageKey }[] = [
 
 /** The browser tab says how far the update is, for people who look at something else. */
 function useTitlePercent(text: string) {
-  useEffect(() => {
-    const before = document.title;
-    return () => {
-      document.title = before;
-    };
-  }, []);
+  const { t } = useI18n();
+  useEffect(
+    () => () => {
+      document.title = t("app.title");
+    },
+    [t],
+  );
   useEffect(() => {
     document.title = text;
   }, [text]);

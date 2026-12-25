@@ -11,7 +11,7 @@ import { readPlace, type Place, type TabId } from "../navigation";
 import { isIosHost, useSession, type Session } from "../session";
 import { readParam, writeParam } from "./params";
 
-export const GOAL_IDS = ["pair", "sound", "taps", "update", "broken"] as const;
+export const GOAL_IDS = ["pair", "popup", "sound", "taps", "update", "broken"] as const;
 export type GoalId = (typeof GOAL_IDS)[number];
 
 /** Where a goal ends up, with one line on what to do there. */
@@ -83,6 +83,10 @@ export function landingFor(goal: GoalId, session: Session): Landing {
   switch (goal) {
     case "pair":
       return { tab: "help", section: "iphone", hint: null };
+    case "popup":
+      return can(session, "popup")
+        ? { tab: "controls", section: "devices", hint: null }
+        : { tab: "controls", section: null, hint: "help.land.noPopup" };
     case "sound":
       return { tab: "eq", section: null, hint: soundHint(session) };
     case "taps":

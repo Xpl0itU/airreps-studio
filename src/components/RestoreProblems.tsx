@@ -2,6 +2,7 @@ import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
 import { notRestored, type RestoreItem } from "../lib/settingsBackup";
 import type { Toast } from "../session";
+import { sentences } from "../util";
 
 type Translate = ReturnType<typeof useI18n>["t"];
 
@@ -29,7 +30,7 @@ export function restoreToast(t: Translate, items: RestoreItem[]): Omit<Toast, "i
     ? {
         tone: "warning",
         title: t("postFlashRestore.restorePartial"),
-        body: problems.map((item) => line(t, item)).join(" "),
+        body: sentences(problems.map((item) => line(t, item))),
       }
     : { tone: "success", title: t("postFlashRestore.restoreDone") };
 }

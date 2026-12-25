@@ -9,7 +9,9 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import { Fragment, useEffect, useRef } from "react";
 import { bridgePairs } from "../connect/bridgeEntries";
+import { bringIntoView } from "../connect/bringIntoView";
 import { CopyableValue } from "../connect/BridgeSteps";
 import { ConnectProgress } from "../connect/ConnectProgress";
 import { BLUEFY_APP_STORE, useStudioLink } from "../connect/links";
@@ -17,6 +19,7 @@ import { MacQuestion } from "../connect/MacQuestion";
 import { Question } from "../connect/Question";
 import type { MainRoute } from "../connect/mainRoute";
 import { defaultBleScan } from "../connect/useConnection";
+import type { KnownEarbuds } from "../connect/known";
 import { useMainRoute } from "../connect/useMainRoute";
 import { useReconnectLine } from "../connect/useReconnectLine";
 import { GoalNote } from "../help/GoalNote";
@@ -25,7 +28,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import { connectGuidance, shouldShowBraveBluetoothNotice } from "../lib/connectGuidance";
 import { useSession } from "../session";
 import { WaitingNote } from "../setups/WaitingNote";
-import { cx } from "../util";
+import { cx, withGap } from "../util";
 import { BraveBluetoothNotice, BridgeUpdateNotice, ConnectFailureNotice } from "./ConnectHelp";
 import { Glyph } from "./Earbuds";
 import { IosConnectChecklist } from "./IosConnectChecklist";
@@ -109,7 +112,7 @@ function BeforeYouConnect() {
  * "Can't find your earbuds?": the steps for this device's list, and the other ways in. After a
  * failure the help above has the steps, so only the other ways are left.
  */
-function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
+function FindingHelp({ fresh, failed }: { fresh: MainRoute; failed: boolean }) {
   const { host, support, bleSupport, isMacOs, connect, connecting, connectPaused } = useSession();
   const { t } = useI18n();
   const busy = connecting !== null || connectPaused;
@@ -133,7 +136,8 @@ function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
   if (support.supported) {
     ways.push({ label: "connect.filterTbOnly", go: () => connect("webserial", { target: "airoha" }) });
   }
-  const bleToo = bleSupport.supported && route !== "webbluetooth";
+  // The way in for new earbuds: with known ones the button above says "Connect again".
+  const bleToo = bleSupport.supported && fresh !== "webbluetooth";
   if (bleToo) ways.push({ label: "connect.connectBle", go: () => connect("webbluetooth") });
   if (steps.length === 0 && ways.length === 0) return null;
   return (
@@ -155,8 +159,8 @@ function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
           <>
             {!failed && <h3>{t("connect2.otherWays")}</h3>}
             <p>
-              {t("connect.helpBody")}
-              {isMacOs && ` ${t("connect.helpMac")}`}
+              {withGap(t("connect.helpBody"))}
+              {isMacOs && t("connect.helpMac")}
             </p>
             <div className="studio-help-ways">
               {ways.map(({ label, go }) => (
@@ -245,6 +249,55 @@ function ReadyLine({ route }: { route: MainRoute }) {
   }
 }
 
+/** The makers. Chinese has their Latin names in it as well, which is too much for a phone. */
+const MAKERS: ReadonlyArray<[full: MessageKey, short: MessageKey]> = [
+  ["chipset.tigerbuilder", "chipset.short.tb"],
+  ["chipset.huilian", "chipset.short.hl"],
+  ["chipset.hr", "chipset.short.hr"],
+  ["chipset.bluetrum", "chipset.short.bt"],
+];
+
+function MakersPill() {
+  const { t } = useI18n();
+  return (
+    <div className="studio-chip-pill" aria-label={t("connect.supportedChipsetsAria")}>
+      <Cpu size={13} strokeWidth={1.8} className="studio-chip-icon" aria-hidden="true" />
+      <span className="studio-chip-label">{t("connect.supports")}</span>
+      <span className="studio-chip-sep" aria-hidden="true" />
+      <span className="studio-chip-names">
+        {MAKERS.map(([full, short], i) => (
+          <Fragment key={full}>
+            {i > 0 && <span className="studio-chip-mid" aria-hidden="true">/</span>}
+            <span className="max-sm:hidden">{t(full)}</span>
+            <span className="sm:hidden">{t(short)}</span>
+          </Fragment>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** What is going on between the click and the earbuds. It moves into view, wherever the click was. */
+function Progress() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => bringIntoView(box.current), []);
+  return (
+    <div ref={box} className="scroll-mt-24 scroll-mb-6">
+      <ConnectProgress />
+    </div>
+  );
+}
+
+/** The pair that went away, until somebody is connected again or has closed the list. */
+function useLostPair(busy: boolean): KnownEarbuds | null {
+  const { reconnecting, gaveUp } = useSession();
+  const lost = useRef<KnownEarbuds | null>(null);
+  const now = reconnecting ?? gaveUp;
+  // Connecting by hand ends both, but not what this page is about.
+  if (now || !busy) lost.current = now;
+  return lost.current;
+}
+
 export function ConnectPanel() {
   const {
     bleSupport,
@@ -258,6 +311,7 @@ export function ConnectPanel() {
     known,
     lastChipset,
     reconnecting,
+    gaveUp,
     stopReconnecting,
     setTab,
   } = useSession();
@@ -266,6 +320,7 @@ export function ConnectPanel() {
   const line = useReconnectLine();
   const { route, fresh } = useMainRoute();
   const busy = connecting !== null;
+  const lost = useLostPair(busy);
   /** Versions before 2.0 only stored the chipset, so there may be no name to show. */
   const returning = known !== null || lastChipset !== null;
   // Android opens a device list filtered to earbuds first; "Show all devices" is the way out.
@@ -280,33 +335,29 @@ export function ConnectPanel() {
     <section className={cx("studio-start", (busy || reconnecting) && "studio-connecting")} aria-labelledby="studio-headline">
       <div className="studio-stage">
         <div className="studio-copy">
-          <div
-            className="studio-chip-pill"
-            aria-label={t("connect.supportedChipsetsAria")}
-          >
-            <Cpu size={13} strokeWidth={1.8} className="studio-chip-icon" aria-hidden="true" />
-            <span className="studio-chip-label">{t("connect.supports")}</span>
-            <span className="studio-chip-sep" aria-hidden="true" />
-            <span className="studio-chip-names">
-              <span>{t("chipset.tigerbuilder")}</span>
-              <span className="studio-chip-mid" aria-hidden="true">/</span>
-              <span>{t("chipset.huilian")}</span>
-              <span className="studio-chip-mid" aria-hidden="true">/</span>
-              <span>{t("chipset.hr")}</span>
-              <span className="studio-chip-mid" aria-hidden="true">/</span>
-              <span>{t("chipset.bluetrum")}</span>
-            </span>
-          </div>
+          {lost ? (
+            <div className="studio-lost">
+              {lost.icon && <Glyph src={lost.icon} width={52} height={52} className="text-ink-3" />}
+              <h1 id="studio-headline">
+                {gaveUp ? t("connect2.lostTitle") : t("connect2.reconnectingHead", { name: lost.name })}
+              </h1>
+              {line && <p role="status">{line}</p>}
+            </div>
+          ) : (
+            <>
+              <MakersPill />
 
-          <h1 id="studio-headline">
-            {t("connect.headlineTop")}
-            <br />
-            <span className="studio-headline-accent">
-              {t("connect.headlineAccent")}
-            </span>
-          </h1>
+              <h1 id="studio-headline">
+                {t("connect.headlineTop")}
+                <br />
+                <span className="studio-headline-accent">
+                  {t("connect.headlineAccent")}
+                </span>
+              </h1>
 
-          <p className="studio-lead">{t("connect.subtitle")}</p>
+              <p className="studio-lead">{t("connect.subtitle")}</p>
+            </>
+          )}
 
           <GoalNote />
           <WaitingNote />
@@ -336,29 +387,25 @@ export function ConnectPanel() {
                 {t(label)}
               </Button>
             )}
-            <Button
-              icon={HardDriveDownload}
-              size="lg"
-              className="studio-secondary"
-              disabled={busy}
-              onClick={() => setTab("firmware")}
-            >
-              {t("connect.browseFirmware")}
-            </Button>
+            {reconnecting && (
+              <Button size="lg" className="studio-secondary" onClick={stopReconnecting}>
+                {t("connect2.stop")}
+              </Button>
+            )}
+            {!lost && (
+              <Button
+                icon={HardDriveDownload}
+                size="lg"
+                className="studio-secondary"
+                disabled={busy}
+                onClick={() => setTab("firmware")}
+              >
+                {t("connect.browseFirmware")}
+              </Button>
+            )}
           </div>
 
-          {busy && <ConnectProgress />}
-
-          {line && !busy && (
-            <div className="connect-progress">
-              <p role="status">{line}</p>
-              {reconnecting && (
-                <Button size="sm" variant="ghost" onClick={stopReconnecting}>
-                  {t("connect2.stop")}
-                </Button>
-              )}
-            </div>
-          )}
+          {busy && <Progress />}
 
           {known && !busy && !reconnecting && (
             <div className="studio-known">
@@ -374,7 +421,7 @@ export function ConnectPanel() {
 
           {filteredFirst && !busy && (
             <p className="studio-showall">
-              {t("connect.filteredHint")}{" "}
+              {withGap(t("connect.filteredHint"))}
               <button
                 type="button"
                 disabled={connectPaused}
@@ -414,6 +461,7 @@ export function ConnectPanel() {
           <BridgeUpdateNotice />
 
           {!answering &&
+            !reconnecting &&
             (host.os === "ios" ? (
               <>
                 <IosConnectChecklist className="mt-6" title={t("connect.iosPrepTitle")} />
@@ -423,7 +471,7 @@ export function ConnectPanel() {
               <BeforeYouConnect />
             ))}
 
-          <FindingHelp route={route} failed={connectFailure !== null} />
+          <FindingHelp fresh={fresh} failed={connectFailure !== null} />
         </div>
 
         <div className="studio-product">
@@ -442,7 +490,7 @@ export function ConnectPanel() {
         </div>
       </div>
 
-      <StartGoals />
+      {!lost && <StartGoals />}
     </section>
   );
 }

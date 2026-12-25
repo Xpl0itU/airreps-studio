@@ -3,7 +3,7 @@ import { Check, Copy, Download, TriangleAlert } from "lucide-react";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
-import { copyText } from "../util";
+import { copyText, withGap } from "../util";
 import type { ReportPayload } from "./schema";
 import { fallbackFileName, serializeReportForFallback, type SubmitFailureReason } from "./submit";
 import { useCopied } from "./useCopied";
@@ -56,7 +56,7 @@ export function SendFailed({ reason, payload }: { reason: SubmitFailureReason; p
       <div className="min-w-0 flex-1">
         <div className="font-medium">{t("report.failedTitle")}</div>
         <p className="mt-0.5 text-[13px]">
-          {t(FAILURE_KEYS[reason])}{" "}
+          {withGap(t(FAILURE_KEYS[reason]))}
           {t(NOT_TODAY.includes(reason) ? "reports2.failed.keepCopy" : "report.failedKept")}
         </p>
         <div className="wrap-buttons mt-3 flex flex-wrap gap-2">

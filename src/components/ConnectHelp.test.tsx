@@ -296,6 +296,13 @@ describe("filtered Bluetooth list fallback", () => {
     expect(html).toContain("Try again");
   });
 
+  it("has two different buttons for the same earbuds and for the list", () => {
+    const html = renderFailure(NAV.iphoneBluefy, { transport: "webbluetooth", reason: "ble-connect", detail: "" });
+    const tips = html.slice(html.indexOf("All tips"));
+    expect(tips.match(/Try again/g)).toHaveLength(1);
+    expect(tips).toContain("Open the list again");
+  });
+
   it("shows the iPhone checklist tiles instead of repeating them as text steps", () => {
     const html = renderFailure(NAV.iphoneBluefy, {
       transport: "webbluetooth",
