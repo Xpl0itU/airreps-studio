@@ -263,6 +263,28 @@ describe("a lost connection", () => {
     await close();
   });
 
+  it("connects known earbuds where people are, and shows the help when that fails", async () => {
+    const { page, errors, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await disconnect(page);
+    await page.getByRole("tab", { name: "Sound" }).click();
+    const sound = page.locator("#panel-eq");
+    await sound.getByRole("button", { name: "Connect again" }).click();
+    await page.getByText(/^Connected to /).waitFor({ timeout: 30_000 });
+    expect(await sound.isVisible()).toBe(true);
+    await press(page, "More");
+    await page.getByRole("menuitem", { name: "Disconnect" }).click();
+    await fake.set(page, { here: false });
+    await page.getByRole("tab", { name: "Controls" }).click();
+    await page.locator("#panel-controls").getByRole("button", { name: "Connect again" }).click();
+    await page.getByText("Your earbuds are not connected to this device").waitFor();
+    expect(await start(page).count()).toBe(1);
+    expect(await fake.lists(page)).toBe(1);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("leaves earbuds alone that went somewhere else, and stops when told to", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
     await press(page, "Connect earbuds");
