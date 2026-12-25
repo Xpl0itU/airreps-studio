@@ -1,0 +1,237 @@
+/*
+ * app_fn_08203f18 -- S865 stock function at 0x08203F18.
+ *
+ * C conversion (Task GJ, 2026-12-23) -- promoted to C-semantic
+ * under the no-assembly rule. Acceptance is behavioural
+ * equivalence on the emulator differential runner, NOT byte
+ * identity.
+ * Proof (ae2_probe ladder + verify_band coverage adjudication,
+ * fresh Task GJ run, 2026-12-23): semantic PASS
+ * (gcc13@-Os, 32 seeded cases, probe) and
+ * extended differential PASS (128 seeded cases); block
+ * coverage 1/1 (full).
+ * Candidate generated locally by tools/gen_band.py (sim backend);
+ * source of record for the proof is
+ * cwork/fp-band1/sim/fn_08203f18__08203f18.c.
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_08203f18(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
+    uint32_t r4 = 0;
+    uint32_t r5 = 0;
+    uint32_t r6 = 0;
+    uint32_t r7 = 0;
+    uint32_t r8 = 0;
+    uint32_t r9 = 0;
+    uint32_t r10 = 0;
+    uint32_t r11 = 0;
+    uint32_t r12 = 0;
+    uint32_t lr_ = 0, _res = 0;
+    uintptr_t _ea = 0; (void)_ea;
+    int fN = 0, fZ = 0, fC = 0, fV = 0;
+    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
+    uint8_t _frame[2048];
+    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
+    (void)_frame; (void)lr_;
+    goto L08203f18;
+L08203f18:
+    *(uint32_t *)(_frame + 1012) = r4;
+    *(uint32_t *)(_frame + 1016) = r5;
+    *(uint32_t *)(_frame + 1020) = lr_;
+    r4 = r0;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 6));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 5));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 4));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 3));
+    r5 = 0x06063772u;
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 2));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r1 = r5 + 0x00000115u;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4));
+    r0 = 0x08338C6Cu;
+    r2 = 0x00000007u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 113));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 112));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 111));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 110));
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 109));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 108));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r1 = r5 + 0x00000183u;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 107));
+    r0 = 0x08338C6Cu;
+    r2 = 0x00000007u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 22));
+    *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 21));
+    *(volatile uint32_t *)((_frame + 996)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 20));
+    *(volatile uint32_t *)((_frame + 992)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 19));
+    *(volatile uint32_t *)((_frame + 988)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 18));
+    *(volatile uint32_t *)((_frame + 984)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 17));
+    *(volatile uint32_t *)((_frame + 980)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 16));
+    *(volatile uint32_t *)((_frame + 976)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 15));
+    *(volatile uint32_t *)((_frame + 972)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 14));
+    *(volatile uint32_t *)((_frame + 968)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 13));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 12));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 11));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 10));
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 9));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 8));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r1 = r5 + 0x000001F0u;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 7));
+    r0 = 0x08338C6Cu;
+    r2 = 0x00000010u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 80));
+    *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 79));
+    *(volatile uint32_t *)((_frame + 996)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 78));
+    *(volatile uint32_t *)((_frame + 992)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 77));
+    *(volatile uint32_t *)((_frame + 988)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 76));
+    *(volatile uint32_t *)((_frame + 984)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 75));
+    *(volatile uint32_t *)((_frame + 980)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 74));
+    *(volatile uint32_t *)((_frame + 976)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 73));
+    *(volatile uint32_t *)((_frame + 972)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 72));
+    *(volatile uint32_t *)((_frame + 968)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 71));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 70));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 69));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 68));
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 67));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 66));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r1 = r5 + 0x00000260u;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 65));
+    r0 = 0x08338C6Cu;
+    r2 = 0x00000010u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 106));
+    *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 105));
+    *(volatile uint32_t *)((_frame + 996)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 104));
+    *(volatile uint32_t *)((_frame + 992)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 103));
+    *(volatile uint32_t *)((_frame + 988)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 102));
+    *(volatile uint32_t *)((_frame + 984)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 101));
+    *(volatile uint32_t *)((_frame + 980)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 100));
+    *(volatile uint32_t *)((_frame + 976)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 99));
+    *(volatile uint32_t *)((_frame + 972)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 98));
+    *(volatile uint32_t *)((_frame + 968)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 97));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 96));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 95));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 94));
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 93));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 92));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r1 = r5 + 0x000002D1u;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 91));
+    r0 = 0x08338C6Cu;
+    r2 = 0x00000010u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 48));
+    *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 47));
+    *(volatile uint32_t *)((_frame + 996)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 46));
+    *(volatile uint32_t *)((_frame + 992)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 45));
+    *(volatile uint32_t *)((_frame + 988)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 44));
+    *(volatile uint32_t *)((_frame + 984)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 43));
+    *(volatile uint32_t *)((_frame + 980)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 42));
+    *(volatile uint32_t *)((_frame + 976)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 41));
+    *(volatile uint32_t *)((_frame + 972)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 40));
+    *(volatile uint32_t *)((_frame + 968)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 39));
+    *(volatile uint32_t *)((_frame + 964)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 38));
+    *(volatile uint32_t *)((_frame + 960)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 37));
+    *(volatile uint32_t *)((_frame + 956)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 36));
+    *(volatile uint32_t *)((_frame + 952)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 35));
+    *(volatile uint32_t *)((_frame + 948)) = (uint32_t)r3;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 34));
+    *(volatile uint32_t *)((_frame + 944)) = (uint32_t)r3;
+    r0 = 0x08338C6Cu;
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 33));
+    r2 = 0x00000010u;
+    _res = r2;
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    r1 = r5 + 0x00000342u;
+    r0 = ext_08309260(r0, r1, r2, r3);
+    r4 = *(uint32_t *)(_frame + 1012);
+    r5 = *(uint32_t *)(_frame + 1016);
+    return r0;
+    return r0;
+}
