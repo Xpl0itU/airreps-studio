@@ -163,6 +163,8 @@ describe("Home and Controls", () => {
     await section(page, "Controls").click();
     await page.getByRole("button", { name: /Noise control/ }).click();
     const before = await state("Adaptive ANC");
+    // Studio ignores the second tap of a double tap, and this one may be on the same spot.
+    await page.waitForTimeout(450);
     await page.locator("main .setting").getByText("Adaptive ANC", { exact: true }).tap();
     await expect.poll(() => state("Adaptive ANC")).toBe(before === "true" ? "false" : "true");
     await close();

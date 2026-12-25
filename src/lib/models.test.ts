@@ -931,7 +931,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     const text = catalogText("s705-705.59-ultra-v180t2-tester");
-    expect(text).toMatch(/only make them quieter, never louder/);
+    // Tried on a real Apple TV 4K (3rd generation), 2026-12-25: still at full volume.
+    expect(text).toMatch(/Apple TV does not work yet/);
     expect(text).toMatch(/Stop and go back if/);
   });
 

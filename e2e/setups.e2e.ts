@@ -57,7 +57,7 @@ async function controls(page: Page): Promise<Record<string, string>> {
     await page.locator("main .side-link[aria-current=page]").and(pages.nth(i)).waitFor();
     await page.locator("main .setting-item").first().waitFor();
     // Some are asked for when their page opens.
-    await expect.poll(() => page.locator("main .setting-item .spin").count()).toBe(0);
+    await expect.poll(() => page.locator("main .setting-item").locator(".spin, .skeleton").count()).toBe(0);
     const sides = page.getByRole("radiogroup", { name: "Which earbud" });
     for (const side of (await sides.count()) ? ["Left", "Right"] : [""]) {
       if (side) await sides.getByRole("radio", { name: side }).click();
