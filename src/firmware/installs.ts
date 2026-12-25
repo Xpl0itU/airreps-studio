@@ -76,10 +76,10 @@ export function findInstall(
 export const installedOn = (session: Session): Installed | null =>
   findInstall(readStore(KEY), stableDeviceKey(session), reportedVersion(session));
 
-/** Notes what the comparison found. A note that Studio installed it says more, and stays. */
+/** Notes what the comparison found on real earbuds. A note that Studio installed it says more, and stays. */
 export function rememberFound(session: Session, entryId: string): void {
   const reported = reportedVersion(session);
-  if (!reported || installedOn(session)?.build.id === entryId) return;
+  if (session.kind === "demo" || !reported || installedOn(session)?.build.id === entryId) return;
   rememberInstall(stableDeviceKey(session), { entryId, reported, at: Date.now(), found: true });
 }
 
