@@ -1,7 +1,7 @@
 import type { DeviceView } from "../deviceView";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import type { HuilianExtraInfo } from "../lib/huilian";
-import { canRepairAppleModeOn } from "../lib/iphoneIdentity";
+import { canRepairAppleModeOn } from "../lib/appleModeBuilds";
 import type { Session } from "../session";
 
 /** Everything Studio may ask for attention for, the most important first. */

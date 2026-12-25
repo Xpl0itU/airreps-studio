@@ -483,7 +483,7 @@ describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
   it("keeps the main script small", () => {
     // Everyone waits for it before Studio can be used. New sections and dialogs belong in
     // files of their own: `lazyView` in src/lazyView.tsx.
-    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(160);
+    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(150);
   });
 });
 

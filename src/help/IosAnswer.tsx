@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button, type IconType } from "../components/ui";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
-import { iphoneIdentityCheckApplies } from "../lib/iphoneIdentity";
+import { iphoneIdentityCheckApplies } from "../lib/appleModeBuilds";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
 import { testerVersionChange, type FirmwareAdvisory } from "../lib/models";
 import { isIosHost, useSession } from "../session";

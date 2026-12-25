@@ -18,6 +18,7 @@
  * else can reach the screen, a log or a problem report from here.
  */
 
+import { iphoneIdentityCheckApplies, isS705RepairableUltra, repairFirmwareOk } from "./appleModeBuilds";
 import {
   PartnerRelayRejectedError,
   RACE_CMD,
@@ -27,9 +28,6 @@ import {
   type RaceFrame,
 } from "./race";
 import { StudioError } from "./say";
-
-/** FlyCC projects the finding is verified for. Other AB157x models are not offered the check. */
-export const IPHONE_IDENTITY_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705"]);
 
 export type IdentityRecordId =
   | "mode"
@@ -392,11 +390,6 @@ export async function runIphoneIdentityCheck(
   };
 }
 
-/** Whether the check applies to a device, by its resolved FlyCC project. */
-export function iphoneIdentityCheckApplies(project: string | null | undefined): boolean {
-  return project != null && IPHONE_IDENTITY_PROJECTS.has(project);
-}
-
 /**
  * One line for a problem report's context: verdicts and record ids only, never values.
  * Example: `iPhone identity check: connected missing 0xFB19; partner ok`.
@@ -415,55 +408,6 @@ export function summarizeIdentityResult(result: IphoneIdentityResult): string {
   return `iPhone identity check: connected ${bud(result.connected)}; partner ${
     result.partner ? bud(result.partner) : "not reached"
   }`;
-}
-
-/**
- * True only for S865 ULTRA builds (where `0x08263b0c` is patched to return 1 so
- * `0xFB00 = 0x01` activates AACP `0x1D` Accessory Info cleanly). Unpatched stock
- * `865.10` returns false and is never offered the one-click repair.
- */
-export function isS865UltraFirmware(
-  firmwareVersion: string | null | undefined,
-  partnerFirmwareVersion?: string | null,
-): boolean {
-  const isUltra = (v: string | null | undefined) =>
-    /^V?310\.1\.865\.10\.ULTRA\b/i.test((v ?? "").trim());
-  if (!isUltra(firmwareVersion)) return false;
-  if (partnerFirmwareVersion && partnerFirmwareVersion.trim() && !isUltra(partnerFirmwareVersion)) {
-    return false;
-  }
-  return true;
-}
-
-/**
- * True for S705 ULTRA v1.7.0 and later, test builds included (`v1.7T1`, `v1.8T1`): they all load the
- * identity records with the same code. On official 705.59 the switch alone leaves the earbuds half
- * changed: `0xFB00` is on, but Bluetooth still describes a device that is not from Apple.
- */
-export function isS705RepairableUltra(
-  firmwareVersion: string | null | undefined,
-  partnerFirmwareVersion?: string | null,
-): boolean {
-  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.[78](\.\d+|T\d+)\b/i.test(v.trim());
-  if (!isUltra(firmwareVersion ?? "")) return false;
-  return !partnerFirmwareVersion?.trim() || isUltra(partnerFirmwareVersion);
-}
-
-function repairFirmwareOk(input: {
-  project: string | null | undefined;
-  firmwareVersion: string | null | undefined;
-  partnerFirmwareVersion?: string | null;
-}): boolean {
-  const check = input.project === "S705" ? isS705RepairableUltra : isS865UltraFirmware;
-  return check(input.firmwareVersion, input.partnerFirmwareVersion);
-}
-
-/** Whether Studio can switch Apple mode on for this model and firmware. */
-export function canRepairAppleModeOn(
-  project: string | null | undefined,
-  firmwareVersion: string | null | undefined,
-): boolean {
-  return iphoneIdentityCheckApplies(project) && repairFirmwareOk({ project, firmwareVersion });
 }
 
 export type AppleModeRepairEligibility =

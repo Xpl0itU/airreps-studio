@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { runIphoneIdentityCheck, type IphoneIdentityResult } from "../lib/iphoneIdentity";
 import { RaceClient, toHex } from "../lib/race";
-import { DemoTransport } from "../lib/transport";
+import { DemoTransport } from "../lib/demo/airoha";
 import type { Session } from "../session";
 import { collectDiagnostics, describeIdentityCheck, type DiagnosticsInput } from "./diagnostics";
 import { Redactor } from "./redact";

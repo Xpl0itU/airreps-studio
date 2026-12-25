@@ -11,7 +11,8 @@
  */
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BluetrumClient, BluetrumDemoTransport, bluetrumCrc16 } from "./bluetrum";
+import { BluetrumClient, bluetrumCrc16 } from "./bluetrum";
+import { BluetrumDemoTransport } from "./demo/bluetrum";
 import { flashBluetrumFot } from "./bluetrumFota";
 import { flashSingleFota, flashTwsFota } from "./fota";
 import {
@@ -21,7 +22,8 @@ import {
   flashHr1562TwsFota,
   flashHrTwsFota,
 } from "./hrFota";
-import { HuilianClient, HuilianDemoTransport } from "./huilian";
+import { HuilianClient } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import { buildDemoHuilianUpPackage, flashHuilianOta } from "./huilianFota";
 import { type ByteTransport, RACE_CMD, RaceClient } from "./race";
 import {

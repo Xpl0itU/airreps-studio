@@ -1,8 +1,11 @@
-import { BluetrumClient, BluetrumDemoTransport } from "../lib/bluetrum";
-import { HrClient, HrDemoTransport } from "../lib/hr";
-import { HuilianClient, HuilianDemoTransport } from "../lib/huilian";
+import { BluetrumClient } from "../lib/bluetrum";
+import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
+import { HrClient } from "../lib/hr";
+import { HrDemoTransport } from "../lib/demo/hr";
+import { HuilianClient } from "../lib/huilian";
+import { HuilianDemoTransport } from "../lib/demo/huilian";
 import { RaceClient } from "../lib/race";
-import { DemoTransport } from "../lib/transport";
+import { DemoTransport } from "../lib/demo/airoha";
 import { YfyDevice } from "../lib/yfy";
 import type { Chipset, Session } from "../session";
 

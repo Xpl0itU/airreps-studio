@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import { RaceClient } from "./race";
 import { YfyDevice } from "./yfy";
 import {

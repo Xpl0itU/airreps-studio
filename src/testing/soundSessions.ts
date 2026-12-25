@@ -1,8 +1,10 @@
-import { BluetrumClient, BluetrumDemoTransport } from "../lib/bluetrum";
-import { HuilianClient, HuilianDemoTransport } from "../lib/huilian";
+import { BluetrumClient } from "../lib/bluetrum";
+import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
+import { HuilianClient } from "../lib/huilian";
+import { HuilianDemoTransport } from "../lib/demo/huilian";
 import { PeqController } from "../lib/peq";
 import { RaceClient } from "../lib/race";
-import { DemoTransport } from "../lib/transport";
+import { DemoTransport } from "../lib/demo/airoha";
 import { YfyDevice } from "../lib/yfy";
 import type { BluetrumSession, HuilianSession, YfySession } from "../session";
 

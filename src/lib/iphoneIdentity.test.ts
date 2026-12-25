@@ -1,17 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveModel } from "../util";
+import { canRepairAppleModeOn, iphoneIdentityCheckApplies, isS705RepairableUltra, isS865UltraFirmware } from "./appleModeBuilds";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
   canEnableAppleMode,
   classifyBud,
-  canRepairAppleModeOn,
   enableAppleMode,
   identityRules,
-  iphoneIdentityCheckApplies,
   isAppleModeHalfOn,
-  isS705RepairableUltra,
-  isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
   undoAppleMode,
@@ -30,7 +27,7 @@ import {
   type PacketLogEntry,
   type PeerDestination,
 } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 
 const KEYS = IDENTITY_RECORDS.map((r) => r.key);
 /** Stored sizes of a fully provisioned unit, in load order. */

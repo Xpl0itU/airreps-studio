@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PEQ_NVKEY_AB157X, computeFrequencyResponse, createDefaultBands, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
-import type { DemoTransport } from "../lib/transport";
+import type { DemoTransport } from "../lib/demo/airoha";
 import type { Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
 import { ownSound, sendable } from "./curve";

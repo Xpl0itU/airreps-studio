@@ -16,7 +16,7 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
-import { iphoneIdentityCheckApplies } from "./iphoneIdentity";
+import { iphoneIdentityCheckApplies } from "./appleModeBuilds";
 import {
   verifyInstalledFirmware as runVerifyInstalledFirmware,
   type FirmwareVerificationResult,

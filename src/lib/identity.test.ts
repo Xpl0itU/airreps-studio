@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { RaceClient, RACE_CMD, buildRaceFrame, fromHex, parseNvkeyPayload } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   parseYfySettings,
   YfyDevice,

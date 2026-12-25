@@ -12,7 +12,7 @@ import {
 import type { IconType } from "../components/ui";
 import { describeSession } from "../deviceView";
 import type { MessageKey } from "../i18n";
-import { iphoneIdentityCheckApplies } from "../lib/iphoneIdentity";
+import { iphoneIdentityCheckApplies } from "../lib/appleModeBuilds";
 import type { Session } from "../session";
 
 /** The pages inside Device, as they appear in the address (`?tab=identity&section=serial`). */

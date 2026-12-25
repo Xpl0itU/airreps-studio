@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   BLUETRUM_FOT_AUTH_MAGIC,
   BluetrumClient,
-  BluetrumDemoTransport,
   appendBluetrumCrc16,
   bluetrumCrc16,
   buildBluetrumAecFrame,
@@ -17,6 +16,7 @@ import {
   parseBluetrumEqCaps,
   verifyBluetrumCrc16,
 } from "./bluetrum";
+import { BluetrumDemoTransport } from "./demo/bluetrum";
 import {
   flashBluetrumFot,
   parseBluetrumFotPackage,

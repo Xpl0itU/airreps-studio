@@ -2,12 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import { MESSAGES } from "../testing/messages";
-import {
-  BluetrumClient,
-  BluetrumDemoTransport,
-  type BluetrumDeviceInfo,
-  type BluetrumSettings,
-} from "../lib/bluetrum";
+import { BluetrumClient, type BluetrumDeviceInfo, type BluetrumSettings } from "../lib/bluetrum";
+import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
 import { parseBluetrumFotPackage } from "../lib/bluetrumFota";
 import { buildDemoBluetrumFot } from "../demoFota";
 import type { Flasher } from "../firmware/flasher";

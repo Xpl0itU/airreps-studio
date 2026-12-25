@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BRIDGE_VERSION } from "../lib/bridge";
-import { BluetrumClient, BluetrumDemoTransport, appendBluetrumCrc16 } from "../lib/bluetrum";
+import { BluetrumClient, appendBluetrumCrc16 } from "../lib/bluetrum";
+import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
 import type { HostOs } from "../lib/connectGuidance";
 import { parseHrBattery } from "../lib/hr";
 import { decodeHuilianBatteryPayload } from "../lib/huilian";

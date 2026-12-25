@@ -1,13 +1,8 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  HuilianClient,
-  HuilianDemoTransport,
-  crc16Ccitt,
-  crc8Maxim,
-  normalizeHuilianProductMode,
-} from "./huilian";
+import { HuilianClient, crc16Ccitt, crc8Maxim, normalizeHuilianProductMode } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import {
   HUILIAN_MIN_BATTERY_PERCENT,
   HUILIAN_OTA_CMD,

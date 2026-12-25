@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { RACE_CMD, RaceClient, RaceStreamParser, fromHex, toHex } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   ANC_SCENE_7X_LABELS,
   ANC_SCENE_LABELS,

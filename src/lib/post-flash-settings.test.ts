@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import { RaceClient } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import { createDefaultBands, PeqController } from "./peq";
 import { YfyDevice } from "./yfy";
 import { type MessageKey } from "../i18n";

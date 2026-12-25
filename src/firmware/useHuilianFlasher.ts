@@ -15,7 +15,7 @@ import {
   type HuilianOtaProgress,
   type HuilianUpPackageInfo,
 } from "../lib/huilianFota";
-import type { HuilianDemoTransport } from "../lib/huilian";
+import type { HuilianDemoTransport } from "../lib/demo/huilian";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { checkStarfunOfficialOta, downloadOtaBinary, type StarfunOtaCheckResult } from "../lib/otaClient";
 import { StudioError, textOf } from "../lib/say";
