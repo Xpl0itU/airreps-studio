@@ -468,10 +468,11 @@ export function canEnableAppleMode(input: {
 export interface EnableAppleModeResult {
   before: IphoneIdentityResult;
   after: IphoneIdentityResult;
-  wroteConnected: boolean;
-  wrotePartner: boolean;
+  /** The change went out to this earbud. Whether it took it is in `after`: a reply can get lost. */
+  sentConnected: boolean;
+  sentPartner: boolean;
   verified: boolean;
-  /** Why the second earbud did not get it; null when it answered. */
+  /** Why nothing could be sent to the second earbud; null when that is not what went wrong. */
   failure: unknown;
 }
 
@@ -490,7 +491,20 @@ async function readPartnerFirmware(
   }
 }
 
-/** Writes the Apple mode switch of the other earbud. It can be gone for a moment, so it is looked for twice. */
+/**
+ * Writes the Apple mode switch of the connected earbud. Resolves to false when no reply came: it
+ * may hold the new value all the same, and only reading it again tells. Rejects when it refused.
+ */
+async function writeConnectedMode(io: IdentityWriter, value: 0 | 1, options: IdentityCheckOptions): Promise<boolean> {
+  const ok = await io.writeNvkey(MODE_KEY, new Uint8Array([value]), options.timeoutMs ?? 1800).catch(() => null);
+  if (ok === false) throw new StudioError("identity.repair.refused");
+  return ok !== null;
+}
+
+/**
+ * The same for the other earbud, which can be gone for a moment, so it is looked for twice.
+ * Rejects only when nothing reached it.
+ */
 async function writePartnerMode(io: IdentityWriter, value: 0 | 1, options: IdentityCheckOptions): Promise<void> {
   const stopIfAsked = () => {
     if (options.shouldStop?.()) throw new IdentityCheckStoppedError();
@@ -503,12 +517,16 @@ async function writePartnerMode(io: IdentityWriter, value: 0 | 1, options: Ident
     peer = await io.getPeerDestination();
   }
   if (!peer) throw new StudioError("identity.repair.partnerGone");
-  await io.relayFrame(
-    buildWriteNvkeyFrame(MODE_KEY, new Uint8Array([value])),
-    peer,
-    RACE_CMD.NVKEY_WRITE,
-    options.partnerTimeoutMs ?? 2500,
-  );
+  try {
+    await io.relayFrame(
+      buildWriteNvkeyFrame(MODE_KEY, new Uint8Array([value])),
+      peer,
+      RACE_CMD.NVKEY_WRITE,
+      options.partnerTimeoutMs ?? 2500,
+    );
+  } catch (e) {
+    if (e instanceof PartnerRelayRejectedError) throw new StudioError("identity.repair.partnerGone");
+  }
 }
 
 /**
@@ -561,23 +579,19 @@ export async function enableAppleMode(
   }
 
   stopIfAsked();
-  let wroteConnected = false;
-  let wrotePartner = false;
+  const sentConnected = before.connected.mode !== 1;
+  let sentPartner = false;
   let failure: unknown = null;
 
-  if (before.connected.mode !== 1) {
-    const ok = await io.writeNvkey(MODE_KEY, new Uint8Array([1]), options.timeoutMs ?? 1800);
-    if (!ok) throw new StudioError("identity.repair.refused");
-    wroteConnected = true;
-  }
-
-  if (before.partner && before.partner.mode !== 1) {
+  // Without a reply from the first one the other stays as it is, until both have been read again.
+  const goOn = !sentConnected || (await writeConnectedMode(io, 1, options));
+  if (goOn && before.partner?.mode !== 1) {
     try {
       await writePartnerMode(io, 1, options);
-      wrotePartner = true;
+      sentPartner = true;
     } catch (e) {
       // With the first one changed this is no longer "nothing happened": look at what there is now.
-      if (!wroteConnected || e instanceof IdentityCheckStoppedError) throw e;
+      if (!sentConnected || e instanceof IdentityCheckStoppedError) throw e;
       failure = e;
     }
   }
@@ -590,12 +604,7 @@ export async function enableAppleMode(
     after.connected.mode === 1 &&
     after.partner?.mode === 1;
 
-  return { before, after, wroteConnected, wrotePartner, verified, failure };
-}
-
-/** Whether one earbud says that Apple mode is on and the other does not. */
-export function isAppleModeHalfOn(result: IphoneIdentityResult): boolean {
-  return [result.connected, result.partner].filter((bud) => bud?.mode === 1).length === 1;
+  return { before, after, sentConnected, sentPartner, verified, failure };
 }
 
 /** Off means stored as 0 or not stored at all. A switch that could not be read is neither. */
@@ -603,27 +612,37 @@ function isModeOff(bud: BudIdentity): boolean {
   return bud.mode === 0 || bud.missing.includes(MODE_KEY);
 }
 
+/** Whether Apple mode is on for `both`, `one` or `none`; `unknown` when one of the two did not say. */
+export function appleModeSpread(result: IphoneIdentityResult): "both" | "one" | "none" | "unknown" {
+  const { connected, partner } = result;
+  if (!partner || [connected, partner].some((bud) => bud.mode === null && !isModeOff(bud))) return "unknown";
+  const on = [connected, partner].filter((bud) => !isModeOff(bud)).length;
+  return on === 2 ? "both" : on === 1 ? "one" : "none";
+}
+
 /**
- * The way back when `enableAppleMode` reached only one of two earbuds that were both off: writes
- * `[0x00]` to `0xFB00` wherever it reads 1. By value and not by side, because the earbuds may
- * have swapped roles. A switch that was never stored stays stored as 0, which means the same.
+ * The way back when `enableAppleMode` ended with only one of two earbuds changed, or with one
+ * that could not be read again: writes `[0x00]` to `0xFB00` wherever it reads 1. By value and not
+ * by side, because the earbuds may have swapped roles. A switch that was never stored stays stored
+ * as 0, which means the same.
+ *
+ * `sentBoth`: the change went out to both, so neither may be taken to be off without a look at it.
  */
 export async function undoAppleMode(
   io: IdentityWriter,
   input: { project: string | null | undefined; firmwareVersion: string | null | undefined },
-  opts: IdentityCheckOptions = {},
+  { sentBoth, ...opts }: IdentityCheckOptions & { sentBoth: boolean },
 ): Promise<{ after: IphoneIdentityResult; undone: boolean }> {
   const options = { ...opts, rules: identityRules(input.project, input.firmwareVersion) };
   const now = await runIphoneIdentityCheck(io, options);
   const connectedOn = now.connected.mode === 1;
   if (connectedOn) {
     if (options.shouldStop?.()) throw new IdentityCheckStoppedError();
-    const ok = await io.writeNvkey(MODE_KEY, new Uint8Array([0]), options.timeoutMs ?? 1800);
-    if (!ok) throw new StudioError("identity.repair.refused");
+    await writeConnectedMode(io, 0, options);
   }
   if (now.partner?.mode === 1) await writePartnerMode(io, 0, options);
   const after = await runIphoneIdentityCheck(io, options);
-  // An earbud that stays silent is only fine when the changed one was the other.
-  const partnerOff = after.partner ? isModeOff(after.partner) : connectedOn;
+  // An earbud that stays silent is only fine when the other one was the only one changed.
+  const partnerOff = after.partner ? isModeOff(after.partner) : connectedOn && !sentBoth;
   return { after, undone: isModeOff(after.connected) && partnerOff };
 }
