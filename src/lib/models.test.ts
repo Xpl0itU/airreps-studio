@@ -979,13 +979,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(test4, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // One owner has run it: the volume works, the loud start is named, and what nobody has tried
-    // yet says so. It doesn't claim to fix nodding.
+    // Two owners have run it: what works and what got worse are both named. It doesn't claim to
+    // fix nodding.
     expect(test4.advisories).toEqual(["testerBuild"]);
-    expect(notesOf(test4).features).toContain("Volume control on an Apple TV (works for one owner)");
-    expect(notesOf(test4).features).toContain("Recording in Voice Memos and Messages (untested)");
+    expect(notesOf(test4).features).toContain("Volume control on an Apple TV (works, but the Apple TV can disconnect)");
+    expect(notesOf(test4).features).toContain("Recording in Voice Memos, Notes and Messages on the iPhone");
     const text = catalogText("s705-705.59-ultra-v180t4-tester");
     expect(text).toMatch(/begins with a short burst at full volume/);
+    expect(text).toMatch(/With an Apple TV, stay on Test 2/);
     expect(text).toMatch(/This build changes nothing about nodding/);
     expect(text).toMatch(/Stop and go back if/);
   });
