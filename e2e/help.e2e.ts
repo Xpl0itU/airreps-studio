@@ -229,7 +229,7 @@ describe("iOS 26 and 27", () => {
     for (const model of SUPPORTED_MODELS) {
       await page.locator("main button").filter({ hasText: model.name }).tap();
       await expect.poll(() => answer(page).innerText(), { message: model.name }).toContain(model.name);
-      const asks = model.category === "max" || model.chipset === "airoha-hr";
+      const asks = model.category === "max" || model.chipset === "airoha-hr" || model.id === "pro2-v52-tb";
       expect(await answer(page).getAttribute("data-verdict"), model.name).toBe(asks ? "depends" : "fine");
       expect(await answer(page).innerText(), model.name).toMatch(/Last checked on \w+ \d+, 20\d\d/);
       await expect.poll(() => verdictInView(page), { message: model.name }).toBe(true);
@@ -261,6 +261,7 @@ describe("iOS 26 and 27", () => {
     ["152.6.230.5", "included"],
     ["152.6.22.33", "none"],
     ["31.6.305.162", "none"],
+    ["130.6.52.29", "none"],
     ["A5G_BY_G23_M05_ST_007_20260122_R", "fix"],
   ])("%s: %s", async (number, verdict) => {
     const { page, close } = await openStudio({ tab: "help/iphone" });
