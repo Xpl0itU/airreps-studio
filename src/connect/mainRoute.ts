@@ -16,6 +16,10 @@ export type MainRoute =
   /** This browser can't connect to earbuds. */
   | "none";
 
+/** These have nothing to open: the start page asks or explains first. */
+export const needsStartPage = (route: MainRoute) =>
+  route === "mac-question" || route === "get-bluefy" || route === "none";
+
 export interface MainRouteInput {
   os: HostOs;
   /** Web Serial works here. */

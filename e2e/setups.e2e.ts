@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Locator, Page } from "playwright-core";
 import { encodeSetup } from "../src/setups/code";
+import { fake, withBluetooth } from "./bluetooth";
 import { connected, openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions, type Studio } from "./harness";
 import { atRest, problems } from "./layout";
 
@@ -321,9 +322,52 @@ describe("a setup link", () => {
     await close();
   });
 
-  it("waits for the earbuds, and then shows the preview", async () => {
+  it("connects right there, and the preview takes over", { timeout: 60_000 }, async () => {
+    const { page, errors, close } = await openStudio({
+      width: 390,
+      height: 844,
+      touch: true,
+      ...withBluetooth({ device: "android", list: "close" }),
+    });
+    await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
+    await says(page, /^Connect your earbuds to see what it would change/);
+    await press(page, "Connect earbuds");
+    // A closed list leaves the setup where it is, with the help one press away.
+    await says(page, "No earbuds were picked");
+    expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
+    await fake.set(page, { list: "pick" });
+    await press(page, "Connect earbuds");
+    await says(page, "What changes");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("makes room for the help on the start page, and comes back once earbuds are connected", { timeout: 60_000 }, async () => {
+    const start = (page: Page) => page.locator(".studio-start");
+    const failed = await openStudio(withBluetooth({ device: "windows", list: "close" }));
+    await failed.page.goto(`${new URL(failed.page.url()).origin}/#setup=${code}`);
+    await press(failed.page, "Connect earbuds");
+    await press(failed.page, "What to try");
+    await gone(failed.page);
+    await start(failed.page).getByRole("heading", { name: "Were your earbuds in the list?" }).waitFor();
+    await fake.set(failed.page, { list: "pick" });
+    await start(failed.page).getByRole("button", { name: "Open the list again" }).click();
+    await says(failed.page, "What changes");
+    await failed.close();
+
+    // On a new Mac it depends on the earbuds what has to be opened, so Studio asks first.
+    const mac = await openStudio(withBluetooth({ device: "mac" }));
+    await mac.page.goto(`${new URL(mac.page.url()).origin}/#setup=${code}`);
+    await press(mac.page, "Connect earbuds");
+    await gone(mac.page);
+    await start(mac.page).getByRole("button", { name: "AirPods Pro", exact: true }).click();
+    await says(mac.page, "What changes");
+    await mac.close();
+  });
+
+  it("shows the preview as soon as earbuds that are on their way answer", async () => {
     const { page, close } = await openStudio();
-    // The demo earbuds connect after a moment, and here that has to last until the button is pressed.
+    // The demo earbuds connect after a moment, and here that has to last until the sheet was read.
     await page.addInitScript(() => {
       const real = window.setTimeout;
       const wait = Object.assign(window, { slow: 30 });
@@ -331,8 +375,7 @@ describe("a setup link", () => {
     });
     await page.goto(linkTo(page, code));
     await says(page, /^Connect your earbuds to see what it would change/);
-    await press(page, "Connect earbuds");
-    await gone(page);
+    await sheet(page).locator(".connect-progress").waitFor();
     await page.evaluate(() => Object.assign(window, { slow: 1 }));
     await says(page, "What changes");
     await close();

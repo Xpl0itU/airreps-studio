@@ -1,6 +1,11 @@
 import { useId, useState, type ReactNode } from "react";
 import { Bluetooth, BookmarkPlus, CircleCheck, Copy } from "lucide-react";
 import { Button, Spinner } from "../components/ui";
+import { ConnectHere } from "../connect/ConnectHere";
+import { focusConnect } from "../connect/focusConnect";
+import { needsStartPage } from "../connect/mainRoute";
+import { useMainRoute } from "../connect/useMainRoute";
+import { useReconnectLine } from "../connect/useReconnectLine";
 import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
 import { isIosHost, useSession } from "../session";
@@ -72,20 +77,72 @@ export function BrokenSetup({ error }: { error: unknown }) {
   );
 }
 
+/**
+ * Connects in the sheet, and the preview takes its place. What has to be asked or explained first is
+ * on the start page: the sheet makes room for it and comes back once earbuds are connected.
+ */
+function ConnectForSetup({ source }: { source: Source }) {
+  const { t } = useI18n();
+  const { connecting, connectFailure, connectVia, setTab } = useSession();
+  const { route } = useMainRoute();
+  const makeRoom = () => {
+    waiting.set(source);
+    closeSetup();
+    focusConnect();
+  };
+  if (needsStartPage(route) && connecting === null) {
+    return (
+      <Button
+        variant="primary"
+        icon={Bluetooth}
+        className="btn-wrap !min-h-12"
+        onClick={() => {
+          makeRoom();
+          void connectVia(route);
+        }}
+      >
+        {t("connect.connectEarbuds")}
+      </Button>
+    );
+  }
+  return (
+    <>
+      {connectFailure && connecting === null && (
+        <div role="alert" className="notice notice-info flex-wrap items-center">
+          <span className="min-w-0 basis-40 grow">
+            {t(connectFailure.reason === "picker-dismissed" ? "connect2.noPickTitle" : "connect.couldntConnect")}
+          </span>
+          <Button
+            className="!h-10"
+            onClick={() => {
+              makeRoom();
+              setTab("home");
+            }}
+          >
+            {t("guide.whatToTry")}
+          </Button>
+        </div>
+      )}
+      <ConnectHere className="btn-wrap !min-h-12" />
+    </>
+  );
+}
+
 /** Without earbuds nobody can say what would change, only what the setup is about. */
 export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }) {
   const { t } = useI18n();
-  const { bleSupport, setTab, toast } = useSession();
+  const { bleSupport, toast } = useSession();
+  const reconnectLine = useReconnectLine();
   const { name, values } = setup;
-  const connect = () => {
-    waiting.set(source);
-    closeSetup();
-    setTab("home");
-  };
   return (
     <div className="flex min-h-full flex-col">
       <p className="text-[14px] leading-relaxed text-ink-2">{setup.about}</p>
       <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{t("setups.sharedOffline")}</p>
+      {reconnectLine && (
+        <p role="status" className="mt-2 text-[14px] leading-relaxed text-ink-2">
+          {reconnectLine}
+        </p>
+      )}
       {values && isIosHost() && !bleSupport.supported && (
         <div className="notice notice-info mt-3 flex-wrap items-center">
           <span className="min-w-0 basis-52 grow">{t("sound.incomingIphone")}</span>
@@ -106,9 +163,7 @@ export function OfflineSetup({ setup, source }: { setup: Setup; source: Source }
       <div className="h-5" />
       <SheetFooter>
         <div className="grid gap-2">
-          <Button variant="primary" icon={Bluetooth} className="btn-wrap !min-h-12" onClick={connect}>
-            {t("connect.connectEarbuds")}
-          </Button>
+          <ConnectForSetup source={source} />
           {source.kind === "link" && values && <KeepButton setup={{ name, values }} />}
         </div>
       </SheetFooter>
