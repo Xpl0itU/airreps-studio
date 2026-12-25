@@ -76,7 +76,7 @@ Paste these when somebody asks. They work before anything is connected; a goal o
 
 | Link | Opens |
 |---|---|
-| `/?goal=pair` | "My iPhone won't pair with them" |
+| `/?goal=pair` | "My iPhone won’t pair with my earbuds" |
 | `/?goal=popup` | The iPhone popup switch, after connecting |
 | `/?goal=sound`, `/?goal=taps`, `/?goal=update` | Sound, touch controls or firmware, after connecting |
 | `/?goal=broken` | "Something is wrong", with the guided check |
