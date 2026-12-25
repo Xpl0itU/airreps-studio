@@ -12,5 +12,5 @@ export function fill(template: string, params?: TextParams): string {
 
 /** The English text of a key: for logs, reports and command line tools. */
 export function english(key: MessageKey, params?: TextParams): string {
-  return fill(EN[key], params);
+  return fill(EN[key] ?? key, params);
 }

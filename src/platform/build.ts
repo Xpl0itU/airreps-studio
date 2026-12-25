@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { runnerImport, transformWithEsbuild, type Plugin, type Rollup, type ViteDevServer } from "vite";
 import type { MessageKey } from "../i18n/en";
 import { OFFLINE_COPY, SAVED_COPY_PREFIX } from "./offlineSwitch";
+import { isOtherLanguage, splitTexts } from "./texts";
 
 type AllTexts = typeof import("./allTexts");
 
@@ -25,14 +26,19 @@ async function minify(code: string, file: string, target: "es5" | "es2020"): Pro
   return (await transformWithEsbuild(code, file, { minify: true, target, charset: "utf8", sourcemap: false })).code.trim();
 }
 
-/** The texts index.html needs, in every language: `data-text` in the page, `boot.*` in the script. */
-async function firstScreenTexts(html: string, server?: ViteDevServer) {
+async function readTexts(server?: ViteDevServer) {
   // Not a plain import: then `vite dev` would restart whenever a text changes.
   const file = fileURLToPath(new URL("./allTexts.ts", import.meta.url));
   const { ALL_TEXTS } = server
     ? ((await server.ssrLoadModule(file)) as AllTexts)
     : (await runnerImport<AllTexts>(file, { logLevel: "error" })).module;
-  const [english] = ALL_TEXTS;
+  return ALL_TEXTS;
+}
+
+/** The texts index.html needs, in every language: `data-text` in the page, `boot.*` in the script. */
+async function firstScreenTexts(html: string, server?: ViteDevServer) {
+  const languages = await readTexts(server);
+  const [english] = languages;
   const keys = new Set([
     ...Array.from(html.matchAll(/data-text="([^"]+)"/g), (m) => m[1]),
     ...Object.keys(english.texts).filter((key) => key.startsWith("boot.")),
@@ -41,7 +47,7 @@ async function firstScreenTexts(html: string, server?: ViteDevServer) {
   if (unknown.length) throw new Error(`index.html uses texts that don't exist: ${unknown.join(", ")}`);
   const texts: Record<string, Record<string, string>> = {};
   const htmlLang: Record<string, string> = {};
-  for (const language of ALL_TEXTS) {
+  for (const language of languages) {
     texts[language.id] = Object.fromEntries(Array.from(keys, (key) => [key, language.texts[key]]));
     htmlLang[language.id] = language.htmlLang;
   }
@@ -122,7 +128,11 @@ export function missingFiles(html: string, release: Map<string, Uint8Array>): st
   return Array.from(html.matchAll(/(?:src|href)="\.\/([^"?#]+)/g), (m) => m[1]).filter((file) => !release.has(file));
 }
 
-export function studioPlatform(app: { version: string; commit: string | null }): Plugin {
+export function studioPlatform(app: { version: string; commit: string | null }): Plugin[] {
+  return [splitTexts(readTexts), aroundTheApp(app)];
+}
+
+function aroundTheApp(app: { version: string; commit: string | null }): Plugin {
   let outDir = "dist";
   return {
     name: "studio-platform",
@@ -162,7 +172,7 @@ export function studioPlatform(app: { version: string; commit: string | null }):
 
         const dictionaries = new Set(
           Object.values(bundle)
-            .filter((f) => f.type === "chunk" && /\/src\/i18n\/[\w-]+\.ts$/.test(f.facadeModuleId ?? ""))
+            .filter((f) => f.type === "chunk" && !f.isEntry && isOtherLanguage(f.facadeModuleId))
             .map((f) => f.fileName),
         );
         const worker = await serviceWorker(OFFLINE_COPY, savedFiles(release, dictionaries));

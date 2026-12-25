@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { fetchPart, lazyView, preloadViews, retryFailedViews } from "./lazyView";
+import { lazyView, preloadViews, retryFailedViews } from "./lazyView";
+import { fetchPart } from "./platform/fetchPart";
 
 const Hello = ({ name }: { name: string }) => <b>{name}</b>;
 const MISSING = "Failed to fetch dynamically imported module: https://studio.example/assets/Tab-1.js";

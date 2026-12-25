@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ComponentProps } from "react";
 import { I18nProvider } from "../i18n";
-import { ViewLoadError } from "../lazyView";
+import { ViewLoadError } from "../platform/fetchPart";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 /** Server rendering has no error boundaries, so the caught error is put in by hand. */

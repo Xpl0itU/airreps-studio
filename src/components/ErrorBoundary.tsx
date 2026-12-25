@@ -1,7 +1,8 @@
 import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { RotateCw, TriangleAlert } from "lucide-react";
 import { useI18n } from "../i18n";
-import { ViewLoadError, retryFailedViews } from "../lazyView";
+import { retryFailedViews } from "../lazyView";
+import { ViewLoadError } from "../platform/fetchPart";
 import { ReportThisButton } from "../report/ReportButtons";
 import { reportLog } from "../report/sessionLog";
 import { Button, Modal } from "./ui";

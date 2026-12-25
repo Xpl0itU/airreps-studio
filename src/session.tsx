@@ -80,7 +80,7 @@ import {
   type HostEnv,
   type SerialEntry,
 } from "./lib/connectGuidance";
-import { fetchPart } from "./lazyView";
+import { fetchPart } from "./platform/fetchPart";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
 import { readStore, writeStore } from "./util";

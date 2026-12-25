@@ -1,4 +1,5 @@
 /** The offline copy, seen from the page. The worker itself is sw.js, its off switch offlineSwitch.ts. */
+import { loadAllTexts } from "../i18n";
 import { reportLog } from "../report/sessionLog";
 
 /** Previews and local builds never get a worker: it would outlive them on their address. */
@@ -31,6 +32,8 @@ export async function keepOfflineCopy(): Promise<void> {
   // It downloads about half a megabyte that the visit itself does not need.
   if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
   try {
+    // The worker saves a language only when this browser already has all of it.
+    await loadAllTexts();
     // "none": the browser's own cache must never answer the question whether there is a new worker.
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
   } catch (e) {

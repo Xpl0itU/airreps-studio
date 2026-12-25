@@ -210,6 +210,47 @@ describe.concurrent("a dialog whose code is missing", { timeout: 3 * PATIENCE_MS
   });
 });
 
+/** Texts that arrive after the first screen. */
+const isLateText = (url: string) => /\/\w+-more-[\w-]+\.js$/.test(url);
+
+describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
+  it.for(["en-US", "zh-CN"])("are complete before the rest of the dictionary is there (%s)", async (locale, { server, newPage }) => {
+    server.fault = (url) => (isLateText(url) ? "hang" : undefined);
+    const page = await newPage({ locale });
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    const bareKeys = async () => (await page.locator("body").innerText()).match(/\b[a-z]+[a-z0-9]*\.[a-z]\w+/gi) ?? [];
+    expect(await bareKeys()).toEqual([]);
+    // Everything that can be said about a connection that fails, too.
+    await page.evaluate(() => {
+      const requestPort = async () => {
+        throw new DOMException("No port selected by the user.", "NotFoundError");
+      };
+      Object.defineProperty(navigator, "serial", { value: { requestPort, getPorts: async () => [] } });
+    });
+    const copy = page.locator(".studio-copy");
+    const before = await copy.innerText();
+    await connectButton(page).click();
+    // The explanation is longer than what it takes the place of.
+    await until(async () => (await copy.innerText()).length > before.length + 100, true);
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.getByRole("menuitem").first().waitFor();
+    expect(await bareKeys()).toEqual([]);
+    expect(server.requests.filter(isLateText)).not.toEqual([]);
+  });
+
+  it("hold a section back until they are there, and are fetched again", async ({ server, newPage }) => {
+    server.fault = (url) => (isLateText(url) ? NOT_FOUND : undefined);
+    const page = await newPage({ locale: "zh-CN" });
+    await page.goto(`${server.base}/?demo=tb&tab=controls`);
+    await page.getByRole("heading", { name: "无法加载 Studio 的这一部分" }).waitFor();
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "重试" }).click();
+    await until(async () => (await page.locator("#panel-controls button").count()) > 10, true);
+    expect(await page.locator("#panel-controls").innerText()).not.toMatch(/\bcontrols\.\w/);
+  });
+});
+
 describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
   it.for([
     [390, 844],
@@ -251,7 +292,7 @@ describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
   it("keeps the main script small", () => {
     // Everyone waits for it before Studio can be used. New sections and dialogs belong in
     // files of their own: `lazyView` in src/lazyView.tsx.
-    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(180);
+    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(160);
   });
 });
 
@@ -328,6 +369,9 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await chinese.goto(server.base);
     await chinese.getByRole("button", { name: "连接耳机" }).waitFor();
     expect(await notice(chinese).innerText()).toMatch(/^您已离线/);
+    await chinese.goto(`${server.base}/?tab=firmware`);
+    await chinese.locator("#panel-firmware:not(:has(.skeleton)) button").first().waitFor();
+    expect(await chinese.getByRole("alert").count()).toBe(0);
   });
 
   it("opens the saved copy when the server is broken or silent, and only then", async ({ server, newPage }) => {
