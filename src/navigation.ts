@@ -22,6 +22,8 @@ interface Entry extends Place {
   /** 0 is where the visitor arrived: one more Back leaves Studio. */
   index: number;
   scrollY: number;
+  /** One step back is another place. Not after a step that was only added on top of this one. */
+  moved: boolean;
 }
 
 export function readPlace(search: string): Place | null {
@@ -60,7 +62,7 @@ export const currentPlace = (): Place => readPlace(window.location.search) ?? ST
  * a component can open another section before `useNavigation` has run its own effect.
  */
 const currentEntry = (): Entry =>
-  entryOf(history.state) ?? { ...currentPlace(), studio: true, index: 0, scrollY: 0 };
+  entryOf(history.state) ?? { ...currentPlace(), studio: true, index: 0, scrollY: 0, moved: false };
 
 /** Where the last tap was, and where and when one opened something. */
 let lastTap = { x: 0, y: 0 };
@@ -73,9 +75,10 @@ export function ignoreDoubleTap(): void {
 
 function push(next: Place): void {
   const current = currentEntry();
-  if (!samePlace(next, current)) ignoreDoubleTap();
+  const moved = !samePlace(next, current);
+  if (moved) ignoreDoubleTap();
   history.replaceState({ ...current, scrollY: window.scrollY }, "");
-  const entry: Entry = { ...next, studio: true, index: current.index + 1, scrollY: 0 };
+  const entry: Entry = { ...next, studio: true, index: current.index + 1, scrollY: 0, moved };
   history.pushState(entry, "", window.location.pathname + placeSearch(next, window.location.search));
 }
 
@@ -228,7 +231,7 @@ export function useNavigation(opts: {
 
   /** One step back inside a section: real Back when that is where we came from. */
   const up = useCallback(() => {
-    if (currentEntry().index > 0) history.back();
+    if (currentEntry().moved) history.back();
     else go(placeRef.current.tab, null);
   }, [go]);
 
