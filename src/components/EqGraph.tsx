@@ -76,6 +76,7 @@ export function EqGraph({
   bands,
   height,
   flat = false,
+  under,
   words,
   label,
   editing,
@@ -84,6 +85,8 @@ export function EqGraph({
   height: number;
   /** Shows the zero line, as while "Hold for original" plays. */
   flat?: boolean;
+  /** Another curve behind it in grey, as a function of frequency. */
+  under?: (freqs: readonly number[]) => number[];
   /** Bass, voices, treble instead of frequencies. */
   words?: readonly [string, string, string];
   /** What a screen reader says. */
@@ -109,13 +112,16 @@ export function EqGraph({
   // While a band can be dragged the scale has to stand still.
   const scale = editing ? DB : scaleFor(total, 8);
   const xOf = (f: number) => padL + ((Math.log10(f) - LOG_MIN) / LOG_SPAN) * plotW;
-  const yOf = (db: number) => padT + ((scale - clamp(db, -15, 15)) / (2 * scale)) * plotH;
+  // A little past the edge, so that a curve that leaves the graph is seen to leave it.
+  const yOf = (db: number) => padT + ((scale - clamp(db, -scale - 3, scale + 3)) / (2 * scale)) * plotH;
 
   const one = editing ? bands[editing.selected] : undefined;
   const solo = useMemo(() => (one?.enabled ? computeFrequencyResponse([one], freqs) : null), [one, freqs]);
 
-  const path = (vals: number[]) =>
-    vals.map((v, i) => `${i ? "L" : "M"}${xOf(freqs[i]).toFixed(1)},${yOf(v * amount).toFixed(1)}`).join("");
+  const behind = useMemo(() => under?.(freqs), [under, freqs]);
+
+  const path = (vals: number[], share = amount) =>
+    vals.map((v, i) => `${i ? "L" : "M"}${xOf(freqs[i]).toFixed(1)},${yOf(v * share).toFixed(1)}`).join("");
   const zeroY = yOf(0);
   const filled = (line: string) => `${line}L${xOf(F_MAX).toFixed(1)},${zeroY}L${xOf(F_MIN).toFixed(1)},${zeroY}Z`;
   const curve = path(total);
@@ -216,6 +222,7 @@ export function EqGraph({
                 </g>
               ))}
 
+          {behind && <path d={path(behind, 1)} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={1.5} strokeLinejoin="round" />}
           {solo && <path d={filled(path(solo))} fill="rgba(255,255,255,0.05)" />}
           <path d={filled(curve)} fill={`url(#${gid}-stroke)`} fillOpacity={0.18} />
           <path

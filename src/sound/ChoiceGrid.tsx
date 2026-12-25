@@ -36,7 +36,7 @@ export function ChoiceGrid<T extends number>({
       role="radiogroup"
       aria-label={label}
       aria-busy={pending || undefined}
-      className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2"
+      className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2"
       onKeyDown={onKeyDown}
     >
       {options.map((o, i) => (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Bookmark, Check, Pencil, Undo2, Volume1 } from "lucide-react";
 import { EqGraph } from "../components/EqGraph";
 import { Button, Segmented, Spinner, Switch } from "../components/ui";
@@ -7,11 +7,11 @@ import type { EqBand } from "../lib/peq";
 import { useMediaQuery } from "../useMediaQuery";
 import { cx, readStore, writeStore } from "../util";
 import { BandEditor } from "./BandEditor";
-import { draftBands, isUntouched, moveDraft, settleDraft, undoDraft } from "./draft";
+import { chooseOnTop, draftBands, isUntouched, moveDraft, settleDraft, undoDraft } from "./draft";
 import { gallerySound } from "./gallery";
 import { NameDialog } from "./dialogs";
 import { findKept, useMySounds } from "./library";
-import type { CurveState } from "./playing";
+import { centered, type CurveState } from "./playing";
 import { NO_TONE } from "./tone";
 import { ToneSliders } from "./ToneSliders";
 import { draftTitle, galleryAbout } from "./titles";
@@ -58,6 +58,7 @@ export function CurveCard({ sound }: { sound: Sound }) {
   const wide = useMediaQuery("(min-width: 1024px)");
 
   const onTop = draft.onTop && own !== null;
+  const ownResponse = useMemo(() => (own?.curve ? centered(own.curve) : undefined), [own]);
   const title = draftTitle(t, draft, onTop);
   const origin = gallerySound(draft.origin);
   const about =
@@ -91,12 +92,18 @@ export function CurveCard({ sound }: { sound: Sound }) {
           <StatePill where={where} />
         </header>
         <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-3">{about}</p>
+        {sound.playingInstead && (
+          <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-2 wrap-anywhere">
+            {t("sound.playingInstead", { name: sound.playingInstead })}
+          </p>
+        )}
 
         <div className="well mt-3 overflow-hidden">
           <EqGraph
             bands={draftBands(draft)}
             height={wide ? 230 : mode === "simple" ? 150 : 180}
             flat={holding}
+            under={mode === "bands" && onTop ? ownResponse : undefined}
             label={t("sound.graph", { name: title })}
             words={mode === "simple" ? [t("sound.tone.bass"), t("sound.tone.voices"), t("sound.tone.treble")] : undefined}
             editing={mode === "bands" ? { selected, onSelect: setSelected, onBandChange: moveBand, onBandEnd: endBand } : undefined}
@@ -147,19 +154,20 @@ export function CurveCard({ sound }: { sound: Sound }) {
         {curve.levelDb < QUIET_DB && (
           <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
             <Volume1 size={17} className="flex-none" />
-            <span className="min-w-0 flex-1 basis-52">{t("sound.quieter")}</span>
+            <span className="min-w-0 flex-1 basis-52">{t(reach === "one" ? "sound.mayDistort" : "sound.quieter")}</span>
             <Button className="!h-10" onClick={reduce}>
               {t("sound.reduceBoost")}
             </Button>
           </div>
         )}
-        {own && mode === "bands" && (
+        {/* Simple only shows it while it is off, so that nobody is left there without knowing. */}
+        {own && (mode === "bands" || !draft.onTop) && (
           <div className="mt-3 flex items-center gap-4 border-t border-line pt-3">
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-medium">{t("sound.keepOwn")}</div>
-              <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">{t("sound.keepOwnHelp")}</div>
+              <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">{t(draft.onTop ? "sound.keepOwnHelp" : "sound.keepOwnOff")}</div>
             </div>
-            <Switch label={t("sound.keepOwn")} checked={draft.onTop} onChange={(next) => settleDraft({ onTop: next })} />
+            <Switch label={t("sound.keepOwn")} checked={draft.onTop} onChange={chooseOnTop} />
           </div>
         )}
         {session?.chipset === "yfy" && state.sounds === "unreadable" && (

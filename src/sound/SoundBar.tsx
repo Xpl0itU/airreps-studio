@@ -76,6 +76,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
 
   const sent = where === "trying" || where === "saved" || where === "oneSide";
   const canSave = reach === "slots" || reach === "one";
+  const middle = inBrowser || (sent && canHold) ? "hold" : sent ? null : "try";
   const saveLabel = reach === "slots" ? t("sound.saveToSlot", { n: sound.freeSlot }) : t("sound.save");
   const save = () => (reach === "slots" ? sound.saveSlot(sound.freeSlot) : sound.saveOne());
   const saveTone = sent ? "btn-primary" : "btn-secondary";
@@ -87,23 +88,19 @@ export function SoundBar({ sound }: { sound: Sound }) {
         loading={music.state === "loading"}
         aria-pressed={music.state === "playing"}
         aria-label={t("sound.music")}
-        className="flex-none"
+        className={middle ? "flex-none" : "flex-1"}
         onClick={() => (music.state === "off" ? start("b") : stopMusic())}
       >
         <span className="max-[359px]:hidden">{t("sound.music")}</span>
       </Button>
 
-      {inBrowser ? (
-        <HoldButton on={sound.holding} onHold={holdInBrowser} />
-      ) : canHold && sent ? (
-        <HoldButton on={sound.holding} onHold={sound.hold} />
-      ) : (
+      {middle === "hold" && <HoldButton on={sound.holding} onHold={inBrowser ? holdInBrowser : sound.hold} />}
+      {middle === "try" && (
         <Button
           variant="primary"
           icon={Headphones}
           className={cx("min-w-0 flex-1", !sound.trying && "max-sm:[&>svg]:hidden")}
           loading={sound.trying}
-          disabled={reach === "checking" || sent}
           onClick={sound.tryIt}
         >
           <span>{t(sound.mustUseSlot ? "sound.tryInSlot" : "sound.try")}</span>

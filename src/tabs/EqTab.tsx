@@ -71,13 +71,17 @@ export function EqTab() {
     <>
       {styles}
       {(reach !== "styles" || editing || linked) && (
-        <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr]">
+        <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="grid min-w-0 content-start gap-3 sm:gap-5">
             <PresetStrip draft={draft} onTop={onTop} onMore={() => setPanel("sounds")} />
             <Notices sound={sound} />
             <CurveCard sound={sound} />
+            {/* On a computer it stays at the bottom of the window while the card is longer. */}
+            <div className="min-w-0 max-lg:contents lg:sticky lg:bottom-3 lg:z-20 lg:-m-2 lg:rounded-2xl lg:bg-canvas/85 lg:p-2 lg:backdrop-blur-xl">
+              <SoundBar sound={sound} />
+            </div>
           </div>
-          <div className="grid min-w-0 content-start gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="grid min-w-0 content-start gap-3 sm:gap-5">
             <ListCard>
               <ListRow icon={Sparkles} title={t("sound.find.title")} sub={t("sound.find.sub")} onClick={() => setPanel("find")} />
               <ListRow
@@ -100,9 +104,6 @@ export function EqTab() {
               />
               <ListRow icon={Share2} title={t("sound.shareTitle")} sub={t("sound.shareSub")} onClick={() => setPanel("share")} />
             </ListCard>
-          </div>
-          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
-            <SoundBar sound={sound} />
           </div>
         </div>
       )}

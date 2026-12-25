@@ -1095,6 +1095,10 @@ body::before {
     top: auto;
     bottom: calc(100% + 8px);
   }
+  /* What was just saved must not cover the menu to save it somewhere else. */
+  .action-bar:has(.menu) {
+    z-index: 61;
+  }
   .menu-item {
     display: flex;
     align-items: center;
