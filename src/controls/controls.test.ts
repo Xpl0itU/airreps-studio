@@ -235,6 +235,16 @@ describe("search", () => {
     expect(found("delay", "zh")).toContain("soundDelay");
     expect(found("降噪", "zh")).toContain("noise");
   });
+
+  it("does not find a setting by the middle of a word people use for it", async () => {
+    const { session } = await tigerBuilderDemo();
+    const found = (query: string) => searchControls(list(session), query, "en").map((i) => i.id);
+    // "mulTIPoint"
+    expect(found("tip")).toEqual(["fitTest"]);
+    // The start of a word is enough, and in a title any part of it.
+    expect(found("multi")).toContain("twoDevices");
+    expect(found("phone")).toContain("popup");
+  });
 });
 
 describe("hearing help", () => {
