@@ -1647,6 +1647,11 @@ body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
   }
 }
 
+/* Good news can wait while a menu is open: it would cover what can be picked. */
+body:has(.menu) .toasts > [data-tone="success"] {
+  visibility: hidden;
+}
+
 /* A section whose code is still loading. */
 .skeleton {
   animation: skeleton-breathe 1.6s ease-in-out infinite alternate;

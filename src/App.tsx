@@ -400,6 +400,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
           <div
             key={item.id}
             role={item.tone === "error" ? "alert" : "status"}
+            data-tone={item.tone}
             className="card rise pointer-events-auto flex w-full max-w-[380px] items-start gap-3 !rounded-2xl px-4 py-3 !shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >
             <Icon size={18} className={cx("mt-px flex-none", cls)} />
