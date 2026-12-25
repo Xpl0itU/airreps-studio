@@ -13,6 +13,7 @@ const curve = (page: Page) => card(page).locator("svg[role=img] path[fill=none]"
 const gains = (page: Page) =>
   page.locator("[role=slider][aria-orientation=vertical]").evaluateAll((all) => all.map((el) => el.getAttribute("aria-valuenow")));
 const tenBands = (page: Page) => page.getByRole("radio", { name: "All 10 bands" }).click();
+const original = (page: Page) => page.locator(".action-bar").getByRole("button", { name: /original|my sound/i });
 /** Highest and lowest point of the drawn curve; the same when it is flat. */
 const isFlat = (d: string | null) => new Set([...d!.matchAll(/,([\d.]+)/g)].map((m) => m[1])).size === 1;
 
@@ -58,6 +59,22 @@ describe("what the page says about the curve", () => {
     await slot.click();
     await expect.poll(() => state(page).textContent()).toBe("Not on your earbuds");
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("saves the sound that is on the page, also right after it was picked", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await page.getByRole("button", { name: "Built-in 5" }).waitFor();
+    // The second tap comes when the page shows the pick, but has not worked out its curve yet.
+    await page.evaluate(async () => {
+      const button = (name: string) => [...document.querySelectorAll("main button")].find((b) => b.textContent!.startsWith(name)) as HTMLElement;
+      button("Deep Bass").click();
+      await null;
+      button("Save").click();
+    });
+    await page.getByRole("button", { name: "Play slot 1: Deep Bass" }).waitFor();
+    // What the slot holds was read back, and it is this curve.
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
     await close();
   });
 
@@ -128,10 +145,18 @@ describe("earbuds that refuse a temporary curve", () => {
     await trySlot.click();
     await page.getByRole("dialog").getByRole("button", { name: "Continue" }).click();
     await slot4("Vocal Clarity").waitFor();
+    await page.getByText("You are trying “Vocal Clarity” in slot 4.").waitFor();
+
+    // Another try takes the place of the first one without a question: nothing gets lost by that.
+    await page.getByRole("button", { name: "Energetic V" }).click();
+    await trySlot.click();
+    await slot4("Energetic V").waitFor();
+    expect(await page.getByRole("dialog").count()).toBe(0);
     await page.getByRole("button", { name: "Go back" }).click();
     await slot4("Deep Bass").waitFor();
     await expect.poll(() => state(page).textContent()).toBe("Not on your earbuds");
 
+    await page.getByRole("button", { name: "Vocal Clarity" }).click();
     await trySlot.click();
     await page.getByRole("dialog").getByRole("button", { name: "Continue" }).click();
     await page.getByRole("button", { name: "Keep it" }).click();
@@ -185,6 +210,10 @@ describe("naming a sound", () => {
       await expect.poll(() => field.count()).toBe(0);
     };
     await page.getByRole("button", { name: "Rename" }).tap();
+    // The whole name is selected, so typing replaces it.
+    await field.waitFor();
+    await page.keyboard.type("Evening");
+    expect(await field.inputValue()).toBe("Evening");
     await rename("Evening");
     await expect.poll(() => card(page).getByRole("heading").first().textContent()).toBe("Evening");
 
@@ -198,7 +227,7 @@ describe("naming a sound", () => {
     await page.keyboard.press("ArrowRight");
     await page.getByRole("button", { name: "Keep in My sounds" }).tap();
     await page.getByRole("button", { name: /^My sounds/ }).tap();
-    const sheet = page.getByRole("dialog", { name: "All sounds" });
+    const sheet = page.getByRole("dialog", { name: "My sounds" });
     await sheet.getByRole("button", { name: "More for Evening" }).tap();
     await sheet.getByRole("menuitem", { name: "Rename" }).tap();
     await rename("Night");
@@ -211,14 +240,13 @@ describe("Hold for original", () => {
   it("flattens the curve while it is held and brings it back", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
     await page.getByRole("button", { name: "Try on earbuds" }).click();
-    const hold = page.getByRole("button", { name: /Hold for original|^Original$/ }).last();
     await page.getByRole("button", { name: "Hold for original" }).waitFor();
     const before = await curve(page);
     const box = (await page.getByRole("button", { name: "Hold for original" }).boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
     await expect.poll(async () => isFlat(await curve(page))).toBe(true);
-    expect(await hold.getAttribute("aria-pressed")).toBe("true");
+    expect(await state(page).textContent()).toBe("Original is playing");
     await page.waitForTimeout(300);
     await page.mouse.up();
     await expect.poll(() => curve(page)).toBe(before);
@@ -226,10 +254,35 @@ describe("Hold for original", () => {
 
     // A tap keeps the original on. Leaving the page brings the curve back by itself.
     await page.getByRole("button", { name: "Hold for original" }).click();
-    await expect.poll(() => hold.getAttribute("aria-pressed")).toBe("true");
+    await expect.poll(() => original(page).textContent()).toBe("Back to my sound");
     for (const section of ["Home", "Sound"]) await page.getByRole("tab").filter({ hasText: section }).first().click();
     await page.getByRole("button", { name: "Hold for original" }).waitFor();
     await expect.poll(() => curve(page)).toBe(before);
+    await close();
+  });
+
+  it("ends with the next change of the curve, which plays at once", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await page.getByRole("button", { name: "Try on earbuds" }).click();
+    await page.getByRole("button", { name: "Hold for original" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("Original is playing");
+    await page.getByRole("slider", { name: "Bass" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => state(page).textContent()).toBe("Trying it out");
+    expect(await original(page).textContent()).toBe("Hold for original");
+
+    // The same with a stored sound, where changes do not follow by themselves.
+    await page.getByRole("button", { name: "Save to slot 1" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    await page.getByRole("button", { name: "Built-in 3" }).click();
+    await page.getByRole("button", { name: /^Play slot 1/ }).click();
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    await page.getByRole("button", { name: "Hold for original" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("Original is playing");
+    await page.getByRole("button", { name: "Deep Bass" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("Not on your earbuds");
+    await card(page).getByText("Your earbuds play “My Balanced” now.").waitFor();
+    expect(errors).toEqual([]);
     await close();
   });
 
@@ -237,7 +290,7 @@ describe("Hold for original", () => {
     const { page, errors, close } = await openStudio({ tab: "eq" });
     const before = await curve(page);
     await page.getByRole("button", { name: "Hold for original" }).click();
-    await page.getByRole("button", { name: "Original", exact: true }).and(page.locator("[aria-pressed=true].btn")).waitFor();
+    await page.getByRole("button", { name: "Back to my sound" }).waitFor();
     await expect.poll(async () => isFlat(await curve(page))).toBe(true);
     // Stopping the music ends the comparison too.
     await page.getByRole("button", { name: "Music" }).click();
@@ -299,6 +352,32 @@ describe("editing by keyboard", () => {
   });
 });
 
+describe("the keyboard", () => {
+  it("goes on from the button that takes the place of Try", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await page.getByRole("button", { name: "Try on earbuds" }).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => page.evaluate(() => document.activeElement?.textContent)).toBe("Hold for original");
+    await page.getByRole("button", { name: "Save to slot 1" }).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Save to slot 1");
+    await close();
+  });
+
+  it("moves a band to its lowest, its highest and back to zero", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await tenBands(page);
+    const band = page.getByRole("slider", { name: "Gain at 1k Hz" });
+    await band.focus();
+    for (const [key, gain] of [["Home", "-12"], ["End", "12"], ["0", "0"]]) {
+      await page.keyboard.press(key);
+      expect(await band.getAttribute("aria-valuenow")).toBe(gain);
+    }
+    await close();
+  });
+});
+
 describe("sharing", () => {
   it("opens the same curve from the link, and replaces nothing before the owner says so", async () => {
     const first = await openStudio({ demo: "tb", tab: "eq" });
@@ -331,6 +410,51 @@ describe("sharing", () => {
     await close();
   });
 
+  it("keeps Back inside Studio after a link was opened", async () => {
+    const code = encodeSound({ name: "Evening", bands: createDefaultBands([2, 1]), onTop: true, madeOn: null });
+    const { page, close } = await openStudio({ tab: "eq" });
+    const { origin } = new URL(page.url());
+    await page.goto("about:blank");
+    await page.goto(`${origin}/?demo=tb#eq=${code}`);
+    await connected(page).waitFor({ timeout: 20_000 });
+    await page.getByRole("dialog").getByRole("button", { name: "Use this sound" }).click();
+    await expect.poll(() => card(page).getByRole("heading").first().textContent()).toBe("Evening");
+    // One step back from Sound is Home, where the visitor arrived, and not the page before Studio.
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).search).toBe("?demo=tb");
+    expect(await page.evaluate(() => history.state)).toMatchObject({ studio: true, index: 0, tab: "home" });
+    expect(await connected(page).isVisible()).toBe(true);
+    await close();
+  });
+
+  it("keeps what the curve is built on in a link made without earbuds", async () => {
+    const { page, close } = await openStudio({ tab: "eq" });
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.getByRole("button", { name: /Share or load a sound/ }).click();
+    await page.getByRole("button", { name: "Copy link" }).click();
+    await page.getByText("Link copied").waitFor();
+    const link = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+    await page.goto(`${link.origin}/?demo=tb&tab=eq${link.hash}`);
+    await connected(page).waitFor({ timeout: 20_000 });
+    await page.getByRole("dialog").getByRole("button", { name: "Use this sound" }).click();
+    await tenBands(page);
+    await page.getByRole("switch", { name: "Build on your earbuds' own sound", checked: true }).waitFor();
+    await card(page).getByText("Shared with you").waitFor();
+    await close();
+  });
+
+  it("opens the editor on earbuds that take no curve, and says what it is for", async () => {
+    const code = encodeSound({ name: "Evening", bands: createDefaultBands([2, 1]), onTop: true, madeOn: null });
+    const { page, close } = await openStudio({ demo: "hr", tab: "eq", width: 390, height: 844, touch: true });
+    await page.evaluate((hash) => (window.location.hash = hash), `eq=${code}`);
+    await page.getByRole("dialog").getByRole("button", { name: "Use this sound" }).tap();
+    await page.getByRole("heading", { name: "Try curves in this browser" }).waitFor();
+    await expect.poll(() => state(page).textContent()).toBe("Only in this browser");
+    await page.getByRole("button", { name: "Close editor" }).tap();
+    await expect.poll(() => card(page).count()).toBe(0);
+    await close();
+  });
+
   it("reads an equalizer file and says when it was made for something else", async () => {
     const { page, close } = await openStudio({ demo: "huilian", tab: "eq" });
     await page.getByRole("button", { name: /Share or load a sound/ }).click();
@@ -339,6 +463,29 @@ describe("sharing", () => {
     await dialog.getByText("Made for another headphone?").waitFor();
     await dialog.locator("textarea").fill("hello");
     await dialog.getByRole("alert").waitFor();
+    await close();
+  });
+});
+
+describe("Find my sound", () => {
+  it("counts one answer for a double tap, after both versions were heard, and can go back", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await page.getByRole("button", { name: /^Find my sound/ }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Start" }).click();
+    const better = dialog.getByRole("button", { name: "A is better" });
+    await dialog.getByText("Round 1 of 10").waitFor();
+    await page.waitForTimeout(700);
+    expect(await better.isEnabled()).toBe(false);
+    await dialog.getByRole("button", { name: /^B/ }).first().click();
+    await expect.poll(() => better.isEnabled()).toBe(true);
+    await better.dblclick();
+    await dialog.getByText("Round 2 of 10").waitFor();
+    await page.waitForTimeout(700);
+    expect(await dialog.getByText("Round 2 of 10").count()).toBe(1);
+    await dialog.getByRole("button", { name: "Previous round" }).click();
+    await dialog.getByText("Round 1 of 10").waitFor();
+    expect(await dialog.getByRole("button", { name: "Previous round" }).count()).toBe(0);
     await close();
   });
 });
@@ -356,6 +503,14 @@ describe("My sounds", () => {
     await expect.poll(() => dialog.getByRole("button", { name: "More for My Balanced" }).count()).toBe(0);
     await dialog.getByRole("button", { name: "Undo" }).click();
     await dialog.getByRole("button", { name: "More for My Balanced" }).waitFor();
+
+    // Every opening starts at the top, where the owner's own sounds are.
+    const scrolled = () => dialog.locator(".overflow-y-auto").evaluate((el) => el.scrollTop);
+    await dialog.locator(".overflow-y-auto").evaluate((el) => (el.scrollTop = 300));
+    expect(await scrolled()).toBe(300);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await page.getByRole("button", { name: "Show in My sounds" }).click();
+    expect(await scrolled()).toBe(0);
     await close();
   });
 });
@@ -369,8 +524,10 @@ describe("earbuds without an equalizer of the owner's", () => {
     expect(await page.getByRole("button", { name: "Save", exact: true }).count()).toBe(0);
     await styles.getByRole("radio", { name: "Bass Boost" }).tap();
     await expect.poll(() => styles.getByRole("radio", { name: "Bass Boost" }).getAttribute("aria-checked")).toBe("true");
+    // The results of these could never reach the earbuds.
     await page.getByRole("button", { name: "Open the editor" }).tap();
     await page.getByRole("button", { name: "Hold for original" }).waitFor();
+    expect(await page.getByRole("button", { name: /Find my sound|Tune to my hearing/ }).count()).toBe(0);
     expect(errors).toEqual([]);
     await close();
   });
