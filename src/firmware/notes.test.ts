@@ -178,33 +178,62 @@ describe("the sound tuning read before an update was cut off", () => {
     expect(keptTuning(pair)).toBeNull();
     keepTuning(pair, null, L);
     keepTuning(pair, "left", L);
-    expect(keptTuning(pair)!("left")).toEqual(L);
-    expect(keptTuning(pair)!("right")).toBeNull();
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    expect(keptTuning(pair)!("right", true)).toBeNull();
     keepTuning(pair, null, R);
     keepTuning(pair, "right", R);
-    expect(keptTuning(pair)!("left")).toEqual(L);
-    expect(keptTuning(pair)!("right")).toEqual(R);
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    expect(keptTuning(pair)!("right", true)).toEqual(R);
     forgetTuning(pair, "right", R);
-    expect(keptTuning(pair)!("right")).toBeNull();
-    expect(keptTuning(pair)!("left")).toEqual(L);
+    expect(keptTuning(pair)!("right", true)).toBeNull();
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
   });
 
   it("counts for an earbud that had not said its side yet, unless there are two of those", () => {
     keepTuning(pair, null, L);
-    expect(keptTuning(pair)!("left")).toEqual(L);
-    expect(keptTuning(pair)!("one")).toEqual(L);
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    expect(keptTuning(pair)!("one", true)).toEqual(L);
     keepTuning(pair, null, R);
-    expect(keptTuning(pair)!("left")).toBeNull();
+    expect(keptTuning(pair)!("left", true)).toBeNull();
     // The one that has the update again is out of the way.
     forgetTuning(pair, "one", R);
-    expect(keptTuning(pair)!("one")).toEqual(L);
+    expect(keptTuning(pair)!("one", true)).toEqual(L);
+  });
+
+  it("takes the same address and side for an earbud that does not wait for an update", () => {
+    keepTuning(pair, null, L);
+    expect(keptTuning(pair)!("left", false)).toBeNull();
+    keepTuning(pair, "left", L);
+    expect(keptTuning(pair)!("left", false)).toEqual(L);
+    expect(keptTuning(pair)!("right", false)).toBeNull();
+    for (const key of ["k2", null]) expect(keptTuning({ ...pair, key })!("left", false)).toBeNull();
+  });
+
+  it("is not guessed when two pairs of the same model were cut off", () => {
+    keepTuning(pair, "left", L);
+    keepTuning({ ...pair, key: "k2" }, "left", R);
+    expect(keptTuning({ ...pair, key: null })!("left", true)).toBeNull();
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+  });
+
+  it("stays when an earbud of another pair is updated in between", () => {
+    keepTuning(pair, "left", L);
+    keepTuning({ ...pair, key: "k2" }, "left", R);
+    forgetTuning({ ...pair, key: "k2" }, "left", R);
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    // Two earbuds with the same tuning are still two.
+    keepTuning(pair, "right", L);
+    forgetTuning(pair, "right", L);
+    expect(keptTuning(pair)!("left", true)).toEqual(L);
+    forgetTuning(pair, "left", null);
+    expect(keptTuning(pair)).toBeNull();
   });
 
   it("is only about the same pair", () => {
     keepTuning(pair, "left", L);
     const later = Date.now() + 24 * HOUR;
-    expect(keptTuning(pair, later)!("left")).toEqual(L);
-    expect(keptTuning({ key: null, product: "H2S Ultra" })!("left")).toEqual(L);
+    expect(keptTuning(pair, later)!("left", true)).toEqual(L);
+    expect(keptTuning({ key: null, product: "H2S Ultra" })!("left", true)).toEqual(L);
     expect(keptTuning({ key: null, product: "H2S Ultra" }, later)).toBeNull();
     expect(keptTuning({ key: "k2", product: "H2S Ultra" }, later)).toBeNull();
     expect(keptTuning({ key: "k1", product: "H2S Pro" }, later)).toBeNull();
@@ -217,7 +246,7 @@ describe("the sound tuning read before an update was cut off", () => {
     }
     for (let i = 0; i < 10; i++) keepTuning({ ...pair, key: `p${i}` }, "left", L);
     expect(JSON.parse(store.get("airreps.huilianTuning")!)).toHaveLength(6);
-    expect(keptTuning({ ...pair, key: "p9" })!("left")).toEqual(L);
+    expect(keptTuning({ ...pair, key: "p9" })!("left", true)).toEqual(L);
   });
 });
 

@@ -392,7 +392,9 @@ export function useHuilianFlasher() {
       // This report comes before the first command that changes the earbud.
       if (p.stage === "prepare" && last?.stage !== "prepare") {
         const which = whichOf(p.earbud);
-        if (which !== "one" && which === before.done && !again) {
+        // One that waits for the rest of an update gets it, whatever the note says.
+        const waits = inUpdateMode && !onlyAsked;
+        if (which !== "one" && which === before.done && !again && !waits) {
           sameSide = before.done;
           // It has the whole file. What it waits for is another one.
           state = before;
@@ -429,7 +431,7 @@ export function useHuilianFlasher() {
         preserveLiveEq2p: !dropTuning,
         // What the note says, or that nothing is half-written. Otherwise the earbud says it.
         halfWritten: before.cutOff || onlyAsked ? earbudOf(before.cutOff) : undefined,
-        savedEq2p: kept ? (earbud) => kept(whichOf(earbud)) : undefined,
+        savedEq2p: kept ? (earbud, waits) => kept(whichOf(earbud), waits) : undefined,
         onEq2p: (bytes, earbud) => {
           tuning = bytes;
           keepTuning(pair, earbud && whichOf(earbud), bytes);

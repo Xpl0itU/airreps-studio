@@ -335,8 +335,11 @@ export interface HuilianOtaOptions {
    * the earbud reports update mode. Left out, only `C0 11` counts.
    */
   halfWritten?: HuilianEarbud | null;
-  /** The EQ calibration read from this earbud before, for one that no longer gives it away. */
-  savedEq2p?: (earbud: HuilianEarbud) => Uint8Array | null;
+  /**
+   * The EQ calibration read from this earbud before, for one that no longer gives it away.
+   * `waits`: the earbud itself reports that it waits for the rest of an update.
+   */
+  savedEq2p?: (earbud: HuilianEarbud, waits: boolean) => Uint8Array | null;
   /** The EQ calibration that was read; once more when the earbud has said which one it is. */
   onEq2p?: (eq2p: Uint8Array, earbud: HuilianEarbud | null) => void;
   onProgress?: (progress: HuilianOtaProgress) => void;
@@ -1956,13 +1959,17 @@ export async function flashHuilianOta(
     : null;
   /** Until the earbud says which one it is, nobody knows whether there is a copy from before. */
   const askForCopy =
-    preserveLiveEq2p && savedEq2p && eqNotKept?.text.key !== "flash.hl.eq.notInFile" ? savedEq2p : null;
+    preserveLiveEq2p && savedEq2p && halfWritten && eqNotKept?.text.key !== "flash.hl.eq.notInFile"
+      ? savedEq2p
+      : null;
   const sayNotKept = ({ reason, text }: Refusal) =>
     emit({ stage: "preflight", percent: 2, message: reason, text });
   if (eqNotKept && !askForCopy) sayNotKept(eqNotKept);
   const eqToKeep = preserveLiveEq2p && !eqNotKept ? liveTable?.eq2p : null;
   /** The calibration that goes onto the earbud with this update. */
   let eq2p = null as Uint8Array | null;
+  /** It was read from the earbud just now and matches its checksum: no copy is better than that. */
+  let eqIntact = false;
   let eqProblem: unknown = null;
   const keepEq2p = async (calibration: Uint8Array) => {
     pkg = await patchHuilianUpPartition(pkg.rawBytes, "EQ2P", calibration);
@@ -1990,7 +1997,8 @@ export async function flashHuilianOta(
       }
       await keepEq2p(liveEq2p);
       // Without a checksum, nothing tells the calibration from what a cut-off update left there.
-      if (eqToKeep.crc !== 0 || !halfWritten) onEq2p?.(liveEq2p, null);
+      eqIntact = eqToKeep.crc !== 0;
+      if (eqIntact || !halfWritten) onEq2p?.(liveEq2p, null);
     } catch (e) {
       if (!askForCopy || signal?.aborted || !client.transport.connected) throw e;
       eqProblem = e;
@@ -2128,8 +2136,8 @@ export async function flashHuilianOta(
     }
 
     if (askForCopy) {
-      const copy = askForCopy(earbud);
-      if (copy && (resumes || !eq2p)) {
+      const copy = askForCopy(earbud, waiting);
+      if (copy && (!eq2p || (resumes && !eqIntact))) {
         await keepEq2p(copy);
         chunks = packHuilianOtaChunks(pkg);
         eqNotKept = null;

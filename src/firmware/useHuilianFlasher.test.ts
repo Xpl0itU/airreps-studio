@@ -267,6 +267,32 @@ describe("the tuning of an earbud that was cut off", () => {
     expect(await install()).toMatchObject({ tuningLost: true });
     expect(left.written).toBe("file");
   });
+
+  it("is not mixed up with that of another pair of the same model", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    const other = await connect(new Earbud(LEFT, 3), { 0x06: [0x4c, 0x77, 0x37, 1, 2, 3] });
+    await install();
+    expect(other.written).toBe("own");
+
+    // Only the first pair says that it waits. Its left earbud is not the one that is done.
+    await connect(left);
+    expect(hook.now).toMatchObject({ cutOff: "one", tuningLost: null });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(left.written).toBe("own");
+  });
+
+  it("of another pair is no replacement for one that cannot be read right now", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    cutOff(left);
+    await install();
+    const other = new Earbud(LEFT, 3);
+    other.setDemoFlashBytes(0x7000, Uint8Array.of(9, 9, 9));
+    await connect(other, { 0x06: [0x4c, 0x77, 0x37, 1, 2, 3] });
+    expect(await install()).toMatchObject({ phase: "failed", error: "flash.hl.eq.unreadable" });
+    expect(other.sent).toEqual([ENTER]);
+  });
 });
 
 describe("an earbud that Studio only told to wait for an update", () => {

@@ -35,38 +35,45 @@ function copies(): Copy[] {
 
 const save = (all: Copy[]) => writeStore(KEY, JSON.stringify(all.slice(0, MAX_COPIES)));
 
+/** Whether a copy is of the same earbud. Without an address, only the tuning itself tells. */
+function isOf(c: Copy, { pair, side, eq2p }: Omit<Copy, "at">): boolean {
+  const here = c.pair.key === pair.key && c.pair.product === pair.product;
+  if (c.eq2p === eq2p) return !c.side || (here && c.side === side);
+  return here && pair.key !== null && side !== null && c.side === side;
+}
+
 /** Keep what was read from an earbud. Call it again once the earbud has said which one it is. */
 export function keepTuning(pair: PairId, which: WhichEarbud | null, bytes: Uint8Array): void {
-  const side = sideOf(which);
-  const eq2p = toBase64(bytes);
-  const here = (c: Copy) => c.pair.key === pair.key && c.pair.product === pair.product;
+  const copy = { pair, side: sideOf(which), eq2p: toBase64(bytes) };
   const all = copies();
-  if (!side && all.some((c) => here(c) && c.eq2p === eq2p)) return;
-  const others = all.filter((c) => !here(c) || (c.side ? c.side !== side : c.eq2p !== eq2p));
-  save([{ pair, side, eq2p, at: Date.now() }, ...others]);
+  if (!copy.side && all.some((c) => c.eq2p === copy.eq2p)) return;
+  save([{ ...copy, at: Date.now() }, ...all.filter((c) => !isOf(c, copy))]);
 }
 
 /**
- * What was read from the earbuds of this pair before. Asked for one of them, it only gives what
- * is certain to be from that one. Null when nothing was kept.
+ * What was read from the earbuds of this pair before. Null when nothing was kept. Asked for one of
+ * them, it only gives what is from that one. An earbud that waits for the rest of an update may
+ * report another address than before, or none, and is recognized by what happened just now. One
+ * that does not wait can be from another pair, and there it takes the same address and side.
  */
-export function keptTuning(pair: PairId, now = Date.now()): ((which: WhichEarbud) => Uint8Array | null) | null {
+export function keptTuning(
+  pair: PairId,
+  now = Date.now(),
+): ((which: WhichEarbud, waits: boolean) => Uint8Array | null) | null {
   const all = copies().filter((c) => isSamePair(c, pair, now));
-  // Earbuds that report another key than before are only recognized right afterwards.
+  if (all.length === 0) return null;
   const exact = all.filter((c) => pair.key !== null && c.pair.key === pair.key);
-  const own = exact.length > 0 ? exact : all;
-  if (own.length === 0) return null;
-  const unnamed = own.filter((c) => c.side === null);
-  return (which) => {
+  return (which, waits) => {
     const side = sideOf(which);
-    const copy = own.find((c) => side && c.side === side) ?? (unnamed.length === 1 ? unnamed[0] : null);
-    return copy && fromBase64(copy.eq2p);
+    const own = waits && exact.length === 0 ? all : exact;
+    const named = own.filter((c) => side && c.side === side);
+    const fitting = waits && named.length === 0 ? own.filter((c) => !c.side) : named;
+    return new Set(fitting.map((c) => c.eq2p)).size === 1 ? fromBase64(fitting[0].eq2p) : null;
   };
 }
 
-/** The earbud holds its tuning again, so the copy has done its work. */
+/** The earbud holds this tuning now, so the copy has done its work. Null: the one in the file. */
 export function forgetTuning(pair: PairId, which: WhichEarbud, bytes: Uint8Array | null): void {
-  const side = sideOf(which);
-  const eq2p = bytes && toBase64(bytes);
-  save(copies().filter((c) => !isSamePair(c, pair) || (side ? c.side !== side : c.side || c.eq2p !== eq2p)));
+  const copy = { pair, side: sideOf(which), eq2p: bytes ? toBase64(bytes) : "" };
+  save(copies().filter((c) => !isOf(c, copy)));
 }
