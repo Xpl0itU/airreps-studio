@@ -37,7 +37,7 @@ import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { LazyDialog } from "./platform/LazyDialog";
 import { PlatformNotices } from "./platform/Notices";
-import { useInstallOffer } from "./platform/install";
+import { followShortcuts, useInstallOffer } from "./platform/install";
 import { APP_COMMIT, APP_VERSION } from "./platform/version";
 import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
 import { ReportHost } from "./report/ReportHost";
@@ -471,6 +471,7 @@ function Shell() {
     };
   }, []);
   useEffect(preloadViewsWhenIdle, []);
+  useEffect(() => followShortcuts(({ tab, section }) => setTab(tab, section)), [setTab]);
   // Connecting takes a few seconds anyway, and what comes next needs every section.
   useEffect(() => {
     if (connecting) void preloadViews();

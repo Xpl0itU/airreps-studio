@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CloudOff, RefreshCw } from "lucide-react";
-import { Button } from "../components/ui";
-import { useI18n } from "../i18n";
+import { Button, type IconType } from "../components/ui";
+import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { cx } from "../util";
 import { isSavedCopy, keepOfflineCopy } from "./offline";
@@ -78,13 +78,13 @@ function useServer(quiet: boolean) {
   return { version, saved };
 }
 
-function Line({ icon, title, body, action }: { icon: ReactNode; title: string; body?: string; action?: ReactNode }) {
+function Line({ icon: Icon, title, body, action }: { icon: IconType; title: string; body?: string; action?: ReactNode }) {
   const { session, tab } = useSession();
   // The start page has no space of its own under the header.
   const start = !session && tab === "home";
   return (
-    <div role="status" className={cx("notice notice-info items-center", start && "mt-3 sm:mt-5")}>
-      {icon}
+    <div role="status" className={cx("notice notice-info", !body && "items-center", start && "mt-3 sm:mt-5")}>
+      <Icon size={17} aria-hidden="true" className={cx("flex-none", body && "mt-0.5")} />
       <div className="min-w-0 flex-1">
         <span className="font-medium">{title}</span>
         {body && <p className="text-[12.5px] leading-relaxed text-ink-2">{body}</p>}
@@ -117,25 +117,33 @@ export function PlatformNotices() {
     toast({ tone: "success", title: t("offline.resetTitle"), body: t("offline.resetBody") });
   }, [t, toast]);
 
-  if (busy) return null;
-  if (online && version === "new" && free) {
+  const news: MessageKey | null = !online
+    ? saved
+      ? "offline.savedTitle"
+      : "offline.title"
+    : version === "new" && !session
+      ? "offline.updateReady"
+      : saved
+        ? "offline.noAnswerTitle"
+        : null;
+  // While connecting or updating firmware the line neither comes nor goes: that would move the
+  // page under someone's finger.
+  const shownRef = useRef(news);
+  if (!busy) shownRef.current = news;
+  const shown = shownRef.current;
+  if (!shown) return null;
+  if (shown === "offline.updateReady") {
     return (
       <Line
-        icon={<RefreshCw size={17} aria-hidden="true" className="flex-none" />}
-        title={t("offline.updateReady")}
+        icon={RefreshCw}
+        title={t(shown)}
         action={
-          <Button size="sm" variant="secondary" onClick={() => window.location.reload()}>
+          <Button size="sm" variant="secondary" disabled={busy} onClick={() => window.location.reload()}>
             {t("offline.updateReload")}
           </Button>
         }
       />
     );
   }
-  if (online && !saved) return null;
-  const title = !saved
-    ? t("offline.title")
-    : t(online ? "offline.noAnswerTitle" : "offline.savedTitle", { version: APP_VERSION });
-  return (
-    <Line icon={<CloudOff size={17} aria-hidden="true" className="flex-none" />} title={title} body={t("offline.body")} />
-  );
+  return <Line icon={CloudOff} title={t(shown, { version: APP_VERSION })} body={t("offline.body")} />;
 }

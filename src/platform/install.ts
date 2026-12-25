@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { readPlace, type Place } from "../navigation";
 
 /** Chromium only. https://developer.mozilla.org/docs/Web/API/BeforeInstallPromptEvent */
 interface InstallPromptEvent extends Event {
@@ -42,4 +43,22 @@ export function useInstallOffer(): (() => void) | null {
       void current.prompt();
     })
   );
+}
+
+/** Chromium only. https://developer.mozilla.org/docs/Web/API/LaunchQueue */
+interface LaunchQueue {
+  setConsumer(consumer: (launch: { targetURL?: string }) => void): void;
+}
+
+/**
+ * "Sound" and "Firmware" on the app's icon (manifest.webmanifest). When Studio is already open
+ * the browser only brings its window to the front and leaves the rest to the page: loading the
+ * address would drop the connection to the earbuds.
+ */
+export function followShortcuts(open: (place: Place) => void): void {
+  const { launchQueue } = window as { launchQueue?: LaunchQueue };
+  launchQueue?.setConsumer(({ targetURL }) => {
+    const place = targetURL ? readPlace(new URL(targetURL).search) : null;
+    if (place) open(place);
+  });
 }

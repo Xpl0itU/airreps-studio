@@ -98,7 +98,8 @@ describe("the installed app", () => {
   const manifest = JSON.parse(fs.readFileSync("public/manifest.webmanifest", "utf8"));
 
   it("has its icons, and brings the open window to the front instead of reloading it", () => {
-    for (const { src } of manifest.icons) expect(fs.existsSync(`public/${src}`), src).toBe(true);
+    // Browsers fetch one of them on the first visit, for the icon and the offer to install.
+    for (const { src } of manifest.icons) expect(fs.statSync(`public/${src}`).size, src).toBeLessThan(100_000);
     expect(manifest.launch_handler).toEqual({ client_mode: "focus-existing" });
   });
 });
