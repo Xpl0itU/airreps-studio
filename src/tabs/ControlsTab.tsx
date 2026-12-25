@@ -5,6 +5,7 @@ import { ControlRow, controlRowId } from "../controls/ControlRow";
 import { intoCards } from "../controls/cards";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { OTHER_SECTIONS, searchControls } from "../controls/search";
+import { settingToShow, showSetting } from "../controls/shown";
 import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from "../controls/types";
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
 import { useI18n } from "../i18n";
@@ -22,13 +23,15 @@ const SETTLED_MS = 3000;
 const TAKES_OVER = ["pointerdown", "wheel", "keydown"] as const;
 
 /**
- * Lights the setting up that search opened, brings it into view and puts the focus on it. The page
- * may still grow above it, so this is repeated until nothing changes or somebody takes over.
+ * Lights the setting up that search or another section opened, brings it into view and puts the
+ * focus on it. The page may still grow above it, so this is repeated until nothing changes or
+ * somebody takes over.
  */
 function useFoundRow() {
-  const [found, setFound] = useState<string | null>(null);
+  const [found, setFound] = useState(settingToShow);
   useEffect(() => {
     if (!found) return;
+    showSetting(null);
     const land = () => {
       const row = document.getElementById(controlRowId(found));
       row?.scrollIntoView({ block: "center" });

@@ -1,5 +1,6 @@
 import {
   Archive,
+  BellOff,
   Cpu,
   Fingerprint,
   History,
@@ -12,8 +13,9 @@ import {
 import type { IconType } from "../components/ui";
 import { describeSession } from "../deviceView";
 import type { MessageKey } from "../i18n";
+import { projectOf } from "../lib/identityGuard";
 import { iphoneIdentityCheckApplies } from "../lib/iphoneIdentity";
-import type { Session } from "../session";
+import type { Session, YfySession } from "../session";
 
 /** The pages inside Device, as they appear in the address (`?tab=identity&section=serial`). */
 export type DevicePageId =
@@ -21,6 +23,7 @@ export type DevicePageId =
   | "serial"
   | "iphone"
   | "check"
+  | "chimes"
   | "backup"
   | "battery"
   | "card"
@@ -40,6 +43,7 @@ export const DEVICE_PAGES: Record<DevicePageId, DevicePage> = {
   serial: { icon: Fingerprint, title: "device.serial.title", sub: "device.serial.sub" },
   iphone: { icon: Smartphone, title: "device.iphone.title", sub: "device.iphone.sub" },
   check: { icon: Stethoscope, title: "device.check.title", sub: "device.check.sub" },
+  chimes: { icon: BellOff, title: "sounds.check.title", sub: "sounds.check.sub", intro: "sounds.check.intro" },
   backup: { icon: Archive, title: "device.backup.title", sub: "device.backup.sub" },
   battery: { icon: History, title: "device.battery.title", sub: "device.battery.sub" },
   card: { icon: Share2, title: "device.card.title", sub: "device.card.sub", intro: "device.card.intro" },
@@ -57,6 +61,7 @@ export function devicePageGroups(session: Session): DevicePageId[][] {
   if (chipset !== "bluetrum") iphone.push("name", "serial");
   if (iphoneCheckProject(session)) iphone.push("iphone");
   const care: DevicePageId[] = ["check"];
+  if (canCheckSounds(session)) care.push("chimes");
   if (chipset === "yfy") care.push("backup");
   if (chipset !== "bluetrum") care.push("battery");
   care.push("card");
@@ -67,6 +72,14 @@ export function devicePageGroups(session: Session): DevicePageId[][] {
 export function iphoneCheckProject(session: Session): string | null {
   const project = session.chipset === "yfy" ? describeSession(session).model?.yfyProject : null;
   return project && iphoneIdentityCheckApplies(project) ? project : null;
+}
+
+/**
+ * Earbuds that can lose their chimes to an update, on the one board Studio has the original
+ * sounds of. The other boards with that problem are refused by the check itself.
+ */
+export function canCheckSounds(session: Session | null): session is YfySession {
+  return session?.chipset === "yfy" && projectOf(session.info) === "S52";
 }
 
 /** The page the address names, when this pair has it. */

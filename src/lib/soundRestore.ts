@@ -86,12 +86,18 @@ async function sha256(bytes: Uint8Array): Promise<string> {
   return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice())));
 }
 
-/** `detail` is for logs and problem reports: the step, address or value that was the reason. */
 export class SoundRestoreError extends StudioError {
+  /**
+   * For logs and problem reports: the reason by the name of its text, and the step, address or
+   * value behind it. The text itself is about a repair, also when only the check has run.
+   */
+  readonly reason: string;
+
   constructor(key: MessageKey, params?: TextParams, detail?: string) {
     super(key, params);
     this.name = "SoundRestoreError";
     if (detail) this.message = `${this.message} (${detail})`;
+    this.reason = detail ? `${key} (${detail})` : key;
   }
 }
 
@@ -471,7 +477,7 @@ export function soundCheckLines(check: SoundCheck): string[] {
         `sound area ${partitionText(e.soundPartition)}, sounds ${e.found}, ` +
         `${e.wrong.length} of ${(SOUND_END - SOUND_START) / SECTOR} sectors differ`,
     ),
-    ...(check.refusal ? [`refused: ${check.refusal.message}`] : []),
+    ...(check.refusal ? [`refused: ${check.refusal.reason}`] : []),
   ];
 }
 
@@ -486,8 +492,17 @@ async function readHeader(ask: Ask, which: Which) {
   return { sector, names };
 }
 
-async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise<EarbudSounds> {
+/** How much of the reading is done, from 0 to 1. */
+type OnPart = (part: number) => void;
+
+async function inspectEarbud(
+  ask: Ask,
+  which: Which,
+  image: SoundImage,
+  onPart: OnPart = () => {},
+): Promise<EarbudSounds> {
   const { sector, names: header } = await readHeader(ask, which);
+  onPart(0.15);
   const info = await ask(
     buildRaceFrame(RACE_CMD.FOTA_GET_AE_INFO, new Uint8Array([0x01, 0xff])),
     { type: RACE_TYPE_INDICATION, timeoutMs: 3000 },
@@ -510,10 +525,11 @@ async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise
     updateState: state.length >= 5 && state[0] === 0 ? state[3] | (state[4] << 8) : null,
     hashFits: (await hashFlash(ask, HEADER_START, SECTOR)) === (await sha256(sector)),
   };
+  onPart(0.25);
   if ((await hashFlash(ask, SOUND_START, image.bytes.length)) === image.sha256) {
     return { ...facts, found: "present", wrong: [] };
   }
-  const wrong = await wrongSectors(ask, image);
+  const wrong = await wrongSectors(ask, image, (part) => onPart(0.25 + 0.75 * part));
   const lists = await soundLists((at) => readFlash(ask, SOUND_START + at, PAGE));
   const found = !lists
     ? "missing"
@@ -523,25 +539,33 @@ async function inspectEarbud(ask: Ask, which: Which, image: SoundImage): Promise
   return { ...facts, found, wrong };
 }
 
-async function wrongSectors(ask: Ask, image: SoundImage): Promise<number[]> {
+async function wrongSectors(ask: Ask, image: SoundImage, onPart?: OnPart): Promise<number[]> {
   const wrong: number[] = [];
   for (let i = 0; i < image.sectors.length; i++) {
     const got = await hashFlash(ask, SOUND_START + i * SECTOR, SECTOR);
     if (got !== image.sectors[i].sha256) wrong.push(i);
+    onPart?.((i + 1) / image.sectors.length);
   }
   return wrong;
 }
 
-async function inspectPair(pair: Record<Which, Ask>, image: SoundImage): Promise<SoundCheck> {
+async function inspectPair(
+  pair: Record<Which, Ask>,
+  image: SoundImage,
+  onPart?: (which: Which, part: number) => void,
+): Promise<SoundCheck> {
   const earbuds: EarbudSounds[] = [];
-  for (const which of BOTH) earbuds.push(await inspectEarbud(pair[which], which, image));
-  let refusal = earbuds.map(whyNot).find((r) => r !== null) ?? null;
-  // Left and right carry their side in flash. The same side twice means that one earbud
-  // answered for both, so nothing written to the other one could be checked.
-  if (!refusal && earbuds[0].side === earbuds[1].side) {
-    refusal = new SoundRestoreError("sounds.refuse.sides", {}, `both ${earbuds[0].side}`);
+  for (const which of BOTH) {
+    earbuds.push(await inspectEarbud(pair[which], which, image, (part) => onPart?.(which, part)));
   }
-  return { earbuds, refusal, complete: earbuds.every((e) => e.found === "present") };
+  // Left and right carry their side in flash. The same side twice means that one earbud answered
+  // for both. That comes before every other reason: nothing is known about the second one then,
+  // and nothing written to it could be checked.
+  const oneForBoth = earbuds[0].side === earbuds[1].side;
+  const refusal = oneForBoth
+    ? new SoundRestoreError("sounds.refuse.sides", {}, `both ${earbuds[0].side}`)
+    : (earbuds.map(whyNot).find((r) => r !== null) ?? null);
+  return { earbuds, refusal, complete: !oneForBoth && earbuds.every((e) => e.found === "present") };
 }
 
 export interface SoundOptions {
@@ -557,7 +581,12 @@ export async function checkSounds(
 ): Promise<SoundCheck> {
   const sounds = await openSoundImage(image);
   onProgress?.(progress("preflight", 1, say("sounds.checking")));
-  return inspectPair(await openPair(race, signal), sounds);
+  return inspectPair(await openPair(race, signal), sounds, (which, part) =>
+    onProgress?.({
+      ...progress("preflight", Math.floor((BOTH.indexOf(which) + part) * 50), say("sounds.checking")),
+      bud: which === "connected" ? 1 : 2,
+    }),
+  );
 }
 
 /** Read-only: what is in the sound area now, to save before a repair erases it. */

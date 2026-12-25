@@ -16,6 +16,8 @@ import { useId, useState, type ReactNode } from "react";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, ListCard, ListRow } from "../components/ui";
 import { useI18n } from "../i18n";
+import { ChimesOffer } from "../device/chimes/ChimesOffer";
+import { canCheckSounds } from "../device/pages";
 import { detectHostOs } from "../lib/connectGuidance";
 import { hasNewerIosUpdate } from "../lib/maxLayout";
 import type { CommunityFirmwareEntry } from "../lib/models";
@@ -125,6 +127,7 @@ function Recommended({
                   : "fw.status.noneBody",
           )}
         </p>
+        {canCheckSounds(session) && <ChimesOffer session={session} locked={locked} />}
       </section>
     );
   }

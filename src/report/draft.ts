@@ -36,7 +36,7 @@ export function startDraft(request: ReportOpenRequest | null): Draft {
   return {
     category:
       request?.category ?? REPORT_CATEGORIES.find((category) => category === saved.category) ?? null,
-    description: text(saved.description, REPORT_LIMITS.descriptionMax),
+    description: text(saved.description, REPORT_LIMITS.descriptionMax) || (request?.description ?? ""),
     contact: text(saved.contact, REPORT_LIMITS.contactMax),
     model: text(saved.model, 80),
     image: images.get(key) ?? null,
@@ -45,7 +45,9 @@ export function startDraft(request: ReportOpenRequest | null): Draft {
 
 export function saveDraft(request: ReportOpenRequest | null, draft: Draft | null): void {
   const key = keyFor(request);
-  const { image = null, ...written } = draft ?? {};
+  const { image = null, ...written }: Partial<Draft> = draft ?? {};
+  // Only what somebody wrote is kept. The words of a button would be wrong in the next report.
+  if (written.description === request?.description) delete written.description;
   if (image) images.set(key, image);
   else images.delete(key);
   try {

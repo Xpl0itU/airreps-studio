@@ -6,7 +6,7 @@ import { useMyReports } from "./myReports";
 import "./report.css";
 import { ReportForm } from "./ReportForm";
 import { SentView, type SentReport } from "./SentView";
-import { closeReport, type ReportOpenRequest } from "./store";
+import { closeReport, type ReportOpenRequest, type ReportUiState } from "./store";
 import { YourReports } from "./YourReports";
 
 /** The way into "Your reports", there once a report was sent from this browser. */
@@ -29,11 +29,11 @@ function YourReportsLink({ disabled, onClick }: { disabled: boolean; onClick: ()
   );
 }
 
-export function ReportPanel({ request }: { request: ReportOpenRequest | null }) {
+export function ReportPanel({ request, start }: { request: ReportOpenRequest | null; start: ReportUiState["view"] }) {
   const { t } = useI18n();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<"form" | "mine">("form");
+  const [view, setView] = useState(start);
   const [sent, setSent] = useState<SentReport | null>(null);
   /** What opened the dialog. It says nothing about a second report. */
   const [opening, setOpening] = useState(request);
@@ -57,6 +57,10 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
     requestAnimationFrame(() =>
       (panelRef.current?.querySelector<HTMLElement>(selector) ?? panelRef.current)?.focus(),
     );
+  const openMine = () => {
+    setView("mine");
+    focusOn(".report-body");
+  };
   const backToForm = () => {
     setView("form");
     focusOn(".report-mine-link");
@@ -68,8 +72,10 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
   };
 
   const mine = view === "mine";
+  /** "Your reports" was opened from the form, and leads back there. */
+  const overForm = mine && start === "form";
   // Escape and the browser's Back button leave "Your reports" first, like the arrow does.
-  useDialog(panelRef, true, mine ? backToForm : close);
+  useDialog(panelRef, true, overForm ? backToForm : close);
   const title = mine
     ? "reports2.mine.title"
     : sent
@@ -89,7 +95,7 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
         className="report-panel"
       >
         <div className="report-head">
-          {mine && (
+          {overForm && (
             <button
               type="button"
               className="icon-btn !size-10 -ms-2 flex-none"
@@ -115,10 +121,10 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
 
         {mine && <YourReports />}
         {!mine && sent && <SentView sent={sent} onAnother={reportAnother} onClose={closeReport} />}
-        {!sent && (
+        {!sent && start === "form" && (
           // Hidden, not removed, behind "Your reports": a chosen image would be lost.
           <div className={mine ? "hidden" : "flex min-h-0 flex-1 flex-col"}>
-            <YourReportsLink disabled={sending} onClick={() => setView("mine")} />
+            <YourReportsLink disabled={sending} onClick={openMine} />
             <ReportForm request={opening} onSending={setSending} onSent={setSent} onClose={closeReport} />
           </div>
         )}

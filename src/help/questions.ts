@@ -1,5 +1,7 @@
+import { canCheckSounds } from "../device/pages";
 import type { MessageKey } from "../i18n";
 import type { Place } from "../navigation";
+import type { Session } from "../session";
 import type { GoalId } from "./goals";
 
 /** Where an answer leads: a place in Studio, a goal that may need a connection first, or the report form. */
@@ -13,6 +15,8 @@ export interface Entry {
   /** Where an iPhone or iPad needs other advice. */
   answerIos?: MessageKey;
   action?: Action;
+  /** Something only some earbuds have. Shown when such a pair is connected. */
+  onlyFor?: (session: Session | null) => boolean;
 }
 
 const page = (section: string): Place => ({ tab: "help", section });
@@ -59,6 +63,13 @@ export const PROBLEMS: readonly Entry[] = [
   },
   { id: "side", title: "help.p.side", answer: "help.p.sideA", action: { label: "help.do.soundCheck", goal: "broken" } },
   {
+    id: "chimes",
+    title: "sounds.check.help",
+    answer: "sounds.check.helpAnswer",
+    action: { label: "sounds.check.open", place: { tab: "identity", section: "chimes" } },
+    onlyFor: canCheckSounds,
+  },
+  {
     id: "battery",
     title: "help.p.battery",
     answer: "help.p.batteryA",
@@ -80,3 +91,7 @@ export const PROBLEMS: readonly Entry[] = [
   UNKNOWN,
   { id: "other", title: "help.p.other", answer: "help.p.otherA", action: REPORT },
 ];
+
+/** What can be wrong with this pair. Without one, only what can be wrong with any. */
+export const problemsFor = (session: Session | null): readonly Entry[] =>
+  PROBLEMS.filter(({ onlyFor }) => !onlyFor || onlyFor(session));

@@ -30,8 +30,8 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
 
   "report.contactLabel": "怎么联系你？",
   "report.optional": "选填",
-  "report.contactPlaceholder": "Discord 或 Reddit 用户名",
-  "report.contactHint": "需要回复时再填写，留空即为匿名。",
+  "report.contactPlaceholder": "GitHub、Discord 或 Reddit 用户名",
+  "report.contactHint": "想收到私信时再填写，留空即为匿名。",
 
   "report.includedTitle": "随反馈一起发送",
   "report.includedHint": "Studio 的版本、你的浏览器、最近的操作步骤和错误信息。连接耳机时，还包括型号、固件、电量和设置。",
@@ -90,7 +90,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.idLabel": "你的反馈编号",
   "report.copyId": "复制编号",
   "report.idCopied": "已复制",
-  "report.sentNoReply": "我们无法在 Studio 里回复。如果你留了用户名，我们可能会在那里联系你。",
+  "report.sentNoReply": "发私信需要用户名。如果你留了用户名，我们可能会在那里联系你。",
   "report.sentKept": "私密保存 {days} 天",
   "report.done": "完成",
   "report.another": "再反馈一个问题",

@@ -15,11 +15,21 @@ import { useSessionBattery, type SessionBattery } from "./battery";
 import { BatteryPage } from "./BatteryPage";
 import { CheckupPage } from "./checkup/CheckupPage";
 import { useCheckup, useCheckupState } from "./checkup/store";
+import { useChimeCheck } from "./chimes/check";
+import { ChimesPage } from "./chimes/ChimesPage";
+import { rowStateOf } from "./chimes/verdict";
 import { DetailsPage } from "./DetailsPage";
 import { useStoredName } from "./identityWrites";
 import { isUnknownModel, modelLabel } from "./modelLabel";
 import { NamePage } from "./NamePage";
-import { DEVICE_PAGES, devicePageGroups, iphoneCheckProject, readDevicePage, type DevicePageId } from "./pages";
+import {
+  DEVICE_PAGES,
+  canCheckSounds,
+  devicePageGroups,
+  iphoneCheckProject,
+  readDevicePage,
+  type DevicePageId,
+} from "./pages";
 import { MAKER_KEYS } from "./qcCardContent";
 import { RestoreIdentityNotice } from "./RestoreIdentityNotice";
 import { SerialPage } from "./SerialPage";
@@ -115,12 +125,14 @@ function PageList({
   const identityCheck = useIdentityCheck(session.id);
   const checkup = useCheckupState(session);
   const verdict = useCheckup(session);
+  const chimes = rowStateOf(useChimeCheck(session));
   const duration = useFormatDuration();
   /** What is worth seeing before the page is opened. */
   const state: Partial<Record<DevicePageId, string>> = {
     name: name ?? undefined,
     iphone: iphoneRowState(session, identityCheck, t),
     check: checkup && !verdict ? t("device.check.open") : undefined,
+    chimes: chimes ? t(chimes) : undefined,
   };
   /** The time left says more than what the page is about, as soon as it is known. */
   const left = estimate && !charging ? t("battHist.left", { time: duration(estimate.hoursLeft) }) : null;
@@ -186,6 +198,8 @@ function PageContent({
     }
     case "check":
       return <CheckupPage session={session} points={battery.points} />;
+    case "chimes":
+      return canCheckSounds(session) ? <ChimesPage session={session} /> : null;
     case "backup":
       return <SettingsBackupCard />;
     case "battery":

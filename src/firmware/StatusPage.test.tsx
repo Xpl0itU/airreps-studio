@@ -72,6 +72,16 @@ describe("865.10, a number that official and early community builds share", () =
   });
 });
 
+describe("earbuds that lose their sounds to an update", () => {
+  it("are told why there is none, and only an S52 is offered the check for its chimes", async () => {
+    for (const board of [52, 25, 30, 32, 400, 410]) {
+      const html = page(await earbuds({ firmwareVersion: `130.6.${board}.3`, fotaCompany: null }));
+      expect(html, `S${board}`).toContain(en["firmware.officialWipesSounds"]);
+      expect(html.includes(en["sounds.check.open"]), `S${board}`).toBe(board === 52);
+    }
+  });
+});
+
 describe("the way to an update", () => {
   it("promises a copy of the settings only when Studio can keep one", async () => {
     const withSerial = await earbuds({ serial: "TESTSERIAL01" });
