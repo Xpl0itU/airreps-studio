@@ -253,7 +253,7 @@ export const ZH: Record<MessageKey, string> = {
   // Brave：默认禁用 Web Bluetooth
   "guide.braveTitle": "Brave 关闭了 Web Bluetooth",
   "guide.braveSummary": "Brave 默认关闭 Web Bluetooth，因此设备列表无法打开。你的耳机没有问题。开启方法：",
-  "guide.braveProactiveSummary": "Brave 默认关闭 Web Bluetooth，因此本页现在无法使用蓝牙。请在连接前开启：",
+  "guide.braveProactiveSummary": "Brave 默认关闭 Web Bluetooth，因此本页现在无法使用蓝牙。请在连接前开启 Web Bluetooth：",
   "guide.braveStep1": "点按“复制地址”，打开新标签页并粘贴：{flag}",
   "guide.braveStep2": "将“Web Bluetooth API”设为“Enabled”，然后点按“Relaunch”。",
   "guide.braveStep3": "回到本页，重新连接。",
@@ -311,7 +311,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.popupTitle": "iPhone 弹窗",
   "controls.popupIgnoredToast": "弹窗设置未更改",
   "controls.popupRejectedTitle": "耳机保留了原来的设置",
-  "controls.popupUnpatchedBody": "“固件”中的推荐版本可以保留这项设置。",
+  "controls.popupUnpatchedBody": "“固件”中的推荐版本可以保留你的选择。",
 
   "controls.noiseControl": "噪声控制",
   "controls.noiseControlMode": "降噪模式",
@@ -588,7 +588,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.rec.model": "型号代码",
   "identity.check.rec.maker": "厂商名称",
   "identity.check.rec.build": "构建编号",
-  "identity.check.rec.extra": "附加值，用途未知",
+  "identity.check.rec.extra": "用途未知的附加值",
   "identity.check.cellBytes": "{n} 字节",
   "identity.check.cellStored": "已存储",
   "identity.check.cellMissing": "缺失",
@@ -672,7 +672,7 @@ export const ZH: Record<MessageKey, string> = {
   "lab.dumpSideNotLinked": "{side}：未互连。请重新连接头戴耳机，或不选这一侧。",
   "lab.dumpDoneBoth": "已保存两侧耳罩，用时 {sec} 秒",
   "lab.nvkeyTitle": "NVKEY 查看和写入",
-  "lab.nvkeyAirohaOnly": "此功能仅适用于悦虎耳机。你的耳机使用其他芯片：{chip}。",
+  "lab.nvkeyAirohaOnly": "此功能仅适用于悦虎耳机。你的耳机来自其他厂商：{maker}。",
   "lab.qkSerial": "序列号",
   "lab.qkFwVersion": "固件版本",
   "lab.qkAacCodec": "AAC 编码",
@@ -731,7 +731,7 @@ export const ZH: Record<MessageKey, string> = {
   "huilianFota.colLength": "长度",
   "huilianFota.versionMismatch": "左右两只耳机的版本不同。只更新了其中一只时，这是正常的。请为另一只耳机安装相同的版本。",
   "huilianFota.ackBody":
-    "我了解更新慧联耳机是实验性功能，风险高于更新悦虎耳机。文件错误或更新中断，可能让我的耳机彻底无法使用。我会把两只耳机放在充电盒外。如果第二只耳机还需要更新，我会重新连接。",
+    "我了解更新慧联耳机是实验性功能，风险高于更新悦虎耳机。文件错误或更新中断，可能让我的耳机彻底无法使用。除非 Studio 另有提示，我会把两只耳机放在充电盒外。如果第二只耳机还需要更新，我会重新连接。",
 
   // Firmware: HR earbuds
   "hrFota.swappedWarn": "两个文件的名称看起来左右颠倒了。",
@@ -803,7 +803,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.projectMismatch": "此文件适用于其他型号。不能安装到你的耳机上。",
   "firmware.ackText": "我了解安装固件的风险由我自行承担，社区修改过的固件尤其如此。更新完成前，我会把耳机放在充电盒外，并保持本页打开。",
   "firmware.testerAck": "我了解这是实验版，还没有人在真实耳机上试过。我愿意测试它。",
-  "firmware.testerAckOne": "我了解这是实验版，目前只有几副真实耳机在运行它。我愿意测试它。",
+  "firmware.testerAckOne": "我了解这是实验版，目前只有一两位用户反馈过它在真实耳机上的情况。我愿意测试它。",
   "firmware.testerAckMax": "我了解这是实验版，还没有人在真实的头戴耳机上试过，而且如果更新失败，Max 无法恢复。我愿意测试它。",
   "firmware.testerAckMaxFew": "我了解这是实验版，目前只有两副真实的头戴耳机在运行它，而且如果更新失败，Max 无法恢复。我愿意测试它。",
   "firmware.testerVersionChange":
@@ -835,7 +835,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateTesterVersionOnly": "此测试版只能安装到已经运行 {version} 的耳机上。",
   "firmware.gateTesterVersionMax":
     "此测试版只适用于 {version}，而这副头戴耳机运行 {current}。请只使用为你的版本制作的测试版。不要只为了这次测试而安装其他版本。",
-  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择。",
+  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择此测试版。",
   "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为你的型号选择其他版本。",
   "firmware.gateBleIos": "iPhone 和 iPad 无法更新耳机，因为连接可能会中途断开。请在电脑上使用 Chrome 或 Edge，或在安卓手机上使用 Chrome。",
   "firmware.checkTransport": "这种连接支持更新",
@@ -930,7 +930,7 @@ export const ZH: Record<MessageKey, string> = {
   "backup.exportBtn": "保存到文件",
   "backup.exportSuccess": "备份已保存",
   "backup.exportFailed": "备份没有保存",
-  "backup.restoreFailed": "设置没有载入",
+  "backup.restoreFailed": "设置没有全部恢复",
   "backup.loadedMeta": "保存于 {date} · 设置：{settings} · 已保存的声音：{eqSlots}",
   "backup.restoreNameOption": "同时恢复名称“{name}”",
   "backup.restoreBtn": "写入耳机",
@@ -974,6 +974,7 @@ export const ZH: Record<MessageKey, string> = {
   "bt.idAncEq": "降噪 EQ",
   "bt.idDrc": "动态范围控制",
   "bt.idDualBudOta": "同时更新两只耳机",
+  "bt.idUpdateWay": "更新方式",
   "bt.idSingleBudOta": "只更新一只耳机",
   "bt.idTwsLink": "耳机之间的互连",
   "bt.idDocsLink": "中科蓝讯协议说明",

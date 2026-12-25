@@ -70,7 +70,7 @@ export const DEVICE_EN = {
   "identity.oldSerial": "The old serial number was {serial}.",
   "identity.oldSerialLabel": "Old serial number",
   "identity.driftSerial": "The serial number was {serial}.",
-  "identity.putBack": "Restore them",
+  "identity.putBack": "Restore",
   "identity.hrSerialFailed": "Not saved: {label}",
   "identity.nameUnansweredTitle": "The earbuds did not answer",
   "identity.nameUnansweredBody": "The new name was sent. Connect again to see if “{name}” was saved.",
@@ -87,8 +87,10 @@ export const DEVICE_EN = {
   "identity.repair.needsBoth":
     "Both earbuds have to be connected for this. Take both out of the case and try again. Nothing was changed.",
   "identity.repair.alreadyOn": "Apple mode is already on for both earbuds.",
-  "identity.repair.otherGaps": "Something else is missing or unreadable too, so this would not help. Nothing was changed.",
-  "identity.repair.otherFirmware": "The other earbud runs different firmware. Install ULTRA v1.7.0 on both earbuds first. Nothing was changed.",
+  "identity.repair.otherGaps":
+    "Something else is missing, too long or unreadable, so this would not help. Nothing was changed.",
+  "identity.repair.otherFirmware":
+    "The other earbud runs different firmware. Install ULTRA v1.7.0 or newer on both earbuds first. Nothing was changed.",
   "identity.repair.noVersion": "The other earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",
   "identity.repair.refused": "The connected earbud refused the change.",
   "identity.repair.partnerGone":
@@ -100,7 +102,8 @@ export const DEVICE_EN = {
   "identity.repair.halfBody": "It is still off on the other earbud.",
   "identity.repair.halfSwitchOn": "Turn it on for the other one too",
   "identity.repair.maybeTitle": "Apple mode may be on for one earbud only",
-  "identity.repair.maybeBody": "Studio could not read both earbuds after the change. Take both out of the case and check again.",
+  "identity.repair.maybeBody":
+    "Studio could not read one or both earbuds after the change. Take both out of the case and check again.",
   "identity.repair.halfUndo": "“Undo” turns Apple mode off again where Studio turned it on.",
   "identity.repair.undone": "Undone. Apple mode is off again, as it was before.",
   "identity.repair.undoFailed":
@@ -277,7 +280,8 @@ export const DEVICE_EN = {
   "check.q.pairAgainBody":
     "Forget the earbuds in the Bluetooth settings of your phone. Put them in the case for 10 seconds, pair them again and listen for a while.",
   "check.q.charge": "Do both earbuds charge fully?",
-  "check.q.chargeBody": "Leave them in the case overnight and look at the battery level right after you take them out. Which one is full?",
+  "check.q.chargeBody":
+    "Leave them in the case overnight and look at the battery level right after you take them out. Which side is full?",
   "check.q.contacts": "Clean the charging contacts",
   "check.q.contactsBody": "Wipe the metal contacts on the earbud and deep inside the case with a dry cotton bud. Charge again. Does it charge now?",
   "check.q.runtime": "How long do they play after a full charge?",
@@ -323,7 +327,7 @@ export const DEVICE_EN = {
   "check.a.otherPhoneNo": "No, only with this one",
   "check.a.otherPhoneYes": "Yes, there too",
   "check.a.otherPhoneUnknown": "I can’t try that now",
-  "check.a.chargeUnknown": "I don’t know yet",
+  "check.a.chargeUnknown": "Neither, or I don’t know yet",
   "check.a.runtimeNormal": "3 hours or more, both about the same",
   "check.a.runtimeLeft": "The left one is empty an hour or more before the right",
   "check.a.runtimeRight": "The right one is empty an hour or more before the left",
@@ -400,7 +404,7 @@ export const DEVICE_EN = {
   "check.f.chargeFirstBody": "Leave both in the case until they are full, with the case connected to power. Then run this check again. An empty earbud looks just like a broken one.",
   "check.f.swapped": "Left and right are swapped",
   "check.f.swappedBody":
-    "Look for the small L and R on the stems. Is each earbud in the right ear? Then pair them again, so your phone knows which one is which.",
+    "Look for the small L and R on the stems. If each earbud is in the correct ear, pair them again, so your phone knows which one is which.",
   "check.f.fit": "It is the fit, not a fault",
   "check.f.fitBody":
     "The quiet sound did not move along when you swapped the earbuds. Try another ear tip size on that side, and clean the ear tips.",
@@ -411,9 +415,9 @@ export const DEVICE_EN = {
   "check.f.cleanedBody": "Cleaning helped. Brush the mesh now and then with a dry, soft brush, and never use liquid.",
   "check.f.volume": "The sound is too loud for the earbuds",
   "check.f.volumeBody": "When both sides rattle, the volume or a strong bass setting is usually the reason. Turn the volume down, set the equalizer to flat and listen again.",
-  "check.f.tips": "The ear tips do not close well",
+  "check.f.tips": "The ear tips do not seal well",
   "check.f.tipsBody":
-    "The bass got stronger when you pressed the earbuds in. If the ear tips do not close well, bass and noise cancelling are weak. Try the next bigger size.",
+    "The bass got stronger when you pressed the earbuds in. If the ear tips do not seal well, bass and noise cancelling are weak. Try the next bigger size.",
   "check.f.restarted": "A rest in the case fixed it",
   "check.f.restartedBody": "Both sides answer again. If it happens often, run this check again.",
   "check.f.phone": "It is the phone or computer",
@@ -492,7 +496,7 @@ export const DEVICE_EN = {
   "check.v.different": "Different",
   "check.v.sides": "Left {left}, right {right}",
   "check.v.perHour": "{rate}% an hour",
-  "check.v.fixed": "Fixed",
+  "check.v.fixed": "Fixed mode",
   "check.v.notFixed": "Off or following the head",
   "check.v.on": "On",
   "check.v.off": "Off",
@@ -561,7 +565,8 @@ export const DEVICE_EN = {
   "lab.dump.customDesc": "Any range on 256-byte steps, up to 16 MB.",
   "lab.dump.regionSec": "{start} · {size} · about {n} s",
   "lab.dump.regionMin": "{start} · {size} · about {n} min",
-  "lab.dump.earlierPair": "This was read from {version} before that connection ended.",
+  "lab.dump.earlierPair":
+    "This was read during an earlier connection, from earbuds with version {version}.",
   "lab.dumpBtnPlain": "Save to a file",
   "lab.dumpCompleteBody": "You will find the file with your other downloads.",
   "lab.leave.title": "Stop reading the firmware?",

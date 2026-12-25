@@ -67,7 +67,7 @@ export const REPORTS2_EN = {
 
   "reports2.known.mac.title": "On a Mac, connect with the Bridge",
   "reports2.known.mac.body":
-    "With many earbuds, macOS does not let the browser open the right Bluetooth channel. They are then missing from the list or never answer. The Bridge is a small helper program on your Mac that gets around that.",
+    "With many of these earbuds, macOS does not let the browser open the right Bluetooth channel. They are then missing from the list or never answer. The Bridge is a small helper program on your Mac that gets around that.",
   "reports2.known.mac.step": "Go to “Connect”. Studio shows you how to start the Bridge.",
 
   "reports2.known.silent.title": "The connection opened, but nothing answered",
@@ -102,7 +102,7 @@ export const REPORTS2_EN = {
   "reports2.known.refused.body":
     "Studio itself is connected right now. iPhones with iOS 26 and 27 refuse some firmware versions of these replicas. Pairing again or a reset doesn’t change that.",
   "reports2.known.refused.lookUp":
-    "Studio has an answer for your exact version: a fix, a test build, an update from the maker, or nothing yet.",
+    "Studio can tell you what there is for your exact version: a fix, a test build, an update from the maker, or nothing yet.",
 
   "reports2.known.appleMode.title": "Apple mode is off on your earbuds",
   "reports2.known.appleMode.body":
@@ -140,7 +140,7 @@ export const REPORTS2_EN = {
   "reports2.mine.title": "Your reports",
   "reports2.mine.open": "See what became of them",
   "reports2.mine.news": "There is news",
-  "reports2.mine.new": "New",
+  "reports2.mine.new": "News",
   "reports2.mine.newsButton": "Report a problem. There is news about a report you sent.",
   "reports2.mine.intro": "Sent from this browser in the last {days} days.",
   "reports2.mine.checking": "Checking for news…",

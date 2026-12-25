@@ -66,7 +66,7 @@ export function testedRows(
   }
   if (READ_STAGES[chipset].includes("battery")) {
     const { left, right } = facts.level;
-    const percent = (n: number | null) => (n === null ? "–" : `${n}\u00a0%`);
+    const percent = (n: number | null) => (n === null ? "–" : `${n}%`);
     read(
       "check.t.level",
       left === null && right === null

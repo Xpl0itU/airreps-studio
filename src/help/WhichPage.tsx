@@ -7,7 +7,7 @@ import { updateWipesSounds } from "../lib/fota";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx, withGap } from "../util";
-import { SESSION_CHIPSET, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { SESSION_CHIPSET, buildLabel, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { iosVerdict } from "./iosPairing";
 import { verdictTitle } from "./IosAnswer";
 import { useLookup } from "./lookup";
@@ -75,12 +75,12 @@ function pairingLines(t: T, s: Subject): BuildLine[] {
 }
 
 /** Community builds, finished ones first. The same pack for two product codes counts once. */
-function buildLines(s: Subject): BuildLine[] {
+function buildLines(t: T, s: Subject): BuildLine[] {
   const offered = buildsFor(s).filter((f) => !isFallback(f));
   const rank = (state: BuildState | null) => ["recommended", null, "experimental", "test", "held"].indexOf(state);
   const lines = [
-    ...offered.map((f) => ({ name: buildName(f), state: stateOf(f) })),
-    ...heldBackFor(s).map((f) => ({ name: buildName(f), state: "held" as const })),
+    ...offered.map((f) => ({ name: buildLabel(t, buildName(f)), state: stateOf(f) })),
+    ...heldBackFor(s).map((f) => ({ name: buildLabel(t, buildName(f)), state: "held" as const })),
   ];
   return lines
     .filter((l, i) => lines.findIndex((o) => o.name === l.name && o.state === l.state) === i)
@@ -89,7 +89,7 @@ function buildLines(s: Subject): BuildLine[] {
 
 function Builds({ subject, live }: { subject: Subject; live: boolean }) {
   const { t } = useI18n();
-  const lines = [...pairingLines(t, subject), ...buildLines(subject)];
+  const lines = [...pairingLines(t, subject), ...buildLines(t, subject)];
   if (lines.length === 0) {
     let why: MessageKey = "help.which.noBuilds";
     if (updateWipesSounds(subject.board)) why = "firmware.officialWipesSounds";

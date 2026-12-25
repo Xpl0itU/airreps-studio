@@ -250,7 +250,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
             <span className="flex-none">{t("sound.hearing.amount")}</span>
             <RangeSlider
               label={t("sound.hearing.amount")}
-              valueText={`${Math.round(amount * 100)} %`}
+              valueText={`${Math.round(amount * 100)}%`}
               min={0}
               max={100}
               step={5}

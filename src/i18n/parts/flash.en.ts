@@ -84,7 +84,7 @@ export const FLASH_EN = {
     "Installing. The earbuds restart on their own. Keep them out of the case.",
   "flash.installing.headset": "Installing. The headset restarts on its own.",
   "flash.installingFor":
-    "Installing for {seconds} s. The earbuds finish and restart on their own. Keep them out of the case.",
+    "Installing, {seconds} s so far. The earbuds finish and restart on their own. Keep them out of the case.",
   "flash.done.both": "The earbuds accepted the update and restarted.",
   "flash.done.headset": "The headset accepted the update and restarted.",
   "flash.doneUnconfirmed.both":
@@ -194,7 +194,7 @@ export const FLASH_EN = {
   "flash.file.notAPair":
     "These two files are not a left and a right file of the same version. Nothing was written.",
   "flash.model.bothUnknown":
-    "Neither the earbuds nor this file say which model they are for. So Studio cannot check that they belong together. Nothing was written.",
+    "Neither the earbuds nor this file name a model. So Studio cannot check that they belong together. Nothing was written.",
   "flash.model.deviceUnknown":
     "The earbuds did not report their model. So Studio cannot confirm that this file for {file} is for them. Nothing was written.",
   "flash.model.fileUnknown":
@@ -253,9 +253,9 @@ export const FLASH_EN = {
   "flash.commit.noRestartUnconfirmed.headset":
     "The install was started, but the headset did not restart within 10 minutes, and nothing confirmed it. Connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck":
-    "The install did not start within 10 minutes. Studio cannot tell whether it began. Leave both earbuds out of the case and connect again. Check the installed version before you do anything else.",
+    "10 minutes passed without a sign that the install started, so Studio cannot tell whether it did. Leave both earbuds out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck.headset":
-    "The install did not start within 10 minutes. Studio cannot tell whether it began. Connect again and check the installed version before you do anything else.",
+    "10 minutes passed without a sign that the install started, so Studio cannot tell whether it did. Connect again and check the installed version before you do anything else.",
 
   // HR earbuds: does this file belong on this board?
   "flash.hr.notSupported":
@@ -267,7 +267,7 @@ export const FLASH_EN = {
   "flash.hr.tigerBuilder":
     "This is TigerBuilder firmware ({file}). It is not made for HR earbuds and would leave them unusable.",
   "flash.hr.otherChip":
-    "This firmware is made for the {fileChip} chip, but your earbuds have {earbudChip}. Choose a version for your model.",
+    "This firmware is made for the {fileChip} chip, but your earbuds have the {earbudChip} chip. Choose a version for your model.",
   "flash.hr.otherFamily":
     "This file is {build}, made for the board {fileBoard}. Your earbuds have a different kind of board ({earbudBoard}). It cannot be installed on them.",
   "flash.hr.twoBoards":
@@ -342,13 +342,13 @@ export const FLASH_EN = {
   "flash.hl.otherDevice":
     "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
   "flash.hl.finishLow":
-    "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case. The one whose update was interrupted may not start again after that. If you charge them, take both out afterwards, connect again and install the same file again. If that earbud no longer answers, report the problem.",
+    "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case. Once in the case, the one whose update was interrupted may not start again. If you charge them, take both out afterwards, connect again and install the same file again. If that earbud no longer answers, report the problem.",
   "flash.hl.otherLow.left":
-    "The left earbud answered, but the interrupted update is on the right one. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, connect again and start again.",
+    "The left earbud answered, but the interrupted update is on the right one. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out and connect again. Then take the left one out too and start again.",
   "flash.hl.otherLow.right":
-    "The right earbud answered, but the interrupted update is on the left one. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, connect again and start again.",
+    "The right earbud answered, but the interrupted update is on the left one. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out and connect again. Then take the right one out too and start again.",
   "flash.hl.otherLow.connected":
-    "An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, connect again and start again.",
+    "An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out and connect again. Then take the first one out too and start again.",
   "flash.hl.missing.left":
     "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
   "flash.hl.missing.right":

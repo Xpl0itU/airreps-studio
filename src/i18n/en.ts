@@ -326,7 +326,7 @@ export const EN = {
   "guide.braveSummary":
     "Brave turns Web Bluetooth off, so the device list cannot open. Your earbuds are fine. To turn it on:",
   "guide.braveProactiveSummary":
-    "Brave turns Web Bluetooth off, so this page cannot use Bluetooth right now. Turn it on before you connect:",
+    "Brave turns Web Bluetooth off, so this page cannot use Bluetooth right now. Turn on Web Bluetooth before you connect:",
   "guide.braveStep1": "Press “Copy address”, open a new tab and paste it: {flag}",
   "guide.braveStep2": "Set “Web Bluetooth API” to “Enabled”, then press “Relaunch”.",
   "guide.braveStep3": "Come back to this page and connect again.",
@@ -386,12 +386,12 @@ export const EN = {
   "controls.transparency": "Transparency",
   "controls.adaptive": "Adaptive",
   "controls.wind": "Wind",
-  "controls.windHint": "Wind mode works without noise cancelling.",
+  "controls.windHint": "There is no noise cancelling in wind mode.",
 
   "controls.popupTitle": "iPhone popup",
   "controls.popupIgnoredToast": "The popup setting did not change",
   "controls.popupRejectedTitle": "The earbuds kept the old setting",
-  "controls.popupUnpatchedBody": "The recommended version under Firmware keeps it.",
+  "controls.popupUnpatchedBody": "The recommended version under Firmware keeps what you choose.",
 
   "controls.noiseControl": "Noise control",
   "controls.noiseControlMode": "Noise mode",
@@ -438,9 +438,11 @@ export const EN = {
     "The earbuds stay connected to two devices, for example your phone and your laptop. This is not Apple’s automatic switching.",
   "controls.empAlwaysOn": "Always on",
   "controls.empBuiltInNotice": "This firmware always allows two or three devices at once. To add one, pair the earbuds in the Bluetooth settings of that device.",
-  "controls.switchingSetupDesc": "One press turns on two devices at once and lets the earbuds switch by themselves.",
+  "controls.switchingSetupDesc":
+    "One press turns on “Two devices at once” and lets the earbuds switch by themselves.",
   "controls.setUpSwitching": "Turn both on",
-  "controls.empUnknownNotice": "This firmware does not say whether it can stay connected to two devices. The Bluetooth settings of your devices show which ones are connected.",
+  "controls.empUnknownNotice":
+    "This firmware does not say whether your earbuds can stay connected to two devices. The Bluetooth settings of your devices show which ones are connected.",
   "controls.switchingMode": "Switching between devices",
   "controls.smartEmp": "By itself",
   "controls.normalEmp": "After a pause",
@@ -475,7 +477,7 @@ export const EN = {
   "controls.gameMode": "Game mode",
   "controls.gameModeDesc": "Less delay between picture and sound.",
   "controls.inEarDetection": "Pause when removed",
-  "controls.inEarDetectionDesc": "The music stops when you take an earbud out.",
+  "controls.inEarDetectionDesc": "The music pauses when you take an earbud out.",
   "controls.heySiri": "Hey Siri",
   "controls.heySiriDesc": "The earbuds listen for “Hey Siri”.",
   "controls.caseChime": "Case sounds",
@@ -591,7 +593,7 @@ export const EN = {
   "dsp.chimeLoud": "Loud",
   "dsp.chimeFailed": "The chime volume was not saved",
   "dsp.fitTitle": "Ear tip fit test",
-  "dsp.fitDesc": "Checks whether the ear tips close well. Wear both earbuds.",
+  "dsp.fitDesc": "Checks whether the ear tips seal well. Wear both earbuds.",
   "dsp.testingSeal": "Testing the fit…",
   "dsp.runFitTest": "Start the fit test",
   "dsp.fitExperimental":
@@ -694,12 +696,12 @@ export const EN = {
   "identity.check.colPartner": "Other earbud",
   "identity.check.rec.mode": "Apple mode",
   "identity.check.rec.serial": "Serial number",
-  "identity.check.rec.serialLeft": "Serial number, left",
-  "identity.check.rec.serialRight": "Serial number, right",
+  "identity.check.rec.serialLeft": "Left serial number",
+  "identity.check.rec.serialRight": "Right serial number",
   "identity.check.rec.model": "Model number",
   "identity.check.rec.maker": "Maker name",
   "identity.check.rec.build": "Build number",
-  "identity.check.rec.extra": "Extra value, purpose unknown",
+  "identity.check.rec.extra": "Extra value with unknown purpose",
   "identity.check.cellBytes": "Bytes: {n}",
   "identity.check.cellStored": "Stored",
   "identity.check.cellMissing": "Missing",
@@ -799,7 +801,7 @@ export const EN = {
   "lab.dumpDoneBoth": "Both cups saved in {sec} s",
   "lab.nvkeyTitle": "NVKEY inspector",
   "lab.nvkeyAirohaOnly":
-    "This works with TigerBuilder earbuds only. Yours have another chip: {chip}.",
+    "This works with TigerBuilder earbuds only. Yours have another maker: {maker}.",
   "lab.qkSerial": "Serial number",
   "lab.qkFwVersion": "Firmware version",
   "lab.qkAacCodec": "AAC codec",
@@ -871,7 +873,7 @@ export const EN = {
   "huilianFota.versionMismatch":
     "The left and the right earbud have different versions. That is normal while only one of them is updated. Install the same version on the other earbud too.",
   "huilianFota.ackBody":
-    "I understand that updating Huilian earbuds is experimental and riskier than updating TigerBuilder earbuds. A wrong file or an interrupted update can break my earbuds for good. I keep both earbuds out of the case, and I connect again if the second earbud still needs its update.",
+    "I understand that updating Huilian earbuds is experimental and riskier than updating TigerBuilder earbuds. A wrong file or an interrupted update can break my earbuds for good. I keep both earbuds out of the case unless Studio tells me otherwise, and I connect again if the second earbud still needs its update.",
 
   // Firmware: HR earbuds
   "hrFota.swappedWarn": "The names of the two files look swapped.",
@@ -898,7 +900,7 @@ export const EN = {
   "hrFota.boardOtherBoardUnknown":
     "This version is made for board {pkgBoard}. Your earbuds did not report which board they have.",
   "hrFota.boardUnlisted":
-    "Studio’s list has no such file for your board ({board}). Studio cannot read from an HR file which board it is made for.",
+    "This file is not in Studio’s list for your board ({board}). Studio cannot read from an HR file which board it is made for.",
   "hrFota.boardNothingKnown":
     "Your earbuds did not report a board, and this file is not in Studio’s list. So nothing shows that the two belong together.",
   "hrFota.boardConfirmRisk":
@@ -924,7 +926,7 @@ export const EN = {
   "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets the case state. Putting the headset in its Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
+    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After installing it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets what the headset knows about its Smart Case. Putting it in the Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
   "firmware.advisoryEmulationOnly":
     "Only tested in a simulation on a computer. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -948,7 +950,7 @@ export const EN = {
   "firmware.advisoryTesterMaxFew":
     "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterRough":
-    "Experimental: only three real pairs run this version so far. Both of their owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
+    "Experimental: only three real pairs, from two owners, run this version so far. Both owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Good to know before you install it",
   "firmware.auditionChimes": "Listen to the chimes",
   "firmware.useDemoPkg": "Use a demo file",
@@ -967,7 +969,7 @@ export const EN = {
   "firmware.testerAck":
     "I understand that this is an experimental version and that nobody has tried it on real earbuds. I want to test it.",
   "firmware.testerAckOne":
-    "I understand that this is an experimental version and that only a few real pairs run it so far. I want to test it.",
+    "I understand that this is an experimental version and that so far only one or two owners have said how it works on real earbuds. I want to test it.",
   "firmware.testerAckMax":
     "I understand that this is an experimental version, that nobody has tried it on a real headset, and that a Max can’t be recovered if the update fails. I want to test it.",
   "firmware.testerAckMaxFew":
@@ -1013,7 +1015,7 @@ export const EN = {
   "firmware.gateTesterVersionMax":
     "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
   "firmware.gateTesterUnread":
-    "Studio could not read which version the earbuds run. Connect again, then choose it once more.",
+    "Studio could not read which version the earbuds run. Connect again, then choose the test build once more.",
   "firmware.gateWithheldBuild":
     "This version is not confirmed on real earbuds yet, so Studio does not install it. Choose another version for your model.",
   "firmware.gateBleIos":
@@ -1059,7 +1061,7 @@ export const EN = {
   "firmware.maxOverrideCheckRunning":
     "Wait until the iPhone check is finished. Then check the memory layout.",
   "firmware.maxCandidateTitle": "{project} {version} with the pairing fix for iOS 27",
-  "firmware.maxCandidateBadge": "Checked before installing",
+  "firmware.maxCandidateBadge": "Check before installing",
   "firmware.maxCandidateIntro":
     "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 5 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
   "firmware.maxCandidateStep3": "3. Download the fix for iOS 27",
@@ -1071,7 +1073,7 @@ export const EN = {
     "Your version is not on the maker’s list for this file. Install it through “Update for your headset” in Firmware.",
   "firmware.maxLayoutNeedsCheck":
     "First run the check under “Update for your headset” in Firmware.",
-  "firmware.maxLayoutCheckHeaderIdentity": "The firmware names this headset and this version",
+  "firmware.maxLayoutCheckHeaderIdentity": "Model and version in the firmware match this headset",
   "firmware.maxLayoutCheckHeaderRecords": "The memory sections match the file",
   "firmware.maxLayoutCheckExtTable": "The second list of memory sections matches",
   "firmware.maxLayoutCheckBootConfig": "Every part of the file has its place",
@@ -1132,7 +1134,7 @@ export const EN = {
   "backup.exportBtn": "Save to a file",
   "backup.exportSuccess": "Backup saved",
   "backup.exportFailed": "The backup was not saved",
-  "backup.restoreFailed": "The settings were not loaded",
+  "backup.restoreFailed": "The settings were not fully restored",
   "backup.loadedMeta": "Saved on {date} · Settings: {settings} · Saved sounds: {eqSlots}",
   "backup.restoreNameOption": "Also restore the name “{name}”",
   "backup.restoreBtn": "Write to the earbuds",
@@ -1180,6 +1182,7 @@ export const EN = {
   "bt.idAncEq": "ANC EQ",
   "bt.idDrc": "Dynamic range control",
   "bt.idDualBudOta": "Updates both earbuds together",
+  "bt.idUpdateWay": "Update method",
   "bt.idSingleBudOta": "Updates one earbud only",
   "bt.idTwsLink": "Link between the earbuds",
   "bt.idDocsLink": "Bluetrum protocol notes",
@@ -1188,13 +1191,13 @@ export const EN = {
   "btFota.recheckFailed": "The earbuds could not be checked again",
   "btFota.riskTitle": "Read this before the update",
   "btFota.riskNoRollback":
-    "There is no public file with the original firmware yet. A bad file cannot simply be undone.",
+    "There is no public file with the maker’s firmware yet. If a file causes trouble, you cannot simply go back.",
   "btFota.riskWriteOnly":
     "Studio cannot read the firmware from this model. So it cannot save a copy of what you have now.",
   "btFota.riskKeepLinked": "Leave both earbuds out of the case and close to this device until they restart.",
   "btFota.tooLarge": "This file is larger than 8 MB. Files for these earbuds are smaller.",
   "btFota.ack":
-    "I understand that there is no public file with the original Bluetrum firmware to go back to, and that Studio cannot back up the firmware I have now. I install this file at my own risk. I keep both earbuds linked until they restart.",
+    "I understand that there is no public file with the maker’s Bluetrum firmware to go back to, and that Studio cannot back up the firmware I have now. I install this file at my own risk. I keep both earbuds linked until they restart.",
   "btFota.blockNoFot": "The earbuds did not answer the question about updates. Check again.",
 
   // Battery history
@@ -1236,7 +1239,8 @@ export const EN = {
   "crash.pageBody":
     "This is a fault in Studio, not in your earbuds. Try again. If that does not help, reload the page.",
   "crash.missingBody": "Studio may have been updated while this page was open. Try again, or reload the page.",
-  "crash.offlineBody": "You are offline. Studio loads it as soon as you have internet again.",
+  "crash.offlineBody":
+    "You are offline. Studio loads this part as soon as you have internet again.",
   "crash.updating":
     "The firmware update may still be running. Keep this page open and leave the earbuds out of the case. Then try again.",
   "crash.reload": "Reload page",

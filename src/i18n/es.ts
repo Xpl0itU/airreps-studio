@@ -347,7 +347,7 @@ export const ES: Dictionary = {
   "controls.transparency": "Sonido ambiente",
   "controls.adaptive": "Adaptativo",
   "controls.wind": "Viento",
-  "controls.windHint": "El modo “Viento” funciona sin cancelación de ruido.",
+  "controls.windHint": "En el modo “Viento” no hay cancelación de ruido.",
   "controls.popupTitle": "Ventana emergente del iPhone",
   "controls.popupIgnoredToast": "El ajuste de la ventana emergente no cambió",
   "controls.popupRejectedTitle": "Los auriculares conservaron el ajuste anterior",
@@ -441,7 +441,7 @@ export const ES: Dictionary = {
   "controls.gameMode": "Modo de juego",
   "controls.gameModeDesc": "Menos retraso entre la imagen y el sonido.",
   "controls.inEarDetection": "Pausar al quitarlos",
-  "controls.inEarDetectionDesc": "La música se detiene cuando te quitas un auricular.",
+  "controls.inEarDetectionDesc": "La música se pausa cuando te quitas un auricular.",
   "controls.heySiri": "Oye Siri",
   "controls.heySiriDesc": "Los auriculares están atentos a “Oye Siri”.",
   "controls.caseChime": "Sonidos del estuche",
@@ -557,7 +557,7 @@ export const ES: Dictionary = {
   "dsp.chimeLoud": "Alto",
   "dsp.chimeFailed": "El volumen de los tonos de aviso no se guardó",
   "dsp.fitTitle": "Prueba de ajuste de las almohadillas",
-  "dsp.fitDesc": "Comprueba si las almohadillas cierran bien. Ponte los dos auriculares.",
+  "dsp.fitDesc": "Comprueba si las almohadillas sellan bien. Ponte los dos auriculares.",
   "dsp.testingSeal": "Probando el ajuste…",
   "dsp.runFitTest": "Iniciar la prueba de ajuste",
   "dsp.fitExperimental":
@@ -663,7 +663,7 @@ export const ES: Dictionary = {
   "identity.check.rec.model": "Número de modelo",
   "identity.check.rec.maker": "Nombre del fabricante",
   "identity.check.rec.build": "Número de compilación",
-  "identity.check.rec.extra": "Valor adicional, uso desconocido",
+  "identity.check.rec.extra": "Valor adicional de uso desconocido",
   "identity.check.cellBytes": "Bytes: {n}",
   "identity.check.cellStored": "Guardado",
   "identity.check.cellMissing": "Falta",
@@ -762,7 +762,7 @@ export const ES: Dictionary = {
   "lab.dumpDoneBoth": "Las dos copas se guardaron en {sec} s",
   "lab.nvkeyTitle": "Inspector de NVKEY",
   "lab.nvkeyAirohaOnly":
-    "Esto solo funciona con auriculares TigerBuilder. Los tuyos tienen otro chip: {chip}.",
+    "Esto solo funciona con auriculares TigerBuilder. Los tuyos son de otro fabricante: {maker}.",
   "lab.qkSerial": "Número de serie",
   "lab.qkFwVersion": "Versión de firmware",
   "lab.qkAacCodec": "Códec AAC",
@@ -832,7 +832,7 @@ export const ES: Dictionary = {
   "huilianFota.versionMismatch":
     "El auricular izquierdo y el derecho tienen versiones distintas. Es normal mientras solo uno de ellos está actualizado. Instala la misma versión también en el otro auricular.",
   "huilianFota.ackBody":
-    "Entiendo que actualizar auriculares Huilian es experimental y más arriesgado que actualizar auriculares TigerBuilder. Un archivo incorrecto o una actualización interrumpida puede dañar mis auriculares para siempre. Dejo los dos auriculares fuera del estuche y vuelvo a conectarlos si todavía falta actualizar el segundo.",
+    "Entiendo que actualizar auriculares Huilian es experimental y más arriesgado que actualizar auriculares TigerBuilder. Un archivo incorrecto o una actualización interrumpida puede dañar mis auriculares para siempre. Dejo los dos auriculares fuera del estuche, salvo que Studio me indique otra cosa, y vuelvo a conectarlos si todavía falta actualizar el segundo.",
   "hrFota.swappedWarn": "Los nombres de los dos archivos parecen intercambiados.",
   "hrFota.swapLr": "Intercambiar izquierdo y derecho",
   "hrFota.checkSides": "Izquierdo y derecho reconocidos",
@@ -923,7 +923,7 @@ export const ES: Dictionary = {
   "firmware.testerAck":
     "Entiendo que esta es una versión experimental y que nadie la ha probado en auriculares reales. Quiero probarla.",
   "firmware.testerAckOne":
-    "Entiendo que esta es una versión experimental y que, hasta ahora, solo la usan unos pocos pares reales. Quiero probarla.",
+    "Entiendo que esta es una versión experimental y que, hasta ahora, solo una o dos personas han contado cómo funciona en auriculares reales. Quiero probarla.",
   "firmware.testerAckMax":
     "Entiendo que esta es una versión experimental, que nadie la ha probado en auriculares de diadema reales y que los AirPods Max no se pueden recuperar si falla la actualización. Quiero probarla.",
   "firmware.testerAckMaxFew":
@@ -1085,7 +1085,7 @@ export const ES: Dictionary = {
   "backup.exportBtn": "Guardar en un archivo",
   "backup.exportSuccess": "Copia de seguridad guardada",
   "backup.exportFailed": "No se guardó la copia de seguridad",
-  "backup.restoreFailed": "No se restauraron los ajustes",
+  "backup.restoreFailed": "No se restauraron todos los ajustes",
   "backup.loadedMeta": "Guardado el {date} · Ajustes: {settings} · Sonidos guardados: {eqSlots}",
   "backup.restoreNameOption": "Restaurar también el nombre “{name}”",
   "backup.restoreBtn": "Escribir en los auriculares",
@@ -1133,6 +1133,7 @@ export const ES: Dictionary = {
   "bt.idAncEq": "EQ de la ANC",
   "bt.idDrc": "Control de rango dinámico",
   "bt.idDualBudOta": "Actualiza los dos auriculares a la vez",
+  "bt.idUpdateWay": "Forma de actualizar",
   "bt.idSingleBudOta": "Actualiza un solo auricular",
   "bt.idTwsLink": "Conexión entre los auriculares",
   "bt.idDocsLink": "Notas sobre el protocolo de Bluetrum",
@@ -1878,6 +1879,7 @@ export const ES: Dictionary = {
   "sound.incomingIphone":
     "En un iPhone o iPad, solo el navegador Bluefy puede conectarse a los auriculares. Copia el enlace y ábrelo ahí.",
   "sound.incomingNoName": "Sonido compartido",
+  "sound.noName": "Sonido sin nombre",
   "sound.incomingBroken": "Este sonido no se puede abrir",
   "sound.keepMine": "Conservar el mío",
   "sound.errBrokenCode":
@@ -2042,7 +2044,7 @@ export const ES: Dictionary = {
   "sounds.comparing": "Comparando los tonos de aviso de los dos auriculares con los originales…",
   "sounds.done": "Los dos auriculares vuelven a tener todos sus tonos de aviso.",
   "sounds.err.stopped":
-    "Se detuvo. Un auricular que quedó sin terminar no reproduce tonos de aviso hasta que empieces otra vez. Entonces Studio continúa con lo que falta.",
+    "Se detuvo. Un auricular que quedó sin terminar no reproduce tonos de aviso hasta que termine la reparación. Empieza otra vez y Studio continuará con lo que falta.",
   "sounds.err.linkDropped":
     "Se perdió la conexión Bluetooth. Vuelve a conectarlos y empieza otra vez. Studio continúa con lo que falta.",
   "sounds.err.silent":
@@ -2253,7 +2255,7 @@ export const ES: Dictionary = {
   "fw.verify.unknown": "Studio no conoce esta versión",
   "fw.verify.unknownBody":
     "Puede ser una versión hecha por otra persona o una que Studio no tiene registrada. Eso por sí solo no es un fallo.",
-  "fw.verify.unsupported": "Tus auriculares no respondieron",
+  "fw.verify.unsupported": "Studio no pudo comparar tu versión",
   "fw.verify.unsupportedBody":
     "Algunas versiones no se pueden comparar de esta forma. Todo lo demás en Studio funciona.",
   "fw.verify.match": "El auricular izquierdo y el derecho tienen la misma versión.",
@@ -2274,7 +2276,7 @@ export const ES: Dictionary = {
   "fw.ready.titleFile": "Instalar una versión",
   "fw.ready.loading": "Obteniendo el archivo…",
   "fw.ready.install": "Instalar ahora",
-  "fw.ready.checkNow": "Comprobar mis auriculares",
+  "fw.ready.checkNow": "Iniciar las comprobaciones",
   "fw.ready.otherVersion": "Elegir otra versión",
   "fw.ready.waiting": "Studio todavía está haciendo las comprobaciones.",
   "fw.ready.openFirst": "Abre primero la conexión de actualización.",
@@ -2314,7 +2316,7 @@ export const ES: Dictionary = {
   "fw.oneBud.asleep":
     "El otro auricular está en el estuche o en reposo. Saca los dos y espera hasta que Studio muestre las dos baterías. Luego vuelve a comprobarlo.",
   "fw.oneBud.unlinked":
-    "Los dos auriculares perdieron la conexión entre sí. Olvídalos en todos los dispositivos. Pon los dos en el estuche y deja la tapa abierta. Mantén presionado el botón hasta que la luz cambie a ámbar y luego a blanco. Después, vuelve a emparejarlos.",
+    "Los dos auriculares perdieron la conexión entre sí. Olvídalos en todos los dispositivos. Pon los dos en el estuche y deja la tapa abierta. Mantén presionado el botón del estuche hasta que la luz cambie a ámbar y luego a blanco. Después, vuelve a emparejarlos.",
   "fw.oneBud.lost":
     "Falta un auricular, o los dos indican que son del mismo lado. Studio no puede actualizar un par así. Los dos tienen que recibir la misma versión. Si no, puede que dejen de funcionar juntos.",
   "fw.problem.damaged":
@@ -3052,11 +3054,11 @@ export const ES: Dictionary = {
   "flash.hl.finishLow":
     "La batería está demasiado baja para terminar la actualización: {lowest}%, y se necesita al menos un {needed}%. Esta vez no se escribió nada. Los auriculares solo se cargan en el estuche. Una vez en el estuche, puede que el auricular con la actualización interrumpida no vuelva a arrancar. Si los cargas, saca luego los dos, vuelve a conectarlos e instala otra vez el mismo archivo. Si ese auricular ya no responde, informa del problema.",
   "flash.hl.otherLow.left":
-    "Respondió el auricular izquierdo, pero la actualización interrumpida está en el derecho. No se escribió nada. Para actualizar el auricular izquierdo se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular izquierdo en el estuche y deja el derecho fuera. Luego vuelve a conectar el derecho y empieza otra vez.",
+    "Respondió el auricular izquierdo, pero la actualización interrumpida está en el derecho. No se escribió nada. Para actualizar el auricular izquierdo se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular izquierdo en el estuche y deja el derecho fuera. Vuelve a conectar el derecho. Luego saca también el izquierdo y empieza otra vez.",
   "flash.hl.otherLow.right":
-    "Respondió el auricular derecho, pero la actualización interrumpida está en el izquierdo. No se escribió nada. Para actualizar el auricular derecho se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular derecho en el estuche y deja el izquierdo fuera. Luego vuelve a conectar el izquierdo y empieza otra vez.",
+    "Respondió el auricular derecho, pero la actualización interrumpida está en el izquierdo. No se escribió nada. Para actualizar el auricular derecho se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular derecho en el estuche y deja el izquierdo fuera. Vuelve a conectar el izquierdo. Luego saca también el derecho y empieza otra vez.",
   "flash.hl.otherLow.connected":
-    "Se interrumpió una actualización, pero el auricular conectado no parece ser el que la está esperando. No se escribió nada. Para actualizar el auricular conectado se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular conectado en el estuche y deja el otro fuera. Luego conecta el que está fuera y empieza otra vez.",
+    "Se interrumpió una actualización, pero el auricular conectado no parece ser el que la está esperando. No se escribió nada. Para actualizar el auricular conectado se necesita al menos un {needed}% de batería, y el nivel más bajo es del {lowest}%. Pon el auricular conectado en el estuche y deja el otro fuera. Conecta el que está fuera. Luego saca también el primero y empieza otra vez.",
   "flash.hl.missing.left":
     "El auricular izquierdo no está conectado. No se escribió nada. Saca los dos auriculares del estuche y espera hasta que Studio muestre las dos baterías.",
   "flash.hl.missing.right":
@@ -3479,6 +3481,15 @@ export const ES: Dictionary = {
   "help.which.builds": "Actualizaciones para ellos",
   "help.which.buildsSub": "De la comunidad de AirReps o del fabricante",
   "help.which.pairingFix": "Corrección del emparejamiento para iOS 27",
+  "help.build.name": "Corrección del nombre",
+  "help.build.chimes": "Paquete de tonos de los AirPods",
+  "help.build.chimesPro": "Paquete de tonos de los AirPods Pro",
+  "help.build.chimesUltra": "Tonos de aviso de ULTRA v1.7.0",
+  "help.build.longChimes": "Tonos de aviso más largos",
+  "help.build.chimesName": "Tonos de aviso + corrección del nombre",
+  "help.build.longChimesName": "Tonos de aviso más largos + corrección del nombre",
+  "help.build.icloudChimes": "iCloud Connect + tonos de aviso",
+  "help.build.icloudName": "iCloud Connect + corrección del nombre",
   "help.which.makerBuild": "Versión {version}",
   "help.which.noBuilds":
     "Todavía no hay ninguna de la comunidad. Las del fabricante están en “Firmware”.",
@@ -3672,9 +3683,9 @@ export const ES: Dictionary = {
     "Para esto tienen que estar conectados los dos auriculares. Saca los dos del estuche e inténtalo de nuevo. No se cambió nada.",
   "identity.repair.alreadyOn": "El modo Apple ya está activado en los dos auriculares.",
   "identity.repair.otherGaps":
-    "Además, hay otra cosa que falta o que no se puede leer, así que esto no serviría. No se cambió nada.",
+    "Además, hay otra cosa que falta, que es demasiado larga o que no se puede leer, así que esto no serviría. No se cambió nada.",
   "identity.repair.otherFirmware":
-    "El otro auricular tiene un firmware distinto. Instala primero ULTRA v1.7.0 en los dos auriculares. No se cambió nada.",
+    "El otro auricular tiene un firmware distinto. Instala primero ULTRA v1.7.0 o una versión más nueva en los dos auriculares. No se cambió nada.",
   "identity.repair.noVersion":
     "El otro auricular no indicó su versión de firmware, así que no se cambió nada. Deja los dos auriculares fuera del estuche e inténtalo de nuevo.",
   "identity.repair.refused": "El auricular conectado rechazó el cambio.",
@@ -3689,7 +3700,7 @@ export const ES: Dictionary = {
   "identity.repair.halfSwitchOn": "Activarlo también en el otro",
   "identity.repair.maybeTitle": "Puede que el modo Apple esté activado en un solo auricular",
   "identity.repair.maybeBody":
-    "Studio no pudo leer los dos auriculares después del cambio. Saca los dos del estuche y vuelve a comprobarlo.",
+    "Después del cambio, Studio no pudo leer uno o los dos auriculares. Saca los dos del estuche y vuelve a comprobarlo.",
   "identity.repair.halfUndo":
     "“Deshacer” vuelve a desactivar el modo Apple donde Studio lo activó.",
   "identity.repair.undone":
@@ -3873,7 +3884,7 @@ export const ES: Dictionary = {
     "Olvida los auriculares en los ajustes de Bluetooth de tu teléfono. Ponlos en el estuche durante 10 segundos, vuelve a emparejarlos y escucha un rato.",
   "check.q.charge": "¿Se cargan del todo los dos auriculares?",
   "check.q.chargeBody":
-    "Déjalos en el estuche toda la noche y mira el nivel de batería justo después de sacarlos. ¿Cuál tiene la batería llena?",
+    "Déjalos en el estuche toda la noche y mira el nivel de batería justo después de sacarlos. ¿Qué lado tiene la batería llena?",
   "check.q.contacts": "Limpia los contactos de carga",
   "check.q.contactsBody":
     "Limpia los contactos de metal del auricular y los del fondo del estuche con un bastoncillo de algodón seco. Cárgalo otra vez. ¿Se carga ahora?",
@@ -3919,7 +3930,7 @@ export const ES: Dictionary = {
   "check.a.otherPhoneNo": "No, solo con este",
   "check.a.otherPhoneYes": "Sí, ahí también",
   "check.a.otherPhoneUnknown": "Ahora no puedo probarlo",
-  "check.a.chargeUnknown": "Todavía no lo sé",
+  "check.a.chargeUnknown": "Ninguno de los dos, o todavía no lo sé",
   "check.a.runtimeNormal": "3 horas o más, los dos más o menos igual",
   "check.a.runtimeLeft": "El izquierdo se agota al menos una hora antes",
   "check.a.runtimeRight": "El derecho se agota al menos una hora antes",
@@ -4021,9 +4032,9 @@ export const ES: Dictionary = {
   "check.f.volume": "El sonido está demasiado alto para los auriculares",
   "check.f.volumeBody":
     "Cuando el sonido vibra en los dos lados, la causa suele ser el volumen o un ajuste de graves muy fuerte. Baja el volumen, pon el ecualizador en “Plano” y escucha otra vez.",
-  "check.f.tips": "Las almohadillas no cierran bien",
+  "check.f.tips": "Las almohadillas no sellan bien",
   "check.f.tipsBody":
-    "Los graves sonaron más fuertes cuando empujaste los auriculares hacia dentro. Si las almohadillas no cierran bien, los graves y la cancelación de ruido son débiles. Prueba con el siguiente tamaño más grande.",
+    "Los graves sonaron más fuertes cuando empujaste los auriculares hacia dentro. Si las almohadillas no sellan bien, los graves y la cancelación de ruido son débiles. Prueba con el siguiente tamaño más grande.",
   "check.f.restarted": "Un descanso en el estuche lo solucionó",
   "check.f.restartedBody":
     "Los dos lados vuelven a responder. Si pasa a menudo, repite esta revisión.",
@@ -4174,7 +4185,7 @@ export const ES: Dictionary = {
   "lab.dump.regionSec": "{start} · {size} · aprox. {n} s",
   "lab.dump.regionMin": "{start} · {size} · aprox. {n} min",
   "lab.dump.earlierPair":
-    "Esto se leyó de unos auriculares con la versión {version}, antes de que terminara esa conexión.",
+    "Esto se leyó en una conexión anterior, de unos auriculares con la versión {version}.",
   "lab.dumpBtnPlain": "Guardar en un archivo",
   "lab.dumpCompleteBody": "Encontrarás el archivo en tus descargas.",
   "lab.leave.title": "¿Detener la lectura del firmware?",
@@ -4224,7 +4235,7 @@ export const ES: Dictionary = {
     "Hay que presionar muy fuerte, así es menos probable que la almohada active algo.",
   "setups.sleep.press": "Dos pulsaciones accidentales no hacen nada.",
   "setups.sleep.touchWorn": "Si se te cae un auricular, no reacciona.",
-  "setups.sleep.headGestures": "Si giras la cabeza, no se responde ninguna llamada.",
+  "setups.sleep.headGestures": "Si mueves la cabeza, no se responde ninguna llamada.",
   "setups.sleep.siri": "Siri no se activa al oír su nombre.",
   "setups.sleep.caseSound": "El estuche se queda en silencio.",
   "setups.sleep.chimeVolume": "Los tonos de aviso de los auriculares suenan bajo.",
@@ -4328,7 +4339,7 @@ export const ES: Dictionary = {
   "setups.stopped": "Detenido",
   "setups.lost": "Los auriculares se desconectaron",
   "setups.lostBody":
-    "Los ajustes con una marca de verificación se cambiaron. Vuelve a conectar los auriculares para ver los demás.",
+    "Abajo ves qué pasó con cada ajuste. Vuelve a conectar los auriculares para ver cómo están ahora.",
   "setups.progress": "Cambiados: {done} de {total}. Los demás siguen como estaban.",
   "setups.progressMixed": "Abajo ves qué pasó con cada ajuste.",
   "setups.half": "Un auricular aplicó el cambio, el otro no.",
@@ -4480,7 +4491,7 @@ export const ES: Dictionary = {
   "reports2.known.refused.body":
     "Studio sí está conectado ahora mismo. Los iPhone con iOS 26 y 27 rechazan algunas versiones de firmware de estas réplicas. Volver a emparejar los auriculares o restablecerlos no cambia eso.",
   "reports2.known.refused.lookUp":
-    "Studio tiene una respuesta para tu versión exacta: una solución, una versión de prueba, una actualización del fabricante o, por ahora, nada.",
+    "Studio puede decirte qué hay para tu versión exacta: una solución, una versión de prueba, una actualización del fabricante o, por ahora, nada.",
   "reports2.known.appleMode.title": "El modo Apple está desactivado en tus auriculares",
   "reports2.known.appleMode.body":
     "Por eso, puede que un iPhone muestre el modelo y el número de serie como “Desconocido” y que no ofrezca funciones como la Traducción en tiempo real.",

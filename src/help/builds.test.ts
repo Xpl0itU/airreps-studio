@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OFFERED_FIRMWARES, SUPPORTED_MODELS, WITHHELD_FIRMWARES } from "../lib/models";
-import { buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { buildLabel, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { decodeFirmwareText, subjectOfModel } from "./subject";
 
 const subject = (text: string) => {
@@ -54,6 +54,15 @@ describe("buildName", () => {
     expect(name("h22-22.131-ios27-tester")).toBe("iOS 26/27 pairing");
     expect(name("s505-505.190-ultra-chimes")).toBe("Chimes + Name");
     for (const f of OFFERED_FIRMWARES) expect(buildName(f), f.id).not.toMatch(/^V?\d+\.\d|[()]/);
+  });
+
+  it("has words in every language for all that is more than ULTRA and a number", () => {
+    const shown = [...OFFERED_FIRMWARES.filter((f) => !isFallback(f)), ...WITHHELD_FIRMWARES];
+    for (const f of shown) {
+      const name = buildName(f);
+      if (/^ULTRA v\d/.test(name)) expect(buildLabel((key) => key, name), f.id).toBe(name);
+      else expect(buildLabel((key) => key, name), f.id).toMatch(/^help\./);
+    }
   });
 
   it("never points at official, old or fallback builds", () => {

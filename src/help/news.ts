@@ -14,6 +14,8 @@ import { buildName, buildsFor, isFallback, listedFor } from "./builds";
 import { iosVerdict, type IosVerdict } from "./iosPairing";
 import type { Subject } from "./subject";
 
+export { buildLabel } from "./builds";
+
 type Kind = "finished" | "experimental" | "test";
 
 export interface NewBuild {

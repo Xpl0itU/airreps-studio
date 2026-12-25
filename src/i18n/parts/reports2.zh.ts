@@ -75,7 +75,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.refused.title": "是你的 iPhone 连接不上吗？",
   "reports2.known.refused.body":
     "Studio 本身现在已连接。iOS 26 和 27 的 iPhone 会拒绝这种复刻耳机的某些固件版本。重新配对或重置都无法改变这一点。",
-  "reports2.known.refused.lookUp": "Studio 对你的准确版本有答案：有修复、有测试版、有厂商的更新，或者还没有办法。",
+  "reports2.known.refused.lookUp": "Studio 可以告诉你，你的准确版本现在有什么办法：修复、测试版、厂商的更新，或者暂时没有。",
 
   "reports2.known.appleMode.title": "你耳机上的 Apple 模式已关闭",
   "reports2.known.appleMode.body": "iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。",

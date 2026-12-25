@@ -38,7 +38,7 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
     if (!found) return;
     loadSound({ ...found, from: found.source === "file" ? "file" : "link", bands: padBandsToTen(found.bands) });
     close();
-    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t("sound.found") }), body: t("sound.loadedBody") });
+    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t("sound.noName") }), body: t("sound.loadedBody") });
   };
   return (
     <Sheet open={open} onClose={close} title={t("sound.shareTitle")}>
@@ -93,7 +93,7 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
       )}
       {found && (
         <div className="mt-5 border-t border-line pt-4" role="group" aria-label={t("sound.found")}>
-          <h4 className="mb-2 text-[15px] font-semibold wrap-anywhere">{found.name || t("sound.found")}</h4>
+          <h4 className="mb-2 text-[15px] font-semibold wrap-anywhere">{found.name || t("sound.noName")}</h4>
           <SharedPreview sound={found} madeOn={current.madeOn} />
           <ul className="mt-2 grid gap-1 text-[12.5px] leading-snug text-ink-3">
             {found.redrawnFrom && <li>{t("sound.redrawn", { count: found.redrawnFrom })}</li>}

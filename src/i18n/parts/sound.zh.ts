@@ -277,6 +277,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.incomingStyles": "有人与你分享了这个声音。这副耳机不支持曲线。你可以在这里试听，并收藏到“我的声音”。",
   "sound.incomingIphone": "在 iPhone 或 iPad 上，只有 Bluefy 浏览器能连接耳机。请复制链接并在那里打开。",
   "sound.incomingNoName": "分享的声音",
+  "sound.noName": "未命名的声音",
   "sound.incomingBroken": "无法打开这个声音",
   "sound.keepMine": "保留我的",
   "sound.errBrokenCode": "这个链接或代码不完整，或在传递中被改动。请重新索取。",
