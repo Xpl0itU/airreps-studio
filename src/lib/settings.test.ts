@@ -426,6 +426,16 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
       parseYfyStatusEvent(new Uint8Array([0x0d, 0x00, 80, 82, 70, 5, 3, 1])),
     ).toEqual({ ancMode: "transparency", gameMode: true });
     expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x0f, 1]))).toBeNull();
+    // 0x0D subtype 0x21 = Conversation Awareness, sent by ULTRA v1.7T1 on the S705 (1=ON, 2=OFF)
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, 1]))).toEqual({
+      conversationAwareness: true,
+    });
+    expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, 2]))).toEqual({
+      conversationAwareness: false,
+    });
+    for (const v of [0, 3, 0xff]) {
+      expect(parseYfyStatusEvent(new Uint8Array([0x0d, 0x21, v]))).toBeNull();
+    }
 
     // Gyro calibration result event (0x0D subtype 0x02: hi nibble L, lo nibble R)
     expect(parseYfyGyroCalEvent(new Uint8Array([0x0d, 0x02, 0x12]))).toEqual({
@@ -486,6 +496,15 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     expect(
       resolveModel(null, { modelNumber: "A3065", sdkVersion: "AB1563E_YFY" })
         ?.id,
+    ).toBe("pro3-v6-tb");
+    // A real pair: the board says Pro 3 V6 TB, the model number is an AirPods Pro 2 one (AR-Z4GB89).
+    expect(
+      resolveModel("31.6.82.8", {
+        modelNumber: "A3048",
+        sdkVersion: "AB1562E_SDK_",
+        fotaCompany: "S82_cc pro",
+        fotaModule: "AB1563E_ENC+_R",
+      })?.id,
     ).toBe("pro3-v6-tb");
   });
 

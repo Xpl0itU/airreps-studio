@@ -5,10 +5,11 @@ import {
   IdentityCheckStoppedError,
   canEnableAppleMode,
   classifyBud,
+  canRepairAppleModeOn,
   enableAppleMode,
   identityRules,
   iphoneIdentityCheckApplies,
-  isS705UltraV170Firmware,
+  isS705RepairableUltra,
   isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
@@ -149,8 +150,12 @@ describe("iPhone identity check on the simulator", () => {
       expect(result.connected.tooLong).toEqual([]);
       expect(summarizeIdentityResult(result)).toContain(`partner too long 0x${key.toString(16).toUpperCase()}, mode off`);
       expect(
-        canEnableAppleMode({ project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0", result }),
+        canEnableAppleMode({ project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.5.0", result }),
       ).toEqual({ ok: false, reason: "not-mode-off" });
+      // v1.7.0 replaces a side serial that does not fit, so there the switch is the only fault.
+      expect(
+        canEnableAppleMode({ project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0", result }).ok,
+      ).toBe(key !== 0xfb01);
     }
   });
 
@@ -789,10 +794,43 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     expect(writes).toEqual(["partner fb00=1"]);
   });
 
+  it("also switches it on where the switch was never stored, and nothing else is wrong", async () => {
+    const none = { 0xfb00: new Uint8Array(0) };
+    const { io, writes } = pair(bud(none), bud({ ...none, 0xfb17: ascii("SYNLEFT000013") }));
+    const res = await enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST);
+    expect(res.before.verdict).toBe("missing");
+    expect(res.verified).toBe(true);
+    expect(writes).toEqual(["connected fb00=1", "partner fb00=1"]);
+
+    // With another needed record missing or not read, switching it on would not help.
+    for (const [key, value] of [[0xfb02, new Uint8Array(0)], [0xfb01, new Uint8Array(13).fill(1)]] as const) {
+      const broken = pair(bud({ ...none, [key]: value }), bud());
+      await expect(enableAppleMode(broken.io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(
+        /missing or unreadable/,
+      );
+      expect(broken.writes).toEqual([]);
+    }
+    const silent = pair(bud(OFF), bud());
+    const read = silent.io.readNvkey;
+    silent.io.readNvkey = async (key) => (key === 0xfb01 ? null : read(key));
+    const result = await runIphoneIdentityCheck(silent.io, { ...FAST, rules: identityRules("S705", V170) });
+    expect(result.verdict).toBe("mode-off");
+    expect(canEnableAppleMode({ project: "S705", firmwareVersion: V170, result })).toEqual({
+      ok: false,
+      reason: "not-mode-off",
+    });
+  });
+
   it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {
-    expect(isS705UltraV170Firmware(V170, V170)).toBe(true);
+    expect(isS705RepairableUltra(V170, V170)).toBe(true);
+    // Test builds made from it load the records with the same code.
+    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2"]) {
+      expect(isS705RepairableUltra(t, t), t).toBe(true);
+      expect(canRepairAppleModeOn("S705", t), t).toBe(true);
+      expect(identityRules("S705", t).fillsGaps, t).toBe(true);
+    }
     for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", ""]) {
-      expect(isS705UltraV170Firmware(v), v).toBe(false);
+      expect(isS705RepairableUltra(v), v).toBe(false);
       const { io, writes } = pair(bud(OFF, v), bud(OFF));
       await expect(enableAppleMode(io, { project: "S705", firmwareVersion: v }, FAST), v).rejects.toThrow(/ULTRA/);
       expect(writes).toEqual([]);

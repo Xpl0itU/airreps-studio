@@ -91,6 +91,7 @@ const EN = {
   "footer.disclaimer":
     "AirReps Studio · built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, BullSuper or Bluetrum.",
   "footer.sourceOnGithub": "Source on GitHub",
+  "footer.version": "Version {version}",
 
   // Connect Panel (Home)
   "connect.supportedChipsetsAria": "Supported chipsets",
@@ -188,6 +189,16 @@ const EN = {
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
+  // The browser has the API but ended the request before a list could open
+  "guide.noListTitle": "Your browser didn’t show the device list",
+  "guide.noListSummary":
+    "It ended the search right away, so there was nothing to choose from. Your earbuds are not the problem, and nothing was changed on them.",
+  "guide.noListChromeAndroid":
+    "Open Studio in Google Chrome. Some Android browsers, such as Yandex Browser, don’t show this list.",
+  "guide.noListChrome":
+    "Open Studio in Google Chrome or Microsoft Edge. Some other browsers don’t show this list.",
+  "guide.noListSettings":
+    "Already in Chrome or Edge? Open the site settings from the icon next to the address, make sure Bluetooth and serial ports aren’t blocked for this page, and reload it.",
   // macOS: every browser-side failure leads to the Bridge
   "guide.macPickerTitle": "Earbuds not in the list? Use the macOS Bridge",
   "guide.macPickerSummary":
@@ -1174,16 +1185,14 @@ const EN = {
   "identity.check.enableAppleModeBtn": "Enable Apple Mode (0xFB00)",
   "identity.check.enablingAppleMode": "Enabling Apple Mode…",
   "identity.check.enableAppleModeHint":
-    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is set to 0. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
+    "The serial and model records your iPhone needs are intact on both earbuds. Only the Apple mode switch (0xFB00) is off or not stored. Studio can set it to 1 on both earbuds without touching your serials or custom name.",
   "identity.check.enableAppleModeDoneTitle": "Apple Mode enabled on both earbuds",
   "identity.check.enableAppleModeDoneBody":
-    "Verified 0xFB00 = 01 on both earbuds. Put both buds in the case and close the lid for ~10 seconds so they reboot, then Forget This Device and re-pair on iPhone if Settings → About still shows blank fields.",
+    "Verified 0xFB00 = 01 on both earbuds. Put both earbuds in the case, close the lid for about 10 seconds, then connect them to your iPhone. The model, the serial number and features such as Live Translation can take a while to appear: one owner had to wait about 20 minutes and connect once more. If nothing changes, use Forget This Device on the iPhone and pair again.",
   "identity.check.enableAppleModeNeedsUltra":
     "One-click Apple Mode repair needs {firmware} on both earbuds. Flash it first, then run this check again.",
   "identity.check.enableAppleModeNeedsPartner":
     "Connect both earbuds out of the case and re-run the check before enabling Apple Mode.",
-  "identity.check.enableAppleModeNew":
-    "This repair is new for the Pro 2 V5.3 TB. We checked it in the firmware, but nobody has tried it on a real pair yet. Please tell us how it went.",
   "identity.check.enableAppleModeFailed": "Could not enable Apple Mode",
   "identity.check.inconclusiveTitle": "Some records could not be read",
   "identity.check.inconclusiveBody":
@@ -1531,6 +1540,8 @@ const EN = {
     "Checks FlyCC’s live server for official builds matching {project} (Pro 3, Pro 2 V5.3/V5.2, AirPods 4, AirPods Max).",
   "firmware.officialNewerIosHint":
     "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. Press “Check official update” to get it.",
+  "firmware.officialWipesSounds":
+    "Studio doesn’t install updates on this model for now. An update erases the chimes and all other sounds on these earbuds, and Studio can’t put them back yet. Your earbuds keep working as they are.",
   "firmware.officialUpdateAvailable": "Official update available",
   "firmware.officialServerChecked": "Official server checked",
   "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
@@ -1600,7 +1611,7 @@ const EN = {
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: one owner has installed this build on real earbuds so far and says everything works. Help us confirm it.",
+    "Experimental: only one owner has reported on real earbuds so far. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
@@ -1699,6 +1710,10 @@ const EN = {
   "firmware.testerDone":
     "Thanks for testing! Please tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use.",
   "firmware.testerSendResult": "Send your result",
+  "appleModeHint.title": "Your iPhone may be hiding features",
+  "appleModeHint.body":
+    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can switch it on.",
+  "appleModeHint.open": "Open the check",
   "testerResult.title": "You installed a test build: {build}",
   "testerResult.body":
     "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
@@ -2286,6 +2301,7 @@ const ZH: Record<MessageKey, string> = {
   "footer.disclaimer":
     "AirReps Studio · 由 AirReps 社区开发，与 Apple、Airoha、FlyCC、StarFun、BullSuper 或中科蓝讯 (Bluetrum) 无隶属关系。",
   "footer.sourceOnGithub": "GitHub 源码",
+  "footer.version": "版本 {version}",
 
   // Connect Panel (Home)
   "connect.supportedChipsetsAria": "支持的方案芯片",
@@ -2376,6 +2392,15 @@ const ZH: Record<MessageKey, string> = {
     "已连接但不在列表里？那么它们很可能不是悦虎 (TigerBuilder) 耳机。慧联、HR 和 Bluetrum 耳机只会出现在“连接耳机”的列表中。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
+  // 浏览器有此接口，但在列表打开之前就结束了请求
+  "guide.noListTitle": "浏览器没有显示设备列表",
+  "guide.noListSummary": "浏览器立即结束了搜索，因此没有设备可选。这不是耳机的问题，耳机未被做任何改动。",
+  "guide.noListChromeAndroid":
+    "请使用 Google Chrome 打开 Studio。部分安卓浏览器（例如 Yandex 浏览器）不会显示这个列表。",
+  "guide.noListChrome":
+    "请使用 Google Chrome 或 Microsoft Edge 打开 Studio。部分其他浏览器不会显示这个列表。",
+  "guide.noListSettings":
+    "已经在使用 Chrome 或 Edge？请点击地址栏旁的图标打开网站设置，确认本页面的蓝牙和串行端口未被屏蔽，然后重新加载页面。",
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接
   "guide.macPickerTitle": "列表里没有耳机？请使用 macOS 蓝牙桥接",
   "guide.macPickerSummary":
@@ -3330,16 +3355,14 @@ const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeBtn": "一键开启 Apple 模式 (0xFB00)",
   "identity.check.enablingAppleMode": "正在开启 Apple 模式…",
   "identity.check.enableAppleModeHint":
-    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）为 0。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
+    "iPhone 所需的序列号与型号记录在两只耳机上均完好，仅 Apple 模式开关（0xFB00）已关闭或未存储。Studio 可将双耳 0xFB00 写为 1，不会修改序列号或自定义蓝牙名称。",
   "identity.check.enableAppleModeDoneTitle": "已在双耳开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
-    "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒重启；若 iPhone“设置 → 关于本机”仍为空白，请在蓝牙设置中忽略此设备后重新配对。",
+    "已验证双耳 0xFB00 = 01。请将双耳放回充电仓并合盖约 10 秒，然后连接 iPhone。型号、序列号以及实时翻译等功能可能要过一会儿才会出现：有一位用户等了约 20 分钟并重新连接了一次。如果一直没有变化，请在 iPhone 上忽略此设备后重新配对。",
   "identity.check.enableAppleModeNeedsUltra":
     "一键开启 Apple 模式需要双耳运行 {firmware} 固件。请先刷入，再重新检查。",
   "identity.check.enableAppleModeNeedsPartner":
     "开启 Apple 模式前请取出双耳并确保两只耳机均已连接，然后重新检查。",
-  "identity.check.enableAppleModeNew":
-    "此修复功能刚刚支持 Pro 2 V5.3 TB。我们已在固件中核实，但还没有人在真实耳机上试过。试过后请告诉我们结果。",
   "identity.check.enableAppleModeFailed": "开启 Apple 模式失败",
   "identity.check.inconclusiveTitle": "部分记录未能读取",
   "identity.check.inconclusiveBody":
@@ -3671,6 +3694,8 @@ const ZH: Record<MessageKey, string> = {
     "实时查询 FlyCC 官方服务器匹配 {project} 的固件（支持 Pro 3、Pro 2 V5.3/V5.2、AirPods 4、AirPods Max）。",
   "firmware.officialNewerIosHint":
     "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。点击“检查官方固件更新”即可获取。",
+  "firmware.officialWipesSounds":
+    "Studio 暂时不为此型号安装更新。更新会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。您的耳机可以照常使用。",
   "firmware.officialUpdateAvailable": "发现官方新固件",
   "firmware.officialServerChecked": "已完成官方服务器检查",
   "firmware.officialShownAs": "更新后，此版本在这里会显示为 {version}。",
@@ -3738,7 +3763,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterOne":
-    "实验版：目前有一位用户在真实耳机上刷入，反馈一切正常。欢迎帮忙确认。",
+    "实验版：目前只有一位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":
@@ -3830,6 +3855,10 @@ const ZH: Record<MessageKey, string> = {
   "firmware.testerDone":
     "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",
+  "appleModeHint.title": "iPhone 可能隐藏了部分功能",
+  "appleModeHint.body":
+    "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可在“iPhone 身份检查”中开启。",
+  "appleModeHint.open": "打开检查",
   "testerResult.title": "你安装了测试版：{build}",
   "testerResult.body":
     "试用过了吗？无论好坏，请告诉我们结果：哪些正常、哪些不正常，以及你的手机和系统版本。提交之前，此提醒会一直保留。",

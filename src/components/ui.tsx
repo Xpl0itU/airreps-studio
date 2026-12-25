@@ -64,6 +64,7 @@ export function Button({
 }
 
 export function Card({
+  id,
   title,
   icon: Icon,
   eyebrow,
@@ -72,6 +73,7 @@ export function Card({
   className,
   bodyClassName,
 }: {
+  id?: string;
   title?: ReactNode;
   icon?: IconType;
   eyebrow?: ReactNode;
@@ -81,7 +83,7 @@ export function Card({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cx("card rise", className)}>
+    <section id={id} className={cx("card rise", className)}>
       {(title || actions) && (
         <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-1 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">

@@ -435,7 +435,8 @@ function useYfyWriter() {
 /**
  * Settings can also change outside Studio: the iPhone has its own Conversation Awareness switch,
  * and the earbuds share one state between the two but tell neither side about the other's change
- * (#74). So read them again when the tab opens and when someone comes back to the page.
+ * (#74; ULTRA v1.7T1 for the S705 is the first firmware that does). So read them again when the tab
+ * opens and when someone comes back to the page.
  */
 function useFreshYfySettings({ yfy, settings }: YfySession) {
   const { setSettings, pending, fotaLock } = useSession();
