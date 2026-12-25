@@ -1,4 +1,4 @@
-import type { Page } from "playwright-core";
+import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EN, type MessageKey } from "../src/i18n/en";
 import { fill } from "../src/i18n/format";
@@ -67,20 +67,26 @@ describe("Check my earbuds", () => {
     await page.getByText(EN[problem], { exact: true }).click();
     await page.getByRole("group", { name: EN["check.answers"] }).waitFor();
   };
+  /** Taps like a person who reads first. Right after the screen changed it would be a double tap. */
+  const press = async (target: Locator) => {
+    await target.waitFor();
+    await target.page().waitForTimeout(550);
+    await target.click();
+  };
   /** Does what the question asks for, then answers it. */
   const answer = async (page: Page, question: MessageKey, reply: MessageKey) => {
     await page.getByRole("heading", { name: EN[question], exact: true }).waitFor();
     const choice = page.getByRole("group", { name: EN["check.answers"] }).getByRole("button", { name: EN[reply], exact: true });
     if (await choice.isDisabled()) {
       const play = button(page, "check.playSound");
-      if (await play.count()) await play.click();
+      if (await play.count()) await press(play);
       else for (const mode of ["check.noiseOff", "check.noiseOn"] as const) {
         const side = button(page, mode);
-        await side.click();
+        await press(side);
         await expect.poll(() => side.getAttribute("aria-pressed"), until).toBe("true");
       }
     }
-    await choice.click();
+    await press(choice);
   };
   const verdict = (page: Page, key: MessageKey, params?: Record<string, string>) =>
     page.getByRole("heading", { name: fill(EN[key], params), exact: true }).waitFor();
@@ -92,9 +98,12 @@ describe("Check my earbuds", () => {
     await answer(page, "check.q.drops", "check.a.dropPauses");
     await verdict(page, "check.f.inEar");
     expect(await page.getByText(EN["check.kind.setting"], { exact: true }).count()).toBe(1);
-    await button(page, "check.fix").click();
+    await press(button(page, "check.fix"));
     await verdict(page, "check.fixedTitle");
-    await button(page, "check.undo").click();
+    // What was tested tells both values, not only the one from before.
+    const wasNow = fill(EN["check.v.changed"], { was: EN["check.v.on"], now: EN["check.v.off"] });
+    await page.getByText(wasNow, { exact: true }).waitFor();
+    await press(button(page, "check.undo"));
     await verdict(page, "check.f.inEar");
     // A setting is nothing to bother a seller with.
     expect(await page.getByText(EN["check.card.title"], { exact: true }).count()).toBe(0);
@@ -110,7 +119,7 @@ describe("Check my earbuds", () => {
     await answer(page, "check.q.output", "check.a.outputYes");
     await answer(page, "check.q.seal", "check.a.sealSame");
     await verdict(page, "check.f.firmwareOld");
-    await button(page, "check.openFirmware").click();
+    await press(button(page, "check.openFirmware"));
     await expect.poll(() => page.url(), until).toContain("tab=firmware");
     // The verdict is still there after a look at Firmware.
     await page.goBack();
@@ -148,15 +157,19 @@ describe("Check my earbuds", () => {
     await start(page, "check.p.drops");
     await answer(page, "check.q.drops", "check.a.dropQuieter");
     await verdict(page, "check.f.talking");
-    await button(page, "check.fix").click();
-    await button(page, "check.solvedNo").click();
+    await press(button(page, "check.fix"));
+    await press(button(page, "check.solvedNo"));
     await verdict(page, "check.f.dropsOther");
     const changed = page.locator("section").filter({ has: page.getByRole("heading", { name: EN["check.changedHere"] }) });
     await changed.getByText(EN["check.t.talking"], { exact: true }).waitFor();
-    await changed.getByRole("button", { name: EN["check.undo"] }).click();
+    // A new check does not forget it.
+    await press(button(page, "check.again"));
+    await answer(page, "check.q.drops", "check.a.dropQuieter");
+    await verdict(page, "check.f.dropsOther");
+    await press(changed.getByRole("button", { name: EN["check.undo"] }));
     await expect.poll(() => changed.count(), until).toBe(0);
     // The setting itself is back, not only the list.
-    await button(page, "check.again").click();
+    await press(button(page, "check.again"));
     await answer(page, "check.q.drops", "check.a.dropQuieter");
     await verdict(page, "check.f.talking");
     await close();
@@ -176,11 +189,102 @@ describe("Check my earbuds", () => {
     await inView("check.q.otherPhone");
     await answer(page, "check.q.otherPhone", "check.a.otherPhoneNo");
     await inView("check.f.phone");
-    await button(page, "check.previous").click();
+    await press(button(page, "check.previous"));
     await answer(page, "check.q.otherPhone", "check.a.otherPhoneUnknown");
     await inView("check.f.dropsUnknown");
     await close();
   });
+
+  /** Two taps in the same place, the second one as soon as the first one changed the screen. */
+  const doubleTap = async (page: Page, target: Locator, next: MessageKey) => {
+    await target.waitFor();
+    await page.waitForTimeout(550);
+    const { x, y, width, height } = (await target.boundingBox())!;
+    const at = [x + width / 2, y + height / 2] as const;
+    await page.touchscreen.tap(...at);
+    await verdict(page, next);
+    await page.touchscreen.tap(...at);
+  };
+
+  it("takes a double tap on an answer for one answer", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...phone });
+    await start(page, "check.p.drops");
+    const both = page.getByRole("button", { name: EN["check.a.dropBoth"], exact: true });
+    await doubleTap(page, both, "check.q.otherPhone");
+    await page.waitForTimeout(700);
+    await verdict(page, "check.q.otherPhone");
+    await page.getByText(fill(EN["check.question"], { n: 2 }), { exact: true }).waitFor();
+    // Nothing is locked: the next answer counts.
+    await answer(page, "check.q.otherPhone", "check.a.otherPhoneNo");
+    await verdict(page, "check.f.phone");
+    await close();
+  });
+
+  it("does not undo a fix with the second tap of a double tap", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...phone });
+    await start(page, "check.p.drops");
+    await answer(page, "check.q.drops", "check.a.dropPauses");
+    await verdict(page, "check.f.inEar");
+    await doubleTap(page, button(page, "check.fix"), "check.fixedTitle");
+    await page.waitForTimeout(700);
+    await verdict(page, "check.fixedTitle");
+    expect(await page.getByText(EN["check.solvedBody"], { exact: true }).count()).toBe(0);
+    await button(page, "check.undo").waitFor();
+    await close();
+  });
+
+  it("puts the owner's noise mode back when the question is left while it switches", async () => {
+    const { page, close } = await openStudio({ demo: "huilian", ...phone });
+    await start(page, "check.p.noise");
+    await press(button(page, "check.noiseOff"));
+    await button(page, "check.end").click();
+    await page.waitForTimeout(1500);
+    // Left off, the next check would say so before its first question.
+    await start(page, "check.p.noise");
+    await verdict(page, "check.q.noise");
+    await close();
+  });
+});
+
+describe("Backup", () => {
+  it("shows the result above the tab bar, and Name knows the name that came back", async () => {
+    const { page, errors, close } = await openStudio({
+      demo: "tb", tab: "identity/backup", width: 390, height: 844, touch: true,
+    });
+    const [download] = await Promise.all([page.waitForEvent("download"), button(page, "backup.exportBtn").click()]);
+    const chunks: Buffer[] = [];
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer);
+    const saved = JSON.parse(Buffer.concat(chunks).toString("utf8")) as { device: { bluetoothName: string } };
+    const load = async (name: string) => {
+      const file = { ...saved, device: { ...saved.device, bluetoothName: name } };
+      await page.locator("input[type=file]").setInputFiles({
+        name: "backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)),
+      });
+      await button(page, "backup.restoreBtn").click();
+    };
+    const shown = async (key: MessageKey) => {
+      const note = page.getByText(EN[key], { exact: true });
+      await note.waitFor({ timeout: 60_000 });
+      const bar = (await page.getByRole("navigation", { name: EN["tabs.mobileNavAria"] }).boundingBox())!;
+      await expect.poll(async () => {
+        const { y, height } = (await note.boundingBox())!;
+        return y > 56 && y + height <= bar.y;
+      }, until).toBe(true);
+    };
+    await load(saved.device.bluetoothName);
+    await shown("backup.nothingToDo");
+    await load("Kitchen");
+    await shown("backup.done");
+    await button(page, "common.back").click();
+    await row(page, titleOf("name")).click();
+    const field = page.getByRole("textbox", { name: EN["identity.newName"], exact: true });
+    await expect.poll(() => field.inputValue(), until).toBe("Kitchen");
+    // The name from before is another one again, so it can be saved.
+    await field.fill(saved.device.bluetoothName);
+    expect(await button(page, "identity.rename").isEnabled()).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  }, 120_000);
 });
 
 /** Serial numbers, address and name of the demo pairs. */
@@ -255,7 +359,79 @@ describe("Serial numbers of HR earbuds", () => {
   });
 });
 
+describe("A tablet that is turned", () => {
+  it("keeps what was typed on the page", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity/name", width: 1180, height: 820, touch: true });
+    const field = page.getByRole("textbox", { name: EN["identity.newName"], exact: true });
+    await field.fill("Kitchen");
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await button(page, "common.back").waitFor();
+    expect(await field.inputValue()).toBe("Kitchen");
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await row(page, titleOf("name")).waitFor();
+    expect(await field.inputValue()).toBe("Kitchen");
+    await close();
+  });
+});
+
+describe("Serial number of TigerBuilder earbuds", () => {
+  it("still shows the old number after a new one was saved", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity/serial" });
+    const field = page.getByRole("textbox", { name: EN["identity.newSerial"], exact: true });
+    const old = await field.inputValue();
+    await field.fill("TEST 000001");
+    await page.getByText(EN["identity.serialSpace"], { exact: true }).waitFor();
+    for (const next of ["TEST000001", "TEST000002"]) {
+      await field.fill(next);
+      await button(page, "device.serial.save").click();
+      await page.getByText(fill(EN["identity.serialSynced"], { serial: next }), { exact: true }).waitFor();
+      await page.getByText(fill(EN["identity.oldSerial"], { serial: old }), { exact: true }).waitFor();
+    }
+    await close();
+  });
+});
+
 describe("Battery history", () => {
+  /** What is stored for the pair, as `[time, left, …]` rows. */
+  const stored = (page: Page) =>
+    page.evaluate(() => {
+      const key = Object.keys(localStorage).find((k) => k.startsWith("airreps.batteryHistory.v1:"));
+      return key ? (JSON.parse(localStorage.getItem(key)!) as number[][]) : [];
+    });
+
+  it.each(["huilian", "hr"] as const)("counts no page that is opened as a reading (%s)", async (demo) => {
+    const { page, close } = await openStudio({ demo, tab: "identity/battery" });
+    await expect.poll(() => stored(page).then((all) => all.length), until).toBe(1);
+    const before = await stored(page);
+    // Long ago enough that the same level would be stored once more.
+    await page.clock.install({ time: Date.now() + 20 * 60_000 });
+    for (const id of ["card", "battery"] as const) {
+      await row(page, titleOf(id)).click();
+      await heading(page, titleOf(id)).waitFor();
+    }
+    expect(await stored(page)).toEqual(before);
+    await close();
+  });
+
+  it("asks before it deletes the readings", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery" });
+    await button(page, "battHist.clear").click();
+    await button(page, "battHist.clearNo").click();
+    expect((await stored(page)).length).toBe(1);
+    await button(page, "battHist.clear").click();
+    await page.waitForTimeout(550);
+    await button(page, "battHist.clear").click();
+    await expect.poll(() => stored(page), until).toEqual([]);
+    await close();
+  });
+
+  it("starts the battery check with one tap", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery" });
+    await page.getByText(EN["device.battery.checkTitle"], { exact: true }).click();
+    await page.getByRole("heading", { name: EN["check.q.charge"], exact: true }).waitFor();
+    await close();
+  });
+
   it("lets a phone scroll across the chart", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery", width: 390, height: 600, touch: true });
     const chart = page.locator("svg[role=img]").first();
@@ -278,6 +454,34 @@ describe("Battery history", () => {
 });
 
 describe("Lab", () => {
+  it("belongs to Device in the menu", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "lab" });
+    const tab = page.getByRole("tab", { selected: true });
+    await expect.poll(() => tab.allInnerTexts(), until).toEqual([EN["tabs.device"]]);
+    await close();
+  });
+
+  it("writes only after a second look, and never a value that was read from another key", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "lab" });
+    const value = page.getByRole("textbox", { name: EN["lab.writeValue"], exact: true });
+    const wrote = page.getByText(fill(EN["lab.wroteBytes"], { n: 1, key: "0xF204" }), { exact: true });
+    const again = button(page, "lab.clickAgainWrite", { key: "0xF204" });
+    await page.getByRole("button", { name: /0xF204/ }).click();
+    await expect.poll(() => value.inputValue(), until).not.toBe("");
+    await value.fill("01");
+    await button(page, "common.write").dblclick();
+    await again.waitFor();
+    await page.waitForTimeout(800);
+    expect(await wrote.count()).toBe(0);
+    await again.click();
+    await wrote.waitFor();
+    await expect.poll(() => value.inputValue(), until).not.toBe("");
+    await page.getByRole("textbox", { name: EN["lab.keyLabel"], exact: true }).fill("0xF203");
+    expect(await value.inputValue()).toBe("");
+    expect(await button(page, "common.write").isDisabled()).toBe(true);
+    await close();
+  });
+
   it("asks before it stops a running read, and keeps what was read", async () => {
     const { page, errors, close } = await openStudio({ demo: "tb", tab: "lab" });
     const running = page.locator("[data-dump-running]");
