@@ -835,12 +835,15 @@ describe("Pro 2 V5.3 TB (S705)", () => {
       await expect(enableAppleMode(io, { project: "S705", firmwareVersion: v }, FAST), v).rejects.toThrow(/ULTRA/);
       expect(writes).toEqual([]);
     }
-    for (const [partnerVersion, message] of [
-      ["V310.1.705.59", /different firmware/],
-      ["", /did not report/],
+    // Reasons an owner reads in their own language, not only in English.
+    for (const [partnerVersion, key] of [
+      ["V310.1.705.59", "identity.repair.otherFirmware"],
+      ["", "identity.repair.noVersion"],
     ] as const) {
       const { io, writes } = pair(bud(OFF), bud(OFF, partnerVersion));
-      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(message);
+      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toMatchObject({
+        text: { key },
+      });
       expect(writes).toEqual([]);
     }
   });
