@@ -2,6 +2,7 @@ import type { SHELL_EN } from "./shell.en";
 
 export const SHELL_ZH: Record<keyof typeof SHELL_EN, string> = {
   "common.back": "返回",
+  "common.undo": "撤销",
   "common.unknownChoice": "自定义（{value}）",
   "session.connectFirst": "请先连接耳机",
   "session.updateRunning": "正在更新固件",

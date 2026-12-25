@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Copy, Ellipsis, PencilLine, Share2, Trash2, Undo2 } from "lucide-react";
+import { Copy, Ellipsis, PencilLine, Share2, Trash2 } from "lucide-react";
+import { DeletedRow } from "../components/DeletedRow";
 import { MiniCurve } from "../components/EqGraph";
-import { Button, Menu, Sheet } from "../components/ui";
+import { Menu, Sheet } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { cx } from "../util";
@@ -31,7 +32,7 @@ export function SoundsSheet({
   const { settled } = useEditor();
   const mine = useMySounds();
   const [naming, setNaming] = useState<MySound | null>(null);
-  const [removed, setRemoved] = useState<{ name: string; restore: () => void } | null>(null);
+  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => void } | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     // The sheet stays where it was scrolled to, and "My sounds" is at the top.
@@ -45,65 +46,55 @@ export function SoundsSheet({
     loadSound(sound);
     close();
   };
+  const rows = mine.map((s, at) => (
+    <li key={s.id} className="flex min-h-14 items-center gap-3">
+      <button
+        type="button"
+        className="flex min-w-0 flex-1 items-center gap-3 self-stretch py-2 text-start"
+        onClick={() => pick({ name: s.name, bands: s.bands, onTop: s.onTop })}
+      >
+        <MiniCurve bands={s.bands} width={64} height={28} className="flex-none" />
+        <span className="min-w-0 text-[14.5px] leading-tight font-medium wrap-anywhere">{s.name}</span>
+      </button>
+      <Menu
+        label={t("sound.moreFor", { name: s.name })}
+        trigger={<Ellipsis size={18} />}
+        triggerClassName="icon-btn !size-10"
+        items={[
+          { icon: PencilLine, label: t("sound.rename"), onSelect: () => setNaming(s) },
+          {
+            icon: Copy,
+            label: t("sound.duplicate"),
+            onSelect: () =>
+              duplicateSound(s.id) || toast({ tone: "warning", title: t("sound.libraryFull"), body: t("sound.libraryFullBody") }),
+          },
+          {
+            icon: Share2,
+            label: t("sound.shareLink"),
+            onSelect: () => void shareSound({ ...s, madeOn }, t, toast),
+          },
+          {
+            icon: Trash2,
+            label: t("sound.delete"),
+            onSelect: () => setRemoved({ id: s.id, at, name: s.name, restore: removeSound(s.id) }),
+          },
+        ]}
+      />
+    </li>
+  ));
+  if (removed) {
+    const undo = () => {
+      removed.restore();
+      setRemoved(null);
+    };
+    rows.splice(removed.at, 0, <DeletedRow key={removed.id} className="min-h-14" name={removed.name} onUndo={undo} />);
+  }
   return (
     <>
       <Sheet open={open} onClose={close} title={title}>
         <h3 ref={top} className="text-[15px] font-semibold">{t("sound.mySounds")}</h3>
         <p className="mt-1 text-[13px] leading-snug text-ink-3">{t(mine.length ? "sound.mySoundsHelp" : "sound.mySoundsEmpty")}</p>
-        <ul className="mt-1 divide-y divide-line">
-          {mine.map((s) => (
-            <li key={s.id} className="flex min-h-14 items-center gap-3">
-              <button
-                type="button"
-                className="flex min-w-0 flex-1 items-center gap-3 self-stretch py-2 text-start"
-                onClick={() => pick({ name: s.name, bands: s.bands, onTop: s.onTop })}
-              >
-                <MiniCurve bands={s.bands} width={64} height={28} className="flex-none" />
-                <span className="min-w-0 text-[14.5px] leading-tight font-medium wrap-anywhere">{s.name}</span>
-              </button>
-              <Menu
-                label={t("sound.moreFor", { name: s.name })}
-                trigger={<Ellipsis size={18} />}
-                triggerClassName="icon-btn !size-10"
-                items={[
-                  { icon: PencilLine, label: t("sound.rename"), onSelect: () => setNaming(s) },
-                  {
-                    icon: Copy,
-                    label: t("sound.duplicate"),
-                    onSelect: () =>
-                      duplicateSound(s.id) || toast({ tone: "warning", title: t("sound.libraryFull"), body: t("sound.libraryFullBody") }),
-                  },
-                  {
-                    icon: Share2,
-                    label: t("sound.shareLink"),
-                    onSelect: () => void shareSound({ ...s, madeOn }, t, toast),
-                  },
-                  {
-                    icon: Trash2,
-                    label: t("sound.delete"),
-                    onSelect: () => setRemoved({ name: s.name, restore: removeSound(s.id) }),
-                  },
-                ]}
-              />
-            </li>
-          ))}
-        </ul>
-        {removed && (
-          <div className="well mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 ps-4 pe-2" role="status">
-            <span className="min-w-0 flex-1 text-[13.5px] text-ink-2 wrap-anywhere">{t("sound.deleted", { name: removed.name })}</span>
-            <Button
-              variant="ghost"
-              icon={Undo2}
-              className="!h-10"
-              onClick={() => {
-                removed.restore();
-                setRemoved(null);
-              }}
-            >
-              {t("sound.undoDelete")}
-            </Button>
-          </div>
-        )}
+        <ul className="mt-1 divide-y divide-line">{rows}</ul>
 
         <h3 className="mt-7 text-[15px] font-semibold">{t("sound.readyMade")}</h3>
         <ul className="mt-1 divide-y divide-line">

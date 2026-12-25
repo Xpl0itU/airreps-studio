@@ -131,7 +131,6 @@ export const SETUPS_EN = {
   "setups.then.press": "If it feels the same, put the earbuds in the case and take them out again.",
 
   // Undo
-  "setups.undo": "Undo",
   "setups.undoTitle": "Undo “{name}”",
   "setups.applied": "“{name}” was applied",
   "setups.appliedPart": "Part of “{name}” was applied",

@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { BookmarkPlus, Ellipsis, Link2, PencilLine, Share2, Trash2 } from "lucide-react";
+import { DeletedRow } from "../components/DeletedRow";
 import { Button, ListCard, ListRow, Menu, Modal } from "../components/ui";
 import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
@@ -13,7 +14,7 @@ import { planFor } from "./plan";
 import { readyFor, readyValues } from "./ready";
 import { idsOf, valuesOf, type Setting, type Values } from "./settings";
 import { openSetup } from "./state";
-import { UndoLine, UndoRow } from "./UndoRow";
+import { UndoRow } from "./UndoRow";
 import { useAsking, useEarbuds, useSettings } from "./useSetups";
 
 function Heading({ children, help }: { children: ReactNode; help?: string }) {
@@ -137,7 +138,7 @@ function Setups({ settings }: { settings: Setting[] }) {
   const [linking, setLinking] = useState(false);
   const [naming, setNaming] = useState<MySetup | "new" | null>(null);
   const renamed = naming === "new" ? null : naming;
-  const [removed, setRemoved] = useState<{ name: string; restore: () => void } | null>(null);
+  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => void } | null>(null);
 
   const save = async (name: string) => {
     const now = await earbuds?.read();
@@ -147,6 +148,23 @@ function Setups({ settings }: { settings: Setting[] }) {
     const kept = keepSetup({ name: name || t("setups.defaultName"), values });
     if (kept) toast({ tone: "success", title: t("setups.saved", { name: kept }) });
   };
+
+  const rows = mine.map((s, at) => (
+    <MyRow
+      key={s.id}
+      setup={s}
+      isSet={isSet(s.values)}
+      onRename={() => setNaming(s)}
+      onDelete={() => setRemoved({ id: s.id, at, name: s.name, restore: removeSetup(s.id) })}
+    />
+  ));
+  if (removed) {
+    const undo = () => {
+      removed.restore();
+      setRemoved(null);
+    };
+    rows.splice(removed.at, 0, <DeletedRow key={removed.id} className="list-row list-row-plain" name={removed.name} onUndo={undo} />);
+  }
 
   return (
     <>
@@ -165,30 +183,11 @@ function Setups({ settings }: { settings: Setting[] }) {
       </ListCard>
 
       <Heading help={t(mine.length ? "setups.mineHelp" : "setups.mineEmpty")}>{t("setups.mine")}</Heading>
-      {mine.length > 0 && (
+      {rows.length > 0 && (
         // A menu hangs over the edge of its card.
         <ListCard className="!overflow-visible">
-          <ul>
-            {mine.map((s) => (
-              <MyRow
-                key={s.id}
-                setup={s}
-                isSet={isSet(s.values)}
-                onRename={() => setNaming(s)}
-                onDelete={() => setRemoved({ name: s.name, restore: removeSetup(s.id) })}
-              />
-            ))}
-          </ul>
+          <ul>{rows}</ul>
         </ListCard>
-      )}
-      {removed && (
-        <UndoLine
-          text={t("sound.deleted", { name: removed.name })}
-          onUndo={() => {
-            removed.restore();
-            setRemoved(null);
-          }}
-        />
       )}
       <div className="flex flex-wrap gap-2">
         <Button icon={BookmarkPlus} className="btn-wrap !min-h-11 grow sm:grow-0" disabled={full} onClick={() => setNaming("new")}>
