@@ -38,7 +38,7 @@ export function DeviceSlider({ label, stored, min, max, step, ends, format = Str
           onCommit={onCommit}
         />
         <span className="flex-none">{ends[1]}</span>
-        <output className="w-[52px] flex-none text-end font-mono text-[13px] tabular text-ink-2">{format(value)}</output>
+        <output className="w-[56px] flex-none text-end whitespace-nowrap font-mono text-[13px] tabular text-ink-2">{format(value)}</output>
       </div>
     </div>
   );

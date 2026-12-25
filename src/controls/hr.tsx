@@ -27,7 +27,7 @@ import type { IconType } from "../components/ui";
 import { cx } from "../util";
 import { GestureMap, type Side } from "./GestureMap";
 import { DeviceSlider, SidePair } from "./SidePair";
-import { noiseModes, onOff, options } from "./options";
+import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
 import { hrWriter, type ControlsApi } from "./writers";
@@ -313,7 +313,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
     help: t("extras.hrSensDesc"),
     keywordsKey: "controls2.find.pressStrength",
     tech: "AT+CJ",
-    value: pressL === null || pressR === null ? null : percent(pressL),
+    value: pressL === null || pressR === null ? null : bothSides(t, pressL, pressR, percent),
     control: {
       kind: "custom",
       body: pressL !== null && pressR !== null && (

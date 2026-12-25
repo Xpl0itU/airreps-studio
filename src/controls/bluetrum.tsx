@@ -29,16 +29,23 @@ export function bluetrumItems(api: ControlsApi, session: BluetrumSession): Contr
     field: "ancFfTrimSteps" | "ancFbTrimSteps",
     tech: string,
   ): ControlItem => {
-    const usable = settings.ancMode !== null && settings.ancMode !== "off";
-    return {
+    const about = {
       id,
       key,
       group: "expert",
       icon: SlidersHorizontal,
       titleKey,
-      help: t(usable ? "bt.trimDesc" : "bt.trimNeedsMode"),
       keywordsKey: "controls2.find.fineLevel",
       tech,
+    } as const;
+    // The levels go out together with a mode. Before that nobody knows what they are.
+    if (settings.ancMode === null) {
+      return { ...about, help: t("controls2.trimUnknown"), value: null, writeOnly: true, control: { kind: "note" } };
+    }
+    const usable = settings.ancMode !== "off";
+    return {
+      ...about,
+      help: t(usable ? "bt.trimDesc" : "bt.trimNeedsMode"),
       value: formatTrimDb(settings[field]),
       control: {
         kind: "custom",
@@ -62,24 +69,20 @@ export function bluetrumItems(api: ControlsApi, session: BluetrumSession): Contr
   const items: ControlItem[] = [];
   if (info.ancSupported) {
     const modes = noiseModes(t, ["off", "anc", "transparency"]);
-    items.push(
-      {
-        id: "noise",
-        key: "btAnc",
-        group: "noise",
-        icon: Waves,
-        titleKey: "controls.noiseControlMode",
-        help: t(settings.ancMode === null ? "controls2.noiseUnknown" : "bt.ancNoReadback"),
-        keywordsKey: "controls2.find.noise",
-        tech: "ANC",
-        value: labelOf(modes, settings.ancMode),
-        writeOnly: true,
-        control: choice(modes, settings.ancMode, (m) => void write("btAnc", { ancMode: m }), { tall: true }),
-        card: true,
-      },
-      trim("outerMics", "btTrimFf", "bt.trimFf", "ancFfTrimSteps", "FF · adjust0"),
-      trim("innerMics", "btTrimFb", "bt.trimFb", "ancFbTrimSteps", "FB · adjust1"),
-    );
+    items.push({
+      id: "noise",
+      key: "btAnc",
+      group: "noise",
+      icon: Waves,
+      titleKey: "controls.noiseControlMode",
+      help: t(settings.ancMode === null ? "controls2.noiseUnknown" : "bt.ancNoReadback"),
+      keywordsKey: "controls2.find.noise",
+      tech: "ANC",
+      value: labelOf(modes, settings.ancMode),
+      writeOnly: true,
+      control: choice(modes, settings.ancMode, (m) => void write("btAnc", { ancMode: m }), { tall: true }),
+      card: true,
+    });
   } else {
     items.push({
       id: "noise",
@@ -120,5 +123,12 @@ export function bluetrumItems(api: ControlsApi, session: BluetrumSession): Contr
           control: { kind: "note" },
         },
   );
+  // Below the microphone, because they only explain themselves until a mode was chosen.
+  if (info.ancSupported) {
+    items.push(
+      trim("outerMics", "btTrimFf", "bt.trimFf", "ancFfTrimSteps", "FF · adjust0"),
+      trim("innerMics", "btTrimFb", "bt.trimFb", "ancFbTrimSteps", "FB · adjust1"),
+    );
+  }
   return items;
 }

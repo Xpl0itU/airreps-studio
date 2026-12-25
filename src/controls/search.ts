@@ -1,5 +1,30 @@
-import { translate, type Locale } from "../i18n";
+import { AudioLines, HardDriveDownload, Headphones } from "lucide-react";
+import type { IconType } from "../components/ui";
+import { translate, type Locale, type MessageKey } from "../i18n";
+import type { TabId } from "../navigation";
 import type { ControlItem } from "./types";
+
+/** What search can look through: settings, the pages they are on, and the other sections. */
+export type Findable = Pick<ControlItem, "id" | "titleKey" | "keywordsKey" | "help" | "tech">;
+
+/** What people look for under Controls although it has a section of its own. */
+export const OTHER_SECTIONS = [
+  { id: "eq", icon: AudioLines, titleKey: "tabs.sound", subKey: "home.sound.open", keywordsKey: "controls2.find.sound" },
+  {
+    id: "firmware",
+    icon: HardDriveDownload,
+    titleKey: "tabs.firmware",
+    subKey: "controls2.section.firmware",
+    keywordsKey: "controls2.find.firmware",
+  },
+  {
+    id: "identity",
+    icon: Headphones,
+    titleKey: "tabs.device",
+    subKey: "controls2.section.device",
+    keywordsKey: "controls2.find.device",
+  },
+] as const satisfies ReadonlyArray<Findable & { id: TabId; icon: IconType; subKey: MessageKey }>;
 
 /** Lower case and without accents: people leave those out when they search. */
 const plain = (s: string) => s.toLocaleLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
@@ -17,15 +42,15 @@ function has(text: string, word: string, anywhere: boolean): boolean {
 }
 
 /**
- * Settings that match every word typed. The title counts more than the words people use for a
- * setting, and those more than its help text. English always works, whatever the language:
- * people know "ANC" and "Siri" from videos.
+ * What matches every word typed. The title counts more than the words people use for a thing, and
+ * those more than its help text. English always works, whatever the language: people know "ANC"
+ * and "Siri" from videos.
  */
-export function searchControls(items: ControlItem[], query: string, locale: Locale): ControlItem[] {
+export function searchControls<T extends Findable>(items: readonly T[], query: string, locale: Locale): T[] {
   const words = plain(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const languages: Locale[] = locale === "en" ? ["en"] : [locale, "en"];
-  const found: Array<{ item: ControlItem; rank: number }> = [];
+  const found: Array<{ item: T; rank: number }> = [];
   for (const item of items) {
     const layers = [
       languages.map((l) => translate(l, item.titleKey)).join("\n"),
@@ -36,6 +61,6 @@ export function searchControls(items: ControlItem[], query: string, locale: Loca
     if (ranks.includes(-1)) continue;
     found.push({ item, rank: Math.max(...ranks) });
   }
-  // Stable: settings of one rank stay in the order of the pages.
+  // Stable: those of one rank stay in the order they came in.
   return found.sort((a, b) => a.rank - b.rank).map((f) => f.item);
 }

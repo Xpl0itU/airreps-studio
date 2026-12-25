@@ -1,16 +1,18 @@
-import type { ReactElement } from "react";
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { translate, type Locale } from "../i18n";
+import { I18nProvider, translate, type Locale, type MessageKey } from "../i18n";
 import type { HrSettings } from "../lib/hr";
 import { HUILIAN_HEARING_TUNES } from "../lib/huilian";
-import type { YfySettings } from "../lib/yfy";
+import { YFY_SETTING_ID, type YfySettings } from "../lib/yfy";
 import type { Session, YfySession } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { bluetrumItems, formatTrimDb } from "./bluetrum";
+import type { Gesture } from "./GestureMap";
 import { hearingProfile } from "./HearingHelp";
 import { hrItems } from "./hr";
 import { huilianItems } from "./huilian";
-import { searchControls } from "./search";
+import { OTHER_SECTIONS, searchControls } from "./search";
 import type { SideChange } from "./SidePair";
 import { CONTROL_GROUPS, isUnread, type ControlItem } from "./types";
 import type { ControlsApi } from "./writers";
@@ -42,6 +44,10 @@ function get(items: ControlItem[], id: string): ControlItem {
   if (!item) throw new Error(`There is no setting "${id}"`);
   return item;
 }
+
+const gesturesOf = (items: ControlItem[]) =>
+  (get(items, "gestures").control as { body: ReactElement<{ gestures: Gesture<string | number>[] }> }).body.props.gestures;
+const presses = (items: ControlItem[]) => gesturesOf(items).map((g) => g.id);
 
 /** Changes a setting as its control does. Resolves to what the control then shows, and the toasts. */
 async function change(session: Session, id: string, value: boolean | string | number) {
@@ -126,11 +132,61 @@ describe("the list of settings", () => {
     // These can't be read on HR at all, which is not the same as no answer.
     for (const id of ["conversation", "headGestures"]) expect(isUnread(get(items, id)), id).toBe(false);
 
+  });
+
+  it("leaves out what TigerBuilder firmware says it does not have", async () => {
+    const { session } = await tigerBuilderDemo();
+    const without = (...ids: number[]) => {
+      const raw = session.settings.raw.slice();
+      ids.forEach((id) => (raw[id] = 0xff));
+      return list({ ...session, settings: { ...session.settings, adaptiveAnc: false, raw } });
+    };
+    const ids = (items: ControlItem[]) => items.map((i) => i.id);
+    expect(ids(without())).toEqual(expect.arrayContaining(["noise", "ancType", "gestures"]));
+    expect(ids(without(9))).not.toContain("noise");
+    expect(ids(without(YFY_SETTING_ID.ANC_FILTER))).not.toContain("ancType");
+    // One press less, and no setting at all without any.
+    expect(presses(without(12, 13))).toEqual(["double", "hold", "five"]);
+    expect(ids(without(4, 5, 6, 7, 12, 13, 14, 15))).not.toContain("gestures");
+    expect(without(9, 12).filter(isUnread)).toEqual([]);
+  });
+
+  it("offers on Huilian what a long press can do on this pair", async () => {
+    const { session } = await huilianDemo();
+    const longPress = (supportsAdaptive: boolean, supportsSpatial: boolean) => {
+      const items = list({ ...session, info: { ...session.info, supportsAdaptive, supportsSpatial } });
+      return gesturesOf(items).find((g) => g.id === "hold")!.options.map((o) => o.label);
+    };
+    const words = (...keys: MessageKey[]) => keys.map((k) => translate("en", k));
+    expect(longPress(true, true)).toEqual(
+      words("controls.actVoiceControl", "controls.actCycleAll4", "controls2.gesture.hlSpatial"),
+    );
+    expect(longPress(false, false)).toEqual(
+      words("controls.actVoiceControl", "controls2.gesture.allThree", "controls.actToggleGameMode"),
+    );
+  });
+
+  it("names both sides when they are set differently", async () => {
     const tb = (await tigerBuilderDemo()).session;
-    const raw = tb.settings.raw.slice();
-    raw[9] = 0xff;
-    tb.settings = { ...tb.settings, raw };
-    expect(isUnread(get(list(tb), "noise"))).toBe(true);
+    tb.settings = { ...tb.settings, pressSensitivityL: 40, pressSensitivityR: 75, inEarSensitivityL: 30, inEarSensitivityR: 30 };
+    expect(get(list(tb), "pressStrength").value).toBe("Left 40%, right 75%");
+    expect(get(list(tb), "earSensor").value).toBe("30%");
+    const hr = (await hrDemo()).session;
+    hr.settings = { ...hr.settings, pressSensitivityLeft: 10, pressSensitivityRight: 20 };
+    expect(get(list(hr, "zh"), "pressStrength").value).toBe("左 10%，右 20%");
+  });
+
+  it("shows the code of a press it has no name for", async () => {
+    const { session } = await tigerBuilderDemo();
+    const html = (code: number) => {
+      const settings = { ...session.settings, doubleTapR: session.settings.doubleTapL, pressL: code, pressR: code };
+      const { control } = get(list({ ...session, settings }), "gestures");
+      const { body } = control as { body: ReactElement };
+      return renderToStaticMarkup(createElement(I18nProvider, { initialLocale: "en" }, body));
+    };
+    expect(html(9)).toContain("Custom (9)");
+    expect(html(9)).not.toContain(translate("en", "controls2.gesture.differ"));
+    expect(html(1)).not.toContain("Custom");
   });
 
   it("asks before the first change of noise mode on Bluetrum, which can't be read", async () => {
@@ -144,6 +200,17 @@ describe("the list of settings", () => {
     expect(formatTrimDb(3)).toBe("+0.6 dB");
     expect(formatTrimDb(-30)).toBe("−6.0 dB");
     expect(formatTrimDb(0)).toBe("0.0 dB");
+  });
+
+  it("shows no fine level on Bluetrum until one was sent", async () => {
+    const { session } = await bluetrumDemo();
+    const levels = () => ["outerMics", "innerMics"].map((id) => get(list(session), id));
+    for (const item of levels()) {
+      expect([item.value, item.control.kind, isUnread(item)]).toEqual([null, "note", false]);
+    }
+    // They go out together with the mode.
+    await change(session, "noise", "anc");
+    for (const item of levels()) expect([item.value, item.control.kind]).toEqual(["0.0 dB", "custom"]);
   });
 });
 
@@ -244,6 +311,24 @@ describe("search", () => {
     // The start of a word is enough, and in a title any part of it.
     expect(found("multi")).toContain("twoDevices");
     expect(found("phone")).toContain("popup");
+  });
+});
+
+describe("search for more than settings", () => {
+  it("finds pages by their name and what has a section of its own", async () => {
+    const { session } = await huilianDemo();
+    const found = (query: string, locale: Locale = "en") => {
+      const items = list(session, locale);
+      const pages = CONTROL_GROUPS.filter((g) => items.some((i) => i.group === g.id));
+      return searchControls([...pages, ...OTHER_SECTIONS, ...items], query, locale).map((f) => translate(locale, f.titleKey));
+    };
+    expect(found("hearing")[0]).toBe("Hearing help");
+    for (const query of ["bass", "equalizer", "EQ", "treble"]) expect(found(query)[0], query).toBe("Sound");
+    for (const query of ["update", "version", "firmware"]) expect(found(query)[0], query).toBe("Firmware");
+    for (const query of ["rename", "serial", "battery"]) expect(found(query)[0], query).toBe("Device");
+    for (const [query, title] of [["均衡", "声音"], ["固件", "固件刷机"], ["更新", "固件刷机"], ["序列号", "设备"], ["名称", "设备"]]) {
+      expect(found(query, "zh")[0], query).toBe(title);
+    }
   });
 });
 

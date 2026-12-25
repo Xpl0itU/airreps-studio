@@ -72,7 +72,13 @@ export function GestureMap<T extends string | number>({ gestures }: { gestures: 
       <div className="mt-1.5 divide-y divide-line">
         {gestures.map((g) => {
           const unread = g.left === null || g.right === null;
-          const value = side === "R" ? g.right : side === "L" || same(g) ? g.left : null;
+          const differ = side === "both" && !same(g);
+          const value = differ ? null : side === "R" ? g.right : g.left;
+          const placeholder = unread
+            ? t("common.notReported")
+            : differ
+              ? t("controls2.gesture.differ")
+              : t("common.unknownChoice", { value: String(value) });
           return (
             <div key={g.id} className="flex items-center gap-3 py-2.5">
               <Pattern pattern={g.pattern} />
@@ -82,7 +88,7 @@ export function GestureMap<T extends string | number>({ gestures }: { gestures: 
                   label={g.title}
                   options={g.options}
                   value={value}
-                  placeholder={unread ? t("common.notReported") : t("controls2.gesture.differ")}
+                  placeholder={placeholder}
                   pending={g.busy}
                   disabled={unread}
                   onChange={(v) => void pick(g, v)}

@@ -157,6 +157,8 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
           pending={busy}
           onChange={(family: Family) => setProfile(family, profile?.strength ?? "Mid")}
         />
+      </SettingRow>
+      <SettingRow stack title={t("extras.hearingStrength")}>
         <Segmented
           label={t("extras.hearingStrength")}
           options={[

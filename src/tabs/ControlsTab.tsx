@@ -4,7 +4,7 @@ import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { ControlRow, controlRowId } from "../controls/ControlRow";
 import { intoCards } from "../controls/cards";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
-import { searchControls } from "../controls/search";
+import { OTHER_SECTIONS, searchControls } from "../controls/search";
 import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from "../controls/types";
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
 import { useI18n } from "../i18n";
@@ -14,28 +14,43 @@ import { cx } from "../util";
 
 /** From here on the list of pages stays next to the page. */
 const WIDE_QUERY = "(min-width: 1024px)";
-const FOUND_MS = 1200;
+/** By then the settings that are read when their page opens have arrived. */
+const SETTLED_MS = 3000;
+const TAKES_OVER = ["pointerdown", "wheel", "keydown"] as const;
 
-/** Lights the setting up that search opened, brings it into view and puts the focus on it. */
+/**
+ * Lights the setting up that search opened, brings it into view and puts the focus on it. The page
+ * may still grow above it, so this is repeated until nothing changes or somebody takes over.
+ */
 function useFoundRow() {
   const [found, setFound] = useState<string | null>(null);
   useEffect(() => {
     if (!found) return;
+    const land = () => {
+      const row = document.getElementById(controlRowId(found));
+      row?.scrollIntoView({ block: "center" });
+      if (!row?.contains(document.activeElement)) controlsIn(row)[0]?.focus({ preventScroll: true });
+    };
+    const page = new MutationObserver(land);
     // Opening a page scrolls to its top two frames later; this has to come after that.
     let frame = 0;
     const next = (n: number) => {
       frame = requestAnimationFrame(() => {
         if (n > 0) return next(n - 1);
-        const row = document.getElementById(controlRowId(found));
-        row?.scrollIntoView({ block: "center" });
-        controlsIn(row)[0]?.focus({ preventScroll: true });
+        land();
+        const subpage = document.querySelector(".subpage");
+        if (subpage) page.observe(subpage, { childList: true, subtree: true });
       });
     };
     next(3);
-    const done = window.setTimeout(() => setFound(null), FOUND_MS + 200);
+    const stop = () => page.disconnect();
+    TAKES_OVER.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    const settled = window.setTimeout(() => setFound(null), SETTLED_MS);
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(done);
+      stop();
+      TAKES_OVER.forEach((e) => window.removeEventListener(e, stop));
+      window.clearTimeout(settled);
     };
   }, [found]);
   return [found, setFound] as const;
@@ -43,13 +58,21 @@ function useFoundRow() {
 
 const pageRowId = (id: string) => `controls-page-${id}`;
 
-/** Back in the list the focus is on the page that was left, so the keyboard goes on from there. */
+/**
+ * Back in the list the focus is on the row that was pressed, so the keyboard goes on from there:
+ * the page that was left, or the search result, whose id goes into the ref.
+ */
 function useFocusOnReturn(open: string | undefined) {
   const left = useRef(open);
+  const result = useRef("");
   useEffect(() => {
-    if (!open && left.current) document.getElementById(pageRowId(left.current))?.focus({ preventScroll: true });
+    if (!open && left.current) {
+      const row = document.getElementById(result.current) ?? document.getElementById(pageRowId(left.current));
+      row?.focus({ preventScroll: true });
+    }
     left.current = open;
   }, [open]);
+  return result;
 }
 
 function SearchField({ query, onChange }: { query: string; onChange: (q: string) => void }) {
@@ -93,32 +116,51 @@ function SearchField({ query, onChange }: { query: string; onChange: (q: string)
   );
 }
 
-function Results({ items, onPick }: { items: ControlItem[]; onPick: (item: ControlItem) => void }) {
+type Page = ControlGroup & { items: ControlItem[] };
+type Found = Page | (typeof OTHER_SECTIONS)[number] | ControlItem;
+
+/** A page and a setting on it may have the same id. */
+const resultId = (found: Found) => `controls-found-${"items" in found ? "page-" : ""}${found.id}`;
+
+/** The first settings of a page, by name. */
+function usePageSummary() {
   const { t } = useI18n();
-  if (!items.length) {
+  return (page: Page) =>
+    page.items
+      .filter((i) => !i.minor)
+      .slice(0, 2)
+      .map((i) => t(i.titleKey))
+      .join(" · ");
+}
+
+function Results({ found, onPick }: { found: Found[]; onPick: (found: Found) => void }) {
+  const { t } = useI18n();
+  const summary = usePageSummary();
+  if (!found.length) {
     return (
       <p role="status" className="px-1 py-3 text-[14px] leading-relaxed text-ink-3">
         {t("controls2.searchNone")}
       </p>
     );
   }
+  const sub = (f: Found) =>
+    "items" in f ? summary(f) : "group" in f ? t(CONTROL_GROUPS.find((g) => g.id === f.group)!.titleKey) : t(f.subKey);
   return (
     <ListCard>
-      {items.map((item) => (
+      {found.map((f) => (
         <ListRow
-          key={item.id}
-          icon={item.icon}
-          title={t(item.titleKey)}
-          sub={t(CONTROL_GROUPS.find((g) => g.id === item.group)!.titleKey)}
-          value={item.value || undefined}
-          onClick={() => onPick(item)}
+          key={resultId(f)}
+          id={resultId(f)}
+          icon={f.icon}
+          title={t(f.titleKey)}
+          sub={sub(f)}
+          value={("value" in f && f.value) || undefined}
+          onClick={() => onPick(f)}
         />
       ))}
     </ListCard>
   );
 }
-
-type Page = ControlGroup & { items: ControlItem[] };
 
 /** The one setting of a page worth showing in the list. */
 const PAGE_VALUE: Partial<Record<ControlGroup["id"], string>> = { noise: "noise", devices: "popup" };
@@ -137,7 +179,10 @@ function usePageValue(wide: boolean) {
   };
 }
 
-/** What stays and what does not, said once per page. Only where it is known. */
+/**
+ * What stays and what does not, said once per page. Only where it is known, and not next to a
+ * setting that this firmware forgets.
+ */
 function KeepsLine() {
   const { session } = useSession();
   const { t } = useI18n();
@@ -171,7 +216,7 @@ function PageBody({ page, found }: { page: Page; found: string | null }) {
           ))}
         </ListCard>
       ))}
-      <KeepsLine />
+      {!page.items.some((i) => i.blocked) && <KeepsLine />}
     </>
   );
 }
@@ -185,6 +230,7 @@ export function ControlsTab() {
   const [query, setQuery] = useState("");
   const [found, setFound] = useFoundRow();
   const pageValue = usePageValue(wide);
+  const summary = usePageSummary();
   useKeepFocus(".subpage");
 
   const pages = useMemo<Page[]>(
@@ -195,21 +241,19 @@ export function ControlsTab() {
     [items],
   );
   const open = pages.find((p) => p.id === section) ?? (wide ? pages[0] : undefined);
-  useFocusOnReturn(open?.id);
+  const pressed = useFocusOnReturn(open?.id);
   if (!session) return null;
 
-  const results = query.trim() ? searchControls(items, query, locale) : null;
-  const pick = (item: ControlItem) => {
-    setQuery("");
-    setTab("controls", item.group);
-    setFound(item.id);
+  // Whole pages before the single settings that match just as well.
+  const results = query.trim() ? searchControls<Found>([...pages, ...OTHER_SECTIONS, ...items], query, locale) : null;
+  const pick = (picked: Found) => {
+    pressed.current = resultId(picked);
+    if ("items" in picked) setTab("controls", picked.id);
+    else if ("group" in picked) {
+      setTab("controls", picked.group);
+      setFound(picked.id);
+    } else setTab(picked.id);
   };
-  const subtitle = (page: Page) =>
-    page.items
-      .filter((i) => !i.minor)
-      .slice(0, 2)
-      .map((i) => t(i.titleKey))
-      .join(" · ");
 
   if (!wide) {
     if (open) {
@@ -226,7 +270,7 @@ export function ControlsTab() {
         <h1 className="text-[20px] leading-tight font-semibold tracking-[-0.025em]">{t("tabs.controls")}</h1>
         <SearchField query={query} onChange={setQuery} />
         {results ? (
-          <Results items={results} onPick={pick} />
+          <Results found={results} onPick={pick} />
         ) : (
           [main, expert]
             .filter((list) => list.length > 0)
@@ -238,7 +282,7 @@ export function ControlsTab() {
                     id={pageRowId(p.id)}
                     icon={p.icon}
                     title={t(p.titleKey)}
-                    sub={subtitle(p)}
+                    sub={summary(p)}
                     value={pageValue(p)}
                     onClick={() => setTab("controls", p.id)}
                   />
@@ -255,7 +299,7 @@ export function ControlsTab() {
       <div className="sticky top-[88px] grid grid-cols-1 gap-3">
         <SearchField query={query} onChange={setQuery} />
         {results ? (
-          <Results items={results} onPick={pick} />
+          <Results found={results} onPick={pick} />
         ) : (
           <nav aria-label={t("tabs.controls")} className="grid gap-1">
             {pages.map((p) => {

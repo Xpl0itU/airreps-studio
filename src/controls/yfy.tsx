@@ -39,7 +39,7 @@ import type { MessageKey } from "../i18n";
 import type { IconType } from "../components/ui";
 import { GestureMap, type Gesture, type Side } from "./GestureMap";
 import { DeviceSlider, SidePair, type SideChange } from "./SidePair";
-import { noiseModes, onOff, options } from "./options";
+import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { SwitchSetup } from "./SwitchSetup";
 import { ChimeVolume, FineLevel, FitTest, OutsideNoise, SoundDelay } from "./tigerBuilderExpert";
@@ -124,9 +124,8 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
   const { t, studio } = api;
   const { settings, info, yfy } = session;
   const write = yfyWriter(api);
-  /** Settings without a flag of their own say 0xFF when the firmware does not have them. */
-  const told = <V,>(id: number, value: V): V | null =>
-    settings.raw.length > id && settings.raw[id] !== 0xff ? value : null;
+  /** Settings without a flag of their own say 0xFF, or nothing, when the firmware does not have them. */
+  const has = (id: number) => settings.raw.length > id && settings.raw[id] !== 0xff;
 
   /** A plain on/off setting. */
   const toggle = (
@@ -162,7 +161,6 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
 
   function noiseItems(): ControlItem[] {
     const modes = noiseModes(t, ["off", "anc", "transparency", "adaptive"]);
-    const mode = told(YFY_SETTING_ID.ANC_MODE, settings.ancMode);
     const setMode = (m: AncMode) =>
       write("anc", (y) => y.setAncMode(m), (next) => next.ancMode === m, {
         refusal: (next) => ({
@@ -189,9 +187,9 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
             [3, "controls.ancSceneMild"],
           ],
     );
-    const type = told(YFY_SETTING_ID.ANC_FILTER, settings.ancFilter);
-    const items: ControlItem[] = [
-      {
+    const items: ControlItem[] = [];
+    if (has(YFY_SETTING_ID.ANC_MODE)) {
+      items.push({
         id: "noise",
         key: "anc",
         group: "noise",
@@ -199,11 +197,11 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         titleKey: "controls.noiseControlMode",
         keywordsKey: "controls2.find.noise",
         tech: setting(t, YFY_SETTING_ID.ANC_MODE),
-        value: labelOf(modes, mode),
-        control: choice(modes, mode, (m) => void setMode(m), { tall: true }),
+        value: labelOf(modes, settings.ancMode),
+        control: choice(modes, settings.ancMode, (m) => void setMode(m), { tall: true }),
         card: true,
-      },
-    ];
+      });
+    }
     if (settings.adaptiveAncSupported) {
       items.push(
         toggle("adaptiveAnc", "noise", Sparkles, "adaptiveAnc", "adaptiveAnc", YFY_SETTING_ID.ADAPTIVE_ANC, {
@@ -273,7 +271,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         ),
       );
     }
-    if (!settings.adaptiveAnc) {
+    if (!settings.adaptiveAnc && has(YFY_SETTING_ID.ANC_FILTER)) {
       items.push({
         id: "ancType",
         key: "ancFilter",
@@ -283,8 +281,8 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         help: t("controls.ancSceneHint"),
         keywordsKey: "controls2.find.ancType",
         tech: setting(t, YFY_SETTING_ID.ANC_FILTER),
-        value: labelOf(types, type),
-        control: choice(types, type, (v) =>
+        value: labelOf(types, settings.ancFilter),
+        control: choice(types, settings.ancFilter, (v) =>
           void write("ancFilter", (y) => y.setAncFilter(v as 1 | 2 | 3), (next) => next.ancFilter === v, {
             refusal: () => ({
               title: t("controls.ancSceneNotChanged"),
@@ -298,14 +296,17 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
   }
 
   function touchItems(): ControlItem[] {
-    const gestures = PRESSES.filter((p) => p.id !== "five" || settings.fiveTapSupported).map(
+    const presses = PRESSES.filter(
+      ({ id, first }) => has(first) && has(first + 1) && (id !== "five" || settings.fiveTapSupported),
+    );
+    const gestures = presses.map(
       ({ id, pattern, titleKey, table, fields, first, keys }): Gesture<number> => ({
         id,
         pattern,
         title: t(titleKey),
         options: options<number>(t, table),
-        left: told(first, settings[fields[0]]),
-        right: told(first + 1, settings[fields[1]]),
+        left: settings[fields[0]],
+        right: settings[fields[1]],
         busy: Boolean(studio.pending[keys[0]] || studio.pending[keys[1]]),
         set: (side: Side, value) => {
           const at = side === "L" ? 0 : 1;
@@ -315,22 +316,22 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         },
       }),
     );
-    const known = gestures.every((g) => g.left !== null && g.right !== null);
-    const items: ControlItem[] = [
-      {
+    const items: ControlItem[] = [];
+    if (gestures.length) {
+      items.push({
         id: "gestures",
         key: "gestures",
         group: "touch",
         icon: Hand,
         titleKey: "controls2.gesture.title",
         keywordsKey: "controls2.find.gestures",
-        tech: setting(t, 4, 5, 6, 7, 12, 13, ...(settings.fiveTapSupported ? [14, 15] : [])),
-        value: known ? "" : null,
+        tech: setting(t, ...presses.flatMap((p) => [p.first, p.first + 1])),
+        value: "",
         control: { kind: "custom", body: <GestureMap key={session.id} gestures={gestures} /> },
         below: <p className="text-[13px] leading-snug text-ink-3">{t("controls.remapCaveat")}</p>,
         card: true,
-      },
-    ];
+      });
+    }
     if (settings.pressSensitivitySupported) {
       const percent = (v: number) => t("controls2.percent", { value: v });
       const side = (which: Side, v: number) => {
@@ -352,7 +353,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         help: t("controls.pressSensDesc"),
         keywordsKey: "controls2.find.pressStrength",
         tech: setting(t, YFY_SETTING_ID.PRESS_SENSITIVITY_L, YFY_SETTING_ID.PRESS_SENSITIVITY_R),
-        value: percent(settings.pressSensitivityL),
+        value: bothSides(t, settings.pressSensitivityL, settings.pressSensitivityR, percent),
         control: {
           kind: "custom",
           body: (
@@ -757,11 +758,13 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       help: t("extras.inEarSensDesc", { value: IN_EAR_SENSITIVITY_DEFAULT }),
       keywordsKey: "controls2.find.inEar",
       tech: setting(t, YFY_SETTING_ID.IN_EAR_SENSITIVITY_L, YFY_SETTING_ID.IN_EAR_SENSITIVITY_R),
-      value: percent(settings.inEarSensitivityL),
+      // Headphones have one sensor, stored as the left one.
+      value: settings.isAirPodsMax
+        ? percent(settings.inEarSensitivityL)
+        : bothSides(t, settings.inEarSensitivityL, settings.inEarSensitivityR, percent),
       control: {
         kind: "custom",
         body: settings.isAirPodsMax ? (
-          // One sensor for the whole headset, stored as the left one.
           <DeviceSlider key={session.id} {...slider} stored={settings.inEarSensitivityL} write={(v) => side("L", v)} />
         ) : (
           <SidePair

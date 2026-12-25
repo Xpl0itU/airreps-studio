@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CircleCheck, Ear, Wind } from "lucide-react";
 import { useSession, type YfySession } from "../session";
 import {
@@ -14,10 +14,11 @@ import {
   setAncRuntimeGain,
   setChimeVolume,
   writeA2dpLatency,
+  type A2dpLatencyUpdate,
   type EarTipFitResult,
   type EnvironmentDetectionResult,
 } from "../lib/dspControls";
-import { Button, RangeSlider, Segmented } from "../components/ui";
+import { Button, Segmented } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { formatDb } from "../util";
 import { oneAtATime } from "./deviceValue";
@@ -29,62 +30,67 @@ interface Props {
   session: YfySession;
 }
 
-const STOCK_CHIME_LEVEL = 13;
-
-/** One of the stored tables that are not part of the settings: read when its row appears. */
-function useStoredTable<T>(session: YfySession, read: (s: YfySession) => Promise<T | null>) {
+/**
+ * One of the stored tables that are not part of the settings: read when its row appears. Changes
+ * are written one after the other, and each gets what the one before it left behind.
+ */
+function useStoredTable<T>(session: YfySession, key: string, read: () => Promise<T | null>, errorKey: MessageKey) {
+  const { t } = useI18n();
+  const { act } = useSession();
   const [value, setValue] = useState<T | null | undefined>(undefined);
+  const held = useRef<T | null>(null);
+  const [turn] = useState(oneAtATime);
   const readRef = useRef(read);
+  const hold = (next: T | null) => {
+    held.current = next;
+    setValue(next);
+  };
   const reload = useCallback(async () => {
     setValue(undefined);
     // Firmware without the table does not answer. That is a normal state, not an error to report.
-    setValue(await readRef.current(session).catch(() => null));
+    hold(await readRef.current().catch(() => null));
     // The session object changes with every setting; the connection is what is read from.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.race]);
   useEffect(() => void reload(), [reload]);
-  return { value, setValue, reload };
+  const change = (write: (held: T) => Promise<T>) =>
+    turn(async () => {
+      const now = held.current;
+      const next = now && (await act(key, () => write(now), { errorTitle: t(errorKey) }));
+      if (!next) return;
+      hold(next);
+      setMark(key, "done");
+    });
+  return { value, reload, change };
 }
 
-function DraftSlider(props: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  format: (v: number) => string;
-  onChange: (v: number) => void;
-}) {
-  const { label, format, ...slider } = props;
+/** A slider with its name above it, and the way back while it is not at its factory value. */
+function NamedSlider({ standard, ...slider }: ComponentProps<typeof DeviceSlider> & { standard?: number }) {
   return (
-    <div>
-      <div className="mb-1 flex items-baseline justify-between gap-3 text-[14px]">
-        <span className="text-ink-2">{label}</span>
-        <span className="font-mono text-[13px] tabular text-ink">{format(props.value)}</span>
-      </div>
-      <RangeSlider label={label} valueText={format(props.value)} {...slider} />
+    <div className="grid grid-cols-1 gap-1">
+      <div className="text-[14px] font-medium text-ink">{slider.label}</div>
+      <DeviceSlider {...slider} />
+      {standard !== undefined && <BackToStandard {...slider} standard={standard} />}
     </div>
   );
 }
 
-function SaveRow({ busy, dirty, standard, onSave, onStandard }: {
-  busy: boolean;
-  dirty: boolean;
-  /** The factory values are in use. */
-  standard: boolean;
-  onSave: () => void;
-  onStandard: () => void;
-}) {
+function BackToStandard({
+  stored,
+  standard,
+  format = String,
+  write,
+}: Pick<ComponentProps<typeof DeviceSlider>, "stored" | "format" | "write"> & { standard: number }) {
   const { t } = useI18n();
+  if (stored === standard) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Button size="sm" variant="primary" loading={busy} disabled={!dirty} onClick={onSave}>
-        {t("common.save")}
-      </Button>
-      <Button size="sm" variant="ghost" disabled={busy || standard} onClick={onStandard}>
-        {t("controls2.expert.standard")}
-      </Button>
-    </div>
+    <button
+      type="button"
+      className="min-h-10 cursor-pointer justify-self-start text-[13px] text-ink-2 underline decoration-ink-3/60 underline-offset-4 hover:text-ink"
+      onClick={() => void write(standard)}
+    >
+      {t("controls2.pair.standard", { value: format(standard) })}
+    </button>
   );
 }
 
@@ -93,166 +99,121 @@ const decibels = (v: number) => `${formatDb(v)} dB`;
 /** Noise cancelling and transparency a little stronger or weaker. */
 export function FineLevel({ session }: Props) {
   const { t } = useI18n();
-  const { act, pending } = useSession();
-  const { value, setValue, reload } = useStoredTable(session, (s) => readAncRuntimeGain(s.race));
-  const [draft, setDraft] = useState<{ anc: number; trans: number } | null>(null);
+  const { race, info } = session;
+  const { value, reload, change } = useStoredTable(session, "fineLevel", () => readAncRuntimeGain(race), "dsp.gainFailed");
   if (!value) return <NotThere value={value} onRetry={() => void reload()} />;
-
-  const shown = draft ?? { anc: value.ancGainDb, trans: value.passthruGainDb };
-  const save = async (anc: number, trans: number) => {
-    const next = await act(
-      "fineLevel",
-      () => setAncRuntimeGain(session.race, session.info.peer, { ancGainDb: anc, passthruGainDb: trans, persist: true }),
-      { errorTitle: t("dsp.gainFailed") },
+  // Always both: with one alone the earbuds would play it in whichever mode they are in.
+  const write = (patch: { ancGainDb?: number; passthruGainDb?: number }) =>
+    change(({ ancGainDb, passthruGainDb }) =>
+      setAncRuntimeGain(race, info.peer, { ancGainDb, passthruGainDb, ...patch, persist: true }),
     );
-    if (!next) return;
-    setValue(next);
-    setDraft(null);
-    setMark("fineLevel", "done");
-  };
+  const look = {
+    step: 0.5,
+    ends: [t("controls2.weaker"), t("controls2.stronger")],
+    format: decibels,
+    standard: 0,
+  } as const;
   return (
-    <div className="grid grid-cols-1 gap-4">
-      <DraftSlider
+    <div className="grid grid-cols-1 gap-3">
+      <NamedSlider
+        {...look}
         label={t("dsp.ancGain")}
+        stored={value.ancGainDb}
         min={ANC_GAIN_BOUNDS.ancMinDb}
         max={ANC_GAIN_BOUNDS.ancMaxDb}
-        step={0.5}
-        value={shown.anc}
-        format={decibels}
-        onChange={(anc) => setDraft({ ...shown, anc })}
+        write={(ancGainDb) => write({ ancGainDb })}
       />
-      <DraftSlider
+      <NamedSlider
+        {...look}
         label={t("dsp.transGain")}
+        stored={value.passthruGainDb}
         min={ANC_GAIN_BOUNDS.passthruMinDb}
         max={ANC_GAIN_BOUNDS.passthruMaxDb}
-        step={0.5}
-        value={shown.trans}
-        format={decibels}
-        onChange={(trans) => setDraft({ ...shown, trans })}
-      />
-      <SaveRow
-        busy={Boolean(pending.fineLevel)}
-        dirty={shown.anc !== value.ancGainDb || shown.trans !== value.passthruGainDb}
-        standard={value.ancGainDb === 0 && value.passthruGainDb === 0 && draft === null}
-        onSave={() => void save(shown.anc, shown.trans)}
-        onStandard={() => void save(0, 0)}
+        write={(passthruGainDb) => write({ passthruGainDb })}
       />
     </div>
   );
 }
 
+/** The table has an extended value next to each delay, and both are written together. */
+const normalDelay = (ms: number) => ({ normalMs: ms, normalExtMs: ms });
+const gameDelay = (ms: number) => ({
+  gameMs: ms,
+  gameExtMs: Math.min(A2DP_LATENCY_BOUNDS.gameExtMaxMs, ms + 20),
+});
 const DELAY_PRESETS = [
-  { id: "stock", labelKey: "dsp.presetStock", normal: 140, game: 100 },
-  { id: "low", labelKey: "dsp.presetLowLatency", normal: 120, game: 80 },
-  { id: "lowest", labelKey: "dsp.presetUltraGaming", normal: 100, game: 70 },
-] as const satisfies ReadonlyArray<{ id: string; labelKey: MessageKey; normal: number; game: number }>;
+  { id: "stock", labelKey: "dsp.presetStock", delay: STOCK_A2DP_LATENCY },
+  { id: "low", labelKey: "dsp.presetLowLatency", delay: { ...normalDelay(120), ...gameDelay(80) } },
+  { id: "lowest", labelKey: "dsp.presetUltraGaming", delay: { ...normalDelay(100), ...gameDelay(70) } },
+] as const satisfies ReadonlyArray<{ id: string; labelKey: MessageKey; delay: A2dpLatencyUpdate }>;
 
 const milliseconds = (v: number) => `${v} ms`;
 
 /** How long sound waits in the earbuds before it plays. */
 export function SoundDelay({ session }: Props) {
   const { t } = useI18n();
-  const { act, pending } = useSession();
-  const { value, setValue, reload } = useStoredTable(session, (s) => readA2dpLatency(s.race));
-  const [draft, setDraft] = useState<{ normal: number; game: number } | null>(null);
+  const { pending } = useSession();
+  const { race, info } = session;
+  const { value, reload, change } = useStoredTable(session, "soundDelay", () => readA2dpLatency(race), "dsp.latencyFailed");
   if (!value) return <NotThere value={value} onRetry={() => void reload()} />;
-
-  const shown = draft ?? { normal: value.normalMs, game: value.gameMs };
-  const save = async (normal: number, game: number) => {
-    const next = await act(
-      "soundDelay",
-      () =>
-        writeA2dpLatency(session.race, session.info.peer, {
-          normalMs: normal,
-          normalExtMs: normal,
-          gameMs: game,
-          gameExtMs: Math.min(A2DP_LATENCY_BOUNDS.gameExtMaxMs, game + 20),
-        }),
-      { errorTitle: t("dsp.latencyFailed") },
-    );
-    if (!next) return;
-    setValue(next);
-    setDraft(null);
-    setMark("soundDelay", "done");
-  };
-  const preset = DELAY_PRESETS.find((p) => p.normal === shown.normal && p.game === shown.game);
+  const write = (delay: A2dpLatencyUpdate) => change(() => writeA2dpLatency(race, info.peer, delay));
+  const preset = DELAY_PRESETS.find(({ delay }) => delay.normalMs === value.normalMs && delay.gameMs === value.gameMs);
+  const look = {
+    step: 5,
+    ends: [t("controls2.shorter"), t("controls2.longer")],
+    format: milliseconds,
+  } as const;
   return (
     <div className="grid grid-cols-1 gap-4">
       <Segmented
         label={t("dsp.latencyTitle")}
         options={DELAY_PRESETS.map((p) => ({ value: p.id, label: t(p.labelKey) }))}
         value={preset?.id ?? null}
-        onChange={(id) => {
-          const p = DELAY_PRESETS.find((x) => x.id === id);
-          if (p) setDraft({ normal: p.normal, game: p.game });
-        }}
+        pending={pending.soundDelay}
+        onChange={(id) => void write(DELAY_PRESETS.find((p) => p.id === id)!.delay)}
       />
-      <DraftSlider
+      <NamedSlider
+        {...look}
         label={t("dsp.normalLatency")}
+        stored={value.normalMs}
         min={A2DP_LATENCY_BOUNDS.normalMinMs}
         max={A2DP_LATENCY_BOUNDS.normalMaxMs}
-        step={5}
-        value={shown.normal}
-        format={milliseconds}
-        onChange={(normal) => setDraft({ ...shown, normal })}
+        write={(ms) => write(normalDelay(ms))}
       />
-      <DraftSlider
+      <NamedSlider
+        {...look}
         label={t("dsp.gameLatency")}
+        stored={value.gameMs}
         min={A2DP_LATENCY_BOUNDS.gameMinMs}
         max={A2DP_LATENCY_BOUNDS.gameMaxMs}
-        step={5}
-        value={shown.game}
-        format={milliseconds}
-        onChange={(game) => setDraft({ ...shown, game })}
-      />
-      <SaveRow
-        busy={Boolean(pending.soundDelay)}
-        dirty={shown.normal !== value.normalMs || shown.game !== value.gameMs}
-        standard={
-          value.normalMs === STOCK_A2DP_LATENCY.normalMs && value.gameMs === STOCK_A2DP_LATENCY.gameMs && draft === null
-        }
-        onSave={() => void save(shown.normal, shown.game)}
-        onStandard={() => void save(STOCK_A2DP_LATENCY.normalMs, STOCK_A2DP_LATENCY.gameMs)}
+        write={(ms) => write(gameDelay(ms))}
       />
     </div>
   );
 }
 
+const STOCK_CHIME_LEVEL = 13;
+
 /** How loud the earbuds' own sounds are. */
 export function ChimeVolume({ session }: Props) {
   const { t } = useI18n();
-  const { act } = useSession();
-  const { value, setValue, reload } = useStoredTable(session, (s) => readChimeVolume(s.race));
-  const [turn] = useState(oneAtATime);
+  const { race, info } = session;
+  const { value, reload, change } = useStoredTable(session, "chimeVolume", () => readChimeVolume(race), "dsp.chimeFailed");
   if (!value) return <NotThere value={value} onRetry={() => void reload()} />;
-  const write = (level: number) =>
-    turn(async () => {
-      const next = await act("chimeVolume", () => setChimeVolume(session.race, session.info.peer, level), {
-        errorTitle: t("dsp.chimeFailed"),
-      });
-      if (!next) return;
-      setValue(next);
-      setMark("chimeVolume", "done");
-    });
+  const slider = {
+    label: t("dsp.chimeTitle"),
+    stored: value.level,
+    write: (level: number) => change(() => setChimeVolume(race, info.peer, level)),
+  };
   return (
     <div className="grid grid-cols-1 gap-1">
       <DeviceSlider
-        label={t("dsp.chimeTitle")}
-        stored={value.level}
+        {...slider}
         min={0}
         max={CHIME_VOLUME_MAX_LEVEL}
         ends={[t("dsp.chimeQuiet"), t("dsp.chimeLoud")]}
-        write={write}
       />
-      {value.level !== STOCK_CHIME_LEVEL && (
-        <button
-          type="button"
-          className="min-h-10 cursor-pointer justify-self-start text-[13px] text-ink-2 underline decoration-ink-3/60 underline-offset-4 hover:text-ink"
-          onClick={() => void write(STOCK_CHIME_LEVEL)}
-        >
-          {t("controls2.pair.standard", { value: STOCK_CHIME_LEVEL })}
-        </button>
-      )}
+      <BackToStandard {...slider} standard={STOCK_CHIME_LEVEL} />
     </div>
   );
 }

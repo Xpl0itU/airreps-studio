@@ -24,3 +24,7 @@ export const options = <T extends string | number>(
 
 export const onOff = (t: ControlsApi["t"], on: boolean | null): string | null =>
   on === null ? null : t(on ? "controls2.on" : "common.off");
+
+/** What both earbuds are set to, or each of them when they differ. */
+export const bothSides = (t: ControlsApi["t"], left: number, right: number, format: (v: number) => string): string =>
+  left === right ? format(left) : t("controls2.pair.values", { left: format(left), right: format(right) });
