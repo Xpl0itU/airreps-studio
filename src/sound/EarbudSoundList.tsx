@@ -65,7 +65,12 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
     return (
       <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5" aria-labelledby="earbud-sounds">
         {heading}
-        {sound.state.sounds === "unreadable" && unread}
+        {sound.state.sounds === "unreadable" && (
+          <>
+            {unread}
+            <SoundsByNumber sound={sound} session={session} />
+          </>
+        )}
       </section>
     );
   }
@@ -179,6 +184,33 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
         }}
       />
     </>
+  );
+}
+
+/** The settings say how many sounds there are and which one is on, also when the list was not read. */
+function SoundsByNumber({ sound, session }: { sound: Sound; session: YfySession }) {
+  const { t } = useI18n();
+  const { eqPresetCount, eqPresetIndex } = session.settings;
+  // A curve that Studio sent plays over the chosen sound, and choosing that one again keeps it.
+  const covered = sound.state.live !== null;
+  return (
+    <div className="mt-3 grid grid-cols-3 gap-2">
+      {Array.from({ length: eqPresetCount }, (_, presetIndex) => {
+        const chosen = presetIndex === eqPresetIndex;
+        return (
+          <button
+            key={presetIndex}
+            type="button"
+            aria-pressed={chosen && !covered}
+            disabled={sound.choosing || (chosen && covered)}
+            onClick={() => sound.choose({ presetIndex, curve: undefined })}
+            className={cx("sound-chip !min-h-11 w-full !content-center", chosen && !covered && "sound-chip-on")}
+          >
+            {t("sound.numbered", { n: presetIndex + 1 })}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
