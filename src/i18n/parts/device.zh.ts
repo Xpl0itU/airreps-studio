@@ -82,6 +82,11 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "identity.repair.noVersion": "另一只耳机没有报告固件版本，所以没有做任何更改。请把两只耳机都放在充电盒外，再试一次。",
   "identity.repair.refused": "已连接的耳机拒绝了更改。",
   "identity.repair.partnerGone": "另一只耳机在更改之前断开了连接。请把两只都从充电盒取出，重新检查，然后再操作一次。",
+  "identity.repair.halfTitle": "只有一只耳机打开了 Apple 模式",
+  "identity.repair.halfBody": "另一只耳机没有接受更改。",
+  "identity.repair.halfUndo": "撤销会把已更改的那只耳机的 Apple 模式重新关闭。",
+  "identity.repair.undone": "已撤销。已更改的那只耳机的 Apple 模式已重新关闭。",
+  "identity.repair.undoFailed": "耳机没有确认它已重新关闭。请把两只都从充电盒取出，再撤销一次。",
 
   // 支持的功能
   "setup.cap.rename": "自定义名称",

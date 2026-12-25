@@ -16,7 +16,8 @@ import {
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
 import { IdentityTab } from "../tabs/IdentityTab";
-import { IPhoneIdentityCard } from "./IPhoneIdentityCard";
+import { IPhoneIdentityCard, RepairNotice, iphoneRowState } from "./IPhoneIdentityCard";
+import type { AppleModeOutcome } from "./useAppleModeRepair";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
@@ -204,6 +205,36 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const partnerOff = render(locale, await check({}, { 0xfb00: new Uint8Array([0]) }));
     expect(has(partnerOff, "identity.check.enableAppleModeBtn")).toBe(true);
     expect(has(partnerOff, "identity.check.enableAppleModeHint")).toBe(true);
+  });
+
+  it("says that all is fine only when both earbuds were checked", async () => {
+    const t = (key: MessageKey) => m[key];
+    const s = session(nextId++);
+    expect(iphoneRowState(s, await check(), t)).toBe(m["identity.check.rowOk"]);
+    expect(iphoneRowState(s, await check({}, null), t)).toBeUndefined();
+    expect(iphoneRowState(s, await check({ 0xfb19: new Uint8Array(0) }, null), t)).toBe(m["identity.check.rowProblem"]);
+  });
+
+  it("offers Undo exactly when one earbud was changed and the other was not", () => {
+    const notice = (outcome: AppleModeOutcome) =>
+      renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <RepairNotice outcome={outcome} undoing={false} disabled={false} onUndo={() => {}} />
+        </I18nProvider>,
+      );
+    const half = notice({ kind: "half", reason: "" });
+    for (const key of ["identity.repair.halfTitle", "identity.repair.halfBody", "identity.repair.halfUndo"] as const) {
+      expect(has(half, key), key).toBe(true);
+    }
+    expect(half).toContain(`${m["common.undo"]}</`);
+    expect(has(half, "identity.check.enableAppleModeFailed")).toBe(false);
+    const why = notice({ kind: "half", reason: m["identity.repair.partnerGone"] });
+    expect(has(why, "identity.repair.partnerGone")).toBe(true);
+    expect(has(why, "identity.repair.halfBody")).toBe(false);
+    for (const outcome of [{ kind: "failed", reason: "" }, { kind: "undone" }, { kind: "on" }] as const) {
+      expect(notice(outcome), outcome.kind).not.toContain("<button");
+    }
+    expect(has(notice({ kind: "undone" }), "identity.repair.undone")).toBe(true);
   });
 
   it("does not offer one-click Apple Mode repair on stock 865.10 and explains ULTRA is required", async () => {

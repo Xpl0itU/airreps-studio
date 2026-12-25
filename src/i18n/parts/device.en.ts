@@ -80,6 +80,11 @@ export const DEVICE_EN = {
   "identity.repair.noVersion": "The other earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",
   "identity.repair.refused": "The connected earbud refused the change.",
   "identity.repair.partnerGone": "The other earbud disconnected before it could be changed. Take both out of the case, check again and repeat this.",
+  "identity.repair.halfTitle": "Apple mode is on for one earbud only",
+  "identity.repair.halfBody": "The other earbud did not take the change.",
+  "identity.repair.halfUndo": "Undo switches Apple mode off again on the earbud that was changed.",
+  "identity.repair.undone": "Undone. Apple mode is off again on the earbud that was changed.",
+  "identity.repair.undoFailed": "The earbuds did not confirm that it is off again. Take both out of the case and undo it once more.",
 
   // What this pair supports
   "setup.cap.rename": "Your own name",
