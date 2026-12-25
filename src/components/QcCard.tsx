@@ -17,7 +17,7 @@ export function QcCard({ session }: { session: Session }) {
   const [when] = useState(() => new Date());
 
   const view = describeSession(session);
-  const checked = useCheckup(session.id)?.verdict.kind === "fine" ? t("qc.checkedFine") : null;
+  const checked = useCheckup(session)?.verdict.kind === "fine" ? t("qc.checkedFine") : null;
   const content = qcCardContent(view, { showSerial, when, checked, locale }, t);
   return (
     <>

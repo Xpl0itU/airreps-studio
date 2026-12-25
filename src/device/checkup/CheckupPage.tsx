@@ -31,12 +31,12 @@ const STAGE_LABEL: Record<ReadStage, MessageKey> = {
 export function CheckupPage({ session }: { session: Session }) {
   const { setSettings, patchInfo, patchHlInfo, patchHrInfo, fotaLock } = useSession();
   const { t } = useI18n();
-  const checkup = useCheckupState(session.id);
+  const checkup = useCheckupState(session);
   const { points } = useSessionBattery(session);
   const headset = describeSession(session).singleUnit;
 
   const start = async (problem: Problem) => {
-    const { run } = startCheckup(session.id, problem);
+    const { run } = startCheckup(session, problem);
     const { facts, fresh } = await readFacts(session, {
       headset,
       points,
@@ -82,6 +82,7 @@ export function CheckupPage({ session }: { session: Session }) {
   const next = evaluate(checked);
   if ("ask" in next) {
     const { answers, run } = checkup;
+    const back = () => updateCheckup(run, { answers: answers.slice(0, -1) });
     return (
       <Question
         key={`${next.ask}-${answers.length}`}
@@ -90,7 +91,8 @@ export function CheckupPage({ session }: { session: Session }) {
         number={answers.length + 1}
         facts={facts}
         onAnswer={(value) => updateCheckup(run, { answers: [...answers, [next.ask, value]] })}
-        onBack={() => (answers.length ? updateCheckup(run, { answers: answers.slice(0, -1) }) : clearCheckup())}
+        onBack={answers.length > 0 ? back : null}
+        onEnd={clearCheckup}
       />
     );
   }

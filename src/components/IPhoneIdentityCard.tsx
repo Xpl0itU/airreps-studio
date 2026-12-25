@@ -34,9 +34,10 @@ import {
   type IdentityRules,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
+import { textOf } from "../lib/say";
 import { YFY_NVKEY } from "../lib/yfy";
 import { ReportThisButton } from "../report/ReportDialog";
-import { asYfy, errorMessage, useSession, type Session, type YfySession } from "../session";
+import { asYfy, useSession, type Session, type YfySession } from "../session";
 import { useTechNames } from "../techNames";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";
@@ -482,7 +483,7 @@ export function IPhoneIdentityCard({
       }
     } catch (e) {
       if (e instanceof IdentityCheckStoppedError) return;
-      setRepairError(errorMessage(e));
+      setRepairError(textOf(t, e));
     } finally {
       finished();
       setRepairing(false);

@@ -43,11 +43,28 @@ export const FINDING_VIEW: Record<FindingId, { title: MessageKey; body: MessageK
   "drops-both": { title: "check.f.dropsBoth", body: "check.f.dropsBothBody" },
   "drops-unknown": { title: "check.f.dropsUnknown", body: "check.f.dropsUnknownBody" },
   "drops-other": { title: "check.f.dropsOther", body: "check.f.dropsOtherBody" },
+  "battery-short": { title: "check.f.batteryShort", body: "check.f.batteryShortBody" },
   "drain-even": { title: "check.f.drainEven", body: "check.f.drainEvenBody" },
   "drain-uneven": { title: "check.f.drainUneven", body: "check.f.drainUnevenBody" },
   "not-tested": { title: "check.f.notTested", body: "check.f.notTestedBody" },
   fine: { title: "check.f.fine", body: "check.f.fineBody" },
 };
+
+/** The settings a check can change: their name, and the value it gives them. */
+export const SETTING_VIEW: Partial<Record<FindingId, { name: MessageKey; now: MessageKey }>> = {
+  "spatial-fixed": { name: "check.t.spatial", now: "check.v.off" },
+  "noise-off": { name: "check.t.noiseMode", now: "check.v.on" },
+  "tap-off": { name: "check.t.tapSetting", now: "check.v.playPause" },
+  "press-low": { name: "check.t.press", now: "check.v.normal" },
+  "in-ear": { name: "check.t.inEar", now: "check.v.off" },
+  talking: { name: "check.t.talking", now: "check.v.off" },
+};
+
+/**
+ * Not a clear fault, but one the owner is sent to the seller with. The card then says "not
+ * clear yet" where it names the fault otherwise.
+ */
+export const ASK_SELLER: ReadonlySet<FindingId> = new Set(["noise-both", "taps-unknown", "drops-both", "battery-short"]);
 
 /** What the verdict means, above its title. */
 export const KIND_LABEL: Record<VerdictKind, MessageKey> = {

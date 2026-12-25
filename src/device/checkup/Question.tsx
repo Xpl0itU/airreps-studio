@@ -3,12 +3,14 @@ import { ChevronLeft, CircleOff, Headphones, Play, Square, Undo2 } from "lucide-
 import { Button, Spinner } from "../../components/ui";
 import { useI18n, type MessageKey } from "../../i18n";
 import { AudioBench } from "../../lib/audioBench";
+import { stableDeviceKey } from "../../lib/deviceKey";
 import { useSession, type Session } from "../../session";
 import { cx } from "../../util";
 import { useNoiseSwitch } from "./changes";
 import { readLink } from "./facts";
 import { answersFor, SKIP, type Facts, type StepId } from "./rules";
 import { PHONE_BALANCE_HELP, SOUNDS, STEP_VIEW, type SoundId } from "./steps";
+import { useStartHere } from "./useStartHere";
 
 /** One question at a time: what to do, the sound or switch it needs, and the possible answers. */
 export function Question({
@@ -18,13 +20,16 @@ export function Question({
   facts,
   onAnswer,
   onBack,
+  onEnd,
 }: {
   session: Session;
   step: StepId;
   number: number;
   facts: Facts;
   onAnswer: (value: string) => void;
-  onBack: () => void;
+  /** Null at the first question. */
+  onBack: (() => void) | null;
+  onEnd: () => void;
 }) {
   const { host } = useSession();
   const { t } = useI18n();
@@ -34,12 +39,11 @@ export function Question({
     ? "check.q.swapHeadsetBody"
     : ((step === "phone-balance" && PHONE_BALANCE_HELP[host.os]) || view.body);
   const options = view.options as Record<string, MessageKey>;
-  const heading = useRef<HTMLHeadingElement>(null);
+  const heading = useStartHere();
   // Answering a question about a sound nobody played would only look like a test.
   const [ready, setReady] = useState(!view.sound && step !== "noise");
   const [looking, setLooking] = useState(false);
   const [stillGone, setStillGone] = useState(false);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
 
   const answer = async (value: string) => {
     if (step !== "partner-case" || value !== "back") return onAnswer(value);
@@ -53,11 +57,25 @@ export function Question({
 
   return (
     <section className="card p-4 sm:p-6">
-      <p className="text-[13px] text-ink-3">{t("check.question", { n: number })}</p>
-      <h2 ref={heading} tabIndex={-1} className="mt-1 text-[19px] leading-snug font-semibold tracking-[-0.02em] !outline-none">
+      <div className="-mt-2 -me-2 flex min-h-10 items-center justify-between gap-3">
+        <p className="text-[13px] text-ink-3">{t("check.question", { n: number })}</p>
+        <Button variant="ghost" onClick={onEnd}>
+          {t("check.end")}
+        </Button>
+      </div>
+      <h2
+        ref={heading}
+        tabIndex={-1}
+        className="mt-1 scroll-mt-32 text-[19px] leading-snug font-semibold tracking-[-0.02em] !outline-none"
+      >
         {t(headsetSwap ? "check.q.swapHeadset" : view.title)}
       </h2>
       <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">{t(body)}</p>
+      {view.dropsLink && (
+        <p className="mt-2 text-[13.5px] leading-relaxed text-ink-3">
+          {t(stableDeviceKey(session) === null ? "check.linkLost" : "check.linkLostKept")}
+        </p>
+      )}
 
       {view.sound && <SoundButton sound={view.sound} onPlayed={() => setReady(true)} />}
       {step === "noise" && <NoiseCompare session={session} onReady={() => setReady(true)} />}
@@ -82,10 +100,12 @@ export function Question({
       )}
 
       <div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-line pt-3">
-        <Button variant="ghost" icon={ChevronLeft} className="-ms-2" onClick={onBack}>
-          {t(number === 1 ? "check.otherProblem" : "check.previous")}
-        </Button>
-        <Button variant="ghost" className="-me-2" onClick={() => onAnswer(SKIP)}>
+        {onBack && (
+          <Button variant="ghost" icon={ChevronLeft} className="-ms-2" onClick={onBack}>
+            {t("check.previous")}
+          </Button>
+        )}
+        <Button variant="ghost" className="-me-2 ms-auto" onClick={() => onAnswer(SKIP)}>
           {t("check.skip")}
         </Button>
       </div>

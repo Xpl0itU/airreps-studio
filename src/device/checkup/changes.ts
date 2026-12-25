@@ -12,6 +12,7 @@ import {
 } from "../../session";
 import { HR_PRESS_DEFAULT } from "./facts";
 import type { Finding, Side } from "./rules";
+import type { Changed } from "./store";
 
 /** One setting with its way back. Both reject when the earbuds do not take the value. */
 interface Change {
@@ -175,8 +176,8 @@ function changesFor(session: Session, { id, side }: Finding, w: Writers): Change
   return [];
 }
 
-/** Applies the button of a verdict. Resolves to the way back, or null when it failed. */
-export function useFix(): (finding: Finding) => Promise<(() => Promise<boolean>) | null> {
+/** Applies the button of a verdict. Resolves to what was changed, or null when it failed. */
+export function useFix(): (finding: Finding) => Promise<Changed | null> {
   const writers = useSession();
   const { t } = useI18n();
   const { act } = writers;
@@ -195,7 +196,11 @@ export function useFix(): (finding: Finding) => Promise<(() => Promise<boolean>)
     if (!session) return null;
     const changes = changesFor(session, finding, writers);
     if (changes.length === 0 || !(await all(session, changes, "apply"))) return null;
-    return async () => (await all(session, [...changes].reverse(), "undo")) === true;
+    return {
+      finding,
+      sessionId: session.id,
+      undo: async () => (await all(session, [...changes].reverse(), "undo")) === true,
+    };
   };
 }
 

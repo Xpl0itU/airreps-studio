@@ -19,6 +19,8 @@ interface StepView<S extends StepId> {
   /** Name of the test in the list of what was tested. */
   test: MessageKey;
   sound?: SoundId;
+  /** The earbuds go into the case or get paired again, which ends the connection to Studio. */
+  dropsLink?: boolean;
   options: Record<AnswerTo<S>, MessageKey>;
 }
 
@@ -30,12 +32,14 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
     title: "check.q.partnerCase",
     body: "check.q.partnerCaseBody",
     test: "check.t.reset",
+    dropsLink: true,
     options: { back: "check.a.caseDone", missing: "check.a.caseTried" },
   },
   wake: {
     title: "check.q.wake",
     body: "check.q.wakeBody",
     test: "check.t.reset",
+    dropsLink: true,
     sound: "ping",
     options: { better: "check.a.wakeYes", same: "check.a.wakeNo" },
   },
@@ -43,6 +47,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
     title: "check.q.charged",
     body: "check.q.chargedBody",
     test: "check.t.charged",
+    dropsLink: true,
     options: { "not-yet": "check.a.chargedNo", missing: "check.a.chargedYes" },
   },
   output: {
@@ -141,6 +146,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
     title: "check.q.tapsAgain",
     body: "check.q.tapsAgainBody",
     test: "check.t.tapsAgain",
+    dropsLink: true,
     options: SIDES,
   },
   drops: {
@@ -165,12 +171,14 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
     title: "check.q.pairAgain",
     body: "check.q.pairAgainBody",
     test: "check.t.pairAgain",
+    dropsLink: true,
     options: HELPED,
   },
   charge: {
     title: "check.q.charge",
     body: "check.q.chargeBody",
     test: "check.t.charge",
+    dropsLink: true,
     options: {
       both: "check.a.both",
       left: "check.a.left",
@@ -182,6 +190,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
     title: "check.q.contacts",
     body: "check.q.contactsBody",
     test: "check.t.contacts",
+    dropsLink: true,
     options: HELPED,
   },
   runtime: {
@@ -192,6 +201,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
       normal: "check.a.runtimeNormal",
       left: "check.a.runtimeLeft",
       right: "check.a.runtimeRight",
+      shorter: "check.a.runtimeShorter",
       short: "check.a.runtimeShort",
     },
   },

@@ -143,12 +143,42 @@ describe("Check my earbuds", () => {
     await close();
   });
 
-  it("starts with the problems again after another pair connects", async () => {
+  it("offers to put a change back that did not help", async () => {
     const { page, close } = await openStudio({ demo: "tb", ...phone });
     await start(page, "check.p.drops");
-    await page.reload();
-    await connected(page).waitFor();
-    await page.getByText(EN["check.p.drops"], { exact: true }).waitFor();
+    await answer(page, "check.q.drops", "check.a.dropQuieter");
+    await verdict(page, "check.f.talking");
+    await button(page, "check.fix").click();
+    await button(page, "check.solvedNo").click();
+    await verdict(page, "check.f.dropsOther");
+    const changed = page.locator("section").filter({ has: page.getByRole("heading", { name: EN["check.changedHere"] }) });
+    await changed.getByText(EN["check.t.talking"], { exact: true }).waitFor();
+    await changed.getByRole("button", { name: EN["check.undo"] }).click();
+    await expect.poll(() => changed.count(), until).toBe(0);
+    // The setting itself is back, not only the list.
+    await button(page, "check.again").click();
+    await answer(page, "check.q.drops", "check.a.dropQuieter");
+    await verdict(page, "check.f.talking");
+    await close();
+  });
+
+  it("starts each question and the verdict at the top, and lets the last answer be changed", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...phone, height: 560 });
+    await start(page, "check.p.drops");
+    const inView = async (key: MessageKey) => {
+      const title = page.getByRole("heading", { name: EN[key], exact: true });
+      await expect.poll(() => title.evaluate((e) => e === document.activeElement), until).toBe(true);
+      const { y } = (await title.boundingBox())!;
+      expect(y, key).toBeGreaterThan(56);
+      expect(y, key).toBeLessThan(400);
+    };
+    await answer(page, "check.q.drops", "check.a.dropBoth");
+    await inView("check.q.otherPhone");
+    await answer(page, "check.q.otherPhone", "check.a.otherPhoneNo");
+    await inView("check.f.phone");
+    await button(page, "check.previous").click();
+    await answer(page, "check.q.otherPhone", "check.a.otherPhoneUnknown");
+    await inView("check.f.dropsUnknown");
     await close();
   });
 });

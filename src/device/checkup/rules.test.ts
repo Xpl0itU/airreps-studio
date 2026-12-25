@@ -220,6 +220,8 @@ describe("battery", () => {
     expect(verdict("battery", facts(), [["charge", "left"], ["contacts", "same"]])).toBe("charge-side right");
     expect(verdict("battery", facts(), [...charged, ["runtime", "normal"]])).toBe("fine");
     expect(verdict("battery", facts(), [...charged, ["runtime", "short"]])).toBe("battery-both");
+    // Short, but a loud evening with noise cancelling does that to a healthy pair too.
+    expect(verdict("battery", facts(), [...charged, ["runtime", "shorter"]])).toBe("battery-short");
     expect(verdict("battery", facts(), [...charged, ["runtime", "left"]])).toBe("battery-side left");
   });
 

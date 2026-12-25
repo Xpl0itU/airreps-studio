@@ -63,7 +63,7 @@ export const STEPS = {
   "pair-again": ["better", "same"],
   charge: ["both", "left", "right", "unknown"],
   contacts: ["better", "same"],
-  runtime: ["normal", "left", "right", "short"],
+  runtime: ["normal", "left", "right", "shorter", "short"],
 } as const;
 export type StepId = keyof typeof STEPS;
 export type AnswerTo<S extends StepId> = (typeof STEPS)[S][number];
@@ -80,7 +80,7 @@ export type FindingId =
   | "partner-back" | "charge-first" | "swapped" | "fit" | "phone-balance" | "cleaned" | "volume"
   | "tips" | "restarted" | "phone" | "paired-again" | "contacts"
   | "no-sound" | "balance-unknown" | "noise-both" | "taps-both" | "taps-unknown" | "drops-both"
-  | "drops-unknown" | "drops-other" | "drain-even" | "drain-uneven" | "not-tested"
+  | "drops-unknown" | "drops-other" | "battery-short" | "drain-even" | "drain-uneven" | "not-tested"
   | "fine";
 
 const KINDS: Record<VerdictKind, readonly FindingId[]> = {
@@ -96,7 +96,7 @@ const KINDS: Record<VerdictKind, readonly FindingId[]> = {
   ],
   unsure: [
     "no-sound", "balance-unknown", "noise-both", "taps-both", "taps-unknown", "drops-both",
-    "drops-unknown", "drops-other", "drain-even", "drain-uneven", "not-tested",
+    "drops-unknown", "drops-other", "battery-short", "drain-even", "drain-uneven", "not-tested",
   ],
   fine: ["fine"],
 };
@@ -286,6 +286,7 @@ const battery: Part = (c) => {
   const empties = c.answer("runtime");
   if (empties === "normal") return "ok";
   if (empties === "short") return { found: finding("battery-both") };
+  if (empties === "shorter") return { found: finding("battery-short") };
   // The readings outrank the impression: both sides losing the same is not a weak battery.
   if (drain && drain.faster === null) return { found: finding("drain-even") };
   return { found: finding("battery-side", empties) };

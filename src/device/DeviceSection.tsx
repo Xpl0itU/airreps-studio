@@ -1,4 +1,5 @@
 import { FlaskConical, Power } from "lucide-react";
+import { useFormatDuration } from "../components/BatteryHistory";
 import { IPhoneIdentityCard, iphoneRowState } from "../components/IPhoneIdentityCard";
 import { QcCard } from "../components/QcCard";
 import { SettingsBackupCard } from "../components/SettingsBackupCard";
@@ -9,8 +10,10 @@ import { useIdentityCheck } from "../identityCheckStore";
 import { ReportThisButton } from "../report/ReportDialog";
 import { useSession, type Session } from "../session";
 import { useMediaQuery } from "../useMediaQuery";
+import { useSessionBattery } from "./battery";
 import { BatteryPage } from "./BatteryPage";
 import { CheckupPage } from "./checkup/CheckupPage";
+import { useCheckup, useCheckupState } from "./checkup/store";
 import { DetailsPage } from "./DetailsPage";
 import { useStoredName } from "./identityWrites";
 import { isUnknownModel, modelLabel } from "./modelLabel";
@@ -96,11 +99,18 @@ function PageList({ session, name, current }: { session: Session; name: string |
   const { setTab, disconnect, fotaLock } = useSession();
   const { t } = useI18n();
   const identityCheck = useIdentityCheck(session.id);
+  const checkup = useCheckupState(session);
+  const verdict = useCheckup(session);
+  const { estimate, charging } = useSessionBattery(session);
+  const duration = useFormatDuration();
   /** What is worth seeing before the page is opened. */
   const state: Partial<Record<DevicePageId, string>> = {
     name: name ?? undefined,
     iphone: iphoneRowState(session, identityCheck, t),
+    check: checkup && !verdict ? t("device.check.open") : undefined,
   };
+  /** The time left says more than what the page is about, as soon as it is known. */
+  const left = estimate && !charging ? t("battHist.left", { time: duration(estimate.hoursLeft) }) : null;
   return (
     <nav aria-label={t("device.listAria")} className="grid gap-3 sm:gap-4">
       {devicePageGroups(session).map((group) => (
@@ -110,7 +120,7 @@ function PageList({ session, name, current }: { session: Session; name: string |
               key={id}
               icon={DEVICE_PAGES[id].icon}
               title={t(DEVICE_PAGES[id].title)}
-              sub={t(DEVICE_PAGES[id].sub)}
+              sub={(id === "battery" && left) || t(DEVICE_PAGES[id].sub)}
               value={state[id]}
               current={id === current}
               disabled={fotaLock}
