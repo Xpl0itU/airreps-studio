@@ -295,17 +295,30 @@ export function BatteryHistoryPanel({
 function Chart({ points, now }: { points: BatteryPoint[]; now: number }) {
   const { t } = useI18n();
   const [picked, setPicked] = useState<RangeId | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const plotRef = useRef<HTMLDivElement>(null);
   const rangeOptions: SegOption<RangeId>[] = [
     { value: "day", label: t("battHist.range24h") },
     { value: "week", label: t("battHist.range7d") },
   ];
+  const end = Math.max(now, points[points.length - 1].t);
+  const fewToday = points.filter((p) => p.t >= end - RANGES.day).length < CHART_MIN_POINTS;
+  const range = picked ?? (fewToday ? "week" : "day");
+  return (
+    <>
+      <Segmented options={rangeOptions} value={range} onChange={setPicked} label={t("battHist.rangeAria")} />
+      {range === "day" && fewToday ? (
+        <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.fewToday")}</p>
+      ) : (
+        <Plot points={points} end={end} range={range} />
+      )}
+    </>
+  );
+}
 
+function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; range: RangeId }) {
+  const { t } = useI18n();
+  const [hover, setHover] = useState<number | null>(null);
+  const plotRef = useRef<HTMLDivElement>(null);
   const latest = points[points.length - 1];
-  const end = Math.max(now, latest.t);
-  const today = points.filter((p) => p.t >= end - RANGES.day);
-  const range = picked ?? (today.length < CHART_MIN_POINTS ? "week" : "day");
   const start = end - RANGES[range];
   const visible = points.filter((p) => p.t >= start);
   const series = SERIES.filter((s) => points.some((p) => p[s.key] !== null));
@@ -328,8 +341,6 @@ function Chart({ points, now }: { points: BatteryPoint[]; now: number }) {
 
   return (
     <>
-      <Segmented options={rangeOptions} value={range} onChange={setPicked} label={t("battHist.rangeAria")} />
-
       {/* Legend: always present, values in text ink beside the colour swatch. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-ink-2">
         {series.map((s) => (

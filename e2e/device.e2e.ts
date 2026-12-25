@@ -430,6 +430,8 @@ describe("Battery history", () => {
     expect(await page.getByRole("radio", { name: EN["battHist.range7d"] }).getAttribute("aria-checked")).toBe("true");
     await page.getByRole("radio", { name: EN["battHist.range24h"] }).click();
     expect(await page.getByRole("radio", { name: EN["battHist.range24h"] }).getAttribute("aria-checked")).toBe("true");
+    await page.getByText(EN["battHist.fewToday"], { exact: true }).waitFor();
+    expect(await chart.count()).toBe(0);
     await close();
   });
 

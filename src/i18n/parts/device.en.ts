@@ -92,7 +92,8 @@ export const DEVICE_EN = {
   "setup.cap.renameDesc": "Give the earbuds the name you want to see on your phone.",
 
   // Battery history
-  "battHist.few": "Too few readings for a chart yet. Studio notes the level each time your earbuds report it, so keep it connected while you listen.",
+  "battHist.few": "There are too few readings for a chart yet. Keep Studio connected while you listen, and look here again later.",
+  "battHist.fewToday": "There are too few readings from the last 24 hours for a chart.",
   "battHist.left": "About {time} left",
   "battHist.sideLeft": "Left: {rate} % an hour, about {time} left",
   "battHist.sideRight": "Right: {rate} % an hour, about {time} left",

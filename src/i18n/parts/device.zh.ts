@@ -94,7 +94,8 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "setup.cap.renameDesc": "给耳机取一个你想在手机上看到的名字。",
 
   // 电量记录
-  "battHist.few": "记录还太少，暂时没有图表。耳机每次报告电量时，Studio 都会记下来，听歌时请保持连接。",
+  "battHist.few": "记录还太少，暂时没有图表。听歌时请保持和 Studio 的连接，过一段时间再来看。",
+  "battHist.fewToday": "过去 24 小时的记录太少，无法显示图表。",
   "battHist.left": "大约还能用 {time}",
   "battHist.sideLeft": "左：每小时 {rate} %，大约还剩 {time}",
   "battHist.sideRight": "右：每小时 {rate} %，大约还剩 {time}",
