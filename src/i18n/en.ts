@@ -1204,6 +1204,7 @@ export const EN = {
   "setup.cap.noiseDesc": "Switch noise cancelling, transparency and the other modes.",
   "setup.cap.popupDesc": "Show or hide the picture on the iPhone when you open the case.",
   "setup.cap.gesturesDesc": "Choose what taps and presses do on each side.",
+  "setup.cap.inEarDesc": "The music stops when you take an earbud out.",
   "setup.cap.eq": "Equalizer",
   "setup.cap.eqDesc": "Change the sound with ready-made or your own settings.",
   "setup.cap.findMeDesc": "Play a loud tone to find a lost earbud.",
