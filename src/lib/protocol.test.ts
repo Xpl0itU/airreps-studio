@@ -904,6 +904,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       }
     }
 
+    // The copy on the second earbud reads back as the file, so it is the earbud that says no.
     const transport = new FailingPartnerIntegrityTransport("865.10");
     const race = new RaceClient(transport);
     await expect(
@@ -911,7 +912,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         expectedDeviceVersion: "V310.1.865.10",
         onProgress: () => {},
       }),
-    ).rejects.toEqual(saying("flash.checkFailed.second", "status 0x1"));
+    ).rejects.toEqual(saying("flash.buildRefused", "status 0x1"));
     await race.close();
   });
 
