@@ -55,7 +55,7 @@ Studio shows the exact models under **More → Compatible models**. Don't know w
 |---|---|---|
 | Windows, Linux | Chrome, Edge or Brave | Pair the earbuds in the system's Bluetooth settings first |
 | Mac | Chrome, Edge or Brave | Some earbuds need the small [macOS Bridge](bridge/macos/README.md). Studio shows how |
-| Android | Chrome or Edge | No pairing needed. TigerBuilder is tested, updates take longer than on a computer |
+| Android | Chrome or Edge | Pair the earbuds in the phone's Bluetooth settings first. An update can take longer than on a computer |
 | iPhone, iPad | The free [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) browser | Experimental: some iPhones never get a connection. No firmware updates |
 
 Close the maker's app before you connect, and take both earbuds out of the case. If something fails, Studio shows the next step for your system.
