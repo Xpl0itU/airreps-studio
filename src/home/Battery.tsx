@@ -7,7 +7,7 @@ import { useI18n, type Locale } from "../i18n";
 import { stableDeviceKey } from "../lib/deviceKey";
 import { useSession, type Session } from "../session";
 import { cx } from "../util";
-import { historyReading, isLow, type BatteryPart } from "./pair";
+import { batteryGap, historyReading, isLow, type BatteryPart } from "./pair";
 import { useNow } from "./useNow";
 
 /** Readings come in on their own. A recent one needs no remark, an old one may no longer be true. */
@@ -94,6 +94,7 @@ export function Battery({
   if (session.chipset === "bluetrum") {
     return <p className="pb-1.5 text-center text-[13px] leading-snug text-balance text-ink-3">{t("home.battery.never")}</p>;
   }
+  const gap = batteryGap(parts);
   const known = parts.some((p) => p.value !== null);
   const charging = parts.some((p) => p.id !== "case" && p.charging === true);
   const age = known && readAt > 0 ? Math.max(0, now - readAt) : 0;
@@ -136,6 +137,9 @@ export function Battery({
           >
             {t("home.battery.refresh")}
           </Button>
+          {gap !== null && (
+            <p className="text-[13px] leading-snug text-ink-2">{t("home.battery.gap", { points: gap })}</p>
+          )}
           <BatteryHistoryPanel points={history} estimate={estimate} charging={charging} onClear={clearHistory} now={now} />
         </div>
       </Sheet>

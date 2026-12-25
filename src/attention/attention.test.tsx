@@ -5,8 +5,9 @@ import { I18nProvider } from "../i18n";
 import type { Session, YfySession } from "../session";
 import { huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
+import { COMMUNITY_FIRMWARES } from "../lib/models";
 import { attentionFor, type AttentionFacts } from "./attention";
-import { AttentionSlot } from "./AttentionSlot";
+import { AttentionSlot, shortBuildName } from "./AttentionSlot";
 
 const studio = vi.hoisted(() => ({
   session: null as unknown,
@@ -75,6 +76,14 @@ describe("what asks for attention", () => {
     expect(attentionFor(facts(session, { huilian: single }))).toEqual([]);
   });
 
+  it("says it of TigerBuilder earbuds as long as their battery report does, and can be told to stop", async () => {
+    const one = await tigerBuilder({ batteryLeft: null });
+    expect(attentionFor(facts(one))).toEqual(["earbudMissing"]);
+    expect(attentionFor(facts(one, { putAway: new Set(["earbudMissing"]) }))).toEqual([]);
+    // Not found while connecting, but reported since.
+    expect(attentionFor(facts(await tigerBuilder({ peer: null })))).toEqual([]);
+  });
+
   it("leaves a low battery alone while it charges", async () => {
     const low = await tigerBuilder({ batteryLeft: 12, batteryCharging: { left: false, right: false, case: null } });
     expect(attentionFor(facts(low))).toEqual(["lowBattery"]);
@@ -122,6 +131,14 @@ describe("the notice on Home", () => {
       const html = render(locale);
       expect(html.match(/data-attention="\w+"/g)).toEqual(['data-attention="lowBattery"']);
       expect(html).toContain(MESSAGES[locale]["home.attention.more"].replace("{count}", "1"));
+    }
+  });
+
+  it("names a test build by the words people know", () => {
+    expect(shortBuildName("V1.2.3 (ULTRA v1.8.0 · Test 1)")).toBe("ULTRA v1.8.0 · Test 1");
+    expect(shortBuildName("V1.2.3")).toBe("V1.2.3");
+    for (const { version } of COMMUNITY_FIRMWARES.filter((f) => f.tester)) {
+      expect(shortBuildName(version).length, version).toBeLessThan(50);
     }
   });
 

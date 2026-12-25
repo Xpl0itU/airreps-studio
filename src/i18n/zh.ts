@@ -1427,8 +1427,7 @@ export const ZH: Record<MessageKey, string> = {
     "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可在“iPhone 身份检查”中开启。",
   "appleModeHint.open": "打开检查",
   "testerResult.title": "你安装了测试版：{build}",
-  "testerResult.body":
-    "试用过了吗？无论好坏，请告诉我们结果：哪些正常、哪些不正常，以及你的手机和系统版本。提交之前，此提醒会一直保留。",
+  "testerResult.body": "请告诉我们哪些正常、哪些不正常，以及你使用的手机。",
   "firmware.stepFlash": "3 · 刷入固件",
   "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
   "firmware.flashRebootBoth": "刷入固件并重启双耳",

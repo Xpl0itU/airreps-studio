@@ -66,22 +66,45 @@ export function batteryParts(session: Session, view: DeviceView): BatteryPart[] 
 export const isLow = (part: BatteryPart) =>
   part.value !== null && part.value <= LOW_BATTERY_PERCENT && part.charging !== true;
 
+/** From here on the difference between two earbuds that are used together is worth a word. */
+const GAP_POINTS = 15;
+
+/** How far apart left and right are while neither charges; null when that is nothing special. */
+export function batteryGap(parts: BatteryPart[]): number | null {
+  const [left, right] = ["left", "right"].map((id) => parts.find((p) => p.id === id));
+  if (left?.charging !== false || right?.charging !== false || left.value === null || right.value === null) return null;
+  const gap = Math.abs(left.value - right.value);
+  return gap >= GAP_POINTS ? gap : null;
+}
+
 /**
  * Which earbuds answer. `left` and `right` name the one that is missing, `one` when it is not
  * known which. `unknown` makes no claim: nothing said that both are there or that one is not.
  */
 export type Together = "both" | "left" | "right" | "one" | "single" | "unknown";
 
+const fromSides = (left: boolean, right: boolean): Together =>
+  left && right ? "both" : left ? "right" : right ? "left" : "unknown";
+
 export function earbudsTogether(session: Session, view: DeviceView): Together {
   if (view.singleUnit) return "single";
-  if (view.linked) return "both";
-  const [left, right] =
-    session.chipset === "huilian" || session.chipset === "hr"
-      ? [session.info.leftConnected, session.info.rightConnected]
-      : [view.battery.left !== null, view.battery.right !== null];
-  if (left !== right) return left ? "right" : "left";
-  // These two say per side who is there. When neither is, they have simply not said it yet.
-  return session.chipset === "huilian" || session.chipset === "hr" ? "unknown" : "one";
+  switch (session.chipset) {
+    case "huilian":
+    case "hr":
+      return fromSides(session.info.leftConnected, session.info.rightConnected);
+    case "yfy": {
+      const { batteryLeft, batteryRight, batteryAgent, batteryPartner, peer } = session.info;
+      // Every battery report says which sides are there. The other earbud itself is looked for
+      // only once, while connecting, and a slow answer then looks like none.
+      const now = fromSides(batteryLeft !== null, batteryRight !== null);
+      if (now !== "unknown") return now;
+      if (peer || batteryPartner !== null) return "both";
+      return batteryAgent !== null ? "one" : "unknown";
+    }
+    case "bluetrum":
+      // Only the update link tells. Without it `twsConnected` is a guess.
+      return session.info.fot ? (session.info.twsConnected ? "both" : "one") : "unknown";
+  }
 }
 
 /** The reading on screen in the form the battery history keeps; null when there is none. */

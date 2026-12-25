@@ -11,6 +11,7 @@ export const HOME_EN = {
   "home.battery.never": "These earbuds do not report their battery over this connection.",
   "home.battery.updated": "Updated {age}",
   "home.battery.refresh": "Read again",
+  "home.battery.gap": "Left and right are {points} points apart. Charge both to 100% and compare again after some use. If the gap comes back, one battery may be weaker.",
   "home.pair.both": "Both earbuds linked",
   "home.pair.leftMissing": "Left earbud missing",
   "home.pair.rightMissing": "Right earbud missing",

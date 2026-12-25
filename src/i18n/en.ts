@@ -1480,8 +1480,7 @@ export const EN = {
     "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can switch it on.",
   "appleModeHint.open": "Open the check",
   "testerResult.title": "You installed a test build: {build}",
-  "testerResult.body":
-    "Tried it out? Tell us how it went, good or bad: what works, what doesn’t, and which phone and iOS or Android version you use. This stays here until you send it.",
+  "testerResult.body": "Tell us what works, what does not, and which phone you use.",
   "firmware.stepFlash": "3 · Flash",
   "firmware.flashRebootHeadset": "Flash & reboot headset",
   "firmware.flashRebootBoth": "Flash & reboot both buds",

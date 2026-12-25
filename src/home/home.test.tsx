@@ -8,12 +8,13 @@ import { yfyItems } from "../controls/yfy";
 import { describeSession } from "../deviceView";
 import type { FirmwareSummary } from "../firmware/summary";
 import { I18nProvider, translate } from "../i18n";
+import { parseYfyBattery } from "../lib/battery";
 import { splitModelName } from "../productName";
 import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { readingAge } from "./Battery";
 import { firmwareText } from "./cards";
-import { batteryParts, earbudsTogether, historyReading, isLow } from "./pair";
+import { batteryGap, batteryParts, earbudsTogether, historyReading, isLow } from "./pair";
 import { Stage } from "./Stage";
 import { tileItems } from "./Tiles";
 
@@ -39,6 +40,57 @@ describe("the pair", () => {
     expect(with_(false, true)).toBe("left");
     expect(with_(true, false)).toBe("right");
     expect(with_(false, false)).toBe("unknown");
+  });
+
+  it("follows what TigerBuilder earbuds report, not only what was found while connecting", async () => {
+    const { session } = await tigerBuilderDemo();
+    const report = (...frame: number[]) => {
+      session.info = { ...session.info, ...parseYfyBattery(new Uint8Array([0x0d, 0, ...frame])) };
+    };
+    const onlyRight = [80, 0xff, 0xff, 0x01];
+    const both = [80, 78, 0xff, 0x05];
+
+    // The left one was in the case while connecting and came out later.
+    session.info = { ...session.info, peer: null };
+    report(...onlyRight);
+    expect(together(session)).toBe("left");
+    report(...both);
+    expect(together(session)).toBe("both");
+
+    // Both were there, and one went back.
+    session.info = { ...session.info, peer: (await tigerBuilderDemo()).session.info.peer };
+    expect(session.info.peer).not.toBeNull();
+    report(...both);
+    expect(together(session)).toBe("both");
+    report(...onlyRight);
+    expect(together(session)).toBe("left");
+
+    // Nothing reported yet makes no claim.
+    const none = { batteryLeft: null, batteryRight: null, batteryAgent: null, batteryPartner: null, peer: null };
+    session.info = { ...session.info, ...none };
+    expect(together(session)).toBe("unknown");
+  });
+
+  it("does not guess on Bluetrum earbuds without the link that tells", async () => {
+    const { session } = await bluetrumDemo();
+    const seen = (fot: object | null, twsConnected: boolean) =>
+      together({ ...session, info: { ...session.info, fot: fot as typeof session.info.fot, twsConnected } });
+    expect(seen({}, true)).toBe("both");
+    expect(seen({}, false)).toBe("one");
+    for (const twsConnected of [true, false]) expect(seen(null, twsConnected)).toBe("unknown");
+  });
+
+  it("mentions a gap between left and right only while neither charges", async () => {
+    const { session } = await huilianDemo();
+    const gap = (batteryLeft: number, batteryRight: number, leftCharging: boolean | undefined) => {
+      const s = { ...session, info: { ...session.info, batteryLeft, batteryRight, leftCharging, rightCharging: false } };
+      return batteryGap(batteryParts(s, describeSession(s)));
+    };
+    expect(gap(80, 64, false)).toBe(16);
+    expect(gap(64, 80, false)).toBe(16);
+    expect(gap(80, 70, false)).toBeNull();
+    expect(gap(80, 40, true)).toBeNull();
+    expect(gap(80, 40, undefined)).toBeNull();
   });
 
   it("has a level for each part, and says which one is not known", async () => {

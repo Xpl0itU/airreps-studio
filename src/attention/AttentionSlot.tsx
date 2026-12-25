@@ -53,6 +53,9 @@ function Notice({ id, tone, icon: Icon, title, body, action, onDismiss }: Notice
   );
 }
 
+/** "V310.1.865.10.ULTRA.v1.8T1 (ULTRA v1.8.0 · Test 1)": people know what is in the brackets. */
+export const shortBuildName = (version: string): string => /\(([^()]+)\)$/.exec(version)?.[1] ?? version;
+
 const MISSING_TITLE: Partial<Record<ReturnType<typeof earbudsTogether>, MessageKey>> = {
   left: "home.attention.missingLeft",
   right: "home.attention.missingRight",
@@ -97,6 +100,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
           icon={Unlink}
           title={t((session && view && MISSING_TITLE[earbudsTogether(session, view)]) || "home.attention.missingOne")}
           body={t("home.attention.missingBody")}
+          onDismiss={putAway}
         />
       );
     case "lowBattery": {
@@ -139,7 +143,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
             id={id}
             tone="info"
             icon={FlaskConical}
-            title={t("testerResult.title", { build: build.version })}
+            title={t("testerResult.title", { build: shortBuildName(build.version) })}
             body={t("testerResult.body")}
             action={{
               label: t("firmware.testerSendResult"),
