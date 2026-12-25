@@ -116,9 +116,9 @@ describe("what Bluetrum earbuds only tell on the Firmware page", () => {
 
 describe("a quality card of a pair that passed the check", () => {
   const t = (key: MessageKey, params?: Record<string, string | number>) => fill(MESSAGES.en[key], params);
-  const card = (session: Session) => {
+  const card = (session: Session, silentAt = 0) => {
     const view = describeSession(session);
-    const together = earbudsTogether(session, view);
+    const together = earbudsTogether(session, view, silentAt);
     const content = qcCardContent(view, { showSerial: false, when, together, checked: t("qc.checkedFine"), locale: "en" }, t);
     return qcCardText(content, t);
   };
@@ -128,6 +128,11 @@ describe("a quality card of a pair that passed the check", () => {
     if (session.chipset !== "yfy") throw new Error("wrong demo");
     expect(card(session)).toContain(t("qc.checkedFine"));
     expect(card(session)).toContain(t("qc.linked"));
+    // It did not answer after that report: nobody knows whether it is still there.
+    const reported = session.info.batteryUpdatedAt!;
+    expect(card(session, reported - 1)).toContain(t("qc.linked"));
+    expect(card(session, reported + 1)).not.toContain(t("qc.link"));
+    expect(card(session, reported + 1)).not.toContain(t("qc.checkedFine"));
     // The other earbud is looked for only while connecting; the battery report is newer.
     const later = { ...session, info: { ...session.info, batteryLeft: null } };
     expect(later.info.peer).not.toBeNull();

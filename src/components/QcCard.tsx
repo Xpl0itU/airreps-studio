@@ -5,8 +5,10 @@ import { CARD_H, CARD_W, drawQcCard } from "../device/drawQcCard";
 import { PictureCard } from "../device/PictureCard";
 import { qcCardContent, qcCardText } from "../device/qcCardContent";
 import { describeSession } from "../deviceView";
+import { otherMissedAt, useInstalledCheck } from "../firmware/installedCheck";
 import { earbudsTogether } from "../home/pair";
 import { useI18n } from "../i18n";
+import { useIdentityCheck } from "../identityCheckStore";
 import type { Session } from "../session";
 import { Card, SettingRow, Switch } from "./ui";
 
@@ -19,7 +21,9 @@ export function QcCard({ session }: { session: Session }) {
 
   const view = describeSession(session);
   const checked = usePassedEverything(session) ? t("qc.checkedFine") : null;
-  const together = earbudsTogether(session, view);
+  const iphone = useIdentityCheck(session.id);
+  const silentAt = Math.max(iphone && !iphone.partner ? iphone.checkedAt : 0, otherMissedAt(useInstalledCheck(session)));
+  const together = earbudsTogether(session, view, silentAt);
   const content = qcCardContent(view, { showSerial, when, together, checked, locale }, t);
   return (
     <>
