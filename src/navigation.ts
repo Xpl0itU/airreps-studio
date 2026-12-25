@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { closeTopDialog, onDialogOpened } from "./components/useDialog";
+import { closeTopDialog, onDialogChange } from "./components/useDialog";
 
 export type TabId = "home" | "controls" | "eq" | "firmware" | "identity" | "lab" | "help";
 
@@ -239,7 +239,15 @@ export function useNavigation(opts: {
   const guardLeaving = useCallback(() => {
     if (currentEntry().index === 0) push(currentPlace());
   }, []);
-  useEffect(() => onDialogOpened(guardLeaving), [guardLeaving]);
+  useEffect(
+    () =>
+      onDialogChange((isOpen) => {
+        // The second tap would hit the dark area next to the dialog, or the page once it is gone.
+        ignoreDoubleTap();
+        if (isOpen) guardLeaving();
+      }),
+    [guardLeaving],
+  );
 
   return { place, go, up, guardLeaving };
 }

@@ -2,6 +2,7 @@ import {
   isValidElement,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -830,6 +831,9 @@ export interface MenuItem {
   disabled?: boolean;
 }
 
+/** What the header covers at the top of the screen, and a little air. */
+const HEADER_PX = 72;
+
 /** A button with a short menu. Arrow keys move, Escape and a click elsewhere close it. */
 export function Menu({
   label,
@@ -846,9 +850,18 @@ export function Menu({
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const id = useId();
+  // Upwards when it would end below the screen or behind the tab bar of a phone.
+  useLayoutEffect(() => {
+    if (!open) return setUp(false);
+    const bar = document.querySelector<HTMLElement>(".mobile-tabbar")?.offsetHeight ?? 0;
+    const { bottom, height } = panel.current!.getBoundingClientRect();
+    setUp(bottom > window.innerHeight - bar && button.current!.getBoundingClientRect().top > height + HEADER_PX);
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const items = () => Array.from(root.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not(:disabled)") ?? []);
@@ -890,7 +903,7 @@ export function Menu({
         {trigger}
       </button>
       {open && (
-        <div id={id} className="menu">
+        <div ref={panel} id={id} className={cx("menu", up && "menu-up")}>
           {children}
           <div role="menu" aria-label={label} className="grid">
             {items.map(({ icon: Icon, label: text, onSelect, disabled }) => (

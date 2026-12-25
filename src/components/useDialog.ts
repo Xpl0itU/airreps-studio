@@ -10,13 +10,13 @@ export function closeTopDialog(): boolean {
   return !!top;
 }
 
-let openedListener: (() => void) | null = null;
+let changedListener: ((isOpen: boolean) => void) | null = null;
 
-/** Navigation needs to know, so that Back has something to return from. */
-export function onDialogOpened(listener: () => void): () => void {
-  openedListener = listener;
+/** Navigation needs to know, for the Back button and for double taps. */
+export function onDialogChange(listener: (isOpen: boolean) => void): () => void {
+  changedListener = listener;
   return () => {
-    openedListener = null;
+    changedListener = null;
   };
 }
 
@@ -40,7 +40,7 @@ export function useDialog(panel: RefObject<HTMLElement | null>, isOpen: boolean,
     const before = document.activeElement as HTMLElement | null;
     open.push(me);
     document.documentElement.dataset.dialog = "open";
-    openedListener?.();
+    changedListener?.(true);
     const root = panel.current;
     (
       root?.querySelector<HTMLElement>("[data-autofocus]") ??
@@ -76,6 +76,7 @@ export function useDialog(panel: RefObject<HTMLElement | null>, isOpen: boolean,
       open.splice(open.indexOf(me), 1);
       if (open.length === 0) delete document.documentElement.dataset.dialog;
       before?.focus?.({ preventScroll: true });
+      changedListener?.(false);
     };
   }, [isOpen, panel]);
 }
