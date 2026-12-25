@@ -1157,6 +1157,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (msg && !opts.quiet) toast({ tone: "success", title: msg });
         return result;
       } catch (e) {
+        // The link dropped under it. That is said once, not once for every request.
+        if (sessionRef.current?.id !== s.id) return undefined;
         toast({
           tone: "error",
           title: opts.errorTitle ?? tRef.current("session.writeFailed"),
