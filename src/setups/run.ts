@@ -24,7 +24,7 @@ export interface Earbuds {
 /** What is left to do by hand after some writes, by the name of their control. */
 const THEN: Record<string, MessageKey> = { chime: "setups.then.case", hrPress: "setups.then.press" };
 
-/** A lost connection is noticed a moment after the write that failed with it. */
+/** The rest of Studio hears of a lost connection a moment after the write that failed with it. */
 const NOTICED_MS = 150;
 
 /**
@@ -88,7 +88,8 @@ export function earbudsOf(session: number, api: () => ControlsApi): Earbuds {
         if (setting.read) remember(session, id, to);
         return { state: markOf(setting.key) === "sent" ? "sent" : "done", holds: to, then };
       }
-      if ((said as Reason | null)?.error) await new Promise((r) => setTimeout(r, NOTICED_MS));
+      // Earbuds that refuse something say why. Without a word, they may be gone.
+      if ((said as Reason | null)?.error !== false) await new Promise((r) => setTimeout(r, NOTICED_MS));
       const after = await settings();
       if (!after) return { state: "unsure" };
       const held = find(after, id)?.now ?? null;
@@ -124,7 +125,8 @@ export function undoOf({ id, session, name, steps, stays }: Run): Undo | null {
   );
   if (!values.length) return null;
   const unknown = written.filter((s) => !s.before).map(({ title }): Stays => ({ title, why: "unknown" }));
-  return { run: id, session, name, values, stays: [...stays, ...unknown] };
+  const whole = steps.every((s) => s.state === "done" || s.state === "sent");
+  return { run: id, session, name, whole, values, stays: [...stays, ...unknown] };
 }
 
 /** Ends or pauses the run, and keeps what it takes to undo it. */
@@ -134,7 +136,7 @@ function rest(state: Run["state"]): void {
   const others = undos.get().filter((u) => u.session === now.session && u.run !== now.id && u.run !== now.undoes);
   if (now.undoes !== null) {
     const undone = undos.get().find((u) => u.run === now.undoes);
-    undos.set(state === "done" || !undone ? others : [undone, ...others]);
+    undos.set(state === "done" || !undone ? others : [{ ...undone, whole: false }, ...others]);
     return;
   }
   const undo = undoOf(now);
@@ -173,7 +175,7 @@ const started = (earbuds: Earbuds, name: string, undoes: number | null, steps: S
 export async function apply(earbuds: Earbuds, name: string, changes: readonly Change[]): Promise<void> {
   if (isBusy(run.get()) || !changes.length) return;
   const steps = changes.map(
-    ({ id, title, lines, from, to }): Step => ({ id, title, lines, before: from, to, state: "waiting" }),
+    ({ id, title, lines, from, to, needs }): Step => ({ id, title, lines, before: from, to, needs, state: "waiting" }),
   );
   run.set(started(earbuds, name, null, steps));
   await carryOn(earbuds);
@@ -194,19 +196,21 @@ export async function undo(earbuds: Earbuds, { run: undoes, name, values, stays 
       continue;
     }
     const lines = linesOf(earbuds.t, setting, after, before);
-    steps.push({ id, title, lines, before: after, to: before, state: "waiting" });
+    steps.push({ id, title, lines, before: after, to: before, needs: null, state: "waiting" });
   }
   patchRun({ steps: inTurn(steps), stays: [...stays, ...changed] });
   await carryOn(earbuds);
 }
 
-/** Goes on after a stop: with the setting that failed once more, or without it. */
+/** Goes on after a stop: with the setting that failed once more, or without it and what needs it. */
 export async function resume(earbuds: Earbuds, how: "again" | "skip"): Promise<void> {
   const now = run.get();
   if (!now || isBusy(now)) return;
-  const steps = now.steps.map(
-    (s): Step => (s.state === "failed" ? { ...s, state: how === "again" ? "waiting" : "skipped", reason: undefined } : s),
-  );
+  const failed = now.steps.find((s) => s.state === "failed");
+  const steps = now.steps.map((s): Step => {
+    if (how === "again") return s === failed ? { ...s, state: "waiting", reason: undefined } : s;
+    return s === failed || (s.state === "waiting" && s.needs === failed?.id) ? { ...s, state: "skipped", reason: undefined } : s;
+  });
   run.set({ ...now, steps, state: "busy" });
   await carryOn(earbuds);
 }

@@ -38,6 +38,8 @@ export interface Step {
   lines: Line[];
   before: Plain[] | null;
   to: Plain[];
+  /** Does nothing without this other step. */
+  needs: SettingId | null;
   state: StepState;
   reason?: Reason;
   /** What it holds after a write that got through, or only half: one earbud took it. */
@@ -74,6 +76,8 @@ export interface Undo {
   run: number;
   session: number;
   name: string;
+  /** False when some of it was skipped, was never written, or is already undone. */
+  whole: boolean;
   values: Array<{ id: SettingId; title: string; before: Plain[]; after: Plain[] }>;
   stays: Stays[];
 }

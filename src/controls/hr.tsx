@@ -34,7 +34,7 @@ import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types"
 import { hrWriter, type ControlsApi } from "./writers";
 
 /** Pro stems: what a long press does (`EarKeyActivity.java`). 5 is "change the noise mode". */
-const NOISE_ACTION = 5;
+export const NOISE_ACTION = 5;
 const HOLD = [
   [NOISE_ACTION, "controls2.gesture.changeNoise"],
   [1, "controls.actVoiceControl"],

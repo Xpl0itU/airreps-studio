@@ -1,6 +1,6 @@
 import type { Plain } from "../controls/holdings";
 import type { ControlsApi } from "../controls/writers";
-import { equal, find, idsOf, inWords, kindOf, linesOf, type Line, type Setting, type SettingId, type Values } from "./settings";
+import { equal, find, idsOf, inWords, kindOf, linesOf, missing, type Line, type Setting, type SettingId, type Values } from "./settings";
 
 type Translate = ControlsApi["t"];
 
@@ -45,28 +45,26 @@ export function planFor(t: Translate, values: Values, settings: readonly Setting
   const plan: Plan = { changes: [], same: [], leftOut: [] };
   const titleOf = (id: SettingId) => find(settings, id)?.title ?? t(kindOf(id).titleKey);
 
-  /** The switch a setting belongs to, when it is the wrong way now, and whether this setup turns it. */
-  const blockedBy = (id: SettingId) => {
-    const [parent, on] = kindOf(id).needs ?? [];
-    if (!parent || find(settings, parent)?.now?.[0] !== !on) return null;
-    return { parent, on, turned: values[parent]?.[0] === on };
+  const whyIdle = ([parent, value]: readonly [SettingId, Plain]) => {
+    const setting = titleOf(parent);
+    if (typeof value === "boolean") return t(value ? "setups.left.needsOn" : "setups.left.needsOff", { setting });
+    return t("setups.left.needsChoice", { setting, value: inWords(t, find(settings, parent)!, [value]) });
   };
 
   const place = (id: SettingId, wanted: Plain[]) => {
     const title = titleOf(id);
     const leave = (why: string) => void plan.leftOut.push({ id, title, why });
     const setting = find(settings, id);
-    const blocked = blockedBy(id);
-    if (blocked && !(setting && blocked.turned)) {
-      return leave(t(blocked.on ? "setups.left.needsOn" : "setups.left.needsOff", { setting: titleOf(blocked.parent) }));
-    }
+    const needs = missing(id, settings);
+    // Unless this setup changes that as well.
+    if (needs && !values[needs[0]]?.includes(needs[1])) return leave(whyIdle(needs));
     if (!setting) return leave(t("setups.left.notHere"));
     const { now, words, writeOnly } = setting;
     if (!now && !writeOnly) return leave(t("setups.left.unread"));
     const to = fitted(wanted, now?.length ?? 1);
     if (to.some((v) => words(v) === null)) return leave(t("setups.left.noChoice"));
     if (equal(now, to)) return void plan.same.push({ id, title, text: inWords(t, setting, to) });
-    plan.changes.push({ id, title, from: now, to, lines: linesOf(t, setting, now, to), needs: blocked?.parent ?? null });
+    plan.changes.push({ id, title, from: now, to, lines: linesOf(t, setting, now, to), needs: needs && needs[0] });
   };
 
   // As on the Controls page, then what this pair does not have.

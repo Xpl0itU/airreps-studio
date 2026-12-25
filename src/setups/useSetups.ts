@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ControlsApi } from "../controls/writers";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
@@ -20,14 +20,19 @@ export function useSettings(): Setting[] | null {
   return settingsOf({ studio, t }, session).map((s) => (s.read ? { ...s, now: known[s.id] ?? null } : s));
 }
 
+/**
+ * The Studio of this moment. Kept here because the view that starts a setup is replaced by the
+ * one that follows it, and would never hear that the earbuds are gone.
+ */
+let live: ControlsApi;
+
 /** Where setups write to. Null without earbuds. */
 export function useEarbuds(): Earbuds | null {
   const studio = useSession();
   const { t } = useI18n();
-  const live = useRef<ControlsApi>({ studio, t });
-  live.current = { studio, t };
+  live = { studio, t };
   const id = studio.session?.id;
-  return useMemo(() => (id === undefined ? null : earbudsOf(id, () => live.current)), [id]);
+  return useMemo(() => (id === undefined ? null : earbudsOf(id, () => live)), [id]);
 }
 
 /**

@@ -1631,6 +1631,17 @@ h1:focus-visible,
   }
 }
 
+/* A message must not cover the buttons at the lower edge of an open sheet. */
+body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
+  align-items: flex-start;
+}
+@media (max-width: 1023.98px) {
+  body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
+    inset-block: env(safe-area-inset-top) auto;
+    align-items: center;
+  }
+}
+
 /* A section whose code is still loading. */
 .skeleton {
   animation: skeleton-breathe 1.6s ease-in-out infinite alternate;

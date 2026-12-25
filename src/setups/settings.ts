@@ -1,4 +1,6 @@
 import { holdingsOf, type Holding, type Plain } from "../controls/holdings";
+import { NOISE_ACTION } from "../controls/hr";
+import type { ControlItem } from "../controls/types";
 import { controlItems } from "../controls/useControlItems";
 import type { ControlsApi } from "../controls/writers";
 import type { MessageKey } from "../i18n";
@@ -10,8 +12,8 @@ interface Kind {
   /** What it is called where the pair can't say, such as in a setup from other earbuds. */
   titleKey: MessageKey;
   type: "switch" | "level" | "name";
-  /** The switch it belongs to, and which way that has to be for this to work. */
-  needs?: readonly [id: string, on: boolean];
+  /** What it belongs to, and how that has to be for this to work. One earbud is enough. */
+  needs?: readonly [id: string, value: Plain];
 }
 
 /**
@@ -36,7 +38,7 @@ const SETTINGS = {
   "press.3": { titleKey: "controls.tripleTap", type: "name" },
   "press.5": { titleKey: "controls.fiveTaps", type: "name" },
   "press.hold": { titleKey: "controls.pressHold", type: "name" },
-  holdCycle: { titleKey: "extras.hrCycleModes", type: "level" },
+  holdCycle: { titleKey: "extras.hrCycleModes", type: "level", needs: ["press.hold", "noiseMode"] },
   pressStrength: { titleKey: "controls.pressSensTiming", type: "level" },
   pressSpeed: { titleKey: "controls.pressSpeed", type: "level" },
   holdTime: { titleKey: "controls.pressHoldDuration", type: "level" },
@@ -59,7 +61,7 @@ const SETTINGS = {
 export type SettingId = keyof typeof SETTINGS;
 
 export const isSettingId = (id: string): id is SettingId => Object.hasOwn(SETTINGS, id);
-export const kindOf = (id: SettingId): Kind & { needs?: readonly [SettingId, boolean] } => SETTINGS[id];
+export const kindOf = (id: SettingId): Kind & { needs?: readonly [SettingId, Plain] } => SETTINGS[id];
 
 /** What a setup sets: one value for each setting, or left and right. */
 export type Values = Partial<Record<SettingId, Plain[]>>;
@@ -88,17 +90,48 @@ export interface Setting extends Holding {
   writeOnly: boolean;
 }
 
-/** In the order of the pages of Controls. `api` is where they write to. */
-export const settingsOf = (api: ControlsApi, session: Session): Setting[] =>
-  controlItems(api, session).flatMap(({ key, writeOnly = false, ...item }) =>
-    holdingsOf(api.t, { key, ...item }).flatMap((h) => (isSettingId(h.id) ? [{ ...h, id: h.id, key, writeOnly }] : [])),
+const plain = (t: Translate, items: ControlItem[]): Setting[] =>
+  items.flatMap((item) =>
+    holdingsOf(t, item).flatMap((h) =>
+      isSettingId(h.id) ? [{ ...h, id: h.id, key: item.key, writeOnly: item.writeOnly ?? false }] : [],
+    ),
   );
+
+/**
+ * Two settings are not on the page while another one is in their way. A setup may move that one
+ * first, so it has to know them all the same. Null: nothing is left out like this.
+ */
+function withAllSettings(session: Session): Session | null {
+  if (session.chipset === "yfy" && session.settings.adaptiveAnc) {
+    return { ...session, settings: { ...session.settings, adaptiveAnc: false } };
+  }
+  if (session.chipset === "hr" && session.settings.keyLeft !== null) {
+    return { ...session, settings: { ...session.settings, keyLeft: NOISE_ACTION } };
+  }
+  return null;
+}
+
+/** In the order of the pages of Controls. `api` is where they write to. */
+export function settingsOf(api: ControlsApi, session: Session): Setting[] {
+  const shown = plain(api.t, controlItems(api, session));
+  const all = withAllSettings(session);
+  if (!all) return shown;
+  // Of a session that is only imagined, nothing but what is missing.
+  return plain(api.t, controlItems(api, all)).map((s) => find(shown, s.id) ?? s);
+}
 
 /** Also asks for what the list of settings leaves out. */
 export const readAll = (settings: Setting[]): Promise<Setting[]> =>
   Promise.all(settings.map(async (s) => (s.read ? { ...s, now: await s.read() } : s)));
 
 export const find = (settings: readonly Setting[], id: SettingId) => settings.find((s) => s.id === id);
+
+/** What has to change before this setting does something, or null. */
+export function missing(id: SettingId, settings: readonly Setting[]): readonly [SettingId, Plain] | null {
+  const { needs } = kindOf(id);
+  const now = needs && find(settings, needs[0])?.now;
+  return now && !now.includes(needs[1]) ? needs : null;
+}
 
 export const equal = (a: readonly Plain[] | null, b: readonly Plain[]) =>
   a !== null && a.length === b.length && a.every((v, i) => v === b[i]);
@@ -130,9 +163,7 @@ export function linesOf(t: Translate, setting: Setting, from: readonly Plain[] |
 export function valuesOf(settings: readonly Setting[]): Values {
   const values: Values = {};
   for (const { id, now, words } of settings) {
-    const [parent, on] = kindOf(id).needs ?? [];
-    const idle = parent && find(settings, parent)?.now?.[0] === !on;
-    if (now && !idle && now.every((v) => words(v) !== null)) values[id] = now;
+    if (now && !missing(id, settings) && now.every((v) => words(v) !== null)) values[id] = now;
   }
   return values;
 }

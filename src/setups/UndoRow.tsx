@@ -28,7 +28,7 @@ export function UndoRow({ settings, className }: { settings: Setting[]; classNam
   if (!last || !earbuds) return null;
   return (
     <UndoLine
-      text={t("setups.applied", { name: last.name })}
+      text={t(last.whole ? "setups.applied" : "setups.appliedPart", { name: last.name })}
       className={className}
       onUndo={() => {
         showSheet();

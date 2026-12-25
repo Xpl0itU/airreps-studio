@@ -6,6 +6,6 @@ import type { ReactNode } from "react";
  */
 export function SheetFooter({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky -bottom-5 -mx-6 mt-auto -mb-5 border-t border-line bg-[#181818] px-6 py-4">{children}</div>
+    <div className="sheet-footer sticky -bottom-5 -mx-6 mt-auto -mb-5 border-t border-line bg-[#181818] px-6 py-4">{children}</div>
   );
 }

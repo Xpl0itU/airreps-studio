@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Page } from "playwright-core";
+import type { Locator, Page } from "playwright-core";
 import { encodeSetup } from "../src/setups/code";
 import { connected, openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions, type Studio } from "./harness";
 import { atRest, problems } from "./layout";
@@ -100,7 +100,7 @@ describe.each(["tb", "huilian", "hr"] as const satisfies readonly Demo[])("a rea
         continue;
       }
       await press(page, "Apply");
-      await says(page, "All of it is on your earbuds");
+      await says(page, "Your earbuds have the new settings");
       await press(page, "Done");
       await gone(page);
 
@@ -148,7 +148,7 @@ describe("a setup", () => {
     expect(await sheet(page).getByRole("button", { name: "Apply" }).isDisabled()).toBe(true);
     await sheet(page).getByRole("checkbox", { name: /^Case sounds/ }).check();
     await press(page, "Apply");
-    await says(page, "All of it is on your earbuds");
+    await says(page, "Your earbuds have the new settings");
     await press(page, "Done");
     await gone(page);
     expect(await controls(page)).toEqual({ ...before, "Case sounds": "Off" });
@@ -173,18 +173,48 @@ describe("a setup", () => {
     await press(page, "Try again");
     await says(page, "Stopped at “Noise mode”");
     await press(page, "Skip it and go on");
-    await says(page, "The rest is on your earbuds");
+    await says(page, "Done, without what was skipped");
     expect(await states()).toEqual(["done", "skipped", "done"]);
     await press(page, "Done");
     await gone(page);
     expect(await controls(page)).toEqual({ ...before, "Pause when removed": "Off", "How hard to press": "40" });
 
     await toSetups(page);
+    await page.getByText("Part of “Gym” was applied").waitFor();
     await page.getByRole("button", { name: "Undo" }).click();
     await says(page, "The old settings are back");
     await press(page, "Done");
     await gone(page);
     expect(await controls(page)).toEqual(before);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("says what is known when the earbuds disconnect halfway", async () => {
+    const { page, errors, close } = await openStudio({ demo: "huilian", tab: "controls/setups", width: 390, height: 844, touch: true });
+    await pick(page, "Gym");
+    await says(page, "What changes");
+    // From here on the demo earbuds take their time, until they are gone.
+    await page.evaluate(() => {
+      const real = window.setTimeout;
+      const wait = Object.assign(window, { slow: 25 });
+      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
+    });
+    await press(page, "Apply");
+    await sheet(page).locator("li[data-state=done]").first().waitFor();
+    // The menu is behind the sheet, where only a script can reach it.
+    await page.locator("header [aria-haspopup=menu]").evaluate((el: HTMLElement) => el.click());
+    await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => {
+      el.click();
+      Object.assign(window, { slow: 1 });
+    });
+    await says(page, "The earbuds disconnected");
+    await says(page, "The earbuds were gone before they answered.");
+    expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
+    // The sheet has said it all.
+    expect(await page.getByText("Connect your earbuds first").count()).toBe(0);
+    await press(page, "Done");
+    await gone(page);
     expect(errors).toEqual([]);
     await close();
   });
@@ -198,8 +228,9 @@ describe("a setup", () => {
     await close();
   });
 
-  it("can be saved, renamed, shared, deleted and brought back", async () => {
-    const { page, errors, close } = await openStudio({ demo: "huilian", tab: "controls/setups" });
+  // TigerBuilder earbuds tell the volume of their chimes only when asked for it.
+  it.each(["huilian", "tb"] as const)("can be saved, renamed, shared, deleted and brought back on %s", async (demo) => {
+    const { page, errors, close } = await openStudio({ demo, tab: "controls/setups" });
     await page.getByRole("button", { name: "Save my settings" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("textbox").fill("Work");
@@ -271,6 +302,23 @@ describe("a setup link", () => {
     await close();
   });
 
+  it.each([[390, 844], [1440, 900]])("is not covered by what Studio says meanwhile at %i px", async (width, height) => {
+    const { page, close } = await openStudio({ width, height, touch: width < 640 });
+    await page.goto(linkTo(page, code));
+    const note = page.locator(".toasts [role=status]").filter({ hasText: "connected" });
+    await note.waitFor();
+    await says(page, "What changes");
+    await atRest(page);
+    const box = async (of: Locator) => (await of.boundingBox())!;
+    const over = await box(note);
+    for (const button of await sheet(page).locator(".sheet-footer .btn").all()) {
+      const { x, y, width, height } = await box(button);
+      const apart = over.x + over.width <= x || over.x >= x + width || over.y + over.height <= y || over.y >= y + height;
+      expect(apart, `the message and "${await button.textContent()}"`).toBe(true);
+    }
+    await close();
+  });
+
   it("waits for the earbuds, and then shows the preview", async () => {
     const { page, close } = await openStudio();
     // The demo earbuds connect after a moment, and here that has to last until the button is pressed.
@@ -327,7 +375,7 @@ describe("setups with a keyboard and the Back button", () => {
     expect(await inside()).toBe(true);
     await sheet(page).getByRole("button", { name: "Apply" }).focus();
     await page.keyboard.press("Enter");
-    await says(page, "All of it is on your earbuds");
+    await says(page, "Your earbuds have the new settings");
     expect(await inside()).toBe(true);
     await sheet(page).getByRole("button", { name: "Done" }).focus();
     await page.keyboard.press("Enter");

@@ -358,7 +358,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
   return (
     <div
       className={cx(
-        "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6",
+        "toasts pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6",
         aboveTabBar && "max-lg:bottom-[calc(64px+var(--action-bar,0px)+env(safe-area-inset-bottom))] max-lg:pb-3",
       )}
       aria-live="polite"

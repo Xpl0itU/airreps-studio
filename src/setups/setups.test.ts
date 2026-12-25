@@ -113,8 +113,42 @@ describe("what a setup may change", () => {
     const { changes, leftOut } = await plan({ headAnswer: ["shake"], ancType: ["deep"] });
     expect(changes).toEqual([]);
     expect(leftOut.map((l) => l.why)).toEqual([
-      t("setups.left.needsOn", { setting: t("controls.headGestures") }),
       t("setups.left.needsOff", { setting: t("controls.adaptiveAnc") }),
+      t("setups.left.needsOn", { setting: t("controls.headGestures") }),
+    ]);
+  });
+
+  it("includes what only shows up in Controls after another change of the same setup", async () => {
+    const tb = (await tigerBuilderDemo()).session;
+    tb.settings = { ...tb.settings, adaptiveAnc: true, ancFilter: 1 };
+    const hr = (await hrDemo()).session;
+    hr.settings = { ...hr.settings, keyLeft: 1, keyRight: 1, ancCycleMask: 15 };
+    const cases = [
+      [tb, { ancType: ["mild"], adaptiveAnc: [false] }, ["adaptiveAnc", "ancType"]],
+      [hr, { holdCycle: [6], "press.hold": ["siri", "noiseMode"] }, ["press.hold", "holdCycle"]],
+    ] as const satisfies ReadonlyArray<readonly [Session, Values, readonly SettingId[]]>;
+    for (const [session, wanted, order] of cases) {
+      const { earbuds, plan, read, values } = connected(session);
+      // The second one does nothing at the moment, so keeping it would keep nothing.
+      expect(valuesOf(await read())).not.toHaveProperty([order[1]]);
+      const before = await values();
+      const { changes, leftOut } = await plan(wanted);
+      expect(leftOut).toEqual([]);
+      expect(changes.map((c) => [c.id, c.needs])).toEqual([[order[0], null], [order[1], order[0]]]);
+      await apply(earbuds, "Test", changes);
+      expect(run.get()!.state).toBe("done");
+      expect(await values()).toEqual({ ...before, ...wanted });
+      await undo(earbuds, undoable(undos.get(), earbuds.session, await read())!);
+      expect(await values()).toEqual(before);
+    }
+  });
+
+  it("names the choice that another setting would need", async () => {
+    const { session } = await hrDemo();
+    session.settings = { ...session.settings, keyLeft: 1, keyRight: 1, ancCycleMask: 15 };
+    const { leftOut } = await connected(session).plan({ holdCycle: [6] });
+    expect(leftOut.map((l) => l.why)).toEqual([
+      "Only works while “Press and hold” is set to “Change the noise mode”.",
     ]);
   });
 
@@ -176,6 +210,29 @@ describe("applying a setup", () => {
 
     await undo(earbuds, undoable(undos.get(), earbuds.session, settingsOf(fakeStudio(session).api, session))!);
     expect(await values()).toEqual(before);
+  });
+
+  it("skips what needs the skipped setting, and says that only a part was applied", async () => {
+    const { session, transport } = await tigerBuilderDemo();
+    session.settings = { ...session.settings, headGestures: false, headGestureAcceptShake: false, gameMode: false };
+    const { earbuds, plan } = connected(session);
+    const { changes } = await plan({ headGestures: [true], headAnswer: ["shake"], game: [true] });
+    expect(changes.map((c) => c.id)).toEqual(["headGestures", "headAnswer", "game"]);
+    const send = transport.write.bind(transport);
+    transport.write = async () => {
+      throw new Error("Lost");
+    };
+    await apply(earbuds, "Test", changes);
+    transport.write = send;
+    await resume(earbuds, "skip");
+    expect(steps()).toEqual([["headGestures", "skipped"], ["headAnswer", "skipped"], ["game", "done"]]);
+    expect(undos.get()[0]).toMatchObject({ whole: false, values: [{ id: "game" }] });
+
+    run.set(null);
+    undos.set([]);
+    session.settings = { ...session.settings, gameMode: false };
+    await apply(earbuds, "Test", (await plan({ game: [true] })).changes);
+    expect(undos.get()[0].whole).toBe(true);
   });
 
   it("tells a change without an answer from a confirmed one", async () => {

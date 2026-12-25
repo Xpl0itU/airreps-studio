@@ -11,10 +11,10 @@ import { keepSetup, MAX_MY_SETUPS, mySetups, removeSetup, renameSetup, type MySe
 import { setupLink } from "./link";
 import { planFor } from "./plan";
 import { readyFor, readyValues } from "./ready";
-import { valuesOf, type Setting, type Values } from "./settings";
+import { idsOf, valuesOf, type Setting, type Values } from "./settings";
 import { openSetup } from "./state";
 import { UndoLine, UndoRow } from "./UndoRow";
-import { useEarbuds, useSettings } from "./useSetups";
+import { useAsking, useEarbuds, useSettings } from "./useSetups";
 
 function Heading({ children, help }: { children: ReactNode; help?: string }) {
   return (
@@ -53,7 +53,7 @@ function MyRow({ setup, isSet, onRename, onDelete }: { setup: MySetup; isSet: bo
       >
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] leading-tight font-medium wrap-anywhere">{name}</span>
-          <span className="mt-1 block text-[13px] text-ink-3">{t("setups.count", { count: Object.keys(values).length })}</span>
+          <span className="mt-1 block text-[13px] text-ink-3">{t("setups.count", { count: idsOf(values).length })}</span>
         </span>
         {isSet && <AlreadySet />}
       </button>
@@ -129,6 +129,8 @@ function Setups({ settings }: { settings: Setting[] }) {
   const { t } = useI18n();
   const { toast } = useSession();
   const earbuds = useEarbuds();
+  // Without what the earbuds only tell when asked, a setup would never count as set.
+  useAsking(true);
   const isSet = useIsSet(settings);
   const mine = mySetups.use();
   const full = mine.length >= MAX_MY_SETUPS;
@@ -139,7 +141,10 @@ function Setups({ settings }: { settings: Setting[] }) {
 
   const save = async (name: string) => {
     const now = await earbuds?.read();
-    const kept = now && keepSetup({ name: name || t("setups.defaultName"), values: valuesOf(now) });
+    if (!now) return;
+    const values = valuesOf(now);
+    if (!idsOf(values).length) return toast({ tone: "warning", title: t("setups.notSaved"), body: t("setups.notSavedBody") });
+    const kept = keepSetup({ name: name || t("setups.defaultName"), values });
     if (kept) toast({ tone: "success", title: t("setups.saved", { name: kept }) });
   };
 
