@@ -73,8 +73,10 @@ describe("shell", () => {
     for (const [id, title] of [["en", /^AirReps Studio: Firmware/], ["zh", /耳机/]] as const) {
       await language.selectOption(id);
       await expect.poll(() => page.title()).toMatch(title);
-      const heights = await page.locator(".menu .menu-item").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height));
-      expect(new Set(heights).size).toBe(1);
+      // The words may still be on their way, or the font.
+      const heights = () =>
+        page.locator(".menu .menu-item").evaluateAll((all) => [...new Set(all.map((el) => Math.round(el.getBoundingClientRect().height)))]);
+      await expect.poll(heights).toHaveLength(1);
     }
     await close();
   });
