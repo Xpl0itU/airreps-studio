@@ -3,9 +3,9 @@
  * even when nothing else arrives. It shows the first screen in the reader's language,
  * repairs a start that failed, and explains itself when it can't.
  *
- * It only acts by itself while the app has never been on screen: no earbuds can be connected
- * yet, so a reload is safe. Old JavaScript on purpose (the build checks it): a browser that is too old
- * for Studio still has to say so.
+ * It only reloads by itself while the app has never been on screen: no earbuds can be connected
+ * yet. Old JavaScript on purpose (the build checks it): a browser that is too old for Studio
+ * still has to say so.
  */
 (function () {
   var TEXTS = __BOOT_TEXTS__; // { en: { "boot.retry": "Try again", … }, zh: … }
@@ -16,11 +16,17 @@
   var SAVED_COPIES = "studio-shell-"; // name prefix of the caches sw.js makes
   var FIRST_RETRY_S = 3;
   var SECOND_RETRY_S = 20; // a deploy takes about 75 s to reach every server
+  var PATIENCE_MS = 5000;
   var SLOW_MS = 15000;
   var GIVE_UP_AFTER_LOAD_MS = 8000;
 
   var isMounted = false;
   var isFailed = false;
+  var isRepairing = false;
+  var isWaiting = false; // for the server to answer again
+  var nextStep = 0; // the timer of the next repair
+  var round = 0; // goes up when the app arrives: a repair that began before must not reload it
+  var reason = ""; // why the page is not there
   var pendingStyles = [];
   var lastError = "";
   var texts = TEXTS[pickLocale()];
@@ -56,6 +62,15 @@
       setTimeout(done, ms);
     });
   }
+  /** Whether this comes true, and in time. Never rejects. */
+  function succeeds(job) {
+    return Promise.race([job, wait(PATIENCE_MS)]).then(Boolean, function () { return false; });
+  }
+
+  /** One of Studio's own scripts and styles, not one that an extension or antivirus put in. */
+  function isOurs(url) {
+    return url.indexOf(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "assets/")) === 0;
+  }
 
   /** How often this visit failed to start, and why. Throws when storage is blocked. */
   function readTries() {
@@ -75,6 +90,7 @@
     return Promise.race([all, wait(10000)]).then(noop);
   }
 
+  /** Resolves to whether the worker and all it saved are gone. */
   function forgetSavedCopy() {
     var workers = navigator.serviceWorker
       ? navigator.serviceWorker.getRegistrations().then(function (all) {
@@ -90,26 +106,56 @@
           );
         })
       : null;
-    return Promise.all([workers, copies]).then(noop, noop);
+    return succeeds(Promise.all([workers, copies]).then(function () { return true; }));
+  }
+
+  function serverAnswers() {
+    return succeeds(fetch("./version.json", { cache: "no-store" }).then(function (r) { return r.ok; }));
   }
 
   /** Without internet the saved copy is all there is: it is only removed when the server answers. */
   function forgetSavedCopyIfOnline() {
-    var answer = fetch("./version.json", { cache: "no-store" }).then(function (r) { return r.ok; });
-    return Promise.race([answer, wait(5000)]).then(function (ok) {
-      return ok ? forgetSavedCopy() : undefined;
-    }, noop);
+    return serverAnswers().then(function (ok) { return ok && forgetSavedCopy(); });
   }
 
   function repair() {
-    var again = function () { location.reload(); };
-    forgetSavedCopyIfOnline().then(function () { return refetch(); }).then(again, again);
+    if (isMounted || isRepairing) return;
+    var mine = round;
+    var reload = function () { if (mine === round) location.reload(); };
+    setRepairing(true);
+    isWaiting = false;
+    clearTimeout(nextStep);
+    serverAnswers().then(function (ok) {
+      if (ok) return forgetSavedCopy().then(function () { return refetch(); }).then(reload, reload);
+      // The offline worker opens the saved copy. Without it, a reload would put the browser's own
+      // error page in the place of this one.
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) return reload();
+      if (mine === round) waitForServer();
+    });
+  }
+
+  function setRepairing(on) {
+    isRepairing = on;
+    var retry = document.getElementById("boot-retry");
+    if (!retry) return;
+    // Not `disabled`: the keyboard would lose its place.
+    retry.setAttribute("aria-disabled", on);
+    retry.style.opacity = on ? 0.6 : 1;
+  }
+
+  function waitForServer() {
+    setRepairing(false);
+    isWaiting = true;
+    if (!document.getElementById("boot-status")) showHelp("failed");
+    document.getElementById("boot-status").textContent = texts["boot.noAnswer"];
+    countDown(SECOND_RETRY_S);
   }
 
   function failed(why) {
     if (isMounted || isFailed || !AUTO) return;
     isFailed = true;
-    if (!("noModule" in document.createElement("script")) || !Object.hasOwn) return showHelp("old", why);
+    reason = why;
+    if (!("noModule" in document.createElement("script")) || !Object.hasOwn) return showHelp("old");
     var tries = null;
     try {
       tries = readTries();
@@ -117,8 +163,8 @@
     } catch (e) {}
     // First time: quietly, the first screen still says that Studio is starting. Second time:
     // explain, and try once more. After that, and without a way to count, only by hand.
-    if (tries && tries.count === 0) return void setTimeout(repair, FIRST_RETRY_S * 1000);
-    showHelp("failed", why);
+    if (tries && tries.count === 0) return void (nextStep = setTimeout(repair, FIRST_RETRY_S * 1000));
+    showHelp("failed");
     if (tries && tries.count === 1) countDown(SECOND_RETRY_S);
   }
 
@@ -127,15 +173,17 @@
     if (!isMounted) return failed(why);
     isMounted = false;
     isFailed = true;
-    showHelp("crashed", why);
+    reason = why;
+    showHelp("crashed");
   }
 
   function countDown(seconds) {
     var line = document.getElementById("boot-countdown");
-    if (!line || isMounted) return;
-    if (seconds <= 0) return repair();
-    line.textContent = texts["boot.countdown"].replace("{s}", seconds);
-    setTimeout(countDown, 1000, seconds - 1);
+    if (!line) return;
+    clearTimeout(nextStep);
+    line.textContent = seconds ? texts["boot.countdown"].replace("{s}", seconds) : "";
+    if (seconds) nextStep = setTimeout(countDown, 1000, seconds - 1);
+    else repair();
   }
 
   function button(label, primary, onClick) {
@@ -152,7 +200,7 @@
   }
 
   /** Styled by itself: the stylesheet may be the very thing that is missing. */
-  function showHelp(kind, why) {
+  function showHelp(kind) {
     var root = document.getElementById("root");
     if (!root || isMounted) return;
     // A stylesheet that never answers keeps the page blank, this message included.
@@ -177,15 +225,22 @@
     body.style.cssText = "margin:0 0 22px";
     var actions = document.createElement("div");
     actions.style.cssText = "display:flex;flex-wrap:wrap;gap:10px";
-    actions.appendChild(button(texts["boot.retry"], true, function (b) { b.disabled = true; b.style.opacity = 0.6; repair(); }));
-    actions.appendChild(button(texts["boot.copy"], false, function (b) { copyDetails(b, why); }));
+    var retry = button(texts["boot.retry"], true, repair);
+    retry.id = "boot-retry";
+    actions.appendChild(retry);
+    actions.appendChild(button(texts["boot.copy"], false, copyDetails));
+    var status = document.createElement("p");
+    status.id = "boot-status";
+    status.setAttribute("role", "status");
+    status.style.cssText = "margin:18px 0 0;font-size:14px";
     var countdown = document.createElement("p");
     countdown.id = "boot-countdown";
-    countdown.style.cssText = "margin:18px 0 0;font-size:14px";
+    countdown.style.cssText = "margin:0;font-size:14px";
     message.appendChild(title);
     message.appendChild(body);
     box.appendChild(message);
     box.appendChild(actions);
+    box.appendChild(status);
     box.appendChild(countdown);
     document.documentElement.style.background = "#151515";
     // The header stays, so people see where they are.
@@ -193,11 +248,11 @@
     root.appendChild(box);
   }
 
-  function copyDetails(b, why) {
+  function copyDetails(b) {
     var version = document.querySelector("meta[name=studio-version]");
     var details = [
       "AirReps Studio " + (version ? version.content : ""),
-      why,
+      reason,
       lastError,
       navigator.userAgent,
       new Date().toISOString()
@@ -223,6 +278,9 @@
 
   function mounted() {
     isMounted = true;
+    isRepairing = false;
+    round++;
+    clearTimeout(nextStep);
     pendingStyles.forEach(function (link) { document.head.appendChild(link); });
     pendingStyles = [];
     try { sessionStorage.removeItem(TRIES_KEY); } catch (e) {}
@@ -243,8 +301,8 @@
     "error",
     function (e) {
       var node = e.target;
-      if (node && node.tagName === "SCRIPT") failed("script missing: " + node.src);
-      else if (node && node.tagName === "LINK" && node.rel === "stylesheet") restoreStyle(node);
+      if (node && node.tagName === "SCRIPT" && isOurs(node.src)) failed("script missing: " + node.src);
+      else if (node && node.rel === "stylesheet" && isOurs(node.href)) restoreStyle(node);
       else if (e.message) lastError = e.message + " " + (e.filename || "") + ":" + (e.lineno || "");
     },
     true
@@ -252,16 +310,23 @@
   window.addEventListener("load", function () {
     setTimeout(function () { failed("no first screen after load"); }, GIVE_UP_AFTER_LOAD_MS);
   });
+  window.addEventListener("online", function () { if (isWaiting) repair(); });
   setTimeout(function () {
-    if (AUTO && !isMounted && !isFailed) showHelp("slow", "still loading");
+    if (!AUTO || isMounted || isFailed) return;
+    reason = "still loading";
+    showHelp("slow");
   }, SLOW_MS);
 
-  // `/?reset=1`, for support: a fresh start without the saved copy. Settings stay.
+  // `/?reset=1`, for support: a fresh start without the saved copy. Settings stay. main.tsx waits
+  // for it, so that the page never reloads under an app that is already in use.
   if (/[?&]reset(=|&|$)/.test(location.search)) {
-    forgetSavedCopyIfOnline().then(function () {
+    window.studioBoot.resetting = forgetSavedCopyIfOnline().then(function (gone) {
       var rest = location.search.slice(1).split("&").filter(function (p) { return p.split("=")[0] !== "reset"; });
-      try { sessionStorage.setItem("studio.reset", "1"); } catch (e) {}
-      location.replace(location.pathname + (rest.length ? "?" + rest.join("&") : "") + location.hash);
+      var address = location.pathname + (rest.length ? "?" + rest.join("&") : "") + location.hash;
+      try { sessionStorage.setItem("studio.reset", gone ? "done" : "failed"); } catch (e) {}
+      if (!gone) return history.replaceState(null, "", address);
+      location.replace(address);
+      return new Promise(noop); // the page is on its way out
     });
   }
 })();

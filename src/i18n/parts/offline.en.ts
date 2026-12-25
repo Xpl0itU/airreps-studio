@@ -11,12 +11,18 @@ export const OFFLINE_EN = {
     "This is a fault in the page, not in your earbuds. Try again. If your earbuds do not connect after that, close the browser completely and open it again.",
   "boot.oldTitle": "This browser is too old for Studio",
   "boot.oldBody": "Update your browser, or open this page in the current version of Chrome or Edge.",
+  "boot.noAnswer": "There is no answer from Studio’s server yet.",
   "boot.countdown": "Studio tries again by itself in {s} s.",
   "boot.retry": "Try again",
   "boot.copy": "Copy details",
   "boot.copied": "Copied",
-  // Read out while the code of a dialog is on its way
+  // When a part of the page fails (more of these in ../en.ts)
+  "crash.slowBody":
+    "There is no answer from Studio’s server yet. This part opens by itself as soon as it arrives. You can also try again.",
+  "crash.dialogBody": "This is a fault in the page, not in your earbuds. Try again. The rest of Studio keeps working.",
+  // While the code of a dialog or a section is on its way
   "offline.dialogLoading": "Loading",
+  "offline.sectionLoading": "Loading this section",
   // Offline copy and updates
   "offline.title": "You are offline",
   "offline.savedTitle": "You are offline and using the saved copy, version {version}",
@@ -27,4 +33,7 @@ export const OFFLINE_EN = {
   "offline.install": "Install Studio",
   "offline.resetTitle": "Studio was reset",
   "offline.resetBody": "The saved copy of the page was removed. Your sounds and settings are still here.",
+  "offline.resetFailedTitle": "Studio was not reset",
+  "offline.resetFailedBody":
+    "The saved copy of the page is still here. Check your internet connection, then open the link again.",
 } as const;

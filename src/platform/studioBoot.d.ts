@@ -7,8 +7,10 @@ interface StudioBoot {
   crashed(reason: string): void;
   /** Fetches this page's scripts and `more` again, past the browser's cache. Never rejects. */
   refetch(more?: string[]): Promise<void>;
-  /** Removes the offline worker and everything it saved. Settings stay. Never rejects. */
-  forgetSavedCopy(): Promise<void>;
+  /** Removes the offline worker and everything it saved. Settings stay. Resolves to whether that worked. */
+  forgetSavedCopy(): Promise<boolean>;
+  /** Only with `?reset=1`: the app starts after this, because the page may be loaded again. */
+  resetting?: Promise<void>;
   /** Why earlier starts of this visit failed, for problem reports. */
   trouble: string;
 }

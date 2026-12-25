@@ -108,13 +108,18 @@ export function PlatformNotices() {
   const { version, saved } = useServer(busy);
   useWhenIdle(free, () => void keepOfflineCopy());
   useEffect(() => {
+    let result: string | null = null;
     try {
-      if (!sessionStorage.getItem("studio.reset")) return;
+      // From boot.js, after `/?reset=1`.
+      result = sessionStorage.getItem("studio.reset");
       sessionStorage.removeItem("studio.reset");
     } catch {
-      return;
+      // Storage is blocked: nothing to say.
     }
-    toast({ tone: "success", title: t("offline.resetTitle"), body: t("offline.resetBody") });
+    if (result === "done") toast({ tone: "success", title: t("offline.resetTitle"), body: t("offline.resetBody") });
+    if (result === "failed") {
+      toast({ tone: "warning", title: t("offline.resetFailedTitle"), body: t("offline.resetFailedBody") });
+    }
   }, [t, toast]);
 
   const news: MessageKey | null = !online

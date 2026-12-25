@@ -26,6 +26,7 @@ async function start() {
   watchInstallOffer();
   const trouble = globalThis.studioBoot?.trouble;
   if (trouble) reportLog.event("start.repaired", trouble);
+  await globalThis.studioBoot?.resetting;
 
   const initialLocale = detectInitialLocale();
   await Promise.race([
