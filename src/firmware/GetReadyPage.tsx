@@ -135,9 +135,14 @@ function Ready({ flasher, flashers, onBack }: { flasher: Flasher; flashers: Flas
         ))}
       </div>
       <div className="flex flex-wrap gap-2.5">
+        {wrongFile && (
+          <Button variant="primary" size="lg" className="w-full sm:w-auto sm:min-w-[260px]" onClick={onBack}>
+            {t("fw.ready.otherVersion")}
+          </Button>
+        )}
         {canRecheck ? (
           <Button
-            variant="primary"
+            variant={wrongFile ? "secondary" : "primary"}
             size="lg"
             icon={RefreshCw}
             className="w-full sm:w-auto sm:min-w-[260px]"
@@ -149,18 +154,13 @@ function Ready({ flasher, flashers, onBack }: { flasher: Flasher; flashers: Flas
           </Button>
         ) : (
           <Button
-            variant="primary"
+            variant={wrongFile ? "secondary" : "primary"}
             size="lg"
             className="w-full sm:w-auto sm:min-w-[260px]"
             disabled={!flasher.canInstall}
             onClick={() => void flasher.install()}
           >
             {t("fw.ready.install")}
-          </Button>
-        )}
-        {wrongFile && (
-          <Button size="lg" className="w-full sm:w-auto" onClick={onBack}>
-            {t("fw.ready.otherVersion")}
           </Button>
         )}
       </div>

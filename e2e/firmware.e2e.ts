@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import type { Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { buildDemoFotaPackage } from "../src/demoFota";
 import { openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions } from "./harness";
 
 beforeAll(startBrowser);
@@ -59,6 +61,16 @@ async function openDemoFile(page: Page) {
   await page.waitForTimeout(500);
   await button(page, "Use a demo file").click();
   await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
+}
+
+/** The demo file with another version in it, of the same length, and a checksum that fits. */
+async function fileFor(version: string) {
+  const demo = await buildDemoFotaPackage();
+  const bytes = Buffer.from(await demo.arrayBuffer());
+  const at = bytes.indexOf("V310.1.865.10.PATCH-DEMO");
+  bytes.write(version, at);
+  createHash("sha256").update(bytes.subarray(0x100)).digest().copy(bytes);
+  return { name: `${version}.bin`, mimeType: "application/octet-stream", buffer: bytes };
 }
 
 async function install(page: Page) {
@@ -179,27 +191,48 @@ describe("firmware update", () => {
     await close();
   }, TIMEOUT);
 
-  it("shows an update of the maker that would erase the sounds, but does not fetch it", async () => {
-    const { page, errors, close } = await open({ demo: "tb", ...PHONE });
+  it("installs nothing on earbuds that would lose their sounds, and says why", async () => {
+    // Demo earbuds that report an S52, the maker's server, and a file made for them.
+    const { page, errors, close } = await open({ ...PHONE });
+    await page.route("**/assets/*.js", async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replaceAll('"V310.1.865.8"', '"130.6.52.29"');
+      await route.fulfill({ response, body });
+    });
     const side = (role: string) => ({ role, filename: `${role}.bin`, proxyPath: `/${role}.bin` });
     await page.route("**/flycc/check?*", (route) =>
       route.fulfill({
         headers: { "access-control-allow-origin": "*" },
         json: {
           ok: true,
-          project: "S865",
-          latestVersion: "V310.1.865.11",
+          project: "S52",
+          latestVersion: "130.6.52.128",
           isUpdateAvailable: true,
           mode: "dual-lr",
           files: [side("left"), side("right"), side("filesystem")],
         },
       }),
     );
+    const reason = page.getByText(/An update erases the chimes/);
+    await page.goto(page.url().replace("?", "?demo=tb&"), { waitUntil: "load" });
+    await page.getByText("52.29", { exact: true }).waitFor({ timeout: 20_000 });
+    await reason.waitFor();
+    expect(await button(page, "Get this update").count()).toBe(0);
+
     await button(page, /Check the maker’s server/).click();
     await button(page, "Check for updates").click();
-    await page.getByText(/An update erases the chimes/).waitFor();
-    expect(await page.getByText("865.11", { exact: true }).isVisible()).toBe(true);
+    await page.getByText("52.128", { exact: true }).waitFor();
+    await reason.waitFor();
     expect(await button(page, "Get this version").count()).toBe(0);
+    await expectPlainScreen(page);
+    await page.goBack();
+
+    await button(page, /Use my own file/).click();
+    await page.locator("main input[type=file]").setInputFiles(await fileFor("V130.6.52.128.PATCH-DEMO"));
+    await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
+    await reason.waitFor();
+    expect(await button(page, "Install now").count()).toBe(0);
+    await button(page, "Choose another version").waitFor();
     await expectPlainScreen(page);
     expect(errors).toEqual([]);
     await close();

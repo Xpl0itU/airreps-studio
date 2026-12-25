@@ -6,6 +6,7 @@ import type { Session } from "../session";
 import { findInstall, rememberInstall } from "./installs";
 import { isSamePair, parseHalfDone, type HalfDone } from "./secondEarbud";
 import { firstLook, settingsOffer } from "./settingsOffer";
+import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
 import { hrResetItems } from "./useHrRestore";
 
@@ -166,6 +167,15 @@ describe("the short summary on Home", () => {
     expect(summaryOf(status("V310.1.865.8"))).toEqual({ installed: "865.8", recommended: "ULTRA 1.7.0", state: "update" });
     expect(summaryOf(status("V310.1.865.10.ULTRA.v1.7.0")).state).toBe("latest");
     expect(summaryOf(status("V310.1.999.1"))).toMatchObject({ recommended: null, state: "none" });
+  });
+
+  it("offers nothing where an update would erase the sounds", () => {
+    // They have no build in the catalog today. This keeps one from being advertised later.
+    for (const version of ["130.6.52.29", "130.6.25.10", "130.6.400.3"]) {
+      expect(updatesEraseSounds(tb(version)), version).toBe(true);
+      expect(summaryOf(status(version)), version).toMatchObject({ recommended: null, state: "none" });
+    }
+    expect(updatesEraseSounds(tb("V310.1.865.8"))).toBe(false);
   });
 
   it("does not push a build Studio already put on this pair, and does not call it installed", () => {

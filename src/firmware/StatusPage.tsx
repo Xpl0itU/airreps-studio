@@ -26,7 +26,7 @@ import { Benefits } from "./Benefits";
 import { BuildDetails } from "./BuildDetails";
 import { olderBase, shortVersion } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
-import { pairFacts } from "./compatible";
+import { pairFacts, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import "./firmware.css";
@@ -116,7 +116,15 @@ function Recommended({
           {t(state === "none" ? "fw.status.none" : "fw.status.choose")}
         </h2>
         <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
-          {t(state !== "none" ? "fw.status.chooseBody" : hasMaker ? "fw.status.noneBodyMaker" : "fw.status.noneBody")}
+          {t(
+            updatesEraseSounds(session)
+              ? "firmware.officialWipesSounds"
+              : state !== "none"
+                ? "fw.status.chooseBody"
+                : hasMaker
+                  ? "fw.status.noneBodyMaker"
+                  : "fw.status.noneBody",
+          )}
         </p>
       </section>
     );

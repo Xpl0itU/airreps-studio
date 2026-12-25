@@ -1,5 +1,5 @@
 import { describeSession } from "../deviceView";
-import { getFlyccFotaUrls, isCatalogEntryCompatible } from "../lib/fota";
+import { getFlyccFotaUrls, isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
 import { getBullSuperOtaLookup } from "../lib/hrFota";
 import { OFFERED_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import type { Session } from "../session";
@@ -53,6 +53,9 @@ export function fitsPair(session: Session | null, entry: CommunityFirmwareEntry)
   });
 }
 
+/** An update would erase the sounds of these earbuds for good, so Studio installs none. */
+export const updatesEraseSounds = (session: Session | null): boolean => updateWipesSounds(pairFacts(session).project);
+
 export function buildsForPair(session: Session | null): CommunityFirmwareEntry[] {
-  return session ? OFFERED_FIRMWARES.filter((b) => fitsPair(session, b)) : [];
+  return session && !updatesEraseSounds(session) ? OFFERED_FIRMWARES.filter((b) => fitsPair(session, b)) : [];
 }

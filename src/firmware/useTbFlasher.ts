@@ -496,6 +496,22 @@ export function useTbFlasher() {
   // These two refusals have a line of their own below.
   const planIsAboutTheFile =
     !flashPlan.ok && flashPlan.refusal !== "ble-ios" && flashPlan.refusal !== "tester-other-version";
+  /** Why the file is not for these earbuds, or that the owner vouched for it. */
+  const modelDetail = () => {
+    if (!projectOk && updateWipesSounds(projectMatch?.deviceProject ?? projectMatch?.pkgProject)) {
+      return t("firmware.officialWipesSounds");
+    }
+    if (!chipOk) return t("fw.check.otherChip");
+    if (!projectOk) {
+      return recoveryToken
+        ? t("firmware.projectUnknownDevice", { project: recoveryToken })
+        : t("firmware.projectMismatch");
+    }
+    if (planIsAboutTheFile) return flashPlanMessage ?? undefined;
+    return projectMatch?.viaRecoveryOverride
+      ? t("firmware.recoveryActive", { project: projectMatch.pkgProject ?? "" })
+      : undefined;
+  };
   const checks: FlashCheck[] = [
     {
       id: "buds",
@@ -513,23 +529,7 @@ export function useTbFlasher() {
       id: "model",
       title: t("fw.check.model"),
       state: waitingFor(Boolean(pkg && yfy), chipOk && projectOk && !planIsAboutTheFile),
-      detail: !pkg || !yfy
-        ? undefined
-        : !chipOk
-          ? t("fw.check.otherChip")
-          : !projectOk
-            ? recoveryToken
-              ? t("firmware.projectUnknownDevice", { project: recoveryToken })
-              : t(
-                  updateWipesSounds(projectMatch?.deviceProject ?? projectMatch?.pkgProject)
-                    ? "firmware.officialWipesSounds"
-                    : "firmware.projectMismatch",
-                )
-            : planIsAboutTheFile
-              ? flashPlanMessage
-              : projectMatch?.viaRecoveryOverride
-                ? t("firmware.recoveryActive", { project: projectMatch.pkgProject ?? "" })
-                : undefined,
+      detail: pkg && yfy ? modelDetail() : undefined,
     },
     {
       id: "file",
