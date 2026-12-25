@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultBleScan, formatAutoHandshakeError, parseDemoQuery } from "./session";
+import { defaultBleScan, formatAutoHandshakeError, isRestartDrop, parseDemoQuery } from "./session";
 
 describe("defaultBleScan", () => {
   it("filters the first device list on Android only", () => {
@@ -7,6 +7,15 @@ describe("defaultBleScan", () => {
     for (const os of ["ios", "macos", "windows", "linux", "chromeos", "unknown"] as const) {
       expect(defaultBleScan(os), os).toBe("all");
     }
+  });
+});
+
+describe("isRestartDrop", () => {
+  it("takes a lost connection for the restart after an update only for a minute", () => {
+    const note = { build: "ULTRA", since: 1_000 };
+    expect(isRestartDrop(null, 2_000)).toBe(false);
+    expect(isRestartDrop(note, 20_000)).toBe(true);
+    expect(isRestartDrop(note, 61_000)).toBe(false);
   });
 });
 

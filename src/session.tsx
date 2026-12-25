@@ -325,6 +325,13 @@ export interface RestartNote {
   since: number;
 }
 
+/**
+ * Whether a lost connection is that restart. Some earbuds restart without the browser noticing,
+ * and a drop minutes later is a real one that deserves its warning.
+ */
+export const isRestartDrop = (note: RestartNote | null, now = Date.now()): boolean =>
+  note !== null && now - note.since < 60_000;
+
 const SessionContext = createContext<SessionContextValue | null>(null);
 
 const LOG_CAP = 500;
@@ -947,7 +954,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           commitSession(null);
           setPending({});
           // A restart at the end of an update is not a fault: Firmware shows what comes next.
-          if (!manualDisconnect.current && !restartingRef.current) {
+          if (!manualDisconnect.current && !isRestartDrop(restartingRef.current)) {
             toast({
               tone: "warning",
               title: "Earbuds disconnected",
