@@ -1,16 +1,18 @@
 /** Pieces the help pages share. */
 import { useState, type ReactNode } from "react";
-import { Check, ChevronDown, Headphones, Link2, Monitor, X } from "lucide-react";
+import { Check, ChevronDown, Headphones, Monitor, X } from "lucide-react";
 import { ModelIcon } from "../components/Chipset";
-import { Button, type IconType } from "../components/ui";
+import { Button } from "../components/ui";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import type { ChipsetFamily } from "../lib/models";
 import { openReport } from "../report/store";
 import { useSession } from "../session";
-import { copyText, cx } from "../util";
+import { cx } from "../util";
 import type { Place, TabId } from "../navigation";
 import { clearGoal, landingFor, pickGoal, pickPlace, type GoalId } from "./goals";
+import { isTouchScreen } from "./page";
 import { shareLink } from "./params";
+import { ShareButton } from "./ShareButton";
 import type { Lookup } from "./lookup";
 import { numberOf, subjectToken, type Subject } from "./subject";
 
@@ -116,44 +118,6 @@ export function NumberInput({
   );
 }
 
-const isTouchScreen = () => window.matchMedia("(pointer: coarse)").matches;
-
-/** Hands a link to the share sheet of a phone, or copies it where there is none. */
-export function ShareButton({
-  link,
-  label,
-  variant = "secondary",
-  icon = Link2,
-  className,
-}: {
-  link: string;
-  label: string;
-  variant?: "primary" | "secondary" | "ghost";
-  icon?: IconType;
-  className?: string;
-}) {
-  const { toast } = useSession();
-  const { t } = useI18n();
-  const share = async () => {
-    // On computers the share sheet is a detour: people there want the link in their chat.
-    if (navigator.share && isTouchScreen()) {
-      try {
-        await navigator.share({ url: link });
-        return;
-      } catch (e) {
-        if (e instanceof DOMException && e.name === "AbortError") return;
-      }
-    }
-    if (await copyText(link)) toast({ tone: "success", title: t("help.share.copied"), body: t("help.share.copiedBody") });
-    else toast({ tone: "warning", title: t("help.share.failed"), body: t("help.share.failedBody", { link }) });
-  };
-  return (
-    <Button variant={variant} icon={icon} className={className} onClick={() => void share()}>
-      {label}
-    </Button>
-  );
-}
-
 /** A reason and the button to act on it. */
 export function Next({ hint, children }: { hint?: string; children: ReactNode }) {
   return (
@@ -229,16 +193,6 @@ export function OtherPair({ onBack }: { onBack: () => void }) {
 
 /** `about`: what the page just said, for people who write from a phone without earbuds connected. */
 export const reportFromHelp = (about?: string) => openReport({ source: "help", message: about });
-
-/** Runs `then` when the page that was just opened stands still. Navigation scrolls it to the top first. */
-export function afterArrival(then: () => void): () => void {
-  let frames = 3;
-  let id = requestAnimationFrame(function next() {
-    if (--frames) id = requestAnimationFrame(next);
-    else then();
-  });
-  return () => cancelAnimationFrame(id);
-}
 
 export function Steps({ items }: { items: ReactNode[] }) {
   return (

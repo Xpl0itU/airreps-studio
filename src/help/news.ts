@@ -3,16 +3,16 @@
  * help for the trouble they are known to have with newer iPhones. The browser remembers which
  * builds the catalog listed for a board at the last visit; what is there now and was not then is
  * news. Stored are the board code and file hashes, nothing about the pair itself.
+ *
+ * This needs the catalog rules of the flash engines, so it is only loaded for connected earbuds:
+ * see useNewsForPair.ts.
  */
-import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { useI18n, type MessageKey } from "../i18n";
+import type { MessageKey } from "../i18n";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
 import { readBaseVersion, shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
-import { useSession } from "../session";
-import { readStore, writeStore } from "../util";
 import { buildName, buildsFor, isFallback, listedFor } from "./builds";
 import { iosVerdict, type IosVerdict } from "./iosPairing";
-import { subjectOfSession, type Subject } from "./subject";
+import type { Subject } from "./subject";
 
 type Kind = "finished" | "experimental" | "test";
 
@@ -103,82 +103,4 @@ export function lineFor(s: Subject, reported: string | null, seen: readonly stri
 export function marksAfter(line: Line, s: Subject, seen: readonly string[] | null): string[] {
   const hintDone = "hint" in line || line.build.pairing || seen?.includes(HINT_MARK);
   return hintDone ? [...knownMarks(s), HINT_MARK] : knownMarks(s);
-}
-
-const KEY = "airreps.seenBuilds";
-const listeners = new Set<() => void>();
-
-function readSeen(raw: string | null): Record<string, string[]> {
-  try {
-    const parsed: unknown = JSON.parse(raw ?? "{}");
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    return Object.fromEntries(Object.entries(parsed).filter(([, marks]) => Array.isArray(marks)));
-  } catch {
-    return {};
-  }
-}
-
-function remember(board: string, marks: string[]): void {
-  writeStore(KEY, JSON.stringify({ ...readSeen(readStore(KEY)), [board]: marks }));
-  listeners.forEach((l) => l());
-}
-
-function subscribe(l: () => void): () => void {
-  listeners.add(l);
-  window.addEventListener("storage", l);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener("storage", l);
-  };
-}
-
-export interface PairNews {
-  title: string;
-  body: string;
-  /** Label of the button that calls `open`. */
-  action: string;
-  /** Goes where this can be acted on, and counts as seen. */
-  open(): void;
-  dismiss(): void;
-}
-
-/** The line for the connected pair, or null when there is nothing to say. News comes before the hint. */
-export function useNewsForPair(): PairNews | null {
-  const { session, setTab } = useSession();
-  const { t } = useI18n();
-  const stored = useSyncExternalStore(subscribe, () => readStore(KEY), () => null);
-  const subject = useMemo(() => (session ? subjectOfSession(session) : null), [session]);
-  const board = subject && (subject.board ?? subject.hrProfile ?? subject.huilianMode);
-  // Demo visits must not use up the news of a real pair.
-  const key = board && (session?.kind === "demo" ? `demo-${board}` : board);
-  const seen = key ? (readSeen(stored)[key] ?? null) : null;
-
-  useEffect(() => {
-    if (key && subject && !seen) remember(key, knownMarks(subject));
-  }, [key, subject, seen]);
-
-  const line = key && subject && session ? lineFor(subject, session.info.firmwareVersion, seen) : null;
-  if (!line) return null;
-  const dismiss = () => remember(key!, marksAfter(line, subject!, seen));
-  const open = (go: () => void) => () => {
-    dismiss();
-    go();
-  };
-  if ("hint" in line) {
-    return {
-      title: t("help.hint.title"),
-      body: t(line.hint),
-      action: t("help.hint.open"),
-      open: open(() => setTab("help", "iphone")),
-      dismiss,
-    };
-  }
-  const { name, kind } = line.build;
-  return {
-    title: t("help.news.title"),
-    body: name === null ? t("help.news.pairingFix") : t(`help.news.${kind}`, { build: name }),
-    action: t("help.do.firmware"),
-    open: open(() => setTab("firmware")),
-    dismiss,
-  };
 }

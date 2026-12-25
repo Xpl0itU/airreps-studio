@@ -9,12 +9,11 @@ import {
   getBullSuperOtaLookup,
   hrForeignImagesFromCatalog,
   hrKnownImagesFromCatalog,
-  hrProfileFamily,
   isHrBoardCleared,
   probeHrRaceChannel,
   type HrBoardGate,
 } from "./hrFota";
-import { hrIcForChipCode } from "./hr";
+import { hrIcForChipCode, hrProfileFamily } from "./hr";
 import { isCatalogEntryCompatible, parseFotaPackage } from "./fota";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./models";
 import { RaceClient } from "./race";

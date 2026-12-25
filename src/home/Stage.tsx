@@ -7,7 +7,7 @@ import { isUnread, type ControlItem } from "../controls/types";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { productName } from "../productName";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
 import { useSession, type Session } from "../session";
 import { cx } from "../util";
 import { Battery } from "./Battery";

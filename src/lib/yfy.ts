@@ -16,7 +16,6 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
-import { extractProjectCode } from "./fota";
 import { iphoneIdentityCheckApplies } from "./iphoneIdentity";
 import {
   verifyInstalledFirmware as runVerifyInstalledFirmware,
@@ -24,6 +23,7 @@ import {
   type FirmwareVerificationStatus,
   type VerifyInstalledFirmwareOptions,
 } from "./firmwareVerify";
+import { extractProjectCode } from "./airohaProject";
 
 export type {
   FirmwareVerificationResult,

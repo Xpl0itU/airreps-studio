@@ -1,4 +1,4 @@
-import { afterArrival } from "../help/parts";
+import { afterArrival } from "../help/page";
 
 /**
  * The button that was pressed is gone. Goes on at the one that connects (`data-connect`) instead of

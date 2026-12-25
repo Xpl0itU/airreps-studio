@@ -4,11 +4,9 @@ import {
   type AirRepsModelSpec,
   type ChipsetFamily,
 } from "./lib/models";
-import { normalizeHuilianProductMode } from "./lib/huilianFota";
 import { resolveBluetrumAppleModel } from "./lib/bluetrum";
-import type { HuilianDeviceInfo } from "./lib/huilian";
-import { hrIcForChipCode, type HrDeviceInfo } from "./lib/hr";
-import { hrProfileFamily } from "./lib/hrFota";
+import { normalizeHuilianProductMode, type HuilianDeviceInfo } from "./lib/huilian";
+import { hrIcForChipCode, hrProfileFamily, type HrDeviceInfo } from "./lib/hr";
 import type { Chipset, Session } from "./session";
 import { resolveModel } from "./util";
 

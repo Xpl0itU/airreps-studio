@@ -4,10 +4,11 @@
  * section, from what the earbuds report themselves.
  */
 import { HUILIAN_PRODUCT_MODE_MODELS, describeSession, resolveHrModel } from "../deviceView";
+import { extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/airohaProject";
 import { resolveBluetrumAppleModel } from "../lib/bluetrum";
-import { extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/fota";
-import { getBullSuperOtaLookup, hrProfileFamily } from "../lib/hrFota";
-import { normalizeHuilianProductMode } from "../lib/huilianFota";
+import { hrProfileFamily } from "../lib/hr";
+import { getBullSuperOtaLookup } from "../lib/hrFota";
+import { normalizeHuilianProductMode } from "../lib/huilian";
 import {
   COMMUNITY_FIRMWARES,
   SUPPORTED_MODELS,

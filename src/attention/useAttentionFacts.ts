@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
-import { useNewsForPair } from "../help/news";
+import { useNewsForPair } from "../help/useNewsForPair";
 import type { HuilianExtraInfo } from "../lib/huilian";
 import {
   hasResetSettings,

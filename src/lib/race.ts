@@ -1091,3 +1091,30 @@ export class RaceClient {
     await this.transport.close();
   }
 }
+
+/**
+ * Airoha FOTA page CRC-8, exactly as FlyCC's `com.airoha.libutils.CRC8` computes it for
+ * `StoragePageData`: table-driven CRC-8 (poly 0x31, init 0x00), then the 8-bit result is
+ * BIT-REVERSED (its `ByteReverse_Table` nibble swap). Without the reversal every 0x0402
+ * page write is rejected with status 0x0A.
+ */
+const CRC8_TABLE = (() => {
+  const table = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let crc = i;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x80) !== 0 ? ((crc << 1) ^ 0x31) & 0xff : (crc << 1) & 0xff;
+    }
+    table[i] = crc;
+  }
+  return table;
+})();
+const NIBBLE_REVERSE = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15];
+
+export function crc8Airoha(data: Uint8Array): number {
+  let crc = 0;
+  for (let i = 0; i < data.length; i++) {
+    crc = CRC8_TABLE[(crc ^ data[i]) & 0xff];
+  }
+  return (NIBBLE_REVERSE[crc >> 4] | (NIBBLE_REVERSE[crc & 0x0f] << 4)) & 0xff;
+}

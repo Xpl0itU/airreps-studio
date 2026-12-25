@@ -1,12 +1,15 @@
 import { useEffect } from "react";
+import { lazyView } from "../lazyView";
+import { LazyDialog } from "../platform/LazyDialog";
 import { useSession } from "../session";
 import { REPORT_ENDPOINT } from "./config";
 import { sessionIdentifiers } from "./identifiers";
 import { checkMyReports, isCheckDue } from "./myReports";
-import { ReportPanel } from "./ReportPanel";
 import { REPORT_CATEGORIES, type ReportCategory } from "./schema";
 import { installGlobalErrorCapture, reportLog } from "./sessionLog";
-import { openReport, useReportUi } from "./store";
+import { closeReport, openReport, useReportUi } from "./store";
+
+const ReportPanel = lazyView(() => import("./ReportPanel").then((m) => m.ReportPanel));
 
 /** Mount once near the app root: records context for reports and renders the dialog. */
 export function ReportHost() {
@@ -28,5 +31,9 @@ export function ReportHost() {
   useEffect(() => {
     if (isCheckDue()) void checkMyReports(REPORT_ENDPOINT);
   }, []);
-  return ui.open && <ReportPanel key={ui.nonce} request={ui.request} />;
+  return (
+    <LazyDialog open={ui.open} onClose={closeReport}>
+      {ui.open && <ReportPanel key={ui.nonce} request={ui.request} />}
+    </LazyDialog>
+  );
 }

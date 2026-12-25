@@ -12,7 +12,7 @@
  * pairs apart. Where the earbuds have none, or the update wiped it, the owner is asked.
  */
 
-import { extractProjectCode } from "./fota";
+import { extractProjectCode } from "./airohaProject";
 import { IDENTITY_KEY } from "./updateRecords";
 import type { DeviceInfo } from "./yfy";
 

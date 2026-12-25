@@ -4,7 +4,7 @@ import { identityCheckFor } from "../identityCheckStore";
 import { YFY_NVKEY } from "../lib/yfy";
 import { maxLayoutFor } from "../maxLayoutStore";
 import { useSession, type Session } from "../session";
-import { APP_COMMIT, APP_VERSION } from "./config";
+import { APP_COMMIT, APP_VERSION } from "../platform/version";
 import { collectDiagnostics, type CollectedDiagnostics, type DiagnosticsInput } from "./diagnostics";
 import { reportLog } from "./sessionLog";
 

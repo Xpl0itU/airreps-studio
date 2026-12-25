@@ -40,7 +40,6 @@ import {
   flashHuilianOta,
   huilianDumpDeviceId,
   isHuilianVersionDateOk,
-  normalizeHuilianProductMode,
   parseHuilianUpPackage,
   readHuilianLivePartitionTable,
   type HuilianDumpMode,
@@ -59,6 +58,7 @@ import { Button, Card, CheckItem, ProgressBar, Spinner } from "./ui";
 import { PostFlashChecklist } from "./PostFlashChecklist";
 import { copyText, cx, formatBytes, hex16, hex32 } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
+import { normalizeHuilianProductMode } from "../lib/huilian";
 
 export interface HuilianCatalogPackage {
   entry: CommunityFirmwareEntry;

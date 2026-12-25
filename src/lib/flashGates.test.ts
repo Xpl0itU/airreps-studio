@@ -13,13 +13,12 @@ import {
 import {
   checkFotaProjectMatch,
   classifyAirohaChipFamily,
-  getFlyccFotaUrls,
-  knownChipForProject,
   parseFotaPackage,
   resolveDeviceChipFamily,
 } from "./fota";
 import { MESSAGES } from "../testing/messages";
 import { resolveModel } from "../util";
+import { getFlyccFotaUrls, knownChipForProject } from "./airohaProject";
 
 const base: YfyFlashPlanInput = {
   deviceProject: "S865",

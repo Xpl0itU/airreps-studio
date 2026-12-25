@@ -12,7 +12,6 @@ import { ConnectError, detectHostOs, type SerialEntry } from "../lib/connectGuid
 import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrace";
 import { HrClient, HrDemoTransport } from "../lib/hr";
 import { HuilianClient, HuilianDemoTransport } from "../lib/huilian";
-import { inspectH22Layout, wantsH22Layout } from "../lib/maxLayout";
 import { PeqController, detectPeqChipFamily } from "../lib/peq";
 import { RaceClient, type ByteTransport } from "../lib/race";
 import {
@@ -26,6 +25,7 @@ import {
 } from "../lib/transport";
 import { YfyDevice } from "../lib/yfy";
 import { rememberMaxLayout } from "../maxLayoutStore";
+import { fetchPart } from "../platform/fetchPart";
 import type { Chipset, DemoProfile, LogEntry, Session } from "../session";
 import type { BridgeEntryKind } from "./known";
 
@@ -401,14 +401,18 @@ export async function openEarbuds(req: OpenRequest, hooks: OpenHooks, trace: Ope
     if (!transport.connected) throw linkDropped();
     // A dedicated diagnostic link only. Complete before exposing the session so a
     // report opened immediately includes this connection's result. No auto-submit.
-    if (req.kind !== "demo" && session.chipset === "yfy" && wantsH22Layout(window.location.search, session.info)) {
-      // inspectH22Layout owns cleanup on failure. Do not await a stalled
-      // transport close a second time in the connection error handler.
-      close = null;
-      const layout = await inspectH22Layout(session.race, session.info.firmwareVersion);
-      close = () => transport.close();
-      if (!transport.connected) throw linkDropped();
-      rememberMaxLayout(req.id, layout);
+    const { search } = window.location;
+    if (req.kind !== "demo" && session.chipset === "yfy" && new URLSearchParams(search).has("tester")) {
+      const { inspectH22Layout, wantsH22Layout } = await fetchPart(() => import("../lib/maxLayout"));
+      if (wantsH22Layout(search, session.info)) {
+        // inspectH22Layout owns cleanup on failure. Do not await a stalled
+        // transport close a second time in the connection error handler.
+        close = null;
+        const layout = await inspectH22Layout(session.race, session.info.firmwareVersion);
+        close = () => transport.close();
+        if (!transport.connected) throw linkDropped();
+        rememberMaxLayout(req.id, layout);
+      }
     }
     return { ...opened, session };
   } catch (e) {

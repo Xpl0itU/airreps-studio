@@ -5,7 +5,8 @@ import { useI18n, type MessageKey } from "../i18n";
 import { localeInfo } from "../i18n/locales";
 import { cx } from "../util";
 import { CATEGORY_UI } from "./categories";
-import { APP_VERSION, REPORT_ENDPOINT } from "./config";
+import { APP_VERSION } from "../platform/version";
+import { REPORT_ENDPOINT } from "./config";
 import {
   checkMyReports,
   forgetReport,

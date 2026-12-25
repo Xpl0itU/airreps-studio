@@ -1,21 +1,18 @@
 import { useEffect, useRef } from "react";
-import { LOGO_256, LOGO_BARS, LOGO_BG } from "../brand";
+import { LOGO_128, LOGO_BARS, LOGO_BG } from "../brand";
 import { cx } from "../util";
 
 /**
  * The AirReps Studio waveform icon.
  *
- * Everything is composited at the logo's native 256 px on one canvas (bar-less squircle +
- * the five original bars, cut out with alpha), and the browser downsamples that single
- * bitmap exactly as it downsamples the PNG — so at rest it is indistinguishable from
- * studio-logo-256.png at any size or pixel density.
- *
- * Hovering the nearest `.brand-hover` ancestor makes the bars "talk": each wave starts
- * from the resting pose, and on hover-out every bar finishes its current cycle and
- * settles, so there's never a jump, however fast the pointer moves.
+ * At rest it is one small picture. Hovering the nearest `.brand-hover` ancestor with a mouse
+ * makes the bars "talk": a bar-less logo with the five original bars, cut out with alpha,
+ * drawn over it on a canvas. Those pictures are fetched on the first hover, so phones never
+ * pay for them. Each wave starts from the resting pose, and on hover-out every bar finishes
+ * its current cycle and settles, so there's never a jump, however fast the pointer moves.
  */
 const SRC = 256;
-/** Sprite crop boxes in source px (x, y, w, h), measured from studio-logo-256.png. */
+/** Sprite crop boxes in source px (x, y, w, h), measured from the 256 px logo. */
 const BARS = [
   { x: 56, y: 101, w: 29, h: 55, peak: 2.1, dip: 0.7, dur: 760, delay: 0 },
   { x: 85, y: 76, w: 29, h: 104, peak: 1.45, dip: 0.5, dur: 680, delay: 70 },
@@ -66,7 +63,7 @@ export function BrandMark({
     if (!el || !canvas || !ctx || !host || !still || !bgImg) return;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 
-    let ready = false;
+    let pictures: Promise<void> | null = null;
     let bars: HTMLImageElement[] = [];
     let disposed = false;
     let raf: number | null = null;
@@ -91,7 +88,7 @@ export function BrandMark({
     };
 
     const draw = (scales: number[]) => {
-      if (!ready || !sctx) return;
+      if (!sctx) return;
       sctx.clearRect(0, 0, SRC, SRC);
       bars.forEach((img, i) => {
         const b = BARS[i];
@@ -126,7 +123,7 @@ export function BrandMark({
       });
       draw(scales);
       const moving = runs.some(Boolean);
-      // At rest the untouched PNG is shown; it only steps aside while the wave runs,
+      // At rest the untouched logo is shown; it only steps aside while the wave runs,
       // and both swaps happen with every bar at its resting height.
       // Only one stack is ever visible: stacking both would double the anti-aliased rim.
       still.style.visibility = moving ? "hidden" : "visible";
@@ -135,9 +132,24 @@ export function BrandMark({
       if (moving) raf = requestAnimationFrame(tick);
     };
 
-    const onEnter = () => {
-      if (reduce?.matches || !ready) return;
+    const loadPictures = () =>
+      Promise.all([loadImage(LOGO_BG), ...LOGO_BARS.map(loadImage)]).then(([bg, ...rest]) => {
+        bgImg.src = bg.src;
+        bars = rest;
+      });
+
+    const onEnter = async (e: PointerEvent) => {
+      if (reduce?.matches || e.pointerType !== "mouse") return;
       hovering = true;
+      if (!bars.length) {
+        pictures ??= loadPictures();
+        try {
+          await pictures;
+        } catch {
+          pictures = null; // the still logo stays; the next hover tries again
+        }
+        if (disposed || !hovering || !bars.length) return;
+      }
       const now = performance.now();
       BARS.forEach((b, i) => {
         // Already waving (or settling): just keep going — no restart, no jump.
@@ -158,17 +170,6 @@ export function BrandMark({
           t <= 0 ? null : { ...run, endCycle: Math.floor(t / b.dur) + 1 };
       });
     };
-
-    Promise.all([loadImage(LOGO_BG), ...LOGO_BARS.map(loadImage)])
-      .then(([, ...rest]) => {
-        if (disposed) return;
-        bars = rest;
-        ready = true;
-        draw(BARS.map(() => 1));
-      })
-      .catch(() => {
-        // keep the static PNG
-      });
 
     host.addEventListener("pointerenter", onEnter);
     host.addEventListener("pointerleave", onLeave);
@@ -192,7 +193,6 @@ export function BrandMark({
     >
       <img
         ref={bgRef}
-        src={LOGO_BG}
         style={{ visibility: "hidden" }}
         alt=""
         width={size}
@@ -209,7 +209,7 @@ export function BrandMark({
       {/* The untouched logo, on top whenever the bars are at rest. */}
       <img
         ref={stillRef}
-        src={LOGO_256}
+        src={LOGO_128}
         alt=""
         width={size}
         height={size}

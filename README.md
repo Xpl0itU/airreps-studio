@@ -1,16 +1,18 @@
 <p align="center">
-  <img src="public/studio-icon-512.png" alt="AirReps Studio logo" width="96" height="96" />
+  <img src="public/studio-icon-192.png" alt="" width="88" height="88" />
 </p>
 
 <h1 align="center">AirReps Studio</h1>
 
 <p align="center">
-  <strong>One open-source browser studio for every AirRep.</strong><br />
-  Configure firmware, 10-band parametric EQ, ANC, gestures, hearing assistance, serial numbers and diagnostics for TigerBuilder (Airoha), Huilian and HR earbuds — straight from Chrome or Edge with zero installs.
+  Update your AirPods replicas, tune the sound and change what they do, right in the browser.<br />
+  No app and no account.
 </p>
 
 <p align="center">
-  <a href="https://studio.airpodsreplicas.com"><strong>Launch AirReps Studio &rarr;</strong></a>
+  <a href="https://studio.airpodsreplicas.com"><strong>Open Studio</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://studio.airpodsreplicas.com/?demo=tb">Try it with demo earbuds</a>
   &nbsp;&middot;&nbsp;
   <a href="https://airpodsreplicas.com">AirReps Ultimate Guide</a>
   &nbsp;&middot;&nbsp;
@@ -18,62 +20,56 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/banner.png" alt="AirReps Studio — Your AirReps, fully unlocked" width="100%" />
+  <img src="docs/images/home.webp" alt="The Home section with battery, noise control and sound of a connected pair" width="100%" />
 </p>
 
----
+## What it does
 
-## Why AirReps Studio?
+Replica earbuds come with phone apps from their makers: FlyCC, StarFun, BullSuper. Studio does the same work for all of them in one place, and it is open source.
 
-Instead of juggling separate, closed-source phone apps (**FlyCC**, **StarFun**, **BullSuper**), AirReps Studio speaks directly to your paired earbuds over Web Serial Bluetooth RFCOMM right inside desktop Chrome or Edge — completely client-side, open-source, and free.
-
-### Highlights
-
-- **Custom Firmware & iOS Popup Restore** — Dual-bud verified Airoha / TigerBuilder FOTA flashing with SHA-256 verification, automatic commit & reboot, and bundled community builds (including **Ultra** with 48 kHz AirPods Pro chimes and the iOS popup toggle restored), plus **experimental Huilian StarFun `.up` OTA flashing** with strict pre-flight safety checks and a Discretion Advised gate. If the connection drops during a TigerBuilder or HR update, trying again continues where it stopped. Untested community builds are kept apart under **Experimental · testers wanted**.
-- **10-Band Live Parametric EQ** — Real-time frequency response curve, curated profiles, Discord-ready share codes, 4 hardware slots on TigerBuilder, built-in & **SLEQ v2 flash-saved custom EQ** on Huilian, and built-in EQ presets on HR.
-- **Acoustic Sound Check & Audition Lab** — Zero-dependency Web Audio studio built right into the Equalizer tab: Left / Center / Right balance check, ANC & seal isolation noise generator (Cabin Rumble, Cafe & Street, White Noise), interactive 20 Hz–20 kHz driver sweep, and a live multi-band reference loop with optional browser EQ preview.
-- **Full FlyCC, StarFun & BullSuper Control Parity** — Noise cancellation / Transparency / Adaptive control, HR ANC & Transparency strength sliders, FlyCC ANC scenes & wind-noise sensitivity, 3×3 Huilian Hearing Assistance + Split L/R tuning, head-tracked spatial audio + gyro calibration, Call Control (End Call), In-Ear Detection Sensitivity L/R sliders, AirPods Max controls, stem remappers + HR 4-mode ANC cycle mask, per-bud press sensitivity, and call nod/shake gestures.
-- **Identity, Live Battery & QC Cards** — Chipset and firmware verification, per-bud Bluetooth name read-back & repair across all stored records, verified Case / Left / Right serial management, an **iPhone identity check** for Pro 3 V7 TB and Pro 2 V5.3 TB (are the records iOS needs stored on both buds, and is Apple mode on; ULTRA owners can switch it on with one click), live battery & charging rings across all 3 chipsets, shareable QC cards, and an **Advanced Lab** (NVKEY inspector, firmware dumper, packet console).
+- **Home**: battery, noise control and sound at a glance, and what needs your attention.
+- **Controls**: noise cancelling, transparency, what taps and holds do, spatial audio, hearing help. Only what your earbuds can do.
+- **Sound**: an equalizer you hear while you move it, ready-made sounds, and test tones for left, right and seal.
+- **Firmware**: the maker's updates and community builds such as ULTRA, checked against your earbuds before anything is written. An update that was interrupted on TigerBuilder or HR earbuds continues where it stopped.
+- **Device**: which earbuds you really have, their names and serial numbers, and a card to share.
 
 <p align="center">
-  <img src="docs/images/features.png" alt="AirReps Studio feature showcase" width="100%" />
+  <img src="docs/images/sound.webp" alt="The equalizer" width="49%" />
+  <img src="docs/images/firmware.webp" alt="The Firmware section" width="49%" />
 </p>
 
----
+## Which earbuds
 
-## Supported Chipsets & Protocols
+| Family | Maker's app | What works |
+|---|---|---|
+| **TigerBuilder** (Airoha) | FlyCC | Everything, including AirPods Max replicas |
+| **Huilian** | StarFun | Settings and sound. Updates are experimental and say so |
+| **HR** | BullSuper | Settings, ready-made sounds and updates |
+| **Bluetrum** (such as Pro 3 SE) | None | Sound, noise control and updates, in beta |
 
-| Family | Companion App Replaced | Protocol | Highlights |
-|---|---|---|---|
-| **TigerBuilder (Airoha AB157x / AB1562)** | FlyCC | Airoha RACE + YFY over SPP | Dual-bud auto-commit FOTA flashing, iOS popup restore, 10-band live PEQ (4 slots), ANC scenes & wind tuning, Call Control, In-Ear Sensitivity L/R, AirPods Max controls, spatial gyro sync, identity repair, NVKEY lab |
-| **Huilian (377H3 / 247 / 277)** | StarFun | StarFun `0xC0` LFSR + `55 AA` OTA | ANC/Adaptive, spatial audio, 3×3 Hearing Assistance + Split L/R, built-in & SLEQ v2 flash-saved 10-band EQ, live charging & event sync, experimental `.up` OTA flashing *(Discretion Advised)* |
-| **HR (BullSuper)** | BullSuper | BullSuper AT over SPP `0x1101` | ANC & Transparency strength, built-in EQ presets, stem remapper + 4-mode ANC cycle, per-bud press sensitivity, Game Mode, Voice Wake, iOS popup, Head Gestures, Case / L / R serials, live charging rings |
+Studio shows the exact models under **More → Compatible models**. Don't know what you have? Connect them: Studio finds out.
 
----
+## Where it works
 
-## Quick Start (Users)
+| On | Use | Good to know |
+|---|---|---|
+| Windows, Linux | Chrome, Edge or Brave | Pair the earbuds in the system's Bluetooth settings first |
+| Mac | Chrome, Edge or Brave | Some earbuds need the small [macOS Bridge](bridge/macos/README.md). Studio shows how |
+| Android | Chrome or Edge | Pair the earbuds in the phone's Bluetooth settings first. An update can take longer than on a computer |
+| iPhone, iPad | The free [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) browser | Experimental: some iPhones never get a connection. No firmware updates |
 
-### Desktop (Windows, macOS, Linux — fastest & full support)
-1. Pair your earbuds with your computer in Bluetooth settings.
-2. Take both earbuds out of the charging case so left and right stay linked.
-3. Close any companion app (`FlyCC`, `StarFun`, or `BullSuper`) on your phone.
-4. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** in **Google Chrome**, **Microsoft Edge**, or **Brave** and click **Connect earbuds**.
+Close the maker's app before you connect, and take both earbuds out of the case. If something fails, Studio shows the next step for your system.
 
-If the connection fails or the device list is empty, Studio shows the next steps for your system:
+After the first visit Studio also opens without internet. Firmware downloads still need it.
 
-- **macOS:** use **Connect via macOS Bridge**. macOS stops browsers from opening the right Bluetooth channel on Huilian and older TigerBuilder (AB1562AE) earbuds, and Chrome's list often leaves paired replicas out. Studio shows the one Terminal command that starts the Bridge; leave that window open and connect again.
-- **Windows / Linux:** the list only shows earbuds that are paired and connected in the system's Bluetooth settings. Pick the entry with your earbuds' name. If it is listed twice, TigerBuilder earbuds use the one ending in `0099-aabbccddeeff`; Huilian and HR earbuds use the other one. Still empty? Remove the earbuds in Bluetooth settings, pair them again and restart the browser.
-- **Brave:** **Connect earbuds** works as it is. **Connect via BLE (Beta)** needs `brave://flags/#brave-web-bluetooth-api` set to *Enabled*, because Brave ships with Web Bluetooth switched off.
+## Privacy
 
-### Android (Chrome / Edge — no computer needed)
-1. Open **[studio.airpodsreplicas.com](https://studio.airpodsreplicas.com)** directly in **Chrome** or **Edge** on Android. *(Brave works only after you enable `brave://flags/#brave-web-bluetooth-api` and relaunch.)*
-2. Take both earbuds out of the case (close FlyCC / StarFun first) and tap **Connect via BLE (Beta)**. The list shows every Bluetooth LE device nearby; pick the entry with your earbuds' name, not an "Unknown or unsupported device" row.
-3. **TigerBuilder (Airoha)** supports controls, ANC, 10-band EQ, popup, Pro Live Tuning, and BLE firmware updates *(~15–20 min over BLE vs ~8 min on desktop RFCOMM)*; **Huilian** has a BLE controls/settings path that has not been tested on hardware yet. *(HR BullSuper primary AT controls require desktop Classic SPP.)*
+- Studio talks to your earbuds directly from your browser. There is no account, no tracking and no analytics, and the page loads nothing from other companies. The one exception is Cloudflare's check for bots, when you open the form to report a problem.
+- Sounds and settings are kept in your browser.
+- When you look for an update from the maker, Studio asks our own server with the model and firmware version. Serial numbers and Bluetooth addresses are not part of it.
+- **Report a problem** shows you everything before it is sent, with addresses, serial numbers and custom names masked. Reports are private and deleted after 90 days. [How the inbox works](workers/reports/README.md). After you sent one, Studio asks our server now and then whether there is news about it. Only the report ID and its key are sent.
 
-### iPhone / iPad (via Bluefy — experimental, no computer needed)
-Apple blocks Web Bluetooth in Safari and all standard iOS browsers. If you don't have a computer, install the free **[Bluefy – Web BLE Browser](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055)** from the App Store, open `studio.airpodsreplicas.com` inside Bluefy, put both earbuds in the case with the lid open, and tap **Find my earbuds**. Not found? Take them out and try again right away: a few minutes later they usually can’t be found anymore. Controls, EQ and the other tabs work once it connects. **Expect it to fail on some iPhones**: many problem reports are from iPhones that see the earbuds but never get a connection, and the cause is still being looked into. A computer with Chrome or Edge is the reliable way. **Firmware updates are blocked on iPhone and iPad**: an update over BLE from iOS stalled part-way in a field report, after which the earbuds would not connect to Studio again until reset, so use Chrome or Edge on a computer to flash.
-
-### Links to help others
+## Links to help others
 
 Paste these when somebody asks. They work before anything is connected; a goal opens the right section once the earbuds are.
 
@@ -87,13 +83,9 @@ Paste these when somebody asks. They work before anything is connected; a goal o
 | `/?tab=help&section=which` | "Which AirReps do I have?" from a firmware number |
 | `/?tab=help` | The ten most asked questions. Each answer has its own link |
 
-> **Offline tools:** The 10-band Equalizer, Acoustic Sound Check Lab, and Firmware catalog work in any modern browser even without earbuds connected.
+## Run it yourself
 
----
-
-## Local Development
-
-Use **Node.js 22** (the CI version) or **24+**. Vitest 4 does not support Node.js 23.
+You need Node.js 22, or 24 and newer.
 
 ```bash
 git clone https://github.com/airpodsreplicas/airreps-studio.git
@@ -102,72 +94,34 @@ npm ci
 npm run dev
 ```
 
-### Scripts
-
-| Command | Purpose |
+| Command | What it does |
 |---|---|
-| `npm run dev` | Start Vite dev server with hot reload |
-| `npm test` | Run the full Vitest unit & simulator protocol suite (`75` tests) |
-| `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
-| `npm run preview` | Preview the production build locally |
+| `npm test` | Unit tests, with simulated earbuds for every family |
+| `npm run build` | Checks the types and builds into `dist/` |
+| `npm run test:e2e` | Browser tests against `dist/`, with your Chrome or Chromium |
 
-### Simulator / Demo URLs
+No earbuds at hand? Add `?demo=tb`, `huilian`, `huilian-presets-only`, `hr`, `bluetrum` or `705.59-ultra` to the address.
 
-For UI testing and screenshots without live hardware, append a query parameter:
+## Contributing
 
-- `/?demo=tb` — TigerBuilder (Airoha AB1571AM) simulator
-- `/?demo=huilian` — Huilian StarFun simulator (includes simulated `55 AA` OTA)
-- `/?demo=huilian-presets-only` — Huilian simulator whose firmware has built-in EQ presets but no custom EQ
-- `/?demo=hr` — HR BullSuper simulator
+Issues and pull requests are welcome. For a bug, **Report a problem** inside Studio is best: it adds the facts that help.
 
-Add `&report` (or `&report=connect`) to open the **Report a problem** form on load.
+**A language.** Copy `src/i18n/zh.ts` and the `*.zh.ts` files in `src/i18n/parts/`, translate them, and add one entry to `LOCALES` in `src/i18n/locales.ts`. `npm test` names every text that is missing or has other placeholders. Short, plain sentences are better than exact ones.
 
-### Problem reports (maintainers)
+**A firmware build.** Put the files in `public/firmware/` and add an entry to `COMMUNITY_FIRMWARES` in `src/lib/models.ts` with the chip, the project and the SHA-256 of each file; the tests check that they match. Say in the pull request which earbuds you tried it on. A build that nobody has run on real earbuds goes in as a `tester` build: it is offered under its own heading, with a warning, and only to earbuds that already run the version it was made from.
 
-**Report a problem** in the app sends a report to a private inbox: the `workers/reports` Cloudflare Worker (`reports.airpodsreplicas.com`), separate from the firmware proxy in `workers/ota-proxy`. Bluetooth addresses, serial numbers and custom device names are masked in the browser (`src/report/redact.ts`) before anything is sent, and the form shows the exact payload. Reports and their attachments are deleted after 90 days. Nothing is posted publicly.
+**Code.** `src/lib/` talks to the earbuds, `src/tabs/` holds the sections, `src/platform/` starts the page and keeps the offline copy. Code that erases, writes or checks firmware needs a test with the simulated earbuds, and a note about the real ones you used.
 
-Read the inbox with the CLI. It needs `REPORTS_API_URL` and `REPORTS_ADMIN_TOKEN`, from the environment or from `~/.config/airreps-studio/reports.env`:
+## Deploying
 
-```bash
-npx vite-node scripts/reports-cli.ts -- list --status new
-npx vite-node scripts/reports-cli.ts -- show AR-7F3K2Q          # description, contact, diagnostics, log
-npx vite-node scripts/reports-cli.ts -- download AR-7F3K2Q      # report.json + attachments, into the temp dir
-npx vite-node scripts/reports-cli.ts -- status AR-7F3K2Q closed # new | triaged | closed
-npx vite-node scripts/reports-cli.ts -- delete AR-7F3K2Q --yes
-npx vite-node scripts/reports-cli.ts -- promote AR-7F3K2Q       # dry run; add --yes to open a GitHub issue
-```
+A push to `main` is tested, built and published to Cloudflare Pages by `.github/workflows/pages.yml`. Files that a deploy replaces stay on the server for 30 days, for people who have Studio open. If they can't be fetched the deploy stops; run it by hand with `start_over` to go on without them.
 
-`promote` opens a public issue through `gh` from a sanitised summary only (problem type, description, model, firmware, platform, Studio version, report ID). Contact details, identifiers and logs stay private. Read the dry run before adding `--yes`. If the issue opens but the inbox update fails, the CLI prints a `link <id> <issue-url>` command that records the existing issue instead of opening a second one.
+If the offline copy ever causes trouble:
 
-Deploying the Worker (`cd workers/reports`):
-
-```bash
-npm ci
-npx wrangler d1 migrations apply airreps-studio-reports --remote
-npx wrangler secret put ADMIN_TOKEN        # long random value; the CLI's REPORTS_ADMIN_TOKEN
-npx wrangler secret put IP_HASH_SALT       # long random value; rate-limit keys are salted hashes, never raw IPs
-npx wrangler deploy
-```
-
-Optional secrets: `TURNSTILE_SECRET_KEY` (with `TURNSTILE_MODE` `soft` or `required` in `wrangler.jsonc`) and `REPORT_WEBHOOK_URL`, a Discord-compatible webhook that receives the report ID, problem type, model, firmware and the first 200 characters of the description. Attachments live in Workers KV with a 90-day expiry; to move them to R2, create the bucket with a 90-day lifecycle rule and uncomment `r2_buckets` in `wrangler.jsonc`. The app's endpoint and Turnstile site key can be overridden at build time with `VITE_REPORT_ENDPOINT` and `VITE_TURNSTILE_SITE_KEY`.
-
----
-
-## Releases & Firmware Safety
-
-AirReps Studio publishes versioned, tagged GitHub Releases (`v1.0.0`, `v1.1.0`, …) with automated test verification and downloadable static build archives + `SHA256SUMS.txt`.
-
-- **Every bundled TigerBuilder build** is verified locally by SHA-256 and target chip before any flash sector is erased.
-- **Huilian OTA flashing** is explicitly gated behind pre-flight checks (both buds connected, ≥ 40% battery, not charging, `C0 13` OTA support) and a mandatory **Discretion Advised** acknowledgment.
-- All protocol frames, firmware parsing, and audio synthesis run 100% locally in your browser. Nothing is uploaded unless you choose **Report a problem**, which shows exactly what it will send first.
-
----
-
-## Contributing & Community
-
-- Found a bug, new firmware build, or model profile? Open an issue or pull request against `src/lib/models.ts` with the target chip, version, and SHA-256.
-- Visit the **[AirReps Ultimate Guide](https://airpodsreplicas.com)** and join the AirReps community on Reddit and Discord.
+1. Set `OFFLINE_COPY` in `src/platform/offlineSwitch.ts` to `"off"` and deploy. Every browser removes its copy on the next visit. Never delete `sw.js` instead: browsers keep the old one.
+2. If that is not enough, also set the `studio-offline` tag in `index.html` to `off`.
+3. To help one person, send them `https://studio.airpodsreplicas.com/?reset=1`. It removes the copy and keeps their sounds and settings.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, or BullSuper.
+MIT, see [LICENSE](LICENSE). The Geist fonts are under the [SIL Open Font License](src/platform/fonts/OFL.txt). Built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, BullSuper or Bluetrum.

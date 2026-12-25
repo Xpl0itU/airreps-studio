@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { ChevronDown, Languages } from "lucide-react";
+import { fetchPart } from "./platform/fetchPart";
 import { cx } from "./util";
 import { EN, type MessageKey } from "./i18n/en";
 import { fill, type TextParams } from "./i18n/format";
@@ -20,6 +21,7 @@ import {
   type Dictionary,
   type Locale,
 } from "./i18n/locales";
+import { MORE_TEXTS } from "./i18n/more";
 
 export { LOCALE_IDS };
 export type { Locale, MessageKey };
@@ -28,28 +30,59 @@ export const LOCALE_STORAGE_KEY = "airreps.locale";
 
 /**
  * Dictionaries in memory. English is always here; the others arrive through `loadLocale()`,
- * so nobody downloads languages they don't read.
+ * so nobody downloads languages they don't read. Until `loadAllTexts()` they may only hold
+ * what the start page needs.
  */
 export const MESSAGES: { en: Record<MessageKey, string> } & Partial<Record<Locale, Dictionary>> = {
   en: EN,
 };
 
-const loading = new Map<Locale, Promise<void>>();
+/** Downloads on their way: every section asks for the same texts at the same time. */
+const loading = new Map<string, Promise<void>>();
+/** Languages with every text in memory. */
+const whole = new Set<Locale>();
+let onScreen: Locale = "en";
+/** Set while the page shows English because the reader's language could not be fetched. */
+let retryLanguage: (() => void) | null = null;
+/** Pause before the first retry of that. Doubles every time. */
+const LANGUAGE_RETRY_MS = 5000;
 
-/** Loads a language. Rejects when it can't be fetched; the caller keeps the language it had. */
-export function loadLocale(locale: Locale): Promise<void> {
-  const load = localeInfo(locale).load;
-  if (MESSAGES[locale] || !load) return Promise.resolve();
-  let job = loading.get(locale);
+function once(name: string, run: () => Promise<void>): Promise<void> {
+  let job = loading.get(name);
   if (!job) {
-    job = load()
-      .then((dict) => {
-        MESSAGES[locale] = dict as Record<MessageKey, string>;
-      })
-      .finally(() => loading.delete(locale));
-    loading.set(locale, job);
+    job = run().finally(() => loading.delete(name));
+    loading.set(name, job);
   }
   return job;
+}
+
+/** Loads a language for the start page. Rejects when it can't be fetched. */
+export async function loadLocale(locale: Locale): Promise<void> {
+  const load = localeInfo(locale).load;
+  if (MESSAGES[locale] || !load) return;
+  await once(locale, async () => {
+    MESSAGES[locale] = (await fetchPart(load)) as Record<MessageKey, string>;
+  });
+}
+
+async function loadWhole(locale: Locale): Promise<void> {
+  if (whole.has(locale)) return;
+  await once(`${locale}-more`, async () => {
+    const load = MORE_TEXTS[locale];
+    const [more] = await Promise.all([load && fetchPart(load), loadLocale(locale)]);
+    Object.assign(MESSAGES[locale]!, more?.default);
+    whole.add(locale);
+  });
+}
+
+/**
+ * Every text of the language on screen, and of English, which logs and reports are written in.
+ * Every section waits for this. Rejects when a file can't be fetched.
+ */
+export async function loadAllTexts(): Promise<void> {
+  await Promise.all([loadWhole("en"), loadWhole(onScreen)]);
+  // The server answers again.
+  retryLanguage?.();
 }
 
 export function translate(
@@ -130,36 +163,70 @@ export function I18nProvider({
   initialLocale,
 }: {
   children: ReactNode;
-  /** Load it first (`loadLocale`), or the page starts in English. */
+  /** Load it first (`loadLocale`), or the page starts in English and changes when it arrives. */
   initialLocale?: Locale;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    const wanted = initialLocale ?? detectInitialLocale();
-    return MESSAGES[wanted] ? wanted : "en";
-  });
+  const [initial] = useState(() => initialLocale ?? detectInitialLocale());
+  const [locale, setLocaleState] = useState<Locale>(() => (onScreen = MESSAGES[initial] ? initial : "en"));
   const [loadingLocale, setLoadingLocale] = useState<Locale | null>(null);
-  const wantedRef = useRef(locale);
+  const wantedRef = useRef(initial);
 
-  const setLocale = useCallback((next: Locale) => {
+  /** Resolves to whether this is now the language on screen. */
+  const show = useCallback(async (next: Locale): Promise<boolean> => {
     wantedRef.current = next;
-    setLoadingLocale(MESSAGES[next] ? null : next);
-    loadLocale(next)
-      .then(() => {
-        // A second pick while this one was loading wins.
-        if (wantedRef.current !== next) return;
-        setLocaleState(next);
-        setLoadingLocale(null);
-        try {
-          window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-        } catch {
-          // ignore storage errors
-        }
-      })
-      .catch(() => {
-        // Offline, or this version's files are gone after an update: keep the current language.
-        if (wantedRef.current === next) setLoadingLocale(null);
-      });
+    setLoadingLocale(whole.has(next) ? null : next);
+    // All of it: any section may be open.
+    const loaded = await loadWhole(next).then(
+      () => true,
+      // Offline, or this version's files are gone after an update: keep the current language.
+      () => false,
+    );
+    // A second pick while this one was loading wins.
+    if (wantedRef.current !== next) return false;
+    if (loaded) setLocaleState((onScreen = next));
+    setLoadingLocale(null);
+    return loaded;
   }, []);
+
+  const setLocale = useCallback(
+    async (next: Locale) => {
+      if (!(await show(next))) return;
+      try {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+    },
+    [show],
+  );
+
+  // The start did not wait for the language: show it as soon as it can be had.
+  useEffect(() => {
+    if (MESSAGES[initial]) return;
+    let timer: number | undefined;
+    let pause = LANGUAGE_RETRY_MS;
+    let busy = false;
+    const stop = () => {
+      retryLanguage = null;
+      window.clearTimeout(timer);
+      window.removeEventListener("online", attempt);
+    };
+    const attempt = async () => {
+      if (busy) return;
+      busy = true;
+      window.clearTimeout(timer);
+      // Unless someone picked another language, before or meanwhile.
+      const wanted = () => wantedRef.current === initial;
+      if (!wanted() || (await show(initial)) || !wanted()) return stop();
+      busy = false;
+      timer = window.setTimeout(attempt, pause);
+      pause *= 2;
+    };
+    retryLanguage = attempt;
+    window.addEventListener("online", attempt);
+    void attempt();
+    return stop;
+  }, [initial, show]);
 
   useEffect(() => {
     if (typeof document !== "undefined") {

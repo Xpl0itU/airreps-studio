@@ -1,12 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { BatteryLow, ChevronDown, FlaskConical, HardDriveDownload, Smartphone, Sparkles, TriangleAlert, Unlink, X } from "lucide-react";
-import { dismissAppleModeHint } from "../appleModeHintStore";
-import { IDENTITY_CHECK_ID } from "../components/IPhoneIdentityCard";
+import { IDENTITY_CHECK_ID, dismissAppleModeHint } from "../appleModeHintStore";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
 import { useKeepFocus } from "../controls/keepFocus";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
-import { useNewsForPair } from "../help/news";
+import { useNewsForPair } from "../help/useNewsForPair";
 import { useI18n, type MessageKey } from "../i18n";
 import { openReport } from "../report/store";
 import { useSession } from "../session";

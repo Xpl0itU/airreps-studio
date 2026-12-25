@@ -1,10 +1,11 @@
-import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   AudioLines,
   Boxes,
   CircleCheck,
   CircleHelp,
   CircleX,
+  Download,
   Ellipsis,
   FlaskConical,
   HardDriveDownload,
@@ -33,26 +34,24 @@ import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, Menu, type IconType } from "./components/ui";
 import { productName } from "./productName";
 import { describeSession } from "./deviceView";
-import { ErrorBoundary } from "./components/ErrorBoundary";
-import { lazyView, preloadViewsWhenIdle } from "./lazyView";
+import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
 import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
-import { registerWebMcpTools } from "./lib/webmcp";
 import { useSoundLinks } from "./sound/link";
-import {
-  ReportFooterLink,
-  ReportHeaderButton,
-  ReportHost,
-  ReportThisButton,
-} from "./report/ReportDialog";
-import { APP_COMMIT, APP_VERSION } from "./report/config";
+import { LazyDialog } from "./platform/LazyDialog";
+import { PlatformNotices } from "./platform/Notices";
+import { SafeArea } from "./platform/SafeArea";
+import { followShortcuts, useInstallOffer } from "./platform/install";
+import { APP_COMMIT, APP_VERSION } from "./platform/version";
+import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
+import { ReportHost } from "./report/ReportHost";
 
 const HomeTab = lazyView(() => import("./tabs/HomeTab").then((m) => m.HomeTab));
 const ControlsTab = lazyView(() => import("./tabs/ControlsTab").then((m) => m.ControlsTab));
 const IdentityTab = lazyView(() => import("./tabs/IdentityTab").then((m) => m.IdentityTab));
 const EqTab = lazyView(() => import("./tabs/EqTab").then((m) => m.EqTab));
-const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab));
+const FirmwareTab = lazyView(() => import("./tabs/FirmwareTab").then((m) => m.FirmwareTab), { needsAll: true });
 const HelpPages = lazyView(() => import("./help/HelpPages").then((m) => m.HelpPages));
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
@@ -93,8 +92,9 @@ function useHeaderDevice() {
 }
 
 function MoreMenu() {
-  const { session, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
+  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
   const { t } = useI18n();
+  const install = useInstallOffer();
   return (
     <Menu
       label={t("header.more")}
@@ -104,6 +104,9 @@ function MoreMenu() {
         { icon: CircleHelp, label: t("help.title"), disabled: fotaLock, onSelect: () => setTab("help") },
         { icon: Boxes, label: t("header.compatibleModels"), onSelect: () => setModelsOpen(true) },
         { icon: FlaskConical, label: t("tabs.lab"), disabled: fotaLock, onSelect: () => setTab("lab") },
+        ...(install && !session && !connecting && !restarting
+          ? [{ icon: Download, label: t("offline.install"), onSelect: install }]
+          : []),
         ...(session
           ? [
               {
@@ -141,6 +144,7 @@ function Header() {
         >
           <BrandMark size={30} className="flex-none drop-shadow-[0_4px_12px_rgba(236,100,93,0.28)] lg:!size-[34px]" />
           <span
+            translate="no"
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
               (named || reconnecting) && "max-lg:hidden",
@@ -156,7 +160,7 @@ function Header() {
             <div className="mt-0.5 flex items-center gap-2 text-[12px] leading-none text-ink-3">
               {device.demo && <span className="font-medium text-warn">{t("header.demo")}</span>}
               {device.values.length > 0 && (
-                <span className="font-mono" aria-label={device.spoken}>
+                <span className="font-mono" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
                     ? `L ${device.values[0]} · R ${device.values[1]} · ${t("common.case")} ${device.values[2]}`
                     : `${device.values[0]} %`}
@@ -182,7 +186,7 @@ function Header() {
             )}
             <span className="max-w-[190px] truncate font-medium">{device.name}</span>
             {device.values.length > 0 && (
-              <span className="font-mono text-[12.5px] text-ink-2 max-[1199px]:hidden">{device.values.join(" · ")}</span>
+              <span translate="no" className="font-mono text-[12.5px] text-ink-2 max-[1199px]:hidden">{device.values.join(" · ")}</span>
             )}
           </button>
         )}
@@ -277,12 +281,21 @@ function MobileTabBar() {
   );
 }
 
-/** Holds the space of a section for the moment its code takes to arrive. */
+/** Holds the space of a section while its code arrives, and says so when that takes a while. */
 function TabSkeleton() {
+  const { t } = useI18n();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
-    <div aria-hidden="true" className="grid gap-6">
-      <div className="card skeleton h-56" />
-      <div className="card skeleton h-72" />
+    <div className="relative grid gap-6">
+      <div aria-hidden="true" className="card skeleton h-56" />
+      <div aria-hidden="true" className="card skeleton h-72" />
+      <p role="status" className="absolute inset-x-0 top-0 grid h-56 place-items-center">
+        {slow && <span className="boot-line">{t("offline.sectionLoading")}</span>}
+      </p>
     </div>
   );
 }
@@ -336,9 +349,9 @@ function TabPanel() {
       key={tab}
       className="grid min-w-0 grid-cols-1 gap-3 outline-none sm:gap-5"
     >
-      <ErrorBoundary resetKey={`${tab} ${session?.id ?? 0}`} connected={!!session && session.kind !== "demo"}>
+      <SafeArea resetKey={`${tab} ${session?.id ?? 0}`}>
         <Suspense fallback={<TabSkeleton />}>{content}</Suspense>
-      </ErrorBoundary>
+      </SafeArea>
     </div>
   );
 }
@@ -414,23 +427,14 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
   );
 }
 
-/** Loads a drawer or dialog the first time it opens, then keeps it for its closing animation. */
-function OnceOpened({ open, children }: { open: boolean; children: ReactNode }) {
-  const [opened, setOpened] = useState(open);
-  if (open && !opened) setOpened(true);
-  if (!opened) return null;
-  return (
-    <ErrorBoundary resetKey={String(open)}>
-      <Suspense fallback={null}>{children}</Suspense>
-    </ErrorBoundary>
-  );
-}
-
 function Shell() {
   const {
     session,
+    connecting,
     modelsOpen,
+    setModelsOpen,
     qcOpen,
+    setQcOpen,
     setTab,
     tab,
     fotaLock,
@@ -461,25 +465,43 @@ function Shell() {
     patchInfo,
   };
   useEffect(() => {
-    const reg = registerWebMcpTools({
-      getSession: () => mcpStateRef.current.session,
-      isFotaLocked: () => mcpStateRef.current.fotaLock,
-      setYfySettings: (s) => mcpStateRef.current.setSettings(s),
-      patchHlSettings: (p) => mcpStateRef.current.patchHlSettings(p),
-      patchHrSettings: (p) => mcpStateRef.current.patchHrSettings(p),
-      patchBluetrumSettings: (p) => mcpStateRef.current.patchBluetrumSettings(p),
-      patchYfyInfo: (p) => mcpStateRef.current.patchInfo(p),
-    });
-    return () => reg.cleanup();
+    // Only browsers with an AI agent of their own have this; nobody else fetches the tools.
+    if (!("modelContext" in document) && !("modelContext" in navigator)) return;
+    let cleanup: (() => void) | null = null;
+    let gone = false;
+    void import("./lib/webmcp")
+      .then(({ registerWebMcpTools }) => {
+        if (gone) return;
+        cleanup = registerWebMcpTools({
+          getSession: () => mcpStateRef.current.session,
+          isFotaLocked: () => mcpStateRef.current.fotaLock,
+          setYfySettings: (s) => mcpStateRef.current.setSettings(s),
+          patchHlSettings: (p) => mcpStateRef.current.patchHlSettings(p),
+          patchHrSettings: (p) => mcpStateRef.current.patchHrSettings(p),
+          patchBluetrumSettings: (p) => mcpStateRef.current.patchBluetrumSettings(p),
+          patchYfyInfo: (p) => mcpStateRef.current.patchInfo(p),
+        }).cleanup;
+      })
+      .catch(() => {});
+    return () => {
+      gone = true;
+      cleanup?.();
+    };
   }, []);
   useEffect(preloadViewsWhenIdle, []);
   useSoundLinks(() => setTab("eq"));
+  useEffect(() => followShortcuts(({ tab, section }) => setTab(tab, section)), [setTab]);
+  // Connecting takes a few seconds anyway, and what comes next needs every section.
+  useEffect(() => {
+    if (connecting) void preloadViews();
+  }, [connecting]);
   const start = !session && tab === "home";
   return (
     <>
       <Header />
       <div className="overflow-x-clip">
         <main className={cx(SHELL, "grid grid-cols-1 gap-3 pb-12 sm:gap-5", !start && "pt-3 sm:pt-6")}>
+          <PlatformNotices />
           <GoalHint />
           <AttentionSlot />
           <TabPanel />
@@ -493,7 +515,7 @@ function Shell() {
           <span>
             {t("footer.disclaimer")}{" "}
             {/* Lets people see whether they already have a fix, without asking. */}
-            <span className="whitespace-nowrap">
+            <span className="whitespace-nowrap" translate="no">
               {t("footer.version", {
                 version: APP_COMMIT ? `${APP_VERSION} (${APP_COMMIT})` : APP_VERSION,
               })}
@@ -527,13 +549,12 @@ function Shell() {
           <MobileTabBar />
         </>
       )}
-      <OnceOpened open={modelsOpen}>
+      <LazyDialog open={modelsOpen} onClose={() => setModelsOpen(false)}>
         <ModelsDrawer />
-      </OnceOpened>
-      <OnceOpened open={qcOpen}>
+      </LazyDialog>
+      <LazyDialog open={qcOpen} onClose={() => setQcOpen(false)}>
         <QcCardModal />
-      </OnceOpened>
-      <ReportHost />
+      </LazyDialog>
       <Toasts aboveTabBar={!start} />
     </>
   );
@@ -542,7 +563,11 @@ function Shell() {
 export default function App() {
   return (
     <SessionProvider>
-      <Shell />
+      <SafeArea wholePage>
+        <Shell />
+      </SafeArea>
+      {/* Outside, so that a crash of the page can still be reported. */}
+      <ReportHost />
     </SessionProvider>
   );
 }

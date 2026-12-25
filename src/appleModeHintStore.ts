@@ -5,6 +5,9 @@
 import { useSyncExternalStore } from "react";
 import { readStore, writeStore } from "./util";
 
+/** Where the hint scrolls to: the iPhone identity check in the Device section. */
+export const IDENTITY_CHECK_ID = "iphone-identity-check";
+
 const KEY = "airreps.appleModeHint";
 const listeners = new Set<() => void>();
 

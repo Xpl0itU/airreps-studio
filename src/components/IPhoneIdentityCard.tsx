@@ -10,6 +10,7 @@ import {
   TriangleAlert,
   Wrench,
 } from "lucide-react";
+import { IDENTITY_CHECK_ID } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
 import {
   identityCheckStarted,
@@ -36,7 +37,7 @@ import {
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
 import { YFY_NVKEY } from "../lib/yfy";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
 import { asYfy, errorMessage, useSession, type YfySession } from "../session";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";
@@ -51,9 +52,6 @@ const RECORD_LABEL: Record<IdentityRecordId, MessageKey> = {
   build: "identity.check.rec.build",
   extra: "identity.check.rec.extra",
 };
-
-/** Where the Apple mode hint scrolls to. */
-export const IDENTITY_CHECK_ID = "iphone-identity-check";
 
 const byteHex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
 

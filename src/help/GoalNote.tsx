@@ -4,7 +4,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import { isIosHost, useSession } from "../session";
 import { clearGoal, useGoal, type GoalId } from "./goals";
 import { shareLink } from "./params";
-import { ShareButton } from "./parts";
+import { ShareButton } from "./ShareButton";
 
 /** What the Connect button does for this goal. */
 const NOTE: Record<GoalId, MessageKey> = {

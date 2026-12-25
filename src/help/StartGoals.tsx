@@ -6,7 +6,7 @@ import { pushStep } from "../navigation";
 import { isIosHost, useSession } from "../session";
 import { cx } from "../util";
 import { GOAL_PAGE, pickGoal, useGoal, type GoalId } from "./goals";
-import { afterArrival } from "./parts";
+import { afterArrival } from "./page";
 
 const GOALS: ReadonlyArray<{ id: GoalId; icon: IconType; tone: string; title: MessageKey; sub: MessageKey }> = [
   { id: "pair", icon: Smartphone, tone: "border-coral/25 bg-coral/14 text-[#ff9a91]", title: "help.goal.pair", sub: "help.goal.pairSub" },

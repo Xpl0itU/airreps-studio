@@ -5,7 +5,9 @@ import { useI18n } from "../i18n";
 import { isIosHost, useSession } from "../session";
 import { CheckPage } from "./CheckPage";
 import { shareLink } from "./params";
-import { Question, ShareButton, afterArrival, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
+import { afterArrival } from "./page";
+import { Question, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
+import { ShareButton } from "./ShareButton";
 import { PROBLEMS, QUESTIONS, type Action, type Entry } from "./questions";
 import { WhichPage } from "./WhichPage";
 

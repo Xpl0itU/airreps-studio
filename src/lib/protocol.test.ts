@@ -14,6 +14,7 @@ import {
   parseFotaVersion1562Payload,
   parseNullStrings,
   toHex,
+  crc8Airoha,
 } from "./race";
 import { resolveModel } from "../util";
 import {
@@ -47,12 +48,9 @@ import {
 import {
   checkFotaProjectMatch,
   isRofsOnlyFotaPackage,
-  crc8Airoha,
-  extractProjectCode,
   flashSingle1562Fota,
   flashSingleFota,
   flashTwsFota,
-  getFlyccFotaUrls,
   isCatalogEntryCompatible,
   parseFlyccFotaManifest,
   parseFotaPackage,
@@ -63,9 +61,9 @@ import {
   crc16Ccitt,
   crc8Maxim,
   huilianLfsrEncrypt,
+  normalizeHuilianProductMode,
 } from "./huilian";
 import {
-  normalizeHuilianProductMode,
   parseHuilianUpPackage,
 } from "./huilianFota";
 import {
@@ -1426,6 +1424,7 @@ describe("Browser read-only firmware dumper", () => {
 // Keep RACE_TYPE_RESPONSE referenced
 import { HrClient, HrDemoTransport } from "./hr";
 import { lineOf, saying } from "./testing/flashLines";
+import { extractProjectCode, getFlyccFotaUrls } from "./airohaProject";
 
 describe("HR (BullSuper) AT-over-SPP protocol & serial writes", () => {
   it("completes AT+CB handshake, reads L/R/Case battery, and writes Case/Left/Right serials", async () => {
