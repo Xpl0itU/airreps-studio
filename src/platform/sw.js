@@ -76,7 +76,8 @@ async function activate() {
   await self.clients.claim();
 }
 
-const saved = async (url) => (await (await caches.open(CACHE)).match(url)) ?? caches.match(url);
+/** Not `caches.open`: that would make an empty copy again after the copy was removed. */
+const saved = async (url) => (await caches.match(url, { cacheName: CACHE })) ?? caches.match(url);
 
 /** The server's answer, or nothing when it doesn't come in time. */
 async function fromServer(request, timeoutMs) {
@@ -116,8 +117,9 @@ async function hashedFile(request, url) {
   if (known.has(url)) {
     const copy = await saved(url);
     if (copy) return copy;
-    // A language picked after the release was saved: save it now.
-    await save(await caches.open(CACHE), url, known.get(url)).catch(() => {});
+    // A language picked after the release was saved: save it now. Unless the copy was removed:
+    // until its last page is closed, a worker that was sent away still answers.
+    if (await caches.has(CACHE)) await save(await caches.open(CACHE), url, known.get(url)).catch(() => {});
     return (await saved(url)) ?? fetch(request);
   }
   // Of another release: an open tab from before an update, or a newer page.
