@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page } from "playwright-core";
 import { encodeSound } from "../src/lib/eqShare";
 import { createDefaultBands } from "../src/lib/peq";
-import { openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
+import { connected, openStudio, startBrowser, stopBrowser, swipe, type Demo, type Studio } from "./harness";
 
 beforeAll(startBrowser);
 afterAll(stopBrowser);
@@ -15,6 +15,26 @@ const gains = (page: Page) =>
 const tenBands = (page: Page) => page.getByRole("radio", { name: "All 10 bands" }).click();
 /** Highest and lowest point of the drawn curve; the same when it is flat. */
 const isFlat = (d: string | null) => new Set([...d!.matchAll(/,([\d.]+)/g)].map((m) => m[1])).size === 1;
+
+/** Demo earbuds with a fault that the app has no switch for. */
+async function openFaulty(fault: "liveEqRefused" | "peerConnected"): Promise<Studio> {
+  const studio = await openStudio({ tab: "eq" });
+  const { page } = studio;
+  let found = 0;
+  await page.context().route("**/assets/*.js", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(new RegExp(`("${fault}",\\s*)!([01])`, "g"), (_, name: string, is: string) => {
+      found++;
+      return `${name}!${1 - Number(is)}`;
+    });
+    await route.fulfill({ response, body });
+  });
+  await page.goto(`${new URL(page.url()).origin}/?demo=tb&tab=eq`, { waitUntil: "load" });
+  await connected(page).waitFor({ timeout: 20_000 });
+  expect(found, `"${fault}" in the built app`).toBeGreaterThan(0);
+  await expect.poll(() => state(page).textContent()).toBe("Not on your earbuds");
+  return studio;
+}
 
 describe("what the page says about the curve", () => {
   it("is true before, during and after a save, also from another section", async () => {
@@ -59,6 +79,27 @@ describe("what the page says about the curve", () => {
     await close();
   });
 
+  it("names what plays instead, and knows the saved curve again after another built-in sound", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "eq" });
+    await card(page).getByText("Your earbuds play “Built-in 1” now.").waitFor();
+    await page.getByRole("button", { name: "Save to slot 1" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    await page.getByRole("button", { name: "Built-in 3" }).click();
+    await card(page).getByText("Your earbuds play “Built-in 3” now.").waitFor();
+    await page.getByRole("button", { name: "Play slot 1: Balanced" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    expect(await card(page).getByText(/^Your earbuds play/).count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("says when a save reached one earbud only", async () => {
+    const { page, close } = await openFaulty("peerConnected");
+    await page.getByRole("button", { name: "Save to slot 1" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("On one earbud only");
+    await close();
+  });
+
   it("starts fresh when the curve kept in the browser is damaged", async () => {
     const { page, errors, close } = await openStudio({
       tab: "eq",
@@ -66,6 +107,63 @@ describe("what the page says about the curve", () => {
     });
     await expect.poll(() => card(page).getByRole("heading").first().textContent()).toBe("Balanced");
     expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("earbuds that refuse a temporary curve", () => {
+  it("try it in slot 4, and get back what was there", async () => {
+    const { page, errors, close } = await openFaulty("liveEqRefused");
+    const slot4 = (name: string) => page.getByRole("button", { name: `Play slot 4: ${name}` });
+    await page.getByRole("button", { name: "Deep Bass" }).click();
+    await page.getByRole("button", { name: "Choose a slot" }).click();
+    await page.getByRole("menuitem", { name: "Slot 4: Empty" }).click();
+    await slot4("Deep Bass").waitFor();
+
+    // Right after a save the next sound is sent by itself: that is the first refusal.
+    await page.getByRole("button", { name: "Vocal Clarity" }).click();
+    await page.getByText("Nothing was changed. Play some music on the earbuds and try again.").waitFor();
+    await page.getByRole("button", { name: "Try on earbuds" }).click();
+    const trySlot = page.getByRole("button", { name: "Try in slot 4" });
+    await trySlot.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Continue" }).click();
+    await slot4("Vocal Clarity").waitFor();
+    await page.getByRole("button", { name: "Go back" }).click();
+    await slot4("Deep Bass").waitFor();
+    await expect.poll(() => state(page).textContent()).toBe("Not on your earbuds");
+
+    await trySlot.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Keep it" }).click();
+    await expect.poll(() => page.getByRole("button", { name: "Go back" }).count()).toBe(0);
+    await expect.poll(() => state(page).textContent()).toBe("On your earbuds");
+    await slot4("Vocal Clarity").waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("the bar with Try and Save", () => {
+  it("opens its slot menu above the message about the last save", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq", width: 390, height: 844, touch: true });
+    await page.getByRole("button", { name: "Save to slot 1" }).tap();
+    await page.getByText("“Balanced” is saved in slot 1").waitFor();
+    await page.getByRole("button", { name: "Choose a slot" }).tap();
+    await page.getByRole("menuitem", { name: "Slot 3: Empty" }).tap({ timeout: 2000 });
+    await page.getByRole("button", { name: "Play slot 3: Balanced" }).waitFor();
+    await close();
+  });
+
+  it("stays in the window on a computer, next to the ten bands", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq", width: 1366, height: 700 });
+    await tenBands(page);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(900);
+    for (const top of [0, 200]) {
+      await page.evaluate((y) => window.scrollTo(0, y), top);
+      const bar = (await page.locator(".action-bar").boundingBox())!;
+      expect(bar.y + bar.height).toBeLessThanOrEqual(700);
+      expect(bar.y).toBeGreaterThan(500);
+    }
     await close();
   });
 });
