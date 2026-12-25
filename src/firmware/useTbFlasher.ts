@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { describeSession } from "../deviceView";
+import { describeSession, reportedVersion } from "../deviceView";
 import { buildDemoFotaPackage } from "../demoFota";
 import { useI18n } from "../i18n";
 import { identityCheckRunning } from "../identityCheckStore";
@@ -671,7 +671,7 @@ export function useTbFlasher() {
     let started = false;
     let committing = 0;
     let before: SettingsBackupSnapshot | null = null;
-    const expected = expectedVersion(pkg?.version, soundsOnly);
+    const expected = expectedVersion(pkg?.version, soundsOnly, reportedVersion(yfy));
     setFotaLock(true);
     try {
       // The saved sounds are read before the update starts. A sound pack resets nothing.

@@ -17,8 +17,13 @@ export type Verdict = "confirmed" | "changed" | "same-number" | "old" | "other" 
  * foreseen. A sound pack leaves the number alone, and older chips leave out additions
  * such as ULTRA.
  */
-export function expectedVersion(packageVersion: string | null | undefined, soundsOnly: boolean): string | null {
-  if (soundsOnly || !packageVersion) return null;
+export function expectedVersion(
+  packageVersion: string | null | undefined,
+  soundsOnly: boolean,
+  before: string | null,
+): string | null {
+  if (soundsOnly) return before;
+  if (!packageVersion) return null;
   return shownVersionAfterUpdate(packageVersion) ?? packageVersion;
 }
 
