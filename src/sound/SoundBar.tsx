@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { Bluetooth, ChevronDown, Ear, Headphones, Pause, Play, Save } from "lucide-react";
+import { ChevronDown, Ear, Headphones, Pause, Play, Save } from "lucide-react";
 import { ActionBar, Button, Menu, Spinner } from "../components/ui";
-import { useMainRoute } from "../connect/useMainRoute";
+import { ConnectButton } from "../connect/ConnectButton";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { cx } from "../util";
@@ -64,8 +64,7 @@ function HoldButton({ button, on, onHold }: { button: RefObject<HTMLButtonElemen
 
 export function SoundBar({ sound }: { sound: Sound }) {
   const { t } = useI18n();
-  const { connectVia, connecting, connectPaused, toast } = useSession();
-  const { route } = useMainRoute();
+  const { toast } = useSession();
   const { reach, where, onEarbuds, canHold, editor, tuned, inBrowser, music } = sound;
   const bands = inBrowser ? withTuning(draftBands(editor.now), tuned) : null;
   // While a slider moves, the music follows.
@@ -122,16 +121,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
       )}
 
       {reach === "none" && (
-        <Button
-          variant="primary"
-          icon={Bluetooth}
-          loading={connecting !== null}
-          disabled={connectPaused}
-          className="max-sm:flex-1 max-sm:[&>svg]:hidden sm:flex-none"
-          onClick={() => void connectVia(route)}
-        >
-          {t("sound.connectToSave")}
-        </Button>
+        <ConnectButton label="sound.connectToSave" className="max-sm:flex-1 max-sm:[&>svg]:hidden sm:flex-none" />
       )}
       {canSave && (
         <div className="flex flex-none">

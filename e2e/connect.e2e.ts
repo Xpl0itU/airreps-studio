@@ -19,6 +19,11 @@ const open = (page: Page, tab: string) =>
 /** Home shows the earbuds instead of the start page. */
 const connected = (page: Page) => start(page).waitFor({ state: "detached", timeout: 30_000 });
 const reconnecting = (page: Page) => page.locator("header").getByText("Reconnecting", { exact: true });
+/** Past this step, and past the moment in which another tap would count as the second half of a double tap. */
+const skipStep = async (page: Page) => {
+  await press(page, "I did that already");
+  await page.waitForTimeout(450);
+};
 const disconnect = async (page: Page) => {
   await press(page, "More");
   await page.getByRole("menuitem", { name: "Disconnect" }).click();
@@ -189,9 +194,8 @@ describe("the step-by-step help", () => {
     await page.getByRole("button", { name: "I did that already" }).dblclick();
     await heading(page, "Forget them and pair again").waitFor();
     await page.waitForTimeout(450);
-    await press(page, "I did that already");
-    await page.waitForTimeout(450);
-    await press(page, "I did that already");
+    await skipStep(page);
+    await skipStep(page);
     await heading(page, "Those were all the steps for this device").waitFor();
     await press(page, "Send the details");
     await page.getByRole("dialog").waitFor();
@@ -254,10 +258,9 @@ describe("the step-by-step help", () => {
     await page.locator(".helper").getByRole("button", { name: "Connect earbuds" }).click();
     await heading(page, "Take both earbuds out").waitFor({ timeout: 45_000 });
     expect(await verdict.count()).toBe(0);
-    await press(page, "I did that already");
+    await skipStep(page);
     await heading(page, "Close the app on your phone").waitFor();
-    await page.waitForTimeout(450);
-    await press(page, "I did that already");
+    await skipStep(page);
     await verdict.waitFor();
     // The verdict stands alone, without what this one try said.
     expect(await page.getByText("Couldn’t connect").count()).toBe(0);
@@ -380,7 +383,7 @@ describe("an iPhone", () => {
     await press(page, "Find my earbuds");
     await page.getByText("Bluefy refused the connection").waitFor();
     await fake.set(page, { gatt: "answers" });
-    await press(page, "I did that already");
+    await skipStep(page);
     await press(page, "Done, connect again");
     await connected(page);
     await press(page, "Tell us");
