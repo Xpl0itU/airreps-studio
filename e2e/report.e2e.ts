@@ -189,7 +189,7 @@ describe("report a problem", () => {
     await page.getByRole("button", { name: /There is news about a report/ }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /There is news/ }).click();
-    await dialog.getByText(/Fixed in Studio 1\.0\.0, and you have that version/).waitFor();
+    await dialog.getByText(/Fixed in Studio 1\.0\.0\. You have that version/).waitFor();
     await dialog.getByRole("button", { name: "Back" }).press("Enter");
     // Seen, and the keyboard is back where it came from.
     const link = dialog.getByRole("button", { name: /See what became of them/ });
@@ -218,7 +218,7 @@ describe("report a problem", () => {
     await dialog.getByRole("button", { name: "Undo" }).press("Enter");
     expect(await dialog.getByText("We are looking at it").isVisible()).toBe(true);
     await bin.click();
-    await dialog.getByText("AR-7F3K2Q removed from this list").waitFor();
+    await dialog.getByText("Removed from this list: AR-7F3K2Q").waitFor();
     await dialog.getByRole("button", { name: "Back" }).click();
     expect(await dialog.getByRole("button", { name: /Your reports/ }).count()).toBe(0);
     await close();

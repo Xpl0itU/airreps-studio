@@ -112,7 +112,7 @@ describe("firmware update", () => {
     await button(page, "Get this update").waitFor();
     await expectPlainScreen(page);
     await openDemoFile(page);
-    await page.getByText("4 checks passed").waitFor();
+    await page.getByText("Checks passed: 4").waitFor();
     await expectPlainScreen(page);
 
     expect(await button(page, "Install now").isDisabled()).toBe(true);
@@ -222,7 +222,7 @@ describe("firmware update", () => {
     await openDemoFile(page);
     if (demo === "hr") await button(page, "Open the connection").click();
     else await button(page, "Check my earbuds").click();
-    await page.getByText(/^\d checks passed$/).waitFor();
+    await page.getByText(/^Checks passed: \d$/).waitFor();
     await expectPlainScreen(page);
     await install(page);
     await watchUpdate(page);

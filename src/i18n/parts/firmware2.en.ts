@@ -276,7 +276,7 @@ export const FIRMWARE2_EN = {
   "fw.install.oneMinuteEach": "About 1 min left for this earbud",
   "fw.install.lessThanMinuteEach": "Less than 1 min left for this earbud",
   "fw.install.keepOut": "Leave both earbuds out of the case",
-  "fw.install.keepNear": "Keep the headset close and switched on",
+  "fw.install.keepNear": "Keep the headset close and turned on",
   "fw.install.keepOpen": "Keep this page open and the screen on",
   "fw.install.stop": "Stop the update",
   "fw.install.stopping": "Stopping…",

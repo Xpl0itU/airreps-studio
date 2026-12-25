@@ -299,8 +299,14 @@ describe("Home and Controls", () => {
     const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "controls", ...PHONE });
     await page.getByRole("textbox", { name: "Find a setting" }).fill("hearing test");
     const row = page.locator("main .list-row");
-    await expect.poll(() => row.allInnerTexts()).toEqual([expect.stringMatching(/Hearing Test\s+iPhone features these earbuds don’t have/)]);
-    await row.click();
+    // The Sound page has a listening test of its own, so it comes along, after the one people know from the iPhone.
+    await expect
+      .poll(() => row.allInnerTexts())
+      .toEqual([
+        expect.stringMatching(/Hearing Test\s+iPhone features these earbuds do not have/),
+        expect.stringMatching(/^Sound\s/),
+      ]);
+    await row.first().click();
     await page.getByRole("heading", { name: "What this pair supports" }).waitFor();
     await page.getByText("The earbuds never send what it waits for.").waitFor();
     // The rows have the names of what they open.

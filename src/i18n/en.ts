@@ -124,7 +124,7 @@ export const EN = {
   "connect.step1Title": "Pair with your computer",
   "connect.step1Body": "Connect your earbuds in Bluetooth settings first.",
   "connect.step2Title": "Take both earbuds out",
-  "connect.step2Body": "Keep them out while you connect. AirPods Max: switch them on.",
+  "connect.step2Body": "Keep them out while you connect. AirPods Max: turn them on.",
   "connect.step3Title": "Close the maker’s app",
   "connect.step3Body": "Quit FlyCC, StarFun or BullSuper on your phone.",
 
@@ -320,11 +320,11 @@ export const EN = {
   "guide.bleNoServiceSummary":
     "The device you picked does not offer the connection that TigerBuilder and Huilian earbuds have. It may be something else, or HR or Bluetrum earbuds, which can’t connect over Bluetooth LE.",
   // Brave: Web Bluetooth is disabled by default
-  "guide.braveTitle": "Brave has Web Bluetooth switched off",
+  "guide.braveTitle": "Brave has Web Bluetooth turned off",
   "guide.braveSummary":
-    "Brave switches Web Bluetooth off, so the device list cannot open. Your earbuds are fine. To switch it on:",
+    "Brave turns Web Bluetooth off, so the device list cannot open. Your earbuds are fine. To turn it on:",
   "guide.braveProactiveSummary":
-    "Brave switches Web Bluetooth off, so this page cannot use Bluetooth right now. Switch it on before you connect:",
+    "Brave turns Web Bluetooth off, so this page cannot use Bluetooth right now. Turn it on before you connect:",
   "guide.braveStep1": "Press “Copy address”, open a new tab and paste it: {flag}",
   "guide.braveStep2": "Set “Web Bluetooth API” to “Enabled”, then press “Relaunch”.",
   "guide.braveStep3": "Come back to this page and connect again.",
@@ -334,7 +334,7 @@ export const EN = {
     "Or open Studio in Chrome or Edge, where Web Bluetooth is on from the start.",
   "guide.braveCopy": "Copy address",
   "guide.braveCopied": "Address copied",
-  "guide.bleOffTitle": "Web Bluetooth is switched off in this browser",
+  "guide.bleOffTitle": "Web Bluetooth is turned off in this browser",
   "guide.bleOffSummary":
     "Web Bluetooth is off in this browser, so the device list cannot open. Your earbuds are fine.",
 
@@ -978,7 +978,7 @@ export const EN = {
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
-    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can switch it on.",
+    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can turn it on.",
   "appleModeHint.open": "Open the check",
   "testerResult.title": "You installed a test build: {build}",
   "testerResult.body": "Tell us what works, what does not, and which phone you use.",
@@ -1026,7 +1026,7 @@ export const EN = {
   "postFlash.yfyCase":
     "If the two earbuds do not come back together, put both in the case and close the lid for 5 seconds.",
   "postFlash.repair":
-    "Do they still not connect, show the old name or miss a feature? Forget them in the Bluetooth settings of your phone or computer and pair them again. That resets the options you had switched on for them there, so switch them on again.",
+    "Do they still not connect, show the old name or miss a feature? Forget them in the Bluetooth settings of your phone or computer and pair them again. That resets the options you had turned on for them there, so turn them on again.",
 
   // Firmware: AirPods Max and messages
   "firmware.toastChimeFailed": "The chime could not be played",

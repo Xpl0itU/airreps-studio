@@ -39,9 +39,9 @@ export const DEVICE_EN = {
   "device.supports.missing": "What Studio can’t read or change here",
   "device.supports.iphone": "iPhone features these earbuds do not have",
   "device.supports.iphoneNone":
-    "Your iPhone may still show these. No firmware we know for this model has them, neither the maker’s nor ULTRA. No setting switches them on, in Studio or on the iPhone.",
+    "Your iPhone may still show these. No firmware we know for this model has them, neither the maker’s nor ULTRA. No setting turns them on, in Studio or on the iPhone.",
   "device.supports.iphoneLikelyNone":
-    "Your iPhone may still show these. As far as we can tell, no firmware for this model has them, neither the maker’s nor ULTRA. No setting switches them on, in Studio or on the iPhone.",
+    "Your iPhone may still show these. As far as we can tell, no firmware for this model has them, neither the maker’s nor ULTRA. No setting turns them on, in Studio or on the iPhone.",
   "device.supports.volumeWhy": "The earbuds always answer “off”.",
   "device.supports.sleep": "Pause Media When Falling Asleep",
   "device.supports.sleepWhy": "The firmware does not have it.",
@@ -384,7 +384,7 @@ export const DEVICE_EN = {
   "check.f.noiseSideHeadset": "The other side works with the same setting. Send your seller the card below.",
   "check.f.tapsSide": "{earbud}: taps and presses do nothing",
   "check.f.tapsSideBody":
-    "The press is switched on for this side and the other side works. A rest in the case did not help. Send your seller the card below.",
+    "The press is turned on for this side and the other side works. A rest in the case did not help. Send your seller the card below.",
   "check.f.dropsSide": "{earbud}: loses the connection",
   "check.f.dropsSideBody": "Only this one cuts out, with more than one phone, and pairing again did not help. Send your seller the card below.",
   "check.f.chargeSide": "{earbud}: does not charge fully",
@@ -436,7 +436,7 @@ export const DEVICE_EN = {
     "Both sides failing at once is rarely a fault. Look under Controls at what each press does, and try another app or phone.",
   "check.f.tapsUnknown": "{earbud}: no reaction",
   "check.f.tapsUnknownBody":
-    "Studio can’t read what a press does on these earbuds, so it may be a setting. Look it up in the maker’s app. If the press is switched on there, tell your seller.",
+    "Studio can’t read what a press does on these earbuds, so it may be a setting. Look it up in the maker’s app. If the press is turned on there, tell your seller.",
   "check.f.dropsBoth": "The connection is lost with every phone",
   "check.f.dropsBothBody":
     "Many wireless devices nearby can do this, or a phone in a back pocket. Try it outside with the phone in your hand. If it happens there too, tell your seller.",

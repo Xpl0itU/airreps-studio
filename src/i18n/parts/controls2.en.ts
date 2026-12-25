@@ -38,7 +38,7 @@ export const CONTROLS2_EN = {
   "controls2.noiseStayed": "Your earbuds stayed in {mode}.",
   "controls2.keeps.saved":
     "Changes are saved on the earbuds. They stay when you use the earbuds with another phone or computer.",
-  "controls2.keeps.temporary": "These changes are temporary. They are gone when the earbuds switch off.",
+  "controls2.keeps.temporary": "These changes are temporary. They are gone when the earbuds turn off.",
   "controls2.windNeedsSwitch": "Turn on “Wind noise reduction” first.",
   "controls2.headNeedsSwitch": "Turn on “Answer calls with your head” first.",
   "controls2.switchingNeedsTwo": "Turn on “Two devices at once” first.",

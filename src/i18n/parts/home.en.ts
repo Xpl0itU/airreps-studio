@@ -37,7 +37,7 @@ export const HOME_EN = {
   "home.tile.notConfirmed": "Not confirmed",
   "home.sound.open": "Ready-made sounds and your own",
   "home.sound.saved": "On your earbuds",
-  "home.sound.trying": "Until the earbuds switch off",
+  "home.sound.trying": "Until the earbuds turn off",
   "home.sound.draft": "Not saved yet",
   "home.sound.unknown": "Your earbuds did not report which one plays",
   "home.firmware.available": "{version} is available",

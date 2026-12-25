@@ -223,7 +223,7 @@ describe("a setup", () => {
     await page.locator("header [aria-haspopup=menu]").evaluate((el: HTMLElement) => el.click());
     await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => el.click());
     await slowDown(page, 1);
-    await says(page, "The earbuds disconnected");
+    await says(page, /^The earbuds disconnected$/);
     await says(page, "The earbuds disconnected before they answered.");
     expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
     // The sheet has said it all.
@@ -308,7 +308,7 @@ describe("a setup link", () => {
     ]);
     for (const title of ["Personalized Volume", "ANC strength"]) await says(page, title);
     await press(page, "Keep in My setups");
-    await says(page, "“Night train” is in My setups");
+    await says(page, "“Night train” is in “My setups”");
     await page.keyboard.press("Escape");
     await gone(page);
     await page.getByRole("tab").filter({ hasText: "Controls" }).first().click();
@@ -564,7 +564,7 @@ describe("one setup after another", () => {
     await sheet(page).getByRole("checkbox", { name: /^Save my settings first/ }).waitFor();
     await press(page, "Apply");
     await says(page, "Your earbuds have the new settings");
-    await says(page, "“My usual setup” in My setups has your settings from before.");
+    await says(page, "“My usual setup” in “My setups” has your settings from before.");
     await press(page, "Done");
     await gone(page);
 

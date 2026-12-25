@@ -532,7 +532,7 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await page.context().setOffline(true);
     await page.goto(`${server.base}/?demo=tb&tab=eq`);
     await connected(page).waitFor();
-    expect(await notice(page).innerText()).toMatch(/^You are offline and using the saved copy, version \d/);
+    expect(await notice(page).innerText()).toMatch(/^You are offline\. This is the saved copy, version \d/);
     for (const tab of ["controls", "eq", "firmware", "identity", "home"]) {
       await page.locator(`#tab-${tab}`).click();
       await page.locator(`#panel-${tab}:not(:has(.skeleton))`).waitFor();

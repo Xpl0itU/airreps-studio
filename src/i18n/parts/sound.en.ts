@@ -49,7 +49,7 @@ export const SOUND_EN = {
   "sound.tuned": "Tuned to your hearing",
   "sound.playingInstead": "Your earbuds play “{name}” now.",
   "sound.musicWithout": "You do not hear “{name}” yet. Try it on your earbuds.",
-  "sound.tryingHint": "It plays until the earbuds switch off. Save it to keep it.",
+  "sound.tryingHint": "It plays until the earbuds turn off. Save it to keep it.",
   "sound.graph": "Curve of “{name}”, from bass on the left to treble on the right",
   "sound.rename": "Rename",
   "sound.nameTitle": "Name this sound",

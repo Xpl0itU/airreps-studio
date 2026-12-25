@@ -354,7 +354,7 @@ describe("iOS 26 and 27", () => {
 
   it.each<[Demo, RegExp]>([
     ["hr", /could not read which board[\s\S]*Report a problem/],
-    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No confirmed pairing fault[\s\S]*earbuds from this maker/],
+    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No known pairing problem[\s\S]*earbuds from this maker/],
   ])("doesn't pretend to know a connected %s pair better than it does", async (demo, said) => {
     const { page, close } = await openStudio({ demo, query: "goal=pair" });
     await expect.poll(() => answer(page).innerText()).toMatch(said);
@@ -403,7 +403,7 @@ describe("Which AirReps do I have?", () => {
   it.each([
     ["152.6.23.41", /There is a fix[\s\S]*Pairing fix for iOS 27/],
     ["152.6.23.50", /There is a fix[\s\S]*Pairing fix for iOS 27/],
-    ["152.6.23.45", /The maker’s update first[\s\S]*Version 152\.6\.23\.50/],
+    ["152.6.23.45", /First the maker’s update[\s\S]*Version 152\.6\.23\.50/],
     ["152.6.230.2", /The maker has an update[\s\S]*Version 152\.6\.230\.5/],
     ["03E_HR_V53_1_1_100503_20250901_L", /It depends on the board[\s\S]*each fits only one version/],
   ])("lists updates for %s that agree with the iPhone answer", async (number, said) => {

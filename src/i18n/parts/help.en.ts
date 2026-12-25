@@ -5,7 +5,7 @@ export const HELP_EN = {
   "help.start.noteIos": "Settings and sound can work on an iPhone. Updates need a computer or an Android phone.",
   "help.goal.pair": "My iPhone won’t pair with them",
   "help.goal.pairSub": "See if there is a fix for your earbuds",
-  "help.goal.popupSub": "Switch it on, or see if it needs an update",
+  "help.goal.popupSub": "Turn it on, or see if it needs an update",
   "help.goal.sound": "Better sound",
   "help.goal.soundSub": "Ready-made sounds, or your own",
   "help.goal.taps": "Change what taps do",

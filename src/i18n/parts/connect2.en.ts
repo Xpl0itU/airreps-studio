@@ -44,7 +44,7 @@ export const CONNECT2_EN = {
   "connect2.lostFrom": "The connection to {name} was lost",
   "connect2.lostEarbuds": "Take both earbuds out of the case, then connect again.",
   "connect2.lostHeadset":
-    "Check that the headset is switched on and close to you, then connect again.",
+    "Check that the headset is turned on and close to you, then connect again.",
   "connect2.lostIos": "Put both earbuds in the case, leave the lid open and connect again.",
   "connect2.lostDemo": "The demo ended.",
   "connect2.iosWorkedTitle": "Connected, after a few tries",
@@ -56,7 +56,7 @@ export const CONNECT2_EN = {
   "connect2.gaveUp":
     "Studio could not get back to {name}. Take both earbuds out of the case, then press “Connect again”.",
   "connect2.gaveUpHeadset":
-    "Studio could not get back to {name}. Check that the headset is switched on and close to you, then press “Connect again”.",
+    "Studio could not get back to {name}. Check that the headset is turned on and close to you, then press “Connect again”.",
   "connect2.stopReconnecting": "Stop reconnecting",
   "connect2.disconnectLocked":
     "Disconnecting now would stop the update partway. Cancel the update first.",
@@ -120,7 +120,7 @@ export const CONNECT2_EN = {
   "connect2.tMacConnect": "Connect them to this Mac",
   "connect2.tBridgeRestart": "Restart the Bridge",
   "connect2.tTerminal": "Allow Bluetooth for Terminal",
-  "connect2.tOtherDevices": "Switch off Bluetooth on your other devices",
+  "connect2.tOtherDevices": "Turn off Bluetooth on your other devices",
   "connect2.tCharge": "Charge them first",
   "connect2.tBluefy": "Allow Bluetooth for Bluefy",
   "connect2.tRestartBluefy": "Close Bluefy and open it again",
@@ -166,7 +166,7 @@ export const CONNECT2_EN = {
   "connect2.bridgeBlockedStep3": "Come back here and reload this page.",
   "connect2.bridgeNoBtTitle": "The Bridge can’t use Bluetooth",
   "connect2.bridgeNoBtSummary":
-    "The Bridge is running, but Bluetooth is switched off or macOS does not let Terminal use it.",
+    "The Bridge is running, but Bluetooth is turned off or macOS does not let Terminal use it.",
   "connect2.macBtTerminal":
     "Open System Settings → Privacy & Security → Bluetooth and switch Terminal on.",
   "connect2.bridgeOtherChannel":
@@ -176,7 +176,7 @@ export const CONNECT2_EN = {
   "connect2.errNotSecure": "Studio can only connect on a secure page. Open it with https in the address.",
   "connect2.errNoSerial": "This browser cannot open a serial connection (Web Serial).",
   "connect2.errNoBluetooth":
-    "This browser has no Web Bluetooth. In Brave you have to switch it on first: {flag}",
+    "This browser has no Web Bluetooth. In Brave you have to turn it on first: {flag}",
   "connect2.errPortOpen": "The browser could not open the Bluetooth port: {error} (service: {service})",
   "connect2.errHandshake": "None of the four chip families answered.\n{details}",
   "connect2.errLinkLost": "The Bluetooth connection was lost.",
