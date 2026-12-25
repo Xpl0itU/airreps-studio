@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
+import { lacksPopup, useInstalledCheck } from "../firmware/installedCheck";
 import { useFlashRun } from "../firmware/run";
 import { useSettingsOffer } from "../firmware/useSettingsOffer";
 import { useNewsForPair } from "../help/useNewsForPair";
@@ -38,6 +39,7 @@ export function useAttentionFacts(): Omit<AttentionFacts, "putAway"> {
     settingsReset: useSettingsOffer() !== null,
     updateWaits: useFlashRun()?.open === false,
     appleModeDismissed: useAppleModeHintDismissed(),
+    lacksPopup: lacksPopup(session, useInstalledCheck(session)),
     testerBuild: usePendingTesterResult() !== null,
     news: useNewsForPair() !== null,
     fotaLock,

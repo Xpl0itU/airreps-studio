@@ -29,6 +29,8 @@ export interface AttentionFacts {
   /** An update was put aside before the earbuds were back, or after it failed. */
   updateWaits: boolean;
   appleModeDismissed: boolean;
+  /** What the earbuds run can't show the popup, as far as Studio knows. */
+  lacksPopup: boolean;
   /** A tester build was installed and nobody has said how it went. */
   testerBuild: boolean;
   /** Something for exactly this pair has arrived, or helps with a trouble it is known for. */
@@ -67,7 +69,7 @@ export function attentionFor(facts: AttentionFacts): AttentionId[] {
     lowBattery: session !== null && view !== null && batteryParts(session, view).some(isLow),
     appleMode: !facts.appleModeDismissed && session !== null && view !== null && appleModeOff(session, view),
     testerResult: facts.testerBuild,
-    popupNeedsUpdate: session?.chipset === "yfy" && session.info.isUnpatched86510,
+    popupNeedsUpdate: facts.lacksPopup,
     news: facts.news,
   };
   return ATTENTION_ORDER.filter((id) => applies[id] && !putAway.has(id));

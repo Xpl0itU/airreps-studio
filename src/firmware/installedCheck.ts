@@ -25,17 +25,28 @@ function set(next: InstalledCheck) {
   listeners.forEach((l) => l());
 }
 
+const checkOf = (session: Session | null) => (check && check.sessionId === session?.id ? check : null);
+
 /** The answer for this connection, or null when nobody asked yet. */
 export function useInstalledCheck(session: Session | null): InstalledCheck | null {
-  const current = useSyncExternalStore(
+  return useSyncExternalStore(
     (l) => {
       listeners.add(l);
       return () => listeners.delete(l);
     },
-    () => check,
-    () => check,
+    () => checkOf(session),
+    () => checkOf(session),
   );
-  return current && current.sessionId === session?.id ? current : null;
+}
+
+/**
+ * The official 865.10 has no iPhone popup. Early builds of the community have it but kept that
+ * number, so only the comparison tells them apart.
+ */
+export function lacksPopup(session: Session | null, compared = checkOf(session)): boolean {
+  if (session?.chipset !== "yfy" || !session.info.isUnpatched86510) return false;
+  const found = compared?.result?.matchedEntry;
+  return !found || found.channel === "official";
 }
 
 /** Only some models can be compared: Studio needs to know what their memory should hold. */

@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useInstalledCheck } from "../firmware/installedCheck";
 import { useI18n } from "../i18n";
 import { useSession, type Session } from "../session";
 import { bluetrumItems } from "./bluetrum";
@@ -26,6 +27,8 @@ export function controlItems(api: ControlsApi, session: Session): ControlItem[] 
 export function useControlItems(): ControlItem[] {
   const studio = useSession();
   const { t } = useI18n();
+  // Its answer decides whether these earbuds have the popup.
+  useInstalledCheck(studio.session);
   return studio.session ? controlItems({ studio, t }, studio.session) : [];
 }
 
