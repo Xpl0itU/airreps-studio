@@ -80,6 +80,8 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.keptOpen": "在我的声音里查看",
   "sound.libraryFull": "我的声音已满",
   "sound.libraryFullBody": "最多可存 50 个声音。请删除不再需要的声音。",
+  "sound.refused": "浏览器没有保存",
+  "sound.refusedBody": "浏览器的存储空间可能已满，或者不允许此页面保存数据。请检查浏览器对此页面的设置，然后重试。",
   "sound.bandGain": "{hz} Hz 的增益",
   "sound.bandHint": "先点按一个频段选中它，再移动。",
   "sound.bandTitle": "频段 {n}",

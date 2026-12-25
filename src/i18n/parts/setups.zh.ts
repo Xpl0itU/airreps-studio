@@ -88,6 +88,8 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.leftByHelp": "这个情景用不到这些设置，因此会恢复到之前的状态。",
   "setups.usual": "先保存我的设置",
   "setups.usualHelp": "以“{name}”存入我的情景。以后随时可以恢复，改天也行。",
+  "setups.usualRefused":
+    "你的设置没能保存，因此没有做任何更改。浏览器的存储空间可能已满，或者不允许此页面保存数据。如果不保存也要继续，请取消勾选「{option}」。",
   "setups.usualKept": "我的情景里的“{name}”保存了之前的设置。",
   "setups.noUndo": "无法撤销：耳机从不告知这项设置的当前值。",
   "setups.nothingToDo": "耳机已经是这样设置的。",

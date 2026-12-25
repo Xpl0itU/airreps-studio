@@ -1,9 +1,8 @@
 /** "My sounds": curves the owner kept, in this browser only. */
 import { MAX_SOUND_NAME, cleanSoundName } from "../lib/eqShare";
 import type { EqBand } from "../lib/peq";
-import { readStore, writeStore } from "../util";
 import { asRecord, parseJson, readBands } from "./storedBands";
-import { createStore, type Store } from "./store";
+import { createKeptStore, type KeptStore } from "./store";
 
 export interface MySound {
   id: string;
@@ -29,10 +28,7 @@ export function readLibrary(text: string | null): MySound[] {
     .slice(0, MAX_MY_SOUNDS);
 }
 
-export const library = createStore<MySound[]>(
-  () => readLibrary(readStore(KEY)),
-  (all) => writeStore(KEY, JSON.stringify(all)),
-);
+export const library = createKeptStore(KEY, readLibrary);
 
 export const useMySounds = () => library.use();
 
@@ -53,46 +49,49 @@ export function freeName(name: string, all: ReadonlyArray<{ name: string }>): st
   return numbered(n);
 }
 
-/** Newest first. Returns the name it is kept under, or null when the list is full. */
-export function keepSound(sound: Omit<MySound, "id">): string | null {
+/** The name something is kept under, or why it is not: the list is full, or the browser stored nothing. */
+export type Kept = { name: string; problem?: undefined } | { name?: undefined; problem: "full" | "refused" };
+
+/** Newest first. */
+export function keepSound(sound: Omit<MySound, "id">): Kept {
   const all = library.get();
   const there = findKept(all, sound);
-  if (there) return there.name;
-  if (all.length >= MAX_MY_SOUNDS) return null;
+  if (there) return { name: there.name };
+  if (all.length >= MAX_MY_SOUNDS) return { problem: "full" };
   const name = freeName(sound.name, all);
-  library.set([{ ...sound, name, id: newId() }, ...all]);
-  return name;
+  return library.set([{ ...sound, name, id: newId() }, ...all]) ? { name } : { problem: "refused" };
 }
 
-export function renameSound(id: string, name: string): void {
+/** False when the browser did not store it. */
+export function renameSound(id: string, name: string): boolean {
   const clean = cleanSoundName(name);
-  if (clean) library.set(library.get().map((s) => (s.id === id ? { ...s, name: clean } : s)));
+  return !clean || library.set(library.get().map((s) => (s.id === id ? { ...s, name: clean } : s)));
 }
 
-/** Puts a copy with its own name next to the original. False when the list is full. */
-export function duplicateSound(id: string): boolean {
+/** Puts a copy with its own name next to the original. */
+export function duplicateSound(id: string): Kept {
   const all = library.get();
   const at = all.findIndex((s) => s.id === id);
-  if (at < 0 || all.length >= MAX_MY_SOUNDS) return false;
-  const copy = { ...all[at], id: newId(), name: freeName(all[at].name, all) };
-  library.set([...all.slice(0, at + 1), copy, ...all.slice(at + 1)]);
-  return true;
+  if (at < 0 || all.length >= MAX_MY_SOUNDS) return { problem: "full" };
+  const name = freeName(all[at].name, all);
+  const copy = { ...all[at], id: newId(), name };
+  return library.set([...all.slice(0, at + 1), copy, ...all.slice(at + 1)]) ? { name } : { problem: "refused" };
 }
 
-/** Returns what brings it back to the same place. Once its place was given away it does nothing: no other entry may go for it. */
-export function removeEntry<T extends { id: string }>(list: Store<T[]>, id: string, max: number): () => void {
+/**
+ * Returns what brings it back to the same place, which is false when the browser did not store it.
+ * Once its place was given away that does nothing: no other entry may go for it. Null when the
+ * browser did not store the list without it.
+ */
+export function removeEntry<T extends { id: string }>(list: KeptStore<T[]>, id: string, max: number): (() => boolean) | null {
   const all = list.get();
   const at = all.findIndex((s) => s.id === id);
-  if (at < 0) return () => {};
-  list.set(all.filter((s) => s.id !== id));
+  if (at < 0) return () => true;
+  if (!list.set(all.filter((s) => s.id !== id))) return null;
   return () => {
     const now = list.get();
-    if (now.length < max) list.set([...now.slice(0, at), all[at], ...now.slice(at)]);
+    return now.length >= max || list.set([...now.slice(0, at), all[at], ...now.slice(at)]);
   };
 }
 
 export const removeSound = (id: string) => removeEntry(library, id, MAX_MY_SOUNDS);
-
-export function resetLibraryForTest(text: string | null = null): void {
-  library.set(readLibrary(text));
-}

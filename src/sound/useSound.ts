@@ -40,6 +40,7 @@ import {
 } from "./send";
 import { draftTitle, playingTitle, soundTitle } from "./titles";
 import { NO_TONE } from "./tone";
+import { refusedToast } from "./refused";
 import { useTuning, withTuning } from "./tuning";
 
 /**
@@ -381,9 +382,10 @@ export function useSound() {
     saveOne: () => void saveOne(),
     saving: Boolean(pending.soundSave),
     keep: () => {
-      const name = keepSound({ name: title, bands: draftBands(draft), onTop: draft.onTop });
+      const { name, problem } = keepSound({ name: title, bands: draftBands(draft), onTop: draft.onTop });
       if (name) say("success", "sound.kept", undefined, { name });
-      else say("warning", "sound.libraryFull", "sound.libraryFullBody");
+      else if (problem === "full") say("warning", "sound.libraryFull", "sound.libraryFullBody");
+      else toast(refusedToast(t));
     },
     choose: (x: EarbudSound) => void choose(x),
     chooseStyle: (id: number) => void chooseStyle(id),

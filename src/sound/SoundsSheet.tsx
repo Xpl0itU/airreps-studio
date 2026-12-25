@@ -10,6 +10,7 @@ import { NameDialog } from "./dialogs";
 import { isUntouched, loadSound, useEditor } from "./draft";
 import { GALLERY } from "./gallery";
 import { MAX_MY_SOUNDS, duplicateSound, removeSound, renameSound, useMySounds, type MySound } from "./library";
+import { refusedToast } from "./refused";
 import { shareSound } from "./share";
 import { galleryAbout, galleryTitle, type Layers } from "./titles";
 
@@ -32,7 +33,7 @@ export function SoundsSheet({
   const { settled } = useEditor();
   const mine = useMySounds();
   const [naming, setNaming] = useState<MySound | null>(null);
-  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => void } | null>(null);
+  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => boolean } | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     // The sheet stays where it was scrolled to, and "My sounds" is at the top.
@@ -41,6 +42,17 @@ export function SoundsSheet({
   const close = () => {
     setRemoved(null);
     onClose();
+  };
+  const refused = () => toast(refusedToast(t));
+  const duplicate = (id: string) => {
+    const { problem } = duplicateSound(id);
+    if (problem === "full") toast({ tone: "warning", title: t("sound.libraryFull"), body: t("sound.libraryFullBody") });
+    if (problem === "refused") refused();
+  };
+  const remove = ({ id, name }: MySound, at: number) => {
+    const restore = removeSound(id);
+    if (restore) setRemoved({ id, at, name, restore });
+    else refused();
   };
   const pick = (sound: Parameters<typeof loadSound>[0]) => {
     loadSound(sound);
@@ -62,22 +74,13 @@ export function SoundsSheet({
         triggerClassName="icon-btn !size-10"
         items={[
           { icon: PencilLine, label: t("sound.rename"), onSelect: () => setNaming(s) },
-          {
-            icon: Copy,
-            label: t("sound.duplicate"),
-            onSelect: () =>
-              duplicateSound(s.id) || toast({ tone: "warning", title: t("sound.libraryFull"), body: t("sound.libraryFullBody") }),
-          },
+          { icon: Copy, label: t("sound.duplicate"), onSelect: () => duplicate(s.id) },
           {
             icon: Share2,
             label: t("sound.shareLink"),
             onSelect: () => void shareSound({ ...s, madeOn }, t, toast),
           },
-          {
-            icon: Trash2,
-            label: t("sound.delete"),
-            onSelect: () => setRemoved({ id: s.id, at, name: s.name, restore: removeSound(s.id) }),
-          },
+          { icon: Trash2, label: t("sound.delete"), onSelect: () => remove(s, at) },
         ]}
       />
     </li>
@@ -85,8 +88,8 @@ export function SoundsSheet({
   // Its place can be taken by now, by a copy of another sound.
   if (removed && mine.length < MAX_MY_SOUNDS) {
     const undo = () => {
-      removed.restore();
-      setRemoved(null);
+      if (removed.restore()) setRemoved(null);
+      else refused();
     };
     rows.splice(removed.at, 0, <DeletedRow key={removed.id} className="min-h-14" name={removed.name} onUndo={undo} />);
   }
@@ -128,7 +131,7 @@ export function SoundsSheet({
         open={naming !== null}
         name={naming?.name ?? ""}
         onClose={() => setNaming(null)}
-        onDone={(name) => naming && renameSound(naming.id, name)}
+        onDone={(name) => naming && !renameSound(naming.id, name) && refused()}
       />
     </>
   );

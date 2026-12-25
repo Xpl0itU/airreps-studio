@@ -78,6 +78,9 @@ export const SOUND_EN = {
   "sound.keptOpen": "Show in My sounds",
   "sound.libraryFull": "My sounds is full",
   "sound.libraryFullBody": "There is room for 50 sounds. Delete one you no longer need.",
+  "sound.refused": "Your browser did not save it",
+  "sound.refusedBody":
+    "Its storage may be full, or it does not let this page store anything. Check your browser’s settings for this page, then try again.",
   "sound.bandGain": "Gain at {hz} Hz",
   "sound.bandHint": "Tap a band to select it, then move it.",
   "sound.bandTitle": "Band {n}",

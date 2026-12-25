@@ -6,6 +6,7 @@ import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
 import { useSession } from "../session";
 import { NameDialog } from "../sound/dialogs";
+import { refusedToast } from "../sound/refused";
 import { shareLink } from "../sound/share";
 import { decodeSetup, encodeSetup } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups, removeSetup, renameSetup, type MySetup } from "./library";
@@ -133,19 +134,24 @@ function Setups({ settings }: { settings: Setting[] }) {
   const [linking, setLinking] = useState(false);
   const [naming, setNaming] = useState<MySetup | "new" | null>(null);
   const renamed = naming === "new" ? null : naming;
-  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => void } | null>(null);
+  const [removed, setRemoved] = useState<{ id: string; at: number; name: string; restore: () => boolean } | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
 
+  const refused = () => toast(refusedToast(t));
   const save = async (name: string) => {
     const now = await earbuds?.read();
     if (!now) return;
     const values = valuesOf(now);
     if (!idsOf(values).length) return toast({ tone: "warning", title: t("setups.notSaved"), body: t("setups.notSavedBody") });
-    setSaved(keepSetup({ name: name || t("setups.defaultName"), values }));
+    const { name: saved = null, problem } = keepSetup({ name: name || t("setups.defaultName"), values });
+    setSaved(saved);
+    if (problem === "refused") refused();
   };
   const remove = ({ id, name }: MySetup, at: number) => {
     setSaved(null);
-    setRemoved({ id, at, name, restore: removeSetup(id) });
+    const restore = removeSetup(id);
+    if (restore) setRemoved({ id, at, name, restore });
+    else refused();
   };
 
   const rows = mine.map((s, at) => (
@@ -160,8 +166,8 @@ function Setups({ settings }: { settings: Setting[] }) {
   // Its place can be taken by now: what makes room for the new one is not to come back.
   if (removed && !full) {
     const undo = () => {
-      removed.restore();
-      setRemoved(null);
+      if (removed.restore()) setRemoved(null);
+      else refused();
     };
     rows.splice(removed.at, 0, <DeletedRow key={removed.id} className="list-row list-row-plain" name={removed.name} onUndo={undo} />);
   }
@@ -216,7 +222,10 @@ function Setups({ settings }: { settings: Setting[] }) {
         save={renamed ? undefined : t("setups.saveSetup")}
         name={renamed?.name ?? t("setups.defaultName")}
         onClose={() => setNaming(null)}
-        onDone={(name) => (renamed ? renameSetup(renamed.id, name) : void save(name))}
+        onDone={(name) => {
+          if (!renamed) void save(name);
+          else if (!renameSetup(renamed.id, name)) refused();
+        }}
       />
     </>
   );

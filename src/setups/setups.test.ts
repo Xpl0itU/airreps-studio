@@ -1,9 +1,10 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { translate, type MessageKey } from "../i18n";
 import { toBase64Url } from "../lib/eqShare";
 import { StudioError } from "../lib/say";
 import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
+import { fakeStorage, type FakeStorage } from "../testing/soundSessions";
 import { decodeSetup, encodeSetup } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups, readMySetups, removeSetup, renameSetup } from "./library";
 import { outcomeOf } from "./outcome";
@@ -48,7 +49,6 @@ const toggled = async ({ plan, values }: ReturnType<typeof connected>, ...ids: S
 beforeEach(() => {
   run.set(null);
   undos.set([]);
-  mySetups.set([]);
   sheet.set({ ...sheet.get(), open: true });
 });
 
@@ -676,29 +676,44 @@ describe("a setup as a link", () => {
 
 describe("my setups", () => {
   const setup = (name: string) => ({ name, values: { siri: [true] } as Values });
+  let stored: FakeStorage;
+  beforeEach(() => {
+    stored = fakeStorage(vi.stubGlobal);
+  });
+  afterEach(() => vi.unstubAllGlobals());
 
   it("are kept in the browser, newest first, each with a name of its own", () => {
-    expect(keepSetup(setup("Night"))).toBe("Night");
-    expect(keepSetup(setup("Night"))).toBe("Night 2");
+    expect(keepSetup(setup("Night"))).toEqual({ name: "Night" });
+    expect(keepSetup(setup("Night"))).toEqual({ name: "Night 2" });
     expect(readMySetups(JSON.stringify(mySetups.get()))).toEqual(mySetups.get());
     expect(mySetups.get().map((s) => s.name)).toEqual(["Night 2", "Night"]);
     renameSetup(mySetups.get()[0].id, "Day");
     renameSetup(mySetups.get()[0].id, "");
     const undoDelete = removeSetup(mySetups.get()[1].id);
     expect(mySetups.get().map((s) => s.name)).toEqual(["Day"]);
-    undoDelete();
+    undoDelete!();
     expect(mySetups.get().map((s) => s.name)).toEqual(["Day", "Night"]);
   });
 
   it("have a limit", () => {
     for (let i = 0; i < MAX_MY_SETUPS; i++) keepSetup(setup("Night"));
-    expect(keepSetup(setup("One more"))).toBeNull();
+    expect(keepSetup(setup("One more"))).toEqual({ problem: "full" });
     // What was deleted to make room does not push out the oldest one when it is brought back late.
     const undoDelete = removeSetup(mySetups.get()[0].id);
     keepSetup(setup("New"));
     const full = mySetups.get();
-    undoDelete();
+    undoDelete!();
     expect(mySetups.get()).toBe(full);
+  });
+
+  it("are not called kept when the browser stored nothing", () => {
+    keepSetup(setup("Night"));
+    const [{ id }] = mySetups.get();
+    stored.refuses = true;
+    expect(keepSetup(setup("Before"))).toEqual({ problem: "refused" });
+    expect(renameSetup(id, "Day")).toBe(false);
+    expect(removeSetup(id)).toBeNull();
+    expect(mySetups.get().map((s) => s.name)).toEqual(["Night"]);
   });
 
   it("do not break on what somebody else wrote there", () => {
