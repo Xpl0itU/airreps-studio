@@ -44,20 +44,63 @@ function serve(...fakes: FakeSocket[]) {
   for (const f of fakes) connectMock.mockImplementationOnce(() => f.socket);
 }
 
-function call(path: string, init: RequestInit = {}) {
-  const headers = new Headers(init.headers);
-  headers.set("Origin", ORIGIN);
-  return worker.fetch(
-    new Request(`https://ota.airpodsreplicas.com${path}`, { ...init, headers }),
-    {} as never,
-    {} as ExecutionContext,
-  );
+/** A limiter binding that allows `limit` calls per key and remembers the keys. */
+function fakeLimiter(limit: number) {
+  const calls = new Map<string, number>();
+  return {
+    calls,
+    limit: async ({ key }: { key: string }) => {
+      calls.set(key, (calls.get(key) ?? 0) + 1);
+      return { success: calls.get(key)! <= limit };
+    },
+  };
 }
 
+/** `caches.default` in memory. Like the real one it only keeps answers to GET requests. */
+function fakeCache() {
+  const entries = new Map<string, Response>();
+  return {
+    entries,
+    match: async (request: Request) => entries.get(request.url)?.clone(),
+    put: async (request: Request, response: Response) => {
+      if (request.method !== "GET") throw new TypeError("only GET can be cached");
+      entries.set(request.url, response);
+    },
+  };
+}
+
+function makeEnv(limit = 1000) {
+  return {
+    CHECK_LIMITER: fakeLimiter(limit),
+    DOWNLOAD_LIMITER: fakeLimiter(limit),
+    STARFUN_USER: "studio",
+    STARFUN_PASS: "not-a-real-password",
+  };
+}
+
+let env: ReturnType<typeof makeEnv>;
+let cache: ReturnType<typeof fakeCache>;
 let fetchSpy: ReturnType<typeof vi.fn>;
+
+async function call(path: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  headers.set("Origin", ORIGIN);
+  const pending: Promise<unknown>[] = [];
+  const response = await worker.fetch(
+    new Request(`https://ota.airpodsreplicas.com${path}`, { ...init, headers }),
+    env as never,
+    { waitUntil: (p: Promise<unknown>) => pending.push(p) } as unknown as ExecutionContext,
+  );
+  await Promise.all(pending);
+  return response;
+}
 
 beforeEach(() => {
   connectMock.mockReset();
+  env = makeEnv();
+  cache = fakeCache();
+  vi.stubGlobal("caches", { default: cache });
+  vi.spyOn(console, "log").mockImplementation(() => {});
   fetchSpy = vi.fn(async () => new Response("unexpected fetch", { status: 599 }));
   vi.stubGlobal("fetch", fetchSpy);
   // Workers global; a pass-through is enough to observe what the handler streams.
@@ -73,6 +116,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 describe("/bullsuper/check over the socket", () => {
@@ -231,5 +276,180 @@ describe("/download?vendor=bullsuper over the socket", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(String(fetchSpy.mock.calls[0][0])).toMatch(/^http:\/\/twsfota\.198509\.xyz\//);
     expect(connectMock).not.toHaveBeenCalled();
+  });
+});
+
+/** A StarFun server that knows one firmware. `tokens` are the logins it still accepts. */
+function serveStarfun(tokens: Set<string>) {
+  const seen = { logins: 0, updateUrls: [] as URL[] };
+  fetchSpy.mockImplementation(async (input: string, init?: RequestInit) => {
+    const url = new URL(input);
+    if (url.pathname === "/api/v1/authentication/user") {
+      seen.logins += 1;
+      const tokenId = `token-${seen.logins}`;
+      tokens.add(tokenId);
+      return Response.json({ tokenId });
+    }
+    seen.updateUrls.push(url);
+    if (!tokens.has(new Headers(init?.headers).get("Authorization") ?? "")) {
+      return new Response("expired", { status: 401 });
+    }
+    return Response.json({
+      version: "2.0.0",
+      url: "https://ota.starfun.fun/api/data/update/h2s/h2s_2.0.0.bin",
+      comment: "fixes",
+    });
+  });
+  return seen;
+}
+
+describe("/starfun/check", () => {
+  // The login lives as long as the worker instance, so every test starts after the last one ended.
+  let clock = Date.parse("2026-12-24T10:00:00Z");
+  beforeEach(() => {
+    clock += 60 * 60_000;
+    vi.useFakeTimers({ toFake: ["Date"], now: clock });
+  });
+
+  it("never sends an earbud address to the vendor, and still answers old site versions", async () => {
+    const seen = serveStarfun(new Set());
+    const paths = [
+      "/starfun/check?model=h2s&version=1.0.0&mac=02%3A00%3A5E%3A10%3A20%3A30",
+      "/starfun/check?model=h2s&version=1.0.1&mac=not+an+address%21",
+      "/starfun/check?model=h2s&version=1.0.2",
+    ];
+    for (const path of paths) {
+      const res = await call(path);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toMatchObject({ ok: true, latestVersion: "2.0.0", isUpdateAvailable: true });
+    }
+    expect(seen.updateUrls).toHaveLength(3);
+    for (const url of seen.updateUrls) {
+      expect(url.searchParams.get("deviceid")).toBe("00:00:00:00:00:00");
+      expect(url.href).not.toMatch(/5E|address/i);
+    }
+  });
+
+  it("logs in once for many checks, and once more when the login is old", async () => {
+    const seen = serveStarfun(new Set());
+    await call("/starfun/check?model=h2s&version=1.0.0");
+    await call("/starfun/check?model=h2s&version=1.0.1");
+    expect(seen.logins).toBe(1);
+    vi.setSystemTime(clock + 11 * 60_000);
+    await call("/starfun/check?model=h2s&version=1.0.2");
+    expect(seen.logins).toBe(2);
+  });
+
+  it("logs in again when the server refuses the kept login, but only once", async () => {
+    const tokens = new Set<string>();
+    const seen = serveStarfun(tokens);
+    await call("/starfun/check?model=h2s&version=1.0.0");
+    tokens.clear();
+    expect((await call("/starfun/check?model=h2s&version=1.0.1")).status).toBe(200);
+    expect(seen.logins).toBe(2);
+
+    fetchSpy.mockImplementation(async (input: string) =>
+      input.includes("authentication")
+        ? Response.json({ tokenId: "refused" })
+        : new Response("no", { status: 401 }),
+    );
+    fetchSpy.mockClear();
+    expect((await call("/starfun/check?model=h2s&version=1.0.2")).status).toBe(502);
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe("kept check answers", () => {
+  it("asks the vendor once for the same question, and never keeps a failure", async () => {
+    serve(fakeSocket([upgradeReply()]));
+    const first = await call("/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_011");
+    const second = await call("/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_011&cachebust=1");
+    expect(await second.json()).toEqual(await first.json());
+    expect(second.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+    expect(connectMock).toHaveBeenCalledTimes(1);
+
+    serve(fakeSocket([BLOCK_302]));
+    expect((await call("/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_009")).status).toBe(502);
+    serve(fakeSocket([upgradeReply()]));
+    expect((await call("/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_009")).status).toBe(200);
+  });
+
+  it("still answers when the cache is down", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const down = async () => {
+      throw new Error("cache down");
+    };
+    vi.stubGlobal("caches", { default: { match: down, put: down } });
+    serve(fakeSocket([upgradeReply()]));
+    expect((await call("/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_011")).status).toBe(200);
+  });
+
+  it("does not keep firmware files", async () => {
+    fetchSpy.mockResolvedValue(new Response("firmware", { status: 200 }));
+    const res = await call(`/download?vendor=starfun&path=${encodeURIComponent("/api/data/update/h2s/a.bin")}`);
+    expect(await res.text()).toBe("firmware");
+    expect(cache.entries.size).toBe(0);
+  });
+});
+
+describe("rate limits", () => {
+  const CHECK = "/bullsuper/check?otaVersion=A5G_BY_G23_M03_EQ2_011";
+  const DOWNLOAD = `/download?vendor=starfun&path=${encodeURIComponent("/api/data/update/h2s/a.bin")}`;
+  const from = (ip: string) => ({ headers: { "CF-Connecting-IP": ip } });
+
+  it("stops one sender with a plain answer, and lets others through", async () => {
+    env = makeEnv(2);
+    connectMock.mockImplementation(() => fakeSocket([upgradeReply()]).socket);
+    expect((await call(CHECK, from("2001:db8:1:2::1"))).status).toBe(200);
+    expect((await call(CHECK, from("2001:db8:1:2::2"))).status).toBe(200);
+
+    const refused = await call(CHECK, from("2001:db8:1:2::3"));
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get("Retry-After")).toBe("60");
+    expect(refused.headers.get("Access-Control-Expose-Headers")).toContain("Retry-After");
+    expect(refused.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+    expect(await refused.json()).toMatchObject({ ok: false, code: "rate_limited" });
+
+    expect((await call(CHECK, from("2001:db8:1:3::1"))).status).toBe(200);
+    for (const key of env.CHECK_LIMITER.calls.keys()) expect(key).toMatch(/^[0-9a-f]{32}$/);
+  });
+
+  it("counts downloads apart from checks, and never the health page", async () => {
+    env = makeEnv(1);
+    fetchSpy.mockImplementation(async () => new Response("firmware", { status: 200 }));
+    serve(fakeSocket([upgradeReply()]));
+    expect((await call(CHECK, from("203.0.113.7"))).status).toBe(200);
+    expect((await call(DOWNLOAD, from("203.0.113.7"))).status).toBe(200);
+    expect((await call(DOWNLOAD, from("203.0.113.7"))).status).toBe(429);
+    for (let i = 0; i < 3; i++) expect((await call("/health", from("203.0.113.7"))).status).toBe(200);
+  });
+
+  it("lets everyone through when the limiter is down", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    env.DOWNLOAD_LIMITER.limit = async () => {
+      throw new Error("limiter down");
+    };
+    fetchSpy.mockResolvedValue(new Response("firmware", { status: 200 }));
+    expect((await call(DOWNLOAD)).status).toBe(200);
+  });
+});
+
+describe("what the log keeps", () => {
+  it("one line per request, without address, query string or path", async () => {
+    const log = vi.mocked(console.log);
+    fetchSpy.mockResolvedValue(new Response("firmware", { status: 200 }));
+    const ip = { headers: { "CF-Connecting-IP": "203.0.113.7" } };
+    await call(`/download?vendor=starfun&path=${encodeURIComponent("/api/data/update/h2s/a.bin")}`, ip);
+    await call("/download?vendor=someone%40example.test&path=x", ip);
+    await call("/private/02:00:5E:10:20:30", ip);
+    const lines = log.mock.calls.map(([line]) => JSON.parse(line as string) as Record<string, unknown>);
+    expect(lines).toMatchObject([
+      { event: "request", route: "download", vendor: "starfun", status: 200 },
+      { event: "request", route: "download", vendor: null, status: 400 },
+      { event: "request", route: "other", vendor: null, status: 404 },
+    ]);
+    for (const line of lines) {
+      expect(Object.keys(line).sort()).toEqual(["event", "kept", "ms", "route", "status", "vendor"]);
+    }
   });
 });

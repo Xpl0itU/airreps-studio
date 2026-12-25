@@ -52,7 +52,8 @@ function loadTurnstile(): Promise<TurnstileApi | null> {
   return scriptPromise;
 }
 
-export function useTurnstile(siteKey: string, active: boolean, locale: "en" | "zh" = "en") {
+/** `language` is a tag such as `zh-CN`; Cloudflare shows English for one it doesn't know. */
+export function useTurnstile(siteKey: string, active: boolean, language: string) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const tokenRef = useRef<string | null>(null);
   const widgetRef = useRef<{ api: TurnstileApi; id: string } | null>(null);
@@ -70,7 +71,7 @@ export function useTurnstile(siteKey: string, active: boolean, locale: "en" | "z
           size: "flexible",
           appearance: "interaction-only",
           action: "report",
-          language: locale === "zh" ? "zh-CN" : "en",
+          language,
           "refresh-expired": "auto",
           callback: (token) => {
             tokenRef.current = token;
@@ -101,7 +102,7 @@ export function useTurnstile(siteKey: string, active: boolean, locale: "en" | "z
         }
       }
     };
-  }, [active, siteKey, locale]);
+  }, [active, siteKey, language]);
 
   /** The current token, if the check has finished. Tokens are single use. */
   const takeToken = useCallback((): string | null => {

@@ -36,6 +36,8 @@ export default defineConfig({
   },
   test: {
     setupFiles: ["./src/testing/setup.ts"],
+    // Some tests wait until simulated earbuds have not answered for as long as Studio allows.
+    testTimeout: 30_000,
   },
   server: {
     // A full page reload while the earbuds are connected orphans the Bluetooth RFCOMM
