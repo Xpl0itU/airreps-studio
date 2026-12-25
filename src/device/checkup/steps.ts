@@ -16,6 +16,8 @@ export type SoundId = keyof typeof SOUNDS;
 interface StepView<S extends StepId> {
   title: MessageKey;
   body: MessageKey;
+  /** Instead of `body` for earbuds without silicone tips. */
+  noTips?: MessageKey;
   /** Name of the test in the list of what was tested. */
   test: MessageKey;
   sound?: SoundId;
@@ -94,6 +96,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   clean: {
     title: "check.q.clean",
     body: "check.q.cleanBody",
+    noTips: "check.q.cleanNoTips",
     test: "check.t.clean",
     sound: "steady",
     options: HELPED,
@@ -113,6 +116,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   "clean-rattle": {
     title: "check.q.cleanRattle",
     body: "check.q.cleanRattleBody",
+    noTips: "check.q.cleanRattleNoTips",
     test: "check.t.cleanRattle",
     sound: "sweep",
     options: HELPED,
@@ -133,6 +137,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   "clean-noise": {
     title: "check.q.cleanNoise",
     body: "check.q.cleanNoiseBody",
+    noTips: "check.q.cleanNoiseNoTips",
     test: "check.t.cleanNoise",
     options: HELPED,
   },

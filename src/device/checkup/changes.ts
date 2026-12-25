@@ -4,7 +4,6 @@ import { StudioError } from "../../lib/say";
 import { PRESS_SENSITIVITY_DEFAULT, YFY_SETTING_ID } from "../../lib/yfy";
 import {
   useSession,
-  type BluetrumSession,
   type HrSession,
   type HuilianSession,
   type Session,
@@ -12,34 +11,37 @@ import {
 } from "../../session";
 import { HR_PRESS_DEFAULT } from "./facts";
 import type { Finding, Side } from "./rules";
-import type { Changed } from "./store";
+import { dropChange, keepChange, useKeptChanges, type Changed, type SettingValue } from "./store";
 
-/** One setting with its way back. Both reject when the earbuds do not take the value. */
+/** One setting: what Studio knows it is, what the button makes of it, and the way to set it. */
 interface Change {
-  apply(): Promise<void>;
-  undo(): Promise<void>;
+  now: SettingValue | null;
+  after: SettingValue;
+  /** Rejects when the earbuds do not take the value. */
+  put(value: SettingValue): Promise<void>;
 }
 
 /** How a family stores what the earbuds confirmed. */
 type Commit<S> = (next: S) => void;
 
-/**
- * `write` sends a value and tells the settings afterwards; `read` finds the value in them.
- * A finding needs a value that was read, so there is always a `before` to go back to.
- */
-function change<S, V>(
+/** `write` sends a value and tells the settings afterwards; `read` finds the value in them. */
+function change<S, V extends SettingValue>(
   commit: Commit<S>,
-  before: V | null,
+  now: V | null,
   after: NoInfer<V>,
   write: (value: V) => Promise<S>,
   read: (next: S) => V | null | undefined,
 ): Change {
-  const set = async (value: V) => {
-    const next = await write(value);
-    commit(next);
-    if (read(next) !== value) throw new StudioError("check.notTaken");
+  return {
+    now,
+    after,
+    put: async (value) => {
+      // Only ever `after`, or a `now` that this same setting had.
+      const next = await write(value as V);
+      commit(next);
+      if (read(next) !== value) throw new StudioError("check.notTaken");
+    },
   };
-  return { apply: () => set(after), undo: async () => (before === null ? undefined : set(before)) };
 }
 
 const PLAY_PAUSE = 1;
@@ -143,20 +145,20 @@ function hrChanges(s: HrSession, commit: Commit<Partial<HrSession["settings"]>>,
         }, (n) => n.conversationAwareness),
       ];
     case "press-low": {
-      // Both sides travel in one message, so both are one change.
-      const write = async ([left, right]: readonly [number, number]) => {
-        await hr.setPressSensitivity(left, right);
-        return { pressSensitivityLeft: left, pressSensitivityRight: right };
-      };
       const { pressSensitivityLeft: left, pressSensitivityRight: right } = now;
       if (left === null || right === null) return [];
-      const before = [left, right] as const;
-      const after = [
-        sides.includes("left") ? HR_PRESS_DEFAULT : left,
-        sides.includes("right") ? HR_PRESS_DEFAULT : right,
-      ] as const;
-      const set = async (pair: readonly [number, number]) => commit(await write(pair));
-      return [{ apply: () => set(after), undo: () => set(before) }];
+      // Both sides travel in one message, so both are one change.
+      return [
+        {
+          now: [left, right],
+          after: [sides.includes("left") ? HR_PRESS_DEFAULT : left, sides.includes("right") ? HR_PRESS_DEFAULT : right],
+          put: async (value) => {
+            const [pressSensitivityLeft, pressSensitivityRight] = value as [number, number];
+            await hr.setPressSensitivity(pressSensitivityLeft, pressSensitivityRight);
+            commit({ pressSensitivityLeft, pressSensitivityRight });
+          },
+        },
+      ];
     }
     default:
       return [];
@@ -176,79 +178,170 @@ function changesFor(session: Session, { id, side }: Finding, w: Writers): Change
   return [];
 }
 
-/** Applies the button of a verdict. Resolves to what was changed, or null when it failed. */
-export function useFix(): (finding: Finding) => Promise<Changed | null> {
+const equal = (a: SettingValue | null, b: SettingValue) => String(a) === String(b);
+
+export interface Changes {
+  /**
+   * The settings the checks changed on this pair and that still are as they left them. When
+   * one is not, the owner or another app chose something since, and there is nothing to undo.
+   */
+  changed: readonly Changed[];
+  /** The button of a verdict. Resolves to whether the earbuds took it. */
+  fix(finding: Finding): Promise<boolean>;
+  putBack(changed: Changed): Promise<boolean>;
+}
+
+export function useChanges(session: Session): Changes {
   const writers = useSession();
   const { t } = useI18n();
-  const { act } = writers;
-  const all = (session: Session, changes: Change[], step: "apply" | "undo") =>
-    act(
+  const kept = useKeptChanges(session);
+  const write = async (values: Array<readonly [Change, SettingValue]>) =>
+    values.length > 0 &&
+    (await writers.act(
       "check",
       async (current) => {
         if (current.id !== session.id) throw new StudioError("check.otherPair");
-        for (const c of changes) await c[step]();
+        for (const [change, value] of values) await change.put(value);
         return true;
       },
       { errorTitle: t("check.fixFailed") },
-    );
-  return async (finding) => {
-    const { session } = writers;
-    if (!session) return null;
-    const changes = changesFor(session, finding, writers);
-    if (changes.length === 0 || !(await all(session, changes, "apply"))) return null;
-    return {
-      finding,
-      sessionId: session.id,
-      undo: async () => (await all(session, [...changes].reverse(), "undo")) === true,
-    };
+    )) === true;
+  // Looked up anew each time: after a reconnect the way back leads over the new connection.
+  const changes = (finding: Finding) => changesFor(session, finding, writers);
+  return {
+    changed: kept.filter(({ finding }) => {
+      const settings = changes(finding);
+      return settings.length > 0 && settings.every(({ now, after }) => equal(now, after));
+    }),
+    async fix(finding) {
+      const settings = changes(finding);
+      // A finding needs a value that was read, so there is always one to go back to.
+      const before = settings.flatMap(({ now }) => (now === null ? [] : [now]));
+      if (before.length < settings.length || !(await write(settings.map((c) => [c, c.after])))) return false;
+      keepChange(session, { finding, before });
+      return true;
+    },
+    async putBack(changed) {
+      if (!(await write(changes(changed.finding).map((c, i) => [c, changed.before[i]])))) return false;
+      dropChange(session, changed);
+      return true;
+    },
   };
 }
 
-/** Switches noise cancelling on and off for a comparison, and puts the owner's choice back. */
+/** Noise cancelling on and off for a comparison, and the owner's own mode afterwards. */
 export interface NoiseSwitch {
-  on(): Promise<void>;
-  off(): Promise<void>;
-  /** Null when these earbuds don't tell what was chosen before. */
-  restore: (() => Promise<void>) | null;
+  /** Rejects when the earbuds did not take the mode. */
+  to(mode: "on" | "off"): Promise<void>;
+  /** False when these earbuds don't tell what was chosen before. */
+  restores: boolean;
+  /** Ends the comparison: puts the owner's mode back when it was touched. */
+  leave(): Promise<void>;
+}
+
+interface NoiseModes<Mode extends string> {
+  on: Mode;
+  off: Mode;
+  /** What was chosen before; null when these earbuds don't tell. */
+  own: Mode | null;
+  /** Resolves to the mode the earbuds are in afterwards; null when they stay silent. */
+  set(mode: Mode): Promise<Mode | null>;
+}
+
+/** One write after the other, across questions too: the last one asked for has to win. */
+let line: Promise<unknown> = Promise.resolve();
+function inLine<T>(job: () => Promise<T>): Promise<T> {
+  const done = line.then(job);
+  line = done.catch(() => {});
+  return done;
+}
+
+/**
+ * The owner's mode while a comparison is on. The question can be left and opened again before
+ * it is back, and by then the earbuds only tell the mode of the comparison.
+ */
+let owed: { sessionId: number; mode: string } | null = null;
+
+export function compareNoise<Mode extends string>(
+  sessionId: number,
+  { on, off, own, set }: NoiseModes<Mode>,
+): NoiseSwitch {
+  const before = owed?.sessionId === sessionId ? (owed.mode as Mode) : own;
+  const mine = { sessionId, mode: before ?? "" };
+  let touched = false;
+  const put = async (mode: Mode) => {
+    if ((await set(mode)) !== mode) throw new StudioError("check.notTaken");
+  };
+  return {
+    restores: before !== null,
+    to(mode) {
+      touched = true;
+      if (before !== null) owed = mine;
+      return inLine(() => put(mode === "on" ? on : off));
+    },
+    async leave() {
+      if (!touched || before === null) return;
+      touched = false;
+      await inLine(async () => {
+        try {
+          await put(before);
+        } finally {
+          if (owed === mine) owed = null;
+        }
+      });
+    },
+  };
 }
 
 function noiseSwitch(session: Session, w: Writers): NoiseSwitch {
-  if (session.chipset === "bluetrum") return bluetrumNoise(session, w);
-  if (session.chipset === "yfy") {
-    const { yfy, settings } = session;
-    return switchWith("off", settings.ancMode, async (mode) => w.setSettings(await yfy.setAncMode(mode)));
+  switch (session.chipset) {
+    case "yfy":
+      return compareNoise(session.id, {
+        on: "anc",
+        off: "off",
+        own: session.settings.ancMode,
+        set: async (mode) => {
+          const next = await session.yfy.setAncMode(mode);
+          w.setSettings(next);
+          return next.ancMode;
+        },
+      });
+    case "hr":
+      return compareNoise(session.id, {
+        on: "anc",
+        off: "off",
+        own: session.settings.ancMode,
+        set: async (mode) => {
+          const ancMode = await session.hr.setAncModeChecked(mode);
+          w.patchHrSettings({ ancMode });
+          return ancMode;
+        },
+      });
+    case "huilian":
+      return compareNoise(session.id, {
+        on: "anc",
+        // Huilian earbuds have no "off". Transparency is the mode without noise cancelling.
+        off: "transparency",
+        own: session.settings.noiseMode,
+        set: async (noiseMode) => {
+          await session.hl.setNoiseMode(noiseMode);
+          w.patchHlSettings({ noiseMode });
+          return noiseMode;
+        },
+      });
+    case "bluetrum":
+      return compareNoise(session.id, {
+        on: "anc",
+        off: "off",
+        own: null,
+        set: async (ancMode) => {
+          const { ancFfTrimSteps, ancFbTrimSteps } = session.settings;
+          await session.bt.setAnc({ mode: ancMode, channel: 3, ffTrimSteps: ancFfTrimSteps, fbTrimSteps: ancFbTrimSteps });
+          w.patchBluetrumSettings({ ancMode });
+          return ancMode;
+        },
+      });
   }
-  if (session.chipset === "hr") {
-    const { hr, settings } = session;
-    return switchWith("off", settings.ancMode, async (mode) => w.patchHrSettings({ ancMode: await hr.setAncModeChecked(mode) }));
-  }
-  const { hl, settings } = session;
-  // Huilian earbuds have no "off". Transparency is the mode without noise cancelling.
-  return switchWith("transparency", settings.noiseMode, async (noiseMode) => {
-    await hl.setNoiseMode(noiseMode);
-    w.patchHlSettings({ noiseMode });
-  });
-}
-
-function switchWith<Mode extends string>(
-  off: Mode,
-  before: Mode | null,
-  set: (mode: Mode | "anc") => Promise<void>,
-): NoiseSwitch {
-  return { on: () => set("anc"), off: () => set(off), restore: before === null ? null : () => set(before) };
-}
-
-function bluetrumNoise({ bt, settings }: BluetrumSession, w: Writers): NoiseSwitch {
-  const set = async (ancMode: "anc" | "off") => {
-    await bt.setAnc({
-      mode: ancMode,
-      channel: 3,
-      ffTrimSteps: settings.ancFfTrimSteps,
-      fbTrimSteps: settings.ancFbTrimSteps,
-    });
-    w.patchBluetrumSettings({ ancMode });
-  };
-  return { on: () => set("anc"), off: () => set("off"), restore: null };
 }
 
 /** Made once per question, so "before" stays the owner's own choice while the test switches. */

@@ -16,6 +16,7 @@ import {
 /** A pair that told everything, and everything is as it should be. */
 const FINE: Facts = {
   headset: false,
+  tips: true,
   bothReachable: true,
   sidesMatch: true,
   firmwareOld: false,
@@ -184,6 +185,27 @@ describe("taps", () => {
     expect(verdict("taps", facts(), [...left, ["taps-again", "none"]])).toBe("taps-both");
   });
 
+  it.each(["tapOff", "pressLow"] as const)("goes on when the owner looks past the setting (%s)", (setting) => {
+    const off = facts({ [setting]: { left: false, right: true } });
+    const id = setting === "tapOff" ? "tap-off" : "press-low";
+    const left: Answers = [["taps", "left"]];
+    expect(verdict("taps", off, left)).toBe(`${id} right`);
+    expect(verdict("taps", off, [], [id])).toBe("asks taps");
+    expect(verdict("taps", off, left, [id])).toBe("asks taps-again");
+    expect(verdict("taps", off, [...left, ["taps-again", "both"]], [id])).toBe("restarted");
+    // The side with the setting stayed dead, so the setting explains it. That is no fault.
+    expect(verdict("taps", off, [...left, ["taps-again", "left"]], [id])).toBe(`${id} right`);
+    // The other side is another matter.
+    expect(verdict("taps", off, [["taps", "right"], ["taps-again", "right"]], [id])).toBe("taps-side left");
+  });
+
+  it("offers the second setting after the first one", () => {
+    const both = facts({ tapOff: { left: true, right: false }, pressLow: { left: true, right: false } });
+    expect(verdict("taps", both, [])).toBe("tap-off left");
+    expect(verdict("taps", both, [], ["tap-off"])).toBe("press-low left");
+    expect(verdict("taps", both, [], ["tap-off", "press-low"])).toBe("asks taps");
+  });
+
   it("is not a fault when Studio could not see whether the tap is switched on", () => {
     expect(verdict("taps", SILENT, [["taps", "left"], ["taps-again", "left"]])).toBe("taps-unknown right");
   });
@@ -198,6 +220,11 @@ describe("sound cuts out", () => {
       expect(verdict("drops", f, [["drops", "pauses"]])).toBe("drops-other");
       expect(verdict("drops", f, [["drops", "quieter"]])).toBe("drops-other");
     }
+  });
+
+  it("does not come back to a setting that made no difference", () => {
+    expect(verdict("drops", facts(), [["drops", "pauses"]], ["in-ear"])).toBe("drops-other");
+    expect(verdict("drops", facts(), [["drops", "quieter"]], ["in-ear"])).toBe("talking");
   });
 
   it("blames one earbud only when it happens everywhere and pairing again did not help", () => {
@@ -287,8 +314,25 @@ describe("an old firmware", () => {
   });
 });
 
+describe("earbuds without silicone tips", () => {
+  const open = facts({ tips: false });
+
+  it("are never asked to press a tip in, and never told to change one", () => {
+    expect(verdict("all", open, [...FINE_SOUND])).toBe("asks noise");
+    expect(verdict("noise", open, [["noise", "none"]])).toBe("noise-both");
+  });
+});
+
+describe("a pair without noise control", () => {
+  it("is not asked about it", () => {
+    const f = facts({ noiseSwitch: false });
+    expect(problemsFor(f)).not.toContain("noise");
+    expect(verdict("all", f, [...FINE_SOUND, ["seal", "same"]])).toBe("asks taps");
+  });
+});
+
 describe("headphones", () => {
-  const headset = facts({ headset: true, bothReachable: null });
+  const headset = facts({ headset: true, tips: false, bothReachable: null });
 
   it("are never asked to go into a case, lose one side or change a tip", () => {
     for (const problem of problemsFor(headset)) {
@@ -309,7 +353,71 @@ describe("headphones", () => {
   });
 });
 
+describe("a question skipped after a fault was noticed", () => {
+  const GONE = facts({ bothReachable: false });
+
+  it("leaves the cause open, and says on which side", () => {
+    const skipped: Array<[Problem, Facts, Answers, string]> = [
+      ["quiet", FINE, [["output", "yes"], ["channels", "left"], ["phone-balance", SKIP]], "unfinished-side right"],
+      ["quiet", FINE, [...HEARD, ["balance", "right"], ["swap", SKIP]], "unfinished-side left"],
+      ["quiet", FINE, [...HEARD, ["balance", "same"], ["sweep", "left"], ["clean-rattle", SKIP]], "unfinished-side left"],
+      ["noise", FINE, [["noise", "left"], ["clean-noise", SKIP]], "unfinished-side right"],
+      ["noise", FINE, [["noise", "none"], ["output", SKIP]], "unfinished"],
+      ["taps", FINE, [["taps", "left"], ["taps-again", SKIP]], "unfinished-side right"],
+      ["taps", FINE, [["taps", "none"], ["taps-again", SKIP]], "unfinished"],
+      ["drops", FINE, [["drops", "right"], ["other-phone", SKIP]], "unfinished-side right"],
+      ["drops", FINE, [["drops", "both"], ["other-phone", "yes"], ["pair-again", SKIP]], "unfinished"],
+      ["battery", FINE, [["charge", "left"], ["contacts", SKIP]], "unfinished-side right"],
+      ["taps", GONE, [["partner-case", SKIP]], "partner-open"],
+      ["all", GONE, [["partner-case", "missing"], ["partner-charge", SKIP]], "partner-open"],
+    ];
+    for (const [problem, f, answers, expected] of skipped) {
+      expect(verdict(problem, f, answers), answers.flat().join(" ")).toBe(expected);
+      // A newer version does not answer the question that was skipped.
+      expect(verdict(problem, { ...f, firmwareOld: true }, answers)).toBe(expected);
+    }
+  });
+
+  it("does not become good news when somebody came with a problem and skipped the rest", () => {
+    // The tone was smooth, but which side is quiet was never tested.
+    expect(verdict("quiet", facts(), [["output", "yes"], ["channels", SKIP], ["sweep", "smooth"]])).toBe("not-tested");
+    expect(verdict("battery", facts(), [["charge", "both"], ["runtime", SKIP]])).toBe("not-tested");
+  });
+});
+
+/** The answers that say all is well with what was asked. Every other one reports something. */
+const ALL_WELL: Partial<Record<StepId, string>> = {
+  output: "yes", "output-help": "yes", channels: "both", balance: "same", sweep: "smooth", seal: "same",
+  noise: "both", taps: "both", charge: "both", runtime: "normal",
+};
+
 describe("every way through", () => {
+  it("never ends in good news once a fault was reported", () => {
+    let fine = 0;
+    for (const f of [FINE, SILENT, facts({ bothReachable: false }), facts({ tips: false })]) {
+      for (const problem of ["quiet", "noise", "drops", "taps", "battery", "all"] as const) {
+        const walk = (answers: Answers, reported: boolean) => {
+          const next = check(problem, f, answers);
+          if ("result" in next) {
+            if (next.result.verdict.id !== "fine") return;
+            fine++;
+            expect(reported, answers.flat().join(" ")).toBe(false);
+            expect(f.bothReachable, "one earbud is missing").not.toBe(false);
+            return;
+          }
+          const { ask } = next;
+          for (const value of [...answersFor(ask, f), SKIP]) {
+            // "No sound from here yet" is about the phone, until the second try.
+            const well = value === SKIP || value === ALL_WELL[ask] || ask === "output";
+            walk([...answers, [ask, value]], reported || !well);
+          }
+        };
+        walk([], false);
+      }
+    }
+    expect(fine).toBeGreaterThan(20);
+  });
+
   it("ends, and a fault is never found on what nobody knows", () => {
     // A hardware verdict without a word from the earbuds needs answers that rule out the rest.
     const ruledOut: Partial<Record<string, StepId[]>> = {

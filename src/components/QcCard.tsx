@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TriangleAlert } from "lucide-react";
-import { useCheckup } from "../device/checkup/store";
+import { usePassedEverything } from "../device/checkup/store";
 import { CARD_H, CARD_W, drawQcCard } from "../device/drawQcCard";
 import { PictureCard } from "../device/PictureCard";
 import { qcCardContent, qcCardText } from "../device/qcCardContent";
@@ -17,7 +17,7 @@ export function QcCard({ session }: { session: Session }) {
   const [when] = useState(() => new Date());
 
   const view = describeSession(session);
-  const checked = useCheckup(session)?.verdict.kind === "fine" ? t("qc.checkedFine") : null;
+  const checked = usePassedEverything(session) ? t("qc.checkedFine") : null;
   const content = qcCardContent(view, { showSerial, when, checked, locale }, t);
   return (
     <>

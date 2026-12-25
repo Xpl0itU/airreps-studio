@@ -13,8 +13,7 @@ async function connected(btAddress: string): Promise<Session> {
   const info = { ...session.info, btAddress, serial: btAddress ? "H2TEST0001" : "" };
   return { ...session, id: ++connections, kind: "webserial", info } as Session;
 }
-const factsOf = async (session: Session) =>
-  (await readFacts(session, { headset: false, points: [], onStage: () => {} })).facts;
+const factsOf = (session: Session) => readFacts(session, { headset: false, points: [], onStage: () => {} });
 
 const PAIR = "0A:1B:2C:3D:4E:5F";
 

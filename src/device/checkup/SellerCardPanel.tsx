@@ -9,6 +9,7 @@ import { PictureCard } from "../PictureCard";
 import { drawSellerCard } from "./drawSellerCard";
 import { sellerCard, sellerCardText } from "./report";
 import type { Case, Result } from "./rules";
+import type { Changed } from "./store";
 
 /** Most sellers read Chinese, the others get English. */
 const SELLER_LOCALES: readonly Locale[] = ["zh", "en"];
@@ -18,11 +19,13 @@ export function SellerCardPanel({
   session,
   checked,
   result,
+  changed,
   at,
 }: {
   session: Session;
   checked: Case;
   result: Result;
+  changed: readonly Changed[];
   at: number;
 }) {
   const { t, locale } = useI18n();
@@ -43,7 +46,7 @@ export function SellerCardPanel({
 
   const view = describeSession(session);
   const say = (key: MessageKey, params?: TextParams) => translate(ready, key, params);
-  const card = sellerCard(view, checked, result, { showSerial, when: new Date(at), locale: ready }, say);
+  const card = sellerCard(view, checked, result, changed, { showSerial, when: new Date(at), locale: ready }, say);
   const languages = [...new Set([locale, ...SELLER_LOCALES])];
   return (
     <section className="card p-4 sm:p-5">

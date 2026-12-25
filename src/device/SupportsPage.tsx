@@ -1,9 +1,9 @@
 import { Check, Minus } from "lucide-react";
 import { ListCard, ListRow } from "../components/ui";
-import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
-import { deriveCapabilities, type CapabilityId, type CapabilityItem } from "../lib/capabilities";
+import type { CapabilityId } from "../lib/capabilities";
 import { useSession, type Session } from "../session";
+import { capabilitiesForSession } from "./capabilities";
 
 const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   noise: { title: "setup.cap.noise", desc: "setup.cap.noiseDesc" },
@@ -17,23 +17,6 @@ const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   firmware: { title: "setup.cap.firmware", desc: "setup.cap.firmwareDesc" },
   personalSound: { title: "setup.cap.personalSound", desc: "setup.cap.personalSoundDesc" },
 };
-
-export function capabilitiesForSession(session: Session): CapabilityItem[] {
-  return deriveCapabilities({
-    chipset: session.chipset,
-    model: describeSession(session).model,
-    supportsNoiseControl:
-      session.chipset === "yfy"
-        ? undefined
-        : session.chipset === "bluetrum"
-          ? session.info.ancSupported
-          : session.info.supportsAnc,
-    yfy:
-      session.chipset === "yfy"
-        ? { inEarDetectionSupported: session.settings.inEarDetectionSupported }
-        : null,
-  });
-}
 
 export function SupportsPage({ session }: { session: Session }) {
   const { setTab, fotaLock } = useSession();

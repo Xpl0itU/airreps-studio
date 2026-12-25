@@ -10,7 +10,8 @@ import { useIdentityCheck } from "../identityCheckStore";
 import { ReportThisButton } from "../report/ReportDialog";
 import { useSession, type Session } from "../session";
 import { useMediaQuery } from "../useMediaQuery";
-import { useSessionBattery } from "./battery";
+import { cx } from "../util";
+import { useSessionBattery, type SessionBattery } from "./battery";
 import { BatteryPage } from "./BatteryPage";
 import { CheckupPage } from "./checkup/CheckupPage";
 import { useCheckup, useCheckupState } from "./checkup/store";
@@ -31,6 +32,8 @@ export function DeviceSection({ session }: { session: Session }) {
   const { t } = useI18n();
   const wide = useMediaQuery("(min-width: 1024px)");
   const [name, setName] = useStoredName(session);
+  // Once for the list and the pages: clearing the history changes both.
+  const battery = useSessionBattery(session);
   const chosen = readDevicePage(session, section);
   const page = chosen ?? (wide ? devicePageGroups(session)[0][0] : null);
 
@@ -45,23 +48,20 @@ export function DeviceSection({ session }: { session: Session }) {
       onBack={wide ? undefined : goUp}
     >
       {(page === "name" || page === "serial") && restore}
-      <PageContent page={page} session={session} name={name} onName={setName} />
+      <PageContent page={page} session={session} name={name} onName={setName} battery={battery} />
     </Subpage>
   );
-  if (!wide && content) return content;
-
-  const list = (
-    <div className="grid min-w-0 gap-3 sm:gap-4">
-      <DeviceHeader session={session} />
-      {!wide && restore}
-      <PageList session={session} name={name} current={wide ? page : null} />
-    </div>
-  );
-  if (!wide) return list;
+  // The same places for both widths: a tablet that is turned keeps what was typed on the page.
   return (
-    <div className="grid grid-cols-[minmax(300px,360px)_minmax(0,720px)] items-start gap-8">
-      {/* Only where the whole list fits: a pinned list that is cut off could not be scrolled. */}
-      <div className="top-24 [@media(min-height:1120px)]:sticky">{list}</div>
+    <div className={cx("grid", wide ? "grid-cols-[minmax(300px,360px)_minmax(0,720px)] items-start gap-8" : "grid-cols-1")}>
+      {(wide || !page) && (
+        // Pinned only where the whole list fits: cut off, the rest could not be scrolled to.
+        <div className={cx("grid min-w-0 gap-3 sm:gap-4", wide && "top-24 [@media(min-height:1120px)]:sticky")}>
+          <DeviceHeader session={session} />
+          {!wide && restore}
+          <PageList session={session} name={name} battery={battery} current={wide ? page : null} />
+        </div>
+      )}
       {content}
     </div>
   );
@@ -95,13 +95,22 @@ function DeviceHeader({ session }: { session: Session }) {
   );
 }
 
-function PageList({ session, name, current }: { session: Session; name: string | null; current: DevicePageId | null }) {
+function PageList({
+  session,
+  name,
+  battery: { estimate, charging },
+  current,
+}: {
+  session: Session;
+  name: string | null;
+  battery: SessionBattery;
+  current: DevicePageId | null;
+}) {
   const { setTab, disconnect, fotaLock } = useSession();
   const { t } = useI18n();
   const identityCheck = useIdentityCheck(session.id);
   const checkup = useCheckupState(session);
   const verdict = useCheckup(session);
-  const { estimate, charging } = useSessionBattery(session);
   const duration = useFormatDuration();
   /** What is worth seeing before the page is opened. */
   const state: Partial<Record<DevicePageId, string>> = {
@@ -154,11 +163,13 @@ function PageContent({
   session,
   name,
   onName,
+  battery,
 }: {
   page: DevicePageId;
   session: Session;
   name: string | null;
   onName: (name: string) => void;
+  battery: SessionBattery;
 }) {
   switch (page) {
     case "name":
@@ -170,11 +181,11 @@ function PageContent({
       return session.chipset === "yfy" && project ? <IPhoneIdentityCard session={session} project={project} /> : null;
     }
     case "check":
-      return <CheckupPage session={session} />;
+      return <CheckupPage session={session} points={battery.points} />;
     case "backup":
       return <SettingsBackupCard />;
     case "battery":
-      return <BatteryPage session={session} />;
+      return <BatteryPage session={session} battery={battery} />;
     case "card":
       return <QcCard session={session} />;
     case "supports":

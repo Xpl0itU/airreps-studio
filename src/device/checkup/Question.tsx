@@ -37,19 +37,29 @@ export function Question({
   const headsetSwap = facts.headset && step === "swap";
   const body = headsetSwap
     ? "check.q.swapHeadsetBody"
-    : ((step === "phone-balance" && PHONE_BALANCE_HELP[host.os]) || view.body);
+    : ((step === "phone-balance" && PHONE_BALANCE_HELP[host.os]) || (!facts.tips && view.noTips) || view.body);
   const options = view.options as Record<string, MessageKey>;
   const heading = useStartHere();
   // Answering a question about a sound nobody played would only look like a test.
   const [ready, setReady] = useState(!view.sound && step !== "noise");
   const [looking, setLooking] = useState(false);
   const [stillGone, setStillGone] = useState(false);
+  const open = useRef(false);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
 
   const answer = async (value: string) => {
+    if (looking) return;
     if (step !== "partner-case" || value !== "back") return onAnswer(value);
     // Studio can see this one for itself.
     setLooking(true);
     const both = await readLink(session);
+    // Skipped or left while it looked: then this is no answer any more.
+    if (!open.current) return;
     setLooking(false);
     if (both) onAnswer(value);
     else setStillGone(true);
@@ -86,8 +96,10 @@ export function Question({
           <button
             key={value}
             type="button"
-            className="flex min-h-12 items-center gap-3 rounded-[14px] border border-line-strong bg-raised px-4 py-2.5 text-start text-[15px] leading-snug text-ink transition-colors hover:bg-white/[0.07] disabled:opacity-45"
-            disabled={!ready || looking}
+            className="flex min-h-12 items-center gap-3 rounded-[14px] border border-line-strong bg-raised px-4 py-2.5 text-start text-[15px] leading-snug text-ink transition-colors hover:bg-white/[0.07] disabled:opacity-45 aria-disabled:opacity-45"
+            disabled={!ready}
+            // Only dimmed while it looks: a disabled button would lose the keyboard focus.
+            aria-disabled={looking || undefined}
             onClick={() => void answer(value)}
           >
             {looking && value === "back" && <Spinner size={16} />}
@@ -113,10 +125,14 @@ export function Question({
   );
 }
 
+/** The second tap of a double tap would stop the sound before anybody heard it. */
+const STOP_AFTER_MS = 500;
+
 /** Plays a test sound through whatever this phone or computer plays to. */
 function SoundButton({ sound, onPlayed }: { sound: SoundId; onPlayed: () => void }) {
   const { t } = useI18n();
   const bench = useRef<AudioBench | null>(null);
+  const startedAt = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(
@@ -128,13 +144,17 @@ function SoundButton({ sound, onPlayed }: { sound: SoundId; onPlayed: () => void
   );
 
   const toggle = () => {
-    if (playing) return bench.current?.stop();
+    if (playing) {
+      if (performance.now() - startedAt.current > STOP_AFTER_MS) bench.current?.stop();
+      return;
+    }
     try {
       if (!bench.current) {
         bench.current = new AudioBench({ browserEqEnabled: false });
         bench.current.subscribe((snap) => setPlaying(snap.mode !== "idle"));
       }
       SOUNDS[sound](bench.current);
+      startedAt.current = performance.now();
       onPlayed();
     } catch {
       setFailed(true);
@@ -177,9 +197,10 @@ function NoiseCompare({ session, onReady }: { session: Session; onReady: () => v
   const [busy, setBusy] = useState(false);
 
   const switchTo = async (mode: "on" | "off") => {
+    if (busy) return;
     setBusy(true);
     const ok = await act("check", async () => {
-      await noise[mode]();
+      await noise.to(mode);
       return true;
     }, { errorTitle: t("check.fixFailed") });
     setBusy(false);
@@ -190,13 +211,10 @@ function NoiseCompare({ session, onReady }: { session: Session; onReady: () => v
     if (next.length === 2) onReady();
   };
 
-  const restore = useRef<() => void>(() => {});
-  restore.current = () => {
-    if (tried.length > 0) {
-      noise.restore?.().catch(() => toast({ tone: "warning", title: t("check.restoreFailed"), body: t("check.restoreFailedBody") }));
-    }
-  };
-  useEffect(() => () => restore.current(), []);
+  const notRestored = useRef(() => {});
+  notRestored.current = () => toast({ tone: "warning", title: t("check.restoreFailed"), body: t("check.restoreFailedBody") });
+  // Also when a switch still runs or just failed: nobody may be left without their own mode.
+  useEffect(() => () => void noise.leave().catch(() => notRestored.current()), [noise]);
 
   return (
     <div className="mt-4">
@@ -206,9 +224,9 @@ function NoiseCompare({ session, onReady }: { session: Session; onReady: () => v
             key={mode}
             type="button"
             aria-pressed={now === mode}
-            disabled={busy}
+            aria-disabled={busy || undefined}
             className={cx(
-              "grid min-h-18 place-items-center content-center gap-1.5 rounded-[16px] border px-2 py-3 text-[14px] leading-tight font-medium transition-colors",
+              "grid min-h-18 place-items-center content-center gap-1.5 rounded-[16px] border px-2 py-3 text-[14px] leading-tight font-medium transition-[background-color,border-color,opacity] aria-disabled:opacity-60",
               now === mode ? "border-coral/60 bg-coral/12 text-ink" : "border-line-strong bg-well text-ink-2 hover:bg-white/[0.05]",
             )}
             onClick={() => void switchTo(mode)}
@@ -220,7 +238,7 @@ function NoiseCompare({ session, onReady }: { session: Session; onReady: () => v
       </div>
       <p className="mt-2.5 flex gap-2 text-[13px] leading-snug text-ink-3">
         <Undo2 size={14} aria-hidden className="mt-0.5 flex-none" />
-        {t(noise.restore ? "check.noiseRestore" : "check.noiseStays")}
+        {t(noise.restores ? "check.noiseRestore" : "check.noiseStays")}
       </p>
     </div>
   );

@@ -9,7 +9,7 @@ import type { DrainComparison } from "../../lib/batteryHistory";
  * could not be read or ruled out, the answer is "not clear", never "broken".
  */
 export type Problem = "quiet" | "noise" | "drops" | "taps" | "battery" | "all";
-export const PROBLEMS: readonly Problem[] = ["quiet", "noise", "drops", "taps", "battery", "all"];
+const PROBLEMS: readonly Problem[] = ["quiet", "noise", "drops", "taps", "battery", "all"];
 
 export type Side = "left" | "right";
 const other = (side: Side): Side => (side === "left" ? "right" : "left");
@@ -19,6 +19,8 @@ const SIDE_OF: Record<"l" | "r", Side> = { l: "left", r: "right" };
 export interface Facts {
   /** Headphones: one unit, so nothing to compare, swap or put in a case. */
   headset: boolean;
+  /** Silicone tips, which seal the ear and come off for cleaning. Open earbuds have none. */
+  tips: boolean;
   bothReachable: boolean | null;
   /** The same firmware on both earbuds. */
   sidesMatch: boolean | null;
@@ -80,7 +82,8 @@ export type FindingId =
   | "partner-back" | "charge-first" | "swapped" | "fit" | "phone-balance" | "cleaned" | "volume"
   | "tips" | "restarted" | "phone" | "paired-again" | "contacts"
   | "no-sound" | "balance-unknown" | "noise-both" | "taps-both" | "taps-unknown" | "drops-both"
-  | "drops-unknown" | "drops-other" | "battery-short" | "drain-even" | "drain-uneven" | "not-tested"
+  | "drops-unknown" | "drops-other" | "battery-short" | "drain-even" | "drain-uneven"
+  | "partner-open" | "unfinished-side" | "unfinished" | "not-tested"
   | "fine";
 
 const KINDS: Record<VerdictKind, readonly FindingId[]> = {
@@ -96,10 +99,13 @@ const KINDS: Record<VerdictKind, readonly FindingId[]> = {
   ],
   unsure: [
     "no-sound", "balance-unknown", "noise-both", "taps-both", "taps-unknown", "drops-both",
-    "drops-unknown", "drops-other", "battery-short", "drain-even", "drain-uneven", "not-tested",
+    "drops-unknown", "drops-other", "battery-short", "drain-even", "drain-uneven",
+    "partner-open", "unfinished-side", "unfinished", "not-tested",
   ],
   fine: ["fine"],
 };
+/** Verdicts that say what is still to be tested. A newer version does not answer that. */
+const OPEN_ENDS: readonly FindingId[] = ["partner-open", "unfinished-side", "unfinished", "not-tested"];
 const KIND_OF = new Map(
   (Object.entries(KINDS) as Array<[VerdictKind, readonly FindingId[]]>).flatMap(([kind, ids]) =>
     ids.map((id) => [id, kind] as const),
@@ -137,16 +143,21 @@ type Part = (c: Reader) => Outcome;
 class Reader {
   readonly facts: Facts;
   readonly everything: boolean;
+  readonly dismissed: readonly FindingId[];
+  /** How many answers were used so far: a part that asked nothing also tested nothing. */
+  used = 0;
   private readonly given: Map<StepId, string>;
-  constructor({ facts, problem, answers }: Case) {
+  constructor({ facts, problem, answers, dismissed }: Case) {
     this.facts = facts;
     this.everything = problem === "all";
+    this.dismissed = dismissed;
     this.given = new Map(answers);
   }
   answer<S extends StepId>(step: S): AnswerTo<S> {
     const value = this.given.get(step);
     if (value === undefined) throw new Open(step);
     if (value === SKIP) throw new Skipped();
+    this.used++;
     return value as AnswerTo<S>;
   }
 }
@@ -165,11 +176,27 @@ function run(part: Part, reader: Reader): Outcome {
   }
 }
 
+/**
+ * For the questions after a fault was noticed. Skipping one leaves the cause open, and the
+ * fault stays in the result: it must never turn into "nothing wrong found".
+ */
+function explain(noticed: Finding, questions: () => Outcome): Outcome {
+  try {
+    return questions();
+  } catch (e) {
+    if (e instanceof Skipped) return { found: noticed };
+    throw e;
+  }
+}
+const unfinished = (side: Side | null) => (side ? finding("unfinished-side", side) : finding("unfinished"));
+
 /** An earbud that does not answer is usually asleep or empty. That comes before "broken". */
 const partner: Part = (c) => {
   if (c.facts.headset || c.facts.bothReachable !== false) return "ok";
-  if (c.answer("partner-case") === "back") return { found: finding("partner-back") };
-  return { found: c.answer("partner-charge") === "not-yet" ? finding("charge-first") : finding("partner-gone") };
+  return explain(finding("partner-open"), () => {
+    if (c.answer("partner-case") === "back") return { found: finding("partner-back") };
+    return { found: c.answer("partner-charge") === "not-yet" ? finding("charge-first") : finding("partner-gone") };
+  });
 };
 
 /** Stops when the test sounds do not come out of the earbuds: nothing heard would mean nothing. */
@@ -182,9 +209,9 @@ const sound: Part = (c) => {
   if (heard === "swapped") return { found: finding("swapped") };
   if (heard === "both") {
     const louder = c.answer("balance");
-    return louder === "same" ? "ok" : quietSide(c, other(louder));
+    return louder === "same" ? "ok" : explain(unfinished(other(louder)), () => quietSide(c, other(louder)));
   }
-  return silentSide(c, other(heard));
+  return explain(unfinished(other(heard)), () => silentSide(c, other(heard)));
 };
 
 function silentSide(c: Reader, side: Side): Outcome {
@@ -218,11 +245,13 @@ const sweep: Part = (c) => {
   if (heard === "smooth") return "ok";
   if (heard === "both") return { found: finding("volume") };
   if (c.facts.headset) return { found: finding("rattle", heard) };
-  return { found: c.answer("clean-rattle") === "better" ? finding("cleaned") : finding("rattle", heard) };
+  return explain(unfinished(heard), () => ({
+    found: c.answer("clean-rattle") === "better" ? finding("cleaned") : finding("rattle", heard),
+  }));
 };
 
 const seal: Part = (c) => {
-  if (c.facts.headset) return "ok";
+  if (!c.facts.tips) return "ok";
   if (!audible(c)) return "untested";
   return c.answer("seal") === "stronger" ? { found: finding("tips") } : "ok";
 };
@@ -232,44 +261,63 @@ const noise: Part = (c) => {
   const works = c.answer("noise");
   if (works === "both") return "ok";
   if (works === "none") {
-    const fit = seal(c);
-    return typeof fit === "object" ? fit : { found: finding("noise-both") };
+    return explain(unfinished(null), () => {
+      const fit = seal(c);
+      return typeof fit === "object" ? fit : { found: finding("noise-both") };
+    });
   }
-  if (c.facts.headset) return { found: finding("noise-side", other(works)) };
-  return { found: c.answer("clean-noise") === "better" ? finding("cleaned") : finding("noise-side", other(works)) };
+  const deaf = other(works);
+  if (c.facts.headset) return { found: finding("noise-side", deaf) };
+  return explain(unfinished(deaf), () => ({
+    found: c.answer("clean-noise") === "better" ? finding("cleaned") : finding("noise-side", deaf),
+  }));
 };
 
-const sideSetting = (c: Facts, sides: Side[]): Finding | null => {
-  for (const [id, state] of [["tap-off", c.tapOff], ["press-low", c.pressLow]] as const) {
+/** The settings that make a tap do nothing, on these sides. */
+const sideSettings = ({ tapOff, pressLow }: Facts, sides: Side[]): Finding[] =>
+  ([["tap-off", tapOff], ["press-low", pressLow]] as const).flatMap(([id, state]) => {
     const hit = sides.filter((side) => state[side] === true);
-    if (hit.length) return finding(id, hit.length === 2 ? "both" : hit[0]);
-  }
-  return null;
-};
+    return hit.length > 0 ? [finding(id, hit.length === 2 ? "both" : hit[0])] : [];
+  });
+
+const BOTH_SIDES: Side[] = ["left", "right"];
 
 const taps: Part = (c) => {
   if (c.facts.headset) return "ok";
   const first = c.answer("taps");
   if (first === "both") return "ok";
-  const cause = sideSetting(c.facts, first === "none" ? ["left", "right"] : [other(first)]);
+  const dead = first === "none" ? BOTH_SIDES : [other(first)];
+  const cause = sideSettings(c.facts, dead).find(({ id }) => !c.dismissed.includes(id));
   if (cause) return { found: cause };
+  return explain(unfinished(first === "none" ? null : dead[0]), () => tapsAfterRest(c));
+};
+
+function tapsAfterRest(c: Reader): Outcome {
   const again = c.answer("taps-again");
   if (again === "both") return { found: finding("restarted") };
+  // The owner looked past this setting, but it still explains the side that stays dead.
+  const [setting] = sideSettings(c.facts, again === "none" ? BOTH_SIDES : [other(again)]);
+  if (setting) return { found: setting };
   if (again === "none") return { found: finding("taps-both") };
   const dead = other(again);
   // A tap that is switched off feels just like a broken one.
   return { found: c.facts.tapOff[dead] === false ? finding("taps-side", dead) : finding("taps-unknown", dead) };
-};
+}
 
 const drops: Part = (c) => {
   const what = c.answer("drops");
-  if (what === "pauses") return { found: finding(c.facts.inEar ? "in-ear" : "drops-other") };
-  if (what === "quieter") return { found: finding(c.facts.quietWhenTalking ? "talking" : "drops-other") };
-  const elsewhere = c.answer("other-phone");
-  if (elsewhere === "no") return { found: finding("phone") };
-  if (elsewhere === "unknown") return { found: finding("drops-unknown") };
-  if (c.answer("pair-again") === "better") return { found: finding("paired-again") };
-  return { found: what === "both" ? finding("drops-both") : finding("drops-side", what) };
+  const setting = (id: FindingId, on: boolean | null) => ({
+    found: finding(on && !c.dismissed.includes(id) ? id : "drops-other"),
+  });
+  if (what === "pauses") return setting("in-ear", c.facts.inEar);
+  if (what === "quieter") return setting("talking", c.facts.quietWhenTalking);
+  return explain(unfinished(what === "both" ? null : what), () => {
+    const elsewhere = c.answer("other-phone");
+    if (elsewhere === "no") return { found: finding("phone") };
+    if (elsewhere === "unknown") return { found: finding("drops-unknown") };
+    if (c.answer("pair-again") === "better") return { found: finding("paired-again") };
+    return { found: what === "both" ? finding("drops-both") : finding("drops-side", what) };
+  });
 };
 
 const battery: Part = (c) => {
@@ -280,7 +328,10 @@ const battery: Part = (c) => {
     const full = c.answer("charge");
     if (full === "unknown") return { found: finding("charge-first") };
     if (full !== "both") {
-      return { found: c.answer("contacts") === "better" ? finding("contacts") : finding("charge-side", other(full)) };
+      const flat = other(full);
+      return explain(unfinished(flat), () => ({
+        found: c.answer("contacts") === "better" ? finding("contacts") : finding("charge-side", flat),
+      }));
     }
   }
   const empties = c.answer("runtime");
@@ -307,8 +358,7 @@ export function readableCauses({ problem, facts }: Pick<Case, "problem" | "facts
   if (facts.sidesMatch === false && problem !== "battery") found.push(finding("sides-differ"));
   if (facts.spatialFixed && (problem === "quiet" || problem === "all")) found.push(finding("spatial-fixed"));
   if (facts.noiseOff && problem === "noise") found.push(finding("noise-off"));
-  const side = problem === "taps" ? sideSetting(facts, ["left", "right"]) : null;
-  if (side) found.push(side);
+  if (problem === "taps") found.push(...sideSettings(facts, BOTH_SIDES));
   return found;
 }
 
@@ -320,13 +370,15 @@ export function evaluate(c: Case): { ask: StepId } | { result: Result } {
   const open = causes.filter(({ id }) => !c.dismissed.includes(id));
   const found: Finding[] = everything ? [...open] : open.slice(0, 1);
   let untested = false;
+  let passed = false;
 
   if (everything || found.length === 0) {
     const reader = new Reader(c);
     for (const part of PARTS[c.problem]) {
+      const before = reader.used;
       const outcome = run(part, reader);
-      if (outcome === "ok") continue;
-      if (outcome === "untested") untested = true;
+      if (outcome === "ok") passed ||= reader.used > before;
+      else if (outcome === "untested") untested = true;
       else if ("ask" in outcome) return outcome;
       else {
         found.push(outcome.found);
@@ -339,10 +391,11 @@ export function evaluate(c: Case): { ask: StepId } | { result: Result } {
   const unique = found.filter((f, i) => found.findIndex(({ id, side }) => id === f.id && side === f.side) === i);
   unique.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   if (unique.length === 0) {
-    unique.push(finding(c.answers.some(([, value]) => value !== SKIP) ? "fine" : "not-tested"));
+    // Whoever came with a problem gets no "fine" as long as a question about it is open.
+    unique.push(finding(passed && (everything || !untested) ? "fine" : "not-tested"));
   }
   // An old version is never the first suspect, but worth a try when there is no other.
-  if (c.facts.firmwareOld && unique[0].kind === "unsure" && unique[0].id !== "not-tested") {
+  if (c.facts.firmwareOld && unique[0].kind === "unsure" && !OPEN_ENDS.includes(unique[0].id)) {
     unique.unshift(finding("firmware-old"));
   }
   const [verdict, ...rest] = unique;

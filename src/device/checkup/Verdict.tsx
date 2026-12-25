@@ -18,10 +18,20 @@ import { useI18n, type MessageKey } from "../../i18n";
 import type { TabId } from "../../navigation";
 import { useSession, type Session } from "../../session";
 import { cx } from "../../util";
-import { useFix } from "./changes";
-import { ASK_SELLER, findingText, KIND_LABEL, SETTING_VIEW } from "./findings";
+import { ChangedList } from "./ChangedList";
+import type { Changes } from "./changes";
+import { ASK_SELLER, findingText, KIND_LABEL } from "./findings";
 import { SOURCE_LABEL, testedRows } from "./report";
-import { readableCauses, type Case, type Facts, type Finding, type FindingId, type Result, type VerdictKind } from "./rules";
+import {
+  readableCauses,
+  type Case,
+  type Facts,
+  type Finding,
+  type FindingId,
+  type Result,
+  type Side,
+  type VerdictKind,
+} from "./rules";
 import { SellerCardPanel } from "./SellerCardPanel";
 import { clearCheckup, updateCheckup, type Changed, type Checkup } from "./store";
 import { useStartHere } from "./useStartHere";
@@ -43,22 +53,23 @@ const NEXT: Partial<Record<FindingId, { icon: IconType; label: MessageKey; to: [
   "drain-uneven": { icon: History, label: "device.battery.title", to: ["identity", "battery"] },
 };
 
-/** The facts once a setting is changed, so the check goes on without finding it again. */
-function factsAfter(facts: Facts, { id }: Finding): Facts {
-  const none = { left: false, right: false };
+/** The facts once a setting is changed or put back, so the check goes on without another read. */
+function factsWith(facts: Facts, { id, side }: Finding, wrong: boolean): Facts {
+  const onSides = (state: Record<Side, boolean | null>) =>
+    side === "left" || side === "right" ? { ...state, [side]: wrong } : { left: wrong, right: wrong };
   switch (id) {
     case "spatial-fixed":
-      return { ...facts, spatialFixed: false };
+      return { ...facts, spatialFixed: wrong };
     case "noise-off":
-      return { ...facts, noiseOff: false };
+      return { ...facts, noiseOff: wrong };
     case "in-ear":
-      return { ...facts, inEar: false };
+      return { ...facts, inEar: wrong };
     case "talking":
-      return { ...facts, quietWhenTalking: false };
+      return { ...facts, quietWhenTalking: wrong };
     case "tap-off":
-      return { ...facts, tapOff: none };
+      return { ...facts, tapOff: onSides(facts.tapOff) };
     case "press-low":
-      return { ...facts, pressLow: none };
+      return { ...facts, pressLow: onSides(facts.pressLow) };
     default:
       return facts;
   }
@@ -69,44 +80,51 @@ export function Verdict({
   checkup,
   checked,
   result,
+  changes,
   onRestart,
 }: {
   session: Session;
   checkup: Checkup;
   checked: Case;
   result: Result;
+  changes: Changes;
   onRestart: () => void;
 }) {
   const { setTab, pending } = useSession();
   const { t } = useI18n();
-  const applyFix = useFix();
-  const heading = useStartHere();
   const { verdict, also } = result;
-  const { run, fixed, solved, answers, changed } = checkup;
-  const { headset } = checked.facts;
-  const words = findingText(verdict, headset, t);
+  const { run, fixed, solved, answers } = checkup;
+  const { changed } = changes;
+  const heading = useStartHere(`${fixed?.id}-${solved}`);
+  const words = findingText(verdict, checked.facts, t);
   const { icon: Icon, tone } = LOOK[verdict.kind];
   const next = NEXT[verdict.id];
-  // Something the reads alone explain comes before the questions. They are still there.
-  const early = checked.problem !== "all" && readableCauses(checked).some(({ id }) => id === verdict.id);
+  // Something the reads alone explain comes before the questions. They are still there, unless
+  // the owner looked past it already and the questions led back to it.
+  const early =
+    checked.problem !== "all" &&
+    !checked.dismissed.includes(verdict.id) &&
+    readableCauses(checked).some(({ id }) => id === verdict.id);
 
-  const fix = async (found: Finding, patch: Partial<Pick<Checkup, "fixed">>) => {
-    const done = await applyFix(found);
-    if (done) updateCheckup(run, { ...patch, changed: [...changed, done] });
-  };
   const putBack = async (change: Changed) => {
-    if (!(await change.undo())) return;
-    updateCheckup(run, { fixed: null, solved: false, changed: changed.filter((c) => c !== change) });
+    if (!(await changes.putBack(change))) return;
+    const { finding } = change;
+    updateCheckup(
+      run,
+      finding === fixed
+        ? { fixed: null, solved: false }
+        : // It was not the cause, so the check does not end at it a second time.
+          { facts: factsWith(checked.facts, finding, true), dismissed: [...checked.dismissed, finding.id] },
+    );
   };
   const goOn = () =>
     fixed
-      ? updateCheckup(run, { fixed: null, facts: factsAfter(checked.facts, fixed) })
+      ? updateCheckup(run, { fixed: null, facts: factsWith(checked.facts, fixed, false) })
       : updateCheckup(run, { dismissed: [...checked.dismissed, verdict.id] });
-  const isFixed = ({ finding }: Changed) => finding === fixed;
-  /** A change can only be taken back over the connection it was made on. */
-  const canUndo = (change: Changed) => change.sessionId === session.id;
-  const justNow = changed.filter(canUndo).find(isFixed);
-  const earlier = changed.filter((change) => canUndo(change) && !isFixed(change));
+  const fixVerdict = async () => {
+    if (await changes.fix(verdict)) updateCheckup(run, { fixed: verdict });
+  };
+  const justNow = changed.find(({ finding }) => finding === fixed);
   const others = also.filter(({ id }) => !changed.some(({ finding }) => finding.id === id));
 
   return (
@@ -129,7 +147,7 @@ export function Verdict({
 
         <div className="mt-5 flex flex-wrap gap-2 empty:hidden max-sm:flex-col">
           {verdict.kind === "setting" && !fixed && (
-            <Button variant="primary" icon={SlidersHorizontal} loading={pending.check} onClick={() => void fix(verdict, { fixed: verdict })}>
+            <Button variant="primary" icon={SlidersHorizontal} loading={pending.check} onClick={() => void fixVerdict()}>
               {t("check.fix")}
             </Button>
           )}
@@ -171,7 +189,7 @@ export function Verdict({
       </section>
 
       {(verdict.kind === "hardware" || ASK_SELLER.has(verdict.id)) && (
-        <SellerCardPanel session={session} checked={checked} result={result} at={checkup.at} />
+        <SellerCardPanel session={session} checked={checked} result={result} changed={changed} at={checkup.at} />
       )}
 
       {others.length > 0 && (
@@ -179,24 +197,20 @@ export function Verdict({
           <h2 className="mb-2.5 text-[15px] font-semibold">{t("check.also")}</h2>
           <ListCard>
             {others.map((found) => (
-              <AlsoRow key={found.id} found={found} headset={headset} onFix={() => void fix(found, {})} />
+              <AlsoRow
+                key={`${found.id}-${found.side}`}
+                found={found}
+                facts={checked.facts}
+                onFix={() => void changes.fix(found)}
+              />
             ))}
           </ListCard>
         </section>
       )}
 
-      {earlier.length > 0 && (
-        <section>
-          <h2 className="mb-2.5 text-[15px] font-semibold">{t("check.changedHere")}</h2>
-          <ListCard>
-            {earlier.map((change) => (
-              <ChangedRow key={change.finding.id} finding={change.finding} onUndo={() => void putBack(change)} />
-            ))}
-          </ListCard>
-        </section>
-      )}
+      <ChangedList changed={changed.filter((change) => change !== justNow)} onUndo={(change) => void putBack(change)} />
 
-      <TestedList session={session} checked={checked} result={result} />
+      <TestedList session={session} checked={checked} result={result} changed={changed} />
 
       <div className="flex flex-wrap gap-2">
         {answers.length > 0 && !fixed && (
@@ -213,9 +227,19 @@ export function Verdict({
 }
 
 /** Every read and answer behind the verdict. The seller's card shows the same, so there it starts closed. */
-function TestedList({ session, checked, result }: { session: Session; checked: Case; result: Result }) {
+function TestedList({
+  session,
+  checked,
+  result,
+  changed,
+}: {
+  session: Session;
+  checked: Case;
+  result: Result;
+  changed: readonly Changed[];
+}) {
   const { t } = useI18n();
-  const rows = testedRows(checked, session.chipset, t);
+  const rows = testedRows(checked, changed, session.chipset, t);
   return (
     <details className="card group" open={result.verdict.kind !== "hardware" && rows.length <= 10}>
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
@@ -250,10 +274,10 @@ function TestedList({ session, checked, result }: { session: Session; checked: C
 }
 
 /** Something else that turned up, with its button when it is a setting. */
-function AlsoRow({ found, headset, onFix }: { found: Finding; headset: boolean; onFix: () => void }) {
+function AlsoRow({ found, facts, onFix }: { found: Finding; facts: Facts; onFix: () => void }) {
   const { pending } = useSession();
   const { t } = useI18n();
-  const { title, body } = findingText(found, headset, t);
+  const { title, body } = findingText(found, facts, t);
   return (
     <div className="setting max-sm:flex-wrap">
       <div className="min-w-0 flex-1 max-sm:basis-full">
@@ -265,25 +289,6 @@ function AlsoRow({ found, headset, onFix }: { found: Finding; headset: boolean; 
           {t("check.fix")}
         </Button>
       )}
-    </div>
-  );
-}
-
-/** A setting this check changed. It may not have been the cause, so it can go back. */
-function ChangedRow({ finding, onUndo }: { finding: Finding; onUndo: () => void }) {
-  const { pending } = useSession();
-  const { t } = useI18n();
-  const view = SETTING_VIEW[finding.id];
-  if (!view) return null;
-  return (
-    <div className="setting">
-      <div className="min-w-0 flex-1">
-        <div className="text-[15px] leading-tight font-medium">{t(view.name)}</div>
-        <p className="mt-1 text-[13px] leading-snug text-ink-3">{t("check.nowValue", { value: t(view.now) })}</p>
-      </div>
-      <Button icon={Undo2} loading={pending.check} onClick={onUndo}>
-        {t("check.undo")}
-      </Button>
     </div>
   );
 }

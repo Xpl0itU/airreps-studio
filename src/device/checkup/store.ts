@@ -4,12 +4,12 @@ import type { Session } from "../../session";
 import type { ReadStage } from "./facts";
 import { evaluate, type Answers, type Facts, type Finding, type FindingId, type Problem, type Result } from "./rules";
 
-/** A setting the check changed, and the way back. */
+export type SettingValue = string | number | boolean | readonly number[];
+
+/** A setting the check changed, with the values it had before. */
 export interface Changed {
   finding: Finding;
-  /** The way back leads over the connection the change was made on. */
-  sessionId: number;
-  undo: () => Promise<boolean>;
+  before: readonly SettingValue[];
 }
 
 /**
@@ -33,14 +33,18 @@ export interface Checkup {
   /** The setting that was just changed, until the owner says whether it helped. */
   fixed: Finding | null;
   solved: boolean;
-  /** Everything the check changed on the earbuds and nobody put back. */
-  changed: readonly Changed[];
   /** When it was last worked on (epoch ms). */
   at: number;
 }
 
 let current: Checkup | null = null;
 let runs = 0;
+/**
+ * Everything the checks changed on each pair and nobody put back. It outlives the connection
+ * and the check: a setting that did not help can still go back after "Check again".
+ */
+const changes = new Map<string, readonly Changed[]>();
+const NONE: readonly Changed[] = [];
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {
@@ -50,9 +54,34 @@ function subscribe(listener: () => void) {
   };
 }
 
+function tellAll() {
+  for (const listener of listeners) listener();
+}
+
 function set(next: Checkup | null) {
   current = next;
-  for (const listener of listeners) listener();
+  tellAll();
+}
+
+const ownerOf = (session: Session) => stableDeviceKey(session) ?? `session-${session.id}`;
+const changesOf = (session: Session) => changes.get(ownerOf(session)) ?? NONE;
+
+/** One entry for each setting: made twice, the way back is to what it was before the last time. */
+export function keepChange(session: Session, change: Changed): void {
+  const { id, side } = change.finding;
+  const others = changesOf(session).filter(({ finding }) => finding.id !== id || finding.side !== side);
+  changes.set(ownerOf(session), [...others, change]);
+  tellAll();
+}
+
+export function dropChange(session: Session, change: Changed): void {
+  changes.set(ownerOf(session), changesOf(session).filter((c) => c !== change));
+  tellAll();
+}
+
+export function useKeptChanges(session: Session): readonly Changed[] {
+  const read = () => changesOf(session);
+  return useSyncExternalStore(subscribe, read, read);
 }
 
 export function startCheckup(session: Session, problem: Problem): Checkup {
@@ -67,7 +96,6 @@ export function startCheckup(session: Session, problem: Problem): Checkup {
     dismissed: [],
     fixed: null,
     solved: false,
-    changed: [],
     at: Date.now(),
   };
   set(next);
@@ -107,4 +135,11 @@ export function useCheckup(session: Session): Result | null {
   if (!state?.facts) return null;
   const next = evaluate({ ...state, facts: state.facts });
   return "result" in next ? next.result : null;
+}
+
+/** The whole check went through without a fault or a gap. Only then a quality card may say so. */
+export function usePassedEverything(session: Session): boolean {
+  const problem = useCheckupState(session)?.problem;
+  const result = useCheckup(session);
+  return problem === "all" && result?.verdict.kind === "fine" && !result.incomplete;
 }
