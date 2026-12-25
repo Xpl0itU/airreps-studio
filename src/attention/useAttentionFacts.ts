@@ -3,6 +3,7 @@ import { useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
 import { lacksPopup, useInstalledCheck } from "../firmware/installedCheck";
 import { useFlashRun } from "../firmware/run";
+import { useUnfinished } from "../firmware/secondEarbud";
 import { useSettingsOffer } from "../firmware/useSettingsOffer";
 import { useNewsForPair } from "../help/useNewsForPair";
 import type { HuilianExtraInfo } from "../lib/huilian";
@@ -29,15 +30,22 @@ function useHuilianStatus(): HuilianExtraInfo | null {
   return status;
 }
 
+const NOTHING_UNFINISHED: AttentionFacts["unfinished"] = { note: null, waits: false, onlyAsked: false };
+
 export function useAttentionFacts(): Omit<AttentionFacts, "putAway"> {
   const { session, fotaLock } = useSession();
+  const huilian = useHuilianStatus();
+  const unfinished = useUnfinished(session, huilian?.inOtaMode ?? null);
+  const run = useFlashRun();
   return {
     session,
     view: session && describeSession(session),
-    huilian: useHuilianStatus(),
+    huilian,
+    // An update that was put aside says all of it itself.
+    unfinished: run ? NOTHING_UNFINISHED : unfinished,
     // The same question `PostFlashRestore` asks, so this place is never taken by an empty note.
     settingsReset: useSettingsOffer() !== null,
-    updateWaits: useFlashRun()?.open === false,
+    updateWaits: run?.open === false,
     appleModeDismissed: useAppleModeHintDismissed(),
     lacksPopup: lacksPopup(session, useInstalledCheck(session)),
     testerBuild: usePendingTesterResult() !== null,

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { buildDemoFotaPackage } from "../src/demoFota";
+import { buildDemoBluetrumFot, buildDemoFotaPackage } from "../src/demoFota";
 import { buildDemoHrFotaPackage } from "../src/lib/hrFota";
 import { MESSAGES } from "../src/testing/messages";
 import "../src/testing/setup";
@@ -86,6 +86,12 @@ async function install(page: Page) {
   await layer(page).waitFor();
 }
 
+/** What a screen reader calls the update: the heading that is on screen. */
+async function expectNamedByHeading(page: Page) {
+  const heading = await layer(page).getByRole("heading", { level: 1 }).innerText();
+  await page.getByRole("dialog", { name: heading, exact: true }).waitFor();
+}
+
 /** Every picture on the update screen really is one. */
 const pictures = (page: Page) =>
   layer(page).evaluate((el) => [...el.querySelectorAll("img")].map((img) => img.complete && img.naturalWidth > 0));
@@ -132,6 +138,7 @@ describe("firmware update", () => {
     await reconnect(page);
     expect(await page.title()).not.toMatch(/%/);
     await page.getByRole("heading", { name: "Update finished" }).waitFor();
+    await expectNamedByHeading(page);
     await expectPlainScreen(page);
     expect(await noticed(page)).toEqual([]);
     await button(page, "Done").click();
@@ -194,6 +201,7 @@ describe("firmware update", () => {
     await button(page, "Stop the update").click();
     await layer(page, "failed").waitFor();
     await page.getByRole("heading", { name: "You stopped the update" }).waitFor();
+    await expectNamedByHeading(page);
     expect(await page.locator("[data-aftermath=old-version-runs]").isVisible()).toBe(true);
     await expectPlainScreen(page);
     // Put aside, the checks with their own button are there. The status page leads back as well.
@@ -212,6 +220,72 @@ describe("firmware update", () => {
     await layer(page).getByText("First earbud", { exact: true }).waitFor({ timeout: 40_000 });
     await layer(page).getByText(/^(About|Less than) .* left$/).waitFor({ timeout: 60_000 });
     expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
+  it.each([
+    ["a build from the list", "tb"],
+    ["a file of one's own", "huilian"],
+  ] as const)("goes on with %s after a look at Home", async (_, demo) => {
+    const { page, errors, close } = await open({ demo, ...PHONE });
+    if (demo === "tb") await button(page, "Get this update").click();
+    else await openDemoFile(page);
+    const install1 = page.getByRole("heading", { level: 1, name: /^Install / });
+    await install1.waitFor();
+    const name = await install1.innerText();
+    await install(page);
+    await written(page, 8);
+    await button(page, "Stop the update").click();
+    if (demo === "huilian") await button(page, "Stop anyway").click();
+    await layer(page, "failed").waitFor();
+    await button(page, "Close").click();
+    await page.locator("nav").getByRole("button", { name: "Home" }).last().click();
+    await page.locator("[data-attention=updateWaits]").getByRole("button", { name: "Open Firmware" }).click();
+    await nextTap(page);
+    await page.locator("[data-paused-update=failed]").getByRole("button", { name: "Continue" }).click();
+    await nextTap(page);
+    await layer(page, "failed").getByRole("button", { name: /^(Continue|Try again)$/ }).click();
+    // The same file, and not the page that this started from.
+    await install1.waitFor();
+    expect(await install1.innerText()).toBe(name);
+    await button(page, "Install now").waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
+  it.each([
+    [320, "en-US"],
+    [360, "zh-CN"],
+  ] as const)("fits the receipt on %i px, also with a long file name, in %s", async (width, locale) => {
+    const text = MESSAGES[locale === "zh-CN" ? "zh" : "en"];
+    const { page, close } = await open({ demo: "bluetrum", width, height: 740, touch: true, locale });
+    await button(page, new RegExp(text["fw.row.file"])).click();
+    await page.locator("main input[type=file]").setInputFiles({
+      name: "AirPods_Pro_3_SE_community_firmware_with_new_sounds_and_a_long_name.fot",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from(buildDemoBluetrumFot()),
+    });
+    await nextTap(page);
+    await button(page, text["fw.ready.checkNow"]).click();
+    for (const box of await page.locator("main input[type=checkbox]").all()) await box.check();
+    await expect.poll(() => button(page, text["fw.ready.install"]).isEnabled()).toBe(true);
+    await button(page, text["fw.ready.install"]).click();
+    await layer(page, "restarting").waitFor({ timeout: 60_000 });
+    await expectPlainScreen(page);
+    await button(page, text["common.connectAgain"]).click();
+    await layer(page, "back").waitFor({ timeout: 40_000 });
+    await expectPlainScreen(page);
+    // Every label stands on its own, in one piece, and ends before its value starts.
+    const rows = await layer(page).evaluate((el) =>
+      [...el.querySelectorAll("dt")].map((dt) => {
+        const range = document.createRange();
+        range.selectNodeContents(dt);
+        const value = dt.nextElementSibling!.getBoundingClientRect();
+        return { label: dt.textContent, room: value.left - range.getBoundingClientRect().right };
+      }),
+    );
+    expect(rows.length).toBeGreaterThan(0);
+    for (const { label, room } of rows) expect(room, String(label)).toBeGreaterThanOrEqual(0);
     await close();
   }, TIMEOUT);
 
@@ -253,7 +327,19 @@ describe("firmware update", () => {
     await button(page, "Close").click();
     // Remembered beyond the page: this earbud has to be finished.
     await page.reload();
-    await page.locator("[data-half-done=cut-off]").waitFor({ timeout: 20_000 });
+    const note = page.locator("[data-half-done=cut-off]");
+    await note.waitFor({ timeout: 20_000 });
+    // Put away for this visit. That this earbud must not go into the case is still known.
+    await note.getByRole("button", { name: MESSAGES.en["common.dismiss"] }).click();
+    expect(await note.count()).toBe(0);
+    await page.locator("nav").getByRole("button", { name: "Home" }).last().click();
+    await expect.poll(() => new URL(page.url()).searchParams.get("tab") ?? "home").toBe("home");
+    expect(await page.locator("[data-attention=unfinishedUpdate]").count()).toBe(0);
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("airreps.huilianUpdate")!));
+    expect(kept).toMatchObject([{ cutOff: "left" }]);
+    await page.reload();
+    await page.locator("[data-attention=unfinishedUpdate]").getByRole("button", { name: "Open Firmware" }).click();
+    await note.waitFor();
     expect(errors).toEqual([]);
     await close();
   }, TIMEOUT);

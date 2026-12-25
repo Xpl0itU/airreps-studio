@@ -7,6 +7,7 @@ import { useSession } from "../session";
 import { cx } from "../util";
 import { MaxCaseStep } from "./MaxCaseStep";
 import type { FlashRun, NextEarbud } from "./run";
+import { UpdateHeading } from "./UpdateHeading";
 import { useReconnect } from "./useReconnect";
 
 /** How long earbuds take to restart. The demo ones are only pretending. */
@@ -128,7 +129,7 @@ export function RestartScreen({
       <div className="grid justify-items-center gap-5 text-center">
         <Ring seconds={seconds} total={run.link.kind === "demo" ? DEMO_RESTART_MS : RESTART_MS} />
         <div role="status">
-          <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
+          <UpdateHeading>
             {/* Both titles take up their room, so the button below stays put when they change. */}
             <span className="grid">
               <span className="col-start-1 row-start-1">{t(titles[0])}</span>
@@ -136,8 +137,8 @@ export function RestartScreen({
                 {t(titles[1])}
               </span>
             </span>
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
+          </UpdateHeading>
+          <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2">
             {next
               ? t(NEXT[next])
               : t(run.result?.restartConfirmed ? "fw.restart.sent" : "fw.restart.unconfirmed", { name: run.build.name })}

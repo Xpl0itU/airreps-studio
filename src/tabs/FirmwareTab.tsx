@@ -21,7 +21,8 @@ import { clearRun, hideRun, isReturn, markBack, useFlashRun, waitsForVersion, ty
 import { StatusPage } from "../firmware/StatusPage";
 import { useFirmwareStatus } from "../firmware/summary";
 import { UpdateLayer } from "../firmware/UpdateLayer";
-import { PausedUpdate, SecondEarbudNote } from "../firmware/UpdateNotes";
+import { useUnfinished } from "../firmware/secondEarbud";
+import { EarbudWaits, PausedUpdate, SecondEarbudNote } from "../firmware/UpdateNotes";
 import { useI18n } from "../i18n";
 import { detectHostOs } from "../lib/connectGuidance";
 import { stableDeviceKey } from "../lib/deviceKey";
@@ -176,31 +177,48 @@ export function FirmwareTab() {
     clearRun();
     setTab("firmware");
   };
-  /** Back to the checks with the same file. A failure stays known until the next try. */
-  const again = () => {
-    if (run?.phase === "failed") {
-      hideRun();
-      // What the checks say is from before: an earbud that went missing still counts as there.
-      if (run.family === "yfy") tb.flasher.recheck?.();
-    } else clearRun();
-    ready();
-  };
-  /** The other earbud needs the very same file. */
-  const finishPair = () => {
-    const { halfDone } = huilian;
-    if (halfDone && huilian.flasher.chosen?.sha256 === halfDone.sha256) return ready();
-    const build = COMMUNITY_FIRMWARES.find((b) => b.id === halfDone?.entryId);
+  /** To the checks with this very file. One that is gone is downloaded, or chosen by the owner. */
+  const goOnWith = (file: { entryId: string | null; sha256: string } | null) => {
+    if (file && current?.chosen?.sha256 === file.sha256) return ready();
+    const build = COMMUNITY_FIRMWARES.find((b) => b.id === file?.entryId);
     if (build) choose(build);
     else open("file");
+  };
+  /** The other earbud needs the very same file. */
+  const finishPair = () => goOnWith(huilian.halfDone);
+  /** Back to the checks with the same file. A failure stays known until the next try. */
+  const again = () => {
+    if (!run) return;
+    if (run.phase === "failed") {
+      // What the checks say is from before: an earbud that went missing still counts as there.
+      // Bluetrum earbuds are only asked at the press of the button for it.
+      if (current && !current.rechecking && !bluetrum?.notAsked) current.recheck?.();
+      if (!run.failure?.sameSide) {
+        hideRun();
+        return goOnWith(run.build);
+      }
+      // It has the update, and the note says which one is next.
+      clearRun();
+      return finishPair();
+    }
+    clearRun();
+    goOnWith(run.build);
   };
 
   /** An update that was put aside: only the connection it was sent over takes it further. */
   const paused = run && !run.open ? run : null;
-  const half = run ? null : huilian.halfDone;
+  const { note, waits, onlyAsked } = useUnfinished(session, huilian.inOtaMode);
+  const half = run ? null : note;
   /** The page before an update has a way on of its own. */
   const getReady = section === "ready" && session !== null;
   // A file of one's own is not kept: on this page the owner chooses it again.
   const mustChoose = section === "file" && !half?.entryId && huilian.flasher.chosen?.sha256 !== half?.sha256;
+  /** Where the same version can come from when nobody noted which one it was. */
+  const ways = [
+    status?.builds.length ? { page: "versions", label: t("fw.row.all") } : null,
+    current?.maker ? { page: "server", label: t("fw.row.maker") } : null,
+    { page: "file", label: t("fw.row.file") },
+  ].flatMap((way) => (way && way.page !== section && offer ? [{ label: way.label, open: () => open(way.page) }] : []));
 
   const area = useRef<HTMLDivElement>(null);
   useKeepFocus("[data-firmware]");
@@ -310,8 +328,9 @@ export function FirmwareTab() {
         <IosNotice />
         {paused && !getReady && <PausedUpdate run={paused} />}
         {half && !getReady && (
-          <SecondEarbudNote note={half} locked={fotaLock} onFinish={mustChoose ? undefined : finishPair} />
+          <SecondEarbudNote note={half} waits={waits} locked={fotaLock} onFinish={mustChoose ? undefined : finishPair} />
         )}
+        {!run && !half && !getReady && (waits || onlyAsked) && <EarbudWaits onlyAsked={onlyAsked} ways={ways} />}
         {page()}
       </div>
       {run?.open && (
@@ -321,8 +340,9 @@ export function FirmwareTab() {
           reading={reading}
           onAgain={again}
           onAnyway={() => {
-            huilian.updateAgain();
             again();
+            // After that: choosing the file takes back what was said about the one before.
+            huilian.updateAgain();
           }}
           onOtherVersion={() => {
             clearRun();

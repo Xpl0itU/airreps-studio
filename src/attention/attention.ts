@@ -1,6 +1,7 @@
 import type { DeviceView } from "../deviceView";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import type { HuilianExtraInfo } from "../lib/huilian";
+import type { Unfinished } from "../firmware/secondEarbud";
 import { canRepairAppleModeOn } from "../lib/appleModeBuilds";
 import type { Session } from "../session";
 
@@ -8,6 +9,8 @@ import type { Session } from "../session";
 const ATTENTION_ORDER = [
   "updateWaits",
   "unfinishedUpdate",
+  "secondWaits",
+  "onlyAsked",
   "differentFirmware",
   "settingsReset",
   "earbudMissing",
@@ -23,7 +26,9 @@ export interface AttentionFacts {
   session: Session | null;
   view: DeviceView | null;
   /** What Huilian earbuds say about themselves; null until they have, and for other families. */
-  huilian: Pick<HuilianExtraInfo, "inOtaMode" | "versionMismatch" | "singleBudOnly"> | null;
+  huilian: Pick<HuilianExtraInfo, "versionMismatch" | "singleBudOnly"> | null;
+  /** Huilian: an update that is not finished on both earbuds, by a note or by the earbud itself. */
+  unfinished: Unfinished;
   /** An update set settings back, and the ones from before are at hand. */
   settingsReset: boolean;
   /** An update was put aside before the earbuds were back, or after it failed. */
@@ -53,12 +58,17 @@ function appleModeOff(session: Session, view: DeviceView): boolean {
 /** What to say now, in order. */
 export function attentionFor(facts: AttentionFacts): AttentionId[] {
   const { session, view, huilian, putAway } = facts;
+  const { note, waits, onlyAsked } = facts.unfinished;
+  const secondWaits = note !== null && !note.cutOff && !waits;
   if (facts.fotaLock) return [];
   const together = session && view ? earbudsTogether(session, view) : "unknown";
   const applies: Record<AttentionId, boolean> = {
     updateWaits: facts.updateWaits,
-    unfinishedUpdate: huilian?.inOtaMode === true,
-    differentFirmware: huilian?.versionMismatch === true,
+    unfinishedUpdate: waits || Boolean(note?.cutOff),
+    secondWaits,
+    onlyAsked,
+    // Until the second earbud had its turn, that is no surprise.
+    differentFirmware: huilian?.versionMismatch === true && !secondWaits,
     settingsReset: facts.settingsReset,
     earbudMissing:
       together === "left" ||

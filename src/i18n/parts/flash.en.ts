@@ -83,8 +83,6 @@ export const FLASH_EN = {
   "flash.installing.both":
     "Installing. The earbuds restart on their own. Keep them out of the case.",
   "flash.installing.headset": "Installing. The headset restarts on its own.",
-  "flash.installingFor":
-    "Installing for {seconds} s. The earbuds finish and restart on their own. Keep them out of the case.",
   "flash.done.both": "The earbuds accepted the update and restarted.",
   "flash.done.headset": "The headset accepted the update and restarted.",
   "flash.doneUnconfirmed.both":
@@ -154,7 +152,7 @@ export const FLASH_EN = {
   // Never started
   "flash.cancelledEarly": "The update was cancelled. Nothing was written.",
   "flash.needBoth":
-    "Both earbuds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
+    "Both earbuds must be connected. Take both out of the case, keep them close together and wait 10 seconds. Nothing was written.",
   "flash.needBoth.headset":
     "One side of the headset did not answer, and the update needs both. Nothing was written. Connect again and try again.",
   "flash.sideUnknown":
@@ -344,11 +342,11 @@ export const FLASH_EN = {
   "flash.hl.finishLow":
     "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case. The one whose update was interrupted may not start again after that. If you charge them, take both out afterwards, connect again and install the same file again. If that earbud no longer answers, report the problem.",
   "flash.hl.otherLow.left":
-    "The left earbud answered, but the interrupted update is on the right one. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, connect again and start again.",
+    "The left earbud answered, but the interrupted update is on the right one. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out and connect again. Once the right one is connected, take the left one out again and try again.",
   "flash.hl.otherLow.right":
-    "The right earbud answered, but the interrupted update is on the left one. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, connect again and start again.",
+    "The right earbud answered, but the interrupted update is on the left one. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out and connect again. Once the left one is connected, take the right one out again and try again.",
   "flash.hl.otherLow.connected":
-    "An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, connect again and start again.",
+    "An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out and connect again. Once the other one is connected, take the first one out again and try again.",
   "flash.hl.missing.left":
     "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
   "flash.hl.missing.right":

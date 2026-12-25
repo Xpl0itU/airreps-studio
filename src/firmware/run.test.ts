@@ -17,6 +17,7 @@ import {
   STEP,
   stopRun,
   unitsLeft,
+  type RunFailure,
   type RunStart,
 } from "./run";
 import { addSample, holdMinutes, minutesLeft, type RateSample, type TimeLeft } from "./timeLeft";
@@ -136,13 +137,21 @@ describe("whose restart it is", () => {
   });
 
   it("brings demo earbuds back with the new version where there is a demo of it", () => {
-    const after = (name: string, demoProfile: RunStart["link"]["demoProfile"], soundsOnly = false) =>
-      demoProfileAfter({ build: { ...start().build, name, soundsOnly }, link: { ...start().link, demoProfile } });
+    const after = (
+      name: string,
+      demoProfile: RunStart["link"]["demoProfile"],
+      soundsOnly = false,
+      failure: RunFailure | null = null,
+    ) =>
+      demoProfileAfter({ build: { ...start().build, name, soundsOnly }, link: { ...start().link, demoProfile }, failure });
     expect(after("ULTRA 1.7.0", "865.8")).toBe("865.10-ultra");
     expect(after("ULTRA 1.7.0", "705.59")).toBe("705.59-ultra");
     expect(after("865.10", "865.8")).toBe("865.8");
     expect(after("ULTRA 1.7.0", "865.8", true)).toBe("865.8");
     expect(after("ULTRA 1.7.0", "hr-v53")).toBe("hr-v53");
+    // Broken off before the install, or while nobody knows whether it happened.
+    expect(after("ULTRA 1.7.0", "865.8", false, { ...failure, aftermath: "old-version-runs" })).toBe("865.8");
+    expect(after("ULTRA 1.7.0", "865.8", false, { ...failure, aftermath: "unknown", maybe: result })).toBe("865.10-ultra");
   });
 });
 

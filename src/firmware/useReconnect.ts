@@ -3,8 +3,10 @@ import { useSession, type DemoProfile } from "../session";
 import type { FlashRun } from "./run";
 
 /** Demo earbuds "run" the new version afterwards where there is a demo of it. */
-export function demoProfileAfter(run: Pick<FlashRun, "build" | "link">): DemoProfile {
+export function demoProfileAfter(run: Pick<FlashRun, "build" | "link" | "failure">): DemoProfile {
   const before = run.link.demoProfile ?? "865.8";
+  // Broken off before it was installed: the old version still runs.
+  if (run.failure && !run.failure.maybe) return before;
   if (!run.build.name.startsWith("ULTRA") || run.build.soundsOnly) return before;
   if (before.startsWith("705.59")) return "705.59-ultra";
   return before.startsWith("865.") ? "865.10-ultra" : before;

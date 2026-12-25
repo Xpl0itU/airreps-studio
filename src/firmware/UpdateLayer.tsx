@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useDialog } from "../components/useDialog";
 import { useKeepFocus } from "../controls/keepFocus";
-import { useI18n } from "../i18n";
 import type { Session } from "../session";
 import { FailedScreen } from "./FailedScreen";
 import "./firmware.css";
@@ -9,6 +8,7 @@ import { InstallingScreen } from "./InstallingScreen";
 import { ReceiptScreen } from "./ReceiptScreen";
 import { RestartScreen } from "./RestartScreen";
 import { hideRun, type FlashRun } from "./run";
+import { UPDATE_HEADING } from "./UpdateHeading";
 
 /**
  * An update has the whole screen, from the first page to the receipt. While firmware is
@@ -41,7 +41,6 @@ export function UpdateLayer({
   onDevice: () => void;
   onDone: () => void;
 }) {
-  const { t } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
   const { phase } = run;
   const close = () => {
@@ -64,7 +63,7 @@ export function UpdateLayer({
       tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label={t("fw.install.title", { name: run.build.name })}
+      aria-labelledby={UPDATE_HEADING}
       data-update={phase}
       className="update-layer scroll-thin outline-none"
     >

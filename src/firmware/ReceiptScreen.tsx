@@ -15,6 +15,7 @@ import { canCheckInstalled, runInstalledCheck, useInstalledCheck } from "./insta
 import { MaxCaseStep } from "./MaxCaseStep";
 import { judgeUpdate, type Verdict } from "./receipt";
 import type { FlashRun, NextEarbud } from "./run";
+import { UpdateHeading } from "./UpdateHeading";
 import { useHrRestore } from "./useHrRestore";
 import { GROUP_LABEL, useSettingsOffer } from "./useSettingsOffer";
 
@@ -40,6 +41,9 @@ const TONE = {
   warn: "bg-warn/20 text-warn",
 };
 
+/** The name of a file of one's own can be one long word. */
+const ABOUT = "mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2";
+
 function Mark({ tone }: { tone: keyof typeof TONE }) {
   return (
     <span className={`grid size-[76px] place-items-center rounded-full ${TONE[tone]}`} aria-hidden>
@@ -57,11 +61,11 @@ function Mark({ tone }: { tone: keyof typeof TONE }) {
 function Row({ label, sub, children }: { label: string; sub?: string; children: ReactNode }) {
   return (
     <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
-      <dt className="min-w-0 text-[14px] text-ink">
+      <dt className="text-[14px] break-keep text-ink">
         {label}
-        {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{sub}</span>}
+        {sub && <span className="mt-0.5 block text-[13px] leading-snug break-normal text-ink-3">{sub}</span>}
       </dt>
-      <dd className="min-w-0 text-end text-[14px] text-ink-2">{children}</dd>
+      <dd className="min-w-0 text-end text-[14px] [overflow-wrap:anywhere] text-ink-2">{children}</dd>
     </div>
   );
 }
@@ -95,6 +99,7 @@ function SidesRow({ session }: { session: Session }) {
   const match = check?.result?.partnerMatchesAgent;
   return (
     <Row label={t("fw.receipt.sides")}>
+      {/* There from the start: only what appears inside it is read out. */}
       <span role="status" className="flex items-center justify-end gap-2">
         {check?.running ? (
           <>
@@ -107,14 +112,15 @@ function SidesRow({ session }: { session: Session }) {
           </>
         ) : match === false ? (
           <span className="text-warn">{t("fw.receipt.sidesNo")}</span>
-        ) : check ? (
-          <span>{check.error ? textOf(t, check.error) : t("fw.receipt.sidesUnknown")}</span>
         ) : (
-          <Button size="sm" onClick={() => void runInstalledCheck(session)}>
-            {t("fw.receipt.check")}
-          </Button>
+          check && <span>{check.error ? textOf(t, check.error) : t("fw.receipt.sidesUnknown")}</span>
         )}
       </span>
+      {!check && (
+        <Button size="sm" onClick={() => void runInstalledCheck(session)}>
+          {t("fw.receipt.check")}
+        </Button>
+      )}
     </Row>
   );
 }
@@ -198,10 +204,8 @@ export function ReceiptScreen({
         <div className="grid justify-items-center gap-5 text-center">
           <Mark tone="good" />
           <div>
-            <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
-              {t("fw.second.title")}
-            </h1>
-            <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
+            <UpdateHeading>{t("fw.second.title")}</UpdateHeading>
+            <p className={ABOUT}>
               {t(NEXT[next].body, params)}
             </p>
           </div>
@@ -224,16 +228,14 @@ export function ReceiptScreen({
     <div className="grid gap-5">
       <div className="grid justify-items-center gap-5 text-center">
         <Mark tone={tone} />
-        <div role="status">
-          <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
-            {t(title)}
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">{t(body, params)}</p>
-          {verdict === "same-number" && (run.build.newSounds || (canCompare && !compared)) && (
-            <p className="mx-auto mt-2 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
-              {t(run.build.newSounds ? "fw.receipt.listen" : "fw.receipt.compare")}
-            </p>
-          )}
+        <div>
+          <UpdateHeading>{t(title)}</UpdateHeading>
+          <div role="status">
+            <p className={ABOUT}>{t(body, params)}</p>
+            {verdict === "same-number" && (run.build.newSounds || (canCompare && !compared)) && (
+              <p className={ABOUT}>{t(run.build.newSounds ? "fw.receipt.listen" : "fw.receipt.compare")}</p>
+            )}
+          </div>
         </div>
       </div>
       <dl className="card divide-y divide-line px-4">

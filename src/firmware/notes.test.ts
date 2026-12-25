@@ -12,8 +12,11 @@ import {
   forgetAsked,
   isOtherPair,
   maybeCutOff,
+  matchOf,
   nextEarbud,
+  notesFor,
   NOTHING,
+  pairStatus,
   parseNotes,
   rememberAsked,
   replaceNote,
@@ -23,6 +26,7 @@ import {
   type HalfDone,
   type PairId,
 } from "./secondEarbud";
+import { huilianWaits } from "../lib/huilianFota";
 import { pausedUpdateText } from "./pausedUpdate";
 import type { RunFailure, WhichEarbud } from "./run";
 import { firstLook, settingsOffer } from "./settingsOffer";
@@ -102,6 +106,12 @@ describe("an update that was put aside", () => {
       expect(text({ aftermath })).toEqual({ title: "fw.fail.title", body: "fw.paused.failedBody" });
     }
     expect(text({ aftermath: "unknown" }).body).toBe("fw.fail.unknown");
+  });
+
+  it("asks for the other earbud when the same one answered twice: that one has the update", () => {
+    const same = (sameSide: RunFailure["sameSide"]) => text({ aftermath: "update-mode", sameSide });
+    expect(same("left")).toEqual({ title: "fw.second.rightWaits", body: "fw.fail.sameLeft" });
+    expect(same("right")).toEqual({ title: "fw.second.leftWaits", body: "fw.fail.sameRight" });
   });
 });
 
@@ -259,6 +269,46 @@ describe("the earbud that still waits for its turn", () => {
     expect(stored()).toMatchObject([third, { cutOff: "both" }]);
     replaceNote(third, null);
     expect(stored().map((n) => n.cutOff)).toEqual(["both"]);
+  });
+});
+
+describe("demo earbuds", () => {
+  it("leave no trace on real ones, and none of theirs", () => {
+    const at = Date.now();
+    const demo = { key: "demo-huilian-default", product: "H2S Ultra" };
+    const real = { key: null, product: "H2S Ultra" };
+    const note = (pair: PairId): HalfDone => ({
+      done: null,
+      cutOff: "left",
+      sha256: "aa",
+      entryId: null,
+      name: "own.up",
+      fileName: "own.up",
+      pair,
+      at,
+    });
+    expect(matchOf(note(demo), real, at)).toBeNull();
+    expect(matchOf(note(real), demo, at)).toBeNull();
+    expect(matchOf(note(demo), demo, at)).toBe("same");
+    expect(maybeCutOff([note(demo)], real, null)).toBeNull();
+    // Without earbuds, only a note about real ones is worth a word.
+    expect(notesFor([note(demo), note(real)], null)).toEqual([note(real)]);
+  });
+});
+
+describe("what the page and the update make of an earbud that waits", () => {
+  it("is the same", () => {
+    const pair = { key: "k1", product: "H2S Ultra" };
+    for (const asked of [null, "left", "one"] as const) {
+      store.clear();
+      if (asked) rememberAsked(pair, asked);
+      for (const mode of [true, false, null]) {
+        const status = pairStatus([], pair, mode);
+        const onlyAsked = asked === "one" ? "connected" : asked;
+        expect(status.waits, `${asked} ${mode}`).toBe(huilianWaits({ halfWritten: null, sure: false, onlyAsked }, mode));
+        expect(status.onlyAsked, `${asked} ${mode}`).toBe(mode === true && asked !== null);
+      }
+    }
   });
 });
 

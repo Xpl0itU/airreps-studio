@@ -131,6 +131,7 @@ export interface FlashRun extends RunStart {
   startedAt: number;
   /** The command that installs the update is on its way: stopping is no longer possible. */
   installing: boolean;
+  installingSince: number | null;
   stopping: boolean;
   progress: RunProgress;
   samples: RateSample[];
@@ -209,6 +210,7 @@ export function beginRun(start: RunStart, now = Date.now()): RunHandle {
     open: true,
     startedAt: now,
     installing: false,
+    installingSince: null,
     stopping: false,
     progress: { step: STEP.check, percent: 0 },
     samples: [],
@@ -229,7 +231,7 @@ export function beginRun(start: RunStart, now = Date.now()): RunHandle {
         return { progress, samples, timeLeft: holdMinutes(r.timeLeft, guess, now) };
       }),
     installing: () =>
-      change((r) => ({ installing: true, progress: { ...r.progress, step: STEP.restart } })),
+      change((r) => ({ installing: true, installingSince: Date.now(), progress: { ...r.progress, step: STEP.restart } })),
     finish: (result) =>
       change((r) => ({
         phase: "restarting",

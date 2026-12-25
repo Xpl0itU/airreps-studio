@@ -8,6 +8,7 @@ import { useTechNames } from "../techNames";
 import { cx } from "../util";
 import { EarbudFill } from "./EarbudFill";
 import { STEP, stopRun, type FlashRun, type Step } from "./run";
+import { UpdateHeading } from "./UpdateHeading";
 
 const STEPS: { step: Step; label: MessageKey }[] = [
   { step: STEP.check, label: "fw.step.check" },
@@ -130,6 +131,23 @@ function SaysNow({ report, tech }: { report: unknown; tech: boolean }) {
   return tech || !/^flash\.(write|clear)\./.test(text.key) ? <CountingText text={text} /> : null;
 }
 
+/** From here on the time gets long enough to wonder, and Studio itself waits ten minutes. */
+const LONG_WAIT_S = 60;
+
+/** Whole seconds since the command that installs it. No earbud reports how far it is with that. */
+function useSecondsInstalling({ installingSince }: FlashRun): number | null {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (installingSince === null) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [installingSince]);
+  return installingSince === null ? null : Math.max(0, Math.round((now - installingSince) / 1000));
+}
+
+const asClock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
 /** The update while it runs: how far, which earbud, how long, and what not to do. */
 export function InstallingScreen({ run }: { run: FlashRun }) {
   const { t } = useI18n();
@@ -138,15 +156,18 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
   const percent = Math.min(100, Math.floor(run.progress.percent));
   const title = t("fw.install.title", { name: run.build.name });
   useTitlePercent(`${percent}% · ${title}`);
-  const time = timeText(run);
+  const installing = useSecondsInstalling(run);
+  const time =
+    installing === null
+      ? timeText(run)
+      : { key: "fw.install.elapsed" as const, params: { time: asClock(installing) } };
+  const longWait = installing !== null && installing >= LONG_WAIT_S;
   const which = earbudNumber(run);
   const headset = run.device.units === "headset";
   return (
     <div className="grid gap-6">
       <div className="text-center">
-        <h1 tabIndex={-1} data-autofocus className="font-mono text-[14px] [overflow-wrap:anywhere] text-ink-2 outline-none">
-          {title}
-        </h1>
+        <UpdateHeading className="font-mono text-[14px] [overflow-wrap:anywhere] text-ink-2">{title}</UpdateHeading>
         {which && <p className="mt-1.5 text-[15px] font-medium text-ink">{t("fw.install.which", { n: which })}</p>}
       </div>
       <EarbudFill run={run} />
@@ -159,6 +180,7 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
         <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">
           <SaysNow report={report} tech={tech} />
         </p>
+        {longWait && <p className="mt-1 text-[13px] leading-snug text-ink-2">{t("fw.install.longWait")}</p>}
       </div>
       <div className="grid gap-4">
         <div
@@ -174,7 +196,9 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
         <Steps current={step} />
       </div>
       <p className="sr-only" role="status">
-        {t("fw.install.spoken", { step: t(STEPS[step].label), percent: Math.floor(percent / 10) * 10 })}
+        {longWait
+          ? t("fw.install.longWait")
+          : t("fw.install.spoken", { step: t(STEPS[step].label), percent: Math.floor(percent / 10) * 10 })}
       </p>
       <ul className="grid gap-2.5 rounded-2xl border border-warn/30 bg-warn/[0.07] px-4 py-3.5 text-[14px] leading-snug text-[#f6d48f]">
         <li className="flex items-center gap-3">
