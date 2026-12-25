@@ -85,8 +85,9 @@ body::before {
   border-radius: 8px;
 }
 
-/* A page heading takes the focus when it opens, for screen readers. It is not a control. */
-h1:focus-visible {
+/* A page heading or a dialog takes the focus when it opens. Neither is a control. */
+h1:focus-visible,
+[role="dialog"]:focus-visible {
   outline: none;
 }
 
@@ -1010,6 +1011,32 @@ h1:focus-visible {
   }
   .link-card:hover {
     border-color: var(--color-line-strong);
+  }
+  .home-setups {
+    display: grid;
+    gap: 8px;
+    padding: 8px 16px 16px;
+  }
+  .home-setups-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    text-align: start;
+    cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .home-setups {
+      grid-area: 3 / 1 / auto / -1;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 24px;
+      padding-block: 12px;
+    }
+    .home-setups-undo {
+      grid-column: 1 / -1;
+    }
   }
 
   .stage {

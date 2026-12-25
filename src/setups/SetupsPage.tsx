@@ -1,0 +1,209 @@
+import { useState, type FormEvent, type ReactNode } from "react";
+import { BookmarkPlus, Ellipsis, Link2, PencilLine, Share2, Trash2 } from "lucide-react";
+import { Button, ListCard, ListRow, Menu, Modal } from "../components/ui";
+import { useI18n } from "../i18n";
+import { textOf } from "../lib/say";
+import { useSession } from "../session";
+import { NameDialog } from "../sound/dialogs";
+import { shareLink } from "../sound/share";
+import { decodeSetup, encodeSetup } from "./code";
+import { keepSetup, MAX_MY_SETUPS, mySetups, removeSetup, renameSetup, type MySetup } from "./library";
+import { setupLink } from "./link";
+import { planFor } from "./plan";
+import { readyFor, readyValues } from "./ready";
+import { valuesOf, type Setting, type Values } from "./settings";
+import { openSetup } from "./state";
+import { UndoLine, UndoRow } from "./UndoRow";
+import { useEarbuds, useSettings } from "./useSetups";
+
+function Heading({ children, help }: { children: ReactNode; help?: string }) {
+  return (
+    <div className="mt-3 px-1">
+      <h2 className="text-[16px] font-semibold tracking-[-0.01em]">{children}</h2>
+      {help && <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{help}</p>}
+    </div>
+  );
+}
+
+function useIsSet(settings: Setting[]) {
+  const { t } = useI18n();
+  return (values: Values) => {
+    const { changes, same, leftOut } = planFor(t, values, settings);
+    return same.length > 0 && !changes.length && !leftOut.length;
+  };
+}
+
+function AlreadySet() {
+  const { t } = useI18n();
+  return <span className="flex-none text-[13px] text-ok">{t("setups.alreadySet")}</span>;
+}
+
+function MyRow({ setup, isSet, onRename, onDelete }: { setup: MySetup; isSet: boolean; onRename: () => void; onDelete: () => void }) {
+  const { t } = useI18n();
+  const { toast } = useSession();
+  const { id, name, values } = setup;
+  const share = () =>
+    shareLink({ title: name, text: t("setups.shareText", { name }), url: setupLink(encodeSetup(setup)) }, t, toast);
+  return (
+    <li className="list-row list-row-plain !gap-1 !py-0 !pe-1.5">
+      <button
+        type="button"
+        className="flex min-h-[66px] min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 text-start"
+        onClick={() => openSetup({ kind: "mine", id })}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] leading-tight font-medium wrap-anywhere">{name}</span>
+          <span className="mt-1 block text-[13px] text-ink-3">{t("setups.count", { count: Object.keys(values).length })}</span>
+        </span>
+        {isSet && <AlreadySet />}
+      </button>
+      <Menu
+        label={t("sound.moreFor", { name })}
+        trigger={<Ellipsis size={18} />}
+        triggerClassName="icon-btn !size-11"
+        items={[
+          { icon: PencilLine, label: t("sound.rename"), onSelect: onRename },
+          { icon: Share2, label: t("sound.shareLink"), onSelect: () => void share() },
+          { icon: Trash2, label: t("sound.delete"), onSelect: onDelete },
+        ]}
+      />
+    </li>
+  );
+}
+
+/** For a link that can't be opened by itself, such as in the Bluefy app. */
+function OpenLink({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const [text, setText] = useState("");
+  const [error, setError] = useState<unknown>(null);
+  const show = (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      decodeSetup(text);
+    } catch (why) {
+      setError(why);
+      return;
+    }
+    onClose();
+    openSetup({ kind: "link", text });
+  };
+  return (
+    <Modal open onClose={onClose} title={t("setups.openLink")} width={440}>
+      <form onSubmit={show}>
+        <p className="text-[14px] leading-relaxed text-ink-2">{t("setups.openLinkHelp")}</p>
+        <label className="mt-4 block text-[13px] text-ink-2">
+          {t("setups.openLinkLabel")}
+          <input
+            type="text"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            className="input mt-2 !h-11"
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              setError(null);
+            }}
+          />
+        </label>
+        {error !== null && (
+          <p role="alert" className="mt-2 text-[13px] leading-snug text-bad">
+            {textOf(t, error)}
+          </p>
+        )}
+        <Button type="submit" variant="primary" className="mt-4 !h-11 w-full" disabled={!text.trim()}>
+          {t("setups.openLinkOpen")}
+        </Button>
+      </form>
+    </Modal>
+  );
+}
+
+/** The page "Setups" of Controls. */
+export function SetupsPage() {
+  const settings = useSettings();
+  return settings && <Setups settings={settings} />;
+}
+
+function Setups({ settings }: { settings: Setting[] }) {
+  const { t } = useI18n();
+  const { toast } = useSession();
+  const earbuds = useEarbuds();
+  const isSet = useIsSet(settings);
+  const mine = mySetups.use();
+  const full = mine.length >= MAX_MY_SETUPS;
+  const [linking, setLinking] = useState(false);
+  const [naming, setNaming] = useState<MySetup | "new" | null>(null);
+  const renamed = naming === "new" ? null : naming;
+  const [removed, setRemoved] = useState<{ name: string; restore: () => void } | null>(null);
+
+  const save = async (name: string) => {
+    const now = await earbuds?.read();
+    const kept = now && keepSetup({ name: name || t("setups.defaultName"), values: valuesOf(now) });
+    if (kept) toast({ tone: "success", title: t("setups.saved", { name: kept }) });
+  };
+
+  return (
+    <>
+      <UndoRow settings={settings} />
+      <ListCard>
+        {readyFor(settings).map((ready) => (
+          <ListRow
+            key={ready.id}
+            icon={ready.icon}
+            title={t(ready.titleKey)}
+            sub={t(ready.aboutKey)}
+            value={isSet(readyValues(ready, settings)) && <AlreadySet />}
+            onClick={() => openSetup({ kind: "ready", id: ready.id })}
+          />
+        ))}
+      </ListCard>
+
+      <Heading help={t(mine.length ? "setups.mineHelp" : "setups.mineEmpty")}>{t("setups.mine")}</Heading>
+      {mine.length > 0 && (
+        // A menu hangs over the edge of its card.
+        <ListCard className="!overflow-visible">
+          <ul>
+            {mine.map((s) => (
+              <MyRow
+                key={s.id}
+                setup={s}
+                isSet={isSet(s.values)}
+                onRename={() => setNaming(s)}
+                onDelete={() => setRemoved({ name: s.name, restore: removeSetup(s.id) })}
+              />
+            ))}
+          </ul>
+        </ListCard>
+      )}
+      {removed && (
+        <UndoLine
+          text={t("sound.deleted", { name: removed.name })}
+          onUndo={() => {
+            removed.restore();
+            setRemoved(null);
+          }}
+        />
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button icon={BookmarkPlus} className="btn-wrap !min-h-11 grow sm:grow-0" disabled={full} onClick={() => setNaming("new")}>
+          {t("setups.save")}
+        </Button>
+        <Button icon={Link2} className="btn-wrap !min-h-11 grow sm:grow-0" onClick={() => setLinking(true)}>
+          {t("setups.openLink")}
+        </Button>
+      </div>
+      {full && <p className="px-1 text-[13px] leading-snug text-ink-3">{t("setups.full", { max: MAX_MY_SETUPS })}</p>}
+      <p className="mt-1 px-1 text-[13px] leading-relaxed text-ink-3">{t("setups.scope")}</p>
+
+      {linking && <OpenLink onClose={() => setLinking(false)} />}
+      <NameDialog
+        open={naming !== null}
+        title={t("setups.nameTitle")}
+        name={renamed?.name ?? t("setups.defaultName")}
+        onClose={() => setNaming(null)}
+        onDone={(name) => (renamed ? renameSetup(renamed.id, name) : void save(name))}
+      />
+    </>
+  );
+}

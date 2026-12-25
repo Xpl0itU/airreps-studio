@@ -39,6 +39,8 @@ import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { registerWebMcpTools } from "./lib/webmcp";
 import { useSoundLinks } from "./sound/link";
+import { useSetupLinks } from "./setups/link";
+import { sheet as setupSheet } from "./setups/state";
 import {
   ReportFooterLink,
   ReportHeaderButton,
@@ -56,6 +58,7 @@ const HelpPages = lazyView(() => import("./help/HelpPages").then((m) => m.HelpPa
 const LabTab = lazyView(() => import("./tabs/LabTab").then((m) => m.LabTab));
 const ModelsDrawer = lazyView(() => import("./components/ModelsDrawer").then((m) => m.ModelsDrawer));
 const QcCardModal = lazyView(() => import("./components/QcCard").then((m) => m.QcCardModal));
+const SetupSheet = lazyView(() => import("./setups/SetupSheet").then((m) => m.SetupSheet));
 
 const TABS: Record<TabId, { labelKey: MessageKey; icon: IconType; needsDevice: boolean }> = {
   home: { labelKey: "tabs.home", icon: House, needsDevice: false },
@@ -461,6 +464,8 @@ function Shell() {
   }, []);
   useEffect(preloadViewsWhenIdle, []);
   useSoundLinks(() => setTab("eq"));
+  useSetupLinks();
+  const setupOpen = setupSheet.use().open;
   const start = !session && tab === "home";
   return (
     <>
@@ -519,6 +524,9 @@ function Shell() {
       </OnceOpened>
       <OnceOpened open={qcOpen}>
         <QcCardModal />
+      </OnceOpened>
+      <OnceOpened open={setupOpen}>
+        <SetupSheet />
       </OnceOpened>
       <ReportHost />
       <Toasts aboveTabBar={!start} />
