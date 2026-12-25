@@ -20,7 +20,7 @@ export function ConnectBar({ hint }: { hint: string }) {
   } else {
     content = (
       <>
-        <p className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2" role="status">
+        <p className="min-w-[8.5rem] flex-1 text-[13px] leading-snug text-ink-2" role="status">
           {line ?? (
             <>
               <b className="font-medium text-ink">{t("connect2.barOffline")}</b> {hint}
@@ -38,7 +38,8 @@ export function ConnectBar({ hint }: { hint: string }) {
     );
   }
   return (
-    <div className="card flex min-h-14 items-center gap-3 !rounded-2xl py-2 pe-2 ps-4">
+    // A long button goes under the words before it squeezes them into a narrow column.
+    <div className="card flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 !rounded-2xl py-2 pe-2 ps-4">
       {(connecting !== null || reconnecting) && <Spinner size={16} className="flex-none text-warn" />}
       {content}
     </div>

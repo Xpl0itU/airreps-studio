@@ -122,8 +122,12 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
   const onSwitch = (
     <>
       <SettingRow
-        title={t("controls2.hearing.title")}
-        badge={<DoneMark markKey="hearing" />}
+        title={
+          <span className="min-w-0">
+            {t("controls2.hearing.title")}
+            <DoneMark markKey="hearing" />
+          </span>
+        }
         help={t("extras.hearingDesc")}
         tech="0x16 · 0x72 · 0x82"
       >

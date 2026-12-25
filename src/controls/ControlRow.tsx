@@ -10,15 +10,18 @@ import { WrapSelect } from "./WrapSelect";
 
 export const controlRowId = (id: string) => `control-${id}`;
 
-/** The short check after a change. Read out by screen readers, because no toast says it. */
+/**
+ * The short check after a change, right behind the last word of the title: it takes no room of its
+ * own, so a long title keeps its one line. Read out by screen readers, because no toast says it.
+ */
 export function DoneMark({ markKey }: { markKey: string }) {
   const { t } = useI18n();
   const done = useMark(markKey) === "done";
   return (
-    <span role="status" className="inline-flex h-4 min-w-4 items-center">
+    <span role="status" className="inline-flex h-4 w-0 items-center align-text-bottom">
       {done && (
         <>
-          <Check size={15} strokeWidth={2.6} aria-hidden className="done-mark text-ok" />
+          <Check size={15} strokeWidth={2.6} aria-hidden className="done-mark ms-2 flex-none text-ok" />
           <span className="sr-only">{t("controls2.mark.done")}</span>
         </>
       )}
@@ -122,13 +125,13 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
   return (
     <div {...wrapper}>
       <SettingRow
-        title={title}
-        badge={
-          <>
-            {stack && unread && notReported}
+        title={
+          <span className="min-w-0">
+            {title}
             <DoneMark markKey={item.key} />
-          </>
+          </span>
         }
+        badge={stack && unread && notReported}
         // Often about the option that is picked, so for buttons it comes after them.
         help={buttons ? undefined : item.help}
         tech={item.tech}

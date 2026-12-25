@@ -114,7 +114,7 @@ export function FirmwareCopyPage({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2.5">
+      <div className="wrap-buttons flex flex-wrap gap-2.5">
         {running ? (
           <Button variant="danger" icon={X} onClick={dump.stop}>
             {t("common.stop")}

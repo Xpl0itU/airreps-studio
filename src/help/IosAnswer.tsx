@@ -210,7 +210,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
   const { t } = useI18n();
   const openGoal = useOpenGoal();
   return (
-    <div className="-ms-4 mt-3 flex flex-wrap">
+    <div className="wrap-buttons -ms-4 mt-3 flex flex-wrap [&_.btn]:text-start">
       <Button variant="ghost" icon={LifeBuoy} onClick={() => reportPair(verdict, subject)}>
         {t("help.ios.stillNot")}
       </Button>
