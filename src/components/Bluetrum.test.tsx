@@ -9,8 +9,10 @@ import {
   type BluetrumSettings,
 } from "../lib/bluetrum";
 import { parseBluetrumFotPackage } from "../lib/bluetrumFota";
-import { BluetrumControls, BluetrumHeroStatus, formatTrimDb } from "./BluetrumExtras";
 import { BluetrumFotaCard, buildDemoBluetrumFot } from "./BluetrumFotaCard";
+import { bluetrumItems } from "../controls/bluetrum";
+import { ControlRow } from "../controls/ControlRow";
+import { fakeStudio } from "../testing/demo";
 import { CHIP_THEME, familyOf } from "./Chipset";
 import type { BluetrumSession } from "../session";
 
@@ -35,7 +37,7 @@ const render = (locale: "en" | "zh", node: React.ReactNode) =>
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const buttonWith = (html: string, label: string) =>
-  html.split("<button").find((b) => b.includes(escapeHtml(label))) ?? "";
+  html.split("<button").slice(1).find((b) => b.includes(escapeHtml(label))) ?? "";
 
 async function demoSession(
   patch: { info?: Partial<BluetrumDeviceInfo>; settings?: Partial<BluetrumSettings> } = {},
@@ -67,66 +69,56 @@ describe("Bluetrum chipset theme", () => {
     expect(familyOf("bluetrum")).toBe("bluetrum");
     expect(familyOf("hr")).toBe("airoha-hr");
   });
-
-  it("formats ANC trims as signed 0.2 dB steps", () => {
-    expect(formatTrimDb(0)).toBe("0.0 dB");
-    expect(formatTrimDb(30)).toBe("+6.0 dB");
-    expect(formatTrimDb(-30)).toBe("−6.0 dB");
-    expect(formatTrimDb(3)).toBe("+0.6 dB");
-  });
 });
 
-describe("Bluetrum hero status", () => {
-  it("shows the TWS link and never a fake battery percentage", async () => {
-    const s = await demoSession();
-    for (const locale of ["en", "zh"] as const) {
-      const html = render(locale, <BluetrumHeroStatus info={s.info} />);
-      expect(html, locale).toContain(MESSAGES[locale]["bt.twsLinked"]);
-      expect(html, locale).toContain(MESSAGES[locale]["bt.batteryNotOverSpp"]);
-      expect(html, locale).not.toMatch(/\d+%/);
-    }
-    const unlinked = render("en", <BluetrumHeroStatus info={{ ...s.info, twsConnected: false }} />);
-    expect(unlinked).toContain(MESSAGES.en["bt.twsNotLinked"]);
-  });
-});
+/** One setting of Controls, as its page shows it. */
+function setting(session: BluetrumSession, id: string, locale: "en" | "zh" = "en") {
+  const { api } = fakeStudio(session, locale);
+  const item = bluetrumItems(api, session).find((i) => i.id === id)!;
+  return render(locale, <ControlRow item={item} />);
+}
 
 describe("Bluetrum controls", () => {
-  it("offers Off / ANC / Transparency, RAM-only notes and the call mic card", async () => {
+  it("offers Off, ANC and Transparency, and says that the mode can't be read", async () => {
     const s = await demoSession();
-    state.session = s;
-    const html = render("en", <BluetrumControls session={s} />);
-    expect(html).toContain(MESSAGES.en["controls.ancOff"]);
-    expect(html).toContain(MESSAGES.en["controls.ancOn"]);
-    expect(html).toContain(MESSAGES.en["controls.transparency"]);
-    expect(html).toContain(MESSAGES.en["bt.ancRamNote"]);
-    expect(html).toContain(MESSAGES.en["bt.aecTitle"]);
-    expect(html).toContain(MESSAGES.en["bt.aecRamNote"]);
-    // Trims only make sense while ANC or Transparency is on.
-    expect(html).toContain(MESSAGES.en["bt.trimNeedsMode"]);
-    const sliders = html.match(/<input type="range"[^>]*>/g) ?? [];
-    const trimSliders = sliders.filter((x) => x.includes('min="-30"'));
-    expect(trimSliders).toHaveLength(2);
-    for (const sl of trimSliders) expect(sl).toMatch(/disabled/);
-    // Nothing changed yet, so Apply stays off.
-    expect(buttonWith(html, MESSAGES.en["bt.aecApply"])).toMatch(/disabled/);
+    const html = setting(s, "noise");
+    for (const key of ["controls.ancOff", "controls.ancOn", "controls.transparency"] as const) {
+      expect(html).toContain(MESSAGES.en[key]);
+    }
+    expect(html).toContain(MESSAGES.en["controls2.noiseUnknown"]);
+    expect(html).not.toContain('aria-checked="true"');
+    const set = await demoSession({ settings: { ancMode: "anc" } });
+    expect(setting(set, "noise").match(/aria-checked="true"/g)).toHaveLength(1);
   });
 
-  it("enables trims in ANC mode and hides unsupported sections honestly", async () => {
-    const s = await demoSession({ settings: { ancMode: "anc" } });
-    const html = render("en", <BluetrumControls session={s} />);
-    const trimSliders = (html.match(/<input type="range"[^>]*>/g) ?? []).filter((x) =>
-      x.includes('min="-30"'),
-    );
-    expect(trimSliders).toHaveLength(2);
-    for (const sl of trimSliders) expect(sl).not.toMatch(/disabled/);
+  it("holds the fine levels back until a mode is on, because they can only be sent with one", async () => {
+    for (const ancMode of ["off", "anc"] as const) {
+      const s = await demoSession({ settings: { ancMode } });
+      for (const id of ["outerMics", "innerMics"]) {
+        const slider = setting(s, id).match(/<input type="range"[^>]*>/)?.[0] ?? "";
+        expect(slider, id).toContain('min="-30"');
+        if (ancMode === "anc") expect(slider, id).not.toMatch(/disabled/);
+        else expect(slider, id).toMatch(/disabled/);
+      }
+    }
+    // Before that nobody knows what they are, so no level is shown at all.
+    const unknown = setting(await demoSession(), "outerMics");
+    expect(unknown).toContain(MESSAGES.en["controls2.trimUnknown"]);
+    expect(unknown).not.toMatch(/type="range"| dB/);
+  });
 
-    const bare = await demoSession({
-      info: { ancSupported: false, aecSupported: false },
-      settings: { aec: null },
-    });
-    const bareHtml = render("zh", <BluetrumControls session={bare} />);
-    expect(bareHtml).toContain(MESSAGES.zh["bt.ancUnsupported"]);
-    expect(bareHtml).toContain(MESSAGES.zh["bt.aecUnsupported"]);
+  it("keeps the microphone values until something changed", async () => {
+    const html = setting(await demoSession(), "callMicrophone");
+    expect(html).toContain(MESSAGES.en["bt.aecTitle"]);
+    expect(buttonWith(html, MESSAGES.en["bt.aecApply"])).toMatch(/disabled/);
+    // The noise threshold goes up to 65535: a field to type in, not a slider.
+    expect(html).not.toMatch(/ max="65535"/);
+  });
+
+  it("says so when the firmware has no noise modes or no microphone settings", async () => {
+    const bare = await demoSession({ info: { ancSupported: false, aecSupported: false }, settings: { aec: null } });
+    expect(setting(bare, "noise", "zh")).toContain(MESSAGES.zh["bt.ancUnsupported"]);
+    expect(setting(bare, "callMicrophone", "zh")).toContain(MESSAGES.zh["bt.aecUnsupported"]);
   });
 });
 
@@ -176,32 +168,32 @@ describe("Bluetrum FOT card", () => {
     const neutral = describeSession(await demoSession());
     expect(neutral.model).toBeNull();
     expect(neutral.modelName).toBe("Bluetrum earbuds");
-    expect(neutral.image).toBe("./buds/airpods.svg");
+    expect(neutral.image).toBe("./buds/airpods.webp");
 
     const pro3 = describeSession(
       await demoSession({ info: { appleProductId: 0x2027, modelNumber: "A3065" } }),
     );
     expect(pro3.modelName).toBe("AirPods Pro 3 (Bluetrum)");
-    expect(pro3.image).toBe("./buds/airpods-pro-3.png");
+    expect(pro3.image).toBe("./buds/pro.webp");
     expect(pro3.modelNumber).toBe("A3065");
 
     const pro2Usbc = describeSession(
       await demoSession({ info: { appleProductId: 0x2024 } }),
     );
     expect(pro2Usbc.modelName).toBe("AirPods Pro 2 USB-C (Bluetrum)");
-    expect(pro2Usbc.image).toBe("./buds/airpods-pro-2.png");
+    expect(pro2Usbc.image).toBe("./buds/pro.webp");
     expect(pro2Usbc.modelNumber).toBe("A3048");
 
     const pro2Lightning = describeSession(
       await demoSession({ info: { appleProductId: 0x2014 } }),
     );
     expect(pro2Lightning.modelName).toBe("AirPods Pro 2 (Bluetrum)");
-    expect(pro2Lightning.image).toBe("./buds/airpods-pro-2.png");
+    expect(pro2Lightning.image).toBe("./buds/pro.webp");
 
     const ap4 = describeSession(
       await demoSession({ info: { appleProductId: 0x201b } }),
     );
     expect(ap4.modelName).toBe("AirPods 4 (Bluetrum)");
-    expect(ap4.image).toBe("./buds/airpods-4.png");
+    expect(ap4.image).toBe("./buds/airpods.webp");
   });
 });

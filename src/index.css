@@ -85,6 +85,11 @@ body::before {
   border-radius: 8px;
 }
 
+/* A page heading takes the focus when it opens, for screen readers. It is not a control. */
+h1:focus-visible {
+  outline: none;
+}
+
 @layer components {
   .text-gradient {
     background: var(--brand-gradient);
@@ -154,6 +159,10 @@ body::before {
   .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+  }
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
   }
   .btn-sm {
     height: 30px;
@@ -342,17 +351,24 @@ body::before {
     border: 1px solid var(--color-line);
     border-radius: 13px;
   }
+  .seg[aria-busy="true"] {
+    cursor: progress;
+  }
   .seg-indicator {
     position: absolute;
     top: 3px;
     bottom: 3px;
+    inset-inline-start: calc(3px + var(--from) * (100% - 6px));
+    width: calc(var(--size) * (100% - 6px));
     border-radius: 10px;
     background: var(--color-raised);
     border: 1px solid var(--color-line-strong);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.06),
       0 2px 8px rgb(0 0 0 / 0.4);
-    transition: inset-inline-start 240ms cubic-bezier(0.3, 0.7, 0.4, 1);
+    transition:
+      inset-inline-start 240ms cubic-bezier(0.3, 0.7, 0.4, 1),
+      width 240ms cubic-bezier(0.3, 0.7, 0.4, 1);
   }
   .seg-btn {
     position: relative;
@@ -383,7 +399,8 @@ body::before {
     text-align: center;
     overflow-wrap: anywhere;
   }
-  .seg-btn:hover:not(:disabled) {
+  /* Not the chosen one: a phone keeps the hover on what was tapped last. */
+  .seg-btn:hover:not(:disabled, [aria-checked="true"]) {
     color: var(--color-ink-2);
   }
   .seg-btn[aria-checked="true"] {
@@ -411,20 +428,20 @@ body::before {
       padding: 0 6px;
       font-size: 12px;
     }
-    .seg-tall .seg-btn {
-      padding: 0;
+    /* As wide as their words need, because "Transparency" does not fit a quarter. */
+    .seg-tall {
+      grid-auto-flow: row;
+      grid-template-columns: var(--words);
+    }
+    .seg-tall .seg-indicator {
+      --from: var(--words-from);
+      --size: var(--words-size);
     }
   }
 
-  /* "Transparency" needs 74 px at 12 px: tighten at 360, two rows below 350. */
-  @media (max-width: 379.98px) {
-    .seg-tall .seg-btn {
-      font-size: 11.5px;
-    }
-  }
+  /* Two rows when even that is not enough. */
   @media (max-width: 349.98px) {
     .seg-tall[data-count="4"] {
-      grid-auto-flow: row;
       grid-template-columns: 1fr 1fr;
     }
     .seg-tall[data-count="4"] .seg-indicator {
@@ -890,7 +907,7 @@ body::before {
 
 /* Building blocks of the v2 screens. */
 @layer components {
-  /* On/off tile: the switch is the only control, the title is its label. */
+  /* On/off tile: a label, so that all of it presses its switch. */
   .tile {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -931,6 +948,269 @@ body::before {
     .tile {
       padding: 16px;
     }
+  }
+
+  label.tile:has(:enabled),
+  label.setting:has(:enabled) {
+    cursor: pointer;
+  }
+  button.tile:active,
+  label.tile:has(:enabled):active,
+  .link-card:active {
+    transform: scale(0.985);
+  }
+
+  /* Home: the pair and its switches; on a computer Sound, Firmware and the chime beside it. */
+  .home-grid,
+  .home-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
+  @media (min-width: 640px) {
+    .home-grid,
+    .home-side {
+      gap: 20px;
+    }
+    .home-side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-actions {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+    .home-side {
+      grid-template-columns: minmax(0, 1fr);
+      grid-area: 1 / 2;
+    }
+    .home-tiles {
+      grid-area: 2 / 1 / auto / -1;
+    }
+  }
+  @media (min-width: 1280px) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) 380px;
+    }
+  }
+  .link-card {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 160ms ease,
+      transform 80ms ease;
+  }
+  .link-card:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .stage {
+    --pair-h: 128px;
+    --field-w: 720px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 16px 10px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .stage-pair {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(var(--pair-h) + 16px);
+  }
+  @media (min-width: 640px) {
+    .stage {
+      --pair-h: 190px;
+      --field-w: 1000px;
+      gap: 15px;
+      padding: 22px 24px 16px;
+    }
+  }
+
+  /* The earbuds. The square picture holds the pair, 317 of its 500 px high, in the middle. */
+  .pair-art {
+    --square: calc(var(--pair-h) * 500 / 317);
+    direction: ltr;
+    display: flex;
+    width: var(--square);
+    height: var(--pair-h);
+  }
+  .pair-half,
+  .pair-whole {
+    position: relative;
+    flex: 1;
+    filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
+  }
+  /* AirPods Max fill 436 of the 500 px of their picture, the earbuds only 317. */
+  .pair-whole {
+    margin-block: calc(var(--pair-h) * (1 - 500 / 436) / 2);
+    background: center / contain no-repeat;
+  }
+  .pair-bud {
+    position: absolute;
+    inset-inline: 0;
+    top: calc((var(--pair-h) - var(--square)) / 2);
+    height: var(--square);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position: 0 0;
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition:
+      transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1),
+      opacity 300ms ease;
+  }
+  .pair-right .pair-bud {
+    background-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  .pair-half[data-charging] .pair-bud {
+    transform: translateY(7%);
+    opacity: 0.6;
+  }
+  .pair-half[data-missing] {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 0.8px rgb(255 255 255 / 0.75)) drop-shadow(0 0 0.8px rgb(255 255 255 / 0.4));
+  }
+  .pair-half[data-missing] .pair-bud {
+    background: #1d1d1d;
+  }
+  .pair-bolt {
+    position: absolute;
+    bottom: -4px;
+    left: calc(50% - 13px);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color-ok);
+    color: var(--color-canvas);
+    box-shadow: 0 0 0 3px var(--color-surface);
+  }
+  .pair-art[data-arriving] .pair-half {
+    animation: pair-arrive 700ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+  .pair-art[data-arriving] .pair-right {
+    animation-name: pair-arrive-right;
+  }
+
+  /* What the noise mode does with the sounds outside, around the earbuds. */
+  .sound-field {
+    position: absolute;
+    inset-block: -14px -18px;
+    inset-inline: -24px;
+    z-index: -1;
+    overflow: hidden;
+    --fade-x: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    --fade-y: linear-gradient(transparent, #000 22%, #000 76%, transparent);
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+  .sound-field svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--field-w);
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+  .sound-field g[class] {
+    transition: opacity 400ms ease;
+  }
+  .field-wave {
+    stroke: var(--color-teal);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.42;
+    animation: field-wave 4s ease-in-out infinite;
+  }
+  .sound-field[data-paused] * {
+    animation-play-state: paused;
+  }
+  .field-line {
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .field-shell {
+    transform-origin: 500px 119px;
+  }
+  .field-inner,
+  .field-streaks,
+  .field-shell {
+    opacity: 0;
+  }
+  .sound-field[data-mode="off"] .field-outer,
+  .sound-field[data-mode="off"] .field-inner,
+  .sound-field[data-mode="unknown"] .field-outer {
+    opacity: 0.4;
+  }
+  .sound-field[data-mode="transparency"] .field-inner,
+  .sound-field[data-mode="wind"] .field-streaks,
+  .sound-field[data-mode="anc"] .field-shell,
+  .sound-field[data-mode="adaptive"] .field-shell,
+  .sound-field[data-pending] .field-shell {
+    opacity: 1;
+  }
+  .sound-field[data-mode="wind"] .field-outer {
+    opacity: 0;
+  }
+  .sound-field[data-mode="wind"] .field-shell {
+    opacity: 0.6;
+  }
+  .sound-field[data-mode="adaptive"] .field-shell {
+    animation: field-breathe 6s ease-in-out infinite alternate;
+  }
+  .sound-field[data-pending] .field-line {
+    stroke-dasharray: 5 8;
+  }
+
+  .battery-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: calc(100% + 12px);
+    min-height: 44px;
+    margin-inline: -6px;
+    padding: 6px;
+    border-radius: 12px;
+    align-items: end;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+  .battery-row:hover {
+    background: rgb(255 255 255 / 0.03);
+  }
+  @media (min-width: 640px) {
+    .battery-row {
+      gap: 28px;
+    }
+  }
+  .battery-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 300ms ease;
+  }
+  .battery-fill[data-arriving] {
+    animation: battery-fill 700ms cubic-bezier(0.3, 0.7, 0.4, 1);
   }
 
   /* A card that is a list: every row opens something or holds one setting. */
@@ -988,7 +1268,13 @@ body::before {
     align-items: stretch;
     gap: 10px;
   }
-  .setting + .setting::before {
+  /* A setting with what belongs to it: a warning, a picture. */
+  .setting-item {
+    position: relative;
+    scroll-margin-top: 96px;
+  }
+  .setting + .setting::before,
+  .setting-item + .setting-item::before {
     content: "";
     position: absolute;
     top: 0;
@@ -1000,7 +1286,8 @@ body::before {
     .setting {
       padding-inline: 22px;
     }
-    .setting + .setting::before {
+    .setting + .setting::before,
+    .setting-item + .setting-item::before {
       inset-inline-start: 22px;
     }
   }
@@ -1008,6 +1295,87 @@ body::before {
   .setting-found {
     border-radius: 14px;
     animation: setting-found 1.2s ease-out;
+  }
+
+  .done-mark {
+    animation: done-mark 900ms ease both;
+  }
+
+  /* The pages of Controls, next to the open one. */
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-ink-2);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .side-link:hover {
+    background: rgb(255 255 255 / 0.04);
+    color: var(--color-ink);
+  }
+  .side-link[aria-current="page"] {
+    background: var(--color-raised);
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+
+  /* A select that shows its whole choice, with the real one lying over it. */
+  .wrap-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-well);
+    font-size: 14px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    color: var(--color-ink);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+  .wrap-select select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .wrap-select select:disabled {
+    cursor: not-allowed;
+  }
+  .wrap-select select[aria-busy="true"] {
+    cursor: progress;
+  }
+  .wrap-select option {
+    background: #1c1c1c;
+    color: var(--color-ink);
+  }
+  .wrap-select:hover:not([data-disabled]) {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+  .wrap-select:focus-within {
+    border-color: rgb(92 169 190 / 0.7);
+    box-shadow: 0 0 0 3px rgb(92 169 190 / 0.16);
+  }
+  .wrap-select[data-disabled] {
+    opacity: 0.55;
   }
 
   .action-bar {
@@ -1119,6 +1487,49 @@ body::before {
   }
   .device-pill:hover {
     background: var(--color-raised);
+  }
+}
+
+@keyframes pair-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes pair-arrive-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes battery-fill {
+  from {
+    width: 0;
+  }
+}
+@keyframes field-wave {
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes field-breathe {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes done-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
   }
 }
 

@@ -197,7 +197,7 @@ export function describeSession(s: Session): DeviceView {
       family: "bluetrum",
       model: null,
       modelName: shell?.name ?? "Bluetrum earbuds",
-      image: shell?.image ?? "./buds/airpods.svg",
+      image: shell?.image ?? "./buds/airpods.webp",
       iconSvg: shell?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: "./chips/bluetrum.svg",
       chipLabel: `${i.chipModel} · SPP`,
@@ -235,9 +235,9 @@ export function describeSession(s: Session): DeviceView {
       chipset: "hr",
       family: "airoha-hr",
       model,
-      // Unrecognised: a neutral name and a generic picture, never another model's.
+      // Unrecognised: a neutral name and the plain pair, which several models share.
       modelName: model?.name ?? (code ? `HR earbuds (${code})` : "HR earbuds"),
-      image: model?.image ?? "./buds/airpods.svg",
+      image: model?.image ?? "./buds/airpods.webp",
       iconSvg: model?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: model?.chipIcon ?? "./chips/bullsuper.png",
       chipLabel: i.chipModel,
@@ -271,9 +271,9 @@ export function describeSession(s: Session): DeviceView {
       chipset: "huilian",
       family: "huilian",
       model,
-      // Unrecognised: a neutral name and a generic picture, never another model's.
+      // Unrecognised: a neutral name and the plain pair, which several models share.
       modelName: model?.name ?? (code ? `Huilian earbuds (${code})` : "Huilian earbuds"),
-      image: model?.image ?? "./buds/airpods.svg",
+      image: model?.image ?? "./buds/airpods.webp",
       iconSvg: model?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: model?.chipIcon ?? "./chips/starfun.png",
       chipLabel: `Huilian ${i.chipModel} · StarFun`,
@@ -322,7 +322,7 @@ export function describeSession(s: Session): DeviceView {
     family: model?.chipset ?? "airoha-yfy",
     model,
     modelName: model?.name ?? "YFY Airoha earbuds",
-    image: model?.image ?? "./buds/airpods-pro-3.png",
+    image: model?.image ?? "./buds/pro.webp",
     iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
     chipIcon: model?.chipIcon ?? "./chips/flycc.png",
     chipLabel: chip ? `Airoha ${chip} · YFY` : model?.chipLabel ?? "Airoha · YFY",
