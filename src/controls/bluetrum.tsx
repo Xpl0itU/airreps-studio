@@ -80,7 +80,7 @@ export function bluetrumItems(api: ControlsApi, session: BluetrumSession): Contr
       tech: "ANC",
       value: labelOf(modes, settings.ancMode),
       writeOnly: true,
-      control: choice(modes, settings.ancMode, (m) => void write("btAnc", { ancMode: m }), { tall: true }),
+      control: choice(modes, settings.ancMode, (m) => write("btAnc", { ancMode: m }), { tall: true }),
       card: true,
     });
   } else {

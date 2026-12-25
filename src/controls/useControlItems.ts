@@ -8,7 +8,8 @@ import type { ControlItem } from "./types";
 import type { ControlsApi } from "./writers";
 import { yfyItems } from "./yfy";
 
-function itemsFor(api: ControlsApi, session: Session): ControlItem[] {
+/** The settings of a pair. `api` is where they write to and what they say it with. */
+export function controlItems(api: ControlsApi, session: Session): ControlItem[] {
   switch (session.chipset) {
     case "yfy":
       return yfyItems(api, session);
@@ -25,7 +26,7 @@ function itemsFor(api: ControlsApi, session: Session): ControlItem[] {
 export function useControlItems(): ControlItem[] {
   const studio = useSession();
   const { t } = useI18n();
-  return studio.session ? itemsFor({ studio, t }, studio.session) : [];
+  return studio.session ? controlItems({ studio, t }, studio.session) : [];
 }
 
 /** Asks the earbuds again for their settings, for the ones that did not answer. */

@@ -22,9 +22,11 @@ import { Button, Segmented } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { formatDb } from "../util";
 import { oneAtATime } from "./deviceValue";
+import { levels, type Holding } from "./holdings";
 import { setMark } from "./marks";
 import { NotThere } from "./NotThere";
 import { DeviceSlider } from "./SidePair";
+import type { ControlsApi } from "./writers";
 
 interface Props {
   session: YfySession;
@@ -217,6 +219,24 @@ export function ChimeVolume({ session }: Props) {
     </div>
   );
 }
+
+/** The same volume for a setup, which reads it without this row on screen. */
+export const chimeVolumeHolding = ({ t, studio }: ControlsApi, { race, info }: YfySession): Holding => ({
+  ...levels(
+    { id: "chimeVolume", title: t("dsp.chimeTitle") },
+    null,
+    { min: 0, max: CHIME_VOLUME_MAX_LEVEL, format: String },
+    async ({ left: level }) => {
+      setMark("chimeVolume", null);
+      const next = await studio.act("chimeVolume", () => setChimeVolume(race, info.peer, level!), {
+        errorTitle: t("dsp.chimeFailed"),
+      });
+      if (next) setMark("chimeVolume", "done");
+      return Boolean(next);
+    },
+  ),
+  read: () => readChimeVolume(race).then(({ level }) => [level], () => null),
+});
 
 const FIT_TEXT = { good: "dsp.goodSeal", adjust: "dsp.adjustFit", unknown: "dsp.notDetected" } as const;
 

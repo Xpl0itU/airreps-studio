@@ -7,16 +7,13 @@ import { HUILIAN_HEARING_TUNES } from "../lib/huilian";
 import { YFY_SETTING_ID, type YfySettings } from "../lib/yfy";
 import type { Session, YfySession } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
-import { bluetrumItems, formatTrimDb } from "./bluetrum";
+import { formatTrimDb } from "./bluetrum";
 import type { Gesture } from "./GestureMap";
 import { hearingProfile } from "./HearingHelp";
-import { hrItems } from "./hr";
-import { huilianItems } from "./huilian";
 import { OTHER_SECTIONS, searchControls } from "./search";
 import type { SideChange } from "./SidePair";
 import { CONTROL_GROUPS, isUnread, type ControlItem } from "./types";
-import type { ControlsApi } from "./writers";
-import { yfyItems } from "./yfy";
+import { controlItems } from "./useControlItems";
 
 const marked = vi.hoisted(() => [] as Array<[key: string, mark: string | null]>);
 vi.mock("./marks", async (load) => ({
@@ -25,19 +22,7 @@ vi.mock("./marks", async (load) => ({
 }));
 beforeEach(() => void marked.splice(0));
 
-function itemsOf(api: ControlsApi, session: Session): ControlItem[] {
-  switch (session.chipset) {
-    case "yfy":
-      return yfyItems(api, session);
-    case "huilian":
-      return huilianItems(api, session);
-    case "hr":
-      return hrItems(api, session);
-    case "bluetrum":
-      return bluetrumItems(api, session);
-  }
-}
-const list = (session: Session, locale: Locale = "en") => itemsOf(fakeStudio(session, locale).api, session);
+const list = (session: Session, locale: Locale = "en") => controlItems(fakeStudio(session, locale).api, session);
 
 function get(items: ControlItem[], id: string): ControlItem {
   const item = items.find((i) => i.id === id);
@@ -52,7 +37,7 @@ const presses = (items: ControlItem[]) => gesturesOf(items).map((g) => g.id);
 /** Changes a setting as its control does. Resolves to what the control then shows, and the toasts. */
 async function change(session: Session, id: string, value: boolean | string | number) {
   const { api, toasts } = fakeStudio(session);
-  const { control, key } = get(itemsOf(api, session), id);
+  const { control, key } = get(controlItems(api, session), id);
   if (control.kind === "switch") control.set(value as boolean);
   else if (control.kind === "choice") control.set(value as string | number);
   else throw new Error(`"${id}" has a control of its own`);
