@@ -6,15 +6,16 @@
  * and older builds are known to wipe the serial too. Studio stores what the
  * earbuds were called right before an update and offers to put it back.
  *
- * The offer must never blame an update for what the owner did, or show up for another
- * pair. So the record belongs to one pair, and the first connection after the update
- * settles what was reset: a value the owner changes later is theirs.
+ * The offer must never blame an update for what the owner did, nor give one pair the name of
+ * another. So the record belongs to one pair, and the first connection after the update
+ * settles what was reset: a value the owner changes later is theirs. The serial number tells
+ * pairs apart. Where the earbuds have none, or the update wiped it, the owner is asked.
  */
 
 import { extractProjectCode } from "./fota";
+import { IDENTITY_KEY } from "./updateRecords";
 import type { DeviceInfo } from "./yfy";
 
-const KEY = "studio.identityBeforeUpdate";
 /** Older offers belong to a long-forgotten update. */
 const MAX_AGE_MS = 30 * 24 * 3600 * 1000;
 
@@ -58,12 +59,23 @@ interface Identity {
   serial: string | null;
 }
 
+/** `serial` is null when the earbuds had none that tells them apart. */
 export interface SavedIdentity extends Identity {
   savedAt: number;
   project: string;
   modelNumber: string | null;
   /** What the earbuds reported on the first connection after the update. */
-  after?: Identity;
+  after?: Identity & { samePair: boolean };
+  /** Names of the pairs the owner said this record is not about. */
+  notThese?: string[];
+}
+
+export interface IdentityOffer extends SavedIdentity {
+  /**
+   * False when no serial number says that this is the pair. Ask the owner, with the saved
+   * name in the question, before anything is put back.
+   */
+  samePair: boolean;
 }
 
 /** The parts of a TigerBuilder session this needs. */
@@ -86,9 +98,9 @@ let savedOn: number | null = null;
 
 function read(): SavedIdentity | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as SavedIdentity | null;
-    // Records from before Studio 2 name no pair, so nobody can tell whose they are.
-    if (!saved?.savedAt || !saved.project || !usableSerial(saved.serial)) return null;
+    const saved = JSON.parse(localStorage.getItem(IDENTITY_KEY) ?? "null") as SavedIdentity | null;
+    // Records from before Studio 2 name no model, so nobody can tell whose they are.
+    if (!saved?.savedAt || !saved.project) return null;
     return Date.now() - saved.savedAt > MAX_AGE_MS ? null : saved;
   } catch {
     return null;
@@ -97,19 +109,17 @@ function read(): SavedIdentity | null {
 
 function write(saved: SavedIdentity): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(saved));
+    localStorage.setItem(IDENTITY_KEY, JSON.stringify(saved));
   } catch {
     // Storage unavailable (private mode): the offer just won't appear.
   }
 }
 
-/** Same model, and the same serial unless the update left none. */
-function isPairOf(saved: SavedIdentity, { info }: IdentitySession): boolean {
-  return (
-    saved.project === projectOf(info) &&
-    saved.modelNumber === info.modelNumber &&
-    (!usableSerial(info.serial) || info.serial === saved.serial)
-  );
+/** Whose record it is: this pair's, maybe this pair's, or (null) that of other earbuds. */
+function ownerOf(saved: SavedIdentity, { info }: IdentitySession): "same" | "maybe" | null {
+  if (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber) return null;
+  if (saved.serial && saved.serial === info.serial) return "same";
+  return usableSerial(info.serial) ? null : "maybe";
 }
 
 /** What of this record is still reset, judged by the values of now. */
@@ -127,51 +137,59 @@ export function identityDrift(
   return name || serial ? { name, serial } : null;
 }
 
-/**
- * Stores the name and serial number a pair had before an update. Call it once the update
- * was installed: a stopped one resets nothing.
- */
+/** Stores the name and serial number a pair has, right before an update is installed. */
 export function rememberIdentity(session: IdentitySession): void {
   const project = projectOf(session.info);
-  const { name, serial } = identityOf(session);
-  if (session.kind === "demo" || !project || !usableSerial(serial)) return;
+  if (session.kind === "demo" || !project) return;
+  const now = { ...identityOf(session), samePair: true };
   const old = read();
   // An earlier update reset the name and the owner has not put it back: that one still counts.
   const lost =
-    old && isPairOf(old, session)
-      ? identityDrift({ ...old, after: old.after ?? { name, serial } }, name, serial)
+    old && ownerOf(old, session) === "same"
+      ? identityDrift({ ...old, after: old.after?.samePair ? old.after : now }, now.name, now.serial)
       : null;
-  write({
-    name: lost?.name ?? (isFactoryName(name) ? null : name),
-    serial,
-    savedAt: Date.now(),
-    project,
-    modelNumber: session.info.modelNumber,
-  });
+  const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
+  const serial = usableSerial(now.serial) ? now.serial : null;
   savedOn = session.id;
+  // Nothing here to put back. An older record may still be worth asking about.
+  if (!name && !serial) return;
+  write({ name, serial, savedAt: Date.now(), project, modelNumber: session.info.modelNumber });
 }
 
 /**
  * The record of this pair, on a later connection than the one that was updated. The first
  * of those settles what the update reset, and drops the record when it reset nothing.
  */
-export function loadIdentity(session: IdentitySession): SavedIdentity | null {
+export function loadIdentity(session: IdentitySession): IdentityOffer | null {
   if (session.kind === "demo" || session.id === savedOn) return null;
   const saved = read();
+  const owner = saved && ownerOf(saved, session);
+  const { bluetoothName } = session.info;
   // Without a name the first look would be incomplete: leave it to the next connection.
-  if (!saved || !isPairOf(saved, session) || !session.info.bluetoothName) return null;
-  if (!saved.after) {
-    saved.after = identityOf(session);
+  if (!saved || !owner || !bluetoothName) return null;
+  const samePair = owner === "same";
+  if (!samePair && saved.notThese?.includes(bluetoothName)) return null;
+  // What a pair reported that may have been another one does not count for the right one.
+  if (!saved.after || (samePair && !saved.after.samePair)) {
+    saved.after = { ...identityOf(session), samePair };
     write(saved);
   }
-  if (identityDrift(saved, saved.after.name, saved.after.serial)) return saved;
-  clearIdentity();
+  if (identityDrift(saved, saved.after.name, saved.after.serial)) return { ...saved, samePair };
+  if (samePair) clearIdentity();
   return null;
+}
+
+/** The owner said that this record is about other earbuds. It waits for those. */
+export function notThisIdentity({ info }: IdentitySession): void {
+  const saved = read();
+  if (!saved || !info.bluetoothName) return;
+  // The first look was at the wrong pair.
+  write({ ...saved, after: undefined, notThese: [...(saved.notThese ?? []), info.bluetoothName] });
 }
 
 export function clearIdentity(): void {
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(IDENTITY_KEY);
   } catch {
     /* ignore */
   }

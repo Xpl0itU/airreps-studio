@@ -4,6 +4,7 @@ import {
   clearHrOtaRecovery,
   type HrRecoverySession,
   loadHrOtaRecovery,
+  notThisHrPair,
   restoreHrOtaRecovery,
   saveHrOtaRecovery,
 } from "./hrFota";
@@ -58,7 +59,7 @@ describe("the HR name and serial backup", () => {
   it("offers only what the update reset, on a later connection", () => {
     const updated = update();
     expect(loadHrOtaRecovery(updated)).toBeNull();
-    expect(loadHrOtaRecovery(connection({ ...RESET, serial: PAIR_A.serial }))).toEqual({
+    expect(loadHrOtaRecovery(connection({ ...RESET, serial: PAIR_A.serial }))).toMatchObject({
       samePair: true,
       snapshot: {
         btName: "Test pair A",
@@ -78,6 +79,23 @@ describe("the HR name and serial backup", () => {
       samePair: false,
       snapshot: { btName: "Test pair A", serial: "TESTCASE000A" },
     });
+    // The question has a name in it also when the update left the name alone.
+    expect(loadHrOtaRecovery(connection({ ...RESET, bluetoothName: "Test pair A" }))).toMatchObject({
+      samePair: false,
+      snapshot: { btName: "" },
+      was: { btName: "Test pair A" },
+    });
+  });
+
+  it("is not offered to a pair again after the owner said it is another one", () => {
+    update();
+    const other = { bluetoothName: "Test pair B", serial: "TESTCASE000B", serialLeft: "", serialRight: "" };
+    const session = connection(other);
+    notThisHrPair(session, loadHrOtaRecovery(session)!.snapshot);
+    expect(loadHrOtaRecovery(connection(other))).toBeNull();
+    // It waits for the right pair, also when the update reset those serial numbers.
+    expect(loadHrOtaRecovery(connection(RESET))).toMatchObject({ samePair: false });
+    expect(loadHrOtaRecovery(connection({ bluetoothName: "AirPods Pro" }))).toMatchObject({ samePair: true });
   });
 
   it("is never offered to another model, nor when the model is unknown", () => {

@@ -4,11 +4,12 @@ import {
   identityDrift,
   type IdentitySession,
   loadIdentity,
+  notThisIdentity,
   rememberIdentity,
   resetValues,
 } from "./identityGuard";
+import { IDENTITY_KEY as KEY } from "./updateRecords";
 
-const KEY = "studio.identityBeforeUpdate";
 let store: Map<string, string>;
 let nextId = 100;
 beforeEach(() => {
@@ -106,9 +107,9 @@ describe("the offer to put a name or serial number back", () => {
     expect(notice(connection({ bluetoothName: "AirPods Pro" }))?.name).toBe("Second name");
   });
 
-  it("does not store a pair it could not recognise, nor a name of the firmware", () => {
-    rememberIdentity(connection({ serial: "000000000000" }));
+  it("does not store earbuds of an unknown model, nor a name of the firmware", () => {
     rememberIdentity(connection({ firmwareVersion: null }));
+    rememberIdentity(connection({ bluetoothName: "cc ultra max", serial: null }));
     expect(store.size).toBe(0);
     rememberIdentity(connection({ bluetoothName: " CC Pro Max " }));
     expect(JSON.parse(store.get(KEY)!)).toMatchObject({ name: null, serial: "TESTSERIAL01" });
@@ -126,6 +127,45 @@ describe("the offer to put a name or serial number back", () => {
     rememberIdentity(connection());
     vi.useFakeTimers({ now: Date.now() + 31 * 24 * 3600 * 1000 });
     expect(notice(connection({ bluetoothName: "cc ultimate" }))).toBeNull();
+  });
+});
+
+describe("a pair without a serial number that tells it apart", () => {
+  const PAIR_A = { bluetoothName: "Pair A", serial: "TESTSERIALAA" };
+  const PAIR_B = { bluetoothName: "Pair B", serial: null };
+  const NAMELESS = { bluetoothName: "cc ultimate", serial: null };
+  const offer = (info: Partial<IdentitySession["info"]>) => {
+    const session = connection(info);
+    const saved = loadIdentity(session);
+    return { session, samePair: saved?.samePair, lost: identityDrift(saved, session.info.bluetoothName, session.info.serial) };
+  };
+
+  it("is asked about its own name after its update, never offered the one of the pair before", () => {
+    rememberIdentity(connection(PAIR_A));
+    rememberIdentity(connection(PAIR_B));
+    expect(offer(NAMELESS)).toMatchObject({ samePair: false, lost: { name: "Pair B", serial: null } });
+    expect(offer({ ...PAIR_A, bluetoothName: "cc ultimate" }).lost).toBeNull();
+  });
+
+  it("is only a question when it was connected, not updated", () => {
+    rememberIdentity(connection(PAIR_A));
+    const other = offer(PAIR_B);
+    expect(other).toMatchObject({ samePair: false, lost: { name: "Pair A", serial: "TESTSERIALAA" } });
+    // The answer is no: this pair is not asked again, and the record waits for the right one.
+    notThisIdentity(other.session);
+    expect(offer(PAIR_B).lost).toBeNull();
+    expect(offer(NAMELESS)).toMatchObject({ samePair: false, lost: { name: "Pair A" } });
+    expect(offer({ ...PAIR_A, bluetoothName: "cc ultimate" })).toMatchObject({ samePair: true, lost: { name: "Pair A" } });
+  });
+
+  it("gets its name back although the serial number is only a placeholder", () => {
+    const placeholder = { bluetoothName: "Test pair", serial: "xxxxxxxxxxxx" };
+    rememberIdentity(connection(placeholder));
+    expect(offer({ ...placeholder, bluetoothName: "cc ultimate" })).toMatchObject({
+      samePair: false,
+      lost: { name: "Test pair", serial: null },
+    });
+    expect(offer({ ...placeholder, bluetoothName: "My new name" }).lost).toBeNull();
   });
 });
 

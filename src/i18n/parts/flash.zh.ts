@@ -67,7 +67,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.installing.both": "正在安装。耳机会自动重启，请勿将其放入充电仓。",
   "flash.installing.headset": "正在安装。头戴耳机会自动重启。",
   "flash.installingFor":
-    "已安装 {seconds} 秒。耳机会自行完成安装并重启，请勿将其放入充电仓。",
+    "正在安装，已进行 {seconds} 秒。耳机会自行完成安装并重启，请勿将其放入充电仓。",
   "flash.done.both": "耳机已接受更新并重启。",
   "flash.done.headset": "头戴耳机已接受更新并重启。",
   "flash.doneUnconfirmed.both": "更新已发送，耳机已断开连接并开始重启。请重新连接以查看版本。",
@@ -363,9 +363,19 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Settings backups: reading a file
   "flash.backup.otherFile": "这不是 Studio 的设置备份。请选择文件名以“airreps-settings”开头的文件。",
+  "flash.backup.incomplete": "此备份文件已损坏或不完整。请重新下载或导出，然后载入新文件。",
   "flash.backup.otherFamily": "此备份来自另一类耳机，不适用于当前耳机。",
   "flash.backup.damaged": "此备份文件已损坏，Studio 没有使用其中的任何内容。请选择其他文件，或重新保存备份。",
   "flash.backup.notRead": "耳机没有响应，Studio 无法读取设置。请将双耳都留在充电仓外，然后重试。",
+
+  "flash.soundsNotSaved": "更新前耳机没有及时响应，Studio 未能保存你的全部声音。请在“声音”页面重新保存缺少的声音。",
+
+  // A saved name or serial number that may belong to other earbuds of the same model
+  "flash.whose.name": "这副耳机原来的名称是“{name}”吗？",
+  "flash.whose.serial": "这副耳机原来的序列号是 {serial} 吗？",
+  "flash.whose.why": "这是 Studio 在上次更新之前保存的，但它无法自行判断这是否是同一副耳机。",
+  "flash.whose.yes": "是，同一副",
+  "flash.whose.no": "不是，另一副",
 
   // Restoring settings: what each item is called
   "flash.setting.popupEnabled": "附近 iPhone 上的弹窗",
@@ -411,6 +421,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.setting.bluetoothName": "蓝牙名称",
 
   // Restoring settings: why something is not back
+  "flash.restore.line": "{item}：{reason}",
   "flash.restore.notOffered": "耳机上的固件没有此设置。",
   "flash.restore.notKept": "耳机没有保留备份中的值。请再次恢复，或自行设置。",
   "flash.restore.unconfirmed": "耳机没有确认。请将双耳都留在充电仓外，然后再次恢复。",

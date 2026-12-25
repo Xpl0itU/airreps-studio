@@ -71,6 +71,7 @@ import {
 } from "./flashText";
 import { resetValues, usableSerial } from "./identityGuard";
 import { say } from "./say";
+import { HR_KEY } from "./updateRecords";
 import { hrIcForChipCode, type HrClient, type HrDeviceInfo, type HrSettings } from "./hr";
 
 /** Airoha RACE SPP UUID opened by BullSuper `BtOtaManager.AIROHA_SPP_UUID` for OTA. */
@@ -1765,7 +1766,6 @@ export async function flashHrTwsFota(
 /* BullSuper RecoverBean: pre-OTA backup & post-OTA restore                   */
 /* -------------------------------------------------------------------------- */
 
-const HR_RECOVERY_KEY = "airreps.hrOtaRecovery.v2";
 /** Version 1 named no pair, so nobody can tell whose name and serials it holds. */
 const HR_RECOVERY_KEY_V1 = "airreps.hrOtaRecovery.v1";
 const HR_RECOVERY_MAX_AGE_MS = 14 * 24 * 3600 * 1000;
@@ -1779,6 +1779,8 @@ interface HrRecoveryRecord {
   before: HrIdentity;
   /** What this pair reported on the first connection after the update. */
   after?: HrIdentity;
+  /** The pairs the owner said this record is not about, see `hrPairMark`. */
+  notThese?: string[];
 }
 
 /** The parts of an HR session the recovery needs. */
@@ -1794,10 +1796,12 @@ export interface HrOtaRecovery {
   snapshot: HrOtaRecoverySnapshot;
   /**
    * False when the serial numbers differ: the update may have reset them, or this is another
-   * pair of the same model. HR earbuds report nothing else to tell. Ask the owner, with the
-   * saved name in the question, before anything is restored.
+   * pair of the same model. HR earbuds report nothing else to tell. Ask the owner, with
+   * `was` in the question, before anything is restored.
    */
   samePair: boolean;
+  /** What the pair reported before the update. */
+  was: Pick<HrIdentity, "btName" | "serial">;
 }
 
 const hrIdentityOf = ({ info, settings }: HrRecoverySession): HrIdentity => ({
@@ -1813,7 +1817,7 @@ const boardOf = ({ info }: HrRecoverySession) => getBullSuperOtaLookup(info.otaV
 
 function readHrRecords(): HrRecoveryRecord[] {
   try {
-    const records = JSON.parse(localStorage.getItem(HR_RECOVERY_KEY) ?? "[]") as HrRecoveryRecord[];
+    const records = JSON.parse(localStorage.getItem(HR_KEY) ?? "[]") as HrRecoveryRecord[];
     const oldest = Date.now() - HR_RECOVERY_MAX_AGE_MS;
     return records.filter((r) => r.savedAt >= oldest && r.before);
   } catch {
@@ -1823,7 +1827,7 @@ function readHrRecords(): HrRecoveryRecord[] {
 
 function writeHrRecords(records: HrRecoveryRecord[]): void {
   try {
-    localStorage.setItem(HR_RECOVERY_KEY, JSON.stringify(records.slice(0, HR_RECOVERY_MAX)));
+    localStorage.setItem(HR_KEY, JSON.stringify(records.slice(0, HR_RECOVERY_MAX)));
     localStorage.removeItem(HR_RECOVERY_KEY_V1);
   } catch {
     // Storage unavailable: the offer just won't appear.
@@ -1840,6 +1844,12 @@ function hrRecordOwner(record: HrRecoveryRecord, session: HrRecoverySession): "s
   if (record.deviceType !== boardOf(session)) return null;
   if (sameSerial) return "same";
   return record.deviceType === null ? null : "maybe";
+}
+
+/** What a pair is known by when the owner says it is another one. The name can change. */
+function hrPairMark({ info }: HrRecoverySession): string {
+  const serials = [info.serial, info.serialLeft, info.serialRight];
+  return serials.some(usableSerial) ? serials.join("|") : info.bluetoothName;
 }
 
 /** What the update reset on this pair and the owner has not changed since. */
@@ -1880,7 +1890,8 @@ export function loadHrOtaRecovery(session: HrRecoverySession): HrOtaRecovery | n
     own.after = hrIdentityOf(session);
     writeHrRecords(records);
   }
-  const maybe = records.filter((r) => hrRecordOwner(r, session) === "maybe");
+  const mark = hrPairMark(session);
+  const maybe = records.filter((r) => hrRecordOwner(r, session) === "maybe" && !r.notThese?.includes(mark));
   for (const record of own ? [own, ...maybe] : maybe) {
     const reset = stillReset(record, session);
     if (Object.keys(reset).length === 0) {
@@ -1896,9 +1907,23 @@ export function loadHrOtaRecovery(session: HrRecoverySession): HrOtaRecovery | n
       iconId: null,
       eqEnable: null,
     };
-    return { snapshot: { ...nothing, ...reset, savedAt: record.savedAt }, samePair: record === own };
+    return {
+      snapshot: { ...nothing, ...reset, savedAt: record.savedAt },
+      samePair: record === own,
+      was: record.before,
+    };
   }
   return null;
+}
+
+/** The owner said that this record is about other earbuds. It waits for those. */
+export function notThisHrPair(session: HrRecoverySession, snapshot: HrOtaRecoverySnapshot): void {
+  const mark = hrPairMark(session);
+  writeHrRecords(
+    readHrRecords().map((r) =>
+      r.savedAt === snapshot.savedAt ? { ...r, notThese: [...(r.notThese ?? []), mark] } : r,
+    ),
+  );
 }
 
 /** Forgets one record: it was restored, or the owner does not want it. */

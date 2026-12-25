@@ -463,12 +463,25 @@ export const FLASH_EN = {
   // Settings backups: reading a file
   "flash.backup.otherFile":
     "This is not a settings backup from Studio. Choose a file whose name starts with “airreps-settings”.",
+  "flash.backup.incomplete":
+    "This backup file is damaged or incomplete. Download or export it again, then load the new file.",
   "flash.backup.otherFamily":
     "This backup is from another kind of earbuds, so it does not fit these.",
   "flash.backup.damaged":
     "This backup file is damaged, so Studio did not use any of it. Choose another file or save a new backup.",
   "flash.backup.notRead":
     "The earbuds did not answer, so Studio could not read their settings. Keep both earbuds out of the case and try again.",
+
+  "flash.soundsNotSaved":
+    "Studio could not save all of your own sounds before the update, because the earbuds did not answer in time. Save the missing ones again on the Sound page.",
+
+  // A saved name or serial number that may belong to other earbuds of the same model
+  "flash.whose.name": "Are these the earbuds that were called “{name}”?",
+  "flash.whose.serial": "Are these the earbuds with the serial number {serial}?",
+  "flash.whose.why":
+    "Studio saved this before the last update. It cannot tell by itself whether these are the same earbuds.",
+  "flash.whose.yes": "Yes, the same pair",
+  "flash.whose.no": "No, other earbuds",
 
   // Restoring settings: what each item is called
   "flash.setting.popupEnabled": "Popup on nearby iPhones",
@@ -514,6 +527,7 @@ export const FLASH_EN = {
   "flash.setting.bluetoothName": "Bluetooth name",
 
   // Restoring settings: why something is not back
+  "flash.restore.line": "{item}: {reason}",
   "flash.restore.notOffered": "The firmware on the earbuds does not have this setting.",
   "flash.restore.notKept":
     "The earbuds did not keep the saved value. Restore again, or set it yourself.",
