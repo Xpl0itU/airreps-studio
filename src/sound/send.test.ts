@@ -23,6 +23,7 @@ import {
   saveHuilian,
   saveToSlot,
   trialRunning,
+  trialSlotCopy,
   tryCurve,
   tryInSlot,
   type NamedCurve,
@@ -39,7 +40,7 @@ afterEach(closeSessions);
 function named(s: Session, bands: EqBand[], { onTop = true, name = "Test" } = {}): NamedCurve {
   const state = earbudState(s);
   const own = onTop && s.chipset === "yfy" ? ownSound(state, pairMemory(s)) : null;
-  return { curve: sendable(s, state, bands, own), name, bands, onTop: own !== null };
+  return { curve: sendable(s, state, bands, own), name, bands, base: own?.key ?? null };
 }
 
 /** What the state pill shows for this curve. */
@@ -117,6 +118,27 @@ describe("the state of a curve on TigerBuilder earbuds", () => {
     expect(pill(session, sound)).toBe("draft");
   });
 
+  it("stays saved when another built-in sound played in between", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal);
+    const saved = await withSettings(session, (await saveToSlot(session, 1, sound)).settings);
+    const bySlot = (slot: number | null, builtIn: number | null) => {
+      const { sounds } = earbudState(saved);
+      if (!Array.isArray(sounds)) throw new Error("not read");
+      return sounds.find((x) => x.slot === slot && x.builtIn === builtIn)!;
+    };
+
+    // New changes are added to the sound that plays now.
+    const other = await withSettings(saved, await chooseSound(saved, bySlot(null, 3)));
+    expect(ownSound(earbudState(other), pairMemory(other))?.builtIn).toBe(3);
+    expect(named(other, vocal).curve.sig).not.toBe(sound.curve.sig);
+
+    // The slot was made on the first one, so the same curve in the editor matches it again.
+    const back = await withSettings(other, await chooseSound(other, bySlot(1, null)));
+    expect(ownSound(earbudState(back), pairMemory(back))?.builtIn).toBe(1);
+    expect(pill(back, named(back, vocal))).toBe("saved");
+  });
+
   it("says when a save reached one earbud only, until it is saved on both", async () => {
     const { buds, session } = await connected();
     buds.peerConnected = false;
@@ -180,6 +202,20 @@ describe("adding to the sound the earbuds came with", () => {
 });
 
 describe("Hold for original", () => {
+  it("counts refusals until the earbuds take a temporary curve again", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, deep);
+    await saveToSlot(session, 1, sound);
+    buds.liveEqRefused = true;
+    expect(await playOriginal(session, sound.curve, null)).toBe(false);
+    expect(await playOriginal(session, sound.curve, null)).toBe(false);
+    expect(earbudState(session)).toMatchObject({ original: false, refused: 2 });
+
+    buds.liveEqRefused = false;
+    expect(await playOriginal(session, sound.curve, null)).toBe(true);
+    expect(earbudState(session)).toMatchObject({ original: true, refused: 0 });
+  });
+
   it("plays the maker's sound and brings the curve back", async () => {
     const { buds, session } = await connected();
     const sound = named(session, deep);
@@ -229,6 +265,22 @@ describe("trying a curve in slot 4", () => {
     expect(s.settings.eqPresetIndex).toBe(1);
     expect(trialRunning(s)).toBe(false);
     expect(pairMemory(s).slots[4]?.name).toBe("Mine");
+  });
+
+  it("offers to put back only what is in the slot now", async () => {
+    const { session } = await connected();
+    expect(trialSlotCopy(session)).toBeNull();
+    const s = await withSettings(session, (await saveToSlot(session, 4, named(session, deep))).settings);
+    const kept = trialSlotCopy(s);
+    expect(kept).toEqual(pairMemory(s).slots[4]);
+
+    // Another app wrote to it and Studio couldn't read that: the old copy is not what was there.
+    const { sounds } = earbudState(s);
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    setEarbudState(s, { sounds: sounds.map((x) => (x.slot === 4 ? { ...x, curve: null, sig: null } : x)) });
+    expect(trialSlotCopy(s)).toBeNull();
+    await tryInSlot(s, named(s, vocal));
+    expect(pairMemory(s).trial?.before).toBeNull();
   });
 
   it("can be kept", async () => {

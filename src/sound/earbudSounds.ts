@@ -118,7 +118,6 @@ export function bandsSig(bands: readonly EqBand[], params?: readonly number[]): 
     .join("|");
 }
 
-
 const slotOf = (key: number, map: PeqNvkeyMap): Slot | null => {
   const slot = key - map.customCoefBase + 1;
   return slot >= 1 && slot <= 4 ? (slot as Slot) : null;
@@ -129,7 +128,8 @@ async function readList({ race, peq }: YfySession, known: EarbudSound[]): Promis
   const path = await race.readNvkey(map.audioPath);
   const raw = await race.readNvkey(parsePeqAudioPathSubsetKey(path, map.groupBase));
   let builtIn = 0;
-  return parsePeqGroups(raw ?? new Uint8Array()).map(({ group, coefKeys: [key] }) => {
+  const playable = parsePeqGroups(raw ?? new Uint8Array()).filter((g) => g.coefKeys.length > 0);
+  return playable.map(({ group, coefKeys: [key] }) => {
     const slot = slotOf(key, map);
     // Studio never writes the maker's sounds, so one reading per connection is enough.
     const before = slot ? undefined : known.find((k) => k.key === key && k.curve);
@@ -148,7 +148,7 @@ async function readList({ race, peq }: YfySession, known: EarbudSound[]): Promis
 function rememberSlots(s: YfySession, sounds: EarbudSound[]): void {
   for (const { slot, curve, sig } of sounds) {
     if (!slot || !curve || !sig || pairMemory(s).slots[slot]?.sig === sig) continue;
-    rememberSlot(s, slot, { sig, name: "", bands: null, onTop: false, coefs: toBase64(curve.coefs) });
+    rememberSlot(s, slot, { sig, name: "", bands: null, base: null, coefs: toBase64(curve.coefs) });
   }
 }
 
@@ -182,7 +182,18 @@ async function readSoundsNow(peq: YfySession["peq"], scope: "playing" | "all", a
   }
   if (scope === "all") rememberSlots(s, sounds);
   const now = sounds.find((x) => x.presetIndex === playing);
-  if (now?.builtIn && now.curve && pairMemory(s).base !== now.key) rememberPair(s, { base: now.key });
+  if (now) buildOn(s, now);
+}
+
+/**
+ * Changes are added to the maker's sound that was played last. A slot counts as the one it was
+ * made on; otherwise the same curve in the editor would no longer match it.
+ */
+export function buildOn(s: YfySession, { builtIn, slot, sig, key, curve }: EarbudSound): void {
+  const memory = pairMemory(s);
+  const kept = slot ? memory.slots[slot] : undefined;
+  const base = builtIn && curve ? key : kept?.sig === sig ? kept?.base : null;
+  if (base && base !== memory.base) rememberPair(s, { base });
 }
 
 const chains = new WeakMap<object, Promise<void>>();

@@ -12,7 +12,7 @@ export interface SendableCurve {
   coefs: Uint8Array | null;
   /** The same curve has the same one, wherever it was read from or sent to. */
   sig: string;
-  /** How much quieter it plays to stay clean, in dB (0 or less). */
+  /** How much quieter it has to play to stay clean, in dB (0 or less). */
   levelDb: number;
 }
 

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { HUILIAN_EQ_CUSTOM_ID } from "../lib/huilian";
 import { DEFAULT_FREQUENCIES, computeFrequencyResponse, type EqBand } from "../lib/peq";
+import type { StoredCurve } from "../lib/peqDecode";
 import type { Session } from "../session";
 import type { SendableCurve } from "./curve";
 import { readEarbudSounds, readHuilianEq, type EarbudSound, type EarbudState, type LiveCurve } from "./earbudSounds";
@@ -74,11 +75,21 @@ export function curveState(playing: Playing | null, sig: string, memory?: PairMe
 /** Ten gains from low to high for a small picture. */
 export const gainsOf = (bands: readonly EqBand[]) => computeFrequencyResponse(bands, DEFAULT_FREQUENCIES);
 
+export type Response = (freqs: readonly number[]) => number[];
+
+/** A maker's own curve, drawn around its average so that its shape shows. */
+export const centered = ({ responseDb }: StoredCurve): Response => (freqs) => {
+  const db = responseDb(freqs);
+  const mean = db.reduce((a, b) => a + b, 0) / db.length;
+  return db.map((v) => v - mean);
+};
+
 /** The picture of a stored sound: what the owner drew when that is known, else the whole curve. */
-export function soundGains({ slot, sig, curve }: EarbudSound, memory: PairMemory): number[] | null {
+export function soundPicture({ slot, sig, curve }: EarbudSound, memory: PairMemory): Response | null {
   const kept = slot && memory.slots[slot];
-  if (kept && kept.sig === sig && kept.bands) return gainsOf(kept.bands);
-  return curve ? curve.responseDb(DEFAULT_FREQUENCIES) : null;
+  const drawn = kept && kept.sig === sig ? kept.bands : null;
+  if (drawn) return (freqs) => computeFrequencyResponse(drawn, freqs);
+  return curve ? centered(curve) : null;
 }
 
 /** Reads what a page needs to say what plays. Safe to call from several pages. */

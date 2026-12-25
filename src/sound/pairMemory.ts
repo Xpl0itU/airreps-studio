@@ -20,7 +20,8 @@ export interface KeptSlot {
   name: string;
   /** What the owner drew, to open it in the editor again; null for a curve from elsewhere. */
   bands: EqBand[] | null;
-  onTop: boolean;
+  /** Coefficient key of the maker's sound it was added to; null for a curve from zero. */
+  base: number | null;
   /** The record itself, in base64. */
   coefs: string;
 }
@@ -49,10 +50,10 @@ export const toBase64 = (bytes: Uint8Array) => btoa(Array.from(bytes, (b) => Str
 export const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
 function readKept(raw: unknown): KeptSlot | null {
-  const { sig, name, bands, onTop, coefs } = asRecord(raw);
+  const { sig, name, bands, base, coefs } = asRecord(raw);
   if (typeof sig !== "string" || typeof coefs !== "string" || coefs.length > MAX_COEFS_CHARS) return null;
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(coefs)) return null;
-  return { sig, name: cleanSoundName(name), bands: readBands(bands), onTop: onTop !== false, coefs };
+  return { sig, name: cleanSoundName(name), bands: readBands(bands), base: typeof base === "number" ? base : null, coefs };
 }
 
 export function readPairMemory(text: string | null): PairMemory {

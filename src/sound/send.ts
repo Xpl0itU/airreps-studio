@@ -29,7 +29,8 @@ export interface NamedCurve {
   name: string;
   /** What the owner drew, without Tune to my hearing. */
   bands: EqBand[];
-  onTop: boolean;
+  /** Coefficient key of the maker's sound underneath; null for a curve from zero. */
+  base: number | null;
 }
 
 const presetIndexOf = (s: Session) => (s.chipset === "yfy" ? s.settings.eqPresetIndex : null);
@@ -120,7 +121,7 @@ export async function playOriginal(s: Session, playing: SendableCurve, own: Earb
   } else {
     ok = await transmit(s, { bands: flat, coefs: null, sig: "", levelDb: 0 });
   }
-  if (ok) setEarbudState(s, { original: true });
+  setEarbudState(s, ok ? { original: true, refused: 0 } : { refused: earbudState(s).refused + 1 });
   return ok;
 }
 
@@ -140,13 +141,13 @@ export interface SaveOutcome {
 
 /** Saves to a slot, switches it on, and remembers its name. */
 export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): Promise<SaveOutcome> {
-  const { curve, name, bands, onTop } = sound;
+  const { curve, name, bands, base } = sound;
   const saved = await s.peq.saveSlotCoefs(slot, curve.coefs!, { activate: true });
   if (!saved.ok || saved.groupIndex === null) throw new StudioError("sound.errSaveRefused");
 
   const whole = saved.partner === "written" || s.yfy.isSingleUnitHeadset;
   const onlyOn = whole ? null : ((await s.race.getAudioChannel().catch(() => null)) ?? "unknown");
-  rememberSlot(s, slot, { sig: curve.sig, name, bands, onTop, coefs: toBase64(curve.coefs!) });
+  rememberSlot(s, slot, { sig: curve.sig, name, bands, base, coefs: toBase64(curve.coefs!) });
   const { [slot]: _, ...others } = pairMemory(s).oneSided;
   rememberPair(s, { oneSided: onlyOn ? { ...others, [slot]: onlyOn } : others });
 
@@ -211,6 +212,12 @@ export const trialRunning = (s: YfySession) => {
   return !!trial && slotSound(s, TRIAL_SLOT)?.sig === trial.sig;
 };
 
+/** The copy of what slot 4 holds now, or null when it is empty or could not be read. */
+export function trialSlotCopy(s: YfySession): KeptSlot | null {
+  const kept = pairMemory(s).slots[TRIAL_SLOT];
+  return kept && slotSound(s, TRIAL_SLOT)?.sig === kept.sig ? kept : null;
+}
+
 /**
  * For earbuds that refuse a temporary curve: saves it to slot 4 and remembers what was there
  * and what played, before anything is written, so a lost link can still be undone.
@@ -220,7 +227,7 @@ export async function tryInSlot(s: YfySession, sound: NamedCurve): Promise<SaveO
   const { presetIndex, before } =
     trialRunning(s) && memory.trial
       ? memory.trial
-      : { presetIndex: s.settings.eqPresetIndex, before: slotSound(s, TRIAL_SLOT) ? (memory.slots[TRIAL_SLOT] ?? null) : null };
+      : { presetIndex: s.settings.eqPresetIndex, before: trialSlotCopy(s) };
   rememberPair(s, { trial: { sig: sound.curve.sig, presetIndex, before } });
   return saveToSlot(s, TRIAL_SLOT, sound);
 }

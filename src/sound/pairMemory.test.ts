@@ -4,7 +4,7 @@ import type { YfySession } from "../session";
 import { closeSessions, fakeStorage, yfySession } from "../testing/soundSessions";
 import { forgetPairsForTest, fromBase64, pairMemory, readPairMemory, rememberPair, rememberSlot, toBase64, type KeptSlot } from "./pairMemory";
 
-const kept = (sig: string): KeptSlot => ({ sig, name: "Evening", bands: createDefaultBands([2]), onTop: true, coefs: toBase64(new Uint8Array([1, 2, 255])) });
+const kept = (sig: string): KeptSlot => ({ sig, name: "Evening", bands: createDefaultBands([2]), base: 0xe410, coefs: toBase64(new Uint8Array([1, 2, 255])) });
 const EMPTY = { slots: {}, base: null, oneSided: {}, trial: null };
 
 let stored: Map<string, string>;

@@ -1,7 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDefaultBands } from "../lib/peq";
 import { fakeStorage } from "../testing/soundSessions";
-import { draftBands, editor, isUntouched, loadSound, moveDraft, readDraft, resetEditorForTest, settleDraft, undoDraft } from "./draft";
+import {
+  chooseOnTop,
+  draftBands,
+  editor,
+  isUntouched,
+  loadSound,
+  moveDraft,
+  readDraft,
+  resetEditorForTest,
+  settleDraft,
+  undoDraft,
+} from "./draft";
 import { gallerySound } from "./gallery";
 import { NO_TONE, applyTone } from "./tone";
 
@@ -31,15 +42,22 @@ describe("reading the curve kept in the browser", () => {
     expect(draft.bands).toHaveLength(10);
   });
 
-  it("keeps a curve from before 2.0 with its own name", () => {
+  it("keeps a curve from before 2.0 with its own name, still replacing the earbuds' own sound", () => {
     const bands = createDefaultBands([3, 2, 0, 0, 0, 0, 0, 0, 1, 2]);
     expect(readDraft(JSON.stringify({ name: "Deep Bass (edited)", bands }))).toEqual({
       origin: null,
       name: "Deep Bass",
       bands,
       tone: NO_TONE,
-      onTop: true,
+      onTop: false,
     });
+  });
+
+  it("knows a ready-made sound from before 2.0 again", () => {
+    const { bands } = gallerySound("vocal")!;
+    const draft = readDraft(JSON.stringify({ name: "Vocal Clarity", bands }));
+    expect(draft).toMatchObject({ origin: "vocal", name: "", onTop: true });
+    expect(isUntouched(draft)).toBe(true);
   });
 
   it("fills a short curve up to ten bands without changing how it sounds", () => {
@@ -49,7 +67,7 @@ describe("reading the curve kept in the browser", () => {
   });
 
   it("drops a slider value outside its range", () => {
-    const text = JSON.stringify({ bands: createDefaultBands(), tone: { bass: 99, voices: -2, treble: null } });
+    const text = JSON.stringify({ bands: createDefaultBands(), onTop: true, tone: { bass: 99, voices: -2, treble: null } });
     expect(readDraft(text).tone).toEqual({ bass: 0, voices: -2, treble: 0 });
   });
 });
@@ -95,6 +113,29 @@ describe("changing the curve", () => {
     expect(isUntouched(now())).toBe(false);
     settleDraft({ tone: NO_TONE, name: "Mine" });
     expect(isUntouched(now())).toBe(false);
+  });
+});
+
+describe("building on the earbuds' own sound", () => {
+  const { bands } = gallerySound("vocal")!;
+  const onTop = () => editor.get().now.onTop;
+
+  it("is chosen once and then goes for every sound picked later", () => {
+    loadSound({ origin: "vocal", bands });
+    expect(onTop()).toBe(true);
+    chooseOnTop(false);
+    loadSound({ origin: "vocal", bands });
+    expect(onTop()).toBe(false);
+    chooseOnTop(true);
+    loadSound({ origin: "vocal", bands });
+    expect(onTop()).toBe(true);
+  });
+
+  it("is not changed by a sound that has to sound the way it was made", () => {
+    loadSound({ name: "Slot 2", bands, onTop: false });
+    expect(onTop()).toBe(false);
+    loadSound({ origin: "vocal", bands });
+    expect(onTop()).toBe(true);
   });
 });
 

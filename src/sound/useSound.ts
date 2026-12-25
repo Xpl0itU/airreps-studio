@@ -5,6 +5,7 @@ import { useSession, type HuilianSession, type Session, type YfySession } from "
 import { ownSound, sendable } from "./curve";
 import { draftBands, useEditor } from "./draft";
 import {
+  earbudState,
   hasCustomEq,
   readHuilianEq,
   useEarbudState,
@@ -28,12 +29,13 @@ import {
   saveHuilian,
   saveToSlot,
   trialRunning,
+  trialSlotCopy,
   tryCurve,
   tryInSlot,
   type NamedCurve,
   type SaveOutcome,
 } from "./send";
-import { draftTitle, soundTitle } from "./titles";
+import { draftTitle, playingTitle, soundTitle } from "./titles";
 import { useTuning, withTuning } from "./tuning";
 
 /**
@@ -96,7 +98,7 @@ export function useSound() {
     [session?.id, state.huilian, settledBands, base],
   );
   const title = draftTitle(t, draft, base !== null);
-  const sound: NamedCurve = { curve, name: title, bands: draftBands(draft), onTop: base !== null };
+  const sound: NamedCurve = { curve, name: title, bands: draftBands(draft), base: base?.key ?? null };
 
   const playing = session && playingOn(session, state);
   const where = curveState(playing, curve.sig, memory);
@@ -105,7 +107,7 @@ export function useSound() {
   const plain = playing?.kind === "curve" && !playing.temporary && !!playing.sound?.builtIn;
   const refused = state.refused >= GIVE_UP_AFTER;
   const inBrowser = reach === "none" || reach === "styles";
-  const canHold = heard !== null && !plain && state.refused === 0 && reach !== "styles";
+  const canHold = heard !== null && !plain && !refused && reach !== "styles";
 
   const say = (tone: "success" | "warning" | "info", key: MessageKey, body?: MessageKey, params?: Record<string, string | number>) =>
     toast({ tone, title: t(key, params), body: body && t(body, params) });
@@ -133,9 +135,15 @@ export function useSound() {
   const hold = (on: boolean) => {
     if (!heard) return;
     void queue.run(async () => {
-      const run = (s: Session) => (on ? playOriginal(s, heard, own) : playAgain(s, heard));
+      const run = async (s: Session) => {
+        if (on) return playOriginal(s, heard, own);
+        // The original never came on, so there is nothing to bring back.
+        return !earbudState(s).original || playAgain(s, heard);
+      };
       const ok = await act("soundHold", run, { errorTitle: t(on ? "sound.tryFailed" : "sound.backFailed") });
-      if (ok === false) say("warning", "sound.refusedTitle", "sound.refusedFirst");
+      if (ok !== false) return;
+      if (on) say("warning", "sound.holdRefused", yfy && state.refused > 0 ? "sound.holdRefusedBody" : "sound.refusedFirst");
+      else say("warning", "sound.backFailed", "sound.backFailedBody");
     });
   };
 
@@ -176,8 +184,9 @@ export function useSound() {
         return saveToSlot(s, slot, sound);
       }));
 
+  // "Go back" can only keep its promise when Studio has a copy of what is there.
   const trySlot = () =>
-    replacing(TRIAL_SLOT, "sound.trySlotBody", () =>
+    replacing(TRIAL_SLOT, yfy && trialSlotCopy(yfy) ? "sound.trySlotBody" : "sound.replaceBody", () =>
       void store("soundTry", TRIAL_SLOT, (s) => tryInSlot(s, sound)));
 
   const saveOne = async () => {
@@ -209,6 +218,8 @@ export function useSound() {
     curve,
     title,
     playing,
+    /** What the earbuds play instead of the curve on the page, when that is known. */
+    playingInstead: session && where === "draft" && !inBrowser ? playingTitle(t, session.chipset, playing, memory) : null,
     where,
     sounds,
     inSlot,

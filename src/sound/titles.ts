@@ -6,6 +6,7 @@ import { isUntouched, type Draft } from "./draft";
 import type { EarbudSound } from "./earbudSounds";
 import { gallerySound } from "./gallery";
 import type { PairMemory } from "./pairMemory";
+import type { Playing } from "./playing";
 
 export type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;
 
@@ -42,4 +43,17 @@ export function styleTitle(t: Translate, chipset: Session["chipset"], id: number
   const huilian = chipset === "huilian" ? HUILIAN_STYLES.find((x) => x === id) : undefined;
   if (huilian !== undefined) return t(`sound.hlStyle.${huilian}`);
   return t("sound.styleN", { n: id });
+}
+
+/** The name of what the earbuds play, or null when Studio can't tell. */
+export function playingTitle(
+  t: Translate,
+  chipset: Session["chipset"],
+  playing: Playing | null,
+  memory: PairMemory,
+): string | null {
+  if (playing?.kind === "style") return styleTitle(t, chipset, playing.id);
+  if (playing?.kind !== "curve") return null;
+  const { sound, temporary, name } = playing;
+  return sound && !temporary ? soundTitle(t, sound, memory) : name || t("sound.ownCurve");
 }

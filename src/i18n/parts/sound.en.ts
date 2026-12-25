@@ -43,6 +43,7 @@ export const SOUND_EN = {
   "sound.myVersion": "My {name}",
   "sound.aboutOnTop": "Your changes, on top of the original sound",
   "sound.aboutOwn": "Your own version",
+  "sound.playingInstead": "Your earbuds play “{name}” now.",
   "sound.graph": "Curve of {name}, from bass on the left to treble on the right",
   "sound.rename": "Rename",
   "sound.nameTitle": "Name this sound",
@@ -81,9 +82,11 @@ export const SOUND_EN = {
   "sound.typePeak": "Peak",
   "sound.typeHigh": "High shelf",
   "sound.quieter": "This curve will play quieter, so that the boost does not distort.",
+  "sound.mayDistort": "A boost this strong can distort on these earbuds.",
   "sound.reduceBoost": "Reduce boost",
   "sound.keepOwn": "Build on your earbuds' own sound",
-  "sound.keepOwnHelp": "Adds your changes to the tuning they came with. Turn it off to start from zero.",
+  "sound.keepOwnHelp": "Adds your changes to the tuning they came with, the grey line. Turn it off to start from zero.",
+  "sound.keepOwnOff": "Your curve replaces the tuning they came with. Turn it on to add to that tuning instead.",
   "sound.ownUnreadable":
     "Studio can't read the sound these earbuds came with. Your curve replaces it instead of adding to it.",
   "sound.temporaryOnly": "These earbuds can't store a curve. Yours stays until they go back in the case.",
@@ -105,6 +108,10 @@ export const SOUND_EN = {
   // What happened
   "sound.tryFailed": "The curve did not reach the earbuds",
   "sound.backFailed": "Your curve did not come back",
+  "sound.backFailedBody": "The earbuds still play the original. Tap the button again.",
+  "sound.holdRefused": "The earbuds did not switch to the original",
+  "sound.holdRefusedBody":
+    "These earbuds only play sounds that are stored on them. To compare, tap a sound they came with, then your own.",
   "sound.refusedTitle": "The earbuds did not take the curve",
   "sound.refusedFirst": "Nothing was changed. Play some music on the earbuds and try again.",
   "sound.refusedSlot":

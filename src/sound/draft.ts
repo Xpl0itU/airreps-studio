@@ -5,7 +5,7 @@
 import { type EqBand } from "../lib/peq";
 import { cleanSoundName } from "../lib/eqShare";
 import { readStore, writeStore } from "../util";
-import { gallerySound } from "./gallery";
+import { GALLERY, gallerySound } from "./gallery";
 import { asRecord, parseJson, readBands, readTone } from "./storedBands";
 import { createStore } from "./store";
 import { NO_TONE, applyTone, hasTone, type ToneMix } from "./tone";
@@ -32,12 +32,16 @@ interface Editor {
 }
 
 const KEY = "airreps.eq.v1";
+/** Set while the owner wants curves to replace the earbuds' own sound. */
+const FROM_ZERO_KEY = "airreps.eq.fromzero";
 const UNDO_STEPS = 30;
+
+const prefersOnTop = () => readStore(FROM_ZERO_KEY) !== "1";
 
 /** What a first visitor sees: a gentle curve that makes the difference easy to try. */
 function firstDraft(): Draft {
   const start = gallerySound("airpods-target")!;
-  return { origin: start.id, name: "", bands: start.bands, tone: NO_TONE, onTop: true };
+  return { origin: start.id, name: "", bands: start.bands, tone: NO_TONE, onTop: prefersOnTop() };
 }
 
 const sameBands = (a: readonly EqBand[], b: readonly EqBand[]) => JSON.stringify(a) === JSON.stringify(b);
@@ -46,11 +50,21 @@ export function readDraft(text: string | null): Draft {
   const raw = asRecord(parseJson(text));
   const bands = readBands(raw.bands);
   if (!bands) return firstDraft();
-  // Up to 1.20 a ready-made sound was stored by its English name only, with " (edited)" after
-  // the first change. Without an origin the owner's name is all there is, so it stays.
+  const name = cleanSoundName(raw.name);
+  if (typeof raw.onTop !== "boolean") return olderDraft(name, bands);
   const origin = typeof raw.origin === "string" && gallerySound(raw.origin) ? raw.origin : null;
-  const name = cleanSoundName(raw.name).replace(/ \(edited\)$/, "");
-  return { origin, name, bands, tone: readTone(raw.tone), onTop: raw.onTop !== false };
+  return { origin, name, bands, tone: readTone(raw.tone), onTop: raw.onTop };
+}
+
+/**
+ * Up to 1.21 a ready-made sound was stored by its English name, with " (edited)" after the
+ * first change, and every curve replaced the earbuds' own sound. One the owner made by ear
+ * that way stays that way.
+ */
+function olderDraft(name: string, bands: EqBand[]): Draft {
+  const same = GALLERY.find((g) => sameBands(g.bands, bands));
+  if (same) return { origin: same.id, name: "", bands, tone: NO_TONE, onTop: prefersOnTop() };
+  return { origin: null, name: name.replace(/ \(edited\)$/, ""), bands, tone: NO_TONE, onTop: false };
 }
 
 export const editor = createStore<Editor>(() => {
@@ -86,10 +100,16 @@ export function undoDraft(): void {
   editor.set({ now: last, settled: last, undo: e.undo.slice(0, -1) });
 }
 
-/** Puts another curve in the editor. `onTop` stays as it is unless the sound says. */
+/** Puts another curve in the editor. Without its own `onTop` it follows what the owner prefers. */
 export function loadSound(sound: { origin?: string | null; name?: string; bands: EqBand[]; onTop?: boolean | null }): void {
   const { origin = null, name = "", bands, onTop } = sound;
-  settleDraft({ origin, name, bands, tone: NO_TONE, onTop: onTop ?? editor.get().now.onTop });
+  settleDraft({ origin, name, bands, tone: NO_TONE, onTop: onTop ?? prefersOnTop() });
+}
+
+/** The switch on the page: for this curve, and for sounds picked later. */
+export function chooseOnTop(onTop: boolean): void {
+  writeStore(FROM_ZERO_KEY, onTop ? "" : "1");
+  settleDraft({ onTop });
 }
 
 /** The curve including the Simple sliders. */

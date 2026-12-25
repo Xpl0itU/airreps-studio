@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Ellipsis, PencilLine, SlidersVertical } from "lucide-react";
 import { MiniCurve } from "../components/EqGraph";
 import { Button, Menu, Spinner } from "../components/ui";
@@ -10,8 +10,9 @@ import type { YfySession } from "../session";
 import { cx } from "../util";
 import { NameDialog } from "./dialogs";
 import { loadSound } from "./draft";
-import type { EarbudSound } from "./earbudSounds";
+import { buildOn, type EarbudSound } from "./earbudSounds";
 import { SLOTS, rememberSlot, type PairMemory, type Slot } from "./pairMemory";
+import { soundPicture } from "./playing";
 import { forgetLostSlots, lostSlots } from "./send";
 import { soundTitle } from "./titles";
 import type { Sound } from "./useSound";
@@ -26,10 +27,12 @@ function editableBands(curve: StoredCurve): EqBand[] {
 }
 
 /** Puts a slot in the editor: the way it was drawn when this browser saved it. */
-function openInEditor(sound: EarbudSound, name: string, memory: PairMemory): void {
+function openInEditor(session: YfySession, sound: EarbudSound, name: string, memory: PairMemory): void {
   const kept = sound.slot && memory.slots[sound.slot];
-  if (kept && kept.sig === sound.sig && kept.bands) loadSound({ name, bands: kept.bands, onTop: kept.onTop });
-  else if (sound.curve) loadSound({ name, bands: editableBands(sound.curve), onTop: false });
+  if (kept && kept.sig === sound.sig && kept.bands) {
+    buildOn(session, sound);
+    loadSound({ name, bands: kept.bands, onTop: kept.base !== null });
+  } else if (sound.curve) loadSound({ name, bands: editableBands(sound.curve), onTop: false });
 }
 
 const SIDE_NOTE = {
@@ -78,7 +81,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
             const side = memory.oneSided[slot];
             const name = there ? soundTitle(t, there, memory) : t("sound.empty");
             return (
-              <li key={slot} className={cx("flex items-center gap-3", there ? "min-h-14" : "min-h-11")}>
+              <li key={slot} className={cx("flex items-center gap-3", there ? "min-h-13" : "min-h-10")}>
                 <span className="grid size-6 flex-none place-items-center rounded-md bg-well font-mono text-[12px] text-ink-3" aria-hidden>
                   {slot}
                 </span>
@@ -86,14 +89,17 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
                   <>
                     <button
                       type="button"
-                      className="min-w-0 flex-1 self-stretch py-2 text-start"
+                      className="flex min-w-0 flex-1 items-center gap-3 self-stretch py-2 text-start"
                       aria-label={t("sound.playSlot", { n: slot, name })}
                       aria-pressed={plays(there)}
                       disabled={choosing}
                       onClick={() => choose(there)}
                     >
-                      <span className="block text-[14.5px] leading-tight font-medium wrap-anywhere">{name}</span>
-                      {side && <span className="mt-0.5 block text-[12.5px] leading-snug text-warn">{t(SIDE_NOTE[side])}</span>}
+                      <Picture sound={there} memory={memory} className="flex-none max-[359px]:hidden" width={44} />
+                      <span className="min-w-0">
+                        <span className="block text-[14.5px] leading-tight font-medium wrap-anywhere">{name}</span>
+                        {side && <span className="mt-0.5 block text-[12.5px] leading-snug text-warn">{t(SIDE_NOTE[side])}</span>}
+                      </span>
                     </button>
                     {plays(there) && <span className="flex-none text-[13px] text-ok">{t("sound.playing")}</span>}
                     <Menu
@@ -106,7 +112,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
                           label: t("sound.openInEditor"),
                           disabled: !there.curve,
                           onSelect: () => {
-                            openInEditor(there, name, memory);
+                            openInEditor(session, there, name, memory);
                             onOpened();
                           },
                         },
@@ -135,7 +141,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
                   onClick={() => choose(x)}
                   className={cx("sound-chip !min-h-0 w-full !gap-1 !px-2.5 !py-2", plays(x) && "sound-chip-on")}
                 >
-                  {x.curve && <Picture curve={x.curve} />}
+                  <Picture sound={x} memory={memory} width={72} />
                   <span>{soundTitle(t, x, memory)}</span>
                 </button>
               ))}
@@ -156,12 +162,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
   );
 }
 
-/** The maker's own curve, drawn around its average so that its shape shows. */
-function Picture({ curve }: { curve: StoredCurve }) {
-  return <MiniCurve response={(freqs) => centered(curve.responseDb(freqs))} width={72} height={22} />;
+function Picture({ sound, memory, width, className }: { sound: EarbudSound; memory: PairMemory; width: number; className?: string }) {
+  const response = useMemo(() => soundPicture(sound, memory), [sound, memory]);
+  return response && <MiniCurve response={response} width={width} height={22} className={className} />;
 }
-
-const centered = (db: number[]) => {
-  const mean = db.reduce((a, b) => a + b, 0) / db.length;
-  return db.map((v) => v - mean);
-};
