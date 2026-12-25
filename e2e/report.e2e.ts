@@ -196,6 +196,7 @@ describe("report a problem", () => {
     await eventually(() => hasFocus(link)).toBe(true);
     // Escape and the browser's Back button go the same way, and only then close the dialog.
     for (const leave of [() => page.keyboard.press("Escape"), () => page.goBack()]) {
+      await page.waitForTimeout(450); // A second tap on the same spot this soon is not taken.
       await link.click();
       await dialog.getByRole("heading", { name: "Your reports" }).waitFor();
       await leave();
