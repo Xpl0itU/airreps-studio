@@ -1,10 +1,23 @@
 version: 2
+# One pull request a month for each entry. Nothing younger than a week: a package that was
+# taken over is usually noticed within days.
 updates:
   # Workflows pin actions to a commit; this keeps the pins (and the version behind them) current.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories: [/, /workers/ota-proxy, /workers/reports]
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      packages:
         patterns: ["*"]
