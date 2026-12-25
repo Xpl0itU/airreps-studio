@@ -55,8 +55,22 @@ async function until<T>(read: () => T | Promise<T>, wanted: T): Promise<void> {
 }
 
 const connectButton = (page: Page) => page.locator(".studio-connect");
-const mainRequests = (server: PagesServer) => server.requests.filter((url) => url === MAIN).length;
+const requestsFor = (server: PagesServer, address: string) => server.requests.filter((url) => url === address).length;
+const mainRequests = (server: PagesServer) => requestsFor(server, MAIN);
 const NOT_FOUND = { status: 404, headers: { "content-type": "text/html" }, body: "<h1>This page doesn't exist</h1>" };
+/** Keeps requests waiting until the returned function is called. */
+async function hold(page: Page, address: RegExp): Promise<() => void> {
+  let release = () => {};
+  const released = new Promise<void>((done) => (release = done));
+  await page.route(address, async (route) => {
+    await released;
+    await route.continue();
+  });
+  return release;
+}
+/** A mark that a reload would wipe. */
+const mark = (page: Page) => page.evaluate(() => void ((window as { mark?: number }).mark = 1));
+const marked = (page: Page) => page.evaluate(() => (window as { mark?: number }).mark === 1);
 
 describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () => {
   it("repairs itself when the main script is missing once", async ({ server, newPage }) => {
@@ -118,7 +132,64 @@ describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () 
     await page.goto(server.base);
     await connectButton(page).waitFor();
     await until(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(21, 21, 21)");
-    expect(server.requests.filter((url) => url === "/")).toHaveLength(1);
+    expect(requestsFor(server, "/")).toBe(1);
+  });
+
+  it("never reloads because of a script that an extension put into the page", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.addInitScript(() => {
+      new MutationObserver((_, observer) => {
+        if (!document.head || !("studioBoot" in window)) return;
+        observer.disconnect();
+        document.head.append(Object.assign(document.createElement("script"), { src: "https://blocked.example/x.js" }));
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto(`${server.base}/?demo=tb`);
+    await connected(page).waitFor();
+    await mark(page);
+    // A repair begins after three seconds.
+    await page.waitForTimeout(8000);
+    expect(await marked(page)).toBe(true);
+    expect(server.requests).not.toContain("/version.json");
+  });
+
+  it("calls a repair off when the app arrives after all", async ({ server, newPage }) => {
+    const page = await newPage();
+    const arrive = await hold(page, new RegExp(MAIN));
+    const answer = await hold(page, /version\.json/);
+    await page.clock.install({ time: 0 });
+    await page.goto(server.base, { waitUntil: "commit" });
+    await mark(page);
+    await page.locator("#boot-hero h1").waitFor();
+    // From here on nothing times out, however busy this computer is.
+    await page.clock.pauseAt(600_000);
+    await page.getByRole("heading", { name: "This takes longer than usual" }).waitFor();
+    await page.getByRole("button", { name: "Try again" }).click();
+    arrive();
+    await connectButton(page).waitFor();
+    answer();
+    // The repair goes on to its last step, which would be the reload.
+    await until(() => mainRequests(server) > 1, true);
+    await page.waitForTimeout(1000);
+    expect(await marked(page)).toBe(true);
+  });
+
+  it("keeps its page without internet, and starts when it is back", async ({ server, newPage }) => {
+    server.fault = (url) => (url === MAIN ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.route(/version\.json/, (route) => route.abort());
+    await page.goto(server.base);
+    await page.getByRole("heading", { name: "Studio could not start" }).waitFor();
+    await page.getByText("There is no answer from Studio’s server yet.").waitFor();
+    // By hand it is the same: the browser's own error page would not come back by itself.
+    await page.context().setOffline(true);
+    await page.unroute(/version\.json/);
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await until(() => page.getByRole("button", { name: "Try again" }).getAttribute("aria-disabled"), "false");
+    expect(await page.getByRole("heading", { name: "Studio could not start" }).count()).toBe(1);
+    await page.context().setOffline(false);
+    await connectButton(page).waitFor();
   });
 
   it("starts in English when the language file is missing", async ({ server, newPage }) => {
@@ -151,7 +222,8 @@ describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
     await page.goto(`${server.base}/?demo=tb`);
     await connected(page).waitFor();
     await breakPage(page, "header");
-    await page.locator("#tab-controls").click();
+    // Unless the header was drawn again by itself, and is gone already.
+    await page.locator("#tab-controls").click({ timeout: 3000 }).catch(() => {});
     await page.getByRole("heading", { name: "Studio stopped working" }).waitFor();
     await page.getByRole("button", { name: "Report this problem" }).click();
     await page.getByRole("dialog").locator("textarea").first().waitFor();
@@ -168,6 +240,42 @@ describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
     expect(await page.locator("#boot-countdown").innerText()).toBe("");
     await page.getByRole("button", { name: "Try again" }).click();
     await connectButton(page).waitFor();
+  });
+});
+
+describe.concurrent("a section that gets no answer", { timeout: 3 * PATIENCE_MS }, () => {
+  const CONTROLS = /\/ControlsTab-.*\.js$/;
+  /** Opens Controls and waits until Studio has said both that it loads and that it does not arrive. */
+  async function openStalled(server: PagesServer, page: Page) {
+    await page.goto(`${server.base}/?demo=tb`);
+    await connected(page).waitFor();
+    await mark(page);
+    await page.locator("#tab-controls").click();
+    await page.getByRole("status").getByText("Loading this section").waitFor();
+    await page.getByRole("heading", { name: "This part of Studio could not be loaded" }).waitFor();
+    expect(await page.locator("#panel-controls").innerText()).toContain("There is no answer from Studio’s server yet.");
+  }
+  const opened = async (page: Page) => {
+    await until(async () => (await page.locator("#panel-controls button").count()) > 10, true);
+    expect(await marked(page), "without a reload").toBe(true);
+  };
+
+  it("says so, and Try again asks the server anew", async ({ server, newPage }) => {
+    server.fault = (url) => (CONTROLS.test(url) ? "hang" : undefined);
+    const page = await newPage();
+    await openStalled(server, page);
+    // The first request never gets its answer. A new one would.
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await opened(page);
+  });
+
+  it("opens by itself when the answer comes late", async ({ server, newPage }) => {
+    const page = await newPage();
+    const arrive = await hold(page, CONTROLS);
+    await openStalled(server, page);
+    arrive();
+    await opened(page);
   });
 });
 
@@ -243,13 +351,31 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
 
   it("hold a section back until they are there, and are fetched again", async ({ server, newPage }) => {
     server.fault = (url) => (isLateText(url) ? NOT_FOUND : undefined);
-    const page = await newPage({ locale: "zh-CN" });
+    const page = await newPage();
     await page.goto(`${server.base}/?demo=tb&tab=controls`);
-    await page.getByRole("heading", { name: "无法加载 Studio 的这一部分" }).waitFor();
+    await page.getByRole("heading", { name: "This part of Studio could not be loaded" }).waitFor();
     server.fault = () => undefined;
-    await page.getByRole("button", { name: "重试" }).click();
+    await page.getByRole("button", { name: "Try again" }).click();
     await until(async () => (await page.locator("#panel-controls button").count()) > 10, true);
     expect(await page.locator("#panel-controls").innerText()).not.toMatch(/\bcontrols\.\w/);
+  });
+
+  it("change to the reader's language, however late it comes", async ({ server, newPage }) => {
+    server.fault = (url) => (isLateText(url) ? NOT_FOUND : undefined);
+    const page = await newPage({ locale: "zh-CN" });
+    // Longer than a start waits.
+    await page.route(/\/zh-(?!more)[\w-]+\.js$/, async (route) => {
+      await new Promise((done) => setTimeout(done, 3500));
+      await route.continue();
+    });
+    await page.goto(`${server.base}/?demo=tb&tab=controls`);
+    // Studio tries again by itself, too: the button may already be Chinese.
+    const retry = page.getByRole("button", { name: /^(Try again|重试)$/ });
+    await retry.waitFor();
+    server.fault = () => undefined;
+    await retry.click();
+    await page.locator('html[lang="zh-CN"] #panel-controls [role=switch]').first().waitFor();
+    expect(await page.locator("#tab-controls").innerText()).toBe("控制");
   });
 });
 
@@ -275,7 +401,7 @@ describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
         };
         return { mark: at("header img"), headline: at("h1"), text: at("h1 + p"), product: at(".studio-product") };
       });
-    await page.locator("#boot-hero h1").waitFor();
+    await until(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(21, 21, 21)");
     await page.evaluate(() => document.fonts.ready);
     const before = await places();
     arrive();
@@ -288,7 +414,7 @@ describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
     const page = await newPage();
     await page.goto(`${server.base}/?tab=eq`, { waitUntil: "commit" });
     await page.locator("#boot-section").waitFor();
-    expect(await page.locator("#boot-hero").isVisible()).toBe(false);
+    await until(() => page.locator("#boot-hero").isVisible(), false);
   });
 
   it("keeps the main script small", () => {
@@ -334,9 +460,6 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
       () => page.evaluate(async () => [(await navigator.serviceWorker.getRegistrations()).length, (await caches.keys()).length]),
       [0, 0],
     );
-  /** A mark that a reload would wipe. */
-  const mark = (page: Page) => page.evaluate(() => void ((window as { mark?: number }).mark = 1));
-  const marked = (page: Page) => page.evaluate(() => (window as { mark?: number }).mark === 1);
 
   it("opens Studio without internet after one visit, with every section and the chimes", async ({ server, newPage }) => {
     const page = await newPage();
@@ -463,6 +586,10 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await visitAndSave(server, page);
     server.release = await nextRelease(release, "off");
     const visitor = await page.context().newPage();
+    // As in a build with the switch off (offline.ts): the browser has to find the worker by itself.
+    await visitor.addInitScript(() => {
+      navigator.serviceWorker.register = () => new Promise(() => {});
+    });
     await visitor.goto(server.base);
     await connectButton(visitor).waitFor();
     await mark(visitor);
@@ -494,6 +621,18 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await page.getByText("Studio was reset").waitFor();
     expect(page.url()).toBe(`${server.base}/?tab=eq`);
     expect(await page.evaluate(() => localStorage.getItem("airreps.locale"))).toBe("en");
+  });
+
+  it("stays when the support link is opened without internet, and Studio says that", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await controlled(page);
+    await server.stop();
+    await page.goto(`${server.base}/?tab=eq&reset=1`);
+    await page.getByText("Studio was not reset").waitFor();
+    expect(await page.getByText("Studio was reset").count()).toBe(0);
+    expect(page.url()).toBe(`${server.base}/?tab=eq`);
+    expect(await releases(page)).toBe(1);
   });
 });
 
