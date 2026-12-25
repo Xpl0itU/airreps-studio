@@ -797,9 +797,18 @@ export class HrClient {
     return this.writeSetting("CL", enabled ? 1 : 0);
   }
 
-  /** Toggle iOS Connect Popup via `AT+CO=<0|1>` (BullSuper warns this may reboot buds). */
-  setPopup(enabled: boolean) {
-    return this.writeSetting("CO", enabled ? 1 : 0);
+  /**
+   * Toggle iOS Connect Popup via `AT+CO=<0|1>`. BullSuper warns that the earbuds may restart
+   * after it. A link that drops here is therefore "not confirmed" and not a failed change.
+   */
+  async setPopup(enabled: boolean) {
+    const linked = this.transport.connected;
+    try {
+      return await this.writeSetting("CO", enabled ? 1 : 0);
+    } catch (e) {
+      if (linked && !this.transport.connected) return null;
+      throw e;
+    }
   }
 
   // The firmware has no query for the next three; only an echo can confirm them.

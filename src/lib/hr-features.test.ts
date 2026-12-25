@@ -417,6 +417,20 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     await hr.close();
   });
 
+  it("does not call a popup change failed when the earbuds restart after it", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    await hr.handshakeAndRead();
+
+    transport.dropReplyFor = "AT+CO";
+    const change = hr.setPopup(false);
+    await vi.waitFor(() => expect(transport.sentCommands.at(-1)).toBe("AT+CO=0"));
+    await transport.close();
+    expect(await change).toBeNull();
+    // Without a link from the start, nothing was sent.
+    await expect(hr.setPopup(true)).rejects.toThrow(/disconnected/);
+  });
+
   it("passes on what the earbuds say on their own", async () => {
     const transport = new HrDemoTransport();
     const hr = new HrClient(transport);
