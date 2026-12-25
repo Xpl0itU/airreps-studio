@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+
+# Pictures from before version 2.0. Studio stays open in a tab for weeks, and somebody may have
+# linked to one of them, so the old addresses lead to the picture that took their place.
+/icon-192.png /studio-icon-192.png 301
+/icon-512.png /studio-icon-512.png 301
+/favicon-32x32.png /studio-favicon-32.png 301
+/studio-favicon.ico /favicon.ico 301
+/studio-logo.png /studio-icon-512.png 301
+/studio-logo-256.png /studio-icon-192.png 301
+/studio-logo-96.png /studio-icon-192.png 301
+/studio-logo-bg.png /studio-icon-192.png 301
+/buds/airpods-pro-3.png /buds/pro.webp 301
+/buds/airpods-pro-2.png /buds/pro.webp 301
+/buds/airpods-4.png /buds/airpods.webp 301
