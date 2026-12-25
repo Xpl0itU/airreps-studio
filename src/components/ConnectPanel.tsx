@@ -172,7 +172,10 @@ function FindingHelp({ fresh, failed }: { fresh: MainRoute; failed: boolean }) {
                 </Button>
               ))}
             </div>
-            {bleToo && <p className="mt-2">{t(isMacOs ? "connect.bleTipMac" : "connect2.bleRare")}</p>}
+            {/* The tip for a Mac names the case, where a half-written earbud must not go. */}
+            {bleToo && !(isMacOs && keepOutOfCase) && (
+              <p className="mt-2">{t(isMacOs ? "connect.bleTipMac" : "connect2.bleRare")}</p>
+            )}
           </>
         )}
       </div>

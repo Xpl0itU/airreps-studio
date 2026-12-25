@@ -875,7 +875,12 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   }
   const picked = pickGuidance(i);
   const guidance = i.keepOutOfCase
-    ? { ...picked, steps: picked.steps.filter((k) => !NEEDS_CASE.includes(k)) }
+    ? {
+        ...picked,
+        steps: picked.steps
+          .filter((k) => !NEEDS_CASE.includes(k))
+          .map((k) => (k === "guide.macBleAlt" ? "guide.macBleAltNoCase" : k)),
+      }
     : picked;
   // Never offer a button for an API this browser does not have.
   if (!i.serialSupported) {

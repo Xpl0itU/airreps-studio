@@ -187,6 +187,8 @@ export const EN = {
     "Does the list say Bluetooth is off or not allowed? Open System Settings → Privacy & Security → Bluetooth and turn your browser on. Then quit the browser and open it again.",
   "guide.macBleAlt":
     "No Terminal? Try “Connect via Bluetooth LE”. First disconnect the earbuds in the Bluetooth settings of your Mac, or put them in the case and open the lid. Then they show up in the list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
+  "guide.macBleAltNoCase":
+    "No Terminal? Try “Connect via Bluetooth LE”. First disconnect the earbuds in the Bluetooth settings of your Mac. Then they show up in the list. Huilian earbuds have not been tested this way yet.",
   "guide.bridgeWhy":
     "With many of these earbuds, macOS keeps the browser away from the right Bluetooth channel. The Bridge is a small helper that runs only on this Mac and passes the Bluetooth data to this page.",
   "guide.bridgeReady":

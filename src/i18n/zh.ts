@@ -161,6 +161,8 @@ export const ZH: Record<MessageKey, string> = {
   "guide.macBtPermission": "列表提示蓝牙已关闭或未获授权？请打开“系统设置 → 隐私与安全性 → 蓝牙”，为浏览器打开开关。然后退出浏览器并重新打开。",
   "guide.macBleAlt":
     "不想用终端？可以试试“通过低功耗蓝牙连接”。先在 Mac 的蓝牙设置中断开耳机，或把耳机放入充电盒并打开盒盖，它们才会出现在列表中。悦虎耳机可以这样连接。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机无法这样连接。",
+  "guide.macBleAltNoCase":
+    "不想用终端？可以试试“通过低功耗蓝牙连接”。先在 Mac 的蓝牙设置中断开耳机，它们才会出现在列表中。慧联耳机还没有用这种方式测试过。",
   "guide.bridgeWhy": "对于许多这类耳机，macOS 会阻止浏览器使用正确的蓝牙通道。Bridge 是只在这台 Mac 上运行的小工具，负责把蓝牙数据转交给本页。",
   "guide.bridgeReady": "macOS Bridge v{version} 已在这台 Mac 上运行，直接通过它连接即可。",
   "guide.bridgeUpdateTitle": "更新 macOS Bridge",
