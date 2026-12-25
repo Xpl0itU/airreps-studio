@@ -13,12 +13,27 @@
  *   - Exact FlyCC manifest entry matching for multi-branch safety (S505, H20)
  *   - StarFun credentials stored exclusively as Wrangler secrets
  *   - BullSuper is reached over a raw socket to one constant IP:port (see bullsuperHttp.ts)
+ *   - Checks and downloads are limited per sender, so nobody can use it to load a vendor's server
+ *
+ * Privacy: nothing about the visitor or their earbuds goes to a vendor, and the log holds one
+ * line per request without address, query string or device data.
  */
 
 import { connect } from "cloudflare:sockets";
+import { senderKey } from "../../shared/sender";
 import { BULLSUPER_IP, bullSuperRequest, type ConnectFn } from "./bullsuperHttp";
+import {
+  CHECK_CACHE_CONTROL,
+  isCheckRoute,
+  keepCheck,
+  readKeptCheck,
+  type CheckRoute,
+} from "./checkCache";
+import { starfunToken } from "./starfunLogin";
 
 interface WorkerEnv extends Env {
+  /** Optional: mixed into the daily sender hash the rate limits count by. */
+  IP_HASH_SALT?: string;
   STARFUN_AUTH_BODY?: string;
   STARFUN_USER?: string;
   STARFUN_PASS?: string;
@@ -40,6 +55,13 @@ const MAX_METADATA_BYTES = 256 * 1024;
  * itself because it parses the HTTP framing.
  */
 const MAX_FIRMWARE_BYTES = 16 * 1024 * 1024;
+/** The window of both rate limits, see wrangler.jsonc. */
+const RATE_WINDOW_S = 60;
+/**
+ * StarFun wants a device id with every check but answers the same without a real one. Earbud
+ * addresses never go to the vendor, whatever a page sends us.
+ */
+const NO_DEVICE_ID = "00:00:00:00:00:00";
 
 /** `connect` from cloudflare:sockets, narrowed to what the BullSuper client needs. */
 const bullSuperConnect: ConnectFn = (address) => connect(address);
@@ -217,7 +239,7 @@ function buildCorsHeaders(origin: string | null): Headers {
     headers.set("Access-Control-Allow-Headers", "Content-Type, Range");
     headers.set(
       "Access-Control-Expose-Headers",
-      "Content-Length, Content-Range, Accept-Ranges, Content-Type",
+      "Content-Length, Content-Range, Accept-Ranges, Content-Type, Retry-After",
     );
     headers.set("Access-Control-Max-Age", "86400");
   }
@@ -616,7 +638,7 @@ async function handleFlyccCheck(
               },
               200,
               origin,
-              "public, max-age=120",
+              CHECK_CACHE_CONTROL,
             );
           }
         }
@@ -640,7 +662,7 @@ async function handleFlyccCheck(
       },
       200,
       origin,
-      "public, max-age=120",
+      CHECK_CACHE_CONTROL,
     );
   }
 
@@ -744,12 +766,8 @@ async function handleFlyccCheck(
     },
     200,
     origin,
-    "public, max-age=120",
+    CHECK_CACHE_CONTROL,
   );
-}
-
-interface StarfunTokenResponse {
-  tokenId?: unknown;
 }
 
 interface StarfunUpdateResponse {
@@ -796,15 +814,6 @@ async function handleStarfunCheck(
     );
   }
 
-  const mac = url.searchParams.get("mac")?.trim() || "00:00:00:00:00:00";
-  if (!/^[0-9A-Fa-f:_-]{1,32}$/.test(mac)) {
-    return jsonResponse(
-      { ok: false, vendor: "starfun", error: "Invalid 'mac' parameter" },
-      400,
-      origin,
-    );
-  }
-
   const authBody = getStarfunAuthBody(env);
   if (!authBody) {
     return jsonResponse(
@@ -814,75 +823,29 @@ async function handleStarfunCheck(
     );
   }
 
-  let tokenId: string;
-  try {
-    const authRes = await fetch(
-      "https://ota.starfun.fun/api/v1/authentication/user",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: authBody,
-        redirect: "manual",
-        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      },
-    );
-    if (!authRes.ok) {
-      return jsonResponse(
-        {
-          ok: false,
-          vendor: "starfun",
-          model: normalizedModel,
-          error: `StarFun authentication failed with HTTP ${authRes.status}`,
-        },
-        502,
-        origin,
-      );
-    }
-    const authText = await readBoundedText(authRes);
-    const parsed = JSON.parse(authText) as StarfunTokenResponse;
-    if (typeof parsed.tokenId !== "string" || parsed.tokenId.length === 0) {
-      return jsonResponse(
-        {
-          ok: false,
-          vendor: "starfun",
-          model: normalizedModel,
-          error: "StarFun authentication response missing token",
-        },
-        502,
-        origin,
-      );
-    }
-    tokenId = parsed.tokenId;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Auth request failed";
-    return jsonResponse(
-      {
-        ok: false,
-        vendor: "starfun",
-        model: normalizedModel,
-        error: `StarFun authentication error: ${message}`,
-      },
-      502,
-      origin,
-    );
-  }
-
   const queryParams = new URLSearchParams();
   queryParams.set("package", normalizedModel);
   if (version.length > 0) {
     queryParams.set("version", version);
   }
-  queryParams.set("deviceid", mac);
+  queryParams.set("deviceid", NO_DEVICE_ID);
 
   const updateUrl = `https://ota.starfun.fun/api/v1/_/appversions/update?${queryParams.toString()}`;
-
-  try {
-    const updateRes = await fetch(updateUrl, {
+  const login = { authBody, timeoutMs: UPSTREAM_TIMEOUT_MS, readText: readBoundedText };
+  const queryUpdate = (token: string) =>
+    fetch(updateUrl, {
       method: "GET",
-      headers: { Authorization: tokenId },
+      headers: { Authorization: token },
       redirect: "manual",
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
+
+  try {
+    let updateRes = await queryUpdate(await starfunToken(login));
+    if (updateRes.status === 401 || updateRes.status === 403) {
+      await updateRes.body?.cancel();
+      updateRes = await queryUpdate(await starfunToken({ ...login, renew: true }));
+    }
 
     if (updateRes.status === 404 || updateRes.status === 204) {
       return jsonResponse(
@@ -898,7 +861,7 @@ async function handleStarfunCheck(
         },
         200,
         origin,
-        "public, max-age=120",
+        CHECK_CACHE_CONTROL,
       );
     }
 
@@ -930,7 +893,7 @@ async function handleStarfunCheck(
         },
         200,
         origin,
-        "public, max-age=120",
+        CHECK_CACHE_CONTROL,
       );
     }
 
@@ -977,7 +940,7 @@ async function handleStarfunCheck(
       },
       200,
       origin,
-      "public, max-age=120",
+      CHECK_CACHE_CONTROL,
     );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Update query failed";
@@ -986,7 +949,7 @@ async function handleStarfunCheck(
         ok: false,
         vendor: "starfun",
         model: normalizedModel,
-        error: `StarFun update query error: ${message}`,
+        error: `StarFun update check failed: ${message}`,
       },
       502,
       origin,
@@ -1128,7 +1091,7 @@ async function handleBullSuperCheck(
         },
         200,
         origin,
-        "public, max-age=120",
+        CHECK_CACHE_CONTROL,
       );
     }
 
@@ -1172,7 +1135,7 @@ async function handleBullSuperCheck(
       },
       200,
       origin,
-      "public, max-age=120",
+      CHECK_CACHE_CONTROL,
     );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Upstream fetch failed";
@@ -1353,63 +1316,150 @@ async function handleDownload(
   });
 }
 
+function handleCheck(
+  route: CheckRoute,
+  url: URL,
+  env: WorkerEnv,
+  origin: string | null,
+): Promise<Response> {
+  switch (route) {
+    case "/flycc/check":
+      return handleFlyccCheck(url, origin);
+    case "/starfun/check":
+      return handleStarfunCheck(url, env, origin);
+    case "/bullsuper/check":
+      return handleBullSuperCheck(url, origin);
+  }
+}
+
+async function isOverLimit(
+  limiter: RateLimit,
+  request: Request,
+  env: WorkerEnv,
+): Promise<boolean> {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const key = await senderKey(request, env.IP_HASH_SALT ?? "", day);
+    return !(await limiter.limit({ key })).success;
+  } catch (err) {
+    // Owners still get their update when the limiter itself is down.
+    console.warn(JSON.stringify({ event: "limiter_failed", message: String(err) }));
+    return false;
+  }
+}
+
+function tooManyRequests(origin: string | null): Response {
+  const response = jsonResponse(
+    {
+      ok: false,
+      code: "rate_limited",
+      error: "Too many requests from your network. Wait a minute, then try again.",
+    },
+    429,
+    origin,
+  );
+  response.headers.set("Retry-After", String(RATE_WINDOW_S));
+  return response;
+}
+
+/** What the log says about a request: fixed words only, never a value the visitor sent. */
+interface RequestNotes {
+  route: "health" | "check" | "download" | "other";
+  vendor: string | null;
+  kept: boolean;
+}
+
+function notesFor(url: URL): RequestNotes {
+  if (isCheckRoute(url.pathname)) {
+    return { route: "check", vendor: url.pathname.split("/")[1], kept: false };
+  }
+  if (url.pathname === "/download") {
+    const vendor = url.searchParams.get("vendor")?.trim().toLowerCase() ?? "";
+    return { route: "download", vendor: isVendor(vendor) ? vendor : null, kept: false };
+  }
+  const health = url.pathname === "/" || url.pathname === "/health";
+  return { route: health ? "health" : "other", vendor: null, kept: false };
+}
+
+async function route(
+  request: Request,
+  url: URL,
+  env: WorkerEnv,
+  ctx: ExecutionContext,
+  notes: RequestNotes,
+): Promise<Response> {
+  const origin = request.headers.get("Origin");
+  if (origin !== null && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse({ ok: false, error: "Origin not allowed" }, 403, null);
+  }
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: buildCorsHeaders(origin),
+    });
+  }
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return jsonResponse({ ok: false, error: "Method not allowed" }, 405, origin);
+  }
+
+  if (isCheckRoute(url.pathname)) {
+    if (await isOverLimit(env.CHECK_LIMITER, request, env)) return tooManyRequests(origin);
+    const kept = await readKeptCheck(url.pathname, url.searchParams);
+    if (kept) {
+      notes.kept = true;
+      return jsonResponse(kept, 200, origin, CHECK_CACHE_CONTROL);
+    }
+    const answer = await handleCheck(url.pathname, url, env, origin);
+    if (answer.status === 200) {
+      ctx.waitUntil(keepCheck(url.pathname, url.searchParams, answer.clone()));
+    }
+    return answer;
+  }
+
+  switch (url.pathname) {
+    case "/":
+    case "/health":
+      return jsonResponse(
+        {
+          ok: true,
+          service: "airreps-studio-ota",
+          endpoints: ["/flycc/check", "/starfun/check", "/bullsuper/check", "/download"],
+        },
+        200,
+        origin,
+        "public, max-age=60",
+      );
+    case "/download":
+      if (await isOverLimit(env.DOWNLOAD_LIMITER, request, env)) return tooManyRequests(origin);
+      return handleDownload(request, url, origin);
+    default:
+      return jsonResponse({ ok: false, error: "Not found" }, 404, origin);
+  }
+}
+
 export default {
-  async fetch(
-    request: Request,
-    env: WorkerEnv,
-    _ctx: ExecutionContext,
-  ): Promise<Response> {
-    const origin = request.headers.get("Origin");
-    if (origin !== null && !ALLOWED_ORIGINS.has(origin)) {
-      return jsonResponse({ ok: false, error: "Origin not allowed" }, 403, null);
-    }
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: buildCorsHeaders(origin),
-      });
-    }
-
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return jsonResponse({ ok: false, error: "Method not allowed" }, 405, origin);
-    }
-
+  async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
+    const started = Date.now();
     const url = new URL(request.url);
+    const notes = notesFor(url);
+    let response: Response;
     try {
-      switch (url.pathname) {
-        case "/":
-        case "/health":
-          return jsonResponse(
-            {
-              ok: true,
-              service: "airreps-studio-ota",
-              endpoints: [
-                "/flycc/check",
-                "/starfun/check",
-                "/bullsuper/check",
-                "/download",
-              ],
-            },
-            200,
-            origin,
-            "public, max-age=60",
-          );
-        case "/flycc/check":
-          return await handleFlyccCheck(url, origin);
-        case "/starfun/check":
-          return await handleStarfunCheck(url, env, origin);
-        case "/bullsuper/check":
-          return await handleBullSuperCheck(url, origin);
-        case "/download":
-          return await handleDownload(request, url, origin);
-        default:
-          return jsonResponse({ ok: false, error: "Not found" }, 404, origin);
-      }
+      response = await route(request, url, env, ctx, notes);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Internal error";
-      console.error(JSON.stringify({ event: "unhandled_error", path: url.pathname, message }));
-      return jsonResponse({ ok: false, error: "Internal proxy error" }, 500, origin);
+      console.error(JSON.stringify({ event: "unhandled_error", ...notes, message }));
+      response = jsonResponse(
+        { ok: false, error: "Internal proxy error" },
+        500,
+        request.headers.get("Origin"),
+      );
     }
+    if (request.method !== "OPTIONS") {
+      const ms = Date.now() - started;
+      console.log(JSON.stringify({ event: "request", ...notes, status: response.status, ms }));
+    }
+    return response;
   },
 } satisfies ExportedHandler<WorkerEnv>;

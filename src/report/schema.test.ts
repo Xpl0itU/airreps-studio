@@ -73,7 +73,7 @@ describe("validateReportPayload: envelope", () => {
     ["createdAt", "yesterday", "report.createdAt"],
     ["createdAt", "2026-13-45T99:00:00Z", "report.createdAt"],
     ["createdAt", 1_800_000_000_000, "report.createdAt"],
-    ["locale", "da", "report.locale"],
+    ["locale", "english", "report.locale"],
     ["category", "billing", "report.category"],
     ["category", ["connect"], "report.category"],
     ["description", 12, "report.description"],

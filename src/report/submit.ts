@@ -6,20 +6,24 @@
  * same report into text the user can copy or download instead.
  */
 
+import { stripControls } from "./plainText";
 import type { Redactor } from "./redact";
 import {
   ATTACHMENT_FIELD_PREFIX,
   ATTACHMENT_KINDS,
+  ATTACHMENT_KIND_IDS,
   HONEYPOT_FIELD,
   REPORT_ID_PATTERN,
   REPORT_LIMITS,
   REPORT_SCHEMA,
+  STATUS_KEY_PATTERN,
   TURNSTILE_FIELD,
   type AttachmentKind,
   type ReportCategory,
   type ReportDiagnostics,
   type ReportPayload,
 } from "./schema";
+import { publicText } from "./summary";
 
 export interface ReportAttachment {
   kind: AttachmentKind;
@@ -31,7 +35,8 @@ export interface ReportDraftInput {
   category: ReportCategory;
   description: string;
   contact: string;
-  locale: "en" | "zh";
+  /** Language tag Studio is shown in. */
+  locale: string;
   context?: { source: string; message?: string } | null;
   diagnostics: ReportDiagnostics;
   /** The redactor that built `diagnostics`, so known identifiers are masked in typed text too. */
@@ -40,23 +45,29 @@ export interface ReportDraftInput {
   now?: number;
 }
 
-/** Assemble the JSON part. What the user typed is masked like everything else. */
+/**
+ * Assemble the JSON part. What the user typed is masked like everything else, and loses the
+ * invisible characters that come along when text is pasted: the server refuses those.
+ */
 export function buildReportPayload(input: ReportDraftInput): ReportPayload {
   const { redactor } = input;
   // The form rebuilds the payload on every keystroke for the live preview, so the
   // shared counter is restored afterwards instead of growing with each rebuild.
   const maskedBefore = redactor.masked;
   const description = redactor
-    .text(input.description.trim())
+    .text(stripControls(input.description).trim())
     .slice(0, REPORT_LIMITS.descriptionMax);
-  const contact = input.contact.replace(/\s+/g, " ").trim().slice(0, REPORT_LIMITS.contactMax);
+  const contact = stripControls(input.contact)
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, REPORT_LIMITS.contactMax);
   const context = input.context
     ? {
         source: input.context.source,
         ...(input.context.message
           ? {
               message: redactor
-                .text(input.context.message)
+                .text(stripControls(input.context.message))
                 .slice(0, REPORT_LIMITS.contextMessageMax),
             }
           : {}),
@@ -116,13 +127,25 @@ export function buildReportForm(
 export type SubmitFailureReason =
   | "offline"
   | "network"
+  /** A few reports within a minute. */
   | "rate-limited"
+  /** This sender has sent as many as one day allows. */
+  | "daily-limit"
+  /** The day's space is used up, by whoever. Not the sender's doing. */
+  | "inbox-full"
   | "too-large"
   | "rejected"
   | "server";
 
 export type SubmitResult =
-  | { ok: true; id: string }
+  | {
+      ok: true;
+      id: string;
+      /** Lets this browser ask what became of the report. Null from an intake without that. */
+      statusKey: string | null;
+      /** Files that arrived but could not be stored; the report itself was. */
+      dropped: AttachmentKind[];
+    }
   | { ok: false; reason: SubmitFailureReason; status?: number; detail?: string };
 
 export interface SubmitOptions {
@@ -159,14 +182,20 @@ export async function submitReport(
       credentials: "omit",
       referrerPolicy: "no-referrer",
     });
-    let body: { ok?: unknown; id?: unknown; message?: unknown; errors?: unknown } = {};
+    let body: Record<string, unknown> = {};
     try {
       body = (await res.json()) as typeof body;
     } catch {
       // not JSON: handled by the status checks below
     }
     if (res.ok && body.ok === true && typeof body.id === "string" && REPORT_ID_PATTERN.test(body.id)) {
-      return { ok: true, id: body.id };
+      const { statusKey, dropped } = body;
+      return {
+        ok: true,
+        id: body.id,
+        statusKey: typeof statusKey === "string" && STATUS_KEY_PATTERN.test(statusKey) ? statusKey : null,
+        dropped: ATTACHMENT_KIND_IDS.filter((kind) => Array.isArray(dropped) && dropped.includes(kind)),
+      };
     }
     const detail =
       Array.isArray(body.errors) && body.errors.length > 0
@@ -176,7 +205,11 @@ export async function submitReport(
           : undefined;
     const reason: SubmitFailureReason =
       res.status === 429
-        ? "rate-limited"
+        ? body.error === "inbox_full"
+          ? "inbox-full"
+          : body.error === "daily_limit"
+            ? "daily-limit"
+            : "rate-limited"
         : res.status === 413
           ? "too-large"
           : res.status >= 500 || res.ok
@@ -196,16 +229,19 @@ export async function submitReport(
 }
 
 /**
- * The same report as text, for when it cannot be sent: paste it into Discord or
- * attach the file. It is already masked. Files are listed but not embedded.
+ * The same report as text, for when it cannot be sent and its owner posts it in Discord or on
+ * Reddit instead. Everyone can read it there, so the contact is left out and the description
+ * goes through the filter for public text. Files are listed but not embedded.
  */
 export function serializeReportForFallback(payload: ReportPayload): string {
+  const { contact: _private, ...rest } = payload;
   return JSON.stringify(
     {
       note:
         "AirReps Studio problem report (not sent). Share this with the maintainers. " +
-        "Bluetooth addresses and serial numbers are already masked; attached files are not included.",
-      ...payload,
+        "Bluetooth addresses, serial numbers and contact details are left out, and so are attached files.",
+      ...rest,
+      description: publicText(payload.description),
     },
     null,
     2,
