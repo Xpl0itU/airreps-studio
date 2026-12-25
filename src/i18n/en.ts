@@ -76,8 +76,7 @@ export const EN = {
   "tabs.labTitle": "Advanced Lab: firmware dumper, NVKEY inspector, packet console",
   "tabs.fotaLockHint": "Finish or cancel the firmware update first",
   "tabs.needsDeviceTitle": "{tab} needs your earbuds",
-  "tabs.needsDeviceBody":
-    "Connect your earbuds above to unlock live controls. Equalizer and Firmware work without a connection.",
+  "tabs.needsDeviceBody": "Connect them to use this page. Sound and Firmware also open without earbuds.",
 
   // Footer
   "footer.disclaimer":
@@ -91,43 +90,35 @@ export const EN = {
   "connect.headlineTop": "Your AirReps,",
   "connect.headlineAccent": "fully unlocked.",
   "connect.subtitle":
-    "Flash custom firmware, dial in 10-band parametric EQ, tune ANC and gestures, and restore the iOS popup — straight from your browser.",
+    "Bring back the iPhone popup, tune the sound, change what taps do and update your replica AirPods.",
   "connect.connectEarbuds": "Connect earbuds",
   "connect.browseFirmware": "Browse firmware",
-  "connect.readyInBrowser":
-    "Ready in this browser · Zero installs, connects directly over Bluetooth",
+  "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "Ready over Web Bluetooth (BLE) · Works directly on Android Chrome/Edge and iOS Bluefy (TigerBuilder; Huilian over BLE is untested)",
+    "Ready for TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
-    "Open Studio in Chrome or Edge on a computer or Android phone (or Bluefy on iOS) to connect earbuds. Equalizer and Firmware work in any browser.",
+    "Open Studio in Chrome or Edge on a computer or an Android phone to connect. Sound and Firmware open in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on iPhone / iPad",
   "connect.couldntConnect": "Couldn’t connect",
-  "connect.connectingBle": "Connecting via BLE…",
-  "connect.tryBle": "Try Connect via BLE (Beta)",
   "connect.connectBle": "Connect via BLE (Beta)",
-  "connect.connectingBridge": "Connecting via Bridge…",
   "connect.connectBridge": "Connect via macOS Bridge",
-  "connect.bridgeDetectedReady":
-    "macOS Bridge v{version} running · Ready to connect",
   "connect.bridgeTitle": "Start the AirReps macOS Bridge",
   "connect.copiedCmd": "Copied command",
   "connect.copyCmd": "Copy command",
-  "connect.retryBridge": "Retry macOS Bridge",
-  "connect.chooseBridgeAria": "Select earbuds from macOS Bridge",
-  "connect.chooseBridgeTitle": "Choose earbuds from macOS Bridge",
+  "connect.chooseBridgeTitle": "Which earbuds do you want to connect?",
   "connect.beforeYouConnect": "Before you connect",
   "connect.cantFindBuds": "Can’t find your earbuds?",
   "connect.helpBody":
-    "Choose your paired earbuds in the browser prompt. Studio automatically detects TigerBuilder, Huilian, HR and Bluetrum. If you have a TigerBuilder pair, you can narrow down the device list.",
+    "Studio finds out by itself which chip your earbuds have. These are the ways to reach them from here.",
   "connect.helpMac":
-    "On macOS, if an older AB1562AE unit fails to open RFCOMM channel 1, try BLE GATT (Beta) or the macOS Bridge.",
+    "On a Mac the Bridge also reaches earbuds the browser can’t open, such as Huilian and some TigerBuilder ones.",
   "connect.filterTbOnly": "Show TigerBuilder only",
   "connect.bleTipMac":
-    "BLE tip (macOS): disconnect your buds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
+    "BLE tip (macOS): disconnect your earbuds in Bluetooth settings (or open the lid in pairing mode) so they show up in Chrome’s BLE picker.",
   "connect.step1Title": "Pair with your computer",
   "connect.step1Body": "Connect your earbuds in Bluetooth settings first.",
   "connect.step2Title": "Take both earbuds out",
-  "connect.step2Body": "Keep both buds awake and linked together.",
+  "connect.step2Body": "Keep them out while you connect. AirPods Max: switch them on.",
   "connect.step3Title": "Close the companion app",
   "connect.step3Body": "Quit FlyCC, StarFun or BullSuper on your phone.",
 
@@ -138,9 +129,8 @@ export const EN = {
   "guide.otherOptions": "Other things to try",
   "guide.details": "Technical details",
   "guide.tryAgain": "Try again",
-  "guide.connectSerial": "Connect earbuds (serial)",
   "guide.stepBudsOut":
-    "Take both earbuds out of the case so they stay awake and linked to each other.",
+    "Take both earbuds out of the case so they stay awake and linked to each other. Switch AirPods Max on.",
   "guide.stepCloseApps":
     "Close FlyCC / StarFun / BullSuper on your phone, or switch the phone’s Bluetooth off for a moment. Only one app can talk to the earbuds at a time.",
   "guide.phoneCloseApps":
@@ -152,18 +142,18 @@ export const EN = {
   "guide.handshakeWrongDevice":
     "Check that you picked your earbuds and not another Bluetooth device.",
   "guide.tryOtherEntry":
-    "Are your earbuds listed more than once? Try the other entry. Only one of them is the control channel.",
+    "Are your earbuds in the list more than once? Pick the other one. Only one of them answers Studio.",
   // The standard serial entry (0x1101) was opened and stayed silent
   "guide.standardEntrySummary":
-    "You opened the standard serial entry, and nothing answered there. Huilian, HR and Bluetrum earbuds use that entry, TigerBuilder earbuds have their own. Nothing was changed on your earbuds.",
+    "Your earbuds connected but did not answer. They may be in the list twice, and only one of the two answers. Nothing was changed on them.",
   "guide.standardEntryTb":
-    "TigerBuilder earbuds? Press Show TigerBuilder only and pick your earbuds in that list.",
+    "Press Show TigerBuilder only and pick your earbuds in that list. Not in it? Then close it, and Studio shows the next step.",
   "guide.unknownChip":
     "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.tbListSummary":
-    "This list only shows earbuds with a TigerBuilder control channel. Nothing was changed on your earbuds.",
+    "This list only shows earbuds with a TigerBuilder chip. Nothing was changed on your earbuds.",
   "guide.tbListEmpty":
-    "Connected, but not in the list? Then they are most likely not TigerBuilder earbuds. Huilian, HR and Bluetrum earbuds only show up under Connect earbuds.",
+    "Connected, but not in that list? Then they most likely have another chip. Press Connect earbuds: that list shows all of them.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
@@ -180,9 +170,9 @@ export const EN = {
   // macOS: every browser-side failure leads to the Bridge
   "guide.macPickerTitle": "Earbuds not in the list? Use the macOS Bridge",
   "guide.macPickerSummary":
-    "On a Mac, Chrome’s list often leaves out paired replicas, and macOS stops the browser from opening the right Bluetooth channel on Huilian and older TigerBuilder (AB1562AE) earbuds. The Bridge is a small helper that runs on this Mac and gets around both.",
+    "On a Mac the browser’s list often leaves replicas out, and macOS keeps the browser away from the right Bluetooth channel on many of them. The Bridge, a small helper that runs on this Mac, gets around both.",
   "guide.macPortSummary":
-    "macOS would not let the browser open the earbuds’ Bluetooth channel. This is a known macOS limit with Huilian and older TigerBuilder (AB1562AE) earbuds. The Bridge, a small helper that runs on this Mac, gets around it.",
+    "macOS did not let the browser open the Bluetooth channel of your earbuds. That happens with many replicas on a Mac. The Bridge, a small helper that runs on this Mac, gets around it.",
   "guide.macHandshakeSummary":
     "The port opened but the earbuds never answered, so nothing was changed on them. On a Mac this usually means macOS gave the browser the wrong Bluetooth channel. The Bridge, a small helper that runs on this Mac, opens the right one.",
   "guide.macBleSummary":
@@ -192,9 +182,9 @@ export const EN = {
   "guide.macBtPermission":
     "If the list says Bluetooth is off or not allowed, open System Settings → Privacy & Security → Bluetooth, switch your browser on, then quit and reopen the browser.",
   "guide.macBleAlt":
-    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder; Huilian over BLE is untested; HR and Bluetrum are not supported.",
+    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
   "guide.bridgeWhy":
-    "macOS stops browsers from opening the right Bluetooth channel on Huilian and older TigerBuilder (AB1562AE) earbuds. The Bridge is a small helper that runs only on this Mac (127.0.0.1) and passes the Bluetooth data to this page.",
+    "macOS stops browsers from opening the right Bluetooth channel on many of these earbuds. The Bridge is a small helper that runs only on this Mac and passes the Bluetooth data to this page.",
   "guide.bridgeReady":
     "The macOS Bridge (v{version}) is already running on this Mac. Connect through it.",
   "guide.bridgeUpdateTitle": "Update the macOS Bridge",
@@ -203,7 +193,7 @@ export const EN = {
   "guide.bridgeUpdateStep":
     "In the Terminal window where it is running, press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":
-    "Connect the earbuds in macOS Bluetooth settings and take both buds out of the case.",
+    "Connect the earbuds in macOS Bluetooth settings. Take both out of the case, or switch your AirPods Max on.",
   "guide.bridgeStep2":
     "Open Terminal (press ⌘ Space, type Terminal, press Return) and paste this command:",
   "guide.bridgeStep3":
@@ -224,22 +214,22 @@ export const EN = {
   "guide.winPickerSummary":
     "This list only shows earbuds that Windows has paired and connected. Nothing was changed on your earbuds.",
   "guide.winPair":
-    "Open Windows Settings → Bluetooth & devices and pair the earbuds there. Wait until they show as Connected, with both buds out of the case.",
+    "Open Windows Settings → Bluetooth & devices and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
   "guide.winRepair":
-    "Still empty (“No compatible devices found”)? In Windows Bluetooth settings choose Remove device, pair the earbuds again, then close and reopen the browser.",
+    "In Windows Bluetooth settings choose Remove device, pair the earbuds again, then close and reopen the browser. This also helps when the list stays empty (“No compatible devices found”).",
   "guide.linuxPickerSummary":
     "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings. Nothing was changed on your earbuds.",
   "guide.linuxPair":
-    "Pair the earbuds in your system’s Bluetooth settings and wait until they show as Connected, with both buds out of the case.",
+    "Pair or connect the earbuds in your system’s Bluetooth settings and wait until they show as Connected, with both earbuds out of the case.",
   "guide.linuxRepair":
-    "Still empty? Remove the earbuds in your Bluetooth settings, pair them again, then close and reopen the browser.",
+    "Remove the earbuds in your Bluetooth settings, pair them again, then close and reopen the browser. This also helps when the list stays empty.",
   // Android Chrome over Web Serial: the list holds only what the phone is connected to
   "guide.androidPickerSummary":
     "This list only shows earbuds that are connected in this phone’s Bluetooth settings. Nothing was changed on your earbuds.",
   "guide.androidPair":
-    "Open Android’s Bluetooth settings and pair the earbuds there. Wait until they show as Connected, with both buds out of the case.",
+    "Open Android’s Bluetooth settings and pair or connect the earbuds there. Wait until they show as Connected, with both earbuds out of the case.",
   "guide.androidRepair":
-    "Still empty? Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser.",
+    "Forget the earbuds in Android’s Bluetooth settings, pair them again, then close and reopen the browser. This also helps when the list stays empty.",
   "guide.androidOtherChip":
     "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.androidBleConnectSummary":
@@ -247,13 +237,11 @@ export const EN = {
   "guide.androidPortBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers, and FlyCC / StarFun / BullSuper on this phone.",
   "guide.androidSerialAlt":
-    "Connect earbuds (serial) is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
+    "Connect earbuds is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
   "guide.pickEntry":
-    "Back here, press Connect earbuds and pick the entry with your earbuds’ Bluetooth name. If the same name is listed twice, the entries are two different channels: TigerBuilder earbuds use the one ending in 0099-aabbccddeeff, Huilian and HR earbuds use the other one.",
-  "guide.bleAlt":
-    "Or use Connect via BLE (Beta). It works with TigerBuilder earbuds (Huilian over BLE is untested) and does not need the serial port. HR and Bluetrum earbuds cannot use it.",
+    "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. Is it there twice? Try one, then the other. Only one of them answers. The long number tells them apart: with a TigerBuilder chip it is the one that ends in 0099-aabbccddeeff.",
   "guide.portOpenSummary":
-    "The browser found the earbuds but could not open their Bluetooth serial port. Nothing was changed on them.",
+    "The browser found the earbuds but could not open the connection to them. Nothing was changed on them.",
   "guide.portBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers on this computer, and FlyCC / StarFun / BullSuper on your phone.",
   // Bluetooth LE (Web Bluetooth)
@@ -262,11 +250,11 @@ export const EN = {
   "guide.bleStepName":
     "Look for your earbuds’ own Bluetooth name. The list keeps scanning while it is open, so give it a few seconds.",
   "guide.bleStepPairingMode":
-    "Not there? Put the earbuds in pairing mode (both buds in the case, lid open) and open the list again. If they still do not appear, disconnect them in this device’s Bluetooth settings and try once more.",
+    "Not there? Put the earbuds in pairing mode (both earbuds in the case, lid open) and open the list again. If they still do not appear, disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "BLE (Beta) works with TigerBuilder earbuds. Huilian over BLE hasn’t been tested on hardware yet. HR (BullSuper) and Bluetrum earbuds cannot connect over BLE: use Connect earbuds (serial) in Chrome or Edge on a computer or an Android phone.",
+    "Connect via BLE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR (BullSuper) and Bluetrum earbuds can’t connect this way: use Connect earbuds in Chrome or Edge on a computer or an Android phone.",
   "guide.serialAlt":
-    "Connect earbuds (serial) is faster and more reliable once the earbuds are paired with this computer.",
+    "Connect earbuds is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
     "Turn on Bluetooth and Location, and allow the browser to find nearby devices when Android asks.",
   "guide.androidBuds":
@@ -278,7 +266,7 @@ export const EN = {
   // From one owner's tests in #60: in the open case they are found at once, just taken out
   // usually, after three minutes of wearing not at all. Disconnecting them in iOS didn't help.
   "guide.iosCaseFirst":
-    "Put both earbuds in the case and leave the lid open before you tap Connect. Bluefy can usually find them there, and for a short time after you take them out.",
+    "Put both earbuds in the case and leave the lid open before you connect. Bluefy can usually find them there, and for a short time after you take them out.",
   "guide.iosTakeOutNext":
     "Still nothing? Take both earbuds out of the case and try again right away. After a few minutes they usually can’t be found anymore.",
   "guide.iosPickName":
@@ -301,7 +289,7 @@ export const EN = {
     "That list only showed devices that look like earbuds. If yours weren’t in it, open the full list and pick the row that isn’t a speaker, a phone or genuine AirPods.",
   "connect.iosGetBluefy": "Get Bluefy (free)",
   "connect.iosBluefyBody":
-    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it for controls and EQ (TigerBuilder works over BLE; Huilian over BLE hasn’t been tested on hardware yet). Firmware updates require Chrome or Edge on a computer.",
+    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. Firmware updates need Chrome or Edge on a computer or an Android phone.",
   "connect.iosCopyLink": "Copy link",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
@@ -339,8 +327,7 @@ export const EN = {
     "Open a new tab and go to {flag} (Brave does not let pages link to it, so use Copy address).",
   "guide.braveStep2": "Set “Web Bluetooth API” to Enabled, then press Relaunch.",
   "guide.braveStep3": "Come back to this page and connect again.",
-  "guide.braveAltSerial":
-    "Or skip all this: Connect earbuds (serial) works in Brave as it is.",
+  "guide.braveAltSerial": "Or skip all this: Connect earbuds works in Brave as it is.",
   "guide.braveAltBridge":
     "Or use Connect via macOS Bridge, which does not need Web Bluetooth.",
   "guide.braveAltOther":

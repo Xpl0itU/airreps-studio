@@ -19,8 +19,7 @@ export const SHELL_ZH: Record<keyof typeof SHELL_EN, string> = {
   "header.battery": "左耳 {left}，右耳 {right}，充电盒 {case}",
   "header.disconnect": "断开连接",
   "header.leaveDemo": "退出演示",
-  "header.notConnected": "未连接",
-  "bar.eq": "您仍可以在这里试听音效。",
-  "bar.firmware": "您可以先浏览。连接后即可查看适合您耳机的版本。",
+  "bar.eq": "你仍可以在这里试听音效。",
+  "bar.firmware": "你可以先浏览。连接后即可查看适合你耳机的版本。",
   "bar.lab": "连接耳机后才能使用实验室。",
 };

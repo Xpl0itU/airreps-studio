@@ -76,8 +76,7 @@ export const ZH: Record<MessageKey, string> = {
   "tabs.labTitle": "高级实验室：固件提取、NVKEY 读写、蓝牙数据包控制台",
   "tabs.fotaLockHint": "请先完成或取消当前固件刷写",
   "tabs.needsDeviceTitle": "请先连接耳机以使用「{tab}」",
-  "tabs.needsDeviceBody":
-    "在上方连接耳机即可解锁实时控制；均衡器 (EQ) 与固件刷机页面支持离线浏览。",
+  "tabs.needsDeviceBody": "连接耳机后即可使用此页面。声音和固件页面无需耳机也能打开。",
 
   // Footer
   "footer.disclaimer":
@@ -90,42 +89,31 @@ export const ZH: Record<MessageKey, string> = {
   "connect.supports": "支持方案",
   "connect.headlineTop": "你的 AirReps 耳机，",
   "connect.headlineAccent": "全部功能一键解锁。",
-  "connect.subtitle":
-    "浏览器直连刷入固件、10 段参量均衡器 (EQ) 调音、调节降噪与手势、修复 iOS 弹窗 —— 无需安装 App。",
+  "connect.subtitle": "恢复 iPhone 弹窗、调节声音、更改轻触操作，并为你的 AirPods 复刻耳机更新固件。",
   "connect.connectEarbuds": "连接耳机",
   "connect.browseFirmware": "浏览固件库",
-  "connect.readyInBrowser": "当前浏览器已就绪 · 零安装，蓝牙直连耳机",
-  "connect.readyInBleBrowser":
-    "已就绪 (Web Bluetooth BLE) · 支持安卓 Chrome/Edge 及 iOS Bluefy 直连（悦虎；慧联的 BLE 连接尚未经过测试）",
-  "connect.unsupportedBrowser":
-    "请在电脑或安卓端使用 Chrome / Edge（或 iOS 端使用 Bluefy 浏览器）打开以连接耳机。均衡器 (EQ) 与固件库支持任意浏览器访问。",
+  "connect.readyInBrowser": "当前浏览器已就绪，无需安装任何软件。",
+  "connect.readyInBleBrowser": "可连接悦虎耳机。慧联耳机尚未用这种方式测试过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
+  "connect.unsupportedBrowser": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio 进行连接。声音和固件页面在任何浏览器中都能打开。",
   "connect.iosBluefyTitle": "没有电脑？可在 iPhone / iPad 上尝试 Bluefy",
   "connect.couldntConnect": "连接失败",
-  "connect.connectingBle": "正在通过 BLE 连接…",
-  "connect.tryBle": "尝试 BLE 连接 (Beta)",
   "connect.connectBle": "通过 BLE 连接 (Beta)",
-  "connect.connectingBridge": "正在通过桥接连接…",
   "connect.connectBridge": "通过 macOS 蓝牙桥接连接",
-  "connect.bridgeDetectedReady": "macOS 蓝牙桥接 v{version} 运行中 · 可直接连接",
   "connect.bridgeTitle": "启动 AirReps macOS 蓝牙桥接",
   "connect.copiedCmd": "已复制命令",
   "connect.copyCmd": "复制命令",
-  "connect.retryBridge": "重试 macOS 蓝牙桥接",
-  "connect.chooseBridgeAria": "从 macOS 蓝牙桥接选择耳机",
-  "connect.chooseBridgeTitle": "选择 macOS 蓝牙桥接发现的耳机",
+  "connect.chooseBridgeTitle": "要连接哪一副耳机？",
   "connect.beforeYouConnect": "连接前准备",
   "connect.cantFindBuds": "找不到耳机？",
-  "connect.helpBody":
-    "在浏览器弹窗中选择已配对的耳机，系统会自动识别悦虎 (TigerBuilder)、慧联 (Huilian)、洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum)。若为悦虎耳机可仅筛选悦虎设备。",
-  "connect.helpMac":
-    "macOS 上老款 AB1562AE 若无法打开 RFCOMM 通道 1，可改用 BLE GATT (Beta) 或 macOS 蓝牙桥接。",
+  "connect.helpBody": "Studio 会自动识别耳机的芯片方案。在这台设备上可以用以下方式连接。",
+  "connect.helpMac": "在 Mac 上，蓝牙桥接还能连上浏览器无法打开的耳机，例如慧联和部分悦虎耳机。",
   "connect.filterTbOnly": "只显示悦虎 (TigerBuilder)",
   "connect.bleTipMac":
     "macOS BLE 提示：先在系统蓝牙中断开耳机（或开盖进入配对状态），即可在 Chrome BLE 列表中看到设备。",
   "connect.step1Title": "先与电脑蓝牙配对",
   "connect.step1Body": "在系统蓝牙设置中连接好耳机。",
   "connect.step2Title": "取出左右双耳",
-  "connect.step2Body": "保持双耳唤醒且主副耳已互联。",
+  "connect.step2Body": "连接期间请勿放回充电盒。AirPods Max 请先开机。",
   "connect.step3Title": "关闭手机配套 App",
   "connect.step3Body": "彻底退出手机上的 FlyCC、StarFun 或 BullSuper。",
 
@@ -135,8 +123,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.otherOptions": "其他可尝试的方法",
   "guide.details": "技术细节",
   "guide.tryAgain": "重试",
-  "guide.connectSerial": "连接耳机（串口）",
-  "guide.stepBudsOut": "将左右耳机都从充电盒中取出，保持唤醒且彼此互联。",
+  "guide.stepBudsOut": "将左右耳机都从充电盒中取出，保持唤醒且彼此互联。AirPods Max 请先开机。",
   "guide.stepCloseApps":
     "关闭手机上的 FlyCC / StarFun / BullSuper，或暂时关闭手机蓝牙。同一时间只能有一个应用与耳机通信。",
   "guide.phoneCloseApps":
@@ -147,17 +134,17 @@ export const ZH: Record<MessageKey, string> = {
     "连接已打开，但耳机没有以悦虎、慧联、洛达 HR 或中科蓝讯协议应答，因此未做任何改动。",
   "guide.handshakeWrongDevice": "确认选中的是你的耳机，而不是其他蓝牙设备。",
   "guide.tryOtherEntry":
-    "列表里有多个同名耳机条目？请改选另一个，只有其中一个是控制通道。",
+    "你的耳机在列表中出现了多次？请改选另一个，只有其中一个会应答 Studio。",
   "guide.standardEntrySummary":
-    "你打开的是标准串口条目，但那里没有任何应答。慧联、HR 和 Bluetrum 耳机使用该条目，悦虎 (TigerBuilder) 耳机则有自己的条目。耳机上没有任何改动。",
+    "耳机已连接，但没有应答。它们可能在列表中出现了两次，而只有其中一个会应答。耳机上没有任何改动。",
   "guide.standardEntryTb":
-    "是悦虎 (TigerBuilder) 耳机？请点击“只显示悦虎 (TigerBuilder)”，并在该列表中选择你的耳机。",
+    "点击“只显示悦虎 (TigerBuilder)”，并在该列表中选择你的耳机。没有看到？关闭列表即可，Studio 会显示下一步。",
   "guide.unknownChip":
     "仍然没有反应？那么它们很可能是正品 AirPods，或使用了 Studio 无法通信的芯片（在非常便宜的仿品中很常见）。",
   "guide.tbListSummary":
-    "此列表只显示带有悦虎 (TigerBuilder) 控制通道的耳机。耳机上没有任何改动。",
+    "此列表只显示采用悦虎 (TigerBuilder) 芯片的耳机。耳机上没有任何改动。",
   "guide.tbListEmpty":
-    "已连接但不在列表里？那么它们很可能不是悦虎 (TigerBuilder) 耳机。慧联、HR 和 Bluetrum 耳机只会出现在“连接耳机”的列表中。",
+    "已连接，却不在该列表里？那么它们很可能使用其他芯片。请点击“连接耳机”，那里的列表会显示所有耳机。",
   "guide.unsupportedSummary": "当前浏览器无法连接耳机。",
   "guide.useChromeEdge": "请在电脑或安卓手机上使用 Chrome 或 Edge 打开 Studio。",
   // 浏览器有此接口，但在列表打开之前就结束了请求
@@ -172,9 +159,8 @@ export const ZH: Record<MessageKey, string> = {
   // macOS：浏览器侧的任何失败都引导到蓝牙桥接
   "guide.macPickerTitle": "列表里没有耳机？请使用 macOS 蓝牙桥接",
   "guide.macPickerSummary":
-    "在 Mac 上，Chrome 的列表经常不显示已配对的耳机，而且 macOS 会阻止浏览器在慧联及老款悦虎 (AB1562AE) 耳机上打开正确的蓝牙通道。蓝牙桥接是在本机运行的小工具，可以同时绕过这两个问题。",
-  "guide.macPortSummary":
-    "macOS 不允许浏览器打开耳机的蓝牙通道。这是 macOS 在慧联及老款悦虎 (AB1562AE) 耳机上的已知限制。蓝牙桥接是在本机运行的小工具，可以绕过它。",
+    "在 Mac 上，浏览器的列表经常不显示复刻耳机，而且 macOS 会阻止浏览器打开其中许多耳机的正确蓝牙通道。蓝牙桥接是在本机运行的小工具，可以同时绕过这两个问题。",
+  "guide.macPortSummary": "macOS 不允许浏览器打开耳机的蓝牙通道。在 Mac 上，许多复刻耳机都会这样。蓝牙桥接是在本机运行的小工具，可以绕过它。",
   "guide.macHandshakeSummary":
     "端口已打开，但耳机始终没有应答，因此未做任何改动。在 Mac 上这通常是因为 macOS 给了浏览器错误的蓝牙通道。蓝牙桥接是在本机运行的小工具，会打开正确的通道。",
   "guide.macBleSummary":
@@ -184,9 +170,8 @@ export const ZH: Record<MessageKey, string> = {
   "guide.macBtPermission":
     "如果列表提示蓝牙已关闭或未获授权，请打开“系统设置 → 隐私与安全性 → 蓝牙”，为浏览器打开开关，然后退出并重新打开浏览器。",
   "guide.macBleAlt":
-    "不方便用终端？可以试试“通过 BLE 连接 (Beta)”：先在 macOS 蓝牙设置中断开耳机（或开盖进入配对模式），耳机才会出现在 BLE 列表中。支持悦虎；慧联的 BLE 连接尚未经过测试，不支持洛达 HR 和中科蓝讯 (Bluetrum)。",
-  "guide.bridgeWhy":
-    "macOS 会阻止浏览器在慧联及老款悦虎 (AB1562AE) 耳机上打开正确的蓝牙通道。蓝牙桥接是只在本机 (127.0.0.1) 运行的小工具，负责把蓝牙数据转交给本页面。",
+    "不方便用终端？可以试试“通过 BLE 连接 (Beta)”：先在 macOS 蓝牙设置中断开耳机（或开盖进入配对模式），耳机才会出现在 BLE 列表中。支持悦虎耳机；慧联耳机尚未用这种方式测试过；洛达 HR 和中科蓝讯 (Bluetrum) 耳机无法这样连接。",
+  "guide.bridgeWhy": "macOS 会阻止浏览器在很多这类耳机上打开正确的蓝牙通道。蓝牙桥接是只在这台 Mac 上运行的小工具，负责把蓝牙数据转交给本页面。",
   "guide.bridgeReady":
     "macOS 蓝牙桥接 (v{version}) 已在本机运行，直接通过它连接即可。",
   "guide.bridgeUpdateTitle": "请更新 macOS 蓝牙桥接",
@@ -194,8 +179,7 @@ export const ZH: Record<MessageKey, string> = {
     "这台 Mac 上运行的蓝牙桥接是旧版本 (v{version})。旧版本可能会打开错误的蓝牙通道，v{latest} 已修复。",
   "guide.bridgeUpdateStep":
     "在运行它的终端窗口按 Ctrl+C 停止，然后粘贴并运行以下命令：",
-  "guide.bridgeStep1":
-    "在 macOS 蓝牙设置中连接耳机，并将左右耳机都从充电盒中取出。",
+  "guide.bridgeStep1": "在 macOS 蓝牙设置中连接耳机，并将左右耳机都从充电盒中取出。AirPods Max 请先开机。",
   "guide.bridgeStep2":
     "打开“终端”（按 ⌘ 空格，输入 Terminal 后回车），粘贴并运行以下命令：",
   "guide.bridgeStep3":
@@ -215,36 +199,30 @@ export const ZH: Record<MessageKey, string> = {
   "guide.winPickerSummary":
     "这个列表只显示已在 Windows 中配对并连接的耳机。你的耳机未被做任何改动。",
   "guide.winPair":
-    "打开 Windows“设置 → 蓝牙和其他设备”，在那里配对耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
-  "guide.winRepair":
-    "仍然是空的（“未找到兼容设备”）？在 Windows 蓝牙设置中选择“删除设备”，重新配对耳机，然后关闭并重新打开浏览器。",
+    "打开 Windows“设置 → 蓝牙和其他设备”，在那里配对或连接耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
+  "guide.winRepair": "在 Windows 蓝牙设置中选择“删除设备”，重新配对耳机，然后关闭并重新打开浏览器。列表一直为空（“未找到兼容设备”）时，这样做也有帮助。",
   "guide.linuxPickerSummary":
     "这个列表只显示已在本机系统蓝牙设置中配对并连接的耳机。你的耳机未被做任何改动。",
   "guide.linuxPair":
-    "在系统蓝牙设置中配对耳机，将左右耳机取出充电盒，等到状态显示为“已连接”。",
-  "guide.linuxRepair":
-    "仍然是空的？在蓝牙设置中移除耳机，重新配对，然后关闭并重新打开浏览器。",
+    "在系统蓝牙设置中配对或连接耳机，将左右耳机取出充电盒，等到状态显示为“已连接”。",
+  "guide.linuxRepair": "在蓝牙设置中移除耳机，重新配对，然后关闭并重新打开浏览器。列表一直为空时，这样做也有帮助。",
   // Android Chrome（Web Serial 串口）：列表只包含手机已连接的耳机
   "guide.androidPickerSummary":
     "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。你的耳机未被做任何改动。",
   "guide.androidPair":
-    "打开 Android 的蓝牙设置，在那里配对耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
-  "guide.androidRepair":
-    "仍然是空的？在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。",
+    "打开 Android 的蓝牙设置，在那里配对或连接耳机。将左右耳机取出充电盒，等到状态显示为“已连接”。",
+  "guide.androidRepair": "在 Android 蓝牙设置中取消保存（忘记）耳机，重新配对，然后关闭并重新打开浏览器。列表一直为空时，这样做也有帮助。",
   "guide.androidOtherChip":
     "Android 蓝牙设置中已显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片，这在很便宜的复刻版中很常见。",
   "guide.androidBleConnectSummary":
     "BLE 连接没有完成，耳机未被做任何改动。在 Android 上，使用“连接耳机”最可靠。",
   "guide.androidPortBusy":
     "关闭其他可能占用耳机的程序：其他的 Studio 标签页或浏览器，以及这部手机上的 FlyCC / StarFun / BullSuper。",
-  "guide.androidSerialAlt":
-    "“连接耳机（串口）”更快也更稳定。请先在 Android 的蓝牙设置中连接耳机。",
+  "guide.androidSerialAlt": "“连接耳机”更快也更稳定。请先在 Android 的蓝牙设置中连接耳机。",
   "guide.pickEntry":
-    "回到这里点击“连接耳机”，选择以你耳机蓝牙名称显示的条目。如果同一名称出现两次，它们是两个不同的通道：悦虎 (TigerBuilder) 耳机请选择以 0099-aabbccddeeff 结尾的那一个，慧联 (Huilian) 和洛达 HR 耳机请选择另一个。",
-  "guide.bleAlt":
-    "或者使用“通过 BLE 连接 (Beta)”。它支持悦虎耳机（慧联的 BLE 连接尚未经过测试），且不需要串口。洛达 HR 和中科蓝讯 (Bluetrum) 耳机无法使用此方式。",
+    "在浏览器的列表中，选择以你耳机蓝牙名称显示的条目。同一名称出现了两次？先试一个，不行再试另一个，只有其中一个会应答。可以用后面的长编号区分：悦虎 (TigerBuilder) 芯片的耳机请选以 0099-aabbccddeeff 结尾的那一个。",
   "guide.portOpenSummary":
-    "浏览器找到了耳机，但无法打开它的蓝牙串口。耳机未被做任何改动。",
+    "浏览器找到了耳机，但无法打开与它的连接。耳机未被做任何改动。",
   "guide.portBusy":
     "关闭其他可能占用耳机的程序：本机上其他的 Studio 标签页或浏览器，以及手机上的 FlyCC / StarFun / BullSuper。",
   // 低功耗蓝牙 (Web Bluetooth)
@@ -255,8 +233,8 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bleStepPairingMode":
     "没有出现？让耳机进入配对模式（左右耳机放入充电盒并打开盒盖），然后重新打开列表。如果仍未出现，请在本机蓝牙设置中断开耳机后再试一次。",
   "guide.bleStepChipsets":
-    "BLE (Beta) 支持悦虎耳机。慧联耳机的 BLE 连接尚未在实机上测试。洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum) 耳机无法通过 BLE 连接：请在电脑或安卓手机的 Chrome 或 Edge 中使用“连接耳机（串口）”。",
-  "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机（串口）”更快也更稳定。",
+    "“通过 BLE 连接”支持悦虎耳机。慧联耳机尚未用这种方式测试过。洛达 HR (BullSuper) 和中科蓝讯 (Bluetrum) 耳机无法这样连接：请在电脑或安卓手机的 Chrome 或 Edge 中使用“连接耳机”。",
+  "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更稳定。",
   "guide.androidPerms":
     "打开蓝牙和定位，并在 Android 询问时允许浏览器查找附近设备。",
   "guide.androidBuds":
@@ -265,8 +243,7 @@ export const ZH: Record<MessageKey, string> = {
     "在 iPhone 和 iPad 上只有 Bluefy 浏览器可以使用蓝牙，Safari 和 Chrome 都不行。",
   "guide.iosNoSystemLink":
     "此页面无法使用 iPhone 自身与耳机的连接。Bluefy 必须另外通过低功耗蓝牙 (BLE) 连接耳机。",
-  "guide.iosCaseFirst":
-    "点“连接”之前，先把左右耳机都放入充电盒并保持盒盖打开。此时以及取出后的短时间内，Bluefy 通常能找到它们。",
+  "guide.iosCaseFirst": "连接之前，先把左右耳机都放入充电盒并保持盒盖打开。此时以及取出后的短时间内，Bluefy 通常能找到它们。",
   "guide.iosTakeOutNext":
     "仍然不行？请把左右耳机都从充电盒中取出，然后立即重试。几分钟后通常就找不到它们了。",
   "guide.iosPickName":
@@ -288,7 +265,7 @@ export const ZH: Record<MessageKey, string> = {
     "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
   "connect.iosGetBluefy": "获取 Bluefy（免费）",
   "connect.iosBluefyBody":
-    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接以使用控制与均衡器（悦虎耳机可通过 BLE 连接；慧联耳机的 BLE 连接尚未在实机上测试）。固件更新需要在电脑上使用 Chrome 或 Edge。",
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，然后在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用；慧联耳机尚未在其中测试过。固件更新需要在电脑或安卓手机上使用 Chrome 或 Edge。",
   "connect.iosCopyLink": "复制链接",
   "connect.iosTileBudsTitle": "耳机放入充电盒",
   "connect.iosTileBudsBody": "左右耳都放入，盒盖打开",
@@ -325,8 +302,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.braveStep2":
     "将“Web Bluetooth API”设为 Enabled，然后点击 Relaunch 重启浏览器。",
   "guide.braveStep3": "回到本页面重新连接。",
-  "guide.braveAltSerial":
-    "也可以跳过以上步骤：“连接耳机（串口）”在 Brave 中无需任何设置即可使用。",
+  "guide.braveAltSerial": "也可以跳过以上步骤：“连接耳机”在 Brave 中无需任何设置即可使用。",
   "guide.braveAltBridge":
     "或者使用“通过 macOS 蓝牙桥接连接”，它不需要 Web Bluetooth。",
   "guide.braveAltOther":

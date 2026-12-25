@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
 import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
@@ -80,7 +81,10 @@ function renderPanel(nav: object) {
 }
 
 describe("connect failure guidance", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    clearJournal();
+    vi.unstubAllGlobals();
+  });
 
   it("takes a Mac from a failed serial connect straight to the Bridge steps", () => {
     const html = renderFailure(NAV.mac, {
@@ -90,7 +94,7 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain('role="alert"');
     expect(html).toContain("Couldn’t connect");
-    expect(html).toContain("macOS would not let the browser open");
+    expect(html).toContain("macOS did not let the browser open");
     // The exact steps, including the Terminal command, without a second click.
     expect(html).toContain("press ⌘ Space, type Terminal, press Return");
     expect(html).toContain(BRIDGE_DOWNLOAD);
@@ -139,7 +143,25 @@ describe("connect failure guidance", () => {
     }
   });
 
+  it("does not say why nothing was picked before the owner does", () => {
+    for (const listed of [undefined, true]) {
+      if (listed) noteListed("webserial", listed);
+      const html = renderFailure(NAV.windows, { transport: "webserial", reason: "picker-dismissed", detail: "" });
+      expect(html).toContain("No earbuds were picked");
+      expect(html).not.toContain("Earbuds not in the list?");
+    }
+    // A list of TigerBuilder entries only answers that by itself.
+    const tb = renderFailure(NAV.windows, {
+      transport: "webserial",
+      reason: "picker-dismissed",
+      detail: "",
+      serialTbOnly: true,
+    });
+    expect(tb).not.toContain("No earbuds were picked");
+  });
+
   it("gives Windows its own picker guidance for the serial list", () => {
+    noteListed("webserial", false);
     const html = renderFailure(NAV.windows, {
       transport: "webserial",
       reason: "picker-dismissed",
@@ -147,17 +169,18 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain("Earbuds not in the list?");
     expect(html).toContain("Windows Settings → Bluetooth &amp; devices");
-    // Which of two same-named entries to pick depends on the chipset (HR and Huilian
-    // answer on the standard serial entry, not on the RACE one).
-    expect(html).toContain("TigerBuilder earbuds use the one ending in 0099-aabbccddeeff");
-    expect(html).toContain("Huilian and HR earbuds use the other one");
+    // Which of two same-named entries to pick depends on the chipset, and few owners know theirs.
+    expect(html).toContain("Try one, then the other");
+    expect(html).toContain("ends in 0099-aabbccddeeff");
     expect(html).toContain("No compatible devices found");
     expect(html).toContain("Try again");
-    expect(html).toContain("Try Connect via BLE (Beta)");
+    // Off the Mac, Bluetooth LE never got anybody connected, so nothing leads there.
+    expect(html).not.toContain("BLE");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
   it("explains the unnamed rows of the Bluetooth LE list on Windows", () => {
+    noteListed("webbluetooth", false);
     const html = renderFailure(NAV.windows, {
       transport: "webbluetooth",
       reason: "picker-dismissed",
@@ -165,7 +188,7 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain("Unknown or unsupported device");
     expect(html).toContain("pairing mode");
-    expect(html).toContain("Connect earbuds (serial)");
+    expect(html).toContain("Connect earbuds is faster and more reliable");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
@@ -181,7 +204,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Brave has Web Bluetooth switched off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("Copy address");
-    expect(html).toContain("Connect earbuds (serial) works in Brave as it is");
+    expect(html).toContain("Connect earbuds works in Brave as it is");
   });
 
   it("warns Brave on Android before the first click, where Bluetooth is the only way in", () => {

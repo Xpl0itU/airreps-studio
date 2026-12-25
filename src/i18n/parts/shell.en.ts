@@ -17,7 +17,6 @@ export const SHELL_EN = {
   "header.battery": "Left {left}, right {right}, case {case}",
   "header.disconnect": "Disconnect",
   "header.leaveDemo": "Leave demo",
-  "header.notConnected": "Not connected",
   "bar.eq": "You can still try sounds here.",
   "bar.firmware": "You can look around. Connect to see what fits your pair.",
   "bar.lab": "Connect earbuds to use the lab.",

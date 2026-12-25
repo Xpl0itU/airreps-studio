@@ -30,9 +30,13 @@ import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   ConnectError,
   bareNumericRejectionCode,
+  desktopFirefoxVersion,
   detectHostOs,
+  firefoxCanListEarbuds,
   type HostOs,
+  type SerialEntry,
 } from "./connectGuidance";
+import { StudioError, type Said } from "./say";
 
 /** Verified Airoha RACE SPP 128-bit UUID (custom UUID — allowed by Chrome 117+ Web Serial). */
 export const AIROHA_RACE_SPP_UUID = "00000000-0000-0000-0099-aabbccddeeff";
@@ -71,53 +75,37 @@ export function formatWebSerialOpenError(
 
 export interface WebSerialSupport {
   supported: boolean;
-  reason?: string;
+  /** Why not, for the owner. */
+  reason?: Said["text"];
 }
 
+const NOT_SECURE: WebSerialSupport = { supported: false, reason: { key: "connect2.errNotSecure" } };
+const NO_SERIAL: WebSerialSupport = { supported: false, reason: { key: "connect2.errNoSerial" } };
+const NO_BLUETOOTH: WebSerialSupport = {
+  supported: false,
+  reason: { key: "connect2.errNoBluetooth", params: { flag: BRAVE_WEB_BLUETOOTH_FLAG } },
+};
+
 export function checkWebSerialSupport(): WebSerialSupport {
-  if (typeof navigator === "undefined") {
-    return {
-      supported: false,
-      reason: "Not running in a browser environment.",
-    };
+  if (typeof navigator === "undefined") return NO_SERIAL;
+  if (typeof window !== "undefined" && !window.isSecureContext) return NOT_SECURE;
+  const serial = "serial" in navigator;
+  const firefox = desktopFirefoxVersion();
+  if (firefox !== null && !(serial && firefoxCanListEarbuds(firefox, detectHostOs()))) {
+    return { supported: false, reason: { key: "connect2.firefoxTooOld" } };
   }
-  if (typeof window !== "undefined" && !window.isSecureContext) {
-    return {
-      supported: false,
-      reason: "Web Serial requires HTTPS (or localhost).",
-    };
-  }
-  if (!("serial" in navigator)) {
-    return {
-      supported: false,
-      reason:
-        "Web Serial API is unavailable in this browser. Open this page in desktop Chrome, Edge, or Brave (macOS / Windows / Linux).",
-    };
-  }
-  return { supported: true };
+  return serial ? { supported: true } : NO_SERIAL;
 }
 
 export function checkWebBluetoothSupport(): WebSerialSupport {
-  if (typeof navigator === "undefined") {
-    return {
-      supported: false,
-      reason: "Not running in a browser environment.",
-    };
-  }
-  if (typeof window !== "undefined" && !window.isSecureContext) {
-    return {
-      supported: false,
-      reason: "Web Bluetooth requires HTTPS (or localhost).",
-    };
-  }
-  if (!("bluetooth" in navigator)) {
-    return {
-      supported: false,
-      reason:
-        `Web Bluetooth API is unavailable in this browser. Open this page in Chrome or Edge (Brave only after enabling ${BRAVE_WEB_BLUETOOTH_FLAG}).`,
-    };
-  }
-  return { supported: true };
+  if (typeof navigator === "undefined") return NO_BLUETOOTH;
+  if (typeof window !== "undefined" && !window.isSecureContext) return NOT_SECURE;
+  return "bluetooth" in navigator ? { supported: true } : NO_BLUETOOTH;
+}
+
+function unsupported(support: WebSerialSupport): ConnectError {
+  const why = support.reason ?? { key: "guide.unsupportedSummary" };
+  return new ConnectError("unsupported", why.key, why.params);
 }
 
 interface SerialPortLike {
@@ -126,6 +114,8 @@ interface SerialPortLike {
   readable: ReadableStream<Uint8Array> | null;
   writable: WritableStream<Uint8Array> | null;
   getInfo?: () => { bluetoothServiceClassId?: string };
+  /** Chromium 130 and later: whether the earbuds are connected to this computer right now. */
+  readonly connected?: boolean;
   addEventListener?: (event: string, cb: () => void) => void;
   removeEventListener?: (event: string, cb: () => void) => void;
 }
@@ -228,6 +218,60 @@ function closeSerialPort(port: SerialPortLike): Promise<boolean> {
   return task;
 }
 
+function browserSerial(): NavigatorSerialLike {
+  return (navigator as unknown as { serial: NavigatorSerialLike }).serial;
+}
+
+function serviceOf(port: SerialPortLike): string | null {
+  return port.getInfo?.().bluetoothServiceClassId?.toLowerCase() ?? null;
+}
+
+/** A port the browser already lets Studio use, so opening it needs no device list. */
+export interface SerialWay {
+  open(): Promise<{ transport: WebSerialTransport; hint: SerialEntry }>;
+  /**
+   * False when the earbuds are not connected to this computer. Opening the port then would call
+   * them back from wherever they went, so only the owner may do that. `null`: the browser can't tell.
+   */
+  here(): boolean | null;
+  /** Calls back when the earbuds connect to this computer again. */
+  onHere(cb: () => void): () => void;
+}
+
+function serialWay(port: SerialPortLike): SerialWay {
+  return {
+    open: async () => {
+      const hint: SerialEntry = serviceOf(port) === STANDARD_SPP_UUID ? "spp" : "airoha";
+      const transport = await WebSerialTransport.reopen(
+        port,
+        hint === "spp" ? "Bluetooth SPP (0x1101)" : "Airoha Bluetooth RFCOMM",
+      );
+      return { transport, hint };
+    },
+    here: () => port.connected ?? null,
+    onHere: (cb) => {
+      port.addEventListener?.("connect", cb);
+      return () => port.removeEventListener?.("connect", cb);
+    },
+  };
+}
+
+/**
+ * The way back to earbuds from an earlier visit: the one allowed port with their service id, or of
+ * several the one that is connected. `null` when that is not clear, because opening the wrong
+ * earbuds would be worse than showing the list.
+ */
+export async function findSerialWay(serviceId: string): Promise<SerialWay | null> {
+  if (!checkWebSerialSupport().supported) return null;
+  try {
+    const ports = ((await browserSerial().getPorts?.()) ?? []).filter((p) => serviceOf(p) === serviceId);
+    const here = ports.length > 1 ? ports.filter((p) => p.connected === true) : ports;
+    return here.length === 1 ? serialWay(here[0]) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Opens a Bluetooth Classic RFCOMM channel directly from Chrome/Edge desktop
  * using the Web Serial Bluetooth RFCOMM API (Chrome 117+).
@@ -252,6 +296,16 @@ export class WebSerialTransport implements ByteTransport {
 
   get connected(): boolean {
     return this._connected;
+  }
+
+  /** The Bluetooth service behind this port: the same earbuds keep it, so a later visit finds them. */
+  get serviceId(): string | null {
+    return serviceOf(this.port);
+  }
+
+  /** Back to the same earbuds without the device list. */
+  get way(): SerialWay {
+    return serialWay(this.port);
   }
 
   private static async openPort(
@@ -283,58 +337,42 @@ export class WebSerialTransport implements ByteTransport {
         }
       }
     }
-    const base = lastErr instanceof Error ? lastErr.message : String(lastErr);
-    const info = port.getInfo?.();
-    const svc = info?.bluetoothServiceClassId ?? "none";
-    throw new ConnectError("port-open", formatWebSerialOpenError(base, svc));
+    const error = lastErr instanceof Error ? lastErr.message : String(lastErr);
+    const service = serviceOf(port) ?? "none";
+    // Allowed earlier, and now on another phone or in the case: nothing is wrong with the port.
+    const away = port.connected === false;
+    throw new ConnectError(
+      away ? "earbuds-away" : "port-open",
+      "connect2.errPortOpen",
+      { error, service },
+      away ? `${error} (service: ${service}, not connected to this computer)` : formatWebSerialOpenError(error, service),
+    );
   }
 
+  /** Open a port the browser already allows, take it over and start reading. */
+  static async reopen(port: SerialPortLike, name: string, secondary = false): Promise<WebSerialTransport> {
+    await WebSerialTransport.openPort(port, secondary);
+    const transport = new WebSerialTransport(port, name);
+    if (secondary) activeSecondaryTransports.add(transport);
+    else activeGlobalTransport = transport;
+    transport.startReading();
+    await new Promise((r) => setTimeout(r, 150));
+    return transport;
+  }
+
+  /** The list with TigerBuilder control channels only. `onPicked` can hold up the opening. */
   static async connect(
-    opts?: { secondary?: boolean },
+    opts: { secondary?: boolean; onPicked?: () => unknown } = {},
   ): Promise<WebSerialTransport> {
-    const secondary = Boolean(opts?.secondary);
     const support = checkWebSerialSupport();
-    if (!support.supported) {
-      throw new ConnectError("unsupported", support.reason ?? "");
-    }
-    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
-      .serial;
+    if (!support.supported) throw unsupported(support);
     // Call requestPort synchronously as the first await to preserve Chrome's user gesture.
-    const port = await serial.requestPort({
+    const port = await browserSerial().requestPort({
       allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
       filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
     });
-    await WebSerialTransport.openPort(port, secondary);
-    const transport = new WebSerialTransport(port, "Bluetooth RFCOMM (RACE)");
-    if (secondary) {
-      activeSecondaryTransports.add(transport);
-    } else {
-      activeGlobalTransport = transport;
-    }
-    transport.startReading();
-    await new Promise((r) => setTimeout(r, 150));
-    return transport;
-  }
-
-  /**
-   * Standard Bluetooth Classic SPP (0x1101) connector for Huilian (StarFun) and HR (BullSuper).
-   */
-  static async connectSpp(sppUuid: string): Promise<WebSerialTransport> {
-    const support = checkWebSerialSupport();
-    if (!support.supported) {
-      throw new ConnectError("unsupported", support.reason ?? "");
-    }
-    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
-      .serial;
-    const port = await serial.requestPort({
-      filters: [{ bluetoothServiceClassId: sppUuid }],
-    });
-    await WebSerialTransport.openPort(port);
-    const transport = new WebSerialTransport(port, "Bluetooth SPP (0x1101)");
-    activeGlobalTransport = transport;
-    transport.startReading();
-    await new Promise((r) => setTimeout(r, 150));
-    return transport;
+    await opts.onPicked?.();
+    return WebSerialTransport.reopen(port, "Bluetooth RFCOMM (RACE)", opts.secondary);
   }
 
   /**
@@ -342,21 +380,18 @@ export class WebSerialTransport implements ByteTransport {
    * (Huilian / HR) in one device picker and hints the chipset from the selected port's UUID.
    */
   static async connectAuto(
-    huilianUuid: string,
-  ): Promise<{ transport: WebSerialTransport; hint: "airoha" | "spp" }> {
+    opts: { onPicked?: () => unknown } = {},
+  ): Promise<{ transport: WebSerialTransport; hint: SerialEntry }> {
     const support = checkWebSerialSupport();
-    if (!support.supported) {
-      throw new ConnectError("unsupported", support.reason ?? "");
-    }
-    const serial = (navigator as unknown as { serial: NavigatorSerialLike })
-      .serial;
+    if (!support.supported) throw unsupported(support);
+    const serial = browserSerial();
     let port: SerialPortLike;
     try {
       port = await serial.requestPort({
         allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
         filters: [
           { bluetoothServiceClassId: AIROHA_RACE_SPP_UUID },
-          { bluetoothServiceClassId: huilianUuid },
+          { bluetoothServiceClassId: STANDARD_SPP_UUID },
         ],
       });
     } catch (err) {
@@ -371,19 +406,8 @@ export class WebSerialTransport implements ByteTransport {
         filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
       });
     }
-    const info = port.getInfo?.();
-    const svc = (info?.bluetoothServiceClassId ?? "").toLowerCase();
-    const hint: "airoha" | "spp" =
-      svc === huilianUuid.toLowerCase() ? "spp" : "airoha";
-    await WebSerialTransport.openPort(port);
-    const transport = new WebSerialTransport(
-      port,
-      hint === "spp" ? "Bluetooth SPP (0x1101)" : "Airoha Bluetooth RFCOMM",
-    );
-    activeGlobalTransport = transport;
-    transport.startReading();
-    await new Promise((r) => setTimeout(r, 150));
-    return { transport, hint };
+    await opts.onPicked?.();
+    return serialWay(port).open();
   }
 
   private startReading(): void {
@@ -448,10 +472,10 @@ export class WebSerialTransport implements ByteTransport {
 
   write(data: Uint8Array): Promise<void> {
     if (!this._connected || !this.port.writable) {
-      return Promise.reject(new Error("Bluetooth RFCOMM port is not open"));
+      return Promise.reject(new StudioError("connect2.errLinkLost"));
     }
     const task = this.writeChain.then(async () => {
-      if (!this.port.writable) throw new Error("Port closed");
+      if (!this.port.writable) throw new StudioError("connect2.errLinkLost");
       const writer = this.port.writable.getWriter();
       try {
         await writer.write(data);
@@ -477,6 +501,11 @@ export class WebSerialTransport implements ByteTransport {
 
 /** Default stage timeouts for Web Bluetooth GATT connect and service discovery. */
 export const BLE_GATT_CONNECT_TIMEOUT_MS = 15_000;
+/**
+ * iOS keeps a connection request open until the earbuds answer. Ending it after 15 s is what 47 of
+ * 49 instant refusals in the reports came after, so Studio waits longer there and offers Cancel.
+ */
+export const IOS_GATT_CONNECT_TIMEOUT_MS = 60_000;
 export const BLE_GATT_DISCOVERY_TIMEOUT_MS = 10_000;
 
 export interface WebBluetoothConnectOptions {
@@ -492,7 +521,14 @@ export interface WebBluetoothConnectOptions {
    * default) lists every nearby device.
    */
   scan?: BleScanMode;
+  /** A device picked earlier on this page: connects without opening the list again. */
+  device?: BleDevice;
+  /** Called with the device to connect to, before anything is opened. A promise holds that up. */
+  onPicked?: (device: BleDevice) => unknown;
 }
+
+/** A picked device. The browser forgets it when the page closes. */
+export type BleDevice = BluetoothDeviceLike;
 
 /** Which devices the Bluetooth device list shows. */
 export type BleScanMode = "filtered" | "all";
@@ -515,12 +551,8 @@ export const BLE_SCAN_FILTERS: ReadonlyArray<{
   { namePrefix: "AirPods" },
 ];
 
-class BleStageTimeoutError extends ConnectError {
-  constructor(reason: "ble-connect" | "ble-no-service", message: string) {
-    super(reason, message);
-    this.name = "BleStageTimeoutError";
-  }
-}
+/** Studio's own limit ran out, as opposed to the browser reporting a failure. */
+export class BleTimeoutError extends ConnectError {}
 
 /**
  * How to make earbuds reachable over BLE on this host. macOS is pointed at the Bridge:
@@ -548,15 +580,18 @@ function pickedDeviceNote(name: string | null | undefined): string {
 }
 
 function cancelledSetup(): ConnectError {
-  return new ConnectError("ble-connect", "BLE setup cancelled.");
+  return new ConnectError("ble-connect", "connect2.errCancelled", {}, "BLE setup cancelled.");
+}
+
+function droppedInSetup(): ConnectError {
+  return new ConnectError("ble-connect", "connect2.errBleDropped", {}, "BLE disconnected during setup.");
 }
 
 function withStageTimeout<T>(
   promise: Promise<T>,
   timeoutMs: number,
   onCancel: () => void,
-  timeoutReason: "ble-connect" | "ble-no-service",
-  timeoutMessage: string,
+  timeoutLog: string,
   signal?: AbortSignal,
   onLateResolve?: (value: T) => void,
 ): Promise<T> {
@@ -577,10 +612,11 @@ function withStageTimeout<T>(
       reject(error);
     };
     const onAbort = () => cancel(cancelledSetup());
-    const timer = setTimeout(
-      () => cancel(new BleStageTimeoutError(timeoutReason, timeoutMessage)),
-      timeoutMs,
-    );
+    const timer = setTimeout(() => {
+      const seconds = Math.max(1, Math.round(timeoutMs / 1000));
+      // A stalled stage says nothing about which services the device has.
+      cancel(new BleTimeoutError("ble-connect", "connect2.errBleTimeout", { seconds }, timeoutLog));
+    }, timeoutMs);
     if (signal?.aborted) onAbort();
     else signal?.addEventListener("abort", onAbort);
 
@@ -678,18 +714,16 @@ export class WebBluetoothRaceTransport implements ByteTransport {
   ): Promise<WebBluetoothRaceTransport> {
     if (opts.signal?.aborted) throw cancelledSetup();
     const support = checkWebBluetoothSupport();
-    if (!support.supported) {
-      throw new ConnectError("unsupported", support.reason ?? "");
-    }
+    if (!support.supported) throw unsupported(support);
+    const os = detectHostOs();
     const connectTimeoutMs =
-      opts.connectTimeoutMs ?? BLE_GATT_CONNECT_TIMEOUT_MS;
+      opts.connectTimeoutMs ?? (os === "ios" ? IOS_GATT_CONNECT_TIMEOUT_MS : BLE_GATT_CONNECT_TIMEOUT_MS);
     const discoveryTimeoutMs =
       opts.discoveryTimeoutMs ?? BLE_GATT_DISCOVERY_TIMEOUT_MS;
     const bt = (
       navigator as unknown as { bluetooth: NavigatorBluetoothLike }
     ).bluetooth;
     const secondary = Boolean(opts.secondary);
-    const os = detectHostOs();
     // Call requestDevice synchronously as the first await to preserve Chrome's user gesture.
     //
     // `all` (the default) uses `acceptAllDevices`: a filter only matches what a device
@@ -699,9 +733,9 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     // connected pair may advertise no name at all. `filtered` is offered first on Android,
     // where the unfiltered list is full of speakers, phones and genuine AirPods; the UI
     // keeps "Show all devices" one tap away for earbuds the filter misses.
-    let device: Awaited<ReturnType<NavigatorBluetoothLike["requestDevice"]>>;
+    let device: BleDevice;
     try {
-      device = await bt.requestDevice(
+      device = opts.device ?? await bt.requestDevice(
         opts.scan === "filtered"
           ? {
               filters: BLE_SCAN_FILTERS.map((f) => ({ ...f })),
@@ -727,11 +761,14 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       if (code !== null) {
         throw new ConnectError(
           "ble-nothing-found",
+          "connect2.errBleListClosed",
+          { code },
           `The Bluetooth device list${opts.scan === "filtered" ? " (filtered to earbuds)" : ""} closed without a usable device (Bluefy code ${code}).`,
         );
       }
       throw e;
     }
+    await opts.onPicked?.(device);
     if (opts.signal?.aborted) throw cancelledSetup();
     if (!secondary && activeGlobalTransport) {
       try {
@@ -744,13 +781,10 @@ export class WebBluetoothRaceTransport implements ByteTransport {
     }
     const gatt = device.gatt;
     if (!gatt) {
-      throw new ConnectError(
-        "ble-no-service",
-        "Selected Bluetooth device does not support GATT.",
-      );
+      throw new ConnectError("ble-no-service", "connect2.errNoGatt");
     }
     if (busyGattServers.has(gatt)) {
-      throw new ConnectError("ble-connect", "This Bluetooth LE device is already in use.");
+      throw new ConnectError("ble-connect", "connect2.errBleInUse");
     }
     const wasConnected = gatt.connected;
     const owner = { lateConnect: false };
@@ -762,7 +796,6 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         gatt.connect(),
         connectTimeoutMs,
         () => gatt.disconnect(),
-        "ble-connect",
         `BLE GATT connection timed out after ${timeoutSec}s while waiting for the browser to connect (before Airoha service discovery). ` +
           `${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
         opts.signal,
@@ -774,9 +807,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       );
     } catch (e) {
       busyGattServers.delete(gatt);
-      if (e instanceof BleStageTimeoutError || opts.signal?.aborted) {
-        throw e;
-      }
+      if (e instanceof BleTimeoutError || opts.signal?.aborted) throw e;
       // An older connect may have succeeded while this retry was pending.
       if ((!wasConnected || owner.lateConnect) && gatt.connected) {
         try {
@@ -789,12 +820,16 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       if (code !== null) {
         throw new ConnectError(
           "ble-connect",
+          "connect2.errBleConnect",
+          { error: `Bluefy code ${code}` },
           `Could not open a Bluetooth LE connection to that device (Bluefy code ${code}). ${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
         );
       }
       const msg = e instanceof Error ? e.message : String(e);
       throw new ConnectError(
         "ble-connect",
+        "connect2.errBleConnect",
+        { error: msg },
         `BLE GATT connection failed: ${msg}. ${pickedDeviceNote(device.name)} ${bleRetryHint(os)}`,
       );
     }
@@ -849,7 +884,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
           discovery.signal.throwIfAborted();
           // Read from the device's own GATT object, like `connected` below: a browser may resolve
           // `connect()` with another object (Bluefy is not tested here).
-          if (!gatt.connected) throw new ConnectError("ble-connect", "BLE disconnected during setup.");
+          if (!gatt.connected) throw droppedInSetup();
           return new WebBluetoothRaceTransport(
             device,
             tx,
@@ -860,8 +895,6 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         })(),
         discoveryTimeoutMs,
         () => discovery.abort(),
-        // A stalled discovery says nothing about which services the device has.
-        "ble-connect",
         `BLE GATT service discovery timed out after ${discoverySec}s. ` +
           "Make sure both earbuds are awake and advertising BLE, then retry.",
         opts.signal,
@@ -872,6 +905,9 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         activeGlobalTransport = transport;
       }
     } catch (e) {
+      // "Not found" is the device's own answer. Anything else from a device that is gone only
+      // means that it went away before it could say what it offers.
+      const dropped = !gatt.connected && (e as Partial<DOMException> | null)?.name !== "NotFoundError";
       busyGattServers.delete(gatt);
       try {
         server.disconnect();
@@ -881,9 +917,12 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       if (e instanceof ConnectError) {
         throw e;
       }
+      if (dropped) throw droppedInSetup();
       const msg = e instanceof Error ? e.message : String(e);
       throw new ConnectError(
         "ble-no-service",
+        "connect2.errBleNoService",
+        { error: msg },
         `Neither Airoha RACE nor Huilian StarFun BLE GATT service was found on this device (${msg}). ` +
           "Make sure you selected your earbuds and not another Bluetooth device.",
       );
@@ -898,7 +937,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       // A disconnect event may already have released this server for a retry.
       // Only clean up this transport's listeners and ownership.
       transport.handleDisconnect();
-      throw new ConnectError("ble-connect", "BLE disconnected during setup.");
+      throw droppedInSetup();
     }
     return transport;
   }
@@ -946,11 +985,11 @@ export class WebBluetoothRaceTransport implements ByteTransport {
 
   write(data: Uint8Array): Promise<void> {
     if (!this.connected) {
-      return Promise.reject(new Error("BLE GATT RACE connection is closed"));
+      return Promise.reject(new StudioError("connect2.errLinkLost"));
     }
     const copy = data.slice();
     const task = this.writeChain.then(async () => {
-      if (!this.connected) throw new Error("BLE GATT disconnected");
+      if (!this.connected) throw new StudioError("connect2.errLinkLost");
       let offset = 0;
       while (offset < copy.length) {
         const len = Math.min(this.maxChunkBytes, copy.length - offset);
@@ -970,9 +1009,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
             continue;
           }
           if (typeof err === "number" || (typeof err === "string" && /^\d+$/.test(err.trim()))) {
-            throw new Error(
-              `Bluetooth LE write failed (code ${String(err).trim()}). Keep both earbuds out of the case and disconnected from other apps, then reconnect.`,
-            );
+            throw new StudioError("connect2.errBleWrite", { code: String(err).trim() });
           }
           throw err;
         }

@@ -1,7 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   AudioLines,
-  Bluetooth,
   Boxes,
   CircleCheck,
   CircleHelp,
@@ -26,10 +25,12 @@ import {
 } from "./session";
 import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
+import { NeedsEarbuds } from "./connect/NeedsEarbuds";
+import { ReconnectPill } from "./connect/ReconnectPill";
 import { GoalHint } from "./help/GoalHint";
 import { useLiveState } from "./controls/liveState";
 import { AttentionSlot } from "./attention/AttentionSlot";
-import { Button, EmptyState, Menu, type IconType } from "./components/ui";
+import { Button, Menu, type IconType } from "./components/ui";
 import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -123,7 +124,7 @@ function MoreMenu() {
 }
 
 function Header() {
-  const { setTab, tab, session, fotaLock } = useSession();
+  const { setTab, tab, session, fotaLock, reconnecting } = useSession();
   const { t } = useI18n();
   const device = useHeaderDevice();
   /** Phones: inside a section the header says whose settings these are. */
@@ -142,7 +143,7 @@ function Header() {
           <span
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
-              named && "max-lg:hidden",
+              (named || reconnecting) && "max-lg:hidden",
               session && "lg:max-[1199px]:hidden",
             )}
           >
@@ -185,6 +186,7 @@ function Header() {
             )}
           </button>
         )}
+        <ReconnectPill />
         <ReportHeaderButton />
         <MoreMenu />
       </div>
@@ -286,26 +288,23 @@ function TabSkeleton() {
 }
 
 function TabPanel() {
-  const { tab, session, setTab, connecting } = useSession();
+  const { tab, session } = useSession();
   const { t } = useI18n();
+  const panel = useRef<HTMLDivElement>(null);
+  // The button that connected them is gone. Go on here instead of from the top of the page.
+  const connection = session && session.kind !== "demo" ? session.id : null;
+  useEffect(() => {
+    if (connection !== null && document.activeElement === document.body) {
+      panel.current?.focus({ preventScroll: true });
+    }
+  }, [connection]);
   const item = TABS[tab];
   const label = t(item.labelKey);
   let content;
   if (tab === "home") {
     content = session ? <HomeTab /> : <ConnectPanel />;
   } else if (item.needsDevice && !session) {
-    content = (
-      <EmptyState
-        icon={item.icon}
-        title={t("tabs.needsDeviceTitle", { tab: label })}
-        body={t("tabs.needsDeviceBody")}
-        action={
-          <Button variant="primary" icon={Bluetooth} loading={connecting !== null} onClick={() => setTab("home")}>
-            {t("connect.connectEarbuds")}
-          </Button>
-        }
-      />
-    );
+    content = <NeedsEarbuds icon={item.icon} section={label} />;
   } else {
     content = (
       <>
@@ -329,11 +328,13 @@ function TabPanel() {
   const inTabs = MAIN_TAB_IDS.includes(tab);
   return (
     <div
+      ref={panel}
+      tabIndex={-1}
       role={inTabs ? "tabpanel" : undefined}
       id={`panel-${tab}`}
       aria-label={label}
       key={tab}
-      className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5"
+      className="grid min-w-0 grid-cols-1 gap-3 outline-none sm:gap-5"
     >
       <ErrorBoundary resetKey={`${tab} ${session?.id ?? 0}`} connected={!!session && session.kind !== "demo"}>
         <Suspense fallback={<TabSkeleton />}>{content}</Suspense>
@@ -375,6 +376,18 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
                 <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
                   {item.body}
                 </div>
+              )}
+              {item.action && (
+                <Button
+                  size="sm"
+                  className="mt-2"
+                  onClick={() => {
+                    dismissToast(item.id);
+                    item.action!.run();
+                  }}
+                >
+                  {item.action.label}
+                </Button>
               )}
               {item.tone === "error" && (
                 <ReportThisButton

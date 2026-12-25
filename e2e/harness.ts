@@ -24,6 +24,10 @@ export interface OpenOptions {
   query?: string;
   /** Saved settings before the app starts. */
   storage?: Record<string, string>;
+  /** Another browser or device, by its user agent. */
+  userAgent?: string;
+  /** Runs in the page before the app starts, e.g. to stand in for Bluetooth. */
+  init?: (context: BrowserContext) => Promise<unknown>;
 }
 
 export interface Studio {
@@ -60,6 +64,7 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
     hasTouch: touch,
     isMobile: touch,
     locale,
+    userAgent: opts.userAgent,
   });
   await context.route(
     (url) => !url.href.startsWith(base) && !url.protocol.startsWith("blob") && !url.protocol.startsWith("data"),
@@ -70,6 +75,7 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
       for (const [k, v] of entries) if (localStorage.getItem(k) === null) localStorage.setItem(k, v);
     }, Object.entries(opts.storage));
   }
+  await opts.init?.(context);
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));

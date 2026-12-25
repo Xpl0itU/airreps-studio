@@ -65,13 +65,15 @@ const currentEntry = (): Entry =>
 /** Where the last tap was, and where and when one opened something. */
 let lastTap = { x: 0, y: 0 };
 let openedBy = { x: 0, y: 0, at: -Infinity };
-const rememberTap = () => {
+
+/** The last tap has put something new in its place, which a second tap is not meant for. */
+export function ignoreDoubleTap(): void {
   openedBy = { ...lastTap, at: performance.now() };
-};
+}
 
 function push(next: Place): void {
   const current = currentEntry();
-  if (!samePlace(next, current)) rememberTap();
+  if (!samePlace(next, current)) ignoreDoubleTap();
   history.replaceState({ ...current, scrollY: window.scrollY }, "");
   const entry: Entry = { ...next, studio: true, index: current.index + 1, scrollY: 0 };
   history.pushState(entry, "", window.location.pathname + placeSearch(next, window.location.search));
@@ -79,7 +81,7 @@ function push(next: Place): void {
 
 /** One step at the same place, for something Back should undo, such as a picked goal. */
 export function pushStep(): void {
-  rememberTap();
+  ignoreDoubleTap();
   push(currentPlace());
 }
 
@@ -121,8 +123,8 @@ export function useNavigation(opts: {
   optsRef.current = opts;
   const [place, setPlace] = useState<Place>(currentPlace);
   const placeRef = useRef(place);
-  /** A `popstate` we caused ourselves with `history.go(1)`. */
-  const ignorePop = useRef(false);
+  /** Waits for the `popstate` we cause ourselves with `history.go(1)`: what to do once it is there. */
+  const onForward = useRef<(() => void) | null>(null);
 
   const show = useCallback((next: Place, scrollY: number) => {
     placeRef.current = next;
@@ -135,13 +137,14 @@ export function useNavigation(opts: {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     history.replaceState(currentEntry(), "");
     let rearm: number | undefined;
-    const goForwardAgain = () => {
-      ignorePop.current = true;
+    const goForwardAgain = (then = () => {}) => {
+      onForward.current = then;
       history.go(1);
     };
     const onPop = (e: PopStateEvent) => {
-      if (ignorePop.current) {
-        ignorePop.current = false;
+      if (onForward.current) {
+        onForward.current();
+        onForward.current = null;
         return;
       }
       openedBy.at = -Infinity;
@@ -156,13 +159,26 @@ export function useNavigation(opts: {
       }
       const entry = entryOf(e.state);
       if (!entry) return;
+      const next = { tab: entry.tab, section: entry.section };
       if (entry.index === 0 && optsRef.current.isConnected()) {
-        optsRef.current.onLeaveWarning();
-        window.clearTimeout(rearm);
-        rearm = window.setTimeout(goForwardAgain, LEAVE_WINDOW_MS);
-        return;
+        if (samePlace(next, placeRef.current)) {
+          optsRef.current.onLeaveWarning();
+          window.clearTimeout(rearm);
+          rearm = window.setTimeout(() => {
+            // Unless a section was opened from here in the meantime.
+            if (currentEntry().index === 0) goForwardAgain();
+          }, LEAVE_WINDOW_MS);
+          return;
+        }
+        // Another place was on screen, so this Back only means the first one. It is shown on the
+        // step above, which leaves this one for the warning. A new step would not do: browsers skip
+        // those that a page adds without a tap, and Back would leave at once.
+        goForwardAgain(() => {
+          const search = placeSearch(next, window.location.search);
+          history.replaceState({ ...entry, index: 1 }, "", window.location.pathname + search);
+        });
       }
-      show({ tab: entry.tab, section: entry.section }, entry.scrollY);
+      show(next, entry.scrollY);
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("click", stopDoubleTap, true);

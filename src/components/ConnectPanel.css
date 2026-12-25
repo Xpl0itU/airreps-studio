@@ -44,8 +44,10 @@
 }
 
 .studio-chip-label {
+  flex: none;
   color: #8f9199;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .studio-chip-sep {
@@ -75,6 +77,13 @@
   text-wrap: balance;
 }
 
+/* Both lines are wider in Chinese, and a break in the middle of a word is hard to read. */
+@media (min-width: 760px) {
+  .studio-copy h1:lang(zh) {
+    font-size: clamp(40px, 5.3vw, 73px);
+  }
+}
+
 .studio-headline-accent {
   background: linear-gradient(115deg, #ffffff 10%, #cce8f0 56%, #ffb3a9 100%);
   -webkit-background-clip: text;
@@ -82,7 +91,7 @@
   color: transparent;
 }
 
-.studio-copy > p {
+.studio-lead {
   margin-block: 22px 30px;
   max-width: 490px;
   font-size: clamp(16px, 1.3vw, 18px);
@@ -143,21 +152,18 @@
 }
 
 .studio-support {
-  margin-top: 18px;
+  max-width: 490px;
+  margin-top: 16px;
   font-size: 13px;
-  color: var(--studio-hint);
-}
-
-.studio-support > span {
-  display: inline-block;
   line-height: 1.5;
+  color: var(--studio-hint);
 }
 
 .studio-ready {
   display: inline-block;
   width: 7px;
   height: 7px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   vertical-align: 1px;
   border-radius: 50%;
   background: #5fcf8f;
@@ -216,6 +222,15 @@
     studio-float 6.5s ease-in-out 900ms infinite;
 }
 
+/* The earbuds step back while Studio is on its way to them. */
+.studio-art {
+  transition: opacity 400ms ease;
+}
+
+.studio-connecting .studio-art {
+  opacity: 0.4;
+}
+
 @keyframes studio-arrive {
   from {
     opacity: 0;
@@ -267,133 +282,164 @@
   border: 1px solid rgb(245 185 66 / 0.24);
 }
 
-/* Before you connect strip */
-.studio-setup {
-  position: relative;
-  border-top: 1px solid rgb(255 255 255 / 0.09);
-  padding-top: 28px;
+/* Under the main action: what is going on, or which earbuds it leads to. */
+.studio-start .connect-progress,
+.studio-known {
+  margin-top: 14px;
+  color: #e4e5ea;
 }
 
-.studio-setup-head {
+.studio-known {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.studio-setup h2 {
-  font-size: 18px;
+/* A question before the device list opens. */
+.studio-question {
+  max-width: 440px;
+  margin-top: 26px;
+  text-align: start;
+}
+
+.studio-question h2 {
+  font-size: 17px;
   font-weight: 560;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  outline: none;
 }
 
-.studio-setup ol {
+.studio-question > p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--studio-hint);
+}
+
+.studio-question .list-card,
+.studio-question .studio-help-ways {
+  margin-top: 14px;
+}
+
+/* Before you connect: three short lines right under the main action. */
+.studio-prep {
+  max-width: 490px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.09);
+  text-align: start;
+}
+
+.studio-prep h2 {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: #eef0f4;
+}
+
+.studio-prep ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 20px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
-.studio-setup li {
+.studio-prep li {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 13px;
 }
 
-.studio-setup li svg {
+.studio-prep li svg {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke-width: 1.6;
   color: #8ec9d9;
   margin-top: 1px;
 }
 
-.studio-setup h3 {
+.studio-prep h3 {
+  font-size: 14px;
   font-weight: 500;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
 }
 
-.studio-setup li p {
+.studio-prep li p {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--studio-hint);
-  font-size: 13.5px;
-  line-height: 1.5;
-  margin-top: 3px;
 }
 
-.studio-setup details {
+/* "Can't find your earbuds?" */
+.studio-help {
   max-width: 540px;
+  margin-top: 12px;
+  text-align: start;
 }
 
-.studio-setup summary {
+.studio-help summary {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 40px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--studio-muted);
   list-style: none;
 }
 
-.studio-setup summary::-webkit-details-marker {
+.studio-help summary::-webkit-details-marker {
   display: none;
 }
 
-.studio-setup summary:hover {
+.studio-help summary:hover {
   color: white;
 }
 
-.studio-setup details[open] summary svg:last-child {
+.studio-help[open] summary svg:last-child {
   transform: rotate(180deg);
 }
 
 .studio-help-body {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  margin-top: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-}
-
-.studio-help-body p {
   color: var(--studio-hint);
   font-size: 13px;
   line-height: 1.5;
 }
 
-/* Platform picker steps inside the help body (resets the 3-column setup list above). */
-.studio-setup .studio-help-steps {
-  display: block;
-  margin: 8px 0 4px;
-  padding-left: 18px;
+.studio-help-body ul {
+  padding-inline-start: 18px;
   list-style: disc;
-  color: var(--studio-hint);
+}
+
+.studio-help-body li + li {
+  margin-top: 6px;
+}
+
+.studio-help-body h3 {
   font-size: 13px;
-  line-height: 1.5;
+  font-weight: 560;
+  color: #eef0f4;
 }
 
-.studio-setup .studio-help-steps li {
-  display: list-item;
-  margin-top: 4px;
+.studio-help-body ul + h3 {
+  margin-top: 16px;
 }
 
-.studio-help-body button {
-  color: var(--studio-peach);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 6px 0 0;
-}
-
-.studio-help-body button:hover:enabled {
-  text-decoration: underline;
-}
-
-.studio-help-body button:disabled {
-  opacity: 0.5;
-  cursor: default;
+.studio-help-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 /* "Lists only devices that look like earbuds. Show all devices" under the main action. */
@@ -409,8 +455,8 @@
   font-weight: 500;
   cursor: pointer;
   /* Comfortable tap area without changing the line's look. */
-  padding: 10px 4px;
-  margin: -10px -4px;
+  padding: 11px 4px;
+  margin: -11px -4px;
 }
 
 .studio-showall button:hover:enabled {
@@ -422,10 +468,9 @@
   cursor: default;
 }
 
-/* Notices inside the centred hero copy read left-aligned. */
-.studio-copy .notice,
+/* The tiles inside the centred hero copy keep their reading edge. */
 .studio-copy .ios-check {
-  text-align: left;
+  text-align: start;
 }
 
 /* iPhone / iPad pre-connect checklist: four glanceable tiles. */
@@ -472,7 +517,7 @@
 .ios-check-num {
   position: absolute;
   top: -6px;
-  left: -6px;
+  inset-inline-start: -6px;
   display: grid;
   place-items: center;
   width: 17px;
@@ -513,7 +558,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 36px;
+  min-height: 40px;
   font-size: 12.5px;
   color: var(--studio-muted);
   cursor: pointer;
@@ -530,7 +575,7 @@
 
 .ios-check-why ul {
   margin-top: 2px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   list-style: disc;
   font-size: 12.5px;
   line-height: 1.5;
@@ -591,7 +636,7 @@
   .studio-copy h1 {
     font-size: clamp(36px, 10.6vw, 54px);
   }
-  .studio-copy > p {
+  .studio-lead {
     font-size: 15px;
     max-width: 390px;
     margin: 16px auto 22px;
@@ -608,7 +653,16 @@
   .studio-support {
     max-width: 345px;
     margin: 14px auto 0;
-    font-size: 12.5px;
+  }
+  .studio-start .connect-progress,
+  .studio-known {
+    justify-content: center;
+  }
+  .studio-question,
+  .studio-prep,
+  .studio-help,
+  .studio-copy .ios-check {
+    margin-inline: auto;
   }
   .studio-product {
     min-width: 0;
@@ -624,15 +678,12 @@
     width: 150%;
     mask-image: none;
   }
-  .studio-setup ol {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
 }
 
 /* Phones: full-width thumb-reach actions and a smaller hero render. */
 @media (max-width: 639px) {
-  /* What people come for belongs on the first screen. The picture closes the page instead. */
+  /* What decides whether connecting works comes right after the button, and the question what people
+     came for still starts on the first screen. The picture closes the page instead. */
   .studio-start {
     display: flex;
     flex-direction: column;
@@ -645,7 +696,7 @@
     margin-top: 28px;
   }
   .studio-copy {
-    padding: 14px 0 28px;
+    padding: 12px 0 10px;
   }
   .studio-chip-pill {
     padding: 5px 12px 5px 10px;
@@ -664,14 +715,17 @@
   .studio-copy h1 {
     font-size: clamp(34px, 10.4vw, 46px);
   }
-  .studio-copy > p {
+  .studio-copy h1:lang(zh) {
+    font-size: clamp(29px, 9.2vw, 46px);
+  }
+  .studio-lead {
     font-size: 14.5px;
-    margin: 12px auto 20px;
+    margin: 12px auto 18px;
   }
   .studio-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
   }
   .studio-actions .btn {
     width: 100%;
@@ -682,6 +736,14 @@
     font-size: 12.5px;
   }
   .studio-support {
+    margin-top: 10px;
+  }
+  .studio-prep {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  .studio-prep ol {
+    gap: 10px;
     margin-top: 10px;
   }
   .ios-check-grid {
@@ -707,15 +769,6 @@
   }
   .studio-art img {
     max-height: 250px;
-  }
-  .studio-setup {
-    padding-top: 22px;
-  }
-  .studio-setup summary {
-    min-height: 40px;
-  }
-  .studio-help-body button {
-    padding: 10px 0 4px;
   }
 }
 
