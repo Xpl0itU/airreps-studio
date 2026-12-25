@@ -8,6 +8,7 @@ import {
   FlaskConical,
   Layers,
   Play,
+  ScanSearch,
   ShieldCheck,
   TriangleAlert,
   type LucideIcon,
@@ -16,6 +17,7 @@ import { useId, useState, type ReactNode } from "react";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, ListCard, ListRow } from "../components/ui";
 import { useI18n } from "../i18n";
+import { canCheckSounds } from "../device/pages";
 import { detectHostOs } from "../lib/connectGuidance";
 import { hasNewerIosUpdate } from "../lib/maxLayout";
 import type { CommunityFirmwareEntry } from "../lib/models";
@@ -101,6 +103,7 @@ function Recommended({
   onChoose?: (build: CommunityFirmwareEntry) => void;
 }) {
   const { t, locale } = useI18n();
+  const { setTab } = useSession();
   const [listening, setListening] = useState(false);
   const [everything, setEverything] = useState(false);
   const chimesId = useId();
@@ -125,6 +128,19 @@ function Recommended({
                   : "fw.status.noneBody",
           )}
         </p>
+        {canCheckSounds(session) && (
+          <div className="mt-4 border-t border-line pt-4">
+            <p className="text-[14px] leading-relaxed text-ink-2">{t("sounds.check.offer")}</p>
+            <Button
+              icon={ScanSearch}
+              className="mt-3 max-sm:w-full"
+              disabled={locked}
+              onClick={() => setTab("identity", "chimes")}
+            >
+              {t("sounds.check.open")}
+            </Button>
+          </div>
+        )}
       </section>
     );
   }

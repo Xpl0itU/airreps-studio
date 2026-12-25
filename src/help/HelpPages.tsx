@@ -8,7 +8,7 @@ import { shareLink } from "./params";
 import { afterArrival } from "./page";
 import { Question, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
 import { ShareButton } from "./ShareButton";
-import { PROBLEMS, QUESTIONS, type Action, type Entry } from "./questions";
+import { QUESTIONS, problemsFor, type Action, type Entry } from "./questions";
 import { WhichPage } from "./WhichPage";
 
 const HEADING = "mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em]";
@@ -78,14 +78,14 @@ function CheckOffer() {
 }
 
 function ProblemsPage() {
-  const { goUp } = useSession();
+  const { goUp, session } = useSession();
   const { t } = useI18n();
   return (
     <Subpage title={t("help.problems.title")} intro={t("help.problems.intro")} onBack={goUp}>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
         <CheckOffer />
         <div className="lg:col-start-1 lg:row-start-1">
-          <EntryList entries={PROBLEMS} open={null} />
+          <EntryList entries={problemsFor(session)} open={null} />
         </div>
       </div>
     </Subpage>

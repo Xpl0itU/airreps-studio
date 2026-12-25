@@ -70,8 +70,10 @@ function rowsFor(t: Translate, diagnostics: ReportDiagnostics): Row[] {
 }
 
 /** Results of checks that were run on purpose. They say more than people expect, so they are never tucked away. */
-function checkRows(t: Translate, { identityCheck, maxLayout }: ReportDiagnostics): Row[] {
+function checkRows(t: Translate, { context, diagnostics }: ReportPayload): Row[] {
+  const { identityCheck, maxLayout } = diagnostics;
   const rows: Row[] = [];
+  if (context?.source === "sound-check") rows.push(["sounds.check.reportRow", t("sounds.check.reportValue")]);
   if (identityCheck) rows.push(["report.row.identityCheck", t("report.value.identityCheck")]);
   if (maxLayout) {
     rows.push([
@@ -104,7 +106,7 @@ export function IncludedData({ payload }: { payload: ReportPayload }) {
   const [copied, flashCopied] = useCopied();
   const json = useMemo(() => (open ? JSON.stringify(payload, null, 2) : ""), [open, payload]);
   const { masked } = payload.diagnostics.redaction;
-  const checks = checkRows(t, payload.diagnostics);
+  const checks = checkRows(t, payload);
   return (
     <section className="mt-6" aria-labelledby={`${id}-title`}>
       <h3 id={`${id}-title`} className="report-label">

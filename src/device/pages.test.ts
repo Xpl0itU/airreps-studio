@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { demoSession } from "../testing/demoSession";
-import { devicePageGroups, readDevicePage } from "./pages";
+import { canCheckSounds, devicePageGroups, readDevicePage } from "./pages";
 
 vi.mock("../session", () => ({}));
 
@@ -16,6 +16,19 @@ describe("the pages in Device", () => {
     expect(await pages("hr")).toEqual(others);
     // Bluetrum earbuds tell no name, serial number or battery level.
     expect(await pages("bluetrum")).toEqual(["check", "card", "supports", "details"]);
+  });
+
+  it("has the check for chimes on the one board that Studio has the sounds of", async () => {
+    const { session } = await demoSession("yfy");
+    const withFirmware = (firmwareVersion: string) =>
+      ({ ...session, info: { ...session.info, firmwareVersion, fotaCompany: null } }) as typeof session;
+    const s52 = withFirmware("130.6.52.29");
+    expect(readDevicePage(s52, "chimes")).toBe("chimes");
+    // The other boards that lose their sounds have others, and a pair that says nothing is no S52.
+    for (const version of [25, 30, 32, 400, 410].map((board) => `130.6.${board}.3`).concat("")) {
+      expect(readDevicePage(withFirmware(version), "chimes"), version).toBeNull();
+    }
+    expect(canCheckSounds(null)).toBe(false);
   });
 
   it("opens the list for an address this pair has no page for", async () => {

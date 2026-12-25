@@ -16,7 +16,7 @@ vi.stubGlobal("history", {
 
 const { GOAL_IDS, GOAL_PAGE, clearGoal, landingFor, pickGoal } = await import("./goals");
 const { shareLink, writeParam } = await import("./params");
-const { PROBLEMS, QUESTIONS } = await import("./questions");
+const { PROBLEMS, QUESTIONS, problemsFor } = await import("./questions");
 
 const pair = (chipset: Session["chipset"], info: object = {}) =>
   ({ id: 1, kind: "webserial", chipset, info: { buildInfo: [], ...info }, settings: {} }) as unknown as Session;
@@ -90,5 +90,13 @@ describe("questions and problems", () => {
       }
     }
     expect(QUESTIONS).toHaveLength(10);
+  });
+
+  it("asks about missing chimes only when Studio can look for them", () => {
+    const asked = (session: Session | null) => problemsFor(session).some((p) => p.id === "chimes");
+    expect(asked(pair("yfy", { firmwareVersion: "130.6.52.29" }))).toBe(true);
+    expect(asked(pair("yfy", { firmwareVersion: "130.6.400.3" }))).toBe(false);
+    for (const session of [TB, HUILIAN, null]) expect(asked(session)).toBe(false);
+    expect(problemsFor(null)).toHaveLength(PROBLEMS.length - 1);
   });
 });
