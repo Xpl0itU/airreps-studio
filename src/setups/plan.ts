@@ -1,4 +1,5 @@
 import type { Plain } from "../controls/holdings";
+import { markOf } from "../controls/marks";
 import type { ControlsApi } from "../controls/writers";
 import {
   equal,
@@ -27,6 +28,8 @@ export interface Change {
   to: Plain[];
   lines: Line[];
   scale: string | null;
+  /** Studio has sent this value before, and the earbuds did not confirm it. */
+  again: boolean;
   /** Does nothing without this other change. */
   needs: SettingId | null;
   /** The earlier setup that this comes from, when it only goes back to how it was before. */
@@ -102,9 +105,12 @@ export function planFor(t: Translate, own: Values, settings: readonly Setting[],
     if (!now && !writeOnly) return leave(t("setups.left.unread"));
     const to = fitted(wanted, now?.length ?? 1);
     if (to.some((v) => words(v) === null)) return leave(t("setups.left.noChoice"));
-    if (equal(now, to)) return void plan.same.push({ id, title, text: inWords(t, setting, to) });
-    const lines = linesOf(t, setting, now, to);
-    plan.changes.push({ id, title, from: now, to, lines, scale: scaleOf(t, setting), needs: needs && needs[0], leftBy });
+    const again = equal(now, to);
+    if (again && markOf(setting.key) !== "sent") return void plan.same.push({ id, title, text: inWords(t, setting, to) });
+    const lines = again
+      ? linesOf(t, setting, null, to).map((l) => ({ ...l, from: l.to }))
+      : linesOf(t, setting, now, to);
+    plan.changes.push({ id, title, from: now, to, lines, scale: scaleOf(t, setting), again, needs: needs && needs[0], leftBy });
   };
 
   // As on the Controls page, then what this pair does not have.

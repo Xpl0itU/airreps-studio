@@ -27,12 +27,13 @@ function editableBands(curve: StoredCurve): EqBand[] {
 }
 
 /** Puts a slot in the editor: the way it was drawn when this browser saved it. */
-function openInEditor(session: YfySession, sound: EarbudSound, name: string, memory: PairMemory): void {
+function openInEditor(session: YfySession, sound: EarbudSound, memory: PairMemory): void {
   const kept = sound.slot && memory.slots[sound.slot];
   if (kept && kept.sig === sound.sig && kept.bands) {
+    const { name, origin, from, bands, base } = kept;
     buildOn(session, sound);
-    loadSound({ name, bands: kept.bands, onTop: kept.base !== null });
-  } else if (sound.curve) loadSound({ name, bands: editableBands(sound.curve), onTop: false });
+    loadSound({ name, origin, from, bands, onTop: base !== null });
+  } else if (sound.curve) loadSound({ bands: editableBands(sound.curve), onTop: false });
 }
 
 const SIDE_NOTE = {
@@ -131,7 +132,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
                           label: t("sound.openInEditor"),
                           disabled: !there.curve,
                           onSelect: () => {
-                            openInEditor(session, there, name, memory);
+                            openInEditor(session, there, memory);
                             onOpened();
                           },
                         },

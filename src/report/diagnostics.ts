@@ -215,6 +215,7 @@ function describeDevice(
     flags.supportsAdaptive = i.supportsAdaptive;
     flags.supportsSpatial = i.supportsSpatial;
     flags.supportsEq = i.supportsEq;
+    flags.supportsHearing = i.supportsHearing;
   } else if (session.chipset === "bluetrum") {
     const i = session.info;
     firmware.reported = clip(i.firmwareVersion);

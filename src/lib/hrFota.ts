@@ -1917,11 +1917,11 @@ export function clearHrOtaRecovery(snapshot: HrOtaRecoverySnapshot): void {
 /**
  * Writes back what an update reset (mirrors `OtaUpgradePresenter.saveRebootValues()` and
  * its recovery after the reconnect). Rejects when the earbuds report another name or
- * serial number afterwards. The icon and the EQ switch cannot be read back.
+ * serial number afterwards, or none. The icon and the EQ switch cannot be read back.
  */
 export async function restoreHrOtaRecovery(hr: HrClient, saved: HrOtaRecoverySnapshot): Promise<void> {
   const notKept: string[] = [];
-  const write = async (what: string, value: string, set: (value: string) => Promise<string>) => {
+  const write = async (what: string, value: string, set: (value: string) => Promise<string | null>) => {
     if (value && (await set(value)) !== value.trim()) notKept.push(what);
   };
   await write("Bluetooth name", saved.btName, (v) => hr.setBluetoothName(v));

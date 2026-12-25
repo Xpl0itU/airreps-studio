@@ -206,6 +206,9 @@ describe("restoring the HR name and serials", () => {
       message: expect.stringContaining("case serial"),
     });
     expect(buds.state.snl).toBe("TESTLEFT000A");
+    // No answer at all is no success either.
+    vi.spyOn(hr, "setSerial").mockResolvedValue(null);
+    await expect(restoreHrOtaRecovery(hr, saved)).rejects.toMatchObject({ text: { key: "flash.restore.notKept" } });
     await hr.close();
   });
 });

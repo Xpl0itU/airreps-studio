@@ -90,6 +90,7 @@ function huilianSession(): Session {
       supportsAdaptive: true,
       supportsSpatial: true,
       supportsEq: true,
+      supportsHearing: true,
     },
     settings: { popupEnabled: true, noiseMode: "anc", audioPreset: 1 },
   } as unknown as Session;

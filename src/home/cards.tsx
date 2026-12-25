@@ -74,6 +74,7 @@ const SOUND_STATE: Record<SoundSummary["state"], MessageKey> = {
   saved: "home.sound.saved",
   trying: "home.sound.trying",
   draft: "home.sound.draft",
+  unconfirmed: "home.tile.notConfirmed",
   unknown: "home.sound.unknown",
 };
 

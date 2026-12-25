@@ -4,7 +4,7 @@ import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
 import type { DemoTransport } from "../lib/demo/airoha";
 import type { Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
-import { ownSound, sendable } from "./curve";
+import { ownSound, sendable, type NamedCurve } from "./curve";
 import { earbudState, readEarbudSounds, readHuilianEq, setEarbudState } from "./earbudSounds";
 import { gallerySound } from "./gallery";
 import { forgetPairsForTest, pairMemory } from "./pairMemory";
@@ -27,7 +27,6 @@ import {
   trialSlotCopy,
   tryCurve,
   tryInSlot,
-  type NamedCurve,
 } from "./send";
 
 const FREQS = Array.from({ length: 120 }, (_, i) => 30 * (16000 / 30) ** (i / 119));
@@ -121,6 +120,15 @@ describe("the state of a curve on TigerBuilder earbuds", () => {
     expect(pill(session, sound)).toBe("draft");
   });
 
+  it("remembers what played before the first curve, and which curves have played", async () => {
+    const { session } = await connected();
+    const s = await withSettings(session, await session.yfy.setEqPreset(2));
+    const [first, second] = [named(s, vocal), named(s, deep)];
+    await tryCurve(s, first);
+    const saved = await withSettings(s, (await saveToSlot(s, 1, second)).settings);
+    expect(earbudState(saved)).toMatchObject({ before: 2, played: [first.curve.sig, second.curve.sig] });
+  });
+
   it("stays saved when another built-in sound played in between", async () => {
     const { session } = await connected();
     const sound = named(session, vocal);
@@ -161,7 +169,7 @@ describe("the state of a curve on TigerBuilder earbuds", () => {
     const { session } = await connected();
     noteLive(session, vocal, "Vocal Clarity");
     expect(pill(session, named(session, vocal, { onTop: false }))).toBe("trying");
-    expect(playingOn(session, earbudState(session))).toMatchObject({ temporary: true, name: "Vocal Clarity" });
+    expect(playingOn(session, earbudState(session))).toMatchObject({ temporary: true, sent: { name: "Vocal Clarity" } });
   });
 
   it("starts empty with the next pair, and ignores late answers of the last one", async () => {
@@ -442,7 +450,7 @@ describe("Huilian earbuds", () => {
     expect(pill(session, sound)).toBe("saved");
   });
 
-  it("remember the style a curve took the place of, until one is chosen or the curve is saved", async () => {
+  it("remember the style a curve took the place of, until one is chosen", async () => {
     const { session } = await huilianSession();
     await readHuilianEq(session);
     await chooseHuilianStyle(session, 2);
@@ -453,7 +461,8 @@ describe("Huilian earbuds", () => {
     expect(earbudState(session).styleBefore).toBeNull();
     await tryCurve(session, named(session, deep));
     await saveHuilian(session, named(session, deep));
-    expect(earbudState(session).styleBefore).toBeNull();
+    // Undo in the editor goes back to it, also after a save.
+    expect(earbudState(session).styleBefore).toBe(2);
   });
 
   it("say which curve would be lost, also when its first reading got no answer", async () => {

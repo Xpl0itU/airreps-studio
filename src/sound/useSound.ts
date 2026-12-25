@@ -2,8 +2,8 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n, type MessageKey } from "../i18n";
 import { describeSession } from "../deviceView";
 import { useSession, type HuilianSession, type Session, type YfySession } from "../session";
-import { ownSound, reduceBoost, sendable } from "./curve";
-import { draftBands, settleDraft, useEditor } from "./draft";
+import { ownSound, reduceBoost, sendable, type NamedCurve } from "./curve";
+import { draftBands, settleDraft, undoDraft, useEditor, type Draft } from "./draft";
 import {
   earbudState,
   hasCustomEq,
@@ -36,7 +36,6 @@ import {
   trialSlotCopy,
   tryCurve,
   tryInSlot,
-  type NamedCurve,
   type SaveOutcome,
 } from "./send";
 import { draftTitle, playingTitle, soundTitle } from "./titles";
@@ -114,7 +113,9 @@ export function useSound() {
   /** What Try and Save use: the curve as it is now, also while the page still draws it. */
   const current = (): NamedCurve => ({
     curve: drawing ? sendable(session, state, wanted.bands, wanted.base) : curve,
-    name: title,
+    name: draft.name,
+    origin: draft.origin,
+    from: draft.from,
     bands: draftBands(draft),
     base: wanted.base?.key ?? null,
   });
@@ -265,8 +266,8 @@ export function useSound() {
       errorTitle: t("sound.saveFailed"),
     });
     if (same === undefined) return;
-    if (same) say("success", "sound.savedOne", "sound.savedStaysOne", { name: sound.name });
-    else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: sound.name });
+    if (same) say("success", "sound.savedOne", "sound.savedStaysOne", { name: title });
+    else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: title });
   };
 
   /** These earbuds keep one curve, so saving another one loses it. */
@@ -277,7 +278,7 @@ export function useSound() {
     if (!there || isFlat(there.bands) || there.sig === sound.curve.sig) return void storeOne(sound);
     setQuestion({
       title: t("sound.replaceOneTitle"),
-      body: t("sound.replaceOneBody", { name: sound.name }),
+      body: t("sound.replaceOneBody", { name: title }),
       yes: t("sound.replaceYes"),
       run: () => void storeOne(sound),
     });
@@ -295,6 +296,32 @@ export function useSound() {
     await queue.settled();
     const next = await act("soundChoose", (s) => chooseSound(s as YfySession, x), { errorTitle: t("sound.chooseFailed") });
     if (next) setSettings(next);
+  };
+
+  const chooseStyle = (id: number) =>
+    act("soundChoose", (s) => chooseHuilianStyle(s as HuilianSession, id), { errorTitle: t("sound.chooseFailed") });
+
+  /** Another sound than the one on the page, which these earbuds never played. */
+  const neverPlayed = (last: Draft) => {
+    if (last.origin === draft.origin && last.name === draft.name) return false;
+    const { sig } = sendable(session, state, withTuning(draftBands(last), tuned), last.onTop ? own : null);
+    return !state.played.includes(sig);
+  };
+
+  /**
+   * One step back in the editor. The earbuds follow, but not to a sound that never played on them:
+   * then they go back to what was on before Studio sent the first one.
+   */
+  const undo = async () => {
+    const last = editor.undo.at(-1);
+    if (!last) return;
+    const back = session !== null && following && neverPlayed(last);
+    if (back) setEarbudState(session, { follow: false });
+    undoDraft();
+    if (!back) return;
+    const before = sounds?.find((x) => x.presetIndex === state.before);
+    if (yfy && before) await choose(before);
+    else if (session.chipset === "huilian" && state.styleBefore !== null) await chooseStyle(state.styleBefore);
   };
 
   const goBack = async () => {
@@ -359,8 +386,8 @@ export function useSound() {
       else say("warning", "sound.libraryFull", "sound.libraryFullBody");
     },
     choose: (x: EarbudSound) => void choose(x),
-    chooseStyle: (id: number) =>
-      void act("soundChoose", (s) => chooseHuilianStyle(s as HuilianSession, id), { errorTitle: t("sound.chooseFailed") }),
+    chooseStyle: (id: number) => void chooseStyle(id),
+    undo: () => void undo(),
     choosing: Boolean(pending.soundChoose),
     trial: yfy && trialRunning(yfy) && {
       name: slotName(TRIAL_SLOT),

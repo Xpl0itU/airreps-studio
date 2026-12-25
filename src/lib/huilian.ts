@@ -11,7 +11,7 @@
  */
 
 import { type ByteTransport, toHex } from "./race";
-import { StudioError } from "./say";
+import { DetailedError, noReply, StudioError } from "./say";
 
 /** Optional BLE GATT UUIDs declared in `BTConfig.java`. */
 export const HUILIAN_BLE_SERVICE = "0000fff0-0000-1000-8000-00805f9b34fb";
@@ -45,6 +45,7 @@ export interface HuilianDeviceInfo {
   supportsAdaptive: boolean;
   supportsSpatial: boolean;
   supportsEq: boolean;
+  supportsHearing: boolean;
 }
 
 export interface HuilianBatterySnapshot {
@@ -157,6 +158,9 @@ const UNREAD_SETTINGS: HuilianSettings = {
   conversationAwareness: null,
   loudSoundReduction: null,
 };
+
+/** Each setting is read 0x10 below the command that writes it. */
+const WRITE_TO_READ = 0x10;
 
 /** One read per setting; the replies decode like the frames the earbuds send on their own. */
 const SETTING_READS = [
@@ -632,6 +636,13 @@ export function huilianSettingsPatch(ev: HuilianEvent | null): Partial<HuilianSe
   return ev?.type === "settings" ? ev.patch : null;
 }
 
+/** The setting that a write frame asks for, in a form that can be compared. */
+function settingIn(write: Uint8Array): string {
+  const read = write.slice();
+  read[1] -= WRITE_TO_READ;
+  return JSON.stringify(huilianSettingsPatch(decodeHuilianEvent(read)));
+}
+
 /**
  * Reassembles fragmented or coalesced `0xC0` SPP frames while cleanly skipping
  * interleaved `55 AA` OTA frames and leading noise bytes.
@@ -798,11 +809,7 @@ export class HuilianClient {
       const timer = setTimeout(() => {
         const idx = this.waiters.findIndex((w) => w.timer === timer);
         if (idx !== -1) this.waiters.splice(idx, 1);
-        reject(
-          new Error(
-            `Timeout waiting for Huilian response 0x${cmdByte.toString(16)}`,
-          ),
-        );
+        reject(noReply(`Timeout waiting for Huilian response 0x${cmdByte.toString(16)}`));
       }, timeoutMs);
       entry = { cmdByte, resolve, reject, timer };
       this.waiters.push(entry);
@@ -904,6 +911,7 @@ export class HuilianClient {
     const batt = await safeHex("C009");
     const ancCap = await safeHex("C00C");
     const spaceCap = await safeHex("C00D");
+    const hearCap = await safeHex("C016");
     const eqCap = await safeHex("C017");
 
     const sn = await safeHex("C051");
@@ -956,6 +964,7 @@ export class HuilianClient {
       supportsAdaptive: ancCode === "A1",
       supportsSpatial: byteHex(spaceCap, "01") === "01",
       supportsEq: byteHex(eqCap, "01") === "01",
+      supportsHearing: byteHex(hearCap, "01") === "01",
     };
 
     return { info, settings };
@@ -989,27 +998,52 @@ export class HuilianClient {
     return decodeHuilianBatteryPayload(this.data(resp));
   }
 
-  /**
-   * Set an on/off switch. The frame names the state it wants, so repeating it is harmless:
-   * in AR-RG7G4W one `C0 87` answer never came and the same change worked on a second press.
-   */
-  private async writeSwitch(hex: string): Promise<void> {
+  /** The answer to a command, or the timeout when it never came. Any other failure is thrown. */
+  private async sendUnlessLost(frame: Uint8Array, timeoutMs?: number): Promise<Uint8Array | Error> {
     try {
-      await this.sendHex(hex);
+      return await this.sendCommand(frame, timeoutMs);
     } catch (e) {
       if (!isHuilianTimeout(e) || !this.transport.connected) throw e;
-      await this.sendHex(hex);
+      return e as Error;
+    }
+  }
+
+  /** What the earbuds hold where a command writes, or null when they don't say. */
+  private async heldBy(command: number, timeoutMs = 1500): Promise<HuilianEvent | null> {
+    const frame = new Uint8Array([0xc0, command - WRITE_TO_READ]);
+    const answer = await this.sendCommand(frame, timeoutMs).catch(() => null);
+    const held = answer && decodeHuilianEvent(answer);
+    return huilianSettingsPatch(held) && held;
+  }
+
+  /**
+   * Changes one setting. An answer gets lost now and then: in AR-RG7G4W one `C0 87` answer never
+   * came, and the same change worked on a second press. So the earbuds are asked what they hold,
+   * and the change is sent once more. The frame names the value it wants, so that is harmless.
+   */
+  private async writeSetting(hex: string): Promise<void> {
+    const frame = hexBytes(hex);
+    const wanted = settingIn(frame);
+    let lost = await this.sendUnlessLost(frame);
+    for (let again = false; lost instanceof Error; again = true) {
+      const held = await this.heldBy(frame[1]);
+      if (JSON.stringify(huilianSettingsPatch(held)) === wanted) return;
+      if (again) {
+        if (held) this.emitEvent(held);
+        throw lost;
+      }
+      lost = await this.sendUnlessLost(frame);
     }
   }
 
   async setPopup(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0600101" : "C0600102");
+    await this.writeSetting(enabled ? "C0600101" : "C0600102");
   }
 
   async setVoiceWake(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0620101" : "C0620100");
+    await this.writeSetting(enabled ? "C0620101" : "C0620100");
   }
 
   async setBluetoothName(name: string): Promise<void> {
@@ -1028,50 +1062,47 @@ export class HuilianClient {
 
   async setInEar(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0650101" : "C0650100");
+    await this.writeSetting(enabled ? "C0650101" : "C0650100");
   }
 
   async setAudioPreset(code: number): Promise<void> {
     this.assertVerified();
-    await this.sendHex(`C06601${(code & 0xff).toString(16).padStart(2, "0")}`);
+    await this.writeSetting(`C06601${(code & 0xff).toString(16).padStart(2, "0")}`);
   }
 
   async setGameMode(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0670101" : "C0670100");
+    await this.writeSetting(enabled ? "C0670101" : "C0670100");
   }
 
   async setSpatialMode(mode: HuilianSpatialMode): Promise<void> {
     this.assertVerified();
     const code =
       mode === "head-tracked" ? "02" : mode === "fixed" ? "01" : "00";
-    const ack = await this.sendHex(`C06801${code}`);
-    const ackData = this.data(ack);
+    await this.writeMode(`C06801${code}`, `Spatial Audio mode ${mode}`, true);
+  }
+
+  /**
+   * Noise control and Spatial Audio. Earbuds that are not worn say yes and do nothing, so what
+   * counts is what they hold afterwards.
+   */
+  private async writeMode(hex: string, what: string, onlyWorn: boolean): Promise<void> {
+    const frame = hexBytes(hex);
+    const answer = await this.sendUnlessLost(frame);
+    const held = await this.heldBy(frame[1], 1200);
+    if (JSON.stringify(huilianSettingsPatch(held)) === settingIn(frame)) return;
+    if (held) this.emitEvent(held);
+    else if (answer instanceof Error) throw answer;
     // Most Huilian builds ACK with 0x00; some 277Pro Max builds (e.g. H2S Turbo) ACK with 0x01.
-    const ackFailed =
-      ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00 && ackData[0] !== 0x01;
-    const readBack = await this.tryHex("C058", 1200);
-    if (readBack && readBack.length >= 1) {
-      const actual = decodeSpatialModeByte(readBack[0]);
-      if (actual !== mode) {
-        this.emitEvent({ type: "spatialMode", mode: actual });
-        const bothIn = await this.readBothInEar();
-        if (bothIn === false) {
-          throw new Error(
-            "Put both earbuds in your ears to change Spatial Audio.",
-          );
-        }
-        throw new Error(
-          `Earbuds stayed in ${actual} Spatial Audio mode instead of switching to ${mode}.`,
-        );
-      }
-    } else if (ackFailed) {
-      const bothIn = await this.readBothInEar();
-      if (bothIn === false) {
-        throw new Error("Put both earbuds in your ears to change Spatial Audio.");
-      }
-      throw new Error(`Spatial Audio write rejected (status 0x${ackData[0].toString(16)}).`);
+    const status = answer instanceof Error ? undefined : this.data(answer)?.[0];
+    if (!held && (status ?? 0) <= 0x01) return;
+    if (onlyWorn && (await this.readBothInEar()) === false) {
+      throw new DetailedError(`Put both earbuds in your ears for ${what}.`, "session.wearBoth");
     }
+    throw new DetailedError(
+      `Earbuds did not take ${what} (status 0x${(status ?? 0xff).toString(16)}, holds ${JSON.stringify(huilianSettingsPatch(held))}).`,
+      "controls2.keptBody",
+    );
   }
 
   async setNoiseMode(mode: HuilianNoiseMode): Promise<void> {
@@ -1084,64 +1115,32 @@ export class HuilianClient {
           : mode === "adaptive"
             ? "03"
             : "00";
-    const ack = await this.sendHex(`C06901${code}`);
-    const ackData = this.data(ack);
-    // Most Huilian builds ACK with 0x00; some 277Pro Max builds (e.g. H2S Turbo) ACK with 0x01.
-    const ackFailed =
-      ackData !== null && ackData.length >= 1 && ackData[0] !== 0x00 && ackData[0] !== 0x01;
-    const readBack = await this.tryHex("C059", 1200);
-    if (readBack && readBack.length >= 1) {
-      const actual = decodeNoiseModeByte(readBack[0]);
-      if (actual !== mode) {
-        this.emitEvent({ type: "noiseMode", mode: actual });
-        if (mode === "anc") {
-          const bothIn = await this.readBothInEar();
-          if (bothIn === false) {
-            throw new Error(
-              "Put both earbuds in your ears to enable Noise Cancellation.",
-            );
-          }
-        }
-        throw new Error(
-          `Earbuds stayed in ${actual} mode instead of switching to ${mode}.`,
-        );
-      }
-    } else if (ackFailed) {
-      if (mode === "anc") {
-        const bothIn = await this.readBothInEar();
-        if (bothIn === false) {
-          throw new Error(
-            "Put both earbuds in your ears to enable Noise Cancellation.",
-          );
-        }
-      }
-      throw new Error(`Noise control write rejected (status 0x${ackData[0].toString(16)}).`);
-    }
+    await this.writeMode(`C06901${code}`, `noise mode ${mode}`, mode === "anc");
   }
 
   async setLongPress(side: "L" | "R", code: string): Promise<void> {
     this.assertVerified();
-    await this.sendHex(`${side === "L" ? "C06A01" : "C06B01"}${code}`);
+    await this.writeSetting(`${side === "L" ? "C06A01" : "C06B01"}${code}`);
   }
 
   async setDoubleTap(side: "L" | "R", code: string): Promise<void> {
     this.assertVerified();
-    await this.sendHex(`${side === "L" ? "C06C01" : "C06D01"}${code}`);
+    await this.writeSetting(`${side === "L" ? "C06C01" : "C06D01"}${code}`);
   }
 
   async setPersonalizedVolume(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0850101" : "C0850100");
+    await this.writeSetting(enabled ? "C0850101" : "C0850100");
   }
 
   async setConversationAwareness(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0860101" : "C0860100");
+    await this.writeSetting(enabled ? "C0860101" : "C0860100");
   }
 
   async setLoudSoundReduction(enabled: boolean): Promise<void> {
     this.assertVerified();
-    await this.writeSwitch(enabled ? "C0870101" : "C0870100");
+    await this.writeSetting(enabled ? "C0870101" : "C0870100");
   }
 
   /**
@@ -1311,8 +1310,9 @@ export class HuilianClient {
       const ack = await this.sendCommand(frame, 2500);
       const ackData = this.data(ack);
       if (ackData && ackData.length >= 1 && ackData[0] !== 0x00) {
-        throw new Error(
+        throw new DetailedError(
           `Custom EQ flash save rejected at packet #${i} (status 0x${ackData[0].toString(16)}).`,
+          "sound.errSaveRefused",
         );
       }
       if (opts?.chunkDelayMs && opts.chunkDelayMs > 0 && i + 1 < packets) {
@@ -1368,10 +1368,16 @@ export class HuilianClient {
     return null;
   }
 
-  async writeHearing(h: HuilianHearing): Promise<void> {
+  /**
+   * Resolves to what the earbuds hold afterwards, or to null when nobody knows. The vendor app
+   * sends this without waiting for an answer, so without one the record is read back.
+   */
+  async writeHearing(h: HuilianHearing): Promise<HuilianHearing | null> {
     this.assertVerified();
-    // The vendor app fires this without waiting; accept a missing ack.
-    await this.sendCommand(encodeHuilianHearing(h), 1500).catch(() => undefined);
+    const ack = await this.sendUnlessLost(encodeHuilianHearing(h), 1500);
+    if (ack instanceof Uint8Array && this.data(ack)?.[0] === 0x00) return h;
+    const raw = await this.tryHex("C072", 2000);
+    return raw && decodeHuilianHearing(raw);
   }
 
   /** C00A: 01 when both buds are in the ears (vendor app requires it for ANC/spatial tuning). */

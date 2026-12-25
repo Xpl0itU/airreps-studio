@@ -9,6 +9,8 @@
  *   [6..]    bytes             payload
  */
 
+import { noReply } from "./say";
+
 export const RACE_HEAD = 0x05;
 /**
  * Start byte FlyCC uses for every frame once a FOTA session has started (0x05 | 0x10,
@@ -648,7 +650,7 @@ export class RaceClient {
           const reply = await new Promise<RaceFrame | null>((resolve, reject) => {
             timer = setTimeout(
               () =>
-                reject(new Error(`RACE response timed out after ${timeoutMs}ms`)),
+                reject(noReply(`RACE response timed out after ${timeoutMs}ms`)),
               timeoutMs,
             );
             let askAgain = false;
@@ -716,7 +718,7 @@ export class RaceClient {
       const timer = setTimeout(() => {
         const idx = this.waiters.findIndex((w) => w.resolve === resolve);
         if (idx >= 0) this.waiters.splice(idx, 1);
-        reject(new Error(`RACE response timed out after ${timeoutMs}ms`));
+        reject(noReply(`RACE response timed out after ${timeoutMs}ms`));
       }, timeoutMs);
       this.waiters.push({ match, resolve, reject, timer });
     });
@@ -733,7 +735,7 @@ export class RaceClient {
         const timer = setTimeout(() => {
           const idx = this.waiters.indexOf(entry);
           if (idx >= 0) this.waiters.splice(idx, 1);
-          reject(new Error(`RACE response timed out after ${timeoutMs}ms`));
+          reject(noReply(`RACE response timed out after ${timeoutMs}ms`));
         }, timeoutMs);
         entry = { match, resolve, reject, timer };
         this.waiters.push(entry);

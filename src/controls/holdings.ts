@@ -73,8 +73,10 @@ export function namedChoice<T extends string | number>(
     now: now.includes(null) ? null : (now as Plain[]),
     words: (name) => named.find((o) => o.name === name)?.label ?? null,
     set: async (next) => {
+      // The same once more: the first time nobody answered.
+      const again = next.every((name, at) => name === now[at]);
       for (const [at, name] of next.entries()) {
-        if (name === now[at]) continue;
+        if (name === now[at] && !again) continue;
         const code = named.find((o) => o.name === name)?.value ?? (name as T);
         if (!(await write(at === 0 ? "L" : "R", code))) return false;
       }
@@ -100,7 +102,8 @@ export function levels(
     scale: ends && { min: format(min), max: format(max), ends },
     words: (v) => (typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? format(v) : null),
     set: (next) => {
-      const [left, right] = next.map((v, at) => (v === now?.[at] ? undefined : (v as number)));
+      const again = next.every((v, at) => v === now?.[at]);
+      const [left, right] = next.map((v, at) => (v === now?.[at] && !again ? undefined : (v as number)));
       return write({ left, right });
     },
   };

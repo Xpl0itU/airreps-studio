@@ -33,12 +33,15 @@ const DOUBLE_PRESS = [
 ] as const satisfies ReadonlyArray<readonly [string, MessageKey]>;
 
 /** What a long press changes depends on what the pair has (`HomeActivity2.java:3084-3177`). */
-const huilianLongPress = (info: Pick<HuilianSession["info"], "supportsAdaptive" | "supportsSpatial">) =>
-  [
+function huilianLongPress({ info, settings }: HuilianSession): ReadonlyArray<readonly [string, MessageKey]> {
+  // Without noise modes there is nothing to change, unless one side is set to it all the same.
+  const noise = info.supportsAnc || [settings.longPressLeft, settings.longPressRight].includes("02");
+  return [
     ["01", "controls.actVoiceControl"],
-    ["02", info.supportsAdaptive ? "controls.actCycleAll4" : "controls2.gesture.allThree"],
+    ...(noise ? [["02", info.supportsAdaptive ? "controls.actCycleAll4" : "controls2.gesture.allThree"] as const] : []),
     ["03", info.supportsSpatial ? "controls2.gesture.hlSpatial" : "controls.actToggleGameMode"],
-  ] as const satisfies ReadonlyArray<readonly [string, MessageKey]>;
+  ];
+}
 
 type Flag = { [K in keyof HuilianSettings]: HuilianSettings[K] extends boolean | null ? K : never }[keyof HuilianSettings];
 
@@ -92,7 +95,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       id: "hold",
       pattern: "hold",
       title: t("controls.pressHold"),
-      options: options<string>(t, huilianLongPress(info)),
+      options: options<string>(t, huilianLongPress(session)),
       left: settings.longPressLeft,
       right: settings.longPressRight,
       busy: Boolean(studio.pending.hlLpL || studio.pending.hlLpR),
@@ -290,7 +293,9 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       value: "",
       control: { kind: "note" },
     },
-    {
+  );
+  if (info.supportsHearing) {
+    items.push({
       id: "hearing",
       key: "hearing",
       group: "hearing",
@@ -300,7 +305,7 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       value: "",
       control: { kind: "custom", bare: true, body: <HearingHelp key={session.id} session={session} /> },
       card: true,
-    },
-  );
+    });
+  }
   return items;
 }

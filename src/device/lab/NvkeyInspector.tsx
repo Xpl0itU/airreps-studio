@@ -79,6 +79,7 @@ function Inspector({ session }: { session: YfySession }) {
     retarget(hex16(k));
     const bytes = await act("nvRead", (s) => asYfy(s).yfy.readCustomNvkey(k), {
       errorTitle: t("lab.readFailed", { key: hex16(k) }),
+      raw: true,
     });
     if (bytes === undefined) return;
     const b = bytes ?? new Uint8Array(0);
@@ -99,6 +100,7 @@ function Inspector({ session }: { session: YfySession }) {
     setArmed(false);
     const res = await act("nvWrite", (s) => asYfy(s).yfy.writeCustomNvkey(key, editBytes, relay), {
       errorTitle: t("lab.writeFailed", { key: keyName }),
+      raw: true,
     });
     if (!res) return;
     if (!res.ok) {

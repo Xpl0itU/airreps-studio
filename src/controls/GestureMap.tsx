@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Segmented } from "../components/ui";
+import { Undo2 } from "lucide-react";
+import { Button, Segmented } from "../components/ui";
 import { useI18n } from "../i18n";
 import type { KeyedOption } from "./options";
 import { WrapSelect } from "./WrapSelect";
@@ -48,14 +49,27 @@ export function GestureMap<T extends string | number>({ gestures }: { gestures: 
   const { t } = useI18n();
   const [side, setSide] = useState<Side | "both">(() => (gestures.every(same) ? "both" : "L"));
 
+  /** What left and right did before one choice for both replaced it. Nothing else remembers that. */
+  const [before, setBefore] = useState<{ id: string; left: T; right: T } | null>(null);
+
   const pick = async (g: Gesture<T>, value: T) => {
+    setBefore(null);
     if (side !== "both") {
       await g.set(side, value);
       return;
     }
-    if (g.left !== value && !(await g.set("L", value))) return;
+    const { id, left, right } = g;
+    if (left !== value && !(await g.set("L", value))) return;
     // Left took it and right did not: show the side that is different now.
-    if (g.right !== value && !(await g.set("R", value))) setSide("R");
+    if (right !== value && !(await g.set("R", value))) return setSide("R");
+    if (left !== null && right !== null && left !== right) setBefore({ id, left, right });
+  };
+  const changed = gestures.find((g) => g.id === before?.id);
+  const putBack = async () => {
+    if (!changed || !before) return;
+    setBefore(null);
+    if (changed.left !== before.left && !(await changed.set("L", before.left))) return;
+    if (changed.right !== before.right) await changed.set("R", before.right);
   };
 
   return (
@@ -99,6 +113,16 @@ export function GestureMap<T extends string | number>({ gestures }: { gestures: 
           );
         })}
       </div>
+      {changed && (
+        <div role="status" className="well mt-1.5 flex items-center gap-3 py-1.5 ps-4 pe-2">
+          <span className="min-w-0 flex-1 py-1 text-[13.5px] leading-snug text-ink-2">
+            {t("controls2.gesture.wereDifferent", { press: changed.title })}
+          </span>
+          <Button icon={Undo2} className="!h-10 flex-none" onClick={() => void putBack()}>
+            {t("common.undo")}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

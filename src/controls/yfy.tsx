@@ -48,7 +48,7 @@ import { PopupBelow } from "./PopupPreview";
 import { SwitchSetup } from "./SwitchSetup";
 import { ChimeVolume, FineLevel, FitTest, OutsideNoise, SoundDelay, chimeVolumeHolding } from "./tigerBuilderExpert";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
-import { yfyWriter, type ControlsApi } from "./writers";
+import { pressRefused, yfyWriter, type ControlsApi } from "./writers";
 
 type T = ControlsApi["t"];
 
@@ -326,6 +326,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           const at = side === "L" ? 0 : 1;
           return write(keys[at], (y) => y.setSetting(first + at, value), (next) => next[fields[at]] === value, {
             mark: "gestures",
+            refusal: () => pressRefused(t, side),
           });
         },
       }),
@@ -557,10 +558,9 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
           checked: settings.popupEnabled,
           set: (on) =>
             write("popup", async (y) => (await y.setPopup(on)).settings, (next) => next.popupEnabled === on, {
-              refusal: () => ({
-                title: t("controls.popupIgnoredToast"),
-                body: t("controls.popupIgnoredToastBody"),
-              }),
+              refusal: noPopup
+                ? () => ({ title: t("controls.popupIgnoredToast"), body: t("controls.popupUnpatchedBody") })
+                : undefined,
             }),
         },
         blocked: noPopup ? { state: t("controls2.popup.needsUpdate"), open: "firmware" } : undefined,

@@ -208,6 +208,7 @@ function ChangeRow({
         <span className="min-w-0 flex-1">
           <span className="block text-[14.5px] leading-tight font-medium">{change.title}</span>
           <ChangeText lines={change.lines} scale={change.scale} />
+          {change.again && <span className="mt-1 block text-[13px] leading-snug text-warn">{t("setups.step.sent")}</span>}
           {why && <span className="mt-1 block text-[13px] leading-snug text-ink-3">{why}</span>}
           {!change.from && <span className="mt-1 block text-[13px] leading-snug text-warn">{t("setups.noUndo")}</span>}
         </span>

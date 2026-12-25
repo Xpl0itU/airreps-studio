@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { intoCards } from "./cards";
 import { latestWrite, oneAtATime } from "./deviceValue";
-import { clearMarks, markOf, setMark } from "./marks";
+import { clearMarks, markOf, reported, setMark } from "./marks";
 import type { ControlItem } from "./types";
 
 /** A write that ends when the test says so. */
@@ -69,6 +69,17 @@ describe("marks", () => {
     expect([markOf("game"), markOf("siri"), markOf("popup")]).toEqual([null, "sent", "refused"]);
     setMark("siri", null);
     expect(markOf("siri")).toBeNull();
+  });
+
+  it("are no longer unconfirmed once the earbuds told all of it", () => {
+    setMark("game", "sent", ["gameMode"]);
+    setMark("press", "sent", ["left", "right"]);
+    setMark("head", "sent");
+    setMark("popup", "refused");
+    reported(["gameMode", "left", "popupEnabled"]);
+    expect(["game", "press", "head", "popup"].map(markOf)).toEqual([null, "sent", "sent", "refused"]);
+    reported(["left", "right"]);
+    expect(markOf("press")).toBeNull();
   });
 
   it("do not let an old success end a new one early", () => {

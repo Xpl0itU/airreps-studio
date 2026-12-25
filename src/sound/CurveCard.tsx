@@ -8,7 +8,7 @@ import { useMediaQuery } from "../useMediaQuery";
 import { cx, readStore, writeStore } from "../util";
 import { BandEditor } from "./BandEditor";
 import { INEXACT_DB, QUIET_DB } from "./curve";
-import { chooseOnTop, draftBands, isUntouched, moveDraft, settleDraft, undoDraft } from "./draft";
+import { chooseOnTop, draftBands, isUntouched, moveDraft, settleDraft } from "./draft";
 import { NameDialog } from "./dialogs";
 import { HuilianLevel } from "./HuilianSoundCard";
 import { findKept, useMySounds } from "./library";
@@ -133,7 +133,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
             aria-label={t("sound.undo")}
             title={t("sound.undo")}
             disabled={editor.undo.length === 0}
-            onClick={undoDraft}
+            onClick={sound.undo}
           >
             <Undo2 size={18} />
           </button>

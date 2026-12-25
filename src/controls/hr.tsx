@@ -31,7 +31,7 @@ import { gestureHoldings, levels } from "./holdings";
 import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
-import { hrWriter, type ControlsApi } from "./writers";
+import { hrWriter, pressRefused, type ControlsApi } from "./writers";
 
 /** Pro stems: what a long press does (`EarKeyActivity.java`). 5 is "change the noise mode". */
 export const NOISE_ACTION = 5;
@@ -243,7 +243,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
           side === "L" ? { keyLeft: v } : { keyRight: v },
           (hr, now) =>
             hr.setKeyMapping(side === "L" ? v : now.keyLeft!, side === "R" ? v : now.keyRight!, now.ancCycleMask!),
-          { mark: "gestures" },
+          { mark: "gestures", refusal: () => pressRefused(t, side) },
         ),
     };
     items.push({

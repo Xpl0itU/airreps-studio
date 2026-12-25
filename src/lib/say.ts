@@ -27,6 +27,25 @@ export class StudioError extends Error implements Said {
   }
 }
 
+/**
+ * An error that tells the log more than the screen: `message` says in English what failed, and
+ * the owner reads the text of `key`.
+ */
+export class DetailedError extends Error implements Said {
+  readonly text: Said["text"];
+
+  constructor(message: string, key: MessageKey, params?: TextParams) {
+    super(message);
+    this.name = "DetailedError";
+    this.text = { key, params };
+  }
+}
+
+/** The earbuds did not answer in time. `message` says to what, for the log. */
+export const noReply = (message: string) => new DetailedError(message, "session.noAnswer");
+
+export const isNoReply = (e: unknown) => (e as Partial<Said> | null)?.text?.key === "session.noAnswer";
+
 type Translate = (key: MessageKey, params?: TextParams) => string;
 
 /** What to show for a progress object or anything thrown; plain English when it has no key. */
@@ -35,3 +54,7 @@ export function textOf(t: Translate, x: unknown): string {
   if (said?.text?.key) return t(said.text.key, said.text.params);
   return typeof said?.message === "string" ? said.message : String(x);
 }
+
+/** The reason for a failed change. An error without a text is meant for developers, so only the log has it. */
+export const reasonOf = (t: Translate, e: unknown): string =>
+  (e as Partial<Said> | null)?.text?.key ? textOf(t, e) : t("session.unfinished");

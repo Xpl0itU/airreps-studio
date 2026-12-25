@@ -50,6 +50,17 @@ describe("the plain values of the settings", () => {
     expect([session.settings.pressSensitivityL, session.settings.pressSensitivityR]).toEqual([left, 33]);
   });
 
+  it("are sent once more when asked for as they are, because the first answer got lost", async () => {
+    const { session, transport } = await hrDemo();
+    const before = transport.sentCommands.length;
+    for (const id of ["press.hold", "pressStrength", "game"]) {
+      const setting = held(session).get(id)!;
+      expect(await setting.set(setting.now!), id).toBe(true);
+    }
+    const sent = transport.sentCommands.slice(before).filter((c) => c.includes("="));
+    expect(sent.map((c) => c.slice(0, 5))).toEqual(["AT+CI", "AT+CI", "AT+CJ", "AT+CL"]);
+  });
+
   it("put back a press Studio has no name for", async () => {
     const { session } = await tigerBuilderDemo();
     session.settings = { ...session.settings, tripleTapL: 9 };

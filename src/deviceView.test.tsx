@@ -48,6 +48,7 @@ const huilianInfo = (productModel: string, chipModel = "247B"): HuilianDeviceInf
   supportsAdaptive: false,
   supportsSpatial: false,
   supportsEq: true,
+  supportsHearing: true,
 });
 
 const huilianSession = (productModel: string, chipModel?: string) =>

@@ -4,7 +4,7 @@ import { applyTuningLayer, type StoredTuning } from "../lib/personalTuning";
 import type { Session } from "../session";
 import { bandsSig, curveSig, type EarbudSound, type EarbudState } from "./earbudSounds";
 import { combineOnTop, onTopLevelDb } from "./onTop";
-import type { PairMemory } from "./pairMemory";
+import type { PairMemory, SoundName } from "./pairMemory";
 
 export interface SendableCurve {
   bands: EqBand[];
@@ -12,6 +12,15 @@ export interface SendableCurve {
   coefs: Uint8Array | null;
   /** The same curve has the same one, wherever it was read from or sent to. */
   sig: string;
+}
+
+/** A curve with its name and what a slot remembers about it. */
+export interface NamedCurve extends SoundName {
+  curve: SendableCurve;
+  /** What the owner drew, without Tune to my hearing. */
+  bands: EqBand[];
+  /** Coefficient key of the maker's sound underneath; null for a curve from zero. */
+  base: number | null;
 }
 
 /** The editor's curve with what the page has to say about it. */
