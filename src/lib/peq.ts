@@ -537,6 +537,8 @@ export interface SaveCustomSlotOptions {
   activate?: boolean;
   /** Register the custom slot NVKEY in the group subset table (`0xE402` / `0xF234`, default: true). */
   registerGroup?: boolean;
+  /** An earlier save to this slot missed the other earbud, so its group list may lack the slot. */
+  partnerMissedIt?: boolean;
 }
 
 export interface SaveCustomSlotResult {
@@ -708,10 +710,11 @@ export class PeqController {
 
     const groupIndex = updated?.groupIndex ?? null;
     if (updated?.added) {
-      const { subsetNvkey } = updated;
-      const subsetOk = await this.race.writeNvkey(subsetNvkey, updated.bytes);
+      const subsetOk = await this.race.writeNvkey(updated.subsetNvkey, updated.bytes);
       if (!subsetOk) return { ok: false, groupIndex: null, activated: false, partner };
-      await copyToPartner(subsetNvkey, updated.bytes);
+    }
+    if (updated && (updated.added || options?.partnerMissedIt)) {
+      await copyToPartner(updated.subsetNvkey, updated.bytes);
     }
 
     let activated = false;
