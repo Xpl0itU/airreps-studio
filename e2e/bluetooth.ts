@@ -48,6 +48,8 @@ export interface FakeBluetooth {
   silent?: boolean;
   /** What the earbuds call their firmware. */
   firmware?: string;
+  /** What they hold under a key. Every other key gets the name of the firmware. */
+  stored?: Record<number, number[]>;
   /**
    * Answers what this stand-in has no answer for: the name of a function in the page, set up with
    * `exposeFunction()`, that gets a command and returns what the earbuds send back.
@@ -123,8 +125,9 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
     if (cmd === 0x2100 && d[6] === 9) return answer(cmd, [9, 0, 0xbd, 0, 0, 34, 0, 0, 0, 84, 88, 76, 0x85]);
     if (cmd === 0x2100 && d[6] === 0x0a) return answer(cmd, SETTINGS);
     if (cmd === 0x0a00) {
-      const text = new TextEncoder().encode(o.firmware ?? "V310.1.865.10.ULTRA");
-      return answer(cmd, [text.length, 0, ...text]);
+      const key = d[6] | (d[7] << 8);
+      const held = o.stored?.[key] ?? new TextEncoder().encode(o.firmware ?? "V310.1.865.10.ULTRA");
+      return answer(cmd, [held.length, 0, ...held]);
     }
     return null;
   };
