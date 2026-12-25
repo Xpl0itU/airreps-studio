@@ -151,8 +151,9 @@ export const FLASH_EN = {
     "Studio could not read which earbud is connected, so it cannot tell which file goes where. Nothing was written. Take both earbuds out of the case, reconnect and try again.",
   "flash.sideChanged":
     "The connected earbud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
+  // In an HR update the second earbud answers after the first one is written.
   "flash.badReply.both":
-    "Studio does not understand what the earbuds answered, so the update did not start. Nothing was written. Reconnect and try again.",
+    "Studio does not understand what the earbuds answered, so it stopped. Nothing was installed. Reconnect and try again.",
   "flash.badReply.headset":
     "Studio does not understand what the headset answered, so the update did not start. Nothing was written. Reconnect and try again.",
   "flash.batteryUnknown.both":
@@ -171,7 +172,7 @@ export const FLASH_EN = {
   "flash.file.wrongChip":
     "This firmware is for earbuds with a different chip. Nothing was written. Choose a version for your model.",
   "flash.file.tooBig.both":
-    "This firmware is too big for these earbuds. Nothing was written. Choose a version for your model.",
+    "This firmware is too big for these earbuds. Nothing was installed. Choose a version for your model.",
   "flash.file.tooBig.headset":
     "This firmware is too big for this headset. Nothing was written. Choose a version for your model.",
   "flash.file.needsPair":

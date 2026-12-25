@@ -445,7 +445,7 @@ export async function flashBluetrumFot(
   while (offset < fotBytes.length) {
     if (opts.signal?.aborted) {
       throw new FlashError(
-        offset === startAddr ? "flash.cancelledEarly" : "flash.bt.cancelled",
+        offset === 0 ? "flash.cancelledEarly" : "flash.bt.cancelled",
         {},
         `block at ${hexAddress(offset)}`,
       );

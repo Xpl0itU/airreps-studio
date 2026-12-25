@@ -331,9 +331,16 @@ describe("why a Bluetrum update stopped", () => {
   class Earbuds extends BluetrumDemoTransport {
     blocks = 0;
     answers: Record<number, number | "leave"> = {};
+    /** Where they ask the file to go on, after an update that was cut off. */
+    continueAt = 0;
 
     override onData(cb: (chunk: Uint8Array) => void) {
       return super.onData((chunk) => {
+        if (chunk[0] === 0x91 && chunk[2] === 0x02) {
+          const answer = chunk.slice();
+          new DataView(answer.buffer).setUint32(3, this.continueAt, true);
+          return cb(answer);
+        }
         if (chunk[0] !== 0x90) return cb(chunk);
         const answer = this.answers[++this.blocks];
         if (answer === "leave") return void this.close();
@@ -386,5 +393,12 @@ describe("why a Bluetrum update stopped", () => {
     await expect(run((earbuds) => (earbuds.answers = { 0: 0 }))).rejects.toEqual(
       saying("flash.bt.cancelled", "block at 0x200"),
     );
+    // Cancelled before the first block, but an earlier attempt already wrote one.
+    await expect(
+      run((earbuds, stop) => {
+        earbuds.continueAt = 0x200;
+        stop.abort();
+      }),
+    ).rejects.toEqual(saying("flash.bt.cancelled", "block at 0x200"));
   });
 });

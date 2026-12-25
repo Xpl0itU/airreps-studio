@@ -134,8 +134,9 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "Studio 无法读取当前连接的是哪一只耳机，因此无法判断哪个文件对应哪一侧。没有写入任何内容。请将两只耳机都从充电仓中取出，重新连接后再试。",
   "flash.sideChanged":
     "当前连接的耳机不是之前检查过的那一只。没有写入任何内容。请重新连接并再次开始更新。",
+  // In an HR update the second earbud answers after the first one is written.
   "flash.badReply.both":
-    "Studio 无法识别耳机的回复，因此更新没有开始。没有写入任何内容。请重新连接后再试。",
+    "Studio 无法识别耳机的回复，因此已停止。没有安装任何内容。请重新连接后再试。",
   "flash.badReply.headset":
     "Studio 无法识别头戴耳机的回复，因此更新没有开始。没有写入任何内容。请重新连接后再试。",
   "flash.batteryUnknown.both":
@@ -153,7 +154,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.file.wrongChip":
     "此固件适用于其他芯片的耳机。没有写入任何内容。请选择适合你机型的版本。",
   "flash.file.tooBig.both":
-    "此固件超出了这款耳机的容量。没有写入任何内容。请选择适合你机型的版本。",
+    "此固件超出了这款耳机的容量。没有安装任何内容。请选择适合你机型的版本。",
   "flash.file.tooBig.headset":
     "此固件超出了这款头戴耳机的容量。没有写入任何内容。请选择适合你机型的版本。",
   "flash.file.needsPair": "这款头戴耳机需要左右两个文件。没有写入任何内容。",

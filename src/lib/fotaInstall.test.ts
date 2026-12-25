@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { FLASH_EN } from "../i18n/parts/flash.en";
+import { FLASH_ZH } from "../i18n/parts/flash.zh";
 import { type FotaProgress, flashSingleFota, flashTwsFota } from "./fota";
 import { flashHr1562TwsFota } from "./hrFota";
 import { RACE_CMD, RaceClient } from "./race";
@@ -81,6 +83,35 @@ describe("how sure Studio is that an update was installed", () => {
     await link.close();
     await expect(commit()).rejects.toEqual(saying("flash.commit.notSent"));
     expect(link.committed).toEqual([]);
+  });
+});
+
+describe("a second earbud that cannot take its file", () => {
+  it("is not reported as if nothing had been written yet", async () => {
+    const bigger = simPackage(5 * SECTOR, 3, "AB1562AE");
+    const link = new SimLink(new SimBuds(0x08300000, HR_FILE.length), {
+      family: "ab1562",
+      fileLength: [HR_FILE.length, bigger.length],
+      perBudCommit: true,
+    });
+    const update = flashHr1562TwsFota(
+      new RaceClient(link),
+      HR_FILE,
+      bigger,
+      { type: 5, id: 6 },
+      { onProgress: () => {}, agentSide: "left" },
+    );
+    await expect(update).rejects.toEqual(
+      saying("flash.file.tooBig.both", "right earbud: 20480 of 16384 bytes"),
+    );
+    expect(link.count(RACE_CMD.STORAGE_PAGE_PROGRAM, 0)).toBeGreaterThan(0);
+    expect(link.count(RACE_CMD.STORAGE_PAGE_PROGRAM, 1)).toBe(0);
+    // The two texts such an answer can lead to.
+    for (const key of ["flash.file.tooBig.both", "flash.badReply.both"] as const) {
+      expect(FLASH_EN[key]).toContain("Nothing was installed.");
+      expect(FLASH_EN[key]).not.toContain("written");
+      expect(FLASH_ZH[key]).not.toContain("写入");
+    }
   });
 });
 

@@ -2079,6 +2079,7 @@ export async function flashHuilianOta(
       ...sayWith("55 AA 81", `flash.prepare.${earbud}`),
     });
 
+    throwIfAborted();
     // This command may already erase, so from here on the old firmware is no longer safe.
     written = "partway";
     const prepResp = await sendWithRetry(
