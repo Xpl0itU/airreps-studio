@@ -70,7 +70,8 @@ const render = (locale: "en" | "zh", node: React.ReactNode) =>
     .replaceAll("&#x27;", "'")
     .replaceAll("&amp;", "&");
 const nothing = () => {};
-const restart = (locale: "en" | "zh", r: FlashRun) => render(locale, <RestartScreen run={r} onLeave={nothing} />);
+const restart = (locale: "en" | "zh", r: FlashRun, reading = false) =>
+  render(locale, <RestartScreen run={r} reading={reading} onLeave={nothing} />);
 const receipt = (locale: "en" | "zh", r: FlashRun, on: Session | null = session) =>
   render(
     locale,
@@ -104,6 +105,12 @@ describe("while the earbuds restart", () => {
     }
     const unsure = restart("en", run({ result: { ...RESULT, restartConfirmed: false } }));
     expect(unsure).toContain(MESSAGES.en["fw.restart.unconfirmed"].replace("{name}", "ULTRA 1.7.0"));
+  });
+
+  it("goes on waiting while the earbuds are connected and say what they run", () => {
+    const html = restart("en", run({ restartedAt: 1_000 }), true);
+    expect(html).toContain(MESSAGES.en["common.connecting"]);
+    expect(html).not.toContain(MESSAGES.en["fw.restart.connect"]);
   });
 
   it("asks for both Huilian earbuds to go into the case together, once both are done", () => {

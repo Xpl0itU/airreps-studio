@@ -96,11 +96,21 @@ function Help({ steps }: { steps: MessageKey[] }) {
 }
 
 /** The update is sent. Nothing is claimed before the earbuds are back and say what they run. */
-export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => void }) {
+export function RestartScreen({
+  run,
+  reading,
+  onLeave,
+}: {
+  run: FlashRun;
+  /** They are connected again, and their version is being read. */
+  reading: boolean;
+  onLeave: () => void;
+}) {
   const { t } = useI18n();
   const seconds = useSecondsLeft(run);
   const { connectFailure } = useSession();
-  const { reconnect, connecting, tries } = useReconnect(run);
+  const { reconnect, connecting: opening, tries } = useReconnect(run);
+  const connecting = opening || reading;
   const [stuck, setStuck] = useState(false);
   const headset = run.device.units === "headset";
   const next = run.result?.nextSide;

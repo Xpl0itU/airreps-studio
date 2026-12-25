@@ -40,10 +40,19 @@ function tookOver({ device, result, failure }: FlashRun, after: string): boolean
   return failure ? verdict === "confirmed" || verdict === "changed" : verdict !== "old" && verdict !== "other";
 }
 
-/** Notes what the earbuds report once they are back after an update. */
-export function useReturn(run: FlashRun | null, session: Session | null, bluetrum: Flashers["bluetrum"]) {
+/**
+ * Notes what the earbuds report once they are back after an update. True from the moment they are
+ * connected until that is known.
+ */
+export function useReturn(run: FlashRun | null, session: Session | null, bluetrum: Flashers["bluetrum"]): boolean {
   const { patchInfo, patchHlInfo } = useSession();
   const asked = useRef<number | null>(null);
+  const reading =
+    run !== null &&
+    waitsForVersion(run) &&
+    session !== null &&
+    session.id !== run.after?.sessionId &&
+    isReturn(run, session, describeSession(session).model?.id ?? null);
   useEffect(() => {
     if (!run) return;
     if (run.phase === "back" && session?.id !== run.after?.sessionId) {
@@ -52,8 +61,7 @@ export function useReturn(run: FlashRun | null, session: Session | null, bluetru
       if (session || run.result?.nextSide) clearRun();
       return;
     }
-    if (!waitsForVersion(run) || !session || session.id === run.after?.sessionId) return;
-    if (!isReturn(run, session, describeSession(session).model?.id ?? null)) return;
+    if (!reading) return;
     if (bluetrum?.notAsked) {
       // The answer, or that there is none, changes the session or the flasher. Then this goes on.
       if (asked.current !== session.id) bluetrum.flasher.recheck?.();
@@ -80,7 +88,8 @@ export function useReturn(run: FlashRun | null, session: Session | null, bluetru
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);
-  }, [run, session, bluetrum, patchInfo, patchHlInfo]);
+  }, [run, session, reading, bluetrum, patchInfo, patchHlInfo]);
+  return reading;
 }
 
 /** Firmware cannot be sent from an iPhone or iPad. */
@@ -136,7 +145,7 @@ export function FirmwareTab() {
   );
 
   const { tb, hr, huilian, bluetrum, current } = flashers;
-  useReturn(run, session, bluetrum);
+  const reading = useReturn(run, session, bluetrum);
   const open = (page: string) => setTab("firmware", page);
   const ready = () => open("ready");
   const wanted = useRef<CommunityFirmwareEntry | null>(null);
@@ -288,6 +297,7 @@ export function FirmwareTab() {
         <UpdateLayer
           run={run}
           session={session}
+          reading={reading}
           onAgain={again}
           onAnyway={() => {
             huilian.updateAgain();

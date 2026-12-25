@@ -79,6 +79,7 @@ class Client extends BluetrumClient {
 
 let nextId = 1;
 let hook: ReturnType<typeof mountHook<ReturnType<typeof useBluetrumFlasher>>>;
+let reading = false;
 
 /** A new connection, with the page that waits for the earbuds to come back. */
 async function connect(earbuds = new Earbuds()): Promise<Earbuds> {
@@ -87,7 +88,7 @@ async function connect(earbuds = new Earbuds()): Promise<Earbuds> {
   studio.session = { id: nextId++, kind: "serial", chipset: "bluetrum", bt, ...read };
   hook ??= mountHook(() => {
     const flasher = useBluetrumFlasher();
-    useReturn(useFlashRun(), studio.session as Session, flasher);
+    reading = useReturn(useFlashRun(), studio.session as Session, flasher);
     return flasher;
   });
   await hook.render();
@@ -173,8 +174,11 @@ describe("Bluetrum earbuds that are back after an update", () => {
   it("are asked for their version once, and only then", async () => {
     expect(await install(new Earbuds())).toMatchObject({ phase: "restarting", before: formatBluetrumVersion(OLD) });
     const back = await connect(Object.assign(new Earbuds(), { versionCode: NEW }));
+    // Until they answer, the screen goes on waiting instead of offering help.
     expect(currentRun()!.phase).toBe("restarting");
+    expect(reading).toBe(true);
     await settle();
+    expect(reading).toBe(false);
     const { id } = studio.session as Session;
     expect(currentRun()).toMatchObject({ phase: "back", after: { sessionId: id, version: formatBluetrumVersion(NEW) } });
     await settle();
