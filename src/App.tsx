@@ -27,10 +27,11 @@ import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
 import { NeedsEarbuds } from "./connect/NeedsEarbuds";
 import { ReconnectPill } from "./connect/ReconnectPill";
-import { AppleModeHint } from "./components/AppleModeHint";
 import { GoalHint } from "./help/GoalHint";
-import { TesterResultReminder } from "./components/TesterResultReminder";
+import { useLiveState } from "./controls/liveState";
+import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, Menu, type IconType } from "./components/ui";
+import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { lazyView, preloadViewsWhenIdle } from "./lazyView";
@@ -81,7 +82,7 @@ function useHeaderDevice() {
   const known = left !== null || right !== null || cup !== null;
   const values = view.singleUnit ? [primary ?? left] : [left, right, cup];
   return {
-    name: view.modelName,
+    name: productName(view, t).title,
     demo: session.kind === "demo",
     values: known || primary !== null ? values.map(percent) : [],
     spoken: known
@@ -439,6 +440,7 @@ function Shell() {
     patchInfo,
   } = useSession();
   const { t } = useI18n();
+  useLiveState();
   const mcpStateRef = useRef({
     session,
     fotaLock,
@@ -476,9 +478,8 @@ function Shell() {
       <Header />
       <div className="overflow-x-clip">
         <main className={cx(SHELL, "grid grid-cols-1 gap-3 pb-12 sm:gap-5", !start && "pt-3 sm:pt-6")}>
-          <TesterResultReminder />
           <GoalHint />
-          {session && <AppleModeHint />}
+          <AttentionSlot />
           <TabPanel />
         </main>
       </div>

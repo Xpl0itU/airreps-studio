@@ -37,7 +37,7 @@ describe("shell", () => {
   });
 
   it("lets a phone scroll across a slider without changing the setting", async () => {
-    const { page, close } = await openStudio({ demo: "tb", tab: "controls", width: 390, height: 844, touch: true });
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/touch", width: 390, height: 844, touch: true });
     const slider = page.locator("input[type=range]").first();
     await slider.scrollIntoViewIfNeeded();
     const before = await slider.inputValue();

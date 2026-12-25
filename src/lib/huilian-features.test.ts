@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { resolveHuilianModel } from "../deviceView";
 import {
   HUILIAN_EQ_CUSTOM_ID,
@@ -12,13 +12,11 @@ import {
   decodeHuilianBatteryPayload,
   decodeHuilianHearing,
   encodeHuilianHearing,
-  getHuilianLongPressOptions,
   hearingGains,
   hearingSliders,
   huilianCustomEqSendState,
   huilianFlashSaveState,
   huilianCustomEqSupport,
-  huilianProductTypeName,
   isHuilianTimeout,
   parseSleqBuffer,
   type HuilianEvent,
@@ -473,7 +471,7 @@ describe("Huilian (StarFun) extended features", () => {
     await c.close();
   }, 15_000);
 
-  it("validates UTF-8 byte length on rename and provides context-aware StarFun labels", async () => {
+  it("refuses a name of more than 32 UTF-8 bytes", async () => {
     const t = new HuilianDemoTransport();
     const c = new HuilianClient(t);
     await c.handshakeAndRead();
@@ -484,18 +482,6 @@ describe("Huilian (StarFun) extended features", () => {
     ).rejects.toThrow(/32 UTF-8 bytes/i);
 
     await c.setBluetoothName("Towy Pods 3");
-    expect(huilianProductTypeName("03")).toBe("AirPods Pro (TWS Pro)");
-    expect(huilianProductTypeName("02")).toBe("AirPods 2 (TWS Gen 2)");
-    expect(huilianProductTypeName("04")).toBe("AirPods 3 (TWS Gen 3)");
-
-    const optsFull = getHuilianLongPressOptions(true, true);
-    expect(optsFull[1].label).toContain("Adaptive");
-    expect(optsFull[2].label).toContain("Spatial Audio");
-
-    const optsBasic = getHuilianLongPressOptions(false, false);
-    expect(optsBasic[1].label).not.toContain("Adaptive");
-    expect(optsBasic[2].label).toBe("Low Latency Mode");
-
     await c.close();
   });
 
@@ -651,4 +637,37 @@ describe("Huilian (StarFun) extended features", () => {
     expect(sent).toEqual(["c0850101", "c0850101"]);
     await client.close();
   }, 15_000);
+
+  it("leaves the model, the name and settings without an answer unread", async () => {
+    const transport = new HuilianDemoTransport();
+    // Model, name, popup, noise mode: the replies that used to become "Pro 3", "AirPods Pro", on, ANC.
+    for (const cmd of [0x04, 0x54, 0x50, 0x59]) transport.silentCommands.add(cmd);
+    const client = new HuilianClient(transport);
+    vi.useFakeTimers();
+    try {
+      const handshake = client.handshakeAndRead();
+      await vi.advanceTimersByTimeAsync(20_000);
+      const { info, settings } = await handshake;
+      expect(info.productModel).toBe("");
+      expect(info.bluetoothName).toBe("");
+      expect(resolveHuilianModel({ ...info, chipModel: "247B" })).toBeNull();
+      expect(settings.popupEnabled).toBeNull();
+      expect(settings.noiseMode).toBeNull();
+      expect(settings.inEarDetection).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      await client.close();
+    }
+  });
+
+  it("reads the settings again after they changed on the earbuds", async () => {
+    const transport = new HuilianDemoTransport();
+    const client = new HuilianClient(transport);
+    const { settings } = await client.handshakeAndRead();
+    const other = new HuilianClient(transport);
+    await other.handshakeAndRead();
+    await other.setGameMode(!settings.gameMode);
+    expect((await client.readSettings()).gameMode).toBe(!settings.gameMode);
+    await client.close();
+  });
 });

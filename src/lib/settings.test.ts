@@ -2,15 +2,12 @@ import { describe, expect, it, vi } from "vitest";
 import { RACE_CMD, RaceClient, RaceStreamParser, fromHex, toHex } from "./race";
 import { DemoTransport } from "./transport";
 import {
-  ANC_BUTTON_LABELS,
   ANC_SCENE_7X_LABELS,
   ANC_SCENE_LABELS,
   DIGITAL_CROWN_LABELS,
   END_CALL_LABELS,
-  IN_EAR_SENSITIVITY_DEFAULT,
   MAX2_COLOR_LABELS,
   MAX_COLOR_LABELS,
-  PRESS_SENSITIVITY_DEFAULT,
   YFY_PROJECT_MAX_1MIC,
   YFY_PROJECT_MAX_2MIC,
   YFY_865_10_NOOP_SETTING_IDS,
@@ -99,24 +96,18 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     s = await dev.setEndCall(0);
     expect(s.endCall).toBe(0);
 
-    // Settings 31 & 32: In-Ear Detection Sensitivity L/R + reset to 40%
+    // Settings 31 & 32: In-Ear Detection Sensitivity L/R
     s = await dev.setInEarSensitivity("L", 72);
     expect(s.inEarSensitivityL).toBe(72);
     expect(s.raw[YFY_SETTING_ID.IN_EAR_SENSITIVITY_L]).toBe(72);
     s = await dev.setInEarSensitivity("R", 120); // clamped to 100
     expect(s.inEarSensitivityR).toBe(100);
-    s = await dev.resetInEarSensitivity("both");
-    expect(s.inEarSensitivityL).toBe(IN_EAR_SENSITIVITY_DEFAULT);
-    expect(s.inEarSensitivityR).toBe(IN_EAR_SENSITIVITY_DEFAULT);
 
-    // Settings 17 & 18: Press Sensitivity L/R + reset to 75%
+    // Settings 17 & 18: Press Sensitivity L/R
     s = await dev.setPressSensitivity("L", 30);
     s = await dev.setPressSensitivity("R", 90);
     expect(s.pressSensitivityL).toBe(30);
     expect(s.pressSensitivityR).toBe(90);
-    s = await dev.resetPressSensitivity("both");
-    expect(s.pressSensitivityL).toBe(PRESS_SENSITIVITY_DEFAULT);
-    expect(s.pressSensitivityR).toBe(PRESS_SENSITIVITY_DEFAULT);
 
     // Setting 35: Left/Right Ear Adapt (bit 0 = enable, bit 1 = non-Chinese voice prompt)
     s = await dev.setLeftRightAdapt(true, true);
@@ -289,7 +280,6 @@ describe("YFY extended settings (FlyCC SettingFragment)", () => {
     // Verify FlyCC label tables match arrays.xml / strings.xml
     expect(END_CALL_LABELS).toEqual(["Press Once", "Press Twice"]);
     expect(DIGITAL_CROWN_LABELS).toEqual(["Back to Front", "Front to Back"]);
-    expect(ANC_BUTTON_LABELS).toHaveLength(4);
     expect(MAX_COLOR_LABELS).toHaveLength(5);
     expect(MAX2_COLOR_LABELS).toHaveLength(10);
     expect(ANC_SCENE_LABELS[2]).toBe("Indoor");

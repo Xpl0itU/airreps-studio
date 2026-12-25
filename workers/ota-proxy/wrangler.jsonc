@@ -11,8 +11,33 @@
       "custom_domain": true
     }
   ],
+  // Per sender and minute, counted per Cloudflare location. The key is a daily hash, never
+  // the address; IPv6 senders are counted by their /64 (see ../shared/sender.ts).
+  // The namespace ids are unique in the account; 4201 belongs to the reports worker.
+  "ratelimits": [
+    {
+      "name": "CHECK_LIMITER",
+      "namespace_id": "4202",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "DOWNLOAD_LIMITER",
+      "namespace_id": "4203",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
+  // Secrets (wrangler secret put): STARFUN_AUTH_BODY, or STARFUN_USER and STARFUN_PASS.
+  // Optional: IP_HASH_SALT, any long random string.
+  //
+  // Invocation logs would keep every visitor's address and query string, so they stay off.
+  // The worker writes one line per request itself, without either.
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false
+    }
   }
 }

@@ -33,6 +33,50 @@ describe("sanitizeForPublic", () => {
     expect(out).toContain(mustContain);
   });
 
+  it.each([
+    ["a markdown link without a scheme", "[official fix here](//evil.example/fix)", /evil|\]\(|\/\//, "(official fix here)"],
+    ["a markdown picture", "![x](//evil.example/x.png)", /evil|\]\(|\/\//, "[link removed]"],
+    ["a script link", "[x](javascript:alert(1))", /javascript|\]\(/, "(x)"],
+    ["an invitation without a scheme", "join discord.gg/abcdef for help", /discord\.gg|abcdef/, "[link removed]"],
+    ["a mention spelled as a web entity", "ping &#64;someuser", /someuser|&#/, "[contact removed]"],
+    ["the same in hexadecimal", "ping &#x40;someuser", /someuser|&#/, "[contact removed]"],
+    ["an entity hidden in an entity", "ping &amp;#64;someuser", /&amp;|&#/, "ping"],
+    ["the owner's name in a device name", "it shows Jane Example's AirPods Pro", /Jane|Example/, "[name removed] AirPods Pro"],
+    ["the same with a curly apostrophe", "it shows Jane Example’s AirPods Pro", /Jane|Example/, "[name removed] AirPods Pro"],
+    ["a name after the device name", "sale AirPods Pro de Juana Ejemplo en la lista", /Juana|Ejemplo/, "AirPods Pro de [name removed] en la lista"],
+    ["a name after d’", "AirPods Pro d’Alice Martin ne se connecte pas", /Alice|Martin/, "AirPods Pro d’[name removed] ne se"],
+    ["a name before earbuds", "it shows Jane Example's Earbuds", /Jane|Example/, "it shows [name removed] Earbuds"],
+    ["a Chinese name", "张三的AirPods Pro 连不上", /张三/, "[name removed]的AirPods Pro 连不上"],
+    ["a Chinese name as the iPhone writes it", "手机显示“张三”的 AirPods Pro", /张三/, "手机显示[name removed]的 AirPods Pro"],
+    ["another name in a Chinese sentence", "手机显示 Jane Example 的 AirPods", /Jane|Example/, "手机显示 [name removed] 的 AirPods"],
+    ["a WeChat id without a separator", "我的微信号 abc_example，请联系", /abc_example/, "微信号 [contact removed]，请联系"],
+    ["a QQ number", "加我QQ 12345678", /12345678/, "QQ [contact removed]"],
+    ["a handle after an invitation", "add me on discord exampleuser", /exampleuser/, "[contact removed]"],
+    ["a serial in lower case", "the number is h4kd92lmq1xy", /h4kd92/i, "[serial ..xy]"],
+    ["an address split by a character nobody sees", "mail some.one\u200b@example.com", /some\.one|example/, "[email removed]"],
+    ["the same character as an entity", "mail some.one&#8203;@example.com", /some\.one|example/, "[email removed]"],
+    ["text that reads backwards", "the \u202egnp.exe\u202c file", /[\u202a-\u202e]/, "the gnp.exe file"],
+    ["a link to another issue", "see #12", /#/, "see No. 12"],
+    ["the other form of it", "see GH-12", /GH-12/, "see GH 12"],
+  ])("defuses %s", (_label, text, mustNotMatch, mustContain) => {
+    const out = sanitizeForPublic(text, 300);
+    expect(out).not.toMatch(mustNotMatch);
+    expect(out).toContain(mustContain);
+  });
+
+  it.each([
+    "the discord server said it is known",
+    "Works on my iphone15pro and on windows11pro, not over bluetooth5",
+    "AirPods Pro de mi hermana no se conectan",
+    "Firmware V310.1.865.10, left (the older one) and/or right",
+    "I think it's earbuds only, not the case",
+    "我的 AirPods 连不上，左边的 AirPods 没有声音",
+    "昨天新买的 AirPods Pro，白色的 AirPods",
+    "微信 8.0 通话没有声音，QQ音乐正常",
+  ])("leaves %j as it is", (text) => {
+    expect(sanitizeForPublic(text, 300)).toBe(text);
+  });
+
   it("defuses mentions and markup that could ping people or hide content", () => {
     const out = sanitizeForPublic("@everyone <@&123456> `code` |spoiler| <script>", 300);
     expect(out).not.toMatch(/[@`<>|]/);

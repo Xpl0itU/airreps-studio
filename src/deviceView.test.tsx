@@ -172,8 +172,11 @@ describe("Huilian model resolution", () => {
     expect(view.unrecognizedModelCode).toBe("A12 Pro");
     expect(view.modelName).toBe("Huilian earbuds (A12 Pro)");
     expect(view.modelName).not.toMatch(/Pro 2|Pro 3|AirPods 4/);
-    expect(view.image).toBe("./buds/airpods.svg");
-    for (const m of SUPPORTED_MODELS) expect(view.image, m.id).not.toBe(m.image);
+    expect(view.image).toBe("./buds/airpods.webp");
+    // Not the shape of the Pro or the Max, which would say what the pair is.
+    for (const m of SUPPORTED_MODELS.filter((m) => /Pro|Max/.test(m.name))) {
+      expect(view.image, m.id).not.toBe(m.image);
+    }
 
     const known = describeSession(huilianSession("H2S Ultra", "SL6801"));
     expect(known.model?.id).toBe("pro2-v54-huilian");
@@ -213,12 +216,12 @@ describe("Huilian model resolution", () => {
     }
   });
 
-  it.each(["en", "zh"] as const)("shows the unrecognised name and a report link in the hero in %s", async (locale) => {
-    const { DeviceHero } = await import("./components/DeviceHero");
+  it.each(["en", "zh"] as const)("shows the unrecognised name and a report link on Home in %s", async (locale) => {
+    const { Stage } = await import("./home/Stage");
     const render = () =>
       renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
-          <DeviceHero />
+          <Stage session={state.session as Session} noise={undefined} />
         </I18nProvider>,
       );
     const m = MESSAGES[locale];
@@ -227,14 +230,14 @@ describe("Huilian model resolution", () => {
     const unknown = render();
     expect(unknown).toContain(m["hero.huilianUnknownModel"].replace("{code}", "A12 Pro"));
     expect(unknown).toContain("data-unrecognized-model");
-    expect(unknown).toContain(m["hero.huilianUnknownNote"].slice(0, 20));
+    expect(unknown).toContain(m["home.newModel.body"].slice(0, 20));
     expect(unknown).toContain(m["report.reportThis"]);
     expect(unknown).not.toMatch(/AirPods Pro 2 V5\.4/);
 
     state.session = huilianSession("H2S Ultra", "SL6801");
     const known = render();
     expect(known).not.toContain("data-unrecognized-model");
-    expect(known).toContain(SUPPORTED_MODELS.find((x) => x.id === "pro2-v54-huilian")!.name.slice(0, 15));
+    expect(known).toContain("AirPods Pro 2</h1>");
   });
 });
 
@@ -275,14 +278,14 @@ const hrSession = (otaVersion: string | null, chipCode: string) =>
     settings: {},
   }) as unknown as Session;
 
-describe("HR model in the hero", () => {
+describe("HR model on Home", () => {
   it("shows an HR board Studio cannot place under a neutral name and picture", () => {
     const view = describeSession(hrSession("A6E_BY_G02_A6F_ST_009_20250705_L", "15E"));
     expect(view.model).toBeNull();
     expect(view.unrecognizedModelCode).toBe("A6E_BY_G02_A6F_ST");
     expect(view.modelName).toBe("HR earbuds (A6E_BY_G02_A6F_ST)");
     expect(view.modelName).not.toMatch(/Pro 2/);
-    expect(view.image).toBe("./buds/airpods.svg");
+    expect(view.image).toBe("./buds/airpods.webp");
 
     const known = describeSession(hrSession("A5G_BY_G23_M03_EQ2_012_20250715_L", "05E"));
     expect(known.model?.id).toBe("pro2-v53-hr");
@@ -290,11 +293,11 @@ describe("HR model in the hero", () => {
   });
 
   it.each(["en", "zh"] as const)("shows the HR unrecognised name and a report link in %s", async (locale) => {
-    const { DeviceHero } = await import("./components/DeviceHero");
+    const { Stage } = await import("./home/Stage");
     const render = () =>
       renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
-          <DeviceHero />
+          <Stage session={state.session as Session} noise={undefined} />
         </I18nProvider>,
       );
     const m = MESSAGES[locale];
@@ -303,12 +306,13 @@ describe("HR model in the hero", () => {
     const unknown = render();
     expect(unknown).toContain(m["hero.hrUnknownModel"].replace("{code}", "A6E_BY_G02_A6F_ST"));
     expect(unknown).toContain("data-unrecognized-model");
-    expect(unknown).toContain(m["hero.hrUnknownNote"].slice(0, 20));
+    expect(unknown).toContain(m["home.newModel.body"].slice(0, 20));
     expect(unknown).not.toMatch(/AirPods Pro 2 V5\.3/);
 
     state.session = hrSession("A5G_BY_G23_M05_ST_007_20260122_R", "05E");
     const known = render();
     expect(known).not.toContain("data-unrecognized-model");
-    expect(known).toContain("AirPods Pro 2 V5.3");
+    expect(known).toContain("AirPods Pro 2</h1>");
+    expect(known).toContain("V5.3");
   });
 });

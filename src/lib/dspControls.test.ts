@@ -401,13 +401,23 @@ describe("Live ANC & Transparency Runtime Gain (0x0E06 subcmd 0x0F + 0xE1E0)", (
     expect(transport.agentNvkeys.has(0xe1c0)).toBe(false);
 
     const readBack = await readAncRuntimeGain(race);
-    expect(readBack.ancGainDb).toBe(2.5);
-    expect(readBack.passthruGainDb).toBe(4);
+    expect(readBack?.ancGainDb).toBe(2.5);
+    expect(readBack?.passthruGainDb).toBe(4);
     expect(transport.partnerNvkeys.get(NVKEY_ANC_STATUS)).toEqual(
       transport.agentNvkeys.get(NVKEY_ANC_STATUS),
     );
 
     await race.close();
+  });
+});
+
+describe("ANC gain that was never stored", () => {
+  it.each([
+    ["no record", null],
+    ["the shorter AB1562 record", new Uint8Array(8)],
+  ])("is reported as unread, not as 0 dB: %s", async (_case, raw) => {
+    const race = { readNvkey: async () => raw } as unknown as RaceClient;
+    expect(await readAncRuntimeGain(race)).toBeNull();
   });
 });
 

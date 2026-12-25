@@ -99,13 +99,6 @@ export const WIND_SENSITIVITY_LABELS = ["Low", "Medium", "High"] as const;
 export const END_CALL_LABELS = ["Press Once", "Press Twice"] as const;
 /** FlyCC digital_crown_select (setting 24, AirPods Max). */
 export const DIGITAL_CROWN_LABELS = ["Back to Front", "Front to Back"] as const;
-/** FlyCC anc_button_select (setting 25, AirPods Max). */
-export const ANC_BUTTON_LABELS = [
-  "ANC / Off",
-  "Transparency / Off",
-  "ANC / Transparency",
-  "ANC / Off / Transparency",
-] as const;
 /** FlyCC max_color_select (setting 27, AirPods Max Gen 1). */
 export const MAX_COLOR_LABELS = [
   "Black",
@@ -1407,14 +1400,6 @@ export class YfyDevice {
     return this.setSetting(id, clamped);
   }
 
-  async resetPressSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setPressSensitivity("L", PRESS_SENSITIVITY_DEFAULT);
-      return this.setPressSensitivity("R", PRESS_SENSITIVITY_DEFAULT);
-    }
-    return this.setPressSensitivity(side, PRESS_SENSITIVITY_DEFAULT);
-  }
-
   /** Setting 31 (L) / 32 (R): In-Ear Detection sensitivity (0–100%, FlyCC default reset 40%). */
   async setInEarSensitivity(side: "L" | "R", percent: number): Promise<YfySettings> {
     const clamped = Math.max(0, Math.min(100, Math.round(percent)));
@@ -1423,14 +1408,6 @@ export class YfyDevice {
         ? YFY_SETTING_ID.IN_EAR_SENSITIVITY_L
         : YFY_SETTING_ID.IN_EAR_SENSITIVITY_R;
     return this.setSetting(id, clamped);
-  }
-
-  async resetInEarSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setInEarSensitivity("L", IN_EAR_SENSITIVITY_DEFAULT);
-      return this.setInEarSensitivity("R", IN_EAR_SENSITIVITY_DEFAULT);
-    }
-    return this.setInEarSensitivity(side, IN_EAR_SENSITIVITY_DEFAULT);
   }
 
   /** Setting 26 (Call Control): 0 = Press Once (Click), 1 = Press Twice (Double click). */

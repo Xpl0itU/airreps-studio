@@ -78,6 +78,7 @@ function input(overrides: Partial<DiagnosticsInput> = {}): DiagnosticsInput {
     session: null,
     connecting: null,
     connectError: null,
+    connectFailure: null,
     lastChipset: null,
     bridgeDetected: null,
     fotaLock: false,
