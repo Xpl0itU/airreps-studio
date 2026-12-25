@@ -87,12 +87,12 @@ const NO_BLUETOOTH: WebSerialSupport = {
 export function checkWebSerialSupport(): WebSerialSupport {
   if (typeof navigator === "undefined") return NO_SERIAL;
   if (typeof window !== "undefined" && !window.isSecureContext) return NOT_SECURE;
-  if (!("serial" in navigator)) return NO_SERIAL;
+  const serial = "serial" in navigator;
   const firefox = desktopFirefoxVersion();
-  if (firefox !== null && !firefoxCanListEarbuds(firefox, detectHostOs())) {
+  if (firefox !== null && !(serial && firefoxCanListEarbuds(firefox, detectHostOs()))) {
     return { supported: false, reason: { key: "connect2.firefoxTooOld" } };
   }
-  return { supported: true };
+  return serial ? { supported: true } : NO_SERIAL;
 }
 
 export function checkWebBluetoothSupport(): WebSerialSupport {
@@ -358,9 +358,9 @@ export class WebSerialTransport implements ByteTransport {
     return transport;
   }
 
-  /** The list with TigerBuilder control channels only. */
+  /** The list with TigerBuilder control channels only. `onPicked` can hold up the opening. */
   static async connect(
-    opts: { secondary?: boolean; onPicked?: () => void } = {},
+    opts: { secondary?: boolean; onPicked?: () => unknown } = {},
   ): Promise<WebSerialTransport> {
     const support = checkWebSerialSupport();
     if (!support.supported) throw unsupported(support);
@@ -369,7 +369,7 @@ export class WebSerialTransport implements ByteTransport {
       allowedBluetoothServiceClassIds: [AIROHA_RACE_SPP_UUID],
       filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
     });
-    opts.onPicked?.();
+    await opts.onPicked?.();
     return WebSerialTransport.reopen(port, "Bluetooth RFCOMM (RACE)", opts.secondary);
   }
 
@@ -378,7 +378,7 @@ export class WebSerialTransport implements ByteTransport {
    * (Huilian / HR) in one device picker and hints the chipset from the selected port's UUID.
    */
   static async connectAuto(
-    opts: { onPicked?: () => void } = {},
+    opts: { onPicked?: () => unknown } = {},
   ): Promise<{ transport: WebSerialTransport; hint: SerialEntry }> {
     const support = checkWebSerialSupport();
     if (!support.supported) throw unsupported(support);
@@ -404,7 +404,7 @@ export class WebSerialTransport implements ByteTransport {
         filters: [{ bluetoothServiceClassId: AIROHA_RACE_SPP_UUID }],
       });
     }
-    opts.onPicked?.();
+    await opts.onPicked?.();
     return serialWay(port).open();
   }
 
@@ -521,8 +521,8 @@ export interface WebBluetoothConnectOptions {
   scan?: BleScanMode;
   /** A device picked earlier on this page: connects without opening the list again. */
   device?: BleDevice;
-  /** Called with the device that was picked in the list, to connect to it again without one. */
-  onPicked?: (device: BleDevice) => void;
+  /** Called with the device to connect to, before anything is opened. A promise holds that up. */
+  onPicked?: (device: BleDevice) => unknown;
 }
 
 /** A picked device. The browser forgets it when the page closes. */
@@ -766,7 +766,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       }
       throw e;
     }
-    opts.onPicked?.(device);
+    await opts.onPicked?.(device);
     if (opts.signal?.aborted) throw cancelledSetup();
     if (!secondary && activeGlobalTransport) {
       try {

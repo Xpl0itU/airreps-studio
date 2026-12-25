@@ -100,6 +100,36 @@ describe("openEarbuds", () => {
     await opened?.transport.close();
   });
 
+  it("opens the port only after an earlier attempt has let go of it", async () => {
+    const port = new DemoSerialPort(AIROHA_RACE_SPP_UUID, new DemoTransport("865.8"));
+    let letGo = () => {};
+    const free = new Promise<void>((done) => (letGo = done));
+    const stages: string[] = [];
+    const attempt = open(port, { free, onStage: (s) => stages.push(s) });
+    await vi.advanceTimersByTimeAsync(5_000);
+    // The list is closed and the owner sees that Studio is on it, but the port is not touched yet.
+    expect(stages).toEqual(["choosing", "opening"]);
+    expect(port.isOpen).toBe(false);
+    letGo();
+    const { opened, error } = await attempt;
+    expect(error).toBeNull();
+    await opened?.transport.close();
+  });
+
+  it("does not open anything when it was called off while waiting", async () => {
+    const abort = new AbortController();
+    const port = new DemoSerialPort(AIROHA_RACE_SPP_UUID, new DemoTransport("865.8"));
+    const free = new Promise<void>((done) => setTimeout(done, 2_000));
+    const attempt = open(port, { free, signal: abort.signal });
+    await vi.advanceTimersByTimeAsync(500);
+    abort.abort();
+    const { opened, error } = await attempt;
+    expect(opened).toBeNull();
+    expect(error).not.toBeNull();
+    expect(port.isOpen).toBe(false);
+    expect(port.writes).toBe(0);
+  });
+
   it("lets go of the port when the owner cancels", async () => {
     const abort = new AbortController();
     const port = new DemoSerialPort(SPP, null);

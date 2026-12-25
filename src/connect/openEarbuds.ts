@@ -42,6 +42,8 @@ export type OpenRequest = { id: number } & (
 
 export interface OpenHooks {
   signal?: AbortSignal;
+  /** Settles when an earlier attempt has let go of the earbuds. Only one can hold them. */
+  free?: Promise<unknown>;
   onLog(entry: LogEntry): void;
   onStage(stage: ConnectStage): void;
   onBlePicked(device: BleDevice): void;
@@ -285,6 +287,12 @@ interface Link extends Omit<Opened, "session"> {
 
 async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): Promise<Link> {
   const chips = handshakes(req, hooks.onLog);
+  /** The list is gone, now Studio needs the earbuds for itself. */
+  const pickedUp = async () => {
+    hooks.onStage("opening");
+    await hooks.free;
+    hooks.signal?.throwIfAborted();
+  };
   switch (req.kind) {
     case "demo":
       return { ...openDemo(req.profile, chips), label: "demo" };
@@ -296,8 +304,8 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
         signal: hooks.signal,
         onPicked: (device) => {
           trace.pickedAt = performance.now();
-          hooks.onStage("opening");
           hooks.onBlePicked(device);
+          return pickedUp();
         },
       });
       return {
@@ -310,7 +318,7 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
       };
     }
     case "bridge": {
-      hooks.onStage("opening");
+      await pickedUp();
       const transport = await LocalBridgeTransport.connect({
         deviceId: req.deviceId,
         connectTimeoutMs: req.connectTimeoutMs,
@@ -336,16 +344,15 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
       };
     }
     case "webserial": {
-      const onPicked = () => hooks.onStage("opening");
       let transport: WebSerialTransport;
       let hint: SerialEntry = "airoha";
       if (req.way) {
-        onPicked();
+        await pickedUp();
         ({ transport, hint } = await req.way.open());
       } else {
         hooks.onStage("choosing");
-        if (req.tbOnly) transport = await WebSerialTransport.connect({ onPicked });
-        else ({ transport, hint } = await WebSerialTransport.connectAuto({ onPicked }));
+        if (req.tbOnly) transport = await WebSerialTransport.connect({ onPicked: pickedUp });
+        else ({ transport, hint } = await WebSerialTransport.connectAuto({ onPicked: pickedUp }));
       }
       trace.serialEntry = hint;
       return {

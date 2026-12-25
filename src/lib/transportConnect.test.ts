@@ -656,6 +656,9 @@ describe("the way back to allowed earbuds", () => {
     });
     vi.stubGlobal("navigator", firefox(152));
     expect(checkWebSerialSupport()).toEqual({ supported: false, reason: { key: "connect2.firefoxTooOld" } });
+    // Without Web Serial the way out is the same: another browser.
+    vi.stubGlobal("navigator", { ...firefox(149), serial: undefined });
+    expect(checkWebSerialSupport()).toEqual({ supported: false, reason: { key: "connect2.firefoxTooOld" } });
     vi.stubGlobal("navigator", firefox(156));
     expect(checkWebSerialSupport().supported).toBe(true);
   });
