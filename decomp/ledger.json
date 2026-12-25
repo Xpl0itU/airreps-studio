@@ -6411,10 +6411,10 @@
  "0x081d0eee": {
   "address": 136122094,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0eea (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0eea (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 2,
   "calls": [
@@ -6521,10 +6521,10 @@
  "0x081d0efe": {
   "address": 136122110,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0efa (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0efa (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -6614,10 +6614,10 @@
  "0x081d0f0e": {
   "address": 136122126,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f0a (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f0a (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -6663,10 +6663,10 @@
  "0x081d0f16": {
   "address": 136122134,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f12 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f12 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -6710,10 +6710,10 @@
  "0x081d0f1e": {
   "address": 136122142,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f1a (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f1a (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -6760,10 +6760,10 @@
  "0x081d0f3c": {
   "address": 136122172,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f22 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 26 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f22 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [],
@@ -6870,10 +6870,10 @@
  "0x081d0f4e": {
   "address": 136122190,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f4a (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d0f4a (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -6984,10 +6984,10 @@
  "0x081d1048": {
   "address": 136122440,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d1040 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 8 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d1040 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -8261,10 +8261,10 @@
  "0x081d3694": {
   "address": 136132244,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d3674 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 26 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d3674 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -11480,10 +11480,10 @@
  "0x081d83f2": {
   "address": 136152050,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d835a (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 6 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081d835a (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -42874,10 +42874,10 @@
  "0x081fda96": {
   "address": 136305302,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081fda92 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x081fda92 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -52465,10 +52465,10 @@
  "0x0820c262": {
   "address": 136364642,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0820c25e (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0820c25e (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -59846,10 +59846,10 @@
  "0x08216e98": {
   "address": 136408728,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216e94 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216e94 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -59896,10 +59896,10 @@
  "0x08216ea0": {
   "address": 136408736,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216e9c (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216e9c (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -59977,10 +59977,10 @@
  "0x08216ec4": {
   "address": 136408772,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216eb2 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 18 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216eb2 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -60050,10 +60050,10 @@
  "0x08216ee8": {
   "address": 136408808,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216ed6 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 18 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08216ed6 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -64939,10 +64939,10 @@
  "0x0821e730": {
   "address": 136439600,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0821e72c (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0821e72c (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -65056,10 +65056,10 @@
  "0x0821e8d0": {
   "address": 136440016,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0821e8c8 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 8 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0821e8c8 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -72056,10 +72056,10 @@
  "0x0822ad9c": {
   "address": 136490396,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0822ad44 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 6 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0822ad44 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [],
@@ -82055,10 +82055,10 @@
  "0x0823bbe8": {
   "address": 136559592,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0823bbc0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 34 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0823bbc0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -84795,10 +84795,10 @@
  "0x0823fc26": {
   "address": 136576038,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0823fbfa (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 44 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0823fbfa (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -87122,10 +87122,10 @@
  "0x082424a4": {
   "address": 136586404,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0824249a (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 10 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0824249a (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -107462,10 +107462,10 @@
  "0x0825e21c": {
   "address": 136700444,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0825e1dc (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 56 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0825e1dc (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [
@@ -196270,10 +196270,10 @@
  "0x082df15c": {
   "address": 137228636,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082df0b4 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 144 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082df0b4 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -196983,10 +196983,10 @@
  "0x082e0a78": {
   "address": 137235064,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e0a50 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 34 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e0a50 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -197054,10 +197054,10 @@
  "0x082e0c20": {
   "address": 137235488,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e0b20 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 244 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e0b20 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -198391,10 +198391,10 @@
  "0x082e4270": {
   "address": 137249392,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e420c (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 92 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e420c (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -198435,10 +198435,10 @@
  "0x082e42b8": {
   "address": 137249464,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4274 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 62 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4274 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -198732,10 +198732,10 @@
  "0x082e4a4a": {
   "address": 137251402,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4a40 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 10 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4a40 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -198827,10 +198827,10 @@
  "0x082e4dca": {
   "address": 137252298,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4da4 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 38 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x082e4da4 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 1,
   "calls": [],
@@ -205338,10 +205338,10 @@
  "0x08301e68": {
   "address": 137371240,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08301e64 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 82 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08301e64 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -208222,10 +208222,10 @@
  "0x08308696": {
   "address": 137397910,
   "c_conversion": {
-   "by": "Task GJ",
+   "by": "maintainer decision via Task GJ evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08308656 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GJ dissolution candidate, per-record evidence in adjudication-gj.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08308656 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -218730,10 +218730,10 @@
  "0x0830f7b6": {
   "address": 137426870,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0830f7b0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 14 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic (formed chain)), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0830f7b0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -220539,10 +220539,10 @@
  "0x0831068e": {
   "address": 137430670,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08310668 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 40 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic (formed chain)), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08310668 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -222561,10 +222561,10 @@
  "0x08311f5c": {
   "address": 137437020,
   "c_conversion": {
-   "by": "Task GJ",
+   "by": "maintainer decision via Task GJ evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08311f54 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 16 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic (formed chain)), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GJ dissolution candidate, per-record evidence in adjudication-gj.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08311f54 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -223946,10 +223946,10 @@
  "0x08312f96": {
   "address": 137441174,
   "c_conversion": {
-   "by": "Task GJ",
+   "by": "maintainer decision via Task GJ evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08312f94 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GJ dissolution candidate, per-record evidence in adjudication-gj.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08312f94 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -223986,10 +223986,10 @@
  "0x08312fa4": {
   "address": 137441188,
   "c_conversion": {
-   "by": "Task GJ",
+   "by": "maintainer decision via Task GJ evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08312f98 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 16 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic (formed chain)), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GJ dissolution candidate, per-record evidence in adjudication-gj.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08312f98 (Task GJ extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -232765,10 +232765,10 @@
  "0x08329542": {
   "address": 137532738,
   "c_conversion": {
-   "by": "Task GJ",
+   "by": "maintainer decision via Task GJ evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0832953a (Task GJ extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 20 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic (formed chain)), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GJ dissolution candidate, per-record evidence in adjudication-gj.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0832953a (Task GJ extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -248519,10 +248519,10 @@
  "0x0833fb90": {
   "address": 137624464,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0833fb8c (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 4 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0833fb8c (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -254219,10 +254219,10 @@
  "0x083458b0": {
   "address": 137648304,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x083458a0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 12 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x083458a0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -254259,10 +254259,10 @@
  "0x083458d0": {
   "address": 137648336,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x083458c0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 12 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x083458c0 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -254301,10 +254301,10 @@
  "0x08345914": {
   "address": 137648404,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08345904 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 12 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08345904 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [],
@@ -254341,10 +254341,10 @@
  "0x08345934": {
   "address": 137648436,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08345924 (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 12 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x08345924 (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
@@ -269555,10 +269555,10 @@
  "0x0836235c": {
   "address": 137765724,
   "c_conversion": {
-   "by": "Task GT",
+   "by": "maintainer decision via Task GT evidence",
    "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0836231c (Task GT extent adjudication: the row lies inside the unit and the head's reachable set closes over it at the adjudicated span of 58 B); the bytes convert with the head's unit (promoted C-semantic: confirmed C-semantic), this row is not a distinct function entry \u2014 band-X dissolution record"
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved on the maintainer's decision 2026-12-25: row lies inside a promoted unit's span, head promoted, no evidence of a distinct entry (Task GT dissolution candidate, per-record evidence in adjudication-gt.json). Prior stay: STAY asm: unit \u2014 alternate entry inside the adjudicated span of 0x0836231c (Task GT extent adjudication: the row lies inside the unit and the head's reachable s"
   },
   "caller_count": 0,
   "calls": [
