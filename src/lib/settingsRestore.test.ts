@@ -8,7 +8,7 @@ import {
   upsertPeqSubsetNvkey,
 } from "./peq";
 import { capturePreFlashSettings } from "./postFlashSettings";
-import { RaceClient } from "./race";
+import { type ByteTransport, buildRaceFrame, RACE_CMD, RACE_TYPE_RESPONSE, RaceClient } from "./race";
 import {
   captureYfySettingsBackup,
   parseSettingsBackup,
@@ -141,10 +141,46 @@ describe("the backup before an update", () => {
       .spyOn(race, "readNvkey")
       .mockImplementation((_, ms = 0) => new Promise((_ok, fail) => setTimeout(() => fail(new Error("Timeout")), ms)));
     const from = Date.now();
-    const sounds = await readSavedSounds(race, "ab157x", settings, 300);
+    const sounds = await readSavedSounds(race, "ab157x", settings, from + 300);
     expect(Date.now() - from).toBeLessThan(1000);
     expect(read).toHaveBeenCalledTimes(1);
     expect(sounds).toEqual({ soundCount: settings.eqPresetCount, soundsNotRead: true });
+  });
+});
+
+describe("earbuds that answer late", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it.each([800, 1300, 2500])("do not hold the update up for more than five seconds (%i ms each)", async (delay) => {
+    const { info, settings } = await connect();
+    vi.useFakeTimers();
+    const listeners = new Set<(chunk: Uint8Array) => void>();
+    let answeredAt = 0;
+    // Answers in order, and a link that is slow stays slow.
+    const link: ByteTransport = {
+      kind: "webserial",
+      name: "slow",
+      connected: true,
+      onData: (listener) => (listeners.add(listener), () => listeners.delete(listener)),
+      onDisconnect: () => () => {},
+      close: async () => {},
+      write: async (frame) => {
+        const command = frame[4] | (frame[5] << 8);
+        if (command !== RACE_CMD.NVKEY_READ) return;
+        answeredAt = Math.max(answeredAt, Date.now()) + delay;
+        const reply = buildRaceFrame(command, new Uint8Array([2, 0, 1, 1]), RACE_TYPE_RESPONSE);
+        setTimeout(() => listeners.forEach((listener) => listener(reply)), answeredAt - Date.now());
+      },
+    };
+    const race = new RaceClient(link);
+    const from = Date.now();
+    let took: number | null = null;
+    void capturePreFlashSettings({ race, peq: new PeqController(race), info, settings })
+      // What the update asks next goes out only when no read is left on the way.
+      .then(() => race.request(buildRaceFrame(RACE_CMD.RELAY_GET_AVA_DST), () => false, 1).catch(() => {}))
+      .then(() => (took = Date.now() - from));
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(took).toBeLessThanOrEqual(5001);
   });
 });
 

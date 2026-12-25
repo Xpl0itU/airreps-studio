@@ -115,6 +115,11 @@ export interface NvkeyReadOptions {
    * replies from the same bud are logged without their value until the link resets.
    */
   privateReply?: boolean;
+  /**
+   * The moment (`Date.now()`) after which nobody waits for this read any more. The timeout
+   * alone starts again each time a late answer to an earlier read means asking once more.
+   */
+  giveUpAt?: number;
 }
 
 export function buildRaceFrame(
@@ -625,13 +630,15 @@ export class RaceClient {
     key: string,
     frame: Uint8Array,
     timeoutMs: number,
-    privateReply = false,
+    { privateReply = false, giveUpAt = Infinity }: NvkeyReadOptions = {},
   ): Promise<RaceFrame> {
     return this.enqueue(async () => {
       const channel = this.nvkeyChannel(key);
       const relayed = key !== NVKEY_DIRECT_CHANNEL;
       const mine = new Set<NvkeyPendingRead>();
       for (;;) {
+        const wait = Math.min(timeoutMs, giveUpAt - Date.now());
+        if (wait <= 0) throw noReply("RACE read given up before it was sent");
         this.dropExpired(channel, Date.now());
         // Owed a reply for as long as the write is still on its way out: the window in
         // which a late reply is expected only starts once the request has really left.
@@ -650,8 +657,8 @@ export class RaceClient {
           const reply = await new Promise<RaceFrame | null>((resolve, reject) => {
             timer = setTimeout(
               () =>
-                reject(noReply(`RACE response timed out after ${timeoutMs}ms`)),
-              timeoutMs,
+                reject(noReply(`RACE response timed out after ${wait}ms`)),
+              wait,
             );
             let askAgain = false;
             this.nvkeyLive = {
@@ -765,7 +772,7 @@ export class RaceClient {
       NVKEY_DIRECT_CHANNEL,
       buildReadNvkeyFrame(nvkey),
       timeoutMs,
-      opts.privateReply === true,
+      opts,
     );
     return parseNvkeyPayload(resp.payload);
   }
@@ -833,7 +840,7 @@ export class RaceClient {
             nvkeyRelayChannel(peer),
             wrapped,
             timeoutMs,
-            opts.privateReply === true,
+            opts,
           )
         : await this.request(
             wrapped,
