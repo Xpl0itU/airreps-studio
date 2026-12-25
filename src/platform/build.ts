@@ -71,7 +71,7 @@ const buildId = (bundle: Rollup.OutputBundle, page: string) =>
   sha256([...Object.keys(bundle).sort(), page].join("\n")).digest("hex").slice(0, 12);
 
 /** Everything Studio needs without internet. Firmware is 86 MB and always comes from the server. */
-const SAVED = /^(assets|buds|chips|chimes)\/|^(manifest\.webmanifest|studio-favicon\.ico|studio-favicon-32\.png)$/;
+const SAVED = /^(assets|buds|chips|chimes)\/|^(manifest\.webmanifest|favicon\.ico|studio-favicon-32\.png)$/;
 /** Letters of other languages. Like their dictionaries, only saved where they are used. */
 const OTHER_LETTERS = /\/geist-(mono-)?(latin-ext|cyrillic|vietnamese)-/;
 
