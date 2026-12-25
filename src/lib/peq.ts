@@ -310,19 +310,14 @@ export function buildSavePeqCoefPayload(
   return payload;
 }
 
-/** `DSP_REALTIME_PEQ` (0x0E03) for a coefficient record: phase 0, then the record itself. */
+/**
+ * `DSP_REALTIME_PEQ` (0x0E03) for a coefficient record: phase 0, then the record itself
+ * (`PeqStageRealTimeUpdate`).
+ */
 export function buildRealtimeCoefFrame(coefs: Uint8Array): Uint8Array {
   const payload = new Uint8Array(1 + coefs.length);
   payload.set(coefs, 1);
   return buildRaceFrame(RACE_CMD.DSP_REALTIME_PEQ, payload);
-}
-
-/** Matches `PeqStageRealTimeUpdate.java`. */
-export function buildRealtimePeqFrame(
-  bands: EqBand[],
-  masterGainDb?: number,
-): Uint8Array {
-  return buildRealtimeCoefFrame(buildSavePeqCoefPayload(bands, masterGainDb));
 }
 
 export type PeqChipFamily = "ab157x" | "ab1562";
