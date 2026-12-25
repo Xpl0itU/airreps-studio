@@ -1,5 +1,5 @@
 /**
- * Keys for per-device local data (battery history, setup overview, personal tuning).
+ * Keys for per-device local data (battery history, personal tuning).
  *
  * Only the Bluetooth address, then the serial, identify a pair well enough to persist
  * data under. The name and model are never enough on their own: replica pairs often
@@ -79,21 +79,4 @@ export function stableDeviceKey(session: Session): string | null {
     demoProfile: session.demoProfile,
     ...sessionIdentifiers(session),
   });
-}
-
-/**
- * Looser key for harmless per-pair UI state (the dismissed setup overview): the stable
- * key when there is one, otherwise a hash of model-level details. Pairs that share
- * those details then share the state, which only means one overview is skipped.
- */
-export function uiDeviceKey(
-  session: Session,
-  fallback: { modelName?: string | null; chipLabel?: string | null; btName?: string | null },
-): string {
-  return (
-    stableDeviceKey(session) ??
-    `${session.chipset}-u${fnv1a(
-      `${session.chipset}|${fallback.btName ?? ""}|${fallback.modelName ?? ""}|${fallback.chipLabel ?? ""}`,
-    )}`
-  );
 }

@@ -109,9 +109,9 @@ export function FindButton() {
 
 export function ShareButton() {
   const { t } = useI18n();
-  const { setQcOpen } = useSession();
+  const { setTab } = useSession();
   return (
-    <Button icon={Share2} className="!px-2" onClick={() => setQcOpen(true)}>
+    <Button icon={Share2} className="!px-2" onClick={() => setTab("identity", "card")}>
       {t("home.share")}
     </Button>
   );

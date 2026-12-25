@@ -26,6 +26,7 @@ import {
   type PeerDestination,
   type RaceFrame,
 } from "./race";
+import { StudioError } from "./say";
 
 /** FlyCC projects the finding is verified for. Other AB157x models are not offered the check. */
 export const IPHONE_IDENTITY_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705"]);
@@ -566,10 +567,10 @@ export async function enableAppleMode(
     if (shouldStop()) throw new IdentityCheckStoppedError();
   };
   if (!iphoneIdentityCheckApplies(input.project)) {
-    throw new Error("Apple Mode repair is only available for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705).");
+    throw new StudioError("identity.repair.wrongModel");
   }
   if (!repairFirmwareOk(input)) {
-    throw new Error("Apple Mode repair requires ULTRA firmware on both earbuds.");
+    throw new StudioError("identity.repair.needsUltra");
   }
 
   // Fresh live pre-check on both buds before writing a single byte.
@@ -577,15 +578,9 @@ export async function enableAppleMode(
   const gate = canEnableAppleMode({ ...input, result: before });
   if (!gate.ok) {
     if (gate.reason === "partner-unreachable") {
-      throw new Error(
-        "Both earbuds must be connected and readable before enabling Apple Mode. Take both buds out of the case and try again.",
-      );
+      throw new StudioError("identity.repair.needsBoth");
     }
-    throw new Error(
-      before.verdict === "ok"
-        ? "Apple Mode is already enabled on both earbuds."
-        : "Cannot enable Apple Mode automatically because one or more identity records are missing or unreadable.",
-    );
+    throw new StudioError(before.verdict === "ok" ? "identity.repair.alreadyOn" : "identity.repair.otherGaps");
   }
 
   // On the S705 both buds must say that they run ULTRA v1.7 or later: official firmware takes the
@@ -594,11 +589,7 @@ export async function enableAppleMode(
     stopIfAsked();
     const partner = await readPartnerFirmware(io, options);
     if (!partner || !isS705RepairableUltra(input.firmwareVersion, partner)) {
-      throw new Error(
-        partner
-          ? "The partner earbud runs different firmware. Flash ULTRA v1.7.0 on both earbuds first."
-          : "The partner earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",
-      );
+      throw new StudioError(partner ? "identity.repair.otherFirmware" : "identity.repair.noVersion");
     }
   }
 
@@ -611,9 +602,7 @@ export async function enableAppleMode(
 
   if (before.connected.mode !== 1) {
     const ok = await io.writeNvkey(MODE_KEY, ONE, timeoutMs);
-    if (!ok) {
-      throw new Error("Connected earbud rejected writing 0xFB00.");
-    }
+    if (!ok) throw new StudioError("identity.repair.refused");
     wroteConnected = true;
   }
 
@@ -625,9 +614,7 @@ export async function enableAppleMode(
       stopIfAsked();
       peer = await io.getPeerDestination();
     }
-    if (!peer) {
-      throw new Error("Partner earbud disconnected before 0xFB00 could be written.");
-    }
+    if (!peer) throw new StudioError("identity.repair.partnerGone");
     await io.relayFrame(
       buildWriteNvkeyFrame(MODE_KEY, ONE),
       peer,

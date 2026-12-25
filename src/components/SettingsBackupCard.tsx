@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import {
-  Archive,
   CircleCheck,
   Download,
   FileUp,
@@ -18,9 +17,11 @@ import {
   type RestoreBackupResult,
   type SettingsBackupSnapshot,
 } from "../lib/settingsBackup";
+import { useTechNames } from "../techNames";
+import { cx } from "../util";
 import { RestoreProblems } from "./RestoreProblems";
-import { Button, Card } from "./ui";
-import { useI18n } from "../i18n";
+import { Button, Card, Switch } from "./ui";
+import { useI18n, type MessageKey } from "../i18n";
 
 function triggerJsonDownload(filename: string, content: string): void {
   const blob = new Blob([content], { type: "application/json;charset=utf-8" });
@@ -36,10 +37,19 @@ function triggerJsonDownload(filename: string, content: string): void {
 
 const MAX_BACKUP_FILE_BYTES = 256 * 1024;
 
+/** For what turns up under a button: on a phone it would start behind the tab bar. */
+const intoView = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
+
+/** What a restore did, in one sentence. */
+const outcome = ({ failed, restored }: RestoreBackupResult): MessageKey =>
+  failed.length > 0 ? "backup.partly" : restored.length > 0 ? "backup.done" : "backup.nothingToDo";
+
+/** Saves everything TigerBuilder earbuds remember to a file, and puts such a file back. */
 export function SettingsBackupCard() {
   const { session, act, pending, setSettings, patchInfo, toast, fotaLock } =
     useSession();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const tech = useTechNames();
   const fileRef = useRef<HTMLInputElement | null>(null);
   const sessionIdRef = useRef<number | null>(session?.id ?? null);
   sessionIdRef.current = session?.id ?? null;
@@ -97,177 +107,153 @@ export function SettingsBackupCard() {
       patchInfo({ bluetoothName: res.bluetoothNameRestored, nameMismatch: false });
     }
     setReport(res);
-    toast({
-      tone: res.failed.length > 0 ? "warning" : "success",
-      title: t("backup.restoreSummaryToast", {
-        restored: res.restored.length,
-        unchanged: res.unchanged.length,
-      }),
-    });
   };
 
-  const settingCount = loaded ? Object.keys(loaded.settings).length : 0;
-  const dspCount = loaded?.dsp ? Object.keys(loaded.dsp).length : 0;
-  const eqSlotCount = loaded?.customPeqSlots?.length ?? 0;
+  const readFile = async (file: File) => {
+    setReport(null);
+    setLoaded(null);
+    if (file.size > MAX_BACKUP_FILE_BYTES) {
+      setLoadError(t("backup.fileTooLarge"));
+      return;
+    }
+    try {
+      const parsed = parseSettingsBackup(await file.text());
+      setLoaded(parsed);
+      setRestoreName(Boolean(parsed.device.bluetoothName));
+      setLoadError(null);
+    } catch (err) {
+      setLoadError(textOf(t, err));
+    }
+  };
 
   return (
-    <Card
-      icon={Archive}
-      eyebrow={t("backup.eyebrow")}
-      title={t("backup.title")}
-      actions={
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".json,application/json"
-            className="hidden"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              e.target.value = "";
-              if (!file) return;
-              setReport(null);
-              if (file.size > MAX_BACKUP_FILE_BYTES) {
-                setLoaded(null);
-                setLoadError(t("backup.fileTooLarge"));
-                return;
-              }
-              try {
-                const parsed = parseSettingsBackup(await file.text());
-                setLoaded(parsed);
-                setRestoreName(Boolean(parsed.device.bluetoothName));
-                setLoadError(null);
-              } catch (err) {
-                setLoaded(null);
-                setLoadError(textOf(t, err));
-              }
-            }}
-          />
-          <Button
-            size="sm"
-            variant="secondary"
-            icon={Download}
-            disabled={busy}
-            loading={pending.backupExport}
-            onClick={() => void exportBackup()}
-          >
-            {t("backup.exportBtn")}
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={FileUp}
-            disabled={busy}
-            onClick={() => fileRef.current?.click()}
-          >
-            {t("backup.loadBtn")}
-          </Button>
-        </div>
-      }
-    >
-      <p className="text-[13px] leading-relaxed text-ink-2">
-        {t("backup.desc")}
-      </p>
+    <>
+      <Card title={t("backup.saveTitle")}>
+        <p className="text-[14px] leading-relaxed text-ink-2">{t("backup.desc")}</p>
+        <Button
+          variant="primary"
+          className="mt-4 max-sm:w-full"
+          icon={Download}
+          disabled={busy}
+          loading={pending.backupExport}
+          onClick={() => void exportBackup()}
+        >
+          {t("backup.exportBtn")}
+        </Button>
+      </Card>
 
-      {loadError && (
-        <div className="notice notice-bad mt-3">
-          <TriangleAlert size={16} className="mt-0.5 flex-none" />
-          <span>{loadError}</span>
-        </div>
-      )}
+      <Card title={t("backup.loadTitle")}>
+        <p className="text-[14px] leading-relaxed text-ink-2">{t("backup.loadDesc")}</p>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".json,application/json"
+          className="hidden"
+          aria-label={t("backup.loadBtn")}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) void readFile(file);
+          }}
+        />
+        <Button className="mt-4 max-sm:w-full" icon={FileUp} disabled={busy} onClick={() => fileRef.current?.click()}>
+          {t("backup.loadBtn")}
+        </Button>
 
-      {loaded && (
-        <div className="well mt-4 space-y-3 px-4 py-3.5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-[13.5px] font-medium">
-                {loaded.device.bluetoothName ?? loaded.device.modelNumber ?? loaded.device.chipFamily.toUpperCase()}
-                {loaded.device.firmwareVersion && (
-                  <span className="ml-2 font-mono text-[11.5px] text-ink-3">
-                    {loaded.device.firmwareVersion}
-                  </span>
+        {loadError && (
+          <div ref={intoView} className="notice notice-bad mt-4 scroll-mb-28" role="alert">
+            <TriangleAlert size={17} className="mt-0.5 flex-none" />
+            <span>{loadError}</span>
+          </div>
+        )}
+
+        {loaded && (
+          <div ref={intoView} className="well mt-4 grid scroll-mb-28 gap-4 p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[15px] font-medium break-words">
+                  {loaded.device.bluetoothName ?? loaded.device.modelNumber ?? t("backup.unnamed")}
+                </div>
+                <div className="mt-1 text-[13px] leading-snug text-ink-3">
+                  {t("backup.loadedMeta", {
+                    date: new Date(loaded.createdAt).toLocaleDateString(locale, { dateStyle: "medium" }),
+                    settings: Object.keys(loaded.settings).length + Object.keys(loaded.dsp ?? {}).length,
+                    eqSlots: loaded.customPeqSlots?.length ?? 0,
+                  })}
+                </div>
+                {tech && loaded.device.firmwareVersion && (
+                  <div className="mt-1 font-mono text-[12px] text-ink-3">{loaded.device.firmwareVersion}</div>
                 )}
               </div>
-              <div className="mt-1 text-[12px] text-ink-3">
-                {t("backup.loadedMeta", {
-                  settings: settingCount,
-                  dsp: dspCount,
-                  eqSlots: eqSlotCount,
-                })}
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label={t("common.close")}
-              className="btn btn-ghost btn-sm !px-2"
-              disabled={busy}
-              onClick={() => {
-                setLoaded(null);
-                setReport(null);
-              }}
-            >
-              <X size={14} />
-            </button>
-          </div>
-
-          {loaded.device.bluetoothName && (
-            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-ink-2">
-              <input
-                type="checkbox"
-                checked={restoreName}
+              <button
+                type="button"
+                aria-label={t("common.close")}
+                className="icon-btn"
                 disabled={busy}
-                onChange={(e) => setRestoreName(e.target.checked)}
-              />
-              <span>
-                {t("backup.restoreNameOption", {
-                  name: loaded.device.bluetoothName,
-                })}
-              </span>
-            </label>
-          )}
-
-          <Button
-            size="sm"
-            variant="primary"
-            icon={RotateCcw}
-            disabled={busy}
-            loading={pending.backupRestore}
-            onClick={() => void runRestore()}
-          >
-            {t("backup.restoreBtn")}
-          </Button>
-        </div>
-      )}
-
-      {report && (
-        <div
-          className={`notice mt-3 ${report.failed.length > 0 ? "notice-warn" : "notice-ok"}`}
-        >
-          {report.failed.length > 0 ? (
-            <TriangleAlert size={16} className="mt-0.5 flex-none" />
-          ) : (
-            <CircleCheck size={16} className="mt-0.5 flex-none" />
-          )}
-          <div className="min-w-0 space-y-1 text-[12.5px]">
-            <div>
-              {t("backup.restoreReportLine", {
-                restored: report.restored.length,
-                unchanged: report.unchanged.length,
-                skipped: report.skipped.length,
-              })}
+                onClick={() => {
+                  setLoaded(null);
+                  setReport(null);
+                }}
+              >
+                <X size={16} />
+              </button>
             </div>
-            {report.restored.length > 0 && (
-              <div className="text-[11.5px] opacity-85">
-                {report.items
-                  .filter((item) => item.outcome === "restored")
-                  .map((item) => textOf(t, item))
-                  .join(" · ")}
+
+            {loaded.device.bluetoothName && (
+              <div className="flex items-center justify-between gap-3 text-[14px]">
+                <span className="min-w-0 break-words">
+                  {t("backup.restoreNameOption", { name: loaded.device.bluetoothName })}
+                </span>
+                <Switch
+                  checked={restoreName}
+                  disabled={busy}
+                  onChange={setRestoreName}
+                  label={t("backup.restoreNameOption", { name: loaded.device.bluetoothName })}
+                />
               </div>
             )}
-            <RestoreProblems items={report.items} />
+
+            <Button
+              variant="primary"
+              icon={RotateCcw}
+              disabled={busy}
+              loading={pending.backupRestore}
+              onClick={() => void runRestore()}
+            >
+              {t("backup.restoreBtn")}
+            </Button>
           </div>
-        </div>
-      )}
-    </Card>
+        )}
+
+        {report && (
+          <div
+            ref={intoView}
+            className={cx("notice mt-4 scroll-mb-28", report.failed.length > 0 ? "notice-warn" : "notice-ok")}
+            role="status"
+          >
+            {report.failed.length > 0 ? (
+              <TriangleAlert size={17} className="mt-0.5 flex-none" />
+            ) : (
+              <CircleCheck size={17} className="mt-0.5 flex-none" />
+            )}
+            <div className="grid min-w-0 gap-1">
+              <div className="font-medium">{t(outcome(report))}</div>
+              {report.restored.length + report.failed.length > 0 && (
+                <div className="text-[13px] opacity-85">
+                  {t("backup.counts", { restored: report.restored.length, unchanged: report.unchanged.length })}
+                </div>
+              )}
+              {report.skipped.length > 0 && (
+                <div className="text-[13px] opacity-85">{t("backup.skipped", { n: report.skipped.length })}</div>
+              )}
+              {tech && report.restored.length > 0 && (
+                <div className="text-[12.5px] opacity-85">{report.restored.join(" · ")}</div>
+              )}
+              <RestoreProblems items={report.items} />
+            </div>
+          </div>
+        )}
+      </Card>
+    </>
   );
 }

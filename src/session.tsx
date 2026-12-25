@@ -201,8 +201,6 @@ interface SessionContextValue extends Connection {
   goUp(): void;
   modelsOpen: boolean;
   setModelsOpen(open: boolean): void;
-  qcOpen: boolean;
-  setQcOpen(open: boolean): void;
   /** True while a firmware update is writing / staged / committing: tabs, writes and disconnect are locked. */
   fotaLock: boolean;
   setFotaLock(locked: boolean): void;
@@ -289,7 +287,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const lastToast = useRef({ text: "", at: 0 });
   const autoDemoStarted = useRef(false);
   const [modelsOpen, setModelsOpen] = useState(false);
-  const [qcOpen, setQcOpen] = useState(false);
   const [fotaLock, setFotaLockState] = useState(false);
   const fotaLockRef = useRef(false);
   const fotaUnlockedAt = useRef<number | null>(null);
@@ -402,7 +399,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (s.kind !== "demo") reportLog.event("disconnect", "by user");
     commitSession(null);
     clearPending();
-    setQcOpen(false);
     focusConnect();
     try {
       if (s.chipset === "huilian") await s.hl.close();
@@ -666,8 +662,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       goUp,
       modelsOpen,
       setModelsOpen,
-      qcOpen,
-      setQcOpen,
       fotaLock,
       setFotaLock,
       isFotaLocked,
@@ -699,7 +693,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setTab,
       goUp,
       modelsOpen,
-      qcOpen,
       fotaLock,
       setFotaLock,
       isFotaLocked,

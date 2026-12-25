@@ -103,6 +103,18 @@ function stopDoubleTap(e: MouseEvent): void {
 
 const samePlace = (a: Place, b: Place) => a.tab === b.tab && a.section === b.section;
 
+/** Shows the question and calls `leave` once the owner agrees. */
+type LeaveQuestion = (leave: () => void) => void;
+let leaveQuestion: LeaveQuestion | null = null;
+
+/** For work that leaving the section would end, such as a running read in the Lab. */
+export function askBeforeLeaving(question: LeaveQuestion): () => void {
+  leaveQuestion = question;
+  return () => {
+    if (leaveQuestion === question) leaveQuestion = null;
+  };
+}
+
 /** How long "press Back again to leave" stands before Back is caught again. */
 export const LEAVE_WINDOW_MS = 3000;
 
@@ -159,6 +171,16 @@ export function useNavigation(opts: {
       }
       const entry = entryOf(e.state);
       if (!entry) return;
+      if (leaveQuestion && entry.tab !== placeRef.current.tab) {
+        // The question is a dialog, and dialogs count on standing at the current entry.
+        goForwardAgain(() =>
+          leaveQuestion?.(() => {
+            leaveQuestion = null;
+            history.back();
+          }),
+        );
+        return;
+      }
       const next = { tab: entry.tab, section: entry.section };
       if (entry.index === 0 && optsRef.current.isConnected()) {
         if (samePlace(next, placeRef.current)) {
@@ -194,8 +216,12 @@ export function useNavigation(opts: {
     (tab: TabId, section: string | null = null) => {
       if (optsRef.current.isLocked() && tab !== "firmware") return;
       const next = { tab, section };
-      if (!samePlace(next, placeRef.current)) push(next);
-      show(next, 0);
+      const open = () => {
+        if (!samePlace(next, placeRef.current)) push(next);
+        show(next, 0);
+      };
+      if (leaveQuestion && tab !== placeRef.current.tab) leaveQuestion(open);
+      else open();
     },
     [show],
   );

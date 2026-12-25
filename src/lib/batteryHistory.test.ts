@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   HISTORY_MAX_AGE_MS,
+  HISTORY_REPEAT_MS,
   HISTORY_STORAGE_PREFIX,
   appendBatteryPoint,
+  compareDrain,
+  drainsAlike,
   estimateBudsDrain,
   estimateDrain,
   loadBatteryHistory,
@@ -136,6 +139,72 @@ describe("drain rate", () => {
 
   it("splits durations for display", () => {
     expect(splitHoursMinutes(3.5)).toEqual({ h: 3, m: 30 });
-    expect(splitHoursMinutes(0.001)).toEqual({ h: 0, m: 1 });
+    // A guess from a few readings: no "3 h 41 min".
+    expect(splitHoursMinutes(3.68)).toEqual({ h: 3, m: 30 });
+    expect(splitHoursMinutes(3.8)).toEqual({ h: 4, m: 0 });
+    expect(splitHoursMinutes(0.98)).toEqual({ h: 1, m: 0 });
+    expect(splitHoursMinutes(0.6)).toEqual({ h: 0, m: 40 });
+    expect(splitHoursMinutes(0.001)).toEqual({ h: 0, m: 10 });
+  });
+});
+
+describe("an unchanged level", () => {
+  it("is stored again once it is news that nothing changed", () => {
+    const h = appendBatteryPoint([], pt(T0, 80));
+    expect(appendBatteryPoint(h, pt(T0 + HISTORY_REPEAT_MS - 1, 80))).toBe(h);
+    expect(appendBatteryPoint(h, pt(T0 + HISTORY_REPEAT_MS, 80))).toHaveLength(2);
+  });
+});
+
+describe("comparing both sides", () => {
+  /** Readings every ten minutes; each side loses this many points per step. */
+  const run = (steps: number, left: number, right: number, start = 90) =>
+    Array.from({ length: steps + 1 }, (_, i) => pt(T0 + i * 10 * MIN, start - i * left, start - i * right));
+
+  it("says nothing before there is enough to go on", () => {
+    expect(compareDrain([])).toBeNull();
+    expect(compareDrain([pt(T0, 90)])).toBeNull();
+    // A large drop, but only over 20 minutes.
+    expect(compareDrain(run(2, 5, 1))).toBeNull();
+    // Long enough, but hardly anything was used.
+    expect(compareDrain(run(6, 1, 0))).toBeNull();
+  });
+
+  it("names the faster side only when the difference is clear", () => {
+    const uneven = compareDrain(run(6, 4, 2));
+    expect(uneven).toEqual({ left: 24, right: 12, faster: "l" });
+    expect(compareDrain(run(6, 2, 4))?.faster).toBe("r");
+    // One earbud always works a little harder: 24 against 18 points is normal.
+    expect(compareDrain(run(6, 4, 3))?.faster).toBeNull();
+    expect(compareDrain(run(6, 3, 3))).toEqual({ left: 18, right: 18, faster: null });
+  });
+
+  it("calls both sides the same only when they are", () => {
+    expect(drainsAlike(compareDrain(run(6, 3, 3))!)).toBe(true);
+    // Not a weak side yet, but nobody would call 24 against 18 the same.
+    expect(drainsAlike(compareDrain(run(6, 4, 3))!)).toBe(false);
+  });
+
+  it("does not take one step of a coarse level for a difference", () => {
+    // Levels in steps of 10: one side just happened to change first.
+    const coarse = [pt(T0, 90, 90), pt(T0 + 40 * MIN, 80, 90), pt(T0 + 80 * MIN, 70, 80)];
+    expect(compareDrain(coarse)?.faster).toBeNull();
+    const clear = [pt(T0, 90, 90), pt(T0 + 40 * MIN, 70, 90), pt(T0 + 80 * MIN, 50, 80)];
+    expect(compareDrain(clear)?.faster).toBe("l");
+  });
+
+  it("starts over after charging, a long break or a rise on one side", () => {
+    const later = (points: BatteryPoint[], by: number) => points.map((p) => ({ ...p, t: p.t + by }));
+    const before = run(6, 4, 2);
+    const even = later(run(6, 3, 3), 2 * HOUR);
+    expect(compareDrain([...before, { ...pt(T0 + 90 * MIN, 95), chL: true }, ...even])?.faster).toBeNull();
+    expect(compareDrain([...before, ...later(run(6, 3, 3, 60), 5 * HOUR)])).toEqual({ left: 18, right: 18, faster: null });
+    // Only the left one was in the case: its level rises, so both start again there.
+    expect(compareDrain([...before, pt(T0 + 70 * MIN, 95, 76), pt(T0 + 80 * MIN, 93, 74)])).toBeNull();
+  });
+
+  it("skips readings in which one side said nothing", () => {
+    const gaps = run(6, 4, 2).flatMap((p) => [p, { ...pt(p.t + MIN, null, null, 80) }]);
+    expect(compareDrain(gaps)?.faster).toBe("l");
   });
 });

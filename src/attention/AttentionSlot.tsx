@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { BatteryLow, ChevronDown, FlaskConical, HardDriveDownload, Smartphone, Sparkles, TriangleAlert, Unlink, X } from "lucide-react";
-import { IDENTITY_CHECK_ID, dismissAppleModeHint } from "../appleModeHintStore";
+import { dismissAppleModeHint } from "../appleModeHintStore";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
 import { useKeepFocus } from "../controls/keepFocus";
@@ -148,8 +148,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
           action={{
             label: t("appleModeHint.open"),
             run: () => {
-              setTab("identity");
-              requestAnimationFrame(() => document.getElementById(IDENTITY_CHECK_ID)?.scrollIntoView());
+              setTab("identity", "iphone");
             },
           }}
           onDismiss={dismissAppleModeHint}

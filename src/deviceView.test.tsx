@@ -24,7 +24,6 @@ vi.mock("./session", () => ({
     setModelsOpen: () => {},
     refreshBattery: async () => {},
     patchHrInfo: () => {},
-    setQcOpen: () => {},
     fotaLock: false,
   }),
   asYfy: () => null,

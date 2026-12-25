@@ -284,7 +284,7 @@ describe.concurrent("a crash of Firmware while an update runs", { timeout: 3 * P
     // file, but React does not call it.
     await page.evaluate(() => {
       const { map } = Array.prototype;
-      Array.prototype.map = function (...args: Parameters<typeof map>) {
+      Array.prototype.map = function (this: unknown[], ...args: Parameters<typeof map>) {
         const { stack } = new Error();
         if (/FirmwareTab-/.test(stack!) && /vendor-react-/.test(stack!)) throw new Error("made up");
         return map.apply(this, args);

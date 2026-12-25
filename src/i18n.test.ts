@@ -160,7 +160,7 @@ describe("i18n dictionary & helpers", () => {
     expect(MESSAGES.zh["fw.verify.start"]).toBe("立即检查");
     expect(MESSAGES.zh["connect.connectEarbuds"]).toBe("连接耳机");
     expect(MESSAGES.zh["fw.hr.connectBridge"]).toBe("使用 Mac Bridge");
-    expect(MESSAGES.zh["tabs.eq"]).toBe("均衡器 (EQ)");
+    expect(MESSAGES.zh["tabs.sound"]).toBe("声音");
     expect(MESSAGES.zh["controls2.group.hearing"]).toBe("听力辅助");
     expect(MESSAGES.zh["controls.gameMode"]).toBe("游戏模式");
   });

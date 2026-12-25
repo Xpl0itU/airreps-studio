@@ -14,7 +14,6 @@ export const SHELL_ZH: Record<keyof typeof SHELL_EN, string> = {
   "nav.leaveBody": "离开会断开与耳机的连接。",
   "header.demo": "演示",
   "header.openHome": "{device}：打开主页",
-  "header.help": "帮助",
   "header.more": "更多",
   "header.battery": "左耳 {left}，右耳 {right}，充电盒 {case}",
   "header.disconnect": "断开连接",

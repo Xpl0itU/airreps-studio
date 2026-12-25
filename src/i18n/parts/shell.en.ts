@@ -12,7 +12,6 @@ export const SHELL_EN = {
   "nav.leaveBody": "Leaving disconnects your earbuds.",
   "header.demo": "Demo",
   "header.openHome": "{device}: open Home",
-  "header.help": "Help",
   "header.more": "More",
   "header.battery": "Left {left}, right {right}, case {case}",
   "header.disconnect": "Disconnect",

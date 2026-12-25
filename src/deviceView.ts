@@ -41,6 +41,8 @@ export interface DeviceView {
     partner: number | null;
   };
   linked: boolean;
+  /** `linked` is only assumed: the earbuds did not say it, so no page may show it as read. */
+  linkGuessed?: boolean;
   /** True for single-unit over-ear headsets (e.g. AB1561M AirPods Max H20/H21/H22/H23/H230). */
   singleUnit: boolean;
   verifiedLabel: string;
@@ -199,7 +201,8 @@ export function describeSession(s: Session): DeviceView {
       iconSvg: shell?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: "./chips/bluetrum.svg",
       chipLabel: `${i.chipModel} · SPP`,
-      firmware: i.firmwareVersion || null,
+      // Until the update link tells the version, `firmwareVersion` only names the equalizer.
+      firmware: i.fot?.versionLabel ?? null,
       sdk:
         i.eqCaps.protocolVersion === 1
           ? `EQ1* (Q27 · ${i.eqCaps.maxBands}-band)`
@@ -218,6 +221,7 @@ export function describeSession(s: Session): DeviceView {
         partner: null,
       },
       linked: i.twsConnected,
+      linkGuessed: i.fot === null,
       singleUnit: false,
       verifiedLabel: i.fot?.superTws
         ? "Bluetrum SPP + FOT_SUPER_TWS verified"

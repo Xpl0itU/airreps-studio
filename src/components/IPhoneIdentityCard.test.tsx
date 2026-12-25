@@ -26,9 +26,12 @@ const state = vi.hoisted(() => ({
   isFotaLocked: () => false,
   toast: () => {},
   patchInfo: () => {},
-  setQcOpen: () => {},
   setTab: () => {},
+  goUp: () => {},
+  section: null as string | null,
 }));
+const tech = vi.hoisted(() => ({ on: false }));
+vi.mock("../techNames", () => ({ useTechNames: () => tech.on, setTechNames: () => {} }));
 vi.mock("../session", () => ({
   useSession: () => state,
   asYfy: (s: unknown) => s,
@@ -134,24 +137,34 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
   /** A table cell showing exactly this text (the verdict may use the same word in a sentence). */
   const hasCell = (html: string, key: MessageKey) => html.includes(`>${m[key]}</span>`);
 
-  it("offers the check before it was run, with every record listed and no verdict", () => {
+  it("only explains and offers the check before it was run", () => {
     const html = render(locale, null);
-    expect(has(html, "identity.check.title")).toBe(true);
+    expect(has(html, "identity.check.intro")).toBe(true);
     expect(has(html, "identity.check.run")).toBe(true);
     expect(has(html, "identity.check.rerun")).toBe(false);
-    expect(has(html, "lab.readOnly")).toBe(true);
-    for (const { key } of IDENTITY_RECORDS) {
-      expect(html).toContain(`0x${key.toString(16).toUpperCase()}`);
-    }
+    expect(html).not.toContain("<table");
     expect(html).not.toContain('role="status"');
-    expect(has(html, "identity.check.cellNotChecked")).toBe(true);
+  });
+
+  it("puts the verdict before the button and the table, and hides record numbers from everyone who did not ask", async () => {
+    const result = await check({}, { 0xfb19: new Uint8Array(0) });
+    const html = render(locale, result);
+    const order = [m["identity.check.missingTitle"], m["identity.check.rerun"], "<table"].map((s) => html.indexOf(s));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).not.toMatch(/0x[0-9A-F]{2}/);
+    tech.on = true;
+    const expert = render(locale, result);
+    tech.on = false;
+    for (const { key } of IDENTITY_RECORDS) expect(expert).toContain(`0x${key.toString(16).toUpperCase()}`);
+    expect(expert).toContain(`${m["identity.check.rec.build"]} (0xFB19)`);
   });
 
   it("says so plainly when both buds have all eight records and the mode is on", async () => {
     const html = render(locale, await check());
     expect(has(html, "identity.check.okTitle")).toBe(true);
     expect(has(html, "identity.check.rerun")).toBe(true);
-    expect(html).toContain(fill(m["identity.check.cellModeOn"], { hex: "01" }));
+    expect(hasCell(html, "identity.check.cellModeOn")).toBe(true);
     expect(html).toContain("A3065");
     expect(html).toContain(fill(m["identity.check.cellBytes"], { n: 18 }));
     expect(hasCell(html, "identity.check.cellMissing")).toBe(false);
@@ -163,7 +176,9 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({}, { 0xfb19: new Uint8Array(0) }));
     expect(has(html, "identity.check.missingTitle")).toBe(true);
     expect(html).toContain(m["identity.check.colPartner"]);
-    expect(html).toContain(`${m["identity.check.rec.build"]} (0xFB19)`);
+    expect(html).toContain(
+      fill(m["identity.check.budMissing"], { bud: m["identity.check.colPartner"], list: m["identity.check.rec.build"] }),
+    );
     expect(has(html, "identity.check.missingBody")).toBe(true);
     expect(has(html, "identity.check.noRepair")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
@@ -177,7 +192,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({ 0xfb00: new Uint8Array([0]) }));
     expect(has(html, "identity.check.modeOffTitle")).toBe(true);
     expect(html).toContain(fill(m["identity.check.budModeOff"], { bud: m["identity.check.colConnected"] }));
-    expect(html).toContain(fill(m["identity.check.cellModeOff"], { hex: "00" }));
+    expect(hasCell(html, "identity.check.cellModeOff")).toBe(true);
     expect(has(html, "identity.check.modeOffBody")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeHint")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeBtn")).toBe(true);
@@ -234,7 +249,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({}, { ...short, 0xfb24: new Uint8Array(0) }, rules), opts);
     expect(has(html, "identity.check.okGapsTitle")).toBe(true);
     expect(has(html, "identity.check.okGapsBody")).toBe(true);
-    expect(html).toContain(`${m["identity.check.rec.serialLeft"]} (0xFB17)`);
+    expect(html).toContain(m["identity.check.rec.serialLeft"]);
     expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 18, max: 12 }));
     expect(hasCell(html, "identity.check.cellMissing")).toBe(true);
     for (const key of ["okTitle", "missingTitle", "tooLongTitle", "noRepair"] as const) {
@@ -283,7 +298,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(html, "identity.check.tooLongTitle")).toBe(true);
     expect(has(html, "identity.check.tooLongBody")).toBe(true);
     expect(has(html, "identity.check.tooLongFix")).toBe(true);
-    expect(html).toContain(`${m["identity.check.rec.serial"]} (0xFB01)`);
+    expect(html).toContain(m["identity.check.rec.serial"]);
     expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 13, max: 12 }));
     expect(html).not.toContain("TESTSERIAL123");
     for (const key of ["okTitle", "modeOffTitle", "missingTitle", "noRepair", "enableAppleModeBtn", "enableAppleModeNeedsUltra"] as const) {
@@ -377,9 +392,12 @@ describe("identity check store", () => {
   });
 });
 
-describe("Identity tab", () => {
-  const tab = (firmwareVersion: string) => {
-    state.session = session(nextId++, firmwareVersion);
+describe("Device section", () => {
+  const open = (section: string | null, firmwareVersion: string, serial = SERIAL_TEXT) => {
+    const s = session(nextId++, firmwareVersion) as { info: { serial: string } };
+    s.info.serial = serial;
+    state.session = s;
+    state.section = section;
     return renderToStaticMarkup(
       <I18nProvider initialLocale="en">
         <IdentityTab />
@@ -387,39 +405,33 @@ describe("Identity tab", () => {
     );
   };
 
-  it("offers the check on Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and on no other model", () => {
-    const title = MESSAGES.en["identity.check.title"];
-    expect(tab("V310.1.865.10.ULTRA")).toContain(title);
-    expect(tab("V310.1.865.8")).toContain(title);
-    expect(tab("V310.1.705.59")).toContain(title);
-    const other = tab("V310.1.605.27");
-    expect(other).toContain(MESSAGES.en["identity.serialNumber"]);
-    expect(other).not.toContain(title);
+  it("offers the iPhone check on Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and on no other model", () => {
+    const title = MESSAGES.en["device.iphone.title"];
+    for (const v of ["V310.1.865.10.ULTRA", "V310.1.865.8", "V310.1.705.59"]) {
+      expect(open(null, v), v).toContain(title);
+      expect(open("iphone", v), v).toContain(MESSAGES.en["identity.check.run"]);
+    }
+    for (const section of [null, "iphone"]) {
+      const other = open(section, "V310.1.605.27");
+      expect(other).toContain(MESSAGES.en["device.serial.title"]);
+      expect(other).not.toContain(title);
+    }
   });
 
   it("explains a stored serial that keeps the iPhone from getting any, on the models that do that", () => {
-    const withSerial = (firmwareVersion: string, serial: string) => {
-      const s = session(nextId++, firmwareVersion) as { info: { serial: string } };
-      s.info.serial = serial;
-      state.session = s;
-      return renderToStaticMarkup(
-        <I18nProvider initialLocale="en">
-          <IdentityTab />
-        </I18nProvider>,
-      );
-    };
+    const serialPage = (firmwareVersion: string, serial: string) => open("serial", firmwareVersion, serial);
     const notice = fill(MESSAGES.en["identity.serialStoredTooLong"], { count: 14, max: 12 });
     for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.705.59", "V310.1.605.27"]) {
-      expect(withSerial(v, "TESTSERIAL1234"), v).toContain(notice);
-      expect(withSerial(v, "TESTSERIAL12"), v).not.toContain("the firmware takes no more than");
+      expect(serialPage(v, "TESTSERIAL1234"), v).toContain(notice);
+      expect(serialPage(v, "TESTSERIAL12"), v).not.toContain("the firmware takes no more than");
     }
     // The older chips cut a longer serial and keep the rest. S62 shares its model card with S605.
     for (const v of ["31.6.62.15", "31.6.505.190"]) {
-      expect(withSerial(v, "TESTSERIAL1234"), v).not.toContain("the firmware takes no more than");
+      expect(serialPage(v, "TESTSERIAL1234"), v).not.toContain("the firmware takes no more than");
     }
     // What is already stored is not shown as an input error.
-    expect(withSerial("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
-    expect(withSerial("31.6.505.190", "SHORT")).not.toContain("Too short");
-    expect(withSerial("31.6.505.190", "SHORT")).toContain("10 to 12 letters and digits");
+    expect(serialPage("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
+    expect(serialPage("31.6.505.190", "SHORT")).not.toContain("Too short");
+    expect(serialPage("31.6.505.190", "SHORT")).toContain("10 to 12 characters: plain letters, digits and signs");
   });
 });
