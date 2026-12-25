@@ -55,6 +55,8 @@ const noticed = (page: Page) => page.evaluate(() => (window as unknown as { seen
 /** From the page of a section to the checks, with the small file made for the demo. */
 async function openDemoFile(page: Page) {
   await button(page, /Use my own file/).click();
+  // The next button is at the same spot, and Studio ignores the second tap of a double tap.
+  await page.waitForTimeout(500);
   await button(page, "Use a demo file").click();
   await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
 }

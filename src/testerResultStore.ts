@@ -3,7 +3,7 @@
  *
  * The headset restarts right after an update, which moves the finish card out of view, and
  * trying a build takes longer than the page stays open anyway (#36, comment 7962994568). So
- * the question is kept in localStorage and asked again on every page and the next visit.
+ * the question is kept in localStorage and asked again on Home, also on the next visit.
  * Holds the catalog id and a time, nothing about the device.
  */
 import { useSyncExternalStore } from "react";

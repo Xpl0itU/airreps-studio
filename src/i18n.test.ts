@@ -118,20 +118,23 @@ describe("i18n dictionary & helpers", () => {
     expect(MESSAGES.zh["controls.pressSensDesc"]).toContain("数值越高越灵敏");
   });
 
-  it("localizes the Controls tab extras (no English-only labels)", () => {
-    const keys: MessageKey[] = [
-      "extras.leftBud",
-      "extras.rightBud",
-      "extras.headDetection",
-      "extras.inEarSensDesc",
-      "extras.hrSensDesc",
-      "extras.infoCharging",
-      "extras.hearingVoiceBoost",
-    ];
-    for (const key of keys) {
-      expect(MESSAGES.zh[key], key).not.toBe(MESSAGES.en[key]);
+  it("has no setting whose text is the same in English and Chinese", () => {
+    const keys = enKeys.filter((k) => /^(controls2?|extras|dsp)\./.test(k));
+    expect(keys.length).toBeGreaterThan(100);
+    // Only a number with its unit.
+    const same = keys.filter((k) => MESSAGES.zh[k] === MESSAGES.en[k] && k !== "controls2.percent");
+    expect(same).toEqual([]);
+  });
+
+  it("keeps command names and setting numbers out of the texts of Controls", () => {
+    const shown = enKeys.filter((k) => /^(controls2?|extras|dsp)\./.test(k) && !k.startsWith("controls2.find."));
+    for (const locale of LOCALE_IDS) {
+      for (const key of shown.filter((k) => k !== "controls2.tech.setting")) {
+        expect(MESSAGES[locale][key], `${locale}[${key}]`).not.toMatch(
+          /NVKEY|0x[0-9A-F]|FlyCC|\bEMP\b|A2DP|\bRAM\b|Airoha|BullSuper|(setting|设置项) \d/i,
+        );
+      }
     }
-    expect(translate("zh", "extras.infoCharging", { sides: "L / R" })).toBe("充电中 L / R");
   });
 
   it("says a refused EQ preview is not a refused curve, and that saving still works", () => {
@@ -146,22 +149,20 @@ describe("i18n dictionary & helpers", () => {
     expect(MESSAGES.zh["chipset.tigerbuilder"]).toBe("悦虎 (TigerBuilder)");
     expect(MESSAGES.zh["chipset.huilian"]).toBe("慧联 (Huilian)");
     expect(MESSAGES.zh["chipset.hr"]).toBe("洛达 HR (BullSuper)");
-    expect(MESSAGES.zh["controls.ancFull"]).toBe("主动降噪 (ANC)");
     expect(MESSAGES.zh["controls.transparency"]).toBe("通透模式");
     expect(MESSAGES.zh["controls.adaptive"]).toBe("自适应音频");
     expect(MESSAGES.zh["controls.ancOff"]).toBe("关闭");
-    expect(MESSAGES.zh["controls.popupTitle"]).toBe("iOS 弹窗");
+    expect(MESSAGES.zh["controls.popupTitle"]).toBe("iPhone 弹窗");
     expect(MESSAGES.zh["controls.caseChime"]).toBe("充电仓提示音");
-    expect(MESSAGES.zh["controls.inEarDetection"]).toBe("入耳检测");
-    expect(MESSAGES.zh["controls.multipoint"]).toBe("一拖二 / 多设备连接");
-    expect(MESSAGES.zh["controls.icloudConnect"]).toBe("iCloud 无缝切换");
+    expect(MESSAGES.zh["controls.inEarDetection"]).toBe("摘下时暂停");
+    expect(MESSAGES.zh["controls.multipoint"]).toBe("同时连接两台设备");
     expect(MESSAGES.zh["fw.ready.install"]).toBe("立即安装");
     expect(MESSAGES.zh["fw.server.ask"]).toBe("检查更新");
     expect(MESSAGES.zh["fw.verify.start"]).toBe("立即检查");
     expect(MESSAGES.zh["connect.connectEarbuds"]).toBe("连接耳机");
     expect(MESSAGES.zh["fw.hr.connectBridge"]).toBe("使用 Mac Bridge");
     expect(MESSAGES.zh["tabs.eq"]).toBe("均衡器 (EQ)");
-    expect(MESSAGES.zh["extras.hearingTitle"]).toBe("听力辅助 (助听)");
-    expect(MESSAGES.zh["controls.gameMode"]).toBe("低延迟 / 游戏模式");
+    expect(MESSAGES.zh["controls2.group.hearing"]).toBe("听力辅助");
+    expect(MESSAGES.zh["controls.gameMode"]).toBe("游戏模式");
   });
 });

@@ -75,20 +75,6 @@ export const HR_EQ_PRESETS = [
 /** Index 6 is reported when custom Airoha SDK EQ is active (`CH=7` -> `7 - 1 = 6`). */
 export const HR_EQ_CUSTOM_ID = 6;
 
-/** Pro / ANC stem press options (`EarKeyActivity.java`). */
-export const HR_PRO_GESTURE_OPTIONS = [
-  { value: 5, label: "Noise Control" },
-  { value: 1, label: "Voice Assistant" },
-] as const;
-
-/** Non-ANC `02`-series double-tap options (`EarKey02Activity.java`). */
-export const HR_TAP_GESTURE_OPTIONS = [
-  { value: 1, label: "Voice Assistant" },
-  { value: 2, label: "Play / Pause" },
-  { value: 3, label: "Next Track" },
-  { value: 4, label: "Previous Track" },
-] as const;
-
 export interface HrBatteryState {
   left: number | null;
   right: number | null;
@@ -118,6 +104,8 @@ export interface HrDeviceInfo {
     right: boolean | null;
     case: boolean | null;
   };
+  /** When the levels arrived. Unset or 0 while none have. */
+  batteryUpdatedAt?: number;
   leftConnected: boolean;
   rightConnected: boolean;
   productModel: string | null;
@@ -133,26 +121,53 @@ export interface HrDeviceInfo {
   supportsConversationAwareness: boolean;
 }
 
+/** `null`: the earbuds have not said. Never replaced by a default that would look like a reading. */
 export interface HrSettings {
-  ancMode: HrAncMode;
-  ancStrength: number;
-  transparencyStrength: number;
-  inEarDetection: boolean;
-  conversationAwareness: boolean;
-  headGestures: boolean;
-  headGestureAccept: HrHeadGestureAction;
-  eqPreset: number;
-  voiceWake: boolean;
-  gameMode: boolean;
-  popupEnabled: boolean;
-  keyLeft: number;
-  keyRight: number;
-  ancCycleMask: number;
-  pressSensitivityLeft: number;
-  pressSensitivityRight: number;
+  ancMode: HrAncMode | null;
+  ancStrength: number | null;
+  transparencyStrength: number | null;
+  inEarDetection: boolean | null;
+  conversationAwareness: boolean | null;
+  headGestures: boolean | null;
+  headGestureAccept: HrHeadGestureAction | null;
+  eqPreset: number | null;
+  voiceWake: boolean | null;
+  gameMode: boolean | null;
+  popupEnabled: boolean | null;
+  keyLeft: number | null;
+  keyRight: number | null;
+  ancCycleMask: number | null;
+  pressSensitivityLeft: number | null;
+  pressSensitivityRight: number | null;
   iconId: number;
   eqEnable: number;
 }
+
+const UNREAD_SETTINGS: HrSettings = {
+  ancMode: null,
+  ancStrength: null,
+  transparencyStrength: null,
+  inEarDetection: null,
+  conversationAwareness: null,
+  headGestures: null,
+  headGestureAccept: null,
+  eqPreset: null,
+  voiceWake: null,
+  gameMode: null,
+  popupEnabled: null,
+  keyLeft: null,
+  keyRight: null,
+  ancCycleMask: null,
+  pressSensitivityLeft: null,
+  pressSensitivityRight: null,
+  iconId: 0,
+  eqEnable: 0,
+};
+
+/** Something the earbuds said on their own, e.g. after a press on the stem. */
+export type HrEvent =
+  | { type: "battery"; battery: HrBatteryState }
+  | { type: "settings"; patch: Partial<HrSettings> };
 
 export interface HrLogEntry {
   ts: number;
@@ -286,9 +301,62 @@ function parseIntOr(raw: string | undefined | null, fallback: number): number {
   return Number.isNaN(n) ? fallback : n;
 }
 
-function parseBoolFlag(raw: string | undefined | null, fallback = false): boolean {
-  if (raw == null) return fallback;
-  return raw.trim() === "1";
+/** Settings the earbuds answer a query for (`AT+<key>`). The others only arrive after `AT+CB`. */
+const READABLE_SETTING_KEYS = ["CE", "CD", "CF", "CG", "CH", "CI", "CJ", "CK", "CL", "CO"] as const;
+
+/**
+ * The setting a `<KEY>=<VALUE>` line states. Null for keys that are no setting, and for a
+ * value that can't be read as one.
+ */
+export function hrSettingFromLine(key: string, raw: string): Partial<HrSettings> | null {
+  const numbers = raw.split(",").map((s) => parseInt(s.trim(), 10));
+  const [n] = numbers;
+  const known = !Number.isNaN(n);
+  const flag = raw.trim() === "1";
+  switch (key) {
+    case "CE":
+      return n >= 0 && n <= 3 ? { ancMode: ancModeFromCode(n) } : null;
+    case "CF":
+      return known ? { ancStrength: clampPct(n) } : null;
+    case "CG":
+      return known ? { transparencyStrength: clampPct(n) } : null;
+    case "CH":
+      return known ? { eqPreset: parseHrEqRead(raw) } : null;
+    case "CI": {
+      const [left, right, mask] = numbers;
+      const patch: Partial<HrSettings> = {};
+      if (known) patch.keyLeft = left;
+      if (right !== undefined && !Number.isNaN(right)) patch.keyRight = right;
+      // At least one mode is always in the cycle; BullSuper treats an empty mask as Off only.
+      if (mask !== undefined && !Number.isNaN(mask)) patch.ancCycleMask = mask & 0x0f || 1;
+      return Object.keys(patch).length > 0 ? patch : null;
+    }
+    case "CJ": {
+      const right = numbers[1];
+      return known && right !== undefined && !Number.isNaN(right)
+        ? { pressSensitivityLeft: clampPct(n), pressSensitivityRight: clampPct(right) }
+        : null;
+    }
+    case "CD":
+      return known ? { inEarDetection: flag } : null;
+    case "CK":
+      return known ? { voiceWake: flag } : null;
+    case "CL":
+      return known ? { gameMode: flag } : null;
+    case "CO":
+      return known ? { popupEnabled: flag } : null;
+    case "VAD":
+      return known ? { conversationAwareness: flag } : null;
+    case "HEAD":
+      return known ? { headGestures: flag } : null;
+    // BullSuper HeadMovementsActivity: YES=1 -> nod accepts, YES=0 (NO=1) -> shake accepts.
+    case "YES":
+      return known ? { headGestureAccept: flag ? "nod" : "shake" } : null;
+    case "NO":
+      return known ? { headGestureAccept: flag ? "shake" : "nod" } : null;
+    default:
+      return null;
+  }
 }
 
 function parseKeyValueLine(line: string): [string, string] | null {
@@ -317,6 +385,7 @@ export class HrClient {
     timer: ReturnType<typeof setTimeout>;
   }> = [];
   private logListeners = new Set<(e: HrLogEntry) => void>();
+  private eventListeners = new Set<(e: HrEvent) => void>();
   private unsubData: (() => void) | null = null;
   private unsubDisc: (() => void) | null = null;
   private reqChain: Promise<unknown> = Promise.resolve();
@@ -331,7 +400,10 @@ export class HrClient {
         if (!line) continue;
         this.lastRxAt = Date.now();
         const kv = parseKeyValueLine(line);
-        if (kv) this.kvCache.set(kv[0], kv[1]);
+        if (kv) {
+          this.kvCache.set(kv[0], kv[1]);
+          this.emitEvent(kv[0], kv[1]);
+        }
         this.emitLog("RX", line, toHex(this.encoder.encode(line)));
         for (let i = 0; i < this.waiters.length; i++) {
           const w = this.waiters[i];
@@ -356,6 +428,23 @@ export class HrClient {
   onLog(cb: (e: HrLogEntry) => void): () => void {
     this.logListeners.add(cb);
     return () => this.logListeners.delete(cb);
+  }
+
+  /** Everything the earbuds state about their battery and settings, asked for or not. */
+  onEvent(cb: (e: HrEvent) => void): () => void {
+    this.eventListeners.add(cb);
+    return () => this.eventListeners.delete(cb);
+  }
+
+  private emitEvent(key: string, raw: string): void {
+    if (this.eventListeners.size === 0) return;
+    const patch = hrSettingFromLine(key, raw);
+    const event: HrEvent | null = patch
+      ? { type: "settings", patch }
+      : key === "CC" && raw
+        ? { type: "battery", battery: parseHrBattery(raw) }
+        : null;
+    if (event) for (const cb of this.eventListeners) cb(event);
   }
 
   private emitLog(dir: "TX" | "RX", text: string, hex: string): void {
@@ -477,8 +566,7 @@ export class HrClient {
     const cbVal = cbRaw.split(",")[0].trim();
     const chipCode = extractChipCode(cbVal);
 
-    const btName =
-      (await this.cachedOrQuery("CA", "AT+CA", 1000)) ?? "AirPods Pro";
+    const btName = (await this.cachedOrQuery("CA", "AT+CA", 1000)) ?? "";
     const ccRaw = await this.cachedOrQuery("CC", "AT+CC", 1000);
     const bat: HrBatteryState = ccRaw
       ? parseHrBattery(ccRaw)
@@ -493,22 +581,22 @@ export class HrClient {
     const serialRight =
       (await this.cachedOrQuery("SNR", "AT+SNR", 1000)) ?? "";
 
-    const ceRaw = await this.cachedOrQuery("CE", "AT+CE", 600);
-    const cdRaw = await this.cachedOrQuery("CD", "AT+CD", 600);
-    const cfRaw = await this.cachedOrQuery("CF", "AT+CF", 450);
-    const cgRaw = await this.cachedOrQuery("CG", "AT+CG", 450);
-    const chRaw = await this.cachedOrQuery("CH", "AT+CH", 450);
-    const ciRaw = await this.cachedOrQuery("CI", "AT+CI", 450);
-    const cjRaw = await this.cachedOrQuery("CJ", "AT+CJ", 450);
-    const ckRaw = await this.cachedOrQuery("CK", "AT+CK", 450);
-    const clRaw = await this.cachedOrQuery("CL", "AT+CL", 450);
-    const coRaw = await this.cachedOrQuery("CO", "AT+CO", 450);
+    const settings: HrSettings = {
+      ...UNREAD_SETTINGS,
+      iconId: parseIntOr(this.kvCache.get("CM"), 0),
+      eqEnable: parseIntOr(this.kvCache.get("CN"), 0),
+    };
+    const take = (key: string, raw: string | null | undefined) =>
+      raw != null && Object.assign(settings, hrSettingFromLine(key, raw));
+    for (const key of READABLE_SETTING_KEYS) {
+      take(key, await this.cachedOrQuery(key, `AT+${key}`, key === "CE" || key === "CD" ? 600 : 450));
+    }
+    // YES last: it decides when the two disagree.
+    for (const key of ["VAD", "HEAD", "NO", "YES"]) take(key, this.kvCache.get(key));
 
     const vadRaw = this.kvCache.get("VAD");
     const headShowRaw = this.kvCache.get("HEADSHOW");
     const headRaw = this.kvCache.get("HEAD");
-    const yesRaw = this.kvCache.get("YES");
-    const noRaw = this.kvCache.get("NO");
 
     const isTapLayout = chipCode.includes("02");
     const supportsAnc =
@@ -522,35 +610,6 @@ export class HrClient {
       chipCode === "06E";
     const supportsHeadGestures =
       headShowRaw === "1" || headRaw !== undefined;
-
-    const ciParts = (ciRaw ?? (isTapLayout ? "1,1,1" : "5,5,7"))
-      .split(",")
-      .map((s) => parseInt(s.trim(), 10));
-    const defaultKey = isTapLayout ? 1 : 5;
-    const keyLeft = Number.isNaN(ciParts[0]) ? defaultKey : ciParts[0];
-    const keyRight = Number.isNaN(ciParts[1]) ? defaultKey : ciParts[1];
-    const rawMask = Number.isNaN(ciParts[2]) ? 7 : ciParts[2] & 0x0f;
-    const ancCycleMask = rawMask === 0 ? 1 : rawMask;
-
-    const cjParts = (cjRaw ?? "50,50")
-      .split(",")
-      .map((s) => parseInt(s.trim(), 10));
-    const pressSensitivityLeft = clampPct(
-      Number.isNaN(cjParts[0]) ? 50 : cjParts[0],
-    );
-    const pressSensitivityRight = clampPct(
-      Number.isNaN(cjParts[1]) ? 50 : cjParts[1],
-    );
-
-    // BullSuper HeadMovementsActivity: YES=1 -> Nod accepts, YES=0 (NO=1) -> Shake accepts.
-    const headGestureAccept: HrHeadGestureAction =
-      yesRaw !== undefined
-        ? yesRaw === "1"
-          ? "nod"
-          : "shake"
-        : noRaw === "1"
-          ? "shake"
-          : "nod";
 
     const info: HrDeviceInfo = {
       chipset: "hr",
@@ -566,6 +625,7 @@ export class HrClient {
       batteryRight: bat.right,
       batteryCase: bat.case,
       batteryCharging: bat.charging,
+      batteryUpdatedAt: ccRaw ? Date.now() : 0,
       leftConnected: bat.left !== null,
       rightConnected: bat.right !== null,
       productModel: this.kvCache.get("PRO") || null,
@@ -579,28 +639,36 @@ export class HrClient {
       supportsConversationAwareness,
     };
 
-    const settings: HrSettings = {
-      ancMode: ceRaw !== null ? ancModeFromCode(parseIntOr(ceRaw, 1)) : "off",
-      ancStrength: clampPct(parseIntOr(cfRaw, 80)),
-      transparencyStrength: clampPct(parseIntOr(cgRaw, 65)),
-      inEarDetection: parseBoolFlag(cdRaw, false),
-      conversationAwareness: parseBoolFlag(vadRaw, false),
-      headGestures: parseBoolFlag(headRaw, false),
-      headGestureAccept,
-      eqPreset: chRaw !== null ? parseHrEqRead(chRaw) : 0,
-      voiceWake: parseBoolFlag(ckRaw, false),
-      gameMode: parseBoolFlag(clRaw, false),
-      popupEnabled: parseBoolFlag(coRaw, true),
-      keyLeft,
-      keyRight,
-      ancCycleMask,
-      pressSensitivityLeft,
-      pressSensitivityRight,
-      iconId: parseIntOr(this.kvCache.get("CM"), 0),
-      eqEnable: parseIntOr(this.kvCache.get("CN"), 0),
-    };
-
     return { info, settings };
+  }
+
+  /**
+   * Ask for the settings again. Only what was answered is in the result. `answeredBefore`
+   * skips the ones this firmware never answered: each would hold up the next command.
+   */
+  async readSettings({ answeredBefore = false } = {}): Promise<Partial<HrSettings>> {
+    const patch: Partial<HrSettings> = {};
+    for (const key of READABLE_SETTING_KEYS) {
+      if (answeredBefore && !this.kvCache.has(key)) continue;
+      const raw = await this.safeQuery(`AT+${key}`, `${key}=`, 600);
+      if (raw !== null) Object.assign(patch, hrSettingFromLine(key, raw));
+    }
+    return patch;
+  }
+
+  /**
+   * Send a setting and return what the earbuds then say it is: their echo, else one read of
+   * it. Null when neither was answered, so the caller can say that nothing was confirmed.
+   */
+  private async writeSetting(
+    key: string,
+    value: string | number,
+    readable = true,
+  ): Promise<Partial<HrSettings> | null> {
+    let raw = await this.safeQuery(`AT+${key}=${value}`, `${key}=`, 500);
+    if (raw === null && readable) raw = await this.safeQuery(`AT+${key}`, `${key}=`, 800);
+    if (raw === null && !this.transport.connected) throw new Error("Bluetooth SPP disconnected");
+    return raw === null ? null : hrSettingFromLine(key, raw);
   }
 
   /**
@@ -675,88 +743,81 @@ export class HrClient {
   }
 
   /**
-   * Set Noise Control mode via `AT+CE=<0..3>` and confirm via `CE=` echo or `AT+CE` readback.
-   * Exact BullSuper codes: 0=ANC, 1=Off, 2=Transparency, 3=Adaptive.
+   * Set Noise Control mode via `AT+CE=<0..3>` and return the mode the earbuds then report,
+   * which can be another one when they refuse. Null when they reported none.
    */
-  async setAncModeChecked(mode: HrAncMode): Promise<HrAncMode> {
-    const code = ancCodeFromMode(mode);
-    const echoed = await this.safeQuery(`AT+CE=${code}`, "CE=", 500);
-    if (echoed !== null) {
-      return ancModeFromCode(parseIntOr(echoed, code));
-    }
-    const readback = await this.safeQuery("AT+CE", "CE=", 800);
-    if (readback !== null) {
-      return ancModeFromCode(parseIntOr(readback, code));
-    }
-    return mode;
-  }
-
-  async setAncMode(mode: HrAncMode): Promise<void> {
-    await this.setAncModeChecked(mode);
+  async setAncModeChecked(mode: HrAncMode): Promise<HrAncMode | null> {
+    return (await this.writeSetting("CE", ancCodeFromMode(mode)))?.ancMode ?? null;
   }
 
   /** Set ANC cancellation strength (0–100%) via `AT+CF=<n>`. */
-  async setAncStrength(percent: number): Promise<void> {
-    await this.sendAt(`AT+CF=${clampPct(percent)}`);
+  setAncStrength(percent: number) {
+    return this.writeSetting("CF", clampPct(percent));
   }
 
   /** Set Transparency pass-through level (0–100%) via `AT+CG=<n>`. */
-  async setTransparencyStrength(percent: number): Promise<void> {
-    await this.sendAt(`AT+CG=${clampPct(percent)}`);
+  setTransparencyStrength(percent: number) {
+    return this.writeSetting("CG", clampPct(percent));
   }
 
   /** Select built-in BullSuper EQ preset `0..5` via `AT+CH=<0..5>`. */
-  async setEqPreset(preset: number): Promise<void> {
+  async setEqPreset(preset: number) {
     const idx = Math.trunc(preset);
     if (!Number.isInteger(idx) || idx < 0 || idx > 5) {
       throw new Error("HR EQ preset must be an integer from 0 to 5.");
     }
-    await this.sendAt(`AT+CH=${idx}`);
+    return this.writeSetting("CH", idx);
   }
 
   /** Configure left/right stem actions and 4-bit ANC cycle mask via `AT+CI=<L>,<R>,<mask>`. */
-  async setKeyMapping(
-    left: number,
-    right: number,
-    ancCycleMask: number,
-  ): Promise<void> {
+  async setKeyMapping(left: number, right: number, ancCycleMask: number) {
     const mask = ancCycleMask & 0x0f;
     if (mask === 0) {
       throw new Error("Select at least one Noise Control mode for the stem cycle.");
     }
-    await this.sendAt(`AT+CI=${Math.trunc(left)},${Math.trunc(right)},${mask}`);
+    return this.writeSetting("CI", `${Math.trunc(left)},${Math.trunc(right)},${mask}`);
   }
 
   /** Configure left/right stem press sensitivity (0–100, higher = more sensitive) via `AT+CJ=<L>,<R>`. */
-  async setPressSensitivity(left: number, right: number): Promise<void> {
-    await this.sendAt(`AT+CJ=${clampPct(left)},${clampPct(right)}`);
+  setPressSensitivity(left: number, right: number) {
+    return this.writeSetting("CJ", `${clampPct(left)},${clampPct(right)}`);
   }
 
-  async setInEarDetection(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+CD=${enabled ? 1 : 0}`);
+  setInEarDetection(enabled: boolean) {
+    return this.writeSetting("CD", enabled ? 1 : 0);
   }
 
   /** Toggle Voice Wake ("Hey Siri") via `AT+CK=<0|1>`. */
-  async setVoiceWake(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+CK=${enabled ? 1 : 0}`);
+  setVoiceWake(enabled: boolean) {
+    return this.writeSetting("CK", enabled ? 1 : 0);
   }
 
   /** Toggle low-latency Game Mode via `AT+CL=<0|1>`. */
-  async setGameMode(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+CL=${enabled ? 1 : 0}`);
+  setGameMode(enabled: boolean) {
+    return this.writeSetting("CL", enabled ? 1 : 0);
   }
 
-  /** Toggle iOS Connect Popup via `AT+CO=<0|1>` (BullSuper warns this may reboot buds). */
-  async setPopup(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+CO=${enabled ? 1 : 0}`);
+  /**
+   * Toggle iOS Connect Popup via `AT+CO=<0|1>`. BullSuper warns that the earbuds may restart
+   * after it. A link that drops here is therefore "not confirmed" and not a failed change.
+   */
+  async setPopup(enabled: boolean) {
+    const linked = this.transport.connected;
+    try {
+      return await this.writeSetting("CO", enabled ? 1 : 0);
+    } catch (e) {
+      if (linked && !this.transport.connected) return null;
+      throw e;
+    }
   }
 
-  async setConversationAwareness(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+VAD=${enabled ? 1 : 0}`);
+  // The firmware has no query for the next three; only an echo can confirm them.
+  setConversationAwareness(enabled: boolean) {
+    return this.writeSetting("VAD", enabled ? 1 : 0, false);
   }
 
-  async setHeadGestures(enabled: boolean): Promise<void> {
-    await this.sendAt(`AT+HEAD=${enabled ? 1 : 0}`);
+  setHeadGestures(enabled: boolean) {
+    return this.writeSetting("HEAD", enabled ? 1 : 0, false);
   }
 
   /**
@@ -764,11 +825,10 @@ export class HrClient {
    *   - `"nod"`   -> `AT+YES=1` (Nod accepts) + `AT+NO=0` (Shake declines)
    *   - `"shake"` -> `AT+YES=0` (Shake accepts) + `AT+NO=1` (Nod declines)
    */
-  async setHeadGestureAccept(action: HrHeadGestureAction): Promise<void> {
-    const yesVal = action === "nod" ? 1 : 0;
-    const noVal = action === "nod" ? 0 : 1;
-    await this.sendAt(`AT+YES=${yesVal}`);
-    await this.sendAt(`AT+NO=${noVal}`);
+  async setHeadGestureAccept(action: HrHeadGestureAction) {
+    const yes = await this.writeSetting("YES", action === "nod" ? 1 : 0, false);
+    const no = await this.writeSetting("NO", action === "nod" ? 0 : 1, false);
+    return yes ?? no;
   }
 
   /** Write OTA-preserved icon ID (`CM=`) via `AT+ICON=<n>`. */
@@ -862,6 +922,11 @@ export class HrDemoTransport implements ByteTransport {
       if (!this._connected) return;
       for (const cb of this.dataListeners) cb(bytes);
     }, delayMs);
+  }
+
+  /** Test hook: the earbuds say something on their own. */
+  push(line: string): void {
+    this.reply(line);
   }
 
   private replyBurst(lines: string[]): void {

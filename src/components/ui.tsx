@@ -1,18 +1,22 @@
 import {
+  isValidElement,
   useEffect,
   useId,
   useRef,
   useState,
   type ButtonHTMLAttributes,
   type ComponentType,
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useTechNames } from "../techNames";
 import { clamp, cx } from "../util";
 import { useDialog } from "./useDialog";
+import { useDragToClose } from "./useDragToClose";
 
 export type IconType = ComponentType<{
   size?: number;
@@ -41,7 +45,7 @@ export function Button({
   loading,
   children,
   className,
-  disabled,
+  onClick,
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: BtnVariant;
@@ -54,8 +58,11 @@ export function Button({
     <button
       type="button"
       className={cx("btn", `btn-${variant}`, size && `btn-${size}`, className)}
-      disabled={disabled || loading}
       aria-busy={loading || undefined}
+      // Not `disabled` while it works: that would throw the keyboard focus away.
+      aria-disabled={loading || undefined}
+      // `preventDefault` also holds back the form that Enter in a text field would send.
+      onClick={loading ? (e) => e.preventDefault() : onClick}
       {...rest}
     >
       {loading ? (
@@ -237,7 +244,38 @@ export function Segmented<T extends string | number>({
   className?: string;
 }) {
   const at = options.findIndex((o) => o.value === value);
-  const n = options.length;
+  // Each choice waits for an answer of the earbuds, and people are faster than that. What they
+  // tap meanwhile is sent afterwards, the last tap only.
+  const [asked, setAsked] = useState<T | null>(null);
+  const sent = useRef<T | null>(null);
+  const send = (v: T) => {
+    sent.current = v;
+    onChange(v);
+  };
+  const choose = (v: T) => {
+    if (!pending && v === value) return;
+    setAsked(v);
+    if (!pending) send(v);
+  };
+  useEffect(() => {
+    if (pending) return;
+    if (asked !== null && asked !== (sent.current ?? value)) return send(asked);
+    sent.current = null;
+    setAsked(null);
+    // Only when a write ends: every tap has already been through `choose`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending]);
+  // Where the marker stands. On a phone the options of a `tall` one are as wide as their words
+  // need: "Transparency" gets the room that "Off" leaves.
+  const words = options.map((o) => o.label.length + 6);
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+  const places = {
+    "--from": at / options.length,
+    "--size": 1 / options.length,
+    "--words": words.map((w) => `${w}fr`).join(" "),
+    "--words-from": sum(words.slice(0, Math.max(0, at))) / sum(words),
+    "--words-size": (words[at] ?? 0) / sum(words),
+  };
   // One Tab stop per group. Arrows only move the focus, because choosing writes to the
   // earbuds: Space or Enter does that.
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -255,23 +293,15 @@ export function Segmented<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       aria-busy={pending || undefined}
-      data-count={n}
-      className={cx("seg", tall && "seg-tall", className)}
-      style={pending ? { cursor: "progress" } : undefined}
+      data-count={options.length}
+      className={cx("seg", tall && "seg-tall", disabled && "opacity-45", className)}
+      style={places as CSSProperties}
       onKeyDown={onKeyDown}
     >
-      {at >= 0 && (
-        <span
-          className="seg-indicator"
-          style={{
-            insetInlineStart: `calc(3px + ${at} * ((100% - 6px) / ${n}))`,
-            width: `calc((100% - 6px) / ${n})`,
-          }}
-          aria-hidden
-        />
-      )}
+      {at >= 0 && <span className="seg-indicator" aria-hidden />}
       {options.map((o, i) => {
         const selected = i === at;
+        const waiting = pending && o.value === (asked ?? value);
         const Icon = o.icon;
         return (
           <button
@@ -279,22 +309,17 @@ export function Segmented<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={selected}
-            aria-disabled={pending || undefined}
             tabIndex={i === Math.max(0, at) ? 0 : -1}
             title={o.hint}
             className="seg-btn"
             disabled={disabled}
-            onClick={() => !selected && !pending && onChange(o.value)}
+            onClick={() => choose(o.value)}
           >
-            {Icon &&
-              (pending && selected ? (
-                <Spinner size={tall ? 18 : 14} />
-              ) : (
-                <Icon
-                  size={tall ? 18 : 14}
-                  className={cx("flex-none", selected ? "text-coral" : undefined)}
-                />
-              ))}
+            {waiting ? (
+              <Spinner size={tall ? 18 : Icon ? 14 : 11} className={Icon ? "flex-none" : "absolute end-1 top-1"} />
+            ) : (
+              Icon && <Icon size={tall ? 18 : 14} className={cx("flex-none", selected && "text-coral")} />
+            )}
             <span className="seg-label">{o.label}</span>
           </button>
         );
@@ -458,6 +483,15 @@ export function NumberField({
   );
 }
 
+/**
+ * Dialogs hang on the root of the app. Inside a card its `overflow`, or the animation of its
+ * page, would hold them in: `fixed` then means "in this card".
+ */
+function onTop(dialog: ReactNode): ReactNode {
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.getElementById("root") ?? document.body);
+}
+
 export function Modal({
   open,
   onClose,
@@ -478,7 +512,7 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement>(null);
   useDialog(panelRef, open, onClose);
   if (!open) return null;
-  return (
+  return onTop(
     <div
       className="fixed inset-0 z-50 grid place-items-center p-4"
       role="presentation"
@@ -519,7 +553,7 @@ export function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
   );
 }
 
@@ -538,12 +572,11 @@ export function Drawer({
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
   useDialog(panelRef, open, onClose);
-  return (
+  const header = useDragToClose(panelRef, onClose);
+  return onTop(
     <div
-      className={cx(
-        "fixed inset-0 z-50 transition-[visibility]",
-        !open && "invisible",
-      )}
+      // Hidden only once it has slid away, but shown at once: nothing hidden can take the focus.
+      className={cx("fixed inset-0 z-50", !open && "invisible transition-[visibility] duration-300")}
       aria-hidden={!open}
       inert={!open}
     >
@@ -563,25 +596,27 @@ export function Drawer({
         data-open={open}
         className="sheet-panel outline-none"
       >
-        <span aria-hidden className="mx-auto mt-2.5 h-1 w-9 flex-none rounded-full bg-white/20 sm:hidden" />
-        <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
-          <h2 id={titleId} className="text-[16px] font-semibold tracking-[-0.01em]">
-            {title}
-          </h2>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onClose}
-            aria-label={t("common.close")}
-          >
-            <X size={16} />
-          </button>
+        <div className="flex-none border-b border-line max-sm:touch-none" {...header}>
+          <span aria-hidden className="mx-auto mt-2.5 block h-1 w-9 rounded-full bg-white/20 sm:hidden" />
+          <div className="flex items-center justify-between gap-3 px-6 py-4">
+            <h2 id={titleId} className="text-[16px] font-semibold tracking-[-0.01em]">
+              {title}
+            </h2>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onClose}
+              aria-label={t("common.close")}
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
         <div className="scroll-thin flex-1 overflow-y-auto px-6 py-5">
           {children}
         </div>
       </aside>
-    </div>
+    </div>,
   );
 }
 
@@ -654,7 +689,7 @@ export function ListRow({
   );
 }
 
-/** On/off tile for Home. */
+/** On/off tile for Home. All of it presses the switch. */
 export function Tile({
   icon: Icon,
   title,
@@ -674,8 +709,9 @@ export function Tile({
   pending?: boolean;
   disabled?: boolean;
 }) {
+  const Box = onChange ? "label" : "div";
   return (
-    <div className="tile" data-on={checked}>
+    <Box className="tile" data-on={checked}>
       <span className="tile-icon">
         <Icon size={17} />
       </span>
@@ -690,11 +726,14 @@ export function Tile({
         <span className="block text-[14px] leading-tight font-medium text-ink">{title}</span>
         <span className="mt-0.5 block text-[12.5px] text-ink-3">{state}</span>
       </span>
-    </div>
+    </Box>
   );
 }
 
-/** One setting inside a card: words, then its control. `stack` puts the control underneath. */
+/**
+ * One setting inside a card: words, then its control. `stack` puts the control underneath. The
+ * words of a switch press it too.
+ */
 export function SettingRow({
   id,
   title,
@@ -716,8 +755,9 @@ export function SettingRow({
   children?: ReactNode;
 }) {
   const showTech = useTechNames();
+  const Row = isValidElement(children) && children.type === Switch ? "label" : "div";
   return (
-    <div id={id} className={cx("setting", stack && "setting-stack", found && "setting-found")}>
+    <Row id={id} className={cx("setting", stack && "setting-stack", found && "setting-found")}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-[15px] leading-tight font-medium text-ink">
           {title}
@@ -727,7 +767,7 @@ export function SettingRow({
         {showTech && tech && <div className="mt-1 font-mono text-[12px] text-ink-3">{tech}</div>}
       </div>
       {children}
-    </div>
+    </Row>
   );
 }
 
@@ -753,7 +793,7 @@ export function Subpage({
     <div className="subpage grid min-w-0 grid-cols-1 gap-3 sm:gap-5">
       <header>
         {onBack && (
-          <button type="button" className="btn btn-ghost -ms-3 mb-1 !h-10 !px-2.5" onClick={onBack}>
+          <button type="button" className="btn btn-ghost -ms-3 -mt-1.5 !h-10 !px-2.5" onClick={onBack}>
             <ChevronLeft size={18} aria-hidden className="rtl:rotate-180" /> {backLabel ?? t("common.back")}
           </button>
         )}

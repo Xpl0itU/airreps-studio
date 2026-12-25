@@ -26,11 +26,11 @@ describe("asking a tester for the result later", () => {
     }
   });
 
-  it("is stored once an update is installed, shown on every page and cleared once sent", () => {
+  it("is stored once an update is installed, asked on Home and cleared once sent", () => {
     const flasher = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(flasher.match(/await commit\(\);\n\s+if \(testerBuild && yfy\.kind !== "demo"\) rememberTesterInstall\(testerBuild\.id\);/g)).toHaveLength(1);
-    // Outside the sections, so neither a restart of the headset nor another tab hides it.
-    expect(fs.readFileSync("src/App.tsx", "utf8")).toMatch(/<TesterResultReminder \/>[\s\S]*<TabPanel \/>/);
+    // In the shell, so that it is asked without earbuds too: they restart after an update.
+    expect(fs.readFileSync("src/App.tsx", "utf8")).toMatch(/<AttentionSlot \/>[\s\S]*<TabPanel \/>/);
     expect(fs.readFileSync("src/report/ReportDialog.tsx", "utf8")).toContain(
       'if (request?.source === "tester-result") clearTesterResult();',
     );
