@@ -81,7 +81,7 @@ describe("Lab tab NVKEY 0xF204", () => {
     expect(nvkeyCautionKey(null)).toBeNull();
     expect(MESSAGES.en["lab.qkAacCodec"]).toBe("AAC codec");
     expect(MESSAGES.en["lab.f204Notice"]).toMatch(
-      /AAC codec switch.*not the multipoint.*drops the earbuds to the SBC codec.*two-step confirmation/,
+      /AAC codec switch.*not the setting for two devices.*use the SBC codec.*second press on the Write button/,
     );
     expect(MESSAGES.zh["lab.f204Notice"]).toMatch(/AAC.*SBC/);
   });

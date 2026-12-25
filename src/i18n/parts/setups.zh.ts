@@ -143,8 +143,8 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.skip": "跳过并继续",
   "setups.finish": "完成",
   "setups.show": "查看结果",
-  "setups.then.case": "请将两只耳机放回充电盒一次，让充电盒获知这项更改。",
-  "setups.then.press": "如果感觉没有变化，请将耳机放回充电盒，再重新取出。",
+  "setups.then.case": "请将两只耳机放入充电盒一次，让充电盒获知这项更改。",
+  "setups.then.press": "如果感觉没有变化，请将耳机放入充电盒，再重新取出。",
 
   // 撤销
   "setups.undoTitle": "撤销“{name}”",

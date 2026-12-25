@@ -151,7 +151,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.step.iphoneFirst": "先与 iPhone 配对，再与 Mac 配对。",
   "help.step.macMissing": "Mac 找不到头戴耳机？请暂时关闭 iPhone 的蓝牙。",
   "help.step.forget": "在 iPhone 上打开“设置”>“蓝牙”，点按耳机旁边的 i，选择“忽略此设备”。",
-  "help.step.case": "把两只耳机放进充电盒并合上盒盖，等待约 10 秒。",
+  "help.step.case": "把两只耳机放入充电盒并合上盒盖，等待约 10 秒。",
   "help.step.caseMax": "把头戴耳机放进智能耳机套几秒钟，再取出来。",
   "help.step.pair": "在 iPhone 旁边打开充电盒，重新配对。",
   "help.step.pairMax": "重新与 iPhone 配对。",
@@ -211,9 +211,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.p.connectA":
     "请关闭手机上的 FlyCC、StarFun 或 BullSuper，把两只耳机从充电盒里取出，再试一次。如果仍然失败，请查看适合你设备的后续步骤。",
   "help.p.connectIosA":
-    "在 iPhone 或 iPad 上需要使用 Bluefy App。请把两只耳机放进充电盒，盒盖保持打开，并收起正品 AirPods。还是不行？取出耳机后立即重试。用电脑会更可靠。",
+    "在 iPhone 或 iPad 上需要使用 Bluefy App。请把两只耳机放入充电盒，盒盖保持打开，并收起正品 AirPods。还是不行？取出耳机后立即重试。用电脑会更可靠。",
   "help.p.side": "一侧声音很小或没有声音",
-  "help.p.sideA": "把两只耳机放进充电盒并合上盒盖约 10 秒，再试一次。然后运行检查：它会分别播放左右两侧，让你听出是否真的有一侧更小声。",
+  "help.p.sideA": "把两只耳机放入充电盒并合上盒盖约 10 秒，再试一次。然后运行检查：它会分别播放左右两侧，让你听出是否真的有一侧更小声。",
   "help.p.battery": "电量掉得快，或者有一侧先没电",
   "help.p.batteryA": "左右两侧有一点差别是正常的。电量记录会显示每一侧实际的耗电速度。请在连接 Studio 的情况下使用一段时间，再到那里查看。",
   "help.p.hiss": "我听到底噪",
@@ -248,7 +248,8 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.appIosA":
     "在 iPhone 或 iPad 上需要 Bluefy，它是 App Store 里的一款免费浏览器。Safari 和 Chrome 在那里无法连接耳机。厂商也有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已经是最新版本时，指的只是厂商自己的版本。Studio 还收录了 AirReps 社区制作的固件。",
   "help.q.stay": "换回手机使用时，我的设置还在吗？",
-  "help.q.stayA": "在。设置和保存过的音效都存在耳机里，换到哪部手机都有效。只是试听的音效，耳机放回充电盒后就会消失。中科蓝讯 (Bluetrum) 耳机例外：重启后所有修改都会恢复原样。",
+  "help.q.stayA":
+    "在。设置和保存过的音效都存在耳机里，换到哪部手机都有效。只是试听的音效，耳机放入充电盒后就会消失。中科蓝讯 (Bluetrum) 耳机例外：重启后所有修改都会恢复原样。",
   "help.q.case": "怎样关闭充电盒的提示音？",
   "help.q.caseA": "连接耳机并打开“控制”。如果你的耳机允许 Studio 关闭充电盒提示音，开关就在那里。并不是每一款都支持。",
   "help.q.side": "一侧声音小，或者有底噪，是故障吗？",

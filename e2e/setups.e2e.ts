@@ -475,7 +475,7 @@ describe("a setup link", () => {
   ])("says so when it %s", async (_, broken, text) => {
     const { page, errors, close } = await openStudio({ demo: "tb" });
     await page.goto(linkTo(page, broken));
-    await says(page, "This setup can't be opened");
+    await says(page, "This setup can’t be opened");
     await says(page, text);
     await closeSheet(page);
     await gone(page);

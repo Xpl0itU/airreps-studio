@@ -5,14 +5,14 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.sub": "检查提示音是否还在",
   "sounds.check.intro":
     "更新可能会清除耳机自己播放的声音，例如连接时的提示音。Studio 可以把两只耳机里存储的内容与原版提示音进行比对。",
-  "sounds.check.takeOut": "请把两只耳机都从充电盒中取出，并放在一起。",
+  "sounds.check.takeOut": "请将两只耳机从充电盒中取出，并放在一起。",
   "sounds.check.readsOnly": "检查只会读取，不会更改耳机上的任何内容。",
   "sounds.check.start": "检查提示音",
   "sounds.check.again": "重新检查",
   "sounds.check.stop": "停止",
   "sounds.check.download": "正在获取原版提示音…",
   "sounds.check.reading": "正在读取第 {bud} 只耳机（共 2 只）…",
-  "sounds.check.wait": "这可能需要一些时间。请不要把耳机放回充电盒。",
+  "sounds.check.wait": "这可能需要一些时间。请不要把耳机放入充电盒。",
   "sounds.check.stopped": "你已停止检查，因此没有结果。",
 
   "sounds.check.left": "左耳机",
@@ -47,7 +47,7 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.why.model": "这副耳机报告的不是此检查所适用的型号，因此 Studio 没有比对它的提示音。",
   "sounds.check.why.layout": "这副耳机的存储布局与 Studio 预期的不同，因此结果不可靠。",
   "sounds.check.why.sides":
-    "两只耳机报告的是同一侧。可能是其中一只替另一只作了回答，因此结果不可靠。请把两只都从充电盒中取出，然后重新检查。如果再次出现，请把结果发送给我们。",
+    "两只耳机报告的是同一侧。可能是其中一只替另一只作了回答，因此结果不可靠。请将两只耳机从充电盒中取出，然后重新检查。如果再次出现，请把结果发送给我们。",
   "sounds.check.why.update":
     "耳机里还有一条关于更新未完成的记录，或者 Studio 无法读取该记录。在弄清原因之前，Studio 不会改动这副耳机。",
   "sounds.check.why.updateOnly":
@@ -65,9 +65,8 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
 
   "sounds.check.failed": "检查没有完成",
   "sounds.check.err.linkDropped": "还没有得到结果，与耳机的连接就断开了。请重新开始检查。",
-  "sounds.check.err.silent": "已连接的耳机没有回应。请把两只耳机都从充电盒中取出，然后重新检查。",
-  "sounds.check.err.otherSilent":
-    "另一只耳机没有回应。请把两只耳机都从充电盒中取出并放在一起，然后重新检查。",
+  "sounds.check.err.silent": "已连接的耳机没有回应。请将两只耳机从充电盒中取出，然后重新检查。",
+  "sounds.check.err.otherSilent": "另一只耳机没有回应。请将两只耳机从充电盒中取出并放在一起，然后重新检查。",
   "sounds.check.err.refused": "耳机不允许 Studio 读取其存储内容。请断开连接，重新连接后再检查一次。",
 
   "sounds.check.report": "提示音检查结果：{result}。",
@@ -89,18 +88,15 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.err.stopped":
     "已停止。还没写完的那只耳机在重新开始之前不会有提示音。重新开始后，Studio 会继续写入缺少的部分。",
   "sounds.err.linkDropped": "蓝牙连接已断开。请重新连接并重新开始，Studio 会继续写入缺少的部分。",
-  "sounds.err.silent":
-    "已连接的耳机没有回应。请把两只耳机都从充电盒中取出，重新连接并重新开始，Studio 会继续写入缺少的部分。",
-  "sounds.err.otherSilent":
-    "另一只耳机没有回应。请把两只耳机都从充电盒中取出并放在一起，然后重新开始，Studio 会继续写入缺少的部分。",
-  "sounds.err.needBoth": "此操作需要两只耳机。请把两只都从充电盒中取出，等到两只的电量都显示出来。",
+  "sounds.err.silent": "已连接的耳机没有回应。请将两只耳机从充电盒中取出，重新连接并重新开始，Studio 会继续写入缺少的部分。",
+  "sounds.err.otherSilent": "另一只耳机没有回应。请将两只耳机从充电盒中取出并放在一起，然后重新开始，Studio 会继续写入缺少的部分。",
+  "sounds.err.needBoth": "此操作需要两只耳机。请将两只耳机从充电盒中取出，等到两只的电量都显示出来。",
   "sounds.err.refused":
     "耳机拒绝了其中一步，Studio 已停止。请重新连接并重新开始。如果再次出现，请发送报告。",
   "sounds.err.mismatch":
     "部分提示音没有正确写入。耳机可以使用，但可能没有提示音。请重新连接并重新开始。如果再次出现，请发送报告。",
   "sounds.err.inCase": "有一只耳机正在充电盒中充电。请把两只都取出。没有写入任何内容。",
-  "sounds.err.batteryUnknown":
-    "Studio 无法读取两只耳机的电量。请把两只都从充电盒中取出后重试。没有写入任何内容。",
+  "sounds.err.batteryUnknown": "Studio 无法读取两只耳机的电量。请将两只耳机从充电盒中取出后重试。没有写入任何内容。",
   "sounds.err.batteryLow":
     "电量过低：{lowest}%。请把两只耳机都充到至少 {needed}%。没有写入任何内容。",
   "sounds.err.file": "提示音文件与 Studio 预期的不一致，因此没有使用。请刷新页面后重试。",

@@ -21,7 +21,7 @@ const connected = (page: Page) => start(page).waitFor({ state: "detached", timeo
 const reconnecting = (page: Page) => page.locator("header").getByText("Reconnecting", { exact: true });
 /** Past this step, and past the moment in which another tap would count as the second half of a double tap. */
 const skipStep = async (page: Page) => {
-  await press(page, "I did that already");
+  await press(page, "I already did that");
   await page.waitForTimeout(450);
 };
 const disconnect = async (page: Page) => {
@@ -79,7 +79,7 @@ describe("the start page", () => {
 
   it("sends people in Firefox to a browser that works, whatever this one lacks", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "firefox" }));
-    await start(page).getByText(/Open Studio in Chrome or Edge to connect/).waitFor();
+    await start(page).getByText(/open Studio in Chrome or Edge/).waitFor();
     expect(await page.getByText(/Web Serial/).count()).toBe(0);
     await close();
   });
@@ -140,7 +140,7 @@ describe("connecting from another section", () => {
   it("leads to Bluefy in Safari on an iPhone", async () => {
     const { page, close } = await openStudio({ ...PHONE, tab: "controls", ...withBluetooth({ device: "iphoneSafari" }) });
     await press(page, "Connect earbuds");
-    await expect.poll(() => focused(page)).toBe("Get Bluefy (free)");
+    await expect.poll(() => focused(page)).toBe("Get Bluefy for free");
     await close();
   });
 
@@ -203,7 +203,7 @@ describe("the step-by-step help", () => {
     await press(page, "Previous step");
     await first.waitFor();
     // The second tap of a double tap is not an answer to the step that has just appeared.
-    await page.getByRole("button", { name: "I did that already" }).dblclick();
+    await page.getByRole("button", { name: "I already did that" }).dblclick();
     await heading(page, "Forget them and pair again").waitFor();
     await page.waitForTimeout(450);
     await skipStep(page);
@@ -256,7 +256,7 @@ describe("the step-by-step help", () => {
 
   it("says when earbuds most likely can't work, but not before the usual causes are out of the way", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows", entry: "spp", silent: true }));
-    const verdict = heading(page, "These earbuds most likely can’t work with Studio");
+    const verdict = heading(page, "These earbuds most likely do not work with Studio");
     await press(page, "Connect earbuds");
     await heading(page, "Try the other entry").waitFor({ timeout: 45_000 });
     // Long enough to have looked at the list.
@@ -271,7 +271,7 @@ describe("the step-by-step help", () => {
     await heading(page, "Take both earbuds out").waitFor({ timeout: 45_000 });
     expect(await verdict.count()).toBe(0);
     await skipStep(page);
-    await heading(page, "Close the app on your phone").waitFor();
+    await heading(page, "Close the maker’s app on your phone").waitFor();
     await skipStep(page);
     await verdict.waitFor();
     // The verdict stands alone, without what this one try said.
@@ -465,7 +465,7 @@ describe("a lost connection", () => {
     await reconnecting(page).waitFor();
     // One drop, one message: the page itself says it.
     await page.getByRole("heading", { level: 1, name: /^Reconnecting to / }).waitFor();
-    expect(await page.getByText(/^Connection to .+ lost$/).count()).toBe(0);
+    expect(await page.getByText(/^The connection to .+ was lost$/).count()).toBe(0);
     await connected(page);
     expect(await reconnecting(page).count()).toBe(0);
     expect(await fake.lists(page)).toBe(1);
@@ -589,7 +589,7 @@ describe("a lost connection", () => {
     await page.clock.install();
     await fake.drop(page);
     await reconnecting(page).waitFor();
-    const line = page.getByText(/Studio could not get back to .+ then press Connect again\.$/);
+    const line = page.getByText(/Studio could not get back to .+ then press “Connect again”\.$/);
     for (let i = 0; i < 12 && !(await line.isVisible()); i++) await page.clock.runFor(15_000);
     expect(await line.isVisible()).toBe(true);
     expect(await reconnecting(page).count()).toBe(0);

@@ -362,7 +362,7 @@ export const EN = {
   "qc.copySpecs": "Copy as text",
   "qc.copyImage": "Copy picture",
   "qc.downloadPng": "Save picture",
-  "qc.demoNotice": "This is demo data. The card says so, so nobody can take it for a real pair.",
+  "qc.demoNotice": "This is demo data. The card says so, so nobody can take it for real earbuds.",
   "qc.savedToast": "Picture saved",
   "qc.imageCopied": "Picture copied. Paste it into your chat.",
   "qc.useDownloadInstead": "Save the picture instead.",
@@ -608,7 +608,7 @@ export const EN = {
   "identity.battery": "Battery",
   "identity.storedName": "Name now",
   "identity.notSet": "No name of its own yet",
-  "identity.anotherCopyReads": "Another copy says “{name}”",
+  "identity.anotherCopyReads": "Also stored: “{name}”",
   "identity.newName": "New name",
   "identity.rename": "Save name",
   "identity.reapply": "Save again",
@@ -616,21 +616,23 @@ export const EN = {
   "identity.nameTooLong":
     "Too long: {used} of {max} are used. Accents, emoji and Chinese characters count more than once.",
   "identity.forgetRepairHint":
-    "Your phone still shows the old name? Remove the earbuds from its Bluetooth list and pair them again.",
+    "Does your phone still show the old name? Forget the earbuds in its Bluetooth settings and pair them again.",
   "identity.nameMismatchNotice":
-    "The earbuds keep more than one copy of their name, and they are not the same. Your phone may show an older name. Save the name again to fix all copies.",
+    "The earbuds store their name more than once, and the names differ. Your phone may show an older one. Save the name again to make them the same.",
   "identity.nameHelpBytes":
     "Up to {max} letters. Accents, emoji and Chinese characters count more than once.",
   "identity.nameHelpChars": "Up to {max} characters.",
   "identity.renameFailed": "The name was not saved",
   "identity.renameRefused": "The earbuds did not accept the new name.",
   "identity.nameKept":
-    "The earbuds said yes, but still have the old name. On some models the name is built into the firmware, and settings can’t change it.",
+    "The earbuds accepted the name, but still have the old one. On some models the name is built into the firmware, and settings can’t change it.",
   "identity.nameHalf":
     "Only one earbud took the new name. Check that both are connected, then save it again.",
-  "identity.nameNeedsBoth": "Both earbuds have to be connected, because each of them stores the name.",
-  "identity.nameUnread": "The earbuds did not say which name they have now, so nothing was changed. Try again.",
-  "identity.hrReadbackDiffTitle": "The earbuds kept a different name",
+  "identity.nameNeedsBoth":
+    "Both earbuds have to be connected, because each of them stores the name.",
+  "identity.nameUnread":
+    "The earbuds did not report their current name, so nothing was changed. Try again.",
+  "identity.hrReadbackDiffTitle": "The earbuds have a different name",
   "identity.hrReadbackDiffBody": "They are now called “{name}”.",
   "identity.driftNotice": "The last update changed the name or serial number",
   "identity.keepNew": "Keep it as it is",
@@ -643,13 +645,13 @@ export const EN = {
   "identity.serialHelpYfy":
     "{min} to {max} characters: plain letters, digits and signs. On many models the iPhone shows only the first 10. Studio writes it to both earbuds and reads it back.",
   "identity.serialStoredTooLong":
-    "This serial number has {count} characters, but the firmware takes no more than {max}. That is why the iPhone gets neither the model nor the serial number. Save one with 10 characters, put both earbuds into the closed case for 10 seconds, then connect them to the iPhone again.",
+    "This serial number has {count} characters, but the firmware takes no more than {max}. That is why the iPhone gets neither the model nor the serial number. Save one with 10 characters. Put both earbuds in the case, close the lid for 10 seconds, then connect them to the iPhone again.",
   "identity.serialHelpHr": "Up to {max} characters: plain letters, digits and signs.",
   "identity.serialSynced": "Saved on both earbuds: {serial}",
   "identity.serialNotSynced":
     "Saved on one earbud: {serial}. The other one did not confirm it. Take both out of the case and save again.",
   "identity.serialIosHint":
-    "The iPhone still shows the old one? Remove the earbuds from its Bluetooth list and pair them again.",
+    "Does the iPhone still show the old one? Forget the earbuds in its Bluetooth settings and pair them again.",
   "identity.modelNumber": "Model number",
   "identity.serialBackupWarn": "Write down the original number before you change it: {serial}",
   "identity.caseSerialBackupWarn":
@@ -657,40 +659,40 @@ export const EN = {
   "identity.serialWriteFailed": "The serial number was not saved",
   "identity.serialRestoreFailed": "The old serial number was not put back",
   "identity.hlSerialReadOnly":
-    "These earbuds only let Studio read the serial number, not change it.",
+    "Studio can read the serial number of these earbuds, but not change it.",
   "identity.chip": "Chip",
   "identity.productModel": "Product model",
   "identity.productType": "Product type",
-  "identity.manufacturer": "Manufacturer",
+  "identity.manufacturer": "Maker",
   "identity.earbudHw": "Earbud hardware",
   "identity.caseHw": "Case hardware",
   "identity.caseFw": "Case firmware",
-  "identity.otaVersion": "OTA version",
-  "identity.hrSerialVerified": "{label} saved: {val}",
+  "identity.otaVersion": "Update version",
+  "identity.hrSerialVerified": "Saved. {label}: {val}",
   "identity.hrSerialMismatch":
-    "{label}: the earbuds still say {actual} instead of {expected}. Take both out of the case and try again.",
-  "identity.copiedToast": "{label} copied",
+    "{label}: the earbuds still report {actual} instead of {expected}. Take both out of the case and try again.",
+  "identity.copiedToast": "Copied: {label}",
 
   // iPhone identity check (Pro 3 V7 TB / S865 and Pro 2 V5.3 TB / S705)
   "identity.check.intro":
-    "iPhones hide some features and show “Unknown” when the earbuds do not introduce themselves properly. Studio reads from both earbuds what the iPhone needs and tells you what is missing. This only reads. Nothing is changed.",
+    "An iPhone hides some features and shows “Unknown” when the earbuds do not tell it who they are. Studio reads what both earbuds tell the iPhone and shows what is missing. This only reads. Nothing is changed.",
   "identity.check.run": "Check now",
   "identity.check.rerun": "Check again",
-  "identity.check.hint": "Take both earbuds out of the case first and leave them out. The check takes a few seconds.",
+  "identity.check.hint":
+    "First take both earbuds out of the case and leave them out. The check takes a few seconds.",
   "identity.check.failed": "The check could not finish",
-  "identity.check.colRecord": "Record",
+  "identity.check.colRecord": "Entry",
   "identity.check.colConnected": "Connected earbud",
   "identity.check.colPartner": "Other earbud",
-  "identity.check.rec.mode": "Apple mode switch",
+  "identity.check.rec.mode": "Apple mode",
   "identity.check.rec.serial": "Serial number",
-  "identity.check.rec.serialLeft": "Left earbud serial",
-  "identity.check.rec.serialRight": "Right earbud serial",
+  "identity.check.rec.serialLeft": "Serial number, left",
+  "identity.check.rec.serialRight": "Serial number, right",
   "identity.check.rec.model": "Model number",
-  "identity.check.rec.maker": "Manufacturer name",
+  "identity.check.rec.maker": "Maker name",
   "identity.check.rec.build": "Build number",
-  "identity.check.rec.extra": "Extra value (purpose unknown)",
-  "identity.check.cellBytes": "{n} bytes",
-  "identity.check.cellOneByte": "1 byte",
+  "identity.check.rec.extra": "Extra value, purpose unknown",
+  "identity.check.cellBytes": "Bytes: {n}",
   "identity.check.cellStored": "Stored",
   "identity.check.cellMissing": "Missing",
   "identity.check.cellUnread": "Not read",
@@ -698,52 +700,52 @@ export const EN = {
   "identity.check.cellModeOff": "Off",
   "identity.check.cellNotReached": "Not reached",
   "identity.check.valuesHidden":
-    "Studio only checks that the serial numbers and the build number are there and how long they are. It does not show them here, hides them in the packet console and never puts them into a problem report.",
+    "Studio only checks whether the serial numbers and the build number are there and how long they are. It does not show them here, hides them in the packet console and never puts them into a report.",
   "identity.check.okTitle": "The earbuds tell the iPhone everything it needs",
   "identity.check.okBody":
     "All eight entries are stored on both earbuds and Apple mode is on, so the iPhone should show the model and the serial number.",
   "identity.check.okGapsTitle": "The iPhone should get the model and serial number",
   "identity.check.okGapsBody":
-    "Everything this ULTRA version needs is stored, and Apple mode is on. For any other entry that is missing or too long, it sends a default instead.",
+    "Everything this ULTRA version needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
   "identity.check.neededBody":
     "This ULTRA version needs Apple mode, the main serial number and the model number. When one of them is missing or too long, the iPhone shows “Unknown” and may hide features.",
   "identity.check.okStill":
-    "Still “Unknown” on the iPhone? Then the cause is something else. Please tell us:",
+    "Does the iPhone still show “Unknown”? Then the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
   "identity.check.okOneBody":
-    "All eight entries are stored and Apple mode is on. The other earbud keeps its own copy and could not be reached, so it was not checked. Take both out of the case and check again.",
+    "All eight entries are stored and Apple mode is on. The other earbud has entries of its own. It could not be reached, so it was not checked. Take both out of the case and check again.",
   "identity.check.missingTitle": "Something the iPhone needs is missing",
   "identity.check.missingBody":
-    "When even one of the eight entries is missing, the earbuds tell the iPhone nothing. It then shows “Unknown” and may hide features.",
+    "If even one of the eight entries is missing, the earbuds tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
   "identity.check.modeOffTitle": "Apple mode is off",
   "identity.check.modeOffBody":
-    "While it is off, the earbuds tell the iPhone nothing. It then shows “Unknown” and may hide features.",
-  "identity.check.budMissing": "{bud}: missing {list}",
-  "identity.check.budTooLong": "{bud}: too long: {list}",
-  "identity.check.cellTooLong": "{n} bytes, max {max}",
+    "While it is off, the earbuds tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
+  "identity.check.budMissing": "{bud}, missing: {list}",
+  "identity.check.budTooLong": "{bud}, too long: {list}",
+  "identity.check.cellTooLong": "Bytes: {n}, limit {max}",
   "identity.check.tooLongTitle": "One entry is too long",
   "identity.check.tooLongBody":
-    "When one entry is longer than the firmware accepts, the earbuds drop all eight and tell the iPhone nothing. It then shows “Unknown” and may hide features.",
+    "If one entry is longer than the firmware accepts, the earbuds drop all eight and tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
   "identity.check.tooLongFix":
-    "To fix it, save a serial number with 10 characters under Device, Serial number. Put both earbuds into the closed case for about 10 seconds, then connect them to the iPhone again.",
+    "To fix it, open Device → Serial number and save one with 10 characters. Put both earbuds in the case, close the lid for about 10 seconds, then connect them to the iPhone again.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
-    "Studio can’t repair this yet. Please report it, so we can collect cases like yours. The report carries this result without any serial numbers.",
-  "identity.check.enableAppleModeBtn": "Switch on Apple mode",
-  "identity.check.enablingAppleMode": "Switching on…",
+    "Studio can’t repair this yet. Please send a report, so we can collect cases like yours. It contains this result, but no serial numbers.",
+  "identity.check.enableAppleModeBtn": "Turn on Apple mode",
+  "identity.check.enablingAppleMode": "Turning on…",
   "identity.check.enableAppleModeHint":
-    "Everything else is fine on both earbuds. Only Apple mode is off or was never stored. Studio can switch it on for both and leaves your serial numbers and your name alone.",
+    "Everything else is fine on both earbuds. Only Apple mode is off or was never stored. Studio can turn it on for both. It does not touch your serial numbers or your name.",
   "identity.check.enableAppleModeDoneTitle": "Apple mode is on for both earbuds",
   "identity.check.enableAppleModeDoneBody":
-    "Studio read it back from both. Now put both earbuds into the case, close the lid for about 10 seconds, then connect them to your iPhone. The model, the serial number and features such as Live Translation can take a while to appear: one owner had to wait about 20 minutes and connect once more. If nothing changes, use Forget This Device on the iPhone and pair again.",
+    "Studio read it back from both. Now put both earbuds in the case, close the lid for about 10 seconds, then connect them to your iPhone. The model, the serial number and features such as Live Translation can take a while to appear. One owner had to wait about 20 minutes and connect once more. If nothing changes, choose “Forget This Device” on the iPhone and pair them again.",
   "identity.check.enableAppleModeNeedsUltra":
-    "Studio can switch it on when {firmware} is installed on both earbuds. Install it first, then check again.",
+    "Studio can turn it on once {firmware} is installed on both earbuds. Install it first, then check again.",
   "identity.check.enableAppleModeNeedsPartner":
-    "Studio has to see both earbuds before it can switch it on. Take both out of the case and check again.",
-  "identity.check.enableAppleModeFailed": "Apple mode was not switched on",
+    "Studio has to reach both earbuds before it can turn it on. Take both out of the case and check again.",
+  "identity.check.enableAppleModeFailed": "Apple mode was not turned on",
   "identity.check.inconclusiveTitle": "Not everything could be read",
   "identity.check.inconclusiveBody":
-    "{count} of the reads got no answer, so there is no result yet. That does not mean something is missing. Take both earbuds out of the case, keep them close to this device, then check again.",
+    "Some answers did not arrive, so there is no result yet. Missing answers: {count}. That does not mean something is missing on the earbuds. Take both earbuds out of the case, keep them close to this device and check again.",
   "identity.check.inconclusiveStill": "If the same thing happens again, please tell us:",
   "identity.check.partnerNotChecked":
     "The other earbud could not be reached, so only the connected one was checked.",
@@ -752,17 +754,17 @@ export const EN = {
   "lab.title": "Advanced Lab",
   "lab.subtitle":
     "For modders: read the firmware, look at raw settings and watch the packets. Writing here skips the usual checks, so only write what you understand.",
-  "lab.dumperTitle": "Firmware dumper",
+  "lab.dumperTitle": "Read the firmware",
   "lab.dumperDesc":
     "Saves part of the firmware, or all of it, as a file. This only reads. Nothing on the earbuds changes.",
   "lab.dumperNeedsYfy": "This works with TigerBuilder earbuds only.",
   "lab.dumperConnectFirst": "Connect TigerBuilder earbuds to read their firmware.",
   "lab.dumpCustomStart": "Start address (hex)",
   "lab.dumpCustomLength": "Length in bytes (hex)",
-  "lab.dumpCustomSummary": "{start} to {end} · {size} · {pages} pages",
+  "lab.dumpCustomSummary": "{start} to {end} · {size} · pages: {pages}",
   "lab.dumpSavePartial": "Save what was read ({size})",
   "lab.dumpPartialHint":
-    "Studio read {read} of {total} pages before it stopped. You can still save them as a file.",
+    "Studio stopped after page {read} of {total}. You can still save what was read as a file.",
   "lab.dumpBtn": "Save {size} to a file",
   "lab.readingRegion": "Reading: {label}",
   "lab.etaSec": "{sec} s left",
@@ -786,15 +788,16 @@ export const EN = {
     "Studio could not tell which cup is left and which is right. Connect the headset again, then check once more.",
   "lab.dumpRetrySide": "Check again",
   "lab.dumpSelectAtLeastOne": "Choose at least one cup.",
-  "lab.dumpSideNotLinked": "{side}: not linked. Connect the headset again, or untick this cup.",
+  "lab.dumpSideNotLinked": "{side}: not linked. Connect the headset again, or leave this cup out.",
   "lab.dumpDoneBoth": "Both cups saved in {sec} s",
   "lab.nvkeyTitle": "NVKEY inspector",
-  "lab.nvkeyAirohaOnly": "This works with TigerBuilder earbuds only. Yours are {chip}.",
+  "lab.nvkeyAirohaOnly":
+    "This works with TigerBuilder earbuds only. Yours have another chip: {chip}.",
   "lab.qkSerial": "Serial number",
   "lab.qkFwVersion": "Firmware version",
   "lab.qkAacCodec": "AAC codec",
   "lab.f204Notice":
-    "0xF204 is the AAC codec switch. It is not the multipoint (two-device) setting. Turning it off drops the earbuds to the SBC codec, which sounds worse, until it is turned back on. Reading it is safe. Note the current value before you change it: every write here needs the two-step confirmation on the Write button.",
+    "0xF204 is the AAC codec switch. It is not the setting for two devices at once. If you turn it off, the earbuds use the SBC codec, which sounds worse, until you turn it back on. Reading it is safe. Note the current value before you change it. Every write here needs a second press on the Write button.",
   "lab.qkBtName": "Bluetooth name",
   "lab.qkModel": "Model",
   "lab.emptyBytes": "Empty (0 bytes)",
@@ -810,22 +813,21 @@ export const EN = {
   "lab.relayNoPartner":
     "The other earbud was not connected. Only the connected one has the new value.",
   "lab.relayMismatch":
-    "The other earbud still holds a different value, so it did not take the write. Only the connected one has the new value.",
+    "The other earbud still has a different value, so it did not take the write. Only the connected one has the new value.",
   "lab.relayUnreadable":
-    "The other earbud could not be read afterwards, so Studio can’t tell whether it took the write.",
+    "Studio could not read the other earbud afterwards, so it can’t tell whether it took the write.",
   "lab.relayFailed":
     "The other earbud did not accept the write. Only the connected one has the new value.",
   "lab.identityKeyNotice":
-    "0xFB00–0xFB24 are the iPhone identity records: serial numbers, model and the Apple mode switch. A wrong value here can stop the earbuds from pairing as AirPods and is hard to undo. Read the key first and keep a note of its value. “Also write to the other earbud” starts off for these keys, and a value of a different length needs the key typed out. Don’t write 0xFB00 by hand.",
-  "lab.identityReadFirst":
-    "Read {key} from these earbuds first. Identity keys can only be written after that.",
+    "0xFB00–0xFB24 hold what the earbuds tell the iPhone: serial numbers, model and the Apple mode switch. A wrong value here can stop the earbuds from pairing as AirPods and is hard to undo. Read the key first and note its value. “Also write to the other earbud” starts off for these keys. A value of a different length needs the key typed out. Do not write 0xFB00 by hand.",
+  "lab.identityReadFirst": "Read {key} from these earbuds first. Only then can you write it.",
   "lab.identityLengthChange":
-    "The new value has {to} bytes, but {key} held {from}. Type {key} to confirm the new length.",
+    "The length differs. Bytes in {key} before: {from}. Bytes in the new value: {to}. Type {key} to confirm the new length.",
   "lab.identityTypeKey": "Type {key} to confirm",
   "lab.nvkeyRejected": "The earbuds rejected the write to {key}",
   "lab.liveTransTitle": "New in 865.10 and not explained yet",
   "lab.liveTransBody":
-    "Firmware 865.10 added setting {settingId} (now {hex}) and new keys around 0xFC08 and 0xFC0C. Nobody has confirmed what they do. Read the original bytes and keep a copy before you write, and share what you find together with a packet log.",
+    "Firmware 865.10 added setting {settingId} (now {hex}) and new keys around 0xFC08 and 0xFC0C. Nobody has confirmed what they do. Read the original bytes and keep a copy before you write. Please share what you find, together with a packet log.",
   "lab.consoleTitle": "Packet console",
   "lab.consoleEyebrow": "Packets: {count}",
   "lab.pause": "Pause",
@@ -839,7 +841,7 @@ export const EN = {
   // Copy of the firmware on Huilian earbuds, continued after a disconnect
   "huilianDump.partialTitle": "The copy stopped at {percent}%",
   "huilianDump.partialBody":
-    "The {bytes} read so far stay on this page until you close it. Put the earbuds in the case for a moment to wake them, connect again, then continue.",
+    "Studio keeps the {bytes} it has read until you close this page. Put the earbuds in the case for a moment to wake them, connect again and continue.",
   "huilianDump.resume": "Continue the copy",
   "huilianDump.startOver": "Start over",
   "huilianDump.resumedAt":
@@ -847,13 +849,13 @@ export const EN = {
   "huilianDump.discardedIdentity":
     "The unfinished copy was from other earbuds, so this one starts from the beginning.",
   "huilianDump.discardedLayout":
-    "The memory of these earbuds is divided differently than before, so the copy starts from the beginning.",
+    "The memory of these earbuds is divided differently from before, so the copy starts from the beginning.",
   "huilianDump.discardedVerify":
-    "The last part before the break read back differently, so the copy starts from the beginning.",
+    "The last part before the break was different this time, so the copy starts from the beginning.",
   "huilianDump.discardedNoIdentity":
-    "These earbuds report no address or serial number, so an unfinished copy cannot be matched to them. This one starts from the beginning.",
+    "These earbuds report no address and no serial number, so Studio cannot tell whether an unfinished copy is theirs. This one starts from the beginning.",
   "huilianDump.noResumeHint":
-    "These earbuds report no address or serial number, so a copy that was cut off cannot be continued.",
+    "These earbuds report no address and no serial number, so a copy that stops partway cannot be continued.",
 
   // Firmware: Huilian earbuds
   "huilianFota.colPartition": "Partition",
@@ -1018,11 +1020,11 @@ export const EN = {
   // After an update
   "postFlash.maxSmartCaseTitle": "AirPods Max: one more step",
   "postFlash.maxSmartCase":
-    "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
+    "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the buttons, ANC and wearing detection may not work.",
   "postFlash.yfyCase":
     "If the two earbuds do not come back together, put both in the case and close the lid for 5 seconds.",
   "postFlash.repair":
-    "If they still do not connect, show the old name or miss a feature, forget them in the Bluetooth settings of your phone or computer and pair them again. What you had switched on for them there goes back to its default, so switch it on again.",
+    "Do they still not connect, show the old name or miss a feature? Forget them in the Bluetooth settings of your phone or computer and pair them again. That resets the options you had switched on for them there, so switch them on again.",
 
   // Firmware: AirPods Max and messages
   "firmware.toastChimeFailed": "Couldn’t play that chime",
@@ -1089,18 +1091,18 @@ export const EN = {
   // Pre-flash settings backup & restore
   // Restore settings after a firmware update (PostFlashRestore)
   "postFlashRestore.title": "Restore your settings",
-  "postFlashRestore.resetList": "The firmware update reset: {items}.",
+  "postFlashRestore.resetList": "The update reset these settings: {items}.",
   "postFlashRestore.heySiriNote":
-    "Hey Siri (Voice Control in FlyCC) is off again. Apps that record through the earbuds' microphone may need it on.",
+    "“Hey Siri” is off again. FlyCC calls it Voice Control. Apps that record through the microphone of the earbuds may need it on.",
   "postFlashRestore.unsupported":
-    "This version does not have everything you had set. These will not come back: {items}.",
+    "This version does not support everything you had set. These settings will not come back: {items}.",
   "postFlashRestore.restoreBtn": "Restore your settings",
-  "postFlashRestore.dismissBtn": "Keep the new defaults",
+  "postFlashRestore.dismissBtn": "Keep the new settings",
   "postFlashRestore.restoreDone": "Settings restored",
   "postFlashRestore.restorePartial": "Some settings could not be restored",
-  "postFlashRestore.restoreFailed": "Settings restore failed",
+  "postFlashRestore.restoreFailed": "The settings were not restored",
   "postFlashRestore.offerChanged":
-    "The saved settings changed, for example in another Studio tab. Nothing was written: check the offer again.",
+    "The saved settings have changed, for example in another Studio tab. Nothing was written. Look at the list again.",
   "postFlashRestore.listSep": ", ",
   "postFlashRestore.nameItem": "name (“{name}”)",
   "postFlashRestore.group.heySiri": "Hey Siri",
@@ -1108,7 +1110,7 @@ export const EN = {
   "postFlashRestore.group.popup": "iPhone popup",
   "postFlashRestore.group.gestures": "what each press does",
   "postFlashRestore.group.noiseControl": "noise mode",
-  "postFlashRestore.group.eq": "EQ preset",
+  "postFlashRestore.group.eq": "equalizer",
   "postFlashRestore.group.savedSounds": "saved sounds",
   "postFlashRestore.group.gameMode": "game mode",
   "postFlashRestore.group.windNoise": "wind noise reduction",
@@ -1124,14 +1126,14 @@ export const EN = {
   "postFlashRestore.group.multipoint": "two devices at once",
 
   "backup.desc":
-    "A file with your sound settings, taps, chime volume, noise tuning, custom equalizer slots and name. Save one before you install an update: some updates reset these.",
+    "A file with your sound settings, taps and presses, chime volume, fine level, saved sounds and name. Save one before you install an update: some updates reset these.",
   "backup.exportBtn": "Save to a file",
   "backup.loadBtn": "Choose a file",
   "backup.exportSuccess": "Backup saved",
   "backup.exportFailed": "The backup was not saved",
   "backup.restoreFailed": "The settings were not loaded",
-  "backup.loadedMeta": "Saved on {date} · Settings: {settings} · Equalizer slots: {eqSlots}",
-  "backup.restoreNameOption": "Also bring back the name “{name}”",
+  "backup.loadedMeta": "Saved on {date} · Settings: {settings} · Saved sounds: {eqSlots}",
+  "backup.restoreNameOption": "Also restore the name “{name}”",
   "backup.restoreBtn": "Write to the earbuds",
   "backup.fileTooLarge": "This file is too large for a backup. The limit is 256 KB.",
 

@@ -270,10 +270,10 @@ describe("when an update fails", () => {
     expect(failed(silent)).toContain(goOn);
   });
 
-  it("keeps the button and the texts together: every error that says to reconnect is known", () => {
+  it("keeps the button and the texts together: every error that says to connect again is known", () => {
     for (const [key, text] of Object.entries(MESSAGES.en) as [MessageKey, string][]) {
       if (!key.startsWith("flash.") || key.startsWith("flash.read.")) continue;
-      expect(asksToReconnect(say(key)), key).toBe(/reconnect\b.*\bagain\b/i.test(text));
+      expect(asksToReconnect(say(key)), key).toBe(/connect again\b.*\bagain\b/i.test(text));
     }
   });
 
@@ -392,9 +392,9 @@ describe("AirPods Max: Smart Case step after an update", () => {
 
   it("says what to do and why, in both languages", () => {
     expect(MESSAGES.en["postFlash.maxSmartCase"]).toBe(
-      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
+      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the buttons, ANC and wearing detection may not work.",
     );
-    expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*Smart Case.*按键.*降噪.*佩戴检测/);
+    expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*智能耳机套.*按钮.*降噪.*佩戴检测/);
     expect(MESSAGES.zh["postFlash.maxSmartCaseTitle"]).toMatch(/AirPods Max/);
   });
 

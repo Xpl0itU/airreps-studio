@@ -73,7 +73,7 @@ describe("ErrorBoundary", () => {
 
   it("says that a silent server may still answer", () => {
     const { html } = shown(new ViewLoadError("no answer", new Promise(() => {})));
-    expect(html).toContain("There is no answer");
+    expect(html).toContain("has not answered yet");
     expect(html).not.toContain("updated while this page was open");
   });
 });

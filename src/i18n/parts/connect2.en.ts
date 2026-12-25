@@ -6,19 +6,20 @@ export const CONNECT2_EN = {
   "connect2.allTips": "All tips",
   "connect2.otherWays": "Other ways to connect",
   "connect2.browserList": "Use the browser’s list",
-  "connect2.bleRare": "Bluetooth LE rarely works with these earbuds on this device. Try it only when nothing else does.",
+  "connect2.bleRare":
+    "Bluetooth LE rarely works with these earbuds on this device. Try it only when nothing else works.",
   "connect2.iosWhatWorks":
     "On an iPhone or iPad you can change settings and sound. Firmware updates need a computer or an Android phone.",
   "connect2.firefoxNew":
-    "Studio has not been tested with Firefox yet. Firefox asks you to add a site permission first, and its list may leave your earbuds out. Chrome or Edge is the safe choice, above all for firmware.",
+    "Studio has not been tested with Firefox yet. Firefox first asks you to add a site permission, and its list may leave your earbuds out. Chrome or Edge is the safe choice, above all for firmware.",
   "connect2.firefoxTooOld":
-    "This Firefox can’t list Bluetooth earbuds for Studio. Open Studio in Chrome or Edge to connect. Sound and Firmware open in any browser.",
+    "This Firefox can’t list Bluetooth earbuds for Studio. To connect, open Studio in Chrome or Edge. Sound and Firmware open in any browser.",
   "connect2.barOffline": "Not connected.",
   "connect2.bridgeRunning": "Ready. The Bridge is running on this Mac.",
-  "connect2.headsetOnTitle": "Switch your headphones on",
-  "connect2.headsetOnBody": "Keep them on and close by while you connect.",
+  "connect2.headsetOnTitle": "Switch your headset on",
+  "connect2.headsetOnBody": "Keep it on and close by while you connect.",
   "connect2.bridgeWillAsk":
-    "Your browser may ask whether this page can access other apps on this device. Press Allow, so Studio can reach the Bridge on this Mac.",
+    "Your browser may ask whether this page can use other apps on this device. Press “Allow”, so Studio can reach the Bridge on this Mac.",
 
   // Which earbuds, on a Mac
   "connect2.macAskTitle": "Which ones look like yours?",
@@ -32,7 +33,7 @@ export const CONNECT2_EN = {
   "connect2.stageChoosing": "Pick your earbuds in the list your browser shows.",
   "connect2.stageOpening": "Opening the connection",
   "connect2.stageReading": "Reading your earbuds",
-  "connect2.stageAllow": "Press Allow when your browser asks about other apps on this device.",
+  "connect2.stageAllow": "Press “Allow” when your browser asks about other apps on this device.",
   "connect2.stageWaking": "Waking the earbuds. This can take half a minute.",
   "connect2.stageIosSlow": "Still trying. Keep both earbuds in the case with the lid open.",
   "connect2.cancel": "Cancel",
@@ -41,30 +42,32 @@ export const CONNECT2_EN = {
   "connect2.toastConnected": "Connected to {name}",
   "connect2.toastBack": "{name}: connected again",
   "connect2.toastDemo": "Demo earbuds connected",
-  "connect2.lostTitle": "Connection lost",
-  "connect2.lostFrom": "Connection to {name} lost",
+  "connect2.lostTitle": "The connection was lost",
+  "connect2.lostFrom": "The connection to {name} was lost",
   "connect2.lostEarbuds": "Take both earbuds out of the case, then connect again.",
-  "connect2.lostHeadset": "Check that the headphones are switched on and close to you, then connect again.",
-  "connect2.lostIos": "Put both earbuds in the case with the lid open, then connect again.",
+  "connect2.lostHeadset":
+    "Check that the headset is switched on and close to you, then connect again.",
+  "connect2.lostIos": "Put both earbuds in the case, leave the lid open and connect again.",
   "connect2.lostDemo": "The demo ended.",
   "connect2.iosWorkedTitle": "Connected, after a few tries",
   "connect2.iosWorkedBody": "What did you do differently this time? Your answer helps other iPhone owners.",
   "connect2.iosWorkedTell": "Tell us",
   "connect2.reconnecting": "Reconnecting",
-  "connect2.reconnectingTo": "Connection lost. Studio is trying to get back to {name}.",
+  "connect2.reconnectingTo": "The connection was lost. Studio is trying to get back to {name}.",
   "connect2.reconnectingHead": "Reconnecting to {name}",
   "connect2.gaveUp":
-    "Studio could not get back to {name}. Take both earbuds out of the case, then press Connect again.",
+    "Studio could not get back to {name}. Take both earbuds out of the case, then press “Connect again”.",
   "connect2.gaveUpHeadset":
-    "Studio could not get back to {name}. Check that the headphones are switched on and close to you, then press Connect again.",
+    "Studio could not get back to {name}. Check that the headset is switched on and close to you, then press “Connect again”.",
   "connect2.stop": "Stop",
   "connect2.stopReconnecting": "Stop reconnecting",
-  "connect2.disconnectLocked": "Disconnecting now would interrupt it. Cancel the update first.",
+  "connect2.disconnectLocked":
+    "Disconnecting now would stop the update partway. Cancel the update first.",
 
   // Step-by-step help
   "connect2.stepOf": "Step {n} of {total}",
   "connect2.doneAgain": "Done, connect again",
-  "connect2.next": "I did that already",
+  "connect2.next": "I already did that",
   "connect2.previous": "Previous step",
   "connect2.noPickTitle": "No earbuds were picked",
   "connect2.nothingChanged": "Nothing was changed on your earbuds.",
@@ -75,26 +78,29 @@ export const CONNECT2_EN = {
   "connect2.askListYes": "Yes, they were there",
   "connect2.tryChannel": "Try the other channel",
   "connect2.reload": "Reload this page",
-  "connect2.unlikelyTitle": "These earbuds most likely can’t work with Studio",
+  "connect2.unlikelyTitle": "These earbuds most likely do not work with Studio",
   "connect2.unlikelyBody":
     "Studio can talk to earbuds with a TigerBuilder, Huilian, HR or Bluetrum chip. Yours have shown no sign of one:",
   "connect2.unlikelyCheck":
-    "Look at the shop listing to be sure. It may name the chip, for example TB or Huilian. Real AirPods can’t work with Studio either.",
-  "connect2.signSilent": "The connection opened, and nothing answered.",
+    "Look at the shop’s page to be sure. It may name the chip, for example TB or Huilian. Real AirPods do not work with Studio either.",
+  "connect2.signSilent": "The connection opened, but nothing answered.",
   "connect2.signNoTbEntry": "The list of TigerBuilder earbuds was closed without a choice.",
-  "connect2.signNotListed": "They stayed out of the browser’s list, also after pairing them again.",
-  "connect2.signBridgeSilent": "The Bridge reached them, and nothing answered.",
-  "connect2.signBridgeEmpty": "They are connected to this Mac, and the Bridge finds nothing to talk to.",
-  "connect2.signNoService": "The Bluetooth device you picked has no control service Studio knows.",
+  "connect2.signNotListed":
+    "They were not in the browser’s list, not even after you paired them again.",
+  "connect2.signBridgeSilent": "The Bridge reached them, but nothing answered.",
+  "connect2.signBridgeEmpty":
+    "They are connected to this Mac, but the Bridge finds nothing to talk to.",
+  "connect2.signNoService": "The device you picked does not offer a connection Studio knows.",
   "connect2.seeModels": "See supported earbuds",
   "connect2.sendDetails": "Send the details",
   "connect2.keepTrying": "Keep trying",
   "connect2.endTitle": "Those were all the steps for this device",
-  "connect2.endBody": "Send a report, and we can look into it. It already contains what you tried and how it failed.",
+  "connect2.endBody":
+    "Send a report so we can look into it. It already contains what you tried and how it failed.",
   "connect2.startOver": "Go through the steps again",
   "connect2.handoffTitle": "Use another device",
   "connect2.handoffBody":
-    "Chrome on an Android phone, or Chrome or Edge on a computer, is the reliable way. Send the link there.",
+    "Chrome or Edge on a computer, or Chrome on an Android phone, is the reliable way. Send the link there.",
   "connect2.handoffShare": "Share the link",
   "connect2.handoffCopy": "Copy the link",
   "connect2.handoffCopied": "Link copied",
@@ -103,18 +109,18 @@ export const CONNECT2_EN = {
   "connect2.tPair": "Connect them in the Bluetooth settings",
   "connect2.tRepair": "Forget them and pair again",
   "connect2.tPick": "Pick the right entry",
-  "connect2.tApps": "Close the app on your phone",
+  "connect2.tApps": "Close the maker’s app on your phone",
   "connect2.tBusy": "Close what else may be using them",
   "connect2.tOut": "Take both earbuds out",
   "connect2.tOther": "Try the other entry",
   "connect2.tFullList": "Use the list with all earbuds",
   "connect2.tWrong": "Check what you picked",
-  "connect2.tPairingMode": "Put them in pairing mode",
-  "connect2.tSerial": "Use Connect earbuds instead",
+  "connect2.tPairingMode": "Put both in the case, lid open",
+  "connect2.tSerial": "Use “Connect earbuds” instead",
   "connect2.tPerms": "Allow nearby devices",
   "connect2.tCase": "Put both in the case, lid open",
   "connect2.tTakeOut": "Take them out and try right away",
-  "connect2.tClose": "Keep them awake and close",
+  "connect2.tClose": "Keep them awake and close by",
   "connect2.tWiden": "Open the full list",
   "connect2.tMacBrowser": "Allow Bluetooth for your browser",
   "connect2.tMacBle": "Try Bluetooth LE",
@@ -129,10 +135,10 @@ export const CONNECT2_EN = {
   // The link dropped while connecting
   "connect2.droppedTitle": "The connection was lost",
   "connect2.droppedSummary":
-    "The connection opened, but it dropped before Studio had read your earbuds.",
+    "The connection opened, but it was lost before Studio had read your earbuds.",
   "connect2.droppedAwake": "Keep the earbuds out of the case and close to this device while Studio connects.",
   "connect2.droppedOtherDevice":
-    "Another phone or computer may be pulling them away. Switch its Bluetooth off for a moment, then try again.",
+    "Another phone or computer may be using them. Switch its Bluetooth off for a moment, then try again.",
   "connect2.droppedCharge":
     "An almost empty battery can end the connection. Charge the earbuds for ten minutes, then try again.",
 
@@ -147,22 +153,23 @@ export const CONNECT2_EN = {
     "It ended the search at once, so there was nothing to choose from. Your earbuds are not the problem.",
   "connect2.iosRefusedTitle": "Bluefy refused the connection",
   "connect2.iosRefusedSummary":
-    "An earlier try on this page ended before the earbuds answered, and Bluefy has refused new ones since. Loading the page again may clear that.",
+    "An earlier try on this page ended before the earbuds answered. Bluefy has refused new ones since. It may help to load the page again.",
   "connect2.iosReload": "Load this page again and try once more.",
   "connect2.iosAllowBluefy":
-    "Check that Bluetooth is on. Then open Bluefy in the Settings app of your iPhone or iPad and allow Bluetooth.",
+    "Check that Bluetooth is on. Then open the Settings app of your iPhone or iPad, choose Bluefy and allow Bluetooth.",
   "connect2.iosRestartBluefy": "Close Bluefy completely, open it again and come back to this page.",
 
   // The Bridge on a Mac
   "connect2.bridgeMissingTitle": "The Bridge is not running yet",
   "connect2.bridgeFoundTitle": "The Bridge is running now",
-  "connect2.bridgeFoundSummary": "Check that your earbuds are connected to this Mac, then connect through it.",
+  "connect2.bridgeFoundSummary":
+    "Check that your earbuds are connected to this Mac, then connect through the Bridge.",
   "connect2.bridgeBlockedTitle": "Your browser blocks the way to the Bridge",
   "connect2.bridgeBlockedSummary":
-    "This page may not reach other apps on this Mac. So Studio can’t tell whether the Bridge is running.",
+    "This page may not use other apps on this Mac, so Studio can’t tell whether the Bridge is running.",
   "connect2.bridgeBlockedStep1": "Press the icon to the left of the address and open the site settings.",
   "connect2.bridgeBlockedStep2":
-    "Allow access to apps on this device. Some versions call it local network access.",
+    "Allow access to apps on this device. Some versions call it “local network access”.",
   "connect2.bridgeBlockedStep3": "Come back here and reload this page.",
   "connect2.bridgeNoBtTitle": "The Bridge can’t use Bluetooth",
   "connect2.bridgeNoBtSummary":
@@ -175,8 +182,9 @@ export const CONNECT2_EN = {
 
   // Shown under Technical details
   "connect2.errNotSecure": "Studio can only connect on a secure page. Open it with https in the address.",
-  "connect2.errNoSerial": "This browser has no Web Serial.",
-  "connect2.errNoBluetooth": "This browser has no Web Bluetooth. In Brave it has to be switched on first: {flag}",
+  "connect2.errNoSerial": "This browser cannot open a serial connection (Web Serial).",
+  "connect2.errNoBluetooth":
+    "This browser has no Web Bluetooth. In Brave you have to switch it on first: {flag}",
   "connect2.errPortOpen": "The browser could not open the Bluetooth port: {error} (service: {service})",
   "connect2.errHandshake": "None of the four chip families answered.\n{details}",
   "connect2.errLinkLost": "The Bluetooth connection was lost.",
@@ -189,10 +197,11 @@ export const CONNECT2_EN = {
   "connect2.errBleDropped": "The Bluetooth LE connection was lost while it was being set up.",
   "connect2.errBleTimeout": "The earbuds did not answer within {seconds} seconds.",
   "connect2.errBleListClosed": "The device list closed without a usable device (Bluefy code {code}).",
-  "connect2.errNoGatt": "The device you picked has no Bluetooth LE services.",
+  "connect2.errNoGatt": "The device you picked does not offer a Bluetooth LE connection.",
   "connect2.errBleInUse": "This Bluetooth LE device is already in use.",
   "connect2.errBleConnect": "The Bluetooth LE connection failed: {error}",
-  "connect2.errBleNoService": "The device you picked has no control service Studio knows: {error}",
+  "connect2.errBleNoService":
+    "The device you picked does not offer a connection Studio knows: {error}",
   "connect2.errBleWrite":
     "Bluetooth LE did not accept the data (code {code}). Close other apps that use the earbuds, then connect again.",
   "connect2.errBattery": "Studio could not read the battery",

@@ -700,7 +700,7 @@ describe("a link nobody can read", () => {
     const code = encodeSound({ name: "Evening", bands: createDefaultBands([2, 1, 0, 0, 0, 0, 0, 0, 0, 0]), onTop: true, madeOn: null });
     await page.evaluate((hash) => (window.location.hash = hash), `eq=${code.slice(0, -6)}`);
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("heading", { name: "This sound can't be opened" }).waitFor();
+    await dialog.getByRole("heading", { name: "This sound can’t be opened" }).waitFor();
     await dialog.getByRole("button", { name: "Close" }).last().click();
     expect(await card(page).getByRole("heading").first().textContent()).toBe("Balanced");
     expect(errors).toEqual([]);

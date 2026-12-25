@@ -239,14 +239,14 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.doneUnconfirmed.both": "更新已写入两只耳机并通过校验，但重启未得到确认。请重新连接并检查版本。",
 
   // Huilian earbuds: why an update did not start or stopped
-  "flash.hl.partway.left": "更新中途停止。在更新完成之前，左耳可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.partway.right": "更新中途停止。在更新完成之前，右耳可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.partway.connected": "更新中途停止。在更新完成之前，已连接的耳机可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.partway.both": "更新中途停止。在更新完成之前，耳机可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.checkFailed.left": "左耳上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.checkFailed.right": "右耳上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.checkFailed.connected": "已连接的耳机上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
-  "flash.hl.checkFailed.both": "耳机上的内容未通过校验。在更新完成之前，耳机可能无法正常启动。请不要将耳机放回充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.partway.left": "更新中途停止。在更新完成之前，左耳可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.partway.right": "更新中途停止。在更新完成之前，右耳可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.partway.connected": "更新中途停止。在更新完成之前，已连接的耳机可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.partway.both": "更新中途停止。在更新完成之前，耳机可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.checkFailed.left": "左耳上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.checkFailed.right": "右耳上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.checkFailed.connected": "已连接的耳机上的内容未通过校验。在更新完成之前，它可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
+  "flash.hl.checkFailed.both": "耳机上的内容未通过校验。在更新完成之前，耳机可能无法正常启动。请不要将耳机放入充电盒，重新连接后再次安装同一个文件。",
   "flash.hl.notRestarted.left": "更新已写入左耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
   "flash.hl.notRestarted.right": "更新已写入右耳并通过校验，但 Studio 无法重启它。请将它放入充电盒并合上盒盖 5 秒，然后重新连接并检查版本。",
   "flash.hl.notRestarted.connected":
@@ -265,7 +265,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.layout.ok": "耳机的存储布局与此文件相符。",
   "flash.hl.layout.other": "此文件适用于存储布局不同的耳机，安装后会导致你的耳机无法使用。请选择适合你型号的版本。",
   "flash.hl.layoutUnreadable":
-    "Studio 无法读取耳机的存储布局，因此无法确认此文件是否合适。没有写入任何内容。请不要将耳机放回充电盒，重新连接后重试。如果问题持续出现，请发送问题报告。",
+    "Studio 无法读取耳机的存储布局，因此无法确认此文件是否合适。没有写入任何内容。请不要将耳机放入充电盒，重新连接后重试。如果问题持续出现，请发送问题报告。",
   "flash.hl.model.ok": "此文件适用于你的型号（{model}）。",
   "flash.hl.chip.ok": "此文件适用于你耳机中的芯片（{chip}）。",
   "flash.hl.chip.notReported": "此文件适用于 {chip} 芯片。你的耳机没有报告所用的芯片。",

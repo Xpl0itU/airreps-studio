@@ -103,7 +103,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.keepOwnHelp": "把你的调整叠加在原厂调音（灰线）上。关闭后从零开始。",
   "sound.keepOwnOff": "你的曲线会取代原厂调音。打开后改为叠加在原厂调音上。",
   "sound.ownUnreadable": "Studio 读不到这副耳机的原厂声音。你的曲线会取代它，而不是叠加在上面。",
-  "sound.temporaryOnly": "这副耳机不能保存曲线。你的曲线会保留到耳机放回充电盒为止。",
+  "sound.temporaryOnly": "这副耳机不能保存曲线。你的曲线会保留到耳机放入充电盒为止。",
 
   // 操作栏
   "sound.actions": "试听和保存",
@@ -151,11 +151,11 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.savedOnlyLeft": "只保存到了左耳机",
   "sound.savedOnlyRight": "只保存到了右耳机",
   "sound.savedOnlyOne": "只保存到了一只耳机",
-  "sound.onlyOnBody": "请把两只耳机都从充电盒取出，再把“{name}”保存到槽位 {n}。",
+  "sound.onlyOnBody": "请将两只耳机从充电盒中取出，再把“{name}”保存到槽位 {n}。",
   "sound.savedNotPlaying": "已保存到槽位 {n}，但仍在播放另一个声音",
   "sound.savedUnchecked": "已保存到槽位 {n}，但 Studio 无法确认现在播放的是什么",
   "sound.savedNotPlayingBody": "在“保存在耳机上”里点按槽位 {n}，即可播放“{name}”。",
-  "sound.errSaveRefused": "耳机拒绝保存这个声音。请把耳机放回充电盒，再取出后重试。",
+  "sound.errSaveRefused": "耳机拒绝保存这个声音。请把耳机放入充电盒，再取出后重试。",
   "sound.errSaveBusy": "正在保存另一个声音。请等它完成后重试。",
   "sound.errListUnread": "Studio 读不到耳机上的声音列表，因此没有保存任何内容，耳机里原有的声音不变。请重试，或先重新连接。",
   "sound.errNoAudio": "这个浏览器无法为 Studio 播放声音。",

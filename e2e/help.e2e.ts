@@ -125,7 +125,7 @@ describe("goals", () => {
     const note = page.getByTestId("goal-note");
     await expect.poll(() => note.evaluate((el) => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Dismiss");
+    expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Hide");
     await page.keyboard.press("Tab");
     expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Connect earbuds");
     await close();

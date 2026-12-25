@@ -33,8 +33,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.iphoneConnection.title": "从 iPhone 或 iPad 连接经常失败",
   "reports2.known.iphoneConnection.body": "很多用户在 Bluefy 中遇到这个问题，我们仍在查找原因。",
-  "reports2.known.iphoneConnection.caseFirst":
-    "把两只耳机都放进充电盒，保持盒盖打开，然后立即连接。有一位用户这样做后可以连接。",
+  "reports2.known.iphoneConnection.caseFirst": "把两只耳机都放入充电盒，保持盒盖打开，然后立即连接。有一位用户这样做后可以连接。",
 
   "reports2.known.browser.title": "这个浏览器无法连接耳机",
   "reports2.known.browser.body": "Firefox、Safari 和其他一些浏览器没有 Studio 可用的蓝牙连接方式。",
@@ -55,7 +54,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
     "打开“系统设置”中的“蓝牙”，在那里连接耳机，状态需显示为“已连接”。",
 
   "reports2.known.bridgeSilent.body": "Bridge 已连上你的耳机，但 Studio 没有收到能识别的回应。",
-  "reports2.known.bridgeSilent.takeOut": "把两只耳机都从充电盒中取出，然后重新连接。",
+  "reports2.known.bridgeSilent.takeOut": "请将两只耳机从充电盒中取出，然后重新连接。",
 
   "reports2.known.mac.title": "在 Mac 上，请通过 Bridge 连接",
   "reports2.known.mac.body":
@@ -77,8 +76,8 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.oneEarbud.title": "只有一只耳机在回应",
   "reports2.known.oneEarbud.body": "更新固件和许多设置都需要两只耳机。Studio 目前联系不上另一只。",
-  "reports2.known.oneEarbud.takeOut": "把两只耳机都从充电盒中取出，稍等片刻，Studio 会分别显示两只的电量。",
-  "reports2.known.oneEarbud.case": "仍然只有一只？把两只都放进充电盒，合上盒盖 10 秒，然后重新取出。",
+  "reports2.known.oneEarbud.takeOut": "请将两只耳机从充电盒中取出，稍等片刻，Studio 会分别显示两只的电量。",
+  "reports2.known.oneEarbud.case": "仍然只有一只？把两只都放入充电盒，合上盒盖 10 秒，然后重新取出。",
   "reports2.known.oneEarbud.lost": "另一只丢失或损坏了？那么 Studio 无法为这一只更新固件。",
 
   "reports2.known.refused.title": "是你的 iPhone 连接不上吗？",

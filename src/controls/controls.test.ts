@@ -374,7 +374,7 @@ describe("search with other names", () => {
       ["Smart EMP", "switching"],
       ["iOS Connect Popup", "popup"],
       ["Settings Backup & Restore", "identity"],
-      ["Find my earbuds", "home"],
+      ["Find My Buds", "home"],
     ]) {
       expect(found(name, "en"), name).toContain(id);
     }

@@ -12,7 +12,7 @@ interface FindingView {
   noTips?: MessageKey;
 }
 
-/** The texts of each verdict. `{earbud}` is "left earbud", `{where}` is "left". */
+/** The texts of each verdict. `{earbud}` is "Left earbud" and stands in front of a colon, `{where}` is "left". */
 const FINDING_VIEW: Record<FindingId, FindingView> = {
   "spatial-fixed": { title: "check.f.spatial", body: "check.f.spatialBody" },
   "noise-off": { title: "check.f.noiseOff", body: "check.f.noiseOffBody" },

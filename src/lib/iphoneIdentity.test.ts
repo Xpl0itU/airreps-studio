@@ -681,7 +681,7 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
         { project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" },
         FAST,
       ),
-    ).rejects.toThrow(/Both earbuds must be connected/i);
+    ).rejects.toThrow(/Both earbuds have to be connected/i);
 
     for (const [missingKey, version] of [
       [0xfb19, "v1.5.0"],
