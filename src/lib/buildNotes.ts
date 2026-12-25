@@ -96,17 +96,17 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t4-tester": {
     notes:
-      "Test build of the next ULTRA: v1.8.0 Test 2, which runs on the earbuds of two owners, plus two changes. The volume should follow on an Apple TV, and Voice Memos and Messages should record from the first second, in call quality. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 2, ULTRA v1.7.0 or the official firmware.",
+      "Test build of the next ULTRA: v1.8.0 Test 2, which runs on the earbuds of two owners, plus two changes. It runs on one owner's earbuds, and their Apple TV's volume control works. Each start there begins with a short moment at full volume, and the connection dropped briefly now and then, so Test 2 is the calmer choice if you have no Apple TV. Voice Memos and Messages should record from the first second, in call quality. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 2, ULTRA v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 Test 2",
-      "Volume control on an Apple TV (untested)",
+      "Volume control on an Apple TV (works for one owner)",
       "Recording in Voice Memos and Messages (untested)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
-          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. An Apple TV 4K (3rd generation) introduces itself differently than we thought, so Test 2 didn't recognise it. This build does, and follows its volume. It can only make the sound quieter, never louder. iPhone, iPad and Mac behave as before.",
+          "Apple TV: in Apple mode the earbuds play an Apple TV at full volume and expect it to lower the sound itself, which it doesn't. An Apple TV 4K (3rd generation) introduces itself differently than we thought, so Test 2 didn't recognise it. This build does, and follows its volume. It can only make the sound quieter, never louder. iPhone, iPad and Mac behave as before. One owner confirmed it on 25 December 2026. For them, almost every start begins with a short burst at full volume and then goes to about 80 %. The next test build should fix that.",
           "Recording: the earbuds told the iPhone that they have Apple's high-quality microphone, and then didn't answer when it asked for it. Messages waited 5 seconds, and Voice Memos recorded nothing. They no longer promise it, so both should record at once, in call quality. This has not been tried on an iPhone yet.",
           "For the log only: when you switch Conversation Awareness in Studio, the earbuds also report how they sit in the ear and the strongest head movement since the last time. This build changes nothing about nodding. It helps us find out why it works differently from pair to pair.",
         ],
@@ -122,7 +122,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         items: [
           "Both earbuds show ULTRA.v1.8T4 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
           "Recording: record 10 seconds in Voice Memos and a voice message in Messages. Is your voice there from the first second? If not, forget the earbuds on the iPhone, pair them again and try once more. Tell us which of the two helped, and whether a call and a WhatsApp voice message are as good as before.",
-          "Apple TV: set its volume low first, play something, then change the volume. Does the sound follow? If it is too quiet, turn the Apple TV up.",
+          "Apple TV: start playing before you put the earbuds in, because the first moment can be at full volume. Then change the volume. Does the sound follow?",
           "iPhone and Mac: is the volume as before?",
           "Nodding, if you like: connect Studio and open Head Gestures on the iPhone. Wear one earbud, leave the other in the case, and sit still for 3 seconds. Nod ten times, then switch Conversation Awareness in Studio. Do the same with ten shakes. Then press Send your result and say how many counted and how you wear the earbuds.",
         ],
@@ -130,7 +130,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "Stop and go back if",
         items: [
-          "an earbud restarts or doesn't start, anything plays louder than before, a call loses the microphone, or a device no longer connects.",
+          "an earbud restarts or doesn't start, the connection drops more often than with your last version, anything other than an Apple TV plays louder than before, a call loses the microphone, or a device no longer connects.",
         ],
       },
     ],
