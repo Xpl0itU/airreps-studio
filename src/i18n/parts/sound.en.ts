@@ -340,6 +340,7 @@ export const SOUND_EN = {
     "You hear quiet beeps in each ear. Studio then lifts the tones you hear a little less, on top of any sound you pick.",
   "sound.hearing.connectFirst": "Connect your earbuds first. The result belongs to the pair you hear it with.",
   "sound.hearing.notKept": "These earbuds have no address or serial number Studio can use, so the result lasts until you disconnect.",
+  "sound.hearing.notStored": "Your browser did not save the result, so it lasts until you close this page.",
   "sound.hearing.start": "Start the test",
   "sound.hearing.again": "Test again",
   "sound.hearing.volumeTitle": "Set the volume first",

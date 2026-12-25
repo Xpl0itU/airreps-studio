@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDefaultBands } from "../lib/peq";
 import type { YfySession } from "../session";
-import { closeSessions, fakeStorage, yfySession } from "../testing/soundSessions";
+import { closeSessions, fakeStorage, yfySession, type FakeStorage } from "../testing/soundSessions";
 import { forgetPairsForTest, fromBase64, pairMemory, readPairMemory, rememberPair, rememberSlot, toBase64, type KeptSlot } from "./pairMemory";
 
 const kept = (sig: string): KeptSlot => ({ sig, name: "Evening", bands: createDefaultBands([2]), base: 0xe410, coefs: toBase64(new Uint8Array([1, 2, 255])) });
 const EMPTY = { slots: {}, base: null, oneSided: {}, trial: null };
 
-let stored: Map<string, string>;
+let stored: FakeStorage;
 beforeEach(() => {
   stored = fakeStorage(vi.stubGlobal);
   forgetPairsForTest();
@@ -37,6 +37,20 @@ describe("names and copies of the slots", () => {
     rememberSlot(session, 1, kept("a"));
     expect(pairMemory(session).slots[1]).toEqual(kept("a"));
     expect(stored.size).toBe(0);
+  });
+
+  it("last until the page is closed when the browser stores nothing", async () => {
+    const session = await real("TESTPAIR0005");
+    stored.refuses = true;
+    rememberSlot(session, 1, kept("a"));
+    rememberSlot(session, 2, kept("b"));
+    expect(pairMemory(session).slots).toEqual({ 1: kept("a"), 2: kept("b") });
+    expect(stored.size).toBe(0);
+    // They are stored with the next change, once that is possible.
+    stored.refuses = false;
+    rememberSlot(session, 3, kept("c"));
+    forgetPairsForTest();
+    expect(Object.keys(pairMemory(session).slots)).toEqual(["1", "2", "3"]);
   });
 
   it("leave the others alone when one is forgotten", async () => {

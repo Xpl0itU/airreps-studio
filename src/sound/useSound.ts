@@ -289,7 +289,7 @@ export function useSound() {
     const less = reduceBoost(draftBands(draft), tuned, wanted.base);
     settleDraft({ bands: less.bands, tone: NO_TONE });
     if (!tuned || less.amount === tuned.amount) return;
-    tuning?.set({ ...tuned, amount: less.amount });
+    tuning?.adjust({ amount: less.amount });
     say("info", "sound.hearingLowered", "sound.hearingLoweredBody", { percent: Math.round(less.amount * 100) });
   };
 

@@ -325,6 +325,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.hearing.intro": "你会在每只耳朵里听到轻微的提示音。之后 Studio 会提升你听得较弱的音调，并叠加在你选择的任何声音上。",
   "sound.hearing.connectFirst": "请先连接耳机。测试结果只属于你测试时所用的这副耳机。",
   "sound.hearing.notKept": "这副耳机没有 Studio 能用的地址或序列号，所以结果只保留到断开连接为止。",
+  "sound.hearing.notStored": "浏览器没有保存结果，关闭此页面后就会丢失。",
   "sound.hearing.start": "开始测试",
   "sound.hearing.again": "重新测试",
   "sound.hearing.volumeTitle": "先调好音量",

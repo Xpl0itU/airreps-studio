@@ -7,10 +7,9 @@ import { cleanSoundName } from "../lib/eqShare";
 import type { EqBand } from "../lib/peq";
 import type { YfySession } from "../session";
 import type { SoundSource } from "./draft";
-import { readStore, writeStore } from "../util";
 import { gallerySound } from "./gallery";
 import { asRecord, parseJson, readBands } from "./storedBands";
-import { createStore } from "./store";
+import { createKeptStore, createStore, type KeptStore } from "./store";
 
 export type Slot = 1 | 2 | 3 | 4;
 export const SLOTS: readonly Slot[] = [1, 2, 3, 4];
@@ -97,31 +96,28 @@ export function readPairMemory(text: string | null): PairMemory {
   };
 }
 
-const loaded = new Map<string, PairMemory>();
-const version = createStore(() => 0);
+const memories = new Map<string, KeptStore<PairMemory>>();
+const nobody = createStore(() => EMPTY);
 
 /**
  * Without an address or serial the memory lasts for this connection. The same goes for the
  * demo, whose earbuds are factory-new on every visit.
  */
-function keyOf(s: YfySession): { key: string; stored: boolean } {
-  const device = s.kind === "demo" ? null : stableDeviceKey(s);
-  return device ? { key: device, stored: true } : { key: `session-${s.id}`, stored: false };
-}
+const lastingKey = (s: YfySession) => (s.kind === "demo" ? null : stableDeviceKey(s));
 
-export function pairMemory(s: YfySession): PairMemory {
-  const { key, stored } = keyOf(s);
-  let memory = loaded.get(key);
-  if (!memory) loaded.set(key, (memory = stored ? readPairMemory(readStore(PREFIX + key)) : EMPTY));
+function memoryOf(s: YfySession): KeptStore<PairMemory> {
+  const key = lastingKey(s) ?? `session-${s.id}`;
+  const memory = memories.get(key) ?? createKeptStore(PREFIX + key, readPairMemory);
+  memories.set(key, memory);
   return memory;
 }
 
+export const pairMemory = (s: YfySession): PairMemory => memoryOf(s).get();
+
 export function rememberPair(s: YfySession, patch: Partial<PairMemory>): void {
-  const { key, stored } = keyOf(s);
-  const next = { ...pairMemory(s), ...patch };
-  loaded.set(key, next);
-  if (stored) writeStore(PREFIX + key, JSON.stringify(next));
-  version.set(version.get() + 1);
+  const memory = memoryOf(s);
+  const next = { ...memory.get(), ...patch };
+  if (lastingKey(s) === null || !memory.set(next)) memory.hold(next);
 }
 
 export function rememberSlot(s: YfySession, slot: Slot, kept: KeptSlot | null): void {
@@ -136,9 +132,6 @@ export function rememberSide(s: YfySession, slot: Slot, side: Side | null): void
 }
 
 /** Re-renders when anything about the pair's memory changes. */
-export function usePairMemory(s: YfySession | null): PairMemory {
-  version.use();
-  return s ? pairMemory(s) : EMPTY;
-}
+export const usePairMemory = (s: YfySession | null): PairMemory => (s ? memoryOf(s) : nobody).use();
 
-export const forgetPairsForTest = () => loaded.clear();
+export const forgetPairsForTest = () => memories.clear();

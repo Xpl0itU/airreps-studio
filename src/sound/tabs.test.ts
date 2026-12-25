@@ -1,9 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDefaultBands } from "../lib/peq";
-import { fakeStorage } from "../testing/soundSessions";
+import { emptyThresholds, thresholdsToCurve, type StoredTuning } from "../lib/personalTuning";
+import { closeSessions, fakeStorage, yfySession } from "../testing/soundSessions";
+import type { YfySession } from "../session";
 import { createKeptStore } from "./store";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(async () => {
+  vi.unstubAllGlobals();
+  await closeSessions();
+});
 
 /** Studio open twice: what it stores is shared, what it remembers is not. */
 async function twoTabs<T>(open: () => Promise<T>): Promise<[T, T]> {
@@ -50,6 +55,32 @@ describe("two open tabs", () => {
     a.keepSetup(setup("Night"));
     b.removeSetup(b.mySetups.get().at(-1)!.id);
     for (const { mySetups } of [a, b]) expect(names(mySetups.get())).toEqual(["Night", "From a friend"]);
+  });
+
+  it("keep what the other one noted about the sounds of a pair", async () => {
+    const [a, b] = await twoTabs(() => import("./pairMemory"));
+    const { session } = await yfySession();
+    const real: YfySession = { ...session, kind: "webserial", info: { ...session.info, serial: "TESTPAIR0004" } };
+    const sound = (name: string) => ({ sig: name, name, bands: null, base: null, coefs: "AQL/" });
+    a.rememberSlot(real, 1, sound("Evening"));
+    b.rememberSlot(real, 2, sound("Morning"));
+    a.rememberSide(real, 3, "left");
+    expect(b.pairMemory(real)).toMatchObject({
+      slots: { 1: { name: "Evening" }, 2: { name: "Morning" } },
+      oneSided: { 3: "left" },
+    });
+  });
+
+  it("know the hearing test that was done in the other one", async () => {
+    const [a, b] = await twoTabs(() => import("./tuning"));
+    const heard = (measuredAt: number): StoredTuning => {
+      const thresholds = emptyThresholds();
+      return { v: 1, measuredAt, thresholds, curve: thresholdsToCurve(thresholds), enabled: true, amount: 1 };
+    };
+    a.resultFor("pair").set(heard(1));
+    expect(b.resultFor("pair").get()).toEqual(heard(1));
+    b.resultFor("pair").set(heard(2));
+    expect(a.resultFor("pair").get()?.measuredAt).toBe(2);
   });
 });
 
