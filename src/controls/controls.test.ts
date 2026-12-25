@@ -182,7 +182,7 @@ describe("the list of settings", () => {
       const settings = { ...session.settings, doubleTapR: session.settings.doubleTapL, pressL: code, pressR: code };
       const { control } = get(list({ ...session, settings }), "gestures");
       const { body } = control as { body: ReactElement };
-      return renderToStaticMarkup(createElement(I18nProvider, { initialLocale: "en" }, body));
+      return renderToStaticMarkup(createElement(I18nProvider, { initialLocale: "en", children: body }));
     };
     expect(html(9)).toContain("Custom (9)");
     expect(html(9)).not.toContain(translate("en", "controls2.gesture.differ"));

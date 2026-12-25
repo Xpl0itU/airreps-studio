@@ -5,7 +5,7 @@ import { canRepairAppleModeOn } from "../lib/iphoneIdentity";
 import type { Session } from "../session";
 
 /** Everything Studio may ask for attention for, the most important first. */
-export const ATTENTION_ORDER = [
+const ATTENTION_ORDER = [
   "unfinishedUpdate",
   "differentFirmware",
   "settingsReset",

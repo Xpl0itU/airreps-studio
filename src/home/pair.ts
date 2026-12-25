@@ -4,7 +4,7 @@ import type { BatteryPoint } from "../lib/batteryHistory";
 import type { Session } from "../session";
 
 /** At this level or below, a part that is not charging counts as low. */
-export const LOW_BATTERY_PERCENT = 20;
+const LOW_BATTERY_PERCENT = 20;
 
 type Charging = Record<"left" | "right" | "case", boolean | null>;
 
