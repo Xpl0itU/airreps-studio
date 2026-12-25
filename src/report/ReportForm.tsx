@@ -194,6 +194,7 @@ export function ReportForm({
       if (request?.source === "tester-result") clearTesterResult();
       if (answers) markAnswered(answers);
       const remembered = statusKey !== null && rememberReport({ id, key: statusKey, category });
+      request?.onSent?.(id);
       onSent({ id, category, remembered, dropped, dumpError });
       return;
     }

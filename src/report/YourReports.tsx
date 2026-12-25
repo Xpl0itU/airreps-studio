@@ -123,7 +123,6 @@ export function YourReports() {
   const [check, setCheck] = useState<"running" | "done" | "failed">("running");
 
   useEffect(() => {
-    listRef.current?.focus({ preventScroll: true });
     let gone = false;
     void checkMyReports(REPORT_ENDPOINT).then((ok) => {
       if (!gone) setCheck(ok ? "done" : "failed");

@@ -33,7 +33,7 @@ export function ReportHost() {
   }, []);
   return (
     <LazyDialog open={ui.open} onClose={closeReport}>
-      {ui.open && <ReportPanel key={ui.nonce} request={ui.request} />}
+      {ui.open && <ReportPanel key={ui.nonce} request={ui.request} start={ui.view} />}
     </LazyDialog>
   );
 }

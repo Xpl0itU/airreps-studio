@@ -31,8 +31,9 @@ describe("what is sent along", () => {
     const html = closedView({ identityCheck, maxLayout });
     expect(html).toContain("which details are stored and how long each is");
     expect(html).toContain("also its first bytes");
-    expect(closedView({}, { source: "sound-check", message: "left: sounds missing" })).toContain(
-      "The result for each earbud",
-    );
+    const soundCheck = (source: string) => closedView({}, { source, message: "from the check" });
+    expect(soundCheck("sound-check")).toContain("The result for each earbud");
+    // It ended early and has no result.
+    expect(soundCheck("sound-check-failed")).not.toContain("The result for each earbud");
   });
 });

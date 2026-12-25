@@ -35,7 +35,7 @@ export const REPORT_EN = {
   "report.contactLabel": "How can we reach you?",
   "report.optional": "Optional",
   "report.contactPlaceholder": "GitHub, Discord or Reddit name",
-  "report.contactHint": "Only if you want a reply. Leave it empty to stay anonymous.",
+  "report.contactHint": "Only if you want a personal message. Leave it empty to stay anonymous.",
 
   "report.includedTitle": "Sent with your report",
   "report.includedHint":
@@ -101,7 +101,7 @@ export const REPORT_EN = {
   "report.copyId": "Copy ID",
   "report.idCopied": "Copied",
   "report.sentNoReply":
-    "We can’t reply inside Studio. If you left a username, we may message you there.",
+    "A personal message needs a username. If you left one, we may write to you there.",
   "report.sentKept": "Kept privately for {days} days",
   "report.done": "Done",
   "report.another": "Report something else",
