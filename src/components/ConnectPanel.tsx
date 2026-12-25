@@ -22,6 +22,7 @@ import { defaultBleScan } from "../connect/useConnection";
 import type { KnownEarbuds } from "../connect/known";
 import { useMainRoute } from "../connect/useMainRoute";
 import { useReconnectLine } from "../connect/useReconnectLine";
+import { useKeepOutOfCase } from "../firmware/pausedUpdate";
 import { GoalNote } from "../help/GoalNote";
 import { StartGoals } from "../help/StartGoals";
 import { useI18n, type MessageKey } from "../i18n";
@@ -115,6 +116,7 @@ function BeforeYouConnect() {
 function FindingHelp({ fresh, failed }: { fresh: MainRoute; failed: boolean }) {
   const { host, support, bleSupport, isMacOs, connect, connecting, connectPaused } = useSession();
   const { t } = useI18n();
+  const keepOutOfCase = useKeepOutOfCase();
   const busy = connecting !== null || connectPaused;
   const overBle = !support.supported;
   // The same steps a dismissed picker would show here. A Mac has its own way, the Bridge.
@@ -128,6 +130,7 @@ function FindingHelp({ fresh, failed }: { fresh: MainRoute; failed: boolean }) {
           serialSupported: support.supported,
           bleSupported: bleSupport.supported,
           bridgeRunning: false,
+          keepOutOfCase,
         }).steps
       : [];
   const ways: Array<{ label: MessageKey; go(): Promise<unknown> }> = [];

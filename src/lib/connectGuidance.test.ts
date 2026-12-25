@@ -758,6 +758,25 @@ describe("connectFailureReportText", () => {
   });
 });
 
+describe("connectGuidance after an update that was cut off", () => {
+  it("never sends a half-written earbud into the case, and still has something to try", () => {
+    const into = /\bin the case\b|charge the earbuds/i;
+    let left = 0;
+    for (const os of ["macos", "windows", "linux", "android", "ios"] as const) {
+      for (const transport of ["webserial", "webbluetooth", "bridge"] as const) {
+        for (const reason of ["link-dropped", "ble-connect", "picker-dismissed", "handshake", "earbuds-away", "port-open"] as const) {
+          const steps = (keepOutOfCase: boolean) =>
+            guide({ os, transport, reason, keepOutOfCase }).steps.filter((k) => into.test(MESSAGES.en[k]));
+          left += steps(false).length;
+          expect(steps(true), `${os} ${transport} ${reason}`).toEqual([]);
+          expect(guide({ os, transport, reason, keepOutOfCase: true }).steps.length).toBeGreaterThan(0);
+        }
+      }
+    }
+    expect(left).toBeGreaterThan(10);
+  });
+});
+
 describe("connectGuidance coverage", () => {
   const oses: HostOs[] = ["macos", "windows", "linux", "chromeos", "android", "ios", "unknown"];
   const transports: ConnectTransport[] = ["webserial", "webbluetooth", "bridge"];

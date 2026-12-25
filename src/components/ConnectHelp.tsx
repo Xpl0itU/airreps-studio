@@ -7,6 +7,7 @@ import { helperCard, listWasOpen, offerOtherDevice, type HelperCard } from "../c
 import { useJournal } from "../connect/journal";
 import { OtherDevice } from "../connect/OtherDevice";
 import { useConnectAction } from "../connect/useConnectAction";
+import { useKeepOutOfCase } from "../firmware/pausedUpdate";
 import { useFlashRun } from "../firmware/run";
 import { useHalfDone } from "../firmware/secondEarbud";
 import { afterArrival } from "../help/page";
@@ -148,6 +149,7 @@ export function ConnectFailureView({
   const journal = useJournal();
   const run = useFlashRun();
   const halfDone = useHalfDone();
+  const keepOutOfCase = useKeepOutOfCase();
   const { transport, reason } = connectFailure;
   const guidance = connectGuidance({
     os: host.os,
@@ -162,6 +164,7 @@ export function ConnectFailureView({
     serialTbOnly: connectFailure.serialTbOnly,
     knownEntry: connectFailure.knownEntry,
     bridgeOther: connectFailure.bridgeOther !== undefined,
+    keepOutOfCase,
   });
   const card: HelperCard | null =
     transport === "demo"
