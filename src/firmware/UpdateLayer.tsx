@@ -18,6 +18,7 @@ import { hideRun, type FlashRun } from "./run";
 export function UpdateLayer({
   run,
   session,
+  reading,
   onAgain,
   onAnyway,
   onOtherVersion,
@@ -28,6 +29,8 @@ export function UpdateLayer({
 }: {
   run: FlashRun;
   session: Session | null;
+  /** The earbuds are connected again, and what they run is not known yet. */
+  reading: boolean;
   /** Back to the checks, with the same file. */
   onAgain: () => void;
   onAnyway: () => void;
@@ -70,7 +73,7 @@ export function UpdateLayer({
           {phase === "writing" ? (
             <InstallingScreen run={run} />
           ) : phase === "restarting" ? (
-            <RestartScreen run={run} onLeave={hideRun} />
+            <RestartScreen run={run} reading={reading} onLeave={hideRun} />
           ) : phase === "failed" ? (
             <FailedScreen
               run={run}

@@ -276,6 +276,17 @@ describe("the picture of the earbuds", () => {
     expect(fillOf(run())).toEqual({ first: 0.5, second: 0 });
     expect(earbudParts(run())?.[1].status).toBe("fw.install.next");
   });
+
+  it("does not take an earbud for the left one because it does not say which one it is", () => {
+    const device = { ...start().device, units: "one-by-one" } as const;
+    const unnamed = beginRun(start({ family: "huilian", device }));
+    unnamed.report({ step: STEP.copy, percent: 50, done: 5, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 0.5, second: 0.5 });
+    expect(earbudParts(run())).toBeNull();
+    // It has not answered yet, but the left one is done.
+    beginRun(start({ family: "huilian", device, otherSideDone: "left" }));
+    expect(fillOf(run())).toEqual({ first: 1, second: 0 });
+  });
 });
 
 describe("time left", () => {

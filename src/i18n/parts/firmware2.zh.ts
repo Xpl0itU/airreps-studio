@@ -211,6 +211,10 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.check.batteryOneMissing":
     "{levels}。Studio 需要读到两只耳机的电量，且都不低于 {min}%。请将两只耳机都从充电盒取出。",
   "fw.check.batteryLow": "{levels}。请先充电至 {min}% 以上。",
+  "fw.check.batteryFinish":
+    "{levels}。完成更新至少需要 {min}% 的电量。耳机只能在充电盒中充电，而更新被中断的那只放回去之后可能无法再启动。如果你给它们充电，充好后请将两只都取出，重新连接并完成更新。如果那只耳机不再响应，请发送问题报告。",
+  "fw.check.batteryOther":
+    "{levels}。之前有一次更新中断了，但当前连接的耳机似乎不是等待继续更新的那只。更新这只耳机至少需要 {min}% 的电量。如果想先完成另一只，请将这只放入充电盒，只留另一只在外面，然后重新连接。",
   "fw.oneBud.why": "为什么无法继续？",
   "fw.oneBud.interrupted": "这次尝试没有写入任何内容。之前有一次更新中断了，请重新连接两只耳机并继续完成。",
   "fw.oneBud.asleep":
@@ -248,7 +252,10 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.huilian.keepTuningHelp": "它是出厂时为你的耳机单独测定的。如果不保留，耳机会使用文件中的校准。",
   "fw.huilian.tuningLostTitle": "无法读取这只耳机的声音校准",
   "fw.huilian.tuningLost":
-    "之前的更新中断了，耳机在这种状态下无法提供自己的校准。完成更新后，耳机会恢复工作，并使用文件中的校准。",
+    "之前的更新中断了，耳机在这种状态下无法提供自己的校准，而此浏览器中也没有保存副本。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。在这里完成更新后，耳机会恢复工作，并使用文件中的校准。",
+  "fw.huilian.tuningUnsure":
+    "之前的更新中断了，耳机在这种状态下无法提供自己的校准。此浏览器中保存了一份声音校准，但无法确定它是否来自这只耳机，因此 Studio 不会使用它。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。在这里完成更新后，耳机会恢复工作，并使用文件中的校准。",
+  "fw.huilian.onlyAsked": "已连接的耳机仍在等待更新，因为 Studio 向它发出了更新指令，但之后没有写入任何内容。放入充电盒几秒钟即可让它重启。",
   "fw.huilian.tuningNotThere": "Studio 在这副耳机上没有找到自带的声音校准，将使用文件中的校准。",
   "fw.huilian.dropTuning": "我了解：由于已无法读取这只耳机自己的声音校准，它将使用文件中的校准。",
   "fw.bluetrum.notAsked": "Studio 尚未询问耳机。",
@@ -292,6 +299,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.restart.unconfirmed": "{name} 已发送，但耳机没有确认重启。请重新连接，查看正在运行的版本。",
   "fw.restart.nextLeft": "右耳机已完成更新。请重新连接，继续更新左耳机。",
   "fw.restart.nextRight": "左耳机已完成更新。请重新连接，继续更新右耳机。",
+  "fw.restart.nextOther": "一只耳机已完成更新。请重新连接，继续更新另一只。",
   "fw.restart.caseIn": "将两只耳机放入充电盒，合上盖子 5 秒。",
   "fw.restart.caseOut": "再将它们取出。",
   "fw.restart.thenConnect": "重新连接。",
@@ -305,7 +313,6 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.paused.sentBody": "请重新连接，查看更新是否生效。",
   "fw.paused.help": "查看详情",
   "fw.paused.failedBody": "{name} 尚未安装。你可以从这里继续。",
-  "fw.paused.partlyWritten": "在更新完成之前，这只耳机可能无法使用。请将两只耳机放在充电盒外，并再次安装同一版本。",
 
   "fw.receipt.finished": "更新完成",
   "fw.receipt.confirmed": "你的耳机正在运行 {name}。",
@@ -346,13 +353,20 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.second.rightBody": "左耳机已安装 {name}。现在右耳机也需要安装相同版本。",
   "fw.second.left": "更新左耳机",
   "fw.second.right": "更新右耳机",
+  "fw.second.otherBody":
+    "一只耳机已安装 {name}。现在另一只也需要安装相同版本。这副耳机不会说明当前连接的是哪一只，请确认连接的是另一只。",
+  "fw.second.other": "更新另一只耳机",
   "fw.second.later": "暂不更新",
   "fw.second.leftWaits": "左耳机仍需更新",
   "fw.second.rightWaits": "右耳机仍需更新",
+  "fw.second.otherWaits": "还有一只耳机需要更新",
   "fw.second.waitsBody": "另一只已于 {date} 安装 {name}。两只耳机需要相同版本才能协同工作。",
   "fw.second.cutOffLeft": "左耳机的更新曾被中断",
   "fw.second.cutOffRight": "右耳机的更新曾被中断",
+  "fw.second.cutOffBoth": "两只耳机的更新曾被中断",
+  "fw.second.cutOffOne": "一只耳机的更新曾被中断",
   "fw.second.cutOffBody": "{date} 正在写入 {name} 时中断。在更新完成之前，这只耳机可能无法使用。",
+  "fw.second.cutOffBothBody": "{date} 正在写入 {name} 时中断。在更新完成之前，两只耳机都可能无法使用。",
   "fw.second.chooseFile": "请再次选择文件 {file} 以完成更新。",
   "fw.second.finish": "完成中断的更新",
 
@@ -362,6 +376,10 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.fail.oldVersionRuns": "你的耳机仍以旧版本正常工作。",
   "fw.fail.partlyWritten":
     "在更新完成之前，这只耳机可能无法使用。请将两只耳机放在充电盒外，重新连接并安装同一版本。",
+  "fw.fail.halfLeft": "在更新完成之前，左耳机可能无法使用。请将它放在充电盒外，重新连接并在它上面安装同一版本。",
+  "fw.fail.halfRight": "在更新完成之前，右耳机可能无法使用。请将它放在充电盒外，重新连接并在它上面安装同一版本。",
+  "fw.fail.halfBoth": "在更新完成之前，两只耳机都可能无法使用。请将它们放在充电盒外，重新连接并安装同一版本。",
+  "fw.fail.updateMode": "这次没有写入任何内容。这只耳机可能仍在等待更新，放入充电盒几秒钟即可让它重启。",
   "fw.fail.unknown": "Studio 无法判断新版本是否已安装。请重新连接以读取版本。",
   "fw.fail.incomplete": "更新未完成，因此新版本尚未安装。",
   "fw.fail.oneOfTwo": "其中一侧可能已经在运行新版本。两侧需要相同版本才能协同工作，因此请再次安装此版本。",
@@ -369,6 +387,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.fail.nowReports": "你的耳机现在报告的版本是 {version}。",
   "fw.fail.again": "重试",
   "fw.fail.anyway": "再次更新这只耳机",
+  "fw.fail.otherFile": "选择其他文件",
   "fw.fail.showVersion": "查看版本",
   "fw.fail.sameSide": "连接的还是同一只耳机",
   "fw.fail.sameLeft": "左耳机已完成此更新。请将它放入充电盒，只留右耳机在外面，然后重新连接。",

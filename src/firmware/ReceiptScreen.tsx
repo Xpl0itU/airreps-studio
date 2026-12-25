@@ -14,7 +14,7 @@ import { HR_ITEM_LABEL } from "./HrRestoreNotice";
 import { canCheckInstalled, runInstalledCheck, useInstalledCheck } from "./installedCheck";
 import { MaxCaseStep } from "./MaxCaseStep";
 import { judgeUpdate, type Verdict } from "./receipt";
-import type { FlashRun } from "./run";
+import type { FlashRun, NextEarbud } from "./run";
 import { useHrRestore } from "./useHrRestore";
 import { GROUP_LABEL, useSettingsOffer } from "./useSettingsOffer";
 
@@ -26,6 +26,12 @@ const VERDICT: Record<Verdict, { title: MessageKey; body: MessageKey; tone: "goo
   unread: { title: "fw.receipt.back", body: "fw.receipt.unread", tone: "back" },
   old: { title: "fw.receipt.old", body: "fw.receipt.oldBody", tone: "warn" },
   other: { title: "fw.receipt.other", body: "fw.receipt.otherBody", tone: "warn" },
+};
+
+const NEXT: Record<NextEarbud, { body: MessageKey; button: MessageKey }> = {
+  left: { body: "fw.second.leftBody", button: "fw.second.left" },
+  right: { body: "fw.second.rightBody", button: "fw.second.right" },
+  other: { body: "fw.second.otherBody", button: "fw.second.other" },
 };
 
 const TONE = {
@@ -196,13 +202,13 @@ export function ReceiptScreen({
               {t("fw.second.title")}
             </h1>
             <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
-              {t(next === "left" ? "fw.second.leftBody" : "fw.second.rightBody", params)}
+              {t(NEXT[next].body, params)}
             </p>
           </div>
         </div>
         {tuning}
         <Button variant="primary" size="lg" className="w-full" onClick={onNextEarbud}>
-          {t(next === "left" ? "fw.second.left" : "fw.second.right")}
+          {t(NEXT[next].button)}
         </Button>
         <Button variant="ghost" className="justify-self-center" onClick={onDone}>
           {t("fw.second.later")}

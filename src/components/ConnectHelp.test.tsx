@@ -4,6 +4,7 @@ import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
 import { beginRun, clearRun, currentRun, type RunFailure, type RunStart } from "../firmware/run";
+import { MESSAGES } from "../testing/messages";
 import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
@@ -87,7 +88,7 @@ const UPDATE: RunStart = {
   device: { modelId: "m", modelName: "Pro", image: "", units: "one-by-one", versionBefore: "1" },
   link: { kind: "webserial", demoProfile: null, sessionId: 1 },
 };
-const BROKEN_OFF: RunFailure = { error: new Error("x"), stopped: false, aftermath: "partly-written", canContinue: false };
+const BROKEN_OFF: RunFailure = { error: new Error("x"), stopped: false, aftermath: "partly-written", halfWritten: "left", canContinue: false };
 
 describe("connect failure guidance", () => {
   afterEach(() => {
@@ -109,6 +110,14 @@ describe("connect failure guidance", () => {
     expect(said()).toEqual([]);
     beginRun(UPDATE).fail(BROKEN_OFF);
     expect(said()).toEqual([]);
+  });
+
+  it("does not send a half-written earbud into the case", () => {
+    const charge = MESSAGES.en["connect2.droppedCharge"];
+    const dropped = () => renderFailure(NAV.windows, { transport: "webserial", reason: "link-dropped", detail: "" });
+    expect(dropped()).toContain(charge);
+    beginRun(UPDATE).fail(BROKEN_OFF);
+    expect(dropped()).not.toContain(charge);
   });
 
   it("takes a Mac from a failed serial connect straight to the Bridge steps", () => {

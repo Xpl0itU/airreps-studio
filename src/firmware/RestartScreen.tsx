@@ -6,7 +6,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { cx } from "../util";
 import { MaxCaseStep } from "./MaxCaseStep";
-import type { FlashRun } from "./run";
+import type { FlashRun, NextEarbud } from "./run";
 import { useReconnect } from "./useReconnect";
 
 /** How long earbuds take to restart. The demo ones are only pretending. */
@@ -15,6 +15,12 @@ const DEMO_RESTART_MS = 2_000;
 
 /** Huilian earbuds find each other again in the case, once both are updated. */
 const CASE_STEPS: MessageKey[] = ["fw.restart.caseIn", "fw.restart.caseOut", "fw.restart.thenConnect"];
+
+const NEXT: Record<NextEarbud, MessageKey> = {
+  left: "fw.restart.nextLeft",
+  right: "fw.restart.nextRight",
+  other: "fw.restart.nextOther",
+};
 
 /** What helps when they do not come back, in the order to try it. */
 export function restartHelp(run: Pick<FlashRun, "family" | "device" | "result">): MessageKey[] {
@@ -90,11 +96,21 @@ function Help({ steps }: { steps: MessageKey[] }) {
 }
 
 /** The update is sent. Nothing is claimed before the earbuds are back and say what they run. */
-export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => void }) {
+export function RestartScreen({
+  run,
+  reading,
+  onLeave,
+}: {
+  run: FlashRun;
+  /** They are connected again, and their version is being read. */
+  reading: boolean;
+  onLeave: () => void;
+}) {
   const { t } = useI18n();
   const seconds = useSecondsLeft(run);
   const { connectFailure } = useSession();
-  const { reconnect, connecting, tries } = useReconnect(run);
+  const { reconnect, connecting: opening, tries } = useReconnect(run);
+  const connecting = opening || reading;
   const [stuck, setStuck] = useState(false);
   const headset = run.device.units === "headset";
   const next = run.result?.nextSide;
@@ -123,7 +139,7 @@ export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => 
           </h1>
           <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
             {next
-              ? t(next === "left" ? "fw.restart.nextLeft" : "fw.restart.nextRight")
+              ? t(NEXT[next])
               : t(run.result?.restartConfirmed ? "fw.restart.sent" : "fw.restart.unconfirmed", { name: run.build.name })}
           </p>
         </div>

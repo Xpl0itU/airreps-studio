@@ -4,12 +4,15 @@ import { HuilianDemoTransport } from "./demo/huilian";
 import {
   HUILIAN_OTA_CMD,
   HUILIAN_OTA_SIDE,
+  HUILIAN_UP_HEADER_LENGTH,
   buildDemoHuilianUpPackage,
   checkHuilianSafetyGates,
   flashHuilianOta,
   huilianEqRefusal,
+  huilianWaits,
   parseHuilianUpPackage,
   readHuilianLivePartitionTable,
+  type HuilianBefore,
   type HuilianOtaOptions,
   type HuilianOtaProgress,
 } from "./huilianFota";
@@ -60,6 +63,9 @@ async function setUp(options: HuilianOtaOptions = {}) {
       }),
   };
 }
+
+const LEFT_CUT_OFF: HuilianBefore = { halfWritten: "left", sure: true, onlyAsked: null };
+const ONLY_ASKED: HuilianBefore = { halfWritten: null, sure: false, onlyAsked: "connected" };
 
 describe("the end of a Huilian update", () => {
   it("is a success when the earbud leaves right after the restart command", async () => {
@@ -165,7 +171,203 @@ describe("what a stopped Huilian update means for the earbud", () => {
   });
 });
 
+describe("a Huilian update while one earbud is half-written from before", () => {
+  const RIGHT_ANSWERS = { otaSide: HUILIAN_OTA_SIDE.RIGHT };
+
+  it.each([
+    ["gives no answer to the start command", (e: Earbud) => (e.silentOn = HUILIAN_OTA_CMD.ENTER)],
+    ["refuses the start command", (e: Earbud) => (e.otaStatusOverride[HUILIAN_OTA_CMD.ENTER] = 5)],
+    ["leaves at the start command", (e: Earbud) => (e.leaveOn = { cmd: HUILIAN_OTA_CMD.ENTER, when: "after" })],
+  ])("never sends both into the case when the other one %s", async (_, misbehave) => {
+    const { earbud, flash } = await setUp({ before: LEFT_CUT_OFF });
+    Object.assign(earbud, RIGHT_ANSWERS);
+    misbehave(earbud);
+    await expect(flash()).rejects.toEqual(saying("flash.hl.partway.left"));
+    expect(earbud.sent).not.toContain(HUILIAN_OTA_CMD.PREPARE);
+  });
+
+  it("names both once the other one is half-written as well", async () => {
+    const { earbud, flash } = await setUp({ before: LEFT_CUT_OFF });
+    Object.assign(earbud, RIGHT_ANSWERS);
+    earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.DATA, when: "after" };
+    await expect(flash()).rejects.toEqual(saying("flash.hl.partway.both"));
+  });
+
+  it("takes the caller's word that an earbud in update mode is whole", async () => {
+    const { earbud, flash } = await setUp({ before: ONLY_ASKED, preserveLiveEq2p: true });
+    earbud.setState(0x11, new Uint8Array([1]));
+    earbud.silentOn = HUILIAN_OTA_CMD.ENTER;
+    await expect(flash()).rejects.toEqual(saying("flash.noAnswer.both"));
+    earbud.silentOn = null;
+    expect(await flash()).toMatchObject({ eq2pPreserved: true, eqNotKept: null });
+  });
+
+  const levels = (right: number, left: number) => new Uint8Array([right, left, 78]);
+
+  it("finishes it from 20 % on, and starts nothing new below 50 %", async () => {
+    const own = await setUp();
+    own.earbud.setState(0x11, new Uint8Array([1]));
+    own.earbud.setState(0x09, levels(51, 20));
+    expect((await own.flash()).earbud).toBe("left");
+
+    const noted = await setUp({ before: LEFT_CUT_OFF });
+    noted.earbud.setState(0x09, levels(20, 48));
+    expect((await noted.flash()).earbud).toBe("left");
+
+    // The whole one answers: it can wait, and takes no risk that it did not take before.
+    const other = await setUp({ before: LEFT_CUT_OFF });
+    Object.assign(other.earbud, RIGHT_ANSWERS);
+    other.earbud.setState(0x09, levels(80, 30));
+    await expect(other.flash()).rejects.toEqual(saying("flash.hl.otherLow.right"));
+    expect(other.earbud.sent).toEqual([HUILIAN_OTA_CMD.ENTER]);
+
+    const whole = await setUp({ before: ONLY_ASKED });
+    whole.earbud.setState(0x11, new Uint8Array([1]));
+    whole.earbud.setState(0x09, levels(51, 48));
+    await expect(whole.flash()).rejects.toEqual(saying("flash.batteryLow.both"));
+    expect(whole.earbud.sent).toEqual([]);
+  });
+
+  it.each([
+    ["a note that may be about another pair", { ...LEFT_CUT_OFF, sure: false }, HUILIAN_OTA_SIDE.LEFT],
+    ["earbuds that do not name themselves", { ...LEFT_CUT_OFF, halfWritten: "connected" }, 0],
+  ] as const)("keeps to 50 %% with %s, when the earbud says that it does not wait", async (_, before, side) => {
+    const { earbud, flash } = await setUp({ before });
+    earbud.otaSide = side;
+    earbud.setState(0x09, levels(51, 48));
+    await expect(flash()).rejects.toEqual(saying("flash.hl.otherLow.connected", "L: 48%, R: 51%"));
+    expect(earbud.sent).toEqual([]);
+    // It waits, so it is the one.
+    earbud.setState(0x11, new Uint8Array([1]));
+    expect((await flash()).version).toBeTruthy();
+  });
+
+  it("finishes one that names no side and does not say whether it waits", async () => {
+    const { earbud, flash } = await setUp({ before: { ...LEFT_CUT_OFF, halfWritten: "connected" } });
+    earbud.otaSide = 0;
+    earbud.silentCommands.add(0x11);
+    earbud.setState(0x09, levels(51, 20));
+    expect((await flash()).earbud).toBe("connected");
+  }, 15_000);
+
+  it("knows the one that was only told to wait from the one that was cut off", async () => {
+    const asked = { ...ONLY_ASKED, onlyAsked: "left" } as const;
+    const heard: Array<[string, boolean | null]> = [];
+    const right = await setUp({ before: asked, onAnswer: (...answer) => heard.push(answer) });
+    Object.assign(right.earbud, RIGHT_ANSWERS);
+    right.earbud.setState(0x11, new Uint8Array([1]));
+    right.earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.PREPARE, when: "before" };
+    await expect(right.flash()).rejects.toEqual(saying("flash.hl.partway.right"));
+    expect(heard).toEqual([["right", true]]);
+    expect(huilianWaits(asked, true, "right")).toBe(true);
+    expect(huilianWaits(asked, true, "left")).toBe(false);
+    expect(huilianWaits(asked, true)).toBe(false);
+    expect(huilianWaits(LEFT_CUT_OFF, true)).toBe(true);
+    expect(huilianWaits(LEFT_CUT_OFF, null)).toBe(false);
+  });
+
+  it("says what charging can do when even that is not there", async () => {
+    const { earbud, flash } = await setUp({ before: LEFT_CUT_OFF });
+    earbud.setState(0x09, levels(51, 19));
+    await expect(flash()).rejects.toEqual(saying("flash.hl.finishLow", "L: 19%, R: 51%"));
+    expect(earbud.sent).toEqual([]);
+  });
+});
+
 describe("the EQ calibration on Huilian earbuds", () => {
+  /** What the update put on the earbud in place of its calibration. */
+  const written = (earbud: Earbud, pkg: { partitions: Array<{ tag: string; offset: number }> }) => {
+    const { offset } = pkg.partitions.find((p) => p.tag === "EQ2P")!;
+    return Uint8Array.from({ length: COPY.length }, (_, i) => {
+      const chunk = earbud.otaWrittenChunks.find((c) => c.offset <= offset + i && offset + i < c.offset + c.data.length)!;
+      return chunk.data[offset + i - chunk.offset];
+    });
+  };
+  const COPY = new HuilianDemoTransport().customEqFlash.map((b, i) => (i % 7 === 3 ? b ^ 0x15 : b));
+
+  it("of a half-written earbud is the one that was read before", async () => {
+    const asked: string[] = [];
+    const given: Array<string | null> = [];
+    const { earbud, flash, pkg, lines } = await setUp({
+      preserveLiveEq2p: true,
+      savedEq2p: (which) => (asked.push(which), COPY),
+      onEq2p: (_, which) => given.push(which),
+    });
+    earbud.setState(0x11, new Uint8Array([1]));
+    expect(await flash()).toMatchObject({ eq2pPreserved: true, eqNotKept: null });
+    expect(written(earbud, pkg)).toEqual(COPY);
+    expect(asked).toEqual(["left"]);
+    expect(given).toEqual(["left"]);
+    expect(lines().join("\n")).not.toContain("flash.hl.eq.interrupted");
+  });
+
+  it("of a whole earbud is the one it holds now, whatever was read before", async () => {
+    const { earbud, flash, pkg } = await setUp({ preserveLiveEq2p: true, before: { ...LEFT_CUT_OFF, halfWritten: "right" }, savedEq2p: () => COPY });
+    await flash();
+    expect(written(earbud, pkg)).toEqual(earbud.customEqFlash);
+  });
+
+  it("falls back on what was read before when it reads back damaged", async () => {
+    const { earbud, flash, pkg } = await setUp({ preserveLiveEq2p: true, before: LEFT_CUT_OFF, savedEq2p: () => COPY });
+    earbud.setDemoFlashBytes(0x7000, new Uint8Array([0xde, 0xad]));
+    await flash();
+    expect(written(earbud, pkg)).toEqual(COPY);
+
+    const none = await setUp({ preserveLiveEq2p: true, before: LEFT_CUT_OFF, savedEq2p: () => null });
+    none.earbud.setDemoFlashBytes(0x7000, new Uint8Array([0xde, 0xad]));
+    await expect(none.flash()).rejects.toEqual(saying("flash.hl.eq.unreadable"));
+    expect(none.earbud.sent).toEqual([HUILIAN_OTA_CMD.ENTER]);
+  });
+
+  it("is not taken from a half-written earbud when nothing shows that it is still whole", async () => {
+    const given: Uint8Array[] = [];
+    const { earbud, flash, pkg } = await setUp({
+      preserveLiveEq2p: true,
+      before: LEFT_CUT_OFF,
+      savedEq2p: () => null,
+      onEq2p: (bytes) => given.push(bytes),
+    });
+    const { partitions } = await readHuilianLivePartitionTable(new HuilianClient(earbud));
+    earbud.setDemoPartitionTable({
+      version: 261118,
+      partitions: partitions.map((p) => ({ ...p, crc: p.tag === "EQ2P" ? 0 : p.crc })),
+    });
+    const result = await flash();
+    expect(result).toMatchObject({ eq2pPreserved: false, eqNotKept: { text: { key: "flash.hl.eq.interrupted" } } });
+    const { offset } = pkg.partitions.find((p) => p.tag === "EQ2P")!;
+    expect(written(earbud, pkg)).toEqual(pkg.rawBytes.slice(HUILIAN_UP_HEADER_LENGTH + offset, HUILIAN_UP_HEADER_LENGTH + offset + COPY.length));
+    expect(given).toEqual([]);
+  });
+
+  it("is only handed out when the one on the earbud is about to be erased", async () => {
+    const given: string[] = [];
+    const { earbud, flash } = await setUp({ preserveLiveEq2p: true, onEq2p: (_, which) => given.push(which) });
+    const stop = new AbortController();
+    const early = flash({ signal: stop.signal, onProgress: (p) => p.stage === "prepare" && stop.abort() });
+    await expect(early).rejects.toEqual(saying("flash.cancelledEarly"));
+    expect(given).toEqual([]);
+    earbud.setState(0x11, new Uint8Array([0]));
+    earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.PREPARE, when: "before" };
+    await expect(flash()).rejects.toEqual(saying("flash.hl.partway.left"));
+    expect(given).toEqual(["left"]);
+  });
+
+  it("is only called lost once the earbud has said which one it is, and before anything is written", async () => {
+    const stop = new AbortController();
+    const { earbud, flash } = await setUp({ preserveLiveEq2p: true, savedEq2p: () => null, signal: stop.signal });
+    earbud.setState(0x11, new Uint8Array([1]));
+    const seen: string[] = [];
+    const stopped = flash({
+      onProgress: (p) => {
+        seen.push(p.text?.key ?? "");
+        if (p.text?.key === "flash.hl.eq.interrupted") stop.abort();
+      },
+    });
+    await expect(stopped).rejects.toEqual(saying("flash.hl.partway.left"));
+    expect(earbud.sent).toEqual([HUILIAN_OTA_CMD.ENTER]);
+    expect(seen.at(-1)).toBe("flash.hl.eq.interrupted");
+  });
+
   it("is kept without a warning in the normal case", async () => {
     const { flash, lines } = await setUp({ preserveLiveEq2p: true });
     expect(await flash()).toMatchObject({ eq2pPreserved: true, eqNotKept: null });

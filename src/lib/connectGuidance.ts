@@ -387,6 +387,8 @@ export interface ConnectGuidanceInput {
   knownEntry?: boolean;
   /** The Bridge listed another channel of the same earbuds that has not been tried yet. */
   bridgeOther?: boolean;
+  /** An update was cut off, and an earbud may not start again once it has been in the case. */
+  keepOutOfCase?: boolean;
 }
 
 export interface ConnectGuidance {
@@ -848,6 +850,13 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   }
 }
 
+/** Steps that lead into the case. */
+const NEEDS_CASE: readonly MessageKey[] = [
+  "connect2.droppedCharge",
+  "guide.bleStepPairingMode",
+  "guide.iosCaseFirst",
+];
+
 /**
  * What to tell the user after a failed (or abandoned) connect attempt:
  * always platform- and transport-specific, never "use another operating system".
@@ -864,7 +873,10 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       actions: [],
     };
   }
-  const guidance = pickGuidance(i);
+  const picked = pickGuidance(i);
+  const guidance = i.keepOutOfCase
+    ? { ...picked, steps: picked.steps.filter((k) => !NEEDS_CASE.includes(k)) }
+    : picked;
   // Never offer a button for an API this browser does not have.
   if (!i.serialSupported) {
     return { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };

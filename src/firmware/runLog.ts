@@ -32,9 +32,16 @@ export function logRun(before: FlashRun | null, now: FlashRun | null): void {
   if (before?.id !== now.id) return reportLog.event("update.start", begun(now));
   if (now.phase !== before.phase) {
     if (now.phase === "failed" && now.failure) {
-      const { error, stopped, aftermath, canContinue } = now.failure;
+      const { error, stopped, aftermath, canContinue, halfWritten } = now.failure;
       const why = error instanceof Error ? error.message : String(error);
-      const text = [`${where(now.progress)}: ${why}`, aftermath, canContinue && "can continue"].filter(Boolean).join("; ");
+      const text = [
+        `${where(now.progress)}: ${why}`,
+        aftermath,
+        halfWritten && `half-written: ${halfWritten}`,
+        canContinue && "can continue",
+      ]
+        .filter(Boolean)
+        .join("; ");
       return stopped ? reportLog.event("update.stopped", text) : reportLog.error("update", text);
     }
     if (now.phase === "restarting" && now.result) {

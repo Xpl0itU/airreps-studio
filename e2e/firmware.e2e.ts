@@ -231,6 +231,8 @@ describe("firmware update", () => {
     await reconnect(page);
     // The demo earbuds report the same version as before, so nothing more is claimed.
     await page.getByRole("heading", { name: "Your earbuds are back" }).waitFor();
+    // Bluetrum earbuds only say it when asked, and the screen before this promised it.
+    await layer(page).getByText(/show the same version number before and after it/).waitFor();
     expect(await noticed(page)).toEqual([]);
     expect(errors).toEqual([]);
     await close();
@@ -258,7 +260,7 @@ describe("firmware update", () => {
 
   it("keeps track of both Huilian earbuds when the second one is cut off", async () => {
     const { page, errors, close } = await open({ demo: "huilian", ...PHONE });
-    const note = () => page.evaluate(() => JSON.parse(localStorage.getItem("airreps.huilianUpdate") || "null"));
+    const note = () => page.evaluate(() => JSON.parse(localStorage.getItem("airreps.huilianUpdate") || "[]")[0] ?? null);
     const stop = async () => {
       await written(page, 6);
       await button(page, "Stop the update").click();
@@ -269,12 +271,13 @@ describe("firmware update", () => {
     await install(page);
     await layer(page).getByText("Earbud 1 of 2").waitFor();
     await stop();
-    expect(await note()).toMatchObject({ state: "cut-off", side: "left", otherDone: false });
+    expect(await note()).toMatchObject({ done: null, cutOff: "left" });
 
     // As if the left one had been finished. Writing it takes the demo a while.
-    await page.evaluate((left) => localStorage.setItem("airreps.huilianUpdate", JSON.stringify(left)), {
+    await page.evaluate((left) => localStorage.setItem("airreps.huilianUpdate", JSON.stringify([left])), {
       ...(await note()),
-      state: "other-left",
+      done: "left",
+      cutOff: null,
     });
     // A file of one's own is not kept, so it has to be chosen again.
     await page.reload();
@@ -285,18 +288,18 @@ describe("firmware update", () => {
     await install(page);
     await layer(page).getByText("Earbud 2 of 2").waitFor();
     await stop();
-    expect(await note()).toMatchObject({ state: "cut-off", side: "right", otherDone: true });
+    expect(await note()).toMatchObject({ done: "left", cutOff: "right" });
 
-    // This earbud cannot give its sound tuning away any more: that is asked before anything is sent.
+    // This earbud cannot give its sound tuning away any more. The browser kept a copy of it.
     await nextTap(page);
     await button(page, "Try again").click();
-    await page.getByText("The sound tuning of this earbud cannot be read").waitFor();
-    expect(await button(page, "Install now").isDisabled()).toBe(true);
+    await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
     await expectPlainScreen(page);
+    expect(await page.getByText("The sound tuning of this earbud cannot be read").count()).toBe(0);
     await install(page);
     await reconnect(page, 150_000);
     await page.getByRole("heading", { name: "Update finished" }).waitFor();
-    await layer(page).getByText(/^The sound tuning in the file is in use now/).waitFor();
+    expect(await layer(page).getByText(/^The sound tuning in the file is in use now/).count()).toBe(0);
     expect(await note()).toBeNull();
     expect(errors).toEqual([]);
     await close();

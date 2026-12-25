@@ -42,9 +42,19 @@ function tookOver({ device, result, failure }: FlashRun, after: string): boolean
   return failure ? verdict === "confirmed" || verdict === "changed" : verdict !== "old" && verdict !== "other";
 }
 
-/** Notes what the earbuds report once they are back after an update. */
-function useReturn(run: FlashRun | null, session: Session | null) {
+/**
+ * Notes what the earbuds report once they are back after an update. True from the moment they are
+ * connected until that is known.
+ */
+export function useReturn(run: FlashRun | null, session: Session | null, bluetrum: Flashers["bluetrum"]): boolean {
   const { patchInfo, patchHlInfo } = useSession();
+  const asked = useRef<number | null>(null);
+  const reading =
+    run !== null &&
+    waitsForVersion(run) &&
+    session !== null &&
+    session.id !== run.after?.sessionId &&
+    isReturn(run, session, describeSession(session).model?.id ?? null);
   useEffect(() => {
     if (!run) return;
     if (run.phase === "back" && session?.id !== run.after?.sessionId) {
@@ -53,8 +63,13 @@ function useReturn(run: FlashRun | null, session: Session | null) {
       if (session || run.result?.nextSide) clearRun();
       return;
     }
-    if (!waitsForVersion(run) || !session || session.id === run.after?.sessionId) return;
-    if (!isReturn(run, session, describeSession(session).model?.id ?? null)) return;
+    if (!reading) return;
+    if (bluetrum?.notAsked) {
+      // The answer, or that there is none, changes the session or the flasher. Then this goes on.
+      if (asked.current !== session.id) bluetrum.flasher.recheck?.();
+      asked.current = session.id;
+      return;
+    }
     let version = reportedVersion(session);
     const { entryId } = run.build;
     const expected = run.result?.expected ?? null;
@@ -75,7 +90,8 @@ function useReturn(run: FlashRun | null, session: Session | null) {
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);
-  }, [run, session, patchInfo, patchHlInfo]);
+  }, [run, session, reading, bluetrum, patchInfo, patchHlInfo]);
+  return reading;
 }
 
 /** Firmware cannot be sent from an iPhone or iPad. */
@@ -129,9 +145,9 @@ export function FirmwareTab() {
   const chimes = useChimePlayer(
     useCallback((body: string) => toast({ tone: "error", title: t("firmware.toastChimeFailed"), body }), [toast, t]),
   );
-  useReturn(run, session);
 
-  const { tb, hr, huilian, current } = flashers;
+  const { tb, hr, huilian, bluetrum, current } = flashers;
+  const reading = useReturn(run, session, bluetrum);
   const open = (page: string) => setTab("firmware", page);
   const ready = () => open("ready");
   const wanted = useRef<CommunityFirmwareEntry | null>(null);
@@ -294,6 +310,7 @@ export function FirmwareTab() {
         <UpdateLayer
           run={run}
           session={session}
+          reading={reading}
           onAgain={again}
           onAnyway={() => {
             huilian.updateAgain();
@@ -301,7 +318,7 @@ export function FirmwareTab() {
           }}
           onOtherVersion={() => {
             clearRun();
-            open("versions");
+            open(run.family === "bluetrum" ? "file" : "versions");
           }}
           onNextEarbud={() => {
             clearRun();
@@ -312,8 +329,8 @@ export function FirmwareTab() {
             setTab("identity");
           }}
           onStatus={() => {
-            // These earbuds only say it when asked.
-            if (run.family === "bluetrum") current?.recheck?.();
+            // They were asked when they came back, and gave no answer. This is a second try.
+            if (run.family === "bluetrum" && !run.after?.version) current?.recheck?.();
             closeRun();
           }}
           onDone={closeRun}

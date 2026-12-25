@@ -341,6 +341,14 @@ export const FLASH_EN = {
     "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case, close the lid for 5 seconds, then reconnect and check the version.",
   "flash.hl.otherDevice":
     "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
+  "flash.hl.finishLow":
+    "The battery is too low to finish the update: {lowest}%, and it takes at least {needed}%. Nothing was written this time. Earbuds only charge in the case, and the one whose update was cut off may not start again after that. If you charge them, take both out afterwards, reconnect and install the same file again. If that earbud no longer answers, send a problem report.",
+  "flash.hl.otherLow.left":
+    "The left earbud answered, but it is the update of the right one that was cut off. Nothing was written. Updating the left earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the left earbud in the case, leave the right one out, reconnect and start again.",
+  "flash.hl.otherLow.right":
+    "The right earbud answered, but it is the update of the left one that was cut off. Nothing was written. Updating the right earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the right earbud in the case, leave the left one out, reconnect and start again.",
+  "flash.hl.otherLow.connected":
+    "An update was cut off, but the connected earbud does not seem to be the one that waits for the rest. Nothing was written. Updating the connected earbud takes at least {needed}% battery, and the lowest level is {lowest}%. Put the connected earbud in the case, leave the other one out, reconnect and start again.",
   "flash.hl.missing.left":
     "The left earbud is not connected. Nothing was written. Take both earbuds out of the case and wait until Studio shows both batteries.",
   "flash.hl.missing.right":

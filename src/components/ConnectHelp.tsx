@@ -7,8 +7,9 @@ import { helperCard, listWasOpen, offerOtherDevice, type HelperCard } from "../c
 import { useJournal } from "../connect/journal";
 import { OtherDevice } from "../connect/OtherDevice";
 import { useConnectAction } from "../connect/useConnectAction";
+import { useKeepOutOfCase } from "../firmware/pausedUpdate";
 import { useFlashRun } from "../firmware/run";
-import { useHalfDone } from "../firmware/secondEarbud";
+import { useNotes } from "../firmware/secondEarbud";
 import { afterArrival } from "../help/page";
 import { isBridgeOutdated } from "../lib/bridge";
 import {
@@ -147,7 +148,8 @@ export function ConnectFailureView({
   const { t } = useI18n();
   const journal = useJournal();
   const run = useFlashRun();
-  const halfDone = useHalfDone();
+  const notes = useNotes();
+  const keepOutOfCase = useKeepOutOfCase();
   const { transport, reason } = connectFailure;
   const guidance = connectGuidance({
     os: host.os,
@@ -162,6 +164,7 @@ export function ConnectFailureView({
     serialTbOnly: connectFailure.serialTbOnly,
     knownEntry: connectFailure.knownEntry,
     bridgeOther: connectFailure.bridgeOther !== undefined,
+    keepOutOfCase,
   });
   const card: HelperCard | null =
     transport === "demo"
@@ -182,7 +185,7 @@ export function ConnectFailureView({
     !connectFailure.serialTbOnly &&
     journal.listed[transport] !== false;
   // An update that was sent, or that broke off, may well have changed them.
-  const leftAlone = (closed || LEFT_ALONE.has(guidance.summary)) && (!run || run.phase === "back") && !halfDone;
+  const leftAlone = (closed || LEFT_ALONE.has(guidance.summary)) && (!run || run.phase === "back") && notes.length === 0;
   const summary = [!closed && t(guidance.summary), leftAlone && t("connect2.nothingChanged")].filter((s) => s !== false);
   /** The verdict takes the place of what this one attempt said. */
   const verdict = card?.kind === "unlikely";

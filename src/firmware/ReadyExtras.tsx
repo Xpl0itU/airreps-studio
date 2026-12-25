@@ -11,6 +11,7 @@ import { resetsText } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import { SidesWarning } from "./OwnFilePage";
+import { CUT_OFF, MAY_NOT_START } from "./pausedUpdate";
 import type { HrChannelKind } from "./useHrChannel";
 import type { HrFlasher } from "./useHrFlasher";
 import type { HuilianFlasher } from "./useHuilianFlasher";
@@ -213,22 +214,31 @@ function BoardQuestion({ board, disabled }: { board: HrFlasher["board"]; disable
 export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
   const { t, locale } = useI18n();
   const { fotaLock } = useSession();
-  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, answered } = huilian;
+  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, cutOff, onlyAsked, answered } = huilian;
   return (
     <>
-      {halfDone?.state === "cut-off" && (
-        <Warning title={t(halfDone.side === "left" ? "fw.second.cutOffLeft" : "fw.second.cutOffRight")}>
-          {t("fw.second.cutOffBody", { name: halfDone.name, date: longDate(halfDone.at, locale) })}
+      {halfDone?.cutOff ? (
+        <Warning title={t(CUT_OFF[halfDone.cutOff])}>
+          {t(halfDone.cutOff === "both" ? "fw.second.cutOffBothBody" : "fw.second.cutOffBody", {
+            name: halfDone.name,
+            date: longDate(halfDone.at, locale),
+          })}
         </Warning>
+      ) : (
+        // No note about it. With its tuning gone, the text below says it.
+        cutOff && !tuningLost && <Warning title={t(CUT_OFF[cutOff])}>{t(MAY_NOT_START[cutOff])}</Warning>
       )}
+      {onlyAsked && <Warning>{t("fw.huilian.onlyAsked")}</Warning>}
       <Warning title={t("fw.huilian.riskTitle")}>
         <p>{t("fw.huilian.risk")}</p>
         <p className="mt-1">{t("fw.huilian.tip")}</p>
       </Warning>
       {preflightError && <Warning>{preflightError}</Warning>}
       {versionsDiffer && <Warning>{t("huilianFota.versionMismatch")}</Warning>}
-      {tuningLost === "interrupted" ? (
-        <Warning title={t("fw.huilian.tuningLostTitle")}>{t("fw.huilian.tuningLost")}</Warning>
+      {tuningLost === "interrupted" || tuningLost === "unsure" ? (
+        <Warning title={t("fw.huilian.tuningLostTitle")}>
+          {t(tuningLost === "unsure" ? "fw.huilian.tuningUnsure" : "fw.huilian.tuningLost")}
+        </Warning>
       ) : tuningLost === "not-there" ? (
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.huilian.tuningNotThere")}</p>
       ) : answered ? (
