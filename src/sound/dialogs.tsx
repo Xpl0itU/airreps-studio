@@ -77,7 +77,12 @@ export function NameDialog({
           value={text}
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && done()}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter") return;
+            // Focus goes back to the button that opened this, which would take the key as a click.
+            e.preventDefault();
+            done();
+          }}
         />
       </label>
     </Modal>

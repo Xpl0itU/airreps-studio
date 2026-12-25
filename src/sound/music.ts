@@ -9,13 +9,18 @@ import { createDefaultBands, type EqBand } from "../lib/peq";
 import { StudioError } from "../lib/say";
 import { createStore } from "./store";
 
-export type MusicState = "off" | "loading" | "playing";
+type Side = "a" | "b";
+interface Music {
+  state: "off" | "loading" | "playing";
+  side: Side;
+}
 
-const state = createStore<MusicState>(() => "off");
+const OFF: Music = { state: "off", side: "b" };
+const music = createStore<Music>(() => OFF);
 let player: AbPlayer | null = null;
 let hasLoop = false;
 
-export const useMusic = () => state.use();
+export const useMusic = () => music.use();
 
 function getPlayer(): AbPlayer {
   if (!audioSupported()) throw new StudioError("sound.errNoAudio");
@@ -29,35 +34,36 @@ export function setMusicCurve(bands: EqBand[] | null): void {
   player.setVariant("b", curve, loudnessMatchDb(curve));
 }
 
-/** Starts the music, or only switches between the original and the curve. */
-export async function playMusic(bands: EqBand[] | null, side: "a" | "b" = "b"): Promise<void> {
+export async function playMusic(bands: EqBand[] | null, side: Side = "b"): Promise<void> {
   const p = getPlayer();
   // Browsers let sound start only right after a tap, so the player wakes up before the wait.
   const { sampleRate } = p.context;
   setMusicCurve(bands);
   p.select(side);
-  if (p.playing) return;
+  music.set({ state: "loading", side });
   if (!hasLoop) {
-    state.set("loading");
     const loop = await renderReferenceLoop(2, sampleRate).catch(() => null);
     if (!loop) {
-      state.set("off");
+      music.set(OFF);
       throw new StudioError("sound.errNoAudio");
     }
     p.setBuffer(loop);
     hasLoop = true;
     // Stopped while it was still being made.
-    if (state.get() !== "loading") return;
+    if (music.get().state === "off") return;
   }
-  p.play();
-  state.set("playing");
+  if (!p.playing) p.play();
+  music.set({ ...music.get(), state: "playing" });
 }
 
-export function listenTo(side: "a" | "b"): void {
+/** Switches between the original and the curve while the music plays. */
+export function listenTo(side: Side): void {
+  if (music.get().state === "off") return;
   player?.select(side);
+  music.set({ ...music.get(), side });
 }
 
 export function stopMusic(): void {
   player?.stop();
-  state.set("off");
+  music.set(OFF);
 }

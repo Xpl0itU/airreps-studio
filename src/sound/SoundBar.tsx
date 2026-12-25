@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Bluetooth, ChevronDown, Ear, Headphones, Pause, Play, Save } from "lucide-react";
 import { ActionBar, Button, Menu, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
@@ -19,15 +19,16 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
   const { t } = useI18n();
   const downAt = useRef<number | null>(null);
   const wasOn = useRef(false);
-  const press = () => {
+  // The time of the event, not of the handler: starting the music can keep the page busy.
+  const press = (at: number) => {
     if (downAt.current !== null) return;
-    downAt.current = performance.now();
+    downAt.current = at;
     wasOn.current = on;
     if (!on) onHold(true);
   };
-  const release = () => {
+  const release = ({ timeStamp }: { timeStamp: number }) => {
     if (downAt.current === null) return;
-    const tapped = performance.now() - downAt.current < TAP_MS;
+    const tapped = timeStamp - downAt.current < TAP_MS;
     downAt.current = null;
     if (!tapped || wasOn.current) onHold(false);
   };
@@ -39,7 +40,7 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        press();
+        press(e.timeStamp);
       }}
       onPointerUp={release}
       onPointerCancel={release}
@@ -47,9 +48,9 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
       onKeyDown={(e) => {
         if (e.key !== " " && e.key !== "Enter") return;
         e.preventDefault();
-        press();
+        press(e.timeStamp);
       }}
-      onKeyUp={(e) => (e.key === " " || e.key === "Enter") && release()}
+      onKeyUp={(e) => (e.key === " " || e.key === "Enter") && release(e)}
       onBlur={release}
     >
       <Ear size={16} className="flex-none max-sm:hidden" />
@@ -63,9 +64,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
   const { setTab, connecting, toast } = useSession();
   const { reach, where, canHold, editor, tuning } = sound;
   const music = useMusic();
-  const [original, setOriginal] = useState(false);
-  /** The earbuds don't apply the curve, so the browser does it in its own music. */
-  const inBrowser = reach === "none" || reach === "styles";
+  const { inBrowser } = sound;
   const bands = inBrowser ? withTuning(draftBands(editor.now), tuning?.result ?? null) : null;
   // While a slider moves, the music follows.
   useEffect(() => setMusicCurve(bands), [inBrowser, editor.now, tuning]);
@@ -73,11 +72,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
 
   const start = (side: "a" | "b") =>
     void playMusic(bands, side).catch(() => toast({ tone: "warning", title: t("sound.errNoAudio") }));
-  const holdInBrowser = (on: boolean) => {
-    setOriginal(on);
-    if (on && music === "off") start("a");
-    else listenTo(on ? "a" : "b");
-  };
+  const holdInBrowser = (on: boolean) => (on && music.state === "off" ? start("a") : listenTo(on ? "a" : "b"));
 
   const sent = where === "trying" || where === "saved" || where === "oneSide";
   const canSave = reach === "slots" || reach === "one";
@@ -88,18 +83,18 @@ export function SoundBar({ sound }: { sound: Sound }) {
   return (
     <ActionBar label={t("sound.actions")}>
       <Button
-        icon={music === "off" ? Play : Pause}
-        loading={music === "loading"}
-        aria-pressed={music === "playing"}
+        icon={music.state === "off" ? Play : Pause}
+        loading={music.state === "loading"}
+        aria-pressed={music.state === "playing"}
         aria-label={t("sound.music")}
         className="flex-none"
-        onClick={() => (music === "off" ? start(original ? "a" : "b") : stopMusic())}
+        onClick={() => (music.state === "off" ? start("b") : stopMusic())}
       >
         <span className="max-[359px]:hidden">{t("sound.music")}</span>
       </Button>
 
       {inBrowser ? (
-        <HoldButton on={original} onHold={holdInBrowser} />
+        <HoldButton on={sound.holding} onHold={holdInBrowser} />
       ) : canHold && sent ? (
         <HoldButton on={sound.holding} onHold={sound.hold} />
       ) : (

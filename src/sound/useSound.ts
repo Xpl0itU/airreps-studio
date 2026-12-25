@@ -2,8 +2,8 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n, type MessageKey } from "../i18n";
 import { describeSession } from "../deviceView";
 import { useSession, type HuilianSession, type Session, type YfySession } from "../session";
-import { ownSound, sendable, type SendableCurve } from "./curve";
-import { draftBands, isUntouched, useEditor } from "./draft";
+import { ownSound, sendable } from "./curve";
+import { draftBands, useEditor } from "./draft";
 import {
   hasCustomEq,
   readHuilianEq,
@@ -12,6 +12,7 @@ import {
   type EarbudState,
 } from "./earbudSounds";
 import { keepSound } from "./library";
+import { useMusic } from "./music";
 import { SLOTS, usePairMemory, type Slot } from "./pairMemory";
 import { curveState, playingOn, useReadPlaying } from "./playing";
 import { latestOnly } from "./queue";
@@ -79,6 +80,7 @@ export function useSound() {
   const memory = usePairMemory(yfy);
   const editor = useEditor();
   const tuning = useTuning();
+  const music = useMusic();
   const [question, setQuestion] = useState<Question | null>(null);
   useReadPlaying(session, "all");
 
@@ -102,6 +104,7 @@ export function useSound() {
   /** The maker's sound plays as it is: there is nothing to compare it with. */
   const plain = playing?.kind === "curve" && !playing.temporary && !!playing.sound?.builtIn;
   const refused = state.refused >= GIVE_UP_AFTER;
+  const inBrowser = reach === "none" || reach === "styles";
   const canHold = heard !== null && !plain && state.refused === 0 && reach !== "styles";
 
   const say = (tone: "success" | "warning" | "info", key: MessageKey, body?: MessageKey, params?: Record<string, string | number>) =>
@@ -126,23 +129,22 @@ export function useSound() {
     if (following && heard.sig !== curve.sig) void send("soundFollow");
   }, [following, curve.sig]);
 
-  /** The curve that comes back after "Hold for original". */
-  const back = useRef<SendableCurve | null>(null);
   const hold = (on: boolean) => {
-    if (on) back.current = heard;
-    const compared = back.current;
-    if (!compared) return;
+    if (!heard) return;
     void queue.run(async () => {
-      const run = (s: Session) => (on ? playOriginal(s, compared, own) : playAgain(s, compared));
+      const run = (s: Session) => (on ? playOriginal(s, heard, own) : playAgain(s, heard));
       const ok = await act("soundHold", run, { errorTitle: t(on ? "sound.tryFailed" : "sound.backFailed") });
       if (ok === false) say("warning", "sound.refusedTitle", "sound.refusedFirst");
     });
   };
 
+  // Nobody finds the button again from another page, so leaving brings the curve back.
+  const leave = useRef(() => {});
+  leave.current = () => state.original && hold(false);
+  useEffect(() => () => leave.current(), []);
+
   const sounds = Array.isArray(state.sounds) ? state.sounds : null;
   const inSlot = (slot: Slot): EarbudSound | undefined => sounds?.find((x) => x.slot === slot);
-  const keepCopy = () =>
-    isUntouched(draft) || keepSound({ name: title, bands: draftBands(draft), onTop: draft.onTop });
 
   const reportSave = (out: SaveOutcome, slot: Slot) => {
     if (out.settings) setSettings(out.settings);
@@ -155,9 +157,7 @@ export function useSound() {
   const store = async (key: string, slot: Slot, write: (s: YfySession) => Promise<SaveOutcome>) => {
     await queue.settled();
     const out = await act(key, (s) => write(s as YfySession), { errorTitle: t("sound.saveFailed") });
-    if (!out) return;
-    keepCopy();
-    reportSave(out, slot);
+    if (out) reportSave(out, slot);
   };
 
   /** Asks first when the slot holds a different sound. */
@@ -186,7 +186,6 @@ export function useSound() {
       errorTitle: t("sound.saveFailed"),
     });
     if (same === undefined) return;
-    keepCopy();
     if (same) say("success", "sound.savedOne", "sound.savedStays", { name: title });
     else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: title });
   };
@@ -215,7 +214,10 @@ export function useSound() {
     inSlot,
     canHold,
     hold,
-    holding: state.original,
+    /** The earbuds don't apply the curve, so the browser does it in its own music. */
+    inBrowser,
+    /** The original plays in place of the curve on the page. */
+    holding: inBrowser ? music.side === "a" : state.original && heard?.sig === curve.sig,
     /** The next slot to offer: the one with this curve, else the first empty one. */
     freeSlot: SLOTS.find((n) => inSlot(n)?.sig === curve.sig) ?? SLOTS.find((n) => !inSlot(n)) ?? 1,
     mustUseSlot: refused && yfy !== null,
@@ -224,12 +226,10 @@ export function useSound() {
     saveSlot,
     saveOne: () => void saveOne(),
     saving: Boolean(pending.soundSave),
-    /** "Keep in My sounds". False when there is no room left. */
-    keepNow: () => {
-      const ok = keepCopy();
-      if (ok) say("success", "sound.kept", undefined, { name: title });
+    keep: () => {
+      const name = keepSound({ name: title, bands: draftBands(draft), onTop: draft.onTop });
+      if (name) say("success", "sound.kept", undefined, { name });
       else say("warning", "sound.libraryFull", "sound.libraryFullBody");
-      return ok;
     },
     choose: (x: EarbudSound) => void settle("soundChoose", (s) => chooseSound(s, x)),
     chooseStyle: (id: number) =>

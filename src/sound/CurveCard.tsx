@@ -10,6 +10,7 @@ import { BandEditor } from "./BandEditor";
 import { draftBands, isUntouched, moveDraft, settleDraft, undoDraft } from "./draft";
 import { gallerySound } from "./gallery";
 import { NameDialog } from "./dialogs";
+import { findKept, useMySounds } from "./library";
 import type { CurveState } from "./playing";
 import { NO_TONE } from "./tone";
 import { ToneSliders } from "./ToneSliders";
@@ -53,7 +54,7 @@ export function CurveCard({ sound }: { sound: Sound }) {
   const [mode, setMode] = useState<Mode>(() => (readStore(MODE_KEY) === "bands" ? "bands" : "simple"));
   const [selected, setSelected] = useState(0);
   const [naming, setNaming] = useState(false);
-  const [kept, setKept] = useState<string | null>(null);
+  const kept = findKept(useMySounds(), { bands: draftBands(draft), onTop: draft.onTop }) !== undefined;
   const wide = useMediaQuery("(min-width: 1024px)");
 
   const onTop = draft.onTop && own !== null;
@@ -80,97 +81,98 @@ export function CurveCard({ sound }: { sound: Sound }) {
   };
 
   return (
-    <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-6" aria-label={t("sound.curveCard")}>
-      <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-        <button type="button" className="group -ms-1 flex min-h-8 min-w-0 items-center gap-1.5 rounded-lg px-1 text-start" onClick={() => setNaming(true)}>
-          <h2 className="min-w-0 text-[20px] leading-tight font-semibold tracking-[-0.02em] wrap-anywhere">{title}</h2>
-          <Pencil size={14} className="flex-none text-ink-3 group-hover:text-ink" aria-label={t("sound.rename")} />
-        </button>
-        <StatePill where={where} />
-      </header>
-      <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-3">{about}</p>
+    <>
+      <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-6" aria-label={t("sound.curveCard")}>
+        <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+          <button type="button" className="group -ms-1 flex min-h-8 min-w-0 items-center gap-1.5 rounded-lg px-1 text-start" onClick={() => setNaming(true)}>
+            <h2 className="min-w-0 text-[20px] leading-tight font-semibold tracking-[-0.02em] wrap-anywhere">{title}</h2>
+            <Pencil size={14} className="flex-none text-ink-3 group-hover:text-ink" aria-label={t("sound.rename")} />
+          </button>
+          <StatePill where={where} />
+        </header>
+        <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-3">{about}</p>
 
-      <div className="well mt-3 overflow-hidden">
-        <EqGraph
-          bands={draftBands(draft)}
-          height={wide ? 230 : mode === "simple" ? 150 : 180}
-          flat={holding}
-          label={t("sound.graph", { name: title })}
-          words={mode === "simple" ? [t("sound.tone.bass"), t("sound.tone.voices"), t("sound.tone.treble")] : undefined}
-          editing={mode === "bands" ? { selected, onSelect: setSelected, onBandChange: moveBand, onBandEnd: endBand } : undefined}
-        />
-      </div>
-
-      <div className="mt-3 flex items-center gap-1.5">
-        <Segmented
-          className="min-w-0 flex-1"
-          label={t("sound.mode")}
-          options={[
-            { value: "simple", label: t("sound.modeSimple") },
-            { value: "bands", label: t("sound.modeBands") },
-          ]}
-          value={mode}
-          onChange={openMode}
-        />
-        <button
-          type="button"
-          className="icon-btn !size-10 flex-none"
-          aria-label={t("sound.undo")}
-          title={t("sound.undo")}
-          disabled={editor.undo.length === 0}
-          onClick={undoDraft}
-        >
-          <Undo2 size={18} />
-        </button>
-        <button
-          type="button"
-          className={cx("icon-btn !size-10 flex-none", kept === title && "!text-coral")}
-          aria-label={t("sound.keep")}
-          title={t("sound.keep")}
-          disabled={isUntouched(draft)}
-          onClick={() => sound.keepNow() && setKept(title)}
-        >
-          <Bookmark size={18} fill={kept === title ? "currentColor" : "none"} />
-        </button>
-      </div>
-
-      <div className="mt-2.5">
-        {mode === "simple" ? (
-          <ToneSliders mix={draft.tone} onMove={(tone) => moveDraft({ tone })} onEnd={() => settleDraft()} />
-        ) : (
-          <BandEditor bands={draft.bands} selected={selected} onSelect={setSelected} onMove={moveBand} onEnd={endBand} />
-        )}
-      </div>
-
-      {curve.levelDb < QUIET_DB && (
-        <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
-          <Volume1 size={17} className="flex-none" />
-          <span className="min-w-0 flex-1 basis-52">{t("sound.quieter")}</span>
-          <Button className="!h-10" onClick={reduce}>
-            {t("sound.reduceBoost")}
-          </Button>
+        <div className="well mt-3 overflow-hidden">
+          <EqGraph
+            bands={draftBands(draft)}
+            height={wide ? 230 : mode === "simple" ? 150 : 180}
+            flat={holding}
+            label={t("sound.graph", { name: title })}
+            words={mode === "simple" ? [t("sound.tone.bass"), t("sound.tone.voices"), t("sound.tone.treble")] : undefined}
+            editing={mode === "bands" ? { selected, onSelect: setSelected, onBandChange: moveBand, onBandEnd: endBand } : undefined}
+          />
         </div>
-      )}
-      {own && mode === "bands" && (
-        <div className="mt-3 flex items-center gap-4 border-t border-line pt-3">
-          <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-medium">{t("sound.keepOwn")}</div>
-            <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">{t("sound.keepOwnHelp")}</div>
+
+        <div className="mt-3 flex items-center gap-1.5">
+          <Segmented
+            className="min-w-0 flex-1"
+            label={t("sound.mode")}
+            options={[
+              { value: "simple", label: t("sound.modeSimple") },
+              { value: "bands", label: t("sound.modeBands") },
+            ]}
+            value={mode}
+            onChange={openMode}
+          />
+          <button
+            type="button"
+            className="icon-btn !size-10 flex-none"
+            aria-label={t("sound.undo")}
+            title={t("sound.undo")}
+            disabled={editor.undo.length === 0}
+            onClick={undoDraft}
+          >
+            <Undo2 size={18} />
+          </button>
+          <button
+            type="button"
+            className={cx("icon-btn !size-10 flex-none", kept && "!text-coral")}
+            aria-label={t("sound.keep")}
+            title={t("sound.keep")}
+            disabled={isUntouched(draft)}
+            onClick={sound.keep}
+          >
+            <Bookmark size={18} fill={kept ? "currentColor" : "none"} />
+          </button>
+        </div>
+
+        <div className="mt-2.5">
+          {mode === "simple" ? (
+            <ToneSliders mix={draft.tone} onMove={(tone) => moveDraft({ tone })} onEnd={() => settleDraft()} />
+          ) : (
+            <BandEditor bands={draft.bands} selected={selected} onSelect={setSelected} onMove={moveBand} onEnd={endBand} />
+          )}
+        </div>
+
+        {curve.levelDb < QUIET_DB && (
+          <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
+            <Volume1 size={17} className="flex-none" />
+            <span className="min-w-0 flex-1 basis-52">{t("sound.quieter")}</span>
+            <Button className="!h-10" onClick={reduce}>
+              {t("sound.reduceBoost")}
+            </Button>
           </div>
-          <Switch label={t("sound.keepOwn")} checked={draft.onTop} onChange={(next) => settleDraft({ onTop: next })} />
-        </div>
-      )}
-      {session?.chipset === "yfy" && state.sounds === "unreadable" && (
-        <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.ownUnreadable")}</p>
-      )}
-      {reach === "temporary" && <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.temporaryOnly")}</p>}
-
+        )}
+        {own && mode === "bands" && (
+          <div className="mt-3 flex items-center gap-4 border-t border-line pt-3">
+            <div className="min-w-0 flex-1">
+              <div className="text-[14px] font-medium">{t("sound.keepOwn")}</div>
+              <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">{t("sound.keepOwnHelp")}</div>
+            </div>
+            <Switch label={t("sound.keepOwn")} checked={draft.onTop} onChange={(next) => settleDraft({ onTop: next })} />
+          </div>
+        )}
+        {session?.chipset === "yfy" && state.sounds === "unreadable" && (
+          <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.ownUnreadable")}</p>
+        )}
+        {reach === "temporary" && <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.temporaryOnly")}</p>}
+      </section>
       <NameDialog
         open={naming}
         name={title}
         onClose={() => setNaming(false)}
         onDone={(name) => name !== title && settleDraft({ name })}
       />
-    </section>
+    </>
   );
 }

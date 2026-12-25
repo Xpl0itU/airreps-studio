@@ -13,11 +13,18 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("My sounds", () => {
-  it("keeps the newest first, and the same sound only once", () => {
+  it("keeps the newest first, and the same curve only once", () => {
     keepSound({ name: "One", bands: curve(1), onTop: true });
     keepSound({ name: "Two", bands: curve(2), onTop: true });
-    expect(keepSound({ name: "One", bands: curve(1), onTop: true })).toBe(true);
+    expect(keepSound({ name: "Other", bands: curve(1), onTop: true })).toBe("One");
     expect(names()).toEqual(["Two", "One"]);
+  });
+
+  it("gives a changed curve its own name instead of replacing the first", () => {
+    keepSound({ name: "Mine", bands: curve(1), onTop: true });
+    expect(keepSound({ name: "Mine", bands: curve(2), onTop: true })).toBe("Mine 2");
+    expect(keepSound({ name: "Mine", bands: curve(2), onTop: false })).toBe("Mine 3");
+    expect(names()).toEqual(["Mine 3", "Mine 2", "Mine"]);
   });
 
   it("renames, but not to nothing", () => {
@@ -47,8 +54,9 @@ describe("My sounds", () => {
   });
 
   it("says when there is no room instead of dropping one", () => {
-    for (let n = 0; n < MAX_MY_SOUNDS; n++) expect(keepSound({ name: `S${n}`, bands: curve(1), onTop: true })).toBe(true);
-    expect(keepSound({ name: "More", bands: curve(1), onTop: true })).toBe(false);
+    const step = (n: number) => curve((n % 24) / 2 - 6 + (n < 24 ? 0 : 0.1) + (n < 48 ? 0 : 0.1));
+    for (let n = 0; n < MAX_MY_SOUNDS; n++) expect(keepSound({ name: `S${n}`, bands: step(n), onTop: true })).toBe(`S${n}`);
+    expect(keepSound({ name: "More", bands: curve(11), onTop: true })).toBeNull();
     expect(duplicateSound(library.get()[0].id)).toBe(false);
     expect(library.get()).toHaveLength(MAX_MY_SOUNDS);
   });

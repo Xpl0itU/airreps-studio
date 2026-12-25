@@ -51,97 +51,98 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
   const lost = lostSlots(session);
 
   return (
-    <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5" aria-labelledby="earbud-sounds">
-      <h2 id="earbud-sounds" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.015em]">
-        {t("sound.savedTitle")}
-        {choosing && <Spinner size={14} className="text-ink-3" />}
-      </h2>
+    <>
+      <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5" aria-labelledby="earbud-sounds">
+        <h2 id="earbud-sounds" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.015em]">
+          {t("sound.savedTitle")}
+          {choosing && <Spinner size={14} className="text-ink-3" />}
+        </h2>
 
-      {lost.length > 0 && (
-        <div className="notice notice-info mt-3 flex-wrap items-center">
-          <span className="min-w-0 basis-52 grow">{t("sound.lost")}</span>
-          <span className="flex flex-wrap gap-2">
-            <Button className="!h-10" loading={sound.puttingBack} onClick={sound.putBack}>
-              {t("sound.lostPutBack")}
-            </Button>
-            <Button variant="ghost" className="!h-10" onClick={() => forgetLostSlots(session)}>
-              {t("sound.lostForget")}
-            </Button>
-          </span>
-        </div>
-      )}
-
-      <ol className="mt-1.5 divide-y divide-line">
-        {SLOTS.map((slot) => {
-          const there = sounds.find((x) => x.slot === slot);
-          const side = memory.oneSided[slot];
-          const name = there ? soundTitle(t, there, memory) : t("sound.empty");
-          return (
-            <li key={slot} className={cx("flex items-center gap-3", there ? "min-h-14" : "min-h-11")}>
-              <span className="grid size-6 flex-none place-items-center rounded-md bg-well font-mono text-[12px] text-ink-3" aria-hidden>
-                {slot}
-              </span>
-              {there ? (
-                <>
-                  <button
-                    type="button"
-                    className="min-w-0 flex-1 self-stretch py-2 text-start"
-                    aria-label={t("sound.playSlot", { n: slot, name })}
-                    aria-pressed={plays(there)}
-                    disabled={choosing}
-                    onClick={() => choose(there)}
-                  >
-                    <span className="block text-[14.5px] leading-tight font-medium wrap-anywhere">{name}</span>
-                    {side && <span className="mt-0.5 block text-[12.5px] leading-snug text-warn">{t(SIDE_NOTE[side])}</span>}
-                  </button>
-                  {plays(there) && <span className="flex-none text-[13px] text-ok">{t("sound.playing")}</span>}
-                  <Menu
-                    label={t("sound.moreFor", { name })}
-                    trigger={<Ellipsis size={18} />}
-                    triggerClassName="icon-btn !size-10 -me-2"
-                    items={[
-                      {
-                        icon: SlidersVertical,
-                        label: t("sound.openInEditor"),
-                        disabled: !there.curve,
-                        onSelect: () => {
-                          openInEditor(there, name, memory);
-                          onOpened();
-                        },
-                      },
-                      { icon: PencilLine, label: t("sound.rename"), onSelect: () => setNaming(slot) },
-                    ]}
-                  />
-                </>
-              ) : (
-                <span className="flex-1 text-[14px] text-ink-3">{name}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-
-      {makers.length > 0 && (
-        <>
-          <h3 className="mt-3 mb-2 text-[13px] text-ink-3">{t("sound.makersTitle")}</h3>
-          <div className="grid grid-cols-3 gap-2">
-            {makers.map((x) => (
-              <button
-                key={x.key}
-                type="button"
-                aria-pressed={plays(x)}
-                disabled={choosing}
-                onClick={() => choose(x)}
-                className={cx("sound-chip !min-h-0 w-full !gap-1 !px-2.5 !py-2", plays(x) && "sound-chip-on")}
-              >
-                {x.curve && <Picture curve={x.curve} />}
-                <span>{soundTitle(t, x, memory)}</span>
-              </button>
-            ))}
+        {lost.length > 0 && (
+          <div className="notice notice-info mt-3 flex-wrap items-center">
+            <span className="min-w-0 basis-52 grow">{t("sound.lost")}</span>
+            <span className="flex flex-wrap gap-2">
+              <Button className="!h-10" loading={sound.puttingBack} onClick={sound.putBack}>
+                {t("sound.lostPutBack")}
+              </Button>
+              <Button variant="ghost" className="!h-10" onClick={() => forgetLostSlots(session)}>
+                {t("sound.lostForget")}
+              </Button>
+            </span>
           </div>
-        </>
-      )}
+        )}
 
+        <ol className="mt-1.5 divide-y divide-line">
+          {SLOTS.map((slot) => {
+            const there = sounds.find((x) => x.slot === slot);
+            const side = memory.oneSided[slot];
+            const name = there ? soundTitle(t, there, memory) : t("sound.empty");
+            return (
+              <li key={slot} className={cx("flex items-center gap-3", there ? "min-h-14" : "min-h-11")}>
+                <span className="grid size-6 flex-none place-items-center rounded-md bg-well font-mono text-[12px] text-ink-3" aria-hidden>
+                  {slot}
+                </span>
+                {there ? (
+                  <>
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 self-stretch py-2 text-start"
+                      aria-label={t("sound.playSlot", { n: slot, name })}
+                      aria-pressed={plays(there)}
+                      disabled={choosing}
+                      onClick={() => choose(there)}
+                    >
+                      <span className="block text-[14.5px] leading-tight font-medium wrap-anywhere">{name}</span>
+                      {side && <span className="mt-0.5 block text-[12.5px] leading-snug text-warn">{t(SIDE_NOTE[side])}</span>}
+                    </button>
+                    {plays(there) && <span className="flex-none text-[13px] text-ok">{t("sound.playing")}</span>}
+                    <Menu
+                      label={t("sound.moreFor", { name })}
+                      trigger={<Ellipsis size={18} />}
+                      triggerClassName="icon-btn !size-10 -me-2"
+                      items={[
+                        {
+                          icon: SlidersVertical,
+                          label: t("sound.openInEditor"),
+                          disabled: !there.curve,
+                          onSelect: () => {
+                            openInEditor(there, name, memory);
+                            onOpened();
+                          },
+                        },
+                        { icon: PencilLine, label: t("sound.rename"), onSelect: () => setNaming(slot) },
+                      ]}
+                    />
+                  </>
+                ) : (
+                  <span className="flex-1 text-[14px] text-ink-3">{name}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        {makers.length > 0 && (
+          <>
+            <h3 className="mt-3 mb-2 text-[13px] text-ink-3">{t("sound.makersTitle")}</h3>
+            <div className="grid grid-cols-3 gap-2">
+              {makers.map((x) => (
+                <button
+                  key={x.key}
+                  type="button"
+                  aria-pressed={plays(x)}
+                  disabled={choosing}
+                  onClick={() => choose(x)}
+                  className={cx("sound-chip !min-h-0 w-full !gap-1 !px-2.5 !py-2", plays(x) && "sound-chip-on")}
+                >
+                  {x.curve && <Picture curve={x.curve} />}
+                  <span>{soundTitle(t, x, memory)}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
       <NameDialog
         open={naming !== null}
         name={naming ? (memory.slots[naming]?.name ?? "") : ""}
@@ -151,7 +152,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
           if (kept) rememberSlot(session, naming, { ...kept, name });
         }}
       />
-    </section>
+    </>
   );
 }
 

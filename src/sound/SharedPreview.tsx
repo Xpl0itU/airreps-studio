@@ -13,13 +13,13 @@ import { listenTo, playMusic, stopMusic, useMusic } from "./music";
 export function SharedPreview({ sound, madeOn }: { sound: SharedSound; madeOn: string | null }) {
   const { t } = useI18n();
   const { toast } = useSession();
-  const music = useMusic();
+  const { state } = useMusic();
   const [side, setSide] = useState<"a" | "b">("b");
   useEffect(() => stopMusic, [sound]);
   const model = SUPPORTED_MODELS.find((m) => m.id === sound.madeOn);
   const bands = padBandsToTen(sound.bands);
   const play = () => {
-    if (music !== "off") return stopMusic();
+    if (state !== "off") return stopMusic();
     void playMusic(bands, side).catch(() => toast({ tone: "warning", title: t("sound.errNoAudio") }));
   };
   return (
@@ -28,7 +28,7 @@ export function SharedPreview({ sound, madeOn }: { sound: SharedSound; madeOn: s
         <EqGraph
           bands={bands}
           height={140}
-          flat={side === "a" && music === "playing"}
+          flat={side === "a" && state === "playing"}
           label={t("sound.graph", { name: sound.name || t("sound.ownCurve") })}
           words={[t("sound.tone.bass"), t("sound.tone.voices"), t("sound.tone.treble")]}
         />
@@ -39,8 +39,8 @@ export function SharedPreview({ sound, madeOn }: { sound: SharedSound; madeOn: s
         </p>
       )}
       <div className="mt-3 flex items-center gap-2">
-        <Button icon={music === "off" ? Play : Pause} loading={music === "loading"} className="!h-11 flex-none" onClick={play}>
-          {t(music === "off" ? "sound.listen" : "sound.stop")}
+        <Button icon={state === "off" ? Play : Pause} loading={state === "loading"} className="!h-11 flex-none" onClick={play}>
+          {t(state === "off" ? "sound.listen" : "sound.stop")}
         </Button>
         <Segmented
           className="min-w-0 flex-1"

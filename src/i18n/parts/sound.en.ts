@@ -205,7 +205,7 @@ export const SOUND_EN = {
   "sound.mySounds": "My sounds",
   "sound.mySoundsSub": "Kept in this browser",
   "sound.mySoundsHelp": "Kept in this browser. Tap one to open it in the editor.",
-  "sound.mySoundsEmpty": "Curves you save or mark with the bookmark appear here, in this browser.",
+  "sound.mySoundsEmpty": "Tap the bookmark next to a curve of yours to keep it here, in this browser.",
   "sound.readyMade": "Ready-made",
   "sound.duplicate": "Duplicate",
   "sound.delete": "Delete",

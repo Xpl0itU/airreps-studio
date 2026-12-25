@@ -201,7 +201,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.mySounds": "我的声音",
   "sound.mySoundsSub": "保存在这个浏览器里",
   "sound.mySoundsHelp": "保存在这个浏览器里。点按即可在编辑器中打开。",
-  "sound.mySoundsEmpty": "你保存或用书签收藏的曲线会出现在这里，存放在这个浏览器中。",
+  "sound.mySoundsEmpty": "点按你的曲线旁边的书签，即可把它存放在这里，保存在这个浏览器中。",
   "sound.readyMade": "现成的",
   "sound.duplicate": "复制一份",
   "sound.delete": "删除",

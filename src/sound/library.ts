@@ -38,16 +38,30 @@ export const useMySounds = () => library.use();
 
 const newId = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-const same = (a: Omit<MySound, "id">, b: Omit<MySound, "id">) =>
-  a.onTop === b.onTop && a.name === b.name && JSON.stringify(a.bands) === JSON.stringify(b.bands);
+/** The entry with exactly this curve, whatever it is called. */
+export const findKept = (all: readonly MySound[], { bands, onTop }: Pick<MySound, "bands" | "onTop">) =>
+  all.find((s) => s.onTop === onTop && JSON.stringify(s.bands) === JSON.stringify(bands));
 
-/** Newest first. Returns false when the list is full; the same sound twice is kept once. */
-export function keepSound(sound: Omit<MySound, "id">): boolean {
+/** "Rock", or "Rock 2" when there is one already. */
+function freeName(name: string, all: readonly MySound[]): string {
+  const taken = new Set(all.map((s) => s.name));
+  if (!taken.has(name)) return name;
+  const base = name.replace(/ \d+$/, "");
+  const numbered = (n: number) => `${[...base].slice(0, MAX_SOUND_NAME - ` ${n}`.length).join("")} ${n}`;
+  let n = 2;
+  while (taken.has(numbered(n))) n++;
+  return numbered(n);
+}
+
+/** Newest first. Returns the name it is kept under, or null when the list is full. */
+export function keepSound(sound: Omit<MySound, "id">): string | null {
   const all = library.get();
-  if (all.some((s) => same(s, sound))) return true;
-  if (all.length >= MAX_MY_SOUNDS) return false;
-  library.set([{ ...sound, id: newId() }, ...all]);
-  return true;
+  const there = findKept(all, sound);
+  if (there) return there.name;
+  if (all.length >= MAX_MY_SOUNDS) return null;
+  const name = freeName(sound.name, all);
+  library.set([{ ...sound, name, id: newId() }, ...all]);
+  return name;
 }
 
 export function renameSound(id: string, name: string): void {
@@ -55,17 +69,13 @@ export function renameSound(id: string, name: string): void {
   if (clean) library.set(library.get().map((s) => (s.id === id ? { ...s, name: clean } : s)));
 }
 
-/** "Rock" becomes "Rock 2", next to the original. */
+/** Puts a copy with its own name next to the original. False when the list is full. */
 export function duplicateSound(id: string): boolean {
   const all = library.get();
   const at = all.findIndex((s) => s.id === id);
   if (at < 0 || all.length >= MAX_MY_SOUNDS) return false;
-  const base = all[at].name.replace(/ \d+$/, "");
-  const taken = new Set(all.map((s) => s.name));
-  const numbered = (n: number) => `${[...base].slice(0, MAX_SOUND_NAME - ` ${n}`.length).join("")} ${n}`;
-  let n = 2;
-  while (taken.has(numbered(n))) n++;
-  library.set([...all.slice(0, at + 1), { ...all[at], id: newId(), name: numbered(n) }, ...all.slice(at + 1)]);
+  const copy = { ...all[at], id: newId(), name: freeName(all[at].name, all) };
+  library.set([...all.slice(0, at + 1), copy, ...all.slice(at + 1)]);
   return true;
 }
 
