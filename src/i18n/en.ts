@@ -10,6 +10,7 @@ import { REPORTS2_EN } from "./parts/reports2.en";
 import { SETUPS_EN } from "./parts/setups.en";
 import { SHELL_EN } from "./parts/shell.en";
 import { SOUND_EN } from "./parts/sound.en";
+import { SOUNDS_EN } from "./parts/sounds.en";
 
 /** English is the source of every text and the fallback for a missing translation. */
 export const EN = {
@@ -2204,6 +2205,7 @@ export const EN = {
   ...HOME_EN,
   ...CONTROLS2_EN,
   ...SOUND_EN,
+  ...SOUNDS_EN,
   ...FIRMWARE2_EN,
   ...CONNECT2_EN,
   ...HELP_EN,

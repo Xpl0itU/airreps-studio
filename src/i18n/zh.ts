@@ -10,6 +10,7 @@ import { REPORTS2_ZH } from "./parts/reports2.zh";
 import { SETUPS_ZH } from "./parts/setups.zh";
 import { SHELL_ZH } from "./parts/shell.zh";
 import { SOUND_ZH } from "./parts/sound.zh";
+import { SOUNDS_ZH } from "./parts/sounds.zh";
 import type { MessageKey } from "./en";
 
 export const ZH: Record<MessageKey, string> = {
@@ -2101,6 +2102,7 @@ export const ZH: Record<MessageKey, string> = {
   ...HOME_ZH,
   ...CONTROLS2_ZH,
   ...SOUND_ZH,
+  ...SOUNDS_ZH,
   ...FIRMWARE2_ZH,
   ...CONNECT2_ZH,
   ...HELP_ZH,
