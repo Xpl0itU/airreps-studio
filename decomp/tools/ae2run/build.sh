@@ -31,6 +31,16 @@
 # Portability note: -march=native ties the binary to this
 # machine's CPU class (x86-64-v3+/AVX). Rebuild on the
 # machine that will run the daemon.
+#
+# GV-core correction (2026-12-25): every mode first runs a
+# package-scoped cargo clean. Without it, a recovery
+# "rebuild" on an unchanged tree is a cargo no-op -- the
+# fingerprint cache leaves the old binary (and the sys
+# crate's C core) untouched and the script would stamp a
+# binary it never built (the trap GT hit from the other
+# side). The clean forces the daemon and the C core to
+# actually recompile on this host. In --pgo mode it runs
+# once, before pass 1: pass 2 must find pass 1's .gcda.
 set -e
 export PATH="$HOME/.cargo/bin:$PATH"
 cd "$(dirname "$0")"
@@ -41,6 +51,8 @@ if [ "$MODE" = "--v2" ]; then
   VARIANT=v2
   rm -f "$BINPATH.hostsig.json"
   echo "=== x86-64-v2 portable build ==="
+  CARGO_TARGET_DIR="$PWD/target-v2" \
+  cargo clean -p ae2run -p unicorn-engine-sys --release
   CC="$PWD/build-flags/cc-v2" CXX="$PWD/build-flags/cxx-v2" \
   CARGO_TARGET_DIR="$PWD/target-v2" \
   CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C target-cpu=x86-64-v2" \
@@ -58,6 +70,7 @@ elif [ "$MODE" = "--pgo" ]; then
   # host-triple build; keeps the flags out of build
   # scripts).
   echo "=== PGO pass 1: instrumented build ==="
+  cargo clean -p ae2run -p unicorn-engine-sys --release
   AE2RUN_PGO_PHASE=gen \
   CC="$PWD/build-flags/cc-pgo" CXX="$PWD/build-flags/cxx-pgo" \
   CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C link-args=-lgcov" \
@@ -77,6 +90,7 @@ else
   BINPATH="$PWD/target/release/ae2run"
   VARIANT=native
   rm -f "$BINPATH.hostsig.json"
+  cargo clean -p ae2run -p unicorn-engine-sys --release
   CC="$PWD/build-flags/cc-native" CXX="$PWD/build-flags/cxx-native" \
   cargo build --release
 fi

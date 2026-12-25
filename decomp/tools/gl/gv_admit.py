@@ -48,9 +48,17 @@ def fail(msg):
 def main():
     if not CANDIDATE.exists():
         fail("binary missing")
+    try:
+        return _gate()
+    except SystemExit:
+        raise
+    except Exception as e:
+        fail(f"candidate errored in the gate: {e!r}")
+
+
+def _gate():
     import ae2run_client
     ae2run_client.BIN = CANDIDATE
-
     # 1. mini-parity (verdict + detail, 128 cases/record)
     import parity as P
     import ae2_probe as ae2
