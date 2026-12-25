@@ -1,0 +1,128 @@
+{
+ "census_size": 12,
+ "functions": [
+  {
+   "address": "0x081cc2ac",
+   "size": 144,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc2ac__081cc2ac.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 142,
+     "adjudicated_span": 144,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cc568",
+   "size": 134,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc568__081cc568.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cced4",
+   "size": 138,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cced4__081cced4.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cd028",
+   "size": 184,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cd028__081cd028.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cc814",
+   "size": 78,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc814__081cc814.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cc874",
+   "size": 88,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc874__081cc874.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cd36a",
+   "size": 6,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cd36a__081cd36a.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 956,
+     "adjudicated_span": 6,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cd7ec",
+   "size": 4,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cd7ec__081cd7ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 98940,
+     "adjudicated_span": 4,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081cfc1c",
+   "size": 82,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cfc1c__081cfc1c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081d47cc",
+   "size": 92,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d47cc__081d47cc.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081dbf6c",
+   "size": 86,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081dbf6c__081dbf6c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x081e1c54",
+   "size": 114,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e1c54__081e1c54.c",
+    "probe_semantic_build": "gcc13@-Os"
+   },
+   "census_row": true
+  }
+ ]
+}

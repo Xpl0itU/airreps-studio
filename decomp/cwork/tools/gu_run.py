@@ -96,8 +96,8 @@ def main():
                 addr_s, prior, img, MD, rec["size"])
             entry = {
                 "address": addr_s, "size": rec["size"],
-                "census_row": rec["census_row"],
-                "origin": rec["origin"],
+                "census_row": rec.get("census_row", True),
+                "origin": rec.get("origin"),
                 "probe_source": prior["probe_source"],
                 "probe_semantic_build":
                     prior["probe_semantic_build"],
@@ -118,8 +118,8 @@ def main():
             }
         except Exception as e:  # keep the shard moving
             entry = {"address": addr_s, "size": rec["size"],
-                     "census_row": rec["census_row"],
-                     "origin": rec["origin"],
+                     "census_row": rec.get("census_row", True),
+                     "origin": rec.get("origin"),
                      "verdict": "ERROR",
                      "error": f"{type(e).__name__}: {e}"}
         entry["secs"] = round(time.time() - t0, 1)

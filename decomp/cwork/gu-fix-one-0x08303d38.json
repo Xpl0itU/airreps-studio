@@ -1,0 +1,534 @@
+{
+ "0x08303d38": {
+  "address": "0x08303d38",
+  "size": 1086,
+  "census_row": true,
+  "origin": "Task GT",
+  "probe_source": "cwork/fp-band1/sim/fn_08303d38__08303d38.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "coverage-partial",
+  "comparable": 2,
+  "fail_detail": null,
+  "blocks_total": 29,
+  "blocks_covered": 2,
+  "blocks_uncovered": [
+   "0x08303d54",
+   "0x08303d5c",
+   "0x08303d70",
+   "0x08303d80",
+   "0x08303dac",
+   "0x08303db8",
+   "0x08303dc0",
+   "0x08303dca",
+   "0x08303e3a",
+   "0x08303e42",
+   "0x08303e5c",
+   "0x08303e8e",
+   "0x08303ea2",
+   "0x08303ee8",
+   "0x08303f50",
+   "0x08303f5e",
+   "0x08303fb4",
+   "0x08303fd8",
+   "0x08304050",
+   "0x083040b2",
+   "0x083040c0",
+   "0x083040c4",
+   "0x083040e4",
+   "0x083040fa",
+   "0x083040fe",
+   "0x0830410c",
+   "0x0830413a"
+  ],
+  "joint_diag": {
+   "0x08303d54": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303d5c": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303d70": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303d80": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303dac": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303db8": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303dc0": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303dca": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303e3a": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303e42": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303e5c": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303e8e": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303ea2": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303ee8": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303f50": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303f5e": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303fb4": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08303fd8": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x08304050": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040b2": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040c0": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040c4": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040e4": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040fa": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x083040fe": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x0830410c": "gate value provenance not steerable (pbic-unmodelled)",
+   "0x0830413a": "gate value provenance not steerable (pbic-unmodelled)"
+  },
+  "joint_tries": 0,
+  "steering_tries": 1,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "null-first-ptr",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5980f",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1529fc",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1cb129",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x246e3a",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2757d1",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2ebb44",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2eea09",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x398353",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3991d6",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x39f49c",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3b1ff8",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x424dd2",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x439041",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5f7e41",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x6e4e44",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x7026b4",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8235f5",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5980f",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1529fc",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1cb129",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x246e3a",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2757d1",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2ebb44",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2eea09",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x398353",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3991d6",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x39f49c",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3b1ff8",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x424dd2",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x439041",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5f7e41",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x6e4e44",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x7026b4",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8235f5",
+    "status": "skip",
+    "detail": "formed scratch image 65576 bytes exceeds the 64 KB modelled window (setup write fault, both backends)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-null(0, 12)",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   }
+  ],
+  "secs": 0.4
+ }
+}

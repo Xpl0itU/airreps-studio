@@ -1,0 +1,11 @@
+{
+ "0x0820ca18": {
+  "address": "0x0820ca18",
+  "size": 314,
+  "census_row": true,
+  "origin": "Task GJ",
+  "verdict": "ERROR",
+  "error": "RuntimeError: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+  "secs": 0.4
+ }
+}

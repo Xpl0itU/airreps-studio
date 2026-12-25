@@ -1,0 +1,744 @@
+{
+ "0x08246e18": {
+  "address": "0x08246e18",
+  "size": 268,
+  "census_row": true,
+  "origin": "Task GJ",
+  "probe_source": "cwork/fp-band1/sim/fn_08246e18__08246e18.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "coverage-partial",
+  "comparable": 6,
+  "fail_detail": null,
+  "blocks_total": 18,
+  "blocks_covered": 8,
+  "blocks_uncovered": [
+   "0x08246e4a",
+   "0x08246e4e",
+   "0x08246e64",
+   "0x08246e68",
+   "0x08246e70",
+   "0x08246e7c",
+   "0x08246e90",
+   "0x08246e98",
+   "0x08246eb4",
+   "0x08246f08"
+  ],
+  "joint_diag": {
+   "0x08246e4a": "joint assignment drawn but the original does not complete on it (not completable under the full contract)",
+   "0x08246e4e": "joint assignment already drawn",
+   "0x08246e64": "gate value provenance not steerable (rhs)",
+   "0x08246e68": "gate value provenance not steerable (rhs)",
+   "0x08246e70": "gate value provenance not steerable (rhs)",
+   "0x08246e7c": "gate value provenance not steerable (rhs)",
+   "0x08246e90": "gate value provenance not steerable (rhs)",
+   "0x08246e98": "gate value provenance not steerable (rhs)",
+   "0x08246eb4": "joint predicates on one location have no common value in the candidate set",
+   "0x08246f08": "gate value provenance not steerable (rhs)"
+  },
+  "joint_tries": 1,
+  "steering_tries": 7,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xf61717",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xf7111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xf81055",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xf90f97",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xfa0ee3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xfb0e38",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0xfc111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x4020100",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5040201",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x6050402",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x6cb000b",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x715000a",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x7620009",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x7b20008",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8060504",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8070007",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8600006",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xf61717",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xf7111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xf81055",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xf90f97",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xfa0ee3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xfb0e38",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0xfc111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x4020100",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5040201",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x6050402",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x6cb000b",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x715000a",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x7620009",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x7b20008",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8060504",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8070007",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8600006",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xf61717",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xf7111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xf81055",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xf90f97",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xfa0ee3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xfb0e38",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0xfc111d",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x4020100",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5040201",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x6050402",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x6cb000b",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x715000a",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x7620009",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x7b20008",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8060504",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8070007",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8600006",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=0",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=1",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=3",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=5",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=8",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=16",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-scalar(0, 0)=32",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "joint@08246e4a:arg1=0x0,ptr(arg0)+0=0x30000100,ret0x82476bc=0xffffffff",
+    "status": "skip",
+    "detail": "did not return (instruction cap or wild branch)",
+    "joint": true,
+    "target": "0x08246e4a",
+    "assignments": {
+     "ptr(arg0)+0": "0x30000100",
+     "ret0x82476bc": "0xffffffff",
+     "arg1": "0x0"
+    }
+   }
+  ],
+  "secs": 3.0
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "0x0830fb50": {
+  "address": "0x0830fb50",
+  "size": 60,
+  "census_row": true,
+  "origin": "Task GT",
+  "probe_source": "cwork/fp-band1/sim/fn_0830fb50__0830fb50.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "FAIL",
+  "comparable": 0,
+  "fail_detail": "case all-one: r6 differs",
+  "blocks_total": 1,
+  "blocks_covered": 0,
+  "blocks_uncovered": [
+   "0x0830fb50"
+  ],
+  "joint_diag": {},
+  "joint_tries": 0,
+  "steering_tries": 0,
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "null-first-ptr",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "fail",
+    "detail": "r6 differs",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "skip",
+    "detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   }
+  ],
+  "secs": 0.8
+ }
+}

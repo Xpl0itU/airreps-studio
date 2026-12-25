@@ -907,11 +907,34 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     if _os.environ.get("AE2RUN_CHAIN", "1") != "0":
         sys.path.insert(0, str(DECOMP / "tools" / "gl"))
         from ae2run_formed import run_case_rs
-        return run_case_rs(orig, cand, addr, regs, image,
-                           pokes, case, cap=cap,
-                           call_model=call_model,
-                           entry_apsr=ENTRY_APSR,
-                           frame_relativize=FRAME_RELATIVIZE)
+        try:
+            return run_case_rs(orig, cand, addr, regs, image,
+                               pokes, case, cap=cap,
+                               call_model=call_model,
+                               entry_apsr=ENTRY_APSR,
+                               frame_relativize=FRAME_RELATIVIZE)
+        except RuntimeError as e:
+            # Task GU: an oversize formed scratch image
+            # (> the 64 KB modelled VMA_SCRATCH window)
+            # faults the setup write UC_ERR_WRITE_UNMAPPED
+            # in BOTH backends (ae2._run_vma's mem_write
+            # (VMA_SCRATCH, scratch_in); the daemon surfaces
+            # the same write as a job error). The image is
+            # shared by both sides, so the case is unrunnable
+            # by construction — a run outcome ("skip": the
+            # original cannot complete under the model),
+            # never a record-aborting exception (the GJ/GT
+            # tooling-error class; convicted on 0x0820ca18,
+            # image 65,537 bytes). Any other job error, and
+            # this error with an in-bounds image, stays loud.
+            if "UC_ERR_WRITE_UNMAPPED" in str(e) and \
+                    len(image) > 0x10000:
+                return ("skip",
+                        f"formed scratch image {len(image)} "
+                        f"bytes exceeds the 64 KB modelled "
+                        f"window (setup write fault, both "
+                        f"backends)")
+            raise
     kw = {"cap": cap, "pokes": pokes or None}
     if call_model:
         kw["call_model"] = call_model
