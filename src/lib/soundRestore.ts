@@ -86,12 +86,18 @@ async function sha256(bytes: Uint8Array): Promise<string> {
   return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice())));
 }
 
-/** `detail` is for logs and problem reports: the step, address or value that was the reason. */
 export class SoundRestoreError extends StudioError {
+  /**
+   * For logs and problem reports: the reason by the name of its text, and the step, address or
+   * value behind it. The text itself is about a repair, also when only the check has run.
+   */
+  readonly reason: string;
+
   constructor(key: MessageKey, params?: TextParams, detail?: string) {
     super(key, params);
     this.name = "SoundRestoreError";
     if (detail) this.message = `${this.message} (${detail})`;
+    this.reason = detail ? `${key} (${detail})` : key;
   }
 }
 
@@ -471,7 +477,7 @@ export function soundCheckLines(check: SoundCheck): string[] {
         `sound area ${partitionText(e.soundPartition)}, sounds ${e.found}, ` +
         `${e.wrong.length} of ${(SOUND_END - SOUND_START) / SECTOR} sectors differ`,
     ),
-    ...(check.refusal ? [`refused: ${check.refusal.message}`] : []),
+    ...(check.refusal ? [`refused: ${check.refusal.reason}`] : []),
   ];
 }
 
@@ -552,13 +558,14 @@ async function inspectPair(
   for (const which of BOTH) {
     earbuds.push(await inspectEarbud(pair[which], which, image, (part) => onPart?.(which, part)));
   }
-  let refusal = earbuds.map(whyNot).find((r) => r !== null) ?? null;
-  // Left and right carry their side in flash. The same side twice means that one earbud
-  // answered for both, so nothing written to the other one could be checked.
-  if (!refusal && earbuds[0].side === earbuds[1].side) {
-    refusal = new SoundRestoreError("sounds.refuse.sides", {}, `both ${earbuds[0].side}`);
-  }
-  return { earbuds, refusal, complete: earbuds.every((e) => e.found === "present") };
+  // Left and right carry their side in flash. The same side twice means that one earbud answered
+  // for both. That comes before every other reason: nothing is known about the second one then,
+  // and nothing written to it could be checked.
+  const oneForBoth = earbuds[0].side === earbuds[1].side;
+  const refusal = oneForBoth
+    ? new SoundRestoreError("sounds.refuse.sides", {}, `both ${earbuds[0].side}`)
+    : (earbuds.map(whyNot).find((r) => r !== null) ?? null);
+  return { earbuds, refusal, complete: !oneForBoth && earbuds.every((e) => e.found === "present") };
 }
 
 export interface SoundOptions {

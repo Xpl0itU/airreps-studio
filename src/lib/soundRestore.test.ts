@@ -251,7 +251,8 @@ describe("checking the sounds, without writing", () => {
     expect(lines).toEqual([
       "left (connected): S52_cc pro AB1562F_L 130.6.52.128, update state 0x0101, update area 0x13a000+0x0c5000 storage 0, sound area 0x138000+0x0b9000 storage 0, sounds missing, 93 of 97 sectors differ",
       "right (other): S52_cc pro AB1562F_R 130.6.52.128, update state 0x0311, update area 0x13a000+0x0c5000 storage 0, sound area 0x138000+0x0b9000 storage 0, sounds missing, 93 of 97 sectors differ",
-      expect.stringMatching(/^refused: .*other: state 0x0311/),
+      // The name of the reason. Its text speaks of writing, and nobody asked for that here.
+      "refused: sounds.refuse.update (other: state 0x0311)",
     ]);
   });
 
@@ -275,6 +276,8 @@ describe("checking the sounds, without writing", () => {
 
 describe("earbuds that must not be written to", () => {
   type Change = (buds: S52Buds) => void;
+  /** One earbud answers for both. */
+  const sameSide: Change = (b) => b.flash[1].set([0x4c], 0xe825);
   const cases: [string, string, Change][] = [
     ["another project", "sounds.refuse.model", (b) => b.flash[1].set([0x20], 0xe802)],
     ["an earbud without the two names", "sounds.refuse.model", (b) => b.flash[1].fill(0, 0xe809, 0xe831)],
@@ -287,7 +290,22 @@ describe("earbuds that must not be written to", () => {
     ["a blank memory map", "sounds.refuse.model", (b) => b.flash[1].fill(0xff, 0xe000, 0xf000)],
     ["an update that waits", "sounds.refuse.update", (b) => b.note(1, 0x0311, 0x0101, 0x0311)],
     ["an update that failed", "sounds.refuse.update", (b) => b.note(0, 0x0311, 0x0102)],
-    ["the same side twice", "sounds.refuse.sides", (b) => b.flash[1].set([0x4c], 0xe825)],
+    ["the same side twice", "sounds.refuse.sides", sameSide],
+    ["the same side twice with an update that waits", "sounds.refuse.sides", (b) => {
+      sameSide(b);
+      b.flash.forEach((_, i) => b.note(i as 0 | 1, 0x0311));
+    }],
+    ["the same side twice with a set of its own", "sounds.refuse.sides", (b) => {
+      sameSide(b);
+      b.flash.forEach((flash) => {
+        flash.set(IMAGE, 0x138000);
+        flash[0x142000 + 16] ^= 0x40;
+      });
+    }],
+    ["the same side twice with all sounds", "sounds.refuse.sides", (b) => {
+      sameSide(b);
+      b.flash.forEach((flash) => flash.set(IMAGE, 0x138000));
+    }],
   ];
   it.each(cases)("refuses %s", async (_name, reason, change) => {
     const buds = silentPair();
