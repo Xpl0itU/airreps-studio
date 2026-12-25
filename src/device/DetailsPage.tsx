@@ -8,6 +8,7 @@ import type { Session } from "../session";
 import { setTechNames, useTechNames } from "../techNames";
 import { hex16 } from "../util";
 import { FactList, FactRow } from "./facts";
+import { modelLabel } from "./modelLabel";
 
 interface Fact {
   label: string;
@@ -21,7 +22,7 @@ interface Fact {
 function detailFacts(session: Session, t: I18nContextValue["t"]): Fact[] {
   const v = describeSession(session);
   const facts: Fact[] = [
-    { label: t("device.details.model"), value: v.modelName },
+    { label: t("device.details.model"), value: modelLabel(v, t) },
     { label: t("identity.firmware"), value: v.firmware, copy: true },
     { label: t("identity.chip"), value: v.chipLabel },
   ];
@@ -59,7 +60,7 @@ function detailFacts(session: Session, t: I18nContextValue["t"]): Fact[] {
       const bands = (n: number) => t("bt.idBands", { n });
       facts.push(
         { label: t("identity.btAddress"), value: info.btAddress, tech: "EDR_ADDR", copy: true },
-        { label: t("bt.idTwsLink"), value: t(info.twsConnected ? "bt.twsLinked" : "bt.twsNotLinked"), tech: info.fot ? "DEV_CONNECT_STA" : "EQ1*" },
+        { label: t("bt.idTwsLink"), value: v.linkGuessed ? null : t(v.linked ? "bt.twsLinked" : "bt.twsNotLinked"), tech: "DEV_CONNECT_STA" },
         {
           label: t("bt.idVersionCode"),
           value: info.fotVersionCode === null ? null : hex16(info.fotVersionCode),

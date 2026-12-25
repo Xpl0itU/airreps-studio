@@ -38,14 +38,13 @@ export function qcCardContent(
   opts: { showSerial: boolean; when: Date; checked?: string | null; locale?: string },
   t: I18nContextValue["t"],
 ): QcCardContent {
-  const unknown = t("common.notReported");
   const { battery: b, isDemo: demo } = view;
   const rows = [
-    { label: t("identity.firmware"), value: view.firmware ?? unknown },
+    { label: t("identity.firmware"), value: view.firmware ?? t("common.notReported") },
     { label: t("identity.chip"), value: view.chipLabel },
   ];
   if (view.buildDate) rows.push({ label: t("identity.built"), value: view.buildDate });
-  if (!view.singleUnit) {
+  if (!view.singleUnit && !view.linkGuessed) {
     rows.push({ label: t("qc.link"), value: t(view.linked ? "qc.linked" : "qc.notLinked") });
   }
   if (view.serial) {
