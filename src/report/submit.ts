@@ -127,7 +127,10 @@ export function buildReportForm(
 export type SubmitFailureReason =
   | "offline"
   | "network"
+  /** A few reports within a minute. */
   | "rate-limited"
+  /** This sender has sent as many as one day allows. */
+  | "daily-limit"
   /** The day's space is used up, by whoever. Not the sender's doing. */
   | "inbox-full"
   | "too-large"
@@ -204,7 +207,9 @@ export async function submitReport(
       res.status === 429
         ? body.error === "inbox_full"
           ? "inbox-full"
-          : "rate-limited"
+          : body.error === "daily_limit"
+            ? "daily-limit"
+            : "rate-limited"
         : res.status === 413
           ? "too-large"
           : res.status >= 500 || res.ok

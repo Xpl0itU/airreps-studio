@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { BRIDGE_VERSION } from "../lib/bridge";
+import { BluetrumClient, BluetrumDemoTransport, appendBluetrumCrc16 } from "../lib/bluetrum";
 import type { HostOs } from "../lib/connectGuidance";
+import { parseHrBattery } from "../lib/hr";
+import { decodeHuilianBatteryPayload } from "../lib/huilian";
 import { MESSAGES } from "../testing/messages";
+import type { Session } from "../session";
+import { collectDiagnostics } from "./diagnostics";
 import { KNOWN_PROBLEMS, findKnownProblem } from "./knownProblems";
 import type { ReportCategory, ReportConnectFailure, ReportDevice, ReportDiagnostics } from "./schema";
+import { SessionLog } from "./sessionLog";
 import { sampleConnectedReport, sampleReport } from "./testFixtures";
 
 type Platform = Partial<ReportDiagnostics["platform"]>;
@@ -13,6 +19,7 @@ type Connection = Partial<ReportDiagnostics["connection"]>;
 function notConnected(os: HostOs, failure: ReportConnectFailure | null, platform: Platform = {}, connection: Connection = {}) {
   const d = sampleReport().diagnostics;
   return {
+    source: "header",
     os,
     category: "connect" as ReportCategory,
     diagnostics: {
@@ -27,6 +34,7 @@ function notConnected(os: HostOs, failure: ReportConnectFailure | null, platform
 function connected(category: ReportCategory, device: Partial<ReportDevice> = {}, connection: Connection = {}) {
   const d = sampleConnectedReport().diagnostics;
   return {
+    source: "header",
     os: "windows" as HostOs,
     category,
     diagnostics: {
@@ -107,9 +115,9 @@ describe("known problems while nothing is connected", () => {
   });
 
   it("stays silent for a report from an app that doesn't record the attempt", () => {
-    const { os, category, diagnostics } = notConnected("windows", null);
-    const { failure: _absent, ...connection } = diagnostics.connection;
-    expect(idFor({ os, category, diagnostics: { ...diagnostics, connection } })).toBeNull();
+    const facts = notConnected("windows", null);
+    const { failure: _absent, ...connection } = facts.diagnostics.connection;
+    expect(idFor({ ...facts, diagnostics: { ...facts.diagnostics, connection } })).toBeNull();
   });
 });
 
@@ -132,6 +140,8 @@ describe("known problems with connected earbuds", () => {
     // The level of an earbud in the case is known, but it does not answer.
     expect(idFor(connected("firmware", { flags, battery: { ...battery, chargingRight: true } }))).toBe("one-earbud");
     expect(idFor(connected("firmware", { flags, battery: { ...battery, right: null } }))).toBe("one-earbud");
+    // Neither the partner nor the battery answered: that says nothing.
+    expect(idFor(connected("firmware", { flags, battery: { left: null, right: null } }))).toBeNull();
   });
 
   it("never asks a headset for its second earbud, or a pair that is complete", () => {
@@ -163,8 +173,109 @@ describe("known problems with connected earbuds", () => {
     expect(idFor(connected("firmware", one, { firmwareUpdateInProgress: true }))).toBeNull();
   });
 
-  it("sends updates away from the iPhone", () => {
-    expect(idFor({ ...connected("firmware"), os: "ios" })).toBe("update-on-iphone");
+  it("sends updates away from the iPhone, but only where they are done", () => {
+    const facts = { ...connected("firmware"), os: "ios" as const };
+    const on = (tab: string) => ({ ...facts, diagnostics: { ...facts.diagnostics, app: { ...facts.diagnostics.app, tab } } });
+    expect(idFor(on("firmware"))).toBe("update-on-iphone");
+    expect(idFor(on("home"))).toBeNull();
+  });
+});
+
+describe("what a real handshake leaves open", () => {
+  /** What the form finds for these earbuds, connected in Chrome on Windows. */
+  function idsFor(session: Session) {
+    const { diagnostics } = collectDiagnostics({
+      app: { version: "2.0.0", commit: null, mode: "test", path: "/", tab: "home" },
+      env: {
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0.0.0 Safari/537.36",
+        hostOs: "windows",
+        language: "en",
+        viewport: { width: 1280, height: 800, dpr: 1 },
+        touch: false,
+        online: true,
+        secureContext: true,
+        webSerial: true,
+        webBluetooth: true,
+      },
+      session,
+      connecting: null,
+      connectError: null,
+      connectFailure: null,
+      lastChipset: null,
+      bridgeDetected: null,
+      fotaLock: false,
+      log: new SessionLog(),
+    });
+    return (["firmware", "sound"] as const).map((category) =>
+      idFor({ source: "header", os: "windows", category, diagnostics }),
+    );
+  }
+  const session = (part: object) =>
+    ({ id: 1, kind: "webserial", transportName: "Bluetooth", demoProfile: null, connectedAt: Date.now(), settings: {}, ...part }) as unknown as Session;
+
+  it("Bluetrum firmware that doesn't say whether both earbuds are linked", async () => {
+    /** Answers the EQ question in the old "EQ0" form, which has no such field. */
+    class OldFirmware extends BluetrumDemoTransport {
+      override async write(data: Uint8Array): Promise<void> {
+        if (String.fromCharCode(...data.slice(0, 4)) !== "EQ?#") return super.write(data);
+        const reply = appendBluetrumCrc16(new Uint8Array([0x45, 0x51, 0x30, 0x2a, 0x06, 0x00, 0x0c, 0x04, 0x05, 0x01]));
+        (this as unknown as { emit(bytes: Uint8Array): void }).emit(reply);
+      }
+    }
+    const transport = new OldFirmware();
+    const bt = new BluetrumClient(transport);
+    const { info, settings } = await bt.handshakeAndRead();
+    expect(info).toMatchObject({ twsConnected: false, fot: null });
+    expect(idsFor(session({ chipset: "bluetrum", info, settings, bt }))).toEqual([null, null]);
+
+    transport.twsConnected = false;
+    const fot = await bt.probeFotInfo();
+    expect(idsFor(session({ chipset: "bluetrum", info: { ...info, fot }, settings, bt }))).toEqual(["one-earbud", "one-earbud"]);
+  });
+
+  it("Huilian and HR earbuds that never sent their battery levels", () => {
+    const huilian = (reply: Uint8Array | null) => session({ chipset: "huilian", info: decodeHuilianBatteryPayload(reply) });
+    expect(idsFor(huilian(null))).toEqual([null, null]);
+    expect(idsFor(huilian(new Uint8Array([80, 0x7f, 60])))).toEqual(["one-earbud", "one-earbud"]);
+
+    const hr = (reply: string) => {
+      const { left, right } = parseHrBattery(reply);
+      return session({
+        chipset: "hr",
+        info: { batteryLeft: left, batteryRight: right, leftConnected: left !== null, rightConnected: right !== null },
+      });
+    };
+    expect(idsFor(hr(""))).toEqual([null, null]);
+    expect(idsFor(hr("80,90,60"))).toEqual([null, null]);
+    expect(idsFor(hr("80,,60"))).toEqual(["one-earbud", "one-earbud"]);
+  });
+});
+
+describe("where the form was opened", () => {
+  const facts = connected("connect", { family: "hr", flags: { singleUnit: false } });
+  const onTheirOwn = ["header", "footer", "link", "help"];
+
+  /** The tag of every button outside this folder, read from the source, so none is forgotten. */
+  const tags = Object.values(
+    import.meta.glob<string>(["../**/*.tsx", "!./**"], { query: "?raw", import: "default", eager: true }),
+  )
+    .flatMap((code) => [...code.matchAll(/(?:<ReportThisButton|openReport\()[^;]*?source[=:]\s*(\{[^}]*\}|"[^"]*")/g)])
+    .flatMap(([, value]) => [...value.matchAll(/"([\w.-]+)"/g)].map(([, tag]) => tag));
+
+  it("answers people who came on their own", () => {
+    for (const source of onTheirOwn) expect(idFor({ ...facts, source }), source).toBe("iphone-refuses");
+  });
+
+  it("never answers next to an explanation, or when we asked for the report", () => {
+    expect(tags).toEqual(
+      expect.arrayContaining([
+        ...["connect-error", "connect-hint", "crash", "firmware.max-layout", "flash-error", "hr-unknown-model"],
+        ...["huilian-unknown-model", "identity-check", "tester-result", "toast"],
+      ]),
+    );
+    for (const source of [...tags, "follow-up"].filter((tag) => !onTheirOwn.includes(tag))) {
+      expect(idFor({ ...facts, source }), source).toBeNull();
+    }
   });
 });
 

@@ -11,10 +11,11 @@ export interface ReportOpenRequest {
   source: string;
   /** Pre-selected problem type when the entry point already knows it. */
   category?: ReportCategory;
-  /** The error on screen at that moment; sent (masked) with the report. */
+  /**
+   * The error on screen at that moment; sent (masked) with the report. For `follow-up`, the ID of
+   * the report this one adds to.
+   */
   message?: string;
-  /** Text the form starts with. */
-  description?: string;
 }
 
 export interface ReportUiState {

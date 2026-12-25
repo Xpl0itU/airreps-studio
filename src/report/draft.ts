@@ -1,9 +1,7 @@
-/** What someone has typed so far, so that closing the form by accident loses nothing. */
+/** What someone has written so far, so that closing the form by accident loses nothing. */
 
-import type { ReportOpenRequest } from "./store";
 import { REPORT_CATEGORIES, REPORT_LIMITS, type ReportCategory } from "./schema";
-
-const KEY = "airreps.reportDraft";
+import type { ReportOpenRequest } from "./store";
 
 export interface Draft {
   category: ReportCategory | null;
@@ -11,48 +9,49 @@ export interface Draft {
   contact: string;
   /** Name of the model picked from the list, or empty. */
   model: string;
+  /** Too big for the browser's storage, so it is only kept until the page is reloaded. */
+  image: Blob | null;
 }
 
-const EMPTY: Draft = { category: null, description: "", contact: "", model: "" };
+const images = new Map<string, Blob>();
+
+/** An answer to our question belongs to one report, and never mixes with a new one. */
+function keyFor(request: ReportOpenRequest | null): string {
+  return request?.source === "follow-up" ? `airreps.reportDraft.${request.message}` : "airreps.reportDraft";
+}
 
 function text(value: unknown, max: number): string {
   return typeof value === "string" ? value.slice(0, max) : "";
 }
 
-function loadDraft(): Draft {
+/** The saved draft, with what the button that opened the form already knows. */
+export function startDraft(request: ReportOpenRequest | null): Draft {
+  const key = keyFor(request);
+  let saved: Partial<Record<keyof Draft, unknown>> = {};
   try {
-    const v = JSON.parse(window.sessionStorage.getItem(KEY) ?? "{}") as Record<string, unknown>;
-    return {
-      category: (REPORT_CATEGORIES as readonly unknown[]).includes(v.category)
-        ? (v.category as ReportCategory)
-        : null,
-      description: text(v.description, REPORT_LIMITS.descriptionMax),
-      contact: text(v.contact, REPORT_LIMITS.contactMax),
-      model: text(v.model, 80),
-    };
+    saved = (JSON.parse(window.sessionStorage.getItem(key) ?? "{}") ?? {}) as typeof saved;
   } catch {
-    return EMPTY;
+    // storage blocked, or not ours: start empty
   }
+  return {
+    category:
+      request?.category ?? REPORT_CATEGORIES.find((category) => category === saved.category) ?? null,
+    description: text(saved.description, REPORT_LIMITS.descriptionMax),
+    contact: text(saved.contact, REPORT_LIMITS.contactMax),
+    model: text(saved.model, 80),
+    image: images.get(key) ?? null,
+  };
 }
 
-export function saveDraft(draft: Draft | null): void {
+export function saveDraft(request: ReportOpenRequest | null, draft: Draft | null): void {
+  const key = keyFor(request);
+  const { image = null, ...written } = draft ?? {};
+  if (image) images.set(key, image);
+  else images.delete(key);
   try {
-    if (draft && Object.values(draft).some(Boolean)) {
-      window.sessionStorage.setItem(KEY, JSON.stringify(draft));
-    } else window.sessionStorage.removeItem(KEY);
+    if (Object.values(written).some(Boolean)) window.sessionStorage.setItem(key, JSON.stringify(written));
+    else window.sessionStorage.removeItem(key);
   } catch {
     // storage blocked: the draft still lives in memory while the form is open
   }
-}
-
-/** The saved draft, with what the button that opened the form already knows. */
-export function startDraft(request: ReportOpenRequest | null): Draft {
-  const saved = loadDraft();
-  const opening = request?.description;
-  return {
-    ...saved,
-    category: request?.category ?? saved.category,
-    description:
-      opening && !saved.description.startsWith(opening) ? `${opening} ${saved.description}` : saved.description,
-  };
 }

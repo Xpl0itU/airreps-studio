@@ -14,6 +14,8 @@ import type { TabId } from "../navigation";
 import type { ReportCategory, ReportDiagnostics } from "./schema";
 
 export interface ProblemFacts {
+  /** The button that opened the form, see `ReportOpenRequest`. */
+  source: string;
   os: HostOs;
   /** What the owner says it is about. */
   category: ReportCategory;
@@ -57,16 +59,20 @@ function connectedDevice({ diagnostics }: ProblemFacts) {
   return state === "connected" && !demo ? diagnostics.device : null;
 }
 
+/** One earbud answers and the other one does not. An unanswered question is no proof of that. */
 function otherEarbudMissing(facts: ProblemFacts): boolean {
   const device = connectedDevice(facts);
   if (!device || device.flags.singleUnit !== false) return false;
   const { partnerLinked, leftConnected, rightConnected, twsConnected } = device.flags;
-  if ([leftConnected, rightConnected, twsConnected].includes(false)) return true;
-  // TigerBuilder earbuds are asked for their partner once, and a slow answer looks like none.
-  // Two levels, neither of them charging, say that both are out and answering.
   const { left, right, chargingLeft, chargingRight } = device.battery;
-  const bothOut = typeof left === "number" && typeof right === "number" && !chargingLeft && !chargingRight;
-  return partnerLinked === false && !bothOut;
+  // Bluetrum
+  if (twsConnected === false) return true;
+  // Huilian and HR read both sides from the battery reply. No side at all means there was no reply.
+  if (leftConnected !== rightConnected) return true;
+  // TigerBuilder earbuds are asked for their partner once, and a slow answer looks like none, so
+  // the battery has to say it as well: one side without a level, or one side in the case.
+  const levels = [left, right].filter((level) => typeof level === "number").length;
+  return partnerLinked === false && (levels === 1 || (levels === 2 && Boolean(chargingLeft || chargingRight)));
 }
 
 const NOT_MAC_OR_IPHONE: readonly HostOs[] = ["windows", "linux", "chromeos", "android"];
@@ -235,12 +241,20 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     title: "reports2.known.iphoneUpdate.title",
     body: "reports2.known.iphoneUpdate.body",
     steps: ["reports2.known.useComputer"],
-    matches: (f) => f.category === "firmware" && f.os === "ios",
+    // From anywhere else it may well be about an update that is already done.
+    matches: (f) => f.category === "firmware" && f.os === "ios" && f.diagnostics.app.tab === "firmware",
   },
 ];
 
+/**
+ * The buttons people press on their own. Every other one stands next to an explanation they have
+ * just read, or asks for a report we want.
+ */
+const UNPROMPTED = ["header", "footer", "link", "help"];
+
 /** The answer to show before the form, or null. Never during an update: the earbuds are half written. */
 export function findKnownProblem(facts: ProblemFacts): KnownProblem | null {
+  if (!UNPROMPTED.includes(facts.source)) return null;
   if (facts.diagnostics.connection.firmwareUpdateInProgress) return null;
   return KNOWN_PROBLEMS.find((p) => p.matches(facts)) ?? null;
 }

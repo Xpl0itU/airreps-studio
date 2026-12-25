@@ -7,6 +7,15 @@ import { prepareScreenshot } from "./image";
 
 const imageIn = (files: FileList | undefined) => Array.from(files ?? []).find((f) => f.type.startsWith("image/"));
 
+/** Office puts a picture of the copied text next to the text itself. In a text field, the text was meant. */
+function meansText({ clipboardData, target }: ClipboardEvent): boolean {
+  return (
+    clipboardData?.types.includes("text/plain") === true &&
+    target instanceof Element &&
+    target.matches("textarea, input[type=text]")
+  );
+}
+
 /** Lets a dropped or pasted image land anywhere on the page while the form is open. */
 function useImageFromPage(active: boolean, onImage: (file: File) => void): boolean {
   const [dragging, setDragging] = useState(false);
@@ -17,7 +26,7 @@ function useImageFromPage(active: boolean, onImage: (file: File) => void): boole
     const holdsFiles = (e: DragEvent) => e.dataTransfer?.types.includes("Files") ?? false;
     const onPaste = (e: ClipboardEvent) => {
       const file = imageIn(e.clipboardData?.files);
-      if (!file) return;
+      if (!file || meansText(e)) return;
       e.preventDefault();
       onImageRef.current(file);
     };
@@ -34,7 +43,9 @@ function useImageFromPage(active: boolean, onImage: (file: File) => void): boole
       if (!holdsFiles(e)) return;
       e.preventDefault();
       setDragging(false);
-      const file = imageIn(e.dataTransfer?.files);
+      const files = e.dataTransfer?.files;
+      // Anything else is passed on as well: the form then says that it is no image.
+      const file = imageIn(files) ?? files?.[0];
       if (file) onImageRef.current(file);
     };
     window.addEventListener("paste", onPaste);
@@ -63,6 +74,7 @@ export function ScreenshotField({
   disabled: boolean;
 }) {
   const { t } = useI18n();
+  const boxRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   /** Bumped by every choice, so a slower earlier image can't replace a later one. */
   const choice = useRef(0);
@@ -100,11 +112,16 @@ export function ScreenshotField({
     setFailed(false);
     onChange(null);
   };
-  const dragging = useImageFromPage(!disabled, (file) => void pick(file));
+  const dragging = useImageFromPage(!disabled, (file) => {
+    // It can land anywhere, and what becomes of it shows here.
+    void pick(file).then(() =>
+      requestAnimationFrame(() => boxRef.current?.scrollIntoView({ block: "nearest" })),
+    );
+  });
   const openPicker = () => fileRef.current?.click();
 
   return (
-    <div className="mt-6" role="group" aria-labelledby="report-shot-label">
+    <div ref={boxRef} className="report-shot-field mt-6" role="group" aria-labelledby="report-shot-label">
       <div id="report-shot-label" className="report-label mb-2">
         {t("report.screenshotLabel")} <small>{t("report.optional")}</small>
       </div>

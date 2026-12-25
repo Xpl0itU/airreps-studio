@@ -42,7 +42,6 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
   const close = useCallback(() => {
     if (!sending) closeReport();
   }, [sending]);
-  useDialog(panelRef, true, close);
 
   // The page behind must not scroll along.
   useEffect(() => {
@@ -69,7 +68,15 @@ export function ReportPanel({ request }: { request: ReportOpenRequest | null }) 
   };
 
   const mine = view === "mine";
-  const title = mine ? "reports2.mine.title" : sent ? "report.sentTitle" : "report.title";
+  // Escape and the browser's Back button leave "Your reports" first, like the arrow does.
+  useDialog(panelRef, true, mine ? backToForm : close);
+  const title = mine
+    ? "reports2.mine.title"
+    : sent
+      ? "report.sentTitle"
+      : opening?.source === "follow-up"
+        ? "reports2.mine.moreDetails"
+        : "report.title";
   return (
     <div className="report-overlay" role="presentation">
       <div className="report-backdrop" onClick={close} />

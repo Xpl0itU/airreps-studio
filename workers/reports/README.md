@@ -39,11 +39,11 @@ An answer wins over the status, and `answer <id> none` takes it back. Closing a 
 
 | `--ask` | Studio asks |
 |---|---|
-| `model` | Which earbuds are they, and where did you buy them? |
+| `model` | Which earbuds are they? The product name from the shop helps most. |
 | `phone` | Which phone or computer do you use, and which browser? |
-| `steps` | What did you do right before it went wrong? |
-| `newest` | Does it still happen with the newest Studio? |
-| `screenshot` | Can you add a screenshot? |
+| `steps` | What did you do, step by step, and what happened then? |
+| `newest` | Reload this page to get the newest Studio. Does it still happen? |
+| `screenshot` | Can you add a screenshot, or a photo of what you see? |
 
 What the sender writes back is a report of its own. `show` says "Opened from: follow-up" with the ID of the first one. If you need to know more, ask on the new report.
 

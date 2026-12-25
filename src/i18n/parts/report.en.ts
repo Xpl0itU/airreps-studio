@@ -39,7 +39,7 @@ export const REPORT_EN = {
 
   "report.includedTitle": "Sent with your report",
   "report.includedHint":
-    "Studio’s version, your browser and the last steps. When earbuds are connected, also their model, firmware and settings.",
+    "Studio’s version, your browser, the last steps and error messages. When earbuds are connected, also their model, firmware, battery and settings.",
   "report.row.app": "Studio",
   "report.row.browser": "Browser",
   "report.row.connection": "Connection",
@@ -110,7 +110,7 @@ export const REPORT_EN = {
   "report.failed.offline": "You appear to be offline.",
   "report.failed.network": "The report server couldn’t be reached.",
   "report.failed.rateLimited":
-    "Too many reports came from your network. Try again later.",
+    "Too many reports came from your network at once. Wait a minute first.",
   "report.failed.tooLarge": "The report was too large. Remove the image and try again.",
   "report.failed.rejected": "The report server didn’t accept it.",
   "report.failed.server": "The report server had a problem.",

@@ -1,157 +1,39 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Check, Copy, Download, TriangleAlert } from "lucide-react";
 import { Button, ProgressBar, Select } from "../components/ui";
-import { useI18n, type MessageKey } from "../i18n";
+import { useI18n } from "../i18n";
 import { localeInfo } from "../i18n/locales";
 import { SUPPORTED_MODELS } from "../lib/models";
 import { useSession } from "../session";
 import { clearTesterResult } from "../testerResultStore";
-import { copyText, cx, formatBytes } from "../util";
+import { cx, formatBytes } from "../util";
 import { bootDumpNote, bootDumpPreset, readBootDump } from "./bootDump";
 import { CATEGORY_UI } from "./categories";
+import { CategoryPicker } from "./CategoryPicker";
 import { REPORT_ENDPOINT, TURNSTILE_SITE_KEY } from "./config";
 import { saveDraft, startDraft, type Draft } from "./draft";
 import { IncludedData } from "./IncludedData";
 import { KnownProblemAnswer } from "./KnownProblemAnswer";
 import { findKnownProblem } from "./knownProblems";
-import { rememberReport } from "./myReports";
-import {
-  REPORT_CATEGORIES,
-  REPORT_LIMITS,
-  REPORT_RETENTION_DAYS,
-  type ReportCategory,
-  type ReportDiagnostics,
-  type ReportPayload,
-} from "./schema";
+import { markAnswered, rememberReport, useMyReports } from "./myReports";
+import { REPORT_LIMITS, REPORT_RETENTION_DAYS, type ReportDiagnostics, type ReportPayload } from "./schema";
 import { ScreenshotField } from "./ScreenshotField";
+import { SenderQuestions } from "./SenderQuestions";
+import { SendFailed } from "./SendFailed";
 import type { SentReport } from "./SentView";
 import { reportLog } from "./sessionLog";
 import type { ReportOpenRequest } from "./store";
-import {
-  buildReportPayload,
-  fallbackFileName,
-  serializeReportForFallback,
-  submitReport,
-  type ReportAttachment,
-  type SubmitFailureReason,
-} from "./submit";
+import { buildReportPayload, submitReport, type ReportAttachment, type SubmitFailureReason } from "./submit";
 import { useTurnstile } from "./turnstile";
-import { useCopied } from "./useCopied";
 import { useReportDiagnostics } from "./useReportDiagnostics";
-
-const FAILURE_KEYS: Record<SubmitFailureReason, MessageKey> = {
-  offline: "report.failed.offline",
-  network: "report.failed.network",
-  "rate-limited": "report.failed.rateLimited",
-  "inbox-full": "reports2.failed.inboxFull",
-  "too-large": "report.failed.tooLarge",
-  rejected: "report.failed.rejected",
-  server: "report.failed.server",
-};
-
-/** We asked for these reports, or their sender has just read the answer on the page. */
-const WITHOUT_ANSWER = ["tester-result", "follow-up", "identity-check"];
 
 /** Answers someone went past with "Send anyway". They are not shown again until a reload. */
 const passedAnswers = new Set<string>();
 
-function CategoryPicker({
-  value,
-  onChange,
-  missing,
-  disabled,
-}: {
-  value: ReportCategory | null;
-  onChange: (category: ReportCategory) => void;
-  missing: boolean;
-  disabled: boolean;
-}) {
-  const { t } = useI18n();
-  return (
-    <fieldset disabled={disabled}>
-      <legend className="report-label mb-2.5">{t("report.categoryLabel")}</legend>
-      <div className="report-cats" aria-invalid={missing || undefined}>
-        {REPORT_CATEGORIES.map((id) => {
-          const { icon: Icon, title, hint } = CATEGORY_UI[id];
-          const checked = value === id;
-          return (
-            <label key={id} className="report-cat">
-              <input
-                type="radio"
-                name="report-category"
-                value={id}
-                checked={checked}
-                data-autofocus={checked || (!value && id === REPORT_CATEGORIES[0]) || undefined}
-                onChange={() => onChange(id)}
-              />
-              <span className="report-cat-icon">
-                <Icon size={16} />
-              </span>
-              <span className="min-w-0">
-                <span className="report-cat-title block">{t(title)}</span>
-                <span className="report-cat-hint">{t(hint)}</span>
-              </span>
-            </label>
-          );
-        })}
-      </div>
-      {missing && (
-        <p className="report-error" role="alert">
-          {t("report.needCategory")}
-        </p>
-      )}
-    </fieldset>
-  );
-}
+/** The second tap of a double tap lands on whatever button has taken the place of the first one. */
+const DOUBLE_TAP_MS = 400;
 
-/** The report could not be sent: its text to copy or save, so the work is not lost. */
-function SendFailed({ reason, payload }: { reason: SubmitFailureReason; payload: ReportPayload }) {
-  const { t } = useI18n();
-  const { toast } = useSession();
-  const [copied, flashCopied] = useCopied();
-  const boxRef = useRef<HTMLDivElement>(null);
-  // "Send" was disabled while it was sending, and lost the focus by that.
-  useEffect(() => {
-    boxRef.current?.focus();
-  }, []);
-
-  const copy = async () => {
-    if (await copyText(serializeReportForFallback(payload))) flashCopied();
-    else toast({ tone: "warning", title: t("common.clipboardBlocked") });
-  };
-  const download = () => {
-    const url = URL.createObjectURL(
-      new Blob([serializeReportForFallback(payload)], { type: "application/json" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fallbackFileName(payload);
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-  };
-
-  return (
-    <div ref={boxRef} tabIndex={-1} className="notice notice-bad mt-5 outline-none" role="alert">
-      <TriangleAlert size={17} className="mt-0.5 flex-none" aria-hidden />
-      <div className="min-w-0 flex-1">
-        <div className="font-medium">{t("report.failedTitle")}</div>
-        <p className="mt-0.5 text-[13px]">
-          {t(FAILURE_KEYS[reason])} {t("report.failedKept")}
-        </p>
-        <div className="wrap-buttons mt-3 flex flex-wrap gap-2">
-          <Button icon={copied ? Check : Copy} onClick={() => void copy()}>
-            {copied ? t("report.reportCopied") : t("report.copyReport")}
-          </Button>
-          <Button icon={Download} onClick={download}>
-            {t("report.downloadReport")}
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
+/** Written by hand, so it must never disappear behind an answer. */
+const hasContent = ({ description, contact, image }: Draft) => Boolean(description.trim() || contact.trim() || image);
 
 export function ReportForm({
   request,
@@ -169,36 +51,46 @@ export function ReportForm({
   const { session, host, fotaLock, toast } = useSession();
   const { diagnostics, redactor } = useReportDiagnostics();
   const [draft, setDraft] = useState<Draft>(() => startDraft(request));
+  /** Something was written before the kind of problem was chosen: an answer then goes above it. */
+  const [writing, setWriting] = useState(() => hasContent(draft));
   const [honeypot, setHoneypot] = useState("");
-  const [screenshot, setScreenshot] = useState<Blob | null>(null);
   const [includeDump, setIncludeDump] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   /** Set while sending: what is happening, and how far it is when that is known. */
   const [progress, setProgress] = useState<{ step: "dump" | "upload"; percent: number } | null>(null);
   const [failure, setFailure] = useState<{ reason: SubmitFailureReason; payload: ReportPayload } | null>(null);
+  /** What was going on when "Cancel" stopped it. */
+  const [stopped, setStopped] = useState<"dump" | "upload" | null>(null);
   const [, setPassed] = useState(0);
+  const footerChangedAt = useRef(-Infinity);
   const formRef = useRef<HTMLFormElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const turnstile = useTurnstile(TURNSTILE_SITE_KEY, true, localeInfo(locale).htmlLang);
 
   const patch = (change: Partial<Draft>) => setDraft((d) => ({ ...d, ...change }));
-  const { category, description, contact, model } = draft;
+  const { category, description, contact, model, image } = draft;
+  /** The earlier report this one adds to. */
+  const answers = request?.source === "follow-up" ? request.message : undefined;
+  const questions = useMyReports().find((r) => r.id === answers)?.questions;
+  const words = answers
+    ? ({ label: "reports2.more.label", hint: "reports2.more.hint", missing: "reports2.more.need" } as const)
+    : ({ label: "report.descLabel", hint: "report.descHint", missing: "report.needDescription" } as const);
   const sending = progress !== null;
   const dumpPreset = bootDumpPreset(session);
   const sendDump = includeDump && dumpPreset !== null && !fotaLock;
 
+  const source = request?.source ?? "header";
   const known = useMemo(
-    () =>
-      category && !WITHOUT_ANSWER.includes(request?.source ?? "")
-        ? findKnownProblem({ os: host.os, category, diagnostics })
-        : null,
-    [category, diagnostics, host.os, request],
+    () => category && findKnownProblem({ source, os: host.os, category, diagnostics }),
+    [category, diagnostics, host.os, source],
   );
   const answer = known && !passedAnswers.has(known.id) ? known : null;
+  /** The answer comes first, the form only after "Send anyway". */
+  const answerFirst = answer !== null && !writing;
   // Earbuds that are connected name themselves.
   const askModel = category !== "app" && (!diagnostics.device || diagnostics.connection.demo);
 
-  useEffect(() => saveDraft(draft), [draft]);
+  useEffect(() => saveDraft(request, draft), [request, draft]);
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const build = (attachments: ReportAttachment[], extraErrors: ReportDiagnostics["errors"] = []) =>
@@ -217,7 +109,7 @@ export function ReportForm({
       redactor,
       attachments,
     });
-  const files: ReportAttachment[] = screenshot ? [{ kind: "screenshot", blob: screenshot }] : [];
+  const files: ReportAttachment[] = image ? [{ kind: "screenshot", blob: image }] : [];
   const preview = build(files);
   if (sendDump) {
     // Read when the report is sent; listed here so the preview stays honest.
@@ -236,6 +128,11 @@ export function ReportForm({
   };
   const focus = (selector: string) => formRef.current?.querySelector<HTMLElement>(selector)?.focus();
 
+  const footerChanged = () => {
+    footerChangedAt.current = performance.now();
+  };
+  const isSecondTap = () => performance.now() - footerChangedAt.current < DOUBLE_TAP_MS;
+
   const stop = () => {
     abortRef.current = null;
     setProgress(null);
@@ -247,12 +144,17 @@ export function ReportForm({
     if (!category || !descriptionOk) {
       setShowErrors(true);
       focus(category ? "textarea" : "input[type=radio]");
+      // It is only drawn after this, and could be below the edge of a small screen.
+      requestAnimationFrame(() =>
+        formRef.current?.querySelector(".report-error")?.scrollIntoView({ block: "nearest" }),
+      );
       return;
     }
     const controller = new AbortController();
     const { signal } = controller;
     abortRef.current = controller;
     setFailure(null);
+    setStopped(null);
     setProgress({ step: "upload", percent: 0 });
     onSending(true);
 
@@ -288,27 +190,38 @@ export function ReportForm({
     if (result.ok) {
       const { id, statusKey, dropped } = result;
       reportLog.event("report.sent", id);
-      saveDraft(null);
+      saveDraft(request, null);
       if (request?.source === "tester-result") clearTesterResult();
+      if (answers) markAnswered(answers);
       const remembered = statusKey !== null && rememberReport({ id, key: statusKey, category });
       onSent({ id, category, remembered, dropped, dumpError });
       return;
     }
+    turnstile.refresh();
     if (signal.aborted) return;
     reportLog.event("report.failed", `${result.reason}${result.status ? ` ${result.status}` : ""}`);
-    turnstile.refresh();
     setFailure({ reason: result.reason, payload });
+  };
+
+  const cancel = () => {
+    if (isSecondTap()) return;
+    if (!progress) return onClose();
+    setStopped(progress.step);
+    footerChanged();
+    abortRef.current?.abort();
   };
 
   const sendAnyway = () => {
     if (!answer) return;
     passedAnswers.add(answer.id);
     setPassed(passedAnswers.size);
+    footerChanged();
     // The button that was pressed is gone, and writing comes next.
     requestAnimationFrame(() => focus("textarea"));
   };
   const solved = () => {
-    saveDraft(null);
+    // The next problem is another one.
+    saveDraft(request, { ...draft, category: null });
     toast({ tone: "success", title: t("reports2.known.solvedToast") });
     onClose();
   };
@@ -320,22 +233,32 @@ export function ReportForm({
       noValidate
       onSubmit={(e: FormEvent) => {
         e.preventDefault();
-        if (!answer) void send();
+        if (!answerFirst && !isSecondTap()) void send();
       }}
     >
       <div className="report-body scroll-thin">
-        <CategoryPicker
-          value={category}
-          onChange={(next) => patch({ category: next })}
-          missing={missing.category}
-          disabled={sending}
-        />
+        {answers ? (
+          <>
+            <p className="text-[14px] text-ink-2">{t("reports2.more.about", { id: answers })}</p>
+            <SenderQuestions id="report-questions" questions={questions} />
+          </>
+        ) : (
+          <CategoryPicker
+            value={category}
+            onChange={(next) => {
+              patch({ category: next });
+              setWriting(hasContent(draft));
+            }}
+            missing={missing.category}
+            disabled={sending}
+          />
+        )}
         <div aria-live="polite">{answer && <KnownProblemAnswer problem={answer} />}</div>
-        {!answer && (
+        {!answerFirst && (
           <>
             <div className="mt-6">
               <label htmlFor="report-description" className="report-label mb-2">
-                {t("report.descLabel")}
+                {t(words.label)}
               </label>
               <textarea
                 id="report-description"
@@ -344,9 +267,10 @@ export function ReportForm({
                 maxLength={REPORT_LIMITS.descriptionMax}
                 value={description}
                 disabled={sending}
+                data-autofocus={answers ? true : undefined}
                 aria-invalid={missing.description || undefined}
-                aria-describedby="report-description-hint"
-                placeholder={t(CATEGORY_UI[category ?? "other"].placeholder)}
+                aria-describedby={cx(questions && "report-questions", "report-description-hint")}
+                placeholder={answers ? undefined : t(CATEGORY_UI[category ?? "other"].placeholder)}
                 onChange={(e) => patch({ description: e.target.value })}
               />
               <p
@@ -354,7 +278,7 @@ export function ReportForm({
                 className={missing.description ? "report-error" : "report-hint"}
                 role={missing.description ? "alert" : undefined}
               >
-                {t(missing.description ? "report.needDescription" : "report.descHint")}
+                {t(missing.description ? words.missing : words.hint)}
               </p>
             </div>
 
@@ -377,7 +301,7 @@ export function ReportForm({
               </div>
             )}
 
-            <ScreenshotField value={screenshot} onChange={setScreenshot} disabled={sending} />
+            <ScreenshotField value={image} onChange={(next) => patch({ image: next })} disabled={sending} />
 
             {dumpPreset && (
               <label className={cx("report-option mt-6", (fotaLock || sending) && "report-option-off")}>
@@ -447,7 +371,7 @@ export function ReportForm({
         <div ref={turnstile.containerRef} className="mt-2 empty:hidden" />
       </div>
 
-      {answer ? (
+      {answerFirst ? (
         <div className="report-footer">
           <p className="report-hint !mt-0 basis-full">{t("reports2.known.notHelped")}</p>
           <Button variant="ghost" onClick={sendAnyway}>
@@ -467,7 +391,12 @@ export function ReportForm({
               <ProgressBar percent={progress.percent} label={t("report.dumpLabel")} animated />
             </div>
           )}
-          <Button variant="ghost" onClick={sending ? () => abortRef.current?.abort() : onClose}>
+          {stopped && !sending && (
+            <p role="status" className="basis-full text-[13px] text-ink-2">
+              {t(stopped === "dump" ? "reports2.stopped.nothing" : "reports2.stopped.maybe")}
+            </p>
+          )}
+          <Button variant="ghost" onClick={cancel}>
             {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" loading={sending}>

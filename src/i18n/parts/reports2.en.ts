@@ -45,7 +45,7 @@ export const REPORTS2_EN = {
 
   "reports2.known.browser.title": "This browser can’t connect to earbuds",
   "reports2.known.browser.body":
-    "It has no Bluetooth connection that Studio can use. The same goes for Firefox and Safari.",
+    "Firefox, Safari and some other browsers have no Bluetooth connection that Studio can use.",
 
   "reports2.known.noList.title": "Your browser never showed a list",
   "reports2.known.noList.body":
@@ -125,9 +125,16 @@ export const REPORTS2_EN = {
 
   "reports2.failed.inboxFull":
     "Our inbox is full for today. That is not your doing. Try again tomorrow.",
+  "reports2.failed.dailyLimit":
+    "Your network has sent as many reports as we take in one day. You can send more tomorrow.",
+  "reports2.failed.keepCopy":
+    "Copy or download the report now. It is gone when you close this page. You can post the copy in the AirReps Discord or on r/AirReps. It leaves out your contact details.",
+  "reports2.stopped.nothing": "Stopped. Nothing was sent.",
+  "reports2.stopped.maybe":
+    "Stopped. The report may already have reached us. If you send it again, we may get it twice.",
 
   "reports2.sent.remembered":
-    "This browser remembers the report. To see what became of it, open Report a problem again and choose Your reports.",
+    "This browser remembers the report. To see what became of it, open Report a problem again and choose Your reports. Studio asks our server now and then whether there is news. It sends only the report ID and its key.",
   "reports2.sent.noScreenshot":
     "The report arrived, but the server had no room for the image. Keep it in case we ask for it.",
   "reports2.sent.noDump": "The report arrived, but the server had no room for the start-up data.",
@@ -144,20 +151,34 @@ export const REPORTS2_EN = {
   "reports2.mine.empty": "There are no reports in this list.",
   "reports2.mine.sentOn": "Sent {date}",
   "reports2.mine.remove": "Remove {id} from this list",
+  "reports2.mine.removed": "{id} removed from this list",
+  "reports2.mine.undo": "Undo",
   "reports2.mine.moreDetails": "Send more details",
-  "reports2.mine.prefill": "More about report {id}:",
+
+  // What we ask, and the form for the answer
+  "reports2.ask.model": "Which earbuds are they? The product name from the shop helps most.",
+  "reports2.ask.phone": "Which phone or computer do you use, and which browser?",
+  "reports2.ask.steps": "What did you do, step by step, and what happened then?",
+  "reports2.ask.newest": "Reload this page to get the newest Studio. Does it still happen?",
+  "reports2.ask.screenshot": "Can you add a screenshot, or a photo of what you see?",
+  "reports2.more.about": "About your report {id}",
+  "reports2.more.label": "Your answer",
+  "reports2.more.hint": "A few words are enough. Write in your own language, that is fine.",
+  "reports2.more.need": "Write your answer first. A few words are enough.",
 
   "reports2.state.received": "Received",
-  "reports2.state.receivedBody": "We have your report. Nobody has looked at it yet.",
+  "reports2.state.receivedBody": "We have your report.",
   "reports2.state.looking": "Being looked at",
   "reports2.state.lookingBody": "We are looking into it.",
   "reports2.state.needsAnswer": "Needs more details",
-  "reports2.state.needsAnswerBody":
-    "We can’t go on without more details. Send them here, or mention the ID in the AirReps Discord or on r/AirReps.",
+  "reports2.state.needsAnswerBody": "We can’t go on without more details from you.",
+  "reports2.state.answered": "You sent more details",
+  "reports2.state.answeredBody": "The details are in this list as a report of their own.",
   "reports2.state.fixed": "Fixed",
   "reports2.state.fixedHereBody":
     "Fixed in Studio {version}, and you have that version or a newer one. If it still happens, send a new report.",
-  "reports2.state.fixedLaterBody": "Fixed in Studio {version}. Reload this page to get it.",
+  "reports2.state.fixedLaterBody":
+    "Fixed in Studio {version}. You get it by reloading this page once that version is out.",
   "reports2.state.closed": "Closed",
   "reports2.state.closedBody": "We have finished with this report. If the problem is still there, send a new one.",
   "reports2.state.gone": "Deleted",

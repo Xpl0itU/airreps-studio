@@ -15,9 +15,11 @@ import {
   SENDER_STATES,
   STATUS_KEY_PATTERN,
   STATUS_MAX_REPORTS,
+  knownQuestions,
   type ReportCategory,
   type ReportStatusAnswer,
   type ReportStatusQuery,
+  type SenderQuestion,
 } from "./schema";
 
 export type MyReportState = ReportStatusAnswer["state"];
@@ -30,6 +32,10 @@ export interface MyReport {
   state: MyReportState;
   /** The Studio version that fixes it. Only with `fixed`. */
   fixedIn?: string;
+  /** What we would like to know. Only with `needs-answer`. */
+  questions?: SenderQuestion[];
+  /** Its owner has answered in a second report. Only known here, and only until the state changes. */
+  answered?: boolean;
   /** Something happened that its owner has not looked at yet. */
   news: boolean;
 }
@@ -64,6 +70,8 @@ function readReport(v: unknown): MyReport | null {
     category: r.category as ReportCategory,
     state: STATES.includes(r.state) ? (r.state as MyReportState) : "received",
     ...(typeof r.fixedIn === "string" && FIXED_IN_PATTERN.test(r.fixedIn) ? { fixedIn: r.fixedIn } : {}),
+    ...(r.questions ? { questions: knownQuestions(r.questions) } : {}),
+    ...(r.answered === true ? { answered: true } : {}),
     news: r.news === true,
   };
 }
@@ -104,6 +112,18 @@ export function forgetReport(id: string): void {
   save({ checkedAt, reports: reports.filter((r) => r.id !== id) });
 }
 
+/** Takes {@link forgetReport} back. */
+export function restoreReport(report: MyReport): void {
+  const { checkedAt, reports } = read();
+  save({ checkedAt, reports: [report, ...reports].sort((a, b) => b.sentAt - a.sentAt).slice(0, STATUS_MAX_REPORTS) });
+}
+
+/** A second report with the details we asked for was sent. */
+export function markAnswered(id: string): void {
+  const { checkedAt, reports } = read();
+  save({ checkedAt, reports: reports.map((r) => (r.id === id ? { ...r, answered: true } : r)) });
+}
+
 /** The list was on screen. */
 export function markNewsSeen(): void {
   const { checkedAt, reports } = read();
@@ -114,13 +134,16 @@ export function applyAnswers(reports: readonly MyReport[], answers: readonly Rep
   return reports.map((r) => {
     const answer = answers.find((a) => a.id === r.id);
     if (!answer) return r;
-    const changed = answer.state !== r.state || answer.fixedIn !== r.fixedIn;
-    const { fixedIn: _old, ...rest } = r;
+    const { state, fixedIn, questions = [] } = answer;
+    const { fixedIn: wasFixedIn, questions: wasAsked = [], answered, ...rest } = r;
+    const same = state === r.state && fixedIn === wasFixedIn && String(questions) === String(wasAsked);
     return {
       ...rest,
-      state: answer.state,
-      ...(answer.fixedIn ? { fixedIn: answer.fixedIn } : {}),
-      news: changed ? NEWS.includes(answer.state) : r.news,
+      state,
+      ...(fixedIn ? { fixedIn } : {}),
+      ...(questions.length > 0 ? { questions } : {}),
+      ...(same && answered ? { answered } : {}),
+      news: same ? r.news : NEWS.includes(state),
     };
   });
 }
@@ -128,12 +151,14 @@ export function applyAnswers(reports: readonly MyReport[], answers: readonly Rep
 function readAnswers(body: unknown): ReportStatusAnswer[] | null {
   const list = (body as { reports?: unknown } | null)?.reports;
   if (!Array.isArray(list)) return null;
-  return (list as Partial<ReportStatusAnswer>[]).filter(
-    (a): a is ReportStatusAnswer =>
-      typeof a?.id === "string" &&
-      STATES.includes(a.state) &&
-      (a.fixedIn === undefined || (typeof a.fixedIn === "string" && FIXED_IN_PATTERN.test(a.fixedIn))),
-  );
+  return (list as Partial<ReportStatusAnswer>[])
+    .filter(
+      (a): a is ReportStatusAnswer =>
+        typeof a?.id === "string" &&
+        STATES.includes(a.state) &&
+        (a.fixedIn === undefined || (typeof a.fixedIn === "string" && FIXED_IN_PATTERN.test(a.fixedIn))),
+    )
+    .map((a) => ({ ...a, questions: knownQuestions(a.questions) }));
 }
 
 /** Asks the server about every report it may still have. False when it could not be asked. */

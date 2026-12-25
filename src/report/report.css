@@ -146,6 +146,10 @@
 .report-error {
   color: #ff9194;
 }
+.report-error,
+.report-shot-field {
+  scroll-margin: 14px;
+}
 /* A quiet action in running text, with room for a finger. */
 .report-link {
   display: inline-flex;
@@ -296,6 +300,18 @@
 }
 .report-steps li:only-child::before {
   display: none;
+}
+
+/* What we would like to know about a report. */
+.report-questions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid rgb(240 180 76 / 0.55);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
 }
 
 /* Screenshot: one big button, which is also where an image can be dropped. */

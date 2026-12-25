@@ -38,7 +38,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
     "把两只耳机都放进充电盒，保持盒盖打开，然后立即连接。有一位用户这样做后可以连接。",
 
   "reports2.known.browser.title": "这个浏览器无法连接耳机",
-  "reports2.known.browser.body": "它没有 Studio 可用的蓝牙连接方式，Firefox 和 Safari 也是如此。",
+  "reports2.known.browser.body": "Firefox、Safari 和其他一些浏览器没有 Studio 可用的蓝牙连接方式。",
 
   "reports2.known.noList.title": "你的浏览器没有显示列表",
   "reports2.known.noList.body": "它自行结束了搜索，所以没有可选的设备。例如，安卓上的 Yandex 浏览器就会这样。",
@@ -105,9 +105,14 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.shot.paste": "也可以粘贴图片，或拖放到这里。",
 
   "reports2.failed.inboxFull": "我们的收件箱今天已满，这不是你的问题。请明天再试。",
+  "reports2.failed.dailyLimit": "你的网络今天发送的反馈已达到上限，明天可以继续发送。",
+  "reports2.failed.keepCopy":
+    "请现在就复制或下载这份反馈，关闭此页面后它就不在了。你可以把副本发到 AirReps Discord 或 r/AirReps，副本不含你的联系方式。",
+  "reports2.stopped.nothing": "已停止，没有发送任何内容。",
+  "reports2.stopped.maybe": "已停止。反馈可能已经送达，如果再次发送，我们可能会收到两份。",
 
   "reports2.sent.remembered":
-    "这个浏览器会记住这份反馈。想知道处理结果，请再次打开“反馈问题”，然后选择“你的反馈”。",
+    "这个浏览器会记住这份反馈。想知道处理结果，请再次打开“反馈问题”，然后选择“你的反馈”。Studio 会不时向我们的服务器查询是否有新消息，只发送反馈编号及其密钥。",
   "reports2.sent.noScreenshot": "反馈已送达，但服务器没有空间保存图片。请保留图片，以便我们需要时向你索取。",
   "reports2.sent.noDump": "反馈已送达，但服务器没有空间保存启动数据。",
 
@@ -122,19 +127,31 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.mine.empty": "这个列表里没有反馈。",
   "reports2.mine.sentOn": "发送于 {date}",
   "reports2.mine.remove": "从列表中移除 {id}",
+  "reports2.mine.removed": "已从列表中移除 {id}",
+  "reports2.mine.undo": "撤销",
   "reports2.mine.moreDetails": "补充更多信息",
-  "reports2.mine.prefill": "关于反馈 {id} 的补充：",
+
+  "reports2.ask.model": "是哪一款耳机？店铺里的商品名称最有帮助。",
+  "reports2.ask.phone": "你用的是哪款手机或电脑？用的是哪个浏览器？",
+  "reports2.ask.steps": "你一步一步做了什么，随后发生了什么？",
+  "reports2.ask.newest": "请重新加载此页面，使用最新版的 Studio。问题还会出现吗？",
+  "reports2.ask.screenshot": "能添加一张截图，或拍下你看到的画面吗？",
+  "reports2.more.about": "关于你的反馈 {id}",
+  "reports2.more.label": "你的回答",
+  "reports2.more.hint": "几个字就够，用你自己的语言写就可以。",
+  "reports2.more.need": "请先写下你的回答，几个字就够。",
 
   "reports2.state.received": "已收到",
-  "reports2.state.receivedBody": "我们已收到你的反馈，还没有人查看。",
+  "reports2.state.receivedBody": "我们已收到你的反馈。",
   "reports2.state.looking": "正在查看",
   "reports2.state.lookingBody": "我们正在调查这个问题。",
   "reports2.state.needsAnswer": "需要更多信息",
-  "reports2.state.needsAnswerBody":
-    "没有更多信息，我们无法继续。请在这里补充，或在 AirReps Discord 或 r/AirReps 提到这个编号。",
+  "reports2.state.needsAnswerBody": "我们需要你提供更多信息才能继续。",
+  "reports2.state.answered": "你已补充信息",
+  "reports2.state.answeredBody": "补充的信息在这个列表里显示为单独的一份反馈。",
   "reports2.state.fixed": "已修复",
   "reports2.state.fixedHereBody": "已在 Studio {version} 中修复，你使用的就是该版本或更新的版本。如果问题仍然存在，请发送新的反馈。",
-  "reports2.state.fixedLaterBody": "已在 Studio {version} 中修复。重新加载此页面即可使用。",
+  "reports2.state.fixedLaterBody": "已在 Studio {version} 中修复。该版本发布后，重新加载此页面即可使用。",
   "reports2.state.closed": "已关闭",
   "reports2.state.closedBody": "我们已处理完这份反馈。如果问题仍然存在，请发送新的反馈。",
   "reports2.state.gone": "已删除",

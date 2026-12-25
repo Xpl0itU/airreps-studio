@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { MessageSquarePlus, Trash2, WifiOff } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { MessageSquarePlus, Trash2, Undo2, WifiOff } from "lucide-react";
 import { Button, Spinner } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { localeInfo } from "../i18n/locales";
@@ -11,14 +11,22 @@ import {
   forgetReport,
   hasVersion,
   markNewsSeen,
+  restoreReport,
   useMyReports,
   type MyReport,
   type MyReportState,
 } from "./myReports";
 import { REPORT_RETENTION_DAYS } from "./schema";
+import { SenderQuestions } from "./SenderQuestions";
 import { openReport } from "./store";
 
-const STATE_UI: Record<MyReportState, { badge: string; label: MessageKey; body: MessageKey }> = {
+interface StateUi {
+  badge: string;
+  label: MessageKey;
+  body: MessageKey;
+}
+
+const STATE_UI: Record<MyReportState, StateUi> = {
   received: { badge: "", label: "reports2.state.received", body: "reports2.state.receivedBody" },
   looking: { badge: "badge-teal", label: "reports2.state.looking", body: "reports2.state.lookingBody" },
   "needs-answer": { badge: "badge-warn", label: "reports2.state.needsAnswer", body: "reports2.state.needsAnswerBody" },
@@ -27,15 +35,22 @@ const STATE_UI: Record<MyReportState, { badge: string; label: MessageKey; body: 
   gone: { badge: "", label: "reports2.state.gone", body: "reports2.state.goneBody" },
 };
 
-function bodyFor({ state, fixedIn }: MyReport): MessageKey {
-  if (state === "fixed" && fixedIn && hasVersion(APP_VERSION, fixedIn)) return "reports2.state.fixedHereBody";
-  return STATE_UI[state].body;
+function uiFor({ state, fixedIn, answered }: MyReport): StateUi {
+  const ui = STATE_UI[state];
+  if (state === "needs-answer" && answered) {
+    return { badge: "badge-teal", label: "reports2.state.answered", body: "reports2.state.answeredBody" };
+  }
+  if (state === "fixed" && fixedIn && hasVersion(APP_VERSION, fixedIn)) {
+    return { ...ui, body: "reports2.state.fixedHereBody" };
+  }
+  return ui;
 }
 
 function ReportItem({ report, onRemove }: { report: MyReport; onRemove: () => void }) {
   const { t, locale } = useI18n();
   const { id, category, sentAt, state, news } = report;
-  const ui = STATE_UI[state];
+  const ui = uiFor(report);
+  const waitsForAnswer = state === "needs-answer" && !report.answered;
   const date = new Date(sentAt).toLocaleDateString(localeInfo(locale).htmlLang, { dateStyle: "medium" });
   return (
     <li className="report-mine">
@@ -62,19 +77,37 @@ function ReportItem({ report, onRemove }: { report: MyReport; onRemove: () => vo
         </button>
       </div>
       <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-2">
-        {t(bodyFor(report), { version: report.fixedIn ?? "" })}
+        {t(ui.body, { version: report.fixedIn ?? "" })}
       </p>
-      {state === "needs-answer" && (
-        <Button
-          icon={MessageSquarePlus}
-          className="mt-3"
-          onClick={() =>
-            openReport({ source: "follow-up", category, description: t("reports2.mine.prefill", { id }) })
-          }
-        >
-          {t("reports2.mine.moreDetails")}
-        </Button>
+      {waitsForAnswer && (
+        <>
+          <SenderQuestions questions={report.questions} />
+          <Button
+            icon={MessageSquarePlus}
+            className="mt-3"
+            onClick={() => openReport({ source: "follow-up", category, message: id })}
+          >
+            {t("reports2.mine.moreDetails")}
+          </Button>
+        </>
       )}
+    </li>
+  );
+}
+
+/** Stands in for a removed report until the page is left, so that a slip can be undone. */
+function RemovedItem({ id, onUndo }: { id: string; onUndo: () => void }) {
+  const { t } = useI18n();
+  const textId = useId();
+  const undoRef = useRef<HTMLButtonElement>(null);
+  // The bin that was pressed is gone.
+  useEffect(() => undoRef.current?.focus(), []);
+  return (
+    <li className="report-mine flex items-center justify-between gap-3 !py-1.5 text-[13.5px] text-ink-2">
+      <span id={textId}>{t("reports2.mine.removed", { id })}</span>
+      <button ref={undoRef} type="button" className="report-link flex-none" aria-describedby={textId} onClick={onUndo}>
+        <Undo2 size={15} aria-hidden className="rtl:-scale-x-100" /> {t("reports2.mine.undo")}
+      </button>
     </li>
   );
 }
@@ -83,6 +116,8 @@ function ReportItem({ report, onRemove }: { report: MyReport; onRemove: () => vo
 export function YourReports() {
   const { t } = useI18n();
   const reports = useMyReports();
+  /** Taken out since this page was opened. */
+  const [removed, setRemoved] = useState<MyReport[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
   const [check, setCheck] = useState<"running" | "done" | "failed">("running");
 
@@ -98,10 +133,16 @@ export function YourReports() {
     };
   }, []);
 
-  const remove = (id: string) => {
-    forgetReport(id);
+  const remove = (report: MyReport) => {
+    forgetReport(report.id);
+    setRemoved((list) => [...list, report]);
+  };
+  const undo = (report: MyReport) => {
+    restoreReport(report);
+    setRemoved((list) => list.filter((r) => r !== report));
     listRef.current?.focus({ preventScroll: true });
   };
+  const rows = [...reports, ...removed].sort((a, b) => b.sentAt - a.sentAt);
 
   return (
     <div ref={listRef} tabIndex={-1} className="report-body scroll-thin outline-none">
@@ -118,13 +159,17 @@ export function YourReports() {
           </p>
         )}
       </div>
-      {reports.length === 0 ? (
+      {rows.length === 0 ? (
         <p className="mt-6 text-[14px] text-ink-2">{t("reports2.mine.empty")}</p>
       ) : (
         <ul className="mt-4 grid gap-3">
-          {reports.map((report) => (
-            <ReportItem key={report.id} report={report} onRemove={() => remove(report.id)} />
-          ))}
+          {rows.map((report) =>
+            removed.includes(report) ? (
+              <RemovedItem key={report.id} id={report.id} onUndo={() => undo(report)} />
+            ) : (
+              <ReportItem key={report.id} report={report} onRemove={() => remove(report)} />
+            ),
+          )}
         </ul>
       )}
     </div>

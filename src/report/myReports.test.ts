@@ -6,9 +6,11 @@ import {
   forgetReport,
   hasVersion,
   isCheckDue,
+  markAnswered,
   markNewsSeen,
   parseMyReports,
   rememberReport,
+  restoreReport,
   type MyReport,
 } from "./myReports";
 
@@ -93,9 +95,15 @@ describe("the list in this browser", () => {
 
   it("forgets a report when asked", () => {
     rememberReport({ ...A, category: "connect" });
+    vi.setSystemTime(NOW + 1000);
     rememberReport({ ...B, category: "sound" });
+    const [, removed] = stored().reports;
     forgetReport(A.id);
     expect(stored().reports.map((r) => r.id)).toEqual([B.id]);
+    // Undo puts it back where it was.
+    restoreReport(removed);
+    expect(stored().reports.map((r) => r.id)).toEqual([B.id, A.id]);
+    expect(stored().reports[1]).toEqual(removed);
   });
 });
 
@@ -116,6 +124,22 @@ describe("applyAnswers", () => {
     expect(applyAnswers([seen], [{ id: A.id, state: "fixed", fixedIn: "2.0.2" }])[0]).toMatchObject({ fixedIn: "2.0.2", news: true });
     const reopened = applyAnswers([seen], [{ id: A.id, state: "looking" }])[0];
     expect(reopened).not.toHaveProperty("fixedIn");
+  });
+
+  it("keeps our questions, and that they were answered, until something changes", () => {
+    const asked = applyAnswers([report()], [{ id: A.id, state: "needs-answer", questions: ["model"] }]);
+    expect(asked[0]).toMatchObject({ state: "needs-answer", questions: ["model"], news: true });
+    store.set(KEY, JSON.stringify({ reports: asked.map((r) => ({ ...r, news: false })) }));
+    markAnswered(A.id);
+    const answered = stored().reports;
+    expect(answered[0]).toMatchObject({ answered: true });
+    expect(applyAnswers(answered, [{ id: A.id, state: "needs-answer", questions: ["model"] }])).toEqual(answered);
+
+    const more = applyAnswers(answered, [{ id: A.id, state: "needs-answer", questions: ["phone"] }])[0];
+    expect(more).toMatchObject({ questions: ["phone"], news: true });
+    expect(more).not.toHaveProperty("answered");
+    const looking = applyAnswers(answered, [{ id: A.id, state: "looking" }])[0];
+    expect(looking).toEqual(report({ state: "looking" }));
   });
 
   it("leaves a report alone that the server did not mention", () => {
@@ -164,6 +188,10 @@ describe("checkMyReports", () => {
     const fetchImpl = answering([{ id: A.id, state: "exploded" }, { id: A.id, state: "fixed", fixedIn: "<b>" }, null]);
     await checkMyReports(ENDPOINT, { fetchImpl: fetchImpl as typeof fetch });
     expect(stored().reports[0].state).toBe("received");
+    // A question from a newer server is left out, the ones Studio knows stay.
+    const asking = answering([{ id: A.id, state: "needs-answer", questions: ["shoe-size", "phone"] }]);
+    await checkMyReports(ENDPOINT, { fetchImpl: asking as typeof fetch });
+    expect(stored().reports[0]).toMatchObject({ state: "needs-answer", questions: ["phone"] });
   });
 
   it("does not ask about deleted reports, or when there are none", async () => {

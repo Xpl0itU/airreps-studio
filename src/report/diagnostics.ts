@@ -224,8 +224,11 @@ function describeDevice(
     flags.supportsAnc = i.ancSupported;
     flags.supportsAec = i.aecSupported;
     flags.supportsDrc = i.drcCaps !== null;
-    flags.fotSuperTws = i.fot?.superTws ?? false;
-    flags.twsConnected = i.twsConnected;
+    // Only the firmware info says these, and Studio reads it on the Firmware page.
+    if (i.fot) {
+      flags.fotSuperTws = i.fot.superTws;
+      flags.twsConnected = i.fot.twsConnected;
+    }
   } else {
     const i = session.info;
     firmware.reported = clip(i.firmwareVersion);

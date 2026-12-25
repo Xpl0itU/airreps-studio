@@ -34,7 +34,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.contactHint": "需要回复时再填写，留空即为匿名。",
 
   "report.includedTitle": "随反馈一起发送",
-  "report.includedHint": "Studio 的版本、你的浏览器和最近的操作步骤。连接耳机时，还包括型号、固件和设置。",
+  "report.includedHint": "Studio 的版本、你的浏览器、最近的操作步骤和错误信息。连接耳机时，还包括型号、固件、电量和设置。",
   "report.row.app": "Studio",
   "report.row.browser": "浏览器",
   "report.row.connection": "连接方式",
@@ -98,7 +98,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.failedTitle": "反馈没有发送成功",
   "report.failed.offline": "你似乎处于离线状态。",
   "report.failed.network": "无法连接到反馈服务器。",
-  "report.failed.rateLimited": "来自你网络的反馈太多了，请稍后再试。",
+  "report.failed.rateLimited": "你的网络短时间内发送了太多反馈，请先等一分钟。",
   "report.failed.tooLarge": "反馈内容过大，请移除图片后重试。",
   "report.failed.rejected": "反馈服务器没有接受这次提交。",
   "report.failed.server": "反馈服务器出了点问题。",

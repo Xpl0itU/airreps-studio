@@ -164,7 +164,8 @@ describe("submitReport", () => {
   });
 
   it.each([
-    [429, { ok: false, message: "Too many reports from this network today." }, "rate-limited", "Too many reports from this network today."],
+    [429, { ok: false, error: "rate_limited", message: "Too many requests." }, "rate-limited", "Too many requests."],
+    [429, { ok: false, error: "daily_limit", message: "Daily report limit reached" }, "daily-limit", "Daily report limit reached"],
     [429, { ok: false, error: "inbox_full", message: "The inbox is full for today." }, "inbox-full", "The inbox is full for today."],
     [413, { ok: false, message: "Report is too large." }, "too-large", "Report is too large."],
     [400, { ok: false, errors: ["report.description: too short", "second"] }, "rejected", "report.description: too short"],
