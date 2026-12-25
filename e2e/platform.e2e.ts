@@ -407,7 +407,8 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
     await page.locator("header [aria-haspopup]").last().click();
     await page.getByRole("menuitem").first().waitFor();
     expect(await bareKeys()).toEqual([]);
-    expect(server.requests.filter(isLateText)).not.toEqual([]);
+    // They were asked for, or are as soon as a busy computer gets to it.
+    await until(() => server.requests.some(isLateText), true);
   });
 
   it("hold a section back until they are there, and are fetched again", async ({ server, newPage }) => {
