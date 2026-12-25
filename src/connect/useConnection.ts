@@ -41,7 +41,7 @@ import { focusConnect } from "./focusConnect";
 import { listWasOpen } from "./helper";
 import { needsStartPage, type MainRoute } from "./mainRoute";
 import { openReport } from "../report/store";
-import { currentPlace, type Place, type TabId } from "../navigation";
+import { currentPlace, scrollBack, type Place, type TabId } from "../navigation";
 import { clearJournal, describeJournal, noteAttempt, readJournal } from "./journal";
 import { readKnown, rememberKnown, type KnownEarbuds } from "./known";
 import { needsBridge, rememberMacRoute } from "./macRoute";
@@ -138,11 +138,9 @@ function leaveSection(tab: TabId): () => void {
   const top = window.scrollY;
   const place = window.location.search;
   if (!NEED_EARBUDS.includes(tab)) return () => {};
-  const scroll = (to: number) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: to })));
-  scroll(0);
+  scrollBack(0);
   return () => {
-    if (window.location.search === place) scroll(top);
+    if (window.location.search === place) scrollBack(top);
   };
 }
 

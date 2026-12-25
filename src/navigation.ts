@@ -54,6 +54,26 @@ function entryOf(state: unknown): Entry | null {
 
 const START: Place = { tab: "home", section: null };
 
+/** How long a page may take to grow as tall as it was. */
+const GROW_MS = 2000;
+
+/**
+ * Scrolls to where somebody was, once what they saw is there again. A slow phone needs more than
+ * a frame for that. Whoever scrolls by hand in the meantime stays where they went.
+ */
+export function scrollBack(top: number): void {
+  const until = performance.now() + GROW_MS;
+  let left: number | null = null;
+  const step = () => {
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    if (left !== null && Math.abs(window.scrollY - Math.min(left, end)) > 1) return;
+    window.scrollTo({ top });
+    left = window.scrollY;
+    if (left < top - 1 && performance.now() < until) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(step));
+}
+
 /** The place in the address. */
 export const currentPlace = (): Place => readPlace(window.location.search) ?? START;
 
@@ -144,8 +164,7 @@ export function useNavigation(opts: {
   const show = useCallback((next: Place, scrollY: number) => {
     placeRef.current = next;
     setPlace(next);
-    // After the new section has rendered; a restored position needs its height.
-    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: scrollY })));
+    scrollBack(scrollY);
   }, []);
 
   useEffect(() => {
