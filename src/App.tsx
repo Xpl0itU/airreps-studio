@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   AudioLines,
   Bluetooth,
@@ -30,13 +30,13 @@ import { AppleModeHint } from "./components/AppleModeHint";
 import { TesterResultReminder } from "./components/TesterResultReminder";
 import { Button, EmptyState, Menu, type IconType } from "./components/ui";
 import { describeSession } from "./deviceView";
-import { ErrorBoundary } from "./components/ErrorBoundary";
 import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
 import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { LazyDialog } from "./platform/LazyDialog";
 import { PlatformNotices } from "./platform/Notices";
+import { SafeArea } from "./platform/SafeArea";
 import { followShortcuts, useInstallOffer } from "./platform/install";
 import { APP_COMMIT, APP_VERSION } from "./platform/version";
 import { ReportFooterLink, ReportHeaderButton, ReportThisButton } from "./report/ReportButtons";
@@ -272,27 +272,22 @@ function MobileTabBar() {
   );
 }
 
-/** Holds the space of a section for the moment its code takes to arrive. */
+/** Holds the space of a section while its code arrives, and says so when that takes a while. */
 function TabSkeleton() {
+  const { t } = useI18n();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
-    <div aria-hidden="true" className="grid gap-6">
-      <div className="card skeleton h-56" />
-      <div className="card skeleton h-72" />
+    <div className="relative grid gap-6">
+      <div aria-hidden="true" className="card skeleton h-56" />
+      <div aria-hidden="true" className="card skeleton h-72" />
+      <p role="status" className="absolute inset-x-0 top-0 grid h-56 place-items-center">
+        {slow && <span className="boot-line">{t("offline.sectionLoading")}</span>}
+      </p>
     </div>
-  );
-}
-
-/** Catches a crash below the session, so the earbuds stay connected and a running update goes on. */
-function SafeArea({ children, ...props }: { resetKey?: string; wholePage?: boolean; children: ReactNode }) {
-  const { session, disconnect, fotaLock } = useSession();
-  return (
-    <ErrorBoundary
-      {...props}
-      disconnect={session && session.kind !== "demo" ? disconnect : undefined}
-      updating={fotaLock}
-    >
-      {children}
-    </ErrorBoundary>
   );
 }
 

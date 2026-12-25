@@ -63,4 +63,17 @@ describe("ErrorBoundary", () => {
     expect(html).toContain('role="dialog"');
     expect(buttons).toContain("Try again");
   });
+
+  it("knows no other section to go to from a dialog", () => {
+    const { html, buttons } = shown(crash, { dialog: { open: true, onClose: () => {} } });
+    expect(html).not.toContain("another section");
+    // The report form is a dialog itself.
+    expect(buttons).not.toContain("Report this problem");
+  });
+
+  it("says that a silent server may still answer", () => {
+    const { html } = shown(new ViewLoadError("no answer", new Promise(() => {})));
+    expect(html).toContain("There is no answer");
+    expect(html).not.toContain("updated while this page was open");
+  });
 });

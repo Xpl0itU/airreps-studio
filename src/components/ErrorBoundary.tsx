@@ -63,8 +63,7 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
         missing={missing}
         updating={updating}
         wholePage={wholePage}
-        // The report form is a dialog itself, and may be the one that crashed.
-        canReport={!missing && !dialog}
+        inDialog={!!dialog}
         disconnect={disconnect}
         onRetry={this.retry}
       />
@@ -101,7 +100,7 @@ function CrashMessage({
   missing,
   updating,
   wholePage,
-  canReport,
+  inDialog,
   disconnect,
   onRetry,
 }: {
@@ -109,17 +108,26 @@ function CrashMessage({
   missing: boolean;
   updating: boolean;
   wholePage: boolean;
-  canReport: boolean;
+  inDialog: boolean;
   disconnect?: () => Promise<void>;
   onRetry: () => void;
 }) {
   const { t } = useI18n();
   const [leaving, setLeaving] = useState(false);
+  const late = error instanceof ViewLoadError ? error.late : null;
   useEffect(() => {
     if (!missing) return;
     window.addEventListener("online", onRetry);
     return () => window.removeEventListener("online", onRetry);
   }, [missing, onRetry]);
+  useEffect(() => {
+    let gone = false;
+    const again = () => {
+      if (!gone) onRetry();
+    };
+    late?.then(again, again);
+    return () => void (gone = true);
+  }, [late, onRetry]);
   const reload = async () => {
     setLeaving(true);
     await Promise.race([disconnect?.(), new Promise((done) => setTimeout(done, DISCONNECT_WAIT_MS))]);
@@ -131,11 +139,15 @@ function CrashMessage({
     ? "crash.updating"
     : offline
       ? "crash.offlineBody"
-      : missing
-        ? "crash.missingBody"
-        : wholePage
-          ? "crash.pageBody"
-          : "crash.body";
+      : late
+        ? "crash.slowBody"
+        : missing
+          ? "crash.missingBody"
+          : wholePage
+            ? "crash.pageBody"
+            : inDialog
+              ? "crash.dialogBody"
+              : "crash.body";
   return (
     <>
       <p className="max-w-[60ch] text-[13.5px] leading-relaxed text-ink-2">{t(body)}</p>
@@ -148,7 +160,8 @@ function CrashMessage({
             {t(disconnect ? "crash.disconnectReload" : "crash.reload")}
           </Button>
         )}
-        {canReport && <ReportThisButton source="crash" message={error.message} />}
+        {/* The report form is a dialog itself, and may be the one that crashed. */}
+        {!missing && !inDialog && <ReportThisButton source="crash" message={error.message} />}
       </div>
     </>
   );

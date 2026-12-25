@@ -1,9 +1,11 @@
 import { use, type ComponentType } from "react";
 import { loadAllTexts } from "./i18n";
-import { fetchPart } from "./platform/fetchPart";
+import { ViewLoadError, fetchPart } from "./platform/fetchPart";
 
 interface View {
   load: () => Promise<unknown>;
+  /** Its download got no answer, and still waits for one. */
+  isStalled: () => boolean;
   forgetFailure: () => void;
 }
 
@@ -28,7 +30,7 @@ export function lazyView<P extends object>(
 ): ComponentType<P> {
   let Loaded: ComponentType<P> | null = null;
   let job: Promise<ComponentType<P>> | null = null;
-  let failed = false;
+  let failure: unknown = null;
   const self: View = {
     load: () => {
       job ??= Promise.all([
@@ -38,15 +40,16 @@ export function lazyView<P extends object>(
       ]).then(
         ([component]) => (Loaded = component),
         (e) => {
-          failed = true;
+          failure = e;
           throw e;
         },
       );
       return job;
     },
+    isStalled: () => failure instanceof ViewLoadError && failure.late !== null,
     forgetFailure: () => {
-      if (failed) job = null;
-      failed = false;
+      if (failure) job = null;
+      failure = null;
     },
   };
   views.push(self);
@@ -58,23 +61,30 @@ export function lazyView<P extends object>(
 
 /** Lets the views that failed to load be fetched again on their next render. */
 export function retryFailedViews(): void {
+  // The browser joins a new import() to a download that still waits for its answer, however long.
+  // Only this makes it ask again. It ends downloads, not the connection to the earbuds.
+  if (views.some((view) => view.isStalled())) window.stop();
   for (const view of views) view.forgetFailure();
 }
 
 /** Fetches every view that isn't here yet. Never rejects: a failed one is tried again later. */
 export async function preloadViews(): Promise<void> {
-  retryFailedViews();
+  for (const view of views) view.forgetFailure();
   await Promise.allSettled(views.map((view) => view.load()));
 }
 
 /** Runs `preloadViews()` once the page has nothing better to do, and when internet is back. */
 export function preloadViewsWhenIdle(): () => void {
   const run = () => void preloadViews();
-  window.addEventListener("online", run);
+  const onOnline = () => {
+    retryFailedViews();
+    run();
+  };
+  window.addEventListener("online", onOnline);
   const idle = "requestIdleCallback" in window;
   const id = idle ? window.requestIdleCallback(run, { timeout: 4000 }) : window.setTimeout(run, 1500);
   return () => {
-    window.removeEventListener("online", run);
+    window.removeEventListener("online", onOnline);
     if (idle) window.cancelIdleCallback(id);
     else window.clearTimeout(id);
   };

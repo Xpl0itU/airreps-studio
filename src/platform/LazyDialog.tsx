@@ -1,8 +1,8 @@
 import { Suspense, useRef, useState, type ReactNode } from "react";
-import { ErrorBoundary } from "../components/ErrorBoundary";
 import { Spinner } from "../components/ui";
 import { useDialog } from "../components/useDialog";
 import { useI18n } from "../i18n";
+import { SafeArea } from "./SafeArea";
 import "./platform.css";
 
 /**
@@ -22,9 +22,9 @@ export function LazyDialog({
   if (open && !opened) setOpened(true);
   if (!opened) return null;
   return (
-    <ErrorBoundary resetKey={String(open)} dialog={{ open, onClose }}>
+    <SafeArea resetKey={String(open)} dialog={{ open, onClose }}>
       <Suspense fallback={open && <OnItsWay onClose={onClose} />}>{children}</Suspense>
-    </ErrorBoundary>
+    </SafeArea>
   );
 }
 
