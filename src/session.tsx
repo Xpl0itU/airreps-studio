@@ -24,6 +24,7 @@ import type { BluetrumClient, BluetrumDeviceInfo, BluetrumSettings } from "./lib
 import type { PeqController } from "./lib/peq";
 import { isIosNavigator } from "./lib/connectGuidance";
 import { focusConnect } from "./connect/focusConnect";
+import type { RestartNote } from "./connect/restart";
 import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
@@ -216,13 +217,6 @@ interface SessionContextValue extends Connection {
    */
   restarting: RestartNote | null;
   expectRestart(note: Omit<RestartNote, "since"> | null): void;
-}
-
-export interface RestartNote {
-  /** The build that was installed, as shown to the user. */
-  build: string;
-  /** When the restart was requested (epoch ms). */
-  since: number;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);

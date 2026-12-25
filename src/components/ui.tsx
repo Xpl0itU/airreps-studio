@@ -800,7 +800,7 @@ export function Subpage({
         <h1
           ref={heading}
           tabIndex={-1}
-          className="text-[20px] leading-tight font-semibold tracking-[-0.025em] !outline-none lg:text-[26px]"
+          className="text-[20px] leading-tight font-semibold tracking-[-0.025em] [overflow-wrap:anywhere] !outline-none lg:text-[26px]"
         >
           {title}
         </h1>

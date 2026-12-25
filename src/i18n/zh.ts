@@ -34,7 +34,6 @@ export const ZH: Record<MessageKey, string> = {
   "common.dismiss": "忽略",
   "common.write": "写入",
   "common.read": "读取",
-  "common.clear": "清除",
   "common.all": "全部",
   "common.on": "开",
   "common.off": "关闭",
@@ -42,7 +41,6 @@ export const ZH: Record<MessageKey, string> = {
   "common.notReported": "未上报",
   "common.supported": "支持",
   "common.notSupported": "不支持",
-  "common.startOver": "重新开始",
   "common.clipboardBlocked": "剪贴板权限被阻止",
   "common.paste": "粘贴",
 
@@ -325,18 +323,18 @@ export const ZH: Record<MessageKey, string> = {
   // Models Drawer
   "models.title": "支持机型列表",
   "models.intro":
-    "连接时 AirReps Studio 会自动识别芯片方案；未通过协议握手的耳机绝不会被写入任何数据。",
+    "连接后，Studio 会自动识别以下机型。对于无法识别的耳机，Studio 不会更改任何内容。",
   "models.statusSupported": "已支持",
   "models.statusBeta": "测试版",
   "models.statusPlanned": "即将支持",
   "models.capPopup": "iOS 弹窗",
-  "models.capSerial": "序列号读写",
+  "models.capSerial": "序列号",
   "models.capEq": "10 段均衡器",
   "models.capEqSome": "10 段均衡器（部分固件）",
-  "models.capMultipoint": "一拖二",
+  "models.capMultipoint": "同时连接两台设备",
   "models.capAnc": "降噪控制",
   "models.capStem": "耳柄手势",
-  "models.capFota": "固件刷机 (FOTA)",
+  "models.capFota": "固件更新",
   "models.capFindMe": "查找耳机",
   "models.groupTbBlurb":
     "洛达 RACE 协议悦虎 (YFY) 固件 · 需响应 0x2100 设置通道",
@@ -347,7 +345,7 @@ export const ZH: Record<MessageKey, string> = {
   "models.groupBtBlurb":
     "SPP 0x1101 上运行中科蓝讯调试协议 · 实时 EQ、降噪增益微调、通话麦克风与双耳 OTA",
   "models.footerNote":
-    "有其他机型需要适配？机型数据均配置在 models.ts 中，欢迎附上固件版本和高级实验室的数据包日志前往 GitHub 提交 PR。",
+    "没有您的机型？请先尝试连接，然后点按“反馈问题”，告诉我们您的耳机型号。反馈中会包含耳机提供给 Studio 的信息。",
 
   // QC Card Modal
   "qc.title": "导出 QC 质检卡",
@@ -859,166 +857,38 @@ export const ZH: Record<MessageKey, string> = {
   "lab.consoleEmpty": "应用与耳机通信时，原始数据包将实时显示在此。",
   "lab.consolePaused": "已暂停刷新，后台仍在持续抓包。",
 
-  // Huilian firmware dump: resume after a disconnect
-  "huilianDump.partialBadge": "已保留部分转储",
-  "huilianDump.partialTitle": "转储在 {percent}% 处中断",
-  "huilianDump.partialBody":
-    "{region}转储被中断。已读取的 {bytes} 会保留在此页面中，直到关闭页面。请把耳机放回充电盒片刻以唤醒，重新连接后继续。",
-  "huilianDump.regionFull": "完整闪存",
-  "huilianDump.regionToneEq": "TONE + EQ2P ",
-  "huilianDump.resume": "继续转储",
+  // Copy of the firmware on Huilian earbuds, continued after a disconnect
+  "huilianDump.partialTitle": "副本在 {percent} % 处中断",
+  "huilianDump.partialBody": "已读取的 {bytes} 会保留在此页面中，直到关闭页面。请把耳机放回充电仓片刻以唤醒，重新连接后继续。",
+  "huilianDump.resume": "继续复制",
   "huilianDump.startOver": "重新开始",
-  "huilianDump.resumedAt":
-    "已从 {percent}% 处继续。中断前的最后一块已重新读取并核对一致。",
-  "huilianDump.discardedIdentity":
-    "已丢弃来自另一台设备的部分转储，本次从头开始。",
-  "huilianDump.discardedLayout":
-    "分区表或闪存大小与部分转储时不同，已丢弃部分转储，本次从头开始。",
-  "huilianDump.discardedVerify":
-    "中断前的最后一块重新读取后不一致，已丢弃部分转储，本次从头开始。",
-  "huilianDump.discardedNoIdentity":
-    "这副耳机未报告蓝牙地址或序列号，无法匹配部分转储，本次从头开始。",
-  "huilianDump.noResumeHint":
-    "这副耳机未报告蓝牙地址或序列号，中断的转储无法继续。",
+  "huilianDump.resumedAt": "已从 {percent} % 处继续。中断前的最后一部分已重新读取并核对一致。",
+  "huilianDump.discardedIdentity": "未完成的副本来自另一副耳机，因此本次从头开始。",
+  "huilianDump.discardedLayout": "这副耳机的存储划分与之前不同，因此本次从头开始。",
+  "huilianDump.discardedVerify": "中断前的最后一部分重新读取后不一致，因此本次从头开始。",
+  "huilianDump.discardedNoIdentity": "这副耳机没有报告地址或序列号，无法匹配未完成的副本，因此本次从头开始。",
+  "huilianDump.noResumeHint": "这副耳机没有报告地址或序列号，中断的副本无法继续。",
 
-  // Huilian FOTA Card
-  "huilianFota.eyebrow": "慧联 (Huilian) StarFun OTA · 55 AA 协议",
-  "huilianFota.title": "慧联固件刷写器",
-  "huilianFota.discretionBadge": "谨慎操作",
-  "huilianFota.bannerTitle": "风险提示 · 实验性慧联刷机功能",
-  "huilianFota.bannerBody":
-    "慧联 OTA 刷机风险高于悦虎 / 洛达 FOTA。StarFun 采用逐耳顺序刷写机制：第一只耳机刷完重启后，需重新连接并使用同一个 .up 文件刷写另一只耳机（除非固件支持双耳同步）。刷错 .up 固件、写入索引时断连或耳机没电均可能导致变砖。",
-  "huilianFota.bannerTip":
-    "刷机前请断开其他手机/电脑连接（关闭一拖二），双耳保持在仓外，且切勿关闭本页面。",
-  "huilianFota.step1": "1 · 选择慧联 .up 固件包",
-  "huilianFota.officialServer": "StarFun 官方 OTA 服务器",
-  "huilianFota.checkOfficial": "检查官方固件更新",
-  "huilianFota.updateAvailable": "发现官方新固件",
-  "huilianFota.alreadyLatest": "已是最新 StarFun 官方版本",
-  "huilianFota.downloading": "正在下载{pct}",
-  "huilianFota.downloadLoad": "下载并加载 {name}",
-  "huilianFota.dropTitle": "拖入慧联 StarFun .up 固件文件",
-  "huilianFota.dropDesc":
-    "纯本地校验：CONFIG 文件头、分区表 (FIRM / OTAP)、CRC-16/CCITT 与 SHA-256，不会上传任何文件。",
-  "huilianFota.chooseUp": "选择 .up 文件",
-  "huilianFota.useDemoUp": "加载演示用 .up 包",
-  "huilianFota.parsing": "正在解析分区并校验 CRC-16 / SHA-256…",
-  "huilianFota.validImage": "有效的慧联 .up 固件（{magic} 文件头）",
-  "huilianFota.copySha256": "复制 SHA-256",
-  "huilianFota.shaCopied": "已复制 SHA-256",
-  "huilianFota.imageVersion": "固件版本",
-  "huilianFota.fileSize": "文件大小",
-  "huilianFota.otaPayload": "OTA 有效载荷",
-  "huilianFota.transferChunks": "传输分片",
+  // Firmware: Huilian earbuds
   "huilianFota.colPartition": "分区",
   "huilianFota.colOffset": "偏移",
   "huilianFota.colLength": "长度",
-  "huilianFota.colCrc": "CRC",
-  "huilianFota.step2": "2 · 刷前安全检查",
-  "huilianFota.recheckEarbuds": "重新检测耳机",
-  "huilianFota.versionMismatch":
-    "左右耳固件版本不一致 (C012 = 0x01)。若刚刷完第一只耳机属正常现象，请使用同一个 .up 文件完成另一只耳机刷写。",
-  "huilianFota.checkBothTitle": "双耳已在仓外且已连接",
-  "huilianFota.connectFirst": "请先连接慧联 (Huilian) 耳机。",
-  "huilianFota.singleBudReported":
-    "检测到单耳状态 (C012 = 0x02)，请将左右双耳都取出。",
-  "huilianFota.bothDetected": "已检测到左右双耳。",
-  "huilianFota.onlyOneBud": "仅检测到单只耳机，请取出双耳。",
-  "huilianFota.checkBatteryTitle": "双耳电量 ≥ {min}% 且未处于充电状态",
-  "huilianFota.readingBattery": "正在读取耳机实时电量…",
-  "huilianFota.chargingActive":
-    "检测到充电标志位（左耳 {l}% · 右耳 {r}%），请将双耳拿出充电仓。",
-  "huilianFota.batteryUnknown":
-    "左耳 {l} · 右耳 {r}，请将双耳从充电仓取出。",
-  "huilianFota.batteryLow":
-    "左耳 {l}% · 右耳 {r}%，刷机前请将双耳充至 {min}% 以上。",
-  "huilianFota.checkOtaTitle": "耳机确认支持 OTA 升级 (C013)",
-  "huilianFota.checkImageTitle": "慧联 .up 固件包校验通过",
-  "huilianFota.chooseUpHint": "请选择慧联 .up 固件文件。",
-  "huilianFota.validationFailed": "所选文件校验失败。",
+  "huilianFota.versionMismatch": "左右耳机的版本不同。在更新完第一只、尚未更新第二只时，这是正常现象：请为另一只耳机安装相同版本。",
   "huilianFota.ackPrefix": "风险确认：",
   "huilianFota.ackBody":
     "我已了解慧联 OTA 刷机属实验性功能且风险高于悦虎 FOTA，刷错包或中断可能导致变砖；刷机全程我将保持双耳在仓外，并在需要时重连刷写第二只耳机。",
-  "huilianFota.step3": "3 · 开始刷入固件",
-  "huilianFota.flashBtn": "刷入慧联固件（谨慎操作）",
-  "huilianFota.stepPreflight": "检查",
-  "huilianFota.stepPrepare": "准备",
-  "huilianFota.stepTransfer": "传输",
-  "huilianFota.stepVerify": "校验",
-  "huilianFota.stepReboot": "重启",
-  "huilianFota.abortTransfer": "中止传输",
-  "huilianFota.secondBudNotice":
-    "单耳刷写已完成（{side}）。待其重启后请重新连接，并用同一份 .up 文件刷写另一只耳机。",
-  "huilianFota.flashAnother": "刷写另一只耳机 / 其他固件",
 
-  // HR FOTA Card
-  "hrFota.eyebrow": "洛达 HR (BullSuper) · 双耳 FOTA",
-  "hrFota.title": "刷入洛达 HR 固件",
-  "hrFota.loadDemoBins": "加载演示 L+R 固件",
-  "hrFota.backupSavedTitle": "已保存刷机前 HR 设备备份",
-  "hrFota.backupSavedHint": "若升级后蓝牙名或序列号被重置，可一键恢复。",
-  "hrFota.step1": "1 · 选择 HR 固件包",
-  "hrFota.modeDual": "左右双文件 (.bin)",
-  "hrFota.modeSingle": "单文件 (.bin)",
-  "hrFota.leftBin": "左耳固件 (.bin)",
-  "hrFota.rightBin": "右耳固件 (.bin)",
-  "hrFota.unifiedBin": "通用 HR 固件 (.bin)",
-  "hrFota.chooseBin": "选择 .bin",
-  "hrFota.dropBinDual": "拖入洛达 HR .bin 文件（支持同时拖入左右耳两个文件）。",
-  "hrFota.dropBinSingle": "拖入洛达 HR .bin 文件。",
-  "hrFota.shaValid": "SHA-256 校验通过",
-  "hrFota.shaBad": "SHA-256 校验失败",
-  "hrFota.swappedWarn": "文件名疑似左右放反 (L / R)。",
-  "hrFota.autoMapHint": "系统会通过 RACE 自动将左右耳固件路由至主/副耳。",
-  "hrFota.swapLr": "互换左 ↔ 右",
-  "hrFota.officialServer": "BullSuper 官方 OTA 服务器",
-  "hrFota.officialFound": "已获取官方固件",
-  "hrFota.noOfficial": "官方服务器暂无对应固件包",
-  "hrFota.downloadOfficialLr": "下载并加载官方 L + R .bin",
-  "hrFota.downloadOfficialSingle": "下载并加载官方 .bin",
-  "hrFota.copyDirectUrl": "复制直链地址",
-  "hrFota.openRawJson": "查看原始 JSON",
-  "hrFota.step2": "2 · 打开洛达 RACE OTA 通道",
-  "hrFota.raceDesc":
-    "BullSuper 日常控制走 SPP 0x1101，刷机则需打开耳机的洛达 RACE 通道 (0099-aabbccddeeff)。请取出双耳后点击下方按钮连接。",
-  "hrFota.openDemoRace": "打开演示 RACE 通道",
-  "hrFota.openRaceSpp": "打开 RACE OTA (SPP)",
-  "hrFota.raceViaBle": "通过 BLE 打开 RACE",
-  "hrFota.macBridge": "macOS 蓝牙桥接",
-  "hrFota.raceLive": "RACE 通道已就绪",
-  "hrFota.checkRaceLinked": "双耳已在 RACE OTA 通道互联",
-  "hrFota.openRaceAbove": "请先在上方打开 RACE OTA 通道。",
-  "hrFota.partnerNotAnswering":
-    "副耳无响应 —— 请将双耳取出充电仓后点击「重新检测」。",
-  "hrFota.checkSides": "已识别左右耳主副角色",
-  "hrFota.sidesAuto": "打开 RACE 通道后将自动识别。",
-  "hrFota.sidesConfirmed":
-    "当前主耳为{side} —— L/R 固件包将自动精准路由至对应耳机。",
-  "hrFota.sidesBlocked":
-    "无法确认主耳声道，为防刷错已锁定双文件刷机。",
-  "hrFota.checkBattery": "双耳电量 ≥ {min}%",
-  "hrFota.batteryNotReported": "暂未读取到电量。",
-  "hrFota.checkPkgs": "HR 固件包校验通过且芯片匹配",
-  "hrFota.chooseBothBins": "请同时选择左耳与右耳 .bin 文件。",
-  "hrFota.chooseSingleBin": "请选择 HR .bin 固件文件。",
-  "hrFota.pkgsPassed": "SHA-256 校验通过 · 防跨方案（悦虎）误刷保护已通过。",
-  // Flash safety gates (HR flash card)
-  "hrFota.batteryUnknownBlocks":
-    "未读取到电量。双耳都报告电量之前无法刷机。",
-  "hrFota.checkBoard": "固件包与当前主板匹配",
-  "hrFota.boardWaiting": "请先载入固件包。",
-  "hrFota.boardViaCatalog": "固件库中 {board} 的版本，SHA-256 一致。",
-  "hrFota.boardViaVendor": "由厂商升级服务器为 {board} 选定。",
-  "hrFota.boardViaDemo": "模拟耳机上的演示固件包。",
-  "hrFota.boardTwoBoards":
-    "两个文件是固件库中不同主板的版本，请载入配套的一对。",
-  "hrFota.boardNotHr":
-    "此文件是固件库中其他产品的版本，不是 HR 固件，不能在这里刷入。",
-  "hrFota.boardOtherFamily":
-    "此文件是固件库中另一条 HR 主板系列的版本，不适用于这副耳机，不能在这里刷入。",
-  "hrFota.protocolUnconfirmed":
-    "暂不支持为这款 HR 主板更新固件：Studio 尚未确认它的更新协议。读取信息和各项设置仍可正常使用。",
-  "hrFota.protocolUnconfirmedShort": "暂不支持更新",
+  // Firmware: HR earbuds
+  "hrFota.swappedWarn": "两个文件的名称看起来左右颠倒了。",
+  "hrFota.swapLr": "互换左右",
+  "hrFota.checkSides": "已识别左右耳机",
+  "hrFota.sidesBlocked": "Studio 无法区分左右耳机，因此不会安装两个不同的文件。请将两只耳机从充电仓取出后重新检查。",
+  "hrFota.chooseBothBins": "请分别为左耳机和右耳机选择文件。",
+  // Firmware: is the file made for these HR earbuds?
+  "hrFota.boardTwoBoards": "两个文件适用于不同的主板，请选择配套的一对。",
+  "hrFota.boardNotHr": "此文件适用于其他耳机，而不是 HR 耳机，不能在这里安装。",
+  "hrFota.boardOtherFamily": "此文件适用于另一系列的 HR 耳机，不能安装到这副耳机上。",
+  "hrFota.protocolUnconfirmed": "Studio 暂时无法更新这种 HR 耳机。读取信息和调整设置仍可正常使用。",
   "hrFota.boardNeedsConfirm": "尚未确认适用于当前主板，请阅读下方警告。",
   "hrFota.boardConfirmedByYou": "Studio 未能验证。你已输入 {token} 确认。",
   "hrFota.boardConfirmTitle": "Studio 无法确认此文件适用于你的耳机",
@@ -1036,82 +906,20 @@ export const ZH: Record<MessageKey, string> = {
   "hrFota.boardConfirmInputLabel": "主板确认",
   "hrFota.ackBody":
     "我已了解刷入 HR 固件的风险。刷机前系统会自动备份名称、序列号与 EQ 设置，刷机完成重启前我将保持双耳在仓外。",
-  "hrFota.step3": "3 · 刷入固件",
-  "hrFota.flashBtn": "刷入固件并重启双耳",
-  "hrFota.stepVerify": "校验",
-  "hrFota.stepErase": "擦除",
-  "hrFota.stepWrite": "写入",
-  "hrFota.stepIntegrity": "完整性",
-  "hrFota.stepCommit": "生效",
 
   // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
-  "firmware.installedEyebrow": "当前设备",
-  "firmware.currentFirmware": "已安装固件",
-  "firmware.chip": "芯片",
-  "firmware.product": "产品",
-  "firmware.protocol": "协议",
-  "firmware.hardware": "硬件版本",
-  "firmware.otaVersion": "OTA 版本",
-  "firmware.project": "项目代号",
-  "firmware.sdk": "SDK 版本",
-  "firmware.build": "编译信息",
-  "firmware.flyccFeed": "FlyCC 源",
-  "firmware.officialFlyccOta": "FlyCC 官方 OTA",
-  "firmware.checkOfficialUpdate": "检查官方固件更新",
-  "firmware.officialCheckHint":
-    "实时查询 FlyCC 官方服务器匹配 {project} 的固件（支持 Pro 3、Pro 2 V5.3/V5.2、AirPods 4、AirPods Max）。",
   "firmware.officialNewerIosHint":
-    "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。点击“检查官方固件更新”即可获取。",
+    "这副 Max 无法与较新的 iPhone 配对？厂商的 152.6.230.5 增加了对新版 iOS 的支持。请在“查询厂商服务器”中获取。",
   "firmware.officialWipesSounds":
     "Studio 暂时不为此型号安装更新。更新会清除这副耳机上的提示音和所有其他声音，而 Studio 目前还无法恢复它们。您的耳机可以照常使用。",
-  "firmware.officialUpdateAvailable": "发现官方新固件",
-  "firmware.officialServerChecked": "已完成官方服务器检查",
   "firmware.officialShownAs": "更新后，此版本在这里会显示为 {version}。",
-  "firmware.upToDate": "已是最新",
-  "firmware.pkgDualLr": "双耳独立 L+R 包",
-  "firmware.pkgSingleRofs": "单机头戴固件包",
-  "firmware.pkgUnifiedTws": "TWS 通用固件包",
-  "firmware.downloadOfficialLr": "下载并加载官方 L + R .bin",
-  "firmware.downloadOfficialSingle": "下载并加载官方 .bin",
-  "firmware.downloading": "正在下载 {label}{pct}",
-  "firmware.onBudSha256": "耳机端 SHA-256 校验",
-  "firmware.verifySha256": "校验 SHA-256",
-  "firmware.reverify": "重新校验",
-  "firmware.hashingFlash": "正在计算 Flash 哈希…",
-  "firmware.verifyHint":
-    "通过 RACE 0x0431 直接读取双耳 CM4 与 ROFS 分区哈希，核验是否已刷入最新社区固件。",
-  "firmware.statusLatest": "已是最新 · 社区最新版固件",
-  "firmware.statusOutdated": "有可用更新 · 当前为旧版社区固件",
-  "firmware.statusStock": "已校验 · 官方原厂固件",
-  "firmware.statusTester": "已校验 · 测试版固件",
-  "firmware.statusUnrecognized": "自定义或未收录固件",
-  "firmware.statusUnsupported": "当前固件不支持端侧 SHA-256 校验",
-  "firmware.bothBudsMatch": "双耳哈希完全一致",
-  "firmware.partnerMismatch": "副耳哈希不一致",
-  "firmware.loadLatest": "加载最新版 {code}",
-  "firmware.partitionDigests": "分区 SHA-256 摘要",
-  "firmware.bleWarning":
-    "当前通过 BLE GATT (Beta) 连接。设置、均衡器与 SHA-256 校验均支持 BLE；如需刷入完整 1.6 MB 固件，请优先使用标准蓝牙 RFCOMM 连接。",
-  "firmware.offlineHint":
-    "连接耳机后可读取当前固件版本；离线状态下也可浏览与本地解析校验固件包。",
-  "firmware.unpatchedTitle": "当前为原厂 865.10 固件，iOS 弹窗开关无法保存。",
-  "firmware.unpatchedBody":
-    "可在下方一键加载推荐的 865.10.ULTRA 固件修复 iOS 弹窗；写入前会自动校验 SHA-256 与目标芯片。",
-  "firmware.catalogEyebrow": "固件库",
-  "firmware.catalogMatchedEyebrow": "固件库 · 已匹配 {target}",
-  "firmware.catalogTitle": "官方与社区精选固件",
-  "firmware.allModels": "全部机型",
-  "firmware.forMyBuds": "适配我的耳机 ({target})",
-  "firmware.noMatchingBuilds":
-    "固件库暂未收录匹配 {target} 的固件。其他方案或机型的固件已自动隐藏，防止误刷。",
+  "firmware.unpatchedTitle": "您的版本无法保存 iPhone 弹窗设置",
+  "firmware.unpatchedBody": "原厂 865.10 会再次关闭弹窗。推荐版本可以让它保持开启。",
   "firmware.recommended": "推荐版本",
-  "firmware.officialStockRevert": "官方原厂 / 回退版本",
+  "firmware.officialStockRevert": "来自厂商",
   "firmware.testerBuilds": "实验版 · 招募测试者",
-  "firmware.otherCommunityMods": "其他社区改包",
-  "firmware.badgeOfficial": "官方原版",
-  "firmware.badgeCommunityMod": "社区优化版",
-  "firmware.badgeMod": "改包",
-  "firmware.badgeBeta": "实验性测试版",
+  "firmware.otherCommunityMods": "其他社区版本",
+  "firmware.badgeBeta": "实验版",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
     "尚未在真机上确认。同一 iCloud Connect 模块面向 AirPods Max V3 (H25) 的版本已暂停提供，等待验证。刷入该版本后，有一副头戴式耳机的按键、降噪和佩戴检测没有反应。后来一份社区报告查明，原因是每次刷写 Max 后都会出现的入盒状态重置，把耳机放入 Smart Case 这一步即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
@@ -1138,75 +946,18 @@ export const ZH: Record<MessageKey, string> = {
     "实验版：目前只有两副真实头戴耳机在使用，都已能重新与 iOS 27 配对，但都无法在 iPhone 与 Mac 之间自动切换。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterRough":
     "实验版：目前只有三副真实耳机在使用。两位用户在刚更新后都遇到过异常，例如两只耳机播放不同步、降噪模式混乱或 Studio 无法连接，重置后恢复正常。",
-  "firmware.advisoryBeforeFlash": "刷入此版本前请注意",
-  "firmware.whatsNew": "本版更新内容",
+  "firmware.advisoryBeforeFlash": "安装前请了解",
   "firmware.auditionChimes": "试听提示音",
-  "firmware.details": "查看详情",
-  "firmware.detailsWithChimes": "查看详情与 {n} 段提示音试听",
-  "firmware.useCustomUploader": "手动选择本地文件",
-  "firmware.loadAndVerify": "一键加载并校验",
-  "firmware.loadedGoToFlash": "已加载并校验 · 去刷机",
-  "firmware.loadingPct": "加载中{pct}",
-  "firmware.forOtherModel": "仅限 {model}",
-  "firmware.vendorMirror": "原厂镜像直链",
-  "firmware.showingMatchedOnly":
-    "仅显示匹配 {project} 的固件（已自动隐藏 {count} 个其他机型固件以防跨型号误刷）。",
-  "firmware.prNote":
-    "社区固件通过 Pull Request 提交至 src/lib/models.ts，并附带版本号、目标芯片与 SHA-256。",
-  "firmware.openPrs": "查看 PR",
-  "firmware.eyebrowMax": "单机 FOTA（AirPods Max）",
-  "firmware.eyebrowAb1562": "双耳 AB1562 TWS FOTA",
-  "firmware.eyebrowTws": "双耳 TWS FOTA",
-  "firmware.updateFirmware": "刷入固件",
-  "firmware.stepPackage": "1 · 固件包",
-  "firmware.dropOrPickTitle": "从上方固件库一键加载，或拖入本地 .bin 文件",
-  "firmware.dropOrPickDesc":
-    "纯本地校验：SHA-256、目标芯片与分区搬移表，文件不会上传到任何服务器。",
   "firmware.chooseFile": "选择本地文件",
-  "firmware.useDemoPkg": "加载演示固件包",
-  "firmware.fromCatalog": "来自 AirReps 固件库",
-  "firmware.dualLrPaired": "已配对 L + R 双文件",
-  "firmware.removePackage": "移除固件包",
-  "firmware.hashingParsing": "正在解析并计算 SHA-256…",
-  "firmware.shaMismatch": "SHA-256 校验失败：文件已损坏或被篡改",
-  "firmware.shaCatalogMismatch": "与固件库记录的 SHA-256 不一致",
-  "firmware.shaVerifiedCatalog": "SHA-256 校验通过 · 与固件库完全一致",
-  "firmware.shaVerified": "SHA-256 校验通过",
+  "firmware.useDemoPkg": "使用演示文件",
   "firmware.version": "版本",
   "firmware.targetChip": "目标芯片",
   "firmware.board": "板级型号",
-  "firmware.compression": "压缩方式",
-  "firmware.regionHashes": "分区哈希数",
   "firmware.colSource": "源偏移",
   "firmware.colLength": "长度",
   "firmware.colDestination": "目标地址",
-  "firmware.nvdmWarning":
-    "此固件包含 NVDM 配置结构变更，刷机后部分耳机设置可能会恢复出厂。",
-  "firmware.stepPreflight": "2 · 刷前安全检查",
-  "firmware.checkMaxReady": "头戴式耳机已就绪 (AirPods Max)",
-  "firmware.checkBothBudsLinked": "双耳已在仓外且主副耳已互联",
-  "firmware.connectFirst": "请先连接耳机。",
-  "firmware.needsTbConnection": "需要连接悦虎 (TigerBuilder / FlyCC) 耳机。",
-  "firmware.singleUnitActive": "单机洛达 FOTA 模式已就绪。",
-  "firmware.partnerRelayUp": "副耳中继正常。",
-  "firmware.partnerNotAnswering": "另一只耳机无响应。两只耳机都必须连接：请将两只耳机都从充电盒中取出，等待 Studio 显示两只耳机的电量。",
-  "firmware.budsInCase":
-    "至少有一只耳机仍在充电盒中充电。请将左右耳机都取出，更新完成前不要放回。放在盒中耳机会休眠，更新会中断。",
-  "firmware.checkBatteryMax": "电量 ≥ {min}%",
-  "firmware.checkBatteryBoth": "双耳电量均 ≥ {min}%",
-  "firmware.batteryNoReading": "尚未读取到耳机电量，刷机前需确认双耳电量。",
-  "firmware.refreshBattery": "刷新电量",
-  "firmware.checkChipAb1562": "目标芯片匹配 (AB1562)",
-  "firmware.checkChipMax": "目标芯片匹配 (Airoha FOTA)",
-  "firmware.checkChipAb1571": "目标芯片匹配 (AB1571)",
-  "firmware.noChipTag": "固件包未标注芯片型号",
-  "firmware.choosePackage": "请先选择固件包。",
-  "firmware.checkProjectMatches": "机型 / 项目代号匹配 ({project})",
-  "firmware.checkProjectValid": "机型 / 项目代号有效",
-  "firmware.packageVerified": "固件包已通过校验。",
-  "firmware.projectMismatch": "项目代号不匹配 —— 已阻止跨型号刷机。",
-  "firmware.checkShaCatalog": "SHA-256 与固件库一致",
-  "firmware.checkSha": "SHA-256 校验通过",
+  "firmware.budsInCase": "至少有一只耳机仍在充电仓中充电。请将两只都取出，更新完成前不要放回。在充电仓中耳机会休眠，更新会中断。",
+  "firmware.projectMismatch": "此文件适用于其他型号，不能安装到您的耳机上。",
   "firmware.ackText":
     "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
@@ -1220,8 +971,6 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.testerVersionChangeLink": "备份方法",
   "firmware.testerAckRough":
     "我了解这是目前只有三副真实耳机在使用的实验版，更新后可能需要重置一两次，愿意作为测试者刷入。",
-  "firmware.testerDone":
-    "感谢测试！无论成功与否，请告诉我们结果：哪些正常、哪些不正常，以及你的手机系统版本。",
   "firmware.testerSendResult": "提交测试结果",
   "appleModeHint.title": "iPhone 可能隐藏了部分功能",
   "appleModeHint.body":
@@ -1229,103 +978,44 @@ export const ZH: Record<MessageKey, string> = {
   "appleModeHint.open": "打开检查",
   "testerResult.title": "你安装了测试版：{build}",
   "testerResult.body": "请告诉我们哪些正常、哪些不正常，以及你使用的手机。",
-  "firmware.stepFlash": "3 · 刷入固件",
-  "firmware.flashRebootHeadset": "刷入固件并重启头戴耳机",
-  "firmware.flashRebootBoth": "刷入固件并重启双耳",
-  "firmware.flashFirmware": "刷入固件",
-  "firmware.stepVerify": "校验",
-  "firmware.stepErase": "擦除",
-  "firmware.stepWrite": "写入",
-  "firmware.stepIntegrity": "完整性",
-  "firmware.stepCommit": "生效",
-  "firmware.pageWrites": "已写入 {written}/{total} 页",
-  "firmware.stagedNotice": "双耳均已写入并校验通过，点击下方按钮立即生效并重启。",
-  "firmware.discard": "放弃更新",
-  "firmware.commitReboot": "生效并重启",
 
-  // Flash safety gates (TigerBuilder flash card)
-  "firmware.checkProjectConfirmed": "机型 / 项目代号已确认",
-  "firmware.projectNeedsDevice": "请先连接耳机，以便将其机型与固件包比对。",
-  "firmware.projectMatchDetail": "固件包与耳机均为 {project}。",
-  "firmware.projectUnknownDevice":
-    "耳机没有报告自身机型，无法确认这个 {project} 固件包与它匹配。请查看下方的恢复步骤。",
-  "firmware.recoveryActive":
-    "恢复模式：已根据你输入的确认按 {project} 刷写。耳机没有报告机型。",
+  // Firmware: why a file cannot be installed on TigerBuilder earbuds
+  "firmware.projectUnknownDevice": "耳机没有报告型号，因此 Studio 无法判断这个 {project} 文件是否适合。请查看下方说明。",
+  "firmware.recoveryActive": "您已确认这是 {project}。耳机没有报告型号。",
   "firmware.recoveryTitle": "耳机没有报告自身机型",
   "firmware.recoveryBody":
     "Studio 只会把固件包刷入它对应的机型，而这副耳机没有报告自己是哪个机型。更新中断或刷错固件后可能出现这种情况。此固件包适用于 {project}{model}。使用同款芯片的机型会接受彼此的固件包，一旦刷错，通常无法在本应用内撤销。",
   "firmware.recoveryPrompt":
     "只有在你要恢复的正是这一机型时才继续。请输入 {project} 以确认：",
   "firmware.recoveryInputLabel": "要恢复的耳机的机型代号",
-  "firmware.checkSideLayout": "左 / 右固件与设备匹配",
-  "firmware.sideLayoutPair": "已加载左右两份固件，将分别写入各自一侧。",
-  "firmware.sideLayoutSingle": "单份固件，不区分左右。",
-  "firmware.gateSideSpecificLeft":
-    "此文件只适用于左耳。若同时写入双耳，右耳会被刷入错误的固件。请改为从固件库或官方下载加载成对的左右固件。",
-  "firmware.gateSideSpecificRight":
-    "此文件只适用于右耳。若同时写入双耳，左耳会被刷入错误的固件。请改为从固件库或官方下载加载成对的左右固件。",
-  "firmware.gateDualCupNeedsPair":
-    "这款头戴式耳机的两个耳罩各有一颗独立芯片，使用不同的固件。单份固件只会更新其中一个耳罩。请从固件库或官方下载加载成对的左右固件。",
-  "firmware.gateDualCupNeedsPartner":
-    "另一侧耳罩没有响应。两侧必须都已互联，才能各自写入对应的固件。",
-  "firmware.gatePairNeedsPartner":
-    "已加载成对的左右固件，但另一侧没有响应。两侧必须都已互联，才能各自写入对应的固件。",
-  "firmware.checkTesterVersion": "设备正在运行 {version}（此实验版对应的版本）",
-  "firmware.gateTesterVersion":
-    "此实验版只能刷入正在运行 {version} 的设备。请先安装该版本的官方固件或上方的社区版，再重新连接。",
+  "firmware.gateSideSpecificLeft": "此文件只适用于左耳机，右耳机会被装入错误的版本。请从列表中选择版本，或下载厂商成对的左右文件。",
+  "firmware.gateSideSpecificRight": "此文件只适用于右耳机，左耳机会被装入错误的版本。请从列表中选择版本，或下载厂商成对的左右文件。",
+  "firmware.gateDualCupNeedsPair": "这款头戴耳机的两个耳罩需要不同的文件，而这里只有一个。请从列表中选择版本，或下载厂商成对的左右文件。",
+  "firmware.gateDualCupNeedsPartner": "另一侧耳罩没有响应。两侧都必须已连接，才能各自装入对应的文件。",
+  "firmware.gatePairNeedsPartner": "左右两侧各有一个文件，但另一侧没有响应。两侧都必须已连接，才能各自装入对应的文件。",
+  "firmware.checkTesterVersion": "正在运行 {version}（此测试版本对应的版本）",
+  "firmware.gateTesterVersion": "此测试版本只能安装到正在运行 {version} 的耳机上。请先安装 {name}，重新连接后再选择此测试版本。",
+  "firmware.gateTesterVersionOnly": "此测试版本只能安装到正在运行 {version} 的耳机上。",
   "firmware.gateTesterVersionMax":
     "此实验版仅适用于 {version}，而这副耳机正在运行 {current}。请只使用与你的版本对应的实验版，不要仅为了测试而更换其他版本。",
   "firmware.gateTesterUnread": "Studio 无法读取此设备的固件版本。请重新连接后再试。",
-  "firmware.gateWithheldBuild":
-    "此版本尚未在真机上确认，因此不能通过本应用刷入。请改用对应机型的官方固件或提示音包。",
+  "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为您的型号选择其他版本。",
   "firmware.gateBleIos":
     "无法在 iPhone 或 iPad 上更新固件。通过蓝牙 LE 更新可能在中途卡住，之后耳机可能无法再连接 Studio，需要重置耳机。请在电脑上使用 Chrome 或 Edge 打开 Studio 进行更新。设置、均衡器等其他标签页在这里仍可使用。",
-  "firmware.checkTransport": "适合刷机的连接方式",
+  "firmware.checkTransport": "连接方式支持更新",
   "firmware.transportBleIosDetail": "不能在 iPhone 或 iPad 上刷机，请使用电脑。",
 
-  // After a flash (post-flash checklist on the three flash cards)
-  "postFlash.title": "更新完成后：接下来会发生什么",
+  // After an update
   "postFlash.maxSmartCaseTitle": "AirPods Max：还需要一步",
   "postFlash.maxSmartCase":
     "请把 AirPods Max 放入 Smart Case 几秒钟，然后再取出。在此之前，按键、降噪和佩戴检测可能没有反应。",
-  "postFlash.yfyReconnect":
-    "耳机会自动重启。等待约 15 秒后重新连接 Studio。",
-  "postFlash.yfyReconnectHeadset":
-    "头戴式耳机会自动重启。等待约 15 秒后重新连接 Studio。",
-  "postFlash.yfyCheckVersion": "确认本页显示的是刚刷入的版本。",
-  "postFlash.yfyShownVersion":
-    "之后本页会显示版本 {version}。即使与更新前相同，或与文件名不一致，也是正确的：该机型只上报纯数字版本号，不含 ULTRA 等名称。",
-  "postFlash.yfyChimePack":
-    "提示音包不会改变版本号，本页显示的版本保持不变。请通过听新的提示音来确认。",
   "postFlash.yfyCase":
     "如果两只耳机没有一起恢复连接，请把它们都放回充电仓并合盖 5 秒。",
-  "postFlash.yfyIdentity":
-    "更新可能会把蓝牙名称和序列号重置为默认值。如果出现这种情况，请在重新连接后打开「{tab}」页：如果 Studio 在更新前成功保存了原来的值，那里会提供一键{restore}；没有出现该选项时，请在该页重新填写。",
-  "postFlash.yfySettings":
-    "更新还会重置嘿 Siri（FlyCC 中的「语音唤醒」）、手势、降噪模式、提示音音量和自定义 EQ 等设置。如果之前导出过备份，可用下方的「{backup}」恢复，否则请在「{tab}」页重新设置。",
-  "postFlash.yfySettingsSaved":
-    "更新还会重置嘿 Siri（FlyCC 中的「语音唤醒」）、手势、降噪模式和 EQ 等设置。Studio 已在更新前保存了您的设置：重新连接后，「{controls}」和「{firmware}」页会列出被重置的项目，并提供「{restore}」。",
-  "postFlash.hrReconnect": "两只耳机会自动重启。请重新连接 Studio 并确认版本号。",
-  "postFlash.hrRestore":
-    "如果蓝牙名称、序列号、充电仓图标或 EQ 开关被重置，请在本卡片顶部的「{banner}」提示中点击「{restore}」。",
-  "postFlash.huilianCase":
-    "两只耳机都更新完成后，请把它们放回充电仓并合盖 5 秒。",
-  "postFlash.huilianReconnect": "重新连接 Studio，并确认两只耳机的版本号。",
-  "postFlash.repair":
-    "何时需要忽略设备并重新配对：如果手机或电脑无法重新连接、仍显示旧名称，或某项功能不见了，请在其蓝牙设置中忽略此设备，然后重新配对。重新配对后，之前在手机上为它开启的选项会恢复默认，请重新开启。",
+  "postFlash.repair": "如果仍无法连接、仍显示旧名称或缺少某项功能，请在手机或电脑的蓝牙设置中忽略此设备，然后重新配对。之前在那里为它开启的选项会恢复默认，请重新开启。",
 
-  // Firmware tab toasts and flash status (TigerBuilder flash card and catalog loader)
+  // Firmware: AirPods Max and messages
   "firmware.toastChimeFailed": "无法播放该提示音",
-  "firmware.toastVerificationFailed": "校验失败",
-  "firmware.dlLeftBud": "左耳 (.bin)",
-  "firmware.dlRightBud": "右耳 (.bin)",
   "firmware.errOfficialMissingSide": "官方下载缺少左耳或右耳文件。",
-  "firmware.errOfficialRightSha": "右耳官方固件未通过 SHA-256 校验。",
-  "firmware.toastOfficialPairLoaded": "已加载官方 {version} 左右固件",
-  "firmware.toastOfficialPairBody":
-    "左耳和右耳的 FlyCC 固件均已通过 SHA-256 校验。",
-  "firmware.toastOfficialLoaded": "已加载官方 {version}",
-  "firmware.toastOfficialSingleBody": "主系统固件已校验，可进行单机刷写。",
   "firmware.maxOverrideTitle": "测试版本：官方 {project} {version}",
   "firmware.maxOverrideBadge": "测试",
   "firmware.maxOverrideIntro":
@@ -1344,8 +1034,6 @@ export const ZH: Record<MessageKey, string> = {
     "厂商没有把我的版本（{current}）列入这次更新。我明白这是测试版本，并且 Max 刷写失败后无法恢复。",
   "firmware.maxOverrideStep3": "3. 下载官方固件包",
   "firmware.maxOverrideDownload": "下载官方 {version}",
-  "firmware.maxOverrideLoaded": "已载入官方 {version}（测试版本）",
-  "firmware.maxOverrideLoadedBody": "SHA-256 与厂商文件一致。擦除任何内容之前会再检查一次布局。",
   "firmware.maxOverrideCheckRunning": "请等 iPhone 身份检查结束后再检查布局。",
   "firmware.maxCandidateTitle": "{project} {version} —— iOS 27 配对修复版",
   "firmware.maxCandidateBadge": "iOS 27 修复 · 布局校验",
@@ -1355,98 +1043,30 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateOptIn":
     "我的耳机当前为 {current}。我明白刷写会重置设置、刷完后需在 iPhone/Mac 忽略并重新配对，且 Max 刷写失败后无法恢复。",
   "firmware.maxCandidateDownload": "下载 {version}（iOS 27 修复版）",
-  "firmware.maxCandidateLoaded": "已载入 {version}（iOS 27 修复版）",
-  "firmware.maxCandidateLoadedBody": "SHA-256 与校验后的 iOS 27 修复包一致。擦除任何内容之前会再检查一次布局。",
   "firmware.checkMaxLayout": "闪存布局与 {version} 一致（测试版本）",
-  "firmware.maxLayoutNeedsTester": "你的版本不在厂商这个固件包的升级列表里。请通过上方的测试步骤安装。",
-  "firmware.maxLayoutNeedsCheck": "请先运行上方的布局检查。",
+  "firmware.maxLayoutNeedsTester": "您的版本不在厂商为此文件列出的范围内。请通过固件页面上的“适用于您头戴耳机的更新”安装。",
+  "firmware.maxLayoutNeedsCheck": "请先在固件页面的“适用于您头戴耳机的更新”中运行检查。",
   "firmware.maxLayoutCheckHeaderIdentity": "固件头与这台耳机及版本一致",
   "firmware.maxLayoutCheckHeaderRecords": "分区记录与固件包一致",
   "firmware.maxLayoutCheckExtTable": "次级分区表一致",
   "firmware.maxLayoutCheckBootConfig": "启动配置能容纳固件包的每个写入位置",
   "firmware.maxLayoutCheckFotaPartition": "升级分区能容纳固件包",
-  "firmware.maxLayoutNeedsOptIn": "请勾选上方的确认项。",
+  "firmware.maxLayoutNeedsOptIn": "请先在固件页面的“适用于您头戴耳机的更新”中勾选确认。",
   "firmware.maxLayoutReady": "布局检查已通过。擦除之前 Studio 会再检查一次。",
-  "firmware.toastOfficialBody": "官方 FlyCC 固件已通过 SHA-256 校验。",
-  "firmware.toastDownloadShaFailed": "下载的固件未通过 SHA-256 校验。",
-  "firmware.toastOfficialDownloadFailed": "官方固件下载失败",
-  "firmware.toastHashCopied": "已复制 {label} 的 SHA-256",
   "firmware.toastShaCopied": "已复制 SHA-256",
-  "firmware.toastIncompatibleTitle": "已拦截不兼容的固件",
-  "firmware.toastIncompatibleHr":
-    "此 HR 补丁只适用于 {target}，不适用于{connected}。",
-  "firmware.toastIncompatibleHuilian":
-    "此慧联固件只适用于 {target}，不适用于{connected}。",
-  "firmware.toastIncompatibleOther": "此固件适用于其他机型或芯片方案。",
-  "firmware.yourEarbuds": "你的耳机",
-  "firmware.errCatalogRightSha":
-    "固件库中的右耳固件未通过 SHA-256 校验，请勿刷入。",
-  "firmware.toastPairLoadedVerified": "{version} 左右固件已加载并校验",
-  "firmware.toastPairCatalogBody":
-    "左耳和右耳的 SHA-256 均与 AirReps 固件库一致。",
-  "firmware.toastLeftMismatch":
-    "下载的左耳固件与固件库中的哈希不一致，请勿刷入。",
-  "firmware.toastLoadedVerified": "{version} 已加载并校验",
-  "firmware.toastHuilianLoadedBody":
-    "SHA-256、CRC-16 和 product_mode 均已校验，已载入上方的慧联刷机卡片。",
-  "firmware.toastHuilianLoadedOffline":
-    "SHA-256、CRC-16 和 product_mode 均已校验。请连接慧联耳机后刷入。",
-  "firmware.toastHuilianMismatch":
-    "下载的慧联 .up 固件与固件库中的哈希或 product_mode 不一致，请勿刷入。",
-  "firmware.toastHrLoadedBody":
-    "SHA-256 和 HR 板型均已校验，已载入下方的 HR 刷机卡片。",
-  "firmware.toastCatalogMatchBody": "SHA-256 与 AirReps 固件库一致。",
-  "firmware.toastCatalogMismatch":
-    "下载的固件与固件库中的哈希不一致，请勿刷入。",
-  "firmware.toastLoadFailed": "固件加载失败",
-  "firmware.errLoadHttp": "无法加载固件（HTTP {status}）。",
-  "firmware.statusStarting": "正在开始…",
+  "firmware.errLoadHttp": "无法下载此版本（HTTP {status}）。请检查网络连接后重试。",
   "firmware.identityCheckRunningTitle": "身份检查仍在进行",
   "firmware.identityCheckRunningBody": "请等几秒钟，待 iPhone 身份检查完成后再开始升级。",
-  "firmware.statusDisconnectedBeforeCommit":
-    "耳机在更新生效前断开了连接。没有写入任何更改，当前固件仍在运行。请重新连接后再次开始更新。",
-  "firmware.statusCommittingHeadset":
-    "头戴式耳机校验通过，正在自动生效并重启…",
-  "firmware.statusCommittingBoth": "双耳校验通过，正在自动生效并重启…",
-  "firmware.statusDoneFirmwareHeadset":
-    "固件已安装，正在重启。请等待约 15 秒，待头戴式耳机重新连接。",
-  "firmware.statusDoneFirmwareBuds":
-    "固件已安装，正在重启。请等待约 15 秒，待耳机重新连接。",
-  "firmware.statusSavingSettings": "正在保存您的设置，以便更新后恢复…",
-  "firmware.statusDoneChimeHeadset":
-    "ROFS 提示音包已安装，正在重启。请等待约 15 秒，待头戴式耳机重新连接。",
-  "firmware.statusDoneChimeBuds":
-    "ROFS 提示音包已安装，正在重启。请等待约 15 秒，待耳机重新连接。",
-  "firmware.statusRofsNote":
-    "注意：仅含 ROFS 的提示音包不会改变耳机报告的系统固件版本 (0x1C07)，请核对 ROFS 哈希 (0x0431) 或通过听新的提示音来确认。",
   "firmware.continueHint": "已写入的部分通常会保留。重新开始同一个更新，Studio 会尽可能从中断处继续。",
-  "firmware.statusCancelled": "更新已取消。没有写入任何更改，当前固件仍在运行。",
-  "firmware.statusCommitted": "固件已生效。请将双耳放回充电仓并合盖 5 秒。",
-  "firmware.statusCommittedChime":
-    "ROFS 提示音包已生效。请将双耳放回充电仓并合盖 5 秒。耳机报告的系统固件版本 (0x1C07) 不会改变，这是正常现象。",
-  "firmware.toastFirmwareInstalled": "固件已安装",
-  "firmware.toastChimeInstalled": "提示音包已安装",
-  "firmware.toastRofsBody": "ROFS 已校验，正在重启。系统版本号保持不变。",
-  "firmware.toastHeadsetBody": "头戴式耳机已校验，正在重启进入新固件。",
-  "firmware.toastBudsBody": "双耳已校验，正在重启进入新固件。",
-  "firmware.toastFirmwareCommitted": "固件已生效",
-  "firmware.toastChimeCommitted": "提示音包已生效",
-  "firmware.toastWillReboot": "耳机即将重启。",
-  "firmware.toastStagedDiscarded": "已放弃暂存的更新",
+  "firmware.statusCancelled": "更新已停止，没有安装任何内容。",
   "firmware.batteryLevel": "{label} {value}",
-  "firmware.batteryReadAt": "{levels} · 读取于 {time}",
-  "firmware.batteryMissingDetail":
-    "{levels}。{buds}没有报告电量，无法通过检查。请把双耳都从充电仓中取出。",
-  "firmware.batteryLowDetail": "{levels}。请将{buds}充电至至少 {min}%。",
-  "firmware.batteryNeedVerified": "{levels}。刷机前双耳都需要有确认过的电量读数。",
-  "firmware.listAnd": "和",
 
   // Pre-flash settings backup & restore
   "postFlashRestore.title": "恢复您的设置",
   "postFlashRestore.resetList": "固件更新重置了：{items}。",
   "postFlashRestore.heySiriNote":
     "嘿 Siri（FlyCC 中的「语音唤醒」）已重新关闭。通过耳机麦克风录音的应用可能需要开启它。",
-  "postFlashRestore.unsupported": "此固件不支持以下项目，因此未恢复：{items}。",
+  "postFlashRestore.unsupported": "此版本不支持你之前的全部设置，以下项目不会恢复：{items}。",
   "postFlashRestore.restoreBtn": "恢复您的设置",
   "postFlashRestore.dismissBtn": "保留新的默认值",
   "postFlashRestore.restoreDone": "设置已恢复",
@@ -1457,7 +1077,7 @@ export const ZH: Record<MessageKey, string> = {
   "postFlashRestore.nameItem": "名称（「{name}」）",
   "postFlashRestore.group.heySiri": "嘿 Siri（语音唤醒）",
   "postFlashRestore.group.inEarDetection": "入耳检测",
-  "postFlashRestore.group.popup": "iOS 弹窗",
+  "postFlashRestore.group.popup": "iPhone 弹窗",
   "postFlashRestore.group.gestures": "耳柄手势",
   "postFlashRestore.group.noiseControl": "降噪模式",
   "postFlashRestore.group.eq": "EQ 预设",
@@ -1548,53 +1168,16 @@ export const ZH: Record<MessageKey, string> = {
     "中科蓝讯调试 SPP 协议没有这些功能的命令，因此 Studio 无法在该芯片上读取或修改它们。可读取的信息已列在硬件信息卡片中。",
   "bt.idDocsLink": "中科蓝讯协议说明",
 
-  // Bluetrum FOT (dual-bud OTA)
-  "btFota.eyebrow": "中科蓝讯 FOT · 双耳 OTA",
-  "btFota.title": "更新中科蓝讯固件",
-  "btFota.statusEyebrow": "耳机",
-  "btFota.installed": "当前版本",
-  "btFota.dualBudOta": "双耳 OTA",
-  "btFota.bothLinked": "两只耳机已互联",
-  "btFota.recheckFailed": "无法重新检测耳机",
-  "btFota.riskTitle": "刷机前请阅读",
-  "btFota.riskNoRollback": "目前还没有公开的原厂 .fot 回滚包，刷入错误的固件包无法直接撤销。",
-  "btFota.riskWriteOnly": "中科蓝讯 OTA 只能写入：无法无线导出固件，因此 Studio 无法先备份当前固件。",
-  "btFota.riskKeepLinked": "在耳机重启完成前，请保持两只耳机在仓外、互联并靠近这台电脑。",
-  "btFota.step1": "1 · 固件包 (.fot)",
-  "btFota.dropTitle": "将中科蓝讯 .fot 文件拖到这里",
-  "btFota.dropDesc": "在本地校验头部 CRC-16 和 MAC 表，并计算 SHA-256 指纹，不会上传任何内容。",
-  "btFota.chooseFile": "选择 .fot 文件",
-  "btFota.loadDemo": "加载演示固件包",
-  "btFota.tooLarge": "该文件超过中科蓝讯 .fot 的 8 MB 上限。",
-  "btFota.valid": "有效",
-  "btFota.invalid": "无效",
-  "btFota.clear": "移除固件包",
-  "btFota.chipMagic": "芯片标识",
-  "btFota.headerCrc": "头部 CRC-16",
-  "btFota.crcOk": "匹配",
-  "btFota.crcBad": "不匹配",
-  "btFota.macTable": "MAC 保留表",
-  "btFota.macOk": "{n} 条 · 校验通过",
-  "btFota.macBad": "校验失败",
-  "btFota.macDisabled": "未使用",
-  "btFota.payload": "固件数据",
-  "btFota.step2": "2 · 刷写两只耳机",
+  // Firmware: Bluetrum earbuds
+  "btFota.recheckFailed": "无法重新检查耳机",
+  "btFota.riskTitle": "更新前请阅读",
+  "btFota.riskNoRollback": "目前还没有公开的原厂固件文件，装入错误的文件后无法直接撤销。",
+  "btFota.riskWriteOnly": "Studio 无法从此型号读取固件，因此无法为您保存当前版本的副本。",
+  "btFota.riskKeepLinked": "在耳机重启之前，请将两只耳机放在充电仓外，并靠近本设备。",
+  "btFota.tooLarge": "此文件超过 8 MB，这款耳机的文件不会这么大。",
   "btFota.ack":
     "我了解中科蓝讯目前没有公开的原厂回滚包，也无法备份固件，刷入此固件包的风险由我自行承担。在耳机重启完成前，我会保持两只耳机互联。",
-  "btFota.blockNoPackage": "请加载 .fot 固件包。",
-  "btFota.blockInvalid": "固件包未通过校验。",
-  "btFota.blockNoFot": "耳机没有应答 FOT 信息查询。请重新检测后再试。",
-  "btFota.blockTws": "两只耳机必须通过 TWS 互联。",
-  "btFota.blockAck": "请勾选上方的确认项。",
-  "btFota.flashBtn": "刷写并重启两只耳机",
-  "btFota.cancel": "取消传输",
-  "btFota.starting": "正在开始…",
-  "btFota.keepOpen": "请保持此标签页打开且耳机互联。传输结束前页面导航已锁定。",
-  "btFota.doneReboot": "两只耳机均已验证，正在重启。",
-  "btFota.doneNoReboot": "传输已完成，但耳机没有确认重启。",
-  "btFota.doneRebootTitle": "固件已刷入，两只耳机正在重启",
-  "btFota.doneNoRebootTitle": "传输已完成，但未收到重启确认",
-  "btFota.failedTitle": "中科蓝讯固件更新失败",
+  "btFota.blockNoFot": "耳机没有回答关于更新的查询，请重新检查。",
 
   // Battery history
   "battHist.title": "电量历史",

@@ -31,7 +31,8 @@ import {
   type WebSerialSupport,
 } from "../lib/transport";
 import { reportLog } from "../report/sessionLog";
-import type { Chipset, ConnectTarget, DemoProfile, LogEntry, RestartNote, Session, Toast } from "../session";
+import type { Chipset, ConnectTarget, DemoProfile, LogEntry, Session, Toast } from "../session";
+import { isRestartDrop, type RestartNote } from "./restart";
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
 import { bestEntry, nextEntry, sameEntry } from "./bridgeEntries";
@@ -549,7 +550,7 @@ export function useConnection(host: ConnectionHost) {
     clearPending();
     setGaveUp(null);
     // A restart at the end of an update is not a fault: Firmware shows what comes next.
-    if (restartingRef.current) return;
+    if (isRestartDrop(restartingRef.current)) return;
     const plan = wayBack.current;
     const last = knownRef.current;
     const t = tRef.current;

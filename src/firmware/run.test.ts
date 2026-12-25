@@ -1,0 +1,225 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { FotaProgress } from "../lib/fota";
+import type { Session } from "../session";
+import { earbudParts } from "./EarbudFill";
+import { airohaProgress, airohaWroteSomething } from "./progress";
+import {
+  beginRun,
+  clearRun,
+  currentRun,
+  fillOf,
+  hideRun,
+  isReturn,
+  markBack,
+  showRun,
+  STEP,
+  stopRun,
+  unitsLeft,
+  type RunStart,
+} from "./run";
+import { addSample, minutesLeft, type RateSample } from "./timeLeft";
+import { demoProfileAfter } from "./useReconnect";
+
+const start = (patch: Partial<RunStart> = {}): RunStart => ({
+  family: "yfy",
+  build: { name: "ULTRA 1.7.0", entryId: "x", sha256: "aa", soundsOnly: false, newSounds: true, tester: false },
+  device: { modelId: "m", modelName: "Pro", image: "./buds/pro.webp", units: "pair", versionBefore: "1" },
+  link: { kind: "demo", demoProfile: "865.8", sessionId: 7 },
+  ...patch,
+});
+const result = {
+  expected: "2",
+  restartConfirmed: true,
+  settings: { kept: false, snapshot: null },
+};
+const failure = { error: new Error("x"), stopped: false, aftermath: "old-version-runs", canContinue: true } as const;
+const run = () => currentRun()!;
+
+afterEach(() => {
+  // Ends whatever a test left running, so that it can be cleared.
+  if (currentRun()?.phase === "writing") beginRun(start()).fail(failure);
+  clearRun();
+  vi.useRealTimers();
+});
+
+describe("a running update", () => {
+  it("cannot be closed or cleared while firmware is written", () => {
+    beginRun(start());
+    hideRun();
+    clearRun();
+    expect(run()).toMatchObject({ phase: "writing", open: true });
+  });
+
+  it("stops on request, but not once the update is being installed", () => {
+    const first = beginRun(start());
+    stopRun();
+    expect(first.signal.aborted).toBe(true);
+    expect(run().stopping).toBe(true);
+
+    const second = beginRun(start());
+    second.installing();
+    stopRun();
+    expect(second.signal.aborted).toBe(false);
+    expect(run()).toMatchObject({ stopping: false, installing: true, progress: { step: STEP.restart } });
+  });
+
+  it("keeps the steps in order while an engine goes back and forth", () => {
+    const { report } = beginRun(start());
+    report({ step: STEP.compare, percent: 50, bud: 1 });
+    report({ step: STEP.prepare, percent: 50 });
+    expect(run().progress).toMatchObject({ step: STEP.compare, bud: 1 });
+    // Far back means it started from the beginning, not that it wavers.
+    report({ step: STEP.prepare, percent: 5 });
+    expect(run().progress).toMatchObject({ step: STEP.prepare, percent: 5, bud: undefined });
+  });
+
+  it("ignores reports of an update that is no longer the current one", () => {
+    const old = beginRun(start());
+    beginRun(start());
+    old.report({ step: STEP.copy, percent: 60 });
+    old.fail(failure);
+    expect(run()).toMatchObject({ phase: "writing", progress: { percent: 0 } });
+  });
+
+  it("survives the restart: put aside, brought back, and judged by the first version reported", () => {
+    beginRun(start()).finish(result);
+    expect(run().phase).toBe("restarting");
+    hideRun();
+    expect(run().open).toBe(false);
+    showRun();
+    markBack(8, "2");
+    markBack(9, "3");
+    expect(run()).toMatchObject({ phase: "back", open: true, after: { sessionId: 8, version: "2" } });
+  });
+
+  it("keeps a failure on screen until it was seen", () => {
+    beginRun(start()).fail(failure);
+    expect(run()).toMatchObject({ phase: "failed", open: true });
+    hideRun();
+    expect(currentRun()).not.toBeNull();
+    clearRun();
+    expect(currentRun()).toBeNull();
+  });
+});
+
+describe("whose restart it is", () => {
+  const session = (patch: object) => ({ id: 8, chipset: "yfy", kind: "demo", ...patch }) as Session;
+
+  it("takes the same kind of earbuds on a new connection and nothing else", () => {
+    beginRun(start()).finish(result);
+    expect(isReturn(run(), session({}), "m")).toBe(true);
+    // A model Studio cannot name is no reason to doubt.
+    expect(isReturn(run(), session({}), null)).toBe(true);
+    expect(isReturn(run(), null, null)).toBe(false);
+    expect(isReturn(run(), session({ id: 7 }), "m")).toBe(false);
+    expect(isReturn(run(), session({ chipset: "hr" }), "m")).toBe(false);
+    expect(isReturn(run(), session({}), "other")).toBe(false);
+    // Real earbuds never answer for demo ones.
+    expect(isReturn(run(), session({ kind: "webserial" }), "m")).toBe(false);
+  });
+
+  it("brings demo earbuds back with the new version where there is a demo of it", () => {
+    const after = (name: string, demoProfile: RunStart["link"]["demoProfile"], soundsOnly = false) =>
+      demoProfileAfter({ build: { ...start().build, name, soundsOnly }, link: { ...start().link, demoProfile } });
+    expect(after("ULTRA 1.7.0", "865.8")).toBe("865.10-ultra");
+    expect(after("ULTRA 1.7.0", "705.59")).toBe("705.59-ultra");
+    expect(after("865.10", "865.8")).toBe("865.8");
+    expect(after("ULTRA 1.7.0", "865.8", true)).toBe("865.8");
+    expect(after("ULTRA 1.7.0", "hr-v53")).toBe("hr-v53");
+  });
+});
+
+describe("progress of the Airoha engines", () => {
+  const p = (stage: FotaProgress["stage"], percent: number, more: object = {}) =>
+    airohaProgress({ stage, percent, message: "", ...more } as FotaProgress);
+
+  it("shows five steps, and the comparison only when both earbuds are written", () => {
+    expect(p("preflight", 1).step).toBe(STEP.check);
+    expect(p("erase", 8).step).toBe(STEP.prepare);
+    expect(p("program", 30, { pagesWritten: 3, pagesTotal: 9 })).toMatchObject({ step: STEP.copy, done: 3, total: 9 });
+    expect(p("integrity-check", 50).step).toBe(STEP.copy);
+    expect(p("integrity-check", 95).step).toBe(STEP.compare);
+    expect(p("committing", 99).step).toBe(STEP.restart);
+  });
+
+  it("knows whether anything was written", () => {
+    expect(airohaWroteSomething(null)).toBe(false);
+    expect(airohaWroteSomething({ stage: "start-transaction", percent: 5, message: "" })).toBe(false);
+    expect(airohaWroteSomething({ stage: "erase", percent: 8, message: "" })).toBe(true);
+  });
+});
+
+describe("the picture of the earbuds", () => {
+  it("fills one after the other when the engine says which one it writes", () => {
+    const { report } = beginRun(start());
+    report({ step: STEP.copy, percent: 20, bud: 1, done: 4, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 0.4, second: 0 });
+    expect(earbudParts(run())).toEqual([
+      { title: "fw.install.first", status: 40 },
+      { title: "fw.install.second", status: "fw.install.next" },
+    ]);
+    expect(unitsLeft(run())).toBe(16);
+    report({ step: STEP.copy, percent: 70, bud: 2, done: 4, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 1, second: 0.4 });
+    expect(earbudParts(run())?.[0].status).toBe("fw.install.checked");
+    expect(unitsLeft(run())).toBe(6);
+  });
+
+  it("fills both together and names neither when the engine does not say", () => {
+    const { report } = beginRun(start());
+    report({ step: STEP.copy, percent: 30, done: 3, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 0.3, second: 0.3 });
+    expect(earbudParts(run())).toBeNull();
+    // How much is left depends on which earbud this is, so no time is promised.
+    expect(unitsLeft(run())).toBeNull();
+  });
+
+  it("names left and right for earbuds that are updated one by one", () => {
+    const { report } = beginRun(
+      start({ family: "huilian", device: { ...start().device, units: "one-by-one" }, otherSideDone: "left" }),
+    );
+    report({ step: STEP.copy, percent: 50, side: "right", done: 5, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 1, second: 0.5 });
+    expect(earbudParts(run())).toEqual([
+      { title: "fw.side.left", status: "fw.install.updated" },
+      { title: "fw.side.right", status: "fw.install.writing" },
+    ]);
+    expect(unitsLeft(run())).toBe(5);
+    // The finished one once more, because the owner asked for it: the other one is not done.
+    report({ step: STEP.copy, percent: 50, side: "left", done: 5, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 0.5, second: 0 });
+    expect(earbudParts(run())?.[1].status).toBe("fw.install.next");
+  });
+});
+
+describe("time left", () => {
+  const steady = (seconds: number, perSecond: number): RateSample[] => {
+    let samples: RateSample[] = [];
+    for (let s = 0; s <= seconds; s++) samples = addSample(samples, { at: s * 1000, done: s * perSecond });
+    return samples;
+  };
+
+  it("is not guessed before 20 seconds were measured", () => {
+    expect(minutesLeft([], 100, 0)).toBeNull();
+    expect(minutesLeft(steady(19, 2), 1000, 19_000)).toBeNull();
+    expect(minutesLeft(steady(20, 2), 1000, 20_000)).toBe(9);
+  });
+
+  it("rounds up, says nothing while nothing moves, and knows the last minute", () => {
+    expect(minutesLeft(steady(30, 10), 610, 30_000)).toBe(2);
+    expect(minutesLeft(steady(30, 10), 599, 30_000)).toBe(0);
+    expect(minutesLeft(steady(30, 0), 599, 30_000)).toBeNull();
+    expect(minutesLeft(steady(30, 10), null, 30_000)).toBeNull();
+  });
+
+  it("follows the speed of the last half minute", () => {
+    let samples = steady(60, 10);
+    for (let s = 61; s <= 95; s++) samples = addSample(samples, { at: s * 1000, done: 600 + (s - 60) });
+    expect(samples[0].at).toBeGreaterThanOrEqual(60_000);
+    expect(minutesLeft(samples, 120, 95_000)).toBe(2);
+  });
+
+  it("starts over with the next earbud", () => {
+    expect(addSample(steady(30, 10), { at: 31_000, done: 0 })).toEqual([{ at: 31_000, done: 0 }]);
+  });
+});

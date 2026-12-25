@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { isRestartDrop } from "./connect/restart";
 import { parseDemoQuery } from "./session";
+
+describe("isRestartDrop", () => {
+  it("takes a lost connection for the restart after an update only for a minute", () => {
+    const note = { build: "ULTRA", since: 1_000 };
+    expect(isRestartDrop(null, 2_000)).toBe(false);
+    expect(isRestartDrop(note, 20_000)).toBe(true);
+    expect(isRestartDrop(note, 61_000)).toBe(false);
+  });
+});
 
 describe("parseDemoQuery", () => {
   it("returns null when demo param is absent or disabled", () => {

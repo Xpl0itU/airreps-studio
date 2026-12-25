@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { I18nProvider } from "../i18n";
 import { H23_IOS27_CANDIDATE, type MaxLayoutVerdict } from "../lib/maxLayout";
-import { MaxOverrideCard } from "./FirmwareTab";
+import { MaxOverrideCard } from "./MaxOverrideCard";
 
 const PASSED: MaxLayoutVerdict = {
   ok: true,
@@ -29,8 +29,7 @@ function render(
         error={null}
         optIn={false}
         onOptIn={() => {}}
-        downloading={null}
-        fetching={false}
+        downloading={false}
         onCheck={() => {}}
         onDownload={() => {}}
         {...props}

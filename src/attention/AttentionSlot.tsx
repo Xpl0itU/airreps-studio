@@ -4,6 +4,8 @@ import { IDENTITY_CHECK_ID, dismissAppleModeHint } from "../appleModeHintStore";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
 import { useKeepFocus } from "../controls/keepFocus";
+import { useFlashRun } from "../firmware/run";
+import { pausedUpdateText } from "../firmware/pausedUpdate";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import { useNewsForPair } from "../help/useNewsForPair";
 import { useI18n, type MessageKey } from "../i18n";
@@ -65,10 +67,26 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
   const { t, locale } = useI18n();
   const { setTab } = useSession();
   const build = usePendingTesterResult();
+  const run = useFlashRun();
   const news = useNewsForPair();
   const { session, view } = facts;
   const openFirmware = { label: t("home.attention.openFirmware"), run: () => setTab("firmware") };
   switch (id) {
+    case "updateWaits": {
+      if (!run) return null;
+      const { title, body } = pausedUpdateText(run);
+      const params = { name: run.build.name };
+      return (
+        <Notice
+          id={id}
+          tone={run.phase === "failed" ? "warn" : "info"}
+          icon={HardDriveDownload}
+          title={t(title, params)}
+          body={t(body, params)}
+          action={openFirmware}
+        />
+      );
+    }
     case "unfinishedUpdate":
       return (
         <Notice

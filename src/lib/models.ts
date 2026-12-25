@@ -407,6 +407,33 @@ export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
   "previousRelease",
 ]);
 
+/** Plain-language lines for `benefits`; the words are in `src/firmware/benefits.ts`. */
+export type FirmwareBenefit =
+  | "icloud"
+  | "popup"
+  | "chimesQuieter"
+  | "chimesRingOut"
+  | "chimesLonger"
+  | "chimesAirPods"
+  | "chimesAirPodsPro"
+  | "chimesUnchanged"
+  | "retroSounds"
+  | "volumeTicks"
+  | "ticksSofter"
+  | "namePro"
+  | "nameAirPods"
+  | "nameMax"
+  | "tuningUnchanged"
+  | "calibrationKept"
+  | "appleModeRepair"
+  | "twoAppleDevices"
+  | "conversationInStep"
+  | "appleTvVolume"
+  | "iosPairing"
+  | "newerIphonesTest"
+  | "previousUltra"
+  | "makersOwn";
+
 export interface CommunityFirmwareEntry {
   id: string;
   modelId: string;
@@ -450,6 +477,11 @@ export interface CommunityFirmwareEntry {
   bundledRightUrl?: string;
   officialUrl?: string;
   chimePreviews?: ChimePreview[];
+  /**
+   * What an owner gets, most important first, at most four. Every one repeats something
+   * `features` or `notes` already claims for exactly this build (checked by a test).
+   */
+  benefits?: FirmwareBenefit[];
   features: string[];
   /** Grouped "What's new" list shown under the card. */
   releaseNotes?: { title: string; items: string[] }[];
@@ -685,6 +717,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
     features: [
       "Apple iCloud Connect (MagicPairing)",
       "Pro 2 V5.3 TB (S705) native",
@@ -719,8 +752,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Forget This Device now gives the earbuds a fresh identity, so you can set them up again cleanly. Do it with both earbuds out of the case.",
           "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
-          "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (Identity → iPhone identity check shows both). Not confirmed: this has not been tested on an affected pair yet.",
-          "Live Translation works on a Pro 2 V5.3 TB once Apple mode is on, confirmed by an owner. If your iPhone shows \"unknown\", run Identity → iPhone identity check: it can switch Apple mode on without flashing.",
+          "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (the iPhone identity check under Device shows both). Not confirmed: this has not been tested on an affected pair yet.",
+          "Live Translation works on a Pro 2 V5.3 TB once Apple mode is on, confirmed by an owner. If your iPhone shows \"unknown\", open Device and run the iPhone identity check: it can switch Apple mode on without flashing.",
           "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation), popup unlocked and defaults ON, and default name fixed to \"AirPods Pro\".",
         ],
       },
@@ -782,6 +815,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["appleTvVolume", "appleModeRepair", "twoAppleDevices", "conversationInStep"],
     features: [
       "Everything in ULTRA v1.8.0 Test 1",
       "Volume control on an Apple TV",
@@ -868,6 +902,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["appleModeRepair", "twoAppleDevices"],
     features: [
       "Everything in ULTRA v1.7 Test 1",
       "Apple mode repairs itself once",
@@ -949,6 +984,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["conversationInStep"],
     features: [
       "Everything in ULTRA v1.7.0",
       "Conversation Awareness stays in step between Studio and the iPhone",
@@ -1018,6 +1054,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
+    benefits: ["previousUltra", "icloud", "popup"],
     features: [
       "Apple iCloud Connect (MagicPairing)",
       "Pro 2 V5.3 TB (S705) native",
@@ -1085,6 +1122,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledUrl: "./firmware/V310.1.705.59_fota.bin",
     officialUrl:
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S705/AB1571AM/V310.1.705.59_fota/V310.1.705.59_fota.bin",
+    benefits: ["makersOwn"],
     features: [
       "Untouched FlyCC S705 build",
       "One-click stock revert",
@@ -1128,6 +1166,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["icloud", "popup", "chimesQuieter", "volumeTicks"],
     features: [
       "Apple iCloud Connect (MagicPairing)",
       "Quieter chimes",
@@ -1162,7 +1201,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
           "Forget This Device now gives the earbuds a fresh identity, so you can set them up again cleanly. Do it with both earbuds out of the case.",
           "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
-          "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (Identity → iPhone identity check shows both). Not confirmed: this has not been tested on an affected pair yet.",
+          "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (the iPhone identity check under Device shows both). Not confirmed: this has not been tested on an affected pair yet.",
           "iCloud Connect, the popup and the \"AirPods Pro\" default name are the same as v1.5.0. About still shows the model and serial on units that showed them before.",
         ],
       },
@@ -1223,6 +1262,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["appleTvVolume", "appleModeRepair", "twoAppleDevices", "conversationInStep"],
     features: [
       "Everything in ULTRA v1.7.0",
       "Apple mode repairs itself once",
@@ -1305,6 +1345,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["appleModeRepair", "twoAppleDevices", "conversationInStep"],
     features: [
       "Everything in ULTRA v1.7.0",
       "Apple mode repairs itself once",
@@ -1442,6 +1483,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
+    benefits: ["previousUltra", "icloud", "popup"],
     features: [
       "Previous ULTRA release",
       "Apple iCloud Connect (MagicPairing)",
@@ -1511,6 +1553,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: "./firmware/V310.1.865.10_popup_patched_fota.bin?v=38793ed3",
+    benefits: ["popup", "namePro", "chimesUnchanged"],
     features: [
       "Unconditional popup unlock",
       "Default name fixed (AirPods Pro)",
@@ -1552,6 +1595,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/arcade/YFY_NT_Noise_Trans.mp3" },
       { label: "Low Battery", url: "./chimes/arcade/YFY_NT_Low_Bat.mp3" },
     ],
+    benefits: ["retroSounds", "popup", "namePro"],
     features: [
       "Unconditional popup unlock",
       "Default name fixed (AirPods Pro)",
@@ -1585,6 +1629,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledUrl: "./firmware/V310.1.865.10_fota.bin",
     officialUrl:
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S865/AB1571AM/V310.1.865.10_fota/V310.1.865.10_fota.bin",
+    benefits: ["makersOwn"],
     features: [
       "Untouched FlyCC build",
       "One-click in-app load",
@@ -1635,6 +1680,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
       { label: "Volume min", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
+    benefits: ["icloud", "popup", "chimesAirPods", "tuningUnchanged"],
     features: [
       "Apple iCloud Connect (MagicPairing)",
       "AirPods 4 V3 TB (S605) native",
@@ -1689,6 +1735,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Volume max", url: v170Chime("YFY_NT_Slide_max.mp3") },
       { label: "Volume min", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
+    benefits: ["chimesRingOut"],
     features: [
       "AirPods 4 V3 TB (S605) native",
       "Quieter chimes with a natural ending",
@@ -1723,6 +1770,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledUrl: "./firmware/V310.1.605.27_fota.bin",
     officialUrl:
       "http://twsfota.198509.xyz/tws_fota_bin/AB157x/S605/AB1571AM/V310.1.605.27_fota/V310.1.605.27_fota.bin",
+    benefits: ["makersOwn"],
     features: [
       "Untouched FlyCC S605 build",
       "One-click in-app load",
@@ -1750,6 +1798,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPods", "nameMax"],
     features: [
       "AirPods Max V3 Metal (H25) dual L+R",
       "10 padded 48 kHz AirPods chimes",
@@ -1771,6 +1820,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, NVKEY 0xFC20 persistence, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V3P USB-C (H230, single-unit AB1561M). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
     sha256: "3da85f9c3d1f7f61518e85930f4905e723068651a914a42da176e4ef8fdf7412",
     bundledUrl: "./firmware/H230_V152.6.230.5_icloud_beta_fota.bin?v=3da85f9c",
+    benefits: ["icloud", "nameMax"],
     features: [
       "Apple iCloud Connect (Xtensa MagicPairing Beta)",
       "AirPods Max V3P (H230) single-unit OS",
@@ -1790,6 +1840,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Standalone ROFS chime pack for AirPods Max V3P USB-C (H230, single-unit AB1561M): upgrades 9 chimes (including gentle Digital Crown click) to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
     sha256: "cfcd1040ce746259a00d83674996c25c77c586fc41d751f8137741f2c4c9bbc4",
     bundledUrl: "./firmware/H230_V152.6.230.5_ultra_chimes_fs.bin?v=cfcd1040",
+    benefits: ["chimesAirPods", "tuningUnchanged"],
     features: [
       "AirPods Max V3P (H230) ROFS only",
       "9 padded 64 kbps AirPods chimes",
@@ -1809,6 +1860,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "OS FOTA for AirPods Max V3P (H230): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" across NVKEYs 0xF202/0x3900/0x3901 and rodata with zero Xtensa instruction edits.",
     sha256: "a49b69f92dd86a81de856bf2c8412a55ee0f25db4ed2ec117e1a2a88264481ad",
     bundledUrl: "./firmware/H230_V152.6.230.5_ultra_name_fota.bin?v=a49b69f9",
+    benefits: ["nameMax"],
     features: [
       "AirPods Max V3P (H230) OS FOTA",
       "Default name fixed (AirPods Max)",
@@ -1829,6 +1881,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .126 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
     sha256: "2ad977e6ce35c2d0bd09e4e4e56a42e4d8ac0e54f506929345ef66e80bdfd76d",
     bundledUrl: "./firmware/H20_V152.6.20.126_icloud_beta_fota.bin?v=2ad977e6",
+    benefits: ["icloud", "nameMax"],
     features: [
       "Apple iCloud Connect (Xtensa MagicPairing Beta)",
       "AirPods Max V2 (H20 .126 branch)",
@@ -1848,6 +1901,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .125 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
     sha256: "d60da8e189d31b5557d8801a0df684eb49f744aebd39e0865a8509464aee660d",
     bundledUrl: "./firmware/H20_V152.6.20.125_icloud_beta_fota.bin?v=d60da8e1",
+    benefits: ["icloud", "nameMax"],
     features: [
       "Apple iCloud Connect (Xtensa MagicPairing Beta)",
       "AirPods Max V2 (H20 .125 branch)",
@@ -1867,6 +1921,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Standalone ROFS chime pack for AirPods Max V2 Lightning (H20, works on both .125 & .126 branches): upgrades 9 chimes to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
     sha256: "4b9377e71a2bf60b0626cb7894c42ceea37e9f037747a13ec60ad6550db2b437",
     bundledUrl: "./firmware/H20_V152.6.20.126_ultra_chimes_fs.bin?v=4b9377e7",
+    benefits: ["chimesAirPods", "tuningUnchanged"],
     features: [
       "AirPods Max V2 (H20 .125/.126) ROFS only",
       "9 padded 64 kbps AirPods chimes",
@@ -1886,6 +1941,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "OS FOTA for AirPods Max V2 (H20 .126 branch): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" in NVKEYs 0xF202/0x3900/0x3901 with 0 bytes changed in executable firmware.",
     sha256: "2bb31fce8f9349c966ff3e7dd00dd7e61fe495e70874ba2e4786bec9d3b8c02c",
     bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_fota.bin?v=2bb31fce",
+    benefits: ["nameMax"],
     features: [
       "AirPods Max V2 (H20 .126 branch)",
       "Default name fixed (AirPods Max)",
@@ -1905,6 +1961,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "OS FOTA for AirPods Max V2 (H20 .125 branch): fixes default Bluetooth name from \"cc pro max\" to \"AirPods Max\" in NVKEYs 0xF202/0x3900/0x3901 with 0 bytes changed in executable firmware.",
     sha256: "529481dac8974a922810dcb44e819242b7a10dfc1cc6d952e9e7336ef8132eac",
     bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_fota.bin?v=529481da",
+    benefits: ["nameMax"],
     features: [
       "AirPods Max V2 (H20 .125 branch)",
       "Default name fixed (AirPods Max)",
@@ -1926,6 +1983,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Test build for AirPods Max V2 (H20 .126 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "9e088ab175442829ee215a0baaf5a19da0afe83033af2f4e9cc707ba2343caf4",
     bundledUrl: "./firmware/H20_V152.6.20.126_ultra_name_ios27_TEST1_fota.bin?v=9e088ab1",
+    benefits: ["newerIphonesTest", "nameMax"],
     features: [
       "AirPods Max V2 (H20 .126 branch)",
       "Accepts newer iPhones (iOS 26/27)",
@@ -1948,6 +2006,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Test build for AirPods Max V2 (H20 .125 branch) that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the Name Fix build above and nothing else. The same change fixed pairing on a real H22 (#36). Whether it does on this board is what this test is for.",
     sha256: "b636333389bbe572702c452fad3d33bdeda4a3edcd53da0b29ff6bf04285cc1a",
     bundledUrl: "./firmware/H20_V152.6.20.125_ultra_name_ios27_TEST1_fota.bin?v=b6363333",
+    benefits: ["newerIphonesTest", "nameMax"],
     features: [
       "AirPods Max V2 (H20 .125 branch)",
       "Accepts newer iPhones (iOS 26/27)",
@@ -1972,6 +2031,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Test build for AirPods Max with the H22 board on 152.6.22.131 or 152.6.22.31 that can't be found or paired by an iPhone on iOS 26 or 27. The headset turns newer iPhones away because of a version check; this build relaxes it the way the vendor did on newer models. Two code bytes differ from the official 152.6.22.131 and nothing else, so sounds and Bluetooth name stay stock. 152.6.22.31 runs the same code under another number: afterwards the headset shows 152.6.22.131 and uses that version's default noise-cancelling tuning, and there is no official 152.6.22.31 file to go back to. Studio compares the headset's flash layout before it writes anything and stops if something doesn't match. GitHub issue #65 has the way back to the official file. Two owners confirmed that it pairs with iOS 27 again, one on each version (#36). Neither can switch automatically between an iPhone and a Mac: for one the Mac connects after the iPhone is disconnected, for the other it refuses while the headset is paired with the iPhone.",
     sha256: "1d4ed55fc846d44e9ac60f76f5c6f0dc580c573fe67e9bc9827021974b252065",
     bundledUrl: "./firmware/H22_V152.6.22.131_ios27_TEST1_fota.bin?v=1d4ed55f",
+    benefits: ["newerIphonesTest"],
     features: [
       "AirPods Max with the H22 board, .31 and .131",
       "Accepts newer iPhones (iOS 26/27)",
@@ -2001,6 +2061,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "namePro"],
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "10 padded 48 kHz AirPods Pro chimes",
@@ -2025,6 +2086,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "7ed9cc29c7fab6795165922d5181d8adf58cfb687c366efdb4c76d96f57ecbfb",
     bundledLeftUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_TEST1_L_fota.bin?v=f9a3270c",
     bundledRightUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_TEST1_R_fota.bin?v=7ed9cc29",
+    benefits: ["chimesLonger", "ticksSofter"],
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Three chimes with a natural ending",
@@ -2049,6 +2111,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
     bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
     bundledRightUrl: "./firmware/S505_V310.6.505.190_icloud_beta_R_fota.bin?v=d2c85920",
+    benefits: ["icloud", "chimesAirPodsPro", "namePro"],
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Apple iCloud Connect (beta)",
@@ -2074,6 +2137,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "db42f65bb8e3598b205919714d5691983d39b253cd2128cf9a5a8dd611923fa7",
     bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_L_fota.bin?v=d34e3cef",
     bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_TEST1_R_fota.bin?v=db42f65b",
+    benefits: ["chimesAirPods", "chimesLonger", "ticksSofter", "nameAirPods"],
     features: [
       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
       "10 padded 48 kHz AirPods chimes, three with a natural ending",
@@ -2097,6 +2161,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "863da50f72ed1c8f920c54bb65c912b9860ca253da4090d5036a9335611364b4",
     bundledLeftUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_L_fota.bin?v=6e641454",
     bundledRightUrl: "./firmware/S62_V31.6.62.15_ultra_chimes_R_fota.bin?v=863da50f",
+    benefits: ["chimesAirPods", "nameAirPods"],
     features: [
       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
       "10 padded 48 kHz AirPods chimes",
@@ -2119,6 +2184,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "8a5998726d31634fea4e40fec8dfd516b2e96be0edaf1747b021752385eb9611",
     bundledLeftUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_L_fota.bin?v=fe79de58",
     bundledRightUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_R_fota.bin?v=8a599872",
+    benefits: ["chimesAirPods", "nameAirPods"],
     features: [
       "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
       "10 padded 48 kHz AirPods chimes",
@@ -2143,6 +2209,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "083220291ac8759539282754286fb81729e29f987fccf2872c86409c1bb89694",
     bundledLeftUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_TEST1_L_fota.bin?v=8fb737c4",
     bundledRightUrl: "./firmware/S65_V31.6.65.6_ultra_chimes_TEST1_R_fota.bin?v=08322029",
+    benefits: ["chimesLonger", "ticksSofter"],
     features: [
       "AirPods 4 V2 TB (S65) dual L+R",
       "Three chimes with a natural ending",
@@ -2166,6 +2233,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "e1316805fac6edf36b964549d529d0a6ba2af46c1f9031c2d05e2cdcbec07060",
     bundledLeftUrl: "./firmware/S45_V31.6.45.153_icloud_beta_L_fota.bin?v=15447ed1",
     bundledRightUrl: "./firmware/S45_V31.6.45.153_icloud_beta_R_fota.bin?v=e1316805",
+    benefits: ["icloud", "chimesAirPods", "nameAirPods"],
     features: [
       "Apple iCloud Connect (Xtensa MagicPairing Beta)",
       "AirPods 3 V1E TB (S45) dual L+R",
@@ -2189,6 +2257,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "a771a11b203704d811c4a73100998c0bf88822f726738a64aa75ee62642cccea",
     bundledLeftUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_L_fota.bin?v=d594ac65",
     bundledRightUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_R_fota.bin?v=a771a11b",
+    benefits: ["chimesAirPods", "nameAirPods"],
     features: [
       "AirPods 3 V1E TB (S45) dual L+R",
       "10 padded 48 kHz AirPods chimes",
@@ -2213,6 +2282,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "469825706ca3d451aae2dd3b44577ec144464912240bbdd134360d3c93af2664",
     bundledLeftUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_TEST1_L_fota.bin?v=9e5ed1ce",
     bundledRightUrl: "./firmware/S45_V31.6.45.153_ultra_chimes_TEST1_R_fota.bin?v=46982570",
+    benefits: ["chimesLonger", "ticksSofter"],
     features: [
       "AirPods 3 V1E TB (S45) dual L+R",
       "Three chimes with a natural ending",
@@ -2236,6 +2306,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "b9f2cea5545cf5a984e57bdbc82f0fe0de623a21bda2a19c29ff20a44b6c40c5",
     bundledLeftUrl: "./firmware/S235_V31.6.235.138_icloud_beta_L_fota.bin?v=1656d3a2",
     bundledRightUrl: "./firmware/S235_V31.6.235.138_icloud_beta_R_fota.bin?v=b9f2cea5",
+    benefits: ["icloud", "chimesAirPods", "nameAirPods"],
     features: [
       "Apple iCloud Connect (Xtensa MagicPairing Beta)",
       "Classic AirPods 2 V3E TB (S235) dual L+R",
@@ -2259,6 +2330,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "f0ea51cbf5b377b73dc130e88d9682bea1c7ea500a7c79c2fef2beefe7ad4731",
     bundledLeftUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_L_fota.bin?v=42a24e8e",
     bundledRightUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_R_fota.bin?v=f0ea51cb",
+    benefits: ["chimesAirPods", "nameAirPods"],
     features: [
       "Classic AirPods 2 V3E TB (S235) dual L+R",
       "10 padded 48 kHz AirPods chimes",
@@ -2283,6 +2355,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     rightSha256: "5ceeab979532e408c210b606c421cac7cd9729af5335ffdf5f7a4d1d74f5dab6",
     bundledLeftUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_TEST1_L_fota.bin?v=eebd31d0",
     bundledRightUrl: "./firmware/S235_V31.6.235.138_ultra_chimes_TEST1_R_fota.bin?v=5ceeab97",
+    benefits: ["chimesLonger", "ticksSofter"],
     features: [
       "AirPods 2 V3E TB (S235) dual L+R",
       "Three chimes with a natural ending",
@@ -2304,6 +2377,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     sha256: "a5dd40a93ce9fbc0981c03fd744a606b39debcf738331d998f0b7e031145c39f",
     bundledUrl: "./firmware/HR_M03_EQ2_V012_iOS27_fota.bin?v=a5dd40a9",
     officialUrl: "https://github.com/DDDIABLE/hr-m03-eq2-ios27-patch",
+    benefits: ["iosPairing"],
     features: [
       "Fixes iOS 27 pairing & playback",
       "Exact profile lock: A5G_BY_G23_M03_EQ2",
@@ -2339,6 +2413,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     sha256: "b416a2ab0621b40e5977fe12e60b886148c804be43218ef3c6c6abeb1e1290fb",
     bundledUrl: "./firmware/HRplus_V007_iOS27_fota.bin?v=b416a2ab",
     officialUrl: "https://github.com/Niaktou/hrplus-ios27-patch",
+    benefits: ["iosPairing"],
     features: [
       "Fixes iOS 27 pairing & playback",
       "Exact profile lock: A5G_BY_G23_M05_ST",
@@ -2383,6 +2458,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "calibrationKept"],
     features: [
       "48 kHz AirPods Pro Chime Pack",
       "Zero executable code edits (FIRM untouched)",
@@ -2411,6 +2487,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched official StarFun release for Huilian H2S Ultra (6B34-A3048, 2 MB SL6801, OTAP 0x1D2000 / PSMP 0x1FC000). Keep as a one-click stock revert.",
     sha256: "23b299fa9d683c080908c0c1cf5c1324231357a6525ca0f65d324f7fb158e770",
     bundledUrl: "./firmware/huilian_h2sultra_stock.up?v=23b299fa",
+    benefits: ["makersOwn"],
     features: [
       "Official StarFun H2S Ultra stock .up",
       "2 MB SL6801 (OTAP 0x1D2000 / PSMP 0x1FC000)",
@@ -2439,6 +2516,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Adaptive", url: "./chimes/ultra/YFY_NT_Noise_Adaptive.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "calibrationKept"],
     features: [
       "48 kHz AirPods Pro Chime Pack",
       "Zero executable code edits (FIRM untouched)",
@@ -2458,6 +2536,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched official StarFun release for Huilian H2SPro (6B32-A2698, 2 MB SL6801, OTAP 0x1D2000 / PSMP 0x1FC000). Keep as a one-click stock revert.",
     sha256: "b1eaf0cf6f4665ed6986f1106491bce4b0f7df7105b609c26c821d3f3d599ae4",
     bundledUrl: "./firmware/huilian_h2spro_stock.up?v=b1eaf0cf",
+    benefits: ["makersOwn"],
     features: [
       "Official StarFun H2SPro stock .up",
       "2 MB SL6801 (OTAP 0x1D2000 / PSMP 0x1FC000)",
@@ -2485,6 +2564,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "calibrationKept"],
     features: [
       "48 kHz AirPods Pro Chime Pack",
       "Zero executable code edits (FIRM untouched)",
@@ -2504,6 +2584,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched official StarFun release for Huilian A10 (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
     sha256: "b088c716b8485a848de42c050c69b303d394948dc0bc5ce08f795314c63a57ca",
     bundledUrl: "./firmware/huilian_a10_stock.up?v=b088c716",
+    benefits: ["makersOwn"],
     features: [
       "Official StarFun A10 stock .up",
       "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",
@@ -2531,6 +2612,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "calibrationKept"],
     features: [
       "48 kHz AirPods Pro Chime Pack",
       "Zero executable code edits (FIRM untouched)",
@@ -2550,6 +2632,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched official StarFun release for Huilian A8 (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
     sha256: "7de94c4dadd392e5feca41c7f2c3593c27fd25a84c59f4f624b529dc78a07037",
     bundledUrl: "./firmware/huilian_a8_stock.up?v=7de94c4d",
+    benefits: ["makersOwn"],
     features: [
       "Official StarFun A8 stock .up",
       "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",
@@ -2577,6 +2660,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { label: "Transparency", url: "./chimes/ultra/YFY_NT_Noise_Trans.mp3?v=82edc4e2" },
       { label: "Low Battery", url: "./chimes/ultra/YFY_NT_Low_Bat.mp3?v=82edc4e2" },
     ],
+    benefits: ["chimesAirPodsPro", "calibrationKept"],
     features: [
       "48 kHz AirPods Pro Chime Pack",
       "Zero executable code edits (FIRM untouched)",
@@ -2596,6 +2680,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       "Untouched official StarFun release for Huilian A6 Pro (1 MB SL6801, OTAP 0x0D2000 / PSMP 0x0FC000). Keep as a one-click stock revert.",
     sha256: "65f06a6a024ddb95a41b9060b0caf6cd9edce3d4297f2dc237b98d791fea156d",
     bundledUrl: "./firmware/huilian_a6pro_stock.up?v=65f06a6a",
+    benefits: ["makersOwn"],
     features: [
       "Official StarFun A6 Pro stock .up",
       "1 MB SL6801 (OTAP 0x0D2000 / PSMP 0x0FC000)",

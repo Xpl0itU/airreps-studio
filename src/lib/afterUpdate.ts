@@ -19,6 +19,10 @@ const NOTHING_INSTALLED = new Set<MessageKey>([
   "flash.commit.batteryLow.headset",
 ]);
 
+/** Whether an error of the install step means that the earbuds still run what they ran before. */
+export const nothingInstalled = (e: unknown): boolean =>
+  e instanceof FlashError && NOTHING_INSTALLED.has(e.text.key);
+
 /**
  * Runs `commit`, the last step of an update, and before it stores what the update may reset:
  * the name, the serial numbers and, with a `snapshot`, the settings. Nobody can ask for them
@@ -40,7 +44,7 @@ export async function installUpdate(
   try {
     return { ...(await commit()), settingsSaved };
   } catch (e) {
-    if (e instanceof FlashError && NOTHING_INSTALLED.has(e.text.key)) putBack();
+    if (nothingInstalled(e)) putBack();
     throw e;
   }
 }

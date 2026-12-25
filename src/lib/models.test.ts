@@ -71,12 +71,12 @@ describe("firmware catalog honesty", () => {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
       expect(text).toMatch(/H25/);
     }
-    // The sibling build is pulled pending verification. The symptom seen after it was later
+    // The build for H25 is withdrawn until it is verified. The symptom seen after it was later
     // traced to the case-state reset after every Max flash, so the line neither calls it
     // damage nor promises the build back.
     const en = MESSAGES.en["firmware.advisoryIcloudBeta"];
     expect(en).toMatch(
-      /^Not confirmed on real hardware\..*pulled pending verification\. One headset lost its button, ANC and head detection after that build\. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes\. That build stays unavailable until it has been re-tested on an H25 with the case step\.$/,
+      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. One headset lost its button, ANC and head detection after it\. A community report later traced that to the case state, which every Max update resets, and the case step fixes that\. That version stays unavailable until it has been tested again on an H25 with the case step\.$/,
     );
     expect(en).not.toMatch(/lasting|damage|did not restore|will return|coming back/i);
     const zh = MESSAGES.zh["firmware.advisoryIcloudBeta"];
@@ -298,17 +298,20 @@ describe("firmware catalog honesty", () => {
   });
 
   it("shows the advisories on the catalog rows in both languages", async () => {
-    const { FirmwareTab } = await import("../tabs/FirmwareTab");
+    const { BuildList } = await import("../firmware/BuildList");
+    const chimes = { playing: null, toggle: () => {}, stop: () => {} };
     for (const locale of ["en", "zh"] as const) {
       const html = renderToStaticMarkup(
         createElement(I18nProvider, {
           initialLocale: locale,
-          children: createElement(FirmwareTab),
+          children: createElement(BuildList, { builds: [...OFFERED_FIRMWARES], chimes }),
         }),
       );
       const count = (key: keyof typeof MESSAGES.en) =>
         html.split(MESSAGES[locale][key].slice(0, 20)).length - 1;
-      expect(count("firmware.advisoryIcloudBeta"), locale).toBe(5);
+      // The story behind it is folded away after the first sentence, but it is there.
+      const [, story] = /^.+?[.。]\s*(.+)$/s.exec(MESSAGES[locale]["firmware.advisoryIcloudBeta"])!;
+      expect(html.split(`<p class="mt-1">${story}</p>`).length - 1, locale).toBe(5);
       // The withheld S62 and S65 betas are not rendered anywhere.
       expect(html, locale).not.toMatch(/62\.15\.ULTRA_ICLOUD|65\.6\.ULTRA_ICLOUD/);
       // Their chime packs still are.
@@ -330,7 +333,7 @@ describe("firmware catalog honesty", () => {
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(2);
     }
-    // Renders the whole tab twice, which is slow on a busy machine.
+    // Renders every build twice, which is slow on a busy machine.
   }, 20_000);
 });
 
@@ -510,9 +513,10 @@ describe("tester builds", () => {
     for (const v of ["V31.6.62.15", "152.6.230.5", "V310.1.865.10.ULTRA.v1.7.0", "V310.1.705.59", "version_string", "", null]) {
       expect(shownVersionAfterUpdate(v), String(v)).toBeNull();
     }
-    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
-    expect(source.split("shownVersion: shownVersionAfterUpdate(pkg?.version),")).toHaveLength(3);
-    expect(source).toContain("shownVersion={flash.after.shownVersion}");
+    const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
+    // The receipt compares the earbuds with this number, not with the name of the package.
+    expect(source).toContain("expected: expectedVersion(pkg?.version, soundsOnly),");
+    expect(fs.readFileSync("src/firmware/receipt.ts", "utf8")).toContain("shownVersionAfterUpdate(");
   });
 
   it("offers the H22 build to .131 and its twin .31 only", () => {
@@ -527,14 +531,14 @@ describe("tester builds", () => {
     expect(testerVersionChange(h22, "152.6.22.31")).toEqual({ from: "152.6.22.31", to: "152.6.22.131" });
     for (const v of ["152.6.22.131", "152.6.22.33", null]) expect(testerVersionChange(h22, v), String(v)).toBeNull();
     expect(testerVersionChange(undefined, "152.6.22.31")).toBeNull();
-    const card = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const card = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(card).toContain("const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);");
-    expect(card).toContain('t("firmware.testerVersionChange", testerChange)');
+    expect(fs.readFileSync("src/firmware/ReadyExtras.tsx", "utf8")).toContain('t("firmware.testerVersionChange", tb.testerChange)');
     // One of a kind: no other catalog entry offers anything for H22.
     expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
     expect(h22.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
     // The flasher gets the layout guard for exactly this file, whatever way it was loaded.
-    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain(
       "const flashGuard = (layoutGuardRequired ? guardTarget : null) ?? testerFlashGuardFor(pkg?.headerSha256);",
     );
@@ -544,13 +548,15 @@ describe("tester builds", () => {
   });
 
   it("needs its own confirmation in the flash card, however the file was loaded", () => {
-    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
-    expect(source).toContain("disabled={!allOk || !ack || Boolean(testerBuild && !testerAck)}");
+    expect(source).toContain("canInstall: allOk && ack && !(testerBuild && !testerAck) && olderAck,");
+    const page = fs.readFileSync("src/firmware/GetReadyPage.tsx", "utf8");
+    expect(page).toContain("disabled={!flasher.canInstall}");
     // Which text to confirm depends on the build. Without a device nothing else is known.
     expect(source).toContain("const testerAckKey = testerAckKeyFor(testerBuild);");
-    expect(source).toContain("{t(testerAckKey)}");
+    expect(source).toContain("text: t(testerAckKey),");
   });
 
   it("asks to confirm what is really known about each build", () => {
@@ -589,7 +595,7 @@ describe("tester builds", () => {
     ]) {
       expect(other).not.toBe(key);
     }
-    const source = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain("const ack = ackFor === confirming;");
     expect(source).toContain("const testerAck = testerAckFor === confirming;");
   });

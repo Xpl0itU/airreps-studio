@@ -6,6 +6,7 @@ import type { Session } from "../session";
 
 /** Everything Studio may ask for attention for, the most important first. */
 const ATTENTION_ORDER = [
+  "updateWaits",
   "unfinishedUpdate",
   "differentFirmware",
   "settingsReset",
@@ -25,6 +26,8 @@ export interface AttentionFacts {
   huilian: Pick<HuilianExtraInfo, "inOtaMode" | "versionMismatch" | "singleBudOnly"> | null;
   /** An update set settings back, and the ones from before are at hand. */
   settingsReset: boolean;
+  /** An update was put aside before the earbuds were back, or after it failed. */
+  updateWaits: boolean;
   appleModeDismissed: boolean;
   /** A tester build was installed and nobody has said how it went. */
   testerBuild: boolean;
@@ -51,6 +54,7 @@ export function attentionFor(facts: AttentionFacts): AttentionId[] {
   if (facts.fotaLock) return [];
   const together = session && view ? earbudsTogether(session, view) : "unknown";
   const applies: Record<AttentionId, boolean> = {
+    updateWaits: facts.updateWaits,
     unfinishedUpdate: huilian?.inOtaMode === true,
     differentFirmware: huilian?.versionMismatch === true,
     settingsReset: facts.settingsReset,

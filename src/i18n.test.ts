@@ -155,11 +155,11 @@ describe("i18n dictionary & helpers", () => {
     expect(MESSAGES.zh["controls.caseChime"]).toBe("充电仓提示音");
     expect(MESSAGES.zh["controls.inEarDetection"]).toBe("摘下时暂停");
     expect(MESSAGES.zh["controls.multipoint"]).toBe("同时连接两台设备");
-    expect(MESSAGES.zh["firmware.flashFirmware"]).toBe("刷入固件");
-    expect(MESSAGES.zh["firmware.checkOfficialUpdate"]).toBe("检查官方固件更新");
-    expect(MESSAGES.zh["firmware.verifySha256"]).toBe("校验 SHA-256");
+    expect(MESSAGES.zh["fw.ready.install"]).toBe("立即安装");
+    expect(MESSAGES.zh["fw.server.ask"]).toBe("检查更新");
+    expect(MESSAGES.zh["fw.verify.start"]).toBe("立即检查");
     expect(MESSAGES.zh["connect.connectEarbuds"]).toBe("连接耳机");
-    expect(MESSAGES.zh["hrFota.macBridge"]).toBe("macOS 蓝牙桥接");
+    expect(MESSAGES.zh["fw.hr.connectBridge"]).toBe("使用 Mac Bridge");
     expect(MESSAGES.zh["tabs.eq"]).toBe("均衡器 (EQ)");
     expect(MESSAGES.zh["controls2.group.hearing"]).toBe("听力辅助");
     expect(MESSAGES.zh["controls.gameMode"]).toBe("游戏模式");

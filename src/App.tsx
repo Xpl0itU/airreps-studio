@@ -29,6 +29,7 @@ import { ConnectBar } from "./components/ConnectBar";
 import { NeedsEarbuds } from "./connect/NeedsEarbuds";
 import { ReconnectPill } from "./connect/ReconnectPill";
 import { GoalHint } from "./help/GoalHint";
+import { useFlashRun } from "./firmware/run";
 import { useLiveState } from "./controls/liveState";
 import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, Menu, type IconType } from "./components/ui";
@@ -311,6 +312,9 @@ function TabPanel() {
       panel.current?.focus({ preventScroll: true });
     }
   }, [connection]);
+  const run = useFlashRun();
+  // An update that waits for the earbuds has its own button to connect them again.
+  const updateWaits = tab === "firmware" && run !== null;
   const item = TABS[tab];
   const label = t(item.labelKey);
   let content;
@@ -321,7 +325,7 @@ function TabPanel() {
   } else {
     content = (
       <>
-        {!session && (tab === "eq" || tab === "firmware" || tab === "lab") && <ConnectBar hint={t(`bar.${tab}`)} />}
+        {!session && (tab === "eq" || tab === "firmware" || tab === "lab") && !updateWaits && <ConnectBar hint={t(`bar.${tab}`)} />}
         {tab === "controls" ? (
           <ControlsTab />
         ) : tab === "identity" ? (

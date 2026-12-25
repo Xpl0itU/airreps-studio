@@ -1,0 +1,94 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../i18n";
+import type { YfySession } from "../session";
+import type { ChimePlayer } from "../useChimePlayer";
+import { tigerBuilderDemo } from "../testing/demo";
+import { MESSAGES } from "../testing/messages";
+import { buildsForPair, resetsText } from "./compatible";
+import type { Flashers } from "./flashers";
+import type { InstalledCheck } from "./installedCheck";
+import { StatusPage } from "./StatusPage";
+import { firmwareStatus } from "./summary";
+
+vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false }) }));
+// They ask for things of their own, which this page does not depend on.
+vi.mock("../components/PostFlashRestore", () => ({ PostFlashRestore: () => null }));
+vi.mock("./HrRestoreNotice", () => ({ HrRestoreNotice: () => null }));
+
+const en = MESSAGES.en;
+const text = (html: string) => html.replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
+
+async function earbuds(info: Partial<YfySession["info"]> = {}, kind: YfySession["kind"] = "webserial") {
+  const { session } = await tigerBuilderDemo();
+  return { ...session, kind, info: { ...session.info, ...info } } as YfySession;
+}
+const found = (session: YfySession, matchedEntry: unknown) =>
+  ({ sessionId: session.id, running: false, result: { matchedEntry }, error: null }) as InstalledCheck;
+
+/** The official 865.10 and one of our own, from the list for these earbuds. */
+const twoBuilds = (session: YfySession) => {
+  const builds = buildsForPair(session);
+  const official = builds.find((b) => b.channel === "official");
+  const ours = builds.find((b) => b.channel === "community-mod");
+  expect(official && ours).toBeTruthy();
+  return [official, ours];
+};
+
+const page = (session: YfySession, check: InstalledCheck | null = null, canInstall = true) =>
+  text(
+    renderToStaticMarkup(
+      <I18nProvider initialLocale="en">
+        <StatusPage
+          session={session}
+          status={firmwareStatus(session, check, null)}
+          flashers={{ current: null, tb: { maxOverride: null } } as unknown as Flashers}
+          chimes={{} as ChimePlayer}
+          onChoose={canInstall ? () => {} : undefined}
+          onOpen={() => {}}
+        />
+      </I18nProvider>,
+    ),
+  );
+
+describe("865.10, a number that official and early community builds share", () => {
+  const info = { firmwareVersion: "V310.1.865.10", isUnpatched86510: true };
+
+  it("is called neither official nor custom until it was compared", async () => {
+    const session = await earbuds(info);
+    const [official, ours] = twoBuilds(session);
+    const channel = (entry: unknown) => firmwareStatus(session, entry ? found(session, entry) : null, null).channel;
+    expect(channel(null)).toBeNull();
+    expect(channel(official)).toBe("official");
+    expect(channel(ours)).toBe("community-mod");
+  });
+
+  it("is not told to get the popup once the comparison found a build that has it", async () => {
+    const session = await earbuds(info);
+    const [official, ours] = twoBuilds(session);
+    expect(page(session)).toContain(en["firmware.unpatchedTitle"]);
+    expect(page(session, found(session, official))).toContain(en["firmware.unpatchedTitle"]);
+    expect(page(session, found(session, ours))).not.toContain(en["firmware.unpatchedTitle"]);
+  });
+});
+
+describe("the way to an update", () => {
+  it("promises a copy of the settings only when Studio can keep one", async () => {
+    const withSerial = await earbuds({ serial: "TESTSERIAL01" });
+    expect(resetsText(withSerial)).toBe("fw.status.resets");
+    expect(page(withSerial)).toContain(en["fw.status.resets"]);
+    for (const serial of [null, "", "0000000000"]) {
+      const session = await earbuds({ serial } as Partial<YfySession["info"]>);
+      expect(resetsText(session), String(serial)).toBe("fw.status.resetsNoCopy");
+      expect(page(session)).toContain(en["fw.status.resetsNoCopy"]);
+    }
+  });
+
+  it("offers no update where none can be sent, and says where to go", async () => {
+    const session = await earbuds();
+    expect(page(session)).toContain(en["fw.status.get"]);
+    const html = page(session, null, false);
+    expect(html).not.toContain(en["fw.status.get"]);
+    expect(html).toContain(en["fw.status.notHere"]);
+  });
+});

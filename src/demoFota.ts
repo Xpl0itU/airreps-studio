@@ -1,3 +1,5 @@
+import { bluetrumCrc16 } from "./lib/bluetrum";
+
 /**
  * Builds a synthetic, structurally valid AB1571AM FOTA package for Demo mode,
  * so the whole flash → verify → commit flow can be tried without real firmware.
@@ -49,4 +51,30 @@ export async function buildDemoFotaPackage(payloadKb = 48): Promise<File> {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", pkg.slice(0x100)));
   pkg.set(hash, 0);
   return new File([pkg], "V310.1.865.10.PATCH-DEMO_fota.bin", { type: "application/octet-stream" });
+}
+
+/**
+ * Synthetic, structurally valid `.fot` for demo sessions only (header CRC + DATA/INFO TLVs,
+ * random-looking payload). It never leaves the in-memory demo transport.
+ */
+export function buildDemoBluetrumFot(payloadSize = 64 * 1024): Uint8Array {
+  const buf = new Uint8Array(512 + payloadSize);
+  const v = new DataView(buf.buffer);
+  buf.set([0x46, 0x4f, 0x54, 0x00], 0); // "FOT\0"
+  v.setUint32(4, 512 + payloadSize - 8, true);
+  let off = 8;
+  v.setUint32(off, 0xcfc6cec9, true); // INFO
+  v.setUint32(off + 4, 48, true);
+  for (let i = 0; i < 4; i++) buf[off + 8 + i] = "ZOOM".charCodeAt(i);
+  off += 8 + 48;
+  v.setUint32(off, 0xc1d4c1c4, true); // DATA
+  v.setUint32(off + 4, 24, true);
+  v.setUint32(off + 8, 512, true);
+  v.setUint32(off + 12, payloadSize, true);
+  v.setUint32(off + 20, 512 + payloadSize, true);
+  const crc = bluetrumCrc16(buf.subarray(0, 254), 0xffff);
+  buf[254] = crc & 0xff;
+  buf[255] = (crc >> 8) & 0xff;
+  for (let i = 0; i < payloadSize; i++) buf[512 + i] = (i * 31 + 7) & 0xff;
+  return buf;
 }

@@ -266,6 +266,44 @@ describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
   });
 });
 
+describe.concurrent("a crash of Firmware while an update runs", { timeout: 3 * PATIENCE_MS }, () => {
+  it("offers no reload, keeps the other sections shut, and leads back to the update", async ({ server, newPage }) => {
+    const page = await newPage();
+    const click = (name: string | RegExp) => page.getByRole("button", { name }).click();
+    await page.goto(`${server.base}/?demo=tb&tab=firmware`);
+    await click(/Use my own file/);
+    // Studio ignores the second tap of a double tap.
+    await page.waitForTimeout(500);
+    await click("Use a demo file");
+    await page.getByRole("heading", { level: 1, name: /^Install / }).waitFor();
+    for (const box of await page.locator("main input[type=checkbox]").all()) await box.check();
+    await click("Install now");
+    const progress = page.locator("[data-update] [role=progressbar]");
+    await progress.waitFor();
+    // Whatever the section draws next fails, until `mend()`. The update itself is in the same
+    // file, but React does not call it.
+    await page.evaluate(() => {
+      const { map } = Array.prototype;
+      Array.prototype.map = function (...args: Parameters<typeof map>) {
+        const { stack } = new Error();
+        if (/FirmwareTab-/.test(stack!) && /vendor-react-/.test(stack!)) throw new Error("made up");
+        return map.apply(this, args);
+      } as typeof map;
+      Object.assign(window, { mend: () => (Array.prototype.map = map) });
+    });
+    await page.getByRole("heading", { name: "This section stopped working" }).waitFor();
+    // Longer than it takes to clean up after the crash.
+    await page.waitForTimeout(500);
+    const panel = page.locator("#panel-firmware");
+    expect(await panel.innerText()).toContain("The firmware update may still be running.");
+    expect(await panel.getByRole("button").allInnerTexts()).toEqual(["Try again", "Report this problem"]);
+    expect(await page.locator("#tab-home").isDisabled()).toBe(true);
+    await page.evaluate(() => (window as unknown as { mend(): void }).mend());
+    await click("Try again");
+    await page.locator("[data-update]").waitFor();
+  });
+});
+
 describe.concurrent("a section that gets no answer", { timeout: 3 * PATIENCE_MS }, () => {
   const CONTROLS = /\/ControlsTab-.*\.js$/;
   /** Opens Controls and waits until Studio has said both that it loads and that it does not arrive. */

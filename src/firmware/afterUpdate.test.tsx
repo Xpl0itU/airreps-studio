@@ -1,0 +1,352 @@
+import fs from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nProvider, type MessageKey } from "../i18n";
+import { StudioError } from "../lib/say";
+import { MESSAGES } from "../testing/messages";
+import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
+import type { Session } from "../session";
+import { FailedScreen } from "./FailedScreen";
+import { runInstalledCheck } from "./installedCheck";
+import { InstallingScreen } from "./InstallingScreen";
+import { ReceiptScreen } from "./ReceiptScreen";
+import { RestartScreen, restartHelp } from "./RestartScreen";
+import { STEP, type FlashRun, type RunDevice, type RunFailure, type RunResult } from "./run";
+
+const state = vi.hoisted(() => ({ session: null as unknown, pending: {}, fotaLock: false, connecting: null }));
+vi.mock("../session", () => ({ useSession: () => state }));
+
+const PAIR: RunDevice = {
+  modelId: "pro3-v7-tb",
+  modelName: "AirPods Pro 3 V7 TB",
+  image: "./buds/pro.webp",
+  units: "pair",
+  versionBefore: "V310.1.865.8",
+};
+const HEADSET: RunDevice = { ...PAIR, image: "./buds/airpods-max.webp", units: "headset" };
+const RESULT: RunResult = {
+  expected: "V310.1.865.10.ULTRA.v1.7.0",
+  restartConfirmed: true,
+  settings: { kept: false, snapshot: null },
+};
+const run = (patch: Partial<FlashRun> = {}): FlashRun => ({
+  id: 1,
+  family: "yfy",
+  build: { name: "ULTRA 1.7.0", entryId: "s865-865.10-ultra", sha256: "aa", soundsOnly: false, newSounds: true, tester: false },
+  device: PAIR,
+  link: { kind: "demo", demoProfile: "865.8", sessionId: 1 },
+  phase: "restarting",
+  open: true,
+  startedAt: 0,
+  installing: true,
+  stopping: false,
+  progress: { step: STEP.restart, percent: 100 },
+  samples: [],
+  restartedAt: 0,
+  result: RESULT,
+  failure: null,
+  after: null,
+  ...patch,
+});
+const session = {
+  id: 2,
+  chipset: "yfy",
+  kind: "demo",
+  settings: {},
+  info: { firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0", buildInfo: [], fotaCompany: null },
+} as unknown as Session;
+
+const render = (locale: "en" | "zh", node: React.ReactNode) =>
+  renderToStaticMarkup(<I18nProvider initialLocale={locale}>{node}</I18nProvider>)
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&amp;", "&");
+const nothing = () => {};
+const restart = (locale: "en" | "zh", r: FlashRun) => render(locale, <RestartScreen run={r} onLeave={nothing} />);
+const receipt = (locale: "en" | "zh", r: FlashRun, on: Session | null = session) =>
+  render(
+    locale,
+    <ReceiptScreen run={r} session={on} onDone={nothing} onDevice={nothing} onNextEarbud={nothing} onTryAgain={nothing} />,
+  );
+const back = (version: string | null, patch: Partial<FlashRun> = {}) =>
+  run({ phase: "back", after: { sessionId: 2, version }, ...patch });
+
+beforeEach(() => {
+  state.session = session;
+});
+afterEach(() => vi.useRealTimers());
+
+describe("while the earbuds restart", () => {
+  it("gives help that fits the family and what was updated", () => {
+    expect(restartHelp(run())).toEqual(["fw.restart.helpOut", "postFlash.yfyCase", "postFlash.repair"]);
+    // A headset has no charging case.
+    expect(restartHelp(run({ device: HEADSET }))).toEqual(["postFlash.repair"]);
+    // Between the two halves of a Huilian update the case would restart the wrong earbud.
+    expect(restartHelp(run({ family: "huilian", result: { ...RESULT, nextSide: "right" } }))).not.toContain(
+      "postFlash.yfyCase",
+    );
+  });
+
+  it("claims nothing about the update before the earbuds are back", () => {
+    for (const locale of ["en", "zh"] as const) {
+      const html = restart(locale, run());
+      expect(html).not.toContain(MESSAGES[locale]["fw.receipt.finished"]);
+      expect(html).toContain(MESSAGES[locale]["fw.restart.connect"]);
+      expect(html).not.toMatch(/\{[a-z]+\}/i);
+    }
+    const unsure = restart("en", run({ result: { ...RESULT, restartConfirmed: false } }));
+    expect(unsure).toContain(MESSAGES.en["fw.restart.unconfirmed"].replace("{name}", "ULTRA 1.7.0"));
+  });
+
+  it("asks for both Huilian earbuds to go into the case together, once both are done", () => {
+    const step = MESSAGES.en["fw.restart.caseIn"];
+    expect(restart("en", run({ family: "huilian" }))).toContain(step);
+    expect(restart("en", run({ family: "huilian", result: { ...RESULT, nextSide: "right" } }))).not.toContain(step);
+    expect(restart("en", run())).not.toContain(step);
+  });
+});
+
+describe("the receipt", () => {
+  it("says when the sound tuning of an earbud was replaced, on both of its receipts", () => {
+    const lost = MESSAGES.en["fw.receipt.tuningFile"];
+    const huilian = (more: Partial<RunResult>) =>
+      receipt("en", back("261212", { family: "huilian", result: { ...RESULT, ...more } }));
+    expect(huilian({ tuningLost: true })).toContain(lost);
+    expect(huilian({ tuningLost: true, nextSide: "right" })).toContain(lost);
+    expect(huilian({ tuningLost: false })).not.toContain(lost);
+  });
+
+  it("asks testers how it went, also when the build was opened as a file", () => {
+    const send = MESSAGES.en["firmware.testerSendResult"];
+    const real = (tester: boolean) =>
+      receipt("en", back("V310.1.865.10.ULTRA.v1.7.0", { build: { ...run().build, tester }, link: { ...run().link, kind: "webserial" } }));
+    expect(real(true)).toContain(send);
+    expect(real(true)).toContain(MESSAGES.en["fw.receipt.tester"]);
+    expect(real(false)).not.toContain(send);
+    // The file is known by its fingerprint, so the result names the build and not the file.
+    expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toContain(
+      "entryId: (catalogEntry ?? testerBuild)?.id ?? null,",
+    );
+  });
+
+  const says = (version: string | null, patch: Partial<FlashRun> = {}) => {
+    const html = receipt("en", back(version, patch));
+    return (["finished", "back", "old", "other"] as const).filter((k) => html.includes(MESSAGES.en[`fw.receipt.${k}`]));
+  };
+
+  it("says that the update is finished only when the earbuds report something new", () => {
+    expect(says("V310.1.865.10.ULTRA.v1.7.0")).toEqual(["finished"]);
+    expect(says("V310.1.865.8")).toEqual(["old"]);
+    expect(says(null)).toEqual(["back"]);
+    expect(says("V310.1.705.59")).toEqual(["other"]);
+    // A sound pack: the number stays, so listening is the only proof.
+    expect(says("V310.1.865.8", { result: { ...RESULT, expected: null } })).toEqual(["back"]);
+  });
+
+  it("believes the comparison of what is stored more than an unchanged number", async () => {
+    const ultra = "s865-865.10-ultra";
+    const unsure = MESSAGES.en["fw.receipt.back"];
+    const finished = MESSAGES.en["fw.receipt.finished"];
+    const sent = back("V310.1.865.8", {
+      result: { ...RESULT, expected: null },
+      build: { ...run().build, newSounds: false },
+    });
+    expect(receipt("en", sent)).toContain(MESSAGES.en["fw.receipt.compare"]);
+    const compared = async (id: string, partnerMatchesAgent: boolean | null) => {
+      const answer = { matchedEntry: COMMUNITY_FIRMWARES.find((b) => b.id === id), partnerMatchesAgent };
+      const on = { ...session, yfy: { verifyInstalledFirmware: async () => answer } } as unknown as Session;
+      await runInstalledCheck(on);
+      return receipt("en", sent, on);
+    };
+    expect(await compared(ultra, true)).toContain(finished);
+    expect(await compared(ultra, null)).toContain(finished);
+    // Another build, or only one of the two earbuds.
+    expect(await compared("s865-865.10-official", true)).toContain(unsure);
+    expect(await compared(ultra, false)).toContain(unsure);
+  });
+
+  it("stays when the earbuds are disconnected, without offering what needs them", () => {
+    const old = receipt("en", back("V310.1.865.8"), null);
+    expect(old).toContain(MESSAGES.en["fw.receipt.old"]);
+    expect(old).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(old).toContain(MESSAGES.en["fw.receipt.done"]);
+    expect(old).not.toContain(MESSAGES.en["fw.receipt.check"] + "</");
+  });
+
+  it("goes on with the other earbud instead of calling a half updated pair finished", () => {
+    for (const [nextSide, key] of [["left", "fw.second.left"], ["right", "fw.second.right"]] as const) {
+      const html = receipt("en", back("261212", { family: "huilian", result: { ...RESULT, nextSide } }));
+      expect(html).toContain(MESSAGES.en[key]);
+      expect(html).not.toContain(MESSAGES.en["fw.receipt.finished"]);
+    }
+  });
+
+  it("is written in Chinese as well, with every value filled in", () => {
+    for (const version of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.865.8", "V310.1.705.59", null]) {
+      const html = receipt("zh", back(version));
+      expect(html).toMatch(/[一-鿿]/);
+      expect(html).not.toMatch(/\{[a-z]+\}/i);
+    }
+  });
+});
+
+describe("when an update fails", () => {
+  const failed = (failure: Partial<RunFailure>) =>
+    render(
+      "en",
+      <FailedScreen
+        run={run({
+          phase: "failed",
+          result: null,
+          failure: { error: new StudioError("fw.problem.damaged"), stopped: false, aftermath: "unknown", canContinue: false, ...failure },
+        })}
+        session={state.session as Session}
+        onAgain={nothing}
+        onAnyway={nothing}
+        onStatus={nothing}
+        onDone={nothing}
+      />,
+    );
+
+  it("says what is certain about the earbuds, and never more", () => {
+    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, unknown: false } as const;
+    for (const [aftermath, isGood] of Object.entries(good)) {
+      const html = failed({ aftermath: aftermath as keyof typeof good });
+      expect(html).toContain(`data-aftermath="${aftermath}"`);
+      expect(html.includes("notice-ok"), aftermath).toBe(isGood);
+    }
+    expect(MESSAGES.en["fw.fail.partlyWritten"]).not.toMatch(/old version|still run/i);
+  });
+
+  it("asks for a new connection where only that shows how it stands", () => {
+    const connect = MESSAGES.en["fw.restart.connect"];
+    // Still on the connection the update was sent over.
+    state.session = { ...session, id: 1 };
+    expect(failed({ aftermath: "unknown" })).toContain(connect);
+    expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(connect);
+    expect(failed({ aftermath: "nothing-written" })).not.toContain(connect);
+    state.session = session;
+    const back = failed({ aftermath: "unknown" });
+    expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
+    expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
+  });
+
+  it("offers to continue only where the written part is kept", () => {
+    const aftermath = "old-version-runs";
+    expect(failed({ aftermath, canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
+    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ stopped: true })).toContain(MESSAGES.en["fw.fail.stopped"]);
+  });
+});
+
+describe("while firmware is written", () => {
+  const writing = (patch: Partial<FlashRun> = {}) =>
+    render("en", <InstallingScreen run={run({ phase: "writing", installing: false, result: null, progress: { step: STEP.copy, percent: 41.6, bud: 2 }, ...patch })} />);
+
+  it("speaks the step and every ten percent, not every percent", () => {
+    const html = writing();
+    expect(html).toContain('aria-valuenow="41"');
+    expect(html).toMatch(/role="status"[^>]*>Copy, 40 percent/);
+  });
+
+  it("offers to stop until the update is being installed", () => {
+    expect(writing()).toContain(MESSAGES.en["fw.install.stop"]);
+    expect(writing({ installing: true })).not.toContain(MESSAGES.en["fw.install.stop"]);
+  });
+
+  it("says which earbud it is and counts only that one, where each needs an update of its own", () => {
+    const samples = [
+      { at: Date.now() - 25_000, done: 0 },
+      { at: Date.now(), done: 90 },
+    ];
+    const huilian = (otherSideDone?: "left") =>
+      writing({
+        family: "huilian",
+        device: { ...PAIR, units: "one-by-one" },
+        progress: { step: STEP.copy, percent: 80, side: otherSideDone ? "right" : "left", done: 90, total: 100 },
+        samples,
+        otherSideDone,
+      });
+    expect(huilian()).toContain("Earbud 1 of 2");
+    expect(huilian()).toContain(MESSAGES.en["fw.install.lessThanMinuteEach"]);
+    expect(huilian("left")).toContain("Earbud 2 of 2");
+    // One percentage on the page: the picture does not add another one.
+    expect(huilian().match(/\d+%</g)).toBeNull();
+    // A pair in one go: the time is for both.
+    const pair = writing({ progress: { step: STEP.copy, percent: 90, bud: 2, done: 90, total: 100 }, samples });
+    expect(pair).toContain(MESSAGES.en["fw.install.lessThanMinute"]);
+    expect(pair).not.toMatch(/Earbud \d of 2/);
+  });
+
+  it("shows no text of an engine that is not translated", () => {
+    const report = { stage: "program", percent: 41, message: "RACE 0x1C08 page 12" };
+    expect(writing({ progress: { step: STEP.copy, percent: 41, report } })).not.toContain("0x1C08");
+  });
+});
+
+describe("AirPods Max: Smart Case step after an update", () => {
+  const marker = 'data-after-update="max-smart-case"';
+
+  it.each(["en", "zh"] as const)("is shown while it restarts and on the receipt in %s", (locale) => {
+    const m = MESSAGES[locale];
+    for (const soundsOnly of [false, true]) {
+      const max = { device: HEADSET, build: { ...run().build, soundsOnly } };
+      for (const html of [restart(locale, run(max)), receipt(locale, back("152.6.23.50", max))]) {
+        expect(html).toContain(marker);
+        expect(html).toContain("notice notice-warn");
+        expect(html).toContain(m["postFlash.maxSmartCaseTitle"]);
+        expect(html).toContain(m["postFlash.maxSmartCase"]);
+      }
+    }
+  });
+
+  it.each(["yfy", "hr", "huilian", "bluetrum"] as const)("is not shown for earbuds (%s)", (family) => {
+    expect(restart("en", run({ family }))).not.toContain(marker);
+    expect(receipt("en", back("261212", { family }))).not.toContain(marker);
+  });
+
+  it("says what to do and why, in both languages", () => {
+    expect(MESSAGES.en["postFlash.maxSmartCase"]).toBe(
+      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
+    );
+    expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*Smart Case.*按键.*降噪.*佩戴检测/);
+    expect(MESSAGES.zh["postFlash.maxSmartCaseTitle"]).toMatch(/AirPods Max/);
+  });
+
+  it("covers every Max target Studio can flash, official and custom, single and L+R", () => {
+    // Every catalog build for a Max model goes through the TigerBuilder (YFY) flasher, which
+    // starts its runs as a headset when isMaxHeadset, and isMaxHeadset includes the explicit
+    // model category.
+    const maxModels = SUPPORTED_MODELS.filter((m) => m.category === "max");
+    expect(maxModels.map((m) => m.id)).toEqual(["max-v3-tb"]);
+    for (const model of maxModels) expect(model.chipset, model.id).toBe("airoha-yfy");
+    const maxBuilds = COMMUNITY_FIRMWARES.filter((f) => maxModels.some((m) => m.id === f.modelId));
+    // Official Max firmware comes from the FlyCC download or a local file; both are flashed
+    // by the same flasher.
+    expect(maxBuilds.some((f) => f.bundledLeftUrl && f.bundledRightUrl)).toBe(true);
+    expect(maxBuilds.some((f) => f.bundledUrl)).toBe(true);
+    // No Max model is served by the HR or Huilian flashers.
+    for (const model of SUPPORTED_MODELS.filter((m) => m.chipset !== "airoha-yfy")) {
+      expect(model.category, model.id).not.toBe("max");
+    }
+    const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
+    expect(source).toMatch(
+      /const isMaxHeadset = Boolean\(\s*yfy\?\.settings\.isAirPodsMax \|\| view\?\.model\?\.category === "max",?\s*\)/,
+    );
+    expect(source.match(/beginRun\(/g)).toHaveLength(1);
+    expect(source).toContain('...runDevice(yfy, isMaxHeadset ? "headset" : "pair"),');
+  });
+});
+
+describe("the texts kept from the checklist", () => {
+  it("say when to pair again, and are translated", () => {
+    expect(MESSAGES.en["postFlash.repair"]).toMatch(/Forget|forget/);
+    expect(MESSAGES.zh["postFlash.repair"]).toMatch(/忽略/);
+    const keys = (Object.keys(MESSAGES.en) as MessageKey[]).filter((k) => k.startsWith("postFlash."));
+    for (const key of keys) {
+      expect(MESSAGES.zh[key], key).not.toBe(MESSAGES.en[key]);
+      expect(MESSAGES.zh[key], key).toMatch(/[一-鿿]/);
+    }
+  });
+});

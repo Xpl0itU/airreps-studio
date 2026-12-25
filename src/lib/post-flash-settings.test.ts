@@ -280,17 +280,17 @@ describe("pre-update settings store", () => {
 
 describe("wiring", () => {
   it("saves the settings before a firmware update and offers the restore on Firmware and on Home", () => {
-    const fw = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
-    const capture = fw.indexOf("await capturePreFlashSettings(yfy, ctrl.signal)");
+    const fw = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
+    const capture = fw.indexOf("await capturePreFlashSettings(yfy, run.signal)");
     const flash = fw.indexOf("await flashTwsFota(");
     const install = fw.indexOf("await installUpdate(yfy, commit, snapshot)");
     expect(capture).toBeGreaterThan(0);
     expect(flash).toBeGreaterThan(capture);
     expect(install).toBeGreaterThan(flash);
-    expect(fw).toContain('yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)');
-    expect(fw).toMatch(/<PostFlashRestore \/>/);
+    expect(fw).toContain("soundsOnly ? null : await capturePreFlashSettings");
+    expect(fs.readFileSync("src/firmware/StatusPage.tsx", "utf8")).toMatch(/<PostFlashRestore \/>/);
     expect(fs.readFileSync("src/attention/AttentionSlot.tsx", "utf8")).toMatch(/<PostFlashRestore \/>/);
-    expect(fs.readFileSync("src/components/HrFotaCard.tsx", "utf8")).toContain("await installUpdate(hr, commit)");
+    expect(fs.readFileSync("src/firmware/useHrFlasher.ts", "utf8")).toContain("await installUpdate(hr, commit)");
     expect(fs.readFileSync("src/session.tsx", "utf8")).toContain("lookAfterUpdate(");
   });
 });

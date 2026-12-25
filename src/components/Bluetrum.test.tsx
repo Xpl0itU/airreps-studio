@@ -9,7 +9,10 @@ import {
   type BluetrumSettings,
 } from "../lib/bluetrum";
 import { parseBluetrumFotPackage } from "../lib/bluetrumFota";
-import { BluetrumFotaCard, buildDemoBluetrumFot } from "./BluetrumFotaCard";
+import { buildDemoBluetrumFot } from "../demoFota";
+import type { Flasher } from "../firmware/flasher";
+import { useFlashers } from "../firmware/flashers";
+import { BluetrumExtras } from "../firmware/ReadyExtras";
 import { bluetrumItems } from "../controls/bluetrum";
 import { ControlRow } from "../controls/ControlRow";
 import { fakeStudio } from "../testing/demo";
@@ -122,7 +125,18 @@ describe("Bluetrum controls", () => {
   });
 });
 
-describe("Bluetrum FOT card", () => {
+/** The update as the "get ready" page sees it. */
+function flasherNow(locale: "en" | "zh"): Flasher | null {
+  let seen: Flasher | null = null;
+  function Probe() {
+    seen = useFlashers().current;
+    return null;
+  }
+  render(locale, <Probe />);
+  return seen;
+}
+
+describe("Bluetrum update", () => {
   it("builds a demo package that passes the real validator", async () => {
     const pkg = await parseBluetrumFotPackage(buildDemoBluetrumFot(4096));
     expect(pkg.valid).toBe(true);
@@ -130,8 +144,8 @@ describe("Bluetrum FOT card", () => {
     expect(pkg.headerCrcValid).toBe(true);
   });
 
-  it("shows risks and keeps Flash blocked until a package is loaded", async () => {
-    const s = await demoSession({
+  it("shows risks and keeps installing blocked until a package is loaded", async () => {
+    state.session = await demoSession({
       info: {
         fot: {
           versionCode: 0x0010,
@@ -142,25 +156,32 @@ describe("Bluetrum FOT card", () => {
           twsConnected: true,
           edrAddress: null,
         },
+        twsConnected: true,
       },
     });
-    state.session = s;
     for (const locale of ["en", "zh"] as const) {
-      const html = render(locale, <BluetrumFotaCard />);
+      const html = render(locale, <BluetrumExtras />);
       expect(html, locale).toContain(MESSAGES[locale]["btFota.riskNoRollback"]);
       expect(html, locale).toContain(MESSAGES[locale]["btFota.riskWriteOnly"]);
-      expect(html, locale).toContain("FOT_SUPER_TWS");
-      expect(buttonWith(html, MESSAGES[locale]["btFota.flashBtn"]), locale).toMatch(/disabled/);
+      const flasher = flasherNow(locale)!;
+      expect(flasher.checks.map((c) => [c.id, c.state])).toEqual([
+        ["buds", "ok"],
+        ["support", "ok"],
+        ["file", "waiting"],
+      ]);
+      expect(flasher.canInstall, locale).toBe(false);
       // The confirmation can't be ticked before a valid package exists.
-      expect(html).toMatch(/<input type="checkbox"[^>]*disabled/);
+      expect(flasher.confirmations, locale).toMatchObject([
+        { text: MESSAGES[locale]["btFota.ack"], checked: false, disabled: true },
+      ]);
       // Demo sessions get a synthetic package for QA.
-      expect(html, locale).toContain(MESSAGES[locale]["btFota.loadDemo"]);
+      expect(flasher.files.demo, locale).not.toBeNull();
     }
   });
 
-  it("renders nothing for other chipsets", () => {
-    state.session = { chipset: "hr" };
-    expect(render("en", <BluetrumFotaCard />)).toBe("");
+  it("is not used for other chipsets", () => {
+    state.session = { chipset: "hr", info: {} };
+    expect(flasherNow("en")?.family).toBe("hr");
   });
 
   it("resolves AirPods generation automatically from Apple PnP/BLE metadata and stays neutral without it", async () => {
