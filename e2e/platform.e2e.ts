@@ -241,6 +241,29 @@ describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
     await page.getByRole("button", { name: "Try again" }).click();
     await connectButton(page).waitFor();
   });
+
+  it("does not reload when the internet comes back, even after a slow start", async ({ server, newPage }) => {
+    const page = await newPage();
+    const arrive = await hold(page, new RegExp(MAIN));
+    await page.route(/version\.json/, (route) => route.abort());
+    await page.clock.install({ time: 0 });
+    await page.goto(server.base, { waitUntil: "commit" });
+    await page.locator("#boot-hero h1").waitFor();
+    await page.clock.pauseAt(600_000);
+    await page.getByRole("button", { name: "Try again" }).click();
+    await page.getByText("There is no answer from Studio’s server yet.").waitFor();
+    arrive();
+    await connectButton(page).waitFor();
+    await mark(page);
+    await breakPage(page, "everything");
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.getByRole("heading", { name: "Studio stopped working" }).waitFor();
+    await page.unroute(/version\.json/);
+    await page.evaluate(() => void window.dispatchEvent(new Event("online")));
+    await page.waitForTimeout(2000);
+    expect(await marked(page)).toBe(true);
+    expect(requestsFor(server, "/version.json")).toBe(0);
+  });
 });
 
 describe.concurrent("a section that gets no answer", { timeout: 3 * PATIENCE_MS }, () => {

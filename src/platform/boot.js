@@ -279,6 +279,7 @@
   function mounted() {
     isMounted = true;
     isRepairing = false;
+    isWaiting = false;
     round++;
     clearTimeout(nextStep);
     pendingStyles.forEach(function (link) { document.head.appendChild(link); });
