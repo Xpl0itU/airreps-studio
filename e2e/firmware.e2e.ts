@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { Page } from "playwright-core";
+import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildDemoFotaPackage } from "../src/demoFota";
 import { MESSAGES } from "../src/testing/messages";
@@ -138,6 +138,25 @@ describe("firmware update", () => {
     expect(await layer(page).count()).toBe(0);
     expect(await focusIsLost(page)).toBe(false);
     expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
+  it.each([320, 390])("keeps its bar and its buttons in one place at %i px", async (width) => {
+    const { page, close } = await open({ demo: "tb", width, height: 844, touch: true });
+    await openDemoFile(page);
+    await install(page);
+    const top = async (el: Locator) => Math.round((await el.boundingBox())!.y);
+    const bar = page.getByRole("progressbar");
+    await bar.waitFor();
+    const start = await top(bar);
+    await layer(page).getByText("First earbud", { exact: true }).waitFor({ timeout: 40_000 });
+    expect(await top(bar)).toBe(start);
+    await layer(page, "restarting").waitFor({ timeout: 60_000 });
+    const again = button(page, "Connect again");
+    expect(await again.isDisabled()).toBe(true);
+    const waiting = await top(again);
+    await expect.poll(() => again.isEnabled(), { timeout: 30_000 }).toBe(true);
+    expect(await top(again)).toBe(waiting);
     await close();
   }, TIMEOUT);
 

@@ -1,6 +1,7 @@
 import type { Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { SUPPORTED_MODELS } from "../src/lib/models";
+import { withBluetooth } from "./bluetooth";
 import { openStudio, startBrowser, stopBrowser, type Demo } from "./harness";
 
 beforeAll(startBrowser);
@@ -141,6 +142,24 @@ describe("goals", () => {
       await send.waitFor();
       expect(await page.getByRole("button", { name: /Connect/ }).count(), link).toBe(0);
     }
+    await close();
+  });
+
+  it("doesn't tell people on an Android phone that they need none", async () => {
+    for (const [device, count] of [["windows", 1], ["android", 0]] as const) {
+      const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device }) });
+      await startPage(page).waitFor();
+      expect(await page.getByText(/don’t need an Android phone/).count(), device).toBe(count);
+      await close();
+    }
+  });
+
+  it("answers for an iPhone on an iPhone", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "help/app", ...withBluetooth({ device: "iphone" }) });
+    await page.locator("#q-app").getByText(/^On an iPhone or iPad you need Bluefy/).waitFor();
+    await page.goto(new URL("?tab=help&section=problems", page.url()).href, { waitUntil: "load" });
+    await page.locator("#q-update summary").tap();
+    await page.locator("#q-update").getByText(/^An iPhone or iPad can’t install updates/).waitFor();
     await close();
   });
 
@@ -413,14 +432,31 @@ describe("Which AirReps do I have?", () => {
 });
 
 describe("questions", () => {
-  it("has ten, and a link opens one of them", async () => {
+  it("has eleven, and a link opens one of them", async () => {
     const { page, close } = await openStudio({ ...PHONE, tab: "help/app" });
     const entries = page.locator("main details");
-    await expect.poll(() => entries.count()).toBe(10);
+    await expect.poll(() => entries.count()).toBe(11);
     const linked = page.locator("#q-app");
     expect(await linked.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);
     expect(await entries.evaluateAll((all) => all.filter((el) => (el as HTMLDetailsElement).open).length)).toBe(1);
     await expect.poll(() => linked.evaluate((el) => el.getBoundingClientRect().top < window.innerHeight)).toBe(true);
+    await close();
+  });
+
+  it("shows the whole answer to the lowest question on the screen", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "help/problems" });
+    const bar = (await page.locator(".mobile-tabbar").boundingBox())!.y;
+    const lowest = page.locator(
+      `#${await page.locator("main details").evaluateAll(
+        (all, y) => all.filter((el) => el.getBoundingClientRect().top < y - 20).at(-1)!.id,
+        bar,
+      )}`,
+    );
+    await lowest.locator("summary").tap();
+    await expect.poll(async () => {
+      const { y, height } = (await lowest.boundingBox())!;
+      return height > 100 && y + height <= bar;
+    }).toBe(true);
     await close();
   });
 
@@ -479,6 +515,27 @@ describe("an answer that leads to a setting", () => {
     await close();
   });
 
+  it("brings people in Safari to the way in that they have", async () => {
+    const { page, close } = await openStudio({ ...PHONE, query: "section=connect", ...withBluetooth({ device: "iphoneSafari" }) });
+    await expect.poll(() => page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+    await close();
+  });
+
+  it("plays the test sounds without earbuds, in any browser", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, tab: "eq", ...withBluetooth({ device: "firefox" }) });
+    await page.getByRole("button", { name: /^Test sounds/ }).tap();
+    await expect.poll(() => place(page)).toBe("help/sounds");
+    const left = page.getByRole("button", { name: "Left", exact: true });
+    await expect.poll(() => left.evaluate((el) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      return top > 0 && bottom < innerHeight;
+    })).toBe(true);
+    await left.tap();
+    await expect.poll(() => left.getAttribute("aria-pressed")).toBe("true");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("starts the guided check from Something is wrong", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "help/problems" });
     await page.getByRole("button", { name: "Start the check" }).first().click();
@@ -488,6 +545,20 @@ describe("an answer that leads to a setting", () => {
 });
 
 describe("layout", () => {
+  it("keeps every card on the smallest iPhone, with the button to send the page on", async () => {
+    const { page, close } = await openStudio({ width: 320, height: 568, touch: true, ...withBluetooth({ device: "iphoneSafari" }) });
+    for (const link of ["tab=help&section=iphone", "tab=help&section=iphone&for=max-v3-tb", "goal=update"]) {
+      await page.goto(new URL(`?${link}`, page.url()).href, { waitUntil: "load" });
+      await page.getByRole("button", { name: "Send this page to my computer" }).waitFor();
+      const over = () => page.evaluate(() =>
+        [...document.querySelectorAll("main .card, main .btn")]
+          .filter((el) => el.checkVisibility() && el.getBoundingClientRect().right > innerWidth - 12)
+          .map((el) => el.textContent!.slice(0, 40)));
+      await expect.poll(over, { message: link }).toEqual([]);
+    }
+    await close();
+  });
+
   const PAGES = [
     "",
     "goal=sound",

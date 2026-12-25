@@ -55,6 +55,18 @@ describe("the start page", () => {
     await close();
   });
 
+  it.each(["en-US", "zh-CN"])("names the makers in one row on a phone (%s)", async (locale) => {
+    const { page, close } = await openStudio({ width: 360, height: 740, touch: true, locale });
+    const names = page.locator(".studio-chip-names > span").filter({ visible: true });
+    await names.first().waitFor();
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      const rows = await names.evaluateAll((all) => new Set(all.map((el) => Math.round(el.getBoundingClientRect().top))).size);
+      expect(rows, `${width}`).toBe(1);
+    }
+    await close();
+  });
+
   it("only promises that nothing has to be installed where that is true", async () => {
     const promise = /Nothing to install/;
     for (const [device, promised] of [["windows", true], ["android", true], ["mac", false], ["iphoneSafari", false]] as const) {
@@ -358,6 +370,47 @@ describe("an iPhone", () => {
     await close();
   });
 
+  it.each([
+    [844, 390],
+    [390, 664],
+  ])("keeps the progress and Cancel on the screen at %i x %i, also after another try", async (width, height) => {
+    const { page, close } = await openStudio({ width, height, touch: true, ...withBluetooth({ device: "iphone", gatt: "refuses" }) });
+    const inView = () => expect.poll(async () => {
+      const box = await page.locator(".connect-progress").getByRole("button", { name: "Cancel" }).boundingBox();
+      return box !== null && box.y > 0 && box.y + box.height <= height;
+    }).toBe(true);
+    await press(page, "Find my earbuds");
+    await page.getByText("Couldn’t connect").waitFor();
+    await fake.set(page, { gatt: "hangs" });
+    // From the last of all the tips, further down the page.
+    await page.getByText("All tips", { exact: true }).click();
+    await page.getByRole("button", { name: /^(Done, connect again|Try again)$/ }).last().click();
+    await inView();
+    await page.reload({ waitUntil: "load" });
+    await fake.set(page, { gatt: "hangs" });
+    await press(page, "Find my earbuds");
+    await inView();
+    await close();
+  });
+
+  it.each(["controls", "eq", "firmware"])("shows what to do after a try from %s failed", async (tab) => {
+    const { page, close } = await openStudio({
+      width: 320,
+      height: 568,
+      touch: true,
+      tab,
+      ...withBluetooth({ device: "iphone", gatt: "refuses" }),
+    });
+    await press(page, "Connect earbuds");
+    await page.getByText("Couldn’t connect").waitFor();
+    const next = page.getByRole("button", { name: "Done, connect again" });
+    await expect.poll(async () => {
+      const { y, height } = (await next.boundingBox())!;
+      return y > 0 && y + height <= 568;
+    }).toBe(true);
+    await close();
+  });
+
   it("goes on in the help when Bluefy never opens its list", async () => {
     const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", list: "never-opens" }) });
     await press(page, "Find my earbuds");
@@ -410,11 +463,28 @@ describe("a lost connection", () => {
     await connected(page);
     await fake.drop(page);
     await reconnecting(page).waitFor();
-    // One drop, one message.
-    expect(await page.getByText(/^Connection to .+ lost$/).count()).toBe(1);
+    // One drop, one message: the page itself says it.
+    await page.getByRole("heading", { level: 1, name: /^Reconnecting to / }).waitFor();
+    expect(await page.getByText(/^Connection to .+ lost$/).count()).toBe(0);
     await connected(page);
     expect(await reconnecting(page).count()).toBe(0);
     expect(await fake.lists(page)).toBe(1);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("says so once on Home, in place of the first-visit page", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android" }) });
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await fake.set(page, { here: false });
+    await fake.drop(page);
+    await page.getByRole("heading", { level: 1, name: /^Reconnecting to / }).waitFor();
+    expect(await page.getByText("What do you want to do?").count()).toBe(0);
+    expect(await page.getByText("Before you connect").count()).toBe(0);
+    expect(await page.getByRole("button", { name: "Stop", exact: true }).count()).toBe(1);
+    const again = (await page.getByRole("button", { name: "Connect again" }).boundingBox())!;
+    expect(again.y + again.height).toBeLessThan(700);
     expect(errors).toEqual([]);
     await close();
   });

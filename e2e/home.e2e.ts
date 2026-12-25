@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page } from "playwright-core";
 import { COMMUNITY_FIRMWARES } from "../src/lib/models";
+import { MESSAGES } from "../src/testing/messages";
+import "../src/testing/setup";
+import { fake, withBluetooth } from "./bluetooth";
 import { connected, openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
 import { atRest, problems } from "./layout";
 
@@ -122,6 +125,37 @@ describe.each(DEMOS)("Home and Controls on %s", (demo) => {
       }
     });
     expect(sliders > 0).toBe(true);
+    await close();
+  });
+});
+
+describe("right after connecting", () => {
+  it("has the picture of the earbuds before Home opens, and brings everything in together", async () => {
+    const { page, errors, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await page.locator("[data-connect]").waitFor();
+    const early: string[] = [];
+    page.on("request", (r) => r.url().includes("/buds/") && early.push(new URL(r.url()).pathname));
+    await fake.set(page, { openMs: 1_500 });
+    await page.locator("[data-connect]").click();
+    await expect.poll(() => early).toContain("/buds/pro.webp");
+    expect(await page.locator(".stage").count()).toBe(0);
+    await page.locator(".stage").waitFor({ timeout: 30_000 });
+    const entrance = (part: string) => page.locator(part).evaluate((el) => getComputedStyle(el).animationName);
+    expect(await entrance(".home-tiles")).toBe(await entrance(".stage"));
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it.each([
+    ["en", "en-US"],
+    ["zh", "zh-CN"],
+  ] as const)("says in plain words when they do not answer a tap (%s)", async (lang, locale) => {
+    const { page, close } = await openStudio({ ...PHONE, locale, ...withBluetooth({ device: "android" }) });
+    await page.locator("[data-connect]").click();
+    await page.locator("main .tile").first().waitFor({ timeout: 30_000 });
+    await page.locator("main .tile").first().tap();
+    await page.getByText(MESSAGES[lang]["session.noAnswer"]).first().waitFor({ timeout: 20_000 });
+    expect(await page.locator("body").innerText()).not.toMatch(/RACE|timed out/);
     await close();
   });
 });
@@ -286,6 +320,37 @@ describe("Home and Controls", () => {
     }
   });
 
+  it.each([320, 390])("give the sliders of one page the same length at %i px, whatever the words at their ends", async (width) => {
+    const { page, close } = await openStudio({ demo: "hr", tab: "controls/noise", width, height: 844, touch: true });
+    const sliders = page.locator("main input[type=range]");
+    await sliders.nth(1).waitFor();
+    const widths = await sliders.evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().width)));
+    expect(new Set(widths).size).toBe(1);
+    expect(widths[0]).toBeGreaterThan(150);
+    await close();
+  });
+
+  it("show two ears that are set differently as two, also later", async () => {
+    const { page, errors, close } = await openStudio({ demo: "huilian", tab: "controls/hearing", ...PHONE });
+    const separate = page.getByRole("switch", { name: "Set each ear separately" });
+    await page.locator("main").getByRole("switch").first().click();
+    await separate.waitFor();
+    await separate.click();
+    const tones = page.getByRole("slider", { name: /Tone/ });
+    await expect.poll(() => tones.count()).toBe(2);
+    await tones.first().focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+    await expect.poll(async () => (await tones.first().inputValue()) !== (await tones.last().inputValue())).toBe(true);
+    await page.waitForTimeout(500);
+    await page.locator("main").getByRole("button", { name: "Controls", exact: true }).tap();
+    await page.locator("main .list-row").filter({ hasText: "Hearing help" }).tap();
+    await separate.waitFor();
+    await expect.poll(() => separate.getAttribute("aria-checked")).toBe("true");
+    expect(await tones.count()).toBe(2);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("change both earbuds with one choice, and show each on its own", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "controls/touch", ...PHONE });
     const side = (name: string) => page.getByRole("radiogroup", { name: "Which earbud" }).getByRole("radio", { name });
@@ -377,6 +442,38 @@ describe("The keyboard focus", () => {
     await button.focus();
     await page.keyboard.press("Enter");
   };
+
+  it.each([
+    [390, 844],
+    [1440, 900],
+  ])("goes along from Home into a section, and back to what was pressed, at %i px", async (width, height) => {
+    const { page, close } = await openStudio({ demo: "tb", width, height });
+    const lost = () => page.evaluate(() => document.activeElement === document.body);
+    for (const id of ["home-sound", "home-firmware"]) {
+      const card = page.locator(`#${id}`);
+      await card.focus();
+      await page.keyboard.press("Enter");
+      await card.waitFor({ state: "detached" });
+      await expect.poll(lost, { message: `into ${id}` }).toBe(false);
+      await page.goBack();
+      await card.waitFor();
+      await expect.poll(() => card.evaluate((el) => el === document.activeElement), { message: `back to ${id}` }).toBe(true);
+    }
+    await close();
+  });
+
+  it("goes back to the row of Device that was pressed on a phone", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity", width: 390, height: 844 });
+    const row = page.locator("#device-battery");
+    await row.focus();
+    await page.keyboard.press("Enter");
+    const back = page.getByRole("button", { name: "Back", exact: true });
+    await back.focus();
+    await page.keyboard.press("Enter");
+    await row.waitFor();
+    await expect.poll(() => row.evaluate((el) => el === document.activeElement)).toBe(true);
+    await close();
+  });
 
   it("goes into a panel when it opens, and back when it closes", async () => {
     const { page, close } = await openStudio({ demo: "tb" });
