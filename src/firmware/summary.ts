@@ -3,7 +3,7 @@ import { stableDeviceKey } from "../lib/deviceKey";
 import { shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession, type Session } from "../session";
 import { buildLabel, recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
-import { buildsForPair } from "./compatible";
+import { buildsForPair, modelUnread } from "./compatible";
 import { useInstalledCheck, type InstalledCheck } from "./installedCheck";
 import { useInstall, type Installed } from "./installs";
 
@@ -59,7 +59,9 @@ export function firmwareStatus(
     reported,
     channel: channelOf(session, builds, reported, verified),
     builds,
-    recommendation: recommendFor(builds, reported, verified?.id ?? null),
+    recommendation: modelUnread(session)
+      ? { state: "unread", build: null }
+      : recommendFor(builds, reported, verified?.id ?? null),
     // What the memory of the earbuds says beats what Studio remembers.
     noted: verified ? null : noted,
     check,
@@ -77,7 +79,7 @@ export function summaryOf({ reported, recommendation, noted }: FirmwareStatus): 
   const installed = reported && shortVersion(reported);
   const { state, build } = recommendation;
   if (state === "installed") return { installed, recommended: null, state: "latest" };
-  if (state === "none") return { installed, recommended: null, state: "none" };
+  if (state === "none" || state === "unread") return { installed, recommended: null, state: "none" };
   // Installed by Studio before, or made from older firmware: nothing to push.
   if (state !== "update" || noted?.build.id === build.id) return { installed, recommended: null, state: "unknown" };
   return { installed, recommended: buildLabel(build), state: "update" };

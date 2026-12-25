@@ -5,6 +5,7 @@ import { describeSession, reportedVersion } from "../deviceView";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { BuildList } from "../firmware/BuildList";
 import { buildsForModel, modelName } from "../firmware/builds";
+import { modelUnread } from "../firmware/compatible";
 import { FirmwareCopyPage } from "../firmware/FirmwareCopyPage";
 import { useFlashers, type Flashers } from "../firmware/flashers";
 import { GetReadyPage } from "../firmware/GetReadyPage";
@@ -214,7 +215,8 @@ export function FirmwareTab() {
       case "versions":
         if (status.builds.length === 0) break;
         return subpage({
-          title: t("fw.row.all"),
+          title: t(modelUnread(session) ? "fw.row.anyModel" : "fw.row.all"),
+          intro: modelUnread(session) ? t("fw.unread.list") : undefined,
           content: (
             <BuildList
               builds={status.builds}
@@ -222,6 +224,7 @@ export function FirmwareTab() {
               installedId={status.check?.result?.matchedEntry?.id ?? status.noted?.build.id ?? null}
               reported={status.reported}
               locked={fotaLock}
+              anyModel={modelUnread(session)}
               onChoose={offer}
             />
           ),

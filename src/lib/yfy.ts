@@ -939,11 +939,52 @@ export class YfyDevice {
     const rightRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_RIGHT);
     const sdkVersion = await this.race.getSdkVersion();
     const buildInfo = await this.race.getBuildInfo();
-    let firmwareVersion = decodeAscii(fwRaw);
     const chipHint = [sdkVersion ?? "", ...buildInfo].join(" ");
-    const looksLikeLegacyAb156x = /AB156[123]/i.test(chipHint);
+    const firmware = await this.readFirmware(fwRaw, chipHint);
+    const peer = await this.race.getPeerDestination(1800);
+    const battery = initialBattery ?? await readRoleBatteries(this.race);
+    this.chipHint = [chipHint, firmware.fotaModule ?? ""].join(" ");
+
+    const resolvedSettings: YfySettings = settings;
+
+    this.lastPeer = peer;
+    this.requiresAppleName ||= !!appleNameRaw?.length;
+    if (peer && this.requiresAppleName) {
+      // A stale partner can become primary after a role swap. A missing read
+      // is inconclusive, so only report disagreements observed on the wire.
+      for (const key of NAME_KEYS) {
+        const value = await this.race.readPeerNvkey(key, peer).catch(() => null);
+        if (!value) break;
+        const name = decodeName(value);
+        if (name) names.push(name);
+      }
+    }
+
+    return {
+      settings: resolvedSettings,
+      info: {
+        compatible: true,
+        ...firmware,
+        sdkVersion,
+        buildInfo,
+        modelNumber: decodeAscii(modelRaw),
+        bluetoothName: decodeName(btNameRaw) ?? names[0] ?? null,
+        nameMismatch: new Set(names).size > 1,
+        serial: decodeAscii(serialRaw),
+        serialLeft: decodeAscii(leftRaw),
+        serialRight: decodeAscii(rightRaw),
+        ...battery,
+        peer,
+      },
+    };
+  }
+
+  /** What runs on the earbuds, and what only depends on that. `fwRaw` is the first answer. */
+  private async readFirmware(fwRaw: Uint8Array | null, chipHint: string) {
+    let firmwareVersion = decodeAscii(fwRaw);
     let fotaCompany: string | null = null;
     let fotaModule: string | null = null;
+    const looksLikeLegacyAb156x = /AB156[123]/i.test(chipHint);
     if (!firmwareVersion || looksLikeLegacyAb156x) {
       if (!firmwareVersion) {
         firmwareVersion = await this.race.getFotaVersion1562(1500);
@@ -959,52 +1000,19 @@ export class YfyDevice {
       const mode = await this.safeReadNvkey(YFY_NVKEY.APPLE_MODE);
       if (mode) appleModeOff = !mode[0];
     }
-    const peer = await this.race.getPeerDestination(1800);
-    const battery = initialBattery ?? await readRoleBatteries(this.race);
-    this.chipHint = [chipHint, fotaModule ?? ""].join(" ");
-
-    const resolvedSettings: YfySettings = settings;
-
     this.lastFirmwareVersion = firmwareVersion;
-    this.lastPeer = peer;
-    this.requiresAppleName = /865\.10\b/.test(firmwareVersion ?? "") || !!appleNameRaw?.length;
-    if (peer && this.requiresAppleName) {
-      // A stale partner can become primary after a role swap. A missing read
-      // is inconclusive, so only report disagreements observed on the wire.
-      for (const key of NAME_KEYS) {
-        const value = await this.race.readPeerNvkey(key, peer).catch(() => null);
-        if (!value) break;
-        const name = decodeName(value);
-        if (name) names.push(name);
-      }
-    }
+    this.requiresAppleName ||= /865\.10\b/.test(firmwareVersion ?? "");
     const isUnpatched86510 = Boolean(
       firmwareVersion &&
       /865\.10\b/i.test(firmwareVersion) &&
       !/patch|ultra|arcade|pro\b/i.test(firmwareVersion),
     );
+    return { firmwareVersion, fotaCompany, fotaModule, appleModeOff, isUnpatched86510 };
+  }
 
-    return {
-      settings: resolvedSettings,
-      info: {
-        compatible: true,
-        firmwareVersion,
-        sdkVersion,
-        buildInfo,
-        modelNumber: decodeAscii(modelRaw),
-        bluetoothName: decodeName(btNameRaw) ?? names[0] ?? null,
-        nameMismatch: new Set(names).size > 1,
-        serial: decodeAscii(serialRaw),
-        serialLeft: decodeAscii(leftRaw),
-        serialRight: decodeAscii(rightRaw),
-        ...battery,
-        peer,
-        isUnpatched86510,
-        appleModeOff,
-        fotaCompany,
-        fotaModule,
-      },
-    };
+  /** The version once more, for a connection on which the first answer was lost. */
+  async readFirmwareAgain(): Promise<Partial<DeviceInfo>> {
+    return this.readFirmware(await this.safeReadNvkey(YFY_NVKEY.FW_VERSION), this.chipHint);
   }
 
   private async safeReadNvkey(nvkey: number): Promise<Uint8Array | null> {

@@ -35,6 +35,9 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.status.none": "暂时还没有适合这副耳机的 AirReps 版本",
   "fw.status.noneBody": "Studio 只提供专为你的型号制作的版本。",
   "fw.status.noneBodyMaker": "Studio 只提供专为你的型号制作的版本。厂商可能有自己的更新：请查看厂商服务器。",
+  "fw.unread.title": "Studio 未能读取耳机的型号",
+  "fw.unread.body": "Studio 通过耳机上的版本号判断型号。读不到版本号时，Studio 不推荐任何版本。",
+  "fw.unread.list": "Studio 未能读取你的耳机型号。其他型号的固件可能会损坏你的耳机，请在确定自己的型号后再选择版本。",
   "fw.status.choose": "这副耳机没有推荐版本",
   "fw.status.chooseBody": "你的型号有可用的版本。请先了解每个版本的作用再选择。",
   "fw.status.ble":
@@ -70,6 +73,8 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
 
   "fw.row.all": "适合你耳机的全部版本",
   "fw.row.allSub": "推荐版本、旧版本、官方版本和测试版本",
+  "fw.row.anyModel": "所有型号的版本",
+  "fw.row.anyModelSub": "每个版本都标明适用的型号",
   "fw.row.maker": "查询厂商服务器",
   "fw.row.makerSub": "来自 {maker} 的官方更新",
   "fw.row.file": "使用自己的文件",
@@ -81,6 +86,8 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.row.copySub": "把耳机中现有的内容保存一份副本",
   "fw.build.choose": "选择",
   "fw.build.chooseName": "选择 {name}",
+  "fw.build.chooseFor": "选择适用于 {model} 的 {name}",
+  "fw.build.community": "社区版本",
   "fw.build.details": "详情",
   "fw.build.more": "查看更多",
   "fw.build.english": "以下说明只有英文。",

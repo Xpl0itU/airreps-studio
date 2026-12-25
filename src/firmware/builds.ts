@@ -104,19 +104,23 @@ export interface BuildGroup {
   items: CommunityFirmwareEntry[];
 }
 
-/** The catalog as people read it: our pick, the way back to the maker's firmware, the rest. */
-export function groupBuilds(builds: CommunityFirmwareEntry[]): BuildGroup[] {
+/**
+ * The catalog as people read it: our pick, the way back to the maker's firmware, the rest.
+ * Without `pick` nothing is recommended, for a list with builds for several models.
+ */
+export function groupBuilds(builds: CommunityFirmwareEntry[], pick = true): BuildGroup[] {
+  const picked = (b: CommunityFirmwareEntry) => pick && b.recommended;
   const groups: BuildGroup[] = [
-    { key: "recommended", label: "firmware.recommended", items: builds.filter((b) => b.recommended) },
+    { key: "recommended", label: "firmware.recommended", items: builds.filter(picked) },
     {
       key: "official",
       label: "firmware.officialStockRevert",
-      items: builds.filter((b) => !b.recommended && b.channel === "official"),
+      items: builds.filter((b) => !picked(b) && b.channel === "official"),
     },
     {
       key: "community",
-      label: "firmware.otherCommunityMods",
-      items: builds.filter((b) => !b.recommended && b.channel !== "official" && !b.tester),
+      label: pick ? "firmware.otherCommunityMods" : "fw.build.community",
+      items: builds.filter((b) => !picked(b) && b.channel !== "official" && !b.tester),
     },
     { key: "tester", label: "firmware.testerBuilds", items: builds.filter((b) => b.tester) },
   ];
@@ -130,6 +134,8 @@ export type Recommendation =
   | { state: "newer-base"; build: CommunityFirmwareEntry }
   /** There are builds, but none the catalog recommends. */
   | { state: "choose"; build: null }
+  /** Nobody knows which model these earbuds are, so nothing can be recommended. */
+  | { state: "unread"; build: null }
   | { state: "none"; build: null };
 
 /**

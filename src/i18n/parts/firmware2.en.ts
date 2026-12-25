@@ -37,6 +37,9 @@ export const FIRMWARE2_EN = {
   "fw.status.noneBody": "Studio only offers versions made for exactly your model.",
   "fw.status.noneBodyMaker":
     "Studio only offers versions made for exactly your model. The maker may have an update of its own: check its server.",
+  "fw.unread.title": "Studio could not read which model this is",
+  "fw.unread.body": "The version on the earbuds tells Studio the model. Without it, Studio recommends nothing.",
+  "fw.unread.list": "Studio could not read which model you have. Firmware for another model can break your earbuds, so choose a version only when you are sure of yours.",
   "fw.status.choose": "No version is recommended for this pair",
   "fw.status.chooseBody": "There are builds for your model. Look at what each one does before you choose.",
   "fw.status.ble":
@@ -77,6 +80,8 @@ export const FIRMWARE2_EN = {
   // Rows on the first page, and the pages behind them
   "fw.row.all": "All versions for your pair",
   "fw.row.allSub": "Recommended, older, official and test versions",
+  "fw.row.anyModel": "Versions for all models",
+  "fw.row.anyModelSub": "Each one names the model it is for",
   "fw.row.maker": "Check the maker’s server",
   "fw.row.makerSub": "Official updates from {maker}",
   "fw.row.file": "Use my own file",
@@ -88,6 +93,8 @@ export const FIRMWARE2_EN = {
   "fw.row.copySub": "Keep a copy of what is on your earbuds now",
   "fw.build.choose": "Choose",
   "fw.build.chooseName": "Choose {name}",
+  "fw.build.chooseFor": "Choose {name} for {model}",
+  "fw.build.community": "Community versions",
   "fw.build.details": "Details",
   "fw.build.more": "Read more",
   "fw.build.english": "The notes below are in English.",

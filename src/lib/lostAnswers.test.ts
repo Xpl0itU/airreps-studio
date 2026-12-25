@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { translate } from "../i18n";
 import { BluetrumClient } from "./bluetrum";
+import { DemoTransport } from "./demo/airoha";
 import { HuilianDemoTransport } from "./demo/huilian";
 import { HrClient } from "./hr";
 import { HuilianClient, isHuilianTimeout, type HuilianEvent } from "./huilian";
 import { RaceClient } from "./race";
 import { noReply, reasonOf } from "./say";
+import { YFY_NVKEY, YfyDevice } from "./yfy";
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
@@ -47,6 +49,22 @@ describe("a request without an answer", () => {
     }
     expect(isHuilianTimeout(errors[1])).toBe(true);
     expect(isHuilianTimeout(noReply("RACE response timed out after 40ms"))).toBe(false);
+  });
+});
+
+describe("a lost answer on TigerBuilder earbuds", () => {
+  it("leaves the version out, and it can be read again on the same connection", async () => {
+    const transport = new DemoTransport("705.59-ultra");
+    const yfy = new YfyDevice(new RaceClient(transport));
+    transport.silentNvkeyReads.add(YFY_NVKEY.FW_VERSION);
+    const first = await ended(yfy.handshakeAndRead());
+    expect(first).toMatchObject({ info: { firmwareVersion: null, appleModeOff: undefined } });
+    transport.silentNvkeyReads.clear();
+    // With what else is only read for some versions.
+    expect(await ended(yfy.readFirmwareAgain())).toMatchObject({
+      firmwareVersion: expect.stringMatching(/705\.59/),
+      appleModeOff: expect.any(Boolean),
+    });
   });
 });
 
