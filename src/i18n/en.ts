@@ -862,17 +862,16 @@ export const EN = {
   "huilianFota.colOffset": "Offset",
   "huilianFota.colLength": "Length",
   "huilianFota.versionMismatch":
-    "The left and the right earbud run different versions. That is normal between the first and the second one: install the same version on the other earbud too.",
-  "huilianFota.ackPrefix": "Discretion advised:",
+    "The left and the right earbud have different versions. That is normal while only one of them is updated. Install the same version on the other earbud too.",
   "huilianFota.ackBody":
-    "I understand Huilian OTA flashing is experimental and riskier than TigerBuilder FOTA, that a wrong or interrupted .up flash can brick my earbuds, and that I must keep both buds out of the case and connect again if a second bud pass is required.",
+    "I understand that updating Huilian earbuds is experimental and riskier than updating TigerBuilder earbuds. A wrong file or an interrupted update can break my earbuds for good. I keep both earbuds out of the case, and I connect again if the second earbud still needs its update.",
 
   // Firmware: HR earbuds
   "hrFota.swappedWarn": "The names of the two files look swapped.",
   "hrFota.swapLr": "Swap left and right",
   "hrFota.checkSides": "Left and right recognized",
   "hrFota.sidesBlocked":
-    "Studio could not tell which earbud is which, so it does not install two different files. Take both out of the case and check again.",
+    "Studio could not tell which earbud is which. So it does not install two different files. Take both out of the case and check again.",
   "hrFota.chooseBothBins": "Choose a file for the left and one for the right earbud.",
   // Firmware: is the file made for these HR earbuds?
   "hrFota.boardTwoBoards":
@@ -885,33 +884,32 @@ export const EN = {
     "Studio cannot update this kind of HR earbuds yet. Reading and settings still work.",
   "hrFota.boardNeedsConfirm":
     "Not confirmed for this board. Read the warning below.",
-  "hrFota.boardConfirmedByYou":
-    "Not verified by Studio. You confirmed by typing {token}.",
-  "hrFota.boardConfirmTitle": "Studio cannot confirm this file fits your earbuds",
+  "hrFota.boardConfirmedByYou": "Studio did not verify this. You confirmed it by typing {token}.",
+  "hrFota.boardConfirmTitle": "Studio cannot confirm that this file fits your earbuds",
   "hrFota.boardOtherBoard":
-    "This is the catalog build for board {pkgBoard}, but your earbuds report {board}. These are different boards.",
+    "This version is made for board {pkgBoard}, but your earbuds report {board}. These are different boards.",
   "hrFota.boardOtherBoardUnknown":
-    "This is the catalog build for board {pkgBoard}, and your earbuds did not report which board they are.",
+    "This version is made for board {pkgBoard}. Your earbuds did not report which board they have.",
   "hrFota.boardUnlisted":
-    "This file is not a catalog build for your board ({board}), and Studio cannot read which board an HR file was built for.",
+    "Studio’s list has no such file for your board ({board}). Studio cannot read from an HR file which board it is made for.",
   "hrFota.boardNothingKnown":
-    "Your earbuds did not report a board and this file is not a catalog build, so nothing links the two.",
+    "Your earbuds did not report a board, and this file is not in Studio’s list. So nothing shows that the two belong together.",
   "hrFota.boardConfirmRisk":
-    "Firmware for another board can leave the earbuds unable to start. Continue only if you know this exact file is for this exact model, for example when recovering earbuds that a failed update left without a readable version.",
+    "Firmware for another board can leave the earbuds unable to start. Continue only if you know that this exact file is for this exact model. One example: an update failed, and the earbuds no longer report a version.",
   "hrFota.boardConfirmPrompt": "To continue anyway, type {token}",
   "hrFota.boardConfirmInputLabel": "Board confirmation",
   "hrFota.ackBody":
-    "I understand that flashing HR firmware is at my own risk. Studio will back up my name, serials & icon/EQ first, and I’ll keep both buds out of the case until reboot finishes.",
+    "I understand that installing HR firmware is at my own risk. Studio first saves the name, serial numbers, icon and EQ. I keep both earbuds out of the case until they have restarted.",
 
   // Firmware
   "firmware.officialNewerIosHint":
-    "Can’t pair this Max with a newer iPhone? The manufacturer’s 152.6.230.5 adds support for newer iOS versions. You find it under “Check the maker’s server”.",
+    "Can’t pair this Max with a newer iPhone? The maker’s version 152.6.230.5 adds support for newer iOS versions. You find it under “Check the maker’s server”.",
   "firmware.officialWipesSounds":
     "Studio doesn’t install updates on this model for now. An update erases the chimes and all other sounds on these earbuds, and Studio can’t put them back yet. Your earbuds keep working as they are.",
   "firmware.officialShownAs": "After the update, this version shows up here as {version}.",
   "firmware.unpatchedTitle": "Your version forgets the iPhone popup setting",
   "firmware.unpatchedBody":
-    "The original 865.10 switches the popup off again. The recommended version keeps it on.",
+    "The maker’s 865.10 turns the popup off again. The recommended version keeps it on.",
   "firmware.recommended": "Recommended",
   "firmware.officialStockRevert": "From the maker",
   "firmware.testerBuilds": "Experimental · testers wanted",
@@ -919,31 +917,31 @@ export const EN = {
   "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. One headset lost its button, ANC and head detection after it. A community report later traced that to the case state, which every Max update resets, and the case step fixes that. That version stays unavailable until it has been tested again on an H25 with the case step.",
+    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After it, the button, ANC and head detection stopped working on one headset. A community report later found the cause: every Max update resets the case state. Putting the headset in its Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
   "firmware.advisoryEmulationOnly":
-    "Verified in an emulator only. Not yet confirmed on real earbuds.",
+    "Only tested in a simulation on a computer. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
-    "Built before the chime fixes and not rebuilt since: its chimes start without a lead-in and play about 7 dB louder than stock.",
+    "This version is older than the fixes for the chimes. Its chimes start without a short silence and play about 7 dB louder than the original ones.",
   "firmware.advisoryPatchedFallback":
-    "The fallback if ULTRA misbehaves: popup unlock and name fix only, without the iCloud Connect pairing module.",
+    "Use this if ULTRA causes problems. It only unlocks the popup and fixes the name. It does not include iCloud Connect.",
   "firmware.advisoryChimesAndNameOnly":
-    "Contains new chimes and the default-name fix, nothing else. It does not include iCloud Connect: “ULTRA” in the version only marks a community build.",
+    "Contains new chimes and the fix for the default name, nothing else. It does not include iCloud Connect. “ULTRA” in the version only marks a community version.",
   "firmware.advisoryChimesOnly":
-    "Contains new chimes, nothing else. It does not include iCloud Connect: “ULTRA” in the version only marks a community build.",
+    "Contains new chimes, nothing else. It does not include iCloud Connect. “ULTRA” in the version only marks a community version.",
   "firmware.advisoryNameFixOnly":
-    "Contains the default-name fix, nothing else. It does not include iCloud Connect or new chimes: “ULTRA” in the version only marks a community build.",
+    "Contains the fix for the default name, nothing else. It does not include iCloud Connect or new chimes. “ULTRA” in the version only marks a community version.",
   "firmware.advisoryPreviousRelease":
-    "Previous release, kept so you can go back. The recommended build above is newer. Flashing either one resets the earbuds’ name and settings to defaults; pairing stays.",
+    "An older version, kept so that you can go back. The recommended version is newer. Installing either one resets the name and the settings of the earbuds to default. The pairing stays.",
   "firmware.advisoryTester":
-    "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
+    "Experimental: nobody has run this version on real earbuds yet. It has only been checked on a computer. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: only one or two owners have reported on real earbuds so far. The notes say what they found. Help us confirm it.",
+    "Experimental: so far only one or two owners have told us how it works on real earbuds. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
-    "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+    "Experimental: nobody has run this version on a real headset yet. It has only been checked on a computer. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
-    "Experimental: only two real headsets run this build so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
+    "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterRough":
-    "Experimental: only three real pairs run this build so far. Both of their owners saw glitches right after the update, such as buds playing out of sync, mixed-up noise modes or no connection to Studio. A reset fixed it.",
+    "Experimental: only three real pairs run this version so far. Both of their owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Good to know before you install it",
   "firmware.auditionChimes": "Listen to the chimes",
   "firmware.chooseFile": "Choose file",
@@ -959,20 +957,20 @@ export const EN = {
   "firmware.projectMismatch":
     "This file is made for another model. It cannot be installed on your earbuds.",
   "firmware.ackText":
-    "I understand that flashing firmware, and especially modded firmware, is at my own risk. I’ll keep the buds out of the case and this tab open until it finishes.",
+    "I understand that installing firmware is at my own risk, especially when the community has changed it. I keep the earbuds out of the case and this page open until the update is finished.",
   "firmware.testerAck":
-    "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
+    "I understand that this is an experimental version and that nobody has tried it on real earbuds. I want to test it.",
   "firmware.testerAckOne":
-    "I understand this is an experimental build that only a few real pairs run so far, and I want to test it.",
+    "I understand that this is an experimental version and that only a few real pairs run it so far. I want to test it.",
   "firmware.testerAckMax":
-    "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
+    "I understand that this is an experimental version, that nobody has tried it on a real headset, and that a Max can’t be recovered if the update fails. I want to test it.",
   "firmware.testerAckMaxFew":
-    "I understand this is an experimental build that only two real headsets run so far, that a Max can’t be recovered from a failed flash, and I want to test it.",
+    "I understand that this is an experimental version, that only two real headsets run it so far, and that a Max can’t be recovered if the update fails. I want to test it.",
   "firmware.testerVersionChange":
-    "Your headset runs {from}. Afterwards it shows {to} and uses that version’s default noise-cancelling tuning. There is no official {from} file to go back to, so save a copy of your own tuning first.",
+    "Your headset runs {from}. After the update it shows {to} and uses the default noise cancelling tuning of that version. There is no file from the maker to go back to {from}. So save a copy of your own tuning first.",
   "firmware.testerVersionChangeLink": "How to save it",
   "firmware.testerAckRough":
-    "I understand this is an experimental build that only three real pairs run so far, that it may need a reset or two after the update, and I want to test it.",
+    "I understand that this is an experimental version, that only three real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
@@ -983,14 +981,14 @@ export const EN = {
 
   // Firmware: why a file cannot be installed on TigerBuilder earbuds
   "firmware.projectUnknownDevice":
-    "The earbuds did not report their model, so Studio cannot tell whether this file for {project} belongs on them. See below.",
+    "The earbuds did not report their model. So Studio cannot tell whether this file for {project} belongs on them. See below.",
   "firmware.recoveryActive":
     "You confirmed that these are {project}. The earbuds did not report a model.",
   "firmware.recoveryTitle": "The earbuds did not report their model",
   "firmware.recoveryBody":
-    "Studio only flashes a package onto the model it was built for, and these earbuds did not say which model they are. That can happen after an interrupted or wrong update. This package is for {project}{model}. Models that share a chip accept each other’s packages, and the wrong one usually cannot be undone from this app.",
+    "Studio only installs a file on the model it is made for, and these earbuds did not say which model they are. That can happen after an interrupted or a wrong update. This file is for {project}{model}. Earbuds with the same chip also accept files for other models. If you install the wrong one, Studio usually cannot undo it.",
   "firmware.recoveryPrompt":
-    "Only continue if you are recovering this exact model. Type {project} to confirm:",
+    "Continue only if you are recovering this exact model. To confirm, type {project}:",
   "firmware.recoveryInputLabel": "Model code of the earbuds you are recovering",
   "firmware.gateSideSpecificLeft":
     "This file is for the left earbud only. The right one would get the wrong version. Choose a version from the list, or download the maker’s left and right pair.",
@@ -1001,20 +999,20 @@ export const EN = {
   "firmware.gateDualCupNeedsPartner":
     "The second ear cup does not answer. Both have to be connected, so that each gets its own file.",
   "firmware.gatePairNeedsPartner":
-    "There is a file for each side, but the other side does not answer. Both have to be connected, so that each gets its own file.",
-  "firmware.checkTesterVersion": "Runs {version}, the version this test build is made for",
+    "There is one file for each earbud, but the other earbud does not answer. Both have to be connected, so that each gets its own file.",
+  "firmware.checkTesterVersion": "Has {version}, the version this test build is made for",
   "firmware.gateTesterVersion":
-    "This test build only goes on earbuds that already run {version}. Install {name} first, connect again, then choose the test build once more.",
+    "This test build only goes on earbuds that already run {version}. Install {name} first and connect again. Then choose the test build once more.",
   "firmware.gateTesterVersionOnly": "This test build only goes on earbuds that already run {version}.",
   "firmware.gateTesterVersionMax":
     "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
   "firmware.gateTesterUnread":
-    "Studio could not read which version this device runs. Connect again and try again.",
+    "Studio could not read which version the earbuds run. Connect again, then choose it once more.",
   "firmware.gateWithheldBuild":
     "This version is not confirmed on real earbuds yet, so Studio does not install it. Choose another version for your model.",
   "firmware.gateBleIos":
     "An iPhone or iPad can’t update earbuds, because the connection can stop partway. Use Chrome or Edge on a computer, or Chrome on an Android phone.",
-  "firmware.checkTransport": "Connection that can carry an update",
+  "firmware.checkTransport": "The connection can carry an update",
   "firmware.transportBleIosDetail": "Not from an iPhone or iPad. Use a computer or an Android phone.",
 
   // After an update
@@ -1027,64 +1025,64 @@ export const EN = {
     "Do they still not connect, show the old name or miss a feature? Forget them in the Bluetooth settings of your phone or computer and pair them again. That resets the options you had switched on for them there, so switch them on again.",
 
   // Firmware: AirPods Max and messages
-  "firmware.toastChimeFailed": "Couldn’t play that chime",
+  "firmware.toastChimeFailed": "The chime could not be played",
   "firmware.errOfficialMissingSide":
-    "The official download is missing the left or the right file.",
-  "firmware.maxOverrideTitle": "Tester build: official {project} {version}",
-  "firmware.maxOverrideBadge": "Tester",
+    "The download from the maker lacks the left or the right file.",
+  "firmware.maxOverrideTitle": "Test build: {project} {version} from the maker",
+  "firmware.maxOverrideBadge": "Test build",
   "firmware.maxOverrideIntro":
-    "The vendor didn’t list your version ({current}) as an upgrade source for {version}, so the normal check offers nothing. {version} is the vendor’s own, unmodified build, and its changelog says it adds support for the new iOS. Studio offers it here only to testers, and only after your headset’s flash layout matches the package.",
-  "firmware.maxOverrideStep1": "1. Check the flash layout (read-only)",
+    "The maker did not list your version ({current}) for the update to {version}. So the normal check offers nothing. {version} is the maker’s own, unchanged version. Its notes say that it adds support for the new iOS. Studio offers it only to testers, and only after the memory layout of your headset matches the file.",
+  "firmware.maxOverrideStep1": "1. Check the memory layout",
   "firmware.maxOverrideStep1Body":
-    "Reads the boot configuration, the firmware header and the update partition. Nothing is written.",
-  "firmware.maxOverrideRunCheck": "Check flash layout",
-  "firmware.maxOverrideChecking": "Reading layout…",
-  "firmware.maxOverridePassed": "Layout matches the package",
-  "firmware.maxOverrideFailed": "Layout does not match: don’t flash",
-  "firmware.maxOverrideSendReport": "Send layout report",
+    "Studio reads how the memory of the headset is divided. Nothing is written.",
+  "firmware.maxOverrideRunCheck": "Check the memory layout",
+  "firmware.maxOverrideChecking": "Checking…",
+  "firmware.maxOverridePassed": "The memory layout matches the file",
+  "firmware.maxOverrideFailed": "The memory layout does not match. Do not install this file.",
+  "firmware.maxOverrideSendReport": "Send the report",
   "firmware.maxOverrideReportHint":
-    "Send the report first and give us its ID (AR-…) before you flash. The report includes this check, with no serial numbers or Bluetooth addresses.",
+    "Send the report first and give us its ID (AR-…) before you install anything. The report includes this check. It has no serial numbers or Bluetooth addresses.",
   "firmware.maxCandidatePassedHint":
     "Your headset fits this update. You don’t need to send a report or wait for an answer. Go on with step 2.",
   "firmware.maxCandidateFailedHint":
     "Don’t install this update. Send the report, so we can see what is different. It has no serial numbers or Bluetooth addresses.",
   "firmware.maxOverrideStep2": "2. Confirm",
   "firmware.maxOverrideOptIn":
-    "The vendor didn’t list my version ({current}) for this update. I understand this is a tester build, and that a Max can’t be recovered from a failed flash.",
-  "firmware.maxOverrideStep3": "3. Download the official package",
-  "firmware.maxOverrideDownload": "Download official {version}",
+    "The maker did not list my version ({current}) for this update. I understand that this is a test build, and that a Max can’t be recovered if the update fails.",
+  "firmware.maxOverrideStep3": "3. Download the maker’s file",
+  "firmware.maxOverrideDownload": "Download {version}",
   "firmware.maxOverrideCheckRunning":
-    "Wait for the iPhone identity check to finish, then check the layout.",
-  "firmware.maxCandidateTitle": "{project} {version} — iOS 27 pairing fix",
-  "firmware.maxCandidateBadge": "iOS 27 fix · layout-guarded",
+    "Wait until the iPhone check is finished. Then check the memory layout.",
+  "firmware.maxCandidateTitle": "{project} {version} with the pairing fix for iOS 27",
+  "firmware.maxCandidateBadge": "Checked before installing",
   "firmware.maxCandidateIntro":
-    "Official {version} with the vendor’s one-byte iOS 27 pairing fix (verified on 5 real H23 headsets). After flashing, choose Forget This Device on iPhone and Mac, then pair the iPhone first and the Mac second, so switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset is on {current}; Studio verifies your flash layout before anything can be flashed.",
-  "firmware.maxCandidateStep3": "3. Download the iOS 27 fix",
+    "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 5 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
+  "firmware.maxCandidateStep3": "3. Download the fix for iOS 27",
   "firmware.maxCandidateOptIn":
-    "My headset is on {current}. I understand flashing resets settings, requires Forget & Re-pair on iPhone/Mac afterwards, and an AirPods Max can’t recover from a failed flash.",
-  "firmware.maxCandidateDownload": "Download {version} (iOS 27 fix)",
-  "firmware.checkMaxLayout": "Flash layout matches {version} (tester build)",
+    "My headset runs {current}. I understand that the update resets the settings, that I then have to forget the headset on the iPhone and the Mac and pair it again, and that an AirPods Max can’t be recovered if the update fails.",
+  "firmware.maxCandidateDownload": "Download {version} with the fix",
+  "firmware.checkMaxLayout": "The memory layout matches {version} (test build)",
   "firmware.maxLayoutNeedsTester":
-    "Your version is not on the maker’s list for this file. Install it through “Update for your headset” on the Firmware page.",
+    "Your version is not on the maker’s list for this file. Install it through “Update for your headset” in Firmware.",
   "firmware.maxLayoutNeedsCheck":
-    "Run the check under “Update for your headset” on the Firmware page first.",
-  "firmware.maxLayoutCheckHeaderIdentity": "Firmware header names this headset and version",
-  "firmware.maxLayoutCheckHeaderRecords": "Partition records match the package",
-  "firmware.maxLayoutCheckExtTable": "Secondary partition table matches",
-  "firmware.maxLayoutCheckBootConfig": "Boot configuration fits every package destination",
-  "firmware.maxLayoutCheckFotaPartition": "Update partition fits the package",
+    "First run the check under “Update for your headset” in Firmware.",
+  "firmware.maxLayoutCheckHeaderIdentity": "The firmware names this headset and this version",
+  "firmware.maxLayoutCheckHeaderRecords": "The memory sections match the file",
+  "firmware.maxLayoutCheckExtTable": "The second list of memory sections matches",
+  "firmware.maxLayoutCheckBootConfig": "Every part of the file has its place",
+  "firmware.maxLayoutCheckFotaPartition": "The file fits in the memory for updates",
   "firmware.maxLayoutNeedsOptIn":
-    "Confirm the step under “Update for your headset” on the Firmware page first.",
+    "First confirm the step under “Update for your headset” in Firmware.",
   "firmware.maxLayoutReady":
-    "Layout check passed. Studio checks it again before erasing anything.",
+    "The memory layout matches. Studio checks it again before it erases anything.",
   "firmware.toastShaCopied": "SHA-256 copied",
   "firmware.errLoadHttp":
     "The version could not be downloaded (HTTP {status}). Check your internet connection and try again.",
-  "firmware.identityCheckRunningTitle": "Identity check still running",
+  "firmware.identityCheckRunningTitle": "The iPhone check is still running",
   "firmware.identityCheckRunningBody":
-    "Wait a few seconds for the iPhone identity check to finish, then start the update again.",
+    "Wait a few seconds until it is finished. Then start the update again.",
   "firmware.continueHint":
-    "What was already written is usually kept. Start the same update again and Studio continues from there if it can.",
+    "What was already written is usually kept. Start the same update again, and Studio goes on from there if it can.",
   "firmware.statusCancelled": "The update was stopped. Nothing was installed.",
   "firmware.batteryLevel": "{label} {value}",
 
@@ -1190,11 +1188,11 @@ export const EN = {
   "btFota.riskNoRollback":
     "There is no public file with the original firmware yet. A bad file cannot simply be undone.",
   "btFota.riskWriteOnly":
-    "Studio cannot read the firmware from this model, so it cannot save a copy of what you have now.",
+    "Studio cannot read the firmware from this model. So it cannot save a copy of what you have now.",
   "btFota.riskKeepLinked": "Leave both earbuds out of the case and close to this device until they restart.",
   "btFota.tooLarge": "This file is larger than 8 MB. Files for these earbuds are smaller.",
   "btFota.ack":
-    "I understand there is no public stock rollback and no firmware backup for Bluetrum, and that I flash this package at my own risk. I’ll keep both buds linked until they reboot.",
+    "I understand that there is no public file with the original Bluetrum firmware to go back to, and that Studio cannot back up the firmware I have now. I install this file at my own risk. I keep both earbuds linked until they restart.",
   "btFota.blockNoFot": "The earbuds did not answer the question about updates. Check again.",
 
   // Battery history

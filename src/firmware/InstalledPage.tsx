@@ -15,7 +15,7 @@ const VERDICT: Record<FirmwareVerificationResult["status"], { title: MessageKey;
   latest: { title: "fw.verify.latest", body: "fw.verify.latestBody", good: true },
   "outdated-community": { title: "fw.verify.older", body: "fw.verify.olderBody", good: true },
   stock: { title: "fw.verify.stock", body: "fw.verify.stockBody", good: true },
-  "tester-build": { title: "fw.verify.tester", body: "fw.verify.testerBody", good: true },
+  "tester-build": { title: "fw.verify.tester", body: "fw.verify.latestBody", good: true },
   unrecognized: { title: "fw.verify.unknown", body: "fw.verify.unknownBody", good: false },
   unsupported: { title: "fw.verify.unsupported", body: "fw.verify.unsupportedBody", good: false },
 };

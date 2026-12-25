@@ -286,16 +286,16 @@ describe("firmware update", () => {
     await stop();
     expect(await note()).toMatchObject({ state: "cut-off", side: "right", otherDone: true });
 
-    // This earbud cannot give its sound tuning away any more: that is asked before anything is sent.
+    // This earbud can no longer report its factory tuning: that is asked before anything is sent.
     await nextTap(page);
     await button(page, "Try again").click();
-    await page.getByText("The sound tuning of this earbud cannot be read").waitFor();
+    await page.getByText("The factory tuning of this earbud cannot be read").waitFor();
     expect(await button(page, "Install now").isDisabled()).toBe(true);
     await expectPlainScreen(page);
     await install(page);
     await reconnect(page, 150_000);
     await page.getByRole("heading", { name: "Update finished" }).waitFor();
-    await layer(page).getByText(/^The sound tuning in the file is in use now/).waitFor();
+    await layer(page).getByText(/^The earbud now uses the tuning in the file/).waitFor();
     expect(await note()).toBeNull();
     expect(errors).toEqual([]);
     await close();
