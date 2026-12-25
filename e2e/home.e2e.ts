@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page } from "playwright-core";
+import { COMMUNITY_FIRMWARES } from "../src/lib/models";
 import { connected, openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
 
 beforeAll(startBrowser);
@@ -7,6 +8,8 @@ afterAll(stopBrowser);
 
 const DEMOS = ["tb", "huilian", "hr", "bluetrum"] as const satisfies readonly Demo[];
 const PHONE = { width: 390, height: 844, touch: true } as const;
+
+const TESTER_BUILD = COMMUNITY_FIRMWARES.find((f) => f.tester)!.id;
 
 /** Animations change what is on screen for a moment; the tests look at the page at rest. */
 const atRest = (page: Page) =>
@@ -31,6 +34,11 @@ function problems(page: Page, phone: boolean): Promise<string[]> {
     if (document.documentElement.scrollWidth > innerWidth) found.push("the page scrolls sideways");
     const height = document.documentElement.scrollHeight;
     if (phone && height > 1700) found.push(`${height} px tall`);
+
+    // A long choice wraps, and never runs under its arrow.
+    for (const el of main.querySelectorAll(".wrap-select > span:first-child")) {
+      if (seen(el) && el.scrollWidth > el.clientWidth + 1) found.push(`"${el.textContent}" is wider than its field`);
+    }
 
     // Words of something to press have to lie inside it, in full.
     for (const el of main.querySelectorAll("button, a, [role=radio], [role=checkbox], .tile, .wrap-select")) {
@@ -72,8 +80,10 @@ const firstControl = (page: Page) =>
   });
 
 /** Opens every page of Controls in turn, the way a person does, and calls `look` on each. */
-async function eachControlsPage(page: Page, phone: boolean, look: (name: string) => Promise<void>): Promise<void> {
-  const links = page.locator(phone ? "main .list-row" : "main .side-link");
+async function eachControlsPage(page: Page, look: (name: string) => Promise<void>): Promise<void> {
+  // From 1024 px on the list stays next to the page.
+  const beside = page.viewportSize()!.width >= 1024;
+  const links = page.locator(beside ? "main .side-link" : "main .list-row");
   await links.first().waitFor();
   const count = await links.count();
   expect(count).toBeGreaterThan(1);
@@ -83,7 +93,7 @@ async function eachControlsPage(page: Page, phone: boolean, look: (name: string)
     await page.locator("main .setting-item").first().waitFor();
     await atRest(page);
     await look(new URL(page.url()).searchParams.get("section") ?? "");
-    if (phone) {
+    if (!beside) {
       await page.goBack();
       await links.first().waitFor();
       expect(page.url()).toBe(list);
@@ -97,11 +107,14 @@ const section = (page: Page, name: "Home" | "Controls") => sections(page).filter
 
 describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   describe.each([
-    [320, 700],
-    [390, 844],
-    [1440, 900],
-  ])("at %i px", (width, height) => {
-    it.each(["en-US", "zh-CN"])("are complete and in plain words in %s", { timeout: 120_000 }, async (locale) => {
+    [320, 700, ["en-US", "zh-CN"]],
+    [360, 740, ["en-US"]],
+    [390, 844, ["en-US", "zh-CN"]],
+    [768, 1024, ["en-US"]],
+    [1024, 768, ["en-US"]],
+    [1440, 900, ["en-US", "zh-CN"]],
+  ])("at %i px", (width, height, locales) => {
+    it.each(locales)("are complete and in plain words in %s", { timeout: 120_000 }, async (locale) => {
       const phone = width < 640;
       const { page, errors, close } = await openStudio({ query: `demo=${demo}`, width, height, touch: phone, locale });
       const found: Record<string, string[]> = {};
@@ -117,7 +130,7 @@ describe.each(DEMOS)("Home and Controls on %s", (demo) => {
       await page.locator("main [role=search]").waitFor();
       await atRest(page);
       await look("controls");
-      await eachControlsPage(page, phone, async (name) => {
+      await eachControlsPage(page, async (name) => {
         await look(name);
         const top = await firstControl(page);
         // Expert settings explain themselves first.
@@ -144,7 +157,7 @@ describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   it("changes nothing when a phone scrolls across a slider", { timeout: 120_000 }, async () => {
     const { page, close } = await openStudio({ demo, tab: "controls", ...PHONE });
     let sliders = 0;
-    await eachControlsPage(page, true, async (name) => {
+    await eachControlsPage(page, async (name) => {
       if (name === "hearing") {
         await page.locator("main").getByRole("switch").first().click();
         await page.locator("main input[type=range]").first().waitFor();
@@ -217,6 +230,53 @@ describe("Home and Controls", () => {
     }
   });
 
+  it("change both earbuds with one choice, and show each on its own", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/touch", ...PHONE });
+    const side = (name: string) => page.getByRole("radiogroup", { name: "Which earbud" }).getByRole("radio", { name });
+    const twice = page.getByRole("combobox", { name: "Press twice" });
+    const chosen = () => twice.evaluate((el: HTMLSelectElement) => el.selectedOptions[0].text);
+    // This pair skips forward on one side and back on the other: "Both" can't name one of them.
+    expect(await side("Left").getAttribute("aria-checked")).toBe("true");
+    const left = await chosen();
+    await side("Right").click();
+    expect(await chosen()).not.toBe(left);
+    await side("Both").click();
+    expect(await chosen()).toBe("Left and right differ");
+
+    await twice.selectOption({ label: "Play or pause" });
+    await expect.poll(chosen).toBe("Play or pause");
+    for (const name of ["Left", "Right"]) {
+      await side(name).click();
+      await expect.poll(chosen).toBe("Play or pause");
+    }
+    await close();
+  });
+
+  it("show the chosen option brighter than the others, also right after a tap", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...PHONE });
+    const mode = (name: string) => page.getByRole("radiogroup", { name: "Noise mode" }).getByRole("radio", { name });
+    const color = (name: string) => mode(name).evaluate((el) => getComputedStyle(el).color);
+    const [chosen, other] = [await color("ANC"), await color("Transparency")];
+    expect(chosen).not.toBe(other);
+    await mode("Transparency").tap();
+    await expect.poll(() => color("Transparency")).toBe(chosen);
+    await expect.poll(() => color("ANC")).toBe(other);
+    await close();
+  });
+
+  it("show setting numbers only to people who ask for them", async () => {
+    for (const on of [false, true]) {
+      const { page, close } = await openStudio({
+        demo: "tb",
+        tab: "controls/touch",
+        storage: on ? { "airreps.tech": "1" } : {},
+      });
+      await page.locator("main .setting-item").first().waitFor();
+      expect(await page.getByText(/^Settings? \d/).count() > 0).toBe(on);
+      await close();
+    }
+  });
+
   it("open the panel of a setting over the whole screen", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "controls/devices", ...PHONE });
     await page.getByRole("button", { name: "See what it looks like" }).click();
@@ -228,6 +288,95 @@ describe("Home and Controls", () => {
     await page.goBack().catch(() => {});
     await expect.poll(() => panel.count()).toBe(0);
     expect(page.url()).toContain("section=devices");
+    await close();
+  });
+});
+
+describe("The keyboard focus", () => {
+  const focused = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.activeElement!;
+      return el.getAttribute("aria-label") ?? el.textContent!.trim();
+    });
+  const press = async (page: Page, setting: string, name: string | RegExp) => {
+    const button = page.locator(setting).getByRole("button", { name });
+    await button.focus();
+    await page.keyboard.press("Enter");
+  };
+
+  it("stays in the setting when its button has nothing left to do", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls/expert" });
+    const level = '[data-control="fineLevel"]';
+    const slider = page.locator(`${level} input[type=range]`);
+    await slider.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await press(page, level, "Save");
+    await expect.poll(() => page.locator(level).getByRole("button", { name: "Save" }).isDisabled()).toBe(true);
+    await expect.poll(() => focused(page)).toBe(await slider.last().getAttribute("aria-label"));
+
+    // Pressing twice by accident must not start a test that may drop the connection.
+    await press(page, '[data-control="fitTest"]', "Start the fit test");
+    await expect.poll(() => focused(page)).toBe("Cancel");
+    await page.keyboard.press("Enter");
+    await expect.poll(() => focused(page)).toBe("Start the fit test");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("stays in the setting when its button goes away", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/touch" });
+    const strength = page.locator(".setting-item").filter({ hasText: "How hard to press" });
+    const slider = strength.locator("input[type=range]");
+    await slider.focus();
+    await page.keyboard.press("ArrowLeft");
+    const before = await strength.locator("output").innerText();
+    const back = strength.getByRole("button", { name: /Back to the standard/ });
+    // Faster than the earbuds: the right one is still being written.
+    await back.focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => back.count()).toBe(0);
+    await expect.poll(() => focused(page)).toBe(await slider.getAttribute("aria-label"));
+    expect(await strength.locator("output").innerText()).not.toBe(before);
+    await close();
+  });
+
+  it("lands on the setting that search found, and back on the page it left", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls", width: 390, height: 844 });
+    await page.getByRole("textbox", { name: "Find a setting" }).fill("siri");
+    const result = page.locator("main .list-row").filter({ hasText: "Hey Siri" });
+    await result.focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => focused(page)).toBe("Hey Siri");
+    expect(page.url()).toContain("section=calls");
+    await page.goBack();
+    await expect.poll(() => focused(page)).toContain("Calls and Siri");
+    await close();
+  });
+
+  it("goes on to what comes next when a notice is put away", async () => {
+    const { page, close } = await openStudio({
+      query: "demo=865.10",
+      storage: { "airreps.testerResult": JSON.stringify({ buildId: TESTER_BUILD, at: Date.now() }) },
+    });
+    const notices = page.locator("[data-attention]");
+    await notices.first().waitFor();
+    // One at a time; the rest is behind a button.
+    expect(await notices.count()).toBe(1);
+    await page.getByRole("button", { name: /more/ }).click();
+    expect(await notices.count()).toBe(2);
+    for (const next of ["Open Firmware", "ANC"]) {
+      await notices.first().getByRole("button", { name: "Dismiss" }).focus();
+      await page.keyboard.press("Enter");
+      await expect.poll(() => focused(page)).toBe(next);
+    }
+    expect(await notices.count()).toBe(0);
+
+    // Still put away after a look at another section.
+    await section(page, "Controls").click();
+    await page.locator("main [role=search]").waitFor();
+    await section(page, "Home").click();
+    await page.locator("main .stage").waitFor();
+    expect(await notices.count()).toBe(0);
     await close();
   });
 });
