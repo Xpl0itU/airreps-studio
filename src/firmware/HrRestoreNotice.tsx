@@ -28,7 +28,7 @@ export function HrRestoreNotice() {
         <div className="font-medium">{t("postFlashRestore.title")}</div>
         <div>
           {t(offer.fromV1 ? "postFlashRestore.savedList" : "postFlashRestore.resetList", {
-            items: items.join(t("postFlashRestore.listSep")),
+            items: items.join(t("common.listSep")),
           })}
         </div>
         <div className="flex flex-wrap items-center gap-2 pt-1">

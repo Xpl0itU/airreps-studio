@@ -64,7 +64,7 @@ describe("what the check changed on the earbuds", () => {
       expect(page(again)).toContain(wasNow);
       startCheckup(again, "taps");
       clearCheckup();
-      expect(page(again)).toContain(EN["check.undo"]);
+      expect(page(again)).toContain(EN["common.undo"]);
       // The owner chose something else since. Undo would take that away.
       expect(page(await connect(3))).not.toContain(EN["check.changedHere"]);
       const { session: other } = await demoSession("huilian");

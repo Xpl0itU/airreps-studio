@@ -96,8 +96,8 @@ export const KIND_LABEL: Record<VerdictKind, MessageKey> = {
 };
 
 function sideWords(side: Finding["side"], headset: boolean, t: Translate): { earbud: string; where: string } {
-  if (side === "left") return { earbud: t(headset ? "check.side.leftCup" : "check.side.leftEarbud"), where: t("check.side.left") };
-  if (side === "right") return { earbud: t(headset ? "check.side.rightCup" : "check.side.rightEarbud"), where: t("check.side.right") };
+  if (side === "left") return { earbud: t(headset ? "check.side.leftCup" : "common.leftEarbud"), where: t("check.side.left") };
+  if (side === "right") return { earbud: t(headset ? "check.side.rightCup" : "common.rightEarbud"), where: t("check.side.right") };
   return { earbud: "", where: t("check.side.both") };
 }
 

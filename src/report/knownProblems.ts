@@ -84,7 +84,7 @@ const IPHONE_REFUSES = {
   title: "reports2.known.refused.title",
   body: "reports2.known.refused.body",
   steps: ["reports2.known.refused.lookUp"],
-  goTo: { tab: "help", section: "iphone", label: "reports2.goTo.iphone" },
+  goTo: { tab: "help", section: "iphone", label: "help.hint.open" },
 } as const;
 
 /** The first rule that matches wins, so a sure cause stands before a likely one. */
@@ -100,7 +100,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     id: "bluetooth-off",
     title: "reports2.known.bluetoothOff.title",
     body: "reports2.known.bluetoothOff.body",
-    steps: ["reports2.known.bluetoothOff.turnOn", "reports2.known.bluetoothOff.allow"],
+    steps: ["guide.btOn", "reports2.known.bluetoothOff.allow"],
     matches: (f) => cannotConnect(f) && lastTryWas(f, ["ble-unavailable"]),
   },
   {
@@ -158,7 +158,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     id: "bridge-finds-nothing",
     title: "reports2.known.bridgeEmpty.title",
     body: "reports2.known.bridgeEmpty.body",
-    steps: ["reports2.known.bridgeEmpty.settings", "reports2.known.otherChip"],
+    steps: ["guide.bridgeNoDevicesStep", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
     matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices"], "bridge"),
   },

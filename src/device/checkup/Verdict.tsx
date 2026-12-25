@@ -48,7 +48,7 @@ const LOOK: Record<VerdictKind, { icon: IconType; tone: string }> = {
 /** The page that helps on, where the verdict sends the owner to one. */
 const NEXT: Partial<Record<FindingId, { icon: IconType; label: MessageKey; to: [TabId, string] }>> = {
   fine: { icon: Share2, label: "check.qualityCard", to: ["identity", "card"] },
-  "taps-both": { icon: SlidersHorizontal, label: "check.openControls", to: ["controls", "touch"] },
+  "taps-both": { icon: SlidersHorizontal, label: "common.openControls", to: ["controls", "touch"] },
   "drain-even": { icon: History, label: "device.battery.title", to: ["identity", "battery"] },
   "drain-uneven": { icon: History, label: "device.battery.title", to: ["identity", "battery"] },
 };
@@ -153,12 +153,12 @@ export function Verdict({
           )}
           {verdict.kind === "update" && (
             <Button variant="primary" icon={Download} onClick={() => setTab("firmware")}>
-              {t("check.openFirmware")}
+              {t("common.openFirmware")}
             </Button>
           )}
           {verdict.kind === "care" && (
             <Button variant="primary" icon={RotateCcw} onClick={onRestart}>
-              {t("check.again")}
+              {t("common.checkAgain")}
             </Button>
           )}
           {next && (
@@ -168,7 +168,7 @@ export function Verdict({
           )}
           {verdict.kind === "unsure" && (
             <Button icon={RotateCcw} onClick={onRestart}>
-              {t("check.again")}
+              {t("common.checkAgain")}
             </Button>
           )}
           {fixed && !solved && (
@@ -182,7 +182,7 @@ export function Verdict({
           {early && !fixed && <Button onClick={goOn}>{t("check.goOn")}</Button>}
           {justNow && (
             <Button variant="ghost" icon={Undo2} loading={pending.check} onClick={() => void putBack(justNow)}>
-              {t("check.undo")}
+              {t("common.undo")}
             </Button>
           )}
         </div>

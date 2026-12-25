@@ -165,7 +165,7 @@ function Verdict({
   repairDisabled: boolean;
   onEnableAppleMode: () => void;
 }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const techNames = useTechNames();
   const partnerChecked = result.partnerStatus === "checked";
   const buds: Array<[string, BudIdentity | null]> = [
@@ -187,7 +187,7 @@ function Verdict({
       findings.push(
         t("identity.check.budMissing", {
           bud: label,
-          list: bud.missing.map(recordName).join(locale === "zh" ? "、" : ", "),
+          list: bud.missing.map(recordName).join(t("common.listSep")),
         }),
       );
     }
@@ -195,7 +195,7 @@ function Verdict({
       findings.push(
         t("identity.check.budTooLong", {
           bud: label,
-          list: bud.tooLong.map(recordName).join(locale === "zh" ? "、" : ", "),
+          list: bud.tooLong.map(recordName).join(t("common.listSep")),
         }),
       );
     }
@@ -595,7 +595,7 @@ export function IPhoneIdentityCard({
             disabled={busy}
             onClick={() => void run()}
           >
-            {t(result ? "identity.check.rerun" : "identity.check.run")}
+            {t(result ? "common.checkAgain" : "identity.check.run")}
           </Button>
           <span className="text-[13px] text-ink-3 max-sm:order-first">{t("identity.check.hint")}</span>
         </div>

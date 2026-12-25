@@ -103,7 +103,7 @@ describe("Check my earbuds", () => {
     // What was tested tells both values, not only the one from before.
     const wasNow = fill(EN["check.v.changed"], { was: EN["check.v.on"], now: EN["check.v.off"] });
     await page.getByText(wasNow, { exact: true }).waitFor();
-    await press(button(page, "check.undo"));
+    await press(button(page, "common.undo"));
     await verdict(page, "check.f.inEar");
     // A setting is nothing to bother a seller with.
     expect(await page.getByText(EN["check.card.title"], { exact: true }).count()).toBe(0);
@@ -119,7 +119,7 @@ describe("Check my earbuds", () => {
     await answer(page, "check.q.output", "check.a.outputYes");
     await answer(page, "check.q.seal", "check.a.sealSame");
     await verdict(page, "check.f.firmwareOld");
-    await press(button(page, "check.openFirmware"));
+    await press(button(page, "common.openFirmware"));
     await expect.poll(() => page.url(), until).toContain("tab=firmware");
     // The verdict is still there after a look at Firmware.
     await page.goBack();
@@ -137,7 +137,7 @@ describe("Check my earbuds", () => {
     await answer(page, "check.q.swap", "check.a.louderRightEar");
     await answer(page, "check.q.phoneBalance", "check.a.sliderMiddle");
     await answer(page, "check.q.clean", "check.a.same");
-    await verdict(page, "check.f.quiet", { earbud: EN["check.side.rightEarbud"] });
+    await verdict(page, "check.f.quiet", { earbud: EN["common.rightEarbud"] });
     const picture = page.locator("img[src^='blob:']");
     await picture.waitFor();
     const text = await drawn();
@@ -163,13 +163,13 @@ describe("Check my earbuds", () => {
     const changed = page.locator("section").filter({ has: page.getByRole("heading", { name: EN["check.changedHere"] }) });
     await changed.getByText(EN["check.t.talking"], { exact: true }).waitFor();
     // A new check does not forget it.
-    await press(button(page, "check.again"));
+    await press(button(page, "common.checkAgain"));
     await answer(page, "check.q.drops", "check.a.dropQuieter");
     await verdict(page, "check.f.dropsOther");
-    await press(changed.getByRole("button", { name: EN["check.undo"] }));
+    await press(changed.getByRole("button", { name: EN["common.undo"] }));
     await expect.poll(() => changed.count(), until).toBe(0);
     // The setting itself is back, not only the list.
-    await press(button(page, "check.again"));
+    await press(button(page, "common.checkAgain"));
     await answer(page, "check.q.drops", "check.a.dropQuieter");
     await verdict(page, "check.f.talking");
     await close();
@@ -229,7 +229,7 @@ describe("Check my earbuds", () => {
     await page.waitForTimeout(700);
     await verdict(page, "check.fixedTitle");
     expect(await page.getByText(EN["check.solvedBody"], { exact: true }).count()).toBe(0);
-    await button(page, "check.undo").waitFor();
+    await button(page, "common.undo").waitFor();
     await close();
   });
 
@@ -349,14 +349,14 @@ describe("Serial numbers of HR earbuds", () => {
     const { page, close } = await openStudio({ demo: "hr", tab: "identity/serial" });
     const field = (key: MessageKey) => page.getByRole("textbox", { name: EN[key], exact: true });
     await field("common.case").fill("CASE000001");
-    await field("device.serial.left").fill("LEFT000001");
-    await field("device.serial.right").fill("RIGHT00001");
-    await field("device.serial.left").press("Enter");
+    await field("common.leftEarbud").fill("LEFT000001");
+    await field("common.rightEarbud").fill("RIGHT00001");
+    await field("common.leftEarbud").press("Enter");
     // Case and right are not written yet, and not lost either.
     await expect.poll(async () => [
       await field("common.case").inputValue(),
-      await field("device.serial.left").inputValue(),
-      await field("device.serial.right").inputValue(),
+      await field("common.leftEarbud").inputValue(),
+      await field("common.rightEarbud").inputValue(),
     ], until).toEqual(["CASE000001", "LEFT000001", "RIGHT00001"]);
     await close();
   });

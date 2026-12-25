@@ -54,7 +54,7 @@ function Problem({ text, onRetry, onBack }: { text: string; onRetry: () => void;
       </div>
       <div className="flex flex-wrap gap-2.5">
         <Button variant="primary" onClick={onRetry}>
-          {t("fw.fail.again")}
+          {t("common.tryAgain")}
         </Button>
         <Button onClick={onBack}>{t("fw.ready.otherVersion")}</Button>
       </div>
@@ -162,7 +162,7 @@ function Ready({
             disabled={fotaLock}
             onClick={() => flasher.recheck?.()}
           >
-            {t(flasher.rechecking ? "common.checking" : askNow ? "fw.ready.checkNow" : "fw.ready.checkAgain")}
+            {t(flasher.rechecking ? "common.checking" : askNow ? "fw.ready.checkNow" : "common.checkAgain")}
           </Button>
         ) : (
           <Button

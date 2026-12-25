@@ -129,7 +129,7 @@ export function RunView({ run }: { run: Run }) {
       <SheetFooter>
         {busy ? (
           <Button className={wide} disabled={run.state === "stopping"} onClick={stopRun}>
-            {t(run.state === "stopping" ? "setups.stopping" : "setups.stop")}
+            {t(run.state === "stopping" ? "setups.stopping" : "common.stop")}
           </Button>
         ) : (
           <div className="grid gap-2 sm:grid-flow-col sm:auto-cols-fr">
@@ -137,7 +137,7 @@ export function RunView({ run }: { run: Run }) {
               <>
                 {failed && (
                   <Button variant="primary" className={wide} onClick={() => void resume(earbuds, "again")}>
-                    {t("setups.again")}
+                    {t("common.tryAgain")}
                   </Button>
                 )}
                 {waits && (
@@ -147,14 +147,14 @@ export function RunView({ run }: { run: Run }) {
                 )}
                 {back && (run.undoes === null || undoAgain) && (
                   <Button icon={Undo2} className={wide} onClick={() => void undo(earbuds, back)}>
-                    {t(undoAgain ? "setups.again" : "common.undo")}
+                    {t(undoAgain ? "common.tryAgain" : "common.undo")}
                   </Button>
                 )}
               </>
             )}
             {(!failed || gone) && (
               <Button variant={waits && !gone ? "secondary" : "primary"} className={wide} onClick={closeSetup}>
-                {t("setups.finish")}
+                {t("common.done")}
               </Button>
             )}
           </div>

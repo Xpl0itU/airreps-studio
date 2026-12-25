@@ -3,7 +3,6 @@ import type { REPORT_EN } from "./report.en";
 export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.open": "反馈问题",
   "report.reportThis": "反馈这个问题",
-  "report.title": "反馈问题",
 
   "report.categoryLabel": "是哪一类问题？",
   "report.cat.connect": "连接不上",
@@ -62,7 +61,6 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.previewShow": "查看将要发送的全部内容",
   "report.previewHide": "隐藏详情",
   "report.previewAria": "将要发送的完整反馈",
-  "report.previewCopy": "复制",
 
   "report.screenshotLabel": "截图或照片",
   "report.screenshotHint": "发送之前，会去除位置和相机信息。",
@@ -74,7 +72,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.dumpHint":
     "更新出问题时，这很有帮助。你发送反馈时，Studio 会读取耳机存储空间最前面的 {size}。这大约需要 20 秒，不会更改任何内容。其中不含序列号或设置。",
   "report.dumpLocked": "更新进行时无法使用。",
-  "report.dumpFailedNote": "无法读取启动数据（{error}）。反馈已发送，但不含该数据。",
+  "report.dumpFailedNote": "无法读取启动数据。反馈已发送，但不含该数据。",
 
   "report.privacy": "只有 AirReps Studio 的维护者能看到你的反馈。它会私密保存，并在 {days} 天后删除。",
 
@@ -88,10 +86,8 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.sentBody": "谢谢。在 AirReps Discord 或 r/AirReps 提到这个编号，我们就能马上找到你的反馈。",
   "report.idLabel": "你的反馈编号",
   "report.copyId": "复制编号",
-  "report.idCopied": "已复制",
   "report.sentNoReply": "只有你留了用户名，我们才能给你发私信。我们可能会在那里联系你。",
   "report.sentKept": "私密保存 {days} 天",
-  "report.done": "完成",
   "report.another": "再反馈一个问题",
 
   "report.failedTitle": "反馈没有发送",
@@ -102,7 +98,6 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.failed.rejected": "反馈服务器没有接受它。",
   "report.failed.server": "反馈服务器出现了问题。",
   "report.failedKept": "你输入的内容都还在。请重试，或复制反馈，发到 AirReps Discord 或 r/AirReps。副本不含你的联系方式。",
-  "report.retry": "重试",
   "report.copyReport": "复制反馈",
   "report.reportCopied": "反馈已复制",
   "report.downloadReport": "下载反馈",

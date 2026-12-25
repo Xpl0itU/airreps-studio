@@ -14,8 +14,6 @@ export const DEVICE_EN = {
   "device.serial.saveAll": "Save all changes",
   "device.serial.notSaved": "Not saved yet",
   "device.serial.empty": "Type a serial number first.",
-  "device.serial.left": "Left earbud",
-  "device.serial.right": "Right earbud",
   "device.serial.fixedTitle": "Set by the factory",
   "device.serial.fixedBody":
     "Each earbud also has a number of its own. Studio can read it, but not change it.",
@@ -153,7 +151,6 @@ export const DEVICE_EN = {
   "qc.serialTitle": "Show the full serial number",
   "qc.serialHelp": "Only for a private chat with your seller. Anyone who sees it can copy it.",
   "qc.footer": "Read from the earbuds on {date}",
-  "qc.footerDemo": "Demo data, no real earbuds · {date}",
 
   // Test sounds
   "testSound.title": "Test sounds",
@@ -194,7 +191,6 @@ export const DEVICE_EN = {
   "check.skip": "Skip",
   "check.end": "End check",
   "check.playSound": "Play the sound",
-  "check.stopSound": "Stop",
   "check.playFirst": "Play the sound first, then answer.",
   "check.linkLostKept":
     "This can end the connection to Studio. If it does, connect again and open this check. It goes on right here.",
@@ -344,8 +340,6 @@ export const DEVICE_EN = {
   "check.side.left": "left",
   "check.side.right": "right",
   "check.side.both": "left and right",
-  "check.side.leftEarbud": "Left earbud",
-  "check.side.rightEarbud": "Right earbud",
   "check.side.leftCup": "Left side",
   "check.side.rightCup": "Right side",
   "check.f.spatial": "Spatial audio is set to Fixed",
@@ -471,7 +465,6 @@ export const DEVICE_EN = {
 
   // After the verdict
   "check.fix": "Fix it",
-  "check.undo": "Undo",
   "check.changedHere": "Changed while checking",
   "check.qualityCard": "Make a quality card",
   "check.fixedTitle": "Done, the setting is changed",
@@ -480,9 +473,6 @@ export const DEVICE_EN = {
   "check.solvedNo": "No, keep checking",
   "check.solvedBody": "Good. The new setting stays on the earbuds.",
   "check.goOn": "It is something else, keep checking",
-  "check.openFirmware": "Open Firmware",
-  "check.openControls": "Open Controls",
-  "check.again": "Check again",
   "check.also": "Also noticed",
   "check.tested": "What was tested",
   "check.testedHelp": "Studio marks what it read from the earbuds and what you answered.",

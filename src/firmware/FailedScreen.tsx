@@ -109,7 +109,7 @@ export function FailedScreen({
           </Button>
         ) : goOn ? (
           <Button variant="primary" size="lg" className="w-full" onClick={aftermath === "unknown" ? onStatus : onAgain}>
-            {t(aftermath === "unknown" ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "fw.fail.again")}
+            {t(aftermath === "unknown" ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "common.tryAgain")}
           </Button>
         ) : (
           <Button
@@ -120,7 +120,7 @@ export function FailedScreen({
             loading={connecting}
             onClick={() => void reconnect()}
           >
-            {t(connecting ? "common.connecting" : "fw.restart.connect")}
+            {t(connecting ? "common.connecting" : "common.connectAgain")}
           </Button>
         )}
         {connected && sameSide && (

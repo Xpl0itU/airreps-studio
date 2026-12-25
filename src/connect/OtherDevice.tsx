@@ -14,8 +14,8 @@ export function OtherDevice() {
       <p className="text-[13px] leading-relaxed text-ink-2">{t("connect2.handoffBody")}</p>
       <CopyableValue
         value={link}
-        copyLabel={t("connect2.handoffCopy")}
-        copiedLabel={t("connect2.handoffCopied")}
+        copyLabel={t("common.copyLink")}
+        copiedLabel={t("common.linkCopied")}
       />
       {canShare && (
         <Button
@@ -26,7 +26,7 @@ export function OtherDevice() {
           // Closing the share sheet rejects too, and the address is there to copy.
           onClick={() => void navigator.share({ url: link }).catch(() => {})}
         >
-          {t("connect2.handoffShare")}
+          {t("sound.shareLink")}
         </Button>
       )}
     </>

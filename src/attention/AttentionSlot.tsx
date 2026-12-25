@@ -70,7 +70,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
   const run = useFlashRun();
   const news = useNewsForPair();
   const { session, view } = facts;
-  const openFirmware = { label: t("home.attention.openFirmware"), run: () => setTab("firmware") };
+  const openFirmware = { label: t("common.openFirmware"), run: () => setTab("firmware") };
   switch (id) {
     case "updateWaits": {
       if (!run) return null;

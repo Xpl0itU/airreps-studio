@@ -248,7 +248,7 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
 
   const playButton = (
     <Button variant="ghost" icon={playing ? Pause : Play} className="!h-11" onClick={togglePlay}>
-      {t(playing ? "sound.stop" : "sound.listen")}
+      {t(playing ? "common.stop" : "sound.listen")}
     </Button>
   );
 
@@ -347,7 +347,7 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
             }}
           />
           <Button icon={FileAudio} className="!h-11" onClick={() => fileRef.current?.click()}>
-            {t("sound.chooseFile")}
+            {t("common.chooseFile")}
           </Button>
           <span className="min-w-0 flex-1 text-[13px] text-ink-3 wrap-anywhere">{fileName ?? t("sound.find.noFile")}</span>
         </div>

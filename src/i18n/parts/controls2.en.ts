@@ -23,7 +23,6 @@ export const CONTROLS2_EN = {
   "controls2.hearing.separateHelp": "Changes the loudness, tone and background noise for one ear at a time.",
   "controls2.hearing.separateOffHelp":
     "If you turn this off, the second earbud gets the same tone, background noise and conversation boost as the main one.",
-  "controls2.stop": "Stop",
   "controls2.percent": "{value}%",
   "controls2.weaker": "Weaker",
   "controls2.stronger": "Stronger",

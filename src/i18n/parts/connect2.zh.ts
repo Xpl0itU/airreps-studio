@@ -1,7 +1,6 @@
 import type { CONNECT2_EN } from "./connect2.en";
 
 export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
-  "connect2.connectAgain": "重新连接",
   "connect2.otherEarbuds": "使用其他耳机",
   "connect2.allTips": "全部提示",
   "connect2.otherWays": "其他连接方式",
@@ -31,7 +30,6 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.stageAllow": "浏览器询问这台设备上的其他应用时，请点按“允许”。",
   "connect2.stageWaking": "正在唤醒耳机。这可能需要半分钟。",
   "connect2.stageIosSlow": "仍在尝试。请把两只耳机放在充电盒中，并保持盒盖打开。",
-  "connect2.cancel": "取消",
 
   "connect2.toastConnected": "已连接 {name}",
   "connect2.toastBack": "{name} 已重新连接",
@@ -50,11 +48,9 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.reconnectingHead": "正在重新连接 {name}",
   "connect2.gaveUp": "Studio 没能重新连接 {name}。请将两只耳机从充电盒中取出，然后点按“重新连接”。",
   "connect2.gaveUpHeadset": "Studio 没能重新连接 {name}。请确认头戴耳机已开机并在你身边，然后点按“重新连接”。",
-  "connect2.stop": "停止",
   "connect2.stopReconnecting": "停止重新连接",
   "connect2.disconnectLocked": "现在断开连接会使更新中途停止。请先取消更新。",
 
-  "connect2.stepOf": "第 {n} 步，共 {total} 步",
   "connect2.doneAgain": "完成，重新连接",
   "connect2.next": "这一步已经做过",
   "connect2.previous": "上一步",
@@ -85,9 +81,6 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.startOver": "重新走一遍这些步骤",
   "connect2.handoffTitle": "换一台设备",
   "connect2.handoffBody": "电脑上的 Chrome 或 Edge，或安卓手机上的 Chrome，最为可靠。请把链接发送到那里。",
-  "connect2.handoffShare": "分享链接",
-  "connect2.handoffCopy": "复制链接",
-  "connect2.handoffCopied": "链接已复制",
 
   "connect2.tPair": "在蓝牙设置中连接耳机",
   "connect2.tRepair": "忽略耳机后重新配对",
@@ -142,7 +135,6 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.bridgeBlockedStep3": "回到这里，重新加载本页。",
   "connect2.bridgeNoBtTitle": "Bridge 无法使用蓝牙",
   "connect2.bridgeNoBtSummary": "Bridge 正在运行，但蓝牙已关闭，或 macOS 不允许“终端”使用蓝牙。",
-  "connect2.macBtOn": "确认蓝牙已打开。",
   "connect2.macBtTerminal": "打开“系统设置 → 隐私与安全性 → 蓝牙”，为“终端”打开开关。",
   "connect2.bridgeOtherChannel": "你的耳机有多个蓝牙通道。这一个没有成功，请让 Studio 尝试下一个。",
 

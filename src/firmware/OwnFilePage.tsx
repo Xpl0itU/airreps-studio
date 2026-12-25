@@ -38,13 +38,13 @@ function SideSlot({ slots, side, disabled }: { slots: HrFlasher["slots"]; side: 
   return (
     <div className="flex items-center gap-3 rounded-xl border border-line bg-well p-3.5">
       <div className="min-w-0 flex-1">
-        <div className="text-[14px] font-medium">{t(side === "left" ? "fw.file.left" : "fw.file.right")}</div>
+        <div className="text-[14px] font-medium">{t(side === "left" ? "common.leftEarbud" : "common.rightEarbud")}</div>
         <div className="mt-0.5 text-[13px] [overflow-wrap:anywhere] text-ink-3">
           {bin ? `${bin.file.name} · ${formatBytes(bin.file.size)}` : t("fw.file.none")}
         </div>
       </div>
       <Button className="flex-none" disabled={disabled} onClick={() => input.current?.click()}>
-        {t("firmware.chooseFile")}
+        {t("common.chooseFile")}
       </Button>
       <FileInput accept=".bin,application/octet-stream" input={input} onFiles={([f]) => void slots.load(side, f)} />
     </div>
@@ -129,7 +129,7 @@ export function OwnFilePage({ flasher, hr, onReady }: { flasher: Flasher; hr: Hr
           <FileUp size={24} aria-hidden className="text-ink-3" />
           <p className="max-w-[42ch] text-[14px] leading-relaxed text-ink-2">{t("fw.file.drop", { kind })}</p>
           <Button variant="primary" loading={loading !== null} disabled={fotaLock} onClick={() => input.current?.click()}>
-            {t(loading ? "fw.file.reading" : "firmware.chooseFile")}
+            {t(loading ? "fw.file.reading" : "common.chooseFile")}
           </Button>
           <FileInput accept={files.accept} multiple={files.leftAndRight} input={input} onFiles={(f) => void load(f)} />
         </div>

@@ -38,7 +38,7 @@ describe("Huilian earbuds that don't say whether they have an equalizer", () => 
     for (const locale of LOCALES) {
       const html = page(locale, session);
       expect(html).toContain(MESSAGES[locale]["sound.curveUnclear"]);
-      expect(html).toMatch(new RegExp(`<button type="button"[^>]*>(<svg.*?</svg>)?${MESSAGES[locale]["sound.checkAgain"]}`));
+      expect(html).toMatch(new RegExp(`<button type="button"[^>]*>(<svg.*?</svg>)?${MESSAGES[locale]["common.checkAgain"]}`));
       expect(html).not.toContain(MESSAGES[locale]["sound.noCurveHuilian"]);
     }
   });
@@ -51,7 +51,7 @@ describe("Huilian earbuds that don't say whether they have an equalizer", () => 
     for (const locale of LOCALES) {
       const html = page(locale, session);
       expect(html).toContain(MESSAGES[locale]["sound.noCurveHuilian"]);
-      expect(html).not.toContain(MESSAGES[locale]["sound.checkAgain"]);
+      expect(html).not.toContain(MESSAGES[locale]["common.checkAgain"]);
       // Their results could never reach these earbuds.
       expect(html).not.toContain(MESSAGES[locale]["sound.find.title"]);
       expect(html).not.toContain(MESSAGES[locale]["sound.hearing.title"]);
@@ -77,7 +77,7 @@ describe("a list of sounds that can't be read", () => {
     for (const locale of LOCALES) {
       const html = page(locale, session);
       expect(html).toContain(MESSAGES[locale]["sound.listUnread"]);
-      expect(html).toContain(MESSAGES[locale]["sound.checkAgain"]);
+      expect(html).toContain(MESSAGES[locale]["common.checkAgain"]);
       expect(html).not.toContain(`>${MESSAGES[locale]["sound.empty"]}<`);
     }
   });

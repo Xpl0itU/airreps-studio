@@ -1,8 +1,6 @@
 /** The Firmware section: choosing a version, the update itself, and what comes after it. */
 export const FIRMWARE2_EN = {
   "fw.continue": "Continue",
-  "fw.side.left": "Left earbud",
-  "fw.side.right": "Right earbud",
 
   // First page
   "fw.status.now": "Now on your earbuds",
@@ -123,7 +121,6 @@ export const FIRMWARE2_EN = {
   "fw.server.cannot":
     "Your earbuds did not report what the server of {maker} needs to know. Connect again and try again.",
   "fw.server.ask": "Check for updates",
-  "fw.server.askAgain": "Check again",
   "fw.server.newer": "The maker has a newer version",
   "fw.server.same": "You have the maker’s latest version",
   "fw.server.other": "The maker offers this version",
@@ -137,14 +134,11 @@ export const FIRMWARE2_EN = {
   "fw.file.howMany": "Number of files",
   "fw.file.one": "One file for both",
   "fw.file.two": "One file for each earbud",
-  "fw.file.left": "Left earbud",
-  "fw.file.right": "Right earbud",
   "fw.file.none": "No file chosen",
   "fw.file.name": "File",
 
   "fw.verify.intro": "Studio reads from the earbuds and compares. Nothing is changed.",
   "fw.verify.start": "Check now",
-  "fw.verify.again": "Check again",
   "fw.verify.running": "Reading from your earbuds. This takes a moment.",
   "fw.verify.latest": "This is {name}, the recommended version",
   "fw.verify.latestBody": "Your earbuds hold exactly this version.",
@@ -171,7 +165,6 @@ export const FIRMWARE2_EN = {
   "fw.copy.layout": "Save only the memory layout",
   "fw.copy.running": "Reading from your earbuds",
   "fw.copy.keepOut": "Leave both earbuds out of the case and keep this page open.",
-  "fw.copy.stop": "Stop",
   "fw.copy.stopped": "You stopped it. No file was saved.",
   "fw.copy.done": "Saved as {file} ({size}).",
 
@@ -180,7 +173,6 @@ export const FIRMWARE2_EN = {
   "fw.ready.titleFile": "Install a version",
   "fw.ready.loading": "Getting the file…",
   "fw.ready.install": "Install now",
-  "fw.ready.checkAgain": "Check again",
   "fw.ready.checkNow": "Check my earbuds",
   "fw.ready.otherVersion": "Choose another version",
   "fw.ready.waiting": "Studio is still checking.",
@@ -307,10 +299,8 @@ export const FIRMWARE2_EN = {
   "fw.restart.caseIn": "Put both earbuds in the case and close the lid for 5 seconds.",
   "fw.restart.caseOut": "Take them out again.",
   "fw.restart.thenConnect": "Connect again.",
-  "fw.restart.connect": "Connect again",
   "fw.restart.stuck": "Get help with connecting",
   "fw.restart.later": "I will do this later",
-  "fw.restart.helpStep": "Step {n} of {total}",
   "fw.restart.helpNext": "That did not help",
   "fw.restart.helpOut":
     "Leave both earbuds out of the case for half a minute, close together. Then connect again.",
@@ -361,7 +351,6 @@ export const FIRMWARE2_EN = {
   "fw.receipt.putNameBack": "Put my name back",
   "fw.receipt.putSettingsBack": "Put my settings back",
   "fw.receipt.keep": "Keep the defaults",
-  "fw.receipt.done": "Done",
 
   // One earbud after the other
   "fw.second.title": "One earbud is done",
@@ -391,7 +380,6 @@ export const FIRMWARE2_EN = {
   "fw.fail.incomplete": "The update is not complete. The new version is not installed.",
   "fw.fail.askVersion": "Studio cannot tell whether the new version was installed. Your earbuds can say which version they run.",
   "fw.fail.nowReports": "Your earbuds now report {version}.",
-  "fw.fail.again": "Try again",
   "fw.fail.anyway": "Update this earbud again",
   "fw.fail.showVersion": "Show the version",
   "fw.fail.sameSide": "This is the same earbud again",

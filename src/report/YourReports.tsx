@@ -107,7 +107,7 @@ function RemovedItem({ id, onUndo }: { id: string; onUndo: () => void }) {
     <li className="report-mine flex items-center justify-between gap-3 !py-1.5 text-[13.5px] text-ink-2">
       <span id={textId}>{t("reports2.mine.removed", { id })}</span>
       <button ref={undoRef} type="button" className="report-link flex-none" aria-describedby={textId} onClick={onUndo}>
-        <Undo2 size={15} aria-hidden className="rtl:-scale-x-100" /> {t("reports2.mine.undo")}
+        <Undo2 size={15} aria-hidden className="rtl:-scale-x-100" /> {t("common.undo")}
       </button>
     </li>
   );

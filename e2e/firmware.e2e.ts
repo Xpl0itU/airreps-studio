@@ -324,7 +324,7 @@ describe("firmware update", () => {
     await button(page, text["fw.server.ask"]).click();
     await button(page, text["fw.server.get"]).click();
     await page.getByText(text["flash.online.unreachable"]).waitFor();
-    await button(page, text["fw.fail.again"]).waitFor();
+    await button(page, text["common.tryAgain"]).waitFor();
     expect(await page.locator("main").innerText()).not.toMatch(/Failed to fetch|HTTP|Error/);
     // It is about that file only.
     await page.goBack();

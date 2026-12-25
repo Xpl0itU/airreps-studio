@@ -14,7 +14,6 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.goal.tapsSub": "按、长按或滑动，左右分开设置",
   "help.goal.update": "更新耳机",
   "help.goal.updateSub": "看看哪些更新适合你的耳机",
-  "help.goal.broken": "耳机出了问题",
   "help.goal.brokenSub": "一侧声音小、有底噪、缺少功能",
 
   // 等待连接时的提示
@@ -30,7 +29,6 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.note.trySounds": "先看看有哪些声音",
   "help.note.browse": "先看看所有更新",
   "help.share.computer": "把本页发送到我的电脑",
-  "help.share.copied": "链接已复制",
   "help.share.copiedBody": "请粘贴到需要的地方。",
   "help.share.failed": "无法复制链接",
   "help.share.failedBody": "请从这里手动复制：{link}",
@@ -127,7 +125,6 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.badge.test": "测试版",
   "help.badge.maker": "厂商的更新",
   "help.badge.recommended": "推荐",
-  "help.badge.experimental": "实验版",
   "help.badge.held": "暂不提供",
 
   "help.fact.popup": "并不是每副头戴耳机都恢复了 iPhone 弹窗。",
@@ -142,7 +139,6 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.next.connect": "连接并检查你的耳机",
   "help.next.connectBody": "Studio 会从耳机读取准确的版本，只提供适合它们的更新。",
   "help.next.computerBody": "iPhone 拒绝这副耳机？在电脑或安卓手机上，Studio 仍然可以连接，并读取准确的版本。",
-  "help.next.firmware": "打开“固件”",
   "help.next.firmwareBody": "你可以在那里找到适合这副耳机的版本，以及开始前需要知道的一切。",
   "help.next.identity": "iPhone 显示“未知”？检查一下",
   "help.next.after": "更新之后",
@@ -259,13 +255,10 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   "help.do.check": "查询我的耳机",
   "help.do.which": "找出我的型号",
-  "help.do.firmware": "打开“固件”",
-  "help.do.controls": "打开“控制”",
   "help.do.sound": "打开“声音”",
   "help.do.iphoneCheck": "打开 iPhone 检查",
   "help.do.battery": "打开电量记录",
   "help.do.soundCheck": "开始检查",
   "help.do.connectHelp": "查看后续步骤",
   "help.do.problems": "查找原因",
-  "help.do.report": "反馈问题",
 };

@@ -15,8 +15,8 @@ export interface SentReport {
   remembered: boolean;
   /** Files the server had no room for. */
   dropped: AttachmentKind[];
-  /** Why the start-up data could not be read from the earbuds, when that failed. */
-  dumpError: string | null;
+  /** The start-up data could not be read from the earbuds. The report itself says why. */
+  dumpFailed: boolean;
 }
 
 const DROPPED: Record<AttachmentKind, MessageKey> = {
@@ -48,7 +48,7 @@ export function SentView({
   };
   const warnings = [
     ...sent.dropped.map((kind) => t(DROPPED[kind])),
-    ...(sent.dumpError ? [t("report.dumpFailedNote", { error: sent.dumpError.slice(0, 120) })] : []),
+    ...(sent.dumpFailed ? [t("report.dumpFailedNote")] : []),
   ];
 
   return (
@@ -69,7 +69,7 @@ export function SentView({
               </output>
               <button ref={copyRef} type="button" className="btn btn-primary" onClick={() => void copyId()}>
                 {copied ? <Check size={16} /> : <Copy size={16} />}
-                {copied ? t("report.idCopied") : t("report.copyId")}
+                {copied ? t("common.copied") : t("report.copyId")}
               </button>
             </div>
           </div>
@@ -94,7 +94,7 @@ export function SentView({
         <Button variant="ghost" onClick={onAnother}>
           {t("report.another")}
         </Button>
-        <Button onClick={onClose}>{t("report.done")}</Button>
+        <Button onClick={onClose}>{t("common.done")}</Button>
       </div>
     </>
   );

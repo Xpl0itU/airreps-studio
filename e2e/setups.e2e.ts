@@ -263,7 +263,7 @@ describe("a setup", () => {
     await page.getByRole("button", { name: /^Office/ }).waitFor();
 
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await menu("Share link")();
+    await menu("Share the link")();
     await page.getByText("Link copied").waitFor();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(link).toMatch(/#setup=1\.[\w-]+$/);
@@ -431,7 +431,7 @@ describe("a setup link", () => {
     await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
     await says(page, why);
     expect(await sheet(page).getByRole("button", { name: "Connect earbuds" }).count()).toBe(0);
-    await sheet(page).locator(".btn-primary", { hasText: "Copy link" }).waitFor();
+    await sheet(page).locator(".btn-primary", { hasText: "Copy the link" }).waitFor();
     await sheet(page).getByRole("button", { name: "Keep in My setups" }).waitFor();
     expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
     await close();

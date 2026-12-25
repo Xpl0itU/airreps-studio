@@ -1,7 +1,6 @@
 /** Connecting: the start page, the step-by-step help, getting back after a drop, and its errors. */
 export const CONNECT2_EN = {
   // Start page
-  "connect2.connectAgain": "Connect again",
   "connect2.otherEarbuds": "Use other earbuds",
   "connect2.allTips": "All tips",
   "connect2.otherWays": "Other ways to connect",
@@ -36,7 +35,6 @@ export const CONNECT2_EN = {
   "connect2.stageAllow": "Press “Allow” when your browser asks about other apps on this device.",
   "connect2.stageWaking": "Waking the earbuds. This can take half a minute.",
   "connect2.stageIosSlow": "Still trying. Keep both earbuds in the case with the lid open.",
-  "connect2.cancel": "Cancel",
 
   // Connected, lost, back again
   "connect2.toastConnected": "Connected to {name}",
@@ -59,13 +57,11 @@ export const CONNECT2_EN = {
     "Studio could not get back to {name}. Take both earbuds out of the case, then press “Connect again”.",
   "connect2.gaveUpHeadset":
     "Studio could not get back to {name}. Check that the headset is switched on and close to you, then press “Connect again”.",
-  "connect2.stop": "Stop",
   "connect2.stopReconnecting": "Stop reconnecting",
   "connect2.disconnectLocked":
     "Disconnecting now would stop the update partway. Cancel the update first.",
 
   // Step-by-step help
-  "connect2.stepOf": "Step {n} of {total}",
   "connect2.doneAgain": "Done, connect again",
   "connect2.next": "I already did that",
   "connect2.previous": "Previous step",
@@ -101,9 +97,6 @@ export const CONNECT2_EN = {
   "connect2.handoffTitle": "Use another device",
   "connect2.handoffBody":
     "Chrome or Edge on a computer, or Chrome on an Android phone, is the reliable way. Send the link there.",
-  "connect2.handoffShare": "Share the link",
-  "connect2.handoffCopy": "Copy the link",
-  "connect2.handoffCopied": "Link copied",
 
   // What each step is called
   "connect2.tPair": "Connect them in the Bluetooth settings",
@@ -174,7 +167,6 @@ export const CONNECT2_EN = {
   "connect2.bridgeNoBtTitle": "The Bridge can’t use Bluetooth",
   "connect2.bridgeNoBtSummary":
     "The Bridge is running, but Bluetooth is switched off or macOS does not let Terminal use it.",
-  "connect2.macBtOn": "Check that Bluetooth is switched on.",
   "connect2.macBtTerminal":
     "Open System Settings → Privacy & Security → Bluetooth and switch Terminal on.",
   "connect2.bridgeOtherChannel":

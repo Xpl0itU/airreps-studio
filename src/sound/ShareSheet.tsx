@@ -51,7 +51,7 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
           </Button>
         )}
         <Button icon={Link2} className="!h-11 grow" onClick={() => void copySoundLink(current, t, toast)}>
-          {t("sound.copyLink")}
+          {t("common.copyLink")}
         </Button>
       </div>
 
@@ -83,7 +83,7 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
         }}
       />
       <Button icon={FileText} className="mt-2 !h-11" onClick={() => file.current?.click()}>
-        {t("sound.chooseFile")}
+        {t("common.chooseFile")}
       </Button>
 
       {read && "error" in read && (

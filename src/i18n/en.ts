@@ -18,6 +18,8 @@ export const EN = {
   // Common / shared
   "common.left": "Left",
   "common.right": "Right",
+  "common.rightEarbud": "Right earbud",
+  "common.leftEarbud": "Left earbud",
   "common.case": "Case",
   "common.headphones": "Headphones",
   "common.primary": "Primary",
@@ -25,6 +27,13 @@ export const EN = {
   "common.headset": "Headset",
   "common.copy": "Copy",
   "common.copied": "Copied",
+  "common.linkCopied": "Link copied",
+  "common.copyLink": "Copy the link",
+  "common.done": "Done",
+  "common.stop": "Stop",
+  "common.connectAgain": "Connect again",
+  "common.checkAgain": "Check again",
+  "common.tryAgain": "Try again",
   "common.cancel": "Cancel",
   "common.close": "Close",
   "common.checking": "Checking…",
@@ -38,6 +47,11 @@ export const EN = {
   "common.unknown": "unknown",
   "common.notReported": "Not reported",
   "common.notSupported": "Not supported",
+  "common.listSep": ", ",
+  "common.chooseFile": "Choose a file",
+  "common.openControls": "Open Controls",
+  "common.openFirmware": "Open Firmware",
+  "common.stepOf": "Step {n} of {total}",
   "common.clipboardBlocked": "Studio could not copy it",
 
   // Chipset display names
@@ -120,7 +134,6 @@ export const EN = {
   "guide.whatToTry": "What to try",
   "guide.otherOptions": "Other things to try",
   "guide.details": "Technical details",
-  "guide.tryAgain": "Try again",
   "guide.stepBudsOut":
     "Take both earbuds out of the case so they stay awake and linked. Switch AirPods Max on.",
   "guide.stepCloseApps":
@@ -280,7 +293,6 @@ export const EN = {
   "connect.iosGetBluefy": "Get Bluefy for free",
   "connect.iosBluefyBody":
     "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
-  "connect.iosCopyLink": "Copy link",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
@@ -298,7 +310,7 @@ export const EN = {
   "tabs.mobileNavAria": "Studio pages",
   "guide.bleUnavailableSummary":
     "The browser could not use Bluetooth, so no device list was shown.",
-  "guide.btOn": "Make sure Bluetooth is switched on.",
+  "guide.btOn": "Check that Bluetooth is on.",
   "guide.btPermission":
     "Allow the browser to use Bluetooth in the settings of this device. On Android, that is the permission for nearby devices. Also check the browser’s site settings for this page.",
   "guide.bleConnectSummary":
@@ -328,9 +340,7 @@ export const EN = {
 
   // Device Hero
   "hero.huilianUnknownModel": "Huilian earbuds ({code})",
-  "hero.huilianUnknownModelNoCode": "Huilian earbuds",
   "hero.hrUnknownModel": "HR earbuds ({code})",
-  "hero.hrUnknownModelNoCode": "HR earbuds",
 
   // Models Drawer
   "models.title": "Supported models",
@@ -380,7 +390,6 @@ export const EN = {
   "controls.popupIgnoredToast": "The popup setting did not change",
   "controls.popupRejectedTitle": "The earbuds kept the old setting",
   "controls.popupUnpatchedBody": "The recommended version under Firmware keeps it.",
-  "controls.openFirmwareUpdater": "Open Firmware",
 
   "controls.noiseControl": "Noise control",
   "controls.noiseControlMode": "Noise mode",
@@ -467,8 +476,6 @@ export const EN = {
   "controls.inEarDetectionDesc": "The music stops when you take an earbud out.",
   "controls.heySiri": "Hey Siri",
   "controls.heySiriDesc": "The earbuds listen for “Hey Siri”.",
-  "controls.voiceWake": "Hey Siri",
-  "controls.voiceWakeDesc": "The earbuds listen for “Hey Siri”.",
   "controls.caseChime": "Case sounds",
   "controls.caseChimeDesc":
     "The case makes a sound when you open or charge it. After a change, put both earbuds in the case once so the case learns about it.",
@@ -677,10 +684,9 @@ export const EN = {
   "identity.check.intro":
     "An iPhone hides some features and shows “Unknown” when the earbuds do not tell it who they are. Studio reads what both earbuds tell the iPhone and shows what is missing. This only reads. Nothing is changed.",
   "identity.check.run": "Check now",
-  "identity.check.rerun": "Check again",
   "identity.check.hint":
     "First take both earbuds out of the case and leave them out. The check takes a few seconds.",
-  "identity.check.failed": "The check could not finish",
+  "identity.check.failed": "The check did not finish",
   "identity.check.colRecord": "Entry",
   "identity.check.colConnected": "Connected earbud",
   "identity.check.colPartner": "Other earbud",
@@ -786,7 +792,6 @@ export const EN = {
   "lab.dumpSideUnknown": "Side not confirmed",
   "lab.dumpSideUnresolved":
     "Studio could not tell which cup is left and which is right. Connect the headset again, then check once more.",
-  "lab.dumpRetrySide": "Check again",
   "lab.dumpSelectAtLeastOne": "Choose at least one cup.",
   "lab.dumpSideNotLinked": "{side}: not linked. Connect the headset again, or leave this cup out.",
   "lab.dumpDoneBoth": "Both cups saved in {sec} s",
@@ -944,7 +949,6 @@ export const EN = {
     "Experimental: only three real pairs run this version so far. Both of their owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
   "firmware.advisoryBeforeFlash": "Good to know before you install it",
   "firmware.auditionChimes": "Listen to the chimes",
-  "firmware.chooseFile": "Choose file",
   "firmware.useDemoPkg": "Use a demo file",
   "firmware.version": "Version",
   "firmware.targetChip": "Target chip",
@@ -1029,7 +1033,6 @@ export const EN = {
   "firmware.errOfficialMissingSide":
     "The download from the maker lacks the left or the right file.",
   "firmware.maxOverrideTitle": "Test build: {project} {version} from the maker",
-  "firmware.maxOverrideBadge": "Test build",
   "firmware.maxOverrideIntro":
     "The maker did not list your version ({current}) for the update to {version}. So the normal check offers nothing. {version} is the maker’s own, unchanged version. Its notes say that it adds support for the new iOS. Studio offers it only to testers, and only after the memory layout of your headset matches the file.",
   "firmware.maxOverrideStep1": "1. Check the memory layout",
@@ -1101,7 +1104,6 @@ export const EN = {
   "postFlashRestore.restoreFailed": "The settings were not restored",
   "postFlashRestore.offerChanged":
     "The saved settings have changed, for example in another Studio tab. Nothing was written. Look at the list again.",
-  "postFlashRestore.listSep": ", ",
   "postFlashRestore.nameItem": "name (“{name}”)",
   "postFlashRestore.group.heySiri": "Hey Siri",
   "postFlashRestore.group.inEarDetection": "pause when removed",
@@ -1126,7 +1128,6 @@ export const EN = {
   "backup.desc":
     "A file with your sound settings, taps and presses, chime volume, fine level, saved sounds and name. Save one before you install an update: some updates reset these.",
   "backup.exportBtn": "Save to a file",
-  "backup.loadBtn": "Choose a file",
   "backup.exportSuccess": "Backup saved",
   "backup.exportFailed": "The backup was not saved",
   "backup.restoreFailed": "The settings were not loaded",
@@ -1141,7 +1142,6 @@ export const EN = {
   "bt.capDrc": "4-band DRC",
   "bt.capAnc": "ANC and Transparency",
   "bt.capAec": "Call mic (AEC)",
-  "bt.capFot": "Updates both earbuds together",
   "bt.twsLinked": "Both earbuds linked",
   "bt.twsNotLinked": "Other earbud not linked",
   "bt.ancFailed": "The noise mode did not change",
@@ -1237,7 +1237,6 @@ export const EN = {
   "crash.offlineBody": "You are offline. Studio loads it as soon as you have internet again.",
   "crash.updating":
     "The firmware update may still be running. Keep this page open and leave the earbuds out of the case. Then try again.",
-  "crash.retry": "Try again",
   "crash.reload": "Reload page",
   "crash.disconnectReload": "Disconnect and reload",
   ...REPORT_EN,

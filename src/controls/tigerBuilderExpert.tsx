@@ -301,7 +301,7 @@ export function FitTest({ session }: Props) {
         <div className="flex flex-wrap items-center gap-3 text-[14px] text-ink-2" role="status">
           {t("dsp.testingSeal")}
           <Button size="sm" variant="ghost" onClick={() => abort.current?.abort()}>
-            {t("controls2.stop")}
+            {t("common.stop")}
           </Button>
         </div>
       ) : (

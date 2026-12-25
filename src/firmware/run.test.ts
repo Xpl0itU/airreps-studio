@@ -243,8 +243,8 @@ describe("the picture of the earbuds", () => {
     report({ step: STEP.copy, percent: 50, side: "right", done: 5, total: 10 });
     expect(fillOf(run())).toEqual({ first: 1, second: 0.5 });
     expect(earbudParts(run())).toEqual([
-      { title: "fw.side.left", status: "fw.install.updated" },
-      { title: "fw.side.right", status: "fw.install.writing" },
+      { title: "common.leftEarbud", status: "fw.install.updated" },
+      { title: "common.rightEarbud", status: "fw.install.writing" },
     ]);
     expect(unitsLeft(run())).toBe(5);
     // The finished one once more, because the owner asked for it: the other one is not done.

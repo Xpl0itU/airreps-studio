@@ -175,7 +175,7 @@ function NextStep({
     return (
       <Next hint={unread ? undefined : t("help.ios.noneNext")}>
         <Button variant="primary" icon={LifeBuoy} onClick={() => reportPair(verdict, subject)}>
-          {t("help.do.report")}
+          {t("report.open")}
         </Button>
       </Next>
     );
@@ -189,7 +189,7 @@ function NextStep({
     return (
       <Next hint={t("help.next.firmwareBody")}>
         <Button variant="primary" icon={HardDriveDownload} onClick={() => setTab("firmware")}>
-          {t("help.next.firmware")}
+          {t("common.openFirmware")}
         </Button>
       </Next>
     );

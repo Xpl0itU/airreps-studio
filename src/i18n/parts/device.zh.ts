@@ -16,8 +16,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "device.serial.saveAll": "保存全部更改",
   "device.serial.notSaved": "尚未保存",
   "device.serial.empty": "请先输入序列号。",
-  "device.serial.left": "左耳机",
-  "device.serial.right": "右耳机",
   "device.serial.fixedTitle": "出厂时写入",
   "device.serial.fixedBody": "每只耳机还有自己的编号。Studio 可以读取，但不能更改。",
   "device.iphone.title": "iPhone 显示“未知”？",
@@ -147,7 +145,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "qc.serialTitle": "显示完整序列号",
   "qc.serialHelp": "只适合与卖家私聊时使用。看到的人都可以抄下它。",
   "qc.footer": "{date} 从耳机读取",
-  "qc.footerDemo": "演示数据，不是真实耳机 · {date}",
 
   // 测试声音
   "testSound.title": "测试声音",
@@ -167,7 +164,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "testSound.volume": "测试声音的音量",
 
   // 检查我的耳机：哪里不对
-  "check.p.quiet": "有一边声音小或没有声音",
+  "check.p.quiet": "一侧声音小或没有声音",
   "check.p.quietSub": "或者声音发闷、有杂音",
   "check.p.noise": "降噪没有效果",
   "check.p.noiseSub": "或者只有一边有效果",
@@ -187,7 +184,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.skip": "跳过",
   "check.end": "结束检查",
   "check.playSound": "播放声音",
-  "check.stopSound": "停止",
   "check.playFirst": "请先播放声音，再回答。",
   "check.linkLostKept": "这可能会断开与 Studio 的连接。如果断开了，请重新连接并打开这项检查，它会从这里继续。",
   "check.linkLost": "这可能会断开与 Studio 的连接。如果断开了，请重新连接，然后重新开始这项检查。",
@@ -270,8 +266,8 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.a.same": "没有变化",
   "check.a.caseDone": "好了，再看一次",
   "check.a.caseTried": "我试过了，还是少一只",
-  "check.a.wakeYes": "是的，两边都有声音",
-  "check.a.wakeNo": "不，还是有一边没声音",
+  "check.a.wakeYes": "能，两边都能听到",
+  "check.a.wakeNo": "不能，还是有一边听不到",
   "check.a.chargedYes": "充过了，还是没有回应",
   "check.a.chargedNo": "还没有",
   "check.a.outputYes": "是的，在耳机里",
@@ -318,8 +314,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.side.left": "左",
   "check.side.right": "右",
   "check.side.both": "左和右",
-  "check.side.leftEarbud": "左耳机",
-  "check.side.rightEarbud": "右耳机",
   "check.side.leftCup": "左侧",
   "check.side.rightCup": "右侧",
   "check.f.spatial": "空间音频设为“固定”",
@@ -419,7 +413,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
 
   // 结论之后
   "check.fix": "修复",
-  "check.undo": "撤销",
   "check.changedHere": "检查时更改的设置",
   "check.qualityCard": "制作质检卡",
   "check.fixedTitle": "完成，设置已更改",
@@ -428,9 +421,6 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.solvedNo": "没有，继续检查",
   "check.solvedBody": "很好。新的设置会保留在耳机里。",
   "check.goOn": "不是这个原因，继续检查",
-  "check.openFirmware": "打开“固件”",
-  "check.openControls": "打开“控制”",
-  "check.again": "重新检查",
   "check.also": "另外还发现",
   "check.tested": "测试了什么",
   "check.testedHelp": "Studio 会标明哪些是从耳机读取的，哪些是你的回答。",

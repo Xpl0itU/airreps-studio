@@ -81,7 +81,7 @@ export function qcCardContent(
     battery,
     // Both passed the check. The card is about now, and now one of them may not answer.
     checked: together === "both" || together === "single" ? (opts.checked ?? null) : null,
-    footer: t(demo ? "qc.footerDemo" : "qc.footer", { date }),
+    footer: t(demo ? "check.card.footerDemo" : "qc.footer", { date }),
     fileName: cardFileName(model, opts.when),
   };
 }

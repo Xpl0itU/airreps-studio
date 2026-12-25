@@ -107,7 +107,7 @@ export function InstalledPage({
           disabled={fotaLock}
           onClick={() => void runInstalledCheck(session)}
         >
-          {t(result || check?.error ? "fw.verify.again" : "fw.verify.start")}
+          {t(result || check?.error ? "common.checkAgain" : "fw.verify.start")}
         </Button>
         {suggestion && onChoose && (
           <Button variant="primary" disabled={fotaLock} onClick={() => onChoose(suggestion)}>

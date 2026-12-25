@@ -38,7 +38,7 @@ export function ConnectProgress({ className }: { className?: string }) {
       {/* While the browser's own list is open, closing that is the way to stop. */}
       {connectStage !== "choosing" && (
         <Button size="sm" variant="ghost" onClick={cancelConnect}>
-          {t("connect2.cancel")}
+          {t("common.cancel")}
         </Button>
       )}
     </div>

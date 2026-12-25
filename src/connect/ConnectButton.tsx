@@ -34,7 +34,7 @@ export function ConnectButton({
         void connectVia(route);
       }}
     >
-      {t(label ?? (route === "reconnect" ? "connect2.connectAgain" : "connect.connectEarbuds"))}
+      {t(label ?? (route === "reconnect" ? "common.connectAgain" : "connect.connectEarbuds"))}
     </Button>
   );
 }

@@ -8,7 +8,7 @@ type ShowToast = (toast: Omit<Toast, "id">) => void;
 
 export async function copyLink(url: string, t: Translate, toast: ShowToast): Promise<void> {
   const ok = await copyText(url);
-  toast(ok ? { tone: "success", title: t("sound.linkCopied"), body: t("sound.linkCopiedBody") } : { tone: "warning", title: t("sound.copyFailed") });
+  toast(ok ? { tone: "success", title: t("common.linkCopied"), body: t("sound.linkCopiedBody") } : { tone: "warning", title: t("sound.copyFailed") });
 }
 
 /** The phone's own share sheet, or the clipboard where there is none. */

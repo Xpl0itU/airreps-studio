@@ -121,7 +121,6 @@ export const SETUPS_EN = {
   "setups.busy": "Changing your settings",
   "setups.undoBusy": "Restoring the old settings",
   "setups.busyBody": "Keep the earbuds connected.",
-  "setups.stop": "Stop",
   "setups.stopping": "Stops after this change",
   "setups.done": "Your earbuds have the new settings",
   "setups.doneSent": "Sent to your earbuds",
@@ -146,9 +145,7 @@ export const SETUPS_EN = {
   "setups.step.skipped": "Skipped",
   "setups.step.unsure": "The earbuds disconnected before they answered.",
   "setups.goOn": "Go on",
-  "setups.again": "Try again",
   "setups.skip": "Skip it and go on",
-  "setups.finish": "Done",
   "setups.show": "See what happened",
   "setups.then.case": "Put both earbuds in the case once, so the case learns about it.",
   "setups.then.press":

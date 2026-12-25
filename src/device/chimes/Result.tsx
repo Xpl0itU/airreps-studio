@@ -59,7 +59,7 @@ function EarbudRow({ earbud }: { earbud: EarbudSounds }) {
   const { label, icon: Icon, color } = FOUND[earbud.found];
   return (
     <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 text-[14.5px]">
-      <dt className="text-ink-2">{t(earbud.side === "left" ? "sounds.check.left" : "sounds.check.right")}</dt>
+      <dt className="text-ink-2">{t(earbud.side === "left" ? "common.leftEarbud" : "common.rightEarbud")}</dt>
       <dd className="flex items-center gap-2 font-medium">
         <Icon size={16} className={cx("flex-none", color)} />
         {t(label)}

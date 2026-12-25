@@ -12,7 +12,6 @@ export const HELP_EN = {
   "help.goal.tapsSub": "Press, hold or swipe, left and right",
   "help.goal.update": "Update them",
   "help.goal.updateSub": "See what fits your earbuds",
-  "help.goal.broken": "Something is wrong",
   "help.goal.brokenSub": "One side is quiet, hiss, missing features",
 
   // The goal while it waits for a connection
@@ -29,7 +28,6 @@ export const HELP_EN = {
   "help.note.trySounds": "Look at the sounds first",
   "help.note.browse": "Look at all updates first",
   "help.share.computer": "Send this page to my computer",
-  "help.share.copied": "Link copied",
   "help.share.copiedBody": "Paste it wherever you need it.",
   "help.share.failed": "The link could not be copied",
   "help.share.failedBody": "Copy it from here instead: {link}",
@@ -143,7 +141,6 @@ export const HELP_EN = {
   "help.badge.test": "Test build",
   "help.badge.maker": "Maker’s update",
   "help.badge.recommended": "Recommended",
-  "help.badge.experimental": "Experimental",
   "help.badge.held": "Held back",
 
   "help.fact.popup": "The iPhone popup did not come back on every headset.",
@@ -162,7 +159,6 @@ export const HELP_EN = {
   "help.next.connectBody": "Studio reads the exact version from the earbuds and offers only what fits.",
   "help.next.computerBody":
     "Your iPhone refuses them? Studio can still connect to them on a computer or an Android phone, and reads the exact version there.",
-  "help.next.firmware": "Open Firmware",
   "help.next.firmwareBody":
     "You find the version for your earbuds there, with everything to know before you start.",
   "help.next.identity": "Your iPhone shows “Unknown”? Check it",
@@ -297,13 +293,10 @@ export const HELP_EN = {
 
   "help.do.check": "Look up my earbuds",
   "help.do.which": "Find my model",
-  "help.do.firmware": "Open Firmware",
-  "help.do.controls": "Open Controls",
   "help.do.sound": "Open Sound",
   "help.do.iphoneCheck": "Open the iPhone check",
   "help.do.battery": "Open the battery history",
   "help.do.soundCheck": "Start the check",
   "help.do.connectHelp": "Show the next steps",
   "help.do.problems": "Find the cause",
-  "help.do.report": "Report a problem",
 } as const;

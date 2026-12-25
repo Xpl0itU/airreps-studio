@@ -19,11 +19,11 @@ const ICON: Record<ConnectAction, IconType> = {
 
 const LABEL: Record<ConnectAction, MessageKey> = {
   serial: "connect.connectEarbuds",
-  known: "connect2.connectAgain",
+  known: "common.connectAgain",
   "serial-tb": "connect.filterTbOnly",
   ble: "connect.connectBle",
   "ble-all": "connect.showAllDevices",
-  "ble-same": "guide.tryAgain",
+  "ble-same": "common.tryAgain",
   bridge: "connect.connectBridge",
   "bridge-other": "connect2.tryChannel",
   reload: "connect2.reload",

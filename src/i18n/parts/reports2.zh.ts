@@ -8,7 +8,6 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.solvedToast": "没有发送反馈",
   "reports2.known.issue": "在 GitHub 上了解更多",
   "reports2.goTo.connect": "前往“连接”",
-  "reports2.goTo.iphone": "看看有什么办法",
   "reports2.goTo.device": "打开“设备”",
 
   "reports2.known.useComputer": "请在电脑上用 Chrome 或 Edge 打开 Studio，或在安卓手机上用 Chrome 打开。",
@@ -21,7 +20,6 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.bluetoothOff.title": "你的浏览器无法使用蓝牙",
   "reports2.known.bluetoothOff.body": "这台设备的蓝牙已关闭，或者浏览器没有使用蓝牙的权限。这与你的耳机无关。",
-  "reports2.known.bluetoothOff.turnOn": "请确认蓝牙已开启。",
   "reports2.known.bluetoothOff.allow": "请打开这台设备的隐私设置，允许浏览器使用蓝牙。在安卓上，这项权限叫“附近的设备”。",
 
   "reports2.known.browserOff.title": "这个浏览器关闭了蓝牙",
@@ -47,7 +45,6 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.bridgeEmpty.title": "Bridge 没有在这台 Mac 上找到耳机",
   "reports2.known.bridgeEmpty.body": "它只能看到已连接到这台 Mac 的耳机。",
-  "reports2.known.bridgeEmpty.settings": "请打开“系统设置 → 蓝牙”，在那里连接耳机。状态必须显示为“已连接”。",
 
   "reports2.known.bridgeSilent.body": "Bridge 已连上你的耳机，但 Studio 没有收到回应，或看不懂回应。",
   "reports2.known.bridgeSilent.takeOut": "请将两只耳机从充电盒中取出，然后重新连接。",
@@ -118,7 +115,6 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.mine.sentOn": "发送于 {date}",
   "reports2.mine.remove": "从列表中移除 {id}",
   "reports2.mine.removed": "已从列表中移除：{id}",
-  "reports2.mine.undo": "撤销",
   "reports2.mine.moreDetails": "补充更多信息",
 
   "reports2.ask.model": "是哪一款耳机？商店里的商品名称最有帮助。",

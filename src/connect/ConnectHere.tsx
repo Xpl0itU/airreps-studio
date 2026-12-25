@@ -12,7 +12,7 @@ export function ConnectHere({ className }: { className?: string }) {
   if (reconnecting) {
     return (
       <Button className={className} onClick={stopReconnecting}>
-        {t("connect2.stop")}
+        {t("common.stop")}
       </Button>
     );
   }

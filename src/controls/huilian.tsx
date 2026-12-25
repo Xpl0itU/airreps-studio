@@ -204,8 +204,8 @@ export function huilianItems(api: ControlsApi, session: HuilianSession): Control
       "voiceWake",
       "0x62",
       {
-        titleKey: "controls.voiceWake",
-        help: t("controls.voiceWakeDesc"),
+        titleKey: "controls.heySiri",
+        help: t("controls.heySiriDesc"),
         keywordsKey: "controls2.find.siri",
       },
       (hl, on) => hl.setVoiceWake(on),

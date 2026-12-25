@@ -19,7 +19,7 @@ export function PostFlashRestore({ className }: { className?: string }) {
     ...(offer.name ? [t("postFlashRestore.nameItem", { name: offer.name })] : []),
     ...offer.reset.map((g) => t(GROUP_LABEL[g])),
   ];
-  const join = (list: string[]) => list.join(t("postFlashRestore.listSep"));
+  const join = (list: string[]) => list.join(t("common.listSep"));
 
   return (
     <div className={cx("notice notice-warn", className)} role="status" data-testid="post-flash-restore">

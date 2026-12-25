@@ -82,7 +82,7 @@ export function DumpSides({
           </span>
           {plan.reason === "unknown-side" && (
             <Button size="sm" onClick={onRetry}>
-              {t("lab.dumpRetrySide")}
+              {t("common.checkAgain")}
             </Button>
           )}
         </Problem>

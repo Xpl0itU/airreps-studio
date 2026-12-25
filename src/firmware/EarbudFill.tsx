@@ -56,8 +56,8 @@ export function earbudParts(run: FlashRun): [Part, Part] | null {
     const writing = step <= STEP.copy ? "fw.install.writing" : "fw.install.written";
     const other = (side === "left" ? fill.second : fill.first) ? "fw.install.updated" : "fw.install.next";
     return [
-      { title: "fw.side.left", status: side === "left" ? writing : other },
-      { title: "fw.side.right", status: side === "right" ? writing : other },
+      { title: "common.leftEarbud", status: side === "left" ? writing : other },
+      { title: "common.rightEarbud", status: side === "right" ? writing : other },
     ];
   }
   if (run.device.units !== "pair" || !bud) return null;

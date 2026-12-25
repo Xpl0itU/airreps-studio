@@ -24,7 +24,7 @@ export function ChangedList({ changed, onUndo }: { changed: readonly Changed[]; 
                 <p className="mt-1 text-[13px] leading-snug text-ink-3">{text}</p>
               </div>
               <Button icon={Undo2} loading={pending.check} onClick={() => onUndo(change)}>
-                {t("check.undo")}
+                {t("common.undo")}
               </Button>
             </div>
           );

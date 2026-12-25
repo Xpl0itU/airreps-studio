@@ -22,7 +22,6 @@ export const CONTROLS2_ZH: Record<keyof typeof CONTROLS2_EN, string> = {
   "controls2.hearing.needsTransparency": "听力辅助需要通透模式。耳机现在处于其他降噪模式。",
   "controls2.hearing.separateHelp": "分别调整每只耳朵的音量、音色和背景噪声。",
   "controls2.hearing.separateOffHelp": "关闭后，副耳的音色、背景噪声和对话增强会与主耳相同。",
-  "controls2.stop": "停止",
   "controls2.percent": "{value}%",
   "controls2.weaker": "更弱",
   "controls2.stronger": "更强",

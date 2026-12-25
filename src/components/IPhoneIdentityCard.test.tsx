@@ -146,7 +146,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, null);
     expect(has(html, "identity.check.intro")).toBe(true);
     expect(has(html, "identity.check.run")).toBe(true);
-    expect(has(html, "identity.check.rerun")).toBe(false);
+    expect(has(html, "common.checkAgain")).toBe(false);
     expect(html).not.toContain("<table");
     expect(html).not.toContain('role="status"');
   });
@@ -154,7 +154,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
   it("puts the verdict before the button and the table, and hides record numbers from everyone who did not ask", async () => {
     const result = await check({}, { 0xfb19: new Uint8Array(0) });
     const html = render(locale, result);
-    const order = [m["identity.check.missingTitle"], m["identity.check.rerun"], "<table"].map((s) => html.indexOf(s));
+    const order = [m["identity.check.missingTitle"], m["common.checkAgain"], "<table"].map((s) => html.indexOf(s));
     expect(order.every((at) => at > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html).not.toMatch(/0x[0-9A-F]{2}/);
@@ -168,7 +168,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
   it("says so plainly when both buds have all eight records and the mode is on", async () => {
     const html = render(locale, await check());
     expect(has(html, "identity.check.okTitle")).toBe(true);
-    expect(has(html, "identity.check.rerun")).toBe(true);
+    expect(has(html, "common.checkAgain")).toBe(true);
     expect(hasCell(html, "identity.check.cellModeOn")).toBe(true);
     expect(html).toContain("A3065");
     expect(html).toContain(fill(m["identity.check.cellBytes"], { n: 18 }));

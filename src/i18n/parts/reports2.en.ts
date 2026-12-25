@@ -7,7 +7,6 @@ export const REPORTS2_EN = {
   "reports2.known.solvedToast": "No report was sent",
   "reports2.known.issue": "Read more on GitHub",
   "reports2.goTo.connect": "Go to Connect",
-  "reports2.goTo.iphone": "See what helps",
   "reports2.goTo.device": "Open Device",
 
   // Steps that belong to several answers
@@ -27,7 +26,6 @@ export const REPORTS2_EN = {
   "reports2.known.bluetoothOff.title": "Your browser can’t use Bluetooth",
   "reports2.known.bluetoothOff.body":
     "Bluetooth is off on this device, or the browser is not allowed to use it. It has nothing to do with the earbuds.",
-  "reports2.known.bluetoothOff.turnOn": "Check that Bluetooth is on.",
   "reports2.known.bluetoothOff.allow":
     "Open the privacy settings of this device and allow the browser to use Bluetooth. On Android the permission is called “Nearby devices”.",
 
@@ -62,8 +60,6 @@ export const REPORTS2_EN = {
 
   "reports2.known.bridgeEmpty.title": "The Bridge finds no earbuds on this Mac",
   "reports2.known.bridgeEmpty.body": "It only sees earbuds that are connected to this Mac.",
-  "reports2.known.bridgeEmpty.settings":
-    "Open System Settings → Bluetooth and connect the earbuds there. They must show as “Connected”.",
 
   "reports2.known.bridgeSilent.body":
     "The Bridge reached your earbuds, but Studio did not understand the answer or got none.",
@@ -154,7 +150,6 @@ export const REPORTS2_EN = {
   "reports2.mine.sentOn": "Sent {date}",
   "reports2.mine.remove": "Remove {id} from this list",
   "reports2.mine.removed": "Removed from this list: {id}",
-  "reports2.mine.undo": "Undo",
   "reports2.mine.moreDetails": "Send more details",
 
   // What we ask, and the form for the answer

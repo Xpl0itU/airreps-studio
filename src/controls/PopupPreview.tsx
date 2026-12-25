@@ -84,7 +84,7 @@ export function PopupBelow({ markKey, on, unpatched }: { markKey: string; on: bo
                 onClick={() => setTab("firmware")}
                 className="mt-1 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[13px] font-medium text-warn hover:underline"
               >
-                {t("controls.openFirmwareUpdater")} <ArrowRight size={14} className="rtl:rotate-180" />
+                {t("common.openFirmware")} <ArrowRight size={14} className="rtl:rotate-180" />
               </button>
             )}
           </div>

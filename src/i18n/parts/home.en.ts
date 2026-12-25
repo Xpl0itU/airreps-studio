@@ -60,7 +60,6 @@ export const HOME_EN = {
   "home.attention.differentFirmware": "Left and right run different firmware",
   "home.attention.differentFirmwareBody":
     "Install the same version on both earbuds, so they work together.",
-  "home.attention.openFirmware": "Open Firmware",
   "home.attention.missingLeft": "The left earbud does not answer",
   "home.attention.missingRight": "The right earbud does not answer",
   "home.attention.missingOne": "One earbud does not answer",

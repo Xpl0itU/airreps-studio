@@ -2,7 +2,6 @@
 export const REPORT_EN = {
   "report.open": "Report a problem",
   "report.reportThis": "Report this problem",
-  "report.title": "Report a problem",
 
   "report.categoryLabel": "What kind of problem is it?",
   "report.cat.connect": "Won’t connect",
@@ -70,7 +69,6 @@ export const REPORT_EN = {
   "report.previewShow": "See exactly what will be sent",
   "report.previewHide": "Hide the details",
   "report.previewAria": "The full report as it will be sent",
-  "report.previewCopy": "Copy",
 
   "report.screenshotLabel": "Screenshot or photo",
   "report.screenshotHint":
@@ -83,8 +81,7 @@ export const REPORT_EN = {
   "report.dumpHint":
     "This helps when an update went wrong. When you send the report, Studio reads the first {size} of the memory of your earbuds. That takes about 20 seconds and changes nothing. It holds no serial number or settings.",
   "report.dumpLocked": "Not available while an update is running.",
-  "report.dumpFailedNote":
-    "The start-up data could not be read ({error}). The report was sent without it.",
+  "report.dumpFailedNote": "The start-up data could not be read. The report was sent without it.",
 
   "report.privacy":
     "Only the maintainers of AirReps Studio can read your report. It is stored privately and deleted after {days} days.",
@@ -100,11 +97,9 @@ export const REPORT_EN = {
     "Thank you. If you mention this ID in the AirReps Discord or on r/AirReps, we find your report right away.",
   "report.idLabel": "Your report ID",
   "report.copyId": "Copy the ID",
-  "report.idCopied": "Copied",
   "report.sentNoReply":
     "We can only send you a personal message if you left a username. We may then write to you there.",
   "report.sentKept": "Stored privately for {days} days",
-  "report.done": "Done",
   "report.another": "Report something else",
 
   "report.failedTitle": "Your report was not sent",
@@ -117,7 +112,6 @@ export const REPORT_EN = {
   "report.failed.server": "The report server had a problem.",
   "report.failedKept":
     "Nothing you typed is lost. Try again, or copy the report and post it in the AirReps Discord or on r/AirReps. The copy leaves out your contact details.",
-  "report.retry": "Try again",
   "report.copyReport": "Copy the report",
   "report.reportCopied": "Report copied",
   "report.downloadReport": "Download the report",

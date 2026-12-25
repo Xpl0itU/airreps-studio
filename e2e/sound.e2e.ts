@@ -450,7 +450,7 @@ describe("sharing", () => {
     await tenBands(first.page);
     const sent = await gains(first.page);
     await first.page.getByRole("button", { name: /Share or load a sound/ }).click();
-    await first.page.getByRole("button", { name: "Copy link" }).click();
+    await first.page.getByRole("button", { name: "Copy the link" }).click();
     await first.page.getByText("Link copied").waitFor();
     const link = await first.page.evaluate(() => navigator.clipboard.readText());
     await first.close();
@@ -493,7 +493,7 @@ describe("sharing", () => {
     const { page, close } = await openStudio({ tab: "eq" });
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.getByRole("button", { name: /Share or load a sound/ }).click();
-    await page.getByRole("button", { name: "Copy link" }).click();
+    await page.getByRole("button", { name: "Copy the link" }).click();
     await page.getByText("Link copied").waitFor();
     const link = new URL(await page.evaluate(() => navigator.clipboard.readText()));
     await page.goto(`${link.origin}/?demo=tb&tab=eq${link.hash}`);

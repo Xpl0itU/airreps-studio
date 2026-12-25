@@ -82,7 +82,7 @@ export function ReportPanel({ request, start }: { request: ReportOpenRequest | n
       ? "report.sentTitle"
       : opening?.source === "follow-up"
         ? "reports2.mine.moreDetails"
-        : "report.title";
+        : "report.open";
   return (
     <div className="report-overlay" role="presentation">
       <div className="report-backdrop" onClick={close} />

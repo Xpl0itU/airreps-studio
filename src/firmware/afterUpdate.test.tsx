@@ -99,7 +99,7 @@ describe("while the earbuds restart", () => {
     for (const locale of ["en", "zh"] as const) {
       const html = restart(locale, run());
       expect(html).not.toContain(MESSAGES[locale]["fw.receipt.finished"]);
-      expect(html).toContain(MESSAGES[locale]["fw.restart.connect"]);
+      expect(html).toContain(MESSAGES[locale]["common.connectAgain"]);
       expect(html).not.toMatch(/\{[a-z]+\}/i);
     }
     const unsure = restart("en", run({ result: { ...RESULT, restartConfirmed: false } }));
@@ -176,8 +176,8 @@ describe("the receipt", () => {
   it("stays when the earbuds are disconnected, without offering what needs them", () => {
     const old = receipt("en", back("V310.1.865.8"), null);
     expect(old).toContain(MESSAGES.en["fw.receipt.old"]);
-    expect(old).not.toContain(MESSAGES.en["fw.fail.again"]);
-    expect(old).toContain(MESSAGES.en["fw.receipt.done"]);
+    expect(old).not.toContain(MESSAGES.en["common.tryAgain"]);
+    expect(old).toContain(MESSAGES.en["common.done"]);
     expect(old).not.toContain(MESSAGES.en["fw.receipt.check"] + "</");
   });
 
@@ -229,7 +229,7 @@ describe("when an update fails", () => {
   });
 
   it("asks for a new connection where only that shows how it stands", () => {
-    const connect = MESSAGES.en["fw.restart.connect"];
+    const connect = MESSAGES.en["common.connectAgain"];
     // Still on the connection the update was sent over.
     state.session = { ...session, id: 1 };
     expect(failed({ aftermath: "unknown" })).toContain(connect);
@@ -238,27 +238,27 @@ describe("when an update fails", () => {
     state.session = session;
     const back = failed({ aftermath: "unknown" });
     expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
-    expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(back).not.toContain(MESSAGES.en["common.tryAgain"]);
     expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
   });
 
   it("offers to continue only where the written part is kept", () => {
     const aftermath = "old-version-runs";
     expect(failed({ aftermath, canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
-    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["common.tryAgain"]);
     expect(failed({ stopped: true })).toContain(MESSAGES.en["fw.fail.stopped"]);
   });
 
   it("offers another version, and nothing else, for a build the earbuds do not take", () => {
     const html = failed({ aftermath: "old-version-runs", error: new StudioError("flash.buildRefused"), refused: true });
     expect(html).toContain(MESSAGES.en["fw.ready.otherVersion"]);
-    for (const key of ["fw.continue", "fw.fail.again", "fw.restart.connect", "firmware.continueHint"] as const) {
+    for (const key of ["fw.continue", "common.tryAgain", "common.connectAgain", "firmware.continueHint"] as const) {
       expect(html, key).not.toContain(MESSAGES.en[key]);
     }
   });
 
   it("offers a new connection where the text asks for one, even when the old one looks open", () => {
-    const connect = MESSAGES.en["fw.restart.connect"];
+    const connect = MESSAGES.en["common.connectAgain"];
     const goOn = MESSAGES.en["fw.continue"];
     const silent = { aftermath: "old-version-runs", canContinue: true, error: new StudioError("flash.noAnswer.second") } as const;
     state.session = { ...session, id: 1 };
@@ -282,10 +282,10 @@ describe("when an update fails", () => {
     state.session = { ...session, id: 1, chipset: "bluetrum" };
     const html = failed({ aftermath: "incomplete", stopped: true, error }, { family: "bluetrum" });
     expect(html).toContain(MESSAGES.en["flash.bt.cancelled"]);
-    expect(html).toContain(MESSAGES.en["fw.restart.connect"]);
+    expect(html).toContain(MESSAGES.en["common.connectAgain"]);
     expect(html).not.toContain(MESSAGES.en["fw.fail.unknown"]);
     state.session = { ...session, chipset: "bluetrum" };
-    expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["common.tryAgain"]);
   });
 
   it("names the version once the earbuds report one, instead of asking for it again", () => {
