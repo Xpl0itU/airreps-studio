@@ -394,6 +394,25 @@ describe("firmware update", () => {
     await close();
   }, TIMEOUT);
 
+  it("opens a file without earbuds, shows what is in it and installs nothing", async () => {
+    const { page, errors, close } = await open(PHONE);
+    await button(page, MESSAGES.en["fw.look.title"]).click();
+    await page.getByRole("heading", { level: 1, name: MESSAGES.en["fw.look.title"] }).waitFor();
+    const input = page.locator("main input[type=file]");
+    await input.setInputFiles(await fileFor("V310.1.865.10.PATCH-DEMO"));
+    await page.getByText("V310.1.865.10.PATCH-DEMO", { exact: true }).waitFor();
+    await page.getByText(MESSAGES.en["fw.look.connect"]).waitFor();
+    expect(await button(page, "Install now").isDisabled()).toBe(true);
+    // Another file takes its place, and what was read before is gone.
+    await input.setInputFiles({ name: "holiday.bin", mimeType: "", buffer: Buffer.from("just words ".repeat(2000)) });
+    await page.getByText(MESSAGES.en["fw.look.notFirmware"]).waitFor();
+    expect(await page.getByText("V310.1.865.10.PATCH-DEMO", { exact: true }).count()).toBe(0);
+    await page.goBack();
+    await page.getByRole("heading", { level: 1, name: MESSAGES.en["fw.models.title"] }).waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  }, TIMEOUT);
+
   it("installs nothing on earbuds that would lose their sounds, and says why", async () => {
     // Demo earbuds that report an S52, the maker's server, and a file made for them.
     const { page, errors, close } = await open({ ...PHONE });

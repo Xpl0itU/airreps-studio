@@ -1,4 +1,4 @@
-import { Bluetooth, ChevronDown, ChevronRight, CircleHelp } from "lucide-react";
+import { Bluetooth, ChevronDown, ChevronRight, CircleHelp, FileSearch } from "lucide-react";
 import { useId, useState } from "react";
 import { ModelIcon } from "../components/Chipset";
 import { Button } from "../components/ui";
@@ -12,7 +12,7 @@ import { buildsForModel } from "./builds";
 const MODELS = SUPPORTED_MODELS.filter((m) => buildsForModel(m.id).length > 0);
 
 /** Without earbuds: one question instead of a wall of version numbers. */
-export function ModelPicker({ onPick }: { onPick: (modelId: string) => void }) {
+export function ModelPicker({ onPick, onFile }: { onPick: (modelId: string) => void; onFile: () => void }) {
   const { t } = useI18n();
   const { setTab } = useSession();
   const [other, setOther] = useState(false);
@@ -62,6 +62,9 @@ export function ModelPicker({ onPick }: { onPick: (modelId: string) => void }) {
           <Button onClick={() => setTab("help", "which")}>{t("help.which.title")}</Button>
         </div>
       </div>
+      <Button variant="ghost" icon={FileSearch} className="-ms-3 mt-3" onClick={onFile}>
+        {t("fw.look.title")}
+      </Button>
     </section>
   );
 }

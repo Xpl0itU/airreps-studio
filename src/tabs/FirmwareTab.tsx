@@ -11,6 +11,7 @@ import { useFlashers, type Flashers } from "../firmware/flashers";
 import { GetReadyPage } from "../firmware/GetReadyPage";
 import { InstalledPage } from "../firmware/InstalledPage";
 import { rememberInstall } from "../firmware/installs";
+import { LookInsidePage } from "../firmware/LookInsidePage";
 import { MakerServerPage } from "../firmware/MakerServerPage";
 import { MaxOverrideCard } from "../firmware/MaxOverrideCard";
 import { ModelPicker } from "../firmware/ModelPicker";
@@ -200,9 +201,18 @@ export function FirmwareTab() {
   const page = (): ReactNode => {
     if (!session || !status) {
       if (paused) return null;
+      if (section === "file") {
+        return subpage({
+          title: t("fw.look.title"),
+          intro: t("fw.look.intro"),
+          content: <LookInsidePage onConnect={canUpdateHere() ? () => setTab("home") : undefined} />,
+        });
+      }
       const model = section?.startsWith(MODEL_PAGE) ? section.slice(MODEL_PAGE.length) : null;
       const builds = model ? buildsForModel(model) : [];
-      if (!model || builds.length === 0) return <ModelPicker onPick={(id) => open(MODEL_PAGE + id)} />;
+      if (!model || builds.length === 0) {
+        return <ModelPicker onPick={(id) => open(MODEL_PAGE + id)} onFile={() => open("file")} />;
+      }
       return subpage({
         title: modelName(model),
         intro: t("fw.models.look"),
