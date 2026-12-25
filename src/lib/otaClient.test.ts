@@ -196,6 +196,23 @@ describe("otaClient", () => {
     await expect(checkBullsuperOfficialOta("V1")).rejects.toEqual(saying("flash.online.busy"));
   });
 
+  it("says so when the connection breaks in the middle of a download", async () => {
+    let sent = false;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent) return controller.error(new TypeError("network error"));
+        sent = true;
+        controller.enqueue(new Uint8Array([1, 2, 3, 4]));
+      },
+    });
+    globalThis.fetch = vi.fn(async () => new Response(stream)) as unknown as typeof fetch;
+    const loaded: number[] = [];
+    await expect(downloadOtaBinary("/a.bin", (bytes) => loaded.push(bytes))).rejects.toEqual(
+      saying("flash.online.interrupted", "network error"),
+    );
+    expect(loaded).toEqual([4]);
+  });
+
   it("streams binary downloads with accurate progress callbacks", async () => {
     const part1 = new Uint8Array([1, 2, 3, 4]);
     const part2 = new Uint8Array([5, 6, 7]);

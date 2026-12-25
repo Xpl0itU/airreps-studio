@@ -353,6 +353,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Official updates over the internet
   "flash.online.unreachable": "Studio 无法连接更新服务器。请检查网络连接后重试。",
+  "flash.online.interrupted": "下载中断了。请检查网络连接后重试。",
   "flash.online.busy": "更新服务器收到的请求过多。请等待一分钟后重试。",
   "flash.online.checkFailed": "更新服务器目前无法提供此耳机的信息。请稍后重试，或从固件列表中选择版本。",
   "flash.online.downloadFailed": "无法下载固件，请稍后重试。",

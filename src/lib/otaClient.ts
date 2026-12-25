@@ -66,6 +66,11 @@ export function buildOtaDownloadUrl(
   return `${baseUrl.replace(/\/+$/, "")}${clean}`;
 }
 
+/** The connection broke while the file was coming in. */
+const interrupted = (e: unknown): never => {
+  throw new FlashError("flash.online.interrupted", {}, whyOf(e));
+};
+
 async function reach(url: string, cache: RequestCache): Promise<Response> {
   try {
     return await fetch(url, { cache });
@@ -145,7 +150,7 @@ export async function downloadOtaBinary(
   }
   const total = Number(res.headers.get("content-length")) || 0;
   if (!res.body) {
-    const buf = new Uint8Array(await res.arrayBuffer());
+    const buf = new Uint8Array(await res.arrayBuffer().catch(interrupted));
     onProgress?.(buf.length, buf.length);
     return buf;
   }
@@ -153,7 +158,7 @@ export async function downloadOtaBinary(
   const chunks: Uint8Array[] = [];
   let loaded = 0;
   for (;;) {
-    const { value, done } = await reader.read();
+    const { value, done } = await reader.read().catch(interrupted);
     if (done) break;
     if (value) {
       chunks.push(value);

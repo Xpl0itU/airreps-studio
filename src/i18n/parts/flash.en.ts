@@ -450,6 +450,8 @@ export const FLASH_EN = {
   // Official updates over the internet
   "flash.online.unreachable":
     "Studio could not reach the update server. Check your internet connection and try again.",
+  "flash.online.interrupted":
+    "The download was interrupted. Check your internet connection and try again.",
   "flash.online.busy": "The update server got too many requests. Wait a minute, then try again.",
   "flash.online.checkFailed":
     "The update server has no answer for these earbuds right now. Try again later, or choose a version from the firmware list.",
