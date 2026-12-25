@@ -30,7 +30,7 @@ export function HomeTab() {
             <FindCard />
           </div>
         )}
-        <div className="home-actions rise grid gap-3 max-lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+        <div className="home-actions rise grid gap-3 max-lg:flex max-lg:flex-wrap max-lg:*:flex-[1_1_150px]">
           {chime && (
             <div className="grid lg:hidden">
               <FindButton />
