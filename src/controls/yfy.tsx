@@ -349,7 +349,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
     if (settings.pressSensitivitySupported) {
       const percent = (v: number) => t("controls2.percent", { value: v });
       // 1% = firmest press, 100% = lightest press (FlyCC, verified on Pro 3 V7 TB).
-      const range = { min: 1, max: 100, format: percent };
+      const range = { min: 1, max: 100, format: percent, ends: [t("controls.firm"), t("controls.light")] } as const;
       const title = t("controls.pressSensTiming");
       const side = (which: Side, v: number) => {
         const field = which === "L" ? "pressSensitivityL" : "pressSensitivityR";
@@ -381,7 +381,6 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
               left={settings.pressSensitivityL}
               right={settings.pressSensitivityR}
               standard={PRESS_SENSITIVITY_DEFAULT}
-              ends={[t("controls.firm"), t("controls.light")]}
               write={(change) => eachSide(change, side)}
             />
           ),
@@ -761,12 +760,8 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         mark: "inEarSens",
       });
     };
-    const range = { min: 0, max: 100, format: percent };
-    const slider = {
-      ...range,
-      label: title,
-      ends: [t("extras.lessSensitive"), t("extras.moreSensitive")] as const,
-    };
+    const range = { min: 0, max: 100, format: percent, ends: [t("extras.lessSensitive"), t("extras.moreSensitive")] } as const;
+    const slider = { ...range, label: title };
     const { inEarSensitivityL: left, inEarSensitivityR: right } = settings;
     return {
       id: "earSensor",
