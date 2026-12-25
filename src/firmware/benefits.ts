@@ -23,6 +23,7 @@ export const BENEFIT_TEXT: Record<FirmwareBenefit, MessageKey> = {
   twoAppleDevices: "fw.benefit.twoAppleDevices",
   conversationInStep: "fw.benefit.conversationInStep",
   appleTvVolume: "fw.benefit.appleTvVolume",
+  recordsAtOnce: "fw.benefit.recordsAtOnce",
   iosPairing: "fw.benefit.iosPairing",
   newerIphonesTest: "fw.benefit.newerIphonesTest",
   previousUltra: "fw.benefit.previousUltra",

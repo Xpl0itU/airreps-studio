@@ -58,6 +58,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.benefit.twoAppleDevices": "可同时连接 iPhone 和 Mac",
   "fw.benefit.conversationInStep": "Studio 与 iPhone 上的对话感知状态保持一致",
   "fw.benefit.appleTvVolume": "应能用 Apple TV 调节音量",
+  "fw.benefit.recordsAtOnce": "语音备忘录和信息应能从第一秒开始录音",
   "fw.benefit.iosPairing": "修复 iOS 27 的配对和播放问题",
   "fw.benefit.newerIphonesTest": "应能让 iOS 26 和 27 的 iPhone 配对",
   "fw.benefit.previousUltra": "上一个 ULTRA 版本，方便你退回",
