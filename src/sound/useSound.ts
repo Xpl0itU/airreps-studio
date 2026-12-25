@@ -186,7 +186,7 @@ export function useSound() {
       errorTitle: t("sound.saveFailed"),
     });
     if (same === undefined) return;
-    if (same) say("success", "sound.savedOne", "sound.savedStays", { name: title });
+    if (same) say("success", "sound.savedOne", "sound.savedStaysOne", { name: title });
     else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: title });
   };
 

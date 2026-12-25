@@ -32,7 +32,7 @@ type Phase = "idle" | "volume" | "test";
  * curve. `tuning` is null without earbuds, because the result belongs to a pair.
  */
 export function HearingTest({ tuning }: { tuning: Tuning | null }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const supported = useMemo(() => audioSupported(), []);
   const result = tuning?.result ?? null;
   const player = useRef<TonePlayer | null>(null);
@@ -229,7 +229,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
             <div className="min-w-0 text-[13.5px] leading-snug">
               {t("sound.hearing.result", { db: formatDb(Math.max(0, ...curve)) })}
               <span className="mt-0.5 block text-[12.5px] text-ink-3">
-                {t("sound.hearing.measured", { date: new Date(result.measuredAt).toLocaleDateString() })}
+                {t("sound.hearing.measured", { date: new Date(result.measuredAt).toLocaleDateString(locale) })}
               </span>
             </div>
           </div>

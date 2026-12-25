@@ -1028,8 +1028,10 @@ body::before {
     }
     .action-bar .btn {
       height: 46px;
-      padding: 0 12px;
-      line-height: 1.15;
+      padding: 0 11px;
+      /* Three lines of a long language still fit. */
+      font-size: 13.5px;
+      line-height: 1.1;
       white-space: normal;
     }
     /* The page ends with the footer, so the room for the bar goes under it. */
