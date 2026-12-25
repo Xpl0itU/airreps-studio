@@ -38,6 +38,18 @@ export type SenderState = (typeof SENDER_STATES)[number];
 export const PUBLIC_ANSWERS = ["looking", "needs-answer", "fixed"] as const;
 export type PublicAnswer = (typeof PUBLIC_ANSWERS)[number];
 
+/**
+ * What a maintainer can ask with `needs-answer`. Only these words leave the server; the question
+ * itself is in Studio, in the sender's language.
+ */
+export const SENDER_QUESTIONS = ["model", "phone", "steps", "newest", "screenshot"] as const;
+export type SenderQuestion = (typeof SENDER_QUESTIONS)[number];
+
+/** The questions Studio knows, from anywhere. Never throws, drops the rest. */
+export function knownQuestions(value: unknown): SenderQuestion[] {
+  return Array.isArray(value) ? SENDER_QUESTIONS.filter((q) => value.includes(q)) : [];
+}
+
 /** The Studio version a `fixed` answer names. */
 export const FIXED_IN_PATTERN = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
 
@@ -57,6 +69,8 @@ export interface ReportStatusAnswer {
   state: SenderState | "gone";
   /** Only with `fixed`. */
   fixedIn?: string;
+  /** Only with `needs-answer`. */
+  questions?: SenderQuestion[];
 }
 
 export const REPORT_FAMILIES = ["yfy", "huilian", "hr", "bluetrum"] as const;

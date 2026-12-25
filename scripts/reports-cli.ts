@@ -5,7 +5,7 @@
  *   npx vite-node scripts/reports-cli.ts -- show <id> [--log] [--json]
  *   npx vite-node scripts/reports-cli.ts -- download <id> [--out <dir>]
  *   npx vite-node scripts/reports-cli.ts -- status <id> <new|triaged|closed>
- *   npx vite-node scripts/reports-cli.ts -- answer <id> <looking|needs-answer|fixed|none> [--version 2.0.0]
+ *   npx vite-node scripts/reports-cli.ts -- answer <id> <looking|needs-answer|fixed|none> [--ask model,phone] [--version 2.0.0]
  *   npx vite-node scripts/reports-cli.ts -- delete <id> --yes
  *   npx vite-node scripts/reports-cli.ts -- promote <id> [--yes] [--repo owner/name] [--label bug]
  *   npx vite-node scripts/reports-cli.ts -- link <id> <issue-url>
@@ -31,6 +31,8 @@ import {
   PUBLIC_ANSWERS,
   REPORT_CATEGORIES,
   REPORT_STATUSES,
+  SENDER_QUESTIONS,
+  knownQuestions,
   normalizeReportId,
   type ReportPayload,
 } from "../src/report/schema";
@@ -60,10 +62,11 @@ interface ReportRow {
   issueUrl: string | null;
   answer: string | null;
   fixedIn: string | null;
+  questions: string[];
 }
 
 const DEFAULT_REPO = "airpodsreplicas/airreps-studio";
-const VALUE_FLAGS = new Set(["status", "category", "locale", "since", "before", "limit", "out", "repo", "label", "version"]);
+const VALUE_FLAGS = new Set(["status", "category", "locale", "since", "before", "limit", "out", "repo", "label", "version", "ask"]);
 const SWITCH_FLAGS = new Set(["yes", "force", "json", "log", "help"]);
 const ISSUE_URL = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/;
 
@@ -261,12 +264,19 @@ async function cmdList(config: { api: string; token: string }, flags: Map<string
   if (data.nextBefore !== null) print(`More: add --before ${data.nextBefore}`);
 }
 
+/** What Studio shows the sender, in the words of this tool. */
+function senderSees(row: ReportRow): string {
+  if (row.answer === "fixed") return `fixed in ${row.fixedIn}`;
+  if (row.answer === "needs-answer") return `needs-answer (${row.questions.join(", ")})`;
+  return row.answer ?? `what follows from its status (${row.status})`;
+}
+
 function printReport(row: ReportRow, payload: ReportPayload | null, fullLog: boolean): void {
   const line = (label: string, value: unknown) => print(`${`${label}:`.padEnd(14)}${value ?? "n/a"}`);
   print(`${row.id}  ${row.status}  ${row.category}`);
   line("Sent", `${row.createdAt} (${age(row.createdAt)} ago), kept until ${row.expiresAt.slice(0, 10)}`);
   line("Studio", `${row.appVersion ?? "?"}, ${row.platform ?? "?"}, shown in ${row.locale}`);
-  line("Sender sees", row.answer ? `${row.answer}${row.fixedIn ? ` in ${row.fixedIn}` : ""}` : `follows the status (${row.status})`);
+  line("Sender sees", senderSees(row));
   line("Device", row.model ? `${row.model}${row.demo ? " (demo mode)" : ""} [${row.family ?? "?"}]` : "not connected");
   line("Firmware", row.firmware);
   line("Connection", row.transport);
@@ -352,7 +362,7 @@ async function cmdStatus(config: { api: string; token: string }, id: string, sta
     throw new CliError(`Status must be one of ${REPORT_STATUSES.join(", ")}`);
   }
   const data = await callJson<{ report: ReportRow }>(config, "PATCH", `/admin/reports/${id}`, { status });
-  print(`${data.report.id} is now ${data.report.status}`);
+  print(`${data.report.id} is now ${data.report.status}. Its sender sees: ${senderSees(data.report)}`);
 }
 
 async function cmdAnswer(config: { api: string; token: string }, id: string, answer: string | undefined, flags: Map<string, string | true>): Promise<void> {
@@ -363,13 +373,17 @@ async function cmdAnswer(config: { api: string; token: string }, id: string, ans
   if (answer === "fixed" && (typeof version !== "string" || !FIXED_IN_PATTERN.test(version))) {
     throw new CliError("Say which Studio version fixes it: --version 2.0.0");
   }
-  const body = answer === "none" ? { answer: null } : { answer, ...(answer === "fixed" ? { fixedIn: version } : {}) };
-  const { report } = await callJson<{ report: ReportRow }>(config, "PATCH", `/admin/reports/${id}`, body);
-  print(
-    report.answer
-      ? `The sender of ${report.id} now sees: ${report.answer}${report.fixedIn ? ` in ${report.fixedIn}` : ""}`
-      : `The sender of ${report.id} sees what follows from its status (${report.status})`,
-  );
+  const asked = String(flags.get("ask") ?? "").split(",");
+  const questions = knownQuestions(asked);
+  if (answer === "needs-answer" && questions.length !== asked.length) {
+    throw new CliError(`Say what to ask for: --ask with one or more of ${SENDER_QUESTIONS.join(",")}`);
+  }
+  const { report } = await callJson<{ report: ReportRow }>(config, "PATCH", `/admin/reports/${id}`, {
+    answer: answer === "none" ? null : answer,
+    ...(answer === "fixed" ? { fixedIn: version } : {}),
+    ...(answer === "needs-answer" ? { questions } : {}),
+  });
+  print(`The sender of ${report.id} now sees: ${senderSees(report)}`);
 }
 
 async function cmdDelete(config: { api: string; token: string }, id: string, flags: Map<string, string | true>): Promise<void> {
@@ -441,7 +455,9 @@ const USAGE = `Usage: npx vite-node scripts/reports-cli.ts -- <command>
   show <id> [--log] [--json]
   download <id> [--out <dir>]
   status <id> <new|triaged|closed>
-  answer <id> <looking|needs-answer|fixed|none> [--version 2.0.0]
+  answer <id> looking | none
+  answer <id> needs-answer --ask ${SENDER_QUESTIONS.join(",")}
+  answer <id> fixed --version 2.0.0
   delete <id> --yes
   promote <id> [--yes] [--force] [--repo owner/name] [--label <label>]
   link <id> <issue-url>`;

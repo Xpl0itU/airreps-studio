@@ -10,30 +10,42 @@ The CLI needs `REPORTS_API_URL` and `REPORTS_ADMIN_TOKEN`, from the environment 
 
 ```bash
 npx vite-node scripts/reports-cli.ts -- list --status new
-npx vite-node scripts/reports-cli.ts -- list --locale vi                        # one language
-npx vite-node scripts/reports-cli.ts -- show AR-7F3K2Q                          # description, contact, diagnostics, log
-npx vite-node scripts/reports-cli.ts -- download AR-7F3K2Q                      # report.json and files, into the temp folder
-npx vite-node scripts/reports-cli.ts -- status AR-7F3K2Q closed                 # new | triaged | closed
-npx vite-node scripts/reports-cli.ts -- answer AR-7F3K2Q fixed --version 2.0.0  # what the sender sees
+npx vite-node scripts/reports-cli.ts -- list --locale vi            # one language
+npx vite-node scripts/reports-cli.ts -- show AR-7F3K2Q              # description, contact, diagnostics, log
+npx vite-node scripts/reports-cli.ts -- download AR-7F3K2Q          # report.json and files, into the temp folder
+npx vite-node scripts/reports-cli.ts -- status AR-7F3K2Q closed     # new | triaged | closed
+npx vite-node scripts/reports-cli.ts -- answer AR-7F3K2Q looking    # what the sender sees, see below
 npx vite-node scripts/reports-cli.ts -- delete AR-7F3K2Q --yes
-npx vite-node scripts/reports-cli.ts -- promote AR-7F3K2Q                       # dry run; add --yes to open a GitHub issue
+npx vite-node scripts/reports-cli.ts -- promote AR-7F3K2Q           # dry run; add --yes to open a GitHub issue
 ```
 
 `promote` opens a public issue through `gh` from a sanitised summary only: problem type, description, model, firmware, platform, Studio version and report ID. Contact details, identifiers and logs stay private. Read the dry run before you add `--yes`. If the issue opens but the inbox update fails, the CLI prints a `link <id> <issue-url>` command that records the existing issue instead of opening a second one.
 
 ## What the sender sees
 
-Studio keeps the IDs of a person's own reports in their browser, each with a key that only that browser has. The server stores a hash of the key and answers with one word about the report, never with its content.
+Studio keeps the IDs of a person's own reports in their browser, each with a key that only that browser has. When Studio opens, at most every six hours, and when somebody opens "Your reports", it asks this worker whether there is news. It sends only the IDs and their keys. The server stores a hash of each key and answers with a state and, if there is one, the version or the questions below, never with the content of a report.
 
 | `answer` | `status` | Studio shows |
 |---|---|---|
 | none | `new` | Received |
 | none or `looking` | `triaged` | Being looked at |
-| `needs-answer` | any | Needs more details from you |
+| `needs-answer --ask …` | any | Needs more details from you, with the questions |
 | `fixed --version X` | any | Fixed in version X |
 | none | `closed` | Closed |
 
-An answer wins over the status. `answer <id> none` takes it back.
+An answer wins over the status, and `answer <id> none` takes it back. Closing a report takes back `looking` and `needs-answer` as well, but not `fixed`.
+
+`needs-answer` asks one or more fixed questions, so Studio can show them in the sender's language:
+
+| `--ask` | Studio asks |
+|---|---|
+| `model` | Which earbuds are they, and where did you buy them? |
+| `phone` | Which phone or computer do you use, and which browser? |
+| `steps` | What did you do right before it went wrong? |
+| `newest` | Does it still happen with the newest Studio? |
+| `screenshot` | Can you add a screenshot? |
+
+What the sender writes back is a report of its own. `show` says "Opened from: follow-up" with the ID of the first one. If you need to know more, ask on the new report.
 
 ## Problems with a known answer
 

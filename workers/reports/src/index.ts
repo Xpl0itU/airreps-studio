@@ -15,7 +15,7 @@
  *   GET    /admin/reports                 list, newest first (?status=&category=&locale=&since=&before=&limit=)
  *   GET    /admin/reports/:id             index row + full report JSON
  *   GET    /admin/reports/:id/attachments/:name
- *   PATCH  /admin/reports/:id             { status?, issueUrl?, answer?, fixedIn? }
+ *   PATCH  /admin/reports/:id             { status?, issueUrl?, answer?, fixedIn?, questions? }
  *   DELETE /admin/reports/:id
  *
  * Storage
@@ -48,9 +48,11 @@ import {
   REPORT_LIMITS,
   REPORT_RETENTION_DAYS,
   REPORT_STATUSES,
+  SENDER_QUESTIONS,
   STATUS_KEY_PATTERN,
   STATUS_MAX_REPORTS,
   TURNSTILE_FIELD,
+  knownQuestions,
   reportIdFromBytes,
   sniffImageType,
   validateReportPayload,
@@ -402,16 +404,19 @@ interface ReportRow {
   status_key_hash: string | null;
   public_answer: PublicAnswer | null;
   fixed_in: string | null;
+  questions: string | null;
+}
+
+function parseJson(text: string | null): unknown {
+  try {
+    return JSON.parse(text ?? "null");
+  } catch {
+    return null;
+  }
 }
 
 /** The index row as the maintainers see it. The key hash stays out of it. */
 function adminRow(row: ReportRow): Record<string, unknown> {
-  let attachments: unknown = [];
-  try {
-    attachments = JSON.parse(row.attachments);
-  } catch {
-    // keep []
-  }
   return {
     id: row.id,
     createdAt: new Date(row.created_at).toISOString(),
@@ -431,11 +436,12 @@ function adminRow(row: ReportRow): Record<string, unknown> {
     hasContact: row.has_contact === 1,
     verified: row.verified === 1,
     excerpt: row.excerpt,
-    attachments,
+    attachments: parseJson(row.attachments) ?? [],
     bytes: row.bytes,
     issueUrl: row.issue_url,
     answer: row.public_answer,
     fixedIn: row.fixed_in,
+    questions: knownQuestions(parseJson(row.questions)),
   };
 }
 
@@ -486,7 +492,8 @@ async function claimDailyRoom(
     ? intVar(env.DAILY_LIMIT_PER_IP_UNVERIFIED, DEFAULT_DAILY_PER_IP_UNVERIFIED)
     : intVar(env.DAILY_LIMIT_PER_IP, DEFAULT_DAILY_PER_IP);
   if ((await bumpCounter(db, `ip:${day}:${sender.key}`, expiresAt)) > perSender) {
-    throw new HttpError(429, "rate_limited", "Daily report limit reached", {}, headers);
+    // Its own code as well: "try again in a minute" would be wrong until midnight.
+    throw new HttpError(429, "daily_limit", "Daily report limit reached", {}, headers);
   }
   // `inbox_full` is about everybody's reports, so Studio must not blame this sender for it.
   const inboxFull = (cap: string) => {
@@ -683,10 +690,13 @@ function parseStatusQuery(body: Uint8Array): ReportStatusQuery[] {
   return list;
 }
 
-type StatusRow = Pick<ReportRow, "id" | "status" | "status_key_hash" | "public_answer" | "fixed_in">;
+type StatusRow = Pick<ReportRow, "id" | "status" | "status_key_hash" | "public_answer" | "fixed_in" | "questions">;
 
 function senderAnswer(row: StatusRow): Omit<ReportStatusAnswer, "id"> {
   if (row.public_answer === "fixed") return { state: "fixed", ...(row.fixed_in ? { fixedIn: row.fixed_in } : {}) };
+  if (row.public_answer === "needs-answer") {
+    return { state: "needs-answer", questions: knownQuestions(parseJson(row.questions)) };
+  }
   if (row.public_answer) return { state: row.public_answer };
   const byStatus = { new: "received", triaged: "looking", closed: "closed" } as const;
   return { state: byStatus[row.status] };
@@ -701,7 +711,7 @@ async function handleStatus(request: Request, env: ReportsEnv, origin: string): 
   await limitBurst(env.STATUS_LIMITER, await countedAs(request, env, day));
   const queries = parseStatusQuery(await readBodyCapped(request, STATUS_BODY_MAX_BYTES));
   const { results } = await env.REPORTS_DB.prepare(
-    "SELECT id, status, status_key_hash, public_answer, fixed_in FROM reports " +
+    "SELECT id, status, status_key_hash, public_answer, fixed_in, questions FROM reports " +
       `WHERE id IN (${queries.map((_, i) => `?${i + 1}`).join(", ")})`,
   )
     .bind(...queries.map((q) => q.id))
@@ -744,12 +754,8 @@ async function loadRow(env: ReportsEnv, id: string): Promise<ReportRow> {
 
 function blobNames(row: ReportRow): string[] {
   const names = ["report.json"];
-  try {
-    for (const a of JSON.parse(row.attachments) as Array<{ name?: unknown; dropped?: unknown }>) {
-      if (!a.dropped && typeof a.name === "string" && /^[A-Za-z0-9._-]{1,80}$/.test(a.name)) names.push(a.name);
-    }
-  } catch {
-    // index row without a readable manifest: report.json only
+  for (const a of (parseJson(row.attachments) ?? []) as Array<{ name?: unknown; dropped?: unknown }>) {
+    if (!a.dropped && typeof a.name === "string" && /^[A-Za-z0-9._-]{1,80}$/.test(a.name)) names.push(a.name);
   }
   return names;
 }
@@ -759,7 +765,7 @@ async function deleteReport(env: ReportsEnv, row: ReportRow): Promise<void> {
   await env.REPORTS_DB.prepare("DELETE FROM reports WHERE id = ?1").bind(row.id).run();
 }
 
-type PatchedFields = Pick<ReportRow, "status" | "issue_url" | "public_answer" | "fixed_in">;
+type PatchedFields = Pick<ReportRow, "status" | "issue_url" | "public_answer" | "fixed_in" | "questions">;
 
 /** The row with a maintainer's changes. A field that is left out stays as it is. */
 function applyPatch(row: ReportRow, body: Record<string, unknown>): PatchedFields {
@@ -768,12 +774,18 @@ function applyPatch(row: ReportRow, body: Record<string, unknown>): PatchedField
     issue_url: row.issue_url,
     public_answer: row.public_answer,
     fixed_in: row.fixed_in,
+    questions: row.questions,
   };
   if (body.status !== undefined) {
     if (!(REPORT_STATUSES as readonly unknown[]).includes(body.status)) {
       throw new HttpError(400, "bad_request", `status must be one of ${REPORT_STATUSES.join(", ")}`);
     }
     next.status = body.status as ReportStatus;
+    // A closed report has nothing left to look at or to ask. "Fixed" is worth keeping.
+    if (next.status === "closed" && next.public_answer !== "fixed") {
+      next.public_answer = null;
+      next.questions = null;
+    }
   }
   if (body.issueUrl !== undefined) {
     const url = body.issueUrl;
@@ -783,15 +795,20 @@ function applyPatch(row: ReportRow, body: Record<string, unknown>): PatchedField
     next.issue_url = url;
   }
   if (body.answer !== undefined) {
-    const { answer, fixedIn } = body;
+    const { answer, fixedIn, questions } = body;
     if (answer !== null && !(PUBLIC_ANSWERS as readonly unknown[]).includes(answer)) {
       throw new HttpError(400, "bad_request", `answer must be one of ${PUBLIC_ANSWERS.join(", ")} or null`);
     }
     if (answer === "fixed" && (typeof fixedIn !== "string" || !FIXED_IN_PATTERN.test(fixedIn))) {
       throw new HttpError(400, "bad_request", "fixedIn must be a Studio version such as 2.0.0");
     }
+    const asked = answer === "needs-answer" ? knownQuestions(questions) : [];
+    if (answer === "needs-answer" && (asked.length === 0 || asked.length !== (questions as unknown[]).length)) {
+      throw new HttpError(400, "bad_request", `questions must be a list of ${SENDER_QUESTIONS.join(", ")}`);
+    }
     next.public_answer = answer as PublicAnswer | null;
     next.fixed_in = answer === "fixed" ? (fixedIn as string) : null;
+    next.questions = asked.length > 0 ? JSON.stringify(asked) : null;
   }
   return next;
 }
@@ -896,9 +913,9 @@ async function handleAdmin(request: Request, env: ReportsEnv, url: URL): Promise
     }
     const next = applyPatch(row, body);
     await env.REPORTS_DB.prepare(
-      "UPDATE reports SET status = ?1, issue_url = ?2, public_answer = ?3, fixed_in = ?4, updated_at = ?5 WHERE id = ?6",
+      "UPDATE reports SET status = ?1, issue_url = ?2, public_answer = ?3, fixed_in = ?4, questions = ?5, updated_at = ?6 WHERE id = ?7",
     )
-      .bind(next.status, next.issue_url, next.public_answer, next.fixed_in, Date.now(), id)
+      .bind(next.status, next.issue_url, next.public_answer, next.fixed_in, next.questions, Date.now(), id)
       .run();
     return json({ ok: true, report: adminRow(await loadRow(env, id)) }, 200, null);
   }

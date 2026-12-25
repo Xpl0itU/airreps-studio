@@ -370,6 +370,7 @@ describe("report status for the sender", () => {
     );
     return { res, json: (await res.json()) as { ok: boolean; reports?: unknown[] } };
   }
+  type Shown = { report: Record<string, unknown> };
   const patch = (env: ReportsEnv, id: string, body: unknown) =>
     admin(env, `/admin/reports/${id}`, { method: "PATCH", body: JSON.stringify(body) });
 
@@ -394,8 +395,8 @@ describe("report status for the sender", () => {
     expect(await state()).toEqual([{ id: mine.id, state: "received" }]);
     await patch(env, mine.id, { status: "triaged" });
     expect(await state()).toEqual([{ id: mine.id, state: "looking" }]);
-    await patch(env, mine.id, { answer: "needs-answer" });
-    expect(await state()).toEqual([{ id: mine.id, state: "needs-answer" }]);
+    await patch(env, mine.id, { answer: "needs-answer", questions: ["newest", "phone"] });
+    expect(await state()).toEqual([{ id: mine.id, state: "needs-answer", questions: ["phone", "newest"] }]);
     await patch(env, mine.id, { answer: "fixed", fixedIn: "2.0.0", status: "closed" });
     expect(await state()).toEqual([{ id: mine.id, state: "fixed", fixedIn: "2.0.0" }]);
     await patch(env, mine.id, { answer: null });
@@ -451,10 +452,36 @@ describe("report status for the sender", () => {
     expect((await patch(env, id, { answer: "wontfix" })).status).toBe(400);
     expect((await patch(env, id, { answer: "fixed" })).status).toBe(400);
     expect((await patch(env, id, { answer: "fixed", fixedIn: "soon <b>" })).status).toBe(400);
-    // Another change leaves the answer alone.
-    await patch(env, id, { answer: "fixed", fixedIn: "2.0.1" });
-    const row = (await (await patch(env, id, { status: "closed" })).json()) as { report: Record<string, unknown> };
+  });
+
+  it("only asks questions Studio has words for", async () => {
+    const { env } = makeEnv();
+    const { id } = await sentReport(env);
+    for (const questions of [undefined, [], "model", ["model", "model"], ["What is your address?"], ["model", "other"]]) {
+      expect((await patch(env, id, { answer: "needs-answer", questions })).status).toBe(400);
+    }
+    const asked = (await (await patch(env, id, { answer: "needs-answer", questions: ["model"] })).json()) as Shown;
+    expect(asked.report).toMatchObject({ answer: "needs-answer", questions: ["model"] });
+    const next = (await (await patch(env, id, { answer: "looking" })).json()) as Shown;
+    expect(next.report).toMatchObject({ answer: "looking", questions: [] });
+  });
+
+  it("closing a report takes back a question, but not that it is fixed", async () => {
+    const { env } = makeEnv();
+    const mine = await sentReport(env);
+    const state = async () => (await askStatus(env, [mine])).json.reports;
+    for (const answer of [{ answer: "looking" }, { answer: "needs-answer", questions: ["steps"] }]) {
+      await patch(env, mine.id, { status: "new", ...answer });
+      const row = (await (await patch(env, mine.id, { status: "closed" })).json()) as Shown;
+      expect(row.report).toMatchObject({ status: "closed", answer: null, questions: [] });
+      expect(await state()).toEqual([{ id: mine.id, state: "closed" }]);
+    }
+    await patch(env, mine.id, { answer: "fixed", fixedIn: "2.0.1" });
+    const row = (await (await patch(env, mine.id, { status: "closed" })).json()) as Shown;
     expect(row.report).toMatchObject({ status: "closed", answer: "fixed", fixedIn: "2.0.1" });
+    // Somebody who asks after closing it means it.
+    await patch(env, mine.id, { status: "closed", answer: "needs-answer", questions: ["steps"] });
+    expect(await state()).toEqual([{ id: mine.id, state: "needs-answer", questions: ["steps"] }]);
   });
 });
 
@@ -467,10 +494,11 @@ describe("database migrations", () => {
     insertAsBefore("AR-222222");
     for (const sql of MIGRATIONS.slice(1)) db.exec(sql);
     insertAsBefore("AR-333333");
-    const rows = db.prepare("SELECT id, status, status_key_hash, public_answer, fixed_in FROM reports ORDER BY id").all();
-    expect(rows).toEqual(
-      ["AR-222222", "AR-333333"].map((id) => ({ id, status: "new", status_key_hash: null, public_answer: null, fixed_in: null })),
-    );
+    const rows = db
+      .prepare("SELECT id, status, status_key_hash, public_answer, fixed_in, questions FROM reports ORDER BY id")
+      .all();
+    const empty = { status: "new", status_key_hash: null, public_answer: null, fixed_in: null, questions: null };
+    expect(rows).toEqual(["AR-222222", "AR-333333"].map((id) => ({ id, ...empty })));
   });
 });
 
@@ -641,6 +669,7 @@ describe("report intake: rejecting abuse", () => {
     expect((await submit(env, payload())).res.status).toBe(201);
     const third = await submit(env, payload());
     expect(third.res.status).toBe(429);
+    expect(third.json.error).toBe("rate_limited");
     expect(third.res.headers.get("Retry-After")).toBe("60");
     // The limiter is keyed by a hash, never by the address.
     expect(keys[0]).toMatch(/^[0-9a-f]{32}$/);
@@ -653,6 +682,7 @@ describe("report intake: rejecting abuse", () => {
     expect((await submit(env, payload())).res.status).toBe(201);
     const third = await submit(env, payload());
     expect(third.res.status).toBe(429);
+    expect(third.json.error).toBe("daily_limit");
     expect(Number(third.res.headers.get("Retry-After"))).toBeGreaterThan(0);
     // A different address is unaffected.
     expect((await submit(env, payload(), { ip: "198.51.100.9" })).res.status).toBe(201);
