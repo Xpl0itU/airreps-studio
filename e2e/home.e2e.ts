@@ -59,6 +59,17 @@ function problems(page: Page, phone: boolean): Promise<string[]> {
       }
     }
 
+    // The words in a row of buttons keep off its edges.
+    for (const label of main.querySelectorAll(".seg-label")) {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const words = range.getBoundingClientRect();
+      const box = label.parentElement!.getBoundingClientRect();
+      if (seen(label) && Math.min(words.left - box.left, box.right - words.right) < 4) {
+        found.push(`"${label.textContent}" touches the edge`);
+      }
+    }
+
     for (const el of main.querySelectorAll("button, [role=radio], [role=switch], input[type=range], select")) {
       const r = el.getBoundingClientRect();
       // A switch is pressed on its whole tile or row.
@@ -205,6 +216,116 @@ describe("Home and Controls", () => {
     await close();
   });
 
+  it("switch on a tap anywhere on the tile or the words of a row", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...PHONE });
+    const state = (name: string) => page.getByRole("switch", { name }).getAttribute("aria-checked");
+    for (const on of ["true", "false"]) {
+      await page.locator("main .tile").getByText("Game mode", { exact: true }).tap();
+      await expect.poll(() => state("Game mode")).toBe(on);
+    }
+    // The switch itself still counts once.
+    await page.getByRole("switch", { name: "Game mode" }).tap();
+    await expect.poll(() => state("Game mode")).toBe("true");
+
+    await section(page, "Controls").click();
+    await page.getByRole("button", { name: /Noise control/ }).click();
+    const before = await state("Adaptive ANC");
+    await page.locator("main .setting").getByText("Adaptive ANC", { exact: true }).tap();
+    await expect.poll(() => state("Adaptive ANC")).toBe(before === "true" ? "false" : "true");
+    await close();
+  });
+
+  it("take the last of several quick taps, and show which one is on its way", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", ...PHONE });
+    const modes = page.getByRole("radiogroup", { name: "Noise mode" });
+    const mode = (name: string) => modes.getByRole("radio", { name });
+    await mode("ANC").waitFor();
+    const seen = await modes.evaluate(async (group) => {
+      const button = (name: string) =>
+        [...group.querySelectorAll<HTMLElement>("[role=radio]")].find((b) => b.textContent === name)!;
+      const look = async () => {
+        // Drawn already, and before the earbuds have answered.
+        await Promise.resolve();
+        const spinner = group.querySelector(".spin")?.closest("[role=radio]")?.textContent;
+        return [group.querySelector("[aria-checked=true]")?.textContent, spinner];
+      };
+      const all = [];
+      for (const name of ["Transparency", "Off"]) {
+        button(name).click();
+        all.push(await look());
+      }
+      return all;
+    });
+    // The box stays on the mode the earbuds have, the spinner is where it was tapped.
+    expect(seen).toEqual([
+      ["ANC", "Transparency"],
+      ["ANC", "Off"],
+    ]);
+    await expect.poll(() => mode("Off").getAttribute("aria-checked")).toBe("true");
+    await expect.poll(() => modes.getAttribute("aria-busy")).toBeNull();
+    expect(await mode("Off").getAttribute("aria-checked")).toBe("true");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("save an expert setting as soon as it is let go", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls", ...PHONE });
+    const expert = page.getByRole("button", { name: /Expert settings/ });
+    await expert.click();
+    const level = page.locator('[data-control="fineLevel"]').getByRole("slider", { name: "Transparency" });
+    const delay = page.locator('[data-control="soundDelay"]');
+    await level.focus();
+    await page.keyboard.press("ArrowLeft");
+    await delay.getByRole("radio", { name: "Low", exact: true }).tap();
+    await expect.poll(() => delay.getByRole("slider", { name: "Normal" }).inputValue()).toBe("120");
+    await delay.getByRole("slider", { name: "In game mode" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => delay.locator("[aria-checked=true]").count()).toBe(0);
+
+    // The page is read from the earbuds again when it opens.
+    await page.goBack();
+    await expert.click();
+    await expect.poll(() => level.inputValue()).toBe("-0.5");
+    await expect.poll(() => delay.getByRole("slider", { name: "In game mode" }).inputValue()).toBe("85");
+    expect(await delay.getByRole("slider", { name: "Normal" }).inputValue()).toBe("120");
+    await close();
+  });
+
+  it("say nothing when the demo ends in the middle of a change", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", ...PHONE });
+    await page.getByRole("radiogroup", { name: "Noise mode" }).waitFor();
+    await page.getByRole("button", { name: "More" }).click();
+    const leave = page.getByRole("menuitem", { name: /demo/i });
+    await leave.waitFor();
+    await page.evaluate(() => {
+      const mode = [...document.querySelectorAll<HTMLElement>("main [role=radio]")].find((b) => b.textContent === "Transparency");
+      mode!.click();
+    });
+    await leave.click();
+    await page.locator("main .stage").waitFor({ state: "detached" });
+    // Long enough for the change to give up.
+    await page.waitForTimeout(1500);
+    expect(await page.getByRole("alert").count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("lead from search to a page and to the other sections", async () => {
+    const { page, close } = await openStudio({ demo: "huilian", tab: "controls", ...PHONE });
+    const search = page.getByRole("textbox", { name: "Find a setting" });
+    const first = page.locator("main .list-row").first();
+    await search.fill("hearing");
+    await expect.poll(() => first.innerText()).toContain("Hearing help");
+    await first.click();
+    await page.getByRole("heading", { name: "Hearing help" }).waitFor();
+    await page.goBack();
+    await search.fill("bass");
+    await expect.poll(() => first.innerText()).toContain("Sound");
+    await first.click();
+    await expect.poll(() => page.url()).toContain("tab=eq");
+    await close();
+  });
+
   it("find a setting by the word for it and light it up", async () => {
     for (const [width, height] of [
       [390, 844],
@@ -290,6 +411,24 @@ describe("Home and Controls", () => {
     expect(page.url()).toContain("section=devices");
     await close();
   });
+
+  it("close a panel that is pulled down by its header", async () => {
+    const { page, close } = await openStudio({ demo: "tb", ...PHONE });
+    await page.locator("main .battery-row").click();
+    const panel = page.getByRole("dialog");
+    await panel.waitFor();
+    await atRest(page);
+    const open = (await panel.boundingBox())!;
+    const pull = (px: number, steps: number) => swipe(page, { x: 120, y: open.y + 40 }, 0, px, steps);
+    // A little is not meant: it slides back.
+    await pull(40, 30);
+    await atRest(page);
+    expect((await panel.boundingBox())!.y).toBe(open.y);
+    await pull(200, 12);
+    await expect.poll(() => panel.count()).toBe(0);
+    expect(page.url()).not.toContain("tab=");
+    await close();
+  });
 });
 
 describe("The keyboard focus", () => {
@@ -304,16 +443,35 @@ describe("The keyboard focus", () => {
     await page.keyboard.press("Enter");
   };
 
-  it("stays in the setting when its button has nothing left to do", async () => {
-    const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls/expert" });
-    const level = '[data-control="fineLevel"]';
-    const slider = page.locator(`${level} input[type=range]`);
-    await slider.first().focus();
-    await page.keyboard.press("ArrowRight");
-    await press(page, level, "Save");
-    await expect.poll(() => page.locator(level).getByRole("button", { name: "Save" }).isDisabled()).toBe(true);
-    await expect.poll(() => focused(page)).toBe(await slider.last().getAttribute("aria-label"));
+  it("goes into a panel when it opens, and back when it closes", async () => {
+    const { page, close } = await openStudio({ demo: "tb" });
+    const row = page.locator("main .battery-row");
+    await row.focus();
+    await page.keyboard.press("Enter");
+    const inPanel = () => page.evaluate(() => Boolean(document.activeElement?.closest("[role=dialog]")));
+    await expect.poll(inPanel).toBe(true);
+    await page.keyboard.press("Tab");
+    expect(await focused(page)).toBe("Close");
+    await page.keyboard.press("Escape");
+    await expect.poll(() => row.evaluate((el) => el === document.activeElement)).toBe(true);
+    await close();
+  });
 
+  it("stays in the setting when its button has nothing left to do", async () => {
+    const { page, close } = await openStudio({ demo: "bluetrum", tab: "controls/expert" });
+    const microphone = '[data-control="callMicrophone"]';
+    await page.locator(`${microphone} input[type=range]`).first().focus();
+    await page.keyboard.press("ArrowRight");
+    await press(page, microphone, "Apply");
+    await expect.poll(() => page.locator(microphone).getByRole("button", { name: "Apply" }).isDisabled()).toBe(true);
+    await expect
+      .poll(() => page.locator(microphone).evaluate((el) => el.contains(document.activeElement)))
+      .toBe(true);
+    await close();
+  });
+
+  it("does not land on the button that starts the fit test", async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls/expert" });
     // Pressing twice by accident must not start a test that may drop the connection.
     await press(page, '[data-control="fitTest"]', "Start the fit test");
     await expect.poll(() => focused(page)).toBe("Cancel");
@@ -348,8 +506,31 @@ describe("The keyboard focus", () => {
     await page.keyboard.press("Enter");
     await expect.poll(() => focused(page)).toBe("Hey Siri");
     expect(page.url()).toContain("section=calls");
+    // Back at what was found, with the words still there to change.
     await page.goBack();
-    await expect.poll(() => focused(page)).toContain("Calls and Siri");
+    await expect.poll(() => focused(page)).toContain("Hey Siri");
+    expect(await page.getByRole("textbox", { name: "Find a setting" }).inputValue()).toBe("siri");
+    await page.getByRole("button", { name: "Clear search" }).click();
+
+    // Without a search it is the page that was left.
+    await page.locator("main .list-row").filter({ hasText: "Taps and presses" }).click();
+    await page.locator("main .setting-item").first().waitFor();
+    await page.goBack();
+    await expect.poll(() => focused(page)).toContain("Taps and presses");
+    await close();
+  });
+
+  it("stays on the setting that was found while the page around it is still read", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls", width: 390, height: 600 });
+    await page.getByRole("textbox", { name: "Find a setting" }).fill("delay");
+    await page.locator("main .list-row").filter({ hasText: "Sound delay" }).click();
+    const delay = page.locator('[data-control="soundDelay"]');
+    await delay.locator("input[type=range]").first().waitFor();
+    await page.waitForTimeout(600);
+    expect(await delay.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    const { top, height } = await delay.evaluate((el) => ({ top: el.getBoundingClientRect().top, height: innerHeight }));
+    expect(top).toBeGreaterThan(0);
+    expect(top).toBeLessThan(height / 2);
     await close();
   });
 
