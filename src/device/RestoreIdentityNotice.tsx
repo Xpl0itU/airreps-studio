@@ -39,7 +39,7 @@ export function RestoreIdentityNotice({
       <History size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1">
         <div className="font-medium">{t("identity.driftNotice")}</div>
-        <div className="mt-1 grid gap-0.5 break-words">
+        <div className="mt-1 grid gap-0.5 [overflow-wrap:anywhere]">
           {drift.name && <span>{t("identity.driftName", { name: drift.name })}</span>}
           {drift.serial && <span>{t("identity.driftSerial", { serial: drift.serial })}</span>}
         </div>

@@ -195,6 +195,16 @@ describe("Technical details", () => {
     await expect.poll(() => main.innerText(), until).toMatch(TECHNICAL);
     await close();
   });
+
+  it("cuts off no long version name on the smallest phone", async () => {
+    // The card hides what sticks out, so the page itself never gets wider.
+    const { page, close } = await openStudio({ demo: "hr", tab: "identity/details", width: 320, height: 700, touch: true });
+    await page.getByRole("switch", { name: EN["device.details.techTitle"] }).click();
+    await page.getByText(EN["device.details.handshake"], { exact: true }).waitFor();
+    const widest = await page.locator("main dl *").evaluateAll((all) => Math.max(...all.map((e) => e.getBoundingClientRect().right)));
+    expect(widest).toBeLessThanOrEqual(320);
+    await close();
+  });
 });
 
 describe("Serial numbers of HR earbuds", () => {

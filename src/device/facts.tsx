@@ -48,7 +48,7 @@ export function FactRow({
           {label}
           {showTech && tech && <span className="ms-2 font-mono text-[12px]">{tech}</span>}
         </dt>
-        <dd className="mt-0.5 text-[15px] leading-snug break-words text-ink">
+        <dd className="mt-0.5 text-[15px] leading-snug [overflow-wrap:anywhere] text-ink">
           {value || <span className="text-ink-3">{t("common.notReported")}</span>}
         </dd>
       </div>
@@ -83,7 +83,7 @@ export function StoredValue({
           {showTech && tech && <span className="ms-2 font-mono text-[12px]">{tech}</span>}
         </div>
         {value ? (
-          <div className={cx("mt-1.5 text-[22px] leading-tight", mono ? "font-mono tracking-[0.04em] break-all" : "font-medium tracking-[-0.02em] break-words")}>
+          <div className={cx("mt-1.5 text-[22px] leading-tight", mono ? "font-mono tracking-[0.04em] break-all" : "font-medium tracking-[-0.02em] [overflow-wrap:anywhere]")}>
             {value}
           </div>
         ) : (
