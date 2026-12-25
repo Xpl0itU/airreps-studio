@@ -118,6 +118,8 @@ export interface HrDeviceInfo {
     right: boolean | null;
     case: boolean | null;
   };
+  /** When the levels arrived. Unset or 0 while none have. */
+  batteryUpdatedAt?: number;
   leftConnected: boolean;
   rightConnected: boolean;
   productModel: string | null;
@@ -566,6 +568,7 @@ export class HrClient {
       batteryRight: bat.right,
       batteryCase: bat.case,
       batteryCharging: bat.charging,
+      batteryUpdatedAt: ccRaw ? Date.now() : 0,
       leftConnected: bat.left !== null,
       rightConnected: bat.right !== null,
       productModel: this.kvCache.get("PRO") || null,

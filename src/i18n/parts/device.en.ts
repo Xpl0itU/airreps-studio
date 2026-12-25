@@ -75,14 +75,16 @@ export const DEVICE_EN = {
   "battHist.left": "About {time} left",
   "battHist.sideLeft": "Left: {rate} % an hour, about {time} left",
   "battHist.sideRight": "Right: {rate} % an hour, about {time} left",
-  "battHist.unevenLeft": "The left one drains faster: {left} % an hour against {right} % on the right.",
-  "battHist.unevenRight": "The right one drains faster: {right} % an hour against {left} % on the left.",
+  "battHist.unevenLeft": "The left one drains faster.",
+  "battHist.unevenRight": "The right one drains faster.",
   "battHist.even": "Both sides drain about the same.",
   "battHist.unclear": "The difference is still too small to say that one side is weaker.",
 
   // Backup
   "backup.saveTitle": "Save a copy",
   "backup.loadTitle": "Load a copy",
+  "battHist.clearAsk": "Delete all readings of this pair?",
+  "battHist.clearNo": "Keep them",
   "backup.loadDesc": "Pick a file you saved before. You see what is in it before anything is written to the earbuds.",
   "backup.unnamed": "no name",
   "backup.failedItem": "{item}: {reason}",

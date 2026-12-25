@@ -41,6 +41,8 @@ export interface HuilianDeviceInfo {
   leftCharging?: boolean;
   rightCharging?: boolean;
   caseCharging?: boolean;
+  /** When the levels arrived. Unset or 0 while none have. */
+  batteryUpdatedAt?: number;
   supportsAnc: boolean;
   supportsAdaptive: boolean;
   supportsSpatial: boolean;
@@ -1158,6 +1160,7 @@ export class HuilianClient {
       leftCharging: battSnap.leftCharging,
       rightCharging: battSnap.rightCharging,
       caseCharging: battSnap.caseCharging,
+      batteryUpdatedAt: batt ? Date.now() : 0,
       supportsAnc: ancCode !== "00",
       supportsAdaptive: ancCode === "A1",
       supportsSpatial: byteHex(spaceCap, "01") === "01",

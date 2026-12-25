@@ -14,6 +14,7 @@ import {
   type DrainComparison,
   type DrainEstimate,
 } from "../lib/batteryHistory";
+import { DoubleTapGuard } from "./DoubleTapGuard";
 import { Button, Segmented, type SegOption } from "./ui";
 import { useI18n } from "../i18n";
 import { cx } from "../util";
@@ -50,8 +51,9 @@ export function useBatteryHistory(
     ? [reading.l, reading.r, reading.c, reading.chL, reading.chR, reading.chC].join(",")
     : "";
   useEffect(() => {
-    if (!deviceKey || !reading) return;
-    const point = { t: readAt > 0 ? readAt : Date.now(), ...reading };
+    // Without a time nothing was read yet. Opening a page is no new reading.
+    if (!deviceKey || !reading || readAt <= 0) return;
+    const point = { t: readAt, ...reading };
     if (persist) setPoints(recordBatteryReading(deviceKey, point));
     else {
       const next = appendBatteryPoint(inMemory.get(deviceKey) ?? [], point);
@@ -105,6 +107,32 @@ export function DrainSummary({ estimate }: { estimate: DrainEstimate }) {
 
 const rateText = (rate: number) => rate.toFixed(rate < 10 ? 1 : 0);
 
+/** Seven days of readings can't come back, so the button asks first. */
+function ClearHistory({ onClear }: { onClear: () => void }) {
+  const { t } = useI18n();
+  // Null until it was asked once: the button takes the focus back, but not on its first showing.
+  const [asking, setAsking] = useState<boolean | null>(null);
+  return (
+    <DoubleTapGuard screen={asking ? "ask" : "idle"}>
+      {asking ? (
+        <div role="group" aria-label={t("battHist.clearAsk")} className="flex flex-wrap items-center gap-2">
+          <span className="basis-full text-ink-2">{t("battHist.clearAsk")}</span>
+          <Button size="sm" autoFocus onClick={() => setAsking(false)}>
+            {t("battHist.clearNo")}
+          </Button>
+          <Button size="sm" variant="danger" onClick={onClear}>
+            {t("battHist.clear")}
+          </Button>
+        </div>
+      ) : (
+        <Button size="sm" variant="ghost" autoFocus={asking === false} onClick={() => setAsking(true)} className="-mx-3">
+          {t("battHist.clear")}
+        </Button>
+      )}
+    </DoubleTapGuard>
+  );
+}
+
 /** The words above the chart: time left, each side's drain, and whether one side is worse. */
 function DrainText({
   points,
@@ -144,12 +172,16 @@ function DrainText({
       )}
       {comparison && (
         <p className={cx("text-[13px] leading-relaxed", comparison.faster ? "notice notice-warn" : "text-ink-3")}>
-          {comparison.faster
-            ? t(comparison.faster === "l" ? "battHist.unevenLeft" : "battHist.unevenRight", {
-                left: rateText(comparison.left),
-                right: rateText(comparison.right),
-              })
-            : t(drainsAlike(comparison) ? "battHist.even" : "battHist.unclear")}
+          {/* Without numbers: measured over another stretch than the two lines above, they differ. */}
+          {t(
+            comparison.faster === "l"
+              ? "battHist.unevenLeft"
+              : comparison.faster === "r"
+                ? "battHist.unevenRight"
+                : drainsAlike(comparison)
+                  ? "battHist.even"
+                  : "battHist.unclear",
+          )}
         </p>
       )}
     </div>
@@ -407,11 +439,7 @@ export function BatteryHistoryPanel({
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] leading-relaxed text-ink-3">
         <span className="max-w-[56ch]">{t("battHist.passiveNote")}</span>
-        {points.length > 0 && (
-          <Button size="sm" variant="ghost" onClick={onClear} className="-mx-3">
-            {t("battHist.clear")}
-          </Button>
-        )}
+        {points.length > 0 && <ClearHistory onClear={onClear} />}
       </div>
 
       {/* Table view for screen readers. */}

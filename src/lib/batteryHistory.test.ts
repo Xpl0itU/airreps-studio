@@ -139,7 +139,12 @@ describe("drain rate", () => {
 
   it("splits durations for display", () => {
     expect(splitHoursMinutes(3.5)).toEqual({ h: 3, m: 30 });
-    expect(splitHoursMinutes(0.001)).toEqual({ h: 0, m: 1 });
+    // A guess from a few readings: no "3 h 41 min".
+    expect(splitHoursMinutes(3.68)).toEqual({ h: 3, m: 30 });
+    expect(splitHoursMinutes(3.8)).toEqual({ h: 4, m: 0 });
+    expect(splitHoursMinutes(0.98)).toEqual({ h: 1, m: 0 });
+    expect(splitHoursMinutes(0.6)).toEqual({ h: 0, m: 40 });
+    expect(splitHoursMinutes(0.001)).toEqual({ h: 0, m: 10 });
   });
 });
 

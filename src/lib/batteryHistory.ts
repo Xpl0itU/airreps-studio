@@ -297,8 +297,12 @@ export function compareDrain(points: BatteryPoint[]): DrainComparison | null {
 export const drainsAlike = ({ left, right }: DrainComparison): boolean =>
   Math.max(left, right) <= 1.25 * Math.min(left, right);
 
-/** Split an estimate into whole hours and minutes (at least one minute) for display. */
+/**
+ * An estimate in hours and minutes for display. It is a guess from a few readings, so it is
+ * rounded to half an hour, and below one hour to ten minutes.
+ */
 export function splitHoursMinutes(hours: number): { h: number; m: number } {
-  const totalMin = Math.max(1, Math.round(hours * 60));
-  return { h: Math.floor(totalMin / 60), m: totalMin % 60 };
+  const step = hours < 1 ? 10 : 30;
+  const minutes = Math.max(10, Math.round((hours * 60) / step) * step);
+  return { h: Math.floor(minutes / 60), m: minutes % 60 };
 }

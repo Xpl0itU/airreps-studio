@@ -1209,6 +1209,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           batteryRight: result.right,
           batteryCase: result.case,
           batteryCharging: result.charging,
+          batteryUpdatedAt: Date.now(),
           leftConnected: result.left !== null,
           rightConnected: result.right !== null,
         });
@@ -1228,7 +1229,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         { errorTitle: "Battery read failed" },
       );
       if (snap && previous.id === sessionRef.current?.id) {
-        patchHlInfo(snap);
+        patchHlInfo({ ...snap, batteryUpdatedAt: Date.now() });
       }
       return;
     }

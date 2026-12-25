@@ -77,14 +77,16 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "battHist.left": "大约还能用 {time}",
   "battHist.sideLeft": "左：每小时 {rate} %，大约还剩 {time}",
   "battHist.sideRight": "右：每小时 {rate} %，大约还剩 {time}",
-  "battHist.unevenLeft": "左边耗电更快：每小时 {left} %，右边为 {right} %。",
-  "battHist.unevenRight": "右边耗电更快：每小时 {right} %，左边为 {left} %。",
+  "battHist.unevenLeft": "左边耗电更快。",
+  "battHist.unevenRight": "右边耗电更快。",
   "battHist.even": "两边耗电差不多。",
   "battHist.unclear": "差别还太小，不能说明哪一边较弱。",
 
   // 备份
   "backup.saveTitle": "保存一份",
   "backup.loadTitle": "载入一份",
+  "battHist.clearAsk": "要删除这副耳机的全部记录吗？",
+  "battHist.clearNo": "保留",
   "backup.loadDesc": "选择之前保存的文件。在写入耳机之前，你会先看到文件里有什么。",
   "backup.unnamed": "没有名称",
   "backup.failedItem": "{item}：{reason}",
