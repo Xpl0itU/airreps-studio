@@ -1053,10 +1053,10 @@ export const EN = {
   "identity.serialTooLong": "Too long. The limit is {max} characters.",
   "identity.serialTooShort": "Too short. It needs at least {min} characters.",
   "identity.serialHelpYfy":
-    "{min} to {max} letters and digits. On many models the iPhone shows only the first 10. Studio writes it to both earbuds and reads it back.",
+    "{min} to {max} characters: plain letters, digits and signs. On many models the iPhone shows only the first 10. Studio writes it to both earbuds and reads it back.",
   "identity.serialStoredTooLong":
     "This serial number has {count} characters, but the firmware takes no more than {max}. That is why the iPhone gets neither the model nor the serial number. Save one with 10 characters, put both earbuds into the closed case for 10 seconds, then connect them to the iPhone again.",
-  "identity.serialHelpHr": "Up to {max} letters, digits and signs.",
+  "identity.serialHelpHr": "Up to {max} characters: plain letters, digits and signs.",
   "identity.serialSynced": "Saved on both earbuds: {serial}",
   "identity.serialNotSynced":
     "Saved on one earbud: {serial}. The other one did not confirm it. Take both out of the case and save again.",
@@ -1945,9 +1945,6 @@ export const EN = {
   "backup.loadedMeta": "Saved on {date} · {settings} settings · {eqSlots} equalizer slots",
   "backup.restoreNameOption": "Also bring back the name “{name}”",
   "backup.restoreBtn": "Write to the earbuds",
-  "backup.restoreSummaryToast": "{restored} settings written, {unchanged} were already the same",
-  "backup.restoreReportLine":
-    "Written: {restored} · Already the same: {unchanged} · Skipped: {skipped}",
   "backup.fileTooLarge": "This file is too large for a backup. The limit is 256 KB.",
 
   // Report a problem (strings live in ./report/strings.ts)

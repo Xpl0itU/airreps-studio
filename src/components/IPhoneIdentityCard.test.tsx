@@ -432,6 +432,6 @@ describe("Device section", () => {
     // What is already stored is not shown as an input error.
     expect(serialPage("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
     expect(serialPage("31.6.505.190", "SHORT")).not.toContain("Too short");
-    expect(serialPage("31.6.505.190", "SHORT")).toContain("10 to 12 letters and digits");
+    expect(serialPage("31.6.505.190", "SHORT")).toContain("10 to 12 characters: plain letters, digits and signs");
   });
 });

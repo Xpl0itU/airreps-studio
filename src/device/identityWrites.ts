@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { StudioError } from "../lib/say";
 import { YFY_NVKEY } from "../lib/yfy";
@@ -18,23 +18,32 @@ function reportedName(session: Session): string | null {
 
 /**
  * The name stored on the earbuds. TigerBuilder earbuds keep several copies, and the one a
- * rename changes first is read here, once per connection.
+ * rename changes first is read here, once per connection. What Studio learns later, from a
+ * rename or a restored backup, is newer than that.
  */
 export function useStoredName(session: Session): [string | null, (name: string) => void] {
-  const [name, setName] = useState(() => reportedName(session));
+  const told = reportedName(session);
+  const [name, setName] = useState(told);
+  // Also when only the differing copies were made the same: then all of them hold this name.
+  const news = `${session.id} ${session.chipset === "yfy" && session.info.nameMismatch} ${told}`;
+  const [seen, setSeen] = useState(news);
+  if (news !== seen) {
+    setSeen(news);
+    setName(told);
+  }
+  const latest = useRef(news);
+  latest.current = news;
+
   useEffect(() => {
     if (session.chipset !== "yfy") return;
-    let cancelled = false;
+    const asked = latest.current;
     session.yfy
       .readCustomNvkey(YFY_NVKEY.BT_DEVICE_NAME)
       .then((bytes) => {
         const stored = decode(bytes);
-        if (!cancelled && stored) setName(stored);
+        if (stored && latest.current === asked) setName(stored);
       })
       .catch(() => {}); // The name from the connection stays.
-    return () => {
-      cancelled = true;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.id]);
   return [name, setName];

@@ -7,7 +7,7 @@ import { HR_SERIAL_MAX_LEN } from "../lib/hr";
 import { SERIAL_MAX_LEN, SERIAL_MIN_LEN, YFY_NVKEY, serialBlocksIdentity } from "../lib/yfy";
 import { asHr, useSession, type HrSession, type HuilianSession, type Session, type YfySession } from "../session";
 import { hex16 } from "../util";
-import { FactList, FactRow, StoredValue } from "./facts";
+import { CopyButton, FactList, FactRow, StoredValue } from "./facts";
 import {
   HR_SERIAL_FIELDS,
   changedSerials,
@@ -22,9 +22,9 @@ import { SerialInput, serialProblem } from "./serialInput";
 import { useTechNames } from "../techNames";
 
 export function SerialPage({ session }: { session: Session }) {
-  if (session.chipset === "yfy") return <YfySerial session={session} />;
+  if (session.chipset === "yfy") return <YfySerial key={session.id} session={session} />;
   if (session.chipset === "huilian") return <HuilianSerial session={session} />;
-  if (session.chipset === "hr") return <HrSerials session={session} />;
+  if (session.chipset === "hr") return <HrSerials key={session.id} session={session} />;
   return null;
 }
 
@@ -43,6 +43,17 @@ function StoredSerial({ value, tech }: { value: string | null; tech: string }) {
   );
 }
 
+/** What stood there before. Once it is overwritten, nothing else remembers it. */
+function OldSerial({ value }: { value: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-center gap-1">
+      <span className="min-w-0 break-words">{t("identity.oldSerial", { serial: value })}</span>
+      <CopyButton label={t("identity.oldSerialLabel")} value={value} />
+    </div>
+  );
+}
+
 function YfySerial({ session }: { session: YfySession }) {
   const { pending, fotaLock } = useSession();
   const { t } = useI18n();
@@ -51,6 +62,7 @@ function YfySerial({ session }: { session: YfySession }) {
   const [saved, setSaved] = useState<SavedSerial | null>(null);
   const { info } = session;
   const stored = info.serial ?? "";
+  const [original] = useState(stored);
   const typed = (draft ?? stored).trim();
   const unchanged = typed === stored;
   // The serial that is already stored is not the owner's mistake: only a changed one is judged.
@@ -88,6 +100,7 @@ function YfySerial({ session }: { session: YfySession }) {
             value={draft ?? stored}
             max={SERIAL_MAX_LEN}
             problem={problem}
+            edited={!unchanged}
             disabled={pending.serial}
             onChange={(next) => {
               setDraft(next);
@@ -114,14 +127,15 @@ function YfySerial({ session }: { session: YfySession }) {
               <div className="font-medium">
                 {t(saved.synced ? "identity.serialSynced" : "identity.serialNotSynced", { serial: saved.serial })}
               </div>
+              {original && original !== saved.serial && <OldSerial value={original} />}
               <div className="mt-0.5 opacity-85">{t("identity.serialIosHint")}</div>
             </div>
           </div>
         )}
-        {!saved && stored && (
+        {!saved && original && (
           <p className="notice notice-warn mt-5">
             <TriangleAlert size={17} className="mt-0.5 flex-none" />
-            <span>{t("identity.serialBackupWarn", { serial: stored })}</span>
+            <span>{t("identity.serialBackupWarn", { serial: original })}</span>
           </p>
         )}
       </Card>
@@ -163,6 +177,7 @@ function HrSerials({ session }: { session: HrSession }) {
   const [results, setResults] = useState<HrSerialResult[]>([]);
 
   const stored = { case: info.serial ?? "", left: info.serialLeft ?? "", right: info.serialRight ?? "" };
+  const [original] = useState(stored);
   const changed = changedSerials(stored, drafts);
   const problems = Object.fromEntries(
     changed.map((field) => [
@@ -211,6 +226,7 @@ function HrSerials({ session }: { session: HrSession }) {
             max={HR_SERIAL_MAX_LEN}
             problem={problems[field] ?? null}
             note={changed.includes(field) ? t("device.serial.notSaved") : null}
+            edited={changed.includes(field)}
             placeholder={t("common.notReported")}
             disabled={pending.serial}
             onChange={(next) => {
@@ -236,22 +252,23 @@ function HrSerials({ session }: { session: HrSession }) {
                 ) : (
                   <TriangleAlert size={17} className="mt-0.5 flex-none" />
                 )}
-                <span className="min-w-0 break-words">
+                <div className="min-w-0 break-words">
                   {ok
                     ? t("identity.hrSerialVerified", { label, val: now })
                     : now === null
                       ? t("identity.hrSerialFailed", { label })
                       : t("identity.hrSerialMismatch", { label, actual: now, expected: wanted })}
-                </span>
+                  {ok && original[field] && original[field] !== now && <OldSerial value={original[field]} />}
+                </div>
               </li>
             );
           })}
         </ul>
       )}
-      {stored.case && (
+      {original.case && stored.case === original.case && (
         <p className="notice notice-warn mt-5">
           <TriangleAlert size={17} className="mt-0.5 flex-none" />
-          <span>{t("identity.caseSerialBackupWarn", { serial: stored.case })}</span>
+          <span>{t("identity.caseSerialBackupWarn", { serial: original.case })}</span>
         </p>
       )}
     </Card>

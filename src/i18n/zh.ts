@@ -1014,10 +1014,10 @@ export const ZH: Record<MessageKey, string> = {
   "identity.serialAsciiErr": "只能使用普通英文字母、数字和符号，不能用重音字母、表情或汉字。",
   "identity.serialTooLong": "太长了，最多 {max} 个字符。",
   "identity.serialTooShort": "太短了，至少需要 {min} 个字符。",
-  "identity.serialHelpYfy": "{min} 到 {max} 位字母和数字。很多型号在 iPhone 上只显示前 10 位。Studio 会写入两只耳机并读回确认。",
+  "identity.serialHelpYfy": "{min} 到 {max} 个字符：普通英文字母、数字和符号。很多型号在 iPhone 上只显示前 10 位。Studio 会写入两只耳机并读回确认。",
   "identity.serialStoredTooLong":
     "这个序列号有 {count} 个字符，但固件最多接受 {max} 个，所以 iPhone 收不到型号和序列号。请保存一个 10 位的序列号，把两只耳机放进合上的充电盒 10 秒，再重新连接 iPhone。",
-  "identity.serialHelpHr": "最多 {max} 位字母、数字和符号。",
+  "identity.serialHelpHr": "最多 {max} 个字符：普通英文字母、数字和符号。",
   "identity.serialSynced": "已保存到两只耳机：{serial}",
   "identity.serialNotSynced": "已保存到一只耳机：{serial}。另一只没有确认。请把两只都从充电盒取出，再保存一次。",
   "identity.serialIosHint": "iPhone 还显示旧的？请在蓝牙列表里删除耳机，再重新配对。",
@@ -1829,8 +1829,6 @@ export const ZH: Record<MessageKey, string> = {
   "backup.loadedMeta": "保存于 {date} · {settings} 项设置 · {eqSlots} 个均衡器",
   "backup.restoreNameOption": "同时恢复名称“{name}”",
   "backup.restoreBtn": "写入耳机",
-  "backup.restoreSummaryToast": "已写入 {restored} 项设置，{unchanged} 项原本就相同",
-  "backup.restoreReportLine": "已写入：{restored} · 原本相同：{unchanged} · 已跳过：{skipped}",
   "backup.fileTooLarge": "这个文件太大，不像是备份文件。上限为 256 KB。",
 
   // Bluetrum (AirPods Pro 3 SE): hero, controls, identity

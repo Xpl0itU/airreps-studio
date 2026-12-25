@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { I18nContextValue } from "../i18n";
+import { useI18n, type I18nContextValue } from "../i18n";
 import { cx } from "../util";
 
 const PRINTABLE = /^[\x20-\x7e]*$/;
@@ -14,6 +14,9 @@ export function serialProblem(raw: string, max: number, t: I18nContextValue["t"]
   return null;
 }
 
+/** Allowed, but usually a slip: no serial number has a space. */
+const hasSpace = (raw: string): boolean => raw.trim().includes(" ");
+
 export function SerialInput({
   label,
   tech,
@@ -21,6 +24,7 @@ export function SerialInput({
   max,
   problem,
   note,
+  edited,
   placeholder,
   disabled,
   onChange,
@@ -32,12 +36,16 @@ export function SerialInput({
   problem: string | null;
   /** Shown next to the counter, such as "Not saved yet". */
   note?: string | null;
+  /** The owner typed this, so a space in it is worth a word. */
+  edited: boolean;
   placeholder?: string;
   disabled?: boolean;
   onChange: (next: string) => void;
 }) {
   const id = useId();
+  const { t } = useI18n();
   const count = value.trim().length;
+  const hint = problem ?? (edited && hasSpace(value) ? t("identity.serialSpace") : null);
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-3 text-[13px]">
@@ -64,12 +72,12 @@ export function SerialInput({
         autoCapitalize="characters"
         disabled={disabled}
         aria-invalid={problem !== null}
-        aria-describedby={problem ? `${id}-problem` : undefined}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(e) => onChange(e.target.value.toUpperCase())}
       />
-      {problem && (
-        <p id={`${id}-problem`} className="mt-1.5 text-[13px] text-bad">
-          {problem}
+      {hint && (
+        <p id={`${id}-hint`} className={cx("mt-1.5 text-[13px]", problem ? "text-bad" : "text-warn")}>
+          {hint}
         </p>
       )}
     </div>

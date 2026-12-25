@@ -20,7 +20,7 @@ import {
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
 import { Button, Card, Switch } from "./ui";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 
 function triggerJsonDownload(filename: string, content: string): void {
   const blob = new Blob([content], { type: "application/json;charset=utf-8" });
@@ -35,6 +35,13 @@ function triggerJsonDownload(filename: string, content: string): void {
 }
 
 const MAX_BACKUP_FILE_BYTES = 256 * 1024;
+
+/** For what turns up under a button: on a phone it would start behind the tab bar. */
+const intoView = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
+
+/** What a restore did, in one sentence. */
+const outcome = ({ failed, restored }: RestoreBackupResult): MessageKey =>
+  failed.length > 0 ? "backup.partly" : restored.length > 0 ? "backup.done" : "backup.nothingToDo";
 
 /** Saves everything TigerBuilder earbuds remember to a file, and puts such a file back. */
 export function SettingsBackupCard() {
@@ -99,13 +106,6 @@ export function SettingsBackupCard() {
       patchInfo({ bluetoothName: res.bluetoothNameRestored, nameMismatch: false });
     }
     setReport(res);
-    toast({
-      tone: res.failed.length > 0 ? "warning" : "success",
-      title: t("backup.restoreSummaryToast", {
-        restored: res.restored.length,
-        unchanged: res.unchanged.length,
-      }),
-    });
   };
 
   const readFile = async (file: File) => {
@@ -160,14 +160,14 @@ export function SettingsBackupCard() {
         </Button>
 
         {loadError && (
-          <div className="notice notice-bad mt-4" role="alert">
+          <div ref={intoView} className="notice notice-bad mt-4 scroll-mb-28" role="alert">
             <TriangleAlert size={17} className="mt-0.5 flex-none" />
             <span>{loadError}</span>
           </div>
         )}
 
         {loaded && (
-          <div className="well mt-4 grid gap-4 p-4">
+          <div ref={intoView} className="well mt-4 grid scroll-mb-28 gap-4 p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[15px] font-medium break-words">
@@ -225,20 +225,26 @@ export function SettingsBackupCard() {
         )}
 
         {report && (
-          <div className={cx("notice mt-4", report.failed.length > 0 ? "notice-warn" : "notice-ok")} role="status">
+          <div
+            ref={intoView}
+            className={cx("notice mt-4 scroll-mb-28", report.failed.length > 0 ? "notice-warn" : "notice-ok")}
+            role="status"
+          >
             {report.failed.length > 0 ? (
               <TriangleAlert size={17} className="mt-0.5 flex-none" />
             ) : (
               <CircleCheck size={17} className="mt-0.5 flex-none" />
             )}
             <div className="grid min-w-0 gap-1">
-              <div>
-                {t("backup.restoreReportLine", {
-                  restored: report.restored.length,
-                  unchanged: report.unchanged.length,
-                  skipped: report.skipped.length,
-                })}
-              </div>
+              <div className="font-medium">{t(outcome(report))}</div>
+              {report.restored.length + report.failed.length > 0 && (
+                <div className="text-[13px] opacity-85">
+                  {t("backup.counts", { restored: report.restored.length, unchanged: report.unchanged.length })}
+                </div>
+              )}
+              {report.skipped.length > 0 && (
+                <div className="text-[13px] opacity-85">{t("backup.skipped", { n: report.skipped.length })}</div>
+              )}
               {tech && report.restored.length > 0 && (
                 <div className="text-[12.5px] opacity-85">{report.restored.join(" · ")}</div>
               )}

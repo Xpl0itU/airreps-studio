@@ -113,7 +113,7 @@ export function NamePage({
           {hasControlChars
             ? t("identity.nameControlErr")
             : used > NAME_MAX
-              ? t("identity.nameTooLong", { used, max: NAME_MAX })
+              ? t(countsBytes ? "identity.nameTooLong" : "identity.nameTooLongChars", { used, max: NAME_MAX })
               : t(countsBytes ? "identity.nameHelpBytes" : "identity.nameHelpChars", { max: NAME_MAX })}
         </p>
       </form>
