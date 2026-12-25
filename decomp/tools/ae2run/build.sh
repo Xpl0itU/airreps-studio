@@ -8,6 +8,16 @@
 #   ./build.sh --pgo    two-pass PGO build (instrument,
 #                       train on the standard bench sample,
 #                       rebuild) -> same output path
+#   ./build.sh --v2     portable x86-64-v2 build ->
+#                       target-v2/release/ae2run (Task GV:
+#                       the migration-surviving variant the
+#                       chain dispatches to when the native
+#                       binary's host signature mismatches)
+#
+# Every build writes a host stamp (<binary>.hostsig.json,
+# via ../gl/ae2run_host.py) recording the ISA flags the
+# binary requires; the chain refuses to execute a binary
+# whose stamp the current host does not cover (Task GV).
 #
 # A plain `cargo build --release` still works and yields
 # the baseline-flags daemon (the sys crate's default
@@ -26,7 +36,20 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cd "$(dirname "$0")"
 MODE=${1:-native}
 
-if [ "$MODE" = "--pgo" ]; then
+if [ "$MODE" = "--v2" ]; then
+  BINPATH="$PWD/target-v2/release/ae2run"
+  VARIANT=v2
+  rm -f "$BINPATH.hostsig.json"
+  echo "=== x86-64-v2 portable build ==="
+  CC="$PWD/build-flags/cc-v2" CXX="$PWD/build-flags/cxx-v2" \
+  CARGO_TARGET_DIR="$PWD/target-v2" \
+  CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C target-cpu=x86-64-v2" \
+  cargo build --release
+elif [ "$MODE" = "--pgo" ]; then
+  BINPATH="$PWD/target/release/ae2run"
+  VARIANT=native
+  # A stale stamp must never validate a half-built binary.
+  rm -f "$BINPATH.hostsig.json"
   # GR's proven recipe (RESULTS-GR section 1, variant (e)):
   # both passes in the crate's own target dir (gcc keys
   # .gcda by object path -- a different target dir silently
@@ -42,7 +65,8 @@ if [ "$MODE" = "--pgo" ]; then
   echo "=== PGO training run (standard bench sample) ==="
   GL="$PWD/../gl"
   CRATE="$PWD"
-  (cd "$GL" && PYTHONPATH=/home/hatch/.local/lib/python3.12/site-packages \
+  (cd "$GL" && AE2RUN_HOST_OFF=1 \
+    PYTHONPATH=/home/hatch/.local/lib/python3.12/site-packages \
     python3 gr_bench.py "$CRATE/target/release/ae2run" pgo-train)
   echo "gcda files: $(find "$PWD/target/pgo-data" -name '*.gcda' | wc -l)"
   echo "=== PGO pass 2: optimised build (same target dir) ==="
@@ -50,12 +74,16 @@ if [ "$MODE" = "--pgo" ]; then
   CC="$PWD/build-flags/cc-pgo" CXX="$PWD/build-flags/cxx-pgo" \
   cargo build --release
 else
+  BINPATH="$PWD/target/release/ae2run"
+  VARIANT=native
+  rm -f "$BINPATH.hostsig.json"
   CC="$PWD/build-flags/cc-native" CXX="$PWD/build-flags/cxx-native" \
   cargo build --release
 fi
 
-CACHE=$(find "$PWD/target" -name CMakeCache.txt -path '*unicorn*' | head -1)
+CACHE=$(find "$(dirname "$BINPATH")/.." -name CMakeCache.txt -path '*unicorn*' | head -1)
 echo "CMakeCache: $CACHE"
 grep -m1 "CMAKE_C_COMPILER:" "$CACHE" || true
-ls -la "$PWD/target/release/ae2run"
-md5sum "$PWD/target/release/ae2run"
+ls -la "$BINPATH"
+md5sum "$BINPATH"
+python3 "$PWD/../gl/ae2run_host.py" stamp "$BINPATH" "$VARIANT"

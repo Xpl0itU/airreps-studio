@@ -7,11 +7,19 @@ the native ae2run daemon (decomp/tools/ae2run), which ports
 _run_vma + the compare rules behaviour-identically (A/B parity
 evidence: decomp/tools/gl/parity-results.json, RESULTS-GL.md).
 
-Opt-in only: callers choose this explicitly (the parent wires
-it behind a flag, default OFF); the Python path stays intact.
-The daemon is spawned lazily per process and reused.
+Task GV (host-proofing): when the binary is the canonical
+chain binary, it is resolved through ae2run_host.
+ensure_binary() — host-signature gate, prebuilt-variant
+dispatch, self-healing on-host rebuild with an automatic
+admission gate. A daemon that dies mid-job is respawned
+(through the same resolver) and the job retried once; a
+second death raises, so no verdict is ever taken from a
+killed run and no adjudication degrades to Python. Gate
+harnesses may pin a scratch binary via the AE2RUN_BIN env
+or by assigning BIN; pinned binaries spawn as-is.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,21 +33,84 @@ import cprobe  # noqa: E402
 import gen_band  # noqa: E402
 import itstate_fix  # noqa: E402
 
-BIN = DECOMP / "tools" / "ae2run" / "target" / "release" / "ae2run"
+_CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target"
+                  / "release" / "ae2run")
+BIN = Path(os.environ.get("AE2RUN_BIN", str(_CANONICAL_BIN)))
 _daemon = None
+
+
+def _resolve_bin():
+    if BIN != _CANONICAL_BIN or os.environ.get("AE2RUN_HOST_OFF"):
+        return BIN
+    import ae2run_host
+    return ae2run_host.ensure_binary()
+
+
+def _spawn():
+    path = _resolve_bin()
+    p = subprocess.Popen([str(path)], stdin=subprocess.PIPE,
+                         stdout=subprocess.PIPE, text=True)
+    try:
+        p.stdin.write(json.dumps(
+            {"init_image_path": str(cprobe.IMAGE)}) + "\n")
+        p.stdin.flush()
+        if not p.stdout.readline():
+            raise EOFError(f"ae2run daemon at {path} died at init")
+    except Exception:
+        p.kill()
+        raise
+    return p
+
+
+def _drop_daemon():
+    global _daemon
+    if _daemon is not None:
+        try:
+            _daemon.kill()
+        except Exception:
+            pass
+        _daemon = None
 
 
 def _get_daemon():
     global _daemon
     if _daemon is None:
-        p = subprocess.Popen([str(BIN)], stdin=subprocess.PIPE,
-                             stdout=subprocess.PIPE, text=True)
-        p.stdin.write(json.dumps(
-            {"init_image_path": str(cprobe.IMAGE)}) + "\n")
-        p.stdin.flush()
-        p.stdout.readline()
-        _daemon = p
+        try:
+            _daemon = _spawn()
+        except Exception:
+            # A spawn failure on the managed path can mean
+            # the host moved under a previously resolved
+            # binary: re-resolve once (ae2run_host re-checks
+            # signatures and self-heals), then give up loud.
+            if BIN != _CANONICAL_BIN or \
+                    os.environ.get("AE2RUN_HOST_OFF"):
+                raise
+            _daemon = _spawn()
     return _daemon
+
+
+def run_job(job):
+    """Send one job, return the parsed reply. On daemon
+    death the daemon is respawned through the resolver and
+    the job retried exactly once; a second failure raises
+    RuntimeError naming the daemon."""
+    err = None
+    for _ in range(2):
+        p = _get_daemon()
+        try:
+            p.stdin.write(json.dumps(job) + "\n")
+            p.stdin.flush()
+            line = p.stdout.readline()
+            if not line:
+                raise EOFError("ae2run daemon closed the job channel")
+            return json.loads(line)
+        except Exception as e:
+            err = e
+            _drop_daemon()
+    raise RuntimeError(
+        f"ae2run daemon died mid-job and recovery failed: {err!r}. "
+        "No verdict was taken from the killed run; Python "
+        "adjudication is banned (Task GV).")
 
 
 def _spec_json(spec):
@@ -84,8 +155,5 @@ def semantic_check_vma_rs(orig, cand, addr, cases=32,
             for k, v in call_model.items()}
     if addr in gen_band.ENTRY_REGS:
         job["entry_regs_addr"] = gen_band.ENTRY_REGS_ADDR
-    p = _get_daemon()
-    p.stdin.write(json.dumps(job) + "\n")
-    p.stdin.flush()
-    r = json.loads(p.stdout.readline())
+    r = run_job(job)
     return r["verdict"], r["detail"]

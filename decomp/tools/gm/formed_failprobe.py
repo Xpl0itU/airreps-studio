@@ -39,6 +39,16 @@ from ft_formed import compile_candidate, run_case  # noqa: E402
 from ae2run_formed import run_case_rs  # noqa: E402
 import formed_parity as fp  # noqa: E402
 
+import os as _os
+# Gate harness (Task GV): the Python runners are the
+# ground-truth reference for this harness's comparisons,
+# so it self-declares ground-truth mode -- the only mode
+# in which the chain modules will run Python (adjudication
+# on them is banned; see verify_band._rs_enabled).
+_os.environ.setdefault("AE2RUN_CHAIN", "0")
+_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+
+
 SCRATCH = 0x30000000
 
 

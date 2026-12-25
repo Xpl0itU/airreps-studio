@@ -24,7 +24,7 @@ sys.path.insert(0, str(CWORK / "tools"))
 sys.path.insert(0, str(HERE))
 
 import itstate_fix  # noqa: E402
-from ae2run_client import _get_daemon, _spec_json  # noqa: E402
+from ae2run_client import run_job, _spec_json  # noqa: E402
 
 
 def run_case_rs(orig, cand, addr, regs, image, pokes, case,
@@ -50,10 +50,7 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
             (k if isinstance(k, str) else f"0x{k:08x}"):
                 [_spec_json(s) for s in v]
             for k, v in call_model.items()}
-    p = _get_daemon()
-    p.stdin.write(json.dumps(job) + "\n")
-    p.stdin.flush()
-    r = json.loads(p.stdout.readline())
+    r = run_job(job)
     if "error" in r:
         # The daemon surfaces Python's unguarded-write
         # UcError (oversize scratch) as a job error; the

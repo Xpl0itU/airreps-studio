@@ -21,7 +21,7 @@ CWORK = DECOMP / "cwork"
 sys.path.insert(0, str(CWORK / "tools"))
 sys.path.insert(0, str(HERE))
 
-from ae2run_client import _get_daemon, _spec_json  # noqa: E402
+from ae2run_client import run_job, _spec_json  # noqa: E402
 
 
 def _job_cases(cases):
@@ -54,10 +54,7 @@ def cover_batch(code, addr, cases, lo=None, pokes=None,
             (k if isinstance(k, str) else f"0x{k:08x}"):
                 [_spec_json(s) for s in v]
             for k, v in call_model.items()}
-    p = _get_daemon()
-    p.stdin.write(json.dumps(job) + "\n")
-    p.stdin.flush()
-    r = json.loads(p.stdout.readline())
+    r = run_job(job)
     return [(bool(res["completed"]), set(res["hits"]))
             for res in r["results"]]
 

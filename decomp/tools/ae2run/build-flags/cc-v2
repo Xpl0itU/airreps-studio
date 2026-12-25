@@ -1,0 +1,8 @@
+#!/bin/bash
+# Portable x86-64-v2 wrapper (Task GV): same mechanism as
+# cc-native (flags appended at the END of every compile
+# line, the only route that verifiably reaches the sys
+# crate's CMake objects), but targeting the x86-64-v2
+# baseline so the binary survives host migrations that
+# drop AVX-512/AVX2-class features.
+exec /usr/bin/cc "$@" -O3 -march=x86-64-v2

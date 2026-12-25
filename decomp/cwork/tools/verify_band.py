@@ -45,35 +45,39 @@ IMAGE = cprobe.IMAGE
 
 # ---- Task GS: ae2run daemon wiring ----
 # The chain runs on the Rust daemon by default (parity-
-# proven: RESULTS-GS phases 2 and 4). Escape hatches:
-# AE2RUN_CHAIN=0 restores the pure-Python runners in this
-# module; AE2RUN_POOL=0 (daemon-side) disables instance
-# pooling. A missing daemon binary falls back to Python
-# with one stderr note. Memory note: a daemon serving a
-# long chain session peaks at ~1.5 GB RSS (the seeded-
-# window cache bound, RESULTS-GQ section 6) -- keep one
-# daemon per chain process.
+# proven: RESULTS-GS phases 2 and 4). AE2RUN_POOL=0
+# (daemon-side) disables instance pooling. Memory note:
+# a daemon serving a long chain session peaks at ~1.5 GB
+# RSS (the seeded-window cache bound, RESULTS-GQ section
+# 6) -- keep one daemon per chain process.
+#
+# ---- Task GV: no Python adjudication ----
+# The Python runners below are the ground-truth reference
+# for the verification harnesses ONLY. Adjudication on
+# them is banned (maintainer directive 2026-12-25): the
+# daemon layer (ae2run_host) signature-gates, dispatches
+# prebuilt variants and self-heals by rebuilding on-host,
+# and raises loud if no daemon can be made available.
+# AE2RUN_CHAIN=0 therefore REFUSES here, unless the caller
+# declares ground-truth mode (AE2RUN_GROUND_TRUTH=1),
+# which the gate harnesses set for themselves.
 import os as _os
-_RS_OK = None
 
 
 def _rs_enabled():
-    global _RS_OK
     if _os.environ.get("AE2RUN_CHAIN", "1") == "0":
-        return False
-    if _RS_OK is None:
-        try:
-            sys.path.insert(0, str(DECOMP / "tools" / "gl"))
-            import ae2run_client as _c
-            _RS_OK = _c.BIN.exists()
-            if not _RS_OK:
-                print("verify_band: ae2run daemon binary missing, "
-                      "using Python runners", file=sys.stderr)
-        except Exception as e:  # import or path failure
-            print(f"verify_band: ae2run unavailable ({e}), "
-                  "using Python runners", file=sys.stderr)
-            _RS_OK = False
-    return _RS_OK
+        if _os.environ.get("AE2RUN_GROUND_TRUTH") == "1":
+            return False
+        raise RuntimeError(
+            "verify_band: AE2RUN_CHAIN=0 refused -- Python "
+            "adjudication is banned (maintainer directive "
+            "2026-12-25, Task GV). The ae2run daemon "
+            "self-heals on host changes; if it cannot, the "
+            "daemon layer raises naming the problem. "
+            "Ground-truth harnesses set "
+            "AE2RUN_GROUND_TRUTH=1.")
+    sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+    return True
 
 FLASH_OF_RAW0 = cprobe.FLASH_OF_RAW0
 VMA_STACK = ae2.VMA_STACK
