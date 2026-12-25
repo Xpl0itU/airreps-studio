@@ -36,14 +36,14 @@ export const library = createStore<MySound[]>(
 
 export const useMySounds = () => library.use();
 
-const newId = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+export const newId = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 /** The entry with exactly this curve, whatever it is called. */
 export const findKept = (all: readonly MySound[], { bands, onTop }: Pick<MySound, "bands" | "onTop">) =>
   all.find((s) => s.onTop === onTop && JSON.stringify(s.bands) === JSON.stringify(bands));
 
 /** "Rock", or "Rock 2" when there is one already. */
-function freeName(name: string, all: readonly MySound[]): string {
+export function freeName(name: string, all: ReadonlyArray<{ name: string }>): string {
   const taken = new Set(all.map((s) => s.name));
   if (!taken.has(name)) return name;
   const base = name.replace(/ \d+$/, "");

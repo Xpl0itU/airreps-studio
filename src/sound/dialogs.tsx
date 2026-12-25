@@ -31,6 +31,8 @@ export function QuestionDialog({ question, answer }: { question: Question | null
 }
 
 interface Naming {
+  /** Asks to name a sound when left out. */
+  title?: string;
   name: string;
   onDone: (name: string) => void;
   onClose: () => void;
@@ -42,7 +44,7 @@ export function NameDialog({ open, ...naming }: Naming & { open: boolean }) {
   return open && <NameForm {...naming} />;
 }
 
-function NameForm({ name, onDone, onClose }: Naming) {
+function NameForm({ title, name, onDone, onClose }: Naming) {
   const { t } = useI18n();
   const [text, setText] = useState(name);
   const done = () => {
@@ -53,7 +55,7 @@ function NameForm({ name, onDone, onClose }: Naming) {
     <Modal
       open
       onClose={onClose}
-      title={t("sound.nameTitle")}
+      title={title ?? t("sound.nameTitle")}
       width={420}
       footer={
         <>
