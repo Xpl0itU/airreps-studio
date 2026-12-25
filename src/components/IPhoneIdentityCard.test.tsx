@@ -15,9 +15,11 @@ import {
   type IdentityReader,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
+import type { YfySession } from "../session";
 import { IdentityTab } from "../tabs/IdentityTab";
 import { IPhoneIdentityCard, RepairNotice, iphoneRowState } from "./IPhoneIdentityCard";
-import type { AppleModeOutcome } from "./useAppleModeRepair";
+import { tigerBuilderDemo } from "../testing/demo";
+import { useAppleModeRepair, type AppleModeOutcome } from "./useAppleModeRepair";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
@@ -420,6 +422,66 @@ describe("identity check store", () => {
     expect(identityCheckRunning()).toBe(true);
     second();
     expect(identityCheckRunning()).toBe(false);
+  });
+});
+
+describe("Apple mode on one earbud only", () => {
+  /** What the page shows when it is opened now, and what its buttons do. */
+  function openPage(session: YfySession) {
+    let actions!: ReturnType<typeof useAppleModeRepair>;
+    function Buttons() {
+      const onChecked = rememberIdentityCheck;
+      actions = useAppleModeRepair({ session, project: "S865", onChecked });
+      return null;
+    }
+    const html = renderToStaticMarkup(
+      <I18nProvider initialLocale="en">
+        <IPhoneIdentityCard session={session} />
+        <Buttons />
+      </I18nProvider>,
+    );
+    return { html, actions };
+  }
+  const HALF = MESSAGES.en["identity.repair.halfTitle"];
+
+  async function halfChanged() {
+    const { session, transport } = await tigerBuilderDemo("865.10-ultra");
+    session.id = nextId++;
+    transport.nvkeys.set(0xfb00, new Uint8Array([0]));
+    transport.peerNvkeys.set(0xfb00, new Uint8Array([0]));
+    const write = session.race.writeNvkey.bind(session.race);
+    // The other earbud goes away as soon as the first one is changed.
+    vi.spyOn(session.race, "writeNvkey").mockImplementation((...args) => {
+      transport.peerConnected = false;
+      return write(...args);
+    });
+    await openPage(session).actions.switchOn();
+    return { session, transport };
+  }
+
+  it("still offers Undo after the page was left, and only to these earbuds", async () => {
+    const { session, transport } = await halfChanged();
+    expect([transport.nvkeys, transport.peerNvkeys].map((bud) => bud.get(0xfb00)![0])).toEqual([1, 0]);
+    expect(openPage(session).html).toContain(HALF);
+    expect(openPage({ ...session, id: nextId++ }).html).not.toContain(HALF);
+    transport.peerConnected = true;
+    await openPage(session).actions.undo();
+    expect(transport.nvkeys.get(0xfb00)![0]).toBe(0);
+    const { html } = openPage(session);
+    expect(html).not.toContain(HALF);
+    expect(html).toContain(MESSAGES.en["identity.repair.undone"]);
+  });
+
+  it("does one thing at a time, also when the page is opened again meanwhile", async () => {
+    const { session, transport } = await halfChanged();
+    const writes = vi.mocked(session.race.writeNvkey);
+    writes.mockClear();
+    transport.peerConnected = true;
+    const first = openPage(session).actions.undo();
+    const again = openPage(session);
+    expect(again.actions.running).toBe("undo");
+    await Promise.all([first, again.actions.undo(), again.actions.switchOn()]);
+    expect(writes).toHaveBeenCalledTimes(1);
   });
 });
 

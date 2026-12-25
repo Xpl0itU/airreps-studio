@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { identityCheckStarted } from "../identityCheckStore";
 import { useI18n } from "../i18n";
 import {
@@ -10,6 +9,7 @@ import {
 } from "../lib/iphoneIdentity";
 import { textOf } from "../lib/say";
 import { useSession, type YfySession } from "../session";
+import { createStore } from "../sound/store";
 
 /**
  * - `half`: it is on for one earbud only, and it was off for both before.
@@ -20,6 +20,16 @@ export type AppleModeOutcome =
   | { kind: "undone" }
   | { kind: "half"; reason: string }
   | { kind: "failed"; reason: string };
+
+interface Repair {
+  /** Undo must never reach another pair than the one that was changed. */
+  sessionId: number;
+  running: "on" | "undo" | null;
+  outcome: AppleModeOutcome | null;
+}
+
+/** Outlives the page: whoever looks around with one earbud changed still finds Undo on coming back. */
+const repair = createStore<Repair | null>(() => null);
 
 /** Switches Apple mode on for both earbuds, and back off when only one of them took it. */
 export function useAppleModeRepair({
@@ -36,27 +46,27 @@ export function useAppleModeRepair({
 }) {
   const { isFotaLocked } = useSession();
   const { t } = useI18n();
-  const [running, setRunning] = useState<"on" | "undo" | null>(null);
-  const [ended, setEnded] = useState<{ sessionId: number; outcome: AppleModeOutcome } | null>(null);
-  // An outcome belongs to the earbuds it was about: Undo must never reach another pair.
-  const outcome = ended?.sessionId === session.id ? ended.outcome : null;
-  const half = outcome?.kind === "half";
+  const mine = (all: Repair | null): Repair =>
+    all?.sessionId === session.id ? all : { sessionId: session.id, running: null, outcome: null };
+  const { running, outcome } = mine(repair.use());
+  const isHalf = () => mine(repair.get()).outcome?.kind === "half";
   const input = { project, firmwareVersion: session.info.firmwareVersion, partnerFirmwareVersion };
 
   const change = async (what: "on" | "undo", steps: () => Promise<AppleModeOutcome>) => {
-    if (running || isFotaLocked()) return;
-    const end = (next: AppleModeOutcome) => setEnded({ sessionId: session.id, outcome: next });
-    setRunning(what);
+    const before = mine(repair.get());
+    if (before.running || isFotaLocked()) return;
+    let { outcome: end } = before;
+    repair.set({ ...before, running: what });
     // In the same counter as the check, so no firmware update can start meanwhile.
     const finished = identityCheckStarted();
     try {
-      end(await steps());
+      end = await steps();
     } catch (e) {
-      if (e instanceof IdentityCheckStoppedError) return;
-      end({ kind: half ? "half" : "failed", reason: textOf(t, e) });
+      if (!(e instanceof IdentityCheckStoppedError)) end = { kind: isHalf() ? "half" : "failed", reason: textOf(t, e) };
     } finally {
       finished();
-      setRunning(null);
+      // Other earbuds may be connected by now, with a change of their own.
+      if (repair.get()?.sessionId === session.id) repair.set({ sessionId: session.id, running: null, outcome: end });
     }
   };
 
@@ -67,7 +77,7 @@ export function useAppleModeRepair({
       });
       onChecked(session.id, after);
       if (verified) return { kind: "on" };
-      const changedOne = isAppleModeHalfOn(after) && (half || !isAppleModeHalfOn(before));
+      const changedOne = isAppleModeHalfOn(after) && (isHalf() || !isAppleModeHalfOn(before));
       return { kind: changedOne ? "half" : "failed", reason: failure ? textOf(t, failure) : "" };
     });
 
@@ -80,8 +90,9 @@ export function useAppleModeRepair({
 
   /** A new check makes the old outcome stale, except that Undo stays while only one earbud is on. */
   const forget = (result: IphoneIdentityResult | null) => {
-    if (!half || (result && !isAppleModeHalfOn(result))) setEnded(null);
-    else if (result) setEnded({ sessionId: session.id, outcome: { kind: "half", reason: "" } });
+    const now = mine(repair.get());
+    if (!isHalf() || (result && !isAppleModeHalfOn(result))) repair.set({ ...now, outcome: null });
+    else if (result) repair.set({ ...now, outcome: { kind: "half", reason: "" } });
   };
 
   return { running, outcome, switchOn, undo, forget };
