@@ -100,7 +100,7 @@ Issues and pull requests are welcome. For a bug, **Report a problem** inside Stu
 
 ## Deploying
 
-A push to `main` is tested, built and published to Cloudflare Pages by `.github/workflows/pages.yml`. Files that a deploy replaces stay on the server for 30 days, for people who have Studio open.
+A push to `main` is tested, built and published to Cloudflare Pages by `.github/workflows/pages.yml`. Files that a deploy replaces stay on the server for 30 days, for people who have Studio open. If they can't be fetched the deploy stops; run it by hand with `start_over` to go on without them.
 
 If the offline copy ever causes trouble:
 

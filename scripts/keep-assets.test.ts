@@ -56,8 +56,16 @@ describe("keepAssets", () => {
     const text = files[url.pathname.slice(1)];
     return new Response(text ?? "<h1>This page doesn't exist</h1>", { status: text === undefined ? 404 : 200 });
   };
-  const run = (fetch: unknown) =>
-    keepAssets({ site: "https://studio.example/", dist, now: NOW, fetch: fetch as typeof globalThis.fetch, log: () => {} });
+  const run = (fetch: unknown, startOver = false) =>
+    keepAssets({
+      site: "https://studio.example/",
+      dist,
+      startOver,
+      now: NOW,
+      fetch: fetch as typeof globalThis.fetch,
+      wait: async () => {},
+      log: () => {},
+    });
   const list = () => JSON.parse(fs.readFileSync(path.join(dist, "old-assets.json"), "utf8")).files;
 
   it("copies replaced files into the new build and remembers since when", async () => {
@@ -87,13 +95,48 @@ describe("keepAssets", () => {
     expect(Object.keys(list())).toEqual(["main-2.js"]);
   });
 
-  it("deploys as before when there is no list yet or the site is down", async () => {
+  it("deploys as before when there is no list yet", async () => {
     build({ "main-2.js": "new" });
     await run(live({}));
     expect(Object.keys(list())).toEqual(["main-2.js"]);
-    await run(async () => {
-      throw new Error("offline");
-    });
+  });
+
+  const earlier = {
+    "old-assets.json": JSON.stringify({ files: { "main-1.js": { sha256: sha("old") } } }),
+    "assets/main-1.js": "old",
+  };
+  /** The live site, but the first answers for one file are errors. */
+  const troubled = (file: string, failures: number, answer: () => Response) => {
+    const site = live(earlier);
+    return async (url: URL) => (url.pathname === `/${file}` && failures-- > 0 ? answer() : site(url));
+  };
+  const busy = () => new Response("", { status: 503 });
+
+  it.each(["old-assets.json", "assets/main-1.js"])("asks again when the site is busy (%s)", async (file) => {
+    build({ "main-2.js": "new" });
+    await run(troubled(file, 3, busy));
+    expect(Object.keys(list())).toEqual(["main-2.js", "main-1.js"]);
+  });
+
+  it.each([
+    ["old-assets.json", busy],
+    ["old-assets.json", () => new Response("<h1>Are you human?</h1>")],
+    ["assets/main-1.js", busy],
+    [
+      "assets/main-1.js",
+      () => {
+        throw new Error("offline");
+      },
+    ],
+  ])("stops the deploy instead of forgetting every earlier file (%s)", async (file, answer) => {
+    build({ "main-2.js": "new" });
+    await expect(run(troubled(file, Infinity, answer))).rejects.toThrow(`Could not read /${file}`);
+    expect(fs.existsSync(path.join(dist, "old-assets.json"))).toBe(false);
+  });
+
+  it("can be told to start over", async () => {
+    build({ "main-2.js": "new" });
+    await run(async () => busy(), true);
     expect(Object.keys(list())).toEqual(["main-2.js"]);
   });
 

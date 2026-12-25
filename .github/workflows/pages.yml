@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      start_over:
+        description: "Deploy without the files of earlier versions. Only if fetching them keeps failing."
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -37,7 +42,7 @@ jobs:
       - run: npm run test:e2e
       - name: Keep the scripts of the last 30 days
         if: github.ref == 'refs/heads/main'
-        run: node scripts/keep-assets.mjs
+        run: node scripts/keep-assets.mjs ${{ inputs.start_over && '--start-over' || '' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist

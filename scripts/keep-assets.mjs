@@ -7,7 +7,9 @@
  * the content, so old and new files never collide.
  *
  * dist/old-assets.json is the memory between deploys: every file, its hash, and since when no
- * current version uses it. If the live site has none yet, this deploy is like any other.
+ * current version uses it. What is left out of it once is lost for good. So when the live site
+ * can't be read this fails, and the site stays as it is. `--start-over` deploys without the
+ * old files.
  */
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
@@ -19,6 +21,9 @@ export const KEEP_DAYS = 30;
 export const MAX_KEPT = 3000;
 const PARALLEL = 16;
 const DAY_MS = 86_400_000;
+/** Pauses before a request is sent again. */
+const RETRY_AFTER_MS = [2000, 5000, 15_000];
+const PATIENCE_MS = 30_000;
 
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
@@ -54,34 +59,62 @@ export function readList(json) {
 /** Never a plain address: an answer in the middle of a deploy would be cached for a year. */
 const freshUrl = (site, file) => new URL(`${file}?fresh=${randomUUID()}`, site);
 
-export async function keepAssets({ site, dist, now = new Date(), fetch = globalThis.fetch, log = console.log }) {
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/**
+ * Downloads a file of the live site. `read` turns it into the result, or null if it is not the
+ * right file. Resolves to null when the site does not have it, throws when it can't be asked.
+ */
+async function download(url, read, { fetch, wait }) {
+  for (let attempt = 0; ; attempt++) {
+    let problem = null;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(PATIENCE_MS) });
+      const result = response.ok ? read(Buffer.from(await response.arrayBuffer())) : null;
+      if (result !== null) return result;
+      if (!response.ok && response.status !== 404) problem = `answer ${response.status}`;
+    } catch (e) {
+      problem = e.message;
+    }
+    if (attempt === RETRY_AFTER_MS.length) {
+      if (problem) throw new Error(`Could not read ${url.pathname} from the live site: ${problem}`);
+      return null;
+    }
+    await wait(RETRY_AFTER_MS[attempt]);
+  }
+}
+
+export async function keepAssets({
+  site,
+  dist,
+  startOver = false,
+  now = new Date(),
+  fetch = globalThis.fetch,
+  wait = pause,
+  log = console.log,
+}) {
   const folder = path.join(dist, "assets");
   const built = {};
   for (const name of await fs.readdir(folder)) built[name] = { sha256: sha256(await fs.readFile(path.join(folder, name))) };
 
-  let previous = {};
-  try {
-    const response = await fetch(freshUrl(site, "old-assets.json"));
-    if (response.ok) previous = readList(await response.json());
-    else log(`No list on the live site (${response.status}): nothing to keep.`);
-  } catch (e) {
-    log(`The live site did not answer (${e.message}): nothing to keep.`);
-  }
+  const previous = startOver
+    ? null
+    : await download(freshUrl(site, "old-assets.json"), (data) => readList(JSON.parse(data)), { fetch, wait });
+  if (!previous) log("No list of earlier files: nothing to keep.");
 
-  const wanted = Object.entries(filesToKeep(previous, built, now));
+  const wanted = Object.entries(filesToKeep(previous ?? {}, built, now));
   const kept = {};
   const fetchNext = async () => {
     for (let next = wanted.shift(); next; next = wanted.shift()) {
       const [name, file] = next;
-      try {
-        const response = await fetch(freshUrl(site, `assets/${name}`));
-        const data = Buffer.from(await response.arrayBuffer());
-        if (!response.ok || sha256(data) !== file.sha256) throw new Error(`answer ${response.status}, other content`);
-        await fs.writeFile(path.join(folder, name), data);
-        kept[name] = file;
-      } catch (e) {
-        log(`Not kept: ${name} (${e.message})`);
+      const right = (data) => (sha256(data) === file.sha256 ? data : null);
+      const data = await download(freshUrl(site, `assets/${name}`), right, { fetch, wait });
+      if (!data) {
+        log(`Not kept, no longer on the live site: ${name}`);
+        continue;
       }
+      await fs.writeFile(path.join(folder, name), data);
+      kept[name] = file;
     }
   };
   await Promise.all(Array.from({ length: PARALLEL }, fetchNext));
@@ -91,5 +124,9 @@ export async function keepAssets({ site, dist, now = new Date(), fetch = globalT
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  await keepAssets({ site: process.argv[2] ?? "https://studio.airpodsreplicas.com/", dist: "dist" });
+  await keepAssets({
+    site: "https://studio.airpodsreplicas.com/",
+    dist: "dist",
+    startOver: process.argv.includes("--start-over"),
+  });
 }
