@@ -59,16 +59,34 @@ const HANDLE_AFTER_INVITATION = new RegExp(
   `(?<![A-Za-z])((?:add|dm|pm|message|msg|text|contact|reach|find|ping|write)\\s+(?:to\\s+)?me\\s+(?:on|at|via|in)\\s+(?:${CONTACT_PLACES})\\s+(?:(?:as|under)\\s+)?)([^\\s[]\\S*)`,
   "gi",
 );
+/** "微信号 name": Chinese needs no separator. Without 号, only something with a digit counts. */
+const HANDLE_IN_CHINESE = /((?:微信|[Qq]{2})(?:号\s*|\s*(?=[\w-]*\d)))([A-Za-z0-9][\w-]{4,19})/g;
 const REDDIT_USER = /(?<![\w/])\/?u\/[A-Za-z0-9_-]{3,20}/g;
 const AT_HANDLE = /(?<![\w@])@[A-Za-z0-9_.]{2,32}/g;
 const DISCORD_TAG = /\b[\w.]{2,32}#\d{4}\b/g;
 /**
  * iPhones name earbuds after their owner: "Jane Example's AirPods Pro", "AirPods Pro de Juana
- * Ejemplo". The first form also takes "my friend's AirPods", which loses nothing worth keeping.
+ * Ejemplo", "“张三”的 AirPods Pro". This also takes "my friend's AirPods", which loses nothing worth
+ * keeping. A Chinese name has no edges, so some words before it may go with it.
  */
-const NAME_BEFORE_AIRPODS = /(?:(?<!\p{L})\p{Lu}[\p{L}.-]*\s+){0,2}(?<!\p{L})\p{L}[\p{L}.-]*['’]s(?=\s+[Aa]ir[Pp]ods)/gu;
-const NAME_AFTER_AIRPODS =
-  /([Aa]ir[Pp]ods(?:\s+(?:[Pp]ro|[Mm]ax|\d))*\s+(?:de|di|do|da|du|von|van)\s+)\p{Lu}[\p{L}.'’-]*(?:\s+\p{Lu}[\p{L}.'’-]*){0,2}/gu;
+const EARBUDS = "(?:[Aa]ir\\s?[Pp]ods|[Ee]ar\\s?[Bb]uds|[Bb]uds)";
+const NAME_WORD = "\\p{Lu}[\\p{L}.'’-]*";
+const NAME_BEFORE_EARBUDS = new RegExp(
+  "(?:(?<!\\p{L})\\p{Lu}[\\p{L}.-]*\\s+){0,2}(?<!\\p{L})(?!(?:[Ii]t|[Tt]hat|[Ww]hat|[Hh]ere|[Tt]here)['’]s)" +
+    `\\p{L}[\\p{L}.-]*['’]s(?=\\s+${EARBUDS})`,
+  "gu",
+);
+const NAME_AFTER_EARBUDS = new RegExp(
+  `(${EARBUDS}(?:\\s+(?:[Pp]ro|[Mm]ax|\\d))*\\s+(?:(?:de|di|do|da|du|von|van)\\s+|d['’]))${NAME_WORD}(?:\\s+${NAME_WORD}){0,2}`,
+  "gu",
+);
+/** Not "我的", "左边的", "新买的", "白色的": no name ends in these. */
+const NAME_IN_CHINESE = new RegExp(
+  "(?:[“\"‘「『][^“”\"‘’「」『』\\n]{1,24}[”\"’」』]" +
+    "|\\p{Script=Han}{1,3}(?![我你您他她它们买用送到边侧耳只个色款代版样])\\p{Script=Han}" +
+    `|(?<!\\p{L})\\p{Lu}[\\p{L}.-]*(?:\\s+${NAME_WORD}){0,2})(?=\\s*的\\s*${EARBUDS})`,
+  "gu",
+);
 /**
  * A serial typed in lower case. Two separate groups of digits tell it from words such as
  * "iphone15pro" and "bluetooth5".
@@ -101,12 +119,14 @@ export function publicText(text: string): string {
     .replace(HOST_WITH_PATH, "[link removed]")
     .replace(HANDLE_AFTER_KEYWORD, (_m, lead: string) => `${lead}[contact removed]`)
     .replace(HANDLE_AFTER_INVITATION, (_m, lead: string) => `${lead}[contact removed]`)
+    .replace(HANDLE_IN_CHINESE, (_m, lead: string) => `${lead}[contact removed]`)
     .replace(REDDIT_USER, "[contact removed]")
     .replace(DISCORD_TAG, "[contact removed]")
     .replace(AT_HANDLE, "[contact removed]")
     .replace(PHONE_LIKE, "[number removed]")
-    .replace(NAME_BEFORE_AIRPODS, "[name removed]")
-    .replace(NAME_AFTER_AIRPODS, (_m, lead: string) => `${lead}[name removed]`)
+    .replace(NAME_BEFORE_EARBUDS, "[name removed]")
+    .replace(NAME_AFTER_EARBUDS, (_m, lead: string) => `${lead}[name removed]`)
+    .replace(NAME_IN_CHINESE, "[name removed]")
     .replace(LOWER_CASE_SERIAL, (serial) => maskSerial(serial))
     // What is left of markup and mentions, and "#12", which GitHub links to another issue.
     .replace(/[`<>|]/g, " ")
