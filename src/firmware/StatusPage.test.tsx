@@ -3,15 +3,17 @@ import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import type { YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
+import { OFFERED_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import { tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
 import { buildsForPair, resetsText } from "./compatible";
 import type { Flashers } from "./flashers";
 import type { InstalledCheck } from "./installedCheck";
+import { BuildList } from "./BuildList";
 import { StatusPage } from "./StatusPage";
-import { firmwareStatus } from "./summary";
+import { firmwareStatus, summaryOf } from "./summary";
 
-vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false }) }));
+vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false, pending: {} }) }));
 // They ask for things of their own, which this page does not depend on.
 vi.mock("../components/PostFlashRestore", () => ({ PostFlashRestore: () => null }));
 vi.mock("./HrRestoreNotice", () => ({ HrRestoreNotice: () => null }));
@@ -69,6 +71,53 @@ describe("865.10, a number that official and early community builds share", () =
     expect(page(session)).toContain(en["firmware.unpatchedTitle"]);
     expect(page(session, found(session, official))).toContain(en["firmware.unpatchedTitle"]);
     expect(page(session, found(session, ours))).not.toContain(en["firmware.unpatchedTitle"]);
+  });
+});
+
+describe("earbuds whose model could not be read", () => {
+  const LOST = [{ firmwareVersion: null }, { firmwareVersion: "", fotaCompany: null }, { firmwareVersion: "DEMO" }];
+
+  it("get no recommendation, here or on Home, but a way to read it again", async () => {
+    for (const info of LOST) {
+      const session = await earbuds(info);
+      const status = firmwareStatus(session, null, null);
+      expect(status.recommendation).toEqual({ state: "unread", build: null });
+      expect(summaryOf(status)).toMatchObject({ recommended: null, state: "none" });
+      const html = page(session);
+      expect(html).toContain(en["fw.unread.title"]);
+      expect(html).toContain(en["controls2.readAgain"]);
+      expect(html).toContain(en["fw.row.anyModel"]);
+      for (const wrong of ["fw.status.get", "fw.status.recommended", "fw.status.none", "fw.row.all"] as const) {
+        expect(html, wrong).not.toContain(en[wrong]);
+      }
+    }
+  });
+
+  it("are known all the same when only the maker's code was read", async () => {
+    const session = await earbuds({ firmwareVersion: null, fotaCompany: "S505" });
+    const { builds, recommendation } = firmwareStatus(session, null, null);
+    expect(new Set(builds.map((b) => b.modelId))).toEqual(new Set(["pro2-v52-tb"]));
+    expect(recommendation.state).toBe("update");
+  });
+
+  it("see the model on every version, and none of them on top", () => {
+    const list = (anyModel: boolean) =>
+      text(
+        renderToStaticMarkup(
+          <I18nProvider initialLocale="en">
+            <BuildList builds={[...OFFERED_FIRMWARES]} chimes={{} as ChimePlayer} anyModel={anyModel} onChoose={() => {}} />
+          </I18nProvider>,
+        ),
+      );
+    const html = list(true);
+    expect(html).not.toContain(`>${en["firmware.recommended"]}<`);
+    expect(list(false)).toContain(`>${en["firmware.recommended"]}<`);
+    const rows = html.split(/<li class="px-4 /).slice(1);
+    expect(rows).toHaveLength(OFFERED_FIRMWARES.length);
+    for (const row of rows) {
+      const names = SUPPORTED_MODELS.filter((m) => row.includes(`>${m.name}</span>`) && row.includes(` for ${m.name}"`));
+      expect(names, row.slice(0, 400)).toHaveLength(1);
+    }
   });
 });
 

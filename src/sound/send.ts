@@ -247,8 +247,11 @@ export async function setHuilianLevel(s: HuilianSession, preGainDb: number): Pro
   patchHuilian(s, { preGainDb });
 }
 
+/** What it takes to play a sound: also possible when only its number is known. */
+export type Choice = Pick<EarbudSound, "presetIndex" | "curve">;
+
 /** Plays an entry of the list on the earbuds and drops a temporary curve on top of it. */
-export async function chooseSound(s: YfySession, sound: EarbudSound): Promise<YfySettings> {
+export async function chooseSound(s: YfySession, sound: Choice): Promise<YfySettings> {
   const covered = earbudState(s).live !== null && s.settings.eqPresetIndex === sound.presetIndex;
   const settings = await s.yfy.setEqPreset(sound.presetIndex);
   setEarbudState(s, { live: null, follow: false, original: false });

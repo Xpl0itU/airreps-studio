@@ -394,20 +394,20 @@ export async function readUsedSlots(race: RaceClient, chipFamily: PeqChipFamily)
 
 /**
  * The sounds saved in the four slots, and which of them was on. Only reads, and never
- * fails: what does not answer within `budgetMs` is reported as `soundsNotRead`. Without a
+ * fails: what does not answer before `deadline` is reported as `soundsNotRead`. Without a
  * readable list, every slot with a curve in it is kept.
  */
 export async function readSavedSounds(
   race: RaceClient,
   chipFamily: PeqChipFamily,
   current: Pick<YfySettings, "eqPresetIndex" | "eqPresetCount">,
-  budgetMs = Infinity,
+  deadline = Infinity,
   signal?: AbortSignal,
 ): Promise<Pick<SettingsBackupSnapshot, "customPeqSlots" | "activeSlot" | "soundCount" | "soundsNotRead">> {
-  const deadline = Date.now() + budgetMs;
   const read: ReadNvkey = async (nvkey) => {
     const left = signal?.aborted ? 0 : deadline - Date.now();
-    return left > 0 ? await race.readNvkey(nvkey, Math.min(1200, left)).catch(() => null) : null;
+    if (left <= 0) return null;
+    return await race.readNvkey(nvkey, Math.min(1200, left), { giveUpAt: deadline }).catch(() => null);
   };
   const listed = await readSlotList(read, chipFamily);
 

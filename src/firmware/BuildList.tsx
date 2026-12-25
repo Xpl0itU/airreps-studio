@@ -7,7 +7,7 @@ import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
 import { BENEFIT_TEXT } from "./benefits";
 import { BuildDetails } from "./BuildDetails";
-import { buildLabel, groupBuilds, olderBase, splitVersion } from "./builds";
+import { buildLabel, groupBuilds, modelName, olderBase, splitVersion } from "./builds";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 
 function BuildRow({
@@ -16,6 +16,7 @@ function BuildRow({
   installed,
   reported,
   locked,
+  model,
   onChoose,
 }: {
   build: CommunityFirmwareEntry;
@@ -24,6 +25,8 @@ function BuildRow({
   /** Version on the connected earbuds, to warn about a step back. */
   reported: string | null;
   locked: boolean;
+  /** The model it is for, in a list for more than one. */
+  model: string | null;
   onChoose?: (build: CommunityFirmwareEntry) => void;
 }) {
   const { t } = useI18n();
@@ -48,6 +51,7 @@ function BuildRow({
             {installed && <span className="badge badge-ok">{t("fw.build.installed")}</span>}
             {build.experimental && <span className="badge badge-warn">{t("firmware.badgeBeta")}</span>}
           </span>
+          {model && <span className="mt-1 block text-[13px] leading-snug font-medium text-ink">{model}</span>}
           {code !== name && (
             <span className="mt-1 block font-mono text-[12px] leading-snug [overflow-wrap:anywhere] text-ink-3">{code}</span>
           )}
@@ -67,7 +71,7 @@ function BuildRow({
           <Button
             className="!h-11 flex-none"
             disabled={locked}
-            aria-label={t("fw.build.chooseName", { name })}
+            aria-label={model ? t("fw.build.chooseFor", { name, model }) : t("fw.build.chooseName", { name })}
             aria-describedby={aboutId}
             onClick={() => onChoose(build)}
           >
@@ -91,6 +95,7 @@ export function BuildList({
   installedId = null,
   reported = null,
   locked = false,
+  anyModel = false,
   onChoose,
 }: {
   builds: CommunityFirmwareEntry[];
@@ -98,13 +103,15 @@ export function BuildList({
   installedId?: string | null;
   reported?: string | null;
   locked?: boolean;
+  /** The model of the earbuds is not known: name it on every row, and recommend nothing. */
+  anyModel?: boolean;
   /** Leave out to only look around, without earbuds. */
   onChoose?: (build: CommunityFirmwareEntry) => void;
 }) {
   const { t } = useI18n();
   return (
     <div className="grid gap-5">
-      {groupBuilds(builds).map((group) => (
+      {groupBuilds(builds, !anyModel).map((group) => (
         <section key={group.key}>
           <h2 className="mb-2 px-1 text-[14px] font-medium text-ink-2">{t(group.label)}</h2>
           <ul className={cx("card list-card divide-y divide-line overflow-hidden", group.key === "tester" && "!border-warn/30")}>
@@ -116,6 +123,7 @@ export function BuildList({
                 installed={build.id === installedId}
                 reported={reported}
                 locked={locked}
+                model={anyModel ? modelName(build.modelId) : null}
                 onChoose={onChoose}
               />
             ))}

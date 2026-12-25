@@ -5,10 +5,8 @@ import {
   detectFotaSideHint,
   parseFotaPackage,
   type FotaPackageInfo,
-  type FotaProgress,
 } from "../lib/fota";
-import { installUpdate, nothingInstalled } from "../lib/afterUpdate";
-import { canContinueLater } from "../lib/fotaResume";
+import { installUpdate } from "../lib/afterUpdate";
 import {
   assessHrBoard,
   buildDemoHrFotaPackage,
@@ -35,9 +33,10 @@ import { buildLabel, MIN_BATTERY } from "./builds";
 import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
-import { airohaProgress, airohaWroteSomething } from "./progress";
+import { followAiroha } from "./progress";
 import { beginRun } from "./run";
 import { runDevice } from "./runDevice";
+import { placeFiles, sidesSay } from "./sides";
 import { useHrChannel } from "./useHrChannel";
 import { useMakerServer } from "./useMakerServer";
 
@@ -73,20 +72,33 @@ interface HrFiles {
 
 const NO_FILES: HrFiles = { mode: "unified", left: null, right: null, unified: null, entry: null };
 
+/** What was agreed to, for one selection only (mode and exact images, see `hrConsentKey`). */
+interface Consent {
+  for: string | null;
+  risk: boolean;
+  /** The owner checked which file goes on which earbud. */
+  sides: boolean;
+  /** Typed board confirmation for packages the catalog cannot vouch for. */
+  board: string;
+}
+
+const NO_CONSENT: Consent = { for: null, risk: false, sides: false, board: "" };
+
 async function readBin(
   name: string,
   data: Uint8Array<ArrayBuffer>,
   source: HrPackageSource,
-  lookedUpFor?: string,
+  /** What the maker's server said about the file. */
+  lookedUp?: { deviceType: string; role: "left" | "right" | null },
 ): Promise<LoadedBin> {
   const pkg = await parseFotaPackage(data);
   return {
     file: new File([data], name, { type: "application/octet-stream" }),
     data,
     pkg,
-    sideHint: detectFotaSideHint(name, pkg),
+    sideHint: detectFotaSideHint(name, pkg) ?? lookedUp?.role ?? null,
     source,
-    lookedUpFor,
+    lookedUpFor: lookedUp?.deviceType,
   };
 }
 
@@ -101,35 +113,25 @@ export function useHrFlasher() {
   const [files, setFiles] = useState<HrFiles>(NO_FILES);
   const [loading, setLoading] = useState<Loading | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [ackRaw, setAck] = useState(false);
-  // Typed board confirmation for packages the catalog cannot vouch for.
-  const [boardConfirmRaw, setBoardConfirm] = useState("");
-  // Which selection (mode and exact images) the two values above were given for.
-  const [consentFor, setConsentFor] = useState<string | null>(null);
+  const [given, setConsent] = useState<Consent>(NO_CONSENT);
   /** Goes up with every choice, so a slow download never replaces a newer one. */
   const choice = useRef(0);
   const channel = useHrChannel(hr);
   const { client: raceClient, probe: raceProbe } = channel;
   const { mode, left: leftBin, right: rightBin, unified: unifiedBin, entry: catalogEntry } = files;
 
-  const resetConsent = () => {
-    setAck(false);
-    setBoardConfirm("");
-    setConsentFor(null);
-  };
-
   const forget = () => {
     choice.current++;
     setFiles(NO_FILES);
     setLoading(null);
     setProblem(null);
-    resetConsent();
+    setConsent(NO_CONSENT);
   };
 
   const sessionId = session?.id ?? null;
   useEffect(() => {
     // The files stay for the next try. What was agreed to counted for that connection only.
-    resetConsent();
+    setConsent(NO_CONSENT);
     if (session && (session.chipset !== "hr" || (catalogEntry && !fitsPair(session, catalogEntry)))) forget();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
@@ -142,7 +144,7 @@ export function useHrFlasher() {
     if (fotaLock) return false;
     const mine = ++choice.current;
     setProblem(null);
-    resetConsent();
+    setConsent(NO_CONSENT);
     setLoading({ entryId, percent: null });
     try {
       const next = await fetchFiles((done, total) => {
@@ -189,14 +191,20 @@ export function useHrFlasher() {
         : { ...files, mode: "dual", [slot]: bin, entry: null };
     });
 
-  /** Two files at once are a left and a right one; one alone goes where the mode says. */
-  const loadFiles = (picked: File[]): Promise<boolean> => {
+  /**
+   * Two files at once are a left and a right one; one alone goes where the mode says. False as
+   * well when the two don't say which is which: the owner has to look at them first.
+   */
+  const loadFiles = async (picked: File[]): Promise<boolean> => {
     if (picked.length < 2) return loadSlot(mode === "unified" ? "unified" : leftBin ? "right" : "left", picked[0]);
-    return load(null, async () => {
+    let clear = false;
+    const loaded = await load(null, async () => {
       const [a, b] = await Promise.all([readFile(picked[0]), readFile(picked[1])]);
-      const swapped = a.sideHint === "right" && b.sideHint === "left";
-      return { ...NO_FILES, mode: "dual", left: swapped ? b : a, right: swapped ? a : b };
+      const placed = placeFiles(a, b);
+      clear = sidesSay(placed.left, placed.right) === "fits";
+      return { ...NO_FILES, mode: "dual", ...placed };
     });
+    return loaded && clear;
   };
 
   const loadDemo = (): Promise<boolean> =>
@@ -216,6 +224,7 @@ export function useHrFlasher() {
   const maker = useMakerServer<BullsuperOtaCheckResult>({
     name: "BullSuper",
     sessionId,
+    address: otaLookup?.url,
     ask: otaVersion && otaLookup ? () => checkBullsuperOfficialOta(otaVersion) : null,
     read: (r) => ({
       version:
@@ -237,7 +246,8 @@ export function useHrFlasher() {
             onProgress(from * total + done, total * parts);
             report(from * total + done, total * parts);
           });
-          const bin = await readBin(file.filename, bytes, "vendor-lookup", r.deviceType);
+          const role = file.role === "left" || file.role === "right" ? file.role : null;
+          const bin = await readBin(file.filename, bytes, "vendor-lookup", { deviceType: r.deviceType, role });
           if (!bin.pkg.sha256Valid) throw new StudioError("fw.problem.damaged");
           return bin;
         };
@@ -288,10 +298,9 @@ export function useHrFlasher() {
       ? Boolean(leftCompat?.ok && rightCompat?.ok)
       : Boolean(unifiedCompat?.ok);
 
-  const sideSwapWarning =
-    mode === "dual" &&
-    ((leftBin?.sideHint === "right" && rightBin?.sideHint !== "right") ||
-      (rightBin?.sideHint === "left" && leftBin?.sideHint !== "left"));
+  /** What the two files say about how they lie; null with one file for both. */
+  const sides =
+    mode === "dual" ? sidesSay(leftBin ?? { sideHint: null }, rightBin ?? { sideHint: null }) : null;
 
   // Same rule as the flasher: a probe reading is only assigned to a side it belongs to.
   const battL = hr.info.batteryLeft ?? hrProbeBatteryFor("left", raceProbe);
@@ -318,16 +327,18 @@ export function useHrFlasher() {
       : unifiedBin
         ? [unifiedBin]
         : [];
-  // The typed confirmation and the risk acknowledgement count for one selection only.
-  // Switching between a single image and a pair, or changing an image, voids both, so a
-  // confirmation given for one package can never clear a different one.
+  // Every confirmation counts for one selection only. Switching between a single image and a
+  // pair, changing an image or swapping the two voids them all, so a confirmation given for
+  // one package can never clear a different one.
   const selectionKey = hrConsentKey(
     mode,
     activeBins.map((b) => b.pkg.headerSha256),
   );
-  const consentCurrent = consentFor === selectionKey;
-  const boardConfirm = consentCurrent ? boardConfirmRaw : "";
-  const ack = consentCurrent && ackRaw;
+  const current = (c: Consent) => (c.for === selectionKey ? c : NO_CONSENT);
+  const consent = current(given);
+  const agree = (to: Partial<Consent>) => setConsent((c) => ({ ...current(c), for: selectionKey, ...to }));
+  const boardConfirm = consent.board;
+  const sidesOk = sides === null || sides === "fits" || consent.sides;
   const connectedDeviceType = otaLookup?.deviceType ?? null;
   const boardSource: HrPackageSource =
     isDemo && activeBins.every((b) => b.source === "demo")
@@ -367,12 +378,12 @@ export function useHrFlasher() {
     !fotaLock && !packageLoading && !fotaUnconfirmed &&
     packagesLoaded && packagesOk && raceReady && peerLinked && sideOk &&
     batteryOk && boardOk;
-  const canInstall = allOk && ack;
+  const canInstall = allOk && sidesOk && consent.risk;
 
   const name = catalogEntry ? buildLabel(catalogEntry) : (activeBins[0]?.file.name ?? "");
 
   const install = async () => {
-    if (!allOk || !ack || !raceClient || !raceProbe) return;
+    if (!canInstall || !raceClient || !raceProbe) return;
     const run = beginRun({
       family: "hr",
       build: {
@@ -385,7 +396,7 @@ export function useHrFlasher() {
       },
       ...runDevice(hr, "pair"),
     });
-    let last: FotaProgress | null = null;
+    const update = followAiroha();
     let committing = false;
     setFotaLock(true);
     try {
@@ -403,10 +414,7 @@ export function useHrFlasher() {
         hrChipModel: hr.info.chipModel,
         probe: raceProbe,
         boardGate: { ...boardGate, confirmation: boardConfirm },
-        onProgress: (p) => {
-          last = p;
-          run.report(airohaProgress(p));
-        },
+        onProgress: (p) => run.report(update.report(p)),
       });
       // Stop was pressed while the last comparison ran.
       if (run.signal.aborted) throw new StudioError("firmware.statusCancelled");
@@ -425,13 +433,7 @@ export function useHrFlasher() {
       if (isDemo) await hr.hr.transport.close();
     } catch (error) {
       expectRestart(null);
-      const maybeInstalled = committing && !nothingInstalled(error);
-      run.fail({
-        error,
-        stopped: run.signal.aborted,
-        aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !maybeInstalled && canContinueLater(last),
-      });
+      run.fail({ error, stopped: run.signal.aborted, ...update.ending(error, committing) });
     } finally {
       setFotaLock(false);
     }
@@ -525,16 +527,20 @@ export function useHrFlasher() {
     {
       id: "risk",
       text: t("hrFota.ackBody"),
-      checked: ack,
+      checked: consent.risk,
       disabled: fotaLock || packageLoading || !packagesLoaded,
-      onChange: (on) => {
-        // Anything typed for an earlier selection does not carry over.
-        if (!consentCurrent) setBoardConfirm("");
-        setAck(on);
-        setConsentFor(selectionKey);
-      },
+      onChange: (risk) => agree({ risk }),
     },
   ];
+  if (leftBin && rightBin && (sides === "swapped" || sides === "unclear")) {
+    confirmations.unshift({
+      id: "sides",
+      text: t("fw.sides.confirm", { left: leftBin.file.name, right: rightBin.file.name }),
+      checked: consent.sides,
+      disabled: fotaLock || packageLoading,
+      onChange: (checked) => agree({ sides: checked }),
+    });
+  }
 
   const flasher: Flasher = {
     family: "hr",
@@ -579,7 +585,7 @@ export function useHrFlasher() {
       left: leftBin,
       right: rightBin,
       unified: unifiedBin,
-      looksSwapped: sideSwapWarning,
+      sides,
       setMode: (next: HrFileMode) => setFiles((f) => ({ ...f, mode: next })),
       swap: () => setFiles((f) => ({ ...f, left: f.right, right: f.left })),
       load: loadSlot,
@@ -590,11 +596,7 @@ export function useHrFlasher() {
         ? {
             verdict: boardVerdict,
             typed: boardConfirm,
-            type: (text: string) => {
-              setBoardConfirm(text);
-              setAck(false);
-              setConsentFor(selectionKey);
-            },
+            type: (text: string) => agree({ board: text, risk: false }),
           }
         : null,
   };

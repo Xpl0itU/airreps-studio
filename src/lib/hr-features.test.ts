@@ -416,6 +416,37 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     await hr.close();
   });
 
+  it("asks again for a setting whose answer was lost, but not for ever", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    transport.dropReplyFor = "AT+CJ";
+    const { settings } = await hr.handshakeAndRead();
+    expect(settings.pressSensitivityLeft).toBeNull();
+    const asked = () => transport.sentCommands.filter((c) => c === "AT+CJ").length;
+
+    // Coming back to the page asks for all of them, and one that is lost again stays unread.
+    expect(await hr.readSettings("answering")).not.toHaveProperty("pressSensitivityLeft");
+    transport.dropReplyFor = null;
+    transport.sentCommands.length = 0;
+    expect(await hr.readSettings("missing")).toEqual({ pressSensitivityLeft: 50, pressSensitivityRight: 50 });
+    expect(transport.sentCommands).toEqual(["AT+CJ"]);
+    expect(await hr.readSettings("missing")).toEqual({});
+    await hr.close();
+
+    // This firmware does not know the setting. Each try holds up the next command.
+    const old = new HrDemoTransport();
+    old.dropReplyFor = "AT+CJ";
+    const other = new HrClient(old);
+    await other.handshakeAndRead();
+    for (let i = 0; i < 4; i++) await other.readSettings("missing");
+    await other.readSettings("answering");
+    expect(old.sentCommands.filter((c) => c === "AT+CJ")).toHaveLength(3);
+    await other.readSettings();
+    expect(old.sentCommands.filter((c) => c === "AT+CJ")).toHaveLength(4);
+    expect(asked()).toBe(1);
+    await other.close();
+  }, 20_000);
+
   it("reads a setting back when the write was not echoed", async () => {
     const transport = new HrDemoTransport();
     const hr = new HrClient(transport);

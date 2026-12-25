@@ -8,20 +8,34 @@ import type { SettingsBackupSnapshot } from "./settingsBackup";
 import { keepUpdateRecords } from "./updateRecords";
 import type { MessageKey } from "../i18n/en";
 
-/** Errors of the install step after which the previous firmware runs for certain. */
+/** Errors of the install command after which the previous firmware runs for certain. */
 const NOTHING_INSTALLED = new Set<MessageKey>([
-  "flash.cancelled",
   "flash.commit.notSent",
   "flash.commit.notPassedOn",
+  "flash.commit.notPassedOn.headset",
   "flash.commit.refused.both",
   "flash.commit.refused.headset",
   "flash.commit.refusedLater",
+  "flash.commit.batteryLow.both",
   "flash.commit.batteryLow.headset",
 ]);
 
-/** Whether an error of the install step means that the earbuds still run what they ran before. */
-export const nothingInstalled = (e: unknown): boolean =>
-  e instanceof FlashError && NOTHING_INSTALLED.has(e.text.key);
+const INSTALL_STEP = /^flash\.commit\./;
+
+/** Errors after which only one of the two may have the new version. */
+const ONE_OF_TWO = /^flash\.commit\.(oneOnly|oneUnknown|refusedOne|refusedOneBattery)(\.headset)?$/;
+
+/**
+ * Whether an error of the install step means that the earbuds still run what they ran before.
+ * Before the command there is a last look at both earbuds, and its errors have other names.
+ */
+export function nothingInstalled(e: unknown): boolean {
+  if (!(e instanceof FlashError)) return false;
+  const { key } = e.text;
+  return !INSTALL_STEP.test(key) || NOTHING_INSTALLED.has(key);
+}
+
+export const oneOfTwoInstalled = (e: unknown): boolean => e instanceof FlashError && ONE_OF_TWO.test(e.text.key);
 
 /**
  * Runs `commit`, the last step of an update, and before it stores what the update may reset:

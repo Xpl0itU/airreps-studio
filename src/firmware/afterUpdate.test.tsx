@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type MessageKey } from "../i18n";
-import { asksToReconnect } from "../lib/flashText";
+import { asksToReconnect, FlashError } from "../lib/flashText";
 import { say, StudioError } from "../lib/say";
 import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
@@ -10,9 +10,20 @@ import type { Session } from "../session";
 import { FailedScreen } from "./FailedScreen";
 import { runInstalledCheck } from "./installedCheck";
 import { InstallingScreen } from "./InstallingScreen";
+import { followAiroha } from "./progress";
 import { ReceiptScreen } from "./ReceiptScreen";
 import { RestartScreen, restartHelp } from "./RestartScreen";
-import { STEP, type FlashRun, type RunDevice, type RunFailure, type RunResult } from "./run";
+import {
+  beginRun,
+  clearRun,
+  currentRun,
+  markBack,
+  STEP,
+  type FlashRun,
+  type RunDevice,
+  type RunFailure,
+  type RunResult,
+} from "./run";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
@@ -219,7 +230,7 @@ describe("when an update fails", () => {
     );
 
   it("says what is certain about the earbuds, and never more", () => {
-    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, unknown: false } as const;
+    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, "one-of-two": false, unknown: false } as const;
     for (const [aftermath, isGood] of Object.entries(good)) {
       const html = failed({ aftermath: aftermath as keyof typeof good });
       expect(html).toContain(`data-aftermath="${aftermath}"`);
@@ -240,6 +251,17 @@ describe("when an update fails", () => {
     expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
     expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
     expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
+  });
+
+  it("sends the update again when only one earbud may have it, instead of asking for the version", () => {
+    const error = new StudioError("flash.commit.refusedOneBattery");
+    state.session = { ...session, id: 1 };
+    expect(failed({ aftermath: "one-of-two", error })).toContain(MESSAGES.en["fw.restart.connect"]);
+    state.session = session;
+    const html = failed({ aftermath: "one-of-two", error });
+    expect(html).toContain(MESSAGES.en["fw.fail.oneOfTwo"]);
+    expect(html).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(html).not.toContain(MESSAGES.en["fw.fail.showVersion"]);
   });
 
   it("offers to continue only where the written part is kept", () => {
@@ -286,6 +308,20 @@ describe("when an update fails", () => {
     expect(html).not.toContain(MESSAGES.en["fw.fail.unknown"]);
     state.session = { ...session, chipset: "bluetrum" };
     expect(failed({ aftermath: "incomplete", error }, { family: "bluetrum" })).toContain(MESSAGES.en["fw.fail.again"]);
+  });
+
+  it("ends on the finish page when the link closed during the install command and the new version answers", () => {
+    const { family, build, device, link } = run();
+    const error = new FlashError("flash.commit.unknown");
+    const { fail } = beginRun({ family, build, device, link });
+    fail({ error, stopped: false, ...followAiroha().ending(error, true), maybe: { ...RESULT, restartConfirmed: false } });
+    expect(currentRun()?.phase).toBe("failed");
+    markBack(2, RESULT.expected);
+    expect(currentRun()?.phase).toBe("back");
+    const html = receipt("en", currentRun()!);
+    expect(html).toContain(MESSAGES.en["fw.receipt.finished"]);
+    expect(html).not.toContain(MESSAGES.en["fw.fail.unknown"]);
+    clearRun();
   });
 
   it("names the version once the earbuds report one, instead of asking for it again", () => {

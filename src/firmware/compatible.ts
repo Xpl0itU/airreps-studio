@@ -1,5 +1,5 @@
 import type { MessageKey } from "../i18n";
-import { getFlyccFotaUrls } from "../lib/airohaProject";
+import { extractProjectCode } from "../lib/airohaProject";
 import { isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
 import { getBullSuperOtaLookup } from "../lib/hrFota";
 import { projectOf, usableSerial } from "../lib/identityGuard";
@@ -21,7 +21,7 @@ export function pairFacts(session: Session | null): PairFacts {
   const facts: PairFacts = { project: null, hrDeviceType: null, huilianProductMode: null };
   if (session?.chipset === "yfy") {
     const { firmwareVersion, fotaCompany } = session.info;
-    facts.project = firmwareVersion ? (getFlyccFotaUrls(firmwareVersion, fotaCompany)?.project ?? null) : null;
+    facts.project = extractProjectCode(fotaCompany) ?? extractProjectCode(firmwareVersion);
   } else if (session?.chipset === "hr") {
     facts.hrDeviceType = getBullSuperOtaLookup(session.info.otaVersion)?.deviceType ?? null;
   } else if (session?.chipset === "huilian") {
@@ -29,6 +29,13 @@ export function pairFacts(session: Session | null): PairFacts {
   }
   return facts;
 }
+
+/**
+ * TigerBuilder earbuds whose version was not read, or says no model. The catalog can't be
+ * narrowed down for them, so builds for every model count as fitting.
+ */
+export const modelUnread = (session: Session): boolean =>
+  session.chipset === "yfy" && pairFacts(session).project === null;
 
 /** Whether a catalog build is made for the connected earbuds. The rule itself is in `lib/fota`. */
 export function fitsPair(session: Session | null, entry: CommunityFirmwareEntry): boolean {

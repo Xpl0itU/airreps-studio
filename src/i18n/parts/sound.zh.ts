@@ -178,6 +178,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.onlyOne": "只在一只耳机上。请把两只都取出充电盒，再保存一次。",
   "sound.makersTitle": "耳机自带的声音",
   "sound.builtIn": "内置 {n}",
+  "sound.numbered": "声音 {n}",
   "sound.unknownSound": "未知声音",
   "sound.lost": "你保存的声音已不在耳机上。更新固件后可能会这样。",
   "sound.lostPutBack": "放回耳机",

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FLASH_EN } from "../i18n/parts/flash.en";
 import { FLASH_ZH } from "../i18n/parts/flash.zh";
+import type { FlashError } from "./flashText";
 import { type FotaProgress, flashSingleFota, flashTwsFota } from "./fota";
 import { flashHr1562TwsFota } from "./hrFota";
 import { RACE_CMD, RaceClient } from "./race";
@@ -133,5 +134,60 @@ describe("which earbud a progress line is about", () => {
 
   it("names no earbud on a headset", async () => {
     expect(await named("headset")).toEqual(["undefined flash.write.headset"]);
+  });
+});
+
+describe("a headset whose two sides get their own file", () => {
+  /** Every text of one update, and how it ended. */
+  const read = async (fault: (cmd: number, relayed: boolean) => SimFault) => {
+    const link = new SimLink(new SimBuds(0x08300000, HR_FILE.length), {
+      family: "ab1562",
+      fileLength: [HR_FILE.length, HR_FILE.length],
+      perBudCommit: true,
+      fault: (e) => fault(e.cmd, e.role === 1),
+    });
+    const said: string[] = [];
+    const failure = await flashHr1562TwsFota(
+      new RaceClient(link),
+      HR_FILE,
+      HR_FILE,
+      { type: 5, id: 6 },
+      { onProgress: (p) => void said.push(p.text!.key), agentSide: "left", headset: true },
+    )
+      .then(({ commit }) => commit())
+      .then(() => null, (e: FlashError) => e);
+    const error = failure?.text.key ?? null;
+    return { error, log: failure?.message, keys: [...new Set([...said, ...(error ? [error] : [])])] as (keyof typeof FLASH_EN)[] };
+  };
+  const at = (command: number, onOther: boolean, fault: SimFault) => (cmd: number, relayed: boolean) =>
+    cmd === command && relayed === onOther ? fault : undefined;
+
+  it.each<[string, string | null, (cmd: number, relayed: boolean) => SimFault]>([
+    ["is updated", null, () => undefined],
+    ["loses its other side", "flash.noAnswer.headset", at(RACE_CMD.FOTA_START, true, "no-reply")],
+    ["fails its check", "flash.noAnswer.headset", at(RACE_CMD.FOTA_INTEGRITY_CHECK, false, "no-reply")],
+    ["drops after the first install command", "flash.commit.oneUnknown.headset", at(RACE_CMD.FOTA_COMMIT, true, "drop")],
+  ])("reads nothing about two earbuds and their case when it %s", async (_, ending, fault) => {
+    const { error, keys } = await read(fault);
+    expect(error).toBe(ending);
+    expect(keys.length).toBeGreaterThan(1);
+    for (const key of keys) {
+      expect(FLASH_EN[key], key).not.toMatch(/earbud|\bcase\b/i);
+      expect(FLASH_ZH[key], key).not.toMatch(/两只耳机|充电盒|左耳|右耳/);
+    }
+  });
+
+  it.each<[string, number, SimFault, string]>([
+    ["start", RACE_CMD.FOTA_START, "no-reply", "flash.noAnswer.headset"],
+    ["erase", RACE_CMD.STORAGE_PARTITION_ERASE, "no-reply", "flash.noAnswer.headset"],
+    ["write", RACE_CMD.STORAGE_PAGE_PROGRAM, "no-reply", "flash.noAnswer.headset"],
+    // Pages that were confirmed and never arrived make the check fail.
+    ["check", RACE_CMD.STORAGE_PAGE_PROGRAM, "lost", "flash.checkFailed.headset"],
+  ])("names the side in the log when the %s fails", async (_, command, fault, key) => {
+    for (const [onOther, side] of [[false, "left"], [true, "right"]] as const) {
+      const { error, log } = await read(at(command, onOther, fault));
+      expect(error).toBe(key);
+      expect(log).toContain(`${side} earbud`);
+    }
   });
 });

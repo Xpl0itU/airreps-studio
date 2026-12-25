@@ -8,6 +8,7 @@ import {
   FlaskConical,
   Layers,
   Play,
+  RefreshCw,
   ShieldCheck,
   TriangleAlert,
   type LucideIcon,
@@ -21,14 +22,14 @@ import { canCheckSounds } from "../device/pages";
 import { detectHostOs } from "../lib/connectGuidance";
 import { hasNewerIosUpdate } from "../lib/maxLayout";
 import type { CommunityFirmwareEntry } from "../lib/models";
-import { useSession, type Session } from "../session";
+import { useSession, type Session, type YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
 import { Benefits } from "./Benefits";
 import { BuildDetails } from "./BuildDetails";
 import { buildLabel, olderBase } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
-import { pairFacts, resetsText, updatesEraseSounds } from "./compatible";
+import { modelUnread, pairFacts, resetsText, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import "./firmware.css";
@@ -82,6 +83,29 @@ function Good({ title, children }: { title: string; children?: ReactNode }) {
   );
 }
 
+/** Everything here depends on the model, so the first thing to do is to ask for it again. */
+function ModelUnread({ session }: { session: YfySession }) {
+  const { t } = useI18n();
+  const { act, patchInfo, pending, fotaLock } = useSession();
+  return (
+    <>
+      <h2 className="mt-5 text-[17px] leading-tight font-semibold tracking-[-0.02em]">{t("fw.unread.title")}</h2>
+      <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">{t("fw.unread.body")}</p>
+      <Button
+        variant="primary"
+        size="lg"
+        icon={RefreshCw}
+        className="mt-4 w-full sm:w-auto"
+        loading={Boolean(pending.readModel)}
+        disabled={fotaLock}
+        onClick={() => void act("readModel", async () => patchInfo(await session.yfy.readFirmwareAgain()))}
+      >
+        {t("controls2.readAgain")}
+      </Button>
+    </>
+  );
+}
+
 /** One recommendation and one button, or the honest reason why there is none. */
 function Recommended({
   session,
@@ -107,6 +131,14 @@ function Recommended({
   const detailsId = useId();
   const { recommendation, noted, reported, channel } = status;
   const { state, build } = recommendation;
+  if (state === "unread" && session.chipset === "yfy") {
+    return (
+      <section className="card p-4 sm:p-6">
+        <VersionPair reported={reported} channel={null} target={null} />
+        <ModelUnread session={session} />
+      </section>
+    );
+  }
   if (!build) {
     return (
       <section className="card p-4 sm:p-6">
@@ -268,8 +300,8 @@ export function StatusPage({
           {others && (
             <ListRow
               icon={Layers}
-              title={t("fw.row.all")}
-              sub={t("fw.row.allSub")}
+              title={t(modelUnread(session) ? "fw.row.anyModel" : "fw.row.all")}
+              sub={t(modelUnread(session) ? "fw.row.anyModelSub" : "fw.row.allSub")}
               value={builds.length}
               onClick={() => onOpen("versions")}
             />

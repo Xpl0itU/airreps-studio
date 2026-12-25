@@ -232,6 +232,8 @@ export interface LeftRightImages<T> {
 export function assignLeftRightImages<T>(
   agentSide: "left" | "right" | null,
   pair: LeftRightImages<T>,
+  /** The two are the cups of one headset. */
+  headset = false,
 ): {
   agent: T;
   partner: T;
@@ -239,7 +241,7 @@ export function assignLeftRightImages<T>(
   partnerSide: "left" | "right";
 } {
   if (!agentSide) {
-    throw new FlashError("flash.sideUnknown");
+    throw new FlashError(headset ? "flash.sideUnknown.headset" : "flash.sideUnknown");
   }
   return agentSide === "right"
     ? { agent: pair.right, partner: pair.left, agentSide, partnerSide: "left" }

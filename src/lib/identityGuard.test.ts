@@ -90,6 +90,30 @@ describe("the offer to put a name or serial number back", () => {
     expect(notice(connection(reset))).toEqual({ name: "Test pair", serial: null });
   });
 
+  // Packages of the maker replace the serial number of every pair with the same one. These are made
+  // up and have the hashes of the real ones.
+  it.each([
+    ["S235", "31.6.235.131", "31.6.235.135", "TEST7B50AB58"],
+    ["S305", "31.3.305.110", "31.6.305.162", "TEST7B50AB58"],
+    ["S505", "31.6.505.109", "31.6.505.135", "TESTDCGAAAYF"],
+    ["S45", "31.6.45.144", "31.6.45.152", "TESTT5S1AGYZ"],
+    ["S30", "130.6.30.150", "130.6.30.191", "TEST6Q7UAGB0"],
+    ["H20", "V152.6.20.125", "V152.6.20.126", "TESTSM55AAGQ"],
+  ])("asks whose name it is after a package for %s wrote its own serial number", (_, from, to, brought) => {
+    rememberIdentity(connection({ firmwareVersion: from }));
+    const reset = { bluetoothName: "cc ultra", serial: brought, firmwareVersion: to };
+    // Such a package brings a model number too, which need not be the one of the pair.
+    for (const modelNumber of ["A3065", "A2031"]) {
+      const session = connection({ ...reset, modelNumber });
+      expect(loadIdentity(session)).toMatchObject({ samePair: false });
+      expect(notice(session)).toEqual({ name: "Test pair", serial: "TESTSERIAL01" });
+    }
+    // The next update leaves the owner's own values in the copy.
+    rememberIdentity(connection({ ...reset, modelNumber: "A2031" }));
+    expect(JSON.parse(store.get(KEY)!)).toMatchObject({ name: "Test pair", serial: "TESTSERIAL01" });
+    expect(notice(connection({ ...reset, serial: "TESTSERIAL02" }))).toBeNull();
+  });
+
   it("never stores or shows anything in the demo", () => {
     rememberIdentity(connection({}, "demo"));
     expect(store.size).toBe(0);

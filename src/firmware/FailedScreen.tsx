@@ -16,6 +16,7 @@ const AFTERMATH: Record<Aftermath, { text: MessageKey; good: boolean }> = {
   "old-version-runs": { text: "fw.fail.oldVersionRuns", good: true },
   "partly-written": { text: "fw.fail.partlyWritten", good: false },
   incomplete: { text: "fw.fail.incomplete", good: false },
+  "one-of-two": { text: "fw.fail.oneOfTwo", good: false },
   unknown: { text: "fw.fail.unknown", good: false },
 };
 

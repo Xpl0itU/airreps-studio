@@ -183,6 +183,7 @@ export const SOUND_EN = {
   "sound.onlyOne": "Only on one earbud. Save it again with both out of the case.",
   "sound.makersTitle": "Sounds they came with",
   "sound.builtIn": "Built-in {n}",
+  "sound.numbered": "Sound {n}",
   "sound.unknownSound": "Unknown sound",
   "sound.lost": "Your saved sounds are no longer on the earbuds. This can happen with an update.",
   "sound.lostPutBack": "Put them back",

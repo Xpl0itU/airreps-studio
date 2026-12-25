@@ -305,6 +305,9 @@ function parseIntOr(raw: string | undefined | null, fallback: number): number {
 /** Settings the earbuds answer a query for (`AT+<key>`). The others only arrive after `AT+CB`. */
 const READABLE_SETTING_KEYS = ["CE", "CD", "CF", "CG", "CH", "CI", "CJ", "CK", "CL", "CO"] as const;
 
+/** A setting that stays silent this often is one the firmware does not know, not a lost answer. */
+const MAX_LOST_ANSWERS = 3;
+
 /**
  * The setting a `<KEY>=<VALUE>` line states. Null for keys that are no setting, and for a
  * value that can't be read as one.
@@ -378,6 +381,8 @@ export class HrClient {
   private readonly encoder = new TextEncoder();
   private lineBuf = "";
   private kvCache = new Map<string, string>();
+  /** How often a setting was asked for on this connection without any answer so far. */
+  private unanswered = new Map<string, number>();
   private lastRxAt = 0;
   private waiters: Array<{
     match: (line: string) => boolean;
@@ -549,6 +554,7 @@ export class HrClient {
     settings: HrSettings;
   }> {
     this.kvCache.clear();
+    this.unanswered.clear();
     const cbLine = await this.sendAt("AT+CB", "CB=", 1800).catch(async () =>
       this.sendAt("AT+CB", "VER=", 1200),
     );
@@ -590,7 +596,9 @@ export class HrClient {
     const take = (key: string, raw: string | null | undefined) =>
       raw != null && Object.assign(settings, hrSettingFromLine(key, raw));
     for (const key of READABLE_SETTING_KEYS) {
-      take(key, await this.cachedOrQuery(key, `AT+${key}`, key === "CE" || key === "CD" ? 600 : 450));
+      const raw = await this.cachedOrQuery(key, `AT+${key}`, key === "CE" || key === "CD" ? 600 : 450);
+      if (raw === null) this.unanswered.set(key, 1);
+      take(key, raw);
     }
     // YES last: it decides when the two disagree.
     for (const key of ["VAD", "HEAD", "NO", "YES"]) take(key, this.kvCache.get(key));
@@ -644,15 +652,20 @@ export class HrClient {
   }
 
   /**
-   * Ask for the settings again. Only what was answered is in the result. `answeredBefore`
-   * skips the ones this firmware never answered: each would hold up the next command.
+   * Ask for the settings again. Only what was answered is in the result. `answering` leaves out
+   * the ones this firmware does not seem to know: each would hold up the next command.
+   * `missing` only asks for those that may have been lost on the way so far.
    */
-  async readSettings({ answeredBefore = false } = {}): Promise<Partial<HrSettings>> {
+  async readSettings(which: "all" | "answering" | "missing" = "all"): Promise<Partial<HrSettings>> {
     const patch: Partial<HrSettings> = {};
     for (const key of READABLE_SETTING_KEYS) {
-      if (answeredBefore && !this.kvCache.has(key)) continue;
+      const known = this.kvCache.has(key);
+      const lost = known ? 0 : (this.unanswered.get(key) ?? 0);
+      if (which !== "all" && lost >= MAX_LOST_ANSWERS) continue;
+      if (which === "missing" && known) continue;
       const raw = await this.safeQuery(`AT+${key}`, `${key}=`, 600);
-      if (raw !== null) Object.assign(patch, hrSettingFromLine(key, raw));
+      if (raw === null) this.unanswered.set(key, lost + 1);
+      else Object.assign(patch, hrSettingFromLine(key, raw));
     }
     return patch;
   }

@@ -13,6 +13,7 @@
  */
 
 import { extractProjectCode } from "./airohaProject";
+import { fnv1a } from "./deviceKey";
 import { IDENTITY_KEY } from "./updateRecords";
 import type { DeviceInfo } from "./yfy";
 
@@ -31,6 +32,25 @@ export function isFactoryName(name: string | null | undefined): boolean {
 export function usableSerial(value: unknown): value is string {
   return typeof value === "string" && /^[a-z0-9]{6,24}$/i.test(value) && !/^(.)\1+$/.test(value);
 }
+
+/**
+ * Serial numbers that packages of the maker bring along, as `fnv1a` of each. The settings in
+ * such a package replace the serial and model number of the pair. Both look real and say nothing
+ * about whose earbuds these are. Read out of every AB156x package that was on the maker's server
+ * in November and December 2026; `packageSerials.test.ts` does it again for those in Studio.
+ */
+const PACKAGE_SERIALS = new Set([
+  "ab2a2591", // H20, H21 and H22
+  "b0b1e183", // S235 before 235.138, S305, and S23, S25, S32 and S230
+  "1499ae75", // S505 before 505.152, and S52
+  "1fb6c225", // S45 before 45.153, and S40, S41 and S400
+  "f256b3e6", // S30
+]);
+
+const isFromPackage = (serial: string | null): boolean => serial !== null && PACKAGE_SERIALS.has(fnv1a(serial));
+
+/** A serial number that says which pair this is: it reads like one, and no update wrote it. */
+const tellsApart = (serial: string | null): serial is string => usableSerial(serial) && !isFromPackage(serial);
 
 /** Studio 1 also stored what its demo earbuds reported. Nobody owns those. */
 const DEMO_SERIALS = ["D499MQFGQ1", "TH54W71MW1"];
@@ -110,7 +130,7 @@ function read(): SavedIdentity | null {
     return {
       ...saved,
       name: isFactoryName(saved.name) ? null : saved.name,
-      serial: usableSerial(saved.serial) ? saved.serial : null,
+      serial: tellsApart(saved.serial) ? saved.serial : null,
     };
   } catch {
     return null;
@@ -127,9 +147,11 @@ function write(saved: SavedIdentity): void {
 
 /** Whose record it is: this pair's, maybe this pair's, or (null) that of other earbuds. */
 function ownerOf(saved: SavedIdentity, { info }: IdentitySession): "same" | "maybe" | null {
-  if (saved.project && (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber)) return null;
+  if (saved.project && saved.project !== projectOf(info)) return null;
+  // A package that brings a serial number brings a model number with it.
+  if (saved.project && saved.modelNumber !== info.modelNumber && !isFromPackage(info.serial)) return null;
   if (saved.serial && saved.serial === info.serial) return "same";
-  return usableSerial(info.serial) ? null : "maybe";
+  return tellsApart(info.serial) ? null : "maybe";
 }
 
 /** What of this record is still reset, judged by the values of now. */
@@ -153,13 +175,14 @@ export function rememberIdentity(session: IdentitySession): void {
   if (session.kind === "demo" || !project) return;
   const now = { ...identityOf(session), samePair: true };
   const old = read();
+  const owner = old && ownerOf(old, session);
   // An earlier update reset the name and the owner has not put it back: that one still counts.
-  const lost =
-    old && ownerOf(old, session) === "same"
-      ? identityDrift({ ...old, after: old.after?.samePair ? old.after : now }, now.name, now.serial)
-      : null;
+  let after = owner === "same" ? (old?.after?.samePair ? old.after : now) : undefined;
+  // The same for a pair whose serial number a package wrote over, unless it is known to be another.
+  if (owner === "maybe" && usableSerial(now.serial) && !old?.notThese?.includes(now.name ?? "")) after = old?.after;
+  const lost = old && after ? identityDrift({ ...old, after }, now.name, now.serial) : null;
   const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
-  const serial = usableSerial(now.serial) ? now.serial : null;
+  const serial = tellsApart(now.serial) ? now.serial : (lost?.serial ?? null);
   savedOn = session.id;
   // Nothing here to put back. An older record may still be worth asking about.
   if (!name && !serial) return;

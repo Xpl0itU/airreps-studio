@@ -5,12 +5,17 @@ import { MESSAGES } from "../testing/messages";
 import type { MakerServer, MakerUpdate } from "./flasher";
 import { MakerServerPage } from "./MakerServerPage";
 
+const tech = vi.hoisted(() => ({ on: false }));
 vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false }) }));
+vi.mock("../techNames", () => ({ useTechNames: () => tech.on }));
+
+const ADDRESS = "http://maker.example/upgrade?deviceType=BOARD";
 
 const page = (update: Partial<MakerUpdate>, reported = "130.6.52.29", loadProblem: string | null = null) => {
   const maker: MakerServer = {
     name: "FlyCC",
     canAsk: true,
+    address: ADDRESS,
     asking: false,
     answer: { version: "130.6.52.128", isNewer: true, notes: null, fileNames: ["left.bin", "right.bin"], blocked: null, ...update },
     problem: null,
@@ -46,6 +51,17 @@ describe("what the maker's server offers", () => {
     expect(html).toContain(MESSAGES.en["fw.status.again"]);
     expect(html).not.toContain("btn-primary");
     expect(page({})).toContain("btn-primary");
+  });
+
+  it("shows its address and its own answer to those who asked for technical names", () => {
+    expect(page({})).not.toContain(ADDRESS);
+    expect(page({})).not.toContain(MESSAGES.en["fw.server.copyAddress"]);
+    tech.on = true;
+    const html = page({});
+    tech.on = false;
+    expect(html).toContain(`href="${ADDRESS}"`);
+    expect(html).toContain(MESSAGES.en["fw.server.copyAddress"]);
+    expect(html).toContain(MESSAGES.en["fw.server.answer"]);
   });
 
   it("is not fetched when there are no files", () => {

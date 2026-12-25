@@ -56,6 +56,7 @@ import {
 } from "./fotaResume";
 import {
   type EarbudName,
+  type FlashTarget,
   FlashError,
   type Refusal,
   earbudNames,
@@ -562,25 +563,40 @@ interface Partition1562Info {
   length: number;
 }
 
-function parse1562PartitionResp(payload: Uint8Array, name: EarbudName): Partition1562Info {
+/** Texts that an owner of a headset reads in other words, e.g. without a charging case. */
+type OnBothSides =
+  | "flash.needBoth"
+  | "flash.swapped"
+  | "flash.unsure"
+  | "flash.sideUnknown"
+  | "flash.sideChanged"
+  | `flash.commit.${"oneOnly" | "oneUnknown" | "notPassedOn" | "refusedOne" | "refusedOneBattery" | "stuck"}`;
+
+function parse1562PartitionResp(
+  payload: Uint8Array,
+  name: EarbudName,
+  /** What the owner reads instead of `name`. */
+  shown: FlashTarget,
+  all: "both" | "headset",
+): Partition1562Info {
   // RespQueryPartitionInfo.extractRespPartitionInfo:
   // packet[6]=status, packet[7]=count, packet[8]=recipient, packet[9]=partId,
   // packet[10]=storageType, packet[11..14]=addr LE, packet[15..18]=len LE
   // (payload starts at packet[6])
   if (payload.length < 13) {
     throw new FlashError(
-      "flash.badReply.both",
+      `flash.badReply.${all}`,
       {},
       `${name} earbud, query FOTA partition: ${payload.length} bytes`,
     );
   }
   const status = payload[0];
   if (status !== 0) {
-    throw refusedStep(name, "Query FOTA partition", status);
+    throw refusedStep(shown, `Query FOTA partition, ${name} earbud`, status);
   }
   const count = payload[1];
   if (count < 1) {
-    throw new FlashError("flash.badReply.both", {}, `${name} earbud: no FOTA partitions`);
+    throw new FlashError(`flash.badReply.${all}`, {}, `${name} earbud: no FOTA partitions`);
   }
   const dv = new DataView(
     payload.buffer,
@@ -633,6 +649,8 @@ export async function flashYfy1562TwsFota(
     agentLabel?: string;
     partnerLabel?: string;
     agentSide?: "left" | "right" | null;
+    /** The two are the cups of one headset. */
+    headset?: boolean;
   },
 ): ReturnType<typeof flashHr1562TwsFota> {
   const agentPkg = await parseFotaPackage(agentData);
@@ -643,13 +661,14 @@ export async function flashYfy1562TwsFota(
   if (isDualCupProject(agentMatch.pkgProject) || isDualCupProject(partnerMatch.pkgProject)) {
     requireCupPair(agentPkg, partnerPkg);
   }
-  requireBatteryLevels(batteries, options.minBatteryPercent ?? 20, "both");
+  requireBatteryLevels(batteries, options.minBatteryPercent ?? 20, options.headset ? "headset" : "both");
   return flashHr1562TwsFota(race, agentData, partnerData, peer, {
     signal: options.signal,
     onProgress: options.onProgress,
     agentLabel: options.agentLabel,
     partnerLabel: options.partnerLabel,
     agentSide: options.agentSide,
+    headset: options.headset,
   });
 }
 
@@ -687,6 +706,8 @@ export async function flashHr1562TwsFota(
     partnerLabel?: string;
     /** The side `agentData` was picked for, when left and right get different files. */
     agentSide?: "left" | "right" | null;
+    /** The two are the cups of one headset. Only changes what the owner reads. */
+    headset?: boolean;
   },
 ): Promise<{
   agentPkg: FotaPackageInfo;
@@ -700,6 +721,11 @@ export async function flashHr1562TwsFota(
     partnerLabel = "second bud",
   } = options;
   const [connectedBud, otherBud] = earbudNames(options.agentSide);
+  /** What the owner reads. It never names a side of a headset, so the detail of the error does. */
+  const shownAs = <T extends EarbudName>(name: T) => (options.headset ? "headset" : name);
+  const all = options.headset ? "headset" : "both";
+  const stop = (key: OnBothSides, detail?: string) =>
+    new FlashError(options.headset ? `${key}.headset` : key, {}, detail);
 
   const checkAbort = () => {
     if (signal?.aborted) {
@@ -805,9 +831,9 @@ export async function flashHr1562TwsFota(
         break;
       }
     }
-    if (!isPartner) throw noAnswer(race.transport, connectedBud, label, lastErr);
+    if (!isPartner) throw noAnswer(race.transport, shownAs(connectedBud), label, lastErr);
     throw new PartnerLostError(
-      `flash.noAnswer.${otherBud}`,
+      `flash.noAnswer.${shownAs(otherBud)}`,
       {},
       `${label}: ${whyOf(lastErr)}`,
     );
@@ -818,8 +844,8 @@ export async function flashHr1562TwsFota(
    * bud" or "the other bud", so after a swap the file, its check and the commit would land on
    * different buds. The same question Airoha's own updater asks before it commits.
    */
-  const swapped = () => new FlashError("flash.swapped");
-  const unsure = () => new FlashError("flash.unsure");
+  const swapped = () => stop("flash.swapped");
+  const unsure = () => stop("flash.unsure");
   const leftAndRight = agentData !== partnerData;
   const readSide = async () => {
     const answer = await race.readAudioChannel(1500).catch(() => null);
@@ -835,10 +861,10 @@ export async function flashHr1562TwsFota(
       firstSide = (await readSide()) ?? firstSide;
     }
     if (!firstSide) {
-      throw new FlashError("flash.sideUnknown");
+      throw stop("flash.sideUnknown");
     }
     if (options.agentSide && firstSide.side !== options.agentSide) {
-      throw new FlashError("flash.sideChanged");
+      throw stop("flash.sideChanged");
     }
   }
   let partnerWasLost = false;
@@ -919,17 +945,17 @@ export async function flashHr1562TwsFota(
         stage: "query-partition",
         percent: 50,
         bud: 2,
-        ...say(`flash.away.${otherBud}`),
+        ...say(`flash.away.${shownAs(otherBud)}`),
       });
       await new Promise((r) => setTimeout(r, PARTNER_POLL_MS));
       checkAbort();
       if (!race.transport.connected) throw new FlashError("flash.linkDropped");
     }
-    throw new FlashError(`flash.gone.${otherBud}`);
+    throw new FlashError(`flash.gone.${shownAs(otherBud)}`, {}, `${otherBud} earbud`);
   };
 
   if (!partnerListed && !(await partnerAnswers())) {
-    throw new FlashError("flash.needBoth");
+    throw stop("flash.needBoth");
   }
 
   const flashSingleSide = async (
@@ -941,12 +967,13 @@ export async function flashHr1562TwsFota(
     allowResume = true,
   ): Promise<Partition1562Info> => {
     const name = isPartner ? otherBud : connectedBud;
+    const shown = shownAs(name);
     const report = (p: Omit<FotaProgress, "bud">) =>
       onProgress({ ...p, bud: isPartner ? 2 : 1 });
     report({
       stage: "query-partition",
       percent: basePct,
-      ...sayWith("query partition", `flash.prepare.${name}`),
+      ...sayWith("query partition", `flash.prepare.${shown}`),
     });
     const partResp = await sendBudCmd(
       isPartner,
@@ -956,14 +983,14 @@ export async function flashHr1562TwsFota(
       RACE_TYPE_INDICATION,
       5000,
     );
-    const part = parse1562PartitionResp(partResp.payload, name);
+    const part = parse1562PartitionResp(partResp.payload, name, shown, all);
     if (part.storageType !== 1 && part.startAddr === 0) {
-      throw new FlashError("flash.badReply.both", {}, `${name} earbud: empty FOTA partition`);
+      throw new FlashError(`flash.badReply.${all}`, {}, `${name} earbud: empty FOTA partition`);
     }
     const eraseLen = Math.ceil(data.length / SECTOR) * SECTOR;
     if (part.length > 0 && eraseLen > part.length) {
       throw new FlashError(
-        "flash.file.tooBig.both",
+        `flash.file.tooBig.${all}`,
         {},
         `${name} earbud: ${data.length} of ${part.length} bytes`,
       );
@@ -989,7 +1016,7 @@ export async function flashHr1562TwsFota(
     report({
       stage: "start-transaction",
       percent: basePct + 1,
-      ...sayWith("AB1562, enter update mode", `flash.prepare.${name}`),
+      ...sayWith("AB1562, enter update mode", `flash.prepare.${shown}`),
     });
     const startResp = await sendBudCmd(
       isPartner,
@@ -1000,7 +1027,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (startResp.payload.length > 0 && !is1562OkStatus(startResp.payload[0])) {
-      throw refusedStep(name, "Start FOTA", startResp.payload[0]);
+      throw refusedStep(shown, `Start FOTA, ${name} earbud`, startResp.payload[0]);
     }
 
     const txResp = await sendBudCmd(
@@ -1012,7 +1039,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (txResp.payload.length > 0 && !is1562OkStatus(txResp.payload[0])) {
-      throw refusedStep(name, "Start transaction", txResp.payload[0]);
+      throw refusedStep(shown, `Start transaction, ${name} earbud`, txResp.payload[0]);
     }
 
     // Unlock flash partition (0x0430: [count=1, recipient, storageType, 0=unlock])
@@ -1028,7 +1055,7 @@ export async function flashHr1562TwsFota(
       unlockResp.payload.length > 0 &&
       !is1562OkStatus(unlockResp.payload[0])
     ) {
-      throw refusedStep(name, "Unlock flash", unlockResp.payload[0]);
+      throw refusedStep(shown, `Unlock flash, ${name} earbud`, unlockResp.payload[0]);
     }
 
     // Starting a transaction must not have cleared the staged pages: look again first.
@@ -1047,7 +1074,7 @@ export async function flashHr1562TwsFota(
       report({
         stage: "start-transaction",
         percent: basePct + 1,
-        ...say(`flash.resume.${name}`, { percent: plan.keptPercent }),
+        ...say(`flash.resume.${shown}`, { percent: plan.keptPercent }),
       });
     }
 
@@ -1088,7 +1115,7 @@ export async function flashHr1562TwsFota(
             reportRange({
               stage: "erase",
               percent: basePct + 2 + Math.round((s / Math.max(1, sectors)) * eraseSpan),
-              ...sayWith(`sector ${s + 1}/${sectors}, ${lastErr}`, `flash.busy.${name}`, {
+              ...sayWith(`sector ${s + 1}/${sectors}, ${lastErr}`, `flash.busy.${shown}`, {
                 attempt,
                 attempts: RETRY_WAITS_MS.length,
               }),
@@ -1132,9 +1159,9 @@ export async function flashHr1562TwsFota(
           checkAbort();
           if (!race.transport.connected) throw new FlashError("flash.linkDropped");
           throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
-            `flash.${unanswered ? "noAnswer" : "refused"}.${name}`,
+            `flash.${unanswered ? "noAnswer" : "refused"}.${shown}`,
             {},
-            `Erase sector ${hexAddress(addr)} failed: ${lastErr}`,
+            `Erase sector ${hexAddress(addr)}, ${name} earbud, failed: ${lastErr}`,
           );
         }
         if (s % 8 === 0 || s + 1 === sectors) {
@@ -1142,7 +1169,7 @@ export async function flashHr1562TwsFota(
             stage: "erase",
             percent:
               basePct + 2 + Math.round(((s + 1) / sectors) * eraseSpan),
-            ...say(`flash.clear.${name}`, { done: s + 1, total: sectors }),
+            ...say(`flash.clear.${shown}`, { done: s + 1, total: sectors }),
           });
         }
       }
@@ -1168,7 +1195,7 @@ export async function flashHr1562TwsFota(
               stage: "program",
               percent:
                 writeStartPct + Math.round((i / Math.max(1, pages.length)) * writeSpan),
-              ...sayWith(`page ${i + 1}/${pages.length}, ${lastErr}`, `flash.busy.${name}`, {
+              ...sayWith(`page ${i + 1}/${pages.length}, ${lastErr}`, `flash.busy.${shown}`, {
                 attempt,
                 attempts: RETRY_WAITS_MS.length,
               }),
@@ -1244,9 +1271,9 @@ export async function flashHr1562TwsFota(
           checkAbort();
           if (!race.transport.connected) throw new FlashError("flash.linkDropped");
           throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
-            `flash.${unanswered ? "noAnswer" : "refused"}.${name}`,
+            `flash.${unanswered ? "noAnswer" : "refused"}.${shown}`,
             {},
-            `Write page ${hexAddress(pg.addr)} failed: ${lastErr}`,
+            `Write page ${hexAddress(pg.addr)}, ${name} earbud, failed: ${lastErr}`,
           );
         }
         // Only of use on firmware that reads back what was just written.
@@ -1256,7 +1283,7 @@ export async function flashHr1562TwsFota(
             stage: "program",
             percent:
               writeStartPct + Math.round(((i + 1) / Math.max(1, pages.length)) * writeSpan),
-            ...say(`flash.write.${name}`, { done: i + 1, total: pages.length }),
+            ...say(`flash.write.${shown}`, { done: i + 1, total: pages.length }),
             pagesWritten: i + 1,
             pagesTotal: pages.length,
           });
@@ -1273,7 +1300,7 @@ export async function flashHr1562TwsFota(
       report({
         stage: "program",
         percent: basePct + spanPct - 3,
-        ...sayWith("first sector again, last", `flash.write.${name}`, {
+        ...sayWith("first sector again, last", `flash.write.${shown}`, {
           done: pages.length,
           total: pages.length,
         }),
@@ -1286,7 +1313,7 @@ export async function flashHr1562TwsFota(
     report({
       stage: "integrity-check",
       percent: basePct + spanPct - 2,
-      ...say(`flash.verify.${name}`),
+      ...say(`flash.verify.${shown}`),
     });
     await requireSameBud();
     const checkResp = await sendBudCmd(
@@ -1305,14 +1332,14 @@ export async function flashHr1562TwsFota(
         report({
           stage: "start-transaction",
           percent: basePct,
-          ...say(`flash.again.${name}`),
+          ...say(`flash.again.${shown}`),
         });
         return flashSingleSide(isPartner, data, unit, basePct, spanPct, false);
       }
       throw new FlashError(
-        `flash.checkFailed.${name}`,
+        `flash.checkFailed.${shown}`,
         {},
-        `integrity check: ${hexStatus(checkResp.payload[0])}`,
+        `integrity check, ${name} earbud: ${hexStatus(checkResp.payload[0])}`,
       );
     }
 
@@ -1330,7 +1357,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (stateResp.payload.length > 0 && !is1562OkStatus(stateResp.payload[0])) {
-      throw refusedStep(name, "Write ready state", stateResp.payload[0]);
+      throw refusedStep(shown, `Write ready state, ${name} earbud`, stateResp.payload[0]);
     }
 
     // Firmware may keep the ready state in the first page. The page says nothing after that.
@@ -1367,7 +1394,7 @@ export async function flashHr1562TwsFota(
   onProgress({
     stage: "ready-to-commit",
     percent: 98,
-    ...say("flash.ready.both"),
+    ...say(`flash.ready.${all}`),
   });
 
   /** Last look before anything is installed. */
@@ -1396,17 +1423,17 @@ export async function flashHr1562TwsFota(
           if (!missing && (!isPartner || (await partnerAnswers()))) return 0;
           throw noAnswer(
             race.transport,
-            name,
-            "last check before installing",
+            shownAs(name),
+            `last check before installing, ${name} earbud`,
             e,
           );
         },
       );
       if (status !== 0) {
         throw new FlashError(
-          `flash.checkFailed.${name}`,
+          `flash.checkFailed.${shownAs(name)}`,
           {},
-          `last check before installing: ${hexStatus(status)}`,
+          `last check before installing, ${name} earbud: ${hexStatus(status)}`,
         );
       }
       checkAbort();
@@ -1423,7 +1450,7 @@ export async function flashHr1562TwsFota(
     onProgress({
       stage: "committing",
       percent: 99,
-      ...say("flash.installing.both"),
+      ...say(`flash.installing.${all}`),
     });
     const COMMIT_WAIT_MS = 10 * 60_000;
     const outcome = await new Promise<InstallResult | FlashError>(
@@ -1452,20 +1479,16 @@ export async function flashHr1562TwsFota(
           const detail = cause ? `${sentSoFar()}; ${whyOf(cause)}` : sentSoFar();
           if (agentCommit === "writing") return new FlashError("flash.commit.unknown", {}, detail);
           if (partnerCommit === "writing") {
-            return new FlashError("flash.commit.oneUnknown", {}, detail);
+            return stop("flash.commit.oneUnknown", detail);
           }
-          if (partnerCommit === "sent") return new FlashError("flash.commit.oneOnly", {}, detail);
+          if (partnerCommit === "sent") return stop("flash.commit.oneOnly", detail);
           return new FlashError("flash.commit.notSent", {}, detail);
         };
         // At the deadline, say what was actually sent, and never that it was accepted.
         const commitTimedOut = (): FlashError =>
-          new FlashError(
-            agentCommit === "sent"
-              ? "flash.commit.noRestartUnconfirmed.both"
-              : "flash.commit.stuck",
-            {},
-            sentSoFar(),
-          );
+          agentCommit === "sent"
+            ? new FlashError(`flash.commit.noRestartUnconfirmed.${all}`, {}, sentSoFar())
+            : stop("flash.commit.stuck", sentSoFar());
         const timer = setTimeout(() => done(commitTimedOut()), COMMIT_WAIT_MS);
         const unsubDisc = race.transport.onDisconnect(() =>
           done(
@@ -1474,16 +1497,15 @@ export async function flashHr1562TwsFota(
               : commitInterrupted(),
           ),
         );
-        const commitRejected = (status: number): FlashError =>
-          new FlashError(
-            status === 21
-              ? "flash.commit.batteryLow.both"
-              : agentCommit === "pending"
-                ? "flash.commit.refused.both"
-                : "flash.commit.refusedOne",
-            {},
-            `${sentSoFar()}; ${hexStatus(status)}`,
-          );
+        const commitRejected = (status: number): FlashError => {
+          const detail = `${sentSoFar()}; ${hexStatus(status)}`;
+          const batteryLow = status === 21;
+          // The other earbud refused before the connected one was told: nothing was installed.
+          if (agentCommit === "pending") {
+            return new FlashError(`flash.commit.${batteryLow ? "batteryLow" : "refused"}.${all}`, {}, detail);
+          }
+          return stop(batteryLow ? "flash.commit.refusedOneBattery" : "flash.commit.refusedOne", detail);
+        };
         const unsubFrame = race.onFrame((f) => {
           // The connected bud answers its own commit directly.
           if (f.cmd === RACE_CMD.FOTA_COMMIT) {
@@ -1515,7 +1537,7 @@ export async function flashHr1562TwsFota(
             agentCommit === "pending"
           ) {
             done(
-              new FlashError("flash.commit.notPassedOn", {}, `relay ${hexStatus(p[0])}`),
+              stop("flash.commit.notPassedOn", `relay ${hexStatus(p[0])}`),
             );
           }
         });
@@ -1554,7 +1576,7 @@ export async function flashHr1562TwsFota(
       stage: "complete",
       percent: 100,
       ...say(
-        outcome.outcome === "acknowledged" ? "flash.done.both" : "flash.doneUnconfirmed.both",
+        `flash.${outcome.outcome === "acknowledged" ? "done" : "doneUnconfirmed"}.${all}`,
       ),
     });
     return outcome;

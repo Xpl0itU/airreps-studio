@@ -76,6 +76,8 @@ export const FLASH_EN = {
     "The right earbud lost its connection. Take both earbuds out of the case and keep them close together. Waiting for it to come back…",
   "flash.away.second":
     "The second earbud lost its connection. Take both earbuds out of the case and keep them close together. Waiting for it to come back…",
+  "flash.away.headset":
+    "One side of the headset lost its connection. Keep the headset near this device. Waiting for it to come back…",
   "flash.ready.both": "The update is on both earbuds and passed its check. Ready to install.",
   "flash.ready.headset": "The update is on the headset and passed its check. Ready to install.",
   "flash.installing.both":
@@ -134,6 +136,8 @@ export const FLASH_EN = {
     "The right earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case, wait until Studio shows both batteries and start the same update again.",
   "flash.gone.second":
     "The second earbud lost its connection and did not come back. Nothing was installed. Take both earbuds out of the case, wait until Studio shows both batteries and start the same update again.",
+  "flash.gone.headset":
+    "One side of the headset lost its connection and did not come back. Nothing was installed. Reconnect and start the same update again.",
   "flash.buildRefused":
     "The earbuds do not accept this firmware, although the copy on them is complete. Nothing was installed. Choose another version.",
   "flash.notReady":
@@ -142,20 +146,30 @@ export const FLASH_EN = {
     "The earbuds switched roles during the update, so Studio stopped. Nothing was installed. Take both earbuds out of the case, reconnect and start the update again.",
   "flash.unsure":
     "Studio could not confirm that the same earbud is still connected, so it stopped. Nothing was installed. Take both earbuds out of the case, reconnect and start the update again.",
+  "flash.swapped.headset":
+    "The two sides of the headset switched roles during the update, so Studio stopped. Nothing was installed. Reconnect and start the update again.",
+  "flash.unsure.headset":
+    "Studio could not confirm that the same side of the headset is still connected, so it stopped. Nothing was installed. Reconnect and start the update again.",
 
   // Never started
   "flash.cancelledEarly": "The update was cancelled. Nothing was written.",
   "flash.needBoth":
     "Both earbuds must be connected. Take both out of the case and wait until Studio shows both batteries. Nothing was written.",
+  "flash.needBoth.headset":
+    "One side of the headset did not answer, and the update needs both. Nothing was written. Reconnect and try again.",
   "flash.sideUnknown":
     "Studio could not read which earbud is connected, so it cannot tell which file goes where. Nothing was written. Take both earbuds out of the case, reconnect and try again.",
   "flash.sideChanged":
     "The connected earbud is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
-  // In an HR update the second earbud answers after the first one is written.
+  "flash.sideUnknown.headset":
+    "Studio could not read which side of the headset is connected, so it cannot tell which file goes where. Nothing was written. Reconnect and try again.",
+  "flash.sideChanged.headset":
+    "The connected side of the headset is not the one that was checked before. Nothing was written. Reconnect and start the update again.",
+  // Where the two are updated one after the other, the second answers after the first is written.
   "flash.badReply.both":
     "Studio does not understand what the earbuds answered, so it stopped. Nothing was installed. Reconnect and try again.",
   "flash.badReply.headset":
-    "Studio does not understand what the headset answered, so the update did not start. Nothing was written. Reconnect and try again.",
+    "Studio does not understand what the headset answered, so it stopped. Nothing was installed. Reconnect and try again.",
   "flash.batteryUnknown.both":
     "The battery level could not be read. Nothing was written. Take both earbuds out of the case, refresh the battery reading and try again.",
   "flash.batteryUnknown.headset":
@@ -174,7 +188,7 @@ export const FLASH_EN = {
   "flash.file.tooBig.both":
     "This firmware is too big for these earbuds. Nothing was installed. Choose a version for your model.",
   "flash.file.tooBig.headset":
-    "This firmware is too big for this headset. Nothing was written. Choose a version for your model.",
+    "This firmware is too big for this headset. Nothing was installed. Choose a version for your model.",
   "flash.file.needsPair":
     "This headset needs a left file and a right file. Nothing was written.",
   "flash.file.notAPair":
@@ -214,6 +228,18 @@ export const FLASH_EN = {
     "The earbuds refused to install the update. They waited too long or lost contact with each other. Your previous firmware is untouched. Start the same update again.",
   "flash.commit.refusedOne":
     "One of the earbuds refused to install the update. The two may now run different firmware. Take both out of the case, reconnect and run the update again.",
+  "flash.commit.refusedOneBattery":
+    "One of the earbuds refused to install the update because its battery is too low. The other one may have installed it, so the two may now run different firmware. Charge both earbuds, reconnect and run the update again.",
+  "flash.commit.oneOnly.headset":
+    "The connection dropped after only one side of the headset was told to install. The two sides may now run different firmware. Reconnect and run the update again.",
+  "flash.commit.oneUnknown.headset":
+    "The connection dropped while the first side of the headset was being told to install. Studio cannot tell whether it began, and the other side was not told. The two may now run different firmware. Reconnect and run the update again.",
+  "flash.commit.notPassedOn.headset":
+    "The connected side of the headset could not reach the other one to start the install. Nothing was installed and your current firmware still runs. Reconnect and run the update again.",
+  "flash.commit.refusedOne.headset":
+    "One side of the headset refused to install the update. The two sides may now run different firmware. Reconnect and run the update again.",
+  "flash.commit.refusedOneBattery.headset":
+    "One side of the headset refused to install the update because its battery is too low. The other side may have installed it, so the two may now run different firmware. Charge the headset, reconnect and run the update again.",
   "flash.commit.batteryLow.both":
     "The earbuds refused to install the update because the battery is too low. Charge both earbuds and start the same update again.",
   "flash.commit.batteryLow.headset":
@@ -228,6 +254,8 @@ export const FLASH_EN = {
     "The install was started, but the headset did not restart within 10 minutes and nothing confirmed it. Reconnect and check the installed version before you do anything else.",
   "flash.commit.stuck":
     "The install did not start within 10 minutes. Studio cannot tell whether it began. Reconnect with both earbuds out of the case and check the installed version before you do anything else.",
+  "flash.commit.stuck.headset":
+    "The install did not start within 10 minutes. Studio cannot tell whether it began. Reconnect and check the installed version before you do anything else.",
 
   // HR earbuds: does this file belong on this board?
   "flash.hr.notSupported":

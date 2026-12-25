@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { describeSession } from "../deviceView";
+import { describeSession, reportedVersion } from "../deviceView";
 import { buildDemoFotaPackage } from "../demoFota";
 import { useI18n } from "../i18n";
 import { identityCheckRunning } from "../identityCheckStore";
-import { installUpdate, nothingInstalled } from "../lib/afterUpdate";
+import { installUpdate } from "../lib/afterUpdate";
 import { getFlyccFotaUrls } from "../lib/airohaProject";
 import { budsChargingInCase } from "../lib/battery";
 import { detectHostOs } from "../lib/connectGuidance";
@@ -29,7 +29,6 @@ import {
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
-import { canContinueLater } from "../lib/fotaResume";
 import { flashYfy1562TwsFota } from "../lib/hrFota";
 import {
   isOfficialMaxOverrideCandidate,
@@ -61,7 +60,7 @@ import { buildLabel, MIN_BATTERY, modelName, olderBase, shortVersion, testerBase
 import { buildsForPair, fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
-import { airohaProgress, airohaWroteSomething } from "./progress";
+import { followAiroha } from "./progress";
 import { expectedVersion } from "./receipt";
 import { beginRun } from "./run";
 import { runDevice } from "./runDevice";
@@ -668,11 +667,11 @@ export function useTbFlasher() {
       },
       ...runDevice(yfy, isMaxHeadset ? "headset" : "pair"),
     });
-    let last: FotaProgress | null = null;
+    const update = followAiroha();
     let started = false;
     let committing = 0;
     let before: SettingsBackupSnapshot | null = null;
-    const expected = expectedVersion(pkg?.version, soundsOnly);
+    const expected = expectedVersion(pkg?.version, soundsOnly, reportedVersion(yfy));
     setFotaLock(true);
     try {
       // The saved sounds are read before the update starts. A sound pack resets nothing.
@@ -685,10 +684,7 @@ export function useTbFlasher() {
         expectedDeviceCompany: yfy.info.fotaCompany,
         fallbackPkgHint: file?.name ?? maker.raw?.project ?? null,
         recoveryProjectConfirmation: recoveryText,
-        onProgress: (p: FotaProgress) => {
-          last = p;
-          run.report(airohaProgress(p));
-        },
+        onProgress: (p: FotaProgress) => run.report(update.report(p)),
       };
       // The route was fixed by `planYfyFlash`. A refusal never gets here: `allOk` includes
       // `flashPlan.ok`, which is also what lets `flashPlan.route` type-check below.
@@ -715,6 +711,7 @@ export function useTbFlasher() {
               const sides = assignLeftRightImages(
                 await yfy.race.getAudioChannel(1500),
                 dualSideData,
+                isMaxHeadset,
               );
               return flashYfy1562TwsFota(
                 yfy.race,
@@ -727,6 +724,7 @@ export function useTbFlasher() {
                   agentLabel: `${sides.agentSide} bud`,
                   partnerLabel: `${sides.partnerSide} bud`,
                   agentSide: sides.agentSide,
+                  headset: isMaxHeadset,
                 },
               );
             })()
@@ -779,7 +777,7 @@ export function useTbFlasher() {
     } catch (error) {
       expectRestart(null);
       const stopped = run.signal.aborted;
-      const maybeInstalled = committing > 0 && !nothingInstalled(error);
+      const { aftermath, canContinue } = update.ending(error, committing > 0);
       const refused = textKey(error) === "flash.buildRefused";
       // Where each earbud gets its own command, only one of them may have heard it, and the one
       // that answers cannot speak for the other.
@@ -788,11 +786,11 @@ export function useTbFlasher() {
       run.fail({
         error,
         stopped,
-        aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !maybeInstalled && !refused && canContinueLater(last),
+        aftermath,
+        canContinue: canContinue && !refused,
         refused,
         maybe:
-          maybeInstalled && oneCommand
+          aftermath === "unknown" && oneCommand
             ? {
                 expected,
                 restartConfirmed: false,

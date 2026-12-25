@@ -36,6 +36,7 @@ import {
   trialSlotCopy,
   tryCurve,
   tryInSlot,
+  type Choice,
   type SaveOutcome,
 } from "./send";
 import { draftTitle, playingTitle, soundTitle } from "./titles";
@@ -292,7 +293,7 @@ export function useSound() {
     say("info", "sound.hearingLowered", "sound.hearingLoweredBody", { percent: Math.round(less.amount * 100) });
   };
 
-  const choose = async (x: EarbudSound) => {
+  const choose = async (x: Choice) => {
     await queue.settled();
     const next = await act("soundChoose", (s) => chooseSound(s as YfySession, x), { errorTitle: t("sound.chooseFailed") });
     if (next) setSettings(next);
@@ -385,7 +386,7 @@ export function useSound() {
       if (name) say("success", "sound.kept", undefined, { name });
       else say("warning", "sound.libraryFull", "sound.libraryFullBody");
     },
-    choose: (x: EarbudSound) => void choose(x),
+    choose: (x: Choice) => void choose(x),
     chooseStyle: (id: number) => void chooseStyle(id),
     undo: () => void undo(),
     choosing: Boolean(pending.soundChoose),

@@ -1,4 +1,4 @@
-import { Bluetooth, Cable, TriangleAlert } from "lucide-react";
+import { ArrowLeftRight, Bluetooth, Cable, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, ToggleRow } from "../components/ui";
 import { useI18n } from "../i18n";
@@ -10,6 +10,7 @@ import { TESTER_ISSUE_URL } from "./builds";
 import { resetsText } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
+import { SidesWarning } from "./OwnFilePage";
 import type { HrChannelKind } from "./useHrChannel";
 import type { HrFlasher } from "./useHrFlasher";
 import type { HuilianFlasher } from "./useHuilianFlasher";
@@ -145,9 +146,42 @@ export function HrConnection({ hr }: { hr: HrFlasher }) {
   );
 }
 
-export function HrExtras({ hr }: { hr: HrFlasher }) {
+/** Nothing in the earbuds tells a left file from a right one, so the owner sees where each goes. */
+function WhichSide({ slots }: { slots: HrFlasher["slots"] }) {
   const { t } = useI18n();
-  const { board } = hr;
+  const { fotaLock } = useSession();
+  const { left, right } = slots;
+  if (slots.mode !== "dual" || !left || !right) return null;
+  return (
+    <section className="card grid gap-3 p-4 sm:p-6">
+      <h2 className="text-[15px] leading-tight font-medium">{t("fw.sides.title")}</h2>
+      <dl className="grid gap-2 text-[14px]">
+        {([["fw.file.left", left], ["fw.file.right", right]] as const).map(([side, bin]) => (
+          <div key={side}>
+            <dt className="text-[13px] text-ink-3">{t(side)}</dt>
+            <dd className="[overflow-wrap:anywhere]">{bin.file.name}</dd>
+          </div>
+        ))}
+      </dl>
+      <SidesWarning slots={slots} />
+      <Button icon={ArrowLeftRight} className="justify-self-start" disabled={fotaLock} onClick={slots.swap}>
+        {t("hrFota.swapLr")}
+      </Button>
+    </section>
+  );
+}
+
+export function HrExtras({ hr }: { hr: HrFlasher }) {
+  return (
+    <>
+      <WhichSide slots={hr.slots} />
+      <BoardQuestion board={hr.board} disabled={hr.flasher.loading !== null} />
+    </>
+  );
+}
+
+function BoardQuestion({ board, disabled }: { board: HrFlasher["board"]; disabled: boolean }) {
+  const { t } = useI18n();
   if (!board) return null;
   const { verdict } = board;
   return (
@@ -169,7 +203,7 @@ export function HrExtras({ hr }: { hr: HrFlasher }) {
         prompt={t("hrFota.boardConfirmPrompt", { token: verdict.token })}
         label={t("hrFota.boardConfirmInputLabel")}
         value={board.typed}
-        disabled={hr.flasher.loading !== null}
+        disabled={disabled}
         onChange={board.type}
       />
     </Warning>

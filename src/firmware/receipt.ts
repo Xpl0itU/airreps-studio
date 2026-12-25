@@ -1,5 +1,5 @@
 import { shownVersionAfterUpdate } from "../lib/models";
-import { sameVersion } from "./builds";
+import { namedVersion, sameVersion } from "./builds";
 
 /**
  * What the reported version says about an update that was sent.
@@ -17,9 +17,13 @@ export type Verdict = "confirmed" | "changed" | "same-number" | "old" | "other" 
  * foreseen. A sound pack leaves the number alone, and older chips leave out additions
  * such as ULTRA.
  */
-export function expectedVersion(packageVersion: string | null | undefined, soundsOnly: boolean): string | null {
-  if (soundsOnly || !packageVersion) return null;
-  return shownVersionAfterUpdate(packageVersion) ?? packageVersion;
+export function expectedVersion(
+  packageVersion: string | null | undefined,
+  soundsOnly: boolean,
+  before: string | null,
+): string | null {
+  if (soundsOnly) return before;
+  return shownVersionAfterUpdate(packageVersion) ?? namedVersion(packageVersion);
 }
 
 export function judgeUpdate(v: {

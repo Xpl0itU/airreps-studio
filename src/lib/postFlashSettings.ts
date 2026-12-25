@@ -168,8 +168,8 @@ type Identity = Pick<DeviceInfo, "serial" | "modelNumber" | "firmwareVersion" | 
 // in the page which captured it, never a new page whose counter also starts at 1.
 let origin: { id: string; session: number } | null = null;
 
-/** Longest wait for the saved sounds. The owner has pressed the button and is watching. */
-const SOUND_READ_BUDGET_MS = 5000;
+/** Longest wait for all of it. The owner has pressed the button and is watching. */
+const CAPTURE_BUDGET_MS = 5000;
 
 /**
  * What an update resets: the controls as this session last read them, and the saved sounds,
@@ -185,6 +185,7 @@ export async function capturePreFlashSettings(
   signal?: AbortSignal,
 ): Promise<SettingsBackupSnapshot> {
   const { race, peq, info, settings } = session;
+  const deadline = Date.now() + CAPTURE_BUDGET_MS;
   const capture = async (): Promise<SettingsBackupSnapshot> => {
     const chipFamily = await peq.resolveChipFamily();
     return {
@@ -193,7 +194,7 @@ export async function capturePreFlashSettings(
       createdAt: new Date().toISOString(),
       device: backupDevice(info, chipFamily),
       settings: backupSettingsFromCurrent(settings),
-      ...(await readSavedSounds(race, chipFamily, settings, SOUND_READ_BUDGET_MS, signal)),
+      ...(await readSavedSounds(race, chipFamily, settings, deadline, signal)),
       beforeUpdate: true,
     };
   };

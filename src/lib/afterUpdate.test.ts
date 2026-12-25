@@ -75,7 +75,7 @@ describe("what is stored before the install command", () => {
     expect(await installUpdate(nameless, DONE, snapshotOf(nameless))).toMatchObject({ settingsSaved: false });
   });
 
-  it.each(["flash.commit.unknown", "flash.commit.oneOnly", "flash.commit.stuck"] as const)(
+  it.each(["flash.commit.unknown", "flash.commit.oneOnly", "flash.commit.stuck", "flash.commit.refusedOneBattery"] as const)(
     "stays after %s: the new firmware may be running",
     async (key) => {
       const session = await tigerBuilder();
@@ -84,7 +84,18 @@ describe("what is stored before the install command", () => {
     },
   );
 
-  it.each(["flash.cancelled", "flash.commit.notSent", "flash.commit.refused.both"] as const)(
+  it.each([
+    "flash.cancelled",
+    "flash.commit.notSent",
+    "flash.commit.refused.both",
+    "flash.commit.batteryLow.both",
+    // The last look at both earbuds, right before the command.
+    "flash.swapped",
+    "flash.unsure",
+    "flash.checkFailed.left",
+    "flash.noAnswer.right",
+    "flash.linkDropped",
+  ] as const)(
     "is what it was before after %s: nothing was installed",
     async (key) => {
       const session = await tigerBuilder();
