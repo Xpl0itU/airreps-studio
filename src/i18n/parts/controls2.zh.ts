@@ -52,7 +52,7 @@ export const CONTROLS2_ZH: Record<keyof typeof CONTROLS2_EN, string> = {
   "controls2.popup.off": "弹窗关",
   "controls2.popup.needsUpdate": "需要更新",
   "controls2.popup.nothing": "已经开启，却什么都不显示？",
-  "controls2.popup.nothingNear": "解锁 iPhone，打开它的蓝牙，然后在它旁边打开充电盒。",
+  "controls2.popup.nothingNear": "解锁 iPhone，开启它的蓝牙，然后在它旁边打开充电盒。",
   "controls2.popup.nothingRest": "有些耳机始终不显示弹窗。其他功能都能正常使用。",
   "controls2.gesture.title": "每种按压的作用",
   "controls2.gesture.sideAria": "选择耳机",

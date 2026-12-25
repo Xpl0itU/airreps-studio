@@ -204,7 +204,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bleStepChipsets":
     "低功耗蓝牙适用于悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更可靠。",
-  "guide.androidPerms": "打开蓝牙和定位。安卓询问时，允许浏览器查找附近的设备。",
+  "guide.androidPerms": "开启蓝牙和定位。安卓询问时，允许浏览器查找附近的设备。",
   "guide.androidBuds": "将两只耳机从充电盒中取出，并关闭这部手机上的 FlyCC、StarFun 和 BullSuper。",
   "guide.iosBluefy": "在 iPhone 和 iPad 上，只有 Bluefy 浏览器可以使用蓝牙。Safari 和 Chrome 不行。",
   "guide.iosNoSystemLink": "本页无法使用 iPhone 与耳机之间已有的连接。Bluefy 必须自己重新找到耳机。",
@@ -236,7 +236,7 @@ export const ZH: Record<MessageKey, string> = {
   "connect.iosTilePickTitle": "选对那一行",
   "connect.iosTilePickBody": "不要选音箱、手机或正品 AirPods",
   "connect.iosWhy": "为什么要这样做？",
-  "connect.step1AndroidTitle": "打开蓝牙",
+  "connect.step1AndroidTitle": "开启蓝牙",
   "connect.step1AndroidBody": "安卓询问时，允许“附近的设备”和位置权限。",
   "connect.step1AndroidPairTitle": "先与手机配对",
   "connect.step1AndroidPairBody": "先在安卓的蓝牙设置中连接好耳机。",
@@ -810,8 +810,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.testerAckRough": "我了解这是实验版，目前只有三副真实耳机在运行它，更新后我的耳机可能需要重置一两次。我愿意测试它。",
   "firmware.testerSendResult": "发送测试结果",
   "appleModeHint.title": "iPhone 可能隐藏了部分功能",
-  "appleModeHint.body":
-    "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可在“iPhone 身份检查”中开启。",
+  "appleModeHint.body": "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可以在 iPhone 检查中开启它。",
   "appleModeHint.open": "打开检查",
   "testerResult.title": "你安装了测试版：{build}",
   "testerResult.body": "请告诉我们哪些正常、哪些不正常，以及你使用的手机。",

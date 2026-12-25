@@ -20,7 +20,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.note.pair": "请连接耳机。Studio 会告诉你有没有适合它们的修复。",
   "help.note.popup": "请连接耳机。Studio 会直接打开弹窗开关。",
   "help.note.sound": "请连接耳机。Studio 会直接打开“声音”。",
-  "help.note.taps": "请连接耳机。Studio 会直接打开“轻点与按压”。",
+  "help.note.taps": "请连接耳机。Studio 会直接打开“轻点和按压”。",
   "help.note.update": "请连接耳机。Studio 会显示适合它们的更新。",
   "help.note.updateIos": "iPhone 和 iPad 无法给耳机更新。请在电脑上用 Chrome 或 Edge 打开本页，或在安卓手机上用 Chrome 打开。",
   "help.note.broken": "请连接耳机。Studio 会带你一步步检查。",

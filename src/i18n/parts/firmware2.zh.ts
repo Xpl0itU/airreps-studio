@@ -54,7 +54,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.benefit.nameMax": "默认名称为 AirPods Max",
   "fw.benefit.tuningUnchanged": "声音和降噪保持不变",
   "fw.benefit.calibrationKept": "保留耳机的出厂声音校准",
-  "fw.benefit.appleModeRepair": "如果只是 Apple 模式关闭，让 iPhone 不显示型号和序列号，耳机会自行开启它",
+  "fw.benefit.appleModeRepair": "如果 iPhone 不显示型号和序列号只是因为 Apple 模式关闭，耳机会自行开启它",
   "fw.benefit.twoAppleDevices": "iPhone 和 Mac 可以同时连接",
   "fw.benefit.conversationInStep": "Studio 与 iPhone 上的对话感知状态保持一致",
   "fw.benefit.appleTvVolume": "应该可以用 Apple TV 调节音量",

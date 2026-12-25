@@ -498,11 +498,11 @@ describe("connectGuidance on phones", () => {
   ] as const;
 
   it.each(["ios", "android"] as const)(
-    "never tells %s users to switch off the Bluetooth the page itself needs",
+    "never tells %s users to turn off the Bluetooth the page itself needs",
     (os) => {
       for (const reason of reasons) {
         const g = guide({ os, transport: "webbluetooth", reason, serialSupported: false });
-        expect(textOf(g), reason).not.toMatch(/switch the phone’s Bluetooth off/);
+        expect(textOf(g), reason).not.toMatch(/turn the phone’s Bluetooth off/);
       }
     },
   );
@@ -573,8 +573,8 @@ describe("connectGuidance on Android", () => {
     for (const reason of ["picker-dismissed", "port-open", "handshake", "unknown"] as const) {
       const text = textOf(guide({ os, reason }));
       expect(text, reason).not.toMatch(/computer/i);
-      // Switching the phone's Bluetooth off would cut the browser off as well.
-      expect(text, reason).not.toContain("switch the phone’s Bluetooth off");
+      // Turning the phone's Bluetooth off would cut the browser off as well.
+      expect(text, reason).not.toContain("turn the phone’s Bluetooth off");
     }
   });
 
@@ -598,7 +598,7 @@ describe("connectGuidance on Android", () => {
         "guide.androidOtherChip",
       ]);
       // The serial list needs them connected, so not also "lid open" or "disconnect them".
-      expect(textOf(g), reason).not.toMatch(/lid open|disconnect them/);
+      expect(textOf(g), reason).not.toMatch(/lid open|disconnect them/i);
     }
     // Without Web Serial, BLE is all there is.
     const bleOnly = guide({

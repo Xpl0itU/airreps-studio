@@ -346,7 +346,8 @@ export const DEVICE_EN = {
   "check.f.spatialBody":
     "This mode changes the sound and can make music dull and far away. Turn it off and listen again.",
   "check.f.noiseOff": "Noise cancelling is not on",
-  "check.f.noiseOffBody": "The earbuds are in another mode right now. Switch noise cancelling on and listen again.",
+  "check.f.noiseOffBody":
+    "The earbuds are in another mode right now. Turn noise cancelling on and listen again.",
   "check.f.tapOff": "“Press twice” does nothing",
   "check.f.tapOffBody":
     "It is set to do nothing. Side: {where}. Studio can set it to play and pause.",

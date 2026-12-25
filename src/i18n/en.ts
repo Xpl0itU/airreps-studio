@@ -135,9 +135,9 @@ export const EN = {
   "guide.otherOptions": "Other things to try",
   "guide.details": "Technical details",
   "guide.stepBudsOut":
-    "Take both earbuds out of the case so they stay awake and linked. Switch AirPods Max on.",
+    "Take both earbuds out of the case so they stay awake and linked. Turn AirPods Max on.",
   "guide.stepCloseApps":
-    "Close FlyCC, StarFun and BullSuper on your phone, or switch the phone’s Bluetooth off for a moment. Only one app can talk to the earbuds at a time.",
+    "Close FlyCC, StarFun and BullSuper on your phone, or turn the phone’s Bluetooth off for a moment. Only one app can talk to the earbuds at a time.",
   "guide.phoneCloseApps":
     "Close FlyCC, StarFun and BullSuper on this phone, but leave its Bluetooth on. Only one app can talk to the earbuds at a time.",
   "guide.genericSummary": "The connection failed before Studio could talk to the earbuds.",
@@ -184,7 +184,7 @@ export const EN = {
   "guide.macGenericSummary":
     "On a Mac, the Bridge is the most reliable way to connect. It is a small helper that runs on this Mac.",
   "guide.macBtPermission":
-    "Does the list say Bluetooth is off or not allowed? Open System Settings → Privacy & Security → Bluetooth and switch your browser on. Then quit the browser and open it again.",
+    "Does the list say Bluetooth is off or not allowed? Open System Settings → Privacy & Security → Bluetooth and turn your browser on. Then quit the browser and open it again.",
   "guide.macBleAlt":
     "No Terminal? Try “Connect via Bluetooth LE”. First disconnect the earbuds in the Bluetooth settings of your Mac, or put them in the case and open the lid. Then they show up in the list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
   "guide.bridgeWhy":
@@ -197,7 +197,7 @@ export const EN = {
   "guide.bridgeUpdateStep":
     "Go to the Terminal window where it is running and press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":
-    "Connect the earbuds in the Bluetooth settings of your Mac. Take both out of the case, or switch your AirPods Max on.",
+    "Connect the earbuds in the Bluetooth settings of your Mac. Take both out of the case, or turn your AirPods Max on.",
   "guide.bridgeStep2":
     "Open Terminal: press ⌘ Space, type Terminal and press Return. Then paste this command:",
   "guide.bridgeStep3":
@@ -978,7 +978,7 @@ export const EN = {
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
-    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone identity check can turn it on.",
+    "Apple mode is off on these earbuds. Your iPhone may then show the model and serial number as unknown and leave out features such as Live Translation. The iPhone check can turn it on.",
   "appleModeHint.open": "Open the check",
   "testerResult.title": "You installed a test build: {build}",
   "testerResult.body": "Tell us what works, what does not, and which phone you use.",

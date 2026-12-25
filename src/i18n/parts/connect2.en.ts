@@ -15,7 +15,7 @@ export const CONNECT2_EN = {
     "This Firefox can’t list Bluetooth earbuds for Studio. To connect, open Studio in Chrome or Edge. Sound and Firmware open in any browser.",
   "connect2.barOffline": "Not connected.",
   "connect2.bridgeRunning": "Ready. The Bridge is running on this Mac.",
-  "connect2.headsetOnTitle": "Switch your headset on",
+  "connect2.headsetOnTitle": "Turn your headset on",
   "connect2.headsetOnBody": "Keep it on and close by while you connect.",
   "connect2.bridgeWillAsk":
     "Your browser may ask whether this page can use other apps on this device. Press “Allow”, so Studio can reach the Bridge on this Mac.",
@@ -131,7 +131,7 @@ export const CONNECT2_EN = {
     "The connection opened, but it was lost before Studio had read your earbuds.",
   "connect2.droppedAwake": "Keep the earbuds out of the case and close to this device while Studio connects.",
   "connect2.droppedOtherDevice":
-    "Another phone or computer may be using them. Switch its Bluetooth off for a moment, then try again.",
+    "Another phone or computer may be using them. Turn its Bluetooth off for a moment, then try again.",
   "connect2.droppedCharge":
     "An almost empty battery can end the connection. Charge the earbuds for ten minutes, then try again.",
 
@@ -168,7 +168,7 @@ export const CONNECT2_EN = {
   "connect2.bridgeNoBtSummary":
     "The Bridge is running, but Bluetooth is turned off or macOS does not let Terminal use it.",
   "connect2.macBtTerminal":
-    "Open System Settings → Privacy & Security → Bluetooth and switch Terminal on.",
+    "Open System Settings → Privacy & Security → Bluetooth and turn Terminal on.",
   "connect2.bridgeOtherChannel":
     "Your earbuds have more than one Bluetooth channel. This one did not work, so let Studio try the next one.",
 

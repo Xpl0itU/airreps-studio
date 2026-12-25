@@ -56,7 +56,7 @@ export const CONTROLS2_EN = {
   "controls2.popup.needsUpdate": "Needs an update",
   "controls2.popup.nothing": "It is on, but nothing appears?",
   "controls2.popup.nothingNear":
-    "Unlock the iPhone, switch its Bluetooth on and open the case right next to it.",
+    "Unlock the iPhone, turn its Bluetooth on and open the case right next to it.",
   "controls2.popup.nothingRest":
     "On some earbuds the popup stays away. Everything else keeps working.",
   "controls2.gesture.title": "What each press does",

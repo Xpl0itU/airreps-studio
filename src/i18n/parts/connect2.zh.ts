@@ -13,7 +13,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
     "当前的 Firefox 无法为 Studio 列出蓝牙耳机。要连接耳机，请用 Chrome 或 Edge 打开 Studio。声音和固件页面在任何浏览器中都能打开。",
   "connect2.barOffline": "未连接。",
   "connect2.bridgeRunning": "已就绪。Bridge 正在这台 Mac 上运行。",
-  "connect2.headsetOnTitle": "打开头戴耳机",
+  "connect2.headsetOnTitle": "开启头戴耳机",
   "connect2.headsetOnBody": "连接时请保持开机，并放在这台设备旁边。",
   "connect2.bridgeWillAsk": "浏览器可能会询问是否允许本页访问这台设备上的其他应用。请点按“允许”，Studio 才能连接这台 Mac 上的 Bridge。",
 
@@ -122,7 +122,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosRefusedTitle": "Bluefy 拒绝了连接",
   "connect2.iosRefusedSummary": "本页上较早的一次尝试在耳机回应之前就结束了。此后 Bluefy 一直拒绝新的连接。重新加载本页可能会有帮助。",
   "connect2.iosReload": "重新加载本页，然后再试一次。",
-  "connect2.iosAllowBluefy": "确认蓝牙已打开。然后打开 iPhone 或 iPad 的“设置”，选择 Bluefy，并允许使用蓝牙。",
+  "connect2.iosAllowBluefy": "确认蓝牙已开启。然后打开 iPhone 或 iPad 的“设置”，选择 Bluefy，并允许使用蓝牙。",
   "connect2.iosRestartBluefy": "完全关闭 Bluefy，重新打开，然后回到本页。",
 
   "connect2.bridgeMissingTitle": "Bridge 还没有运行",
