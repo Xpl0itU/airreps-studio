@@ -117,15 +117,20 @@ export const pairMemory = (s: YfySession): PairMemory => memoryOf(s).get();
 /** How often another tab has changed what is remembered about the pair. */
 export const pairChangedElsewhere = (s: YfySession): number => memoryOf(s).changedElsewhere();
 
-export function rememberPair(s: YfySession, patch: Partial<PairMemory>): void {
+/** False when the browser refused to store it. It counts until the page is closed then. */
+export function rememberPair(s: YfySession, patch: Partial<PairMemory>): boolean {
   const memory = memoryOf(s);
   const next = { ...memory.get(), ...patch };
-  if (lastingKey(s) === null || !memory.set(next)) memory.hold(next);
+  const lasts = lastingKey(s) !== null;
+  if (lasts && memory.set(next)) return true;
+  memory.hold(next);
+  return !lasts;
 }
 
-export function rememberSlot(s: YfySession, slot: Slot, kept: KeptSlot | null): void {
+/** False like `rememberPair`. */
+export function rememberSlot(s: YfySession, slot: Slot, kept: KeptSlot | null): boolean {
   const { [slot]: _, ...others } = pairMemory(s).slots;
-  rememberPair(s, { slots: kept ? { ...others, [slot]: kept } : others });
+  return rememberPair(s, { slots: kept ? { ...others, [slot]: kept } : others });
 }
 
 /** Which earbud is the only one that has a slot's sound; null when nothing is missing. */

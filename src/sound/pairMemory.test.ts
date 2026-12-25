@@ -34,7 +34,8 @@ describe("names and copies of the slots", () => {
 
   it("are not stored for the demo", async () => {
     const { session } = await yfySession();
-    rememberSlot(session, 1, kept("a"));
+    stored.refuses = true;
+    expect(rememberSlot(session, 1, kept("a"))).toBe(true);
     expect(pairMemory(session).slots[1]).toEqual(kept("a"));
     expect(stored.size).toBe(0);
   });
@@ -42,13 +43,13 @@ describe("names and copies of the slots", () => {
   it("last until the page is closed when the browser stores nothing", async () => {
     const session = await real("TESTPAIR0005");
     stored.refuses = true;
-    rememberSlot(session, 1, kept("a"));
-    rememberSlot(session, 2, kept("b"));
+    expect(rememberSlot(session, 1, kept("a"))).toBe(false);
+    expect(rememberSlot(session, 2, kept("b"))).toBe(false);
     expect(pairMemory(session).slots).toEqual({ 1: kept("a"), 2: kept("b") });
     expect(stored.size).toBe(0);
     // They are stored with the next change, once that is possible.
     stored.refuses = false;
-    rememberSlot(session, 3, kept("c"));
+    expect(rememberSlot(session, 3, kept("c"))).toBe(true);
     forgetPairsForTest();
     expect(Object.keys(pairMemory(session).slots)).toEqual(["1", "2", "3"]);
   });

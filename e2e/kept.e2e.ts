@@ -210,6 +210,23 @@ describe("a browser that stores nothing", () => {
     await close();
   });
 
+  it("is not said to have kept the name of a sound on the earbuds", async () => {
+    const { page, close } = await openStudio({ ...realPair().options, tab: "eq" });
+    await connect(page);
+    await page.getByRole("button", { name: "Save to slot 1" }).click();
+    await renameSlot1(page, "Balanced", "Evening");
+    const warning = page.locator(".toasts").getByText("Your browser did not save it");
+    expect(await warning.count()).toBe(0);
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("The quota has been exceeded.", "QuotaExceededError");
+      };
+    });
+    await renameSlot1(page, "Evening", "Gym");
+    await warning.waitFor();
+    await close();
+  }, 90_000);
+
   it("changes nothing on the earbuds before the owner gives up the way back", async () => {
     const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls/setups", width: 390, height: 844, init: full });
     await page.locator("main button.list-row").filter({ hasText: "Sleep" }).click();
