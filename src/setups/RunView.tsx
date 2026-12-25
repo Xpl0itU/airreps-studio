@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Check, CircleCheck, Info, Minus, TriangleAlert, Undo2, X } from "lucide-react";
 import { Button, Spinner, type IconType } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
-import { ReportThisButton } from "../report/ReportDialog";
+import { ReportThisButton } from "../report/ReportButtons";
 import { useSession } from "../session";
 import { cx } from "../util";
 import { ChangeText } from "./ChangeText";

@@ -302,12 +302,14 @@ describe("a setup link", () => {
     await close();
   });
 
-  it.each([[390, 844], [1440, 900]])("is not covered by what Studio says meanwhile at %i px", async (width, height) => {
-    const { page, close } = await openStudio({ width, height, touch: width < 640 });
+  it.each([[390, 844], [1440, 900]])("keeps its buttons free of messages at %i px", async (width, height) => {
+    const full = Array.from({ length: 20 }, (_, i) => ({ id: `${i}`, name: `Night ${i}`, values: { siri: [true] } }));
+    const storage = { "airreps.setups.v1": JSON.stringify(full) };
+    const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage });
     await page.goto(linkTo(page, code));
-    const note = page.locator(".toasts [role=status]").filter({ hasText: "connected" });
+    await press(page, "Keep in My setups");
+    const note = page.locator(".toasts [role=status]").filter({ hasText: "There is room for 20 setups" });
     await note.waitFor();
-    await says(page, "What changes");
     await atRest(page);
     const box = async (of: Locator) => (await of.boundingBox())!;
     const over = await box(note);
