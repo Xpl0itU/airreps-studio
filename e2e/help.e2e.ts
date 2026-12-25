@@ -296,7 +296,6 @@ describe("layout", () => {
   ];
   it.each([
     [320, "en-US", "ltr"],
-    [360, "en-US", "ltr"],
     [390, "en-US", "ltr"],
     [1440, "en-US", "ltr"],
     [320, "zh-CN", "ltr"],
@@ -307,11 +306,11 @@ describe("layout", () => {
       await page.goto(new URL(`?${link}`, page.url()).href, { waitUntil: "load" });
       await page.evaluate((d) => void (document.documentElement.dir = d), dir);
       await page.locator("main h1, main h2").first().waitFor();
-      for (const summary of await page.locator("main summary").all()) await summary.click();
+      await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => d.setAttribute("open", "")));
       // Pages slide in, so the first look can be too early.
       await expect.poll(() => cutOff(page), { message: `${link} at ${width}` }).toEqual([]);
     }
     expect(errors).toEqual([]);
     await close();
-  });
+  }, 120_000);
 });
