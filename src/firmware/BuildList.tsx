@@ -1,10 +1,11 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
+import { BENEFIT_TEXT } from "./benefits";
 import { BuildDetails } from "./BuildDetails";
 import { groupBuilds, olderBase, shortVersion, splitVersion } from "./builds";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
@@ -28,8 +29,9 @@ function BuildRow({
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
-  const nameId = useId();
-  const { code, subtitle } = splitVersion(build.version);
+  const aboutId = useId();
+  const name = shortVersion(build.version);
+  const { code } = splitVersion(build.version);
   const older = olderBase(reported, build.version);
   return (
     <li className="px-4 py-3.5">
@@ -39,46 +41,44 @@ function BuildRow({
           aria-expanded={open}
           aria-controls={detailsId}
           onClick={() => setOpen((v) => !v)}
-          className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-start gap-2 text-start"
+          className="min-h-11 min-w-0 flex-1 cursor-pointer text-start"
         >
-          <ChevronRight
-            size={16}
-            aria-hidden
-            className={cx("mt-0.5 flex-none text-ink-3 transition-transform rtl:rotate-180", open && "rotate-90 rtl:rotate-90")}
-          />
-          <span className="min-w-0">
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span id={nameId} className="font-mono text-[15px] leading-tight font-medium text-ink">
-                {shortVersion(build.version)}
-              </span>
-              {installed && <span className="badge badge-ok">{t("fw.build.installed")}</span>}
-              {build.experimental && <span className="badge badge-warn">{t("firmware.badgeBeta")}</span>}
-            </span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-mono text-[15px] leading-tight font-medium text-ink">{name}</span>
+            {installed && <span className="badge badge-ok">{t("fw.build.installed")}</span>}
+            {build.experimental && <span className="badge badge-warn">{t("firmware.badgeBeta")}</span>}
+          </span>
+          {code !== name && (
             <span className="mt-1 block font-mono text-[12px] leading-snug [overflow-wrap:anywhere] text-ink-3">{code}</span>
-            {subtitle && (
-              <span lang="en" className="mt-1 block text-[13px] leading-snug text-ink-3">
-                {subtitle}
+          )}
+          <span id={aboutId} className="mt-1.5 block text-[13px] leading-snug text-ink-2">
+            {build.benefits?.slice(0, 2).map((b) => (
+              <span key={b} className="block">
+                {t(BENEFIT_TEXT[b])}
               </span>
-            )}
+            ))}
+          </span>
+          <span className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-teal">
+            {t("fw.build.details")}
+            <ChevronDown size={14} aria-hidden className={cx("transition-transform", open && "rotate-180")} />
           </span>
         </button>
         {onChoose && (
           <Button
-            className="flex-none"
+            className="!h-11 flex-none"
             disabled={locked}
-            aria-describedby={nameId}
+            aria-label={t("fw.build.chooseName", { name })}
+            aria-describedby={aboutId}
             onClick={() => onChoose(build)}
           >
             {t("fw.build.choose")}
           </Button>
         )}
       </div>
-      <div className="ps-6">
-        <FirmwareAdvisories advisories={build.advisories} className="mt-2" />
-        {older && <p className="mt-2 text-[12px] leading-snug text-warn">{t("fw.older.note", older)}</p>}
-        <div id={detailsId} hidden={!open} className="pt-3">
-          {open && <BuildDetails build={build} chimes={chimes} />}
-        </div>
+      <FirmwareAdvisories advisories={build.advisories} className="mt-2" />
+      {older && <p className="mt-2 text-[12px] leading-snug text-warn">{t("fw.older.note", older)}</p>}
+      <div id={detailsId} hidden={!open} className="pt-3">
+        {open && <BuildDetails build={build} chimes={chimes} />}
       </div>
     </li>
   );

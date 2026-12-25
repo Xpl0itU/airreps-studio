@@ -6,22 +6,29 @@ import { useSession } from "../session";
 import { useTechNames } from "../techNames";
 import type { ChimePlayer } from "../useChimePlayer";
 import { copyText } from "../util";
+import { Benefits } from "./Benefits";
 import { ChimeAudition } from "./ChimeAudition";
 
-/** Everything the catalog says about a build. Its notes are written in English only. */
+/** Everything the catalog says about a build: what it does for an owner, then its own notes. */
 export function BuildDetails({
   build,
   chimes,
 }: {
   build: CommunityFirmwareEntry;
-  /** Leave out where the chimes are already on screen. */
+  /** Leave out where the benefits and the chimes are already on screen. */
   chimes?: ChimePlayer;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { toast } = useSession();
   const tech = useTechNames();
   return (
-    <div className="grid gap-3 text-[13px] leading-relaxed text-ink-2">
+    <div className="grid gap-3.5 text-[13px] leading-relaxed text-ink-2">
+      {chimes && build.benefits && <Benefits benefits={build.benefits} />}
+      {chimes && build.chimePreviews && build.chimePreviews.length > 0 && (
+        <ChimeAudition previews={build.chimePreviews} player={chimes} />
+      )}
+      {/* Written once, for the people who make and test these versions. */}
+      {!locale.startsWith("en") && <p className="text-ink-3">{t("fw.build.english")}</p>}
       <div lang="en" dir="ltr" className="grid gap-3">
         <p>{build.notes}</p>
         {build.features.length > 0 && (
@@ -42,9 +49,6 @@ export function BuildDetails({
           </div>
         ))}
       </div>
-      {chimes && build.chimePreviews && build.chimePreviews.length > 0 && (
-        <ChimeAudition previews={build.chimePreviews} player={chimes} />
-      )}
       {tech && (
         <div className="font-mono text-[12px] break-all text-ink-3">
           {build.version} · {build.chip}

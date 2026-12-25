@@ -25,7 +25,7 @@ export function ChimeAudition({
             <button
               key={c.url}
               type="button"
-              className="chime-pill"
+              className="chime-pill !h-11 !ps-2.5 !pe-4 !text-[14px]"
               aria-pressed={on}
               aria-label={t(on ? "fw.chime.stop" : "fw.chime.play", { name: c.label })}
               onClick={() => player.toggle(c.url)}

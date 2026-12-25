@@ -2,7 +2,7 @@ import { RefreshCw, TriangleAlert } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { Button, ProgressBar, Subpage } from "../components/ui";
 import { useI18n } from "../i18n";
-import { COMMUNITY_FIRMWARES } from "../lib/models";
+import { COMMUNITY_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx } from "../util";
 import { shortVersion } from "./builds";
@@ -72,11 +72,13 @@ const nameOf = (flasher: Flasher): string => {
 export function GetReadyPage({
   flashers,
   onRetry,
+  onChoose,
   onBack,
 }: {
   flashers: Flashers;
   /** Download the same version again. */
   onRetry: () => void;
+  onChoose: (build: CommunityFirmwareEntry) => void;
   onBack: () => void;
 }) {
   const { t } = useI18n();
@@ -97,7 +99,7 @@ export function GetReadyPage({
       {flasher.loading ? (
         <Loading flasher={flasher} />
       ) : flasher.chosen && !flasher.problem ? (
-        <Ready flasher={flasher} flashers={flashers} onBack={onBack} />
+        <Ready flasher={flasher} flashers={flashers} onChoose={onChoose} onBack={onBack} />
       ) : (
         <Problem text={flasher.problem ?? ""} onRetry={onRetry} onBack={onBack} />
       )}
@@ -105,7 +107,17 @@ export function GetReadyPage({
   );
 }
 
-function Ready({ flasher, flashers, onBack }: { flasher: Flasher; flashers: Flashers; onBack: () => void }) {
+function Ready({
+  flasher,
+  flashers,
+  onChoose,
+  onBack,
+}: {
+  flasher: Flasher;
+  flashers: Flashers;
+  onChoose: (build: CommunityFirmwareEntry) => void;
+  onBack: () => void;
+}) {
   const { t } = useI18n();
   const { fotaLock } = useSession();
   const { tb, hr, huilian } = flashers;
@@ -126,7 +138,7 @@ function Ready({ flasher, flashers, onBack }: { flasher: Flasher; flashers: Flas
   return (
     <div className="grid max-w-[720px] gap-3 sm:gap-4">
       {needsChannel && <HrConnection hr={hr} />}
-      <CheckList checks={flasher.checks} />
+      <CheckList checks={flasher.checks} onChoose={onChoose} />
       {extras}
       <FileFacts flasher={flasher} flashers={flashers} />
       <div className="grid gap-2.5">
@@ -147,7 +159,7 @@ function Ready({ flasher, flashers, onBack }: { flasher: Flasher; flashers: Flas
             icon={RefreshCw}
             className="w-full sm:w-auto sm:min-w-[260px]"
             loading={flasher.rechecking}
-            disabled={flasher.rechecking || fotaLock}
+            disabled={fotaLock}
             onClick={() => flasher.recheck?.()}
           >
             {t(flasher.rechecking ? "common.checking" : askNow ? "fw.ready.checkNow" : "fw.ready.checkAgain")}

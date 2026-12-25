@@ -27,7 +27,7 @@ const SOURCES = [
 
 /** The checks before an update, for whatever is connected. */
 function Checks() {
-  return <CheckList checks={useFlashers().current!.checks} />;
+  return <CheckList checks={useFlashers().current!.checks} onChoose={() => {}} />;
 }
 
 describe("firmware messages are translated", () => {

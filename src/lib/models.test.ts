@@ -71,12 +71,12 @@ describe("firmware catalog honesty", () => {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
       expect(text).toMatch(/H25/);
     }
-    // The sibling build is pulled pending verification. The symptom seen after it was later
+    // The build for H25 is withdrawn until it is verified. The symptom seen after it was later
     // traced to the case-state reset after every Max flash, so the line neither calls it
     // damage nor promises the build back.
     const en = MESSAGES.en["firmware.advisoryIcloudBeta"];
     expect(en).toMatch(
-      /^Not confirmed on real hardware\..*pulled pending verification\. One headset lost its button, ANC and head detection after that build\. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes\. That build stays unavailable until it has been re-tested on an H25 with the case step\.$/,
+      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. One headset lost its button, ANC and head detection after it\. A community report later traced that to the case state, which every Max update resets, and the case step fixes that\. That version stays unavailable until it has been tested again on an H25 with the case step\.$/,
     );
     expect(en).not.toMatch(/lasting|damage|did not restore|will return|coming back/i);
     const zh = MESSAGES.zh["firmware.advisoryIcloudBeta"];
@@ -309,7 +309,9 @@ describe("firmware catalog honesty", () => {
       );
       const count = (key: keyof typeof MESSAGES.en) =>
         html.split(MESSAGES[locale][key].slice(0, 20)).length - 1;
-      expect(count("firmware.advisoryIcloudBeta"), locale).toBe(5);
+      // The story behind it is folded away after the first sentence, but it is there.
+      const [, story] = /^.+?[.。]\s*(.+)$/s.exec(MESSAGES[locale]["firmware.advisoryIcloudBeta"])!;
+      expect(html.split(`<p class="mt-1">${story}</p>`).length - 1, locale).toBe(5);
       // The withheld S62 and S65 betas are not rendered anywhere.
       expect(html, locale).not.toMatch(/62\.15\.ULTRA_ICLOUD|65\.6\.ULTRA_ICLOUD/);
       // Their chime packs still are.

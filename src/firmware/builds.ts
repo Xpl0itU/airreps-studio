@@ -3,6 +3,8 @@ import {
   OFFERED_FIRMWARES,
   SUPPORTED_MODELS,
   readBaseVersion,
+  runsTesterBase,
+  shownVersionAfterUpdate,
   type AirRepsModelSpec,
   type CommunityFirmwareEntry,
 } from "../lib/models";
@@ -143,6 +145,17 @@ export function recommendFor(
   }
   if (compareBaseVersion(reported, build.version) === "older") return { state: "newer-base", build };
   return { state: "update", build };
+}
+
+/** The version to install before a test build that only goes on top of it. Our own pick first. */
+export function testerBase(
+  build: CommunityFirmwareEntry,
+  compatible: CommunityFirmwareEntry[],
+): CommunityFirmwareEntry | undefined {
+  const fits = compatible.filter(
+    (b) => !b.tester && runsTesterBase(build, shownVersionAfterUpdate(b.version) ?? b.version),
+  );
+  return fits.find((b) => b.recommended) ?? fits.find((b) => b.channel === "official") ?? fits[0];
 }
 
 /** Builds for one model of the "Which earbuds do you have?" list. */

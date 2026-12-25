@@ -438,6 +438,7 @@ export function useHrFlasher() {
   };
 
   const waitingFor = (ready: boolean, ok: boolean) => (!ready ? "waiting" : ok ? "ok" : "failed");
+  /** Otherwise it is no firmware, or damaged, and nothing it says about itself can be believed. */
   const filesWhole = activeBins.every((b) => b.pkg.sha256Valid);
   const compatReason = (mode === "dual" ? [leftCompat, rightCompat] : [unifiedCompat]).find((c) => c && !c.ok)?.reason;
   const level = (v: number | null) => (v === null ? t("common.unknown") : `${v}%`);
@@ -483,21 +484,24 @@ export function useHrFlasher() {
     {
       id: "model",
       title: t("fw.check.model"),
-      state: waitingFor(packagesLoaded, (packagesOk || !filesWhole) && boardOk),
+      state: waitingFor(packagesLoaded && filesWhole, packagesOk && boardOk),
       detail: !packagesLoaded
         ? activeBins.length === 0 && (leftBin || rightBin) && mode === "dual"
           ? t("hrFota.chooseBothBins")
           : undefined
-        : packagesOk || !filesWhole
-          ? boardDetail
-          : t("firmware.projectMismatch"),
+        : !filesWhole
+          ? undefined
+          : packagesOk
+            ? boardDetail
+            : t("firmware.projectMismatch"),
       tech: packagesLoaded && !packagesOk ? compatReason : undefined,
     },
     {
       id: "file",
       title: t("fw.check.file"),
       state: waitingFor(packagesLoaded, filesWhole),
-      detail: packagesLoaded && !filesWhole ? t("fw.problem.damaged") : undefined,
+      // Files from the catalog and from the maker are refused before they get here.
+      detail: packagesLoaded && !filesWhole ? t("fw.check.notFirmware") : undefined,
     },
   ];
   if (mode === "dual") {
@@ -582,7 +586,7 @@ export function useHrFlasher() {
     },
     /** The question to answer by typing, when nothing links this file to these earbuds. */
     board:
-      boardVerdict?.status === "needs-confirmation"
+      filesWhole && boardVerdict?.status === "needs-confirmation"
         ? {
             verdict: boardVerdict,
             typed: boardConfirm,

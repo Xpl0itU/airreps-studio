@@ -14,6 +14,8 @@ export interface FlashCheck {
   tech?: string;
   /** Not asked yet: the owner starts this check, see `Flasher.recheck`. */
   onDemand?: boolean;
+  /** Installing this version first makes the check pass. */
+  first?: CommunityFirmwareEntry;
 }
 
 /** A box the owner ticks. Its text is what they agree to. */

@@ -7,7 +7,7 @@ import { MakerServerPage } from "./MakerServerPage";
 
 vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false }) }));
 
-const page = (update: Partial<MakerUpdate>) => {
+const page = (update: Partial<MakerUpdate>, reported = "130.6.52.29", loadProblem: string | null = null) => {
   const maker: MakerServer = {
     name: "FlyCC",
     canAsk: true,
@@ -20,7 +20,7 @@ const page = (update: Partial<MakerUpdate>) => {
   };
   return renderToStaticMarkup(
     <I18nProvider initialLocale="en">
-      <MakerServerPage maker={maker} reported="130.6.52.29" onReady={() => {}} />
+      <MakerServerPage maker={maker} loadProblem={loadProblem} reported={reported} onReady={() => {}} />
     </I18nProvider>,
   );
 };
@@ -32,6 +32,20 @@ describe("what the maker's server offers", () => {
     expect(blocked).toContain("It erases the sounds.");
     expect(blocked).toContain(MESSAGES.en["fw.server.newer"]);
     expect(blocked).not.toContain(MESSAGES.en["fw.server.get"]);
+  });
+
+  it("says why the download failed and offers to try again", () => {
+    const html = page({}, undefined, "The firmware could not be downloaded.");
+    expect(html).toContain("The firmware could not be downloaded.");
+    expect(html).toContain(MESSAGES.en["fw.fail.again"]);
+  });
+
+  it("does not push the version that is on the earbuds already", () => {
+    const html = page({ isNewer: false }, "130.6.52.128");
+    expect(html).toContain(MESSAGES.en["fw.server.same"]);
+    expect(html).toContain(MESSAGES.en["fw.status.again"]);
+    expect(html).not.toContain("btn-primary");
+    expect(page({})).toContain("btn-primary");
   });
 
   it("is not fetched when there are no files", () => {

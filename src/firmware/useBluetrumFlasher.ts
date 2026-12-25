@@ -159,7 +159,8 @@ export function useBluetrumFlasher() {
   const checks: FlashCheck[] = [
     {
       id: "buds",
-      title: t("fw.check.buds"),
+      // Whether they are out of the case is not something these earbuds say.
+      title: t("fw.check.linked"),
       state: info.twsConnected ? "ok" : "failed",
       detail: info.twsConnected ? undefined : t("fw.check.oneBud"),
     },
@@ -175,7 +176,7 @@ export function useBluetrumFlasher() {
       id: "file",
       title: t("fw.check.file"),
       state: !pkg ? "waiting" : pkg.valid ? "ok" : "failed",
-      detail: pkg && !pkg.valid ? t("fw.problem.damaged") : undefined,
+      detail: pkg && !pkg.valid ? t("fw.check.notFirmware") : undefined,
       tech: pkg && !pkg.valid ? pkg.errors.join(" ") : undefined,
     },
   ];

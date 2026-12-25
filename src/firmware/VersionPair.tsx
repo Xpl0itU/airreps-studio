@@ -29,15 +29,19 @@ export function VersionPair({
   reported,
   channel,
   target,
+  askedLater = false,
 }: {
   reported: string | null;
   channel: CommunityFirmwareEntry["channel"] | null;
   /** Leave out when the recommended build is on the earbuds already. */
   target: CommunityFirmwareEntry | null;
+  /** These earbuds only say their version when an update is prepared. */
+  askedLater?: boolean;
 }) {
   const { t } = useI18n();
   const [full, setFull] = useState(false);
   const fullId = useId();
+  const unread = askedLater ? "fw.status.notAsked" : "common.notReported";
   return (
     <div>
       <button
@@ -53,8 +57,8 @@ export function VersionPair({
       >
         <Version
           label={t("fw.status.now")}
-          name={reported ? shortVersion(reported) : t("common.notReported")}
-          sub={channel && t(CHANNEL[channel])}
+          name={reported ? shortVersion(reported) : t(unread)}
+          sub={channel ? t(CHANNEL[channel]) : !reported && askedLater && t("fw.status.askedLater")}
         />
         {target && (
           <>
@@ -70,7 +74,7 @@ export function VersionPair({
       </button>
       <dl id={fullId} hidden={!full} className="kv mt-3 px-1">
         <dt>{t("fw.status.now")}</dt>
-        <dd>{reported ?? t("common.notReported")}</dd>
+        <dd>{reported ?? t(unread)}</dd>
         {target && (
           <>
             <dt>{t("fw.status.recommended")}</dt>

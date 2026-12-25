@@ -2,10 +2,13 @@ import { Bluetooth, Cable, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, ToggleRow } from "../components/ui";
 import { useI18n } from "../i18n";
+import { isRofsOnlyFotaPackage } from "../lib/fota";
 import { INFO_FIRMWARE_ADVISORIES } from "../lib/models";
 import { checkWebBluetoothSupport, checkWebSerialSupport } from "../lib/transport";
 import { useSession } from "../session";
 import { TESTER_ISSUE_URL } from "./builds";
+import { resetsText } from "./compatible";
+import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import type { HrChannelKind } from "./useHrChannel";
 import type { HrFlasher } from "./useHrFlasher";
@@ -57,6 +60,8 @@ function TypedCode({
 export function TbExtras({ tb }: { tb: TbFlasher }) {
   const { t } = useI18n();
   const limits = tb.entry?.advisories?.filter((a) => !INFO_FIRMWARE_ADVISORIES.has(a)) ?? [];
+  const { session } = useSession();
+  const resets = session && resetsText(session);
   const { recovery } = tb;
   return (
     <>
@@ -65,7 +70,9 @@ export function TbExtras({ tb }: { tb: TbFlasher }) {
           <FirmwareAdvisories advisories={limits} inNotice className="mt-1" />
         </Warning>
       )}
-      {tb.pkg?.nvdmIncompatible && <Warning>{t("firmware.nvdmWarning")}</Warning>}
+      {resets && tb.pkg && !isRofsOnlyFotaPackage(tb.pkg) && (
+        <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t(resets)}</p>
+      )}
       {tb.testerChange && (
         <Warning>
           {t("firmware.testerVersionChange", tb.testerChange)}{" "}
@@ -104,7 +111,7 @@ export function HrConnection({ hr }: { hr: HrFlasher }) {
       variant={primary ? "primary" : "secondary"}
       icon={kind === "bridge" ? Cable : Bluetooth}
       loading={channel.opening === kind}
-      disabled={busy}
+      disabled={busy && channel.opening !== kind}
       onClick={() => void channel.open(kind)}
     >
       {text}
@@ -170,11 +177,16 @@ export function HrExtras({ hr }: { hr: HrFlasher }) {
 }
 
 export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { fotaLock } = useSession();
-  const { tuningLost, keepTuning, versionsDiffer, preflightError } = huilian;
+  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, answered } = huilian;
   return (
     <>
+      {halfDone?.state === "cut-off" && (
+        <Warning title={t(halfDone.side === "left" ? "fw.second.cutOffLeft" : "fw.second.cutOffRight")}>
+          {t("fw.second.cutOffBody", { name: halfDone.name, date: longDate(halfDone.at, locale) })}
+        </Warning>
+      )}
       <Warning title={t("fw.huilian.riskTitle")}>
         <p>{t("fw.huilian.risk")}</p>
         <p className="mt-1">{t("fw.huilian.tip")}</p>
@@ -185,7 +197,7 @@ export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
         <Warning title={t("fw.huilian.tuningLostTitle")}>{t("fw.huilian.tuningLost")}</Warning>
       ) : tuningLost === "not-there" ? (
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.huilian.tuningNotThere")}</p>
-      ) : (
+      ) : answered ? (
         <div className="card px-4 sm:px-6">
           <ToggleRow
             title={t("fw.huilian.keepTuning")}
@@ -195,7 +207,7 @@ export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
             onChange={keepTuning.set}
           />
         </div>
-      )}
+      ) : null}
     </>
   );
 }

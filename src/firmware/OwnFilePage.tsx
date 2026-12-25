@@ -128,7 +128,7 @@ export function OwnFilePage({ flasher, hr, onReady }: { flasher: Flasher; hr: Hr
         >
           <FileUp size={24} aria-hidden className="text-ink-3" />
           <p className="max-w-[42ch] text-[14px] leading-relaxed text-ink-2">{t("fw.file.drop", { kind })}</p>
-          <Button variant="primary" loading={loading !== null} disabled={busy} onClick={() => input.current?.click()}>
+          <Button variant="primary" loading={loading !== null} disabled={fotaLock} onClick={() => input.current?.click()}>
             {t(loading ? "fw.file.reading" : "firmware.chooseFile")}
           </Button>
           <FileInput accept={files.accept} multiple={files.leftAndRight} input={input} onFiles={(f) => void load(f)} />

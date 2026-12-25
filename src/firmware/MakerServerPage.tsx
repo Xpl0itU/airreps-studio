@@ -10,26 +10,30 @@ import type { MakerServer } from "./flasher";
 /** What the maker offers for these earbuds. Asking is a tap: it sends their version to the maker. */
 export function MakerServerPage({
   maker,
+  loadProblem,
   reported,
   onReady,
 }: {
   maker: MakerServer;
+  /** Why the files of the maker could not be fetched or read. */
+  loadProblem: string | null;
   reported: string | null;
-  /** The files are loaded and can be checked. */
-  onReady: () => void;
+  /** The files are loaded and can be checked. Leave out where no update can be sent from. */
+  onReady?: () => void;
 }) {
   const { t } = useI18n();
   const { fotaLock } = useSession();
   const tech = useTechNames();
-  const { answer, asking, downloading, problem } = maker;
+  const { answer, asking, downloading } = maker;
+  const problem = maker.problem ?? loadProblem;
   const has = answer !== null && answer.fileNames.length > 0;
-  const canGet = has && !answer.blocked;
+  const canGet = has && !answer.blocked && onReady !== undefined;
   const shownAs = answer?.isNewer ? shownVersionAfterUpdate(answer.version) : null;
   const older = olderBase(reported, answer?.version);
   const same = sameVersion(reported, answer?.version);
 
   const get = async () => {
-    if (await maker.download()) onReady();
+    if (await maker.download()) onReady?.();
   };
 
   return (
@@ -39,7 +43,7 @@ export function MakerServerPage({
           {t(maker.canAsk ? "fw.server.before" : "fw.server.cannot", { maker: maker.name })}
         </p>
       ) : (
-        <div>
+        <div role="status">
           <h2 className="text-[17px] leading-tight font-semibold tracking-[-0.02em]">
             {t(!has ? "fw.server.nothing" : answer.isNewer ? "fw.server.newer" : same ? "fw.server.same" : "fw.server.other")}
           </h2>
@@ -76,13 +80,14 @@ export function MakerServerPage({
       <div className="flex flex-wrap gap-2.5">
         {canGet && (
           <Button
-            variant="primary"
+            // What is installed already is no news: nothing to push.
+            variant={same ? "secondary" : "primary"}
             icon={CloudDownload}
             loading={downloading !== null}
-            disabled={fotaLock || downloading !== null}
+            disabled={fotaLock}
             onClick={() => void get()}
           >
-            {t(downloading ? "fw.server.getting" : "fw.server.get")}
+            {t(downloading ? "fw.server.getting" : loadProblem ? "fw.fail.again" : same ? "fw.status.again" : "fw.server.get")}
           </Button>
         )}
         {maker.canAsk && (
@@ -90,7 +95,7 @@ export function MakerServerPage({
             variant={canGet ? "ghost" : answer ? "secondary" : "primary"}
             icon={answer ? RefreshCw : undefined}
             loading={asking}
-            disabled={fotaLock || asking || downloading !== null}
+            disabled={fotaLock || downloading !== null}
             onClick={() => void maker.ask()}
           >
             {t(asking ? "common.checking" : answer ? "fw.server.askAgain" : "fw.server.ask")}

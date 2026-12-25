@@ -55,8 +55,8 @@ import { StudioError, textOf } from "../lib/say";
 import { useSession } from "../session";
 import { rememberTesterInstall } from "../testerResultStore";
 import { bringsNewSounds } from "./benefits";
-import { MIN_BATTERY, modelName, olderBase, shortVersion } from "./builds";
-import { fitsPair } from "./compatible";
+import { MIN_BATTERY, modelName, olderBase, shortVersion, testerBase } from "./builds";
+import { buildsForPair, fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
 import { airohaProgress, airohaWroteSomething } from "./progress";
@@ -384,6 +384,9 @@ export function useTbFlasher() {
   const testerBaseOk = testerBuild
     ? runsTesterBase(testerBuild, info?.firmwareVersion)
     : undefined;
+  // A headset is not to be changed for a test, so only earbuds get a version to start from.
+  const testerFirst =
+    testerBuild && !testerBaseOk && !testerIsMax ? testerBase(testerBuild, buildsForPair(session)) : undefined;
   const testerVersionMessage = !readBaseVersion(info?.firmwareVersion)
     ? t("firmware.gateTesterUnread")
     : testerIsMax
@@ -391,7 +394,10 @@ export function useTbFlasher() {
           version: testerVersions,
           current: readBaseVersion(info?.firmwareVersion) ?? "",
         })
-      : t("firmware.gateTesterVersion", { version: testerVersions });
+      : t(testerFirst ? "firmware.gateTesterVersion" : "firmware.gateTesterVersionOnly", {
+          version: testerVersions,
+          name: testerFirst ? shortVersion(testerFirst.version) : "",
+        });
   // A confirmation counts for this connection and these exact files. After a new connection or
   // with another file the boxes are empty again.
   const confirming = confirmationKey(sessionId, pkg?.headerSha256, dualSideData);
@@ -496,6 +502,8 @@ export function useTbFlasher() {
   // These two refusals have a line of their own below.
   const planIsAboutTheFile =
     !flashPlan.ok && flashPlan.refusal !== "ble-ios" && flashPlan.refusal !== "tester-other-version";
+  /** Not firmware, or damaged: then nothing the file says about itself can be believed. */
+  const unreadable = pkg !== null && !shaOk;
   /** Why the file is not for these earbuds, or that the owner vouched for it. */
   const modelDetail = () => {
     if (!projectOk && updateWipesSounds(projectMatch?.deviceProject ?? projectMatch?.pkgProject)) {
@@ -528,14 +536,17 @@ export function useTbFlasher() {
     {
       id: "model",
       title: t("fw.check.model"),
-      state: waitingFor(Boolean(pkg && yfy), chipOk && projectOk && !planIsAboutTheFile),
-      detail: pkg && yfy ? modelDetail() : undefined,
+      state: waitingFor(Boolean(pkg && yfy) && !unreadable, chipOk && projectOk && !planIsAboutTheFile),
+      detail: pkg && yfy && !unreadable ? modelDetail() : undefined,
     },
     {
       id: "file",
       title: t("fw.check.file"),
       state: waitingFor(Boolean(pkg), shaOk && catalogOk),
-      detail: pkg && !(shaOk && catalogOk) ? t("fw.problem.damaged") : undefined,
+      detail:
+        pkg && !(shaOk && catalogOk)
+          ? t(unreadable && !catalogEntry ? "fw.check.notFirmware" : "fw.problem.damaged")
+          : undefined,
     },
   ];
   if (bleOnIos) {
@@ -552,6 +563,7 @@ export function useTbFlasher() {
       title: t("firmware.checkTesterVersion", { version: testerVersions }),
       state: waitingFor(Boolean(yfy), testerBaseOk === true),
       detail: yfy && !testerBaseOk ? testerVersionMessage : undefined,
+      first: readBaseVersion(info?.firmwareVersion) ? testerFirst : undefined,
     });
   }
   if (layoutGuardRequired) {
@@ -646,10 +658,10 @@ export function useTbFlasher() {
       family: "yfy",
       build: {
         name,
-        entryId: catalogEntry?.id ?? null,
+        entryId: (catalogEntry ?? testerBuild)?.id ?? null,
         sha256: pkg?.headerSha256 ?? "",
         soundsOnly,
-        newSounds: soundsOnly || bringsNewSounds(catalogEntry?.benefits),
+        newSounds: soundsOnly || bringsNewSounds((catalogEntry ?? testerBuild)?.benefits),
         tester: Boolean(testerBuild),
       },
       ...runDevice(yfy, isMaxHeadset ? "headset" : "pair"),

@@ -99,7 +99,7 @@ export function MaxOverrideCard({
             variant="secondary"
             icon={verdict ? RefreshCw : ShieldCheck}
             loading={checking}
-            disabled={locked || checking || downloading}
+            disabled={locked || downloading}
             onClick={onCheck}
           >
             {checking ? t("firmware.maxOverrideChecking") : t("firmware.maxOverrideRunCheck")}
@@ -188,7 +188,7 @@ export function MaxOverrideCard({
             variant="primary"
             icon={CloudDownload}
             loading={downloading}
-            disabled={!passed || !optIn || locked || downloading}
+            disabled={!passed || !optIn || locked}
             onClick={onDownload}
           >
             {downloading

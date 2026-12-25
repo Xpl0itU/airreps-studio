@@ -19,7 +19,25 @@ const ADVISORY_KEYS: Record<FirmwareAdvisory, MessageKey> = {
   testerRoughStart: "firmware.advisoryTesterRough",
 };
 
-/** Known limits of a catalog build, always visible and never truncated. */
+/** The first sentence says it all, and the story behind it is long. */
+const WITH_STORY: ReadonlySet<FirmwareAdvisory> = new Set<FirmwareAdvisory>(["icloudBetaUnconfirmed"]);
+
+function Advisory({ text, fold }: { text: string; fold: boolean }) {
+  const { t } = useI18n();
+  const parts = fold ? /^(.+?[.。])\s*(.+)$/s.exec(text) : null;
+  if (!parts) return <span>{text}</span>;
+  const [, first, rest] = parts;
+  return (
+    <details className="group min-w-0">
+      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        {first} <span className="font-medium whitespace-nowrap underline underline-offset-2 group-open:hidden">{t("fw.build.more")}</span>
+      </summary>
+      <p className="mt-1">{rest}</p>
+    </details>
+  );
+}
+
+/** Known limits of a catalog build. All of them are named before anyone installs it. */
 export function FirmwareAdvisories({
   advisories,
   inNotice = false,
@@ -45,7 +63,7 @@ export function FirmwareAdvisories({
           {!inNotice && !INFO_FIRMWARE_ADVISORIES.has(a) && (
             <TriangleAlert size={12} className="mt-[2px] flex-none" />
           )}
-          <span>{t(ADVISORY_KEYS[a])}</span>
+          <Advisory text={t(ADVISORY_KEYS[a])} fold={!inNotice && WITH_STORY.has(a)} />
         </li>
       ))}
     </ul>

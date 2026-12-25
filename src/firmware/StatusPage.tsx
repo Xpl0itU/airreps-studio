@@ -26,7 +26,7 @@ import { Benefits } from "./Benefits";
 import { BuildDetails } from "./BuildDetails";
 import { olderBase, shortVersion } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
-import { pairFacts, updatesEraseSounds } from "./compatible";
+import { pairFacts, resetsText, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import "./firmware.css";
@@ -49,13 +49,15 @@ function Notice({ icon: Icon, title, children }: { icon: LucideIcon; title?: str
 }
 
 /** A fact about these earbuds that matters before any version is chosen. */
-function PairNotices({ session }: { session: Session }) {
+function PairNotices({ session, status }: { session: Session; status: FirmwareStatus }) {
   const { t } = useI18n();
   const info = session.chipset === "yfy" ? session.info : null;
+  // Some community builds report the number of the official one. A check tells them apart.
+  const found = status.check?.result?.matchedEntry;
   const ble = session.chipset === "yfy" && session.kind === "webbluetooth";
   return (
     <>
-      {info?.isUnpatched86510 && (
+      {info?.isUnpatched86510 && (!found || found.channel === "official") && (
         <Notice icon={TriangleAlert} title={t("firmware.unpatchedTitle")}>
           {t("firmware.unpatchedBody")}
         </Notice>
@@ -80,10 +82,6 @@ function Good({ title, children }: { title: string; children?: ReactNode }) {
   );
 }
 
-/** Whether an update with this build puts name and settings back to default. */
-const resetsSettings = (session: Session, build: CommunityFirmwareEntry) =>
-  session.chipset === "yfy" && !build.advisories?.includes("chimesOnly");
-
 /** One recommendation and one button, or the honest reason why there is none. */
 function Recommended({
   session,
@@ -99,7 +97,8 @@ function Recommended({
   /** The maker's server is one of the rows below. */
   hasMaker: boolean;
   locked: boolean;
-  onChoose: (build: CommunityFirmwareEntry) => void;
+  /** Leave out where no update can be sent from. */
+  onChoose?: (build: CommunityFirmwareEntry) => void;
 }) {
   const { t, locale } = useI18n();
   const [listening, setListening] = useState(false);
@@ -111,7 +110,7 @@ function Recommended({
   if (!build) {
     return (
       <section className="card p-4 sm:p-6">
-        <VersionPair reported={reported} channel={channel} target={null} />
+        <VersionPair reported={reported} channel={channel} target={null} askedLater={session.chipset === "bluetrum"} />
         <h2 className="mt-5 text-[17px] leading-tight font-semibold tracking-[-0.02em]">
           {t(state === "none" ? "fw.status.none" : "fw.status.choose")}
         </h2>
@@ -134,7 +133,8 @@ function Recommended({
   const installedBefore = state === "update" && noted?.build.id === build.id;
   const offer = state === "update" && !installedBefore;
   const previews = build.chimePreviews ?? [];
-  const get = (
+  const resets = offer && !build.advisories?.includes("chimesOnly") ? resetsText(session) : null;
+  const get = onChoose && (
     <Button
       variant={offer ? "primary" : "secondary"}
       size="lg"
@@ -193,9 +193,9 @@ function Recommended({
         <div id={chimesId} hidden={!listening}>
           <ChimeAudition previews={previews} player={chimes} className="mt-4" />
         </div>
-        {offer && resetsSettings(session, build) && (
-          <p className="mt-3.5 text-[13px] leading-relaxed text-ink-3">{t("fw.status.resets")}</p>
-        )}
+        {onChoose
+          ? resets && <p className="mt-3.5 text-[13px] leading-relaxed text-ink-3">{t(resets)}</p>
+          : offer && <p className="mt-3.5 text-[14px] leading-relaxed text-ink-2">{t("fw.status.notHere")}</p>}
       </div>
       <div className="border-t border-line pt-1">
         <button
@@ -228,19 +228,24 @@ export function StatusPage({
   status: FirmwareStatus;
   flashers: Flashers;
   chimes: ChimePlayer;
-  onChoose: (build: CommunityFirmwareEntry) => void;
+  /** Leave out where no update can be sent from. */
+  onChoose?: (build: CommunityFirmwareEntry) => void;
   onOpen: (page: string) => void;
 }) {
   const { t } = useI18n();
   const { fotaLock } = useSession();
   const { current, tb } = flashers;
-  const others = status.builds.filter((b) => b.id !== status.recommendation.build?.id).length;
+  const { builds, recommendation } = status;
+  const others = builds.some((b) => b !== recommendation.build);
   const files = current?.files;
   return (
     <>
+      <h1 tabIndex={-1} className="sr-only">
+        {t("tabs.firmware")}
+      </h1>
       <PostFlashRestore />
       <HrRestoreNotice />
-      <PairNotices session={session} />
+      <PairNotices session={session} status={status} />
       <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Recommended
           session={session}
@@ -251,7 +256,7 @@ export function StatusPage({
           onChoose={onChoose}
         />
         <ListCard>
-          {tb.maxOverride && (
+          {tb.maxOverride && onChoose && (
             <ListRow
               icon={FlaskConical}
               title={t("fw.row.headset")}
@@ -259,12 +264,12 @@ export function StatusPage({
               onClick={() => onOpen("headset")}
             />
           )}
-          {others > 0 && (
+          {others && (
             <ListRow
               icon={Layers}
-              title={t("fw.row.others")}
-              sub={t("fw.row.othersSub")}
-              value={others}
+              title={t("fw.row.all")}
+              sub={t("fw.row.allSub")}
+              value={builds.length}
               onClick={() => onOpen("versions")}
             />
           )}
@@ -276,7 +281,7 @@ export function StatusPage({
               onClick={() => onOpen("server")}
             />
           )}
-          {files && (
+          {files && onChoose && (
             <ListRow
               icon={FileUp}
               title={t("fw.row.file")}

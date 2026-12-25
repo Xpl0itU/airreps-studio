@@ -1,6 +1,8 @@
 import { describeSession } from "../deviceView";
+import type { MessageKey } from "../i18n";
 import { getFlyccFotaUrls, isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
 import { getBullSuperOtaLookup } from "../lib/hrFota";
+import { projectOf, usableSerial } from "../lib/identityGuard";
 import { OFFERED_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import type { Session } from "../session";
 import { modelOf } from "./builds";
@@ -55,6 +57,16 @@ export function fitsPair(session: Session | null, entry: CommunityFirmwareEntry)
 
 /** An update would erase the sounds of these earbuds for good, so Studio installs none. */
 export const updatesEraseSounds = (session: Session | null): boolean => updateWipesSounds(pairFacts(session).project);
+
+/**
+ * What an update does with name and settings. The copy Studio keeps of them belongs to a serial
+ * number: without one nothing tells this pair from another.
+ */
+export function resetsText(session: Session): MessageKey | null {
+  if (session.chipset !== "yfy") return null;
+  const keepsCopy = session.kind === "demo" || (projectOf(session.info) !== null && usableSerial(session.info.serial));
+  return keepsCopy ? "fw.status.resets" : "fw.status.resetsNoCopy";
+}
 
 export function buildsForPair(session: Session | null): CommunityFirmwareEntry[] {
   return session && !updatesEraseSounds(session) ? OFFERED_FIRMWARES.filter((b) => fitsPair(session, b)) : [];

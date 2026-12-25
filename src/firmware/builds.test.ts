@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MESSAGES } from "../testing/messages";
-import { OFFERED_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
+import { OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
 import { BENEFIT_TEXT, bringsNewSounds } from "./benefits";
 import {
   buildsForModel,
@@ -11,6 +11,7 @@ import {
   sameVersion,
   shortVersion,
   splitVersion,
+  testerBase,
 } from "./builds";
 
 const build = (id: string) => OFFERED_FIRMWARES.find((b) => b.id === id)!;
@@ -150,6 +151,24 @@ describe("what a build brings", () => {
         expect(b.benefits ?? [], b.id).not.toContain("icloud");
       }
     }
+  });
+
+  it("sends owners who want a test build to the version it goes on top of", () => {
+    const testers = OFFERED_FIRMWARES.filter((b) => b.tester);
+    expect(testers.length).toBeGreaterThan(10);
+    let found = 0;
+    for (const tester of testers) {
+      const base = testerBase(tester, buildsForModel(tester.modelId));
+      // Nothing to install first when Studio has no such version. The check says which one it is.
+      if (!base) continue;
+      found++;
+      expect(base.tester, tester.id).toBeUndefined();
+      expect(runsTesterBase(tester, shownVersionAfterUpdate(base.version) ?? base.version), tester.id).toBe(true);
+      expect(testerBase(tester, [tester])).toBeUndefined();
+    }
+    expect(found).toBeGreaterThan(4);
+    const v865 = testers.find((b) => b.tester!.fromVersions.includes("310.1.865.10"))!;
+    expect(testerBase(v865, buildsForModel(v865.modelId))?.recommended).toBe(true);
   });
 
   it("knows which builds can be heard", () => {

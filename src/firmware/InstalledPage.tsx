@@ -48,7 +48,8 @@ export function InstalledPage({
   onChoose,
 }: {
   session: Session;
-  onChoose: (build: CommunityFirmwareEntry) => void;
+  /** Leave out where no update can be sent from. */
+  onChoose?: (build: CommunityFirmwareEntry) => void;
 }) {
   const { t } = useI18n();
   const { fotaLock } = useSession();
@@ -102,12 +103,13 @@ export function InstalledPage({
         <Button
           variant={result ? "secondary" : "primary"}
           icon={ShieldCheck}
-          disabled={fotaLock || check?.running}
+          loading={check?.running}
+          disabled={fotaLock}
           onClick={() => void runInstalledCheck(session)}
         >
           {t(result || check?.error ? "fw.verify.again" : "fw.verify.start")}
         </Button>
-        {suggestion && (
+        {suggestion && onChoose && (
           <Button variant="primary" disabled={fotaLock} onClick={() => onChoose(suggestion)}>
             {t("fw.verify.get", { name: shortVersion(suggestion.version) })}
           </Button>

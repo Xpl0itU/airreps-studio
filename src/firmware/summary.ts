@@ -31,11 +31,14 @@ export interface FirmwareStatus {
 
 /** Whose build this is. Several builds can report the same number, and then nobody can tell. */
 function channelOf(
+  session: Session,
   builds: CommunityFirmwareEntry[],
   reported: string | null,
   verified: CommunityFirmwareEntry | null,
 ): FirmwareStatus["channel"] {
   if (verified) return verified.channel;
+  // Early builds of the community kept the number of the official one.
+  if (session.chipset === "yfy" && session.info.isUnpatched86510) return null;
   const matching = builds.filter((b) =>
     [b.version, shownVersionAfterUpdate(b.version)].some((v) => sameVersion(reported, v)),
   );
@@ -53,7 +56,7 @@ export function firmwareStatus(
   const verified = check?.result?.matchedEntry ?? null;
   return {
     reported,
-    channel: channelOf(builds, reported, verified),
+    channel: channelOf(session, builds, reported, verified),
     builds,
     recommendation: recommendFor(builds, reported, verified?.id ?? null),
     // What the memory of the earbuds says beats what Studio remembers.

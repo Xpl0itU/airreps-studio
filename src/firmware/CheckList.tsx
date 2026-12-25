@@ -1,8 +1,11 @@
 import { Check, ChevronDown, Circle, CircleCheck, CircleX, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
+import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
+import type { CommunityFirmwareEntry } from "../lib/models";
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
+import { shortVersion } from "./builds";
 import type { CheckState, FlashCheck } from "./flasher";
 import { useFlashRun } from "./run";
 
@@ -33,7 +36,9 @@ function WhyOneEarbud() {
   );
 }
 
-function CheckRow({ check }: { check: FlashCheck }) {
+type OnChoose = (build: CommunityFirmwareEntry) => void;
+
+function CheckRow({ check, onChoose }: { check: FlashCheck; onChoose: OnChoose }) {
   const { t } = useI18n();
   const tech = useTechNames();
   const { icon: Icon, cls } = ICON[check.state];
@@ -47,6 +52,11 @@ function CheckRow({ check }: { check: FlashCheck }) {
         </div>
         {check.detail && <div className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{check.detail}</div>}
         {tech && check.tech && <div className="mt-1 font-mono text-[12px] text-ink-3">{check.tech}</div>}
+        {check.first && (
+          <Button className="mt-2.5" onClick={() => onChoose(check.first!)}>
+            {t("fw.verify.get", { name: shortVersion(check.first.version) })}
+          </Button>
+        )}
         {check.id === "buds" && check.state === "failed" && <WhyOneEarbud />}
       </div>
     </li>
@@ -57,7 +67,7 @@ function CheckRow({ check }: { check: FlashCheck }) {
  * The checks run by themselves. All good is one line; anything else is spelled out. One that
  * cannot run yet is neutral, not a failure.
  */
-export function CheckList({ checks }: { checks: FlashCheck[] }) {
+export function CheckList({ checks, onChoose }: { checks: FlashCheck[]; onChoose: OnChoose }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -82,7 +92,7 @@ export function CheckList({ checks }: { checks: FlashCheck[] }) {
       )}
       <ul id={listId} hidden={!shown} className={cx("divide-y divide-line", allOk && "border-t border-line")}>
         {checks.map((c) => (
-          <CheckRow key={c.id} check={c} />
+          <CheckRow key={c.id} check={c} onChoose={onChoose} />
         ))}
       </ul>
     </section>
