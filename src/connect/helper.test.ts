@@ -106,6 +106,8 @@ describe("the step-by-step help", () => {
     expect(first).toMatchObject({ kind: "step", step: "guide.serialAlt", action: "serial" });
     const phone = card({ os: "android", transport: "webbluetooth", reason: "ble-connect" });
     expect(phone).toMatchObject({ kind: "step", step: "guide.androidPair", action: "serial" });
+    const dropped = card({ os: "android", transport: "webbluetooth", reason: "link-dropped" });
+    expect(dropped).toMatchObject({ kind: "step", step: "guide.androidSerialAlt", action: "serial" });
   });
 
   it("opens the full list after a filtered one before anything else", () => {
@@ -133,6 +135,36 @@ describe("the step-by-step help", () => {
       step: "connect2.bridgeOtherChannel",
       action: "bridge-other",
     });
+  });
+
+  it("goes back to known earbuds without the list, except where the list is the point", () => {
+    expect(walk({ os: "windows", transport: "webserial", reason: "earbuds-away", knownEntry: true })).toEqual([
+      "guide.winPair > known",
+      "connect2.droppedOtherDevice > known",
+      "guide.portBusy > known",
+      "guide.winRepair > serial",
+      "end",
+    ]);
+    restartSteps();
+    expect(walk({ os: "android", transport: "webserial", reason: "port-open", knownEntry: true })).toEqual([
+      "guide.androidPortBusy > known",
+      "guide.stepBudsOut > known",
+      "guide.tryOtherEntry > serial",
+      "guide.androidRepair > serial",
+      "end",
+    ]);
+  });
+
+  it("sends a Mac to the Bridge unless its browser has reached these earbuds before", () => {
+    const away: Failure = { os: "macos", transport: "webserial", reason: "earbuds-away" };
+    expect(card(away)).toEqual({ kind: "bridge", mode: "setup" });
+    expect(card({ ...away, knownEntry: true })).toMatchObject({ step: "guide.bridgeNoDevicesStep", action: "known" });
+  });
+
+  it("notices the Bridge as soon as it runs", () => {
+    const missing: Failure = { os: "macos", transport: "bridge", reason: "bridge-not-running" };
+    expect(card({ ...missing, bridgeRunning: true })).toEqual({ kind: "bridge", mode: "ready" });
+    expect(card({ ...missing, bridgeRunning: true, bridgeOutdated: true })).toEqual({ kind: "bridge", mode: "update" });
   });
 
   it("shows instructions that belong together as one card", () => {
@@ -164,7 +196,7 @@ describe("the step-by-step help", () => {
 
   it.each(["macos", "windows", "linux", "chromeos", "android", "ios"] as const)("always comes to an end on %s", (os) => {
     const reasons: ConnectFailureReason[] = [
-      "picker-dismissed", "picker-not-shown", "port-open", "handshake", "link-dropped", "ble-connect", "ble-refused",
+      "picker-dismissed", "picker-not-shown", "port-open", "earbuds-away", "handshake", "link-dropped", "ble-connect", "ble-refused",
       "ble-no-service", "ble-nothing-found", "ios-list-never-opened", "bridge-no-devices", "unsupported", "unknown",
     ];
     for (const transport of ["webserial", "webbluetooth", "bridge"] as const) {

@@ -25,7 +25,10 @@ export function rememberMacRoute(route: MacRoute): void {
   writeStore(KEY, route);
 }
 
-/** macOS refused the port, or gave the browser a channel nobody answers on: only the Bridge is left. */
-export function needsBridge(reason: ConnectFailureReason): boolean {
-  return reason === "port-open" || reason === "handshake";
+/**
+ * macOS refused the port, or gave the browser a channel nobody answers on: only the Bridge is left.
+ * Earbuds this browser has reached before and that are elsewhere now need no other way.
+ */
+export function needsBridge(reason: ConnectFailureReason, knownEntry: boolean): boolean {
+  return reason === "port-open" || reason === "handshake" || (reason === "earbuds-away" && !knownEntry);
 }

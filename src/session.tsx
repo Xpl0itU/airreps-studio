@@ -342,6 +342,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       toast({ tone: "warning", title: tRef.current("nav.leaveTitle"), body: tRef.current("nav.leaveBody") }),
   });
   const { tab, section } = place;
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
 
   const pushLog = useCallback((entry: LogEntry) => {
     reportLog.packet(entry);
@@ -374,6 +376,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     toast,
     pushLog,
     clearPending,
+    tabRef,
     openStart,
     guardLeaving,
     isFotaLocked,
@@ -545,7 +548,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const previous = sessionRef.current;
     if (previous?.chipset === "yfy") {
       const result = await act("battery", () => previous.yfy.readBatterySnapshot(),
-        { errorTitle: "Battery read failed" });
+        { errorTitle: tRef.current("connect2.errBattery") });
       const current = sessionRef.current;
       if (result && current?.chipset === "yfy" && current.yfy === previous.yfy &&
           (current.info.batteryUpdatedAt === previous.info.batteryUpdatedAt ||
@@ -559,7 +562,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           if (s.chipset !== "hr") throw new Error("Device changed during refresh.");
           return s.hr.refreshBattery();
         },
-        { errorTitle: "Battery read failed" },
+        { errorTitle: tRef.current("connect2.errBattery") },
       );
       if (result && previous.id === sessionRef.current?.id) {
         patchHrInfo({
@@ -583,7 +586,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           const r = await s.hl.sendHex("C009", 1500);
           return decodeHuilianBatteryPayload(r.length >= 6 ? r.subarray(3, 6) : null);
         },
-        { errorTitle: "Battery read failed" },
+        { errorTitle: tRef.current("connect2.errBattery") },
       );
       if (snap && previous.id === sessionRef.current?.id) {
         patchHlInfo(snap);

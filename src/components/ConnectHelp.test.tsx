@@ -90,7 +90,7 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain('role="alert"');
     expect(html).toContain("Couldn’t connect");
-    expect(html).toContain("macOS would not let the browser open");
+    expect(html).toContain("macOS did not let the browser open");
     // The exact steps, including the Terminal command, without a second click.
     expect(html).toContain("press ⌘ Space, type Terminal, press Return");
     expect(html).toContain(BRIDGE_DOWNLOAD);

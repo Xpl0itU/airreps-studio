@@ -57,9 +57,12 @@ describe("the way in on a Mac", () => {
   });
 
   it("switches to the Bridge for good only after a failure that is macOS's doing", () => {
-    expect(needsBridge("port-open")).toBe(true);
-    expect(needsBridge("handshake")).toBe(true);
-    expect(needsBridge("picker-dismissed")).toBe(false);
-    expect(needsBridge("link-dropped")).toBe(false);
+    expect(needsBridge("port-open", false)).toBe(true);
+    expect(needsBridge("handshake", false)).toBe(true);
+    expect(needsBridge("picker-dismissed", false)).toBe(false);
+    expect(needsBridge("link-dropped", false)).toBe(false);
+    // On another device right now. The browser reached them before, so it can again.
+    expect(needsBridge("earbuds-away", true)).toBe(false);
+    expect(needsBridge("earbuds-away", false)).toBe(true);
   });
 });

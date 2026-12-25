@@ -11,10 +11,12 @@ export const CONNECT2_EN = {
   "connect2.iosWhatWorks":
     "On an iPhone or iPad you can change settings and sound. Firmware updates need a computer or an Android phone.",
   "connect2.firefoxNew":
-    "Studio has not been tested with Firefox yet. Its list may leave your earbuds out. Chrome or Edge is the safe choice, above all for firmware.",
+    "Studio has not been tested with Firefox yet. Firefox asks you to add a site permission first, and its list may leave your earbuds out. Chrome or Edge is the safe choice, above all for firmware.",
   "connect2.firefoxTooOld":
     "This Firefox can’t list Bluetooth earbuds for Studio. Open Studio in Chrome or Edge to connect. Sound and Firmware open in any browser.",
   "connect2.bridgeRunning": "Ready. The Bridge is running on this Mac.",
+  "connect2.headsetOnTitle": "Switch your headphones on",
+  "connect2.headsetOnBody": "Keep them on and close by while you connect.",
   "connect2.bridgeWillAsk":
     "Your browser may ask whether this page can access other apps on this device. Press Allow, so Studio can reach the Bridge on this Mac.",
 
@@ -45,6 +47,9 @@ export const CONNECT2_EN = {
   "connect2.lostHeadset": "Check that the headphones are switched on and close to you, then connect again.",
   "connect2.lostIos": "Put both earbuds in the case with the lid open, then connect again.",
   "connect2.lostDemo": "The demo ended.",
+  "connect2.iosWorkedTitle": "Connected, after a few tries",
+  "connect2.iosWorkedBody": "What did you do differently this time? Your answer helps other iPhone owners.",
+  "connect2.iosWorkedTell": "Tell us",
   "connect2.reconnecting": "Reconnecting",
   "connect2.reconnectingTo": "Connection lost. Studio is trying to get back to {name}.",
   "connect2.stop": "Stop",
@@ -124,6 +129,11 @@ export const CONNECT2_EN = {
   "connect2.droppedCharge":
     "An almost empty battery can end the connection. Charge the earbuds for ten minutes, then try again.",
 
+  // Known earbuds that are somewhere else right now
+  "connect2.awayTitle": "Your earbuds are not connected to this device",
+  "connect2.awaySummary":
+    "They may be in the case, or connected to another phone or computer. Nothing was changed on them.",
+
   // iPhone and iPad
   "connect2.iosNoListTitle": "Bluefy did not open its list",
   "connect2.iosNoListSummary":
@@ -138,6 +148,8 @@ export const CONNECT2_EN = {
 
   // The Bridge on a Mac
   "connect2.bridgeMissingTitle": "The Bridge is not running yet",
+  "connect2.bridgeFoundTitle": "The Bridge is running now",
+  "connect2.bridgeFoundSummary": "Check that your earbuds are connected to this Mac, then connect through it.",
   "connect2.bridgeBlockedTitle": "Your browser blocks the way to the Bridge",
   "connect2.bridgeBlockedSummary":
     "This page may not reach other apps on this Mac. So Studio can’t tell whether the Bridge is running.",
@@ -175,5 +187,6 @@ export const CONNECT2_EN = {
   "connect2.errBleNoService": "The device you picked has no control service Studio knows: {error}",
   "connect2.errBleWrite":
     "Bluetooth LE did not accept the data (code {code}). Close other apps that use the earbuds, then connect again.",
+  "connect2.errBattery": "Studio could not read the battery",
   "connect2.errOtherFamily": "This setting needs {family} earbuds.",
 } as const;

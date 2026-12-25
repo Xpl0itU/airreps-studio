@@ -6,6 +6,7 @@ import { useSession, type ConnectFailure } from "../session";
 
 const ICON: Record<ConnectAction, IconType> = {
   serial: Bluetooth,
+  known: Bluetooth,
   "serial-tb": ListFilter,
   ble: Bluetooth,
   "ble-all": ListFilter,
@@ -18,6 +19,7 @@ const ICON: Record<ConnectAction, IconType> = {
 
 const LABEL: Record<ConnectAction, MessageKey> = {
   serial: "connect.connectEarbuds",
+  known: "connect2.connectAgain",
   "serial-tb": "connect.filterTbOnly",
   ble: "connect.connectBle",
   "ble-all": "connect.showAllDevices",
@@ -30,6 +32,7 @@ const LABEL: Record<ConnectAction, MessageKey> = {
 
 const TRANSPORT: Partial<Record<ConnectAction, ConnectTransport>> = {
   serial: "webserial",
+  known: "webserial",
   ble: "webbluetooth",
   "ble-same": "webbluetooth",
   bridge: "bridge",
@@ -37,12 +40,14 @@ const TRANSPORT: Partial<Record<ConnectAction, ConnectTransport>> = {
 
 /** What each button of the help does after this failure, what it says and whether it can be pressed. */
 export function useConnectAction(failure: ConnectFailure) {
-  const { connect, connectPicked, connecting, connectPaused, support, bleSupport } = useSession();
+  const { connect, connectPicked, reconnectLast, connecting, connectPaused, support, bleSupport } = useSession();
 
   const run = (action: ConnectAction): void => {
     switch (action) {
       case "serial":
         return void connect("webserial");
+      case "known":
+        return void reconnectLast();
       case "serial-tb":
         return void connect("webserial", { target: "airoha" });
       case "ble":
@@ -66,7 +71,7 @@ export function useConnectAction(failure: ConnectFailure) {
 
   const disabled = (action: ConnectAction): boolean => {
     if (action === "reload") return false;
-    if (action.startsWith("serial") && !support.supported) return true;
+    if ((action.startsWith("serial") || action === "known") && !support.supported) return true;
     if (action.startsWith("ble") && !bleSupport.supported) return true;
     return connecting !== null || connectPaused;
   };
@@ -75,8 +80,14 @@ export function useConnectAction(failure: ConnectFailure) {
     run,
     disabled,
     icon: (action: ConnectAction) => ICON[action],
-    /** Whether the action is what just failed, once more. After a list of TigerBuilder earbuds only, the full one is something new. */
-    repeats: (action: ConnectAction) => TRANSPORT[action] === failure.transport && !failure.serialTbOnly,
+    /**
+     * Whether the action is what just failed, once more. The full list is something new after a list
+     * of TigerBuilder earbuds only, and after going straight to earbuds the browser already allows.
+     */
+    repeats: (action: ConnectAction) =>
+      TRANSPORT[action] === failure.transport &&
+      !failure.serialTbOnly &&
+      !(action === "serial" && failure.knownEntry),
     label: LABEL,
   };
 }

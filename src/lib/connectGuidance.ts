@@ -162,6 +162,8 @@ export type ConnectFailureReason =
   | "picker-not-shown"
   /** A serial port was chosen but `port.open()` failed. */
   | "port-open"
+  /** The same, because the earbuds are not connected to this computer or phone right now. */
+  | "earbuds-away"
   /** The link opened but no supported chipset answered its handshake. */
   | "handshake"
   /** The link opened and was lost again before the earbuds had been read. */
@@ -323,13 +325,14 @@ export const IOS_CONNECT_PREP: readonly MessageKey[] = [
 ];
 
 /**
- * `serial-tb` reopens the serial list with TigerBuilder control channels only, `ble-all` the
- * Bluetooth LE list without its filter, `ble-same` goes to the device picked last without any list,
- * `bridge-other` tries the next channel of the same earbuds, `other-device` hands Studio's address
- * to a computer or an Android phone.
+ * `known` goes back to earbuds the browser already allows, without a list. `serial-tb` reopens the
+ * serial list with TigerBuilder control channels only, `ble-all` the Bluetooth LE list without its
+ * filter, `ble-same` goes to the device picked last without any list, `bridge-other` tries the next
+ * channel of the same earbuds, `other-device` hands Studio's address to a computer or an Android phone.
  */
 export type ConnectAction =
   | "serial"
+  | "known"
   | "serial-tb"
   | "ble"
   | "ble-all"
@@ -362,6 +365,8 @@ export interface ConnectGuidanceInput {
   serialEntry?: SerialEntry;
   /** The serial list only held TigerBuilder control channels. */
   serialTbOnly?: boolean;
+  /** Studio went straight to a serial entry the browser already allows, without its list. */
+  knownEntry?: boolean;
   /** The Bridge listed another channel of the same earbuds that has not been tried yet. */
   bridgeOther?: boolean;
 }
@@ -446,10 +451,11 @@ function bridgeGuidance(i: ConnectGuidanceInput): ConnectGuidance {
       return {
         ...base,
         tone: "hint",
-        title: "connect2.bridgeMissingTitle",
-        summary: "guide.bridgeWhy",
+        // Found since then: people start it in Terminal and come back to this page.
+        title: i.bridgeRunning ? "connect2.bridgeFoundTitle" : "connect2.bridgeMissingTitle",
+        summary: i.bridgeRunning ? "connect2.bridgeFoundSummary" : "guide.bridgeWhy",
         steps: [],
-        bridge: "setup",
+        bridge: outdated ? "update" : i.bridgeRunning ? "ready" : "setup",
         actions: ["bridge"],
       };
     case "bridge-blocked":
@@ -516,7 +522,7 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     ? "guide.macBleSummary"
     : dismissed
       ? "guide.macPickerSummary"
-      : i.reason === "port-open"
+      : i.reason === "port-open" || i.reason === "earbuds-away"
         ? "guide.macPortSummary"
         : i.reason === "handshake"
           ? "guide.macHandshakeSummary"
@@ -539,20 +545,41 @@ function macGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   };
 }
 
+/** Pairing in the system's own Bluetooth settings: connecting there, and starting over there. */
+function pairingSteps(os: HostOs): { pair: MessageKey; repair: MessageKey } {
+  if (os === "windows") return { pair: "guide.winPair", repair: "guide.winRepair" };
+  if (os === "android") return { pair: "guide.androidPair", repair: "guide.androidRepair" };
+  return { pair: "guide.linuxPair", repair: "guide.linuxRepair" };
+}
+
+/**
+ * The entry is allowed, and the earbuds are somewhere else. The usual start of a later visit,
+ * because in the meantime they went back to the phone.
+ */
+function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
+  const { pair, repair } = pairingSteps(i.os);
+  const mac = i.os === "macos";
+  return {
+    tone: "hint",
+    title: "connect2.awayTitle",
+    summary: "connect2.awaySummary",
+    steps: [
+      mac ? "guide.bridgeNoDevicesStep" : pair,
+      "connect2.droppedOtherDevice",
+      i.os === "android" ? "guide.androidPortBusy" : "guide.portBusy",
+      ...(mac ? [] : [repair]),
+    ],
+    bridge: "hidden",
+    braveFlag: false,
+    actions: mac ? ["serial", "bridge"] : ["serial"],
+  };
+}
+
 /** Windows, Linux, ChromeOS and Android over Web Serial (Bluetooth Classic). */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
   const android = i.os === "android";
-  const pair: MessageKey = win
-    ? "guide.winPair"
-    : android
-      ? "guide.androidPair"
-      : "guide.linuxPair";
-  const repair: MessageKey = win
-    ? "guide.winRepair"
-    : android
-      ? "guide.androidRepair"
-      : "guide.linuxRepair";
+  const { pair, repair } = pairingSteps(i.os);
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
   const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
   // No Bluetooth LE here: outside the Mac it has not connected a single pair in the reports.
@@ -821,9 +848,14 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   }
   const guidance = pickGuidance(i);
   // Never offer a button for an API this browser does not have.
-  return i.serialSupported
-    ? guidance
-    : { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };
+  if (!i.serialSupported) {
+    return { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };
+  }
+  // The entry itself is right when it is only busy or out of reach, so the list is the second choice.
+  const sameEntry = i.reason === "earbuds-away" || i.reason === "port-open" || i.reason === "link-dropped";
+  return i.knownEntry && sameEntry && guidance.actions.includes("serial")
+    ? { ...guidance, actions: ["known", ...guidance.actions] }
+    : guidance;
 }
 
 /** The browser never showed a list, so nothing about pairing or picking a device helps. */
@@ -848,6 +880,8 @@ function noListGuidance(i: ConnectGuidanceInput): ConnectGuidance {
 /** The link opened and went away again. The entry and the chip are not in question. */
 function droppedGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const phone = !isDesktop(i.os);
+  // Outside the Mac, Bluetooth LE is only the detour around the serial list.
+  const serialToo = i.transport === "webbluetooth" && i.serialSupported && i.os !== "macos" && i.os !== "ios";
   const again: ConnectAction =
     i.transport === "bridge" && i.os === "macos"
       ? "bridge"
@@ -861,6 +895,7 @@ function droppedGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     title: "connect2.droppedTitle",
     summary: "connect2.droppedSummary",
     steps: [
+      ...(serialToo ? ([phone ? "guide.androidSerialAlt" : "guide.serialAlt"] as MessageKey[]) : []),
       i.os === "ios" ? "guide.iosCaseFirst" : "connect2.droppedAwake",
       phone ? "guide.phoneCloseApps" : "guide.stepCloseApps",
       "connect2.droppedOtherDevice",
@@ -869,13 +904,15 @@ function droppedGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     ],
     bridge: "hidden",
     braveFlag: false,
-    actions: again === "serial" && i.os === "macos" ? ["serial", "bridge"] : [again],
+    actions: again === "serial" && i.os === "macos" ? ["serial", "bridge"] : serialToo ? ["serial", again] : [again],
   };
 }
 
 function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (i.reason === "ble-disabled") return bluetoothDisabledGuidance(i);
   if (i.reason === "link-dropped") return droppedGuidance(i);
+  // A Mac whose browser never connected is better off with the Bridge, wherever the earbuds are.
+  if (i.reason === "earbuds-away" && (i.os !== "macos" || i.knownEntry)) return awayGuidance(i);
   if (i.os === "macos") return macGuidance(i);
   if (i.reason === "picker-not-shown") return noListGuidance(i);
   if (i.transport === "webbluetooth") return bleGuidance(i);
@@ -910,9 +947,10 @@ export function connectFailureReportText(failure: {
   bleScan?: "filtered" | "all";
   serialEntry?: SerialEntry;
   serialTbOnly?: boolean;
+  knownEntry?: boolean;
 }): string {
   const scan = failure.bleScan ? `, ${failure.bleScan} list` : failure.serialTbOnly ? ", TigerBuilder list" : "";
-  const entry = failure.serialEntry ? `, ${failure.serialEntry} entry` : "";
+  const entry = failure.serialEntry ? `, ${failure.serialEntry} entry` : failure.knownEntry ? ", known entry" : "";
   const tag = `[${failure.transport}: ${failure.reason}${scan}${entry}]`;
   const detail = failure.detail.trim();
   return detail ? `${tag} ${detail}` : tag;

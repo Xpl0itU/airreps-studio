@@ -337,11 +337,13 @@ export class WebSerialTransport implements ByteTransport {
     }
     const error = lastErr instanceof Error ? lastErr.message : String(lastErr);
     const service = serviceOf(port) ?? "none";
+    // Allowed earlier, and now on another phone or in the case: nothing is wrong with the port.
+    const away = port.connected === false;
     throw new ConnectError(
-      "port-open",
+      away ? "earbuds-away" : "port-open",
       "connect2.errPortOpen",
       { error, service },
-      formatWebSerialOpenError(error, service),
+      away ? `${error} (service: ${service}, not connected to this computer)` : formatWebSerialOpenError(error, service),
     );
   }
 
@@ -901,6 +903,9 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         activeGlobalTransport = transport;
       }
     } catch (e) {
+      // "Not found" is the device's own answer. Anything else from a device that is gone only
+      // means that it went away before it could say what it offers.
+      const dropped = !gatt.connected && (e as Partial<DOMException> | null)?.name !== "NotFoundError";
       busyGattServers.delete(gatt);
       try {
         server.disconnect();
@@ -910,6 +915,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       if (e instanceof ConnectError) {
         throw e;
       }
+      if (dropped) throw droppedInSetup();
       const msg = e instanceof Error ? e.message : String(e);
       throw new ConnectError(
         "ble-no-service",

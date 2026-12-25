@@ -143,6 +143,7 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
     bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version),
     serialEntry: connectFailure.serialEntry,
     serialTbOnly: connectFailure.serialTbOnly,
+    knownEntry: connectFailure.knownEntry,
     bridgeOther: connectFailure.bridgeOther !== undefined,
   });
   const card: HelperCard | null =
@@ -156,23 +157,27 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
           filtered: connectFailure.bleScan === "filtered",
           journal,
         });
-  const isError = guidance.tone === "error";
+  /** The verdict takes the place of what this one attempt said. */
+  const verdict = card?.kind === "unlikely";
+  const isError = guidance.tone === "error" && !verdict;
   const Icon = isError ? TriangleAlert : CircleHelp;
   // These two cards end in a report themselves.
-  const reported = card?.kind === "end" || card?.kind === "unlikely";
+  const reported = card?.kind === "end" || verdict;
   // The card already says everything there is.
   const moreTips = card?.kind !== "list" && !(card?.kind === "bridge" && guidance.steps.length === 0);
   const otherDevice =
     offerOtherDevice(host.os, journal) && !(card?.kind === "step" && card.action === "other-device");
   return (
     <div className={cx("notice mt-4 flex-col !gap-0 text-start", isError ? "notice-bad" : "notice-info")}>
-      <div className="flex gap-3" role={isError ? "alert" : "status"}>
-        <Icon size={17} className="mt-0.5 flex-none" />
-        <div className="min-w-0 flex-1">
-          <div className="font-medium">{t(guidance.title)}</div>
-          <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
+      {!verdict && (
+        <div className="flex gap-3" role={isError ? "alert" : "status"}>
+          <Icon size={17} className="mt-0.5 flex-none" />
+          <div className="min-w-0 flex-1">
+            <div className="font-medium">{t(guidance.title)}</div>
+            <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {card && <ConnectHelper failure={connectFailure} guidance={guidance} card={card} />}
 

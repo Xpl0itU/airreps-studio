@@ -10,10 +10,12 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.bleRare": "在这台设备上，这些耳机很少能通过低功耗蓝牙 (BLE) 连上。其他方法都不行时再试。",
   "connect2.iosWhatWorks": "在 iPhone 或 iPad 上可以更改设置和声音。固件更新需要电脑或安卓手机。",
   "connect2.firefoxNew":
-    "Studio 尚未在 Firefox 上测试过，它的列表里可能没有你的耳机。Chrome 或 Edge 更稳妥，更新固件时尤其如此。",
+    "Studio 尚未在 Firefox 上测试过。Firefox 会先要求你添加网站权限，而且它的列表里可能没有你的耳机。Chrome 或 Edge 更稳妥，更新固件时尤其如此。",
   "connect2.firefoxTooOld":
     "当前 Firefox 无法为 Studio 列出蓝牙耳机。请使用 Chrome 或 Edge 打开 Studio 进行连接。声音和固件页面在任何浏览器中都能打开。",
   "connect2.bridgeRunning": "已就绪。蓝牙桥接正在这台 Mac 上运行。",
+  "connect2.headsetOnTitle": "打开头戴耳机",
+  "connect2.headsetOnBody": "连接时请保持开机，并放在这台设备旁边。",
   "connect2.bridgeWillAsk":
     "浏览器可能会询问是否允许此页面访问本设备上的其他应用。请点击“允许”，Studio 才能连接这台 Mac 上的蓝牙桥接。",
 
@@ -41,6 +43,9 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.lostHeadset": "请确认头戴耳机已开机并在你身边，然后重新连接。",
   "connect2.lostIos": "请把左右耳机都放入充电盒并打开盒盖，然后重新连接。",
   "connect2.lostDemo": "演示已结束。",
+  "connect2.iosWorkedTitle": "试了几次后连上了",
+  "connect2.iosWorkedBody": "这次你做了什么不同的操作？你的回答能帮到其他 iPhone 用户。",
+  "connect2.iosWorkedTell": "告诉我们",
   "connect2.reconnecting": "正在重新连接",
   "connect2.reconnectingTo": "连接已断开。Studio 正在尝试重新连接 {name}。",
   "connect2.stop": "停止",
@@ -113,6 +118,9 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.droppedOtherDevice": "可能有另一部手机或电脑在抢占耳机。请暂时关闭它的蓝牙，然后重试。",
   "connect2.droppedCharge": "电量过低可能会导致断开。请给耳机充电十分钟后再试。",
 
+  "connect2.awayTitle": "你的耳机没有连接到这台设备",
+  "connect2.awaySummary": "它们可能在充电盒里，或连接着其他手机或电脑。耳机上没有任何改动。",
+
   "connect2.iosNoListTitle": "Bluefy 没有打开列表",
   "connect2.iosNoListSummary": "它立即结束了搜索，因此没有设备可选。这不是耳机的问题。",
   "connect2.iosRefusedTitle": "Bluefy 拒绝了连接",
@@ -123,6 +131,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosRestartBluefy": "彻底关闭 Bluefy，重新打开后回到此页面。",
 
   "connect2.bridgeMissingTitle": "蓝牙桥接尚未运行",
+  "connect2.bridgeFoundTitle": "蓝牙桥接已在运行",
+  "connect2.bridgeFoundSummary": "请确认耳机已连接到这台 Mac，然后通过桥接连接。",
   "connect2.bridgeBlockedTitle": "浏览器阻止了与蓝牙桥接的连接",
   "connect2.bridgeBlockedSummary": "此页面无权访问这台 Mac 上的其他应用，因此 Studio 无法判断蓝牙桥接是否在运行。",
   "connect2.bridgeBlockedStep1": "点击地址左侧的图标，打开网站设置。",
@@ -153,5 +163,6 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.errBleConnect": "BLE 连接失败：{error}",
   "connect2.errBleNoService": "你选择的设备没有 Studio 认识的控制服务：{error}",
   "connect2.errBleWrite": "BLE 没有接受数据（代码 {code}）。请关闭其他使用耳机的应用，然后重新连接。",
+  "connect2.errBattery": "Studio 无法读取电量",
   "connect2.errOtherFamily": "此设置需要{family}耳机。",
 };

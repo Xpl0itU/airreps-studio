@@ -52,6 +52,8 @@ export interface OpenHooks {
 /** How far an attempt got. Filled in along the way, so it also explains a failure. */
 export interface OpenTrace {
   linkOpened: boolean;
+  /** Bluetooth LE: when the earbuds were picked, in `performance.now()` time. */
+  pickedAt?: number;
   serialEntry?: SerialEntry;
   echo?: boolean;
 }
@@ -293,6 +295,7 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
         device: req.device,
         signal: hooks.signal,
         onPicked: (device) => {
+          trace.pickedAt = performance.now();
           hooks.onStage("opening");
           hooks.onBlePicked(device);
         },

@@ -431,6 +431,19 @@ describe("connect failures carry their reason", () => {
     expect(classifyConnectError(stalled)).toBe("ble-connect");
   });
 
+  it("does not blame a device that went away before it could answer", async () => {
+    const device = bleDevice({
+      getPrimaryService: async () => {
+        device.gatt.connected = false;
+        throw new DOMException("GATT Server is disconnected.", "NetworkError");
+      },
+    });
+    vi.stubGlobal("navigator", { ...IPHONE_BLUEFY, bluetooth: { requestDevice: async () => device } });
+    const gone = await failure(() => WebBluetoothRaceTransport.connect());
+    expect(classifyConnectError(gone)).toBe("ble-connect");
+    expect((gone as Error).message).toContain("disconnected during setup");
+  });
+
   it("reports a serial port that will not open, with the macOS cause only on a Mac", async () => {
     const serial = {
       requestPort: async () => ({
@@ -609,6 +622,18 @@ describe("the way back to allowed earbuds", () => {
     expect(transport.serviceId).toBe(AIROHA_RACE_SPP_UUID);
     expect(requestPort).not.toHaveBeenCalled();
     await transport.close();
+  });
+
+  it("says when the earbuds are somewhere else, instead of blaming the port", async () => {
+    const port = new DemoSerialPort(AIROHA_RACE_SPP_UUID, null);
+    allow(port);
+    port.open = async () => {
+      throw new DOMException("Failed to open serial port.", "NetworkError");
+    };
+    const open = async () => (await findSerialWay(AIROHA_RACE_SPP_UUID))!.open();
+    expect(classifyConnectError(await failure(open))).toBe("port-open");
+    port.connected = false;
+    expect(classifyConnectError(await failure(open))).toBe("earbuds-away");
   });
 
   it("shows the list instead when it is not clear which earbuds are meant", async () => {

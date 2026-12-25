@@ -71,6 +71,15 @@ const WIDEN: MessageKey = "connect.filteredMissed";
 export const BRIDGE_STEP: MessageKey = "connect.bridgeTitle";
 export const VERDICT_SEEN: MessageKey = "connect2.unlikelyTitle";
 
+/** After these the browser's list is needed, also for earbuds it already allows. */
+const NEEDS_LIST: readonly MessageKey[] = [
+  "guide.pickEntry",
+  "guide.tryOtherEntry",
+  "guide.winRepair",
+  "guide.linuxRepair",
+  "guide.androidRepair",
+];
+
 /** The way that failed, once more. */
 function again(transport: ConnectTransport, actions: ConnectAction[]): ConnectAction {
   if (transport === "bridge") return "bridge";
@@ -80,7 +89,8 @@ function again(transport: ConnectTransport, actions: ConnectAction[]): ConnectAc
 
 /** What the button of a step does: its own way in, or the last try once more. */
 function actionFor(step: MessageKey, transport: ConnectTransport, actions: ConnectAction[]): ConnectAction {
-  return STEP_ACTION[step] ?? again(transport, actions);
+  const action = STEP_ACTION[step] ?? again(transport, actions);
+  return action === "serial" && actions.includes("known") && !NEEDS_LIST.includes(step) ? "known" : action;
 }
 
 function listWasOpen(reason: ConnectFailureReason): boolean {

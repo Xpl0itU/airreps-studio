@@ -8,10 +8,8 @@ import type { MessageKey } from "../i18n";
 import type { TextParams } from "../i18n/format";
 import { localAccess, noBridgeDevices, probeLocalBridge, type BridgeDeviceInfo, type LocalAccess } from "../lib/bridge";
 import {
-  classifyConnectError,
   detectHostEnv,
   isChooserDismissal,
-  pickerNeverShown,
   probeBluetoothAvailability,
   type BluetoothAvailability,
   type ConnectFailureReason,
@@ -36,6 +34,9 @@ import type { Chipset, ConnectTarget, DemoProfile, LogEntry, RestartNote, Sessio
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
 import { bestEntry, nextEntry } from "./bridgeEntries";
+import { failureReason } from "./failureReason";
+import { openReport } from "../report/store";
+import type { TabId } from "../navigation";
 import { clearJournal, describeJournal, noteAttempt, readJournal } from "./journal";
 import { readKnown, rememberKnown, type KnownEarbuds } from "./known";
 import { needsBridge, rememberMacRoute } from "./macRoute";
@@ -55,6 +56,8 @@ export interface ConnectFailure {
   serialEntry?: SerialEntry;
   /** Web Serial only: the list held nothing but TigerBuilder control channels. */
   serialTbOnly?: boolean;
+  /** Web Serial only: Studio went straight to earbuds the browser already allows. */
+  knownEntry?: boolean;
   /** Bridge only: another channel of the same earbuds that has not been tried. */
   bridgeOther?: string;
 }
@@ -92,6 +95,11 @@ type Plan =
 const ASK_TIMEOUT_MS = 60_000;
 /** Bluefy refuses its list again and again when it is asked in quick succession. */
 const REST_MS = 2_000;
+/** Who cancels a Bluetooth LE connection after this long did not change their mind: it failed. */
+const PATIENCE_MS = 15_000;
+
+/** Sections that show something else while no earbuds are connected. */
+const NEED_EARBUDS: readonly TabId[] = ["home", "controls", "identity"];
 
 class Cancelled extends Error {}
 
@@ -109,6 +117,22 @@ function describePlan(plan: Plan): string {
 }
 
 const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/**
+ * A drop empties the section somebody is in. This shows the message that takes its place, and
+ * returns the way back to where they were reading, for when the earbuds return.
+ */
+function leaveSection(tabRef: RefObject<TabId>): () => void {
+  const top = window.scrollY;
+  const place = window.location.search;
+  if (!NEED_EARBUDS.includes(tabRef.current)) return () => {};
+  const scroll = (to: number) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: to })));
+  scroll(0);
+  return () => {
+    if (window.location.search === place) scroll(top);
+  };
+}
 
 /**
  * The device chooser was closed without a choice. Chromium also uses `NotFoundError` when
@@ -132,6 +156,7 @@ export interface ConnectionHost {
   pushLog(entry: LogEntry): void;
   /** Forget what was in progress on a connection that is gone. */
   clearPending(): void;
+  tabRef: RefObject<TabId>;
   openStart(): void;
   guardLeaving(): void;
   isFotaLocked(): boolean;
@@ -142,7 +167,7 @@ export interface ConnectionHost {
 }
 
 export function useConnection(host: ConnectionHost) {
-  const { sessionRef, commitSession, tRef, toast, pushLog, clearPending, openStart } = host;
+  const { sessionRef, commitSession, tRef, toast, pushLog, clearPending, tabRef, openStart } = host;
   const { guardLeaving, isFotaLocked, fotaUnlockedAt, restartingRef, expectRestart } = host;
   const [support] = useState<WebSerialSupport>(checkWebSerialSupport);
   const [bleSupport] = useState<WebSerialSupport>(checkWebBluetoothSupport);
@@ -150,6 +175,8 @@ export function useConnection(host: ConnectionHost) {
   const isMacOs = env.os === "macos";
   const [bleAvailability, setBleAvailability] = useState<BluetoothAvailability>("unknown");
   const [connectFailure, setConnectFailure] = useState<ConnectFailure | null>(null);
+  const failureRef = useRef(connectFailure);
+  failureRef.current = connectFailure;
   const [connecting, setConnecting] = useState<ConnectTarget | "demo" | null>(null);
   const [connectStage, setConnectStage] = useState<ConnectStage | null>(null);
   const [connectPaused, setConnectPaused] = useState(false);
@@ -169,8 +196,8 @@ export function useConnection(host: ConnectionHost) {
   const wayBack = useRef<Plan | null>(null);
   /** The Bluetooth LE device picked last, also when connecting to it failed. */
   const pickedBle = useRef<BleDevice | null>(null);
-  /** Bluefy ran into Studio's limit since the page was loaded. */
-  const timedOutHere = useRef(false);
+  /** A Bluetooth LE connection was given up before it answered, since the page was loaded. */
+  const gaveUpHere = useRef(false);
   /** The Bridge's last list, and which of its entries were tried since. */
   const bridgeSeen = useRef<{ devices: BridgeDeviceInfo[]; tried: string[] }>({ devices: [], tried: [] });
 
@@ -188,12 +215,16 @@ export function useConnection(host: ConnectionHost) {
   const explain = useCallback(
     (e: unknown, plan: Plan, trace: OpenTrace, ms: number) => {
       const cancelled = isUserCancel(e);
-      const os = env.os;
-      let reason = classifyConnectError(e, trace.linkOpened, os);
-      const noList = (cancelled || reason === "ble-nothing-found") && pickerNeverShown(ms, os);
       const timedOut = e instanceof BleTimeoutError;
+      const reason = failureReason(e, trace.linkOpened, {
+        os: env.os,
+        ms,
+        sincePickMs: trace.pickedAt === undefined ? null : performance.now() - trace.pickedAt,
+        gaveUpBefore: gaveUpHere.current,
+      });
+      const noList = reason === "ios-list-never-opened" || reason === "picker-not-shown";
+      if (timedOut) gaveUpHere.current = true;
       if (noList) {
-        reason = os === "ios" ? "ios-list-never-opened" : "picker-not-shown";
         void probeBluetoothAvailability().then((bluetooth) =>
           reportLog.event(
             "connect.no-list",
@@ -207,9 +238,8 @@ export function useConnection(host: ConnectionHost) {
       } else {
         reportLog.error(`connect.${plan.kind}`, `${messageOf(e)} (after ${ms} ms)`);
       }
-      if (timedOut) timedOutHere.current = true;
-      else if (os === "ios" && reason === "ble-connect" && timedOutHere.current) reason = "ble-refused";
       const tbOnly = plan.kind === "webserial" && plan.tbOnly === true;
+      const knownEntry = plan.kind === "webserial" && plan.way !== undefined;
       if (plan.kind !== "demo") {
         noteAttempt({
           transport: plan.kind,
@@ -222,7 +252,7 @@ export function useConnection(host: ConnectionHost) {
         });
         reportLog.event("connect.so-far", describeJournal(readJournal()));
       }
-      if (isMacOs && plan.kind === "webserial" && needsBridge(reason)) rememberMacRoute("bridge");
+      if (isMacOs && plan.kind === "webserial" && needsBridge(reason, knownEntry)) rememberMacRoute("bridge");
       const other = plan.kind === "bridge" ? nextEntry(bridgeSeen.current.devices, bridgeSeen.current.tried) : null;
       setConnectFailure({
         transport: plan.kind,
@@ -236,6 +266,7 @@ export function useConnection(host: ConnectionHost) {
         ...(plan.kind === "webbluetooth" && !plan.device ? { bleScan: plan.scan } : {}),
         ...(trace.serialEntry ? { serialEntry: trace.serialEntry } : {}),
         ...(tbOnly ? { serialTbOnly: true } : {}),
+        ...(knownEntry ? { knownEntry } : {}),
         ...(other ? { bridgeOther: other.id } : {}),
       });
     },
@@ -250,6 +281,7 @@ export function useConnection(host: ConnectionHost) {
         if (quiet || !running.current.quiet) return false;
         running.current.abort.abort();
       }
+      const before = failureRef.current;
       if (!quiet) {
         stopRetrying.current?.();
         setConnectFailure(null);
@@ -342,23 +374,47 @@ export function useConnection(host: ConnectionHost) {
         expectRestart(null);
         const ms = Math.round(performance.now() - startedAt);
         reportLog.event("connect.ok", `${next.chipset} via ${next.kind} after ${ms} ms`);
-        if (readJournal().attempts.length > 0) {
-          reportLog.event("connect.worked-after", describeJournal(readJournal()));
+        const story = readJournal().attempts.length > 0 ? describeJournal(readJournal()) : null;
+        if (story) {
+          reportLog.event("connect.worked-after", story);
           clearJournal();
         }
-        toast({
-          tone: "success",
-          title: tRef.current(
-            plan.kind === "demo" ? "connect2.toastDemo" : quiet ? "connect2.toastBack" : "connect2.toastConnected",
-            { name },
-          ),
-          body: next.info.firmwareVersion ?? undefined,
-        });
+        const t = tRef.current;
+        if (story && env.os === "ios") {
+          // Nobody knows yet what helps on an iPhone (#60), and whoever got in has no reason to write.
+          toast({
+            tone: "success",
+            title: t("connect2.iosWorkedTitle"),
+            body: t("connect2.iosWorkedBody"),
+            action: {
+              label: t("connect2.iosWorkedTell"),
+              run: () => openReport({ source: "connect-worked", category: "connect", message: `Connected after: ${story}` }),
+            },
+          });
+        } else if (tabRef.current !== "home") {
+          // On Home the earbuds themselves appear, which says it better.
+          toast({
+            tone: "success",
+            title: t(
+              plan.kind === "demo" ? "connect2.toastDemo" : quiet ? "connect2.toastBack" : "connect2.toastConnected",
+              { name },
+            ),
+          });
+        }
         return true;
       } catch (e) {
         const ms = Math.round(performance.now() - startedAt);
         if (e instanceof Cancelled || signal.aborted) {
           reportLog.event(quiet ? "reconnect.stopped" : "connect.cancelled", `${plan.kind}: stopped after ${ms} ms`);
+          const waited = trace.pickedAt === undefined ? 0 : performance.now() - trace.pickedAt;
+          if (trace.pickedAt !== undefined) gaveUpHere.current = true;
+          if (quiet) return false;
+          if (waited < PATIENCE_MS) setConnectFailure(before);
+          else {
+            const seconds = Math.round(waited / 1000);
+            const log = `Cancelled by the owner ${seconds} s after picking the earbuds, still waiting for an answer.`;
+            explain(new BleTimeoutError("ble-connect", "connect2.errBleTimeout", { seconds }, log), plan, trace, ms);
+          }
         } else if (quiet) {
           reportLog.event("reconnect.failed", `${messageOf(e)} (after ${ms} ms)`);
         } else {
@@ -377,7 +433,10 @@ export function useConnection(host: ConnectionHost) {
         outer?.removeEventListener("abort", stop);
       }
     },
-    [commitSession, expectRestart, explain, guardLeaving, isMacOs, pickBridgeEntry, pushLog, sessionRef, tRef, toast],
+    [
+      commitSession, env.os, expectRestart, explain, guardLeaving, isMacOs, pickBridgeEntry, pushLog, sessionRef,
+      tabRef, tRef, toast,
+    ],
   );
 
   const reconnectLast = useCallback(async (): Promise<boolean> => {
@@ -399,6 +458,7 @@ export function useConnection(host: ConnectionHost) {
   /** The link of the current session is gone, and nobody asked for it. */
   const onDrop = (lost: Session) => {
     reportLog.event("disconnect", "link dropped");
+    const back = leaveSection(tabRef);
     commitSession(null);
     clearPending();
     // A restart at the end of an update is not a fault: Firmware shows what comes next.
@@ -429,6 +489,7 @@ export function useConnection(host: ConnectionHost) {
           stopRetrying.current = null;
           setReconnecting(null);
           reportLog.event("reconnect.end", result);
+          if (result === "connected") back();
         },
       });
       return;
@@ -445,7 +506,8 @@ export function useConnection(host: ConnectionHost) {
               ? "connect2.lostIos"
               : "connect2.lostEarbuds",
       ),
-      action: demo
+      // During an update the firmware engine decides what happens to the earbuds next.
+      action: demo || isFotaLocked()
         ? undefined
         : {
             label: t("connect2.connectAgain"),
