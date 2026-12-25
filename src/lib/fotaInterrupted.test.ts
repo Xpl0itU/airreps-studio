@@ -189,7 +189,8 @@ describe("interrupted updates on simulated flash", () => {
     // A first attempt that fails its check is reported, not repeated on its own.
     const other = simPackage(0x20000, 24);
     const failed = await attempt("pair", buds, [other, other], { failIntegrityChecks: 1 });
-    expect(failed.error).toMatch(/^flash\.checkFailed\.second/);
+    // The copy is the same as the file, so another try with this build would end here again.
+    expect(failed.error).toMatch(/^flash\.buildRefused/);
     expect(failed.link.committed).toEqual([]);
   });
 

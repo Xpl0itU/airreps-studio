@@ -7,9 +7,10 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.start.noteIos": "在 iPhone 上可以尝试修改设置和声音。升级需要电脑或安卓手机。",
   "help.goal.pair": "iPhone 配对不上耳机",
   "help.goal.pairSub": "看看你的耳机有没有修复方法",
+  "help.goal.popupSub": "打开它，或看看是否需要更新固件",
   "help.goal.sound": "让声音更好听",
   "help.goal.soundSub": "用现成的音效，或自己调",
-  "help.goal.taps": "修改按压和触控的功能",
+  "help.goal.taps": "修改轻点和按压的功能",
   "help.goal.tapsSub": "按压、长按和滑动，左右分开设置",
   "help.goal.update": "升级耳机",
   "help.goal.updateSub": "看看哪些固件适合你的耳机",
@@ -18,8 +19,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   // 等待连接时的提示
   "help.note.pair": "请连接耳机，Studio 会告诉你有没有适合它的修复。",
+  "help.note.popup": "请连接耳机，Studio 会直接打开弹窗开关。",
   "help.note.sound": "请连接耳机，Studio 会直接打开“声音”页面。",
-  "help.note.taps": "请连接耳机，Studio 会直接打开触控设置。",
+  "help.note.taps": "请连接耳机，Studio 会直接打开轻点与按压设置。",
   "help.note.update": "请连接耳机，Studio 会显示适合它的升级。",
   "help.note.updateIos":
     "iPhone 和 iPad 无法给耳机升级。请在电脑上用 Chrome 或 Edge 打开本页，或在安卓手机上用 Chrome 打开。",
@@ -40,6 +42,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.land.builtInSounds": "选一个耳机自带的音效。这副耳机无法保存你自己的音效。",
   "help.land.taps": "先选一种按压方式，再选它要执行的功能。",
   "help.land.noTaps": "Studio 无法修改这副耳机的按压功能。这里是可以修改的设置。",
+  "help.land.noPopup": "这副耳机没有 iPhone 弹窗开关。",
   "help.land.update": "看看哪些适合你的耳机。在你确认之前不会安装任何东西。",
   "help.land.updateIos": "在这里可以先浏览。要安装升级，请在电脑或安卓手机上打开 Studio。",
   "help.land.broken": "从检查开始。它能帮你听出是真的坏了，还是只是设置问题。",
@@ -108,6 +111,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
     "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂家的耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
   "help.ios.startFresh": "如果配对不上，请重新来一遍",
   "help.ios.stillNot": "还是配对不上？告诉我们",
+  "help.ios.noPopup": "能配对，但不显示弹窗？",
   "help.ios.dependsMax": "AirPods Max 复刻耳机使用不同的主板，要靠版本号来区分。请点选你的版本号，或直接输入。",
   "help.ios.dependsHr": "HR 耳机使用不同的主板，连接后 Studio 会自动读取。如果你已经知道，请在这里点选。",
   "help.ios.dependsHrNumber": "HR 耳机使用不同的主板，而这个版本号看不出是哪一种。连接后 Studio 会读取主板型号。",
@@ -190,7 +194,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   "help.can.noise": "切换降噪和通透模式",
   "help.can.popup": "打开或关闭 iPhone 弹窗",
-  "help.can.gestures": "修改按压和触控的功能",
+  "help.can.gestures": "修改轻点和按压的功能",
   "help.can.eq": "用均衡器调整声音",
   "help.can.eqSome": "调整声音，部分固件只能使用现成的音效",
   "help.can.builtInSounds": "选择耳机自带的音效",
@@ -218,8 +222,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.p.hissA": "底噪往往来自通透模式。在悦虎 (TigerBuilder) 耳机上，你可以在“控制”里把通透强度降低 2 到 4 dB。",
   "help.p.update": "升级中断或失败",
   "help.p.updateA": "重新连接，再次开始同一个升级。对于悦虎 (TigerBuilder) 和 HR 耳机，Studio 会从中断的地方继续。",
+  "help.p.updateIosA": "iPhone 或 iPad 无法安装更新。请在电脑或安卓手机上打开 Studio，重新连接，再次开始同一个升级。对于悦虎 (TigerBuilder) 和 HR 耳机，Studio 会从中断的地方继续。",
   "help.p.popup": "iPhone 弹窗不出现",
-  "help.p.popupA": "连接耳机，在“控制”里看看 iPhone 弹窗是否已打开。有些耳机需要升级后才能恢复弹窗。",
+  "help.p.popupA": "请先在“控制”里看看 iPhone 弹窗是否已打开。有些耳机需要更新后才能恢复弹窗。如果已打开，请把两只耳机放进合上的充电盒约 10 秒，然后在已解锁且开启蓝牙的 iPhone 旁边打开。如果这部 iPhone 已经认识它们，请先在蓝牙设置中选择“忽略此设备”。还是没有？有些耳机始终不显示弹窗，其他功能不受影响。",
   "help.p.other": "其他问题",
   "help.p.otherA": "告诉我们发生了什么。反馈会自动附带技术信息，并隐藏你的序列号。",
 
@@ -233,7 +238,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.android": "一定要有安卓手机吗？",
   "help.q.androidA":
     "不需要。在 Windows、Mac 或 Linux 电脑上用 Chrome 或 Edge 就能完成所有操作。在 Mac 上，有些耳机需要一个小型辅助程序，Studio 会告诉你怎样启动它。安卓手机上的 Chrome 也支持大多数耳机，只是升级可能需要更长时间。",
-  "help.q.iphone": "只有 iPhone 能做什么？",
+  "help.q.iphone": "我只有 iPhone，能做什么？",
   "help.q.iphoneA":
     "用 App Store 里的 Bluefy 浏览器，你可以修改设置和声音。这项功能仍是实验性的，并非对每个人都有效。升级需要电脑或安卓手机。",
   "help.q.sound": "在哪里能找到好听的音效设置？",
@@ -242,6 +247,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.app": "我需要哪个 App？",
   "help.q.appA":
     "都不需要，Studio 直接在浏览器里运行。厂家也有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已经是最新版本时，指的只是厂家自己的版本。Studio 还收录了 AirReps 社区制作的固件。",
+  "help.q.appIosA": "在 iPhone 或 iPad 上需要 Bluefy，它是 App Store 里的一款免费浏览器。Safari 和 Chrome 在那里无法连接耳机。厂家也有自己的手机 App：悦虎 (TigerBuilder) 用 FlyCC，慧联 (Huilian) 用 StarFun，HR 用 BullSuper。这些 App 说已经是最新版本时，指的只是厂家自己的版本。Studio 还收录了 AirReps 社区制作的固件。",
   "help.q.stay": "换回手机使用时，我的设置还在吗？",
   "help.q.stayA": "在。设置和保存过的音效都存在耳机里，换到哪部手机都有效。只是试听的音效，耳机放回充电盒后就会消失。中科蓝讯 (Bluetrum) 耳机例外：重启后所有修改都会恢复原样。",
   "help.q.case": "怎样关闭充电盒的提示音？",

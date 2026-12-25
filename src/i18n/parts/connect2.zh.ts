@@ -48,6 +48,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosWorkedTell": "告诉我们",
   "connect2.reconnecting": "正在重新连接",
   "connect2.reconnectingTo": "连接已断开。Studio 正在尝试重新连接 {name}。",
+  "connect2.reconnectingHead": "正在重新连接 {name}",
   "connect2.gaveUp": "Studio 未能重新连接 {name}。请将左右耳机都从充电盒中取出，然后点击“重新连接”。",
   "connect2.gaveUpHeadset": "Studio 未能重新连接 {name}。请确认头戴耳机已开机并在你身边，然后点击“重新连接”。",
   "connect2.stop": "停止",
@@ -59,7 +60,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.next": "这一步已经做过",
   "connect2.previous": "上一步",
   "connect2.noPickTitle": "没有选择耳机",
-  "connect2.noPickBody": "耳机上没有任何改动。",
+  "connect2.nothingChanged": "耳机上没有任何改动。",
   "connect2.listAgain": "再次打开列表",
   "connect2.askListTitle": "列表里有你的耳机吗？",
   "connect2.askListBody": "请查找它们的蓝牙名称。你的回答决定接下来怎么做。",
@@ -117,13 +118,13 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.tRestartBluefy": "关闭并重新打开 Bluefy",
 
   "connect2.droppedTitle": "连接中断了",
-  "connect2.droppedSummary": "连接已打开，但在 Studio 读取完耳机之前就断开了。耳机未被做任何改动。",
+  "connect2.droppedSummary": "连接已打开，但在 Studio 读取完耳机之前就断开了。",
   "connect2.droppedAwake": "Studio 连接期间，请将耳机放在充电盒外并靠近这台设备。",
   "connect2.droppedOtherDevice": "可能有另一部手机或电脑在抢占耳机。请暂时关闭它的蓝牙，然后重试。",
   "connect2.droppedCharge": "电量过低可能会导致断开。请给耳机充电十分钟后再试。",
 
   "connect2.awayTitle": "你的耳机没有连接到这台设备",
-  "connect2.awaySummary": "它们可能在充电盒里，或连接着其他手机或电脑。耳机上没有任何改动。",
+  "connect2.awaySummary": "它们可能在充电盒里，或连接着其他手机或电脑。",
 
   "connect2.iosNoListTitle": "Bluefy 没有打开列表",
   "connect2.iosNoListSummary": "它立即结束了搜索，因此没有设备可选。这不是耳机的问题。",

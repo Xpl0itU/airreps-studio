@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useSession, type Session } from "../session";
 import { watchReturn } from "../lib/watchReturn";
 import { huilianSettingsPatch, type HuilianSettings } from "../lib/huilian";
-import { clearMarks } from "./marks";
+import { clearMarks, reported } from "./marks";
 
 /** What the earbuds say on their own: a press on the stem, a new battery level. */
 function useEarbudEvents() {
@@ -27,8 +27,10 @@ function useEarbudEvents() {
   useEffect(
     () =>
       hr?.onEvent((ev) => {
-        if (ev.type === "settings") patchHrSettings(ev.patch);
-        else {
+        if (ev.type === "settings") {
+          patchHrSettings(ev.patch);
+          reported(Object.keys(ev.patch));
+        } else {
           const { left, right, case: cup, charging } = ev.battery;
           patchHrInfo({
             batteryLeft: left,

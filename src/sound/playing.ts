@@ -19,18 +19,18 @@ export type Playing =
       temporary: boolean;
       /** The entry of the list on the earbuds that is chosen. */
       sound: EarbudSound | null;
-      /** Known for curves Studio sent; otherwise empty. */
-      name: string;
+      /** The curve as Studio sent it; null for one that was only read. */
+      sent: LiveCurve | null;
     }
   /** A sound style of the maker, of which only the number is known. */
   | { kind: "style"; id: number };
 
-const sent = ({ curve, name, kept }: LiveCurve, sound: EarbudSound | null = null): Playing => ({
+const playingLive = (live: LiveCurve, sound: EarbudSound | null = null): Playing => ({
   kind: "curve",
-  curve,
-  temporary: !kept && sound?.sig !== curve.sig,
+  curve: live.curve,
+  temporary: !live.kept && sound?.sig !== live.curve.sig,
   sound,
-  name,
+  sent: live,
 });
 
 export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): Playing {
@@ -39,27 +39,27 @@ export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): P
       const index = s.settings.eqPresetIndex;
       const sound = (Array.isArray(sounds) && sounds.find((x) => x.presetIndex === index)) || null;
       // A saved curve is judged by what the slot holds, as soon as that was read back.
-      if (live?.presetIndex === index && !(live.kept && sound?.sig)) return sent(live, sound);
+      if (live?.presetIndex === index && !(live.kept && sound?.sig)) return playingLive(live, sound);
       if (sounds === null || sounds === "reading" || (sound && sound.curve === undefined)) return { kind: "checking" };
       if (!sound) return { kind: "unknown" };
       const { curve: stored, sig } = sound;
       const curve = stored && sig ? { bands: stored.bands, coefs: stored.coefs, sig } : null;
-      return { kind: "curve", curve, temporary: false, sound, name: "" };
+      return { kind: "curve", curve, temporary: false, sound, sent: null };
     }
     case "huilian": {
       if (!huilian || huilian === "reading") return { kind: "checking" };
       const { presets, saved } = huilian;
       if (presets && presets.current !== HUILIAN_EQ_CUSTOM_ID) return { kind: "style", id: presets.current };
-      if (live && !(live.kept && saved)) return sent({ ...live, kept: live.kept || saved?.sig === live.curve.sig });
+      if (live && !(live.kept && saved)) return playingLive({ ...live, kept: live.kept || saved?.sig === live.curve.sig });
       // Without the list of styles nobody knows whether one of them plays instead.
       return saved && (presets || live)
-        ? { kind: "curve", curve: saved, temporary: false, sound: null, name: "" }
+        ? { kind: "curve", curve: saved, temporary: false, sound: null, sent: live?.curve.sig === saved.sig ? live : null }
         : { kind: "unknown" };
     }
     case "hr":
       return s.settings.eqPreset === null ? { kind: "unknown" } : { kind: "style", id: s.settings.eqPreset };
     case "bluetrum":
-      return live ? sent(live) : { kind: "unknown" };
+      return live ? playingLive(live) : { kind: "unknown" };
   }
 }
 

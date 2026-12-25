@@ -6,7 +6,7 @@
  * YFY 0x2100/0x0A settings-array response so non-YFY Airoha devices are never touched.
  */
 
-import { StudioError } from "./say";
+import { noReply, StudioError } from "./say";
 import {
   type PeerDestination,
   RACE_CMD,
@@ -1152,7 +1152,7 @@ export class YfyDevice {
     await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();
     if (!refreshed) {
-      throw new Error("Could not read back updated settings from earbuds.");
+      throw noReply("Could not read back updated settings from earbuds.");
     }
     return refreshed;
   }
@@ -1188,7 +1188,7 @@ export class YfyDevice {
       }
       const finalRead = await this.readSettings();
       if (!finalRead) {
-        throw new Error("Could not read back updated settings from earbuds.");
+        throw noReply("Could not read back updated settings from earbuds.");
       }
       return pushedMode === mode ? { ...finalRead, ancMode: mode } : finalRead;
     } finally {
@@ -1267,7 +1267,7 @@ export class YfyDevice {
     if (!current) {
       current = await this.readSettings();
       if (!current) {
-        throw new Error("Could not read back updated settings from earbuds.");
+        throw noReply("Could not read back updated settings from earbuds.");
       }
     }
     if (current.headTracking !== mode) return current;

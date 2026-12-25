@@ -603,14 +603,17 @@ describe("Huilian (StarFun) extended features", () => {
       if (hex.startsWith("c087") && sent.filter((h) => h === hex).length === 1) return;
       return write(data);
     };
+    const writes = () => sent.filter((h) => h.startsWith("c08"));
+    transport.setState(0x77, new Uint8Array([1]));
+    transport.setState(0x75, new Uint8Array([0]));
     await client.setLoudSoundReduction(false);
-    expect(sent).toEqual(["c0870100", "c0870100"]);
+    expect(writes()).toEqual(["c0870100", "c0870100"]);
 
     // Still silent after that: say so, and do not keep writing.
     sent.length = 0;
     transport.silentCommands.add(0x85);
     await expect(client.setPersonalizedVolume(true)).rejects.toThrow("Timeout waiting for Huilian");
-    expect(sent).toEqual(["c0850101", "c0850101"]);
+    expect(writes()).toEqual(["c0850101", "c0850101"]);
     await client.close();
   }, 15_000);
 

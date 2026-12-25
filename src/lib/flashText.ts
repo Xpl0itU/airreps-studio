@@ -1,6 +1,6 @@
 import type { MessageKey } from "../i18n/en";
 import type { TextParams } from "../i18n/format";
-import { type Said, StudioError, say } from "./say";
+import { type Said, StudioError, say, textKey } from "./say";
 
 /**
  * The firmware engines speak to two readers. The owner gets a plain sentence in their own
@@ -28,6 +28,15 @@ export class FlashError extends StudioError {
     this.message = withDetail(this.message, detail);
   }
 }
+
+/**
+ * The errors whose text says to reconnect and send the update again. A connection that still
+ * looks open leads nowhere then, so the screen offers a new one first.
+ */
+const NEEDS_NEW_LINK =
+  /^flash\.(noAnswer|refused|checkFailed|badReply|commit\.refused|hl\.partway|hl\.checkFailed)\.|^flash\.(linkDropped|notReady|swapped|unsure|sideUnknown|sideChanged)$|^flash\.commit\.(notSent|notPassedOn|oneOnly|oneUnknown|refusedOne)$|^flash\.hl\.(noUpdateReply|layoutUnreadable)$|^flash\.bt\.(damaged|partnerLost|paused|stopped|cancelled|linkDropped|noAnswer)$/;
+
+export const asksToReconnect = (error: unknown): boolean => NEEDS_NEW_LINK.test(textKey(error) ?? "");
 
 /** Why something is refused before it starts: `reason` for the log, `text` for the screen. */
 export interface Refusal {

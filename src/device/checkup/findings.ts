@@ -68,7 +68,7 @@ const SETTING_VIEW: Partial<Record<FindingId, { name: MessageKey; was: MessageKe
   "noise-off": { name: "check.t.noiseMode", was: "check.v.off", now: "check.v.on" },
   "tap-off": { name: "check.t.tapSetting", was: "check.v.offWhere", now: "check.v.playPause" },
   "press-low": { name: "check.t.press", was: "check.v.lowWhere", now: "check.v.normal" },
-  "in-ear": { name: "check.t.inEar", was: "check.v.on", now: "check.v.off" },
+  "in-ear": { name: "controls.inEarDetection", was: "check.v.on", now: "check.v.off" },
   talking: { name: "check.t.talking", was: "check.v.on", now: "check.v.off" },
 };
 

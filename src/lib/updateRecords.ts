@@ -7,7 +7,9 @@
 export const IDENTITY_KEY = "studio.identityBeforeUpdate";
 export const SETTINGS_KEY = "studio.settingsBeforeUpdate";
 export const HR_KEY = "airreps.hrOtaRecovery.v2";
-const KEYS = [IDENTITY_KEY, SETTINGS_KEY, HR_KEY];
+/** What Studio 1 stored for HR earbuds. `hrFota.ts` moves it over on the first look. */
+export const HR_KEY_V1 = "airreps.hrOtaRecovery.v1";
+const KEYS = [IDENTITY_KEY, SETTINGS_KEY, HR_KEY, HR_KEY_V1];
 
 /** Whether an update has left something to compare the earbuds with. */
 export function hasUpdateRecords(): boolean {

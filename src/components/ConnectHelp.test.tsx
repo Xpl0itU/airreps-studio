@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
+import { beginRun, clearRun, currentRun, type RunFailure, type RunStart } from "../firmware/run";
 import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
@@ -80,10 +81,34 @@ function renderPanel(nav: object) {
   );
 }
 
+const UPDATE: RunStart = {
+  family: "huilian",
+  build: { name: "own.up", entryId: null, sha256: "aa", soundsOnly: false, newSounds: false, tester: false },
+  device: { modelId: "m", modelName: "Pro", image: "", units: "one-by-one", versionBefore: "1" },
+  link: { kind: "webserial", demoProfile: null, sessionId: 1 },
+};
+const BROKEN_OFF: RunFailure = { error: new Error("x"), stopped: false, aftermath: "partly-written", canContinue: false };
+
 describe("connect failure guidance", () => {
   afterEach(() => {
+    if (currentRun()?.phase === "writing") beginRun(UPDATE).fail(BROKEN_OFF);
+    clearRun();
     clearJournal();
     vi.unstubAllGlobals();
+  });
+
+  it("does not say that nothing was changed while an update is unfinished", () => {
+    const untouched = /nothing (was|on them was) changed/i;
+    const failures = (["port-open", "handshake", "earbuds-away", "link-dropped", "picker-dismissed", "picker-not-shown"] as const).map(
+      (reason): ConnectFailure => ({ transport: "webserial", reason, detail: "" }),
+    );
+    const said = () => failures.filter((f) => untouched.test(renderFailure(NAV.windows, f)));
+    expect(said().length).toBeGreaterThan(3);
+    const sent = beginRun(UPDATE);
+    sent.finish({ expected: "2", restartConfirmed: true, settings: { kept: false, snapshot: null } });
+    expect(said()).toEqual([]);
+    beginRun(UPDATE).fail(BROKEN_OFF);
+    expect(said()).toEqual([]);
   });
 
   it("takes a Mac from a failed serial connect straight to the Bridge steps", () => {
@@ -294,6 +319,13 @@ describe("filtered Bluetooth list fallback", () => {
     });
     expect(html).not.toContain("Show all devices");
     expect(html).toContain("Try again");
+  });
+
+  it("has two different buttons for the same earbuds and for the list", () => {
+    const html = renderFailure(NAV.iphoneBluefy, { transport: "webbluetooth", reason: "ble-connect", detail: "" });
+    const tips = html.slice(html.indexOf("All tips"));
+    expect(tips.match(/Try again/g)).toHaveLength(1);
+    expect(tips).toContain("Open the list again");
   });
 
   it("shows the iPhone checklist tiles instead of repeating them as text steps", () => {

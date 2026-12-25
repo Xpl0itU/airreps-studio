@@ -117,6 +117,35 @@ describe("what the page says about the curve", () => {
     await close();
   });
 
+  it.each(["Try on earbuds", "Save to slot 1"])("gives the earbuds their own sound back with Undo after %s", async (send) => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "eq" });
+    const plays = (name: string) => page.getByRole("button", { name }).first().getAttribute("aria-pressed");
+    await card(page).getByText("Your earbuds play “Built-in 1” now.").waitFor();
+    await page.getByRole("button", { name: "Deep Bass" }).click();
+    await page.getByRole("button", { name: send }).click();
+    await expect.poll(() => state(page).textContent()).toMatch(/^(Trying it out|On your earbuds)$/);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect.poll(() => plays("Built-in 1")).toBe("true");
+    expect(await state(page).textContent()).not.toBe("Trying it out");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("goes back to the sound that was tried before with Undo", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
+    const title = () => card(page).getByRole("heading").first().textContent();
+    await card(page).getByText("Your earbuds play “Built-in 1” now.").waitFor();
+    await page.getByRole("button", { name: "Deep Bass" }).click();
+    await page.getByRole("button", { name: "Try on earbuds" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("Trying it out");
+    await page.getByRole("button", { name: "Vocal Clarity" }).click();
+    await expect.poll(() => state(page).textContent()).toBe("Trying it out");
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect.poll(title).toBe("Deep Bass");
+    await expect.poll(() => state(page).textContent()).toBe("Trying it out");
+    await close();
+  });
+
   it("starts fresh when the curve kept in the browser is damaged", async () => {
     const { page, errors, close } = await openStudio({
       tab: "eq",
@@ -176,6 +205,37 @@ describe("the bar with Try and Save", () => {
     await page.getByRole("button", { name: "Choose a slot" }).tap();
     await page.getByRole("menuitem", { name: "Slot 3: Empty" }).tap({ timeout: 2000 });
     await page.getByRole("button", { name: "Play slot 3: Balanced" }).waitFor();
+    await close();
+  });
+
+  it("has one colour again after a tap", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq", width: 390, height: 844, touch: true });
+    const save = page.getByRole("button", { name: "Save to slot 1" });
+    await save.tap();
+    await page.getByText("“Balanced” is saved in slot 1").waitFor();
+    const colours = () => page.locator(".action-bar .btn-primary").evaluateAll((all) => new Set(all.map((el) => getComputedStyle(el).backgroundColor)).size);
+    await expect.poll(colours).toBe(1);
+    await close();
+  });
+
+  it("covers no slider in a low window", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq", width: 1280, height: 720 });
+    const dock = page.locator(".action-dock");
+    await dock.waitFor();
+    const { bottom, top } = await dock.evaluate((el) => el.getBoundingClientRect());
+    expect(Math.round(bottom)).toBeGreaterThanOrEqual(720);
+    for (const name of ["Bass", "Voices", "Treble"]) {
+      const slider = (await page.getByRole("slider", { name, exact: true }).boundingBox())!;
+      expect(slider.y + slider.height, name).toBeLessThanOrEqual(top);
+    }
+    await tenBands(page);
+    const knobs = page.locator("[role=slider][aria-orientation=vertical]");
+    const middles = await knobs.evaluateAll((all) => all.map((el) => {
+      const { top, height } = el.getBoundingClientRect();
+      return top + height / 2;
+    }));
+    // At 0 dB a knob is in the middle.
+    expect(Math.max(...middles)).toBeLessThan((await dock.boundingBox())!.y);
     await close();
   });
 

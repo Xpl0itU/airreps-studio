@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Segmented, Subpage, type SegOption } from "../components/ui";
 import { FirmwareDumper } from "../device/lab/FirmwareDumper";
 import { NvkeyInspector } from "../device/lab/NvkeyInspector";
-import { PacketConsole } from "../device/lab/PacketConsole";
+import { PacketConsole, usePacketView } from "../device/lab/PacketConsole";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { useMediaQuery } from "../useMediaQuery";
@@ -16,6 +16,7 @@ export function LabTab() {
   const { t } = useI18n();
   const wide = useMediaQuery("(min-width: 1024px)");
   const [tool, setTool] = useState<Tool>("firmware");
+  const packets = usePacketView();
   const tools: SegOption<Tool>[] = [
     { value: "firmware", label: t("lab.tool.firmware") },
     { value: "values", label: t("lab.tool.values") },
@@ -39,8 +40,8 @@ export function LabTab() {
           <NvkeyInspector />
         </div>
       </div>
-      {/* It has nothing to lose, and starts at the newest packet when it appears. */}
-      {(wide || tool === "packets") && <PacketConsole />}
+      {/* Removed while hidden, so that it starts at the newest packet when it appears. */}
+      {(wide || tool === "packets") && <PacketConsole view={packets} />}
     </Subpage>
   );
 }

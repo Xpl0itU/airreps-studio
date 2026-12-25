@@ -144,6 +144,20 @@ describe("i18n dictionary & helpers", () => {
     }
   });
 
+  it("has one Chinese word for the case, and one way to speak to the owner", () => {
+    const zh = Object.entries(MESSAGES.zh);
+    // People search with the other word.
+    expect(zh.filter(([k, text]) => /充电仓|仓[外内]/.test(text) && !k.startsWith("controls2.find."))).toEqual([]);
+    expect(zh.filter(([, text]) => text.includes("您"))).toEqual([]);
+  });
+
+  it("asks for consent to the risk in Chinese as plainly as in English", () => {
+    for (const key of ["firmware.ackText", "hrFota.ackBody"] as const) {
+      expect(MESSAGES.en[key]).toContain("at my own risk");
+      expect(MESSAGES.zh[key]).toContain("风险由我自行承担");
+    }
+  });
+
   it("uses idiomatic Simplified Chinese AirReps terminology", () => {
     expect(MESSAGES.zh["chipset.tigerbuilder"]).toBe("悦虎 (TigerBuilder)");
     expect(MESSAGES.zh["chipset.huilian"]).toBe("慧联 (Huilian)");
@@ -152,7 +166,7 @@ describe("i18n dictionary & helpers", () => {
     expect(MESSAGES.zh["controls.adaptive"]).toBe("自适应音频");
     expect(MESSAGES.zh["controls.ancOff"]).toBe("关闭");
     expect(MESSAGES.zh["controls.popupTitle"]).toBe("iPhone 弹窗");
-    expect(MESSAGES.zh["controls.caseChime"]).toBe("充电仓提示音");
+    expect(MESSAGES.zh["controls.caseChime"]).toBe("充电盒提示音");
     expect(MESSAGES.zh["controls.inEarDetection"]).toBe("摘下时暂停");
     expect(MESSAGES.zh["controls.multipoint"]).toBe("同时连接两台设备");
     expect(MESSAGES.zh["fw.ready.install"]).toBe("立即安装");

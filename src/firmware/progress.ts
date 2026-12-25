@@ -24,6 +24,8 @@ export function airohaProgress(p: FotaProgress): RunProgress {
     percent: p.percent,
     bud: p.bud,
     ...(p.stage === "program" ? { done: p.pagesWritten, total: p.pagesTotal } : {}),
+    // Only what is written completely gets compared.
+    ...(p.stage === "integrity-check" ? { fill: 1 } : {}),
     report: p,
   };
 }

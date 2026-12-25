@@ -8,6 +8,7 @@ import { OTHER_SECTIONS, searchControls } from "../controls/search";
 import { settingToShow, showSetting } from "../controls/shown";
 import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from "../controls/types";
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
+import { canChime } from "../home/FindEarbuds";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { SETUPS_PAGE } from "../setups/entry";
@@ -255,7 +256,8 @@ export function ControlsTab() {
   if (!session) return null;
 
   // Whole pages before the single settings that match just as well.
-  const results = query.trim() ? searchControls<Found>([...pages, ...OTHER_SECTIONS, ...items], query, locale) : null;
+  const elsewhere = OTHER_SECTIONS.filter((s) => s.id !== "home" || canChime(session));
+  const results = query.trim() ? searchControls<Found>([...pages, ...elsewhere, ...items], query, locale) : null;
   const pick = (picked: Found) => {
     pressed.current = resultId(picked);
     if ("items" in picked) setTab("controls", picked.id);

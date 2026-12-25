@@ -128,7 +128,8 @@ function decodeV1(base64: string): SharedSound {
       row[3] !== 0,
     );
   });
-  return { name: cleanSoundName(n), bands: complete(bands), onTop: null, madeOn: null };
+  // Before 2.0 every curve took the place of the earbuds' own sound.
+  return { name: cleanSoundName(n), bands: complete(bands), onTop: false, madeOn: null };
 }
 
 /** The code in a link, a message around it, or the bare code. */

@@ -3,6 +3,7 @@ import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
+import { withGap } from "../util";
 import { longDate } from "./dates";
 import { pausedUpdateText } from "./pausedUpdate";
 import { clearRun, showRun, type FlashRun } from "./run";
@@ -48,7 +49,7 @@ export function PausedUpdate({ run }: { run: FlashRun }) {
           </div>
         </div>
       </div>
-      {tries > 0 && !connecting && <ConnectFailureNotice />}
+      {tries > 0 && !connecting && <ConnectFailureNotice duringUpdate />}
     </>
   );
 }
@@ -77,8 +78,8 @@ export function SecondEarbudNote({
             : t(left ? "fw.second.rightWaits" : "fw.second.leftWaits")}
         </div>
         <p className="mt-0.5 leading-relaxed">
-          {t(cutOff ? "fw.second.cutOffBody" : "fw.second.waitsBody", { name: note.name, date: longDate(note.at, locale) })}
-          {!note.entryId && ` ${t("fw.second.chooseFile", { file: note.fileName })}`}
+          {withGap(t(cutOff ? "fw.second.cutOffBody" : "fw.second.waitsBody", { name: note.name, date: longDate(note.at, locale) }))}
+          {!note.entryId && t("fw.second.chooseFile", { file: note.fileName })}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {onFinish && (

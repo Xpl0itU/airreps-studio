@@ -51,7 +51,12 @@ describe("the name of what plays", () => {
     await readEarbudSounds(after, "all");
     expect(title(after)).toBe("Evening");
     // Another app put something else in the slot, so the old name must not stay on it.
-    rememberSlot(after, 2, { ...pairMemory(after).slots[2]!, sig: "other" });
+    const kept = pairMemory(after).slots[2]!;
+    // A ready-made sound is named when it is shown, in the language of that moment.
+    rememberSlot(after, 2, { ...kept, name: "", origin: "vocal" });
+    expect(title(after)).toBe(MESSAGES.en["sound.preset.vocal"]);
+    expect(playingTitle((key) => MESSAGES.zh[key], "yfy", playingOn(after, earbudState(after)), pairMemory(after))).toBe(MESSAGES.zh["sound.preset.vocal"]);
+    rememberSlot(after, 2, { ...kept, sig: "other" });
     expect(title(after)).toBe(MESSAGES.en["sound.ownCurve"]);
   });
 
@@ -64,6 +69,19 @@ describe("the name of what plays", () => {
     expect(title()).toBe(MESSAGES.en["sound.hlStyle.0"]);
     await chooseHuilianStyle(session, HUILIAN_EQ_CUSTOM_ID);
     expect(title()).not.toBe(MESSAGES.en["sound.hlStyle.0"]);
+  });
+});
+
+describe("the owner's curve on Huilian earbuds", () => {
+  it("keeps its name after it was saved, and has none when it was only read", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const title = () => playingTitle(t, "huilian", playingOn(session, earbudState(session)), pairMemory(session as never));
+    const curve = sendable(session, earbudState(session), vocal, null);
+    await saveHuilian(session, { curve, name: "Evening", bands: vocal, base: null });
+    expect(title()).toBe("Evening");
+    setEarbudState(session, { live: null });
+    expect(title()).toBe(MESSAGES.en["sound.ownCurve"]);
   });
 });
 

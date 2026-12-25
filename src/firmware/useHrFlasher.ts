@@ -31,7 +31,7 @@ import { checkBullsuperOfficialOta, downloadOtaBinary, type BullsuperOtaCheckRes
 import { StudioError, textOf } from "../lib/say";
 import { useSession } from "../session";
 import { bringsNewSounds } from "./benefits";
-import { MIN_BATTERY, shortVersion } from "./builds";
+import { buildLabel, MIN_BATTERY } from "./builds";
 import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
@@ -369,7 +369,7 @@ export function useHrFlasher() {
     batteryOk && boardOk;
   const canInstall = allOk && ack;
 
-  const name = catalogEntry ? shortVersion(catalogEntry.version) : (activeBins[0]?.file.name ?? "");
+  const name = catalogEntry ? buildLabel(catalogEntry) : (activeBins[0]?.file.name ?? "");
 
   const install = async () => {
     if (!allOk || !ack || !raceClient || !raceProbe) return;

@@ -39,6 +39,7 @@
  */
 
 import { type ByteTransport, toHex } from "./race";
+import { DetailedError, isNoReply, noReply } from "./say";
 
 export const HR_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
 export const HR_SERIAL_MAX_LEN = 20;
@@ -479,7 +480,7 @@ export class HrClient {
         const timer = setTimeout(() => {
           const idx = this.waiters.indexOf(entry);
           if (idx >= 0) this.waiters.splice(idx, 1);
-          reject(new Error(`HR AT command "${cmd}" timed out`));
+          reject(noReply(`HR AT command "${cmd}" timed out`));
         }, timeoutMs);
         entry = {
           match: (line) => line.includes(expectedPrefix),
@@ -667,7 +668,7 @@ export class HrClient {
   ): Promise<Partial<HrSettings> | null> {
     let raw = await this.safeQuery(`AT+${key}=${value}`, `${key}=`, 500);
     if (raw === null && readable) raw = await this.safeQuery(`AT+${key}`, `${key}=`, 800);
-    if (raw === null && !this.transport.connected) throw new Error("Bluetooth SPP disconnected");
+    if (raw === null && !this.transport.connected) throw new DetailedError("Bluetooth SPP disconnected", "connect2.errLinkLost");
     return raw === null ? null : hrSettingFromLine(key, raw);
   }
 
@@ -678,17 +679,18 @@ export class HrClient {
   async refreshBattery(): Promise<HrBatteryState> {
     const line = await this.sendAt("AT+CC", "CC=", 1500);
     if (!line) {
-      throw new Error("Earbuds did not answer battery check (AT+CC).");
+      throw noReply("Earbuds did not answer battery check (AT+CC).");
     }
     const idx = line.indexOf("CC=");
     const raw = idx >= 0 ? line.slice(idx + 3).trim() : "";
     if (!raw) {
-      throw new Error("Earbuds returned an empty battery reading (AT+CC).");
+      throw noReply("Earbuds returned an empty battery reading (AT+CC).");
     }
     return parseHrBattery(raw);
   }
 
-  async setSerial(value: string): Promise<string> {
+  /** Resolves to what the earbuds then say it is, or to null when they don't answer. */
+  async setSerial(value: string): Promise<string | null> {
     const clean = value.trim();
     if (!HR_SERIAL_RE.test(clean)) {
       throw new Error(
@@ -696,11 +698,10 @@ export class HrClient {
       );
     }
     await this.sendAt(`AT+SN=${clean}`);
-    const readback = await this.safeQuery("AT+SN", "SN=", 1200);
-    return readback || clean;
+    return this.storedText("SN", 1200);
   }
 
-  async setSerialLeft(value: string): Promise<string> {
+  async setSerialLeft(value: string): Promise<string | null> {
     const clean = value.trim();
     if (!HR_SERIAL_RE.test(clean)) {
       throw new Error(
@@ -708,11 +709,10 @@ export class HrClient {
       );
     }
     await this.sendAt(`AT+SNL=${clean}`);
-    const readback = await this.safeQuery("AT+SNL", "SNL=", 1200);
-    return readback || clean;
+    return this.storedText("SNL", 1200);
   }
 
-  async setSerialRight(value: string): Promise<string> {
+  async setSerialRight(value: string): Promise<string | null> {
     const clean = value.trim();
     if (!HR_SERIAL_RE.test(clean)) {
       throw new Error(
@@ -720,15 +720,21 @@ export class HrClient {
       );
     }
     await this.sendAt(`AT+SNR=${clean}`);
-    const readback = await this.safeQuery("AT+SNR", "SNR=", 1200);
-    return readback || clean;
+    return this.storedText("SNR", 1200);
   }
 
   /**
-   * Write Bluetooth name via `AT+CA=<name>` and read back `CA=` when supported.
-   * Returns the confirmed name from the earbuds (or `clean` if the firmware does not echo).
+   * What the earbuds say a name or serial number is after it was written. Null when they do not
+   * answer: then nobody knows whether they saved it.
    */
-  async setBluetoothName(name: string): Promise<string> {
+  private async storedText(key: string, timeoutMs: number): Promise<string | null> {
+    const stored = await this.safeQuery(`AT+${key}`, `${key}=`, timeoutMs);
+    if (stored === null && !this.transport.connected) throw new DetailedError("Bluetooth SPP disconnected", "connect2.errLinkLost");
+    return stored || null;
+  }
+
+  /** Writes the Bluetooth name via `AT+CA=<name>`. Resolves like `setSerial`. */
+  async setBluetoothName(name: string): Promise<string | null> {
     const clean = name.trim();
     if (!clean || clean.length > HR_NAME_MAX_LEN) {
       throw new Error(`Bluetooth name must be 1–${HR_NAME_MAX_LEN} characters.`);
@@ -736,10 +742,12 @@ export class HrClient {
     if (HR_CONTROL_CHAR_RE.test(clean)) {
       throw new Error("Bluetooth name cannot contain control characters or line breaks.");
     }
-    const echoed = await this.safeQuery(`AT+CA=${clean}`, "CA=", 500);
-    if (echoed) return echoed;
-    const readback = await this.safeQuery("AT+CA", "CA=", 1000);
-    return readback || clean;
+    const echo = await this.sendAt(`AT+CA=${clean}`, "CA=", 500).catch((e: unknown) => {
+      if (isNoReply(e)) return null;
+      throw e;
+    });
+    const echoed = echo?.slice(echo.indexOf("CA=") + 3).trim();
+    return echoed || this.storedText("CA", 1000);
   }
 
   /**

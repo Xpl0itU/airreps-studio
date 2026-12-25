@@ -33,10 +33,11 @@ import { useFlashRun } from "./firmware/run";
 import { useLiveState } from "./controls/liveState";
 import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, Menu, type IconType } from "./components/ui";
+import { preloadPair } from "./home/preloadPair";
 import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
-import { cx } from "./util";
+import { cx, withGap } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { useSoundLinks } from "./sound/link";
@@ -126,9 +127,7 @@ function MoreMenu() {
           : []),
       ]}
     >
-      <div className="flex items-center justify-between gap-3 px-3 pt-1 pb-2 text-[13px] text-ink-3">
-        {t("header.languageAria")} <LanguageMenu />
-      </div>
+      <LanguageMenu />
     </Menu>
   );
 }
@@ -169,7 +168,7 @@ function Header() {
               {device.values.length > 0 && (
                 <span className="truncate tabular-nums" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
-                    ? `L ${device.values[0]} · R ${device.values[1]} · ${t("common.case")} ${device.values[2]}`
+                    ? t("header.batteryShort", { left: device.values[0], right: device.values[1], case: device.values[2] })
                     : `${device.values[0]} %`}
                 </span>
               )}
@@ -318,7 +317,7 @@ function TabSkeleton() {
 }
 
 function TabPanel() {
-  const { tab, session } = useSession();
+  const { tab, section, session } = useSession();
   const { t } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
   // The button that connected them is gone. Go on here instead of from the top of the page.
@@ -328,6 +327,14 @@ function TabPanel() {
       panel.current?.focus({ preventScroll: true });
     }
   }, [connection]);
+  // So is what was pressed to open another page, where that page does not take the focus itself.
+  const place = `${tab} ${section ?? ""}`;
+  const shown = useRef(place);
+  useEffect(() => {
+    if (shown.current === place) return;
+    shown.current = place;
+    if (document.activeElement === document.body) panel.current?.focus({ preventScroll: true });
+  }, [place]);
   const run = useFlashRun();
   // An update that waits for the earbuds has its own button to connect them again.
   const updateWaits = tab === "firmware" && run !== null;
@@ -363,6 +370,7 @@ function TabPanel() {
     <div
       ref={panel}
       tabIndex={-1}
+      data-section
       role={inTabs ? "tabpanel" : undefined}
       id={`panel-${tab}`}
       aria-label={label}
@@ -511,7 +519,9 @@ function Shell() {
   useEffect(() => followShortcuts(({ tab, section }) => setTab(tab, section)), [setTab]);
   // Connecting takes a few seconds anyway, and what comes next needs every section.
   useEffect(() => {
-    if (connecting) void preloadViews();
+    if (!connecting) return;
+    void preloadViews();
+    preloadPair();
   }, [connecting]);
   useSetupLinks();
   const setupOpen = setupSheet.use().open;
@@ -533,7 +543,7 @@ function Shell() {
         <div className="divider mb-5" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
-            {t("footer.disclaimer")}{" "}
+            {withGap(t("footer.disclaimer"))}
             {/* Lets people see whether they already have a fix, without asking. */}
             <span className="whitespace-nowrap" translate="no">
               {t("footer.version", {

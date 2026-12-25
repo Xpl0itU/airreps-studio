@@ -70,6 +70,15 @@ describe("ConnectPanel on Apple devices", () => {
     expect(known).toContain("AirPods Pro 3 V7 TB");
   });
 
+  it("offers no other Bluetooth way next to the known pair where there is none", () => {
+    // `bridge`: the one way Studio can go straight back without looking first.
+    const earbuds = { chipset: "yfy", via: "bridge", name: "AirPods Pro 3 V7 TB", headset: false, icon: "" };
+    const html = renderPanel(5, true, "en", { "airreps.lastEarbuds": JSON.stringify(earbuds) });
+    expect(html).toContain("Connect again");
+    expect(html).not.toContain(MESSAGES.en["connect.connectBle"]);
+    expect(html).not.toContain(MESSAGES.en["connect2.bleRare"]);
+  });
+
   it("does not promise a Mac or an iPhone that there is nothing to install", () => {
     for (const html of [renderPanel(0, true), renderPanel(5, true), renderPanel(5)]) {
       expect(html).not.toContain("Nothing to install");

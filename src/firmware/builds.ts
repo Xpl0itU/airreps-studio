@@ -54,6 +54,10 @@ export function shortVersion(version: string): string {
   return `${number} ${tag}`;
 }
 
+/** What a build is called on screen. Two builds of one model never share a name. */
+export const buildLabel = ({ label, version }: Pick<CommunityFirmwareEntry, "label" | "version">): string =>
+  label ?? shortVersion(version);
+
 /** Older chips write the same version with 310.6 in the file and 31.6 on the earbuds. */
 const sameStyle = (base: string) => base.replace(/^310\.6\./, "31.6.");
 

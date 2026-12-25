@@ -80,7 +80,7 @@ export function Tiles({ items }: { items: ControlItem[] }) {
   const tiles = tileItems(items);
   if (!tiles.length) return null;
   return (
-    <section aria-label={t("home.tiles")} className="home-tiles grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-5">
+    <section aria-label={t("home.tiles")} className="home-tiles rise grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-5">
       {tiles.map((item) => (
         <SettingTile key={item.id} item={item} />
       ))}

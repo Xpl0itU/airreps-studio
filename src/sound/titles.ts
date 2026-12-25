@@ -2,11 +2,13 @@ import type { MessageKey } from "../i18n";
 import { HUILIAN_EQ_CUSTOM_ID } from "../lib/huilian";
 import type { PresetId } from "../lib/peq";
 import type { Session } from "../session";
+import type { NamedCurve } from "./curve";
 import { isUntouched, type Draft, type SoundSource } from "./draft";
 import type { EarbudSound } from "./earbudSounds";
 import { gallerySound } from "./gallery";
-import type { PairMemory } from "./pairMemory";
+import type { KeptSlot, PairMemory } from "./pairMemory";
 import type { Playing } from "./playing";
+import { NO_TONE } from "./tone";
 
 export type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;
 
@@ -38,6 +40,13 @@ export function draftTitle(t: Translate, draft: Draft, onTop: boolean): string {
   return t("sound.myVersion", { name: t(`sound.preset.${origin.id}`) });
 }
 
+/** The title of a curve that Studio sent or stored. */
+export function curveTitle(t: Translate, sound: Omit<NamedCurve, "curve"> | KeptSlot): string {
+  const { name, origin = null, from = null, bands, base } = sound;
+  const onTop = base !== null;
+  return draftTitle(t, { name, origin, from, bands: bands ?? [], tone: NO_TONE, onTop }, onTop);
+}
+
 /** One line under the name: what the ready-made sound does, or whose curve it is. */
 export function draftAbout(t: Translate, draft: Draft, layers: Layers): string {
   const origin = gallerySound(draft.origin);
@@ -50,7 +59,7 @@ export function draftAbout(t: Translate, draft: Draft, layers: Layers): string {
 export function soundTitle(t: Translate, sound: EarbudSound, memory: PairMemory): string {
   if (sound.builtIn) return t("sound.builtIn", { n: sound.builtIn });
   const kept = sound.slot && memory.slots[sound.slot];
-  if (kept && kept.sig === sound.sig && kept.name) return kept.name;
+  if (kept && kept.sig === sound.sig) return curveTitle(t, kept);
   if (sound.curve === undefined) return t("sound.state.checking");
   return t(sound.curve ? "sound.ownCurve" : "sound.slotUnread");
 }
@@ -76,6 +85,7 @@ export function playingTitle(
 ): string | null {
   if (playing?.kind === "style") return styleTitle(t, chipset, playing.id);
   if (playing?.kind !== "curve") return null;
-  const { sound, temporary, name } = playing;
-  return sound && !temporary ? soundTitle(t, sound, memory) : name || t("sound.ownCurve");
+  const { sound, temporary, sent } = playing;
+  if (sound && !temporary) return soundTitle(t, sound, memory);
+  return sent ? curveTitle(t, sent) : t("sound.ownCurve");
 }

@@ -6,7 +6,9 @@ import { stableDeviceKey } from "../lib/deviceKey";
 import { cleanSoundName } from "../lib/eqShare";
 import type { EqBand } from "../lib/peq";
 import type { YfySession } from "../session";
+import type { SoundSource } from "./draft";
 import { readStore, writeStore } from "../util";
+import { gallerySound } from "./gallery";
 import { asRecord, parseJson, readBands } from "./storedBands";
 import { createStore } from "./store";
 
@@ -15,11 +17,18 @@ export const SLOTS: readonly Slot[] = [1, 2, 3, 4];
 
 export type Side = "left" | "right" | "unknown";
 
-export interface KeptSlot {
+/** What a title is made of. It is put together when it is shown, in the language of that moment. */
+export interface SoundName {
+  /** What the owner called it; empty when they did not. */
+  name: string;
+  /** The ready-made sound it started as. */
+  origin?: string | null;
+  from?: SoundSource | null;
+}
+
+export interface KeptSlot extends SoundName {
   /** Fingerprint of the record in the slot (`curveSig`). */
   sig: string;
-  /** Empty when the curve was not saved with this browser. */
-  name: string;
   /** What the owner drew, to open it in the editor again; null for a curve from elsewhere. */
   bands: EqBand[] | null;
   /** Coefficient key of the maker's sound it was added to; null for a curve from zero. */
@@ -52,10 +61,18 @@ export const toBase64 = (bytes: Uint8Array) => btoa(Array.from(bytes, (b) => Str
 export const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
 function readKept(raw: unknown): KeptSlot | null {
-  const { sig, name, bands, base, coefs } = asRecord(raw);
+  const { sig, name, origin, from, bands, base, coefs } = asRecord(raw);
   if (typeof sig !== "string" || typeof coefs !== "string" || coefs.length > MAX_COEFS_CHARS) return null;
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(coefs)) return null;
-  return { sig, name: cleanSoundName(name), bands: readBands(bands), base: typeof base === "number" ? base : null, coefs };
+  return {
+    sig,
+    name: cleanSoundName(name),
+    origin: typeof origin === "string" && gallerySound(origin) ? origin : undefined,
+    from: from === "link" || from === "file" ? from : undefined,
+    bands: readBands(bands),
+    base: typeof base === "number" ? base : null,
+    coefs,
+  };
 }
 
 export function readPairMemory(text: string | null): PairMemory {

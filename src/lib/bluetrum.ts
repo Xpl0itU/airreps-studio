@@ -22,6 +22,7 @@
 
 import type { ByteTransport } from "./race";
 import { designBiquad, headroomDb, type EqBand } from "./peq";
+import { DetailedError, noReply } from "./say";
 
 export const BLUETRUM_SPP_UUID = "00001101-0000-1000-8000-00805f9b34fb";
 
@@ -784,7 +785,7 @@ export class BluetrumClient {
         const timer = setTimeout(() => {
           const idx = this.waiters.indexOf(entry);
           if (idx >= 0) this.waiters.splice(idx, 1);
-          reject(new Error(`Timeout waiting for Bluetrum response (${label})`));
+          reject(noReply(`Timeout waiting for Bluetrum response (${label})`));
         }, timeoutMs);
         entry = { match, resolve, reject, timer };
         this.waiters.push(entry);
@@ -821,7 +822,7 @@ export class BluetrumClient {
       const timer = setTimeout(() => {
         const idx = this.waiters.indexOf(entry);
         if (idx >= 0) this.waiters.splice(idx, 1);
-        reject(new Error(`Timeout waiting for Bluetrum ${label}`));
+        reject(noReply(`Timeout waiting for Bluetrum ${label}`));
       }, timeoutMs);
       entry = { match, resolve, reject, timer };
       this.waiters.push(entry);
@@ -1046,8 +1047,9 @@ export class BluetrumClient {
 
   private assertNotInFotMode(feature: string): void {
     if (this.fotUnlocked) {
-      throw new Error(
+      throw new DetailedError(
         `Earbuds are in Bluetrum FOT (OTA) mode from the Firmware tab. Disconnect and reconnect to use ${feature} again.`,
+        "session.reconnectFirst",
       );
     }
   }
@@ -1076,8 +1078,9 @@ export class BluetrumClient {
     );
     const ack = parseBluetrumEqAck(rsp);
     if (!ack || !ack.ok) {
-      throw new Error(
+      throw new DetailedError(
         `Bluetrum rejected EQ frame (status 0x${(ack?.errorCode ?? 0xff).toString(16)}).`,
+        "controls2.keptBody",
       );
     }
   }
@@ -1100,8 +1103,9 @@ export class BluetrumClient {
     );
     const ack = parseBluetrumAncAck(rsp);
     if (!ack || !ack.ok) {
-      throw new Error(
+      throw new DetailedError(
         `Bluetrum rejected ANC command (error ${ack?.errorCode ?? "unknown"}).`,
+        "controls2.keptBody",
       );
     }
   }

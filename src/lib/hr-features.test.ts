@@ -327,6 +327,12 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     expect(transport.state.ca).toBe("Towy Pro HR");
 
     await expect(hr.setBluetoothName("")).rejects.toThrow(/1–32/);
+    // Nobody can say whether a name or a serial number was saved when nothing comes back.
+    transport.dropReplyFor = "AT+CA";
+    expect(await hr.setBluetoothName("Silent")).toBeNull();
+    transport.dropReplyFor = "AT+SN";
+    expect(await hr.setSerial("CASE000000")).toBeNull();
+    transport.dropReplyFor = null;
     await expect(hr.setBluetoothName("A".repeat(33))).rejects.toThrow(/1–32/);
     await expect(hr.setBluetoothName("Bad\r\nAT+CE=0")).rejects.toThrow(
       /control characters/i,

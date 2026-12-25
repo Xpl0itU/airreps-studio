@@ -23,22 +23,23 @@ interface SliderProps {
 export function DeviceSlider({ label, stored, min, max, step, ends, format = String, disabled, write }: SliderProps) {
   const { value, onChange, onCommit } = useDeviceValue(stored, write);
   return (
-    <div className="grid grid-cols-1 gap-1">
-      <div className="flex items-center gap-3 text-[13px] text-ink-3">
-        <span className="flex-none">{ends[0]}</span>
-        <RangeSlider
-          label={label}
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          valueText={format(value)}
-          disabled={disabled}
-          onChange={onChange}
-          onCommit={onCommit}
-        />
-        <span className="flex-none">{ends[1]}</span>
-        <output className="w-[56px] flex-none text-end whitespace-nowrap font-mono text-[13px] tabular text-ink-2">{format(value)}</output>
+    // The words go under the track: next to it, longer ones would make a shorter slider.
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 text-[13px] text-ink-3">
+      <RangeSlider
+        label={label}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        valueText={format(value)}
+        disabled={disabled}
+        onChange={onChange}
+        onCommit={onCommit}
+      />
+      <output className="w-[56px] text-end whitespace-nowrap font-mono text-[13px] tabular text-ink-2">{format(value)}</output>
+      <div className="flex justify-between gap-3 leading-snug">
+        <span>{ends[0]}</span>
+        <span className="text-end">{ends[1]}</span>
       </div>
     </div>
   );

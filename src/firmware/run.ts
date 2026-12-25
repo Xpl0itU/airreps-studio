@@ -29,6 +29,8 @@ export interface RunProgress {
   /** Written and total in the unit the engine counts, for this earbud. */
   done?: number;
   total?: number;
+  /** How much of the earbud in `bud` is written, 0 to 1, where a report without `total` shows it. */
+  fill?: number;
   /** The engine's own report: `textOf` turns it into words. */
   report?: unknown;
 }
@@ -41,6 +43,8 @@ export type Aftermath =
   | "old-version-runs"
   /** This model is written in place, so it may not start until the update is finished. */
   | "partly-written"
+  /** Sent only in part, so the new version is not installed. More is not known. */
+  | "incomplete"
   | "unknown";
 
 export interface RunFailure {
@@ -52,6 +56,13 @@ export interface RunFailure {
   canContinue: boolean;
   /** Huilian: the same earbud answered twice. Nothing was written. */
   sameSide?: "left" | "right";
+  /** The earbuds do not take this build, so sending it again leads nowhere. */
+  refused?: boolean;
+  /**
+   * The install may have happened all the same, on both earbuds or on neither: what they should
+   * report then. The version they come back with decides, as after any other update.
+   */
+  maybe?: RunResult;
 }
 
 export interface RunDevice {
@@ -140,7 +151,7 @@ export function useFlashRun(): FlashRun | null {
       return () => listeners.delete(l);
     },
     currentRun,
-    () => null,
+    currentRun,
   );
 }
 
@@ -159,11 +170,14 @@ const STARTED_OVER = 10;
 /** Keeps the steps in order while an engine goes back and forth between two earbuds. */
 function nextProgress(prev: RunProgress, p: RunProgress): RunProgress {
   const startedOver = p.percent < prev.percent - STARTED_OVER;
+  const bud = p.bud ?? (startedOver ? undefined : prev.bud);
   return {
     ...p,
     step: startedOver ? p.step : (Math.max(prev.step, p.step) as Step),
-    bud: p.bud ?? (startedOver ? undefined : prev.bud),
+    bud,
     side: p.side ?? prev.side,
+    // Between two reports that count, an earbud keeps what was written on it.
+    fill: p.total ? (p.done ?? 0) / p.total : (p.fill ?? (startedOver || bud !== prev.bud ? undefined : prev.fill)),
   };
 }
 
@@ -221,8 +235,10 @@ export function unitsLeft(r: FlashRun): number | null {
 
 /** How far each earbud is filled, 0 to 1. A headset and a pair written together use `first`. */
 export function fillOf(r: FlashRun): { first: number; second: number } {
-  const { step, bud, side, done, total, percent } = r.progress;
-  const written = step > STEP.copy ? 1 : step < STEP.copy ? 0 : total ? (done ?? 0) / total : percent / 100;
+  const { step, bud, side, fill, percent } = r.progress;
+  // The percentage is for the whole update, so it says nothing about one of two earbuds.
+  const copied = fill ?? (r.device.units === "pair" && bud ? 0 : percent / 100);
+  const written = step > STEP.copy ? 1 : step < STEP.copy ? 0 : copied;
   if (r.device.units === "one-by-one") {
     const other = r.otherSideDone && r.otherSideDone !== side ? 1 : 0;
     return side === "right" ? { first: other, second: written } : { first: written, second: side === "both" ? written : other };
@@ -261,7 +277,18 @@ export function isReturn(r: FlashRun, session: Session | null, modelId: string |
   );
 }
 
-/** The earbuds are connected again. Only the first report after the restart counts. */
+/**
+ * The earbuds are connected again. Only the first report after the restart counts. It also
+ * settles an update of which nobody knew whether it was installed.
+ */
 export function markBack(sessionId: number, version: string | null): void {
-  if (run?.phase === "restarting") set({ ...run, phase: "back", open: true, after: { sessionId, version } });
+  if (!run) return;
+  const after = { sessionId, version };
+  const result = run.phase === "restarting" ? run.result : run.phase === "failed" ? run.failure?.maybe : null;
+  if (result) set({ ...run, phase: "back", open: true, result, failure: null, after });
+  else if (waitsForVersion(run)) set({ ...run, after });
 }
+
+/** Whether what the earbuds report next says how this update ended. */
+export const waitsForVersion = (r: FlashRun): boolean =>
+  r.phase === "restarting" || (r.phase === "failed" && r.failure?.aftermath === "unknown");

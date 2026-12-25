@@ -2,7 +2,7 @@ import { Check, MonitorSmartphone, PackageOpen, TriangleAlert, X } from "lucide-
 import { useEffect, useState } from "react";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
-import { textOf, type Said } from "../lib/say";
+import { textKey, textOf } from "../lib/say";
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
 import { EarbudFill } from "./EarbudFill";
@@ -19,12 +19,13 @@ const STEPS: { step: Step; label: MessageKey }[] = [
 
 /** The browser tab says how far the update is, for people who look at something else. */
 function useTitlePercent(text: string) {
-  useEffect(() => {
-    const before = document.title;
-    return () => {
-      document.title = before;
-    };
-  }, []);
+  const { t } = useI18n();
+  useEffect(
+    () => () => {
+      document.title = t("app.title");
+    },
+    [t],
+  );
   useEffect(() => {
     document.title = text;
   }, [text]);
@@ -85,7 +86,8 @@ const stoppingIsRisky = (run: FlashRun) => run.family === "huilian" && run.progr
 function StopUpdate({ run }: { run: FlashRun }) {
   const { t } = useI18n();
   const [asking, setAsking] = useState(false);
-  if (run.installing) return null;
+  // Its place stays, so that nothing above it moves.
+  if (run.installing) return <div aria-hidden className="h-12" />;
   if (!asking || run.stopping) {
     return (
       <Button
@@ -119,6 +121,14 @@ function StopUpdate({ run }: { run: FlashRun }) {
   );
 }
 
+/** What the engine is at, in words. Its page counter is for people who want the technical side. */
+function saysNow(t: ReturnType<typeof useI18n>["t"], report: unknown, tech: boolean): string | null {
+  if (!report) return null;
+  const key = textKey(report);
+  // What an engine says without a translation is for the log.
+  return tech || (key && !/^flash\.(write|clear)\./.test(key)) ? textOf(t, report) : null;
+}
+
 /** The update while it runs: how far, which earbud, how long, and what not to do. */
 export function InstallingScreen({ run }: { run: FlashRun }) {
   const { t } = useI18n();
@@ -129,8 +139,6 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
   useTitlePercent(`${percent}% · ${title}`);
   const time = timeText(run);
   const which = earbudNumber(run);
-  // What an engine says without a translation is for the log.
-  const says = (report as Partial<Said> | undefined)?.text || (tech && report) ? textOf(t, report) : null;
   const headset = run.device.units === "headset";
   return (
     <div className="grid gap-6">
@@ -147,7 +155,7 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
           <span className="ms-1 text-[28px] tracking-normal text-ink-3">%</span>
         </p>
         <p className="mt-3 min-h-[1.5em] text-[15px] text-ink-2">{time && t(time.key, time.params)}</p>
-        {says && <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">{says}</p>}
+        <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">{saysNow(t, report, tech)}</p>
       </div>
       <div className="grid gap-4">
         <div

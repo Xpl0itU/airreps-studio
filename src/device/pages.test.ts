@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { demoSession } from "../testing/demoSession";
 import { tigerBuilderDemo } from "../testing/demo";
-import { iphoneGaps } from "./capabilities";
+import { capabilitiesForSession, iphoneGaps, withSound } from "./capabilities";
 import { canCheckSounds, devicePageGroups, readDevicePage } from "./pages";
 
 vi.mock("../session", () => ({}));
@@ -37,6 +37,21 @@ describe("the pages in Device", () => {
     const { session } = await demoSession("huilian");
     expect(readDevicePage(session, "serial")).toBe("serial");
     for (const section of ["iphone", "backup", "nope", null]) expect(readDevicePage(session, section)).toBeNull();
+  });
+});
+
+describe("the sound among what the pair can do", () => {
+  it("is what the earbuds answered, not what their maker's app offers", async () => {
+    const listed = async (chipset: Parameters<typeof demoSession>[0], reach: Parameters<typeof withSound>[1]) => {
+      const items = withSound(capabilitiesForSession((await demoSession(chipset)).session), reach);
+      const sound = items.filter((i) => ["eq", "styles", "soundChecking", "personalSound"].includes(i.id));
+      return sound.map((i) => (i.available ? i.id : `no ${i.id}`));
+    };
+    expect(await listed("huilian", "one")).toEqual(["eq", "personalSound"]);
+    expect(await listed("huilian", "styles")).toEqual(["styles", "no eq"]);
+    expect(await listed("hr", "styles")).toEqual(["styles", "no eq"]);
+    // Nothing is promised before the earbuds have answered.
+    expect(await listed("huilian", "checking")).toEqual(["soundChecking"]);
   });
 });
 

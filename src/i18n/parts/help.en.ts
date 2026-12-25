@@ -5,6 +5,7 @@ export const HELP_EN = {
   "help.start.noteIos": "Settings and sound can work on an iPhone. Updates need a computer or an Android phone.",
   "help.goal.pair": "My iPhone won’t pair with them",
   "help.goal.pairSub": "See if there is a fix for your pair",
+  "help.goal.popupSub": "Switch it on, or see if it needs an update",
   "help.goal.sound": "Better sound",
   "help.goal.soundSub": "Ready-made sounds, or your own",
   "help.goal.taps": "Change what taps do",
@@ -16,6 +17,7 @@ export const HELP_EN = {
 
   // The goal while it waits for a connection
   "help.note.pair": "Connect your earbuds. Studio then tells you if there is a fix for them.",
+  "help.note.popup": "Connect your earbuds. Studio then opens the popup switch for you.",
   "help.note.sound": "Connect your earbuds. Studio then opens Sound for you.",
   "help.note.taps": "Connect your earbuds. Studio then opens the touch controls for you.",
   "help.note.update": "Connect your earbuds. Studio then shows the updates that fit them.",
@@ -38,6 +40,7 @@ export const HELP_EN = {
   "help.land.builtInSounds": "Pick one of the sounds built into your earbuds. They can’t store a sound of your own.",
   "help.land.taps": "Choose a press, then what it should do.",
   "help.land.noTaps": "Studio can’t change what taps do on these earbuds. This is what it can change.",
+  "help.land.noPopup": "These earbuds have no switch for the iPhone popup.",
   "help.land.update": "Look for what fits your pair. Nothing is installed until you confirm it.",
   "help.land.updateIos":
     "You can look around here. To install an update, open Studio on a computer or an Android phone.",
@@ -114,6 +117,7 @@ export const HELP_EN = {
     "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB. For earbuds from this maker Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.startFresh": "If yours won’t pair, start fresh",
   "help.ios.stillNot": "It still won’t pair? Report it",
+  "help.ios.noPopup": "They pair, but the popup doesn’t show?",
   "help.ios.dependsMax":
     "AirPods Max copies are built on different boards, and the number tells them apart. Tap yours, or type it in.",
   "help.ios.dependsHr":
@@ -239,9 +243,10 @@ export const HELP_EN = {
   "help.p.update": "An update stopped or failed",
   "help.p.updateA":
     "Connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped.",
+  "help.p.updateIosA": "An iPhone or iPad can’t install updates. Open Studio on a computer or an Android phone, connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped.",
   "help.p.popup": "The iPhone popup doesn’t appear",
   "help.p.popupA":
-    "Connect them and look in Controls if the iPhone popup is switched on. Some earbuds get it back only with an update.",
+    "First check in Controls that the iPhone popup is switched on. Some earbuds get it back only with an update. If it is on, put both earbuds in the closed case for about 10 seconds, then open it right next to the unlocked iPhone with Bluetooth on. If that iPhone already knows them, choose Forget This Device in its Bluetooth settings first. Still nothing? On some earbuds it stays away. Everything else keeps working.",
   "help.p.other": "Something else",
   "help.p.otherA": "Tell us what happens. The report already contains the technical details, with your serial number hidden.",
 
@@ -264,6 +269,7 @@ export const HELP_EN = {
   "help.q.app": "Which app do I need?",
   "help.q.appA":
     "None. Studio runs in your browser. The makers have phone apps of their own: FlyCC for TigerBuilder, StarFun for Huilian and BullSuper for HR. When such an app says you have the latest version, it only knows the maker’s versions. Studio also has builds made by the AirReps community.",
+  "help.q.appIosA": "On an iPhone or iPad you need Bluefy, a free browser from the App Store. Safari and Chrome can’t connect to earbuds there. The makers have phone apps of their own: FlyCC for TigerBuilder, StarFun for Huilian and BullSuper for HR. When such an app says you have the latest version, it only knows the maker’s versions. Studio also has builds made by the AirReps community.",
   "help.q.stay": "Do my changes stay when I go back to my phone?",
   "help.q.stayA":
     "Yes. Settings and saved sounds are stored in the earbuds and go with them to every phone. A sound you only try out is gone when they go back in the case. Bluetrum earbuds are the exception: they forget every change when they restart.",

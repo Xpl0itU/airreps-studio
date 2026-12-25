@@ -12,12 +12,18 @@ export function ChangeText({ lines, scale }: { lines: Line[]; scale: string | nu
         return (
           <span key={side} className="flex gap-2">
             {side && <span className="flex-none text-ink-3">{t(side === "left" ? "common.left" : "common.right")}</span>}
-            <span className="sr-only">{t("setups.arrow", { from: old, to })}</span>
-            <span aria-hidden className="min-w-0">
-              <span className="text-ink-3">{old}</span>
-              <ArrowRight size={13} className="mx-1.5 inline-block align-[-2px] text-ink-3 rtl:rotate-180" />
+            {from === to ? (
               <span className="font-medium text-ink">{to}</span>
-            </span>
+            ) : (
+              <>
+                <span className="sr-only">{t("setups.arrow", { from: old, to })}</span>
+                <span aria-hidden className="min-w-0">
+                  <span className="text-ink-3">{old}</span>
+                  <ArrowRight size={13} className="mx-1.5 inline-block align-[-2px] text-ink-3 rtl:rotate-180" />
+                  <span className="font-medium text-ink">{to}</span>
+                </span>
+              </>
+            )}
           </span>
         );
       })}

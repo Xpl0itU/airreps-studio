@@ -52,7 +52,8 @@ export function RestoreIdentityNotice({
     <div className="notice notice-warn">
       <History size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1">
-        <div className="font-medium">{t("identity.driftNotice")}</div>
+        {/* A record of Studio 1 names no model, and nobody noted what that update reset. */}
+        <div className="font-medium">{t(before?.project ? "identity.driftNotice" : "identity.savedNotice")}</div>
         <div className="mt-1 grid gap-0.5 [overflow-wrap:anywhere]">
           {drift.name && <span>{t("identity.driftName", { name: drift.name })}</span>}
           {drift.serial && <span>{t("identity.driftSerial", { serial: drift.serial })}</span>}

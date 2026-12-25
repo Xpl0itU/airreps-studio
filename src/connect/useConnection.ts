@@ -565,7 +565,8 @@ export function useConnection(host: ConnectionHost) {
     if (goBack && plan && last) {
       setReconnecting(last);
       reportLog.event("reconnect.start", describePlan(plan));
-      toast({ tone: "warning", title: t("connect2.lostFrom", { name: last.name }) });
+      // The start page says it itself.
+      if (tabRef.current !== "home") toast({ tone: "warning", title: t("connect2.lostFrom", { name: last.name }) });
       const way = plan.kind === "webserial" ? plan.way : undefined;
       stopRetrying.current = startReconnecting({
         attempt: async (signal) => (await attempt(plan, true, signal)) === "connected",
@@ -580,6 +581,10 @@ export function useConnection(host: ConnectionHost) {
         },
       });
       return;
+    }
+    if (env.os === "ios" && last && !demo && !isFotaLocked()) {
+      setGaveUp(last);
+      if (tabRef.current === "home") return;
     }
     toast({
       tone: "warning",

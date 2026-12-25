@@ -315,12 +315,30 @@ export function classifyConnectError(
  * What to know before connecting on an iPhone or iPad: shown on the connect panel (in
  * Bluefy and in the no-Web-Bluetooth card) and in iOS connect guidance.
  */
+/** The summaries after which "nothing was changed on your earbuds" is worth saying. */
+export const LEFT_ALONE: ReadonlySet<MessageKey> = new Set<MessageKey>([
+  "guide.genericSummary",
+  "guide.handshakeSummary",
+  "guide.standardEntrySummary",
+  "guide.tbListSummary",
+  "guide.noListSummary",
+  "guide.macHandshakeSummary",
+  "guide.bridgeFailedSummary",
+  "guide.winPickerSummary",
+  "guide.linuxPickerSummary",
+  "guide.androidPickerSummary",
+  "guide.androidBleConnectSummary",
+  "guide.portOpenSummary",
+  "guide.bleConnectSummary",
+  "connect2.awaySummary",
+  "connect2.droppedSummary",
+]);
+
 export const IOS_CONNECT_PREP: readonly MessageKey[] = [
   "guide.iosNoSystemLink",
   "guide.iosCaseFirst",
   "guide.iosPickName",
   "guide.iosTakeOutNext",
-  "guide.iosHrComputer",
   "guide.iosNoBtBrowsers",
 ];
 

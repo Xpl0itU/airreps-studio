@@ -3,6 +3,7 @@ import { MESSAGES } from "../testing/messages";
 import { OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
 import { BENEFIT_TEXT, bringsNewSounds } from "./benefits";
 import {
+  buildLabel,
   buildsForModel,
   compareBaseVersion,
   groupBuilds,
@@ -10,7 +11,6 @@ import {
   recommendFor,
   sameVersion,
   shortVersion,
-  splitVersion,
   testerBase,
 } from "./builds";
 
@@ -32,7 +32,7 @@ describe("short version names", () => {
 
   it("never leaves two builds of one model looking the same in the list", () => {
     for (const { id } of SUPPORTED_MODELS) {
-      const names = buildsForModel(id).map((b) => `${shortVersion(b.version)} ${splitVersion(b.version).subtitle}`);
+      const names = buildsForModel(id).map(buildLabel);
       expect(new Set(names).size, `${id}: ${names.join(", ")}`).toBe(names.length);
     }
   });
@@ -134,7 +134,7 @@ describe("what a build brings", () => {
     const backing = {
       icloud: /icloud|pairing module/i,
       popup: /popup/i,
-      appleModeRepair: /apple/i,
+      appleModeRepair: /apple mode/i,
       volumeTicks: /volume|tick/i,
       iosPairing: /ios/i,
       newerIphonesTest: /ios (26\/)?27/i,

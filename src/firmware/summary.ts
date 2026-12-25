@@ -1,7 +1,7 @@
 import { stableDeviceKey } from "../lib/deviceKey";
 import { shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession, type Session } from "../session";
-import { recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
+import { buildLabel, recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
 import { buildsForPair, reportedVersion } from "./compatible";
 import { useInstalledCheck, type InstalledCheck } from "./installedCheck";
 import { useInstall } from "./installs";
@@ -79,7 +79,7 @@ export function summaryOf({ reported, recommendation, noted }: FirmwareStatus): 
   if (state === "none") return { installed, recommended: null, state: "none" };
   // Installed by Studio before, or made from older firmware: nothing to push.
   if (state !== "update" || noted?.build.id === build.id) return { installed, recommended: null, state: "unknown" };
-  return { installed, recommended: shortVersion(build.version), state: "update" };
+  return { installed, recommended: buildLabel(build), state: "update" };
 }
 
 export function useFirmwareSummary(): FirmwareSummary | null {

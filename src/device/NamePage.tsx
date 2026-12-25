@@ -37,6 +37,8 @@ export function NamePage({
   const write = useNameWriter(onStored);
   const [draft, setDraft] = useState<string | null>(null);
   const [savedName, setSavedName] = useState<string | null>(null);
+  /** The name from before the first change on this page. The earbuds do not keep it. */
+  const [oldName, setOldName] = useState<string | null>(null);
 
   // TigerBuilder and Huilian earbuds store UTF-8, so their limit counts bytes.
   const countsBytes = session.chipset !== "hr";
@@ -52,8 +54,10 @@ export function NamePage({
 
   const save = async () => {
     if (blocked) return;
+    const before = stored;
     const ok = await write(session, name);
     setSavedName(ok ? name : null);
+    if (ok) setOldName((old) => old ?? before);
     if (ok) setDraft(null);
   };
 
@@ -96,7 +100,6 @@ export function NamePage({
             id={inputId}
             className="input"
             value={draft ?? stored ?? ""}
-            placeholder="AirPods Pro"
             autoComplete="off"
             aria-invalid={draft !== null && invalid}
             aria-describedby={`${inputId}-help`}
@@ -127,6 +130,14 @@ export function NamePage({
               {t(session.chipset === "huilian" ? "identity.nameAccepted" : "identity.nameSaved", { name: savedName })}
             </div>
             <div className="mt-0.5 opacity-85">{t("identity.forgetRepairHint")}</div>
+            {oldName && oldName !== savedName && (
+              <>
+                <div className="mt-1.5 break-words">{t("identity.oldName", { name: oldName })}</div>
+                <Button size="sm" className="btn-wrap mt-2 !min-h-10" onClick={() => setDraft(oldName)}>
+                  {t("identity.useOldName")}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

@@ -7,7 +7,7 @@ import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
 import { BENEFIT_TEXT } from "./benefits";
 import { BuildDetails } from "./BuildDetails";
-import { groupBuilds, olderBase, shortVersion, splitVersion } from "./builds";
+import { buildLabel, groupBuilds, olderBase, splitVersion } from "./builds";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 
 function BuildRow({
@@ -30,7 +30,7 @@ function BuildRow({
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const aboutId = useId();
-  const name = shortVersion(build.version);
+  const name = buildLabel(build);
   const { code } = splitVersion(build.version);
   const older = olderBase(reported, build.version);
   return (

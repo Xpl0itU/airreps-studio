@@ -24,6 +24,8 @@ interface Entry extends Place {
   scrollY: number;
   /** One step back is another place. Not after a step that was only added on top of this one. */
   moved: boolean;
+  /** The id of what was pressed here to get further. Back puts the focus on it again. */
+  pressed?: string;
 }
 
 export function readPlace(search: string): Place | null {
@@ -74,6 +76,15 @@ export function scrollBack(top: number): void {
   requestAnimationFrame(() => requestAnimationFrame(step));
 }
 
+/** Where the keyboard was, unless the page that has just opened put it somewhere itself. */
+function focusBack(id: string): void {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (document.activeElement?.matches("body, [data-section]")) document.getElementById(id)?.focus({ preventScroll: true });
+    }),
+  );
+}
+
 /** The place in the address. */
 export const currentPlace = (): Place => readPlace(window.location.search) ?? START;
 
@@ -97,7 +108,8 @@ function push(next: Place): void {
   const current = currentEntry();
   const moved = !samePlace(next, current);
   if (moved) ignoreDoubleTap();
-  history.replaceState({ ...current, scrollY: window.scrollY }, "");
+  const pressed = document.activeElement?.id || undefined;
+  history.replaceState({ ...current, scrollY: window.scrollY, pressed }, "");
   const entry: Entry = { ...next, studio: true, index: current.index + 1, scrollY: 0, moved };
   history.pushState(entry, "", window.location.pathname + placeSearch(next, window.location.search));
 }
@@ -223,6 +235,7 @@ export function useNavigation(opts: {
         });
       }
       show(next, entry.scrollY);
+      if (entry.pressed) focusBack(entry.pressed);
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("click", stopDoubleTap, true);

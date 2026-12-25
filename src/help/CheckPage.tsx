@@ -110,7 +110,7 @@ export function CheckPage() {
 
   return (
     <Subpage title={t("help.check.title")} intro={t("help.check.intro")} onBack={goUp}>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
         <Card>
           <NumberInput lookup={lookup} example="152.6.23.50" unknown="help.field.unknown" />
           <WhereToFindHint />

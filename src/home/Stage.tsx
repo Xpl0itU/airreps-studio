@@ -9,7 +9,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import { productName } from "../productName";
 import { ReportThisButton } from "../report/ReportButtons";
 import { useSession, type Session } from "../session";
-import { cx } from "../util";
+import { cx, withGap } from "../util";
 import { Battery } from "./Battery";
 import { batteryParts, earbudsTogether, type Together } from "./pair";
 import { PairArt } from "./PairArt";
@@ -77,7 +77,7 @@ function ModeLine({ item }: { item: ControlItem }) {
   }
   return (
     <p className="text-center text-[14px] leading-snug text-balance text-ink-2 sm:text-[15px]" role="status">
-      {strong && <b className="font-semibold text-ink">{strong} </b>}
+      {strong && <b className="font-semibold text-ink">{withGap(strong)}</b>}
       {rest}
     </p>
   );

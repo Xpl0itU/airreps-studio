@@ -1,6 +1,16 @@
 import { useEffect } from "react";
-import { AudioLines, CircleHelp, Hand, HardDriveDownload, MessageCircleQuestion, Smartphone, Wrench } from "lucide-react";
+import {
+  AudioLines,
+  CircleHelp,
+  Hand,
+  HardDriveDownload,
+  MessageCircleQuestion,
+  Smartphone,
+  SmartphoneNfc,
+  Wrench,
+} from "lucide-react";
 import type { IconType } from "../components/ui";
+import { focusConnect } from "../connect/focusConnect";
 import { useI18n, type MessageKey } from "../i18n";
 import { pushStep } from "../navigation";
 import { isIosHost, useSession } from "../session";
@@ -10,6 +20,7 @@ import { afterArrival } from "./page";
 
 const GOALS: ReadonlyArray<{ id: GoalId; icon: IconType; tone: string; title: MessageKey; sub: MessageKey }> = [
   { id: "pair", icon: Smartphone, tone: "border-coral/25 bg-coral/14 text-[#ff9a91]", title: "help.goal.pair", sub: "help.goal.pairSub" },
+  { id: "popup", icon: SmartphoneNfc, tone: "border-coral/25 bg-coral/14 text-[#ff9a91]", title: "help.p.popup", sub: "help.goal.popupSub" },
   { id: "sound", icon: AudioLines, tone: "border-teal/25 bg-teal/14 text-[#8fd2e3]", title: "help.goal.sound", sub: "help.goal.soundSub" },
   { id: "taps", icon: Hand, tone: "border-hl/25 bg-hl/14 text-[#8cc2ff]", title: "help.goal.taps", sub: "help.goal.tapsSub" },
   { id: "update", icon: HardDriveDownload, tone: "border-tb/25 bg-tb/14 text-[#f8cd73]", title: "help.goal.update", sub: "help.goal.updateSub" },
@@ -23,7 +34,7 @@ function useConnectHelpLink(): void {
     if (section !== "connect") return;
     return afterArrival(() => {
       const help = document.querySelector<HTMLDetailsElement>("#connect-help");
-      if (!help) return;
+      if (!help) return focusConnect();
       help.open = true;
       help.querySelector("summary")?.focus({ preventScroll: true });
       help.scrollIntoView({ block: "start" });
@@ -33,7 +44,7 @@ function useConnectHelpLink(): void {
 
 /** What people come for, on the start page: they start from their problem, not from a feature list. */
 export function StartGoals() {
-  const { setTab } = useSession();
+  const { setTab, host } = useSession();
   const { t } = useI18n();
   const { goal } = useGoal();
   useConnectHelpLink();
@@ -49,8 +60,10 @@ export function StartGoals() {
       <h2 id="goals-heading" className="text-[19px] font-semibold tracking-[-0.03em]">
         {t("help.start.title")}
       </h2>
-      <p className="mt-1 text-[13.5px] text-balance text-ink-3">{t(isIosHost() ? "help.start.noteIos" : "help.start.note")}</p>
-      <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3.5">
+      {host.os !== "android" && (
+        <p className="mt-1 text-[13.5px] text-balance text-ink-3">{t(isIosHost() ? "help.start.noteIos" : "help.start.note")}</p>
+      )}
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3.5">
         {GOALS.map(({ id, icon: Icon, tone, title, sub }) => (
           <button
             key={id}
@@ -59,7 +72,6 @@ export function StartGoals() {
             onClick={() => choose(id)}
             className={cx(
               "card flex cursor-pointer items-center gap-3.5 !rounded-[18px] p-4 text-start transition-[border-color,transform] hover:border-white/15 motion-safe:hover:-translate-y-0.5 lg:flex-col lg:items-start lg:gap-3.5 lg:p-[18px]",
-              id === "pair" && "sm:max-lg:col-span-2",
               goal === id && "!border-coral/60",
             )}
           >

@@ -6,7 +6,8 @@ import { afterArrival } from "../help/page";
  */
 export function focusConnect(): void {
   afterArrival(() => {
-    if (document.activeElement !== document.body) return;
+    // The page itself takes it when nothing on it does.
+    if (!document.activeElement?.matches("body, [data-section]")) return;
     document.querySelector<HTMLElement>("[data-connect]")?.focus({ preventScroll: true });
   });
 }

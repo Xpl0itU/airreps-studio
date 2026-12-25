@@ -61,18 +61,27 @@ export function earbudParts(run: FlashRun): [Part, Part] | null {
     ];
   }
   if (run.device.units !== "pair" || !bud) return null;
+  const writing = (part: number) => (part === 1 ? "fw.install.written" : percentOf(part));
   // The second one is started after the first has been compared with the file.
-  const last = step >= STEP.restart ? "fw.install.checked" : step === STEP.compare ? "fw.install.written" : null;
+  const last = step >= STEP.restart ? "fw.install.checked" : writing(fill.second);
   return [
-    { title: "fw.install.first", status: bud === 1 ? percentOf(fill.first) : "fw.install.checked" },
-    { title: "fw.install.second", status: bud === 1 ? "fw.install.next" : (last ?? percentOf(fill.second)) },
+    { title: "fw.install.first", status: bud === 1 ? writing(fill.first) : "fw.install.checked" },
+    { title: "fw.install.second", status: bud === 1 ? "fw.install.next" : last },
   ];
 }
 
-function Label({ part }: { part: Part }) {
+/** The room for the words, before the engine says which earbud it is at. */
+const COMING: [Part, Part] = [
+  { title: "fw.install.first", status: "fw.install.next" },
+  { title: "fw.install.second", status: "fw.install.next" },
+];
+const namesThemLater = ({ family, device }: FlashRun) =>
+  device.units === "pair" && (family === "yfy" || family === "hr");
+
+function Label({ part, hidden }: { part: Part; hidden: boolean }) {
   const { t } = useI18n();
   return (
-    <span className="block text-center">
+    <span className={cx("block text-center", hidden && "invisible")}>
       <span className="block text-[14px] leading-tight font-medium text-ink">{t(part.title)}</span>
       <span className="mt-0.5 block text-[13px] leading-snug text-ink-2">
         {typeof part.status === "number" ? <span translate="no">{part.status}%</span> : t(part.status)}
@@ -84,7 +93,8 @@ function Label({ part }: { part: Part }) {
 /** The earbuds of this update, filling with light as they are written. */
 export function EarbudFill({ run }: { run: FlashRun }) {
   const { first, second } = fillOf(run);
-  const parts = earbudParts(run);
+  const named = earbudParts(run);
+  const parts = named ?? (namesThemLater(run) ? COMING : null);
   const { image, units } = run.device;
   return (
     // Left is left, also where text runs from right to left.
@@ -92,8 +102,8 @@ export function EarbudFill({ run }: { run: FlashRun }) {
       <Picture src={image} fills={units === "headset" ? [first] : [first, second]} />
       {parts && (
         <>
-          <Label part={parts[0]} />
-          <Label part={parts[1]} />
+          <Label part={parts[0]} hidden={!named} />
+          <Label part={parts[1]} hidden={!named} />
         </>
       )}
     </div>

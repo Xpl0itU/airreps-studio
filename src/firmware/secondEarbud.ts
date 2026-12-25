@@ -109,7 +109,7 @@ export function useHalfDone(): HalfDone | null {
       };
     },
     () => readStore(KEY),
-    () => null,
+    () => readStore(KEY),
   );
   return parseHalfDone(raw);
 }

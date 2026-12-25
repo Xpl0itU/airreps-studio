@@ -26,11 +26,21 @@ export function DoneMark({ markKey }: { markKey: string }) {
   );
 }
 
+/** Stays under a control whose last change nobody confirmed. */
+export function SentNote({ markKey }: { markKey: string }) {
+  const { t } = useI18n();
+  if (useMark(markKey) !== "sent") return null;
+  return (
+    <p role="status" className="px-4 pb-3 text-[13px] leading-snug text-warn sm:px-[22px]">
+      {t("controls2.mark.sent")}
+    </p>
+  );
+}
+
 /** One setting from the list, with whatever its kind needs. */
 export function ControlRow({ item, found }: { item: ControlItem; found?: boolean }) {
   const { t } = useI18n();
   const { pending } = useSession();
-  const mark = useMark(item.key);
   const { control } = item;
   const title = t(item.titleKey);
   const busy = Boolean(pending[item.key] || (item.busyWith && pending[item.busyWith]));
@@ -126,11 +136,7 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
       >
         {body}
       </SettingRow>
-      {mark === "sent" && (
-        <p role="status" className="px-4 pb-3 text-[13px] leading-snug text-warn sm:px-[22px]">
-          {t("controls2.mark.sent")}
-        </p>
-      )}
+      <SentNote markKey={item.key} />
       {item.below && <div className="px-4 pb-4 sm:px-[22px]">{item.below}</div>}
     </div>
   );

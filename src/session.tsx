@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { PacketLogEntry, RaceClient } from "./lib/race";
 import type { DemoFirmwareProfile } from "./lib/demo/airoha";
-import { StudioError, textOf } from "./lib/say";
+import { StudioError, reasonOf } from "./lib/say";
 import { keepScreenAwake } from "./lib/wakeLock";
 import type { YfyDevice, DeviceInfo, YfySettings } from "./lib/yfy";
 import {
@@ -150,6 +150,8 @@ export interface ActOptions<T> {
   success?: string | ((result: T) => string | null);
   errorTitle?: string;
   quiet?: boolean;
+  /** Shows what failed in the words of the log. For the lab, where those say more. */
+  raw?: boolean;
 }
 
 export interface BatteryReading {
@@ -513,11 +515,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         // The link dropped under it. That is said once, not once for every request.
         if (sessionRef.current?.id !== s.id) return undefined;
-        toast({
-          tone: "error",
-          title: opts.errorTitle ?? tRef.current("session.writeFailed"),
-          body: textOf(tRef.current, e),
-        });
+        const body = opts.raw ? errorMessage(e) : reasonOf(tRef.current, e);
+        if (body !== errorMessage(e)) reportLog.error(key, errorMessage(e));
+        toast({ tone: "error", title: opts.errorTitle ?? tRef.current("session.writeFailed"), body });
         return undefined;
       } finally {
         setPending((p) => {

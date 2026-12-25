@@ -9,8 +9,15 @@ import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
 import { StudioError } from "../lib/say";
 import type { YfySettings } from "../lib/yfy";
 import type { HuilianSession, Session, YfySession } from "../session";
-import { sendable, type SendableCurve } from "./curve";
-import { earbudState, readHuilianSaved, setEarbudState, type EarbudSound, type HuilianEq } from "./earbudSounds";
+import { sendable, type NamedCurve, type SendableCurve } from "./curve";
+import {
+  earbudState,
+  readHuilianSaved,
+  setEarbudState,
+  type EarbudSound,
+  type EarbudState,
+  type HuilianEq,
+} from "./earbudSounds";
 import { originalAsLoudAs } from "./onTop";
 import {
   SLOTS,
@@ -24,16 +31,6 @@ import {
   type Side,
   type Slot,
 } from "./pairMemory";
-
-/** The curve in the editor with what a slot remembers about it. */
-export interface NamedCurve {
-  curve: SendableCurve;
-  name: string;
-  /** What the owner drew, without Tune to my hearing. */
-  bands: EqBand[];
-  /** Coefficient key of the maker's sound underneath; null for a curve from zero. */
-  base: number | null;
-}
 
 const presetIndexOf = (s: Session) => (s.chipset === "yfy" ? s.settings.eqPresetIndex : null);
 
@@ -62,9 +59,29 @@ function chosenStyle(s: Session): number | null {
 
 /** Huilian earbuds play a custom curve only while their preset "Custom" is chosen. */
 async function chooseHuilianPreset(s: HuilianSession, id: number): Promise<void> {
-  await s.hl.selectEqPreset(id);
+  try {
+    await s.hl.selectEqPreset(id);
+  } catch (e) {
+    // Only the answer may be lost, so the earbuds are asked what they play.
+    const now = isHuilianTimeout(e) ? (await s.hl.readEqPresets())?.current : undefined;
+    if (now !== undefined) notePreset(s, now);
+    if (now !== id) throw e;
+  }
   notePreset(s, id);
 }
+
+/** What played before Studio's first curve, for the way back. Asked before the next one is sent. */
+function beforeCurve(s: Session): Pick<EarbudState, "before" | "styleBefore"> {
+  const { live, before, styleBefore } = earbudState(s);
+  const presetIndex = presetIndexOf(s);
+  const style = chosenStyle(s);
+  return {
+    before: live && live.presetIndex === presetIndex ? before : presetIndex,
+    styleBefore: live && style === null ? styleBefore : style,
+  };
+}
+
+const havingPlayed = (s: Session, { sig }: SendableCurve) => [...new Set([...earbudState(s).played, sig])];
 
 /** One temporary curve. False when the earbuds refuse it. */
 async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
@@ -92,18 +109,18 @@ async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
 }
 
 /** Plays a curve until the earbuds restart. False when the earbuds refuse it. */
-export async function tryCurve(s: Session, { curve, name }: NamedCurve): Promise<boolean> {
+export async function tryCurve(s: Session, sound: NamedCurve): Promise<boolean> {
   const presetIndex = presetIndexOf(s);
-  const { live, styleBefore } = earbudState(s);
-  const style = chosenStyle(s);
-  const ok = await transmit(s, curve);
+  const before = beforeCurve(s);
+  const ok = await transmit(s, sound.curve);
   setEarbudState(
     s,
     ok
       ? {
-          live: { curve, name, presetIndex, kept: false },
+          live: { ...sound, presetIndex, kept: false },
           follow: true,
-          styleBefore: live && style === null ? styleBefore : style,
+          ...before,
+          played: havingPlayed(s, sound.curve),
           refused: 0,
           original: false,
         }
@@ -117,7 +134,7 @@ export function noteLive(s: Session, bands: EqBand[], name: string): void {
   if (s.chipset === "huilian") notePreset(s, HUILIAN_EQ_CUSTOM_ID);
   const curve = sendable(s, earbudState(s), bands, null);
   setEarbudState(s, {
-    live: { curve, name, presetIndex: presetIndexOf(s), kept: false },
+    live: { curve, name, bands, base: null, presetIndex: presetIndexOf(s), kept: false },
     follow: false,
     refused: 0,
     original: false,
@@ -172,8 +189,9 @@ export interface SaveOutcome {
 
 /** Saves to a slot, switches it on, and remembers its name. */
 export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): Promise<SaveOutcome> {
-  const { curve, name, bands, base } = sound;
-  const kept = { sig: curve.sig, name, bands, base, coefs: toBase64(curve.coefs!) };
+  const { curve, ...about } = sound;
+  const kept = { ...about, sig: curve.sig, coefs: toBase64(curve.coefs!) };
+  const before = beforeCurve(s);
   const { presetIndex, activated, onlyOn } = await writeSlot(s, slot, kept, true);
 
   const read =
@@ -183,7 +201,13 @@ export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): 
   const plays = settings && settings.eqPresetIndex === presetIndex;
   if (plays) {
     const { refused } = earbudState(s);
-    setEarbudState(s, { live: { curve, name, presetIndex, kept: true }, follow: refused === 0, original: false });
+    setEarbudState(s, {
+      live: { ...sound, presetIndex, kept: true },
+      follow: refused === 0,
+      ...before,
+      played: havingPlayed(s, curve),
+      original: false,
+    });
   }
   return { settings, plays, onlyOn };
 }
@@ -196,7 +220,9 @@ export async function storedCurve(s: HuilianSession): Promise<SendableCurve | nu
 }
 
 /** Huilian earbuds have one place for a curve. False when they stored a different one. */
-export async function saveHuilian(s: HuilianSession, { curve, name }: NamedCurve): Promise<boolean> {
+export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise<boolean> {
+  const { curve } = sound;
+  const before = beforeCurve(s);
   const params = paramTypes(s);
   const { huilian } = earbudState(s);
   const preGain = huilian && huilian !== "reading" ? huilian.preGainDb : 0;
@@ -204,9 +230,10 @@ export async function saveHuilian(s: HuilianSession, { curve, name }: NamedCurve
   await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
   const { saved } = await readHuilianSaved(s, params);
   setEarbudState(s, {
-    live: { curve, name, presetIndex: null, kept: true },
+    live: { ...sound, presetIndex: null, kept: true },
     follow: true,
-    styleBefore: null,
+    ...before,
+    played: havingPlayed(s, curve),
     refused: 0,
     original: false,
   });

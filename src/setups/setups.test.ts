@@ -266,6 +266,15 @@ describe("applying a setup", () => {
     const { earbuds, plan } = connected(session);
     await apply(earbuds, "Test", (await plan({ siri: [true] })).changes);
     expect(steps()).toEqual([["siri", "sent"]]);
+
+    // The same setup once more: nobody knows whether it is on, so it is sent again.
+    const { changes, same } = await plan({ siri: [true] });
+    expect(same).toEqual([]);
+    expect(changes).toMatchObject([{ id: "siri", again: true, lines: [{ side: null, from: "On", to: "On" }] }]);
+    transport.dropReplyFor = null;
+    await apply(earbuds, "Test", changes);
+    expect(steps()).toEqual([["siri", "done"]]);
+    expect(await plan({ siri: [true] })).toMatchObject({ changes: [], same: [{ id: "siri" }] });
   });
 
   it("says when only one earbud took a change, and undoes that half", async () => {
@@ -388,6 +397,25 @@ describe("a change whose answer got lost", () => {
     await apply(pair.earbuds, "Test", await toggled(pair, "game"));
     expect(steps()).toEqual([["game", "done"]]);
     expect(undos.get()).toMatchObject([{ values: [{ id: "game" }] }]);
+  });
+
+  it("is undone on both sides of a Huilian press", async () => {
+    const { session, transport } = await huilianDemo();
+    const pair = connected(session);
+    const before = (await pair.values())["press.hold"]!;
+    const other = before[0] === "siri" ? "allFour" : "siri";
+    const write = transport.write.bind(transport);
+    // The earbuds take the right side, and their answer never arrives.
+    transport.write = async (data) => {
+      if (data[1] === 0x6b) transport.setState(0x5b, data.slice(3));
+      return data[1] === 0x6b ? undefined : write(data);
+    };
+    await apply(pair.earbuds, "Test", (await pair.plan({ "press.hold": [other] })).changes);
+    expect(steps()).toEqual([["press.hold", "done"]]);
+    expect(await pair.values()).toMatchObject({ "press.hold": [other, other] });
+    await undo(pair.earbuds, undos.get()[0]);
+    expect(await pair.values()).toMatchObject({ "press.hold": before });
+    expect(undos.get()).toEqual([]);
   });
 
   it("is called unknown while they stay silent, and can still be undone", async () => {

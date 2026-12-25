@@ -65,6 +65,20 @@ describe("shell", () => {
     await close();
   });
 
+  it("changes the language in a row of the menu like the others, and the title of the page with it", async () => {
+    const { page, close } = await openStudio({ width: 320, height: 640, touch: true, locale: "zh-CN" });
+    await expect.poll(() => page.title()).toMatch(/耳机/);
+    await page.locator("header [aria-haspopup]").last().tap();
+    const language = page.locator(".menu select");
+    for (const [id, title] of [["en", /^AirReps Studio: Firmware/], ["zh", /耳机/]] as const) {
+      await language.selectOption(id);
+      await expect.poll(() => page.title()).toMatch(title);
+      const heights = await page.locator(".menu .menu-item").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height));
+      expect(new Set(heights).size).toBe(1);
+    }
+    await close();
+  });
+
   it("closes an open dialog with Back instead of changing the section", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
     await page.getByRole("button", { name: /Share or load a sound/ }).click();

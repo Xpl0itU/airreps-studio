@@ -35,7 +35,7 @@ export const DEVICE_EN = {
   "device.card.sub": "A picture you can post or send",
   "device.card.intro": "What your earbuds told Studio just now, as a picture. Post it in the AirReps Discord or send it to your seller. The Bluetooth address and your own name for them are never on it.",
   "device.supports.title": "What this pair supports",
-  "device.supports.sub": "Every feature Studio can use here",
+  "device.supports.sub": "The main things Studio can do here",
   "device.supports.missing": "Studio can’t read or change these on this pair",
   "device.supports.iphone": "iPhone features these earbuds don’t have",
   "device.supports.iphoneNone": "Your iPhone may still show these. No firmware we know for this model supports them, official or ULTRA. No setting switches them on, in Studio or on the iPhone, so there is nothing to look for.",
@@ -68,6 +68,11 @@ export const DEVICE_EN = {
   "identity.driftSerial": "The serial number was {serial}.",
   "identity.putBack": "Put them back",
   "identity.hrSerialFailed": "{label} was not saved",
+  "identity.nameUnansweredTitle": "The earbuds did not answer",
+  "identity.nameUnansweredBody": "The new name was sent. Connect again to see if “{name}” was saved.",
+  "identity.hrSerialUnanswered": "{label}: sent, but the earbuds did not answer. Connect again to check.",
+  "identity.oldName": "The old name was “{name}”.",
+  "identity.useOldName": "Use the old name",
   "identity.check.details": "What Studio read",
   "identity.check.rowOk": "All fine",
   "identity.check.rowModeOff": "Apple mode is off",
@@ -90,6 +95,8 @@ export const DEVICE_EN = {
   // What this pair supports
   "setup.cap.rename": "Your own name",
   "setup.cap.renameDesc": "Give the earbuds the name you want to see on your phone.",
+  "setup.cap.styles": "Sound styles",
+  "setup.cap.stylesDesc": "Choose one of the sounds built into the earbuds.",
 
   // Battery history
   "battHist.few": "There are too few readings for a chart yet. Keep Studio connected while you listen, and look here again later.",
@@ -448,7 +455,6 @@ export const DEVICE_EN = {
   "check.t.drain": "Battery use",
   "check.t.spatial": "Spatial audio",
   "check.t.noiseMode": "Noise cancelling",
-  "check.t.inEar": "Pause when taken out",
   "check.t.talking": "Quieter when you speak",
   "check.t.tapSetting": "Double tap",
   "check.t.press": "Press sensitivity",
@@ -516,4 +522,7 @@ export const DEVICE_EN = {
   "lab.readFailed": "Could not read {key}",
   "lab.writeFailed": "Could not write {key}",
   "lab.consoleFilter": "Which packets to show",
+  "backup.loadedFirmware": "Firmware when saved: {version}",
+  "testSound.rowSub": "Left and right, low to high, steady sounds",
+  "identity.savedNotice": "Studio saved this before an earlier update",
 } as const;

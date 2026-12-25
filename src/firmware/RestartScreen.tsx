@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
+import { useSession } from "../session";
+import { cx } from "../util";
 import { MaxCaseStep } from "./MaxCaseStep";
 import type { FlashRun } from "./run";
 import { useReconnect } from "./useReconnect";
@@ -91,18 +93,33 @@ function Help({ steps }: { steps: MessageKey[] }) {
 export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => void }) {
   const { t } = useI18n();
   const seconds = useSecondsLeft(run);
+  const { connectFailure } = useSession();
   const { reconnect, connecting, tries } = useReconnect(run);
   const [stuck, setStuck] = useState(false);
   const headset = run.device.units === "headset";
   const next = run.result?.nextSide;
   const ready = seconds === 0;
+  const waiting = !ready || connecting;
+  /** This try did not work, and Studio knows why: that explanation takes the place of the general help. */
+  const failed = tries > 0 && !connecting && Boolean(connectFailure);
+  const titles: MessageKey[] = [
+    headset ? "fw.restart.headset" : next ? "fw.restart.oneEarbud" : "fw.restart.title",
+    "fw.restart.ready",
+  ];
+  if (ready) titles.reverse();
   return (
     <div className="grid gap-5">
       <div className="grid justify-items-center gap-5 text-center">
         <Ring seconds={seconds} total={run.link.kind === "demo" ? DEMO_RESTART_MS : RESTART_MS} />
         <div role="status">
           <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
-            {t(ready ? "fw.restart.ready" : headset ? "fw.restart.headset" : next ? "fw.restart.oneEarbud" : "fw.restart.title")}
+            {/* Both titles take up their room, so the button below stays put when they change. */}
+            <span className="grid">
+              <span className="col-start-1 row-start-1">{t(titles[0])}</span>
+              <span className="invisible col-start-1 row-start-1" aria-hidden>
+                {t(titles[1])}
+              </span>
+            </span>
           </h1>
           <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
             {next
@@ -133,18 +150,24 @@ export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => 
       >
         {t(connecting ? "common.connecting" : "fw.restart.connect")}
       </Button>
-      {tries > 0 && !connecting && <ConnectFailureNotice />}
-      {(stuck || tries > 0) && !connecting ? (
+      {failed ? (
+        <div>
+          {!headset && <p className="text-[14px] leading-relaxed text-ink-2">{t("fw.restart.helpOut")}</p>}
+          <ConnectFailureNotice duringUpdate />
+        </div>
+      ) : stuck || (tries > 0 && !connecting) ? (
         <Help steps={restartHelp(run)} />
       ) : (
-        ready &&
-        !connecting && (
-          <Button variant="ghost" className="justify-self-center" onClick={() => setStuck(true)}>
-            {t("fw.restart.stuck")}
-          </Button>
-        )
+        <Button
+          variant="ghost"
+          className={cx("justify-self-center", waiting && "invisible")}
+          disabled={waiting}
+          onClick={() => setStuck(true)}
+        >
+          {t("fw.restart.stuck")}
+        </Button>
       )}
-      {ready && !connecting && (stuck || tries > 0) && (
+      {!waiting && (stuck || tries > 0) && (
         <Button variant="ghost" className="justify-self-center" onClick={onLeave}>
           {t("fw.restart.later")}
         </Button>

@@ -21,7 +21,7 @@ interface Refusal {
 }
 
 /** Says that the earbuds kept the old setting, and marks the control. */
-function refuse({ studio, t }: ControlsApi, mark: string, why?: Refusal) {
+export function refuse({ studio, t }: ControlsApi, mark: string, why?: Refusal) {
   setMark(mark, "refused");
   studio.toast({
     tone: "warning",
@@ -29,6 +29,12 @@ function refuse({ studio, t }: ControlsApi, mark: string, why?: Refusal) {
     body: why ? why.body : t("controls2.keptBody"),
   });
 }
+
+/** One earbud may have taken a new press, so the message names the one that did not. */
+export const pressRefused = (t: ControlsApi["t"], side: "L" | "R"): Refusal => ({
+  title: t("controls.pressNotApplied", { side: t(side === "L" ? "common.left" : "common.right") }),
+  body: t("controls2.keptBody"),
+});
 
 /**
  * TigerBuilder. Every write is followed by a read of all settings; `holds` tells from that
@@ -84,13 +90,13 @@ export function hrWriter(api: ControlsApi) {
   ): Promise<boolean> => {
     setMark(mark, null);
     const answer = await api.studio.act(key, (s) => write(asHr(s).hr, asHr(s).settings), {
-      errorTitle: api.t("controls.hrUpdateFailed"),
+      errorTitle: api.t("controls.updateFailed"),
     });
     if (answer === undefined) return false;
     const changed = Object.keys(patch) as Array<keyof HrSettings>;
     if (!answer || !changed.every((k) => k in answer)) {
       api.studio.patchHrSettings(patch);
-      setMark(mark, "sent");
+      setMark(mark, "sent", changed);
       return true;
     }
     api.studio.patchHrSettings(answer);
@@ -123,7 +129,7 @@ export function bluetrumWriter(api: ControlsApi) {
           });
           return true;
         },
-        { errorTitle: api.t("bt.ancFailed") },
+        { errorTitle: api.t("ancMode" in patch ? "bt.ancFailed" : "controls.updateFailed") },
       );
       if (!ok) return false;
       api.studio.patchBluetrumSettings(patch);

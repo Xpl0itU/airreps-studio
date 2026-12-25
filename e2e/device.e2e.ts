@@ -272,6 +272,9 @@ describe("Backup", () => {
       }, until).toBe(true);
     };
     await load(saved.device.bluetoothName);
+    // Which firmware they had is asked for when something went wrong, by its short name.
+    const firmware = page.getByText(new RegExp(`^${fill(EN["backup.loadedFirmware"], { version: "" })}`));
+    expect(await firmware.innerText()).not.toMatch(/V310|_/);
     await shown("backup.nothingToDo");
     await load("Kitchen");
     await shown("backup.done");
@@ -555,6 +558,24 @@ describe("Lab", () => {
     await tool("lab.tool.firmware").click();
     await running.waitFor();
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("keeps the packets on a phone paused while another tool is open", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "lab", width: 390, height: 844, touch: true });
+    const tool = (key: MessageKey) => page.getByRole("radio", { name: EN[key], exact: true });
+    const list = () => page.getByRole("log").innerText();
+    await tool("lab.tool.packets").click();
+    await page.getByRole("radio", { name: "TX", exact: true }).click();
+    await button(page, "lab.pause").click();
+    const before = await list();
+    await tool("lab.tool.values").click();
+    await page.getByRole("button", { name: /0xF204/ }).click();
+    await expect.poll(() => page.getByRole("textbox", { name: EN["lab.writeValue"], exact: true }).inputValue(), until).not.toBe("");
+    await tool("lab.tool.packets").click();
+    await page.getByText(EN["lab.consolePaused"], { exact: true }).waitFor();
+    expect(await page.getByRole("radio", { name: "TX", exact: true }).getAttribute("aria-checked")).toBe("true");
+    expect(await list()).toBe(before);
     await close();
   });
 

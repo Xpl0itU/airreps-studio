@@ -7,6 +7,7 @@ import {
   TriangleAlert,
   X,
 } from "lucide-react";
+import { shortVersion } from "../firmware/builds";
 import { textOf } from "../lib/say";
 import { asYfy, useSession } from "../session";
 import {
@@ -181,8 +182,12 @@ export function SettingsBackupCard() {
                     eqSlots: loaded.customPeqSlots?.length ?? 0,
                   })}
                 </div>
-                {tech && loaded.device.firmwareVersion && (
-                  <div className="mt-1 font-mono text-[12px] text-ink-3">{loaded.device.firmwareVersion}</div>
+                {loaded.device.firmwareVersion && (
+                  <div className="mt-1 text-[13px] leading-snug text-ink-3">
+                    {t("backup.loadedFirmware", {
+                      version: tech ? loaded.device.firmwareVersion : shortVersion(loaded.device.firmwareVersion),
+                    })}
+                  </div>
                 )}
               </div>
               <button

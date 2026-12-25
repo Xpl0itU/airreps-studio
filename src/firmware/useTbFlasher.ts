@@ -25,6 +25,7 @@ import {
   parseFotaPackage,
   resolveDeviceChipFamily,
   updateWipesSounds,
+  waitForPeerDestination,
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
@@ -49,13 +50,14 @@ import {
   type CommunityFirmwareEntry,
 } from "../lib/models";
 import { checkFlyccOfficialOta, downloadOtaBinary, type FlyccOtaCheckResult } from "../lib/otaClient";
-import { capturePreFlashSettings } from "../lib/postFlashSettings";
+import { capturePreFlashSettings, loadPreFlashSettings } from "../lib/postFlashSettings";
 import { buildRaceFrame, RACE_CMD } from "../lib/race";
-import { StudioError, textOf } from "../lib/say";
+import { StudioError, textKey, textOf } from "../lib/say";
+import type { SettingsBackupSnapshot } from "../lib/settingsBackup";
 import { useSession } from "../session";
 import { rememberTesterInstall } from "../testerResultStore";
 import { bringsNewSounds } from "./benefits";
-import { MIN_BATTERY, modelName, olderBase, shortVersion, testerBase } from "./builds";
+import { buildLabel, MIN_BATTERY, modelName, olderBase, shortVersion, testerBase } from "./builds";
 import { buildsForPair, fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
@@ -396,7 +398,7 @@ export function useTbFlasher() {
         })
       : t(testerFirst ? "firmware.gateTesterVersion" : "firmware.gateTesterVersionOnly", {
           version: testerVersions,
-          name: testerFirst ? shortVersion(testerFirst.version) : "",
+          name: testerFirst ? buildLabel(testerFirst) : "",
         });
   // A confirmation counts for this connection and these exact files. After a new connection or
   // with another file the boxes are empty again.
@@ -488,7 +490,7 @@ export function useTbFlasher() {
     catalogOk;
 
   const name = catalogEntry
-    ? shortVersion(catalogEntry.version)
+    ? buildLabel(catalogEntry)
     : pkg?.version && readBaseVersion(pkg.version)
       ? shortVersion(pkg.version)
       : (file?.name ?? "");
@@ -668,11 +670,13 @@ export function useTbFlasher() {
     });
     let last: FotaProgress | null = null;
     let started = false;
-    let committing = false;
+    let committing = 0;
+    let before: SettingsBackupSnapshot | null = null;
+    const expected = expectedVersion(pkg?.version, soundsOnly);
     setFotaLock(true);
     try {
       // The saved sounds are read before the update starts. A sound pack resets nothing.
-      const before = soundsOnly ? null : await capturePreFlashSettings(yfy, run.signal);
+      before = soundsOnly ? null : await capturePreFlashSettings(yfy, run.signal);
       const snapshot = yfy.kind === "demo" ? null : before;
       const flashOpts = {
         signal: run.signal,
@@ -762,26 +766,39 @@ export function useTbFlasher() {
       if (run.signal.aborted) throw new StudioError("firmware.statusCancelled");
       // Commit & reboot immediately after integrity passes so the earbuds'
       // FOTA transaction never times out waiting for a second manual button click.
-      committing = true;
+      committing = Date.now();
       run.installing();
       expectRestart({ build: name });
       const { outcome, settingsSaved } = await installUpdate(yfy, commit, snapshot);
       if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
       run.finish({
-        expected: expectedVersion(pkg?.version, soundsOnly),
+        expected,
         restartConfirmed: outcome === "acknowledged",
         settings: { kept: settingsSaved, snapshot: before },
       });
     } catch (error) {
       expectRestart(null);
       const stopped = run.signal.aborted;
-      const maybeInstalled = committing && !nothingInstalled(error);
+      const maybeInstalled = committing > 0 && !nothingInstalled(error);
+      const refused = textKey(error) === "flash.buildRefused";
+      // Where each earbud gets its own command, only one of them may have heard it, and the one
+      // that answers cannot speak for the other.
+      const oneCommand = flashPlan.ok && (flashPlan.route === "tws" || flashPlan.route === "single-unit");
       if (started) await sendCancel(stopped ? 0 : 1);
       run.fail({
         error,
         stopped,
         aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !maybeInstalled && canContinueLater(last),
+        canContinue: !maybeInstalled && !refused && canContinueLater(last),
+        refused,
+        maybe:
+          maybeInstalled && oneCommand
+            ? {
+                expected,
+                restartConfirmed: false,
+                settings: { kept: (loadPreFlashSettings()?.savedAt ?? 0) >= committing, snapshot: before },
+              }
+            : undefined,
       });
     } finally {
       setFotaLock(false);
@@ -792,7 +809,8 @@ export function useTbFlasher() {
   const recheck = async () => {
     await act("firmwareRecheck", async () => {
       if (!yfy) return;
-      const peer = await yfy.race.getPeerDestination(1800);
+      // One empty answer is normal right after they connect.
+      const peer = await waitForPeerDestination(yfy.race);
       patchInfo({ peer, ...(await yfy.yfy.readBatterySnapshot()) });
     });
   };

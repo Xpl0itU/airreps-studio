@@ -187,7 +187,7 @@ function HrSerials({ session }: { session: HrSession }) {
   );
   const blocked = changed.length === 0 || changed.some((field) => problems[field]) || Boolean(pending.serial) || fotaLock;
 
-  const writeOne = async (field: HrSerialField, value: string): Promise<string | null> => {
+  const writeOne = async (field: HrSerialField, value: string): Promise<{ stored: string | null } | null> => {
     const res = await act(
       "serial",
       (s) => {
@@ -196,9 +196,10 @@ function HrSerials({ session }: { session: HrSession }) {
       },
       { errorTitle: t("identity.serialWriteFailed") },
     );
-    if (!res) return null;
-    patchHrInfo(field === "case" ? { serial: res } : field === "left" ? { serialLeft: res } : { serialRight: res });
-    return res;
+    if (res === undefined) return null;
+    // Without an answer the old one stays on screen, and so does what was typed.
+    if (res) patchHrInfo(field === "case" ? { serial: res } : field === "left" ? { serialLeft: res } : { serialRight: res });
+    return { stored: res };
   };
 
   const save = async () => {
@@ -242,7 +243,7 @@ function HrSerials({ session }: { session: HrSession }) {
       </form>
       {results.length > 0 && (
         <ul className="mt-4 grid gap-2" role="status">
-          {results.map(({ field, wanted, stored: now }) => {
+          {results.map(({ field, wanted, stored: now, failed }) => {
             const label = t(HR_FIELD[field].label);
             const ok = now === wanted;
             return (
@@ -256,7 +257,7 @@ function HrSerials({ session }: { session: HrSession }) {
                   {ok
                     ? t("identity.hrSerialVerified", { label, val: now })
                     : now === null
-                      ? t("identity.hrSerialFailed", { label })
+                      ? t(failed ? "identity.hrSerialFailed" : "identity.hrSerialUnanswered", { label })
                       : t("identity.hrSerialMismatch", { label, actual: now, expected: wanted })}
                   {ok && original[field] && original[field] !== now && <OldSerial value={original[field]} />}
                 </div>

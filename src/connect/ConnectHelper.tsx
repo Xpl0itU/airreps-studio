@@ -70,10 +70,13 @@ export function ConnectHelper({
   failure,
   guidance,
   card,
+  mainVariant,
 }: {
   failure: ConnectFailure;
   guidance: ConnectGuidance;
   card: HelperCard;
+  /** Secondary where the page already has a coral button for the same thing. */
+  mainVariant: "primary" | "secondary";
 }) {
   const { bridgeDetected, setModelsOpen } = useSession();
   const { t } = useI18n();
@@ -83,7 +86,7 @@ export function ConnectHelper({
   const main = (action: ConnectAction, text: MessageKey = label[action], done?: MessageKey) => (
     <Button
       size="sm"
-      variant="primary"
+      variant={mainVariant}
       icon={icon(action)}
       disabled={disabled(action)}
       onClick={() => {
@@ -190,7 +193,7 @@ export function ConnectHelper({
               <Button
                 key={action}
                 size="sm"
-                variant={i === 0 ? "primary" : "secondary"}
+                variant={i === 0 ? mainVariant : "secondary"}
                 icon={icon(action)}
                 disabled={disabled(action)}
                 onClick={() => run(action)}
@@ -260,7 +263,7 @@ export function ConnectHelper({
           title={t("connect2.endTitle")}
           buttons={
             <>
-              {report("connect2.sendDetails", "primary")}
+              {report("connect2.sendDetails", mainVariant)}
               {quiet("connect2.startOver", restartSteps)}
             </>
           }

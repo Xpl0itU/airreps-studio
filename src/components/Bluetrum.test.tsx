@@ -10,6 +10,8 @@ import type { Flasher } from "../firmware/flasher";
 import { useFlashers } from "../firmware/flashers";
 import { BluetrumExtras } from "../firmware/ReadyExtras";
 import { bluetrumItems } from "../controls/bluetrum";
+import { micKept } from "../controls/CallMicrophone";
+import { bluetrumWriter } from "../controls/writers";
 import { ControlRow } from "../controls/ControlRow";
 import { fakeStudio } from "../testing/demo";
 import { CHIP_THEME, familyOf } from "./Chipset";
@@ -78,6 +80,29 @@ function setting(session: BluetrumSession, id: string, locale: "en" | "zh" = "en
 }
 
 describe("Bluetrum controls", () => {
+  it("name what did not change", async () => {
+    const session = await demoSession({ settings: { ancMode: "anc" } });
+    session.bt.setAnc = async () => {
+      throw new Error("no");
+    };
+    const { api, toasts } = fakeStudio(session);
+    await bluetrumWriter(api)("mode", { ancMode: "off" });
+    await bluetrumWriter(api)("level", { ancFfTrimSteps: 3 });
+    expect(toasts.map((toast) => toast.title)).toEqual([
+      MESSAGES.en["bt.ancFailed"],
+      MESSAGES.en["controls.updateFailed"],
+    ]);
+  });
+
+  it("call a microphone setting done only when the earbuds hold it", async () => {
+    const before = (await demoSession()).settings.aec!;
+    const wanted = { ...before, micPostGain: before.micPostGain + 1 };
+    expect(micKept(before, wanted, wanted)).toBe(false);
+    expect(micKept(before, wanted, before)).toBe(true);
+    // Another value that moved on its own is not what somebody asked for.
+    expect(micKept(before, wanted, { ...wanted, echoLevel: before.echoLevel + 1 })).toBe(false);
+  });
+
   it("offers Off, ANC and Transparency, and says that the mode can't be read", async () => {
     const s = await demoSession();
     const html = setting(s, "noise");

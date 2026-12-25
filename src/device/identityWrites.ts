@@ -80,7 +80,15 @@ export function useNameWriter(onStored: (name: string) => void) {
       return true;
     }
     const confirmed = await act("name", (s) => asHr(s).hr.setBluetoothName(name), { errorTitle });
-    if (!confirmed) return false;
+    if (confirmed === undefined) return false;
+    if (confirmed === null) {
+      toast({
+        tone: "warning",
+        title: t("identity.nameUnansweredTitle"),
+        body: t("identity.nameUnansweredBody", { name }),
+      });
+      return false;
+    }
     onStored(confirmed);
     patchHrInfo({ bluetoothName: confirmed });
     if (confirmed === name) return true;

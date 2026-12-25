@@ -4,7 +4,7 @@ import { markOf } from "../controls/marks";
 import { askAgain } from "../controls/useControlItems";
 import type { ControlsApi } from "../controls/writers";
 import type { MessageKey } from "../i18n";
-import { textOf } from "../lib/say";
+import { reasonOf } from "../lib/say";
 import { ignoreDoubleTap } from "../navigation";
 import { reportLog } from "../report/sessionLog";
 import type { Session } from "../session";
@@ -59,8 +59,8 @@ export function earbudsOf(session: number, api: () => ControlsApi): Earbuds {
             try {
               return await fn(s);
             } catch (e) {
-              said = { title: opts.errorTitle ?? t("session.writeFailed"), body: textOf(t, e), error: true };
-              reportLog.error("setup", [said.title, said.body].join(": "));
+              said = { title: opts.errorTitle ?? t("session.writeFailed"), body: reasonOf(t, e), error: true };
+              reportLog.error("setup", [said.title, e instanceof Error ? e.message : String(e)].join(": "));
               return undefined as never;
             }
           }),
@@ -96,7 +96,7 @@ export function earbudsOf(session: number, api: () => ControlsApi): Earbuds {
       if (!all) return { state: "unsure" };
       const setting = find(all, id);
       if (!setting) return { state: "failed", reason: { title: t("setups.left.notHere"), error: false } };
-      if (equal(setting.now, to)) return { state: "done", holds: to };
+      if (equal(setting.now, to) && markOf(setting.key) !== "sent") return { state: "done", holds: to };
       const took = (): Answer => ({
         state: markOf(setting.key) === "sent" ? "sent" : "done",
         holds: to,

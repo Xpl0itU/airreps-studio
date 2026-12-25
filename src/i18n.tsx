@@ -231,6 +231,7 @@ export function I18nProvider({
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.lang = localeInfo(locale).htmlLang;
+      document.title = translate(locale, "app.title");
     }
   }, [locale]);
 
@@ -253,30 +254,27 @@ export function useI18n(): I18nContextValue {
 }
 
 /**
- * Language picker for the header bar. A native select on top of our own label: the phone's
- * own picker opens on touch, and keyboards and screen readers work without extra code.
+ * The language, as a row of the menu in the header. A native select lies over the whole row: the
+ * phone's own picker opens on touch, and keyboards and screen readers work without extra code.
  */
-export function LanguageMenu({ className }: { className?: string }) {
+export function LanguageMenu() {
   const { locale, setLocale, loadingLocale, t } = useI18n();
   return (
-    <label
-      className={cx(
-        "relative inline-flex flex-none cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface/80 px-2.5 py-1.5 text-[12.5px] leading-none font-medium text-ink-2 transition-colors hover:text-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal pointer-coarse:py-2.5",
-        loadingLocale && "opacity-60",
-        className,
-      )}
-    >
-      <Languages size={14} aria-hidden="true" />
-      <span aria-hidden="true">{localeInfo(loadingLocale ?? locale).short}</span>
-      <ChevronDown size={12} aria-hidden="true" className="text-ink-3" />
+    <label className={cx("menu-item relative w-full", loadingLocale && "opacity-60")}>
+      <Languages size={16} aria-hidden="true" />
+      <span aria-hidden="true">{t("header.language")}</span>
+      <span aria-hidden="true" className="ms-auto flex min-w-0 items-center gap-1 text-ink-3">
+        <span className="truncate">{localeInfo(loadingLocale ?? locale).name}</span>
+        <ChevronDown size={14} className="flex-none" />
+      </span>
       <select
-        aria-label={t("header.languageAria")}
+        aria-label={t("header.language")}
         aria-busy={loadingLocale !== null}
         value={loadingLocale ?? locale}
         onChange={(e) => {
           if (isLocale(e.target.value)) setLocale(e.target.value);
         }}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full text-[16px] opacity-0"
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-[16px] opacity-0"
       >
         {LOCALE_IDS.map((id) => (
           <option key={id} value={id} lang={localeInfo(id).htmlLang}>

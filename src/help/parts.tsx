@@ -239,7 +239,12 @@ export function Question({
     <details
       id={`q-${id}`}
       open={open}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
+      className="scroll-mt-[72px]"
+      onToggle={({ currentTarget: details }) => {
+        setOpen(details.open);
+        // The last question on the screen opens out of sight. One from a link has its own place.
+        if (details.open && !open) details.scrollIntoView({ block: "nearest" });
+      }}
     >
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 text-[15px] leading-snug font-medium sm:px-[22px] [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1">{title}</span>

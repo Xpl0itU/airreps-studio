@@ -2,9 +2,11 @@ import { Bluetooth, CircleCheck, TriangleAlert } from "lucide-react";
 import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
+import { asksToReconnect } from "../lib/flashText";
 import { textOf } from "../lib/say";
 import { ReportThisButton } from "../report/ReportButtons";
 import type { Session } from "../session";
+import { shortVersion } from "./builds";
 import type { Aftermath, FlashRun } from "./run";
 import { useReconnect } from "./useReconnect";
 
@@ -13,6 +15,7 @@ const AFTERMATH: Record<Aftermath, { text: MessageKey; good: boolean }> = {
   "nothing-written": { text: "fw.fail.nothingWritten", good: true },
   "old-version-runs": { text: "fw.fail.oldVersionRuns", good: true },
   "partly-written": { text: "fw.fail.partlyWritten", good: false },
+  incomplete: { text: "fw.fail.incomplete", good: false },
   unknown: { text: "fw.fail.unknown", good: false },
 };
 
@@ -21,6 +24,7 @@ export function FailedScreen({
   session,
   onAgain,
   onAnyway,
+  onOtherVersion,
   onStatus,
   onDone,
 }: {
@@ -30,6 +34,8 @@ export function FailedScreen({
   onAgain: () => void;
   /** The same, for the Huilian earbud that already has this update. */
   onAnyway: () => void;
+  /** To the versions to choose from. */
+  onOtherVersion: () => void;
   /** To the page that shows what the earbuds run. */
   onStatus: () => void;
   onDone: () => void;
@@ -38,13 +44,23 @@ export function FailedScreen({
   const { reconnect, connecting, tries } = useReconnect(run);
   const { failure } = run;
   if (!failure) return null;
-  const { sameSide, aftermath } = failure;
+  const { sameSide, aftermath, refused } = failure;
   const { text, good } = AFTERMATH[aftermath];
   const Icon = good ? CircleCheck : TriangleAlert;
   const connected = session?.chipset === run.family;
-  // The other earbud, or the version after a restart, only shows on a new connection.
-  const needsNewLink = Boolean(sameSide) || aftermath === "unknown";
+  // The other earbud, or the version after a restart, only shows on a new connection. And earbuds
+  // that went quiet may not answer again on this one, although it still looks open.
+  const needsNewLink =
+    Boolean(sameSide) ||
+    aftermath === "unknown" ||
+    aftermath === "incomplete" ||
+    (!failure.stopped && asksToReconnect(failure.error));
   const goOn = connected && !(needsNewLink && session.id === run.link.sessionId);
+  const reported = run.after?.version;
+  const statement = () => {
+    if (aftermath !== "unknown" || !goOn) return t(text);
+    return reported ? t("fw.fail.nowReports", { version: shortVersion(reported) }) : t("fw.fail.askVersion");
+  };
   // What a Huilian engine reports already says in what state it left this earbud.
   const told = run.family === "huilian" && !failure.stopped && aftermath !== "nothing-written";
   const title: MessageKey = sameSide
@@ -67,7 +83,8 @@ export function FailedScreen({
               {t(sameSide === "left" ? "fw.fail.sameLeft" : "fw.fail.sameRight")}
             </p>
           ) : (
-            !failure.stopped && (
+            // Stopping halfway leaves something to do, and only the engine knows what.
+            (!failure.stopped || aftermath === "incomplete") && (
               <p className="mx-auto mt-2.5 max-w-[46ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2">
                 {textOf(t, failure.error)}
               </p>
@@ -79,14 +96,18 @@ export function FailedScreen({
         <div className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={aftermath}>
           <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
           <div className="leading-relaxed text-ink">
-            <p>{t(text)}</p>
+            <p>{statement()}</p>
             {failure.canContinue && <p className="mt-1 text-ink-2">{t("firmware.continueHint")}</p>}
           </div>
         </div>
       )}
-      {!connected && tries > 0 && !connecting && <ConnectFailureNotice />}
+      {!connected && !refused && tries > 0 && !connecting && <ConnectFailureNotice duringUpdate />}
       <div className="grid gap-2.5">
-        {goOn ? (
+        {refused ? (
+          <Button variant="primary" size="lg" className="w-full" onClick={onOtherVersion}>
+            {t("fw.ready.otherVersion")}
+          </Button>
+        ) : goOn ? (
           <Button variant="primary" size="lg" className="w-full" onClick={aftermath === "unknown" ? onStatus : onAgain}>
             {t(aftermath === "unknown" ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "fw.fail.again")}
           </Button>

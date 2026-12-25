@@ -6,8 +6,6 @@ export type Dictionary = Partial<Record<MessageKey, string>>;
 interface LocaleInfo {
   /** The language's own name, as its speakers look for it. */
   name: string;
-  /** Short form for the header button. */
-  short: string;
   /** `lang` attribute, which also picks hyphenation and CJK glyphs. */
   htmlLang: string;
   /** Loads the dictionary on demand. English is built in and has none. */
@@ -15,10 +13,9 @@ interface LocaleInfo {
 }
 
 export const LOCALES = {
-  en: { name: "English", short: "EN", htmlLang: "en" },
+  en: { name: "English", htmlLang: "en" },
   zh: {
     name: "简体中文",
-    short: "中文",
     htmlLang: "zh-CN",
     load: () => import("./zh").then((m) => m.ZH),
   },

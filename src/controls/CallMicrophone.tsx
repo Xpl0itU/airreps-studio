@@ -4,6 +4,7 @@ import type { BluetrumAecParams } from "../lib/bluetrum";
 import { Button, NumberField, RangeSlider } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { setMark } from "./marks";
+import { refuse } from "./writers";
 
 const FIELDS: ReadonlyArray<{
   key: keyof BluetrumAecParams;
@@ -21,9 +22,14 @@ const FIELDS: ReadonlyArray<{
   { key: "noiseThreshold", labelKey: "bt.aecNoise", helpKey: "bt.aecNoiseDesc", max: 0xffff, typed: true },
 ];
 
+/** The earbuds did not take one of the changed values. */
+export const micKept = (before: BluetrumAecParams, wanted: BluetrumAecParams, now: BluetrumAecParams) =>
+  FIELDS.some(({ key }) => wanted[key] !== before[key] && now[key] !== wanted[key]);
+
 /** Bluetrum's microphone and echo settings for calls. All six are sent together. */
 export function CallMicrophone({ aec }: { aec: BluetrumAecParams }) {
-  const { act, patchBluetrumSettings, pending } = useSession();
+  const studio = useSession();
+  const { act, patchBluetrumSettings, pending } = studio;
   const { t } = useI18n();
   const [changes, setChanges] = useState<Partial<BluetrumAecParams>>({});
   const draft = { ...aec, ...changes };
@@ -31,13 +37,16 @@ export function CallMicrophone({ aec }: { aec: BluetrumAecParams }) {
   const busy = Boolean(pending.btAecWrite);
 
   const apply = async () => {
+    setMark("callMicrophone", null);
     const next = await act("btAecWrite", (s) => asBluetrum(s).bt.writeAec(draft), {
       errorTitle: t("bt.aecWriteFailed"),
     });
     if (!next) return;
     patchBluetrumSettings({ aec: next });
     setChanges({});
-    setMark("callMicrophone", "done");
+    // What comes back is what the earbuds hold now, which can still be an old value.
+    if (micKept(aec, draft, next)) refuse({ studio, t }, "callMicrophone");
+    else setMark("callMicrophone", "done");
   };
 
   return (

@@ -16,7 +16,7 @@ import { MaxOverrideCard } from "../firmware/MaxOverrideCard";
 import { ModelPicker } from "../firmware/ModelPicker";
 import { OwnFilePage } from "../firmware/OwnFilePage";
 import { judgeUpdate } from "../firmware/receipt";
-import { clearRun, hideRun, isReturn, markBack, useFlashRun, type FlashRun } from "../firmware/run";
+import { clearRun, hideRun, isReturn, markBack, useFlashRun, waitsForVersion, type FlashRun } from "../firmware/run";
 import { StatusPage } from "../firmware/StatusPage";
 import { useFirmwareStatus } from "../firmware/summary";
 import { UpdateLayer } from "../firmware/UpdateLayer";
@@ -31,11 +31,15 @@ import { useChimePlayer } from "../useChimePlayer";
 /** Pages of this section, as in `?section=`. A model without earbuds is `m-` and its id. */
 const MODEL_PAGE = "m-";
 
-/** Nothing the earbuds report speaks against the update. */
-const tookOver = (run: FlashRun, after: string) =>
-  !["old", "other"].includes(
-    judgeUpdate({ before: run.device.versionBefore, after, expected: run.result?.expected ?? null }),
-  );
+/** Whether to remember this build as installed, by what the earbuds report. */
+function tookOver({ device, result, failure }: FlashRun, after: string): boolean {
+  const sent = result ?? failure?.maybe;
+  // One of two earbuds may have been left out, and the one that answers does not say so.
+  if (!sent || sent.nextSide) return false;
+  const verdict = judgeUpdate({ before: device.versionBefore, after, expected: sent.expected });
+  // After a normal restart it is enough that nothing speaks against it.
+  return failure ? verdict === "confirmed" || verdict === "changed" : verdict !== "old" && verdict !== "other";
+}
 
 /** Notes what the earbuds report once they are back after an update. */
 function useReturn(run: FlashRun | null, session: Session | null) {
@@ -48,12 +52,12 @@ function useReturn(run: FlashRun | null, session: Session | null) {
       if (session || run.result?.nextSide) clearRun();
       return;
     }
-    if (run.phase !== "restarting" || !session) return;
+    if (!waitsForVersion(run) || !session || session.id === run.after?.sessionId) return;
     if (!isReturn(run, session, describeSession(session).model?.id ?? null)) return;
     let version = reportedVersion(session);
     const { entryId } = run.build;
     const expected = run.result?.expected ?? null;
-    if (session.kind === "demo") {
+    if (session.kind === "demo" && run.phase === "restarting") {
       // There is no demo of every build. Pretend it took, as real earbuds would. While one
       // earbud still waits for its turn, that one answers, with the old version.
       const pretend = { yfy: patchInfo, huilian: patchHlInfo, hr: null, bluetrum: null }[session.chipset];
@@ -61,7 +65,7 @@ function useReturn(run: FlashRun | null, session: Session | null) {
         pretend({ firmwareVersion: expected });
         version = expected;
       }
-    } else if (entryId && version && !run.result?.nextSide && tookOver(run, version)) {
+    } else if (session.kind !== "demo" && entryId && version && tookOver(run, version)) {
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);
@@ -144,8 +148,11 @@ export function FirmwareTab() {
   };
   /** Back to the checks with the same file. A failure stays known until the next try. */
   const again = () => {
-    if (run?.phase === "failed") hideRun();
-    else clearRun();
+    if (run?.phase === "failed") {
+      hideRun();
+      // What the checks say is from before: an earbud that went missing still counts as there.
+      if (run.family === "yfy") tb.flasher.recheck?.();
+    } else clearRun();
     ready();
   };
   /** The other earbud needs the very same file. */
@@ -275,6 +282,10 @@ export function FirmwareTab() {
             huilian.updateAgain();
             again();
           }}
+          onOtherVersion={() => {
+            clearRun();
+            open("versions");
+          }}
           onNextEarbud={() => {
             clearRun();
             finishPair();
@@ -283,7 +294,11 @@ export function FirmwareTab() {
             clearRun();
             setTab("identity");
           }}
-          onStatus={closeRun}
+          onStatus={() => {
+            // These earbuds only say it when asked.
+            if (run.family === "bluetrum") current?.recheck?.();
+            closeRun();
+          }}
           onDone={closeRun}
         />
       )}

@@ -9,6 +9,7 @@ import {
   restoreHrOtaRecovery,
   saveHrOtaRecovery,
 } from "./hrFota";
+import { hasUpdateRecords, keepUpdateRecords } from "./updateRecords";
 
 const KEY = "airreps.hrOtaRecovery.v2";
 const DAY = 24 * 3600 * 1000;
@@ -160,13 +161,63 @@ describe("the HR name and serial backup", () => {
     expect(loadHrOtaRecovery(connection(RESET, 0, "demo"))).toBeNull();
   });
 
-  it("expires after two weeks, and drops the old record that named no pair", () => {
-    store.set("airreps.hrOtaRecovery.v1", JSON.stringify({ btName: "Whose?", savedAt: Date.now() }));
-    expect(loadHrOtaRecovery(connection(RESET))).toBeNull();
+  it("expires after two weeks", () => {
     update();
-    expect([...store.keys()]).toEqual([KEY]);
     vi.setSystemTime(Date.now() + 15 * DAY);
     expect(loadHrOtaRecovery(connection(RESET))).toBeNull();
+  });
+});
+
+describe("the HR backup that Studio 1 left behind", () => {
+  const KEY_V1 = "airreps.hrOtaRecovery.v1";
+  const old = {
+    btName: "Test pair A",
+    serial: "TESTCASE000A",
+    serialLeft: "TESTLEFT000A",
+    serialRight: "TESTRGHT000A",
+    iconId: 2,
+    eqEnable: 1,
+  };
+  const leave = (change: object = {}) =>
+    store.set(KEY_V1, JSON.stringify({ ...old, savedAt: Date.now() - 90 * DAY, ...change }));
+  const renamed = () => connection({ bluetoothName: "AirPods Pro" });
+
+  it("is offered to the pair with its serial number, however old it is", () => {
+    leave();
+    expect(hasUpdateRecords()).toBe(true);
+    expect(loadHrOtaRecovery(renamed())).toMatchObject({
+      samePair: true,
+      fromV1: true,
+      snapshot: { btName: "Test pair A", serial: "" },
+    });
+    expect([...store.keys()]).toEqual([KEY]);
+    // Two weeks from now on, like every other one.
+    vi.setSystemTime(Date.now() + 13 * DAY);
+    expect(loadHrOtaRecovery(renamed())).not.toBeNull();
+    vi.setSystemTime(Date.now() + 2 * DAY);
+    expect(loadHrOtaRecovery(renamed())).toBeNull();
+  });
+
+  it("is only a question for a pair with another serial number", () => {
+    leave();
+    expect(loadHrOtaRecovery(connection(RESET))).toMatchObject({ samePair: false, fromV1: true });
+  });
+
+  it("is dropped when it came from the demo", () => {
+    leave({ serial: "TH54W71MW1" });
+    expect(loadHrOtaRecovery(connection(RESET))).toBeNull();
+    expect(store.get(KEY)).toBe("[]");
+  });
+
+  it("is still there after an update, and after one that never started", () => {
+    leave();
+    const putBack = keepUpdateRecords();
+    update(renamed());
+    expect(store.has(KEY_V1)).toBe(false);
+    expect(loadHrOtaRecovery(renamed())?.snapshot.btName).toBe("Test pair A");
+    putBack();
+    expect([...store.keys()]).toEqual([KEY_V1]);
+    expect(loadHrOtaRecovery(renamed())?.snapshot.btName).toBe("Test pair A");
   });
 });
 
@@ -206,6 +257,9 @@ describe("restoring the HR name and serials", () => {
       message: expect.stringContaining("case serial"),
     });
     expect(buds.state.snl).toBe("TESTLEFT000A");
+    // No answer at all is no success either.
+    vi.spyOn(hr, "setSerial").mockResolvedValue(null);
+    await expect(restoreHrOtaRecovery(hr, saved)).rejects.toMatchObject({ text: { key: "flash.restore.notKept" } });
     await hr.close();
   });
 });

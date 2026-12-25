@@ -2,7 +2,7 @@ import { Link2 } from "lucide-react";
 import { Button, type IconType } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
-import { copyText } from "../util";
+import { copyText, cx } from "../util";
 import { isTouchScreen } from "./page";
 
 /** Hands a link to the share sheet of a phone, or copies it where there is none. */
@@ -35,7 +35,7 @@ export function ShareButton({
     else toast({ tone: "warning", title: t("help.share.failed"), body: t("help.share.failedBody", { link }) });
   };
   return (
-    <Button variant={variant} icon={icon} className={className} onClick={() => void share()}>
+    <Button variant={variant} icon={icon} className={cx("btn-wrap", className)} onClick={() => void share()}>
       {label}
     </Button>
   );

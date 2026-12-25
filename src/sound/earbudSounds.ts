@@ -19,7 +19,7 @@ import {
 } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs, type StoredCurve } from "../lib/peqDecode";
 import type { HuilianSession, Session, YfySession } from "../session";
-import type { SendableCurve } from "./curve";
+import type { NamedCurve, SendableCurve } from "./curve";
 import { activeBands } from "./onTop";
 import { pairMemory, rememberPair, rememberSide, rememberSlot, toBase64, type Slot } from "./pairMemory";
 import { createStore } from "./store";
@@ -50,9 +50,7 @@ export interface HuilianEq {
 }
 
 /** The curve Studio sent last. It plays until another sound is chosen or the earbuds restart. */
-export interface LiveCurve {
-  curve: SendableCurve;
-  name: string;
+export interface LiveCurve extends NamedCurve {
   /** The sound that was chosen when it was sent. Choosing another one ends it. */
   presetIndex: number | null;
   /** Studio also stored it on the earbuds: it still plays after a restart. */
@@ -66,8 +64,12 @@ export interface EarbudState {
   live: LiveCurve | null;
   /** Later changes are sent by themselves, because the owner is listening to this curve. */
   follow: boolean;
+  /** The entry of the list that played until Studio sent a curve, on TigerBuilder earbuds. */
+  before: number | null;
   /** The maker's style that played until Studio sent a curve, on Huilian earbuds. */
   styleBefore: number | null;
+  /** Fingerprints of the curves that have played on these earbuds. */
+  played: readonly string[];
   /** How often in a row the earbuds refused a temporary curve. */
   refused: number;
   /** "Hold for original" is on. */
@@ -80,7 +82,9 @@ const fresh = (sessionId: number): EarbudState => ({
   huilian: null,
   live: null,
   follow: false,
+  before: null,
   styleBefore: null,
+  played: [],
   refused: 0,
   original: false,
 });

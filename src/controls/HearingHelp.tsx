@@ -10,9 +10,9 @@ import {
 import { Button, Segmented, SettingRow, Switch } from "../components/ui";
 import { useI18n } from "../i18n";
 import { oneAtATime } from "./deviceValue";
-import { DoneMark } from "./ControlRow";
+import { DoneMark, SentNote } from "./ControlRow";
 import { setMark } from "./marks";
-import { huilianWriter } from "./writers";
+import { huilianWriter, refuse } from "./writers";
 import { DeviceSlider } from "./SidePair";
 import { NotThere } from "./NotThere";
 
@@ -23,15 +23,42 @@ type Strength = (typeof STRENGTHS)[number];
 
 const tuneOf = (family: Family, strength: Strength) => HUILIAN_HEARING_TUNES[`${family} · ${strength}`];
 
+/** The earbuds store every number a little rounded. */
+const near = (a: number, b: number) => Math.abs(a - b) < 0.01;
+const sameCurve = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => near(v, b[i]));
+
 /** Which of the nine profiles a stored curve is; null for one made elsewhere. */
 export function hearingProfile(curve: number[]): { family: Family; strength: Strength } | null {
   for (const family of FAMILIES) {
     for (const strength of STRENGTHS) {
-      if (tuneOf(family, strength).every((v, i) => Math.abs(v - (curve[i] ?? 0)) < 0.01)) return { family, strength };
+      if (sameCurve(tuneOf(family, strength), curve)) return { family, strength };
     }
   }
   return null;
 }
+
+const sameHearing = (a: HuilianHearing, b: HuilianHearing) =>
+  (Object.keys(b) as Array<keyof HuilianHearing>).every((k) => {
+    const [x, y] = [a[k], b[k]];
+    if (Array.isArray(x) && Array.isArray(y)) return sameCurve(x, y);
+    return typeof x === "number" && typeof y === "number" ? near(x, y) : x === y;
+  });
+
+/** Settings that one row of sliders for both earbuds can't show. */
+export const earsDiffer = (h: HuilianHearing) =>
+  !near(h.aTone, h.bTone) ||
+  !near(h.aAmbientNr, h.bAmbientNr) ||
+  h.aConvBoost !== h.bConvBoost ||
+  // "Balance" reaches from one ear to the other, but not further.
+  Math.abs(h.aGain - h.bGain) > 1.01;
+
+/** Both earbuds like the main one, except for the balance between them. */
+export const asOne = (h: HuilianHearing): Partial<HuilianHearing> => ({
+  ...hearingGains(hearingSliders(h).amplify, hearingSliders(h).balance),
+  bTone: h.aTone,
+  bAmbientNr: h.aAmbientNr,
+  bConvBoost: h.aConvBoost,
+});
 
 const percent = (v: number) => `${Math.round(v * 100)}%`;
 /** −1 to 1 around a neutral middle. */
@@ -82,34 +109,43 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
       if (!heldRef.current) return;
       const next = { ...heldRef.current, ...patch };
       setMark("hearing", null);
-      const ok = await act("hlHearing", () => hl.writeHearing(next).then(() => true), {
-        errorTitle: t("extras.hearingNotSaved"),
-      });
-      if (!ok) return;
-      heldRef.current = next;
-      setHeld(next);
-      setMark("hearing", "done");
+      const told = await act("hlHearing", () => hl.writeHearing(next), { errorTitle: t("extras.hearingNotSaved") });
+      if (told === undefined) return;
+      heldRef.current = told ?? next;
+      setHeld(heldRef.current);
+      if (!told) setMark("hearing", "sent");
+      else if (sameHearing(told, next)) setMark("hearing", "done");
+      else refuse({ studio, t }, "hearing");
     });
 
   const busy = Boolean(pending.hlHearing);
   const onSwitch = (
-    <SettingRow
-      title={t("controls2.hearing.title")}
-      badge={<DoneMark markKey="hearing" />}
-      help={t("extras.hearingDesc")}
-      tech="0x16 · 0x72 · 0x82"
-    >
-      <Switch
-        label={t("controls2.hearing.title")}
-        checked={held.enable}
-        pending={busy}
-        onChange={(enable) => void change({ enable })}
-      />
-    </SettingRow>
+    <>
+      <SettingRow
+        title={t("controls2.hearing.title")}
+        badge={<DoneMark markKey="hearing" />}
+        help={t("extras.hearingDesc")}
+        tech="0x16 · 0x72 · 0x82"
+      >
+        <Switch
+          label={t("controls2.hearing.title")}
+          checked={held.enable}
+          pending={busy}
+          onChange={(enable) => void change({ enable })}
+        />
+      </SettingRow>
+      <SentNote markKey="hearing" />
+    </>
   );
   if (!held.enable) return onSwitch;
 
-  const profile = hearingProfile(held.aTune);
+  const differ = earsDiffer(held);
+  const two = split || differ;
+  const separate = (on: boolean) => {
+    setSplit(on);
+    if (!on && heldRef.current && earsDiffer(heldRef.current)) void change(asOne(heldRef.current));
+  };
+  const profile = sameCurve(held.aTune, held.bTune) ? hearingProfile(held.aTune) : null;
   const setProfile = (family: Family, strength: Strength) => {
     const curve = tuneOf(family, strength);
     void change({ aTune: [...curve], bTune: [...curve] });
@@ -171,10 +207,13 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
           onChange={(strength: Strength) => setProfile(profile?.family ?? "Balanced", strength)}
         />
       </SettingRow>
-      <SettingRow title={t("extras.hearingSplitLr")} help={t("controls2.hearing.separateHelp")}>
-        <Switch label={t("extras.hearingSplitLr")} checked={split} onChange={setSplit} />
+      <SettingRow
+        title={t("extras.hearingSplitLr")}
+        help={t(differ ? "controls2.hearing.separateOffHelp" : "controls2.hearing.separateHelp")}
+      >
+        <Switch label={t("extras.hearingSplitLr")} checked={two} pending={busy && two !== split} onChange={separate} />
       </SettingRow>
-      {!split ? (
+      {!two ? (
         <>
           <SettingRow stack title={t("extras.hearingAmplification")}>
             <DeviceSlider

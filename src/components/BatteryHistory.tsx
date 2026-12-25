@@ -16,7 +16,7 @@ import {
 } from "../lib/batteryHistory";
 import { DoubleTapGuard } from "./DoubleTapGuard";
 import { Button, Segmented, type SegOption } from "./ui";
-import { useI18n } from "../i18n";
+import { useI18n, type Locale } from "../i18n";
 import { cx } from "../util";
 
 /** Series colours, validated as a categorical set against the dark surface (#1c1c1c). */
@@ -245,11 +245,14 @@ function chargingSpans(points: BatteryPoint[], start: number, end: number) {
   return out;
 }
 
-function formatTick(t: number, range: RangeId): string {
+/** The words are in the language of Studio, the clock as people have it: English alone would mean AM and PM. */
+const { hourCycle } = new Intl.DateTimeFormat([], { hour: "numeric" }).resolvedOptions();
+
+function formatTick(t: number, range: RangeId, locale: Locale): string {
   const d = new Date(t);
   return range === "day"
-    ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString([], { weekday: "short", day: "numeric" });
+    ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hourCycle })
+    : d.toLocaleDateString(locale, { weekday: "short", day: "numeric" });
 }
 
 const W = 600;
@@ -315,7 +318,7 @@ function Chart({ points, now }: { points: BatteryPoint[]; now: number }) {
 }
 
 function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; range: RangeId }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [hover, setHover] = useState<number | null>(null);
   const plotRef = useRef<HTMLDivElement>(null);
   const latest = points[points.length - 1];
@@ -436,10 +439,11 @@ function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; ran
               style={{ left: `${hover * 100}%` }}
             >
               <div className="mb-1 text-ink-3">
-                {new Date(hoverPoint.t).toLocaleString([], {
+                {new Date(hoverPoint.t).toLocaleString(locale, {
                   weekday: "short",
                   hour: "2-digit",
                   minute: "2-digit",
+                  hourCycle,
                 })}
               </div>
               {series.map((s) =>
@@ -461,8 +465,8 @@ function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; ran
         </div>
         <div />
         <div className="mt-2 flex justify-between text-[12px] text-ink-3" aria-hidden>
-          <span>{formatTick(start, range)}</span>
-          <span>{formatTick((start + end) / 2, range)}</span>
+          <span>{formatTick(start, range, locale)}</span>
+          <span>{formatTick((start + end) / 2, range, locale)}</span>
           <span>{t("battHist.now")}</span>
         </div>
       </div>
@@ -481,7 +485,7 @@ function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; ran
         <tbody>
           {visible.slice(-50).map((p) => (
             <tr key={p.t}>
-              <td>{new Date(p.t).toLocaleString()}</td>
+              <td>{new Date(p.t).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short", hourCycle })}</td>
               {series.map((s) => (
                 <td key={s.key}>{p[s.key] === null ? "–" : `${p[s.key]}%`}</td>
               ))}

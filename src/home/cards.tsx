@@ -8,6 +8,7 @@ import { useSoundSummary, type SoundSummary } from "../sound/summary";
 
 /** A card that sums a section up and opens it. */
 function LinkCard({
+  id,
   icon: Icon,
   title,
   picture,
@@ -15,6 +16,7 @@ function LinkCard({
   sub,
   onClick,
 }: {
+  id: string;
   icon: IconType;
   title: string;
   picture?: ReactNode;
@@ -23,7 +25,7 @@ function LinkCard({
   onClick: () => void;
 }) {
   return (
-    <button type="button" className="card link-card rise" onClick={onClick}>
+    <button type="button" id={id} className="card link-card rise" onClick={onClick}>
       <span className="flex items-center gap-2.5">
         <Icon size={17} aria-hidden className="flex-none text-ink-2" />
         <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em] text-ink">{title}</span>
@@ -74,6 +76,7 @@ const SOUND_STATE: Record<SoundSummary["state"], MessageKey> = {
   saved: "home.sound.saved",
   trying: "home.sound.trying",
   draft: "home.sound.draft",
+  unconfirmed: "home.tile.notConfirmed",
   unknown: "home.sound.unknown",
 };
 
@@ -83,6 +86,7 @@ export function SoundCard() {
   const sound = useSoundSummary();
   return (
     <LinkCard
+      id="home-sound"
       icon={AudioLines}
       title={t("tabs.sound")}
       picture={sound?.gains?.length ? <MiniCurve gains={sound.gains} /> : undefined}
@@ -116,6 +120,7 @@ export function FirmwareCard({ reported }: { reported: string | null }) {
   const update = firmware?.state === "update" && firmware.recommended !== null;
   return (
     <LinkCard
+      id="home-firmware"
       icon={HardDriveDownload}
       title={t("tabs.firmware")}
       picture={

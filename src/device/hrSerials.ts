@@ -9,9 +9,14 @@ export type HrSerialDrafts = Partial<HrSerials>;
 export interface HrSerialResult {
   field: HrSerialField;
   wanted: string;
-  /** What the earbuds answered afterwards; null when the write failed. */
+  /** What the earbuds answered afterwards; null when the write failed or they did not answer. */
   stored: string | null;
+  /** Nothing was sent. */
+  failed: boolean;
 }
+
+/** What became of one write. Null: it failed. */
+type Answer = Pick<HrSerialResult, "stored"> | null;
 
 /** The fields whose text differs from what the earbuds have. */
 export function changedSerials(stored: HrSerials, drafts: HrSerialDrafts): HrSerialField[] {
@@ -28,14 +33,14 @@ export function changedSerials(stored: HrSerials, drafts: HrSerialDrafts): HrSer
 export async function writeHrSerials(
   fields: HrSerialField[],
   drafts: HrSerialDrafts,
-  write: (field: HrSerialField, value: string) => Promise<string | null>,
+  write: (field: HrSerialField, value: string) => Promise<Answer>,
 ): Promise<HrSerialResult[]> {
   const results: HrSerialResult[] = [];
   for (const field of fields) {
     const wanted = (drafts[field] ?? "").trim();
-    const stored = await write(field, wanted);
-    results.push({ field, wanted, stored });
-    if (stored === null) break;
+    const answer = await write(field, wanted);
+    results.push({ field, wanted, stored: answer?.stored ?? null, failed: !answer });
+    if (!answer) break;
   }
   return results;
 }

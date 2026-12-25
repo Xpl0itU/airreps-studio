@@ -1,11 +1,11 @@
 import { Check, ChevronDown, Circle, CircleCheck, CircleX, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
-import { Button } from "../components/ui";
+import { Button, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
-import { shortVersion } from "./builds";
+import { buildLabel } from "./builds";
 import type { CheckState, FlashCheck } from "./flasher";
 import { useFlashRun } from "./run";
 
@@ -54,7 +54,7 @@ function CheckRow({ check, onChoose }: { check: FlashCheck; onChoose: OnChoose }
         {tech && check.tech && <div className="mt-1 font-mono text-[12px] text-ink-3">{check.tech}</div>}
         {check.first && (
           <Button className="mt-2.5" onClick={() => onChoose(check.first!)}>
-            {t("fw.verify.get", { name: shortVersion(check.first.version) })}
+            {t("fw.verify.get", { name: buildLabel(check.first) })}
           </Button>
         )}
         {check.id === "buds" && check.state === "failed" && <WhyOneEarbud />}
@@ -67,11 +67,27 @@ function CheckRow({ check, onChoose }: { check: FlashCheck; onChoose: OnChoose }
  * The checks run by themselves. All good is one line; anything else is spelled out. One that
  * cannot run yet is neutral, not a failure.
  */
-export function CheckList({ checks, onChoose }: { checks: FlashCheck[]; onChoose: OnChoose }) {
+export function CheckList({
+  checks,
+  checking,
+  onChoose,
+}: {
+  checks: FlashCheck[];
+  /** The earbuds are being asked again: what passed before is not said again until they answer. */
+  checking: boolean;
+  onChoose: OnChoose;
+}) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const listId = useId();
   const allOk = checks.every((c) => c.state === "ok");
+  if (allOk && checking) {
+    return (
+      <section className="card flex min-h-14 items-center gap-3 px-4 text-[15px] text-ink-2 sm:px-6" role="status">
+        <Spinner /> {t("common.checking")}
+      </section>
+    );
+  }
   const shown = !allOk || open;
   return (
     <section className="card px-4 sm:px-6" aria-label={t("fw.check.title")}>
