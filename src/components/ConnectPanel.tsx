@@ -19,6 +19,8 @@ import { Question } from "../connect/Question";
 import { readMacRoute } from "../connect/macRoute";
 import { mainRoute, type MainRoute } from "../connect/mainRoute";
 import { defaultBleScan } from "../connect/useConnection";
+import { GoalNote } from "../help/GoalNote";
+import { useGoal } from "../help/goals";
 import { StartGoals } from "../help/StartGoals";
 import { useI18n, type MessageKey } from "../i18n";
 import { connectGuidance, shouldShowBraveBluetoothNotice } from "../lib/connectGuidance";
@@ -135,7 +137,7 @@ function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
   if (bleToo) ways.push({ label: "connect.connectBle", go: () => connect("webbluetooth") });
   if (steps.length === 0 && ways.length === 0) return null;
   return (
-    <details className="studio-help">
+    <details id="connect-help" className="studio-help">
       <summary>
         <CircleHelp size={15} aria-hidden="true" /> {t(failed ? "connect2.otherWays" : "connect.cantFindBuds")}
         <ChevronDown size={14} aria-hidden="true" />
@@ -264,6 +266,7 @@ export function ConnectPanel() {
     stopReconnecting,
     setTab,
   } = useSession();
+  const { goal } = useGoal();
   const { t } = useI18n();
   const [asking, setAsking] = useState(false);
   const busy = connecting !== null;
@@ -330,6 +333,8 @@ export function ConnectPanel() {
           </h1>
 
           <p className="studio-lead">{t("connect.subtitle")}</p>
+
+          <GoalNote />
 
           <div ref={actions} className="studio-actions">
             {route === "get-bluefy" ? (
@@ -412,7 +417,7 @@ export function ConnectPanel() {
                 <div className="font-medium">{t("connect.iosBluefyTitle")}</div>
                 <p className="mt-0.5 text-[13px] text-ink-2">{t("connect.iosBluefyBody")}</p>
                 <CopyableValue
-                  value={STUDIO_URL}
+                  value={goal ? `${STUDIO_URL}/?goal=${goal}` : STUDIO_URL}
                   copyLabel={t("connect.iosCopyLink")}
                   copiedLabel={t("connect2.handoffCopied")}
                 />

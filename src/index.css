@@ -1265,6 +1265,9 @@ body::before {
  */
 @layer components {
   @media (pointer: coarse) {
+    .btn {
+      min-height: 40px;
+    }
     .btn-sm {
       height: 40px;
       padding: 0 13px;
