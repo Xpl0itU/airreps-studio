@@ -121,12 +121,39 @@ describe("the offer to put a name or serial number back", () => {
     expect(notice(connection({ bluetoothName: "cc ultimate" }))?.name).toBe("Test pair");
   });
 
-  it("treats a record without a pair, and an old one, as expired", () => {
-    store.set(KEY, JSON.stringify({ name: "Test pair", serial: "TESTSERIAL01", savedAt: Date.now() }));
-    expect(notice(connection({ bluetoothName: "cc ultimate" }))).toBeNull();
+  it("expires after a month", () => {
     rememberIdentity(connection());
     vi.useFakeTimers({ now: Date.now() + 31 * 24 * 3600 * 1000 });
     expect(notice(connection({ bluetoothName: "cc ultimate" }))).toBeNull();
+  });
+});
+
+describe("a record of Studio 1, which named no model", () => {
+  const leave = (serial: string | null, name = "Test pair") =>
+    store.set(KEY, JSON.stringify({ name, serial, savedAt: Date.now() }));
+  const reset = { bluetoothName: "cc ultimate" };
+
+  it("is offered to the pair with its serial number", () => {
+    leave("TESTSERIAL01");
+    const session = connection(reset);
+    expect(loadIdentity(session)).toMatchObject({ samePair: true });
+    expect(loadIdentity(session)?.project).toBeUndefined();
+    expect(notice(session)).toEqual({ name: "Test pair", serial: null });
+  });
+
+  it("is a question for a pair without one, and nothing for any other pair", () => {
+    leave("TESTSERIAL01");
+    expect(notice(connection({ ...reset, serial: "TESTSERIAL02" }))).toBeNull();
+    const session = connection({ ...reset, serial: null });
+    expect(loadIdentity(session)).toMatchObject({ samePair: false });
+    expect(notice(session)).toEqual({ name: "Test pair", serial: "TESTSERIAL01" });
+  });
+
+  it("offers no values that say nothing: of the demo, or as they come from the factory", () => {
+    leave("D499MQFGQ1");
+    expect(notice(connection({ ...reset, serial: null }))).toBeNull();
+    leave("000000000000", "cc ultimate");
+    expect(notice(connection({ bluetoothName: "Mine", serial: null }))).toBeNull();
   });
 });
 

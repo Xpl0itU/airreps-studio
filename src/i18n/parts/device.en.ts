@@ -522,4 +522,7 @@ export const DEVICE_EN = {
   "lab.readFailed": "Could not read {key}",
   "lab.writeFailed": "Could not write {key}",
   "lab.consoleFilter": "Which packets to show",
+  "backup.loadedFirmware": "Firmware when saved: {version}",
+  "testSound.rowSub": "Left and right, low to high, steady sounds",
+  "identity.savedNotice": "Studio saved this before an earlier update",
 } as const;

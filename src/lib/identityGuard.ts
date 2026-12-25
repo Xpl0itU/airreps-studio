@@ -32,6 +32,10 @@ export function usableSerial(value: unknown): value is string {
   return typeof value === "string" && /^[a-z0-9]{6,24}$/i.test(value) && !/^(.)\1+$/.test(value);
 }
 
+/** Studio 1 also stored what its demo earbuds reported. Nobody owns those. */
+const DEMO_SERIALS = ["D499MQFGQ1", "TH54W71MW1"];
+export const isDemoSerial = (serial: unknown): boolean => DEMO_SERIALS.includes(serial as string);
+
 /** The FlyCC project of the earbuds. Null when they name none, or two different ones. */
 export function projectOf(info: Pick<DeviceInfo, "firmwareVersion" | "fotaCompany">): string | null {
   const company = extractProjectCode(info.fotaCompany);
@@ -62,8 +66,9 @@ interface Identity {
 /** `serial` is null when the earbuds had none that tells them apart. */
 export interface SavedIdentity extends Identity {
   savedAt: number;
-  project: string;
-  modelNumber: string | null;
+  /** Missing in a record of Studio 1, which named no model: only its serial number tells whose it is. */
+  project?: string;
+  modelNumber?: string | null;
   /** What the earbuds reported on the first connection after the update. */
   after?: Identity & { samePair: boolean };
   /** Names of the pairs the owner said this record is not about. */
@@ -99,9 +104,14 @@ let savedOn: number | null = null;
 function read(): SavedIdentity | null {
   try {
     const saved = JSON.parse(localStorage.getItem(IDENTITY_KEY) ?? "null") as SavedIdentity | null;
-    // Records from before Studio 2 name no model, so nobody can tell whose they are.
-    if (!saved?.savedAt || !saved.project) return null;
-    return Date.now() - saved.savedAt > MAX_AGE_MS ? null : saved;
+    if (!saved?.savedAt || Date.now() - saved.savedAt > MAX_AGE_MS) return null;
+    if (saved.project) return saved;
+    if (isDemoSerial(saved.serial)) return null;
+    return {
+      ...saved,
+      name: isFactoryName(saved.name) ? null : saved.name,
+      serial: usableSerial(saved.serial) ? saved.serial : null,
+    };
   } catch {
     return null;
   }
@@ -117,7 +127,7 @@ function write(saved: SavedIdentity): void {
 
 /** Whose record it is: this pair's, maybe this pair's, or (null) that of other earbuds. */
 function ownerOf(saved: SavedIdentity, { info }: IdentitySession): "same" | "maybe" | null {
-  if (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber) return null;
+  if (saved.project && (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber)) return null;
   if (saved.serial && saved.serial === info.serial) return "same";
   return usableSerial(info.serial) ? null : "maybe";
 }

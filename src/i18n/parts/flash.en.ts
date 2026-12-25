@@ -544,4 +544,5 @@ export const FLASH_EN = {
     "Not all of them are in this backup, because the earbuds did not answer when it was made. Save missing ones again on the Sound page.",
   "flash.restore.disconnected":
     "The earbuds disconnected before everything was restored. Connect them and restore again.",
+  "postFlashRestore.savedList": "Studio saved this before an earlier update, and your earbuds report something else now: {items}.",
 } as const;

@@ -146,7 +146,7 @@ describe("Packet console", () => {
     state.logs = [packet(hex("ZZTEST00K7")), packet("0102ff")];
     const html = renderToStaticMarkup(
       <I18nProvider initialLocale="en">
-        <PacketConsole />
+        <PacketConsole view={{ filter: "all", setFilter: () => {}, frozen: null, setFrozen: () => {} }} />
       </I18nProvider>,
     );
     const spaced = (text: string) => text.replace(/(..)(?!$)/g, "$1 ");

@@ -26,7 +26,11 @@ export function HrRestoreNotice() {
       <RotateCcw size={16} aria-hidden className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1 space-y-2 text-[13px]">
         <div className="font-medium">{t("postFlashRestore.title")}</div>
-        <div>{t("postFlashRestore.resetList", { items: items.join(t("postFlashRestore.listSep")) })}</div>
+        <div>
+          {t(offer.fromV1 ? "postFlashRestore.savedList" : "postFlashRestore.resetList", {
+            items: items.join(t("postFlashRestore.listSep")),
+          })}
+        </div>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Button
             size="sm"

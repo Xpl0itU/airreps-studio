@@ -432,4 +432,5 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.restore.soundGone": "无法恢复，耳机会继续使用当前的声音。",
   "flash.restore.notInBackup": "制作备份时耳机没有响应，因此备份中的声音不完整。请在“声音”页面重新保存缺少的声音。",
   "flash.restore.disconnected": "耳机在恢复完成前断开了连接。请重新连接，然后再次恢复。",
+  "postFlashRestore.savedList": "Studio 在之前的更新前保存了以下内容，而耳机现在报告的内容不同：{items}。",
 };

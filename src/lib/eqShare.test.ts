@@ -35,6 +35,10 @@ describe("sounds as a link", () => {
     });
   });
 
+  it("of Studio 1 takes the place of the earbuds' own sound, as every curve did then", () => {
+    expect(decodeSound(v1({ v: 1, n: "Old", b: [[1000, 2, 1, 1]] })).onTop).toBe(false);
+  });
+
   it("is found in a link and in a message around it", () => {
     const code = encodeSound(sound);
     expect(decodeSound(`https://example.org/#eq=${code}`).name).toBe(sound.name);

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { decodeSound } from "../lib/eqShare";
 import { createDefaultBands } from "../lib/peq";
 import { fakeStorage } from "../testing/soundSessions";
 import {
@@ -147,6 +148,15 @@ describe("building on the earbuds' own sound", () => {
     expect(onTop()).toBe(false);
     loadSound({ origin: "vocal", bands });
     expect(onTop()).toBe(true);
+  });
+});
+
+describe("a sound from Studio 1", () => {
+  it("doesn't go on top of the earbuds' own sound, also when other sounds do", () => {
+    chooseOnTop(true);
+    const old = decodeSound(`AIRREPS-EQ1:${btoa(JSON.stringify({ v: 1, n: "Old", b: [[1000, 2, 1, 1]] }))}`);
+    loadSound({ name: old.name, bands: old.bands, onTop: old.onTop });
+    expect(editor.get().now.onTop).toBe(false);
   });
 });
 

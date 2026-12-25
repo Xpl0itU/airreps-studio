@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Bluetooth, CircleHelp, LifeBuoy, Smartphone, Stethoscope, Wrench } from "lucide-react";
+import { SoundCheckCard } from "../components/SoundCheckCard";
 import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n } from "../i18n";
 import { isIosHost, useSession } from "../session";
@@ -77,16 +78,26 @@ function CheckOffer() {
   );
 }
 
-function ProblemsPage() {
+function ProblemsPage({ toSounds }: { toSounds: boolean }) {
   const { goUp, session } = useSession();
   const { t } = useI18n();
+  const sounds = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (toSounds) return afterArrival(() => sounds.current?.scrollIntoView({ block: "start" }));
+  }, [toSounds]);
   return (
     <Subpage title={t("help.problems.title")} intro={t("help.problems.intro")} onBack={goUp}>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
         <CheckOffer />
-        <div className="lg:col-start-1 lg:row-start-1">
+        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <EntryList entries={problemsFor(session)} open={null} />
         </div>
+        {/* The guided check has them too, but only for earbuds that this browser can connect. */}
+        {!session && (
+          <div ref={sounds} className="scroll-mt-24 lg:col-start-2">
+            <SoundCheckCard />
+          </div>
+        )}
       </div>
     </Subpage>
   );
@@ -145,6 +156,6 @@ export function HelpPages() {
   const { section } = useSession();
   if (section === "iphone") return <CheckPage />;
   if (section === "which") return <WhichPage />;
-  if (section === "problems") return <ProblemsPage />;
+  if (section === "problems" || section === "sounds") return <ProblemsPage toSounds={section === "sounds"} />;
   return <QuestionsPage open={QUESTIONS.some((q) => q.id === section) ? section : null} />;
 }

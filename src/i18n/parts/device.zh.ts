@@ -522,4 +522,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.readFailed": "无法读取 {key}",
   "lab.writeFailed": "无法写入 {key}",
   "lab.consoleFilter": "显示哪些数据包",
+  "backup.loadedFirmware": "保存时的固件：{version}",
+  "testSound.rowSub": "左和右、从低到高、持续的声音",
+  "identity.savedNotice": "Studio 在之前的更新前保存了这些内容",
 };

@@ -29,9 +29,10 @@ Replica earbuds come with phone apps from their makers: FlyCC, StarFun, BullSupe
 
 - **Home**: battery, noise control and sound at a glance, and what needs your attention.
 - **Controls**: noise cancelling, transparency, what taps and holds do, spatial audio, hearing help. Only what your earbuds can do.
-- **Sound**: an equalizer you hear while you move it, ready-made sounds, and test tones for left, right and seal.
+- **Sound**: an equalizer you hear while you move it, and ready-made sounds.
 - **Firmware**: the maker's updates and community builds such as ULTRA, checked against your earbuds before anything is written. An update that was interrupted on TigerBuilder or HR earbuds continues where it stopped.
-- **Device**: which earbuds you really have, their names and serial numbers, and a card to share.
+- **Device**: which earbuds you really have, their names and serial numbers, a check of both sides, and a card to share.
+- **Help**: answers to common problems, and test sounds for left, right and noise cancelling that also play without connecting anything.
 
 <p align="center">
   <img src="docs/images/sound.webp" alt="The equalizer" width="49%" />

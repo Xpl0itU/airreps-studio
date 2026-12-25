@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Bookmark, Ear, RefreshCw, Share2, Sparkles, TriangleAlert } from "lucide-react";
+import { Bookmark, Ear, Headphones, RefreshCw, Share2, Sparkles, TriangleAlert } from "lucide-react";
 import { Button, ListCard, ListRow } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { CurveCard } from "../sound/CurveCard";
@@ -19,11 +19,13 @@ import { SoundsSheet } from "../sound/SoundsSheet";
 import { HrEqPresetPicker } from "../sound/Styles";
 import { styleTitle } from "../sound/titles";
 import { useSound, type Sound } from "../sound/useSound";
+import { useSession } from "../session";
 
 type Panel = "sounds" | "share" | "find" | "hearing";
 
 export function EqTab() {
   const { t } = useI18n();
+  const { setTab } = useSession();
   const sound = useSound();
   const { reach, session, draft, own, title, madeOn, tuning } = sound;
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -56,7 +58,19 @@ export function EqTab() {
   const close = () => setPanel(null);
   const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (reach === "checking") return <div className="skeleton card h-72" role="status" aria-label={t("sound.state.checking")} />;
+  const heading = (
+    <h1 tabIndex={-1} className="sr-only">
+      {t("tabs.sound")}
+    </h1>
+  );
+  if (reach === "checking") {
+    return (
+      <>
+        {heading}
+        <div className="skeleton card h-72" role="status" aria-label={t("sound.state.checking")} />
+      </>
+    );
+  }
 
   const styles = reach === "styles" && session && (
     <section className="grid gap-3 sm:gap-5" aria-label={t("sound.stylesTitle")}>
@@ -92,6 +106,7 @@ export function EqTab() {
 
   return (
     <>
+      {heading}
       {styles}
       {editing && reach === "styles" && (
         <div className="mt-2 flex items-start gap-3">
@@ -129,6 +144,14 @@ export function EqTab() {
                   value={tuning?.result && t(tuning.result.enabled ? "sound.hearing.on" : "sound.hearing.off")}
                   onClick={() => setPanel("hearing")}
                 />
+                {!session && (
+                  <ListRow
+                    icon={Headphones}
+                    title={t("testSound.title")}
+                    sub={t("testSound.rowSub")}
+                    onClick={() => setTab("help", "sounds")}
+                  />
+                )}
               </ListCard>
             )}
             {session?.chipset === "yfy" && <EarbudSoundList sound={sound} session={session} onOpened={toTop} />}

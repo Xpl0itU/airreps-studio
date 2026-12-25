@@ -54,12 +54,18 @@ function useMaskedHex(): (e: LogEntry) => string {
   }, [known]);
 }
 
-export function PacketConsole() {
-  const { logs, clearLogs, toast } = useSession();
-  const { t } = useI18n();
+/** What the owner chose to see. The page keeps it, because the console goes while another tool is shown. */
+export function usePacketView() {
   const [filter, setFilter] = useState<"all" | "tx" | "rx">("all");
   /** The packets as they were when the owner paused. */
   const [frozen, setFrozen] = useState<LogEntry[] | null>(null);
+  return { filter, setFilter, frozen, setFrozen };
+}
+
+export function PacketConsole({ view }: { view: ReturnType<typeof usePacketView> }) {
+  const { logs, clearLogs, toast } = useSession();
+  const { t } = useI18n();
+  const { filter, setFilter, frozen, setFrozen } = view;
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const maskedHex = useMaskedHex();
