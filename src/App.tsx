@@ -33,6 +33,7 @@ import { useFlashRun } from "./firmware/run";
 import { useLiveState } from "./controls/liveState";
 import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, Menu, type IconType } from "./components/ui";
+import { preloadPair } from "./home/preloadPair";
 import { productName } from "./productName";
 import { describeSession } from "./deviceView";
 import { lazyView, preloadViews, preloadViewsWhenIdle } from "./lazyView";
@@ -126,9 +127,7 @@ function MoreMenu() {
           : []),
       ]}
     >
-      <div className="flex items-center justify-between gap-3 px-3 pt-1 pb-2 text-[13px] text-ink-3">
-        {t("header.languageAria")} <LanguageMenu />
-      </div>
+      <LanguageMenu />
     </Menu>
   );
 }
@@ -520,7 +519,9 @@ function Shell() {
   useEffect(() => followShortcuts(({ tab, section }) => setTab(tab, section)), [setTab]);
   // Connecting takes a few seconds anyway, and what comes next needs every section.
   useEffect(() => {
-    if (connecting) void preloadViews();
+    if (!connecting) return;
+    void preloadViews();
+    preloadPair();
   }, [connecting]);
   useSetupLinks();
   const setupOpen = setupSheet.use().open;

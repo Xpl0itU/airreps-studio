@@ -59,7 +59,7 @@ export const ZH: Record<MessageKey, string> = {
   "header.homeAria": "AirReps Studio 首页",
   "header.connected": "已连接",
   "header.compatibleModels": "支持机型",
-  "header.languageAria": "切换语言",
+  "header.language": "语言",
 
   // Tabs
   "tabs.sectionsAria": "功能标签",

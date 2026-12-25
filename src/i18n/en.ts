@@ -59,7 +59,7 @@ export const EN = {
   "header.homeAria": "AirReps Studio home",
   "header.connected": "Connected",
   "header.compatibleModels": "Compatible models",
-  "header.languageAria": "Language switcher",
+  "header.language": "Language",
 
   // Tabs
   "tabs.sectionsAria": "Sections",

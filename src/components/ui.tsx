@@ -329,6 +329,15 @@ export function Segmented<T extends string | number>({
   );
 }
 
+/** What `.range` fills: from the start, or from zero when the values go below it. */
+function fillOfRange(value: number, min: number, max: number): CSSProperties {
+  const share = (v: number) => (v - min) / (max - min);
+  if (min >= 0 || max <= 0) return { "--pct": `${share(value) * 100}%` } as CSSProperties;
+  // The middle of the 20 px knob stays 10 px away from both ends.
+  const at = (v: number) => `calc(10px + ${share(v)} * (100% - 20px))`;
+  return { "--from": at(Math.min(value, 0)), "--to": at(Math.max(value, 0)), "--zero": at(0) } as CSSProperties;
+}
+
 /**
  * `onChange` follows the finger and is for showing the value. Write to the earbuds in
  * `onCommit`: it fires once, when the drag or key press ends and the value is a new one.
@@ -355,7 +364,6 @@ export function RangeSlider({
   /** What a screen reader says instead of the bare number, e.g. "+3 dB". */
   valueText?: string;
 }) {
-  const pct = ((value - min) / (max - min)) * 100;
   const input = useRef<HTMLInputElement>(null);
   /** The value before this drag or key press; null when nothing is being moved. */
   const start = useRef<number | null>(null);
@@ -386,7 +394,7 @@ export function RangeSlider({
     <input
       ref={input}
       type="range"
-      className="range"
+      className={cx("range", min < 0 && max > 0 && "range-signed")}
       aria-label={label}
       aria-valuetext={valueText}
       min={min}
@@ -394,7 +402,7 @@ export function RangeSlider({
       step={step}
       value={value}
       disabled={disabled}
-      style={{ ["--pct" as string]: `${pct}%` }}
+      style={fillOfRange(value, min, max)}
       onPointerDown={() => begin(true)}
       onKeyDown={() => begin(false)}
       onChange={(e) => !cancelled.current && onChange(Number(e.target.value))}

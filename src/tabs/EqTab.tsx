@@ -123,12 +123,11 @@ export function EqTab() {
       )}
       {(reach !== "styles" || editing) && (
         <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="grid min-w-0 content-start gap-3 sm:gap-5">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-3 sm:gap-5">
             <PresetStrip draft={draft} onTop={onTop} onMore={() => openList("sound.allSounds")} />
             <Notices sound={sound} />
             <CurveCard sound={sound} onOpenMine={openMine} />
-            {/* On a computer it stays at the bottom of the window while the card is longer. */}
-            <div className="min-w-0 max-lg:contents lg:sticky lg:bottom-3 lg:z-20 lg:-m-2 lg:rounded-2xl lg:bg-canvas/85 lg:p-2 lg:backdrop-blur-xl">
+            <div className="action-dock max-lg:contents">
               <SoundBar sound={sound} />
             </div>
           </div>

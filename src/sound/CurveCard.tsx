@@ -66,6 +66,8 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
   const added = useMemo(() => (tuned ? withTuning(bands, tuned) : undefined), [bands, tuned]);
   const kept = findKept(useMySounds(), { bands, onTop: draft.onTop }) !== undefined;
   const wide = useMediaQuery("(min-width: 1024px)");
+  // In a low window the bar at the bottom would cover the sliders.
+  const high = useMediaQuery("(min-height: 800px)");
 
   const onTop = draft.onTop && own !== null;
   const ownResponse = useMemo(() => (own?.curve ? centered(own.curve) : undefined), [own]);
@@ -107,7 +109,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
           <EqGraph
             bands={bands}
             added={added}
-            height={wide ? 230 : mode === "simple" ? 150 : 180}
+            height={wide && high ? 230 : wide || mode === "simple" ? 150 : 180}
             flat={holding}
             under={mode === "bands" && onTop ? ownResponse : undefined}
             label={t("sound.graph", { name: title })}

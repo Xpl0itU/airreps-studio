@@ -162,8 +162,10 @@
   color: #9bd6e6;
   cursor: pointer;
 }
-.report-link:hover:not(:disabled) {
-  color: #fff;
+@media (hover: hover) {
+  .report-link:hover:not(:disabled) {
+    color: #fff;
+  }
 }
 .report-link:disabled {
   opacity: 0.45;
@@ -192,8 +194,10 @@
     border-color 140ms ease,
     background-color 140ms ease;
 }
-.report-cat:hover {
-  border-color: rgb(255 255 255 / 0.2);
+@media (hover: hover) {
+  .report-cat:hover {
+    border-color: rgb(255 255 255 / 0.2);
+  }
 }
 .report-cat input {
   position: absolute;
@@ -371,8 +375,10 @@
   border-bottom: 1px solid var(--color-line);
   cursor: pointer;
 }
-.report-mine-link:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.03);
+@media (hover: hover) {
+  .report-mine-link:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.03);
+  }
 }
 .report-mine-link:disabled {
   opacity: 0.45;

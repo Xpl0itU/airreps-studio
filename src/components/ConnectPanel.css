@@ -162,12 +162,14 @@
     0 12px 28px -10px rgb(236 100 93 / 0.6);
 }
 
-.studio-actions .studio-connect:hover:enabled {
-  background: linear-gradient(180deg, #ffa49a 0%, #f58176 100%);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.42),
-    0 16px 32px -10px rgb(236 100 93 / 0.72);
+@media (hover: hover) {
+  .studio-actions .studio-connect:hover:enabled {
+    background: linear-gradient(180deg, #ffa49a 0%, #f58176 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.42),
+      0 16px 32px -10px rgb(236 100 93 / 0.72);
+  }
 }
 
 .studio-actions .studio-connect:disabled {
@@ -184,9 +186,11 @@
   color: #f3f2ef;
 }
 
-.studio-actions .studio-secondary:hover:enabled {
-  background: rgb(255 255 255 / 0.09);
-  border-color: rgb(255 255 255 / 0.24);
+@media (hover: hover) {
+  .studio-actions .studio-secondary:hover:enabled {
+    background: rgb(255 255 255 / 0.09);
+    border-color: rgb(255 255 255 / 0.24);
+  }
 }
 
 .studio-support {
@@ -437,8 +441,10 @@
   display: none;
 }
 
-.studio-help summary:hover {
-  color: white;
+@media (hover: hover) {
+  .studio-help summary:hover {
+    color: white;
+  }
 }
 
 .studio-help[open] summary svg:last-child {
@@ -499,8 +505,10 @@
   margin: -11px -4px;
 }
 
-.studio-showall button:hover:enabled {
-  text-decoration: underline;
+@media (hover: hover) {
+  .studio-showall button:hover:enabled {
+    text-decoration: underline;
+  }
 }
 
 .studio-showall button:disabled {

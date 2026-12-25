@@ -89,8 +89,10 @@
   display: none;
 }
 
-.helper-more summary:hover {
-  color: var(--color-ink);
+@media (hover: hover) {
+  .helper-more summary:hover {
+    color: var(--color-ink);
+  }
 }
 
 .helper-more[open] summary svg {
