@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { FotaProgress } from "../lib/fota";
+import { reportLog } from "../report/sessionLog";
 import type { Session } from "../session";
 import { earbudParts } from "./EarbudFill";
 import { airohaProgress, airohaWroteSomething } from "./progress";
@@ -221,5 +222,33 @@ describe("time left", () => {
 
   it("starts over with the next earbud", () => {
     expect(addSample(steady(30, 10), { at: 31_000, done: 0 })).toEqual([{ at: 31_000, done: 0 }]);
+  });
+});
+
+describe("what a problem report says about an update", () => {
+  const lines = () => reportLog.snapshot().flatMap((e) => (e.tag?.startsWith("update") ? [`${e.tag}: ${e.text}`] : []));
+
+  it("names the build, every step and how it ended, and no file name", () => {
+    reportLog.clear();
+    const own = { ...start().build, name: "my secret folder.bin", entryId: null, sha256: "0123456789abcdef" };
+    const first = beginRun(start({ family: "huilian", build: own }));
+    first.report({ step: STEP.copy, percent: 10, side: "left" });
+    first.report({ step: STEP.copy, percent: 12, side: "left" });
+    first.installing();
+    first.finish({ ...result, expected: null, restartConfirmed: false, nextSide: "right" });
+    markBack(8, "277");
+    const second = beginRun(start());
+    second.report({ step: STEP.copy, percent: 43.4, bud: 2 });
+    second.fail(failure);
+    expect(lines()).toEqual([
+      "update.start: huilian via demo, a file of one's own (0123456789ab), from 1",
+      "update.step: copy at 10 %, left",
+      "update.install: restart at 12 %, left",
+      "update.written: written, the restart was not confirmed, expected version unknown, right is next",
+      "update.back: reports 277",
+      "update.start: yfy via demo, x (aa), from 1",
+      "update.step: copy at 43 %, earbud 2",
+      "update: copy at 43 %, earbud 2: x; old-version-runs; can continue",
+    ]);
   });
 });

@@ -8,6 +8,7 @@
 import { useSyncExternalStore } from "react";
 import type { Session } from "../session";
 import type { SettingsBackupSnapshot } from "../lib/settingsBackup";
+import { logRun } from "./runLog";
 import { addSample, type RateSample } from "./timeLeft";
 
 export type FlashFamily = Session["chipset"];
@@ -123,6 +124,7 @@ let nextId = 1;
 const listeners = new Set<() => void>();
 
 function set(next: FlashRun | null) {
+  logRun(run, next);
   run = next;
   listeners.forEach((l) => l());
 }
