@@ -4,7 +4,7 @@ import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { ControlRow, controlRowId } from "../controls/ControlRow";
 import { intoCards } from "../controls/cards";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
-import { OTHER_SECTIONS, searchControls } from "../controls/search";
+import { OTHER_SECTIONS, missingFeatures, searchControls } from "../controls/search";
 import { settingToShow, showSetting } from "../controls/shown";
 import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from "../controls/types";
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
@@ -124,7 +124,7 @@ function SearchField({ query, onChange }: { query: string; onChange: (q: string)
 
 /** Setups are a page without settings of its own. */
 type Page = (ControlGroup | typeof SETUPS_PAGE) & { items: ControlItem[] };
-type Found = Page | (typeof OTHER_SECTIONS)[number] | ControlItem;
+type Found = Page | (typeof OTHER_SECTIONS)[number] | ControlItem | ReturnType<typeof missingFeatures>[number];
 
 /** A page and a setting on it may have the same id. */
 const resultId = (found: Found) => `controls-found-${"items" in found ? "page-" : ""}${found.id}`;
@@ -255,14 +255,17 @@ export function ControlsTab() {
   if (!session) return null;
 
   // Whole pages before the single settings that match just as well.
-  const results = query.trim() ? searchControls<Found>([...pages, ...OTHER_SECTIONS, ...items], query, locale) : null;
+  const results = query.trim()
+    ? searchControls<Found>([...pages, ...OTHER_SECTIONS, ...items, ...missingFeatures(session)], query, locale)
+    : null;
   const pick = (picked: Found) => {
     pressed.current = resultId(picked);
     if ("items" in picked) setTab("controls", picked.id);
     else if ("group" in picked) {
       setTab("controls", picked.group);
       setFound(picked.id);
-    } else setTab(picked.id);
+    } else if ("missing" in picked) setTab("identity", "supports");
+    else setTab(picked.id);
   };
 
   if (!wide) {

@@ -1,7 +1,9 @@
-import { AudioLines, HardDriveDownload, Headphones } from "lucide-react";
+import { AudioLines, HardDriveDownload, Headphones, Minus } from "lucide-react";
 import type { IconType } from "../components/ui";
+import { iphoneGaps } from "../device/capabilities";
 import { translate, type Locale, type MessageKey } from "../i18n";
 import type { TabId } from "../navigation";
+import type { Session } from "../session";
 import type { ControlItem } from "./types";
 
 /** What search can look through: settings, the pages they are on, and the other sections. */
@@ -25,6 +27,16 @@ export const OTHER_SECTIONS = [
     keywordsKey: "controls2.find.device",
   },
 ] as const satisfies ReadonlyArray<Findable & { id: TabId; icon: IconType; subKey: MessageKey }>;
+
+/** Features the iPhone shows and these earbuds never have, so that nobody searches on for them. */
+export const missingFeatures = (session: Session) =>
+  (iphoneGaps(session)?.gaps ?? []).map(({ title }) => ({
+    id: title,
+    icon: Minus,
+    titleKey: title,
+    subKey: "device.supports.iphone" as const,
+    missing: true,
+  }));
 
 /** Lower case and without accents: people leave those out when they search. */
 const plain = (s: string) => s.toLocaleLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");

@@ -261,6 +261,19 @@ describe("Home and Controls", () => {
     await close();
   });
 
+  it("lead from search to the features the iPhone shows and the earbuds don't have", async () => {
+    const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "controls", ...PHONE });
+    await page.getByRole("textbox", { name: "Find a setting" }).fill("hearing test");
+    const row = page.locator("main .list-row");
+    await expect.poll(() => row.allInnerTexts()).toEqual([expect.stringMatching(/Hearing Test\s+iPhone features these earbuds don’t have/)]);
+    await row.click();
+    await page.getByRole("heading", { name: "What this pair supports" }).waitFor();
+    await page.getByText("The earbuds never send what it waits for.").waitFor();
+    // The rows have the names of what they open.
+    expect(await page.locator("main").innerText()).toMatch(/Pause when removed[\s\S]*Sound[\s\S]*Tune to my hearing/);
+    await close();
+  });
+
   it("find a setting by the word for it and light it up", async () => {
     for (const [width, height] of [
       [390, 844],
