@@ -157,7 +157,8 @@ function Setups({ settings }: { settings: Setting[] }) {
       onDelete={() => remove(s, at)}
     />
   ));
-  if (removed) {
+  // Its place can be taken by now: what makes room for the new one is not to come back.
+  if (removed && !full) {
     const undo = () => {
       removed.restore();
       setRemoved(null);

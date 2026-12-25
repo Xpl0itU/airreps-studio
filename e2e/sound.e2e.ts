@@ -575,6 +575,22 @@ describe("My sounds", () => {
     expect(await scrolled()).toBe(0);
     await close();
   });
+
+  it("keeps good news away from an open menu", async () => {
+    const { page, close } = await openStudio({ tab: "eq", width: 390, height: 844 });
+    await page.getByRole("slider", { name: "Voices" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await page.getByRole("button", { name: "Keep in My sounds" }).click();
+    const news = page.locator('.toasts [data-tone="success"]').first();
+    await news.waitFor();
+    await page.getByRole("button", { name: "More", exact: true }).last().click();
+    await page.getByRole("menu").waitFor();
+    expect(await news.isVisible()).toBe(false);
+    await page.keyboard.press("Escape");
+    await page.getByRole("menu").waitFor({ state: "detached" });
+    expect(await news.isVisible()).toBe(true);
+    await close();
+  });
 });
 
 describe("a long list of My sounds", () => {

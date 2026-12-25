@@ -43,6 +43,17 @@ describe("iosVerdict", () => {
     ["2307011406", "fine"],
   ])("%s: %s", (text, expected) => expect(short(verdict(text))).toBe(expected));
 
+  it("names the issue of the boards where the problem is known, and of no other", () => {
+    for (const number of ["130.6.52.29", "S52", "31.6.230.4", "31.6.400.5", "31.6.410.5"]) {
+      expect(verdict(number), number).toEqual({ kind: "none", issue: 78 });
+    }
+    // A connected pair whose model Studio doesn't know.
+    const d = decodeFirmwareText("130.6.52.29");
+    if (d.kind !== "pair") throw new Error("no pair");
+    expect(iosVerdict({ ...d.subject, models: [] })).toEqual({ kind: "none", issue: 78 });
+    for (const number of ["152.6.22.33", "31.6.305.162", "31.6.999.1"]) expect(verdict(number), number).toEqual({ kind: "none" });
+  });
+
   it("asks for the number of a Max or HR pair picked by model, and offers only numbers that have an answer", () => {
     for (const id of ["max-v3-tb", "pro2-v53-hr"]) {
       const v = iosVerdict(subjectOfModel(SUPPORTED_MODELS.find((m) => m.id === id)!));

@@ -1092,16 +1092,11 @@ export const ZH: Record<MessageKey, string> = {
   "setup.cap.noiseDesc": "切换降噪、通透和其他模式。",
   "setup.cap.popupDesc": "打开充电盒时，在 iPhone 上显示或隐藏弹窗。",
   "setup.cap.gesturesDesc": "为左右两边选择轻点和按压的作用。",
-  "setup.cap.inEarDesc": "取下耳机时音乐会停止。",
   "setup.cap.eq": "均衡器",
   "setup.cap.eqDesc": "用现成的或自己的设置改变声音。",
-  "setup.cap.findMe": "查找耳机",
   "setup.cap.findMeDesc": "播放响亮的提示音，找到丢失的耳机。",
-  "setup.cap.battery": "电量",
   "setup.cap.batteryDesc": "查看两边的电量和耗电速度。",
-  "setup.cap.firmware": "固件更新",
   "setup.cap.firmwareDesc": "查看已安装的版本和这个型号的新版本。",
-  "setup.cap.personalSound": "适合你耳朵的声音",
   "setup.cap.personalSoundDesc": "通过一个简短的听力测试为你设置均衡器。",
 
   // A section crashed or could not be loaded

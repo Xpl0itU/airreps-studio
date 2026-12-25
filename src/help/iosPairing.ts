@@ -21,9 +21,10 @@ export const H230_IOS_VERSION = "152.6.230.5";
 
 /**
  * Earbuds that turn newer iPhones away and that Studio has no build for. An owner's S52 stopped
- * pairing on iOS 27, and the maker's newest firmware for the others has the same check (#78).
+ * pairing on iOS 27, and the maker's newest firmware for the others has the same check.
  */
 const UNFIXED_BOARDS = ["S52", "S230", "S400", "S410"];
+const UNFIXED_ISSUE = 78;
 
 export type IosVerdict =
   /** Studio has a build that repairs pairing. `entry` is null for the H23 fix, which is no catalog entry. */
@@ -33,8 +34,11 @@ export type IosVerdict =
   | { kind: "maker"; version: string; thenFix: boolean }
   /** Already on the maker's version for newer iPhones. */
   | { kind: "included" }
-  /** The fault is known on these boards or on ones like them, and there is nothing for this one. */
-  | { kind: "none" }
+  /**
+   * The fault is known on these boards or on ones like them, and there is nothing for this one.
+   * `issue`: where exactly this board is followed up, so another report adds nothing.
+   */
+  | { kind: "none"; issue?: number }
   /** No confirmed pairing fault for this kind of earbuds, which is less than a promise. */
   | { kind: "fine" }
   /** It depends on the board or version, which this subject does not name. No `boards`: none has a fix. */
@@ -112,9 +116,9 @@ export function iosVerdict(s: Subject): IosVerdict {
   const listed = catalogVerdict(s);
   if (listed) return listed;
   if (isMax(s)) return maxVerdict(s);
+  if (s.board && UNFIXED_BOARDS.includes(s.board)) return { kind: "none", issue: UNFIXED_ISSUE };
   // "No confirmed fault" needs a kind Studio knows. Some older boards without a model do have the fault.
   if (s.maker === "airoha-yfy" && !s.models.length) return { kind: "none" };
-  if (s.board && UNFIXED_BOARDS.includes(s.board)) return { kind: "none" };
   if (!s.board && s.models.some((m) => boardsOf(m).some((b) => UNFIXED_BOARDS.includes(b)))) {
     return { kind: "depends", boards: [] };
   }

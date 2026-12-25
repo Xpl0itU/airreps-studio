@@ -146,6 +146,9 @@ export function raceCmdName(cmd: number): string {
   return CMD_NAMES[cmd] ?? "UNKNOWN";
 }
 
+/** A public issue about Studio. */
+export const issueUrl = (issue: number): string => `https://github.com/airpodsreplicas/airreps-studio/issues/${issue}`;
+
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
 }

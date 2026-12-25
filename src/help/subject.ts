@@ -3,7 +3,8 @@
  * the connected pair. For answers only: what may be installed is still decided in the Firmware
  * section, from what the earbuds report themselves.
  */
-import { HUILIAN_PRODUCT_MODE_MODELS, describeSession, resolveHrModel } from "../deviceView";
+import { HUILIAN_PRODUCT_MODE_MODELS, NAMED_BY_BOARD, describeSession, resolveHrModel } from "../deviceView";
+import { isUnknownModel } from "../device/modelLabel";
 import { extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/airohaProject";
 import { resolveBluetrumAppleModel } from "../lib/bluetrum";
 import { hrProfileFamily } from "../lib/hr";
@@ -24,7 +25,7 @@ export interface Subject {
   maker: ChipsetFamily;
   /** One when it is certain, several when the number fits more than one, none when unknown. */
   models: AirRepsModelSpec[];
-  /** What Studio calls the connected pair, for one whose model it doesn't know. */
+  /** What Studio calls the connected pair. Null when it can't name the model, or nothing is connected. */
   name: string | null;
   /** TigerBuilder board such as `S865` or `H23`. */
   board: string | null;
@@ -56,24 +57,18 @@ const hrProfileOf = (ver: string | null) =>
 
 const modelById = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
 
-/**
- * Boards whose model the catalog doesn't name. A pair on S82 reported model A3065 on an AB1563E,
- * which is how `resolveModel` recognises a connected Pro 3 V6 TB (#54). S52 is the V5.2 TB on the
- * AB1562F, with numbers of its own kind: `130.6.52.29` (#78).
- */
-const SEEN_ON_BOARD: Record<string, string> = { S82: "pro3-v6-tb", S52: "pro2-v52-tb" };
-
-const isBoard = (code: string) => code in SEEN_ON_BOARD || knownChipForProject(code) !== null;
+const isBoard = (code: string) => code in NAMED_BY_BOARD || knownChipForProject(code) !== null;
 
 /** The number a TigerBuilder version starts with, for owners who only give the last two parts. */
 function versionPrefix(board: string): string {
+  // The one small board with numbers of this kind, like `130.6.52.29`.
   if (board === "S52") return "130.6";
   if (knownChipForProject(board) === "AB1561M") return "152.6";
   return knownChipForProject(board) === "AB1571AM" ? "310.1" : "31.6";
 }
 
 function tigerBuilder(board: string, version: string | null): Subject {
-  const model = resolveModel(version, { fotaCompany: board }) ?? modelById(SEEN_ON_BOARD[board] ?? "");
+  const model = resolveModel(version, { fotaCompany: board }) ?? modelById(NAMED_BY_BOARD[board] ?? "");
   return {
     ...EMPTY,
     maker: "airoha-yfy",
@@ -176,7 +171,7 @@ export function subjectOfModel(model: AirRepsModelSpec): Subject {
 /** The boards a TigerBuilder model is known to come on. */
 export function boardsOf(model: AirRepsModelSpec): string[] {
   const built = COMMUNITY_FIRMWARES.filter((f) => f.modelId === model.id).map((f) => f.targetProject);
-  const seen = Object.keys(SEEN_ON_BOARD).filter((board) => SEEN_ON_BOARD[board] === model.id);
+  const seen = Object.keys(NAMED_BY_BOARD).filter((board) => NAMED_BY_BOARD[board] === model.id);
   return [...new Set([model.yfyProject, ...built, ...seen])].filter((board) => board !== undefined);
 }
 
@@ -192,7 +187,7 @@ export function subjectOfSession(session: Session): Subject {
     ...EMPTY,
     maker: view.family,
     models: view.model ? [view.model] : [],
-    name: view.modelName,
+    name: isUnknownModel(view) ? null : view.modelName,
   };
   if (session.chipset === "hr") {
     return { ...base, hrProfile: hrProfileOf(session.info.otaVersion), version: session.info.otaVersion ?? view.firmware };

@@ -297,6 +297,32 @@ export function compareDrain(points: BatteryPoint[]): DrainComparison | null {
 export const drainsAlike = ({ left, right }: DrainComparison): boolean =>
   Math.max(left, right) <= 1.25 * Math.min(left, right);
 
+/** Fewer readings, or less time than this, make a few dots in an empty frame, and no line. */
+const CHART_MIN_POINTS = 3;
+const CHART_MIN_MS = 30 * 60_000;
+/** So do a few readings far apart: this much of the chart has to have a level to show. */
+const CHART_MIN_FILLED = 0.1;
+
+/**
+ * Where a chart of the last `rangeMs` begins: at its first reading, so that a short history fills
+ * it. Null when there is too little to draw. A level counts until the next reading, but not across
+ * a long silence.
+ */
+export function chartStart(points: BatteryPoint[], end: number, rangeMs: number): number | null {
+  const from = end - rangeMs;
+  if (points.filter((p) => p.t >= from).length < CHART_MIN_POINTS) return null;
+  let start = end;
+  let filled = 0;
+  points.forEach((p, i) => {
+    const since = Math.max(p.t, from);
+    const until = Math.min(points[i + 1]?.t ?? end, p.t + DRAIN_MAX_GAP_MS, end);
+    if (until <= since) return;
+    start = Math.min(start, since);
+    filled += until - since;
+  });
+  return filled >= CHART_MIN_MS && filled >= CHART_MIN_FILLED * (end - start) ? start : null;
+}
+
 /**
  * An estimate in hours and minutes for display. It is a guess from a few readings, so it is
  * rounded to half an hour, and below one hour to ten minutes.

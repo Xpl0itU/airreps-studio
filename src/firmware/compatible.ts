@@ -1,4 +1,3 @@
-import { describeSession } from "../deviceView";
 import type { MessageKey } from "../i18n";
 import { getFlyccFotaUrls } from "../lib/airohaProject";
 import { isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
@@ -29,15 +28,6 @@ export function pairFacts(session: Session | null): PairFacts {
     facts.huilianProductMode = session.info.productModel?.trim() || null;
   }
   return facts;
-}
-
-/**
- * The firmware version the earbuds report. Bluetrum earbuds only say it when asked for it on
- * the "get ready" page; until then `firmwareVersion` names their equalizer, not their firmware.
- */
-export function reportedVersion(session: Session): string | null {
-  if (session.chipset === "bluetrum") return session.info.fot?.versionLabel ?? null;
-  return describeSession(session).firmware;
 }
 
 /** Whether a catalog build is made for the connected earbuds. The rule itself is in `lib/fota`. */

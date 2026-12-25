@@ -7,6 +7,7 @@ import {
 import { resolveBluetrumAppleModel } from "./lib/bluetrum";
 import { normalizeHuilianProductMode, type HuilianDeviceInfo } from "./lib/huilian";
 import { hrIcForChipCode, hrProfileFamily, type HrDeviceInfo } from "./lib/hr";
+import { projectOf } from "./lib/identityGuard";
 import type { Chipset, Session } from "./session";
 import { resolveModel } from "./util";
 
@@ -182,6 +183,13 @@ export function resolveHuilianModel(
   return null;
 }
 
+/**
+ * Boards that name a model and that `resolveModel` leaves out. S52 is the V5.2 TB on the AB1562F
+ * (#78). Only for what a pair is called and looks like: `model` stays empty, so nothing that
+ * offers or checks firmware goes by it.
+ */
+export const NAMED_BY_BOARD: Readonly<Record<string, string>> = { S52: "pro2-v52-tb" };
+
 export function describeSession(s: Session): DeviceView {
   if (s.chipset === "bluetrum") {
     const i = s.info;
@@ -310,6 +318,7 @@ export function describeSession(s: Session): DeviceView {
     fotaCompany: i.fotaCompany,
     fotaModule: i.fotaModule,
   });
+  const looks = model ?? SUPPORTED_MODELS.find((m) => m.id === NAMED_BY_BOARD[projectOf(i) ?? ""]);
   // One model card can cover several chips. Prefer an explicit module ID
   // from the connected hardware and strip board details such as _ENC+_L.
   // This is descriptive only and never feeds firmware compatibility gates.
@@ -323,9 +332,9 @@ export function describeSession(s: Session): DeviceView {
     chipset: "yfy",
     family: model?.chipset ?? "airoha-yfy",
     model,
-    modelName: model?.name ?? "YFY Airoha earbuds",
-    image: model?.image ?? "./buds/pro.webp",
-    iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
+    modelName: looks?.name ?? "TigerBuilder earbuds",
+    image: looks?.image ?? "./buds/pro.webp",
+    iconSvg: looks?.iconSvg ?? "./buds/airpods-pro.svg",
     chipIcon: model?.chipIcon ?? "./chips/flycc.png",
     chipLabel: chip ? `Airoha ${chip} · YFY` : model?.chipLabel ?? "Airoha · YFY",
     firmware: i.firmwareVersion,
@@ -349,4 +358,13 @@ export function describeSession(s: Session): DeviceView {
     isDemo: s.kind === "demo",
     unrecognizedModelCode: null,
   };
+}
+
+/**
+ * The firmware version the earbuds report. Bluetrum earbuds only say it when asked for it on
+ * the "get ready" page; until then `firmwareVersion` names their equalizer, not their firmware.
+ */
+export function reportedVersion(session: Session): string | null {
+  if (session.chipset === "bluetrum") return session.info.fot?.versionLabel ?? null;
+  return describeSession(session).firmware;
 }

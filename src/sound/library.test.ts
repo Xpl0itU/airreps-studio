@@ -61,6 +61,17 @@ describe("My sounds", () => {
     expect(library.get()).toHaveLength(MAX_MY_SOUNDS);
   });
 
+  it("does not bring a deleted sound back at the cost of another one", () => {
+    for (let n = 0; n < MAX_MY_SOUNDS; n++) keepSound({ name: `S${n}`, bands: curve((n % 24) / 2 - 6 + Math.floor(n / 24) / 10), onTop: true });
+    const undo = removeSound(library.get()[3].id);
+    keepSound({ name: "New", bands: curve(11), onTop: true });
+    const full = names();
+    expect(full).toHaveLength(MAX_MY_SOUNDS);
+    undo();
+    expect(names()).toEqual(full);
+    expect(full).toContain("S0");
+  });
+
   it("skips damaged entries and keeps the rest", () => {
     const good = { id: "a", name: "Good", bands: curve(1), onTop: false };
     expect(readLibrary(JSON.stringify([good, null, { ...good, bands: "x" }, { ...good, name: 3 }]))).toEqual([good]);

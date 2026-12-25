@@ -102,6 +102,8 @@ export const SETUPS_EN = {
   "setups.waiting": "“{name}” opens as soon as your earbuds are connected.",
   "setups.sharedOffline": "Connect your earbuds to see what it would change. Nothing is written before you say so.",
   "setups.sets": "What it sets",
+  "setups.otherBrowser":
+    "This browser cannot reach earbuds. Copy the link and open it in Chrome or Edge on a computer or an Android phone.",
   "setups.keep": "Keep in My setups",
   "setups.kept": "“{name}” is in My setups",
   "setups.broken": "This setup can't be opened",

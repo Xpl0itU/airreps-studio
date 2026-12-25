@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { CountingText } from "../components/CountingText";
 import { Button, ProgressBar, Select } from "../components/ui";
 import { useI18n } from "../i18n";
 import { localeInfo } from "../i18n/locales";
@@ -387,7 +388,7 @@ export function ReportForm({
           {progress?.step === "dump" && (
             <div className="me-auto min-w-[150px] flex-1" aria-live="polite">
               <p className="mb-1.5 text-[12.5px] text-ink-2">
-                {t("report.readingDump", { percent: progress.percent })}
+                <CountingText text={{ key: "report.readingDump", params: { percent: progress.percent } }} />
               </p>
               <ProgressBar percent={progress.percent} label={t("report.dumpLabel")} animated />
             </div>

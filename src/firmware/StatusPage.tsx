@@ -151,8 +151,8 @@ function Recommended({
       <VersionPair reported={reported} channel={channel} target={state === "installed" ? null : build} />
       {state === "installed" && <Good title={t("fw.status.latest")}>{t("fw.status.latestBody")}</Good>}
       {installedBefore && (
-        <Good title={t("fw.status.noted")}>
-          {t("fw.status.notedBody", { date: longDate(noted.at, locale), version: reported ?? "" })}
+        <Good title={t(noted.found ? "fw.status.found" : "fw.status.noted")}>
+          {t(noted.found ? "fw.status.foundBody" : "fw.status.notedBody", { date: longDate(noted.at, locale), version: reported ?? "" })}
         </Good>
       )}
       {older && (
@@ -163,7 +163,7 @@ function Recommended({
       )}
       {!noted || installedBefore || state === "installed" ? null : (
         <p className="text-[13px] leading-relaxed text-ink-3">
-          {t("fw.status.lastInstalled", { name: buildLabel(noted.build), date: longDate(noted.at, locale) })}
+          {t(noted.found ? "fw.status.lastFound" : "fw.status.lastInstalled", { name: buildLabel(noted.build), date: longDate(noted.at, locale) })}
         </p>
       )}
       {build.benefits && (

@@ -9,7 +9,7 @@ import { cx } from "../util";
 import { NameDialog } from "./dialogs";
 import { isUntouched, loadSound, useEditor } from "./draft";
 import { GALLERY } from "./gallery";
-import { duplicateSound, removeSound, renameSound, useMySounds, type MySound } from "./library";
+import { MAX_MY_SOUNDS, duplicateSound, removeSound, renameSound, useMySounds, type MySound } from "./library";
 import { shareSound } from "./share";
 import { galleryAbout, galleryTitle, type Layers } from "./titles";
 
@@ -82,7 +82,8 @@ export function SoundsSheet({
       />
     </li>
   ));
-  if (removed) {
+  // Its place can be taken by now, by a copy of another sound.
+  if (removed && mine.length < MAX_MY_SOUNDS) {
     const undo = () => {
       removed.restore();
       setRemoved(null);

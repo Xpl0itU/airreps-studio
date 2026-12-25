@@ -86,19 +86,24 @@ export type Together = "both" | "left" | "right" | "one" | "single" | "unknown";
 const fromSides = (left: boolean, right: boolean): Together =>
   left && right ? "both" : left ? "right" : right ? "left" : "unknown";
 
-export function earbudsTogether(session: Session, view: DeviceView): Together {
+/**
+ * `silentAt` is when the other earbud was last asked for something and did not answer. While no
+ * battery report is newer than that, nobody can say that both are there.
+ */
+export function earbudsTogether(session: Session, view: DeviceView, silentAt = 0): Together {
   if (view.singleUnit) return "single";
   switch (session.chipset) {
     case "huilian":
     case "hr":
       return fromSides(session.info.leftConnected, session.info.rightConnected);
     case "yfy": {
-      const { batteryLeft, batteryRight, batteryAgent, batteryPartner, peer } = session.info;
+      const { batteryLeft, batteryRight, batteryAgent, batteryPartner, batteryUpdatedAt, peer } = session.info;
       // Every battery report says which sides are there. The other earbud itself is looked for
       // only once, while connecting, and a slow answer then looks like none.
       const now = fromSides(batteryLeft !== null, batteryRight !== null);
+      const both = now === "both" || (now === "unknown" && (peer || batteryPartner !== null));
+      if (both) return silentAt > (batteryUpdatedAt ?? 0) ? "unknown" : "both";
       if (now !== "unknown") return now;
-      if (peer || batteryPartner !== null) return "both";
       return batteryAgent !== null ? "one" : "unknown";
     }
     case "bluetrum":

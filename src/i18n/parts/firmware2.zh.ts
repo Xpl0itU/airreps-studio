@@ -27,6 +27,10 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.status.noted": "你已安装此版本",
   "fw.status.notedBody":
     "Studio 于 {date} 将它安装到这副耳机。更新前后耳机报告的都是 {version}，因此这只是本浏览器中的记录，并非从耳机读取。",
+  "fw.status.found": "这副耳机之前装有此版本",
+  "fw.status.foundBody":
+    "Studio 于 {date} 比对这副耳机的存储内容时找到了它。无论是否装有此版本，耳机报告的都是 {version}，因此这只是本浏览器中的记录，并非新的读取结果。",
+  "fw.status.lastFound": "Studio 于 {date} 在这副耳机中找到了 {name}。",
   "fw.status.lastInstalled": "Studio 上次于 {date} 为这副耳机安装了 {name}。",
   "fw.status.none": "暂时还没有适合这副耳机的 AirReps 版本",
   "fw.status.noneBody": "Studio 只提供专为你的型号制作的版本。",

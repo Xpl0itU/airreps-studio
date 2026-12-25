@@ -3,7 +3,7 @@ import { MAX_SOUND_NAME, cleanSoundName } from "../lib/eqShare";
 import type { EqBand } from "../lib/peq";
 import { readStore, writeStore } from "../util";
 import { asRecord, parseJson, readBands } from "./storedBands";
-import { createStore } from "./store";
+import { createStore, type Store } from "./store";
 
 export interface MySound {
   id: string;
@@ -79,17 +79,19 @@ export function duplicateSound(id: string): boolean {
   return true;
 }
 
-/** Returns what brings it back to the same place. */
-export function removeSound(id: string): () => void {
-  const all = library.get();
+/** Returns what brings it back to the same place. Once its place was given away it does nothing: no other entry may go for it. */
+export function removeEntry<T extends { id: string }>(list: Store<T[]>, id: string, max: number): () => void {
+  const all = list.get();
   const at = all.findIndex((s) => s.id === id);
   if (at < 0) return () => {};
-  library.set(all.filter((s) => s.id !== id));
+  list.set(all.filter((s) => s.id !== id));
   return () => {
-    const now = library.get();
-    library.set([...now.slice(0, at), all[at], ...now.slice(at)].slice(0, MAX_MY_SOUNDS));
+    const now = list.get();
+    if (now.length < max) list.set([...now.slice(0, at), all[at], ...now.slice(at)]);
   };
 }
+
+export const removeSound = (id: string) => removeEntry(library, id, MAX_MY_SOUNDS);
 
 export function resetLibraryForTest(text: string | null = null): void {
   library.set(readLibrary(text));

@@ -4,6 +4,7 @@ import {
   HISTORY_REPEAT_MS,
   HISTORY_STORAGE_PREFIX,
   appendBatteryPoint,
+  chartStart,
   compareDrain,
   drainsAlike,
   estimateBudsDrain,
@@ -206,5 +207,24 @@ describe("comparing both sides", () => {
   it("skips readings in which one side said nothing", () => {
     const gaps = run(6, 4, 2).flatMap((p) => [p, { ...pt(p.t + MIN, null, null, 80) }]);
     expect(compareDrain(gaps)?.faster).toBe("l");
+  });
+});
+
+describe("chartStart", () => {
+  const DAY = 24 * HOUR;
+  const at = (...hoursAgo: number[]) => hoursAgo.map((h) => pt(T0 - h * HOUR, 80));
+
+  it("begins at the first reading, or where the range does", () => {
+    expect(chartStart(at(3, 2, 1, 0), T0, DAY)).toBe(T0 - 3 * HOUR);
+    expect(chartStart(at(28, 27, 3, 2, 1), T0, DAY)).toBe(T0 - 3 * HOUR);
+    // The level from before still held when the range began.
+    expect(chartStart(at(25, 23, 22, 21), T0, DAY)).toBe(T0 - DAY);
+  });
+
+  it("has nothing to draw from a few readings, a few minutes, or two short stretches far apart", () => {
+    expect(chartStart(at(3, 2), T0, DAY)).toBeNull();
+    expect(chartStart(at(0.3, 0.2, 0.1), T0, DAY)).toBeNull();
+    expect(chartStart(at(50, 49, 0), T0, 7 * DAY)).toBeNull();
+    expect(chartStart(at(50, 49, 48, 27, 26, 25, 2, 1, 0), T0, 7 * DAY)).toBe(T0 - 50 * HOUR);
   });
 });

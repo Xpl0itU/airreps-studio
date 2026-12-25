@@ -9,10 +9,10 @@ import { describeSession } from "../deviceView";
 import type { FirmwareSummary } from "../firmware/summary";
 import { I18nProvider, translate } from "../i18n";
 import { parseYfyBattery } from "../lib/battery";
-import { splitModelName } from "../productName";
+import { productName, splitModelName } from "../productName";
 import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
-import { readingAge } from "./Battery";
+import { readingAge } from "../components/BatteryHistory";
 import { firmwareText } from "./cards";
 import { batteryGap, batteryParts, earbudsTogether, historyReading, isLow } from "./pair";
 import { Stage } from "./Stage";
@@ -206,5 +206,18 @@ describe("words", () => {
     expect(splitModelName("AirPods Max V3 TB")).toEqual({ title: "AirPods Max", detail: "V3 TigerBuilder" });
     expect(splitModelName("AirPods 4 (Bluetrum)")).toEqual({ title: "AirPods 4", detail: "Bluetrum" });
     expect(splitModelName("Bluetrum earbuds")).toEqual({ title: "Bluetrum earbuds", detail: "" });
+  });
+
+  it("come from the board where the earbuds report no model number, and stay no answer about firmware", async () => {
+    const { session } = await tigerBuilderDemo();
+    const seen = (firmwareVersion: string, locale: "en" | "zh" = "en") => {
+      const info = { ...session.info, firmwareVersion, fotaCompany: null, modelNumber: null };
+      const view = describeSession({ ...session, info });
+      expect(view.model, firmwareVersion).toBeNull();
+      return productName(view, (key, params) => translate(locale, key, params));
+    };
+    expect(seen("130.6.52.29")).toEqual({ title: "AirPods Pro 2", detail: "V5.2 TigerBuilder" });
+    expect(seen("130.6.30.3")).toEqual({ title: "TigerBuilder earbuds", detail: "" });
+    expect(seen("130.6.30.3", "zh")).toEqual({ title: "悦虎耳机", detail: "" });
   });
 });

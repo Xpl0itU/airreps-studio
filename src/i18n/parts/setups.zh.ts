@@ -102,6 +102,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.waiting": "耳机连接后，就会打开“{name}”。",
   "setups.sharedOffline": "连接耳机，即可查看它会更改什么。在你确认之前，不会写入任何内容。",
   "setups.sets": "它包含的设置",
+  "setups.otherBrowser": "这个浏览器无法连接耳机。请复制链接，在电脑或安卓手机上的 Chrome 或 Edge 中打开。",
   "setups.keep": "收藏到我的情景",
   "setups.kept": "“{name}”已在我的情景里",
   "setups.broken": "无法打开这个情景",

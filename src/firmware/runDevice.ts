@@ -1,6 +1,5 @@
-import { describeSession } from "../deviceView";
+import { describeSession, reportedVersion } from "../deviceView";
 import type { Session } from "../session";
-import { reportedVersion } from "./compatible";
 import type { RunDevice, RunStart } from "./run";
 
 /** The earbuds an update runs on, noted before they restart and the connection is gone. */

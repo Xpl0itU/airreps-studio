@@ -105,6 +105,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.includedBody": "{version} 就是厂家适配较新 iPhone 的版本。但这不能保证适用于每一部 iPhone。",
   "help.ios.noneBody": "有些复刻耳机会拒绝较新的 iPhone，Studio 只能修复其中一部分。这个版本号目前还没有对应的修复。",
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要这个版本。",
+  "help.ios.noneKnown": "这是已知的问题，不需要再反馈。GitHub 上有详细说明，也写了你可以怎样帮忙。",
   "help.ios.fineBody":
     "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB。这副耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
   "help.ios.fineBodyMaker":

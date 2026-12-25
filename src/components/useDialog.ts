@@ -58,7 +58,12 @@ export function useDialog(panel: RefObject<HTMLElement | null>, isOpen: boolean,
       const inside = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
         (el) => el.getClientRects().length > 0,
       );
-      if (inside.length === 0) return;
+      if (inside.length === 0) {
+        // Its content is still loading. The page behind is no place to go to.
+        e.preventDefault();
+        panel.current.focus({ preventScroll: true });
+        return;
+      }
       const first = inside[0];
       const last = inside[inside.length - 1];
       const at = document.activeElement;

@@ -273,8 +273,8 @@ describe("where the form was opened", () => {
   it("never answers next to an explanation, or when we asked for the report", () => {
     expect(tags).toEqual(
       expect.arrayContaining([
-        ...["connect-error", "connect-hint", "crash", "firmware.max-layout", "flash-error", "hr-unknown-model"],
-        ...["huilian-unknown-model", "identity-check", "tester-result", "toast"],
+        ...["connect-error", "connect-hint", "crash", "firmware.max-layout", "flash-error", "help-iphone"],
+        ...["hr-unknown-model", "huilian-unknown-model", "identity-check", "tester-result", "toast"],
       ]),
     );
     for (const source of [...tags, "follow-up"].filter((tag) => !onTheirOwn.includes(tag))) {

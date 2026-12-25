@@ -1,11 +1,10 @@
 import { Bluetooth } from "lucide-react";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { ProgressBar, Subpage } from "../components/ui";
-import { describeSession } from "../deviceView";
+import { describeSession, reportedVersion } from "../deviceView";
 import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { BuildList } from "../firmware/BuildList";
 import { buildsForModel, modelName } from "../firmware/builds";
-import { reportedVersion } from "../firmware/compatible";
 import { FirmwareCopyPage } from "../firmware/FirmwareCopyPage";
 import { useFlashers, type Flashers } from "../firmware/flashers";
 import { GetReadyPage } from "../firmware/GetReadyPage";
@@ -65,7 +64,12 @@ function useReturn(run: FlashRun | null, session: Session | null) {
         pretend({ firmwareVersion: expected });
         version = expected;
       }
-    } else if (session.kind !== "demo" && entryId && version && tookOver(run, version)) {
+    } else if (session.kind === "demo") {
+      // Nothing was installed.
+    } else if (!entryId) {
+      // A file of one's own can report the same number as what was there before.
+      rememberInstall(stableDeviceKey(session), null);
+    } else if (version && tookOver(run, version)) {
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);

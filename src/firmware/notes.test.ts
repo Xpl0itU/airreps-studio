@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stableDeviceKey } from "../lib/deviceKey";
 import type { HrOtaRecoverySnapshot } from "../lib/hrFota";
 import { SETTINGS_BACKUP_FORMAT, backupSettingsFromCurrent, type SettingsBackupSnapshot } from "../lib/settingsBackup";
 import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/yfy";
 import type { Session } from "../session";
-import { findInstall, rememberInstall } from "./installs";
+import { findInstall, installedOn, rememberFound, rememberInstall } from "./installs";
 import { cutOffNote, doneSide, isSamePair, parseHalfDone, sideAfter, type HalfDone } from "./secondEarbud";
 import { pausedUpdateText } from "./pausedUpdate";
 import type { FlashRun, RunFailure } from "./run";
@@ -39,6 +40,17 @@ describe("what Studio installed on a pair", () => {
     expect(findInstall(raw(), "pair-1", null)).toBeNull();
     expect(findInstall(raw(), "pair-2", "31.6.505.190")).toBeNull();
     expect(findInstall(raw(), null, "31.6.505.190")).toBeNull();
+    rememberInstall("pair-1", null);
+    expect(findInstall(raw(), "pair-1", "31.6.505.190")).toBeNull();
+  });
+
+  it("keeps the day of the installation when the comparison finds the same build again", () => {
+    const session = { chipset: "yfy", kind: "webserial", settings: {}, info: { serial: "TESTSERIAL", firmwareVersion: note.reported, buildInfo: [] } } as unknown as Session;
+    rememberFound(session, "s505-505.190-ultra-chimes");
+    expect(installedOn(session)).toMatchObject({ build: { id: note.entryId }, found: true });
+    rememberInstall(stableDeviceKey(session), note);
+    rememberFound(session, note.entryId);
+    expect(installedOn(session)).toMatchObject({ at: 5, found: false });
   });
 
   it("remembers nothing without a key, forgets the oldest pairs, and survives a broken store", () => {
@@ -225,7 +237,7 @@ describe("the short summary on Home", () => {
 
   it("does not push a build Studio already put on this pair, and does not call it installed", () => {
     const { recommendation } = status("31.6.505.190");
-    const noted = { build: recommendation.build!, at: 1 };
+    const noted = { build: recommendation.build!, at: 1, found: false };
     expect(summaryOf(status("31.6.505.190")).state).toBe("update");
     expect(summaryOf(status("31.6.505.190", noted))).toMatchObject({ recommended: null, state: "unknown" });
   });

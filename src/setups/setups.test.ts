@@ -693,6 +693,12 @@ describe("my setups", () => {
   it("have a limit", () => {
     for (let i = 0; i < MAX_MY_SETUPS; i++) keepSetup(setup("Night"));
     expect(keepSetup(setup("One more"))).toBeNull();
+    // What was deleted to make room does not push out the oldest one when it is brought back late.
+    const undoDelete = removeSetup(mySetups.get()[0].id);
+    keepSetup(setup("New"));
+    const full = mySetups.get();
+    undoDelete();
+    expect(mySetups.get()).toBe(full);
   });
 
   it("do not break on what somebody else wrote there", () => {

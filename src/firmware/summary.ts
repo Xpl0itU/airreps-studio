@@ -1,10 +1,11 @@
+import { reportedVersion } from "../deviceView";
 import { stableDeviceKey } from "../lib/deviceKey";
 import { shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession, type Session } from "../session";
 import { buildLabel, recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
-import { buildsForPair, reportedVersion } from "./compatible";
+import { buildsForPair } from "./compatible";
 import { useInstalledCheck, type InstalledCheck } from "./installedCheck";
-import { useInstall } from "./installs";
+import { useInstall, type Installed } from "./installs";
 
 /** What the Home screen shows about the firmware. Filled by the Firmware section. */
 export interface FirmwareSummary {
@@ -24,8 +25,8 @@ export interface FirmwareStatus {
   /** Every build made for this pair. */
   builds: CommunityFirmwareEntry[];
   recommendation: Recommendation;
-  /** What Studio installed here before. A note, not a reading. */
-  noted: { build: CommunityFirmwareEntry; at: number } | null;
+  /** What Studio installed or found here before. A note, not a reading. */
+  noted: Installed | null;
   check: InstalledCheck | null;
 }
 

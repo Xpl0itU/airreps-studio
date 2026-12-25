@@ -10,7 +10,7 @@ import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from 
 import { formatTrimDb } from "./bluetrum";
 import type { Gesture } from "./GestureMap";
 import { asOne, earsDiffer, hearingProfile } from "./HearingHelp";
-import { OTHER_SECTIONS, searchControls } from "./search";
+import { OTHER_SECTIONS, missingFeatures, searchControls } from "./search";
 import type { SideChange } from "./SidePair";
 import { CONTROL_GROUPS, isUnread, type ControlItem } from "./types";
 import { controlItems } from "./useControlItems";
@@ -407,6 +407,24 @@ describe("search for more than settings", () => {
     for (const [query, title] of [["均衡", "声音"], ["固件", "固件刷机"], ["更新", "固件刷机"], ["序列号", "设备"], ["名称", "设备"]]) {
       expect(found(query, "zh")[0], query).toBe(title);
     }
+  });
+});
+
+describe("search for iPhone features the earbuds don't have", () => {
+  it("finds them on the models they are known to be missing on, and never before a setting", async () => {
+    const found = async (profile: Parameters<typeof tigerBuilderDemo>[0], query: string, locale: Locale = "en") => {
+      const { session } = await tigerBuilderDemo(profile);
+      const all = [...list(session, locale), ...missingFeatures(session)];
+      return searchControls(all, query, locale).map((f) => translate(locale, f.titleKey));
+    };
+    for (const profile of ["705.59-ultra", "865.10-ultra"] as const) {
+      expect(await found(profile, "hearing"), profile).toContain("Hearing Test");
+      expect(await found(profile, "sleep"), profile).toContain("Pause Media When Falling Asleep");
+      expect(await found(profile, "personalized volume"), profile).toContain("Personalized Volume");
+      expect((await found(profile, "tip")).at(-1), profile).toBe("Ear Tip Fit Test");
+      expect(await found(profile, "听力", "zh"), profile).toContain("听力测试");
+    }
+    expect(await found("505.190", "sleep")).toEqual([]);
   });
 });
 

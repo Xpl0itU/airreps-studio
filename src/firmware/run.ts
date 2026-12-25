@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 import type { Session } from "../session";
 import type { SettingsBackupSnapshot } from "../lib/settingsBackup";
 import { logRun } from "./runLog";
-import { addSample, type RateSample } from "./timeLeft";
+import { addSample, holdMinutes, minutesLeft, type RateSample, type TimeLeft } from "./timeLeft";
 
 export type FlashFamily = Session["chipset"];
 export type EarbudSide = "left" | "right" | "both";
@@ -121,6 +121,7 @@ export interface FlashRun extends RunStart {
   stopping: boolean;
   progress: RunProgress;
   samples: RateSample[];
+  timeLeft: TimeLeft;
   restartedAt: number | null;
   result: RunResult | null;
   failure: RunFailure | null;
@@ -198,6 +199,7 @@ export function beginRun(start: RunStart, now = Date.now()): RunHandle {
     stopping: false,
     progress: { step: STEP.check, percent: 0 },
     samples: [],
+    timeLeft: { minutes: null, higherSince: null },
     restartedAt: null,
     result: null,
     failure: null,
@@ -206,10 +208,13 @@ export function beginRun(start: RunStart, now = Date.now()): RunHandle {
   return {
     signal: controller.signal,
     report: (p) =>
-      change((r) => ({
-        progress: nextProgress(r.progress, p),
-        samples: p.done === undefined ? r.samples : addSample(r.samples, { at: Date.now(), done: p.done }),
-      })),
+      change((r) => {
+        const now = Date.now();
+        const progress = nextProgress(r.progress, p);
+        const samples = p.done === undefined ? r.samples : addSample(r.samples, { at: now, done: p.done });
+        const guess = minutesLeft(samples, unitsLeft({ ...r, progress }), now);
+        return { progress, samples, timeLeft: holdMinutes(r.timeLeft, guess, now) };
+      }),
     installing: () =>
       change((r) => ({ installing: true, progress: { ...r.progress, step: STEP.restart } })),
     finish: (result) =>

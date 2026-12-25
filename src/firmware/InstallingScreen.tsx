@@ -1,13 +1,13 @@
 import { Check, MonitorSmartphone, PackageOpen, TriangleAlert, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CountingText } from "../components/CountingText";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
-import { textKey, textOf } from "../lib/say";
+import { textOf, type Said } from "../lib/say";
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
 import { EarbudFill } from "./EarbudFill";
-import { STEP, stopRun, unitsLeft, type FlashRun, type Step } from "./run";
-import { minutesLeft } from "./timeLeft";
+import { STEP, stopRun, type FlashRun, type Step } from "./run";
 
 const STEPS: { step: Step; label: MessageKey }[] = [
   { step: STEP.check, label: "fw.step.check" },
@@ -74,7 +74,7 @@ function earbudNumber({ device, progress: { side }, otherSideDone }: FlashRun): 
 }
 
 function timeText(run: FlashRun): { key: MessageKey; params: { n: number } } | null {
-  const n = minutesLeft(run.samples, unitsLeft(run), Date.now());
+  const n = run.timeLeft.minutes;
   if (n === null) return null;
   const words = TIME_LEFT[earbudNumber(run) ? "earbud" : "whole"];
   return { key: words[Math.min(n, 2)], params: { n } };
@@ -122,11 +122,12 @@ function StopUpdate({ run }: { run: FlashRun }) {
 }
 
 /** What the engine is at, in words. Its page counter is for people who want the technical side. */
-function saysNow(t: ReturnType<typeof useI18n>["t"], report: unknown, tech: boolean): string | null {
-  if (!report) return null;
-  const key = textKey(report);
+function SaysNow({ report, tech }: { report: unknown; tech: boolean }) {
+  const { t } = useI18n();
+  const text = (report as Partial<Said> | null | undefined)?.text;
   // What an engine says without a translation is for the log.
-  return tech || (key && !/^flash\.(write|clear)\./.test(key)) ? textOf(t, report) : null;
+  if (!text) return tech && report ? textOf(t, report) : null;
+  return tech || !/^flash\.(write|clear)\./.test(text.key) ? <CountingText text={text} /> : null;
 }
 
 /** The update while it runs: how far, which earbud, how long, and what not to do. */
@@ -154,8 +155,10 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
           {percent}
           <span className="ms-1 text-[28px] tracking-normal text-ink-3">%</span>
         </p>
-        <p className="mt-3 min-h-[1.5em] text-[15px] text-ink-2">{time && t(time.key, time.params)}</p>
-        <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">{saysNow(t, report, tech)}</p>
+        <p className="mt-3 min-h-[1.5em] text-[15px] text-ink-2">{time && <CountingText text={time} />}</p>
+        <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">
+          <SaysNow report={report} tech={tech} />
+        </p>
       </div>
       <div className="grid gap-4">
         <div

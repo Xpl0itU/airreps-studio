@@ -33,3 +33,19 @@ export function minutesLeft(samples: RateSample[], remaining: number | null, now
   const ms = remaining / perMs;
   return ms < 60_000 ? 0 : Math.ceil(ms / 60_000);
 }
+
+/** How long a higher number has to hold before it is shown. */
+const RISE_MS = 15_000;
+
+/** The minutes on screen, and since when every new guess has been higher. */
+export interface TimeLeft {
+  minutes: number | null;
+  higherSince: number | null;
+}
+
+/** Around a whole minute the guess goes up and down with every report. Less is shown at once, more only when it lasts. */
+export function holdMinutes(shown: TimeLeft, guess: number | null, now: number): TimeLeft {
+  if (guess === null || shown.minutes === null || guess <= shown.minutes) return { minutes: guess, higherSince: null };
+  const higherSince = shown.higherSince ?? now;
+  return now - higherSince < RISE_MS ? { ...shown, higherSince } : { minutes: guess, higherSince: null };
+}

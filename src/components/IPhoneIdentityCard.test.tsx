@@ -15,6 +15,8 @@ import {
   type IdentityReader,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
+import type { DemoTransport } from "../lib/demo/airoha";
+import { RACE_CMD } from "../lib/race";
 import type { YfySession } from "../session";
 import { IdentityTab } from "../tabs/IdentityTab";
 import { IPhoneIdentityCard, RepairNotice, iphoneRowState } from "./IPhoneIdentityCard";
@@ -217,23 +219,52 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(iphoneRowState(s, await check({ 0xfb19: new Uint8Array(0) }, null), t)).toBe(m["identity.check.rowProblem"]);
   });
 
-  it("offers Undo exactly when one earbud was changed and the other was not", () => {
-    const notice = (outcome: AppleModeOutcome) =>
-      renderToStaticMarkup(
+  it("offers Undo exactly when one earbud was changed and the other was not, or could not be read", () => {
+    const notice = (outcome: AppleModeOutcome, canSwitchOn = false) => {
+      const nothing = () => {};
+      return renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
-          <RepairNotice outcome={outcome} undoing={false} disabled={false} onUndo={() => {}} />
+          <RepairNotice
+            {...{ outcome, canSwitchOn }}
+            running={null}
+            disabled={false}
+            onSwitchOn={nothing}
+            onUndo={nothing}
+          />
         </I18nProvider>,
       );
-    const half = notice({ kind: "half", reason: "" });
-    for (const key of ["identity.repair.halfTitle", "identity.repair.halfBody", "identity.repair.halfUndo"] as const) {
+    };
+    const HALF = { kind: "half", sure: true, sentBoth: false, reason: "" } as const;
+    const half = notice(HALF);
+    for (const key of [
+      "identity.repair.halfTitle",
+      "identity.repair.halfBody",
+      "identity.repair.halfUndo",
+      "identity.check.enableAppleModeNeedsPartner",
+    ] as const) {
       expect(has(half, key), key).toBe(true);
     }
     expect(half).toContain(`${m["common.undo"]}</`);
+    expect(has(half, "identity.repair.halfSwitchOn")).toBe(false);
     expect(has(half, "identity.check.enableAppleModeFailed")).toBe(false);
-    const why = notice({ kind: "half", reason: m["identity.repair.partnerGone"] });
+    const seen = notice(HALF, true);
+    expect(has(seen, "identity.repair.halfSwitchOn")).toBe(true);
+    expect(seen).toContain(`${m["common.undo"]}</`);
+    expect(has(seen, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
+    const why = notice({ ...HALF, reason: m["identity.repair.partnerGone"] });
     expect(has(why, "identity.repair.partnerGone")).toBe(true);
     expect(has(why, "identity.repair.halfBody")).toBe(false);
-    for (const outcome of [{ kind: "failed", reason: "" }, { kind: "undone" }, { kind: "on" }] as const) {
+    const maybe = notice({ ...HALF, sure: false });
+    expect(has(maybe, "identity.repair.maybeTitle")).toBe(true);
+    expect(has(maybe, "identity.repair.maybeBody")).toBe(true);
+    expect(maybe).not.toContain(`>${m["identity.repair.halfTitle"]}`);
+    expect(maybe).toContain(`${m["common.undo"]}</`);
+    for (const outcome of [
+      { kind: "failed", reason: "" },
+      { kind: "unconfirmed" },
+      { kind: "undone" },
+      { kind: "on" },
+    ] as const) {
       expect(notice(outcome), outcome.kind).not.toContain("<button");
     }
     expect(has(notice({ kind: "undone" }), "identity.repair.undone")).toBe(true);
@@ -443,12 +474,30 @@ describe("Apple mode on one earbud only", () => {
     return { html, actions };
   }
   const HALF = MESSAGES.en["identity.repair.halfTitle"];
+  const MAYBE = MESSAGES.en["identity.repair.maybeTitle"];
+  const UNDO = MESSAGES.en["identity.repair.halfUndo"];
+  const stored = (transport: DemoTransport) =>
+    [transport.nvkeys, transport.peerNvkeys].map((bud) => bud.get(0xfb00)![0]);
 
-  async function halfChanged() {
+  async function bothOff() {
     const { session, transport } = await tigerBuilderDemo("865.10-ultra");
     session.id = nextId++;
     transport.nvkeys.set(0xfb00, new Uint8Array([0]));
     transport.peerNvkeys.set(0xfb00, new Uint8Array([0]));
+    return { session, transport };
+  }
+
+  /** "Check again", as the page does it. */
+  async function checkAgain(session: YfySession) {
+    openPage(session).actions.forget(null);
+    const result = await runIphoneIdentityCheck(session.race);
+    rememberIdentityCheck(session.id, result);
+    openPage(session).actions.forget(result);
+    return openPage(session).html;
+  }
+
+  async function halfChanged() {
+    const { session, transport } = await bothOff();
     const write = session.race.writeNvkey.bind(session.race);
     // The other earbud goes away as soon as the first one is changed.
     vi.spyOn(session.race, "writeNvkey").mockImplementation((...args) => {
@@ -461,7 +510,7 @@ describe("Apple mode on one earbud only", () => {
 
   it("still offers Undo after the page was left, and only to these earbuds", async () => {
     const { session, transport } = await halfChanged();
-    expect([transport.nvkeys, transport.peerNvkeys].map((bud) => bud.get(0xfb00)![0])).toEqual([1, 0]);
+    expect(stored(transport)).toEqual([1, 0]);
     expect(openPage(session).html).toContain(HALF);
     expect(openPage({ ...session, id: nextId++ }).html).not.toContain(HALF);
     transport.peerConnected = true;
@@ -470,6 +519,85 @@ describe("Apple mode on one earbud only", () => {
     const { html } = openPage(session);
     expect(html).not.toContain(HALF);
     expect(html).toContain(MESSAGES.en["identity.repair.undone"]);
+  });
+
+  it("does not say that the other earbud refused when it only went out of reach, and keeps Undo until both are off", async () => {
+    const { session, transport } = await bothOff();
+    const relay = session.race.relayFrame.bind(session.race);
+    vi.spyOn(session.race, "relayFrame").mockImplementation(async (...args) => {
+      const reply = await relay(...args);
+      if (args[2] === RACE_CMD.NVKEY_WRITE) transport.peerConnected = false;
+      return reply;
+    });
+    await openPage(session).actions.switchOn();
+    expect(stored(transport)).toEqual([1, 1]);
+    let { html } = openPage(session);
+    expect(html).toContain(MAYBE);
+    expect(html).toContain(MESSAGES.en["identity.repair.maybeBody"]);
+    expect(html).not.toContain(HALF);
+
+    await openPage(session).actions.undo();
+    expect(stored(transport)).toEqual([0, 1]);
+    ({ html } = openPage(session));
+    expect(html).toContain(MESSAGES.en["identity.repair.undoFailed"]);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.repair.undone"]);
+
+    vi.mocked(session.race.relayFrame).mockRestore();
+    transport.peerConnected = true;
+    await openPage(session).actions.undo();
+    expect(stored(transport)).toEqual([0, 0]);
+    expect(openPage(session).html).toContain(MESSAGES.en["identity.repair.undone"]);
+  });
+
+  it("offers Undo when the first earbud took the change but its reply was lost", async () => {
+    const { session, transport } = await bothOff();
+    const write = session.race.writeNvkey.bind(session.race);
+    vi.spyOn(session.race, "writeNvkey").mockImplementation(async (...args) => {
+      await write(...args);
+      throw new Error("RACE response timed out");
+    });
+    await openPage(session).actions.switchOn();
+    expect(stored(transport)).toEqual([1, 0]);
+    const { html } = openPage(session);
+    expect(html).toContain(HALF);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.check.enableAppleModeFailed"]);
+  });
+
+  it("keeps Undo through a check that did not reach the changed earbud", async () => {
+    const { session, transport } = await halfChanged();
+    // The changed one is in the case now, and the other one has taken over the link.
+    const [changed, other] = [transport.nvkeys.get(0xfb00)!, transport.peerNvkeys.get(0xfb00)!];
+    transport.nvkeys.set(0xfb00, other);
+    transport.peerNvkeys.set(0xfb00, changed);
+    expect(await checkAgain(session)).toContain(MAYBE);
+    transport.peerConnected = true;
+    const html = await checkAgain(session);
+    // One box says it all: what is wrong, how to finish it and how to take it back.
+    expect(html).toContain(HALF);
+    expect(html).toContain(MESSAGES.en["identity.repair.halfSwitchOn"]);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.check.modeOffTitle"]);
+    expect(html).not.toContain(MESSAGES.en["identity.check.enableAppleModeBtn"]);
+    // Nothing is left to undo once both were seen to be the same.
+    transport.nvkeys.set(0xfb00, new Uint8Array([1]));
+    expect(await checkAgain(session)).not.toContain(UNDO);
+  });
+
+  it("does not offer to switch off what was on before Studio changed anything", async () => {
+    const { session, transport } = await bothOff();
+    transport.nvkeys.set(0xfb00, new Uint8Array([1]));
+    const relay = session.race.relayFrame.bind(session.race);
+    vi.spyOn(session.race, "relayFrame").mockImplementation(async (...args) => {
+      if (args[2] !== RACE_CMD.NVKEY_WRITE) return relay(...args);
+      transport.peerConnected = false;
+      throw new Error("RACE response timed out");
+    });
+    await openPage(session).actions.switchOn();
+    const { html } = openPage(session);
+    expect(html).toContain(MESSAGES.en["identity.repair.unconfirmed"]);
+    expect(html).not.toContain(UNDO);
   });
 
   it("does one thing at a time, also when the page is opened again meanwhile", async () => {

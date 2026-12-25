@@ -4,10 +4,11 @@ import { describeSession } from "../deviceView";
 import { I18nProvider } from "../i18n";
 import type { Session, YfySession } from "../session";
 import { controlItems } from "../controls/useControlItems";
-import { runInstalledCheck } from "../firmware/installedCheck";
+import { lacksPopup, runInstalledCheck } from "../firmware/installedCheck";
 import type { FirmwareVerificationResult } from "../lib/yfy";
 import { fakeStudio, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
+import { fakeStorage } from "../testing/soundSessions";
 import { COMMUNITY_FIRMWARES } from "../lib/models";
 import { attentionFor, type AttentionFacts } from "./attention";
 import { AttentionSlot, shortBuildName } from "./AttentionSlot";
@@ -176,6 +177,25 @@ describe("the notice on Home", () => {
     await compare("community-mod");
     expect(render()).toBe("");
     expect(popupSwitch().blocked).toBeUndefined();
+  });
+
+  it("knows on the next visit what the comparison found on this pair", async () => {
+    fakeStorage(vi.stubGlobal);
+    const old = { firmwareVersion: "V310.1.865.10", isUnpatched86510: true };
+    const visit = async (id: number, info = old) => ({ ...(await tigerBuilder(info)), id });
+    const patched = COMMUNITY_FIRMWARES.find((f) => f.id === "s865-865.10-patched")!;
+    const found = async (session: YfySession, partnerMatchesAgent: boolean) => {
+      session.yfy.verifyInstalledFirmware = async () =>
+        ({ matchedEntry: patched, partnerMatchesAgent }) as FirmwareVerificationResult;
+      await runInstalledCheck(session);
+    };
+    await found(await visit(901), false);
+    expect(lacksPopup(await visit(902)), "one earbud only").toBe(true);
+    await found(await visit(903), true);
+    expect(lacksPopup(await visit(904))).toBe(false);
+    // Another pair may still run the official one.
+    expect(lacksPopup({ ...(await visit(905)), kind: "webserial", info: { ...(await visit(905)).info, serial: "TESTSERIAL9" } })).toBe(true);
+    vi.unstubAllGlobals();
   });
 
   it("stays on Home", async () => {

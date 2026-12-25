@@ -9,6 +9,7 @@ import {
   Undo2,
   Wrench,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { describeSession } from "../deviceView";
 import {
   identityCheckStarted,
@@ -136,6 +137,17 @@ function RecordCell({
   );
 }
 
+function ReportResult({ result, variant }: { result: IphoneIdentityResult; variant: "button" | "link" }) {
+  return (
+    <ReportThisButton
+      source="identity-check"
+      category="other"
+      message={summarizeIdentityResult(result)}
+      variant={variant}
+    />
+  );
+}
+
 function Verdict({
   result,
   rules,
@@ -192,14 +204,7 @@ function Verdict({
     if (bud.mode === 0) findings.push(t("identity.check.budModeOff", { bud: label }));
   }
 
-  const report = (variant: "button" | "link") => (
-    <ReportThisButton
-      source="identity-check"
-      category="other"
-      message={summarizeIdentityResult(result)}
-      variant={variant}
-    />
-  );
+  const report = (variant: "button" | "link") => <ReportResult result={result} variant={variant} />;
 
   if (result.verdict === "ok") {
     if (repairDone) {
@@ -379,17 +384,27 @@ function Verdict({
   );
 }
 
-/** How switching Apple mode on or back off ended. That it is on for both is told by the verdict. */
+/**
+ * How switching Apple mode on or back off ended. That it is on for both is told by the verdict.
+ * With one earbud changed this takes the place of the verdict, so that one box says it all.
+ */
 export function RepairNotice({
   outcome,
-  undoing,
+  running,
   disabled,
+  canSwitchOn,
+  onSwitchOn,
   onUndo,
+  report,
 }: {
   outcome: AppleModeOutcome;
-  undoing: boolean;
+  running: "on" | "undo" | null;
   disabled: boolean;
+  /** Both earbuds were seen, and the other one can be switched on as well. */
+  canSwitchOn: boolean;
+  onSwitchOn: () => void;
   onUndo: () => void;
+  report?: ReactNode;
 }) {
   const { t } = useI18n();
   if (outcome.kind === "on") return null;
@@ -401,27 +416,58 @@ export function RepairNotice({
       </div>
     );
   }
+  if (outcome.kind === "unconfirmed") {
+    return (
+      <div className="notice notice-info mb-4" role="alert">
+        <CircleHelp size={17} className="mt-0.5 flex-none" />
+        <div>{t("identity.repair.unconfirmed")}</div>
+      </div>
+    );
+  }
   if (outcome.kind === "failed") {
     return (
       <div className="notice notice-bad mb-4" role="alert">
         <TriangleAlert size={17} className="mt-0.5 flex-none" />
         <div className="min-w-0">
           <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
-          {outcome.reason && <div className="mt-0.5 opacity-85">{outcome.reason}</div>}
+          <div className="mt-0.5 opacity-85">{outcome.reason}</div>
         </div>
       </div>
     );
   }
+  const { sure, reason } = outcome;
   return (
     <div className="notice notice-warn mb-4" role="alert">
       <TriangleAlert size={17} className="mt-0.5 flex-none" />
       <div className="min-w-0">
-        <div className="font-medium text-[#f6d48f]">{t("identity.repair.halfTitle")}</div>
-        <div className="mt-0.5 opacity-85">{outcome.reason || t("identity.repair.halfBody")}</div>
+        <div className="font-medium text-[#f6d48f]">
+          {t(sure ? "identity.repair.halfTitle" : "identity.repair.maybeTitle")}
+        </div>
+        <div className="mt-1.5 text-ink">
+          {reason || t(sure ? "identity.repair.halfBody" : "identity.repair.maybeBody")}
+        </div>
+        {sure && !reason && !canSwitchOn && (
+          <div className="mt-2 opacity-85">{t("identity.check.enableAppleModeNeedsPartner")}</div>
+        )}
         <div className="mt-2 opacity-85">{t("identity.repair.halfUndo")}</div>
-        <Button size="sm" className="mt-3" icon={Undo2} loading={undoing} disabled={disabled} onClick={onUndo}>
-          {t("common.undo")}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {canSwitchOn && (
+            <Button
+              size="sm"
+              variant="primary"
+              icon={Wrench}
+              loading={running === "on"}
+              disabled={disabled}
+              onClick={onSwitchOn}
+            >
+              {t(running === "on" ? "identity.check.enablingAppleMode" : "identity.repair.halfSwitchOn")}
+            </Button>
+          )}
+          <Button size="sm" icon={Undo2} loading={running === "undo"} disabled={disabled} onClick={onUndo}>
+            {t("common.undo")}
+          </Button>
+          {report}
+        </div>
       </div>
     </div>
   );
@@ -472,6 +518,11 @@ export function IPhoneIdentityCard({
     onChecked: remember,
   });
   const busy = running !== null || !!pending.identityCheck || fotaLock;
+  // Which earbud has it on is then the whole story, unless something else is wrong as well.
+  const onlyHalf =
+    outcome?.kind === "half" &&
+    !!result &&
+    (appleModeIsOnlyFault(result, rules) || !["missing", "too-long"].includes(result.verdict));
 
   const run = async () => {
     forget(null);
@@ -510,7 +561,7 @@ export function IPhoneIdentityCard({
         {!result && (
           <p className="mb-4 text-[14.5px] leading-relaxed text-ink-2">{t("identity.check.intro")}</p>
         )}
-        {result && (
+        {result && !onlyHalf && (
           <div className="mb-4" role="status">
             <Verdict
               result={result}
@@ -525,7 +576,15 @@ export function IPhoneIdentityCard({
           </div>
         )}
         {outcome && (
-          <RepairNotice outcome={outcome} undoing={running === "undo"} disabled={busy} onUndo={() => void undo()} />
+          <RepairNotice
+            outcome={outcome}
+            running={running}
+            disabled={busy}
+            canSwitchOn={onlyHalf && repairEligibility.ok}
+            onSwitchOn={() => void switchOn()}
+            onUndo={() => void undo()}
+            report={onlyHalf && result && <ReportResult result={result} variant="link" />}
+          />
         )}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
           <Button

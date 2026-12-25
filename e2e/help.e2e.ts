@@ -291,6 +291,19 @@ describe("iOS 26 and 27", () => {
     await close();
   });
 
+  it("shows where a known problem is followed up, and asks for a report only where one helps", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "help/iphone" });
+    const report = answer(page).getByRole("button", { name: "Report a problem" });
+    const more = answer(page).getByRole("link", { name: "Read more on GitHub" });
+    await field(page).fill("130.6.52.29");
+    expect(await more.getAttribute("href")).toMatch(/\/issues\/78$/);
+    expect(await report.count()).toBe(0);
+    await field(page).fill("152.6.22.33");
+    await report.waitFor();
+    expect(await more.count()).toBe(0);
+    await close();
+  });
+
   it("answers about the connected pair first, and leads back to it from another number", async () => {
     const { page, close } = await openStudio({ demo: "tb", query: "goal=pair" });
     await expect.poll(() => answer(page).innerText()).toMatch(/Connected now[\s\S]*310\.1\.865/);
