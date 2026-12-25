@@ -814,12 +814,9 @@ export function Subpage({
 /** The buttons a page is about: fixed above the tab bar on phones, in place on computers. */
 export function ActionBar({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <>
-      <div className="action-bar" role="group" aria-label={label}>
-        {children}
-      </div>
-      <div aria-hidden className="h-[66px] lg:hidden" />
-    </>
+    <div className="action-bar" role="group" aria-label={label}>
+      {children}
+    </div>
   );
 }
 

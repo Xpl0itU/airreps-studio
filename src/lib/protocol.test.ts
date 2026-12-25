@@ -37,12 +37,11 @@ import {
 } from "./yfy";
 import {
   CURATED_PRESETS,
-  buildRealtimePeqFrame,
+  buildRealtimeCoefFrame,
+  buildSavePeqCoefPayload,
   computeFrequencyResponse,
   createDefaultBands,
-  decodeEqShareCode,
   designBiquad,
-  encodeEqShareCode,
   packAirohaCoefShorts,
 } from "./peq";
 import {
@@ -277,16 +276,9 @@ describe("10-band Parametric EQ (PEQ)", () => {
     const packed = packAirohaCoefShorts(bands, 44100);
     expect(packed.length).toBe((10 * 10 + 3) * 2);
 
-    const frame = buildRealtimePeqFrame(bands);
+    const frame = buildRealtimeCoefFrame(buildSavePeqCoefPayload(bands));
     expect(frame[0]).toBe(0x05);
     expect(frame[4] | (frame[5] << 8)).toBe(RACE_CMD.DSP_REALTIME_PEQ);
-
-    const code = encodeEqShareCode(bands, "Deep Bass");
-    expect(code.startsWith("AIRREPS-EQ1:")).toBe(true);
-    const decoded = decodeEqShareCode(code);
-    expect(decoded.name).toBe("Deep Bass");
-    expect(decoded.bands).toHaveLength(10);
-    expect(decoded.bands[0].gain).toBeCloseTo(5.5, 1);
   });
 });
 

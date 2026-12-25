@@ -907,7 +907,7 @@ describe("AB157x vs AB1562 PEQ persistence & biquad sign convention", () => {
       const write = vi.spyOn(race, "writeNvkey");
 
       await expect(peq.saveCustomSlot(2, bands)).rejects.toThrow(
-        /Could not read the EQ (audio path|preset list) \(Timeout\)\. Nothing was saved/,
+        "could not read the list of sounds on the earbuds, so nothing was saved",
       );
       expect(write).not.toHaveBeenCalled();
       expect(transport.agentNvkeys.get(PEQ_NVKEY_AB157X.groupBase)).toEqual(before);
@@ -996,12 +996,12 @@ describe("AB157x vs AB1562 PEQ persistence & biquad sign convention", () => {
 
     // First save appends 0xE42C as groupIndex 5 and activates it
     const first = await peq.saveCustomSlotDetailed(1, bands, undefined, { activate: true });
-    expect(first).toEqual({ ok: true, groupIndex: 5, activated: true });
+    expect(first).toEqual({ ok: true, groupIndex: 5, activated: true, partner: "written" });
     expect(activatedIndices).toEqual([5]);
 
     // Re-saving Slot 1 keeps groupIndex 5 idempotently (no duplicate subset entry)
     const second = await peq.saveCustomSlotDetailed(1, bands, undefined, { activate: true });
-    expect(second).toEqual({ ok: true, groupIndex: 5, activated: true });
+    expect(second).toEqual({ ok: true, groupIndex: 5, activated: true, partner: "written" });
     expect(activatedIndices).toEqual([5, 5]);
     const updatedSubset = transport.agentNvkeys.get(0xe402)!;
     expect(updatedSubset[0] | (updatedSubset[1] << 8)).toBe(5);
@@ -1031,7 +1031,7 @@ describe("AB157x vs AB1562 PEQ persistence & biquad sign convention", () => {
     const res = await peq.saveCustomSlotDetailed(1, createDefaultBands(), undefined, {
       activate: true,
     });
-    expect(res).toEqual({ ok: true, groupIndex: 1, activated: false });
+    expect(res).toEqual({ ok: true, groupIndex: 1, activated: false, partner: "written" });
     expect(transport.agentNvkeys.has(PEQ_NVKEY_AB157X.customCoefBase)).toBe(true);
 
     await race.close();

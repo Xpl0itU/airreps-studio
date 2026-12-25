@@ -31,8 +31,10 @@ import { isFactoryName } from "./identityGuard";
 import {
   findPeqGroupIndex,
   getPeqNvkeyMap,
+  groupToPresetIndex,
   parsePeqAudioPathSubsetKey,
   preparePeqGroupUpdate,
+  presetIndexToGroup,
   readPeqGroupCount,
   type PeqChipFamily,
   type PeqController,
@@ -419,8 +421,7 @@ export async function readSavedSounds(
     if (isValidAirohaPeqBlob(raw)) customPeqSlots.push({ slot, coefHex: bytesToHex(raw) });
     else if (listed) soundsNotRead = true;
   }
-  // Setting 10 counts the sounds from 0, the list from 1.
-  const activeSlot = PEQ_SLOTS.find((slot) => listed?.[slot - 1] === current.eqPresetIndex + 1);
+  const activeSlot = PEQ_SLOTS.find((slot) => listed?.[slot - 1] === presetIndexToGroup(current.eqPresetIndex));
   return {
     ...(customPeqSlots.length > 0 ? { customPeqSlots } : {}),
     ...(activeSlot ? { activeSlot } : {}),
@@ -1097,13 +1098,12 @@ async function restoreSettings(
     });
   }
 
-  // 4. The sound that was on. Setting 10 counts the sounds from 0, the list on the earbuds
-  // and `setGroupIndex` count them from 1.
+  // 4. The sound that was on.
   const savedIndex = snapshot.settings.eqPresetIndex;
   /** A sound of the maker, or a backup without `activeSlot`: the number is all there is. */
   const sameNumber = async (index: number): Promise<number | null> => {
     if (index === 0) return 0;
-    const group = index + 1;
+    const group = presetIndexToGroup(index);
     // Backups have no source group map. Reject detected reordering on retry,
     // but allow multiple phases of one group to reference different slots.
     const groups = [...new Set(groupOfSlot.values())];
@@ -1120,11 +1120,11 @@ async function restoreSettings(
       let index: number | null;
       if (snapshot.activeSlot) {
         const group = groupOfSlot.get(snapshot.activeSlot);
-        index = group === undefined ? null : group - 1;
+        index = group === undefined ? null : groupToPresetIndex(group);
       } else index = await sameNumber(savedIndex);
       if (index === null) return { skipped: "soundGone" };
       if (current.eqPresetIndex === index) return "unchanged";
-      await peq.setGroupIndex(index + 1).catch(() => false);
+      await peq.setGroupIndex(presetIndexToGroup(index)).catch(() => false);
       current = await yfy.setEqPreset(index);
       return current.eqPresetIndex === index ? "restored" : { failed: "notKept" };
     });

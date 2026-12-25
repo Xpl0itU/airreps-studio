@@ -24,6 +24,7 @@ import {
   buildRaceFrame,
   buildWriteNvkeyFrame,
 } from "./race";
+import { StudioError } from "./say";
 
 export type BandFilterType = "peaking" | "lowshelf" | "highshelf";
 
@@ -35,58 +36,34 @@ export interface EqBand {
   enabled: boolean;
 }
 
-export interface EqPreset {
-  id: string;
-  name: string;
-  description: string;
-  gains: number[]; // 10 band gains in dB
-}
-
 export const DEFAULT_FREQUENCIES = [
   32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000,
 ] as const;
 
-export const CURATED_PRESETS: EqPreset[] = [
-  {
-    id: "flat",
-    name: "Flat",
-    description: "Neutral reference with 0 dB across all 10 bands",
-    gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  },
-  {
-    id: "airpods-target",
-    name: "Pro 3 Balanced",
-    description: "Tight sub-bass, clean mids, smooth upper treble",
-    gains: [2.0, 1.5, 0.5, -1.0, -0.5, 0.5, 1.5, 1.0, 0.5, 1.0],
-  },
-  {
-    id: "bass-boost",
-    name: "Deep Bass",
-    description: "Punchy low end without muddying vocals",
-    gains: [5.5, 4.5, 2.5, 0.0, -1.0, 0.0, 0.5, 1.0, 1.0, 0.5],
-  },
-  {
-    id: "vocal",
-    name: "Vocal Clarity",
-    description: "Forward voices and podcasts, reduced boominess",
-    gains: [-2.0, -1.5, -0.5, 0.5, 2.0, 3.0, 3.5, 2.0, 0.5, 0.0],
-  },
-  {
-    id: "v-shape",
-    name: "Energetic V",
-    description: "Lively lows and crisp sparkling highs",
-    gains: [4.5, 3.5, 1.5, -1.5, -2.0, -1.0, 1.5, 3.0, 4.0, 3.0],
-  },
-  {
-    id: "treble-smooth",
-    name: "Warm & Smooth",
-    description: "Tames harsh sibilance for long listening sessions",
-    gains: [1.5, 2.0, 1.5, 1.0, 0.0, -0.5, -1.5, -2.5, -2.0, -1.5],
-  },
-];
+/** The ready-made sounds: gains in dB for the usual ten bands. Names: `sound.preset.<id>`. */
+export const CURATED_PRESETS = [
+  { id: "flat", gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { id: "airpods-target", gains: [2.0, 1.5, 0.5, -1.0, -0.5, 0.5, 1.5, 1.0, 0.5, 1.0] },
+  { id: "bass-boost", gains: [5.5, 4.5, 2.5, 0.0, -1.0, 0.0, 0.5, 1.0, 1.0, 0.5] },
+  { id: "vocal", gains: [-2.0, -1.5, -0.5, 0.5, 2.0, 3.0, 3.5, 2.0, 0.5, 0.0] },
+  { id: "v-shape", gains: [4.5, 3.5, 1.5, -1.5, -2.0, -1.0, 1.5, 3.0, 4.0, 3.0] },
+  { id: "treble-smooth", gains: [1.5, 2.0, 1.5, 1.0, 0.0, -0.5, -1.5, -2.5, -2.0, -1.5] },
+  { id: "soft-bass", gains: [3.0, 3.0, 2.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+  { id: "clean-bass", gains: [-1.0, -2.5, -3.5, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+  { id: "detail", gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.5, 2.5, 3.0, 2.5] },
+  { id: "less-sharp", gains: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.5, -3.0, -1.5] },
+  { id: "acoustic", gains: [0.5, 1.0, 1.5, 1.0, 0.0, 0.5, 1.0, 1.5, 2.0, 1.5] },
+  { id: "podcast", gains: [-6.0, -5.0, -2.5, 0.0, 1.5, 3.0, 3.5, 2.0, -1.0, -3.0] },
+  { id: "movies", gains: [4.0, 3.0, 1.0, -1.0, 0.0, 1.5, 2.5, 1.5, 0.5, 0.0] },
+  { id: "games", gains: [-2.0, -1.0, 0.0, -1.0, 0.0, 1.5, 3.0, 3.5, 2.0, 0.5] },
+  { id: "quiet", gains: [5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.5, 3.0] },
+  { id: "travel", gains: [3.5, 3.0, 1.5, 0.0, 0.5, 1.5, 2.0, 1.5, 0.5, 0.0] },
+] as const;
+
+export type PresetId = (typeof CURATED_PRESETS)[number]["id"];
 
 export function createDefaultBands(
-  gains: number[] = CURATED_PRESETS[0].gains,
+  gains: readonly number[] = CURATED_PRESETS[0].gains,
 ): EqBand[] {
   return DEFAULT_FREQUENCIES.map((freq, idx) => ({
     freq,
@@ -97,321 +74,9 @@ export function createDefaultBands(
   }));
 }
 
-/** Encode a 10-band EQ curve into a compact shareable code for AirReps Discord. */
-export function encodeEqShareCode(bands: EqBand[], name = "Custom"): string {
-  const compact = bands.map((b) => {
-    const base: Array<number | string> = [
-      Math.round(b.freq),
-      Math.round(b.gain * 10) / 10,
-      Math.round(b.q * 100) / 100,
-      b.enabled ? 1 : 0,
-    ];
-    if (b.type === "lowshelf") base.push("ls");
-    else if (b.type === "highshelf") base.push("hs");
-    return base;
-  });
-  const json = JSON.stringify({ v: 1, n: name.slice(0, 24), b: compact });
-  return `AIRREPS-EQ1:${btoa(unescape(encodeURIComponent(json)))}`;
-}
-
-/** Decode a shareable AirReps Discord EQ code back into EqBand[]. */
-export function decodeEqShareCode(code: string): {
-  name: string;
-  bands: EqBand[];
-} {
-  const trimmed = code.trim();
-  const prefix = "AIRREPS-EQ1:";
-  if (!trimmed.startsWith(prefix)) {
-    throw new Error("Code must start with AIRREPS-EQ1:");
-  }
-  const raw = decodeURIComponent(escape(atob(trimmed.slice(prefix.length))));
-  const parsed = JSON.parse(raw) as {
-    v: number;
-    n?: unknown;
-    b: Array<Array<number | string>>;
-  };
-  if (
-    !Array.isArray(parsed.b) ||
-    parsed.b.length === 0 ||
-    parsed.b.length > 10
-  ) {
-    throw new Error("Invalid EQ band array");
-  }
-  if (parsed.n != null && typeof parsed.n !== "string") {
-    throw new Error("Invalid EQ preset name");
-  }
-  const bands: EqBand[] = parsed.b.map((row, idx) => {
-    const rawType = typeof row[4] === "string" ? row[4].toLowerCase() : "";
-    const type: BandFilterType =
-      rawType === "ls" || rawType === "lowshelf"
-        ? "lowshelf"
-        : rawType === "hs" || rawType === "highshelf"
-          ? "highshelf"
-          : "peaking";
-    return {
-      freq: Math.max(
-        20,
-        Math.min(20000, Number(row[0]) || DEFAULT_FREQUENCIES[idx] || 1000),
-      ),
-      gain: Math.max(-12, Math.min(12, Number(row[1]) || 0)),
-      q: Math.max(0.3, Math.min(10, Number(row[2]) || 1.41)),
-      type,
-      enabled: row[3] !== 0,
-    };
-  });
-  return { name: parsed.n || "Imported", bands };
-}
-
-export interface DecodedEqImport {
-  format: "share-code" | "autoeq";
-  name: string;
-  bands: EqBand[];
-  /** Parsed `Preamp:` value in dB when present in an EqualizerAPO / AutoEQ file. */
-  preampDb: number | null;
-  /** Number of valid filters beyond Airoha’s 10-band limit that were omitted. */
-  truncatedCount: number;
-  /** Number of recognized non-PEQ filter lines (e.g. LP/HP/NO/BP) that were skipped. */
-  skippedUnsupported: number;
-}
-
-export const MAX_EQ_IMPORT_CHARS = 128 * 1024;
-
-function parseLocaleFloat(token: string): number {
-  return Number(token.replace(",", "."));
-}
-
-function trimEdgeHyphens(s: string): string {
-  let start = 0;
-  let end = s.length;
-  while (start < end && (s[start] === "-" || /\s/.test(s[start]))) start++;
-  while (end > start && (s[end - 1] === "-" || /\s/.test(s[end - 1]))) end--;
-  return s.slice(start, end);
-}
-
-function stripInlineComment(line: string): string {
-  const hashIdx = line.indexOf("#");
-  const slashIdx = line.indexOf("//");
-  let cut = -1;
-  if (hashIdx !== -1 && slashIdx !== -1) cut = Math.min(hashIdx, slashIdx);
-  else if (hashIdx !== -1) cut = hashIdx;
-  else if (slashIdx !== -1) cut = slashIdx;
-  return (cut === -1 ? line : line.slice(0, cut)).trim();
-}
-
-function sanitizeImportedName(raw?: string | null): string {
-  if (!raw) return "";
-  const cleaned = raw
-    .replace(/\.txt$/i, "")
-    .replace(/_+/g, " ")
-    .replace(/\b(Parametric\s*EQ|Auto\s*Eq|Equalizer\s*APO|PEQ)\b/gi, "")
-    .replace(/\s+-\s+/g, " ")
-    .replace(/\s+/g, " ");
-  return trimEdgeHyphens(cleaned).slice(0, 24).trim();
-}
-
-/**
- * Parse AutoEQ / Squiglink / EqualizerAPO / Peace Parametric EQ `.txt` text into `EqBand[]`.
- *
- * Supports standard lines such as:
- *   `Preamp: -4.2 dB`
- *   `Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41`
- *   `Filter 2: ON LSC Fc 105 Hz Gain 3.5 dB Q 0.71`
- *   `Filter 3: ON HSC Fc 8000 Hz Gain -1.5 dB Q 0.70`
- */
-export function decodeAutoEqText(
-  text: string,
-  fallbackName?: string,
-): DecodedEqImport {
-  if (text.length > MAX_EQ_IMPORT_CHARS) {
-    throw new Error("EQ import text is too large (max 128 KB).");
-  }
-  const lines = text.replace(/\r\n?/g, "\n").split("\n");
-  let preampDb: number | null = null;
-  let commentName = "";
-  let sawGraphicEq = false;
-  let skippedUnsupported = 0;
-
-  const parsed: EqBand[] = [];
-
-  for (const rawLine of lines) {
-    const trimmed = rawLine.trim();
-    if (!trimmed) continue;
-
-    if (trimmed.startsWith("#") || trimmed.startsWith("//")) {
-      if (!commentName) {
-        const candidate = trimmed.replace(/^(?:#+|\/\/)\s*/, "").trim();
-        if (
-          candidate &&
-          !/^[-=*_]+$/.test(candidate) &&
-          !/^https?:\/\//i.test(candidate)
-        ) {
-          commentName = sanitizeImportedName(candidate);
-        }
-      }
-      continue;
-    }
-
-    // Strip inline comments linearly (no quadratic regex backtracking)
-    const line = stripInlineComment(trimmed);
-    if (!line) continue;
-
-    if (/^GraphicEQ\s*:/i.test(line)) {
-      sawGraphicEq = true;
-      continue;
-    }
-
-    const preampMatch =
-      /^Preamp\s*:\s*([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\s*(?:dB)?$/i.exec(line);
-    if (preampMatch) {
-      const val = parseLocaleFloat(preampMatch[1]);
-      if (Number.isFinite(val)) preampDb = Math.round(val * 10) / 10;
-      continue;
-    }
-
-    const filterMatch =
-      /^Filter(?:\s+\d+)?\s*:\s*(ON|OFF)\s+([A-Za-z_]+)(?:\s+(?:\d+(?:[.,]\d+)?|[.,]\d+)\s*dB)?\s*(.*)$/i.exec(
-        line,
-      );
-    if (!filterMatch) continue;
-
-    const enabled = filterMatch[1].toUpperCase() === "ON";
-    const typeToken = filterMatch[2].toUpperCase();
-    const rest = filterMatch[3] ?? "";
-
-    if (typeToken === "NONE") continue;
-
-    let type: BandFilterType;
-    if (typeToken === "PK" || typeToken === "PEQ" || typeToken === "PEAKING") {
-      type = "peaking";
-    } else if (
-      typeToken === "LS" ||
-      typeToken === "LSC" ||
-      typeToken === "LSQ" ||
-      typeToken === "LOWSHELF" ||
-      typeToken === "LOW_SHELF"
-    ) {
-      type = "lowshelf";
-    } else if (
-      typeToken === "HS" ||
-      typeToken === "HSC" ||
-      typeToken === "HSQ" ||
-      typeToken === "HIGHSHELF" ||
-      typeToken === "HIGH_SHELF"
-    ) {
-      type = "highshelf";
-    } else {
-      skippedUnsupported += 1;
-      continue;
-    }
-
-    const fcMatch =
-      /\bFc\s+([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\s*(k)?(?:Hz)?(?=\s|$)/i.exec(
-        rest,
-      );
-    const gainMatch =
-      /\bGain\s+([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\s*(?:dB)?(?=\s|$)/i.exec(
-        rest,
-      );
-    const qMatch =
-      /\bQ\s+([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?=\s|$)/i.exec(rest);
-    const bwMatch =
-      /\bBW\s+Oct\s+([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?=\s|$)/i.exec(rest);
-
-    if (!fcMatch || !gainMatch) continue;
-
-    const rawFreq = parseLocaleFloat(fcMatch[1]);
-    const freq = fcMatch[2] ? rawFreq * 1000 : rawFreq;
-    const gain = parseLocaleFloat(gainMatch[1]);
-    const rawQ = qMatch ? parseLocaleFloat(qMatch[1]) : NaN;
-    const rawBw = bwMatch ? parseLocaleFloat(bwMatch[1]) : NaN;
-    if (!Number.isFinite(freq) || !Number.isFinite(gain)) continue;
-
-    const defaultQ = type === "peaking" ? 1.41 : 0.71;
-    let q = defaultQ;
-    if (Number.isFinite(rawQ) && rawQ > 0) {
-      q = rawQ;
-    } else if (Number.isFinite(rawBw) && rawBw > 0) {
-      const twoPowBw = Math.pow(2, rawBw);
-      const denom = twoPowBw - 1;
-      if (Number.isFinite(twoPowBw) && denom > 1e-6) {
-        const computed = Math.sqrt(twoPowBw) / denom;
-        if (Number.isFinite(computed)) q = computed;
-      }
-    }
-
-    parsed.push({
-      freq: Math.max(20, Math.min(20000, Math.round(freq))),
-      gain: Math.max(-12, Math.min(12, Math.round(gain * 10) / 10)),
-      q: Math.max(0.3, Math.min(10, Math.round(q * 100) / 100)),
-      type,
-      enabled,
-    });
-  }
-
-  if (parsed.length === 0) {
-    if (sawGraphicEq) {
-      throw new Error(
-        "GraphicEQ format isn’t supported — export Parametric EQ (Filter 1: ON PK …) instead.",
-      );
-    }
-    if (skippedUnsupported > 0) {
-      throw new Error(
-        "Only unsupported filter types (e.g. LP/HP/Notch) were found — AirReps supports Peaking (PK) and Low/High Shelf (LS/HS) filters.",
-      );
-    }
-    throw new Error(
-      "Paste an AIRREPS-EQ1: share code or EqualizerAPO / AutoEQ filters (e.g. Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41).",
-    );
-  }
-
-  // If more than 10 filters were provided, prefer enabled filters first before truncating to 10.
-  let chosen = parsed;
-  let truncatedCount = 0;
-  if (parsed.length > 10) {
-    const enabledOnly = parsed.filter((b) => b.enabled);
-    const disabledOnly = parsed.filter((b) => !b.enabled);
-    const prioritized = [...enabledOnly, ...disabledOnly];
-    chosen = prioritized.slice(0, 10);
-    truncatedCount = prioritized.length - 10;
-  }
-
-  const name =
-    sanitizeImportedName(fallbackName) || commentName || "AutoEQ Import";
-
-  return {
-    format: "autoeq",
-    name,
-    bands: chosen,
-    preampDb,
-    truncatedCount,
-    skippedUnsupported,
-  };
-}
-
-/**
- * Auto-detect and decode either an `AIRREPS-EQ1:` share code or an AutoEQ / Squiglink /
- * EqualizerAPO Parametric EQ `.txt` block.
- */
-export function decodeEqImport(
-  input: string,
-  fallbackName?: string,
-): DecodedEqImport {
-  if (input.length > MAX_EQ_IMPORT_CHARS) {
-    throw new Error("EQ import text is too large (max 128 KB).");
-  }
-  const trimmed = input.trim();
-  if (trimmed.startsWith("AIRREPS-EQ1:")) {
-    const decoded = decodeEqShareCode(trimmed);
-    return {
-      format: "share-code",
-      name: decoded.name,
-      bands: decoded.bands,
-      preampDb: null,
-      truncatedCount: 0,
-      skippedUnsupported: 0,
-    };
-  }
-  return decodeAutoEqText(input, fallbackName);
+/** The editor always shows ten bands: a shorter curve gets the missing ones, switched off. */
+export function padBandsToTen(bands: readonly EqBand[]): EqBand[] {
+  return createDefaultBands().map((usual, i) => bands[i] ?? { ...usual, enabled: false });
 }
 
 export interface Biquad {
@@ -479,17 +144,12 @@ export function designBiquad(band: EqBand, sampleRate: number): Biquad {
   };
 }
 
-/**
- * Compute combined magnitude response in dB at each frequency (for interactive EQ curve).
- */
-export function computeFrequencyResponse(
-  bands: EqBand[],
-  frequencies: number[],
-  sampleRate = 48000,
+/** Combined magnitude in dB of a chain of filters at each frequency. */
+export function sectionResponseDb(
+  sections: readonly Biquad[],
+  frequencies: readonly number[],
+  sampleRate: number,
 ): number[] {
-  const biquads = bands
-    .filter((b) => b.enabled)
-    .map((b) => designBiquad(b, sampleRate));
   return frequencies.map((f) => {
     const w = (2 * Math.PI * f) / sampleRate;
     const cos1 = Math.cos(w);
@@ -498,7 +158,7 @@ export function computeFrequencyResponse(
     const sin2 = Math.sin(2 * w);
 
     let magSq = 1;
-    for (const q of biquads) {
+    for (const q of sections) {
       const numRe = q.b0 + q.b1 * cos1 + q.b2 * cos2;
       const numIm = -(q.b1 * sin1 + q.b2 * sin2);
       const denRe = 1 + q.a1 * cos1 + q.a2 * cos2;
@@ -512,6 +172,53 @@ export function computeFrequencyResponse(
   });
 }
 
+/** The curve in dB at each frequency, for the graph and for matching loudness. */
+export function computeFrequencyResponse(
+  bands: readonly EqBand[],
+  frequencies: readonly number[],
+  sampleRate = 48000,
+): number[] {
+  const sections = bands.filter((b) => b.enabled).map((b) => designBiquad(b, sampleRate));
+  return sectionResponseDb(sections, frequencies, sampleRate);
+}
+
+/** The two rates every curve is stored for. */
+export const EQ_RATES = [
+  { id: 1, hz: 44100 }, // Rate.R441
+  { id: 2, hz: 48000 }, // Rate.R48
+] as const;
+
+/** Filters that aren't bands, one list per rate: the parts of a maker's sound kept as they are. */
+export type SectionsByRate = Record<44100 | 48000, Biquad[]>;
+
+const PEAK_GRID = Array.from({ length: 200 }, (_, i) => 20 * 1000 ** (i / 199));
+
+/** Highest point of a curve given as a function of frequency. `extra`: points to look at too. */
+export function peakDb(response: (freqs: readonly number[]) => number[], extra: readonly number[] = []): number {
+  return Math.max(...response([...PEAK_GRID, ...extra]));
+}
+
+/**
+ * The highest point of these bands together, which can be below 0. Bands next to each other
+ * add up: four low bands at +6 dB peak at +9.3 dB, so the largest single band says too little.
+ */
+export function bandsPeakDb(bands: readonly EqBand[]): number {
+  // Narrow bands peak between the grid points.
+  const centers = bands.filter((b) => b.enabled).map((b) => b.freq);
+  return Math.max(
+    ...EQ_RATES.map(({ hz }) => peakDb((freqs) => computeFrequencyResponse(bands, freqs, hz), centers)),
+  );
+}
+
+/**
+ * Level change that keeps a curve from distorting: a boost ends at 0 dB, a cut is left alone.
+ * Used for the coefficients, for the browser preview and for what the page says about it.
+ */
+export function headroomDb(bands: readonly EqBand[]): number {
+  if (!bands.some((b) => b.enabled && b.gain > 0)) return 0;
+  return Math.min(0, -bandsPeakDb(bands));
+}
+
 function toFixed32(val: number, fracBits: number): number {
   const scaled = Math.trunc(val * Math.pow(2, fracBits));
   return Math.max(-0x80000000, Math.min(0x7fffffff, scaled)) | 0;
@@ -519,26 +226,24 @@ function toFixed32(val: number, fracBits: number): number {
 
 /**
  * Pack biquad sections into Airoha DSP coefficient array (`10 * N + 3` int16 shorts, LE).
- * Automatically computes safe headroom rescale gain when peak boost > 0 dB.
+ * Without `masterGainDb` the level comes from `headroomDb()`, so a boost never distorts.
  */
 export function packAirohaCoefShorts(
   bands: EqBand[],
-  sampleRate: number,
+  sampleRate: 44100 | 48000,
   masterGainDb?: number,
+  other?: SectionsByRate,
 ): Uint8Array {
-  const active = bands.filter((b) => b.enabled);
-  const count = active.length;
+  const sections = [
+    ...(other?.[sampleRate] ?? []),
+    ...bands.filter((b) => b.enabled).map((b) => designBiquad(b, sampleRate)),
+  ];
+  const count = sections.length;
   const shortCount = count * 10 + 3;
   const out = new Uint8Array(shortCount * 2);
   const dv = new DataView(out.buffer);
 
-  // Automatic anti-clipping headroom if caller doesn't specify explicit masterGainDb.
-  let rescaleDb = masterGainDb;
-  if (rescaleDb === undefined) {
-    const maxBoost = Math.max(0, ...active.map((b) => b.gain));
-    rescaleDb = maxBoost > 0 ? -Math.min(maxBoost, 12) : 0;
-  }
-  const linearGain = Math.pow(10, rescaleDb / 20);
+  const linearGain = Math.pow(10, (masterGainDb ?? headroomDb(bands)) / 20);
 
   let pos = 0;
   const writeShort = (s: number) => {
@@ -554,8 +259,7 @@ export function packAirohaCoefShorts(
 
   writeShort(count);
   let totalNumeratorScale = 1;
-  for (const band of active) {
-    const bq = designBiquad(band, sampleRate);
+  for (const bq of sections) {
     // Keep b0, b2 strictly inside Q31 [-1, +1) and b1 strictly inside Q30 [-2, +2),
     // folding the scale factor into masterGain just like `libnative-peq.so` `generate_cofe`.
     const scale = Math.max(
@@ -577,55 +281,43 @@ export function packAirohaCoefShorts(
   return out;
 }
 
-const RATE_TABLE = [
-  { id: 1, hz: 44100 }, // Rate.R441
-  { id: 2, hz: 48000 }, // Rate.R48
-] as const;
-
 /**
- * Build the `DSP_REALTIME_PEQ` (0x0E03) payload matching `PeqStageRealTimeUpdate.java`.
- */
-export function buildRealtimePeqFrame(
-  bands: EqBand[],
-  masterGainDb?: number,
-): Uint8Array {
-  const rateBlocks = RATE_TABLE.map(({ id, hz }) => {
-    const coefBytes = packAirohaCoefShorts(bands, hz, masterGainDb);
-    const shortCount = coefBytes.length / 2;
-    const block = new Uint8Array(4 + coefBytes.length);
-    const dv = new DataView(block.buffer);
-    dv.setUint16(0, id, true);
-    dv.setUint16(2, shortCount, true);
-    block.set(coefBytes, 4);
-    return block;
-  });
-
-  const totalBody = rateBlocks.reduce((acc, b) => acc + b.length, 0);
-  // Header: [phaseId=0][numRates u16 LE][reserved 2 bytes]
-  const payload = new Uint8Array(5 + totalBody);
-  const dv = new DataView(payload.buffer);
-  payload[0] = 0;
-  dv.setUint16(1, rateBlocks.length, true);
-  payload[3] = 0;
-  payload[4] = 0;
-
-  let offset = 5;
-  for (const block of rateBlocks) {
-    payload.set(block, offset);
-    offset += block.length;
-  }
-  return buildRaceFrame(RACE_CMD.DSP_REALTIME_PEQ, payload);
-}
-
-/**
- * Build the persistent NVKEY coefficient payload (`AirohaPeqMgr.genSaveCoefPayload`).
- * Mirrors `buildRealtimePeqFrame` without the 6-byte RACE header and 1-byte `phaseId`.
+ * The coefficient record of one curve, the same bytes the earbuds keep per group
+ * (`AirohaPeqMgr.genSaveCoefPayload`): `[numRates u16][0 u16]`, then per rate
+ * `[rateId u16][shortCount u16][shorts…]`. `other` comes first and needs an explicit level.
  */
 export function buildSavePeqCoefPayload(
   bands: EqBand[],
   masterGainDb?: number,
+  other?: SectionsByRate,
 ): Uint8Array {
-  return buildRealtimePeqFrame(bands, masterGainDb).slice(7);
+  const rateBlocks = EQ_RATES.map(({ id, hz }) => {
+    const coefBytes = packAirohaCoefShorts(bands, hz, masterGainDb, other);
+    const block = new Uint8Array(4 + coefBytes.length);
+    const dv = new DataView(block.buffer);
+    dv.setUint16(0, id, true);
+    dv.setUint16(2, coefBytes.length / 2, true);
+    block.set(coefBytes, 4);
+    return block;
+  });
+  const payload = new Uint8Array(4 + rateBlocks.reduce((sum, b) => sum + b.length, 0));
+  new DataView(payload.buffer).setUint16(0, rateBlocks.length, true);
+  let offset = 4;
+  for (const block of rateBlocks) {
+    payload.set(block, offset);
+    offset += block.length;
+  }
+  return payload;
+}
+
+/**
+ * `DSP_REALTIME_PEQ` (0x0E03) for a coefficient record: phase 0, then the record itself
+ * (`PeqStageRealTimeUpdate`).
+ */
+export function buildRealtimeCoefFrame(coefs: Uint8Array): Uint8Array {
+  const payload = new Uint8Array(1 + coefs.length);
+  payload.set(coefs, 1);
+  return buildRaceFrame(RACE_CMD.DSP_REALTIME_PEQ, payload);
 }
 
 export type PeqChipFamily = "ab157x" | "ab1562";
@@ -753,32 +445,46 @@ export function upsertPeqSubsetNvkey(
   };
 }
 
-/** Validate the entire group list, even if the first phase matches. */
-export function findPeqGroupIndex(existing: Uint8Array, targetCoefNvkey: number): number | undefined {
-  if (existing.length < 2) throw new Error("Incomplete EQ preset list.");
-  const dv = new DataView(
-    existing.buffer,
-    existing.byteOffset,
-    existing.byteLength,
-  );
-  const numSets = dv.getUint16(0, true);
-  let match: number | undefined;
-  let pos = 2;
-  for (let idx = 0; idx < numSets; idx++) {
-    if (pos + 2 > existing.length) throw new Error("Incomplete EQ preset list.");
-    const numPhases = dv.getUint16(pos, true);
-    pos += 2;
-    for (let p = 0; p < numPhases; p++) {
-      if (pos + 4 > existing.length) throw new Error("Incomplete EQ preset list.");
-      const coefKey = dv.getUint16(pos + 2, true);
-      // A match is only usable once every declared group and phase has been read.
-      if (coefKey === (targetCoefNvkey & 0xffff)) match ??= idx + 1;
-      pos += 4;
-    }
-  }
-
-  return match;
+/** One entry of the earbuds' list of sounds. */
+export interface PeqGroup {
+  /** 1-based, as 0x0900 counts them. */
+  group: number;
+  /** Coefficient NVKEY of every phase; playback uses the first. */
+  coefKeys: number[];
 }
+
+/**
+ * The whole group list (layout: see `upsertPeqSubsetNvkey`). Throws when it is cut short: a
+ * list that does not parse to the end never vouches for any of its entries.
+ */
+export function parsePeqGroups(raw: Uint8Array): PeqGroup[] {
+  const short = () => new Error("Incomplete EQ preset list.");
+  if (raw.length < 2) throw short();
+  const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  const groups: PeqGroup[] = [];
+  let pos = 2;
+  for (let group = 1; group <= dv.getUint16(0, true); group++) {
+    if (pos + 2 > raw.length) throw short();
+    const phases = dv.getUint16(pos, true);
+    pos += 2;
+    if (pos + 4 * phases > raw.length) throw short();
+    const coefKeys = Array.from({ length: phases }, (_, p) => dv.getUint16(pos + 4 * p + 2, true));
+    groups.push({ group, coefKeys });
+    pos += 4 * phases;
+  }
+  return groups;
+}
+
+export function findPeqGroupIndex(existing: Uint8Array, targetCoefNvkey: number): number | undefined {
+  return parsePeqGroups(existing).find((g) => g.coefKeys.includes(targetCoefNvkey & 0xffff))?.group;
+}
+
+/**
+ * The same list is counted in two ways, and mixing them switches on the neighbouring sound:
+ * PEQ groups (0x0900) start at 1, the preset in setting 10 starts at 0.
+ */
+export const groupToPresetIndex = (group: number): number => group - 1;
+export const presetIndexToGroup = (index: number): number => index + 1;
 
 /**
  * How many groups the earbuds' EQ preset list registers (valid group indexes are
@@ -793,23 +499,12 @@ export async function readPeqGroupCount(
     const path = await race.readNvkey(map.audioPath);
     if (!path) return null;
     const subset = await race.readNvkey(parsePeqAudioPathSubsetKey(path, map.groupBase));
-    if (!subset || subset.length < 2) return null;
-    const dv = new DataView(subset.buffer, subset.byteOffset, subset.byteLength);
-    const numSets = dv.getUint16(0, true);
-    let pos = 2;
-    for (let idx = 0; idx < numSets; idx++) {
-      if (pos + 2 > subset.length) return null;
-      pos += 2 + 4 * dv.getUint16(pos, true);
-      if (pos > subset.length) return null;
-    }
-    return numSets;
+    if (!subset) return null;
+    return parsePeqGroups(subset).length;
   } catch {
     return null;
   }
 }
-
-const PEQ_READ_FAILED_HINT =
-  "Nothing was saved and the presets stored on the earbuds were left as they are. Try again, or reconnect first.";
 
 /** A successful empty read can initialize a group. A failed read must never replace it. */
 export async function preparePeqGroupUpdate(
@@ -819,23 +514,14 @@ export async function preparePeqGroupUpdate(
 ) {
   // A timeout, a rejected read and a malformed reply all mean "unknown", and writing a
   // list built from an unknown one would drop every preset already registered.
-  const read = async (nvkey: number, what: string): Promise<Uint8Array> => {
-    let raw: Uint8Array | null;
-    try {
-      raw = await race.readNvkey(nvkey);
-    } catch (e) {
-      const why = e instanceof Error && e.message ? ` (${e.message})` : "";
-      throw new Error(`Could not read the ${what}${why}. ${PEQ_READ_FAILED_HINT}`);
-    }
-    if (!raw) throw new Error(`Could not read the ${what}. ${PEQ_READ_FAILED_HINT}`);
+  const read = async (nvkey: number): Promise<Uint8Array> => {
+    const raw = await race.readNvkey(nvkey).catch(() => null);
+    if (!raw) throw new StudioError("sound.errListUnread");
     return raw;
   };
-  const path = await read(map.audioPath, "EQ audio path");
-  const subsetNvkey = parsePeqAudioPathSubsetKey(path, map.groupBase);
-  const subset = await read(subsetNvkey, "EQ preset list");
-  if (subset.length === 1) {
-    throw new Error(`Could not read the EQ preset list. ${PEQ_READ_FAILED_HINT}`);
-  }
+  const subsetNvkey = parsePeqAudioPathSubsetKey(await read(map.audioPath), map.groupBase);
+  const subset = await read(subsetNvkey);
+  if (subset.length === 1) throw new StudioError("sound.errListUnread");
   return { subsetNvkey, ...upsertPeqSubsetNvkey(subset, coefNvkey) };
 }
 
@@ -846,6 +532,8 @@ export interface SaveCustomSlotOptions {
   activate?: boolean;
   /** Register the custom slot NVKEY in the group subset table (`0xE402` / `0xF234`, default: true). */
   registerGroup?: boolean;
+  /** An earlier save to this slot missed the other earbud, so its group list may lack the slot. */
+  partnerMissedIt?: boolean;
 }
 
 export interface SaveCustomSlotResult {
@@ -854,7 +542,18 @@ export interface SaveCustomSlotResult {
   groupIndex: number | null;
   /** True when `options.activate` succeeded in activating `groupIndex` via `0x0900`. */
   activated: boolean;
+  /**
+   * `missing`: only the connected earbud was reachable, so left and right now differ. Also
+   * the answer of a headset that has no second half.
+   */
+  partner: "written" | "missing";
 }
+
+/**
+ * `slots`: a save or restore ended, also a failed one, so the slots may hold something else.
+ * `choice`: the earbuds loaded a stored sound, which ends a temporary curve.
+ */
+export type PeqChange = "slots" | "choice";
 
 export class PeqController {
   private chipFamily: PeqChipFamily | null;
@@ -887,9 +586,13 @@ export class PeqController {
     bands: EqBand[],
     masterGainDb?: number,
   ): Promise<boolean> {
-    const frame = buildRealtimePeqFrame(bands, masterGainDb);
+    return this.applyRealtimeCoefs(buildSavePeqCoefPayload(bands, masterGainDb));
+  }
+
+  /** The same for a ready coefficient record. False when the earbuds refuse it. */
+  async applyRealtimeCoefs(coefs: Uint8Array): Promise<boolean> {
     const resp = await this.race.request(
-      frame,
+      buildRealtimeCoefFrame(coefs),
       (f) =>
         f.cmd === RACE_CMD.DSP_REALTIME_PEQ && f.type === RACE_TYPE_RESPONSE,
       2000,
@@ -930,28 +633,47 @@ export class PeqController {
     masterGainDb?: number,
     options?: SaveCustomSlotOptions,
   ): Promise<SaveCustomSlotResult> {
-    return this.withPresetWrite(() => this.writeCustomSlot(slot, bands, masterGainDb, options));
+    return this.saveSlotCoefs(slot, buildSavePeqCoefPayload(bands, masterGainDb), options);
+  }
+
+  /** The same for a ready coefficient record, such as one read from this slot earlier. */
+  async saveSlotCoefs(
+    slot: number,
+    coefs: Uint8Array,
+    options?: SaveCustomSlotOptions,
+  ): Promise<SaveCustomSlotResult> {
+    return this.withPresetWrite(() => this.writeCustomSlot(slot, coefs, options));
   }
 
   private presetWriteInProgress = false;
+  private readonly listeners = new Set<(what: PeqChange) => void>();
+
+  onChange(listener: (what: PeqChange) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private changed(what: PeqChange): void {
+    for (const listener of this.listeners) listener(what);
+  }
 
   // RACE serializes individual commands, but saves and restores share a read-modify-write.
   async withPresetWrite<T>(write: () => Promise<T>): Promise<T> {
     if (this.presetWriteInProgress) {
-      throw new Error("An EQ save or restore is already in progress. Try again when it finishes.");
+      throw new StudioError("sound.errSaveBusy");
     }
     this.presetWriteInProgress = true;
     try {
       return await write();
     } finally {
       this.presetWriteInProgress = false;
+      this.changed("slots");
     }
   }
 
   private async writeCustomSlot(
     slot: number,
-    bands: EqBand[],
-    masterGainDb?: number,
+    coefPayload: Uint8Array,
     options?: SaveCustomSlotOptions,
   ): Promise<SaveCustomSlotResult> {
     if (!Number.isInteger(slot) || slot < 1 || slot > 4) {
@@ -960,7 +682,6 @@ export class PeqController {
     const family = options?.chipFamily ?? (await this.resolveChipFamily());
     const map = getPeqNvkeyMap(family);
     const nvkey = map.customCoefBase + (slot - 1);
-    const coefPayload = buildSavePeqCoefPayload(bands, masterGainDb);
 
     const updated =
       options?.registerGroup === false
@@ -968,31 +689,27 @@ export class PeqController {
         : await preparePeqGroupUpdate(this.race, map, nvkey);
 
     const ok = await this.race.writeNvkey(nvkey, coefPayload);
-    if (!ok) return { ok: false, groupIndex: null, activated: false };
+    if (!ok) return { ok: false, groupIndex: null, activated: false, partner: "missing" };
 
     const peer = await this.race.getPeerDestination();
-    if (peer) {
-      await this.race.relayFrame(
-        buildWriteNvkeyFrame(nvkey, coefPayload),
-        peer,
-        RACE_CMD.NVKEY_WRITE,
-        2000,
-      );
-    }
+    let partner: SaveCustomSlotResult["partner"] = peer ? "written" : "missing";
+    // The other earbud can go back into its case at any moment. This one already has the
+    // sound, so that is not a failed save, but the caller has to say it.
+    const copyToPartner = async (key: number, value: Uint8Array) => {
+      if (!peer || partner !== "written") return;
+      await this.race
+        .relayFrame(buildWriteNvkeyFrame(key, value), peer, RACE_CMD.NVKEY_WRITE, 2000)
+        .catch(() => (partner = "missing"));
+    };
+    await copyToPartner(nvkey, coefPayload);
 
     const groupIndex = updated?.groupIndex ?? null;
     if (updated?.added) {
-      const { subsetNvkey } = updated;
-      const subsetOk = await this.race.writeNvkey(subsetNvkey, updated.bytes);
-      if (!subsetOk) return { ok: false, groupIndex: null, activated: false };
-      if (peer) {
-        await this.race.relayFrame(
-          buildWriteNvkeyFrame(subsetNvkey, updated.bytes),
-          peer,
-          RACE_CMD.NVKEY_WRITE,
-          2000,
-        );
-      }
+      const subsetOk = await this.race.writeNvkey(updated.subsetNvkey, updated.bytes);
+      if (!subsetOk) return { ok: false, groupIndex: null, activated: false, partner };
+    }
+    if (updated && (updated.added || options?.partnerMissedIt)) {
+      await copyToPartner(updated.subsetNvkey, updated.bytes);
     }
 
     let activated = false;
@@ -1003,7 +720,7 @@ export class PeqController {
         activated = false;
       }
     }
-    return { ok: true, groupIndex, activated };
+    return { ok: true, groupIndex, activated, partner };
   }
 
   /** Switch active hardware EQ group index (0 = Off, 1..N = presets/custom). */
@@ -1014,7 +731,9 @@ export class PeqController {
       (f) => f.cmd === RACE_CMD.HOSTAUDIO_MMI_SET_ENUM,
       1500,
     );
-    return resp.payload.length >= 3 && resp.payload[2] === 0;
+    const chosen = resp.payload.length >= 3 && resp.payload[2] === 0;
+    if (chosen) this.changed("choice");
+    return chosen;
   }
 
   /** Query active hardware EQ group index (`HOSTAUDIO_MMI_GET_ENUM` module 0). */

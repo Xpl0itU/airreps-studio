@@ -14,8 +14,6 @@ import {
   encodeHuilianHearing,
   hearingGains,
   hearingSliders,
-  huilianCustomEqSendState,
-  huilianFlashSaveState,
   huilianCustomEqSupport,
   isHuilianTimeout,
   parseSleqBuffer,
@@ -325,28 +323,6 @@ describe("Huilian (StarFun) extended features", () => {
     expect(
       huilianCustomEqSupport(caps({ paramTypes: [HUILIAN_EQ_PARAM_TYPE.FREQ] })),
     ).toBe("unsupported");
-
-    // The Equalizer tab sends only in "ready".
-    expect(huilianCustomEqSendState(undefined, false)).toBe("checking");
-    expect(huilianCustomEqSendState(null, false)).toBe("unsupported");
-    expect(huilianCustomEqSendState(caps({}), false)).toBe("ready");
-    expect(huilianCustomEqSendState(caps({}), true)).toBe("stalled");
-    expect(huilianCustomEqSendState(null, true)).toBe("unsupported");
-  });
-
-  it("offers the capability read again when the flash panel's own read got no answer", () => {
-    const caps = {
-      freqCount: 10,
-      paramTypes: [HUILIAN_EQ_PARAM_TYPE.FREQ, HUILIAN_EQ_PARAM_TYPE.GAIN],
-      supportsPreGain: true,
-      supportsFilterType: false,
-    };
-    // Still reading: Save is off, nothing to retry yet.
-    expect(huilianFlashSaveState(undefined)).toBe("checking");
-    // The read failed. Save stays off (it needs the list), and the read is offered again
-    // instead of staying disabled until the next connection.
-    expect(huilianFlashSaveState(null)).toBe("retry");
-    expect(huilianFlashSaveState(caps)).toBe("ready");
   });
 
   it("keeps live custom EQ working on a model that supports it", async () => {
@@ -354,7 +330,7 @@ describe("Huilian (StarFun) extended features", () => {
     const c = new HuilianClient(t);
     await c.handshakeAndRead();
     const caps = await c.readCustomEqCapabilities();
-    expect(huilianCustomEqSendState(caps, false)).toBe("ready");
+    expect(huilianCustomEqSupport(caps)).toBe("supported");
 
     const sent: Uint8Array[] = [];
     const write = t.write.bind(t);
@@ -458,7 +434,7 @@ describe("Huilian (StarFun) extended features", () => {
     // The capability read goes unanswered, so the gate closes.
     const caps = await c.readCustomEqCapabilities();
     expect(caps).toBeNull();
-    expect(huilianCustomEqSendState(caps, false)).toBe("unsupported");
+    expect(huilianCustomEqSupport(caps)).toBe("unsupported");
 
     // What the ungated path did: the write times out with the error users reported.
     const unanswered = await c
