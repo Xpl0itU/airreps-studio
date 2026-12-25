@@ -10,6 +10,7 @@ import { TESTER_ISSUE_URL } from "./builds";
 import { resetsText } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
+import { CUT_OFF, MAY_NOT_START } from "./pausedUpdate";
 import type { HrChannelKind } from "./useHrChannel";
 import type { HrFlasher } from "./useHrFlasher";
 import type { HuilianFlasher } from "./useHuilianFlasher";
@@ -179,13 +180,19 @@ export function HrExtras({ hr }: { hr: HrFlasher }) {
 export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
   const { t, locale } = useI18n();
   const { fotaLock } = useSession();
-  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, answered } = huilian;
+  const { tuningLost, keepTuning, versionsDiffer, preflightError, halfDone, cutOff, answered } = huilian;
   return (
     <>
-      {halfDone?.state === "cut-off" && (
-        <Warning title={t(halfDone.side === "left" ? "fw.second.cutOffLeft" : "fw.second.cutOffRight")}>
-          {t("fw.second.cutOffBody", { name: halfDone.name, date: longDate(halfDone.at, locale) })}
+      {halfDone?.cutOff ? (
+        <Warning title={t(CUT_OFF[halfDone.cutOff])}>
+          {t(halfDone.cutOff === "both" ? "fw.second.cutOffBothBody" : "fw.second.cutOffBody", {
+            name: halfDone.name,
+            date: longDate(halfDone.at, locale),
+          })}
         </Warning>
+      ) : (
+        // No note about it. With its tuning gone, the text below says it.
+        cutOff && !tuningLost && <Warning title={t(CUT_OFF[cutOff])}>{t(MAY_NOT_START[cutOff])}</Warning>
       )}
       <Warning title={t("fw.huilian.riskTitle")}>
         <p>{t("fw.huilian.risk")}</p>

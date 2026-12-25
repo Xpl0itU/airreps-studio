@@ -5,11 +5,13 @@ import {
   checkHuilianOtaPreflight,
   checkHuilianSafetyGates,
   flashHuilianOta,
+  HUILIAN_FINISH_BATTERY_PERCENT,
   HUILIAN_MIN_BATTERY_PERCENT,
   HUILIAN_OTA_SIDE,
   isHuilianVersionDateOk,
   parseHuilianUpPackage,
   readHuilianLivePartitionTable,
+  type HuilianEarbud,
   type HuilianLivePartitionTable,
   type HuilianOtaPreflightResult,
   type HuilianOtaProgress,
@@ -18,7 +20,7 @@ import {
 import type { HuilianDemoTransport } from "../lib/demo/huilian";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { checkStarfunOfficialOta, downloadOtaBinary, type StarfunOtaCheckResult } from "../lib/otaClient";
-import { StudioError, textOf } from "../lib/say";
+import { StudioError, textKey, textOf } from "../lib/say";
 import { useSession } from "../session";
 import { withGap } from "../util";
 import { bringsNewSounds } from "./benefits";
@@ -26,18 +28,20 @@ import { buildLabel } from "./builds";
 import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
-import { beginRun, currentRun, STEP, type RunProgress, type Step } from "./run";
+import { forgetTuning, keepTuning, keptTuning } from "./earbudTuning";
+import { beginRun, currentRun, STEP, type RunProgress, type Step, type WhichEarbud } from "./run";
 import { runDevice } from "./runDevice";
 import {
   clearHalfDone,
-  cutOffNote,
-  doneSide,
   isSamePair,
+  nextEarbud,
   pairId,
   rememberHalfDone,
-  sideAfter,
+  stateFor,
   useHalfDone,
-  type HalfDone,
+  whenWritten,
+  whileWriting,
+  type PairState,
   type Side,
 } from "./secondEarbud";
 import { useMakerServer } from "./useMakerServer";
@@ -59,35 +63,17 @@ const STEP_OF: Record<HuilianOtaProgress["stage"], Step> = {
   complete: STEP.restart,
 };
 
-const sideOf = (raw: number | undefined): RunProgress["side"] =>
-  raw === HUILIAN_OTA_SIDE.LEFT
-    ? "left"
-    : raw === HUILIAN_OTA_SIDE.RIGHT
-      ? "right"
-      : raw === HUILIAN_OTA_SIDE.BOTH
-        ? "both"
-        : undefined;
-
-const oneSideOf = (raw: number | undefined): Side | null => {
-  const side = sideOf(raw);
-  return side === "left" || side === "right" ? side : null;
-};
+/** Not every earbud says which one it is. The engine then only knows the one that is connected. */
+const whichOf = (earbud: HuilianEarbud = "connected"): WhichEarbud => (earbud === "connected" ? "one" : earbud);
+const earbudOf = (which: WhichEarbud | null): HuilianEarbud | null => (which === "one" ? "connected" : which);
 
 const huilianProgress = (p: HuilianOtaProgress): RunProgress => ({
   step: STEP_OF[p.stage],
   percent: p.percent,
-  side: sideOf(p.activeSide),
+  side: p.earbud === "connected" ? undefined : p.earbud,
   ...(p.stage === "transfer" ? { done: p.chunksSent, total: p.chunksTotal } : {}),
   report: p,
 });
-
-/** The earbud has no room for a second copy: from here on the old firmware may be damaged. */
-const TOUCHES_FIRMWARE: ReadonlySet<HuilianOtaProgress["stage"]> = new Set([
-  "prepare",
-  "metadata",
-  "transfer",
-  "verify",
-]);
 
 /** Everything the Huilian update needs: the file, the live checks, the gates and the run. */
 export function useHuilianFlasher() {
@@ -107,6 +93,10 @@ export function useHuilianFlasher() {
   const [preflightError, setPreflightError] = useState<string | null>(null);
   /** The owner wants an earbud updated once more although it has this file. */
   const [again, setAgain] = useState(false);
+  /** It waits for an update because Studio said so on this connection, and wrote nothing since. */
+  const [onlyAsked, setOnlyAsked] = useState(false);
+  /** The earbud that answered is not one of those whose tuning was read before. */
+  const [noCopy, setNoCopy] = useState(false);
   /** Goes up with every choice, so a slow download never replaces a newer one. */
   const choice = useRef(0);
   const halfDone = useHalfDone();
@@ -163,6 +153,8 @@ export function useHuilianFlasher() {
     setAck(false);
     setDropTuning(false);
     setAgain(false);
+    setOnlyAsked(false);
+    setNoCopy(false);
     if (session && (!huilian || (catalogEntry && !fitsPair(session, catalogEntry)))) forget();
     if (huilian) void runPreflightCheck();
     // Only auto-run once per Huilian connection
@@ -281,13 +273,19 @@ export function useHuilianFlasher() {
   const isCharging = Boolean(
     preflight && (preflight.leftCharging || preflight.rightCharging),
   );
+  const pair = huilian ? pairId(huilian) : null;
+  const waitingHere = halfDone && pair && isSamePair(halfDone, pair) ? halfDone : null;
+  const inUpdateMode = preflight?.inOtaMode === true;
+  /** Half-written: Studio noted which one, or the one that is connected says so. */
+  const cutOff: WhichEarbud | null = waitingHere?.cutOff ?? (inUpdateMode && !onlyAsked ? "one" : null);
+  const minBattery = cutOff ? HUILIAN_FINISH_BATTERY_PERCENT : HUILIAN_MIN_BATTERY_PERCENT;
   const batteryOk =
     preflight !== null &&
     !isCharging &&
     batteryLeft !== null &&
     batteryRight !== null &&
-    batteryLeft >= HUILIAN_MIN_BATTERY_PERCENT &&
-    batteryRight >= HUILIAN_MIN_BATTERY_PERCENT;
+    batteryLeft >= minBattery &&
+    batteryRight >= minBattery;
 
   const otaFlagOk = preflight?.otaSupported === true;
   const versionDateOk = huilian
@@ -325,24 +323,23 @@ export function useHuilianFlasher() {
     modelChipLockOk &&
     Boolean(safetyGates?.ok);
 
-  // The sound tuning is read from the earbuds and put into the file. When that is not possible,
-  // the file's own tuning replaces it, and only the owner can decide that.
-  const inUpdateMode = preflight?.inOtaMode === true;
-  const tuningLost = !pkg || !liveTable ? null : inUpdateMode
-    ? "interrupted"
+  // The sound tuning is read from the earbuds and put into the file. A half-written earbud does
+  // not give it away, and then it is the one that was read before the update stopped. Without
+  // that, the file's own tuning replaces it, and only the owner can decide that.
+  const asksForCopy = inUpdateMode && cutOff !== null;
+  const tuningLost = !pkg || !liveTable ? null : asksForCopy
+    ? pair && keptTuning(pair) && !noCopy ? null : "interrupted"
     : !pkg.partitions.some((p) => p.tag.toUpperCase() === "EQ2P") || !liveTable.eq2p?.length
       ? "not-there"
       : null;
   const tuningAnswered = tuningLost !== "interrupted" || dropTuning;
   const canInstall = allOk && ack && tuningAnswered;
 
-  const pair = huilian ? pairId(huilian) : null;
-  const waitingHere = halfDone && pair && isSamePair(halfDone, pair) ? halfDone : null;
-  const sideDone = doneSide(waitingHere, pkg?.sha256);
   const name = catalogEntry ? buildLabel(catalogEntry) : (loaded?.file.name ?? "");
 
   const install = async () => {
     if (!huilian || !pair || !loaded || !pkg || !allOk || !ack || !tuningAnswered) return;
+    const before = stateFor(waitingHere, pkg.sha256);
     const run = beginRun({
       family: "huilian",
       build: {
@@ -354,17 +351,21 @@ export function useHuilianFlasher() {
         tester: Boolean(catalogEntry?.tester),
       },
       ...runDevice(huilian, "one-by-one"),
-      otherSideDone: sideDone,
+      otherSideDone: before.done ?? undefined,
     });
     // Two ways to stop: the owner, and the same earbud answering again.
     const stop = new AbortController();
     run.signal.addEventListener("abort", () => stop.abort(), { once: true });
-    let last: HuilianOtaProgress | null = null;
+    let last = null as HuilianOtaProgress | null;
     let sameSide: Side | undefined;
-    let halfWritten = inUpdateMode;
-    const note = (what: Pick<HalfDone, "state" | "side" | "otherDone">) =>
+    let tuning: Uint8Array | null = null;
+    let tuningGone = false;
+    let state: PairState = { ...before, cutOff };
+    const note = (next: PairState | null) => {
+      state = next ?? { done: null, cutOff: null };
+      if (!next) return clearHalfDone();
       rememberHalfDone({
-        ...what,
+        ...next,
         sha256: pkg.sha256,
         entryId: catalogEntry?.id ?? null,
         name,
@@ -372,40 +373,49 @@ export function useHuilianFlasher() {
         pair,
         at: Date.now(),
       });
-    /** This side has the file and passed its check. Returns the one that still needs it. */
-    const sideWritten = (side: Side | null): Side | undefined => {
-      const next = side && sideAfter(side, sideDone);
-      if (side && next) note({ state: "other-left", side });
-      else clearHalfDone();
-      return next ?? undefined;
+    };
+    /** This earbud has the file and passed its check. Returns the one that still needs it. */
+    const written = (which: WhichEarbud) => {
+      note(whenWritten(before, which, inUpdateMode));
+      forgetTuning(pair, which, tuning);
+      return nextEarbud(state);
     };
     const onProgress = (p: HuilianOtaProgress) => {
       // The earbud waits for the rest of an update, and nobody agreed to lose its tuning yet:
-      // the page asks for that once it has read the state again. Nothing has been sent so far.
+      // the page asks for that. Nothing has been written so far.
       if (p.text?.key === "flash.hl.eq.interrupted") {
-        halfWritten = true;
+        state = { ...state, cutOff: state.cutOff ?? "one" };
+        tuningGone = true;
+        setNoCopy(true);
         return stop.abort();
       }
-      const side = oneSideOf(p.activeSide);
       // This report comes before the first command that changes the earbud.
-      if (p.stage === "prepare" && last?.stage !== "prepare" && side) {
-        if (side === sideDone && !again) {
-          sameSide = side;
+      if (p.stage === "prepare" && last?.stage !== "prepare") {
+        const which = whichOf(p.earbud);
+        if (which !== "one" && which === before.done && !again) {
+          sameSide = before.done;
+          // It has the whole file. What it waits for is another one.
+          state = before;
           return stop.abort();
         }
-        note(cutOffNote(side, sideDone));
+        note(whileWriting(before, which));
+        setOnlyAsked(false);
       }
       last = p;
       run.report(huilianProgress(p));
-      if (p.stage === "reboot") expectRestart({ build: name });
+      if (p.stage !== "reboot") return;
+      expectRestart({ build: name });
+      // It is written and checked. Stopping now helps nobody.
+      run.installing();
     };
+    const kept = keptTuning(pair);
     setFotaLock(true);
     try {
       if (huilian.kind === "demo") {
         // Real earbuds drop the connection when they restart, and the other one answers next.
         const demo = huilian.hl.transport as HuilianDemoTransport;
         demo.rebootDisconnects = true;
-        demo.otaSide = sideDone === "left" ? HUILIAN_OTA_SIDE.RIGHT : HUILIAN_OTA_SIDE.LEFT;
+        demo.otaSide = before.done === "left" ? HUILIAN_OTA_SIDE.RIGHT : HUILIAN_OTA_SIDE.LEFT;
       }
       const result = await flashHuilianOta(huilian.hl, pkg, {
         signal: stop.signal,
@@ -417,36 +427,46 @@ export function useHuilianFlasher() {
         expectedDeviceVersion: huilian.info.firmwareVersion,
         isDemo: huilian.kind === "demo",
         preserveLiveEq2p: !dropTuning,
+        // What the note says, or that nothing is half-written. Otherwise the earbud says it.
+        halfWritten: before.cutOff || onlyAsked ? earbudOf(before.cutOff) : undefined,
+        savedEq2p: kept ? (earbud) => kept(whichOf(earbud)) : undefined,
+        onEq2p: (bytes, earbud) => {
+          tuning = bytes;
+          keepTuning(pair, earbud && whichOf(earbud), bytes);
+        },
         onProgress,
       });
       run.finish({
         expected: result.version,
         restartConfirmed: result.restart === "acknowledged",
         settings: { kept: false, snapshot: null },
-        nextSide: sideWritten(oneSideOf(result.activeSide)),
+        nextSide: written(whichOf(result.earbud)),
         tuningLost: !result.eq2pPreserved && result.eqNotKept?.text.key !== "flash.hl.eq.notOnEarbuds",
       });
     } catch (error) {
-      const at = last as HuilianOtaProgress | null;
-      const touched = at !== null && TOUCHES_FIRMWARE.has(at.stage);
-      // Written and checked, only the restart failed: this side does not need the file again.
-      const done = at?.stage === "reboot";
-      if (done) sideWritten(oneSideOf(at.activeSide));
+      // Written and checked, only the restart failed: this earbud does not need the file again.
+      const done = last?.stage === "reboot";
+      if (done) written(whichOf(last?.earbud));
       else expectRestart(null);
+      // The earbud may have said only to the engine that it waits for the rest of an update.
+      const halfWritten = state.cutOff ?? (textKey(error)?.startsWith("flash.hl.partway.") ? "one" : null);
+      const asked = last?.stage === "enter-ota";
+      if (asked && !halfWritten) setOnlyAsked(true);
       // What the earbud answered before this no longer counts: it can be waiting for the rest.
       setPreflight(null);
       run.fail({
-        error,
+        error: tuningGone ? new StudioError("fw.huilian.tuningLost") : error,
         stopped: run.signal.aborted,
-        aftermath: sameSide
-          ? "nothing-written"
-          : done
-            ? "unknown"
-            : touched || halfWritten
-              ? "partly-written"
+        aftermath: done
+          ? "unknown"
+          : halfWritten
+            ? "partly-written"
+            : asked && stop.signal.aborted
+              ? "update-mode"
               : "nothing-written",
         canContinue: false,
         sameSide,
+        halfWritten: halfWritten ?? undefined,
       });
     } finally {
       setFotaLock(false);
@@ -486,19 +506,20 @@ export function useHuilianFlasher() {
           : bothConnected
             ? undefined
             : t("fw.check.oneBud"),
+      keepOut: cutOff !== null,
     },
     {
       id: "battery",
-      title: t("fw.check.battery", { min: HUILIAN_MIN_BATTERY_PERCENT }),
+      title: t("fw.check.battery", { min: minBattery }),
       state: waitingFor(preflight !== null, batteryOk || isCharging),
       detail:
         preflight === null
           ? undefined
           : batteryLeft === null || batteryRight === null
-            ? t("fw.check.batteryOneMissing", { levels: batteryLevels, min: HUILIAN_MIN_BATTERY_PERCENT })
+            ? t("fw.check.batteryOneMissing", { levels: batteryLevels, min: minBattery })
             : batteryOk || isCharging
               ? batteryLevels
-              : t("fw.check.batteryLow", { levels: batteryLevels, min: HUILIAN_MIN_BATTERY_PERCENT }),
+              : t(cutOff ? "fw.check.batteryFinish" : "fw.check.batteryLow", { levels: batteryLevels, min: minBattery }),
     },
     {
       id: "model",
@@ -585,6 +606,7 @@ export function useHuilianFlasher() {
     /** The two earbuds report different versions: one of them still needs this update. */
     versionsDiffer: Boolean(preflight?.versionMismatch),
     halfDone: waitingHere,
+    cutOff,
     tuningLost,
     /** The earbuds said in what state they are. Until then nothing is offered that depends on it. */
     answered: preflight !== null,

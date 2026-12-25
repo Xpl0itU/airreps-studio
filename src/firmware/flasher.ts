@@ -14,6 +14,8 @@ export interface FlashCheck {
   tech?: string;
   /** Not asked yet: the owner starts this check, see `Flasher.recheck`. */
   onDemand?: boolean;
+  /** An earbud is half-written, so no help may send it into the case. */
+  keepOut?: boolean;
   /** Installing this version first makes the check pass. */
   first?: CommunityFirmwareEntry;
 }

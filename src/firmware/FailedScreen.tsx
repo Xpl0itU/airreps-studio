@@ -3,21 +3,30 @@ import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { asksToReconnect } from "../lib/flashText";
-import { textOf } from "../lib/say";
+import { textKey, textOf } from "../lib/say";
 import { ReportThisButton } from "../report/ReportButtons";
 import type { Session } from "../session";
 import { shortVersion } from "./builds";
-import type { Aftermath, FlashRun } from "./run";
+import { MAY_NOT_START } from "./pausedUpdate";
+import type { Aftermath, FlashRun, RunFailure } from "./run";
 import { useReconnect } from "./useReconnect";
 
 /** What is certain about the earbuds now. Good news only when the last step proves it. */
-const AFTERMATH: Record<Aftermath, { text: MessageKey; good: boolean }> = {
+const AFTERMATH: Record<Exclude<Aftermath, "partly-written">, { text: MessageKey; good: boolean }> = {
   "nothing-written": { text: "fw.fail.nothingWritten", good: true },
   "old-version-runs": { text: "fw.fail.oldVersionRuns", good: true },
-  "partly-written": { text: "fw.fail.partlyWritten", good: false },
+  "update-mode": { text: "fw.fail.updateMode", good: true },
   incomplete: { text: "fw.fail.incomplete", good: false },
   unknown: { text: "fw.fail.unknown", good: false },
 };
+
+const RESTART_FAILED = /^flash\.hl\.notRestarted\./;
+
+/** Whether the error on the screen already says which earbuds must stay out of the case. */
+function namesHalfWritten(said: string, { halfWritten }: RunFailure): boolean {
+  const earbud = halfWritten === "one" ? "connected" : halfWritten;
+  return said === "flash.hl.finishLow" || new RegExp(`^flash\\.hl\\.(partway|checkFailed)\\.${earbud}$`).test(said);
+}
 
 export function FailedScreen({
   run,
@@ -44,9 +53,11 @@ export function FailedScreen({
   const { reconnect, connecting, tries } = useReconnect(run);
   const { failure } = run;
   if (!failure) return null;
-  const { sameSide, aftermath, refused } = failure;
-  const { text, good } = AFTERMATH[aftermath];
-  const Icon = good ? CircleCheck : TriangleAlert;
+  const { sameSide, aftermath, refused, halfWritten } = failure;
+  const errorKey = textKey(failure.error) ?? "";
+  // Stopping halfway leaves something to do, and only the engine knows what.
+  const explains = !sameSide && (!failure.stopped || aftermath === "incomplete" || RESTART_FAILED.test(errorKey));
+  const said = explains ? errorKey : "";
   const connected = session?.chipset === run.family;
   // The other earbud, or the version after a restart, only shows on a new connection. And earbuds
   // that went quiet may not answer again on this one, although it still looks open.
@@ -57,12 +68,17 @@ export function FailedScreen({
     (!failure.stopped && asksToReconnect(failure.error));
   const goOn = connected && !(needsNewLink && session.id === run.link.sessionId);
   const reported = run.after?.version;
-  const statement = () => {
+  const statement = (text: MessageKey) => {
     if (aftermath !== "unknown" || !goOn) return t(text);
     return reported ? t("fw.fail.nowReports", { version: shortVersion(reported) }) : t("fw.fail.askVersion");
   };
-  // What a Huilian engine reports already says in what state it left this earbud.
-  const told = run.family === "huilian" && !failure.stopped && aftermath !== "nothing-written";
+  /** What is certain, and which earbud may not start. Not once more what the error says already. */
+  const notices: { text: string; good: boolean }[] = [];
+  if (aftermath !== "partly-written" && !RESTART_FAILED.test(said)) {
+    const { text, good } = AFTERMATH[aftermath];
+    notices.push({ text: statement(text), good });
+  }
+  if (halfWritten && !namesHalfWritten(said, failure)) notices.push({ text: t(MAY_NOT_START[halfWritten]), good: false });
   const title: MessageKey = sameSide
     ? "fw.fail.sameSide"
     : failure.stopped
@@ -83,8 +99,7 @@ export function FailedScreen({
               {t(sameSide === "left" ? "fw.fail.sameLeft" : "fw.fail.sameRight")}
             </p>
           ) : (
-            // Stopping halfway leaves something to do, and only the engine knows what.
-            (!failure.stopped || aftermath === "incomplete") && (
+            explains && (
               <p className="mx-auto mt-2.5 max-w-[46ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2">
                 {textOf(t, failure.error)}
               </p>
@@ -92,15 +107,18 @@ export function FailedScreen({
           )}
         </div>
       </div>
-      {!told && (
-        <div className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={aftermath}>
-          <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
-          <div className="leading-relaxed text-ink">
-            <p>{statement()}</p>
-            {failure.canContinue && <p className="mt-1 text-ink-2">{t("firmware.continueHint")}</p>}
+      {notices.map(({ text, good }) => {
+        const Icon = good ? CircleCheck : TriangleAlert;
+        return (
+          <div key={text} className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={aftermath}>
+            <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
+            <div className="leading-relaxed text-ink">
+              <p>{text}</p>
+              {failure.canContinue && <p className="mt-1 text-ink-2">{t("firmware.continueHint")}</p>}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })}
       {!connected && !refused && tries > 0 && !connecting && <ConnectFailureNotice duringUpdate />}
       <div className="grid gap-2.5">
         {refused ? (

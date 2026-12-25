@@ -13,6 +13,10 @@ import { addSample, holdMinutes, minutesLeft, type RateSample, type TimeLeft } f
 
 export type FlashFamily = Session["chipset"];
 export type EarbudSide = "left" | "right" | "both";
+/** `one`: an earbud that does not say which of the two it is. */
+export type WhichEarbud = EarbudSide | "one";
+/** The earbud that still needs the update. `other`: neither of them says which one it is. */
+export type NextEarbud = "left" | "right" | "other";
 
 /** Check file, Prepare, Copy, Compare, Restart. */
 export const STEP = { check: 0, prepare: 1, copy: 2, compare: 3, restart: 4 } as const;
@@ -39,6 +43,8 @@ export interface RunProgress {
 export type Aftermath =
   /** Nothing was sent that changes the earbuds. */
   | "nothing-written"
+  /** Huilian: nothing was written either, but the earbud was told to wait for an update. */
+  | "update-mode"
   /** The update went to a spare area and was never switched on. */
   | "old-version-runs"
   /** This model is written in place, so it may not start until the update is finished. */
@@ -56,6 +62,11 @@ export interface RunFailure {
   canContinue: boolean;
   /** Huilian: the same earbud answered twice. Nothing was written. */
   sameSide?: "left" | "right";
+  /**
+   * Huilian: may not start until its update is finished. Not always the earbud this update was
+   * sent to: an earlier one can have left the other earbud like that.
+   */
+  halfWritten?: WhichEarbud;
   /** The earbuds do not take this build, so sending it again leads nowhere. */
   refused?: boolean;
   /**
@@ -93,8 +104,8 @@ export interface RunStart {
   build: RunBuild;
   device: RunDevice;
   link: { kind: Session["kind"]; demoProfile: Session["demoProfile"]; sessionId: number };
-  /** Huilian: the side that already has this update. */
-  otherSideDone?: "left" | "right";
+  /** Huilian: the earbud that already has this update. */
+  otherSideDone?: "left" | "right" | "one";
 }
 
 export interface RunResult {
@@ -105,7 +116,7 @@ export interface RunResult {
   /** Settings saved right before the update. */
   settings: { kept: boolean; snapshot: SettingsBackupSnapshot | null };
   /** Huilian: this earbud is done and the other one still needs the update. */
-  nextSide?: "left" | "right";
+  nextSide?: NextEarbud;
   /** Huilian: the tuning in the file took the place of the earbud's own. */
   tuningLost?: boolean;
 }
@@ -245,8 +256,10 @@ export function fillOf(r: FlashRun): { first: number; second: number } {
   const copied = fill ?? (r.device.units === "pair" && bud ? 0 : percent / 100);
   const written = step > STEP.copy ? 1 : step < STEP.copy ? 0 : copied;
   if (r.device.units === "one-by-one") {
-    const other = r.otherSideDone && r.otherSideDone !== side ? 1 : 0;
-    return side === "right" ? { first: other, second: written } : { first: written, second: side === "both" ? written : other };
+    // One that does not say which it is lights up both: naming the left one would be a guess.
+    const light = (one: "left" | "right") =>
+      side === one || side === "both" ? written : r.otherSideDone === one ? 1 : side ? 0 : written;
+    return { first: light("left"), second: light("right") };
   }
   if (step > STEP.copy || r.device.units === "headset" || !bud) return { first: written, second: written };
   return bud === 1 ? { first: written, second: 0 } : { first: 1, second: written };

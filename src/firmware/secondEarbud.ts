@@ -1,28 +1,32 @@
 /**
  * Huilian earbuds are updated one at a time, with a restart and a new connection in between.
- * This note says which one is done, or that an update was cut off halfway. It is kept in the
- * browser, so closing the page after the first earbud does not lose the second one.
+ * This note says which one is done and which one was cut off halfway. It is kept in the browser,
+ * so closing the page after the first earbud does not lose the second one.
  */
 import { useSyncExternalStore } from "react";
 import { stableDeviceKey } from "../lib/deviceKey";
 import type { Session } from "../session";
 import { readStore, writeStore } from "../util";
+import type { EarbudSide, NextEarbud, WhichEarbud } from "./run";
 
 const KEY = "airreps.huilianUpdate";
 const MAX_AGE_MS = 14 * 24 * 3600 * 1000;
 /** Each earbud can report an address of its own; right after the first one that is fine. */
 const SAME_SITTING_MS = 2 * 3600 * 1000;
 
-export type Side = "left" | "right";
+export type Side = Exclude<EarbudSide, "both">;
 
 const otherSide = (side: Side): Side => (side === "left" ? "right" : "left");
 
-export interface HalfDone {
-  /** `cut-off`: this side was being written. `other-left`: this side is done. */
-  state: "cut-off" | "other-left";
-  side: Side;
-  /** Cut off: the other side got this file before, and does not need it again. */
-  otherDone?: boolean;
+/** How far the two earbuds of a pair are. */
+export interface PairState {
+  /** Has the file and passed its check. Null when neither has. */
+  done: Exclude<WhichEarbud, "both"> | null;
+  /** Was being written when an update stopped, with this file or with another one. */
+  cutOff: WhichEarbud | null;
+}
+
+export interface HalfDone extends PairState {
   sha256: string;
   /** Catalog build, or null for a file of one's own. */
   entryId: string | null;
@@ -59,13 +63,17 @@ export function clearHalfDone(): void {
   save("");
 }
 
+const DONE: ReadonlyArray<unknown> = ["left", "right", "one", null] satisfies Array<PairState["done"]>;
+const CUT_OFF: ReadonlyArray<unknown> = [...DONE, "both"];
+
 export function parseHalfDone(raw: string | null, now = Date.now()): HalfDone | null {
   try {
     const v = JSON.parse(raw || "null") as Partial<HalfDone> | null;
     const known =
       v !== null &&
-      (v.state === "cut-off" || v.state === "other-left") &&
-      (v.side === "left" || v.side === "right") &&
+      DONE.includes(v.done) &&
+      CUT_OFF.includes(v.cutOff) &&
+      Boolean(v.done || v.cutOff) &&
       [v.sha256, v.name, v.fileName, v.pair?.product].every((s) => typeof s === "string") &&
       typeof v.at === "number";
     return known && now - v.at! < MAX_AGE_MS ? (v as HalfDone) : null;
@@ -74,26 +82,37 @@ export function parseHalfDone(raw: string | null, now = Date.now()): HalfDone | 
   }
 }
 
-/** The side that already has this file, as far as the note knows. */
-export function doneSide(note: HalfDone | null, sha256: string | undefined): Side | undefined {
-  if (!note || note.sha256 !== sha256) return undefined;
-  if (note.state === "other-left") return note.side;
-  return note.otherDone ? otherSide(note.side) : undefined;
-}
-
-/** What to note while `side` is written: nothing about the other one gets lost. */
-export const cutOffNote = (side: Side, done: Side | undefined): Pick<HalfDone, "state" | "side" | "otherDone"> => ({
-  state: "cut-off",
-  side,
-  otherDone: done === otherSide(side),
+/** What an update with this file starts from. Another file makes both earbuds start over. */
+export const stateFor = (note: HalfDone | null, sha256: string | undefined): PairState => ({
+  done: note && note.sha256 === sha256 ? note.done : null,
+  cutOff: note?.cutOff ?? null,
 });
 
-/** The side that still needs the file once `side` has it, or null when both have it. */
-export const sideAfter = (side: Side, done: Side | undefined): Side | null =>
-  done === otherSide(side) ? null : otherSide(side);
+const without = (all: WhichEarbud | null, gone: WhichEarbud): WhichEarbud | null =>
+  gone === "both" || all === gone ? null : all === "both" && gone !== "one" ? otherSide(gone) : all;
+
+/** From here on an update that stops leaves this earbud half-written. */
+export const whileWriting = ({ done, cutOff }: PairState, which: WhichEarbud): PairState => ({
+  // One that does not say which it is can also be the one that is not done.
+  done: which === "both" || (which === done && which !== "one") ? null : done,
+  cutOff: !cutOff || cutOff === which ? which : "both",
+});
+
+/**
+ * This earbud has the file now. Null when both have it. `waited`: it said itself that it was
+ * waiting for the rest of an update, so the earbud that was cut off is this one.
+ */
+export function whenWritten({ done, cutOff }: PairState, which: WhichEarbud, waited: boolean): PairState | null {
+  if (which === "both" || (done && (which === "one" || done === otherSide(which)))) return null;
+  return { done: which, cutOff: which === "one" && cutOff === "one" && !waited ? cutOff : without(cutOff, which) };
+}
+
+/** The earbud that still needs the file. */
+export const nextEarbud = (state: PairState | null): NextEarbud | undefined =>
+  !state?.done ? undefined : state.done === "one" ? "other" : otherSide(state.done);
 
 /** Whether the connected earbuds are the pair the note is about. */
-export function isSamePair(note: HalfDone, pair: PairId, now = Date.now()): boolean {
+export function isSamePair(note: Pick<HalfDone, "pair" | "at">, pair: PairId, now = Date.now()): boolean {
   if (pair.product !== note.pair.product) return false;
   return (pair.key !== null && pair.key === note.pair.key) || now - note.at < SAME_SITTING_MS;
 }

@@ -76,7 +76,7 @@ function earbudNumber({ device, progress: { side }, otherSideDone }: FlashRun): 
 function timeText(run: FlashRun): { key: MessageKey; params: { n: number } } | null {
   const n = run.timeLeft.minutes;
   if (n === null) return null;
-  const words = TIME_LEFT[earbudNumber(run) ? "earbud" : "whole"];
+  const words = TIME_LEFT[run.device.units === "one-by-one" && run.progress.side !== "both" ? "earbud" : "whole"];
   return { key: words[Math.min(n, 2)], params: { n } };
 }
 

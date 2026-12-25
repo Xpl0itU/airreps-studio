@@ -207,6 +207,8 @@ export const FIRMWARE2_EN = {
   "fw.check.batteryOneMissing":
     "{levels}. Studio needs both levels, and both must be {min}% or more. Take both earbuds out of the case.",
   "fw.check.batteryLow": "{levels}. Charge to at least {min}% first.",
+  "fw.check.batteryFinish":
+    "{levels}. Finishing the update takes at least {min}%. Earbuds only charge in the case, and the one whose update was cut off may not start again after that. If you charge them, take both out afterwards, connect again and finish the update. If that earbud no longer answers, send a problem report.",
   "fw.oneBud.why": "Why is this blocked?",
   "fw.oneBud.interrupted":
     "This try wrote nothing. An earlier try was interrupted, so reconnect both earbuds and continue it.",
@@ -250,7 +252,7 @@ export const FIRMWARE2_EN = {
     "It was measured for your pair at the factory. Without it the earbuds use the tuning in the file.",
   "fw.huilian.tuningLostTitle": "The sound tuning of this earbud cannot be read",
   "fw.huilian.tuningLost":
-    "An earlier update was cut off, and in this state the earbud does not give its tuning away. Finishing the update brings it back to life with the tuning in the file.",
+    "An earlier update was cut off, and in this state the earbud does not give its tuning away. This browser has no copy of it either. If that update was started in another browser or on another computer, finish it there. Finished here, the earbud comes back to life with the tuning in the file.",
   "fw.huilian.tuningNotThere": "Studio found no sound tuning of its own on these earbuds. They use the one in the file.",
   "fw.huilian.dropTuning":
     "I understand that this earbud gets the sound tuning in the file, because its own cannot be read any more.",
@@ -299,6 +301,7 @@ export const FIRMWARE2_EN = {
     "{name} was sent, but the restart was not confirmed. Connect again to see which version runs.",
   "fw.restart.nextLeft": "The right earbud has the update. Connect again to update the left one.",
   "fw.restart.nextRight": "The left earbud has the update. Connect again to update the right one.",
+  "fw.restart.nextOther": "One earbud has the update. Connect again to update the other one.",
   "fw.restart.caseIn": "Put both earbuds in the case and close the lid for 5 seconds.",
   "fw.restart.caseOut": "Take them out again.",
   "fw.restart.thenConnect": "Connect again.",
@@ -313,7 +316,6 @@ export const FIRMWARE2_EN = {
   "fw.paused.sentBody": "Connect again to see whether it took over.",
   "fw.paused.help": "Show details",
   "fw.paused.failedBody": "{name} is not installed. You can go on from here.",
-  "fw.paused.partlyWritten": "This earbud may not work until the update is finished. Keep both out of the case and install the same version again.",
 
   // Receipt
   "fw.receipt.finished": "Update finished",
@@ -362,13 +364,20 @@ export const FIRMWARE2_EN = {
   "fw.second.rightBody": "The left earbud has {name}. The right one needs the same version now.",
   "fw.second.left": "Update the left earbud",
   "fw.second.right": "Update the right earbud",
+  "fw.second.otherBody":
+    "One earbud has {name}. The other one needs the same version now. These earbuds do not say which of the two is connected, so make sure that it is the other one.",
+  "fw.second.other": "Update the other earbud",
   "fw.second.later": "Not now",
   "fw.second.leftWaits": "The left earbud still needs the update",
   "fw.second.rightWaits": "The right earbud still needs the update",
+  "fw.second.otherWaits": "One earbud still needs the update",
   "fw.second.waitsBody": "The other one got {name} on {date}. Both need the same version to work together.",
   "fw.second.cutOffLeft": "An update of the left earbud was cut off",
   "fw.second.cutOffRight": "An update of the right earbud was cut off",
+  "fw.second.cutOffBoth": "An update of both earbuds was cut off",
+  "fw.second.cutOffOne": "An update of one earbud was cut off",
   "fw.second.cutOffBody": "{name} was being written on {date}. The earbud may not work until that is finished.",
+  "fw.second.cutOffBothBody": "{name} was being written on {date}. The earbuds may not work until that is finished.",
   "fw.second.chooseFile": "Choose the file {file} again to finish.",
   "fw.second.finish": "Finish the interrupted update",
 
@@ -379,6 +388,14 @@ export const FIRMWARE2_EN = {
   "fw.fail.oldVersionRuns": "Your earbuds still work with the old version.",
   "fw.fail.partlyWritten":
     "This earbud may not work until the update is finished. Leave both out of the case, connect again and install the same version.",
+  "fw.fail.halfLeft":
+    "The left earbud may not work until its update is finished. Keep it out of the case, connect again and install the same version on it.",
+  "fw.fail.halfRight":
+    "The right earbud may not work until its update is finished. Keep it out of the case, connect again and install the same version on it.",
+  "fw.fail.halfBoth":
+    "Your earbuds may not work until the update is finished. Keep both out of the case, connect again and install the same version.",
+  "fw.fail.updateMode":
+    "Nothing was written this time. The earbud may still be waiting for an update. A few seconds in the case restart it.",
   "fw.fail.unknown": "Studio cannot tell whether the new version was installed. Connect again to read the version.",
   "fw.fail.incomplete": "The update is not complete, so the new version is not installed.",
   "fw.fail.askVersion": "Studio cannot tell whether the new version was installed. Your earbuds can say which version they run.",

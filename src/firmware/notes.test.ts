@@ -5,9 +5,10 @@ import { SETTINGS_BACKUP_FORMAT, backupSettingsFromCurrent, type SettingsBackupS
 import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/yfy";
 import type { Session } from "../session";
 import { findInstall, installedOn, rememberFound, rememberInstall } from "./installs";
-import { cutOffNote, doneSide, isSamePair, parseHalfDone, sideAfter, type HalfDone } from "./secondEarbud";
+import { forgetTuning, keepTuning, keptTuning } from "./earbudTuning";
+import { isSamePair, nextEarbud, parseHalfDone, stateFor, whenWritten, whileWriting, type HalfDone } from "./secondEarbud";
 import { pausedUpdateText } from "./pausedUpdate";
-import type { FlashRun, RunFailure } from "./run";
+import type { RunFailure } from "./run";
 import { firstLook, settingsOffer } from "./settingsOffer";
 import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
@@ -66,31 +67,32 @@ describe("what Studio installed on a pair", () => {
 });
 
 describe("an update that was put aside", () => {
-  const text = (aftermath: RunFailure["aftermath"], side?: "left" | "right" | "both", stopped = false) =>
-    pausedUpdateText({ phase: "failed", failure: { aftermath, stopped }, progress: { side } } as unknown as FlashRun);
+  const text = (failure: Partial<RunFailure>) => pausedUpdateText({ phase: "failed", failure: failure as RunFailure });
 
   it("keeps saying which earbud may not start, also after Close and after Stop", () => {
-    const body = "fw.paused.partlyWritten";
     for (const stopped of [false, true]) {
-      expect(text("partly-written", "left", stopped)).toEqual({ title: "fw.second.cutOffLeft", body });
-      expect(text("partly-written", "right", stopped)).toEqual({ title: "fw.second.cutOffRight", body });
+      const half = (halfWritten: RunFailure["halfWritten"]) => text({ aftermath: "partly-written", halfWritten, stopped });
+      expect(half("left")).toEqual({ title: "fw.second.cutOffLeft", body: "fw.fail.halfLeft" });
+      expect(half("right")).toEqual({ title: "fw.second.cutOffRight", body: "fw.fail.halfRight" });
+      expect(half("both")).toEqual({ title: "fw.second.cutOffBoth", body: "fw.fail.halfBoth" });
+      expect(half("one")).toEqual({ title: "fw.second.cutOffOne", body: "fw.fail.partlyWritten" });
     }
-    expect(text("partly-written")).toEqual({ title: "fw.fail.title", body });
-    expect(text("partly-written", "both", true)).toEqual({ title: "fw.fail.stopped", body });
+    // The other one is written and only its restart failed: this matters more.
+    expect(text({ aftermath: "unknown", halfWritten: "left" }).title).toBe("fw.second.cutOffLeft");
   });
 
   it("says no more than that it is not installed where nothing is wrong with the earbuds", () => {
-    for (const aftermath of ["nothing-written", "old-version-runs", "incomplete"] as const) {
-      expect(text(aftermath, "left")).toEqual({ title: "fw.fail.title", body: "fw.paused.failedBody" });
+    for (const aftermath of ["nothing-written", "update-mode", "old-version-runs", "incomplete"] as const) {
+      expect(text({ aftermath })).toEqual({ title: "fw.fail.title", body: "fw.paused.failedBody" });
     }
-    expect(text("unknown").body).toBe("fw.fail.unknown");
+    expect(text({ aftermath: "unknown" }).body).toBe("fw.fail.unknown");
   });
 });
 
 describe("the earbud that still waits for its turn", () => {
   const note: HalfDone = {
-    state: "other-left",
-    side: "left",
+    done: "left",
+    cutOff: null,
     sha256: "aa",
     entryId: null,
     name: "own.up",
@@ -99,35 +101,62 @@ describe("the earbud that still waits for its turn", () => {
     at: 100 * HOUR,
   };
   const raw = JSON.stringify(note);
+  const NOTHING = { done: null, cutOff: null };
 
   it("is remembered over a reload, for two weeks", () => {
     expect(parseHalfDone(raw, note.at + HOUR)).toEqual(note);
     expect(parseHalfDone(raw, note.at + 15 * 24 * HOUR)).toBeNull();
-    for (const broken of [null, "", "{", "{}", JSON.stringify({ ...note, side: "both" }), JSON.stringify({ ...note, pair: null })]) {
-      expect(parseHalfDone(broken, note.at), String(broken)).toBeNull();
-    }
+    const both = { ...note, done: null, cutOff: "both" };
+    expect(parseHalfDone(JSON.stringify(both), note.at)).toEqual(both);
+    const broken = [{ done: "both" }, { cutOff: "none" }, NOTHING, { pair: null }].map((b) => JSON.stringify({ ...note, ...b }));
+    for (const text of [null, "", "{", "{}", ...broken]) expect(parseHalfDone(text, note.at), String(text)).toBeNull();
   });
 
   it("still knows the finished side after the other one was cut off", () => {
     // Left is done. Right starts, and the connection drops.
-    expect(doneSide(note, "aa")).toBe("left");
-    const cutOff = { ...note, ...cutOffNote("right", doneSide(note, "aa")) };
-    expect(cutOff).toMatchObject({ state: "cut-off", side: "right" });
-    const kept = parseHalfDone(JSON.stringify(cutOff), note.at);
-    expect(doneSide(kept, "aa")).toBe("left");
+    const cutOff = whileWriting(stateFor(note, "aa"), "right");
+    expect(cutOff).toEqual({ done: "left", cutOff: "right" });
+    expect(nextEarbud(cutOff)).toBe("right");
     // Right is finished: both have it, nothing is asked for any more.
-    expect(sideAfter("right", doneSide(kept, "aa"))).toBeNull();
+    expect(whenWritten(cutOff, "right", true)).toBeNull();
+  });
+
+  it("does not forget a half-written earbud while the other one is updated", () => {
+    const left = whileWriting(NOTHING, "left");
+    expect(left).toEqual({ done: null, cutOff: "left" });
+    // Also with another file: what was cut off stays cut off.
+    const start = stateFor({ ...note, ...left }, "bb");
+    expect(start).toEqual(left);
+    expect(whileWriting(start, "right")).toEqual({ done: null, cutOff: "both" });
+    expect(whenWritten(start, "right", false)).toEqual({ done: "right", cutOff: "left" });
+    expect(whenWritten({ done: null, cutOff: "both" }, "right", true)).toEqual({ done: "right", cutOff: "left" });
+    expect(whenWritten({ done: "right", cutOff: "left" }, "left", true)).toBeNull();
+  });
+
+  it("knows when both were written at once", () => {
+    expect(whileWriting({ done: "left", cutOff: null }, "both")).toEqual({ done: null, cutOff: "both" });
+    expect(whenWritten({ done: null, cutOff: "both" }, "both", true)).toBeNull();
   });
 
   it("asks for the other side whenever that one has not got the file", () => {
-    expect(sideAfter("left", undefined)).toBe("right");
-    // The finished one was updated once more.
-    expect(sideAfter("left", "left")).toBe("right");
-    expect(cutOffNote("left", "left").otherDone).toBe(false);
-    expect(doneSide({ ...note, state: "cut-off", side: "left" }, "aa")).toBeUndefined();
+    expect(nextEarbud(whenWritten(NOTHING, "left", false))).toBe("right");
+    // The finished one was updated once more, or that was cut off.
+    expect(nextEarbud(whenWritten(stateFor(note, "aa"), "left", false))).toBe("right");
+    expect(whileWriting(stateFor(note, "aa"), "left")).toEqual({ done: null, cutOff: "left" });
     // Another file makes both sides start over.
-    expect(doneSide(note, "bb")).toBeUndefined();
-    expect(doneSide(null, "aa")).toBeUndefined();
+    expect(stateFor(note, "bb")).toEqual(NOTHING);
+    expect(stateFor(null, "aa")).toEqual(NOTHING);
+  });
+
+  it("names no side of earbuds that do not say which one they are", () => {
+    const first = whenWritten(NOTHING, "one", false)!;
+    expect(first).toEqual({ done: "one", cutOff: null });
+    expect(nextEarbud(first)).toBe("other");
+    expect(whileWriting(first, "one")).toEqual({ done: "one", cutOff: "one" });
+    expect(whenWritten(first, "one", false)).toBeNull();
+    // One was cut off. The one that is finished next is only that one when it said that it waited.
+    expect(whenWritten({ done: null, cutOff: "one" }, "one", false)).toEqual({ done: "one", cutOff: "one" });
+    expect(whenWritten({ done: null, cutOff: "one" }, "one", true)).toEqual({ done: "one", cutOff: null });
   });
 
   it("is only about the same pair", () => {
@@ -138,6 +167,57 @@ describe("the earbud that still waits for its turn", () => {
     expect(isSamePair(note, { key: "k2", product: "H2S Ultra" }, later)).toBe(false);
     expect(isSamePair(note, { key: null, product: "H2S Ultra" }, later)).toBe(false);
     expect(isSamePair(note, { key: "k1", product: "H2S Pro" }, note.at)).toBe(false);
+  });
+});
+
+describe("the sound tuning read before an update was cut off", () => {
+  const pair = { key: "k1", product: "H2S Ultra" };
+  const [L, R] = [Uint8Array.of(1, 2, 3), Uint8Array.of(4, 5, 6)];
+
+  it("belongs to one earbud and is never given to the other one", () => {
+    expect(keptTuning(pair)).toBeNull();
+    keepTuning(pair, null, L);
+    keepTuning(pair, "left", L);
+    expect(keptTuning(pair)!("left")).toEqual(L);
+    expect(keptTuning(pair)!("right")).toBeNull();
+    keepTuning(pair, null, R);
+    keepTuning(pair, "right", R);
+    expect(keptTuning(pair)!("left")).toEqual(L);
+    expect(keptTuning(pair)!("right")).toEqual(R);
+    forgetTuning(pair, "right", R);
+    expect(keptTuning(pair)!("right")).toBeNull();
+    expect(keptTuning(pair)!("left")).toEqual(L);
+  });
+
+  it("counts for an earbud that had not said its side yet, unless there are two of those", () => {
+    keepTuning(pair, null, L);
+    expect(keptTuning(pair)!("left")).toEqual(L);
+    expect(keptTuning(pair)!("one")).toEqual(L);
+    keepTuning(pair, null, R);
+    expect(keptTuning(pair)!("left")).toBeNull();
+    // The one that has the update again is out of the way.
+    forgetTuning(pair, "one", R);
+    expect(keptTuning(pair)!("one")).toEqual(L);
+  });
+
+  it("is only about the same pair", () => {
+    keepTuning(pair, "left", L);
+    const later = Date.now() + 24 * HOUR;
+    expect(keptTuning(pair, later)!("left")).toEqual(L);
+    expect(keptTuning({ key: null, product: "H2S Ultra" })!("left")).toEqual(L);
+    expect(keptTuning({ key: null, product: "H2S Ultra" }, later)).toBeNull();
+    expect(keptTuning({ key: "k2", product: "H2S Ultra" }, later)).toBeNull();
+    expect(keptTuning({ key: "k1", product: "H2S Pro" }, later)).toBeNull();
+  });
+
+  it("survives a broken store and keeps no more than a few", () => {
+    for (const broken of ["{", "{}", "null", '[{"eq2p":3},null,{"eq2p":"AA=="}]']) {
+      store.set("airreps.huilianTuning", broken);
+      expect(keptTuning(pair), broken).toBeNull();
+    }
+    for (let i = 0; i < 10; i++) keepTuning({ ...pair, key: `p${i}` }, "left", L);
+    expect(JSON.parse(store.get("airreps.huilianTuning")!)).toHaveLength(6);
+    expect(keptTuning({ ...pair, key: "p9" })!("left")).toEqual(L);
   });
 });
 

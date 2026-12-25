@@ -1,13 +1,13 @@
 import { Bluetooth, RotateCw, TriangleAlert, X } from "lucide-react";
 import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { withGap } from "../util";
 import { longDate } from "./dates";
-import { pausedUpdateText } from "./pausedUpdate";
-import { clearRun, showRun, type FlashRun } from "./run";
-import { clearHalfDone, type HalfDone } from "./secondEarbud";
+import { CUT_OFF, pausedUpdateText } from "./pausedUpdate";
+import { clearRun, showRun, type FlashRun, type NextEarbud } from "./run";
+import { clearHalfDone, nextEarbud, type HalfDone } from "./secondEarbud";
 import { useReconnect } from "./useReconnect";
 
 /** Brings back an update that was put aside while the earbuds restart, or after it failed. */
@@ -54,6 +54,12 @@ export function PausedUpdate({ run }: { run: FlashRun }) {
   );
 }
 
+const WAITS: Record<NextEarbud, { title: MessageKey; button: MessageKey }> = {
+  left: { title: "fw.second.leftWaits", button: "fw.second.left" },
+  right: { title: "fw.second.rightWaits", button: "fw.second.right" },
+  other: { title: "fw.second.otherWaits", button: "fw.second.other" },
+};
+
 /** Huilian earbuds are updated one by one: one of them still waits for its turn. */
 export function SecondEarbudNote({
   note,
@@ -66,25 +72,24 @@ export function SecondEarbudNote({
   onFinish?: () => void;
 }) {
   const { t, locale } = useI18n();
-  const left = note.side === "left";
-  const cutOff = note.state === "cut-off";
+  const { cutOff } = note;
+  const { title, button } = cutOff
+    ? { title: CUT_OFF[cutOff], button: "fw.second.finish" as const }
+    : WAITS[nextEarbud(note) ?? "other"];
+  const body = !cutOff ? "fw.second.waitsBody" : cutOff === "both" ? "fw.second.cutOffBothBody" : "fw.second.cutOffBody";
   return (
-    <div className="notice notice-warn" role="status" data-half-done={note.state}>
+    <div className="notice notice-warn" role="status" data-half-done={cutOff ? "cut-off" : "other-left"}>
       <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
       <div className="min-w-0 flex-1 text-[13px]">
-        <div className="text-[14px] font-medium text-ink">
-          {cutOff
-            ? t(left ? "fw.second.cutOffLeft" : "fw.second.cutOffRight")
-            : t(left ? "fw.second.rightWaits" : "fw.second.leftWaits")}
-        </div>
+        <div className="text-[14px] font-medium text-ink">{t(title)}</div>
         <p className="mt-0.5 leading-relaxed">
-          {withGap(t(cutOff ? "fw.second.cutOffBody" : "fw.second.waitsBody", { name: note.name, date: longDate(note.at, locale) }))}
+          {withGap(t(body, { name: note.name, date: longDate(note.at, locale) }))}
           {!note.entryId && t("fw.second.chooseFile", { file: note.fileName })}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {onFinish && (
             <Button variant="primary" disabled={locked} onClick={onFinish}>
-              {t(cutOff ? "fw.second.finish" : left ? "fw.second.right" : "fw.second.left")}
+              {t(button)}
             </Button>
           )}
           <Button variant="ghost" icon={X} disabled={locked} onClick={clearHalfDone}>

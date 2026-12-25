@@ -182,9 +182,9 @@ describe("the receipt", () => {
   });
 
   it("goes on with the other earbud instead of calling a half updated pair finished", () => {
-    for (const [nextSide, key] of [["left", "fw.second.left"], ["right", "fw.second.right"]] as const) {
+    for (const nextSide of ["left", "right", "other"] as const) {
       const html = receipt("en", back("261212", { family: "huilian", result: { ...RESULT, nextSide } }));
-      expect(html).toContain(MESSAGES.en[key]);
+      expect(html).toContain(MESSAGES.en[`fw.second.${nextSide}`]);
       expect(html).not.toContain(MESSAGES.en["fw.receipt.finished"]);
     }
   });
@@ -219,13 +219,58 @@ describe("when an update fails", () => {
     );
 
   it("says what is certain about the earbuds, and never more", () => {
-    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, unknown: false } as const;
+    const good = { "nothing-written": true, "update-mode": true, "old-version-runs": true, incomplete: false, unknown: false } as const;
     for (const [aftermath, isGood] of Object.entries(good)) {
       const html = failed({ aftermath: aftermath as keyof typeof good });
       expect(html).toContain(`data-aftermath="${aftermath}"`);
       expect(html.includes("notice-ok"), aftermath).toBe(isGood);
     }
-    expect(MESSAGES.en["fw.fail.partlyWritten"]).not.toMatch(/old version|still run/i);
+  });
+
+  it("says once which earbud must stay out of the case, whatever else went wrong", () => {
+    const HALF = {
+      left: "fw.fail.halfLeft",
+      right: "fw.fail.halfRight",
+      both: "fw.fail.halfBoth",
+      one: "fw.fail.partlyWritten",
+    } as const;
+    const half = (halfWritten: keyof typeof HALF, key: MessageKey, failure: Partial<RunFailure> = {}) =>
+      failed({ aftermath: "partly-written", halfWritten, error: new StudioError(key), ...failure }, { family: "huilian" });
+    const says = (html: string, key: MessageKey) => html.includes(MESSAGES.en[key]);
+
+    // The engine names it itself.
+    for (const key of ["flash.hl.partway.left", "flash.hl.checkFailed.left", "flash.hl.finishLow"] as const) {
+      expect(says(half("left", key), HALF.left), key).toBe(false);
+    }
+    expect(says(half("one", "flash.hl.partway.connected"), HALF.one)).toBe(false);
+    // It speaks of something else, or only of one of the two.
+    for (const [which, key] of [
+      ["left", "flash.hl.otherDevice"],
+      ["left", "flash.hl.inCase"],
+      ["one", "fw.huilian.tuningLost"],
+      ["both", "flash.hl.checkFailed.right"],
+    ] as const) {
+      const html = half(which, key);
+      expect(says(html, HALF[which]), key).toBe(true);
+      expect(html, key).not.toContain("notice-ok");
+      expect(html, key).toContain('data-aftermath="partly-written"');
+    }
+    // After Stop the error is not on the screen.
+    expect(says(half("left", "flash.hl.partway.left", { stopped: true }), HALF.left)).toBe(true);
+    // The finished one answered again: that one may go into the case, the other one may not.
+    const same = half("left", "flash.hl.partway.left", { sameSide: "right" });
+    expect(says(same, "fw.fail.sameRight") && says(same, HALF.left)).toBe(true);
+    for (const key of Object.values(HALF)) expect(MESSAGES.en[key]).not.toMatch(/old version|still run/i);
+  });
+
+  it("says what helps an earbud that only has to restart, also after Stop", () => {
+    const error = new StudioError("flash.hl.notRestarted.right");
+    for (const stopped of [false, true]) {
+      const html = failed({ error, stopped }, { family: "huilian" });
+      expect(html).toContain(MESSAGES.en["flash.hl.notRestarted.right"]);
+      expect(html).not.toContain(MESSAGES.en["fw.fail.askVersion"]);
+      expect(failed({ error, stopped, halfWritten: "left" }, { family: "huilian" })).toContain(MESSAGES.en["fw.fail.halfLeft"]);
+    }
   });
 
   it("asks for a new connection where only that shows how it stands", () => {

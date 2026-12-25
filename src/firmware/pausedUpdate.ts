@@ -1,17 +1,39 @@
 import type { MessageKey } from "../i18n";
-import type { FlashRun } from "./run";
+import { useFlashRun, type FlashRun, type WhichEarbud } from "./run";
+import { useHalfDone } from "./secondEarbud";
+
+/** An earbud that is half-written, and what it means for its owner. */
+export const CUT_OFF: Record<WhichEarbud, MessageKey> = {
+  left: "fw.second.cutOffLeft",
+  right: "fw.second.cutOffRight",
+  both: "fw.second.cutOffBoth",
+  one: "fw.second.cutOffOne",
+};
+export const MAY_NOT_START: Record<WhichEarbud, MessageKey> = {
+  left: "fw.fail.halfLeft",
+  right: "fw.fail.halfRight",
+  both: "fw.fail.halfBoth",
+  one: "fw.fail.partlyWritten",
+};
+
+/** Whether an earbud may not start until its update is finished, so that none may go into the case. */
+export function useKeepOutOfCase(): boolean {
+  const run = useFlashRun();
+  const note = useHalfDone();
+  return Boolean(run?.failure?.halfWritten || note?.cutOff);
+}
 
 /** What to say about an update that was put aside. Also on the first page of Studio. */
-export function pausedUpdateText({ phase, failure, progress: { side } }: FlashRun): {
+export function pausedUpdateText({ phase, failure }: Pick<FlashRun, "phase" | "failure">): {
   title: MessageKey;
   body: MessageKey;
 } {
   if (phase !== "failed") return { title: "fw.paused.sent", body: "fw.paused.sentBody" };
-  const title = failure?.stopped ? "fw.fail.stopped" : "fw.fail.title";
   // The one state in which an earbud may not start. Which one it is matters more than who stopped.
-  if (failure?.aftermath === "partly-written") {
-    const cutOff = { left: "fw.second.cutOffLeft", right: "fw.second.cutOffRight", both: title } as const;
-    return { title: cutOff[side ?? "both"], body: "fw.paused.partlyWritten" };
-  }
-  return { title, body: failure?.aftermath === "unknown" ? "fw.fail.unknown" : "fw.paused.failedBody" };
+  const half = failure?.halfWritten;
+  if (half) return { title: CUT_OFF[half], body: MAY_NOT_START[half] };
+  return {
+    title: failure?.stopped ? "fw.fail.stopped" : "fw.fail.title",
+    body: failure?.aftermath === "unknown" ? "fw.fail.unknown" : "fw.paused.failedBody",
+  };
 }

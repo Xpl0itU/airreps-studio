@@ -17,7 +17,7 @@ const ICON: Record<CheckState, { icon: typeof Circle; cls: string }> = {
 };
 
 /** One earbud does not answer. There are three reasons, and one of them has no way out. */
-function WhyOneEarbud() {
+function WhyOneEarbud({ keepOut }: { keepOut?: boolean }) {
   const { t } = useI18n();
   const run = useFlashRun();
   const interrupted = run?.failure?.canContinue ?? false;
@@ -29,7 +29,7 @@ function WhyOneEarbud() {
       {interrupted && <p className="mb-2 text-warn">{t("fw.oneBud.interrupted")}</p>}
       <ul className="list-disc space-y-1.5 ps-4 marker:text-ink-3">
         <li>{t("fw.oneBud.asleep")}</li>
-        <li>{t("fw.oneBud.unlinked")}</li>
+        {!keepOut && <li>{t("fw.oneBud.unlinked")}</li>}
         <li>{t("fw.oneBud.lost")}</li>
       </ul>
     </details>
@@ -57,7 +57,7 @@ function CheckRow({ check, onChoose }: { check: FlashCheck; onChoose: OnChoose }
             {t("fw.verify.get", { name: buildLabel(check.first) })}
           </Button>
         )}
-        {check.id === "buds" && check.state === "failed" && <WhyOneEarbud />}
+        {check.id === "buds" && check.state === "failed" && <WhyOneEarbud keepOut={check.keepOut} />}
       </div>
     </li>
   );
