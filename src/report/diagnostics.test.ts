@@ -569,6 +569,22 @@ describe("collectDiagnostics log and redaction", () => {
   });
 });
 
+describe("collectDiagnostics: a name of one or two characters", () => {
+  // Learned from the frame that writes it, and from what the earbuds report.
+  it.each(["李娜", "Bo", "娜"])("%s is masked in the warning that quotes it", (name) => {
+    for (const session of [null, yfySession({ info: { ...yfySession().info, bluetoothName: name } })]) {
+      const log = new SessionLog();
+      if (!session) log.packet({ ts: NOW, dir: "tx", cmd: 0, hex: hexOf(`AT+CA=${name}\r\n`), proto: "hr" });
+      log.event("toast.warning", `No answer yet: Connect again to see if “${name}” was saved.`, NOW);
+      const { diagnostics } = collectDiagnostics(input({ log, session }));
+      expect(diagnostics.log.at(-1)?.text).toBe(
+        `No answer yet: Connect again to see if “[custom name, ${name.length} chars]” was saved.`,
+      );
+      expect(JSON.stringify(diagnostics)).not.toContain(name);
+    }
+  });
+});
+
 describe("collectDiagnostics: which file an update wrote", () => {
   it("tells by its fingerprint, which is no identifier", () => {
     const run = (id: number, entryId: string | null, sha256: string) =>

@@ -69,6 +69,24 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** A name this short can be an ordinary word, a number, or a part of either. */
+const isShortName = (name: string) => name.length < 3;
+const QUOTATION_MARK = "[\"'“”‘’„«»‹›「」『』]";
+/** A letter or digit next to a word shows where the word ends, except where languages use no spaces. */
+const WORD_GOES_ON =
+  "(?![\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}\\p{Script=Thai}])[\\p{L}\\p{N}]";
+
+/**
+ * A short name where it can only be the name: in quotation marks, as Studio writes it, or as a
+ * word of its own. A number or an ASCII sign that is a name counts in quotation marks only.
+ */
+function shortNamePattern(name: string): RegExp {
+  const it = escapeRegExp(name);
+  const quoted = `(?<=${QUOTATION_MARK}\\s?)${it}(?=\\s?${QUOTATION_MARK})`;
+  const alone = `(?<!${WORD_GOES_ON})${it}(?!${WORD_GOES_ON})`;
+  return new RegExp(/[A-Za-z]|[^\x20-\x7e]/.test(name) ? `${quoted}|${alone}` : quoted, "gu");
+}
+
 /** `xx:xx:xx:xx:xx:4F` — only the last octet survives. */
 export function maskAddress(input: string): string {
   const hex = normalizeAddress(input);
@@ -116,6 +134,7 @@ export class Redactor {
   private readonly serials: string[];
   private readonly names: string[];
   private readonly knownText: Array<{ re: RegExp; replace: (match: string) => string }> = [];
+  private readonly shortNames: Array<{ re: RegExp; replace: () => string }> = [];
 
   constructor(known: Partial<KnownIdentifiers> = {}) {
     const uniq = (values: Array<string | null | undefined>) =>
@@ -125,7 +144,7 @@ export class Redactor {
     this.addresses = uniq((known.addresses ?? []).map((a) => normalizeAddress(a ?? "")));
     // Very short values would shred ordinary words; the keyword rules still cover them.
     this.serials = uniq(known.serials ?? []).filter((s) => s.length >= 4);
-    this.names = uniq(known.names ?? []).filter((s) => s.length >= 3);
+    this.names = uniq(known.names ?? []);
 
     for (const hex of this.addresses) {
       const pairs = hex.match(/../g)!;
@@ -146,10 +165,9 @@ export class Redactor {
       });
     }
     for (const name of this.names) {
-      this.knownText.push({
-        re: new RegExp(escapeRegExp(name), "gi"),
-        replace: () => maskName(name),
-      });
+      const replace = () => maskName(name);
+      if (isShortName(name)) this.shortNames.push({ re: shortNamePattern(name), replace });
+      else this.knownText.push({ re: new RegExp(escapeRegExp(name), "gi"), replace });
     }
   }
 
@@ -229,6 +247,13 @@ export class Redactor {
       count();
       return `${lead}[user]`;
     });
+    // Last: "AB" taken out of an address, or "SN" out of "SN=…", would hide the rest from its rule.
+    for (const { re, replace } of this.shortNames) {
+      out = out.replace(re, () => {
+        count();
+        return replace();
+      });
+    }
     return out;
   }
 
@@ -271,6 +296,8 @@ export class Redactor {
     }
     for (const value of this.names) {
       const needle = Array.from(encoder.encode(value));
+      // One or two bytes are in any frame by chance. Frames that carry a name are masked by their kind.
+      if (needle.length < 3) continue;
       for (let at = findSequence(bytes, needle, 0); at >= 0; at = findSequence(bytes, needle, at + 1)) {
         markRun(at, needle.length, 0);
       }

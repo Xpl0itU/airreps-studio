@@ -181,6 +181,58 @@ describe("Redactor.text: serial numbers and other identifiers", () => {
     expect(out).toContain("[custom name, 15 chars]");
   });
 
+  it("masks a name of one or two characters where it stands for itself", () => {
+    const text = (name: string, line: string) => new Redactor({ names: [name] }).text(line);
+    for (const [name, open, close] of [
+      ["Bo", "“", "”"],
+      ["李娜", "“", "”"],
+      ["Ян", "«", "»"],
+      ["Jo", "„", "“"],
+      ["é", "« ", " »"],
+      ["娜", "「", "」"],
+      ["🎧", '"', '"'],
+      ["7", "“", "”"],
+      ["$&", "“", "”"],
+    ]) {
+      const masked = maskName(name);
+      expect(text(name, `see if ${open}${name}${close} was saved`), name).toBe(`see if ${open}${masked}${close} was saved`);
+    }
+    // Web Bluetooth names the connection after the earbuds, without quotation marks.
+    expect(text("Bo", "Bo · BLE GATT (RACE)")).toBe("[custom name, 2 chars] · BLE GATT (RACE)");
+    expect(text("Bo", "Bo's buds, and Bo.")).toBe("[custom name, 2 chars]'s buds, and [custom name, 2 chars].");
+    // These languages put no space around a word.
+    expect(text("李娜", "耳机李娜没有回答")).toBe("耳机[custom name, 2 chars]没有回答");
+    expect(text("민수", "이름은 민수입니다")).toBe("이름은 [custom name, 2 chars]입니다");
+  });
+
+  it("does not shred other words for a short name", () => {
+    const r = new Redactor({ names: ["Bo", "at", "7", "-", "Ян"] });
+    for (const line of [
+      "Both earbuds, Bluetooth, KaBoom, bo",
+      "What a battery. State: data",
+      "copy, earbud 7 - V7.7 (0x0007)",
+      "Январь",
+    ]) {
+      expect(r.text(line)).toBe(line);
+    }
+    expect(r.masked).toBe(0);
+  });
+
+  it("masks no less of anything else because of a short name", () => {
+    const lines = [
+      "opened AA:BB:CC:DD:EE:4F",
+      "SN=GX7Y2ABCD1",
+      "my serial no H3KJX2ABCDK7",
+      "address 11 22 33 44 55 66",
+      'Read-back mismatch: expected "LONGNEWSERIAL", got "Abc12".',
+      "ENOENT /home/somebody/fw.bin",
+    ];
+    for (const name of ["AA", "BB", "SN", "no", "11", "Re", "K7"]) {
+      const out = lines.map((line) => new Redactor({ names: [name] }).text(line)).join("\n");
+      for (const secret of ["CC:DD", "GX7", "H3K", "33 44", "LONG", "Abc", "somebody"]) expect(out, name).not.toContain(secret);
+    }
+  });
+
   it("masks the user name in home-directory paths", () => {
     const r = new Redactor();
     expect(r.text("ENOENT /Users/somebody/Downloads/fw.bin")).toBe("ENOENT /Users/[user]/Downloads/fw.bin");
@@ -230,6 +282,12 @@ describe("Redactor.hex: identifiers inside protocol frames", () => {
   it("masks a known custom name completely", () => {
     const r = new Redactor({ names: ["Maria's AirPods"] });
     expect(r.hex(`c0540f${hex("Maria's AirPods")}`)).toBe(`c0540f${"xx".repeat(15)}`);
+  });
+
+  it("masks a short name in a frame unless its bytes can be there by chance", () => {
+    const r = new Redactor({ names: ["李娜", "Bo"] });
+    expect(r.hex(`c05406${hex("李娜")}`)).toBe(`c05406${"xx".repeat(6)}`);
+    expect(r.hex(`055b${hex("Bo")}000a`)).toBe(`055b${hex("Bo")}000a`);
   });
 
   it("returns frames without identifiers untouched", () => {
