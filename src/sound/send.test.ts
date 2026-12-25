@@ -1,0 +1,492 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PEQ_NVKEY_AB157X, computeFrequencyResponse, createDefaultBands, type EqBand } from "../lib/peq";
+import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
+import type { DemoTransport } from "../lib/transport";
+import type { Session, YfySession } from "../session";
+import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
+import { ownSound, sendable } from "./curve";
+import { earbudState, readEarbudSounds, readHuilianEq, setEarbudState } from "./earbudSounds";
+import { gallerySound } from "./gallery";
+import { forgetPairsForTest, pairMemory } from "./pairMemory";
+import { curveState, playingOn } from "./playing";
+import {
+  chooseHuilianStyle,
+  chooseSound,
+  endTrial,
+  forgetLostSlots,
+  keepTrial,
+  lostSlots,
+  noteLive,
+  playAgain,
+  playOriginal,
+  putSlotsBack,
+  saveHuilian,
+  saveToSlot,
+  storedCurve,
+  trialRunning,
+  trialSlotCopy,
+  tryCurve,
+  tryInSlot,
+  type NamedCurve,
+} from "./send";
+
+const FREQS = Array.from({ length: 120 }, (_, i) => 30 * (16000 / 30) ** (i / 119));
+const SLOT_KEY = PEQ_NVKEY_AB157X.customCoefBase;
+const vocal = gallerySound("vocal")!.bands;
+const deep = gallerySound("bass-boost")!.bands;
+
+beforeEach(forgetPairsForTest);
+afterEach(closeSessions);
+
+/** The curve as the page hands it over, on top of the maker's sound when that was read. */
+function named(s: Session, bands: EqBand[], { onTop = true, name = "Test" } = {}): NamedCurve {
+  const state = earbudState(s);
+  const own = onTop && s.chipset === "yfy" ? ownSound(state, pairMemory(s)) : null;
+  return { curve: sendable(s, state, bands, own), name, bands, base: own?.key ?? null };
+}
+
+/** What the state pill shows for this curve. */
+const pill = (s: Session, { curve }: NamedCurve) =>
+  curveState(playingOn(s, earbudState(s)), curve.sig, s.chipset === "yfy" ? pairMemory(s) : undefined);
+
+/** The page keeps the newest settings in the session and reads again when the sound changed. */
+async function withSettings(s: YfySession, settings: YfySession["settings"] | null): Promise<YfySession> {
+  const next = settings ? { ...s, settings } : s;
+  await readEarbudSounds(next, "all");
+  return next;
+}
+
+async function connected(profile?: Parameters<typeof yfySession>[0]) {
+  const { buds, session } = await yfySession(profile);
+  session.race.getAudioChannel = async () => "left";
+  await readEarbudSounds(session, "all");
+  return { buds, session };
+}
+
+describe("the state of a curve on TigerBuilder earbuds", () => {
+  it("is not on the earbuds, then tried, then saved, and stays saved", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, vocal);
+    expect(pill(session, sound)).toBe("draft");
+
+    expect(await tryCurve(session, sound)).toBe(true);
+    expect(pill(session, sound)).toBe("trying");
+    expect(buds.livePeq).toEqual(liveCoefs(sound.curve.coefs!));
+
+    const out = await saveToSlot(session, 2, sound);
+    expect(out.onlyOn).toBeNull();
+    const after = await withSettings(session, out.settings);
+    expect(pill(after, sound)).toBe("saved");
+    expect(buds.playingPeqKey).toBe(SLOT_KEY + 1);
+
+    // Another change is not on the earbuds, and the saved one is again once it is back.
+    expect(pill(after, named(after, deep))).toBe("draft");
+    expect(pill(after, sound)).toBe("saved");
+  });
+
+  it("is read from the earbuds again after a reload, not remembered as sent", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, vocal);
+    await saveToSlot(session, 1, sound);
+
+    const again = await yfySessionOn(buds);
+    expect(playingOn(again, earbudState(again)).kind).toBe("checking");
+    await readEarbudSounds(again, "all");
+    expect(pill(again, sound)).toBe("saved");
+    expect(pill(again, named(again, deep))).toBe("draft");
+  });
+
+  it("ends the trial of a curve when a stored sound is chosen, also the one underneath", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, vocal);
+    await tryCurve(session, sound);
+    const sounds = earbudState(session).sounds;
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    const under = sounds.find((x) => x.presetIndex === session.settings.eqPresetIndex)!;
+
+    await chooseSound(session, under);
+    expect(buds.livePeq).toEqual(liveCoefs(under.curve!.coefs));
+    expect(pill(session, sound)).toBe("draft");
+    // Later changes in the editor are no longer sent by themselves.
+    expect(earbudState(session)).toMatchObject({ live: null, follow: false });
+  });
+
+  it("never says that a refused curve plays", async () => {
+    const { buds, session } = await connected();
+    buds.liveEqRefused = true;
+    const sound = named(session, vocal);
+    expect(await tryCurve(session, sound)).toBe(false);
+    expect(await tryCurve(session, sound)).toBe(false);
+    expect(earbudState(session)).toMatchObject({ live: null, refused: 2, follow: false });
+    expect(pill(session, sound)).toBe("draft");
+  });
+
+  it("stays saved when another built-in sound played in between", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal);
+    const saved = await withSettings(session, (await saveToSlot(session, 1, sound)).settings);
+    const bySlot = (slot: number | null, builtIn: number | null) => {
+      const { sounds } = earbudState(saved);
+      if (!Array.isArray(sounds)) throw new Error("not read");
+      return sounds.find((x) => x.slot === slot && x.builtIn === builtIn)!;
+    };
+
+    // New changes are added to the sound that plays now.
+    const other = await withSettings(saved, await chooseSound(saved, bySlot(null, 3)));
+    expect(ownSound(earbudState(other), pairMemory(other))?.builtIn).toBe(3);
+    expect(named(other, vocal).curve.sig).not.toBe(sound.curve.sig);
+
+    // The slot was made on the first one, so the same curve in the editor matches it again.
+    const back = await withSettings(other, await chooseSound(other, bySlot(1, null)));
+    expect(ownSound(earbudState(back), pairMemory(back))?.builtIn).toBe(1);
+    expect(pill(back, named(back, vocal))).toBe("saved");
+  });
+
+  it("says when a save reached one earbud only, until it is saved on both", async () => {
+    const { buds, session } = await connected();
+    buds.peerConnected = false;
+    const sound = named(session, vocal);
+    const out = await saveToSlot(session, 1, sound);
+    expect(out.onlyOn).toMatch(/left|right|unknown/);
+    const after = await withSettings(session, out.settings);
+    expect(pill(after, sound)).toBe("oneSide");
+
+    buds.peerConnected = true;
+    await saveToSlot(after, 1, sound);
+    expect(pairMemory(after).oneSided).toEqual({});
+    expect(pill(after, sound)).toBe("saved");
+  });
+
+  it("knows a curve something else sent, such as an AI agent", async () => {
+    const { session } = await connected();
+    noteLive(session, vocal, "Vocal Clarity");
+    expect(pill(session, named(session, vocal, { onTop: false }))).toBe("trying");
+    expect(playingOn(session, earbudState(session))).toMatchObject({ temporary: true, name: "Vocal Clarity" });
+  });
+
+  it("starts empty with the next pair, and ignores late answers of the last one", async () => {
+    const { session: first } = await connected();
+    await tryCurve(first, named(first, vocal));
+    const { session: second } = await connected();
+    setEarbudState(first, { refused: 5 });
+    expect(earbudState(second)).toMatchObject({ live: null, refused: 0 });
+  });
+});
+
+describe("adding to the sound the earbuds came with", () => {
+  it("sends the maker's sound plus the change, to a fraction of a dB", async () => {
+    const { session } = await connected();
+    const own = ownSound(earbudState(session), pairMemory(session))!;
+    const { curve } = named(session, vocal);
+    const sent = decodePeqCoefs(curve.coefs)!.responseDb(FREQS);
+    const exact = own.curve!.responseDb(FREQS).map((v, i) => v + computeFrequencyResponse(vocal, FREQS)[i]);
+    const gap = sent.map((v, i) => v - exact[i]);
+    const mean = gap.reduce((a, b) => a + b, 0) / gap.length;
+    expect(Math.max(...gap.map((g) => Math.abs(g - mean)))).toBeLessThan(0.5);
+  });
+
+  it("plays the maker's own record for no change at all", async () => {
+    const { session } = await connected();
+    const own = ownSound(earbudState(session), pairMemory(session))!;
+    expect(named(session, createDefaultBands()).curve.coefs).toEqual(own.curve!.coefs);
+  });
+
+  it("replaces it, as before, on earbuds that don't let Studio read their sounds", async () => {
+    const { session } = await yfySession();
+    session.race.readNvkey = async () => null;
+    await readEarbudSounds(session, "all");
+    expect(earbudState(session).sounds).toBe("unreadable");
+    expect(ownSound(earbudState(session), pairMemory(session))).toBeNull();
+    const sound = named(session, vocal);
+    expect(pill(session, sound)).toBe("notSent");
+    await tryCurve(session, sound);
+    expect(pill(session, sound)).toBe("trying");
+  });
+});
+
+describe("Hold for original", () => {
+  it("counts refusals until the earbuds take a temporary curve again", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, deep);
+    await saveToSlot(session, 1, sound);
+    buds.liveEqRefused = true;
+    expect(await playOriginal(session, sound.curve, null)).toBe(false);
+    expect(await playOriginal(session, sound.curve, null)).toBe(false);
+    expect(earbudState(session)).toMatchObject({ original: false, refused: 2 });
+
+    buds.liveEqRefused = false;
+    expect(await playOriginal(session, sound.curve, null)).toBe(true);
+    expect(earbudState(session)).toMatchObject({ original: true, refused: 0 });
+  });
+
+  it("plays the maker's sound and brings the curve back", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, deep);
+    await tryCurve(session, sound);
+    const own = ownSound(earbudState(session), pairMemory(session))!;
+
+    await playOriginal(session, sound.curve, own);
+    expect(earbudState(session).original).toBe(true);
+    const heard = decodePeqCoefs(buds.livePeq)!;
+    const level = heard.responseDb(FREQS).map((v, i) => v - own.curve!.responseDb(FREQS)[i]);
+    expect(Math.max(...level) - Math.min(...level)).toBeLessThan(0.05);
+
+    await playAgain(session, sound.curve);
+    expect(buds.livePeq).toEqual(liveCoefs(sound.curve.coefs!));
+    expect(pill(session, sound)).toBe("trying");
+  });
+
+  it("tries a second time when the curve doesn't come back at once", async () => {
+    const { buds, session } = await connected();
+    const sound = named(session, deep);
+    await tryCurve(session, sound);
+    await playOriginal(session, sound.curve, null);
+    const apply = session.peq.applyRealtimeCoefs.bind(session.peq);
+    const once = vi.spyOn(session.peq, "applyRealtimeCoefs").mockRejectedValueOnce(new Error("timeout")).mockImplementation(apply);
+    expect(await playAgain(session, sound.curve)).toBe(true);
+    expect(once).toHaveBeenCalledTimes(2);
+    expect(buds.livePeq).toEqual(liveCoefs(sound.curve.coefs!));
+  });
+});
+
+describe("trying a curve in slot 4", () => {
+  it("puts back what was there and what played", async () => {
+    const { buds, session } = await connected();
+    const kept = named(session, deep, { name: "Mine" });
+    let s = await withSettings(session, (await saveToSlot(session, 4, kept)).settings);
+    s = await withSettings(s, await s.yfy.setEqPreset(1));
+    const record = buds.nvkeys.get(SLOT_KEY + 3);
+
+    s = await withSettings(s, (await tryInSlot(s, named(s, vocal))).settings);
+    expect(trialRunning(s)).toBe(true);
+    expect(buds.nvkeys.get(SLOT_KEY + 3)).not.toEqual(record);
+
+    // A second curve in between must not become the one to go back to.
+    s = await withSettings(s, (await tryInSlot(s, named(s, createDefaultBands([1])))).settings);
+    const back = await endTrial(s);
+    expect(back).toMatchObject({ onlyOn: null, stays: false });
+    s = await withSettings(s, back.settings);
+    expect(buds.nvkeys.get(SLOT_KEY + 3)).toEqual(record);
+    expect(s.settings.eqPresetIndex).toBe(1);
+    expect(trialRunning(s)).toBe(false);
+    expect(pairMemory(s).slots[4]?.name).toBe("Mine");
+  });
+
+  it("offers to put back only what is in the slot now", async () => {
+    const { session } = await connected();
+    expect(trialSlotCopy(session)).toBeNull();
+    const s = await withSettings(session, (await saveToSlot(session, 4, named(session, deep))).settings);
+    const kept = trialSlotCopy(s);
+    expect(kept).toEqual(pairMemory(s).slots[4]);
+
+    // Another app wrote to it and Studio couldn't read that: the old copy is not what was there.
+    const { sounds } = earbudState(s);
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    setEarbudState(s, { sounds: sounds.map((x) => (x.slot === 4 ? { ...x, curve: null, sig: null } : x)) });
+    expect(trialSlotCopy(s)).toBeNull();
+    await tryInSlot(s, named(s, vocal));
+    expect(pairMemory(s).trial?.before).toBeNull();
+  });
+
+  it("says when the curve stays there, because the slot was empty before", async () => {
+    const { session } = await connected();
+    const s = await withSettings(session, (await tryInSlot(session, named(session, vocal, { name: "Evening" }))).settings);
+    expect(await endTrial(s)).toMatchObject({ onlyOn: null, stays: true });
+    expect(pairMemory(s).slots[4]?.name).toBe("Evening");
+  });
+
+  it("says when only one earbud got the old sound back", async () => {
+    const { buds, session } = await connected();
+    let s = await withSettings(session, (await saveToSlot(session, 4, named(session, deep))).settings);
+    s = await withSettings(s, (await tryInSlot(s, named(s, vocal))).settings);
+    buds.peerConnected = false;
+    expect(await endTrial(s)).toMatchObject({ onlyOn: "left", stays: false });
+    expect(pairMemory(s).oneSided[4]).toBe("left");
+  });
+
+  it("can be kept", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal);
+    const s = await withSettings(session, (await tryInSlot(session, sound)).settings);
+    keepTrial(s);
+    expect(trialRunning(s)).toBe(false);
+    expect(pill(s, sound)).toBe("saved");
+  });
+
+  it("remembers what to go back to before anything is written", async () => {
+    const { session } = await connected();
+    session.peq.saveSlotCoefs = async () => {
+      expect(pairMemory(session).trial).toMatchObject({ presetIndex: session.settings.eqPresetIndex });
+      throw new Error("link lost");
+    };
+    await expect(tryInSlot(session, named(session, vocal))).rejects.toThrow("link lost");
+  });
+});
+
+describe("slots that an update emptied", () => {
+  it("come back bit by bit, or are forgotten", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal, { name: "Evening" });
+    const s = await withSettings(session, (await saveToSlot(session, 1, sound)).settings);
+    expect(lostSlots(s)).toEqual([]);
+
+    // The list without the slot, as a factory-new firmware has it.
+    const sounds = earbudState(s).sounds;
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
+    expect(lostSlots(s)).toEqual([1]);
+    const write = vi.spyOn(s.peq, "saveSlotCoefs");
+    expect(await putSlotsBack(s)).toBeNull();
+    expect(write.mock.calls[0].slice(0, 2)).toEqual([1, sound.curve.coefs]);
+    expect(pairMemory(s).slots[1]?.name).toBe("Evening");
+
+    setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
+    forgetLostSlots(s);
+    expect(lostSlots(s)).toEqual([]);
+  });
+});
+
+describe("a save that reached one earbud only", () => {
+  const partnerHas = (buds: DemoTransport, key: number) => buds.peerNvkeys.get(key);
+
+  it("is remembered for a slot that is put back too", async () => {
+    const { buds, session } = await connected();
+    const s = await withSettings(session, (await saveToSlot(session, 1, named(session, vocal))).settings);
+    const { sounds } = earbudState(s);
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
+    buds.peerConnected = false;
+    expect(await putSlotsBack(s)).toBe("left");
+    expect(pairMemory(s).oneSided).toEqual({ 1: "left" });
+  });
+
+  it("is whole again after saving with both, also in the other earbud's list", async () => {
+    const { buds, session } = await connected();
+    buds.peerConnected = false;
+    const sound = named(session, vocal);
+    const s = await withSettings(session, (await saveToSlot(session, 1, sound)).settings);
+    expect(pill(s, sound)).toBe("oneSide");
+    expect(partnerHas(buds, PEQ_NVKEY_AB157X.groupBase)).not.toEqual(buds.nvkeys.get(PEQ_NVKEY_AB157X.groupBase));
+
+    buds.peerConnected = true;
+    expect((await saveToSlot(s, 1, sound)).onlyOn).toBeNull();
+    expect(pill(s, sound)).toBe("saved");
+    for (const key of [SLOT_KEY, PEQ_NVKEY_AB157X.groupBase]) expect(partnerHas(buds, key)).toEqual(buds.nvkeys.get(key));
+  });
+
+  it("is forgotten once something else gave the other earbud the same sound", async () => {
+    const { buds, session } = await connected();
+    buds.peerConnected = false;
+    const s = await withSettings(session, (await saveToSlot(session, 1, named(session, vocal))).settings);
+    buds.peerConnected = true;
+    await readEarbudSounds(s, "all", true);
+    expect(pairMemory(s).oneSided).toEqual({ 1: "left" });
+
+    // As a restored backup does it.
+    buds.peerNvkeys.set(SLOT_KEY, buds.nvkeys.get(SLOT_KEY)!);
+    await readEarbudSounds(s, "all", true);
+    expect(pairMemory(s).oneSided).toEqual({});
+  });
+});
+
+describe("what plays after a save", () => {
+  it("is read again when the answer to the switch got lost", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal);
+    vi.spyOn(session.yfy, "setEqPreset").mockRejectedValue(new Error("timeout"));
+    const out = await saveToSlot(session, 1, sound);
+    expect(out.plays).toBe(true);
+    expect(pill(await withSettings(session, out.settings), sound)).toBe("saved");
+  });
+
+  it("is what the earbuds confirmed first when nothing can be read, and unknown without that", async () => {
+    const { session } = await connected();
+    vi.spyOn(session.yfy, "setEqPreset").mockRejectedValue(new Error("timeout"));
+    vi.spyOn(session.yfy, "readSettings").mockResolvedValue(null);
+    expect((await saveToSlot(session, 1, named(session, vocal))).plays).toBe(true);
+
+    vi.spyOn(session.peq, "setGroupIndex").mockRejectedValue(new Error("timeout"));
+    expect(await saveToSlot(session, 2, named(session, deep))).toMatchObject({ plays: null, settings: null });
+  });
+
+  it("is another sound when the earbuds say so", async () => {
+    const { session } = await connected();
+    vi.spyOn(session.yfy, "setEqPreset").mockResolvedValue({ ...session.settings, eqPresetIndex: 1 });
+    expect((await saveToSlot(session, 1, named(session, vocal))).plays).toBe(false);
+  });
+});
+
+describe("Huilian earbuds", () => {
+  it("play and store one curve of the owner's", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const sound = named(session, vocal);
+    expect(pill(session, sound)).toBe("draft");
+    expect(await tryCurve(session, sound)).toBe(true);
+    expect(pill(session, sound)).toBe("trying");
+    expect(await saveHuilian(session, sound)).toBe(true);
+    expect(pill(session, sound)).toBe("saved");
+
+    await chooseHuilianStyle(session, 2);
+    expect(playingOn(session, earbudState(session))).toEqual({ kind: "style", id: 2 });
+    expect(pill(session, sound)).toBe("draft");
+  });
+
+  it("know the saved curve again after connecting once more", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const sound = named(session, deep);
+    await saveHuilian(session, sound);
+    await readHuilianEq(session, true);
+    setEarbudState(session, { live: null });
+    expect(pill(session, sound)).toBe("saved");
+  });
+
+  it("remember the style a curve took the place of, until one is chosen or the curve is saved", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    await chooseHuilianStyle(session, 2);
+    await tryCurve(session, named(session, vocal));
+    await tryCurve(session, named(session, deep));
+    expect(earbudState(session).styleBefore).toBe(2);
+    await chooseHuilianStyle(session, 2);
+    expect(earbudState(session).styleBefore).toBeNull();
+    await tryCurve(session, named(session, deep));
+    await saveHuilian(session, named(session, deep));
+    expect(earbudState(session).styleBefore).toBeNull();
+  });
+
+  it("say which curve would be lost, also when its first reading got no answer", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const sound = named(session, deep);
+    await saveHuilian(session, sound);
+    const { huilian } = earbudState(session);
+    if (!huilian || huilian === "reading") throw new Error("not read");
+    setEarbudState(session, { huilian: { ...huilian, saved: null } });
+    expect((await storedCurve(session))?.sig).toBe(sound.curve.sig);
+  });
+
+  it("count an unanswered curve as refused", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    session.hl.applyCustomEqGains = async () => {
+      throw new Error("Timeout waiting for Huilian response 0xa3");
+    };
+    expect(await tryCurve(session, named(session, vocal))).toBe(false);
+    expect(earbudState(session)).toMatchObject({ live: null, refused: 1 });
+  });
+});
+
+describe("Bluetrum earbuds", () => {
+  it("say nothing before a curve was sent, and only ever try it out", async () => {
+    const { session } = await bluetrumSession();
+    const sound = named(session, vocal);
+    expect(pill(session, sound)).toBe("notSent");
+    await tryCurve(session, sound);
+    expect(pill(session, sound)).toBe("trying");
+    await playOriginal(session, sound.curve, null);
+    await playAgain(session, sound.curve);
+    expect(pill(session, sound)).toBe("trying");
+  });
+});

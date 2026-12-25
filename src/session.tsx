@@ -45,7 +45,7 @@ export type DemoProfile =
  * without exposing a demo button in the UI.
  * Supports `?demo=tb`, `?demo=huilian`, `?demo=huilian-presets-only` (a Huilian model
  * without custom EQ), `?demo=hr`, `?demo=1`, `?demo=865.10`, `?demo=865.10-patched`,
- * `?demo=865.10-ultra`, `?demo=705.59-ultra`, or bare `?demo`.
+ * `?demo=865.10-ultra`, `?demo=705.59-ultra`, `?demo=505` (AB1562), or bare `?demo`.
  */
 export function parseDemoQuery(search: string): DemoProfile | null {
   const raw = new URLSearchParams(search).get("demo");
@@ -81,6 +81,7 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   if (v === "865.10-arcade" || v === "arcade") return "865.10-arcade";
   if (v === "705.59") return "705.59";
   if (v === "705.59-ultra") return "705.59-ultra";
+  if (v === "505" || v === "505.190") return "505.190";
   return "865.8";
 }
 

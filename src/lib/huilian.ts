@@ -171,13 +171,7 @@ export const HUILIAN_AUDIO_PRESETS = [
   { code: 4, label: "Wide Surround" },
 ] as const;
 
-/** StarFun EqPresetEffect.getNameByIndex (ids, not list positions). 170 = Custom. */
-export const HUILIAN_EQ_PRESET_NAMES: Record<number, string> = {
-  0: "Default", 1: "Rock", 2: "Pop", 3: "Classical", 4: "Country", 5: "Folk",
-  6: "Jazz", 7: "Standard", 8: "Hip-Hop", 9: "Electronic", 10: "Dance", 11: "Blues",
-  12: "Ballad", 13: "Reserved", 14: "Spatial", 15: "Heavy Metal", 16: "Standard Mode",
-  17: "Vocal", 18: "Bass Boost", 19: "Treble Boost", 170: "Custom",
-};
+/** The id StarFun uses for the owner's own curve (EqPresetEffect.getNameByIndex). */
 export const HUILIAN_EQ_CUSTOM_ID = 170;
 
 /** StarFun `Eq2ItemType` parameter codes used in `C0 92`, `C0 A3`, and `SLEQ` `.eq2` flash data. */
@@ -245,43 +239,6 @@ export function huilianCustomEqSupport(
   // `applyCustomEqGains` reads an empty list as "send every parameter type".
   if (!caps.paramTypes.includes(HUILIAN_EQ_PARAM_TYPE.GAIN)) return "unsupported";
   return "supported";
-}
-
-export type HuilianCustomEqSendState =
-  | "checking"
-  | "ready"
-  | "unsupported"
-  | "stalled";
-
-/**
- * Whether the Equalizer tab may send its curve to Huilian earbuds right now.
- * `stalled` is set after a `C0 A3` write went unanswered although the capability read
- * listed a custom EQ; live preview then pauses instead of failing on every change.
- */
-export function huilianCustomEqSendState(
-  caps: HuilianCustomEqCapabilities | null | undefined,
-  stalled: boolean,
-): HuilianCustomEqSendState {
-  const support = huilianCustomEqSupport(caps);
-  if (support !== "supported") return support;
-  return stalled ? "stalled" : "ready";
-}
-
-export type HuilianFlashSaveState = "checking" | "ready" | "retry";
-
-/**
- * What the Save to Flash panel may do with its own `C0 92` capability read.
- *
- * The panel is only shown once the Equalizer tab's read said the earbuds have a custom EQ,
- * so a missing list here is a lost reply, not a missing feature. Save stays off without the
- * list (it would otherwise send every parameter type), and `retry` tells the panel to offer
- * the read again instead of leaving Save disabled until the next connection.
- */
-export function huilianFlashSaveState(
-  caps: HuilianCustomEqCapabilities | null | undefined,
-): HuilianFlashSaveState {
-  if (caps === undefined) return "checking";
-  return caps ? "ready" : "retry";
 }
 
 /** A `0xC0` command the earbuds never answered (see `HuilianClient.sendCommand`). */

@@ -1,0 +1,70 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createDefaultBands } from "../lib/peq";
+import { fakeStorage } from "../testing/soundSessions";
+import { MAX_MY_SOUNDS, duplicateSound, keepSound, library, readLibrary, removeSound, renameSound, resetLibraryForTest } from "./library";
+
+const curve = (first: number) => createDefaultBands([first, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+const names = () => library.get().map((s) => s.name);
+
+beforeEach(() => {
+  fakeStorage(vi.stubGlobal);
+  resetLibraryForTest();
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe("My sounds", () => {
+  it("keeps the newest first, and the same curve only once", () => {
+    keepSound({ name: "One", bands: curve(1), onTop: true });
+    keepSound({ name: "Two", bands: curve(2), onTop: true });
+    expect(keepSound({ name: "Other", bands: curve(1), onTop: true })).toBe("One");
+    expect(names()).toEqual(["Two", "One"]);
+  });
+
+  it("gives a changed curve its own name instead of replacing the first", () => {
+    keepSound({ name: "Mine", bands: curve(1), onTop: true });
+    expect(keepSound({ name: "Mine", bands: curve(2), onTop: true })).toBe("Mine 2");
+    expect(keepSound({ name: "Mine", bands: curve(2), onTop: false })).toBe("Mine 3");
+    expect(names()).toEqual(["Mine 3", "Mine 2", "Mine"]);
+  });
+
+  it("renames, but not to nothing", () => {
+    keepSound({ name: "One", bands: curve(1), onTop: true });
+    const [{ id }] = library.get();
+    renameSound(id, "  ");
+    expect(names()).toEqual(["One"]);
+    renameSound(id, "Evening");
+    expect(names()).toEqual(["Evening"]);
+  });
+
+  it("numbers copies next to the original", () => {
+    keepSound({ name: "Rock", bands: curve(1), onTop: true });
+    keepSound({ name: "Last", bands: curve(2), onTop: true });
+    const rock = library.get()[1].id;
+    duplicateSound(rock);
+    duplicateSound(rock);
+    expect(names()).toEqual(["Last", "Rock", "Rock 3", "Rock 2"]);
+  });
+
+  it("brings a deleted sound back to its place", () => {
+    for (const n of [1, 2, 3]) keepSound({ name: `S${n}`, bands: curve(n), onTop: true });
+    const undo = removeSound(library.get()[1].id);
+    expect(names()).toEqual(["S3", "S1"]);
+    undo();
+    expect(names()).toEqual(["S3", "S2", "S1"]);
+  });
+
+  it("says when there is no room instead of dropping one", () => {
+    const step = (n: number) => curve((n % 24) / 2 - 6 + (n < 24 ? 0 : 0.1) + (n < 48 ? 0 : 0.1));
+    for (let n = 0; n < MAX_MY_SOUNDS; n++) expect(keepSound({ name: `S${n}`, bands: step(n), onTop: true })).toBe(`S${n}`);
+    expect(keepSound({ name: "More", bands: curve(11), onTop: true })).toBeNull();
+    expect(duplicateSound(library.get()[0].id)).toBe(false);
+    expect(library.get()).toHaveLength(MAX_MY_SOUNDS);
+  });
+
+  it("skips damaged entries and keeps the rest", () => {
+    const good = { id: "a", name: "Good", bands: curve(1), onTop: false };
+    expect(readLibrary(JSON.stringify([good, null, { ...good, bands: "x" }, { ...good, name: 3 }]))).toEqual([good]);
+    expect(readLibrary("{")).toEqual([]);
+    expect(readLibrary('{"a":1}')).toEqual([]);
+  });
+});

@@ -39,6 +39,7 @@ import { cx } from "./util";
 import { BrandMark } from "./components/BrandMark";
 import { LanguageMenu, useI18n, type MessageKey } from "./i18n";
 import { registerWebMcpTools } from "./lib/webmcp";
+import { useSoundLinks } from "./sound/link";
 import {
   ReportFooterLink,
   ReportHeaderButton,
@@ -356,7 +357,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
     <div
       className={cx(
         "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6",
-        aboveTabBar && "max-lg:bottom-[calc(64px+env(safe-area-inset-bottom))] max-lg:pb-3",
+        aboveTabBar && "max-lg:bottom-[calc(64px+var(--action-bar,0px)+env(safe-area-inset-bottom))] max-lg:pb-3",
       )}
       aria-live="polite"
     >
@@ -472,6 +473,7 @@ function Shell() {
     return () => reg.cleanup();
   }, []);
   useEffect(preloadViewsWhenIdle, []);
+  useSoundLinks(() => setTab("eq"));
   const start = !session && tab === "home";
   return (
     <>

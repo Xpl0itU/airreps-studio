@@ -41,10 +41,13 @@ import {
 import {
   CURATED_PRESETS,
   createDefaultBands,
-  decodeEqShareCode,
+  padBandsToTen,
+  groupToPresetIndex,
   type BandFilterType,
   type EqBand,
 } from "./peq";
+import { decodeSound } from "./eqShare";
+import { english } from "../i18n/format";
 import type {
   AncMode,
   DeviceInfo,
@@ -53,6 +56,7 @@ import type {
   YfySettings,
 } from "./yfy";
 import type { Session } from "../session";
+import { noteLive } from "../sound/send";
 
 export interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
@@ -281,13 +285,6 @@ function parseExplicitBands(raw: unknown): EqBand[] {
       enabled,
     };
   });
-}
-
-function padBandsToTen(bands: EqBand[]): EqBand[] {
-  const defaults = createDefaultBands();
-  return defaults.map(
-    (def, i) => bands[i] ?? { ...def, gain: 0, enabled: false },
-  );
 }
 
 /**
@@ -1376,7 +1373,7 @@ export function buildWebMcpTools(
     {
       name: "airreps_apply_eq",
       description:
-        "Apply a 10-band parametric EQ curve by curated preset id (flat, airpods-target, bass-boost, vocal, v-shape, treble-smooth), AIRREPS-EQ1 share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
+        "Apply a 10-band parametric EQ curve by curated preset id, a Studio sound link or share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
       inputSchema: {
         type: "object",
         properties: {
@@ -1437,7 +1434,7 @@ export function buildWebMcpTools(
           }
           const input = rawInput;
           let bands: EqBand[];
-          let label = "Custom";
+          let label = "";
           let saveToSlot: number | undefined;
           try {
             saveToSlot = parseOptionalInt(input, "saveToSlot", 1, 4);
@@ -1450,7 +1447,7 @@ export function buildWebMcpTools(
                 throw new Error(`Unknown presetId "${input.presetId}".`);
               }
               bands = createDefaultBands(preset.gains);
-              label = preset.name;
+              label = english(`sound.preset.${preset.id}`);
             } else if (input.shareCode !== undefined) {
               if (typeof input.shareCode !== "string") {
                 throw new Error('"shareCode" must be a string.');
@@ -1460,7 +1457,7 @@ export function buildWebMcpTools(
                   `shareCode is too large (max ${MAX_SHARE_CODE_CHARS} characters).`,
                 );
               }
-              const decoded = decodeEqShareCode(input.shareCode);
+              const decoded = decodeSound(input.shareCode);
               bands = decoded.bands;
               label = decoded.name;
             } else if (input.bands !== undefined) {
@@ -1474,6 +1471,7 @@ export function buildWebMcpTools(
               e instanceof Error ? e.message : String(e),
             );
           }
+          const name = label || "Custom";
 
           try {
             checkAborted(options?.signal);
@@ -1485,7 +1483,7 @@ export function buildWebMcpTools(
                 );
               }
               // `supportsEq` (C0 17) only says the earbuds have EQ presets. The custom EQ
-              // has its own capability read (C0 92), the same gate the Equalizer tab uses.
+              // has its own capability read (C0 92), the same gate the Sound page uses.
               const caps = await session.hl.readCustomEqCapabilities();
               if (huilianCustomEqSupport(caps) !== "supported") {
                 return errResult(
@@ -1498,10 +1496,11 @@ export function buildWebMcpTools(
                 paramTypes: caps?.paramTypes,
               });
               await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
+              noteLive(session, padded, label);
               return okResult({
                 ok: true,
                 mode: "live",
-                name: label,
+                name,
                 bands: padded.length,
                 presetId: HUILIAN_EQ_CUSTOM_ID,
               });
@@ -1509,10 +1508,11 @@ export function buildWebMcpTools(
 
             if (session.chipset === "bluetrum") {
               await session.bt.applyLiveEq(bands);
+              noteLive(session, bands, label);
               return okResult({
                 ok: true,
                 mode: "live-ram",
-                name: label,
+                name,
                 bands: bands.length,
               });
             }
@@ -1531,14 +1531,9 @@ export function buildWebMcpTools(
                 );
               }
               let nextSettings: YfySettings | null = null;
-              if (
-                saved.groupIndex !== null &&
-                saved.groupIndex >= 1 &&
-                saved.groupIndex <= 15
-              ) {
-                nextSettings = await session.yfy
-                  .setEqPreset(saved.groupIndex)
-                  .catch(() => null);
+              const presetIndex = saved.groupIndex === null ? null : groupToPresetIndex(saved.groupIndex);
+              if (presetIndex !== null) {
+                nextSettings = await session.yfy.setEqPreset(presetIndex).catch(() => null);
               }
               if (!nextSettings) {
                 nextSettings = await session.yfy.readSettings().catch(() => null);
@@ -1547,18 +1542,20 @@ export function buildWebMcpTools(
                 adapter.setYfySettings(nextSettings);
               }
               const confirmedActive =
-                saved.groupIndex !== null &&
+                presetIndex !== null &&
                 (nextSettings
-                  ? nextSettings.eqPresetIndex === saved.groupIndex
+                  ? nextSettings.eqPresetIndex === presetIndex
                   : saved.activated);
               return okResult({
                 ok: true,
                 mode: "saved",
-                name: label,
+                name,
                 slot: saveToSlot,
                 groupIndex: saved.groupIndex,
                 activated: confirmedActive,
                 eqPresetIndex: nextSettings?.eqPresetIndex ?? null,
+                // `missing` on a pair: only the connected earbud got the sound.
+                partner: session.yfy.isSingleUnitHeadset ? "single-unit" : saved.partner,
               });
             }
 
@@ -1566,10 +1563,11 @@ export function buildWebMcpTools(
             if (!liveOk) {
               return errResult("EQ_REJECTED", "Earbuds rejected live EQ curve.");
             }
+            noteLive(session, bands, label);
             return okResult({
               ok: true,
               mode: "live",
-              name: label,
+              name,
               bands: bands.length,
             });
           } catch (e) {

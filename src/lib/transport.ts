@@ -24,6 +24,8 @@ import {
   STOCK_CHIME_VOLUME_RAW,
 } from "./dspControls";
 import { COMMUNITY_FIRMWARES } from "./models";
+import { demoSoundRecords } from "./demoSounds";
+import { getPeqNvkeyMap, groupToPresetIndex, parsePeqGroups, presetIndexToGroup } from "./peq";
 import {
   BRAVE_WEB_BLUETOOTH_FLAG,
   ConnectError,
@@ -1038,7 +1040,8 @@ export type DemoFirmwareProfile =
   | "865.10-ultra"
   | "865.10-arcade"
   | "705.59"
-  | "705.59-ultra";
+  | "705.59-ultra"
+  | "505.190";
 
 /**
  * Full binary-accurate virtual V7 TB earbuds simulator.
@@ -1064,7 +1067,7 @@ export class DemoTransport implements ByteTransport {
     0x02, // 7: press R
     0x01, // 8: anc filter 1
     0x02, // 9: anc mode = ANC ON
-    0x50, // 10: eq preset count=5, idx=0
+    0x00, // 10: eq preset, idx=0; the count comes from the list of sounds (see countSounds)
     0x00, // 11: game mode OFF
     0x01, // 12: triple tap L
     0x01, // 13: triple tap R
@@ -1101,7 +1104,12 @@ export class DemoTransport implements ByteTransport {
   /** Test hook: NVKEY ids whose read gets no reply from either bud (a lost frame). */
   readonly silentNvkeyReads = new Set<number>();
   private profile: DemoFirmwareProfile;
-  private peqGroupIndex = 0;
+  /** Test hook: what a live preview is playing, until another sound is picked. */
+  livePeq: Uint8Array | null = null;
+  /** Test hook: refuse live previews (0x0E03, status 1) as a Pro 3 V7 TB did in two reports. */
+  liveEqRefused = false;
+  /** Test hook: milliseconds a live preview takes to be answered. */
+  liveEqDelayMs = 0;
   /** Test hook: answer this many dual-erase commands with status 0x2 (busy) first. */
   eraseBusyReplies = 0;
   /** Simulated blank 4 KB sectors per role (0 agent, 1 partner), for 0x0433. */
@@ -1177,6 +1185,39 @@ export class DemoTransport implements ByteTransport {
     this.setActivePartitionSha256(role, rofs.addr, rofs.length, rofs.sha256);
   }
 
+  /** The list of sounds this pair keeps, by the chip's NVKEY map. */
+  private get peqKeys() {
+    return getPeqNvkeyMap(this.profile === "505.190" ? "ab1562" : "ab157x");
+  }
+
+  /** The key of the coefficients that play, or null while a live preview covers them. */
+  get playingPeqKey(): number | null {
+    if (this.livePeq) return null;
+    return parsePeqGroups(this.nvkeys.get(this.peqKeys.groupBase)!)[this.presetIndex]?.coefKeys[0] ?? null;
+  }
+
+  /** 0-based entry of the list that plays; `livePeq` covers it while a preview runs. */
+  private get presetIndex(): number {
+    return this.settings[10] & 0x0f;
+  }
+
+  /** Setting 10 as the earbuds report it: how many sounds there are, and which one plays. */
+  private countSounds(): number {
+    const count = this.nvkeys.get(this.peqKeys.groupBase)?.[0] ?? 0;
+    this.settings[10] = (Math.min(15, count) << 4) | (this.presetIndex < count ? this.presetIndex : 0);
+    return count;
+  }
+
+  /** Real earbuds ignore a number that isn't on the list. */
+  private playPreset(index: number): boolean {
+    const count = this.countSounds();
+    if (index < count) {
+      this.settings[10] = (count << 4) | index;
+      this.livePeq = null;
+    }
+    return index < count;
+  }
+
   private sector(role: 0 | 1, addr: number): Uint8Array {
     const base = addr - (addr % 4096);
     let sec = this.flash[role].get(base);
@@ -1191,13 +1232,15 @@ export class DemoTransport implements ByteTransport {
 
   constructor(profile: DemoFirmwareProfile = "865.8") {
     this.profile = profile;
+    const isS505 = profile === "505.190";
     const isS705 = profile === "705.59" || profile === "705.59-ultra";
-    this.name = isS705
-      ? `AirPods Pro 2 V5.3 TB (Demo · ${profile})`
-      : `AirPods Pro 3 V7 TB (Demo · ${profile})`;
+    const model = isS505 ? "AirPods Pro 2 V5.2 TB" : isS705 ? "AirPods Pro 2 V5.3 TB" : "AirPods Pro 3 V7 TB";
+    this.name = `${model} (Demo · ${profile})`;
+    if (isS505) this.nvkeys.set(0x1002, new TextEncoder().encode("AB1562AE\0"));
+    for (const [key, value] of demoSoundRecords(isS505 ? "ab1562" : "ab157x")) this.nvkeys.set(key, value);
     const enc = new TextEncoder();
     this.nvkeys.set(0xfb01, enc.encode("D499MQFGQ1"));
-    this.nvkeys.set(0xfb02, enc.encode(isS705 ? "A3047" : "A3065"));
+    this.nvkeys.set(0xfb02, enc.encode(isS705 || isS505 ? "A3047" : "A3065"));
     // The S705 has room for 12 characters in its left and right serial, the S865 for 18.
     this.nvkeys.set(0xfb17, enc.encode("GMPHK302SKG0000UHZ".slice(0, isS705 ? 12 : 18)));
     this.nvkeys.set(0xfb18, enc.encode("GFGHKW0B5A30000UHY".slice(0, isS705 ? 12 : 18)));
@@ -1207,8 +1250,9 @@ export class DemoTransport implements ByteTransport {
     this.nvkeys.set(0xfb07, enc.encode("DEMO BUDS "));
     this.nvkeys.set(0xfb19, enc.encode("DEMO001\0"));
     this.nvkeys.set(0xfb24, new Uint8Array([0x00, 0x00]));
-    const fwTag =
-      profile === "865.8"
+    const fwTag = isS505
+      ? "V310.6.505.190"
+      : profile === "865.8"
         ? "V310.1.865.8"
         : profile === "865.10-ultra"
           ? "V310.1.865.10.ULTRA"
@@ -1220,7 +1264,7 @@ export class DemoTransport implements ByteTransport {
                 ? "V310.1.705.59.ULTRA"
                 : "V310.1.865.10";
     this.nvkeys.set(0xfc06, enc.encode(fwTag));
-    const defaultName = isS705 ? "AirPods Pro" : "AirPods Pro 3";
+    const defaultName = isS705 || isS505 ? "AirPods Pro" : "AirPods Pro 3";
     this.nvkeys.set(0xf203, enc.encode(defaultName));
     this.nvkeys.set(0xf204, new Uint8Array([0x01]));
     this.nvkeys.set(0xf202, enc.encode(defaultName));
@@ -1306,14 +1350,16 @@ export class DemoTransport implements ByteTransport {
         ]);
         this.emit(buildRaceFrame(cmd, resp, RACE_TYPE_RESPONSE));
       } else if (sub === 0x0a) {
+        this.countSounds();
         this.emit(
           buildRaceFrame(cmd, this.settings.slice(), RACE_TYPE_RESPONSE),
         );
       } else if (sub === 0x0b && payload.length >= 10) {
         for (let i = 1; i < Math.min(payload.length, this.settings.length); i++) {
-          if (this.profile === "865.10" && i === 3) continue;
+          if (i === 10 || (this.profile === "865.10" && i === 3)) continue;
           this.settings[i] = payload[i];
         }
+        if ((payload[10] & 0x0f) !== this.presetIndex) this.playPreset(payload[10] & 0x0f);
         const ack = this.settings.slice();
         ack[0] = 0x0b;
         this.emit(buildRaceFrame(cmd, ack, RACE_TYPE_RESPONSE));
@@ -1324,7 +1370,7 @@ export class DemoTransport implements ByteTransport {
         const ignored = this.profile === "865.10" && id === 3;
         if (!ignored && id > 0 && id < this.settings.length) {
           if (id === 10) {
-            this.settings[10] = (this.settings[10] & 0xf0) | (val & 0x0f);
+            this.playPreset(val & 0x0f);
           } else {
             this.settings[id] = val;
           }
@@ -1429,7 +1475,8 @@ export class DemoTransport implements ByteTransport {
 
     if (cmd === RACE_CMD.GET_BUILD_INFO) {
       const txt =
-        "ab157x_evk\0IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\0" +
+        (this.profile === "505.190" ? "ab1562_evk" : "ab157x_evk") +
+        "\0IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\0" +
         (this.profile === "865.8"
           ? "2026/09/14 15:40:24 GMT +08:00\0"
           : "2026/11/28 11:15:02 GMT +08:00\0");
@@ -1458,8 +1505,11 @@ export class DemoTransport implements ByteTransport {
     }
 
     if (cmd === RACE_CMD.DSP_REALTIME_PEQ) {
-      this.emit(
-        buildRaceFrame(cmd, new Uint8Array([0x00]), RACE_TYPE_RESPONSE),
+      const refused = this.liveEqRefused;
+      if (!refused) this.livePeq = payload.slice(1);
+      setTimeout(
+        () => this.emit(buildRaceFrame(cmd, new Uint8Array([refused ? 1 : 0]), RACE_TYPE_RESPONSE)),
+        this.liveEqDelayMs,
       );
       return;
     }
@@ -1513,25 +1563,14 @@ export class DemoTransport implements ByteTransport {
     }
 
     if (cmd === RACE_CMD.HOSTAUDIO_MMI_SET_ENUM && payload.length >= 3) {
-      this.peqGroupIndex = payload[2];
-      this.emit(
-        buildRaceFrame(
-          cmd,
-          new Uint8Array([0x00, 0x00, 0x00]),
-          RACE_TYPE_RESPONSE,
-        ),
-      );
+      const ok = this.playPreset(groupToPresetIndex(payload[2]));
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0, 0, ok ? 0 : 1]), RACE_TYPE_RESPONSE));
       return;
     }
 
     if (cmd === RACE_CMD.HOSTAUDIO_MMI_GET_ENUM) {
-      this.emit(
-        buildRaceFrame(
-          cmd,
-          new Uint8Array([0x00, 0x00, this.peqGroupIndex]),
-          RACE_TYPE_RESPONSE,
-        ),
-      );
+      const group = presetIndexToGroup(this.presetIndex);
+      this.emit(buildRaceFrame(cmd, new Uint8Array([0, 0, 0, group]), RACE_TYPE_RESPONSE));
       return;
     }
 
