@@ -43,10 +43,16 @@ export function titleOf(result: SoundCheck): MessageKey {
   return (!both && TITLE_ONE[verdict]) || TITLE[verdict];
 }
 
-/** Why Studio leaves this pair alone, where the verdict has not said it already. */
+/** Nothing is missing, and nothing else is odd. */
+export const allFine = ({ complete, refusal }: SoundCheck) => complete && !refusal;
+
+/** What stands in the way of a repair, where the verdict has not said it already. */
 export function reasonOf(result: SoundCheck): MessageKey | null {
   const key = result.refusal?.text.key;
-  return (key && verdictOf(result) !== "other" && WHY[key]) || null;
+  const verdict = verdictOf(result);
+  if (!key || verdict === "other") return null;
+  // With all sounds there nobody waits for a repair, and only an open update can be left to name.
+  return verdict === "present" ? "sounds.check.why.updateOnly" : (WHY[key] ?? null);
 }
 
 /** Often gone at the next try: one earbud was asleep and the other answered for it. */
@@ -56,8 +62,7 @@ export const worthAnotherTry = (result: SoundCheck) => result.refusal?.text.key 
 export function rowStateOf(check: ChimeCheck | null): MessageKey | null {
   if (isRunning(check)) return "common.checking";
   if (check?.state !== "done") return null;
+  if (allFine(check.result)) return "identity.check.rowOk";
   const verdict = verdictOf(check.result);
-  // With a note about an open update, the page asks for the result. "All fine" would keep it closed.
-  if (verdict === "present") return check.result.refusal ? null : "identity.check.rowOk";
   return verdict === "missing" || verdict === "damaged" ? "identity.check.rowProblem" : null;
 }

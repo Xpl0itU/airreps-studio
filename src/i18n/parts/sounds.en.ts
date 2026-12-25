@@ -24,7 +24,8 @@ export const SOUNDS_EN = {
   "sounds.check.present": "All sounds are there",
   "sounds.check.presentBody": "Both earbuds hold exactly the original sounds. There is nothing to repair.",
   "sounds.check.stillQuiet": "Still no chime? Open Controls and look at “{volume}”. It may be turned down.",
-  "sounds.check.caseSwitch": "The sounds of the case have a switch of their own there: “{switch}”.",
+  "sounds.check.stillQuietSend": "Still no chime? Then send us the result, so we can look for another reason.",
+  "sounds.check.caseSwitch": "The sounds of the case have a switch of their own in Controls: “{switch}”.",
   "sounds.check.missing": "The sounds are gone",
   "sounds.check.missingOne": "One earbud has lost its sounds",
   "sounds.check.missingBody": "An update has most likely erased them. Music and calls don’t need these sounds.",
@@ -39,7 +40,9 @@ export const SOUNDS_EN = {
 
   "sounds.check.outlook": "Can they come back?",
   "sounds.check.outlookBody":
-    "Studio can probably put them back. This has not been tried on real earbuds yet, so it is not offered here. Send us the result. When it is ready to try, you hear from us in Studio under “{reports}”, or on GitHub if you add your GitHub name.",
+    "Studio can probably put them back. This has not been tried on real earbuds yet, so it is not offered here.",
+  "sounds.check.outlookSend":
+    "Send us the result. When you can try it, Studio says so under “{reports}”. If you add your GitHub name, we can also write to you there. Reports are deleted after {days} days. If there is no news by then, check again and send a new result.",
   "sounds.check.why.model":
     "The earbuds did not report the model this check is made for, so Studio did not compare their sounds.",
   "sounds.check.why.layout":
@@ -48,10 +51,18 @@ export const SOUNDS_EN = {
     "Both earbuds say they are on the same side. One may have answered for the other, so the result is not reliable. Take both out of the case and check again. If you see this again, send us the result.",
   "sounds.check.why.update":
     "The earbuds also have a note about an update that is not finished, or Studio could not read that note. Until we know why, Studio leaves them as they are.",
+  "sounds.check.why.updateOnly":
+    "There is one other thing: the earbuds have a note about an update that is not finished, or Studio could not read that note.",
   "sounds.check.why.other":
     "One earbud has a different set of sounds than the one Studio knows. Until we know why, Studio leaves both as they are.",
   "sounds.check.sendWhy": "Send us the result, so we can find out what is going on.",
   "sounds.check.send": "Send the result",
+  "sounds.check.sendAgain": "Send again",
+  "sounds.check.sent": "You sent this result",
+  "sounds.check.sentBody":
+    "Your report ID is {id}. If there is news, Studio shows it under “{reports}”. Reports are deleted after {days} days. If there is no news by then, check again and send a new result.",
+  "sounds.check.sentUnlisted":
+    "Your report ID is {id}. Mention it in the AirReps Discord or on r/AirReps and we find your report straight away.",
 
   "sounds.check.failed": "The check did not finish",
   "sounds.check.err.linkDropped":
@@ -69,6 +80,7 @@ export const SOUNDS_EN = {
     "The result for each earbud, with firmware version, chip and where the memory areas are. No serial numbers or addresses.",
   "sounds.check.offer": "Are the chimes gone already? Studio can check if the sounds are still on your earbuds.",
   "sounds.check.open": "Open the check",
+  "sounds.check.see": "See the result",
   "sounds.check.help": "The earbuds play no chimes",
   "sounds.check.helpAnswer":
     "On your model an update can erase the sounds the earbuds play themselves. Studio can check if they are still there, without changing anything.",

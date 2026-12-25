@@ -1,11 +1,17 @@
-import { Check, CircleHelp, TriangleAlert, X } from "lucide-react";
+import { Check, CircleCheck, CircleHelp, Inbox, TriangleAlert, X } from "lucide-react";
 import type { ReactNode } from "react";
-import type { IconType } from "../../components/ui";
+import { Button, type IconType } from "../../components/ui";
 import { useI18n, type MessageKey } from "../../i18n";
-import { soundCheckLines, type EarbudSounds, type SoundCheck, type SoundsFound } from "../../lib/soundRestore";
+import { soundCheckLines, type EarbudSounds, type SoundsFound } from "../../lib/soundRestore";
+import { useMyReports } from "../../report/myReports";
+import { REPORT_RETENTION_DAYS } from "../../report/schema";
+import { openYourReports } from "../../report/store";
 import { useTechNames } from "../../techNames";
 import { cx } from "../../util";
-import { reasonOf, titleOf, verdictOf, worthAnotherTry, type Verdict } from "./verdict";
+import type { Done } from "./check";
+import { allFine, reasonOf, titleOf, verdictOf, worthAnotherTry, type Verdict } from "./verdict";
+
+const NOTE = "text-[14px] leading-relaxed text-ink-2";
 
 const TONE = { good: "bg-ok/15 text-ok", bad: "bg-warn/15 text-warn", open: "bg-white/[0.07] text-ink-2" };
 
@@ -62,21 +68,49 @@ function EarbudRow({ earbud }: { earbud: EarbudSounds }) {
   );
 }
 
+/** Takes the place of every request to send the result, once its owner has done that. */
+export function SentNote({ id }: { id: string }) {
+  const { t } = useI18n();
+  const reports = t("reports2.mine.title");
+  // Not where the browser stores nothing, or when it was taken off the list.
+  const listed = useMyReports().some((r) => r.id === id);
+  return (
+    <div className="border-t border-line pt-5">
+      <h3 className="flex items-center gap-2 text-[15px] font-semibold">
+        <CircleCheck size={17} className="flex-none text-ok" />
+        {t("sounds.check.sent")}
+      </h3>
+      <p className={cx("mt-1.5", NOTE)}>
+        {listed
+          ? t("sounds.check.sentBody", { id, reports, days: REPORT_RETENTION_DAYS })
+          : t("sounds.check.sentUnlisted", { id })}
+      </p>
+      {listed && (
+        <Button icon={Inbox} aria-haspopup="dialog" className="mt-3 max-sm:w-full" onClick={openYourReports}>
+          {reports}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** What was found on each earbud, what it means and what can be done. */
-export function Result({ result, caseSwitch }: { result: SoundCheck; caseSwitch: boolean }) {
+export function Result({ check, caseSwitch }: { check: Done; caseSwitch: boolean }) {
   const { t } = useI18n();
   const tech = useTechNames();
+  const { result, hasVolume, sentAs } = check;
   const verdict = verdictOf(result);
   const { icon, tone, body } = LOOK[verdict];
   const reason = reasonOf(result);
   const lost = verdict === "missing" || verdict === "damaged";
+  const fine = allFine(result);
   const sides = [...result.earbuds].sort((a, b) => a.side.localeCompare(b.side));
   return (
     <>
       <Outcome icon={icon} tone={tone} title={titleOf(result)}>
         {body && <p>{t(body)}</p>}
         {reason && <p>{t(reason)}</p>}
-        {reason && !worthAnotherTry(result) && <p>{t("sounds.check.sendWhy")}</p>}
+        {reason && !sentAs && !worthAnotherTry(result) && <p>{t("sounds.check.sendWhy")}</p>}
       </Outcome>
       {verdict !== "unsure" && (
         <dl className="well divide-y divide-line">
@@ -88,17 +122,22 @@ export function Result({ result, caseSwitch }: { result: SoundCheck; caseSwitch:
       {lost && !reason && (
         <div>
           <h3 className="text-[15px] font-semibold">{t("sounds.check.outlook")}</h3>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
-            {t("sounds.check.outlookBody", { reports: t("reports2.mine.title") })}
-          </p>
+          <p className={cx("mt-1.5", NOTE)}>{t("sounds.check.outlookBody")}</p>
+          {!sentAs && (
+            <p className={cx("mt-2", NOTE)}>
+              {t("sounds.check.outlookSend", { reports: t("reports2.mine.title"), days: REPORT_RETENTION_DAYS })}
+            </p>
+          )}
         </div>
       )}
-      {verdict === "present" && (
-        <div className="grid gap-2 text-[14px] leading-relaxed text-ink-2">
-          <p>{t("sounds.check.stillQuiet", { volume: t("dsp.chimeTitle") })}</p>
-          {caseSwitch && <p>{t("sounds.check.caseSwitch", { switch: t("controls.caseChime") })}</p>}
-        </div>
+      {fine && hasVolume && (
+        <p className={NOTE}>{t("sounds.check.stillQuiet", { volume: t("dsp.chimeTitle") })}</p>
       )}
+      {fine && !hasVolume && !sentAs && <p className={NOTE}>{t("sounds.check.stillQuietSend")}</p>}
+      {fine && caseSwitch && (
+        <p className={NOTE}>{t("sounds.check.caseSwitch", { switch: t("controls.caseChime") })}</p>
+      )}
+      {sentAs && <SentNote id={sentAs} />}
       {tech && (
         <div
           lang="en"

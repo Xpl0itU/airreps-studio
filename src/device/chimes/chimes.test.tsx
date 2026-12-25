@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type MessageKey } from "../../i18n";
+import { NVKEY_CHIME_VOLUME, STOCK_CHIME_VOLUME_RAW } from "../../lib/dspControls";
 import { RACE_CMD, RaceClient } from "../../lib/race";
 import { S52_SOUND_IMAGE, soundCheckLines } from "../../lib/soundRestore";
 import type { SimOptions } from "../../lib/testing/budSimulator";
@@ -13,7 +14,8 @@ import { sampleConnectedReport } from "../../report/testFixtures";
 import type { YfySession } from "../../session";
 import { demoSession } from "../../testing/demoSession";
 import { MESSAGES } from "../../testing/messages";
-import { startChimeCheck, stopChimeCheck, useChimeCheck, type ChimeCheck } from "./check";
+import { errorNote, noteSent, startChimeCheck, stopChimeCheck, useChimeCheck, type ChimeCheck } from "./check";
+import { ChimesOffer } from "./ChimesOffer";
 import { ChimesPage } from "./ChimesPage";
 import { rowStateOf } from "./verdict";
 
@@ -34,18 +36,30 @@ const en = MESSAGES.en;
 const { session: base } = await demoSession("yfy");
 let connections = 0;
 
-function connect(buds: S52Buds, options: Partial<SimOptions> = {}) {
-  const link = new S52Link(buds, options);
+/** Earbuds that say how loud their chimes are. */
+class WithVolume extends S52Link {
+  protected override answer(...args: Parameters<S52Link["answer"]>) {
+    const [, cmd, asked] = args;
+    if (cmd !== RACE_CMD.NVKEY_READ || (asked[0] | (asked[1] << 8)) !== NVKEY_CHIME_VOLUME) return super.answer(...args);
+    return { type: 0x5b, p: new Uint8Array([STOCK_CHIME_VOLUME_RAW.length, 0, ...STOCK_CHIME_VOLUME_RAW]) };
+  }
+}
+
+function connect(buds: S52Buds, options: Partial<SimOptions> = {}, Link = S52Link) {
+  const link = new Link(buds, options);
   const race = new RaceClient(link);
   return { link, session: { ...base, id: ++connections, kind: "webserial", race } as YfySession };
 }
 
 /** Skip the waits: a simulated earbud answers at once or not at all. */
-async function ended(action: Promise<void>) {
+async function ended<T>(action: Promise<T>): Promise<T> {
   let done = false;
   void action.finally(() => (done = true));
   while (!done) await vi.advanceTimersToNextTimerAsync();
+  return action;
 }
+
+const words = (html: string) => html.replaceAll("&#x27;", "'").replace(/<[^>]+>/g, "\n").replace(/\n+/g, "\n");
 
 function show(session: YfySession) {
   let seen: ChimeCheck | null = null;
@@ -62,7 +76,7 @@ function show(session: YfySession) {
   return {
     /** The one thing to do now. */
     primary: [...html.matchAll(/btn-primary[^>]*>.*?<\/svg>([^<]+)</g)].map((m) => m[1]),
-    text: html.replaceAll("&#x27;", "'").replace(/<[^>]+>/g, "\n").replace(/\n+/g, "\n"),
+    text: words(html),
     check: seen as ChimeCheck | null,
   };
 }
@@ -74,8 +88,8 @@ const silentPair = () => {
 };
 
 /** Run the real check and get the page it ends on. */
-async function pageAfter(buds: S52Buds, options: Partial<SimOptions> = {}) {
-  const { link, session } = connect(buds, options);
+async function pageAfter(...pair: Parameters<typeof connect>) {
+  const { link, session } = connect(...pair);
   await ended(startChimeCheck(session));
   return { link, session, ...show(session) };
 }
@@ -136,7 +150,7 @@ describe("the check for missing chimes", () => {
     expect(primary).toEqual(title === "sounds.check.present" ? [] : [en["sounds.check.send"]]);
     expect(text).toContain(`${en["sounds.check.left"]}\n${en[left]}`);
     expect(text).toContain(`${en["sounds.check.right"]}\n${en[right]}`);
-    expect(text.includes(en["sounds.check.send"])).toBe(title !== "sounds.check.present");
+    expect(text).toContain(en["sounds.check.send"]);
     expect(link.changes).toEqual([]);
     expect(link.count(RACE_CMD.FOTA_START)).toBe(0);
   });
@@ -155,18 +169,38 @@ describe("the check for missing chimes", () => {
     expect(text).toContain(en["sounds.check.again"]);
   });
 
-  it("says where else to look when the sounds are fine", async () => {
-    const { text } = await pageAfter(new S52Buds(IMAGE));
+  it("sends owners of complete sounds to the volume of the chimes, where there is one", async () => {
+    const { text, primary } = await pageAfter(new S52Buds(IMAGE), {}, WithVolume);
     expect(text).toContain(en["dsp.chimeTitle"]);
     expect(text).toContain(en["help.do.controls"]);
+    expect(text).not.toContain(en["sounds.check.send"]);
+    expect(primary).toEqual([]);
+  });
+
+  it("asks for the result where complete sounds have no volume that could be turned down", async () => {
+    const { text, primary } = await pageAfter(new S52Buds(IMAGE));
+    expect(text).toContain(en["sounds.check.stillQuietSend"]);
+    expect(text).not.toContain(en["dsp.chimeTitle"]);
+    expect(text).not.toContain(en["help.do.controls"]);
+    expect(primary).toEqual([]);
   });
 
   const withOwnSet = (buds: S52Buds) => {
     buds.flash[1].set(ownSet().flash[1].subarray(0x138000, 0x199000), 0x138000);
   };
+  /** One earbud answers for both. */
+  const sameSide = (buds: S52Buds) => buds.flash[1].set([0x4c], 0xe825);
   const refusals: [string, (b: S52Buds) => void, MessageKey, MessageKey][] = [
     ["an update that waits", (b) => b.note(1, 0x0311, 0x0101, 0x0311), "sounds.check.missing", "sounds.check.why.update"],
-    ["the same side twice", (b) => b.flash[1].set([0x4c], 0xe825), "sounds.check.unsure", "sounds.check.why.sides"],
+    ["the same side twice", sameSide, "sounds.check.unsure", "sounds.check.why.sides"],
+    ["the same side twice with an update that waits", (b) => {
+      sameSide(b);
+      b.note(1, 0x0311, 0x0101, 0x0311);
+    }, "sounds.check.unsure", "sounds.check.why.sides"],
+    ["the same side twice with a set of somebody else", (b) => {
+      sameSide(b);
+      withOwnSet(b);
+    }, "sounds.check.unsure", "sounds.check.why.sides"],
     ["sounds in another place", (b) => b.flash[1].set([0x14], 0xe01b), "sounds.check.unsure", "sounds.check.why.layout"],
     ["sounds of somebody else on the other earbud", withOwnSet, "sounds.check.missingOne", "sounds.check.why.other"],
     ["another board", (b) => b.flash[1].set([0x20], 0xe802), "sounds.check.unsure", "sounds.check.why.model"],
@@ -195,9 +229,11 @@ describe("the check for missing chimes", () => {
     buds.note(1, 0x0311);
     const { check, text, primary } = await pageAfter(buds);
     expect(text).toContain(en["sounds.check.present"]);
-    expect(text).toContain(en["sounds.check.why.update"]);
-    expect(text).toContain(en["sounds.check.send"]);
-    expect(primary).toEqual([]);
+    expect(text).toContain(en["sounds.check.why.updateOnly"]);
+    // One thing to do, and nothing about a repair that nobody waits for.
+    expect(primary).toEqual([en["sounds.check.send"]]);
+    expect(text).not.toContain(en["sounds.check.why.update"]);
+    expect(text).not.toContain(en["sounds.check.stillQuietSend"]);
     // The row must not call that "All fine": nobody would open the page then.
     expect(rowStateOf(check)).toBeNull();
   });
@@ -212,6 +248,37 @@ describe("the check for missing chimes", () => {
     expect(text).toContain(en[says]);
     expect(primary).toEqual([en["sounds.check.again"]]);
     expect(text).not.toContain(en["sounds.check.left"]);
+  });
+
+  const sending: [string, (b: S52Buds) => void, MessageKey[]][] = [
+    ["sounds that are gone", () => {}, ["sounds.check.outlookSend", "sounds.check.send"]],
+    ["an update that waits", (b) => b.note(1, 0x0311, 0x0101, 0x0311), ["sounds.check.sendWhy", "sounds.check.send"]],
+    ["another board", (b) => b.flash[1].set([0x20], 0xe802), ["sounds.check.sendWhy", "sounds.check.send"]],
+  ];
+  it.each(sending)("asks for the result only until it was sent: %s", async (_name, change, asks) => {
+    const buds = silentPair();
+    change(buds);
+    const { session, check, text } = await pageAfter(buds);
+    const filled = (key: MessageKey) => en[key].replace("{reports}", en["reports2.mine.title"]).replace("{days}", "90");
+    for (const key of asks) expect(text).toContain(filled(key));
+    if (check?.state !== "done" && check?.state !== "failed") throw new Error("no answer");
+    noteSent(check, "AR-7F3K2Q");
+    const after = show(session);
+    for (const key of asks) expect(after.text).not.toContain(filled(key));
+    expect(after.text).toContain(en["sounds.check.sent"]);
+    expect(after.text).toContain("AR-7F3K2Q");
+    // It can be sent once more, but nothing on the page leads there first.
+    expect(after.primary).toEqual([]);
+    expect(after.text).toMatch(new RegExp(`${en["sounds.check.again"]}\\n+${en["sounds.check.sendAgain"]}`));
+    // A new check has a result of its own.
+    await ended(startChimeCheck(session));
+    expect(show(session).text).toContain(en["sounds.check.send"]);
+  });
+
+  it("puts the reason for a failed check into a report without a word about a repair", async () => {
+    const { check } = await pageAfter(silentPair(), { partnerAway: () => "refused" });
+    if (check?.state !== "failed") throw new Error("it did not fail");
+    expect(errorNote(check.error)).toMatch(/^sounds\.err\.otherSilent \(0x0403: .+\)$/);
   });
 
   it("asks the earbuds nothing when the sound file does not arrive", async () => {
@@ -250,7 +317,7 @@ describe("the check for missing chimes", () => {
     expect(awake).toBe(1);
     stopChimeCheck();
     expect(show(session).text).toContain(en["sounds.check.stopped"]);
-    await ended(running);
+    expect(await ended(running)).toBeNull();
     expect(show(session).check).toEqual({ state: "stopped" });
     expect(link.count(RACE_CMD.STORAGE_PARTITION_SHA256, 1)).toBe(0);
     await ended(startChimeCheck(session));
@@ -279,8 +346,31 @@ describe("the result in a report", () => {
     expect(validateReportPayload(payload).ok).toBe(true);
     expect(payload.context).toEqual({ source: "sound-check", message });
     expect(message.length).toBeLessThan(REPORT_LIMITS.contextMessageMax);
+    // Nobody asked to write anything.
+    expect(message).not.toMatch(/repair|written/);
     // The redactor marks what it takes out. Here there was nothing to take out.
     expect(message).not.toMatch(/([0-9a-f]{2}:){5}|serial|name/i);
+  });
+});
+
+describe("the way there from Firmware", () => {
+  it("asks whether the chimes are gone until the check says so", async () => {
+    const { session } = connect(silentPair());
+    const offer = () =>
+      words(
+        renderToStaticMarkup(
+          <I18nProvider initialLocale="en">
+            <ChimesOffer session={session} locked={false} />
+          </I18nProvider>,
+        ),
+      );
+    expect(offer()).toContain(en["sounds.check.offer"]);
+    const running = startChimeCheck(session);
+    expect(offer()).toContain(en["sounds.checking"]);
+    expect(await ended(running)).toMatchObject({ state: "done", hasVolume: false });
+    expect(offer()).toContain(en["sounds.check.missing"]);
+    expect(offer()).toContain(en["sounds.check.see"]);
+    expect(offer()).not.toContain(en["sounds.check.offer"]);
   });
 });
 

@@ -293,7 +293,7 @@ describe("earbuds that must not be written to", () => {
     ["the same side twice", "sounds.refuse.sides", sameSide],
     ["the same side twice with an update that waits", "sounds.refuse.sides", (b) => {
       sameSide(b);
-      b.flash.forEach((_, i) => b.note(i as 0 | 1, 0x0311));
+      b.flash.forEach((_, i) => b.note(i as 0 | 1, 0x0311, 0x0101, 0x0311));
     }],
     ["the same side twice with a set of its own", "sounds.refuse.sides", (b) => {
       sameSide(b);
