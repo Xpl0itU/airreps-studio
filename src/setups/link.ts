@@ -17,7 +17,7 @@ export function useSetupLinks(): void {
       history.replaceState(history.state, "", pathname + search);
       const source = { kind: "link", text: hash } as const;
       // Not over a setup that is being written: its turn comes when that one is closed.
-      if (isBusy(run.get())) waiting.set(source);
+      if (isBusy(run.get())) waiting.set({ source, name: null });
       else openSetup(source);
     };
     take();

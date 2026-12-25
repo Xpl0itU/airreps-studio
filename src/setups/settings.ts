@@ -122,7 +122,13 @@ export function settingsOf(api: ControlsApi, session: Session): Setting[] {
 
 /** Also asks for what the list of settings leaves out. */
 export const readAll = (settings: Setting[]): Promise<Setting[]> =>
-  Promise.all(settings.map(async (s) => (s.read ? { ...s, now: await s.read() } : s)));
+  Promise.all(
+    settings.map(async (s) => {
+      if (!s.read) return s;
+      const now = await s.read();
+      return { ...s, now, silent: now === null };
+    }),
+  );
 
 export const find = (settings: readonly Setting[], id: SettingId) => settings.find((s) => s.id === id);
 
@@ -141,6 +147,10 @@ export function inWords(t: Translate, { words }: Setting, values: readonly Plain
   const [left, right = left] = values.map((v) => words(v) ?? t("common.unknownChoice", { value: String(v) }));
   return left === right ? left : t("controls2.pair.values", { left, right });
 }
+
+/** Which end of its scale is which, for a level that is only a number. */
+export const scaleOf = (t: Translate, { scale }: Setting): string | null =>
+  scale ? t("setups.scale", { min: scale.min, max: scale.max, low: scale.ends[0], high: scale.ends[1] }) : null;
 
 /** From what to what, once for both earbuds or for each one that changes. */
 export interface Line {

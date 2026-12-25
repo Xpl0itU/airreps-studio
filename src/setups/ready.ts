@@ -13,7 +13,7 @@ interface Wish {
   insteadOf?: SettingId;
 }
 
-export interface ReadySetup {
+interface ReadySetup {
   id: "commute" | "gym" | "sleep" | "calls" | "home";
   icon: IconType;
   titleKey: MessageKey;
@@ -108,7 +108,7 @@ export function readyValues({ wishes }: ReadySetup, settings: readonly Setting[]
   const values: Values = {};
   for (const { id, to, insteadOf } of wishes) {
     const setting = find(settings, id);
-    if (!setting || (insteadOf && find(settings, insteadOf))) continue;
+    if (!setting || setting.silent || (insteadOf && find(settings, insteadOf))) continue;
     if (typeof to === "object") {
       values[id] = setting.now?.map((v) => Math.min(v as number, to.atMost)) ?? [to.atMost];
     } else if (setting.words(to) !== null) {

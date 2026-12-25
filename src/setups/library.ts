@@ -9,6 +9,8 @@ import type { Values } from "./settings";
 
 export interface MySetup extends NamedValues {
   id: string;
+  /** Came with a link, so it says nothing about how these earbuds were set. */
+  shared?: true;
 }
 
 const KEY = "airreps.setups.v1";
@@ -27,10 +29,11 @@ export function readMySetups(text: string | null): MySetup[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .map((entry): MySetup | null => {
-      const { id, name, values: stored } = asRecord(entry);
+      const { id, name, values: stored, shared } = asRecord(entry);
       const values = readValuesOrNull(stored);
       const clean = cleanSoundName(name);
-      return values && clean && typeof id === "string" ? { id, name: clean, values } : null;
+      if (!values || !clean || typeof id !== "string") return null;
+      return { id, name: clean, values, ...(shared === true && { shared }) };
     })
     .filter((s) => s !== null)
     .slice(0, MAX_MY_SETUPS);
@@ -42,11 +45,11 @@ export const mySetups = createStore<MySetup[]>(
 );
 
 /** Newest first. Returns the name it is kept under, or null when the list is full. */
-export function keepSetup({ name, values }: NamedValues): string | null {
+export function keepSetup({ name, ...setup }: Omit<MySetup, "id">): string | null {
   const all = mySetups.get();
   if (all.length >= MAX_MY_SETUPS) return null;
   const free = freeName(name, all);
-  mySetups.set([{ id: newId(), name: free, values }, ...all]);
+  mySetups.set([{ id: newId(), name: free, ...setup }, ...all]);
   return free;
 }
 

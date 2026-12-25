@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { BookmarkPlus, Ellipsis, Link2, PencilLine, Share2, Trash2 } from "lucide-react";
+import { BookmarkPlus, CircleCheck, Ellipsis, Link2, PencilLine, Share2, Trash2 } from "lucide-react";
 import { Button, ListCard, ListRow, Menu, Modal } from "../components/ui";
 import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
@@ -9,12 +9,11 @@ import { shareLink } from "../sound/share";
 import { decodeSetup, encodeSetup } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups, removeSetup, renameSetup, type MySetup } from "./library";
 import { setupLink } from "./link";
-import { planFor } from "./plan";
 import { readyFor, readyValues } from "./ready";
 import { idsOf, valuesOf, type Setting, type Values } from "./settings";
 import { openSetup } from "./state";
 import { UndoLine, UndoRow } from "./UndoRow";
-import { useAsking, useEarbuds, useSettings } from "./useSetups";
+import { useAsking, useEarbuds, usePlanner, useSettings } from "./useSetups";
 
 function Heading({ children, help }: { children: ReactNode; help?: string }) {
   return (
@@ -23,14 +22,6 @@ function Heading({ children, help }: { children: ReactNode; help?: string }) {
       {help && <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{help}</p>}
     </div>
   );
-}
-
-function useIsSet(settings: Setting[]) {
-  const { t } = useI18n();
-  return (values: Values) => {
-    const { changes, same, leftOut } = planFor(t, values, settings);
-    return same.length > 0 && !changes.length && !leftOut.length;
-  };
 }
 
 function AlreadySet() {
@@ -131,21 +122,29 @@ function Setups({ settings }: { settings: Setting[] }) {
   const earbuds = useEarbuds();
   // Without what the earbuds only tell when asked, a setup would never count as set.
   useAsking(true);
-  const isSet = useIsSet(settings);
+  const plan = usePlanner(settings);
+  const isSet = (values: Values) => {
+    const { changes, same, leftOut } = plan(values);
+    return same.length > 0 && !changes.length && !leftOut.length;
+  };
   const mine = mySetups.use();
   const full = mine.length >= MAX_MY_SETUPS;
   const [linking, setLinking] = useState(false);
   const [naming, setNaming] = useState<MySetup | "new" | null>(null);
   const renamed = naming === "new" ? null : naming;
   const [removed, setRemoved] = useState<{ name: string; restore: () => void } | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
 
   const save = async (name: string) => {
     const now = await earbuds?.read();
     if (!now) return;
     const values = valuesOf(now);
     if (!idsOf(values).length) return toast({ tone: "warning", title: t("setups.notSaved"), body: t("setups.notSavedBody") });
-    const kept = keepSetup({ name: name || t("setups.defaultName"), values });
-    if (kept) toast({ tone: "success", title: t("setups.saved", { name: kept }) });
+    setSaved(keepSetup({ name: name || t("setups.defaultName"), values }));
+  };
+  const remove = ({ id, name }: MySetup) => {
+    setSaved(null);
+    setRemoved({ name, restore: removeSetup(id) });
   };
 
   return (
@@ -175,7 +174,7 @@ function Setups({ settings }: { settings: Setting[] }) {
                 setup={s}
                 isSet={isSet(s.values)}
                 onRename={() => setNaming(s)}
-                onDelete={() => setRemoved({ name: s.name, restore: removeSetup(s.id) })}
+                onDelete={() => remove(s)}
               />
             ))}
           </ul>
@@ -198,6 +197,15 @@ function Setups({ settings }: { settings: Setting[] }) {
           {t("setups.openLink")}
         </Button>
       </div>
+      {/* Not in a message at the lower edge: that would cover the new row and its menu. */}
+      <p role="status" className="flex items-center gap-2 px-1 text-[13.5px] text-ink-2 empty:hidden">
+        {saved && (
+          <>
+            <CircleCheck size={16} aria-hidden className="flex-none text-ok" />
+            <span className="min-w-0 wrap-anywhere">{t("setups.saved", { name: saved })}</span>
+          </>
+        )}
+      </p>
       {full && <p className="px-1 text-[13px] leading-snug text-ink-3">{t("setups.full", { max: MAX_MY_SETUPS })}</p>}
       <p className="mt-1 px-1 text-[13px] leading-relaxed text-ink-3">{t("setups.scope")}</p>
 
@@ -205,6 +213,7 @@ function Setups({ settings }: { settings: Setting[] }) {
       <NameDialog
         open={naming !== null}
         title={t("setups.nameTitle")}
+        save={renamed ? undefined : t("setups.saveSetup")}
         name={renamed?.name ?? t("setups.defaultName")}
         onClose={() => setNaming(null)}
         onDone={(name) => (renamed ? renameSetup(renamed.id, name) : void save(name))}

@@ -1,31 +1,41 @@
 /** Writes a setup, one setting after the other, and puts the old values back. */
 import type { Plain } from "../controls/holdings";
 import { markOf } from "../controls/marks";
+import { askAgain } from "../controls/useControlItems";
 import type { ControlsApi } from "../controls/writers";
 import type { MessageKey } from "../i18n";
 import { textOf } from "../lib/say";
+import { ignoreDoubleTap } from "../navigation";
 import { reportLog } from "../report/sessionLog";
 import type { Session } from "../session";
+import { outcomeOf, runTitle } from "./outcome";
 import { inTurn, type Change } from "./plan";
-import { equal, find, linesOf, readAll, settingsOf, type Setting, type SettingId } from "./settings";
-import { asked, isBusy, run, undos, type Reason, type Run, type Stays, type Step, type Undo } from "./state";
+import { equal, find, inWords, linesOf, readAll, scaleOf, settingsOf, type Setting } from "./settings";
+import { isBusy, run, sheet, showSheet, undos, type Reason, type Run, type Stays, type Step, type Undo } from "./state";
 
-type Answer = Pick<Step, "state" | "reason" | "holds" | "then">;
+type Answer = Pick<Step, "state" | "reason" | "holds" | "says" | "then">;
 
 /** One connection, for as long as it lasts. */
 export interface Earbuds {
   session: number;
   t: ControlsApi["t"];
-  /** Everything a setup may change, asked now. Null: these earbuds are gone. */
+  /** Everything a setup may change, as Studio knows it. Null: these earbuds are gone. */
   read(): Promise<Setting[] | null>;
-  write(id: SettingId, to: Plain[]): Promise<Answer>;
+  /** What one setting holds, asked now. Null: the earbuds don't say. */
+  ask(setting: Setting): Promise<Plain[] | null>;
+  write(step: Step): Promise<Answer>;
+  /** Says outside the sheet what became of a run. */
+  tell(title: string, body: string): void;
 }
 
 /** What is left to do by hand after some writes, by the name of their control. */
 const THEN: Record<string, MessageKey> = { chime: "setups.then.case", hrPress: "setups.then.press" };
 
+const after = (ms: number) => new Promise<undefined>((r) => setTimeout(r, ms));
 /** The rest of Studio hears of a lost connection a moment after the write that failed with it. */
 const NOTICED_MS = 150;
+/** Earbuds that still answer say everything in two or three seconds. */
+const ASK_MS = 6000;
 
 /**
  * The connected pair as a setup writes to it: through the writers of Controls, but what those
@@ -64,6 +74,11 @@ export function earbudsOf(session: number, api: () => ControlsApi): Earbuds {
     const now = await api().studio.act("setup", async (s: Session) => s);
     return now?.id === session ? settingsOf(quiet(), now) : null;
   };
+  const ask = async ({ id, read }: Setting): Promise<Plain[] | null> => {
+    if (read) return read();
+    const told = await Promise.race([askAgain(quiet().studio), after(ASK_MS)]);
+    return (told && find(settingsOf(quiet(), told), id)?.now) ?? null;
+  };
 
   return {
     session,
@@ -74,38 +89,42 @@ export function earbudsOf(session: number, api: () => ControlsApi): Earbuds {
       const all = await settings();
       return all && readAll(all);
     },
-    write: async (id, to) => {
+    ask,
+    write: async ({ id, to, before }) => {
       const { t } = api();
       const all = await settings();
       if (!all) return { state: "unsure" };
       const setting = find(all, id);
       if (!setting) return { state: "failed", reason: { title: t("setups.left.notHere"), error: false } };
       if (equal(setting.now, to)) return { state: "done", holds: to };
+      const took = (): Answer => ({
+        state: markOf(setting.key) === "sent" ? "sent" : "done",
+        holds: to,
+        then: THEN[setting.key] && t(THEN[setting.key]),
+      });
+
       said = null;
-      const ok = await setting.set(to);
-      const then = THEN[setting.key] && t(THEN[setting.key]);
-      if (ok) {
-        if (setting.read) remember(session, id, to);
-        return { state: markOf(setting.key) === "sent" ? "sent" : "done", holds: to, then };
-      }
-      // Earbuds that refuse something say why. Without a word, they may be gone.
-      if ((said as Reason | null)?.error !== false) await new Promise((r) => setTimeout(r, NOTICED_MS));
-      const after = await settings();
-      if (!after) return { state: "unsure" };
-      const held = find(after, id)?.now ?? null;
-      return {
-        state: "failed",
-        reason: said ?? { title: t("session.writeFailed"), error: true },
-        // One earbud may have taken it before the other refused.
-        holds: held && setting.now && !equal(setting.now, held) ? held : undefined,
-      };
+      if (await setting.set(to)) return took();
+      const reason = (said as Reason | null) ?? { title: t("session.writeFailed"), error: true };
+      if (reason.error) await after(NOTICED_MS);
+      if (!connected()) return { state: "unsure" };
+      // Earbuds that refuse something say what they hold. After an error only they know: the change
+      // may have arrived, and its answer got lost.
+      const held = reason.error ? await ask(setting) : (find((await settings()) ?? [], id)?.now ?? null);
+      if (!connected()) return { state: "unsure" };
+      // What has a `read` of its own is told by one earbud, which can't speak for the other one.
+      if (equal(held, to) && !setting.read) return took();
+      const failed: Answer = { state: "failed", reason };
+      if (!held) return { ...failed, holds: null, says: t("setups.unknown") };
+      if (equal(held, before ?? setting.now ?? [])) return failed;
+      const half = held.length === 2 && held.some((v, i) => v === to[i]);
+      return { ...failed, holds: held, says: half ? t("setups.half") : t("setups.reports", { value: inWords(t, setting, held) }) };
+    },
+    tell: (title, body) => {
+      const { studio, t } = api();
+      studio.toast({ tone: "warning", title, body, action: { label: t("setups.show"), run: showSheet } });
     },
   };
-}
-
-function remember(session: number, id: SettingId, value: Plain[]): void {
-  const before = asked.get();
-  asked.set({ session, values: { ...(before?.session === session && before.values), [id]: value } });
 }
 
 const patchRun = (patch: Partial<Run>) => {
@@ -117,30 +136,41 @@ function patchStep(at: number, patch: Partial<Step>): void {
   patchRun({ steps: run.get()!.steps.map((s, i) => (i === at ? { ...s, ...patch } : s)) });
 }
 
+const isWritten = ({ state }: Step) => state === "done" || state === "sent";
+
 /** The old values of a run, or null when nothing of it can be put back. */
-export function undoOf({ id, session, name, steps, stays }: Run): Undo | null {
-  const written = steps.filter((s) => s.holds);
-  const values = written.flatMap(({ id, title, before, holds }) =>
-    before && !equal(before, holds!) ? [{ id, title, before, after: holds! }] : [],
+function undoOf({ id, session, name, steps, stays }: Run): Undo | null {
+  const written = steps.filter((s) => s.holds !== undefined);
+  const values = written.flatMap(({ id, title, before, holds = null }) =>
+    before && !equal(holds, before) ? [{ id, title, before, after: holds }] : [],
   );
   if (!values.length) return null;
-  const unknown = written.filter((s) => !s.before).map(({ title }): Stays => ({ title, why: "unknown" }));
-  const whole = steps.every((s) => s.state === "done" || s.state === "sent");
-  return { run: id, session, name, whole, values, stays: [...stays, ...unknown] };
+  const unknown = written.filter((s) => !s.before).map(({ id, title }): Stays => ({ id, title, why: "unknown" }));
+  return { run: id, session, name, extent: steps.every(isWritten) ? "whole" : "part", values, stays: [...stays, ...unknown] };
+}
+
+/** What an undo has not put back yet, and can still try. */
+function restOf(undone: Undo, { steps, stays }: Run): Undo | null {
+  const values = undone.values.flatMap((value) => {
+    const step = steps.find((s) => s.id === value.id);
+    if (!step) return stays.some((s) => s.id === value.id && s.why === "silent") ? [value] : [];
+    if (isWritten(step) || (step.holds && equal(step.holds, value.before))) return [];
+    return [step.holds === undefined ? value : { ...value, after: step.holds }];
+  });
+  if (!values.length) return null;
+  return { ...undone, values, extent: steps.some(isWritten) ? "halfUndone" : undone.extent };
 }
 
 /** Ends or pauses the run, and keeps what it takes to undo it. */
-function rest(state: Run["state"]): void {
+function rest(earbuds: Earbuds, state: Run["state"]): void {
   patchRun({ state });
   const now = run.get()!;
   const others = undos.get().filter((u) => u.session === now.session && u.run !== now.id && u.run !== now.undoes);
-  if (now.undoes !== null) {
-    const undone = undos.get().find((u) => u.run === now.undoes);
-    undos.set(state === "done" || !undone ? others : [{ ...undone, whole: false }, ...others]);
-    return;
-  }
-  const undo = undoOf(now);
+  const undone = undos.get().find((u) => u.run === now.undoes);
+  const undo = undone ? restOf(undone, now) : now.undoes === null ? undoOf(now) : null;
   undos.set(undo ? [undo, ...others] : others);
+  const { tone, title } = outcomeOf(earbuds.t, now);
+  if (tone === "warn" && !sheet.get().open) earbuds.tell(runTitle(earbuds.t, now), title);
 }
 
 /** Writes what is still waiting. Stops at the first setting that the earbuds do not take. */
@@ -148,76 +178,96 @@ async function carryOn(earbuds: Earbuds): Promise<void> {
   for (;;) {
     const now = run.get()!;
     const at = now.steps.findIndex((s) => s.state === "waiting");
-    if (at < 0) return rest("done");
-    if (now.state === "stopping") return rest("stopped");
+    if (at < 0) return rest(earbuds, "done");
+    if (now.state === "stopping") return rest(earbuds, "stopped");
     patchStep(at, { state: "writing" });
-    const { id, to, holds } = now.steps[at];
-    const answer = await earbuds.write(id, to);
-    // What one earbud took at the first attempt is still there after a second one that failed.
-    patchStep(at, { ...answer, holds: answer.holds ?? holds });
-    if (answer.state === "unsure") return rest("lost");
-    if (answer.state === "failed") return rest("failed");
+    const answer = await earbuds.write(now.steps[at]);
+    patchStep(at, { holds: undefined, says: undefined, ...answer });
+    if (answer.state === "unsure") return rest(earbuds, "lost");
+    if (answer.state === "failed") return rest(earbuds, "failed");
   }
 }
 
 let runs = 0;
-const started = (earbuds: Earbuds, name: string, undoes: number | null, steps: Step[]): Run => ({
+
+/** Stop appears where the button was that started this, and no second tap is meant for it. */
+function begin(now: Run): void {
+  ignoreDoubleTap();
+  run.set({ ...now, state: "busy" });
+}
+
+const newRun = (earbuds: Earbuds, name: string, more: Partial<Run>): Run => ({
   id: ++runs,
   session: earbuds.session,
   name,
-  undoes,
-  steps,
+  undoes: null,
+  steps: [],
   stays: [],
+  kept: null,
   state: "busy",
+  ...more,
 });
 
-/** Writes the changes of a setup. */
-export async function apply(earbuds: Earbuds, name: string, changes: readonly Change[]): Promise<void> {
+/** Writes the changes of a setup. `kept`: under which name the settings from before were saved. */
+export async function apply(earbuds: Earbuds, name: string, changes: readonly Change[], kept: string | null = null): Promise<void> {
   if (isBusy(run.get()) || !changes.length) return;
   const steps = changes.map(
-    ({ id, title, lines, from, to, needs }): Step => ({ id, title, lines, before: from, to, needs, state: "waiting" }),
+    ({ id, title, lines, scale, from, to, needs }): Step => ({ id, title, lines, scale, before: from, to, needs, state: "waiting" }),
   );
-  run.set(started(earbuds, name, null, steps));
+  begin(newRun(earbuds, name, { steps, kept }));
   await carryOn(earbuds);
 }
 
 /** Puts the old values back, last change first. What was changed again since then stays. */
 export async function undo(earbuds: Earbuds, { run: undoes, name, values, stays }: Undo): Promise<void> {
   if (isBusy(run.get())) return;
-  run.set(started(earbuds, name, undoes, []));
+  begin(newRun(earbuds, name, { undoes }));
   const settings = await earbuds.read();
-  if (!settings) return rest("lost");
+  if (!settings) return rest(earbuds, "lost");
   const steps: Step[] = [];
-  const changed: Stays[] = [];
+  const left: Stays[] = [];
   for (const { id, title, before, after } of [...values].reverse()) {
     const setting = find(settings, id);
-    if (!setting || !equal(setting.now, after)) {
-      changed.push({ title, why: "changed" });
-      continue;
+    // One answer gets lost easily, and what Studio remembers does not count after a failed write.
+    const now = setting && (after && setting.now ? setting.now : await earbuds.ask(setting));
+    if (setting && !now && !setting.writeOnly) left.push({ id, title, why: "silent" });
+    else if (!setting || (now && after && !equal(now, after))) left.push({ id, title, why: "changed" });
+    else if (!equal(now ?? null, before)) {
+      const lines = linesOf(earbuds.t, setting, now ?? after, before);
+      const scale = scaleOf(earbuds.t, setting);
+      steps.push({ id, title, lines, scale, before: now ?? after, to: before, needs: null, state: "waiting" });
     }
-    const lines = linesOf(earbuds.t, setting, after, before);
-    steps.push({ id, title, lines, before: after, to: before, needs: null, state: "waiting" });
   }
-  patchRun({ steps: inTurn(steps), stays: [...stays, ...changed] });
+  patchRun({ steps: inTurn(steps), stays: [...stays, ...left] });
   await carryOn(earbuds);
 }
 
-/** Goes on after a stop: with the setting that failed once more, or without it and what needs it. */
-export async function resume(earbuds: Earbuds, how: "again" | "skip"): Promise<void> {
+/**
+ * Goes on after a stop: `on` with what is still waiting, `again` with the setting that failed as
+ * well, `skip` without that one and what needs it.
+ */
+export async function resume(earbuds: Earbuds, how: "on" | "again" | "skip"): Promise<void> {
   const now = run.get();
   if (!now || isBusy(now)) return;
   const failed = now.steps.find((s) => s.state === "failed");
   const steps = now.steps.map((s): Step => {
-    if (how === "again") return s === failed ? { ...s, state: "waiting", reason: undefined } : s;
-    return s === failed || (s.state === "waiting" && s.needs === failed?.id) ? { ...s, state: "skipped", reason: undefined } : s;
+    if (how === "again" && s === failed) return { ...s, state: "waiting", reason: undefined, says: undefined };
+    const skipped = how === "skip" && (s === failed || (s.state === "waiting" && s.needs === failed?.id));
+    return skipped ? { ...s, state: "skipped", reason: undefined } : s;
   });
-  run.set({ ...now, steps, state: "busy" });
+  begin({ ...now, steps });
   await carryOn(earbuds);
 }
 
-/** An undo as far as it still holds: values changed again since then are not put back. */
+/**
+ * The last undo that still holds something: values changed again since then are not put back. One
+ * that nobody could read may still be there.
+ */
 export function undoable(all: readonly Undo[], session: number, settings: readonly Setting[]): Undo | null {
   const last = all.find((u) => u.session === session);
-  const holds = last?.values.some(({ id, after }) => equal(find(settings, id)?.now ?? null, after));
+  const holds = last?.values.some(({ id, after }) => {
+    const setting = find(settings, id);
+    return setting && (!setting.now || !after || equal(setting.now, after));
+  });
   return last && holds ? last : null;
 }

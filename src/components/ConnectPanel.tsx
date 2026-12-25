@@ -24,6 +24,7 @@ import { StartGoals } from "../help/StartGoals";
 import { useI18n, type MessageKey } from "../i18n";
 import { connectGuidance, shouldShowBraveBluetoothNotice } from "../lib/connectGuidance";
 import { useSession } from "../session";
+import { WaitingNote } from "../setups/WaitingNote";
 import { cx } from "../util";
 import { BraveBluetoothNotice, BridgeUpdateNotice, ConnectFailureNotice } from "./ConnectHelp";
 import { Glyph } from "./Earbuds";
@@ -308,6 +309,7 @@ export function ConnectPanel() {
           <p className="studio-lead">{t("connect.subtitle")}</p>
 
           <GoalNote />
+          <WaitingNote />
 
           <div className="studio-actions">
             {route === "get-bluefy" ? (
