@@ -1,8 +1,8 @@
-import { useEffect, useRef } from "react";
 import { ListRow } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { routeFor, type MacEarbuds } from "./macRoute";
+import { Question } from "./Question";
 
 const ANSWERS: ReadonlyArray<{ earbuds: MacEarbuds; label: MessageKey }> = [
   { earbuds: "pro", label: "connect2.macPro" },
@@ -15,14 +15,8 @@ const ANSWERS: ReadonlyArray<{ earbuds: MacEarbuds; label: MessageKey }> = [
 export function MacQuestion({ onAnswer }: { onAnswer(): void }) {
   const { connect } = useSession();
   const { t } = useI18n();
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   return (
-    <section className="studio-question">
-      <h2 ref={heading} tabIndex={-1}>
-        {t("connect2.macAskTitle")}
-      </h2>
-      <p>{t("connect2.macAskBody")}</p>
+    <Question title={t("connect2.macAskTitle")} body={t("connect2.macAskBody")}>
       <div className="card list-card overflow-hidden">
         {ANSWERS.map(({ earbuds, label }) => (
           <ListRow
@@ -35,6 +29,6 @@ export function MacQuestion({ onAnswer }: { onAnswer(): void }) {
           />
         ))}
       </div>
-    </section>
+    </Question>
   );
 }

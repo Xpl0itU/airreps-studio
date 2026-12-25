@@ -15,6 +15,7 @@ import { CopyableValue } from "../connect/BridgeSteps";
 import { ConnectProgress } from "../connect/ConnectProgress";
 import { BLUEFY_APP_STORE, STUDIO_URL } from "../connect/links";
 import { MacQuestion } from "../connect/MacQuestion";
+import { Question } from "../connect/Question";
 import { readMacRoute } from "../connect/macRoute";
 import { mainRoute, type MainRoute } from "../connect/mainRoute";
 import { defaultBleScan } from "../connect/useConnection";
@@ -176,8 +177,7 @@ function BridgeChoice() {
   const pairs = bridgePairs(bridgeDevices);
   if (pairs.length < 2) return null;
   return (
-    <section className="studio-question" aria-labelledby="bridge-choice">
-      <h2 id="bridge-choice">{t("connect.chooseBridgeTitle")}</h2>
+    <Question title={t("connect.chooseBridgeTitle")}>
       <div className="studio-help-ways">
         {pairs.map(({ name, entries: [first] }) => (
           <Button
@@ -192,7 +192,7 @@ function BridgeChoice() {
           </Button>
         ))}
       </div>
-    </section>
+    </Question>
   );
 }
 

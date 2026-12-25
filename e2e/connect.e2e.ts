@@ -116,6 +116,8 @@ describe("the step-by-step help", () => {
     });
     await page.getByRole("button", { name: "Show TigerBuilder only" }).first().click();
     await heading(page, "These earbuds most likely can’t work with Studio").waitFor();
+    // The verdict stands alone, without what this one try said.
+    expect(await page.getByText("Earbuds not in the list?").count()).toBe(0);
     await press(page, "Keep trying");
     expect(await page.getByText(/^Step \d of \d$/).isVisible()).toBe(true);
     await close();
@@ -138,6 +140,21 @@ describe("a Mac with the Bridge", () => {
     await connected(page);
     expect(await fake.opens(page)).toBe(opens + 1);
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("asks which earbuds are meant when there are two pairs", async () => {
+    const { page, close } = await openStudio(
+      withBluetooth({ device: "mac", bridge: true, twoPairs: true, localAccess: "granted" }),
+    );
+    await page.getByText("Ready. The Bridge is running on this Mac.").waitFor();
+    await press(page, "Connect earbuds");
+    const question = heading(page, "Which earbuds do you want to connect?");
+    await question.waitFor();
+    expect(await question.evaluate((el) => el === document.activeElement)).toBe(true);
+    expect(await fake.opens(page)).toBe(0);
+    await press(page, "Office earbuds");
+    await connected(page);
     await close();
   });
 

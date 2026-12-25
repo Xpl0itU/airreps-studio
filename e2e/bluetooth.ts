@@ -27,6 +27,8 @@ export interface FakeBluetooth {
   gatt?: "answers" | "refuses" | "hangs";
   /** Mac: whether the AirReps Bridge runs, and what the browser says about reaching it. */
   bridge?: boolean;
+  /** Other earbuds are connected to the Mac as well. */
+  twoPairs?: boolean;
   localAccess?: "granted" | "denied" | "prompt";
 }
 
@@ -206,10 +208,9 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
   });
 
   // A Mac lists one pair as two channels, and the first one is not the control channel.
-  const CHANNELS = [
-    { id: "rfcomm:earbuds:1:airoha", channel: 1 },
-    { id: "rfcomm:earbuds:3:airoha", channel: 3 },
-  ].map((c) => ({ ...c, name: "Earbuds", mode: "rfcomm", protocol: "airoha", address: "earbuds", detail: "", connected: true }));
+  const channel = (pair: string, n: number) =>
+    ({ id: `rfcomm:${pair}:${n}:airoha`, name: pair, address: pair, channel: n, mode: "rfcomm", protocol: "airoha", detail: "", connected: true });
+  const CHANNELS = [channel("Earbuds", 1), channel("Earbuds", 3), ...(o.twoPairs ? [channel("Office earbuds", 3)] : [])];
   const Native = window.WebSocket;
   class Bridge extends EventTarget {
     static readonly OPEN = 1;
@@ -240,9 +241,9 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
       if (m.type === "list") say(JSON.stringify({ type: "devices", version: "9.0.0", devices: CHANNELS }));
       if (m.type !== "open") return;
       state.opens++;
-      const channel = CHANNELS.find((c) => c.id === m.id)!;
-      if (channel.channel === 1) say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
-      else say(JSON.stringify({ ...channel, type: "opened" }));
+      const picked = CHANNELS.find((c) => c.id === m.id)!;
+      if (picked.channel === 1) say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
+      else say(JSON.stringify({ ...picked, type: "opened" }));
     }
     close() {
       this.readyState = 3;
