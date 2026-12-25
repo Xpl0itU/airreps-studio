@@ -55,6 +55,8 @@ export interface FakeBluetooth {
    * `exposeFunction()`, that gets a command and returns what the earbuds send back.
    */
   earbuds?: string;
+  /** That function answers every command, also those the stand-in has an answer for. */
+  wholePair?: boolean;
   /** The link breaks at this write, counted from opening the port. */
   dropAt?: number;
   /** What the earbuds do with a Bluetooth LE connection. */
@@ -162,7 +164,7 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
           }
           if (o.silent) return;
           const say = (r: Uint8Array) => this.readable && this.controller?.enqueue(r);
-          const r = reply(d);
+          const r = o.wholePair ? null : reply(d);
           if (r) setTimeout(() => say(r), 5);
           else if (o.earbuds) void ask(o.earbuds, d).then((all) => all.forEach((bytes) => say(new Uint8Array(bytes))));
         },

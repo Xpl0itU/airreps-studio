@@ -11,12 +11,14 @@ export function readStore(key: string): string | null {
   }
 }
 
-export function writeStore(key: string, value: string): void {
+/** False when it is not there afterwards: the storage is blocked or full. */
+export function writeStore(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    // ignore
+    // What is there says it all.
   }
+  return readStore(key) === value;
 }
 
 export function clamp(v: number, min: number, max: number): number {

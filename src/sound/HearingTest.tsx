@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Ear, Play, RotateCcw } from "lucide-react";
 import { MiniCurve } from "../components/EqGraph";
 import { Button, ProgressBar, RangeSlider, Switch } from "../components/ui";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { TonePlayer, audioSupported } from "../lib/listeningAudio";
 import { createDefaultBands } from "../lib/peq";
 import {
@@ -26,6 +26,11 @@ const SAMPLE_LEVEL_DB = -25;
 const ANSWER_UNLOCK_MS = 400;
 
 type Phase = "idle" | "volume" | "test";
+
+const NOT_KEPT = {
+  unnamed: "sound.hearing.notKept",
+  refused: "sound.hearing.notStored",
+} as const satisfies Record<NonNullable<Tuning["notKept"]>, MessageKey>;
 
 /**
  * "Tune to my hearing": a short listening test whose result is a gentle boost on top of any
@@ -216,7 +221,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
       <p className="text-[14px] leading-relaxed text-ink-2">{t("sound.hearing.intro")}</p>
       {!supported && <p className="notice notice-warn mt-4">{t("sound.errNoAudio")}</p>}
       {tuning === null && <p className="notice notice-info mt-4">{t("sound.hearing.connectFirst")}</p>}
-      {tuning && !tuning.kept && <p className="notice notice-info mt-4">{t("sound.hearing.notKept")}</p>}
+      {tuning?.notKept && <p className="notice notice-info mt-4">{t(NOT_KEPT[tuning.notKept])}</p>}
       {noResult && (
         <p className="notice notice-warn mt-4" role="status">
           {t("sound.hearing.noResult")}
@@ -238,7 +243,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
             <Switch
               label={t("sound.hearing.use")}
               checked={result.enabled}
-              onChange={(enabled) => tuning.set({ ...result, enabled })}
+              onChange={(enabled) => tuning.adjust({ enabled })}
             />
           </div>
           <div className="mt-2 flex min-h-11 items-center gap-3 text-[13.5px]">
@@ -254,7 +259,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
               onChange={(v) => setShownAmount(v / 100)}
               onCommit={(v) => {
                 setShownAmount(null);
-                tuning.set({ ...result, amount: v / 100 });
+                tuning.adjust({ amount: v / 100 });
               }}
             />
             <span className="w-11 flex-none text-end font-mono tabular-nums">{Math.round(amount * 100)}%</span>

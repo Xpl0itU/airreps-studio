@@ -47,11 +47,20 @@ export async function bluetrumSession() {
   return { buds, session: { id: nextId++, kind: "demo", chipset: "bluetrum", bt, info, settings } as BluetrumSession };
 }
 
+/** What a test's `localStorage` holds. With `refuses` it takes nothing more, as when it is full. */
+export type FakeStorage = Map<string, string> & { refuses: boolean };
+
 /** A `localStorage` for one test; returns what is in it. */
-export function fakeStorage(stub: (name: string, value: unknown) => void): Map<string, string> {
-  const kept = new Map<string, string>();
+export function fakeStorage(stub: (name: string, value: unknown) => void): FakeStorage {
+  const kept = Object.assign(new Map<string, string>(), { refuses: false });
   stub("window", {
-    localStorage: { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) },
+    localStorage: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        if (kept.refuses) throw new DOMException("The quota has been exceeded.", "QuotaExceededError");
+        kept.set(k, v);
+      },
+    },
   });
   return kept;
 }

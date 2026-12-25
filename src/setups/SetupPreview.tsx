@@ -9,6 +9,7 @@ import { useReconnectLine } from "../connect/useReconnectLine";
 import { useI18n } from "../i18n";
 import { textOf } from "../lib/say";
 import { useSession } from "../session";
+import { refusedToast } from "../sound/refused";
 import { copyLink } from "../sound/share";
 import { ChangeText } from "./ChangeText";
 import { encodeSetup, type NamedValues } from "./code";
@@ -49,11 +50,11 @@ function KeepButton({ setup }: { setup: NamedValues }) {
     );
   }
   const keep = () => {
-    const name = keepSetup({ ...setup, shared: true });
+    const { name, problem } = keepSetup({ ...setup, shared: true });
     if (name) {
       setKept(name);
       holdLink(null);
-    } else toast({ tone: "warning", title: t("setups.full", { max: MAX_MY_SETUPS }) });
+    } else toast(problem === "full" ? { tone: "warning", title: t("setups.full", { max: MAX_MY_SETUPS }) } : refusedToast(t));
   };
   return (
     <Button icon={BookmarkPlus} className="btn-wrap !min-h-11 w-full" onClick={keep}>
@@ -252,6 +253,7 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
   const mine = mySetups.use();
   const [off, setOff] = useState<ReadonlySet<SettingId>>(new Set());
   const [keeping, setKeeping] = useState(true);
+  const [notKept, setNotKept] = useState(false);
   const { name, values } = setup;
   if (!values) return null;
   const { changes, same, leftOut } = plan(values);
@@ -289,7 +291,9 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
   const write = () => {
     if (!earbuds) return;
     const kept = offerUsual && keeping ? keepSetup({ name: t("setups.defaultName"), values: usual }) : null;
-    void apply(earbuds, name, picked, kept);
+    // Going on without that way back is up to the owner.
+    if (kept?.problem) return setNotKept(true);
+    void apply(earbuds, name, picked, kept?.name);
   };
   return (
     <div className="flex min-h-full flex-col">
@@ -311,7 +315,10 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
             type="checkbox"
             className="mt-px size-[18px] flex-none accent-coral"
             checked={keeping}
-            onChange={() => setKeeping(!keeping)}
+            onChange={() => {
+              setKeeping(!keeping);
+              setNotKept(false);
+            }}
           />
           <span className="min-w-0 flex-1">
             <span className="block text-[14.5px] leading-tight font-medium">{t("setups.usual")}</span>
@@ -332,6 +339,11 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
       {leftOut.length > 0 && <LeftOutPart leftOut={leftOut} />}
       <div className="h-5" />
       <SheetFooter>
+        {offerUsual && notKept && (
+          <p role="alert" className="notice notice-warn mb-3">
+            {t("setups.usualRefused", { option: t("setups.usual") })}
+          </p>
+        )}
         {changes.length > 0 && <p className="mb-3 text-[13px] leading-snug text-ink-3">{t("setups.applyHint")}</p>}
         <div className="grid gap-2">
           {changes.length > 0 ? (

@@ -1,9 +1,8 @@
 /** "My setups": how the owner's earbuds were set at some point, in this browser only. */
 import { cleanSoundName } from "../lib/eqShare";
-import { freeName, newId, removeEntry } from "../sound/library";
+import { freeName, newId, removeEntry, type Kept } from "../sound/library";
 import { asRecord, parseJson } from "../sound/storedBands";
-import { createStore } from "../sound/store";
-import { readStore, writeStore } from "../util";
+import { createKeptStore } from "../sound/store";
 import { readValues, type NamedValues } from "./code";
 import type { Values } from "./settings";
 
@@ -39,22 +38,18 @@ export function readMySetups(text: string | null): MySetup[] {
     .slice(0, MAX_MY_SETUPS);
 }
 
-export const mySetups = createStore<MySetup[]>(
-  () => readMySetups(readStore(KEY)),
-  (all) => writeStore(KEY, JSON.stringify(all)),
-);
+export const mySetups = createKeptStore(KEY, readMySetups);
 
-/** Newest first. Returns the name it is kept under, or null when the list is full. */
-export function keepSetup({ name, ...setup }: Omit<MySetup, "id">): string | null {
+/** Newest first. */
+export function keepSetup({ name, ...setup }: Omit<MySetup, "id">): Kept {
   const all = mySetups.get();
-  if (all.length >= MAX_MY_SETUPS) return null;
+  if (all.length >= MAX_MY_SETUPS) return { problem: "full" };
   const free = freeName(name, all);
-  mySetups.set([{ id: newId(), name: free, ...setup }, ...all]);
-  return free;
+  return mySetups.set([{ id: newId(), name: free, ...setup }, ...all]) ? { name: free } : { problem: "refused" };
 }
 
-export function renameSetup(id: string, name: string): void {
-  if (name) mySetups.set(mySetups.get().map((s) => (s.id === id ? { ...s, name } : s)));
-}
+/** False when the browser did not store it. */
+export const renameSetup = (id: string, name: string): boolean =>
+  !name || mySetups.set(mySetups.get().map((s) => (s.id === id ? { ...s, name } : s)));
 
 export const removeSetup = (id: string) => removeEntry(mySetups, id, MAX_MY_SETUPS);

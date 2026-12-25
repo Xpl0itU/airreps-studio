@@ -12,10 +12,13 @@ function where({ step, percent, bud, side }: RunProgress): string {
   return [`${nameOf(step)} at ${Math.round(percent)} %`, side ?? (bud && `earbud ${bud}`)].filter(Boolean).join(", ");
 }
 
+/** Tells one file from another. Twelve digits would look like a Bluetooth address, and be masked. */
+const fingerprint = (sha256: string) => sha256.slice(0, 16);
+
 function begun({ family, build, device, link, otherSideDone }: FlashRun): string {
   return [
     `${family} via ${link.kind}`,
-    `${build.entryId ?? "a file of one's own"} (${build.sha256.slice(0, 12)})`,
+    `${build.entryId ?? "a file of one's own"} (${fingerprint(build.sha256)})`,
     `from ${device.versionBefore ?? "an unknown version"}`,
     otherSideDone && `${otherSideDone} is done already`,
   ]

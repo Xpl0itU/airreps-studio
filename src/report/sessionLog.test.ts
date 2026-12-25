@@ -306,6 +306,15 @@ describe("SessionLog identity-frame classification", () => {
     expect(log.knownIdentifiers().serials).toHaveLength(6);
   });
 
+  it("learns a name however short it is, and a serial only from four characters on", () => {
+    const log = new SessionLog();
+    log.packet(race("tx", buildWriteNvkeyFrame(0xf203, ascii("李娜"))));
+    log.packet({ ts: 1, dir: "rx", cmd: 0x4154, hex: toHex(ascii("CA=B")), proto: "hr" });
+    log.packet({ ts: 1, dir: "rx", cmd: 0x4154, hex: toHex(ascii("CA=")), proto: "hr" });
+    log.packet({ ts: 1, dir: "rx", cmd: 0x4154, hex: toHex(ascii("SNR=12")), proto: "hr" });
+    expect(log.knownIdentifiers()).toEqual({ addresses: [], serials: [], names: ["李娜", "B"] });
+  });
+
   it("keeps learned values from crowding out the ones the session reported", () => {
     const log = new SessionLog();
     for (let i = 0; i < 200; i++) {

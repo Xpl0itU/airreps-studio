@@ -78,6 +78,9 @@ export const SOUND_EN = {
   "sound.keptOpen": "Show in My sounds",
   "sound.libraryFull": "My sounds is full",
   "sound.libraryFullBody": "There is room for 50 sounds. Delete one you no longer need.",
+  "sound.refused": "Your browser did not save it",
+  "sound.refusedBody":
+    "Its storage may be full, or it does not let this page store anything. Check your browser’s settings for this page, then try again.",
   "sound.bandGain": "Gain at {hz} Hz",
   "sound.bandHint": "Tap a band to select it, then move it.",
   "sound.bandTitle": "Band {n}",
@@ -338,6 +341,7 @@ export const SOUND_EN = {
     "You hear quiet beeps in each ear. Studio then lifts the tones you hear a little less, on top of any sound you pick.",
   "sound.hearing.connectFirst": "Connect your earbuds first. The result belongs to the pair you hear it with.",
   "sound.hearing.notKept": "These earbuds have no address or serial number Studio can use, so the result lasts until you disconnect.",
+  "sound.hearing.notStored": "Your browser did not save the result, so it lasts until you close this page.",
   "sound.hearing.start": "Start the test",
   "sound.hearing.again": "Test again",
   "sound.hearing.volumeTitle": "Set the volume first",

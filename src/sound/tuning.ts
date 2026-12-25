@@ -3,44 +3,56 @@ import { stableDeviceKey } from "../lib/deviceKey";
 import type { EqBand } from "../lib/peq";
 import { applyTuningLayer, parseStoredTuning, tuningStorageKey, type StoredTuning } from "../lib/personalTuning";
 import { useSession, type Session } from "../session";
-import { readStore, writeStore } from "../util";
-import { createStore } from "./store";
+import { createKeptStore, createStore, type KeptStore } from "./store";
 
 /** Results of "Tune to my hearing" by pair. Without an address or serial: for this connection. */
-const results = new Map<string, StoredTuning | null>();
-const version = createStore(() => 0);
+const results = new Map<string, KeptStore<StoredTuning | null>>();
+const nobody = createStore<StoredTuning | null>(() => null);
 
 const scopeOf = (s: Session) => stableDeviceKey(s) ?? `session-${s.id}`;
+
+export function resultFor(scope: string): KeptStore<StoredTuning | null> {
+  const result = results.get(scope) ?? createKeptStore(tuningStorageKey(scope), parseStoredTuning);
+  results.set(scope, result);
+  return result;
+}
 
 export interface Tuning {
   result: StoredTuning | null;
   set(next: StoredTuning): void;
-  /** Kept in this browser for this pair, or only until it disconnects. */
-  kept: boolean;
+  /** Changes how the result is used, and nothing of what was heard. */
+  adjust(use: Partial<Pick<StoredTuning, "enabled" | "amount">>): void;
+  /** Why the result does not last: the pair has nothing to know it by, or the browser stores nothing. */
+  notKept: "unnamed" | "refused" | null;
   /** Changes with the pair, so a running test never saves its result for another one. */
   scope: string;
+  /** Grows with every change another tab makes. */
+  changedElsewhere: number;
 }
 
 /** Null without earbuds: the result belongs to the pair it was heard with. */
 export function useTuning(): Tuning | null {
   const { session } = useSession();
-  const seen = version.use();
+  const scope = session && scopeOf(session);
+  const lasts = session !== null && stableDeviceKey(session) !== null;
+  const kept = scope === null ? null : resultFor(scope);
+  const result = (kept ?? nobody).use();
+  const changedElsewhere = kept?.changedElsewhere() ?? 0;
   return useMemo(() => {
-    if (!session) return null;
-    const scope = scopeOf(session);
-    const kept = stableDeviceKey(session) !== null;
-    if (!results.has(scope)) results.set(scope, kept ? parseStoredTuning(readStore(tuningStorageKey(scope))) : null);
+    if (scope === null || !kept) return null;
+    const set = (next: StoredTuning) => void ((lasts && kept.set(next)) || kept.hold(next));
     return {
-      result: results.get(scope) ?? null,
-      kept,
+      result,
+      notKept: !lasts ? "unnamed" : kept.isHeld() ? "refused" : null,
       scope,
-      set(next) {
-        results.set(scope, next);
-        if (kept) writeStore(tuningStorageKey(scope), JSON.stringify(next));
-        version.set(version.get() + 1);
+      changedElsewhere,
+      set,
+      adjust(use) {
+        const now = kept.get();
+        if (now) set({ ...now, ...use });
       },
     };
-  }, [session && scopeOf(session), seen]);
+  }, [scope, kept, result, changedElsewhere]);
 }
 
 /** The result added to a curve, when it is switched on. */

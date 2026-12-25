@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildRaceFrame, buildReadNvkeyFrame, buildWriteNvkeyFrame, RACE_CMD, RACE_TYPE_RESPONSE, toHex } from "../lib/race";
+import { logRun } from "../firmware/runLog";
+import type { FlashRun } from "../firmware/run";
 import type { Session } from "../session";
 import {
   collectDiagnostics,
@@ -11,7 +13,7 @@ import {
 } from "./diagnostics";
 import { sessionIdentifiers } from "./identifiers";
 import { REPORT_LIMITS, REPORT_SCHEMA, validateReportPayload } from "./schema";
-import { SessionLog } from "./sessionLog";
+import { reportLog, SessionLog } from "./sessionLog";
 
 const NOW = 1_800_000_000_000;
 const ascii = (s: string) => new TextEncoder().encode(s);
@@ -564,6 +566,46 @@ describe("collectDiagnostics log and redaction", () => {
     };
     expect(validateReportPayload(payload).ok).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(payload)).length).toBeLessThan(REPORT_LIMITS.jsonMaxBytes);
+  });
+});
+
+describe("collectDiagnostics: a name of one or two characters", () => {
+  // Learned from the frame that writes it, and from what the earbuds report.
+  it.each(["李娜", "Bo", "娜"])("%s is masked in the warning that quotes it", (name) => {
+    for (const session of [null, yfySession({ info: { ...yfySession().info, bluetoothName: name } })]) {
+      const log = new SessionLog();
+      if (!session) log.packet({ ts: NOW, dir: "tx", cmd: 0, hex: hexOf(`AT+CA=${name}\r\n`), proto: "hr" });
+      log.event("toast.warning", `No answer yet: Connect again to see if “${name}” was saved.`, NOW);
+      const { diagnostics } = collectDiagnostics(input({ log, session }));
+      expect(diagnostics.log.at(-1)?.text).toBe(
+        `No answer yet: Connect again to see if “[custom name, ${name.length} chars]” was saved.`,
+      );
+      expect(JSON.stringify(diagnostics)).not.toContain(name);
+    }
+  });
+});
+
+describe("collectDiagnostics: which file an update wrote", () => {
+  it("tells by its fingerprint, which is no identifier", () => {
+    const run = (id: number, entryId: string | null, sha256: string) =>
+      ({
+        id,
+        family: "yfy",
+        phase: "writing",
+        build: { entryId, sha256, name: "Maria's build.bin" },
+        device: { versionBefore: "1.8" },
+        link: { kind: "webserial" },
+      }) as unknown as FlashRun;
+    reportLog.clear();
+    logRun(null, run(1, null, `dbd16c03db6e4a71${"5".repeat(48)}`));
+    logRun(null, run(2, "s865-ultra", `9aabbccddee4f012${"5".repeat(48)}`));
+    const { diagnostics } = collectDiagnostics(input({ log: reportLog, now: Date.now() }));
+    reportLog.clear();
+    expect(diagnostics.log.map((e) => e.text)).toEqual([
+      "yfy via webserial, a file of one's own (dbd16c03db6e4a71), from 1.8",
+      "yfy via webserial, s865-ultra (9aabbccddee4f012), from 1.8",
+    ]);
+    expect(diagnostics.redaction.masked).toBe(0);
   });
 });
 

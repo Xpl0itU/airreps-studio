@@ -88,6 +88,8 @@ export const SETUPS_EN = {
   "setups.leftByHelp": "This setup does not use them, so they go back to how they were before.",
   "setups.usual": "Save my settings first",
   "setups.usualHelp": "As “{name}” in My setups. With it you can go back later, also on another day.",
+  "setups.usualRefused":
+    "Your settings could not be saved, so nothing was changed. The storage of your browser may be full, or it does not let this page store anything. To go on without saving them, untick “{option}”.",
   "setups.usualKept": "“{name}” in My setups has your settings from before.",
   "setups.noUndo": "Can't be undone: the earbuds never say what it is set to.",
   "setups.nothingToDo": "Your earbuds are already set like this.",

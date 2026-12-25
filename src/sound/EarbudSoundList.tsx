@@ -6,13 +6,14 @@ import { useI18n, type MessageKey } from "../i18n";
 import { padBandsToTen, type EqBand } from "../lib/peq";
 import type { StoredCurve } from "../lib/peqDecode";
 import { fitBands } from "../lib/peqFit";
-import type { YfySession } from "../session";
+import { useSession, type YfySession } from "../session";
 import { cx } from "../util";
 import { NameDialog } from "./dialogs";
 import { loadSound } from "./draft";
 import { buildOn, type EarbudSound } from "./earbudSounds";
 import { SLOTS, rememberSlot, type PairMemory, type Slot } from "./pairMemory";
 import { soundPicture } from "./playing";
+import { refusedToast } from "./refused";
 import { forgetLostSlots, lostSlots } from "./send";
 import { soundTitle } from "./titles";
 import type { Sound } from "./useSound";
@@ -45,6 +46,7 @@ const SIDE_NOTE = {
 /** Slots 1 to 4 and the maker's own sounds, with the one that plays marked. */
 export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; session: YfySession; onOpened: () => void }) {
   const { t } = useI18n();
+  const { toast } = useSession();
   const { sounds, memory, playing, choosing, choose } = sound;
   const [naming, setNaming] = useState<Slot | null>(null);
   const heading = (
@@ -180,7 +182,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
         onClose={() => setNaming(null)}
         onDone={(name) => {
           const kept = naming && memory.slots[naming];
-          if (kept) rememberSlot(session, naming, { ...kept, name });
+          if (kept && !rememberSlot(session, naming, { ...kept, name })) toast(refusedToast(t));
         }}
       />
     </>
