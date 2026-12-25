@@ -542,6 +542,9 @@ pub fn semantic_check(
             .keys()
             .map(|a| format!("0x{a:x}"))
             .collect();
+        for a in model.by_site.keys() {
+            items.push(format!("site:0x{a:08x}"));
+        }
         if model.indirect.is_some() {
             items.push("indirect".to_string());
         }

@@ -158,7 +158,7 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
              zero_ram: bool = False, cap: int = 40000, lo: int = None,
              call_model=None, env_advance=None, callees=None,
              fault_page=None, pokes=None, sp_shift: int = 0,
-             fp_box=None):
+             fp_box=None, entry_apsr=None):
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -168,7 +168,8 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
                                    UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8,
                                    UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
                                    UC_ARM_REG_R12, UC_ARM_REG_SP, UC_ARM_REG_LR,
-                                   UC_ARM_REG_PC, UC_ARM_REG_S0)
+                                   UC_ARM_REG_PC, UC_ARM_REG_S0,
+                                   UC_ARM_REG_APSR)
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     img = IMAGE.read_bytes()
     base, size = IMG_WINDOW
@@ -258,6 +259,10 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     # execution in [lo, addr) is in-function, not a callee.
     span_lo, span_hi = (addr if lo is None else lo), addr + len(code)
     calls = {}
+    # Task GW (M1): the last in-span instruction executed
+    # (the call instruction when the abstraction below
+    # fires) — the per-callsite call_model key source.
+    prev = [None]
     # Task EB: the original's known external call targets
     # (callees) are abstracted even when the address falls
     # inside the run window: a compiled candidate longer
@@ -279,6 +284,7 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
             if it_guard is not None:
                 it_guard(uc, address)
             _arrival.note(address)
+            prev[0] = address
             return
         if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
@@ -292,8 +298,20 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
         # peer that clears a poll flag), identically for original
         # and candidate.
         if call_model:
-            key = address if address in call_model else \
-                ("indirect" if "indirect" in call_model else None)
+            # Task GW (M1): a per-callsite entry ("site:0x…",
+            # keyed by the call instruction) wins over the
+            # per-target entry, which wins over "indirect".
+            # Models without site entries resolve exactly as
+            # before.
+            key = None
+            if prev[0] is not None:
+                skey = f"site:0x{prev[0]:08x}"
+                if skey in call_model:
+                    key = skey
+            if key is None:
+                key = address if address in call_model else \
+                    ("indirect" if "indirect" in call_model
+                     else None)
             if key is not None:
                 vals = call_model[key]
                 n = calls.get(key, 0)
@@ -344,6 +362,17 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
     sp0 = VMA_STACK + 0x8000
     uc.reg_write(UC_ARM_REG_SP, sp0 + sp_shift)
     uc.reg_write(UC_ARM_REG_LR, VMA_SENTINEL | 1)
+    if entry_apsr is not None:
+        # Task FY: declared entry-flag environment. Unicorn's
+        # reset APSR is 0x40000000 (Z=1); a span that consumes
+        # flags before setting them (an IT block / conditional
+        # move after an abstracted call) then reads an entry
+        # environment no caller modelled, while a compiled
+        # candidate's flag behaviour is entry-APSR-invariant
+        # by construction. Callers that opt in run both sides
+        # under the declared entry APSR instead. Default None
+        # leaves every existing caller's environment untouched.
+        uc.reg_write(UC_ARM_REG_APSR, entry_apsr)
     def _snap():
         regs_out = [uc.reg_read(r) for r in reg_ids]
         if fp_box is not None:
@@ -952,15 +981,44 @@ def probe_fn(fn, cases):
         return res, orig, cand_store
     # semantic ladder
     cand = None
+    cand_cname = None
     for cname in ("gcc13", "llvm-et", "gcc15", "clang-sys"):
         if cand_store.get(cname, {}).get("-Os"):
             cand = cand_store[cname]["-Os"]
+            cand_cname = cname
             res["semantic_build"] = f"{cname}@-Os"
             break
     if cand is None:
         res["tier"] = "asm"
         res["tier_detail"] = "no compilable candidate bytes for semantic check"
         return res, orig, cand_store
+    # Task GH: a leaf candidate built by section_bytes extraction
+    # carries NO relocations, so every ext_<addr> call in it keeps
+    # the assembler's placeholder — a branch to the call's own
+    # address — and the candidate loops there forever (all 54 GE
+    # candidate-nontermination records; RESULTS-GH §1). The
+    # section bytes are not evidence for such a candidate: when
+    # the winning object carries undefined symbols, every
+    # VMA-runner run below uses the same object linked at the
+    # real VMA (cprobe.linked_bytes). The pipeline model keeps
+    # the section bytes (its relocation handling is its own),
+    # and a candidate with no undefined symbols is unaffected.
+    vcand = cand
+    gh_linked = False
+    if fn.get("leaf", True):
+        try:
+            cfg_l = cprobe.COMPILERS[cand_cname]
+            obj_l = cprobe.BUILD / f"{symbol}_{cand_cname}_Os.o"
+            if obj_l.exists() and \
+                    cprobe.undefined_symbols(cfg_l, obj_l):
+                vcand = cprobe.linked_bytes(
+                    cfg_l, obj_l, symbol, addr,
+                    f"{symbol}_{cand_cname}")
+                gh_linked = True
+                res["linked_build"] = True
+        except RuntimeError:
+            vcand = cand
+            gh_linked = False
     rv = fn.get("returns_value",
                 RETURNS_VALUE.get(fn["address"], True))
     if fp_declared:
@@ -970,7 +1028,7 @@ def probe_fn(fn, cases):
         # for a record whose whole effect is the float
         # return (the EK artefact-refusal class).
         verdict, detail = semantic_check_vma(
-            orig, cand, addr, cases=cases, returns_value=rv,
+            orig, vcand, addr, cases=cases, returns_value=rv,
             observe_s0=True)
     elif fn.get("leaf", True) and rv:
         verdict, detail = pipeline.semantic_check(orig, cand, addr, cases=cases)
@@ -984,7 +1042,7 @@ def probe_fn(fn, cases):
             # pool target outside the span; VMA re-runs PASS).
             # The VMA runner executes at the true address with the
             # full image mapped, so its verdict decides here.
-            v2, d2 = semantic_check_vma(orig, cand, addr, cases=cases,
+            v2, d2 = semantic_check_vma(orig, vcand, addr, cases=cases,
                                         returns_value=rv)
             detail += (f" | pool-outside-span: pipeline model "
                        f"relocation limit — VMA-runner verdict: "
@@ -1010,7 +1068,7 @@ def probe_fn(fn, cases):
             _m = _re.search(r"case \d+: r(\d+) differs", detail)
             if _m and int(_m.group(1)) in (1, 2, 3, 12):
                 v2, d2 = semantic_check_vma(
-                    orig, cand, addr, cases=cases, returns_value=rv)
+                    orig, vcand, addr, cases=cases, returns_value=rv)
                 detail += (f" | clobbered-register first-diff "
                            f"(r{_m.group(1)}): pipeline model "
                            f"all-register compare limit — "
@@ -1021,7 +1079,7 @@ def probe_fn(fn, cases):
             # The pipeline model faults on inputs whose pointer
             # chains leave its fixed regions; the VMA runner's
             # pre-mapped windows complete those cases. Retry.
-            v2, d2 = semantic_check_vma(orig, cand, addr, cases=cases,
+            v2, d2 = semantic_check_vma(orig, vcand, addr, cases=cases,
                                         returns_value=rv)
             detail += f" | VMA-runner retry: {v2}: {d2}"
             if v2 == "PASS":
@@ -1029,8 +1087,14 @@ def probe_fn(fn, cases):
             elif v2 == "FAIL":
                 verdict, detail = "FAIL", detail
     else:
-        verdict, detail = semantic_check_vma(orig, cand, addr, cases=cases,
+        verdict, detail = semantic_check_vma(orig, vcand, addr, cases=cases,
                                              returns_value=rv)
+    if gh_linked:
+        detail += (" | VMA-runner candidate built linked at "
+                   "the real VMA (Task GH: the leaf "
+                   "section_bytes build leaves ext_ "
+                   "relocations as branch-to-self "
+                   "placeholders — RESULTS-GH §1)")
     res["semantic"] = verdict
     res["semantic_detail"] = detail
     if fn["address"] == "0x081e64c0" and verdict != "PASS":

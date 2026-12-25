@@ -47,8 +47,8 @@ use unicorn_engine::{RegisterARM, Unicorn};
 
 use crate::mt::{seeded_page, seeded_window, PyRandom};
 use crate::runner::{
-    stub_page, CallModel, CallSpec, FLASH_OF_RAW0, IMG_WINDOW, PAGE,
-    RAM_WINDOWS, REG_IDS, VMA_SCRATCH, VMA_SENTINEL, VMA_STACK,
+    stub_page, CallKey, CallModel, CallSpec, FLASH_OF_RAW0, IMG_WINDOW,
+    PAGE, RAM_WINDOWS, REG_IDS, VMA_SCRATCH, VMA_SENTINEL, VMA_STACK,
 };
 
 /// Seeded-window fills. GN lever 3, measured verdict: the
@@ -133,7 +133,10 @@ struct CCtx {
     span_lo: u32,
     span_hi: u32,
     call_model: Option<CallModel>,
-    calls: HashMap<Option<u32>, u32>,
+    calls: HashMap<CallKey, u32>,
+    /// Last in-span address executed (the call instruction
+    /// when the abstraction fires) — Task GW (M1) site key.
+    prev: Option<u32>,
     hits: HashSet<u32>,
     out_trace: Vec<(u32, u32, u32, u32)>, // (addr, LR, PC after, SP)
     case: u32,
@@ -258,6 +261,7 @@ fn build_cov_pool(image: &[u8], tag: u64) -> Option<CovPool> {
         span_hi: 0,
         call_model: None,
         calls: HashMap::new(),
+        prev: None,
         hits: HashSet::new(),
         out_trace: Vec::new(),
         case: 0,
@@ -308,6 +312,7 @@ impl CovPool {
             d.span_hi = addr + code.len() as u32;
             d.call_model = opts.call_model.clone();
             d.calls.clear();
+            d.prev = None;
             d.hits.clear();
             d.out_trace.clear();
             d.case = case.seed;
@@ -554,7 +559,9 @@ fn install_cov_code_hook(uc: &mut Unicorn<CCtx>) {
         {
             let d = uc.get_data();
             if d.span_lo <= address && address < d.span_hi {
-                uc.get_data_mut().hits.insert(address);
+                let d = uc.get_data_mut();
+                d.hits.insert(address);
+                d.prev = Some(address);
                 return;
             }
         }
@@ -565,14 +572,23 @@ fn install_cov_code_hook(uc: &mut Unicorn<CCtx>) {
         {
             let d = uc.get_data_mut();
             if let Some(model) = &d.call_model {
-                let (key, vals) = if let Some(v) = model.by_addr.get(&address) {
-                    (Some(address), Some(v))
-                } else if let Some(v) = &model.indirect {
-                    (None, Some(v))
-                } else {
-                    (None, None)
-                };
-                if let Some(vals) = vals {
+                // Task GW (M1): per-callsite entry (prev)
+                // wins over the per-target entry, as in
+                // runner.rs.
+                let mut resolved: Option<(CallKey, &Vec<CallSpec>)> = None;
+                if let Some(site) = d.prev {
+                    if let Some(v) = model.by_site.get(&site) {
+                        resolved = Some((CallKey::Site(site), v));
+                    }
+                }
+                if resolved.is_none() {
+                    if let Some(v) = model.by_addr.get(&address) {
+                        resolved = Some((CallKey::Target(address), v));
+                    } else if let Some(v) = &model.indirect {
+                        resolved = Some((CallKey::Indirect, v));
+                    }
+                }
+                if let Some((key, vals)) = resolved {
                     let n = *d.calls.get(&key).unwrap_or(&0);
                     d.calls.insert(key, n + 1);
                     spec_hit = Some(vals[(n as usize).min(vals.len() - 1)].clone());
@@ -651,6 +667,7 @@ fn run_cov_fresh(
         span_hi: addr + code.len() as u32,
         call_model: opts.call_model.clone(),
         calls: HashMap::new(),
+        prev: None,
         hits: HashSet::new(),
         out_trace: Vec::new(),
         case: case.seed,

@@ -109,6 +109,23 @@ SIGNED_W = {"ldrsb": 1, "ldrsh": 2}
 #     assignment keys (pointer overrides, callret buffers,
 #     absolute pokes).
 GI_EXT = False
+# Task GW (M1): per-callsite call_model. When on (a driver
+# opts in; default off — every earlier tranche's behaviour
+# is unchanged), callee-return locations carry their call
+# site: ('r', target, callsite) scalar returns steer
+# through a "site:0x…" call_model entry instead of the
+# per-target entry, and ('R', …) callret-object fields get
+# a return buffer PER (target, callsite) instead of one
+# shared buffer per target, so two callsites of one callee
+# may hold different return values / object fields in one
+# joint case. The runner contract for "site:" keys lives
+# in ae2_probe._run_vma, verify_band._run_cov and the
+# ae2run daemon (site entry wins over target, which wins
+# over "indirect"; models without site entries resolve
+# exactly as before). A draw that would put two different
+# specs on one site key is unsolvable, like the shared-
+# buffer seed conflict it replaces.
+M1 = False
 RAM_RANGES = [(lo, lo + sz) for lo, sz in ae2.RAM_WINDOWS]
 
 
@@ -1483,6 +1500,8 @@ def _operand_form(op, struct, fields):
             return None, ("pg", op[1]), "pointer-global"
         return None, ("g", op[1]), "scalar-global"
     if op[0] == "callret":
+        if M1 and len(op) > 2 and op[2] is not None:
+            return None, ("r", op[1], op[2]), "callee-return"
         return None, ("r", op[1]), "callee-return"
     return None, None, op[0]
 
@@ -1947,8 +1966,19 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
         elif key[0] == "pa":
             regs[key[1]] = 0
         elif key[0] == "r":
-            cm_key = key[1] if key[1] is not None else "indirect"
-            call_model[cm_key] = [val]
+            if M1 and len(key) > 2 and key[2] is not None:
+                # Task GW: steer this callsite's return
+                # only; a conflicting spec for the same
+                # site in one draw is unsolvable.
+                sk = f"site:0x{key[2]:08x}"
+                if sk in call_model and \
+                        call_model[sk] != [val]:
+                    return None, None, None, None
+                call_model[sk] = [val]
+            else:
+                cm_key = key[1] if key[1] is not None \
+                    else "indirect"
+                call_model[cm_key] = [val]
         elif gi and key[0] == "pv":
             base = key[1]
             if base[0] == "pf":
@@ -1958,11 +1988,19 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
             else:
                 regs[base[1]] = val
         elif gi and key[0] == "R":
-            # call_model is keyed by target only, so all
-            # callsites of one target share one return
-            # buffer; a field seeded twice with different
-            # values is an unsolvable draw (sentinel).
-            rk = key[1]
+            # Without M1, call_model is keyed by target
+            # only, so all callsites of one target share
+            # one return buffer; a field seeded twice with
+            # different values is an unsolvable draw
+            # (sentinel). With M1 (Task GW), the buffer is
+            # per (target, callsite) and the model entry
+            # sits under the callsite's "site:" key, so
+            # callsites of one target may hold different
+            # object fields in one draw; the sentinel then
+            # only fires within one callsite's buffer.
+            site = key[2] if M1 else None
+            rk = (key[1], site) if site is not None \
+                else key[1]
             if rk not in rbuf:
                 rbuf[rk] = rbase + len(rbuf) * 0x400
             seeds = extra_pokes.setdefault("__rseed__", {})
@@ -1970,9 +2008,16 @@ def _joint_case(struct, assignments, regs0, img, gi=False):
             if sk in seeds and seeds[sk] != val:
                 return None, None, None, None
             seeds[sk] = val
-            cm_key = key[1] if key[1] is not None \
-                else "indirect"
-            call_model[cm_key] = [rbuf[rk]]
+            if site is not None:
+                sk2 = f"site:0x{site:08x}"
+                if sk2 in call_model and \
+                        call_model[sk2] != [rbuf[rk]]:
+                    return None, None, None, None
+                call_model[sk2] = [rbuf[rk]]
+            else:
+                cm_key = key[1] if key[1] is not None \
+                    else "indirect"
+                call_model[cm_key] = [rbuf[rk]]
         elif gi and key[0] == "poke":
             extra_pokes[key[1]] = \
                 (val & ((1 << (8 * key[2])) - 1)).to_bytes(
@@ -2016,6 +2061,11 @@ def _loc_str(key):
     if key[0] == "pa":
         return f"ptrarg{key[1]}=NULL"
     if key[0] == "r":
+        if len(key) > 2 and key[2] is not None:
+            # Task GW (M1): per-callsite return location.
+            return f"ret{key[1]:#x}@{key[2]:#x}" \
+                if key[1] is not None else \
+                f"ret-ind@{key[2]:#x}"
         return f"ret{key[1]:#x}" if key[1] is not None \
             else "ret-indirect"
     if key[0] == "pv":

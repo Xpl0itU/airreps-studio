@@ -167,6 +167,22 @@ pub enum CallSpec {
 pub struct CallModel {
     pub by_addr: HashMap<u32, Vec<CallSpec>>,
     pub indirect: Option<Vec<CallSpec>>,
+    /// Task GW (M1): per-callsite specs, keyed by the address
+    /// of the call instruction. At an abstracted call a site
+    /// entry for the last in-span instruction executed (the
+    /// call instruction) wins over the per-target entry,
+    /// which wins over the indirect entry. Empty = the
+    /// pre-GW contract, bit-identical.
+    pub by_site: HashMap<u32, Vec<CallSpec>>,
+}
+
+/// Counter key for one resolved call-model entry (Task GW:
+/// site entries count separately from target entries).
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub enum CallKey {
+    Target(u32),
+    Site(u32),
+    Indirect,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -220,7 +236,7 @@ struct Ctx {
     callees: HashSet<u32>,
     it_arms: HashSet<u32>,
     call_model: Option<CallModel>,
-    calls: HashMap<Option<u32>, u32>,
+    calls: HashMap<CallKey, u32>,
     demand: Vec<(u32, u8)>, // (page, kind), first-touch order
     prev: Option<u32>,
     case: u32,
@@ -423,19 +439,32 @@ fn install_vma_hooks(uc: &mut Unicorn<Ctx>, with_env: bool) -> Result<(), RunErr
         if VMA_SENTINEL <= address && address < VMA_SENTINEL + PAGE {
             return;
         }
-        // callee abstraction, with the optional call model
+        // callee abstraction, with the optional call model.
+        // Task GW (M1): a per-callsite entry (keyed by prev,
+        // the last in-span instruction executed — the call
+        // instruction) wins over the per-target entry.
         let mut spec_hit: Option<CallSpec> = None;
         {
             let d = uc.get_data_mut();
             if let Some(model) = &d.call_model {
-                let (key, vals) = if let Some(v) = model.by_addr.get(&address) {
-                    (Some(address), Some(v))
-                } else if let Some(v) = &model.indirect {
-                    (None, Some(v))
-                } else {
-                    (None, None)
+                let mut resolved: Option<(CallKey, &Vec<CallSpec>)> = None;
+                if let Some(site) = d.prev {
+                    if let Some(v) = model.by_site.get(&site) {
+                        resolved = Some((CallKey::Site(site), v));
+                    }
+                }
+                if resolved.is_none() {
+                    if let Some(v) = model.by_addr.get(&address) {
+                        resolved = Some((CallKey::Target(address), v));
+                    } else if let Some(v) = &model.indirect {
+                        resolved = Some((CallKey::Indirect, v));
+                    }
+                }
+                let (key, vals) = match resolved {
+                    Some((k, v)) => (Some(k), Some(v)),
+                    None => (None, None),
                 };
-                if let Some(vals) = vals {
+                if let (Some(key), Some(vals)) = (key, vals) {
                     let n = *d.calls.get(&key).unwrap_or(&0);
                     d.calls.insert(key, n + 1);
                     spec_hit = Some(vals[(n as usize).min(vals.len() - 1)].clone());
@@ -1499,6 +1528,18 @@ fn orig_key(
                 k.push(0xFC);
                 for spec in ind {
                     push_spec(&mut k, spec);
+                }
+            }
+            if !m.by_site.is_empty() {
+                k.push(0xFA);
+                let mut sites: Vec<u32> = m.by_site.keys().cloned().collect();
+                sites.sort_unstable();
+                for s in sites {
+                    k.extend_from_slice(&s.to_le_bytes());
+                    for spec in &m.by_site[&s] {
+                        push_spec(&mut k, spec);
+                    }
+                    k.push(0xFD);
                 }
             }
         }

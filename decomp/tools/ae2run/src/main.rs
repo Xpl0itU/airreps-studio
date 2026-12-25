@@ -102,6 +102,12 @@ fn parse_call_model(v: &Value) -> Option<CallModel> {
             .collect();
         if k == "indirect" {
             m.indirect = Some(specs);
+        } else if let Some(site) = k.strip_prefix("site:") {
+            // Task GW (M1): per-callsite entry, keyed by
+            // the call instruction's address.
+            let addr = u32::from_str_radix(site.trim_start_matches("0x"), 16)
+                .unwrap_or(0);
+            m.by_site.insert(addr, specs);
         } else {
             let addr = u32::from_str_radix(k.trim_start_matches("0x"), 16).unwrap_or(0);
             m.by_addr.insert(addr, specs);

@@ -141,6 +141,9 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
                 uc.mem_write(page, ae2._seeded_page(page, case))
                 uc.mem_write(paddr, data)
     calls = {}
+    # Task GW (M1): last in-span address executed (the
+    # call instruction when the abstraction fires).
+    prev = [None]
 
     def hook(uc, access, address, size, value, _):
         page = address & ~(PAGE - 1)
@@ -172,12 +175,22 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
     def chook(uc, address, size, _):
         if span_lo <= address < span_hi:
             hit.add(address)
+            prev[0] = address
             return
         if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
         if call_model:
-            key = address if address in call_model else \
-                ("indirect" if "indirect" in call_model else None)
+            # Task GW (M1): per-callsite entry wins over
+            # the per-target entry, as in ae2._run_vma.
+            key = None
+            if prev[0] is not None:
+                skey = f"site:0x{prev[0]:08x}"
+                if skey in call_model:
+                    key = skey
+            if key is None:
+                key = address if address in call_model else \
+                    ("indirect" if "indirect" in call_model
+                     else None)
             if key is not None:
                 vals = call_model[key]
                 n = calls.get(key, 0)
