@@ -1,6 +1,6 @@
 /** "My setups": how the owner's earbuds were set at some point, in this browser only. */
 import { cleanSoundName } from "../lib/eqShare";
-import { freeName, newId } from "../sound/library";
+import { freeName, newId, removeEntry } from "../sound/library";
 import { asRecord, parseJson } from "../sound/storedBands";
 import { createStore } from "../sound/store";
 import { readStore, writeStore } from "../util";
@@ -57,13 +57,4 @@ export function renameSetup(id: string, name: string): void {
   if (name) mySetups.set(mySetups.get().map((s) => (s.id === id ? { ...s, name } : s)));
 }
 
-/** Returns what brings it back to the same place. */
-export function removeSetup(id: string): () => void {
-  const all = mySetups.get();
-  const at = all.findIndex((s) => s.id === id);
-  mySetups.set(all.filter((s) => s.id !== id));
-  return () => {
-    const now = mySetups.get();
-    mySetups.set([...now.slice(0, at), all[at], ...now.slice(at)].slice(0, MAX_MY_SETUPS));
-  };
-}
+export const removeSetup = (id: string) => removeEntry(mySetups, id, MAX_MY_SETUPS);
