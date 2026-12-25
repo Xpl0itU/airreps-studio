@@ -18,19 +18,12 @@ const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   personalSound: { title: "setup.cap.personalSound", desc: "setup.cap.personalSoundDesc" },
 };
 
-const IPHONE_FEATURES = [
-  ["controls.personalizedVolume", "device.supports.volumeWhy"],
-  ["device.supports.sleep", "device.supports.sleepWhy"],
-  ["device.supports.tips", "device.supports.tipsWhy"],
-  ["device.supports.hearing", "device.supports.hearingWhy"],
-] as const satisfies ReadonlyArray<readonly [MessageKey, MessageKey]>;
-
 export function SupportsPage({ session }: { session: Session }) {
   const { setTab, fotaLock } = useSession();
   const { t } = useI18n();
   const items = capabilitiesForSession(session);
   const missing = items.filter((i) => !i.available);
-  const gaps = iphoneGaps(session);
+  const iphone = iphoneGaps(session);
   return (
     <>
       <ListCard>
@@ -61,13 +54,13 @@ export function SupportsPage({ session }: { session: Session }) {
           </ListCard>
         </section>
       )}
-      {gaps && (
+      {iphone && (
         <section>
           <h2 className="text-[15px] font-semibold">{t("device.supports.iphone")}</h2>
-          <p className="mt-1 mb-2.5 max-w-[62ch] text-[13.5px] leading-relaxed text-ink-2">{t(gaps)}</p>
+          <p className="mt-1 mb-2.5 max-w-[62ch] text-[13.5px] leading-relaxed text-ink-2">{t(iphone.about)}</p>
           <ListCard>
-            {IPHONE_FEATURES.map(([title, why]) => (
-              <ListRow key={title} icon={Minus} title={<span className="text-ink-2">{t(title)}</span>} sub={t(why)} />
+            {iphone.gaps.map(({ title, why }) => (
+              <ListRow key={title} icon={Minus} title={<span className="text-ink-2">{t(title)}</span>} sub={why && t(why)} />
             ))}
           </ListCard>
         </section>

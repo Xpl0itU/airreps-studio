@@ -28,10 +28,20 @@ describe("the pages in Device", () => {
 });
 
 describe("iPhone features the earbuds don't have", () => {
-  it("are named only for the boards whose firmware was read, and as sure as that is", async () => {
+  it("are named only for the boards they were looked for on, and as sure as that is", async () => {
     const tigerBuilder = async (profile: Parameters<typeof tigerBuilderDemo>[0]) => iphoneGaps((await tigerBuilderDemo(profile)).session);
-    for (const v of ["705.59", "705.59-ultra"] as const) expect(await tigerBuilder(v)).toBe("device.supports.iphoneNone");
-    for (const v of ["865.8", "865.10-ultra"] as const) expect(await tigerBuilder(v)).toBe("device.supports.iphoneLikelyNone");
+    for (const v of ["705.59", "705.59-ultra"] as const) {
+      const known = (await tigerBuilder(v))!;
+      expect(known.about).toBe("device.supports.iphoneNone");
+      expect(known.gaps.every((gap) => gap.why)).toBe(true);
+    }
+    // Only looks the same: no reason was read there. Studio's own fit test is there either way.
+    for (const v of ["865.8", "865.10-ultra"] as const) {
+      const likely = (await tigerBuilder(v))!;
+      expect(likely.about).toBe("device.supports.iphoneLikelyNone");
+      expect(likely.gaps).toHaveLength(4);
+      expect(likely.gaps.flatMap((gap) => gap.why ?? [])).toEqual(["device.supports.tipsOther"]);
+    }
     expect(await tigerBuilder("505.190")).toBeNull();
     for (const chipset of ["huilian", "hr", "bluetrum"] as const) expect(iphoneGaps((await demoSession(chipset)).session)).toBeNull();
   });
