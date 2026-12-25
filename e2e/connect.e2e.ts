@@ -8,11 +8,20 @@ afterAll(stopBrowser);
 
 const press = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).first().click();
 const heading = (page: Page, name: string) => page.getByRole("heading", { name, exact: true });
-const CONNECTED = "Connected to ";
+const PHONE = { width: 390, height: 844, touch: true };
+const start = (page: Page) => page.locator(".studio-start");
+/** Home shows the earbuds instead of the start page. */
+const connected = (page: Page) => start(page).waitFor({ state: "detached", timeout: 30_000 });
+const reconnecting = (page: Page) => page.locator("header").getByText("Reconnecting", { exact: true });
+const disconnect = async (page: Page) => {
+  await press(page, "More");
+  await page.getByRole("menuitem", { name: "Disconnect" }).click();
+  await start(page).waitFor();
+};
 
 describe("the start page", () => {
   it("puts what decides whether connecting works right under the button on a phone", async () => {
-    const { page, errors, close } = await openStudio({ width: 390, height: 844, touch: true, ...withBluetooth({ device: "android" }) });
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android" }) });
     const top = async (locator: ReturnType<Page["locator"]>) => (await locator.boundingBox())!.y;
     const button = await top(page.getByRole("button", { name: "Connect earbuds" }));
     const prep = await top(heading(page, "Before you connect"));
@@ -76,9 +85,7 @@ describe("the step-by-step help", () => {
 
   it("says that Bluefy, not the earbuds, is the problem, and offers another device after two tries", async () => {
     const { page, errors, close } = await openStudio({
-      width: 390,
-      height: 844,
-      touch: true,
+      ...PHONE,
       ...withBluetooth({ device: "iphone", list: "never-opens" }),
     });
     await press(page, "Find my earbuds");
@@ -97,7 +104,7 @@ describe("the step-by-step help", () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows", entry: "spp", silent: true }));
     await press(page, "Connect earbuds");
     await heading(page, "Look for TigerBuilder earbuds only").waitFor({ timeout: 45_000 });
-    await fake.setList(page, "close");
+    await fake.set(page, { list: "close" });
     await page.evaluate(() => {
       // Long enough to have looked at the list.
       const serial = (navigator as unknown as { serial: { requestPort(): Promise<unknown> } }).serial;
@@ -115,12 +122,75 @@ describe("the step-by-step help", () => {
   });
 });
 
+describe("a Mac with the Bridge", () => {
+  it("goes through it when it runs, and on to the other channel when the first one fails", async () => {
+    const { page, errors, close } = await openStudio(withBluetooth({ device: "mac", bridge: true, localAccess: "granted" }));
+    await page.getByText("Ready. The Bridge is running on this Mac.").waitFor();
+    await press(page, "Connect earbuds");
+    await heading(page, "Try the other channel").waitFor();
+    await press(page, "Try the other channel");
+    await connected(page);
+    expect(await fake.lists(page)).toBe(0);
+    // The channel that works comes first from now on.
+    const opens = await fake.opens(page);
+    await disconnect(page);
+    await press(page, "Connect again");
+    await connected(page);
+    expect(await fake.opens(page)).toBe(opens + 1);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("notices when it has been started in the meantime", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "mac", localAccess: "granted" }));
+    await press(page, "Connect earbuds");
+    await press(page, "AirPods Max");
+    await heading(page, "Start the AirReps macOS Bridge").waitFor({ timeout: 15_000 });
+    await fake.set(page, { bridge: true });
+    // Back from Terminal.
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.getByText("The Bridge is running now", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: "Copy command" }).count()).toBe(0);
+    await close();
+  });
+
+  it("says when the browser blocks the way to it", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "mac", bridge: true, localAccess: "denied" }));
+    await press(page, "Connect earbuds");
+    await press(page, "AirPods Max");
+    await page.getByText("Your browser blocks the way to the Bridge", { exact: true }).waitFor({ timeout: 15_000 });
+    expect(await page.getByRole("button", { name: "Copy command" }).count()).toBe(0);
+    await close();
+  });
+});
+
+describe("an iPhone", () => {
+  it("tells a refusal after a cancelled try from silence, and asks what helped in the end", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", gatt: "hangs" }) });
+    await press(page, "Find my earbuds");
+    await page.getByText("Opening the connection", { exact: true }).waitFor();
+    await press(page, "Cancel");
+    await page.getByRole("button", { name: "Find my earbuds" }).waitFor();
+    await fake.set(page, { gatt: "refuses" });
+    await press(page, "Find my earbuds");
+    await page.getByText("Bluefy refused the connection").waitFor();
+    await fake.set(page, { gatt: "answers" });
+    await press(page, "I did that already");
+    await press(page, "Done, connect again");
+    await connected(page);
+    await press(page, "Tell us");
+    await page.getByRole("dialog").waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
 describe("a lost connection", () => {
   it("is not called connected when it drops while the earbuds are read", async () => {
     const { page, errors, close } = await openStudio(withBluetooth({ device: "windows", dropAt: 5 }));
     await press(page, "Connect earbuds");
     await page.getByText("The connection was lost", { exact: true }).waitFor({ timeout: 30_000 });
-    expect(await page.getByText(CONNECTED).count()).toBe(0);
+    expect(await start(page).count()).toBe(1);
     expect(await page.getByText(/did not answer/).filter({ visible: true }).count()).toBe(0);
     expect(errors).toEqual([]);
     await close();
@@ -129,48 +199,82 @@ describe("a lost connection", () => {
   it("comes back by itself, without the device list", async () => {
     const { page, errors, close } = await openStudio(withBluetooth({ device: "windows" }));
     await press(page, "Connect earbuds");
-    await page.getByText(CONNECTED).waitFor({ timeout: 30_000 });
+    await connected(page);
     await fake.drop(page);
-    await page.locator("header").getByText("Reconnecting", { exact: true }).waitFor();
+    await reconnecting(page).waitFor();
     // One drop, one message.
     expect(await page.getByText(/^Connection to .+ lost$/).count()).toBe(1);
-    await page.getByText(/connected again$/).waitFor({ timeout: 30_000 });
-    expect(await page.locator("header").getByText("Reconnecting").count()).toBe(0);
+    await connected(page);
+    expect(await reconnecting(page).count()).toBe(0);
     expect(await fake.lists(page)).toBe(1);
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("brings people back to where they were reading", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android" }) });
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await page.locator(".mobile-tabbar button", { hasText: "Controls" }).click();
+    await page.locator("#panel-controls h2, #panel-controls h3").first().waitFor();
+    await page.evaluate(() => window.scrollTo(0, 400));
+    const place = await page.evaluate(() => window.scrollY);
+    expect(place).toBeGreaterThan(100);
+    await fake.set(page, { here: false });
+    await fake.drop(page);
+    await page.locator("#panel-controls").getByText(/Studio is trying to get back/).waitFor();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await fake.set(page, { here: true });
+    await page.getByText(/connected again$/).waitFor({ timeout: 30_000 });
+    await page.waitForFunction((y) => window.scrollY === y, place);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("says when known earbuds are somewhere else, and gets them back without the list", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await disconnect(page);
+    await fake.set(page, { here: false });
+    await press(page, "Connect again");
+    await page.getByText("Your earbuds are not connected to this device").waitFor();
+    await fake.set(page, { here: true });
+    await press(page, "Connect again");
+    await connected(page);
+    expect(await fake.lists(page)).toBe(1);
     await close();
   });
 
   it("leaves earbuds alone that went somewhere else, and stops when told to", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
     await press(page, "Connect earbuds");
-    await page.getByText(CONNECTED).waitFor({ timeout: 30_000 });
+    await connected(page);
     const opens = await fake.opens(page);
-    await fake.setHere(page, false);
+    await fake.set(page, { here: false });
     await fake.drop(page);
-    await page.locator("header").getByText("Reconnecting", { exact: true }).waitFor();
+    await reconnecting(page).waitFor();
     await page.waitForTimeout(5_000);
     expect(await fake.opens(page)).toBe(opens);
     await page.getByRole("button", { name: "Stop reconnecting" }).click();
-    expect(await page.locator("header").getByText("Reconnecting").count()).toBe(0);
+    expect(await reconnecting(page).count()).toBe(0);
     await close();
   });
 
   it("stays away when the owner disconnected, and one press brings the earbuds back later", async () => {
     const { page, errors, close } = await openStudio(withBluetooth({ device: "windows" }));
     await press(page, "Connect earbuds");
-    await page.getByText(CONNECTED).waitFor({ timeout: 30_000 });
-    await page.getByRole("button", { name: "More", exact: true }).click();
-    await page.getByRole("menuitem", { name: "Disconnect" }).click();
+    await connected(page);
+    await disconnect(page);
     await page.getByRole("button", { name: "Connect again" }).waitFor();
     await page.waitForTimeout(3_000);
-    expect(await page.locator("header").getByText("Reconnecting").count()).toBe(0);
+    expect(await reconnecting(page).count()).toBe(0);
 
     // Another visit: the name is there, and one press is enough.
     await page.reload({ waitUntil: "load" });
     await page.locator(".studio-known").getByText(/AirPods/).waitFor();
     await press(page, "Connect again");
-    await page.getByText(CONNECTED).waitFor({ timeout: 30_000 });
+    await connected(page);
     expect(await fake.lists(page)).toBe(0);
     expect(errors).toEqual([]);
     await close();

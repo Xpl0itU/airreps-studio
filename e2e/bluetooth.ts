@@ -23,6 +23,11 @@ export interface FakeBluetooth {
   silent?: boolean;
   /** The link breaks at this write, counted from opening the port. */
   dropAt?: number;
+  /** What the earbuds do with a Bluetooth LE connection. */
+  gatt?: "answers" | "refuses" | "hangs";
+  /** Mac: whether the AirReps Bridge runs, and what the browser says about reaching it. */
+  bridge?: boolean;
+  localAccess?: "granted" | "denied" | "prompt";
 }
 
 /** What the page's stand-in for Bluetooth counts and lets a test do. */
@@ -35,16 +40,18 @@ interface Fake {
   /** Whether the computer can still reach them. */
   here: boolean;
   list: FakeBluetooth["list"];
+  gatt: FakeBluetooth["gatt"];
+  bridge: boolean;
 }
 
+type FakeWindow = { fake: Fake };
+
 export const fake = {
-  lists: (page: Page) => page.evaluate(() => (window as unknown as { fake: Fake }).fake.lists),
-  opens: (page: Page) => page.evaluate(() => (window as unknown as { fake: Fake }).fake.opens),
-  drop: (page: Page) => page.evaluate(() => (window as unknown as { fake: Fake }).fake.drop()),
-  setHere: (page: Page, here: boolean) =>
-    page.evaluate((v) => void ((window as unknown as { fake: Fake }).fake.here = v), here),
-  setList: (page: Page, list: FakeBluetooth["list"]) =>
-    page.evaluate((v) => void ((window as unknown as { fake: Fake }).fake.list = v), list),
+  lists: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.lists),
+  opens: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.opens),
+  drop: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.drop()),
+  set: (page: Page, change: Partial<Pick<Fake, "here" | "list" | "gatt" | "bridge">>) =>
+    page.evaluate((c) => void Object.assign((window as unknown as FakeWindow).fake, c), change),
 };
 
 /** Options for `openStudio()`: this device, with TigerBuilder earbuds that answer the first questions. */
@@ -118,7 +125,15 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
 
   const port = new Port();
   const ALLOWED = "fake.allowed";
-  const state: Fake = { lists: 0, opens: 0, here: true, list: o.list ?? "pick", drop: () => port.drop() };
+  const state: Fake = {
+    lists: 0,
+    opens: 0,
+    here: true,
+    list: o.list ?? "pick",
+    gatt: o.gatt ?? "refuses",
+    bridge: o.bridge ?? false,
+    drop: () => port.drop(),
+  };
   (window as unknown as { fake: Fake }).fake = state;
 
   const chosen = async (closed: unknown) => {
@@ -149,15 +164,94 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
   } else {
     Reflect.deleteProperty(Navigator.prototype, "serial");
   }
+
+  class Characteristic extends EventTarget {
+    value: DataView | null = null;
+    properties = { write: true };
+    async startNotifications() {}
+    async writeValueWithResponse(d: Uint8Array) {
+      const r = reply(new Uint8Array(d));
+      if (r) setTimeout(() => answers.say(r), 5);
+    }
+    say(r: Uint8Array) {
+      this.value = new DataView(r.buffer);
+      this.dispatchEvent(new Event("characteristicvaluechanged"));
+    }
+  }
+  const questions = new Characteristic();
+  const answers = new Characteristic();
+  const RX = "43484152-2dab-3141-6972-6f6861424c45";
+  const gatt = {
+    connected: false,
+    connect: async () => {
+      if (state.gatt === "refuses") throw new Error("Connection failed");
+      if (state.gatt === "hangs") await new Promise(() => {});
+      gatt.connected = true;
+      return gatt;
+    },
+    disconnect: () => void (gatt.connected = false),
+    getPrimaryService: async () => ({
+      getCharacteristic: async (id: string) => (id === RX ? answers : questions),
+    }),
+  };
+  const earbuds = Object.assign(new EventTarget(), { name: "Earbuds", gatt });
   define("bluetooth", {
     getAvailability: async () => true,
+    getDevices: async () => [],
     requestDevice: async () => {
       // Bluefy closes its list with a bare number.
       await chosen("2");
-      return Object.assign(new EventTarget(), {
-        name: "Earbuds",
-        gatt: { connected: false, connect: () => Promise.reject(new Error("Connection failed")), disconnect() {} },
-      });
+      return earbuds;
     },
   });
+
+  // A Mac lists one pair as two channels, and the first one is not the control channel.
+  const CHANNELS = [
+    { id: "rfcomm:earbuds:1:airoha", channel: 1 },
+    { id: "rfcomm:earbuds:3:airoha", channel: 3 },
+  ].map((c) => ({ ...c, name: "Earbuds", mode: "rfcomm", protocol: "airoha", address: "earbuds", detail: "", connected: true }));
+  const Native = window.WebSocket;
+  class Bridge extends EventTarget {
+    static readonly OPEN = 1;
+    binaryType = "arraybuffer";
+    readyState = 0;
+    onopen: (() => void) | null = null;
+    onmessage: ((e: { data: unknown }) => void) | null = null;
+    onerror: (() => void) | null = null;
+    onclose: (() => void) | null = null;
+    constructor(url: string) {
+      super();
+      if (!url.startsWith("ws://127.0.0.1:47321")) return new Native(url) as unknown as Bridge;
+      setTimeout(() => {
+        const there = state.bridge && o.localAccess !== "denied";
+        this.readyState = there ? 1 : 3;
+        if (there) this.onopen?.();
+        else this.onerror?.();
+      }, 5);
+    }
+    send(data: string | Uint8Array) {
+      const say = (m: unknown) => setTimeout(() => this.onmessage?.({ data: m }), 5);
+      if (typeof data !== "string") {
+        const r = reply(new Uint8Array(data));
+        if (r) say(r.buffer);
+        return;
+      }
+      const m = JSON.parse(data) as { type: string; id?: string };
+      if (m.type === "list") say(JSON.stringify({ type: "devices", version: "9.0.0", devices: CHANNELS }));
+      if (m.type !== "open") return;
+      state.opens++;
+      const channel = CHANNELS.find((c) => c.id === m.id)!;
+      if (channel.channel === 1) say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
+      else say(JSON.stringify({ ...channel, type: "opened" }));
+    }
+    close() {
+      this.readyState = 3;
+    }
+  }
+  window.WebSocket = Bridge as unknown as typeof WebSocket;
+  const query = navigator.permissions.query.bind(navigator.permissions);
+  navigator.permissions.query = async (d: PermissionDescriptor) =>
+    (d.name as string) === "loopback-network" && o.localAccess
+      ? ({ state: o.localAccess } as PermissionStatus)
+      : query(d);
 }
