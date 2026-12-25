@@ -37,33 +37,42 @@ export const MESSAGES: { en: Record<MessageKey, string> } & Partial<Record<Local
   en: EN,
 };
 
-const loading = new Map<Locale, Promise<void>>();
+/** Downloads on their way: every section asks for the same texts at the same time. */
+const loading = new Map<string, Promise<void>>();
 /** Languages with every text in memory. */
 const whole = new Set<Locale>();
 let onScreen: Locale = "en";
+/** Set while the page shows English because the reader's language could not be fetched. */
+let retryLanguage: (() => void) | null = null;
+/** Pause before the first retry of that. Doubles every time. */
+const LANGUAGE_RETRY_MS = 5000;
 
-/** Loads a language for the start page. Rejects when it can't be fetched. */
-export function loadLocale(locale: Locale): Promise<void> {
-  const load = localeInfo(locale).load;
-  if (MESSAGES[locale] || !load) return Promise.resolve();
-  let job = loading.get(locale);
+function once(name: string, run: () => Promise<void>): Promise<void> {
+  let job = loading.get(name);
   if (!job) {
-    job = fetchPart(load)
-      .then((dict) => {
-        MESSAGES[locale] = dict as Record<MessageKey, string>;
-      })
-      .finally(() => loading.delete(locale));
-    loading.set(locale, job);
+    job = run().finally(() => loading.delete(name));
+    loading.set(name, job);
   }
   return job;
 }
 
+/** Loads a language for the start page. Rejects when it can't be fetched. */
+export async function loadLocale(locale: Locale): Promise<void> {
+  const load = localeInfo(locale).load;
+  if (MESSAGES[locale] || !load) return;
+  await once(locale, async () => {
+    MESSAGES[locale] = (await fetchPart(load)) as Record<MessageKey, string>;
+  });
+}
+
 async function loadWhole(locale: Locale): Promise<void> {
   if (whole.has(locale)) return;
-  const load = MORE_TEXTS[locale];
-  const [more] = await Promise.all([load && fetchPart(load), loadLocale(locale)]);
-  Object.assign(MESSAGES[locale]!, more?.default);
-  whole.add(locale);
+  await once(`${locale}-more`, async () => {
+    const load = MORE_TEXTS[locale];
+    const [more] = await Promise.all([load && fetchPart(load), loadLocale(locale)]);
+    Object.assign(MESSAGES[locale]!, more?.default);
+    whole.add(locale);
+  });
 }
 
 /**
@@ -72,6 +81,8 @@ async function loadWhole(locale: Locale): Promise<void> {
  */
 export async function loadAllTexts(): Promise<void> {
   await Promise.all([loadWhole("en"), loadWhole(onScreen)]);
+  // The server answers again.
+  retryLanguage?.();
 }
 
 export function translate(
@@ -158,7 +169,7 @@ export function I18nProvider({
   const [initial] = useState(() => initialLocale ?? detectInitialLocale());
   const [locale, setLocaleState] = useState<Locale>(() => (onScreen = MESSAGES[initial] ? initial : "en"));
   const [loadingLocale, setLoadingLocale] = useState<Locale | null>(null);
-  const wantedRef = useRef(locale);
+  const wantedRef = useRef(initial);
 
   /** Resolves to whether this is now the language on screen. */
   const show = useCallback(async (next: Locale): Promise<boolean> => {
@@ -189,8 +200,32 @@ export function I18nProvider({
     [show],
   );
 
+  // The start did not wait for the language: show it as soon as it can be had.
   useEffect(() => {
-    if (!MESSAGES[initial]) void show(initial);
+    if (MESSAGES[initial]) return;
+    let timer: number | undefined;
+    let pause = LANGUAGE_RETRY_MS;
+    let busy = false;
+    const stop = () => {
+      retryLanguage = null;
+      window.clearTimeout(timer);
+      window.removeEventListener("online", attempt);
+    };
+    const attempt = async () => {
+      if (busy) return;
+      busy = true;
+      window.clearTimeout(timer);
+      // Unless someone picked another language, before or meanwhile.
+      const wanted = () => wantedRef.current === initial;
+      if (!wanted() || (await show(initial)) || !wanted()) return stop();
+      busy = false;
+      timer = window.setTimeout(attempt, pause);
+      pause *= 2;
+    };
+    retryLanguage = attempt;
+    window.addEventListener("online", attempt);
+    void attempt();
+    return stop;
   }, [initial, show]);
 
   useEffect(() => {
