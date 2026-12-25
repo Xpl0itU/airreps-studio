@@ -38,7 +38,7 @@ const tookOver = (run: FlashRun, after: string) =>
 
 /** Notes what the earbuds report once they are back after an update. */
 function useReturn(run: FlashRun | null, session: Session | null) {
-  const { patchInfo } = useSession();
+  const { patchInfo, patchHlInfo } = useSession();
   useEffect(() => {
     if (!run) return;
     if (run.phase === "back" && session?.id !== run.after?.sessionId) {
@@ -52,16 +52,18 @@ function useReturn(run: FlashRun | null, session: Session | null) {
     const { entryId } = run.build;
     const expected = run.result?.expected ?? null;
     if (session.kind === "demo") {
-      // There is no demo of every build. Pretend it took, as real earbuds would.
-      if (session.chipset === "yfy" && expected && expected !== version) {
-        patchInfo({ firmwareVersion: expected });
+      // There is no demo of every build. Pretend it took, as real earbuds would. While one
+      // earbud still waits for its turn, that one answers, with the old version.
+      const pretend = { yfy: patchInfo, huilian: patchHlInfo, hr: null, bluetrum: null }[session.chipset];
+      if (pretend && expected && !run.result?.nextSide) {
+        pretend({ firmwareVersion: expected });
         version = expected;
       }
     } else if (entryId && version && !run.result?.nextSide && tookOver(run, version)) {
       rememberInstall(stableDeviceKey(session), { entryId, reported: version, at: Date.now() });
     }
     markBack(session.id, version);
-  }, [run, session, patchInfo]);
+  }, [run, session, patchInfo, patchHlInfo]);
 }
 
 /** Firmware cannot be sent from an iPhone or iPad. Say so before a version is chosen. */
