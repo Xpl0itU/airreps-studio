@@ -1023,6 +1023,10 @@ export const EN = {
   "firmware.maxOverrideSendReport": "Send layout report",
   "firmware.maxOverrideReportHint":
     "Send the report first and give us its ID (AR-…) before you flash. The report includes this check, with no serial numbers or Bluetooth addresses.",
+  "firmware.maxCandidatePassedHint":
+    "Your headset fits this update. You don't need to send a report or wait for an answer. Go on with step 2.",
+  "firmware.maxCandidateFailedHint":
+    "Don't install this update. Send the report, so we can see what is different. It has no serial numbers or Bluetooth addresses.",
   "firmware.maxOverrideStep2": "2. Confirm",
   "firmware.maxOverrideOptIn":
     "The vendor didn't list my version ({current}) for this update. I understand this is a tester build, and that a Max can't be recovered from a failed flash.",

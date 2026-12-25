@@ -83,6 +83,18 @@ describe("MaxOverrideCard", () => {
 describe("MaxOverrideCard, iOS 27 pairing fix", () => {
   const cand = { target: H23_IOS27_CANDIDATE, current: "152.6.23.50" };
 
+  it("lets an owner go on after a passed check, and asks for a report only when it failed", () => {
+    const passed = render({ ...cand, verdict: PASSED });
+    expect(passed.text).toContain("You don't need to send a report");
+    expect(passed.text).not.toContain("Send the report first");
+    expect(passed.button("Send layout report")).toBeNull();
+
+    const failed = render({ ...cand, verdict: { ...PASSED, ok: false } });
+    expect(failed.text).toContain("Don't install this update.");
+    expect(failed.button("Send layout report")).not.toBeNull();
+    expect(render(cand).text).not.toContain("report");
+  });
+
   it("shows the verified iOS 27 fix copy and Forget & Re-pair guidance in EN", () => {
     const { text } = render(cand, "en");
     expect(text).toContain("H23 152.6.23.50 — iOS 27 pairing fix");

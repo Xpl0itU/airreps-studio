@@ -928,6 +928,10 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.maxOverrideSendReport": "发送布局报告",
   "firmware.maxOverrideReportHint":
     "刷写前请先发送报告，并把报告编号（AR-…）告诉我们。报告包含这次检查的结果，不含序列号或蓝牙地址。",
+  "firmware.maxCandidatePassedHint":
+    "您的头戴耳机适用此更新。无需发送报告，也无需等待答复。请继续第 2 步。",
+  "firmware.maxCandidateFailedHint":
+    "请不要安装此更新。请发送报告，方便我们查看哪里不同。报告不含序列号或蓝牙地址。",
   "firmware.maxOverrideStep2": "2. 确认",
   "firmware.maxOverrideOptIn":
     "厂商没有把我的版本（{current}）列入这次更新。我明白这是测试版本，并且 Max 刷写失败后无法恢复。",
