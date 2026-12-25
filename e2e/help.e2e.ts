@@ -206,7 +206,8 @@ describe("goals", () => {
     await page.touchscreen.tap(x, y);
     await page.touchscreen.tap(x, y);
     await expect.poll(() => place(page)).toBe("help/iphone");
-    // A tap somebody means still counts.
+    // A tap somebody means still counts, also on the same spot: it just comes later than that.
+    await page.waitForTimeout(450);
     await page.getByRole("navigation").getByRole("button", { name: "Sound" }).tap();
     await expect.poll(() => place(page)).toBe("eq");
     await close();

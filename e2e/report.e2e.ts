@@ -105,7 +105,8 @@ describe("report a problem", () => {
     const found = await dialog.evaluate((el) => ({
       sideways: Math.max(el.scrollWidth - el.clientWidth, document.documentElement.scrollWidth - innerWidth),
       small: [...el.querySelectorAll<HTMLElement>("button, select, textarea, label:has(input[type=radio]), input[type=text]:not([tabindex])")]
-        .filter((x) => x.getClientRects().length > 0 && x.getBoundingClientRect().height < 40)
+        // Not the drawn size: that is smaller while the dialog is still opening.
+        .filter((x) => x.getClientRects().length > 0 && x.offsetHeight < 40)
         .map((x) => x.textContent),
     }));
     expect(found).toEqual({ sideways: 0, small: [] });
@@ -241,6 +242,8 @@ describe("report a problem", () => {
     // A double tap: the second one lands on "Cancel", which has just taken the place of the button.
     await dialog.getByRole("button", { name: "Send anyway" }).dblclick();
     await dialog.locator("textarea").fill("Bluefy does not work for me either.");
+    // Nobody types that fast: Studio takes a press this soon for a third tap.
+    await page.waitForTimeout(450);
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(SENT.id).waitFor();
     expect(seen.sent[0]).toContain('"answerShown":"iphone-browser"');

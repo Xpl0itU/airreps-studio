@@ -69,6 +69,9 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
     isMobile: touch,
     locale,
     userAgent: opts.userAgent,
+    // The offline copy has its own tests (platform.e2e.ts). Here its worker would hide requests
+    // from the routes below as soon as a page is loaded again.
+    serviceWorkers: "block",
   });
   await context.route(
     (url) => !url.href.startsWith(base) && !url.protocol.startsWith("blob") && !url.protocol.startsWith("data"),

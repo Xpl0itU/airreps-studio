@@ -432,7 +432,7 @@ describe("a lost connection", () => {
     await fake.set(page, { here: false });
     await fake.drop(page);
     await page.locator("#panel-controls").getByText(/Studio is trying to get back/).waitFor();
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.waitForFunction(() => window.scrollY === 0);
     await fake.set(page, { here: true });
     await page.getByText(/connected again$/).waitFor({ timeout: 30_000 });
     await page.waitForFunction((y) => window.scrollY === y, place);
