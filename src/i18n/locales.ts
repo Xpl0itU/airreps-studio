@@ -24,6 +24,11 @@ export const LOCALES = {
     htmlLang: "es",
     load: () => import("./es").then((m) => m.ES),
   },
+  ru: {
+    name: "Русский",
+    htmlLang: "ru",
+    load: () => import("./ru").then((m) => m.RU),
+  },
 } as const satisfies Record<string, LocaleInfo>;
 
 export type Locale = keyof typeof LOCALES;

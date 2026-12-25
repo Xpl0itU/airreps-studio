@@ -75,7 +75,7 @@ function HoldCycle({ mask, onChange }: { mask: number; onChange: (mask: number) 
             aria-disabled={pending.hrKeyMask || undefined}
             onClick={() => !pending.hrKeyMask && toggle(value)}
             className={cx(
-              "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-start text-[13px] font-medium transition-colors",
+              "flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 text-start text-[13px] font-medium transition-colors",
               on ? "border-coral/55 bg-coral/[0.08] text-ink" : "border-line bg-well text-ink-2 hover:border-line-strong",
             )}
           >

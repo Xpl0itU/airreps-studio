@@ -123,7 +123,7 @@ export function HearingHelp({ session }: { session: HuilianSession }) {
     <>
       <SettingRow
         title={
-          <span>
+          <span className="min-w-0">
             {t("controls2.hearing.title")}
             <DoneMark markKey="hearing" />
           </span>

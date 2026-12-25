@@ -158,7 +158,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
         {makers.length > 0 && (
           <>
             <h3 className="mt-3 mb-2 text-[13px] text-ink-3">{t("sound.makersTitle")}</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 max-[359px]:grid-cols-2">
               {makers.map((x) => (
                 <button
                   key={x.key}

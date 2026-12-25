@@ -101,7 +101,8 @@ export function SoundBar({ sound }: { sound: Sound }) {
         className={middle ? "flex-none" : "flex-1"}
         onClick={() => (music.state === "off" ? start("b") : stopMusic())}
       >
-        <span className="max-[359px]:hidden">{t("sound.music")}</span>
+        {/* With three buttons, a small phone needs the room for the other two, not for a word after a play sign. */}
+        <span className={middle && (canSave || reach === "none") ? "max-[389px]:hidden" : "max-[359px]:hidden"}>{t("sound.music")}</span>
       </Button>
 
       {middle === "hold" && <HoldButton button={holdButton} on={sound.holding} onHold={inBrowser ? holdInBrowser : sound.hold} />}
@@ -121,7 +122,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
       )}
 
       {reach === "none" && (
-        <ConnectButton label="sound.connectToSave" className="max-sm:flex-1 max-sm:[&>svg]:hidden sm:flex-none" />
+        <ConnectButton label="sound.connectToSave" className="max-sm:flex-[1.25] max-sm:[&>svg]:hidden sm:flex-none" />
       )}
       {canSave && (
         <div className="flex flex-none">

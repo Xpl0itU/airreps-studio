@@ -794,11 +794,13 @@ h1:focus-visible,
 
   .kv {
     display: grid;
-    grid-template-columns: minmax(96px, auto) 1fr;
+    /* A long label wraps instead of squeezing the value into pieces. */
+    grid-template-columns: fit-content(50%) 1fr;
     gap: 8px 16px;
     font-size: 13px;
   }
   .kv dt {
+    min-width: 96px;
     color: var(--color-ink-3);
   }
   .kv dd {
@@ -1434,6 +1436,12 @@ h1:focus-visible,
       border-color 140ms ease,
       box-shadow 140ms ease;
   }
+  /* On the smallest phones the few pixels keep a long word like "Прозрачность" in one piece. */
+  @media (max-width: 359.98px) {
+    .wrap-select {
+      gap: 4px;
+    }
+  }
   .wrap-select select {
     position: absolute;
     inset: 0;
@@ -1487,6 +1495,11 @@ h1:focus-visible,
       font-size: 13.5px;
       line-height: 1.1;
       white-space: normal;
+    }
+    @media (max-width: 359.98px) {
+      .action-bar .btn {
+        padding: 0 8px;
+      }
     }
     html:has(.action-bar) {
       scroll-padding-bottom: calc(64px + 66px + env(safe-area-inset-bottom) + 12px);
@@ -1826,6 +1839,12 @@ body:has(.menu) .toasts > [data-tone="success"] {
     font-size: 11px;
     font-weight: 500;
     letter-spacing: -0.005em;
+  }
+  /* The smallest phones: "Управление" is ten letters wide. */
+  @media (max-width: 349.98px) {
+    .mobile-tab-label {
+      font-size: 10px;
+    }
   }
 
   .mobile-tab[aria-current="page"] {

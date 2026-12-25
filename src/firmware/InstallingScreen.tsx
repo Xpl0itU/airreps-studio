@@ -34,7 +34,8 @@ function useTitlePercent(text: string) {
 function Steps({ current }: { current: Step }) {
   const { t } = useI18n();
   return (
-    <ol className="grid grid-cols-5 gap-1">
+    // Each column is as wide as its words need: "Подготовка" is twice as long as "Copy".
+    <ol className="grid grid-cols-[repeat(5,auto)] gap-1">
       {STEPS.map(({ step, label }) => {
         const done = step < current;
         const now = step === current;
@@ -43,7 +44,7 @@ function Steps({ current }: { current: Step }) {
             key={step}
             aria-current={now ? "step" : undefined}
             className={cx(
-              "grid justify-items-center gap-2 text-center text-[12px] leading-tight [overflow-wrap:anywhere]",
+              "grid content-start justify-items-center gap-2 text-center text-[12px] leading-tight [overflow-wrap:anywhere]",
               done ? "text-ok" : now ? "text-ink" : "text-ink-3",
             )}
           >
