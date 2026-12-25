@@ -21,13 +21,13 @@ import {
   AIROHA_GATT_RX_UUID,
   AIROHA_GATT_SERVICE_UUID,
   AIROHA_GATT_TX_UUID,
-  DemoTransport,
   HUILIAN_GATT_RX_UUID,
   HUILIAN_GATT_SERVICE_UUID,
   HUILIAN_GATT_TX_UUID,
   WebBluetoothRaceTransport,
   formatWebSerialOpenError,
 } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   YFY_SETTING_ID,
   YfyDevice,
@@ -58,12 +58,12 @@ import {
 } from "./fota";
 import {
   HuilianClient,
-  HuilianDemoTransport,
   crc16Ccitt,
   crc8Maxim,
   huilianLfsrEncrypt,
   normalizeHuilianProductMode,
 } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import {
   parseHuilianUpPackage,
 } from "./huilianFota";
@@ -1436,7 +1436,8 @@ describe("Browser read-only firmware dumper", () => {
 });
 
 // Keep RACE_TYPE_RESPONSE referenced
-import { HrClient, HrDemoTransport } from "./hr";
+import { HrClient } from "./hr";
+import { HrDemoTransport } from "./demo/hr";
 import { lineOf, saying } from "./testing/flashLines";
 import { extractProjectCode, getFlyccFotaUrls } from "./airohaProject";
 

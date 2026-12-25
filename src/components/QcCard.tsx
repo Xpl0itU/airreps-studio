@@ -5,6 +5,7 @@ import { CARD_H, CARD_W, drawQcCard } from "../device/drawQcCard";
 import { PictureCard } from "../device/PictureCard";
 import { qcCardContent, qcCardText } from "../device/qcCardContent";
 import { describeSession } from "../deviceView";
+import { earbudsTogether } from "../home/pair";
 import { useI18n } from "../i18n";
 import type { Session } from "../session";
 import { Card, SettingRow, Switch } from "./ui";
@@ -18,7 +19,8 @@ export function QcCard({ session }: { session: Session }) {
 
   const view = describeSession(session);
   const checked = usePassedEverything(session) ? t("qc.checkedFine") : null;
-  const content = qcCardContent(view, { showSerial, when, checked, locale }, t);
+  const together = earbudsTogether(session, view);
+  const content = qcCardContent(view, { showSerial, when, together, checked, locale }, t);
   return (
     <>
       <PictureCard

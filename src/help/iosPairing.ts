@@ -11,13 +11,19 @@ import {
   isOfficialMaxOverrideCandidate,
 } from "../lib/maxLayout";
 import { buildsFor } from "./builds";
-import type { Subject } from "./subject";
+import { boardsOf, type Subject } from "./subject";
 
 /** When the statements about iOS versions were last compared with the catalog and the reports. */
-export const IOS_FACTS_CHECKED = "2026-12-24";
+export const IOS_FACTS_CHECKED = "2026-12-25";
 
 /** The maker's version for H230 that "adapts the headset to the new system". */
 export const H230_IOS_VERSION = "152.6.230.5";
+
+/**
+ * Earbuds that turn newer iPhones away and that Studio has no build for. An owner's S52 stopped
+ * pairing on iOS 27, and the maker's newest firmware for the others has the same check (#78).
+ */
+const UNFIXED_BOARDS = ["S52", "S230", "S400", "S410"];
 
 export type IosVerdict =
   /** Studio has a build that repairs pairing. `entry` is null for the H23 fix, which is no catalog entry. */
@@ -31,7 +37,7 @@ export type IosVerdict =
   | { kind: "none" }
   /** No confirmed pairing fault for this kind of earbuds, which is less than a promise. */
   | { kind: "fine" }
-  /** It depends on the board or version, which this subject does not name. */
+  /** It depends on the board or version, which this subject does not name. No `boards`: none has a fix. */
   | { kind: "depends"; boards: BoardOption[] };
 
 export interface BoardOption {
@@ -108,6 +114,10 @@ export function iosVerdict(s: Subject): IosVerdict {
   if (isMax(s)) return maxVerdict(s);
   // "No confirmed fault" needs a kind Studio knows. Some older boards without a model do have the fault.
   if (s.maker === "airoha-yfy" && !s.models.length) return { kind: "none" };
+  if (s.board && UNFIXED_BOARDS.includes(s.board)) return { kind: "none" };
+  if (!s.board && s.models.some((m) => boardsOf(m).some((b) => UNFIXED_BOARDS.includes(b)))) {
+    return { kind: "depends", boards: [] };
+  }
   if (s.maker !== "airoha-hr") return { kind: "fine" };
   return s.hrProfile ? { kind: "none" } : { kind: "depends", boards: hrBoards() };
 }

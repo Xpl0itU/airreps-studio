@@ -1,5 +1,6 @@
 export const SHELL_EN = {
   "common.back": "Back",
+  "common.undo": "Undo",
   "common.unknownChoice": "Custom ({value})",
   "session.connectFirst": "Connect your earbuds first",
   "session.updateRunning": "Firmware update in progress",

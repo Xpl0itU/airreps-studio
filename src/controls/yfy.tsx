@@ -37,6 +37,7 @@ import {
   type HeadTrackingMode,
   type YfySettings,
 } from "../lib/yfy";
+import { lacksPopup } from "../firmware/installedCheck";
 import type { MessageKey } from "../i18n";
 import type { IconType } from "../components/ui";
 import { GestureMap, type Gesture, type Side } from "./GestureMap";
@@ -539,6 +540,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
 
   function deviceItems(): ControlItem[] {
     const builtIn = settings.empEnabled === null && isMultipointBuiltIn(info);
+    const noPopup = lacksPopup(session);
     const items: ControlItem[] = [
       {
         id: "popup",
@@ -561,9 +563,9 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
               }),
             }),
         },
-        blocked: info.isUnpatched86510 ? { state: t("controls2.popup.needsUpdate"), open: "firmware" } : undefined,
+        blocked: noPopup ? { state: t("controls2.popup.needsUpdate"), open: "firmware" } : undefined,
         card: true,
-        below: <PopupBelow markKey="popup" on={settings.popupEnabled} unpatched={info.isUnpatched86510} />,
+        below: <PopupBelow markKey="popup" on={settings.popupEnabled} unpatched={noPopup} />,
       },
       {
         id: "twoDevices",

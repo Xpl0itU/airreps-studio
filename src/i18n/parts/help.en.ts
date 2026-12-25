@@ -109,9 +109,9 @@ export const HELP_EN = {
     "Some copies turn newer iPhones away, and Studio can repair a few of them. For this number there is nothing yet.",
   "help.ios.noneNext": "Yours won’t pair? Report it, so we know that somebody needs this one.",
   "help.ios.fineBody":
-    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For this model Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
+    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB. For these earbuds Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.fineBodyMaker":
-    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For earbuds from this maker Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
+    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB. For earbuds from this maker Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.startFresh": "If yours won’t pair, start fresh",
   "help.ios.stillNot": "It still won’t pair? Report it",
   "help.ios.dependsMax":
@@ -120,6 +120,8 @@ export const HELP_EN = {
     "HR earbuds are built on different boards. Studio reads yours when you connect. If you already know it, tap it here.",
   "help.ios.dependsHrNumber":
     "HR earbuds are built on different boards, and this number doesn’t name yours. Studio reads the board when you connect.",
+  "help.ios.dependsS52":
+    "This model comes with two different boards. For most pairs no trouble with newer iPhones is known. If your number starts with 130.6.52, iOS 27 may refuse them, and there is no fix yet. Type in your number, or connect them.",
   "help.ios.dependsUnread":
     "Studio could not read which board is inside your pair, so it can’t say if there is a fix for it. Disconnect, connect again and look here once more. If nothing changes, report it.",
   "help.ios.notListedHr": "Yours is a different board? There is nothing for it yet.",
@@ -246,10 +248,10 @@ export const HELP_EN = {
   // Questions
   "help.q.pair": "My iPhone won’t pair with them any more. Are they broken?",
   "help.q.pairA":
-    "Often they are fine. Some AirPods Max and HR copies turn away iPhones since iOS 26. For several of them there is a fix. Look up yours.",
+    "Often they are fine. Some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB turn newer iPhones away. For several of them there is a fix. Look up yours.",
   "help.q.ios27": "Can I update my iPhone to iOS 27?",
   "help.q.ios27A":
-    "Look up your earbuds first. The known trouble is with some AirPods Max and HR copies. For other models Studio has no confirmed case, but that is no promise.",
+    "Look up your earbuds first. The known trouble is with some AirPods Max and HR copies and one kind of AirPods Pro 2 V5.2 TB. For other models Studio has no confirmed case, but that is no promise.",
   "help.q.android": "Do I need an Android phone?",
   "help.q.androidA":
     "No. Chrome or Edge on a Windows, Mac or Linux computer does everything. On a Mac some earbuds need a small helper program, and Studio shows you how to start it. Chrome on an Android phone works for most earbuds too, but updates can take longer there.",

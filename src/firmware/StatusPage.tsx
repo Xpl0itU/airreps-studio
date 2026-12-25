@@ -34,7 +34,7 @@ import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import "./firmware.css";
 import type { Flashers } from "./flashers";
 import { HrRestoreNotice } from "./HrRestoreNotice";
-import { canCheckInstalled } from "./installedCheck";
+import { canCheckInstalled, lacksPopup } from "./installedCheck";
 import type { FirmwareStatus } from "./summary";
 import { VersionPair } from "./VersionPair";
 
@@ -54,12 +54,10 @@ function Notice({ icon: Icon, title, children }: { icon: LucideIcon; title?: str
 function PairNotices({ session, status }: { session: Session; status: FirmwareStatus }) {
   const { t } = useI18n();
   const info = session.chipset === "yfy" ? session.info : null;
-  // Some community builds report the number of the official one. A check tells them apart.
-  const found = status.check?.result?.matchedEntry;
   const ble = session.chipset === "yfy" && session.kind === "webbluetooth";
   return (
     <>
-      {info?.isUnpatched86510 && (!found || found.channel === "official") && (
+      {lacksPopup(session, status.check) && (
         <Notice icon={TriangleAlert} title={t("firmware.unpatchedTitle")}>
           {t("firmware.unpatchedBody")}
         </Notice>

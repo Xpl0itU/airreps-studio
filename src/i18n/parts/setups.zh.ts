@@ -146,7 +146,6 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.then.press": "如果感觉没有变化，请将耳机放回充电仓，再重新取出。",
 
   // 撤销
-  "setups.undo": "撤销",
   "setups.undoTitle": "撤销“{name}”",
   "setups.applied": "已应用“{name}”",
   "setups.appliedPart": "已应用“{name}”的一部分",

@@ -39,7 +39,7 @@ export function KnownProblemAnswer({ problem }: { problem: KnownProblem }) {
               className="btn-wrap [&>svg]:rtl:rotate-180"
               onClick={() => {
                 closeReport();
-                setTab(goTo.tab);
+                setTab(goTo.tab, goTo.section);
               }}
             >
               {t(goTo.label)}

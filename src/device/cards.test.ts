@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { describeSession } from "../deviceView";
+import { earbudsTogether } from "../home/pair";
 import { fill } from "../i18n/format";
 import type { MessageKey } from "../i18n";
 import type { Chipset, Session } from "../session";
@@ -41,7 +42,7 @@ describe.each(["en", "zh"] as const)("what a shared card says, in %s", (locale) 
   it.each(CHIPSETS)("never names the pair on the quality card (%s)", async (chipset) => {
     const { session, secrets } = await ownPair(chipset);
     const view = describeSession(session);
-    const card = qcCardContent(view, { showSerial: false, when, locale }, t);
+    const card = qcCardContent(view, { showSerial: false, when, together: earbudsTogether(session, view), locale }, t);
     const all = flat(card) + qcCardText(card, t);
     for (const secret of secrets) expect(all).not.toContain(secret);
     expect(all).not.toMatch(ADDRESS);
@@ -89,7 +90,7 @@ describe("what Bluetrum earbuds only tell on the Firmware page", () => {
     const end = evaluate(checked);
     if (!("result" in end)) throw new Error(`still asks ${end.ask}`);
     return [
-      qcCardText(qcCardContent(view, { showSerial: false, when, locale: "en" }, t), t),
+      qcCardText(qcCardContent(view, { showSerial: false, when, together: earbudsTogether(session, view), locale: "en" }, t), t),
       sellerCardText(sellerCard(view, checked, end.result, [], { showSerial: false, when, locale: "en" }, t)),
     ];
   };
@@ -110,6 +111,31 @@ describe("what Bluetrum earbuds only tell on the Firmware page", () => {
     expect(quality).toContain(fot.versionLabel);
     expect(quality).toContain(t("qc.notLinked"));
     expect(seller).toContain(t("check.v.oneReachable"));
+  });
+});
+
+describe("a quality card of a pair that passed the check", () => {
+  const t = (key: MessageKey, params?: Record<string, string | number>) => fill(MESSAGES.en[key], params);
+  const card = (session: Session) => {
+    const view = describeSession(session);
+    const together = earbudsTogether(session, view);
+    const content = qcCardContent(view, { showSerial: false, when, together, checked: t("qc.checkedFine"), locale: "en" }, t);
+    return qcCardText(content, t);
+  };
+
+  it("says so only while both earbuds answer", async () => {
+    const { session } = await demoSession("yfy");
+    if (session.chipset !== "yfy") throw new Error("wrong demo");
+    expect(card(session)).toContain(t("qc.checkedFine"));
+    expect(card(session)).toContain(t("qc.linked"));
+    // The other earbud is looked for only while connecting; the battery report is newer.
+    const later = { ...session, info: { ...session.info, batteryLeft: null } };
+    expect(later.info.peer).not.toBeNull();
+    expect(card(later)).not.toContain(t("qc.checkedFine"));
+    expect(card(later)).toContain(t("qc.notLinked"));
+    const silent = { ...later, info: { ...later.info, batteryRight: null, batteryAgent: null, batteryPartner: null, peer: null } };
+    expect(card(silent)).not.toContain(t("qc.checkedFine"));
+    expect(card(silent)).not.toContain(t("qc.link"));
   });
 });
 

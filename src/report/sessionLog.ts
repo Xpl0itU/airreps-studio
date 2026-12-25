@@ -13,7 +13,7 @@
  *     an error message that quotes one is masked as well.
  */
 
-import { isGenericDeviceName, normalizeAddress, type KnownIdentifiers } from "./redact";
+import { isGenericDeviceName, normalizeAddress, type KnownIdentifiers } from "./knownIdentifiers";
 
 export const SESSION_LOG_CAPACITY = 300;
 export const SESSION_ERROR_CAPACITY = 30;

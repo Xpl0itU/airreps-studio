@@ -1,18 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveModel } from "../util";
+import { canRepairAppleModeOn, iphoneIdentityCheckApplies, isS705RepairableUltra, isS865UltraFirmware } from "./appleModeBuilds";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
   canEnableAppleMode,
   classifyBud,
-  canRepairAppleModeOn,
   enableAppleMode,
   identityRules,
-  iphoneIdentityCheckApplies,
-  isS705RepairableUltra,
-  isS865UltraFirmware,
+  isAppleModeHalfOn,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
+  undoAppleMode,
   type IdentityReader,
   type IdentityRecordResult,
   type IdentityWriter,
@@ -28,7 +27,7 @@ import {
   type PacketLogEntry,
   type PeerDestination,
 } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 
 const KEYS = IDENTITY_RECORDS.map((r) => r.key);
 /** Stored sizes of a fully provisioned unit, in load order. */
@@ -819,6 +818,47 @@ describe("Pro 2 V5.3 TB (S705)", () => {
       ok: false,
       reason: "not-mode-off",
     });
+  });
+
+  it("keeps the way back when the other earbud goes away between the two writes", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    const never = { 0xfb00: new Uint8Array(0) };
+    for (const [connected, partnerBack] of [[bud(OFF), false], [bud(never), true]] as const) {
+      const { io, writes } = pair(connected, bud(OFF));
+      const { writeNvkey, getPeerDestination } = io;
+      io.writeNvkey = async (...args) => {
+        io.getPeerDestination = async () => null;
+        return writeNvkey(...args);
+      };
+      const half = await enableAppleMode(io, input, FAST);
+      expect(half.verified).toBe(false);
+      expect(half.failure).toMatchObject({ text: { key: "identity.repair.partnerGone" } });
+      expect(isAppleModeHalfOn(half.before)).toBe(false);
+      expect(isAppleModeHalfOn(half.after)).toBe(true);
+
+      // It works without the other earbud, and just as well when it has come back.
+      if (partnerBack) io.getPeerDestination = getPeerDestination;
+      const back = await undoAppleMode(io, input, FAST);
+      expect(back.undone).toBe(true);
+      expect(isAppleModeHalfOn(back.after)).toBe(false);
+      expect(writes).toEqual(["connected fb00=1", "connected fb00=0"]);
+    }
+  });
+
+  it("takes it back from the earbud that has it, also after they swapped roles", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    const swapped = pair(bud(OFF), bud());
+    expect((await undoAppleMode(swapped.io, input, FAST)).undone).toBe(true);
+    expect(swapped.writes).toEqual(["partner fb00=0"]);
+
+    // The changed earbud is the one that does not answer: nothing says that it is off again.
+    const silent = pair(bud(OFF), bud());
+    silent.io.getPeerDestination = async () => null;
+    expect((await undoAppleMode(silent.io, input, FAST)).undone).toBe(false);
+    // The same when a write is confirmed but the switch still reads 1.
+    const deaf = pair(bud(), bud(OFF));
+    deaf.io.writeNvkey = async () => true;
+    expect((await undoAppleMode(deaf.io, input, FAST)).undone).toBe(false);
   });
 
   it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {

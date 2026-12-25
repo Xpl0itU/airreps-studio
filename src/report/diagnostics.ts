@@ -13,7 +13,8 @@ import type { HrRaceProbeSummary } from "../hrRaceProbeStore";
 import type { MaxLayoutRecord } from "../maxLayoutStore";
 import type { Chipset, ConnectFailure, Session } from "../session";
 import { sessionIdentifiers } from "./identifiers";
-import { REDACTION_VERSION, Redactor, isGenericDeviceName } from "./redact";
+import { isGenericDeviceName } from "./knownIdentifiers";
+import { REDACTION_VERSION, Redactor } from "./redact";
 import {
   REPORT_LIMITS,
   type JsonValue,

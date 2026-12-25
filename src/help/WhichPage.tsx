@@ -3,6 +3,7 @@ import { CHIP_THEME } from "../components/Chipset";
 import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import { deriveCapabilities, type CapabilityId } from "../lib/capabilities";
+import { updateWipesSounds } from "../lib/fota";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx } from "../util";
@@ -29,7 +30,7 @@ const CAN: Partial<Record<CapabilityId, MessageKey>> = {
  * What Studio can do with these earbuds. When the number fits two models: with either of them. A
  * connected pair works without a known model too.
  */
-function abilities({ maker, models }: Subject, live: boolean): MessageKey[] {
+function abilities({ maker, models, board }: Subject, live: boolean): MessageKey[] {
   const chipset = SESSION_CHIPSET[maker];
   const candidates = models.length === 0 && live ? [null] : models;
   const perModel = candidates.map((model) =>
@@ -38,6 +39,7 @@ function abilities({ maker, models }: Subject, live: boolean): MessageKey[] {
   const [first = [], ...rest] = perModel;
   const can = first
     .filter((id) => rest.every((ids) => ids.includes(id)))
+    .filter((id) => id !== "firmware" || !updateWipesSounds(board))
     .map((id) => (id === "eq" && maker === "huilian" ? "help.can.eqSome" : CAN[id]!));
   // HR earbuds have no equalizer of their own to set, which is all the capability list knows.
   return maker === "airoha-hr" && candidates.length ? [...can, "help.can.builtInSounds"] : can;
@@ -89,11 +91,9 @@ function Builds({ subject, live }: { subject: Subject; live: boolean }) {
   const { t } = useI18n();
   const lines = [...pairingLines(t, subject), ...buildLines(subject)];
   if (lines.length === 0) {
-    const why = !dependsOnVersion(subject)
-      ? "help.which.noBuilds"
-      : live
-        ? "help.which.buildsUnread"
-        : "help.which.buildsDepend";
+    let why: MessageKey = "help.which.noBuilds";
+    if (updateWipesSounds(subject.board)) why = "firmware.officialWipesSounds";
+    else if (dependsOnVersion(subject)) why = live ? "help.which.buildsUnread" : "help.which.buildsDepend";
     return <p className="text-[13.5px] leading-snug text-ink-3">{t(why)}</p>;
   }
   return (

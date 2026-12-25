@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { buildDemoBluetrumFot } from "../demoFota";
 import { useI18n } from "../i18n";
-import { BluetrumDemoTransport } from "../lib/bluetrum";
+import type { BluetrumDemoTransport } from "../lib/demo/bluetrum";
 import {
   BLUETRUM_FOT_MAX_FILE_BYTES,
   flashBluetrumFot,
@@ -123,9 +123,9 @@ export function useBluetrumFlasher() {
     let last: BluetrumFotProgress | null = null;
     setFotaLock(true);
     try {
-      const { transport } = bt.bt;
+      const demo = bt.kind === "demo" ? (bt.bt.transport as BluetrumDemoTransport) : null;
       // The demo transport only "reboots" once it has seen the whole file.
-      if (transport instanceof BluetrumDemoTransport) transport.fotSimulatedFileSize = loaded.bytes.length;
+      if (demo) demo.fotSimulatedFileSize = loaded.bytes.length;
       const res = await flashBluetrumFot(bt.bt, loaded.bytes, {
         signal: run.signal,
         onProgress: (p) => {
@@ -141,7 +141,7 @@ export function useBluetrumFlasher() {
         settings: { kept: false, snapshot: null },
       });
       // Real earbuds drop the connection when they restart. The demo ones have to be told.
-      if (transport instanceof BluetrumDemoTransport) await transport.close();
+      await demo?.close();
     } catch (error) {
       expectRestart(null);
       const wrote = (last as BluetrumFotProgress | null)?.phase === "writing";

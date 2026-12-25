@@ -517,6 +517,32 @@ describe("My sounds", () => {
   });
 });
 
+describe("a long list of My sounds", () => {
+  it("offers the way back where the deleted sound was, with the keyboard on it", async () => {
+    const bands = [{ freq: 1000, gain: 3, q: 1, type: "peaking", enabled: true }];
+    const sounds = Array.from({ length: 30 }, (_, i) => ({ id: `s${i}`, name: `Sound ${i}`, bands, onTop: true }));
+    const { page, close } = await openStudio({
+      tab: "eq", width: 390, height: 844, storage: { "airreps.eq.library.v1": JSON.stringify(sounds) },
+    });
+    await page.getByRole("button", { name: /^My sounds/ }).click();
+    const dialog = page.getByRole("dialog");
+    const names = () => dialog.getByRole("button", { name: /^More for/ }).evaluateAll((all) => all.map((el) => el.getAttribute("aria-label")));
+    const before = await names();
+    expect(before).toHaveLength(30);
+    for (const name of ["Sound 1", "Sound 3"]) {
+      await dialog.getByRole("button", { name: `More for ${name}`, exact: true }).click();
+      await dialog.getByRole("menuitem", { name: "Delete" }).click();
+      const undo = dialog.getByRole("listitem").filter({ hasText: `“${name}” was deleted` }).getByRole("button", { name: "Undo" });
+      await undo.waitFor();
+      expect(await undo.evaluate((el) => el === document.activeElement)).toBe(true);
+      expect((await undo.boundingBox())!.y).toBeLessThan(700);
+    }
+    await page.keyboard.press("Enter");
+    await expect.poll(names).toEqual(before.filter((name) => name !== "More for Sound 1"));
+    await close();
+  });
+});
+
 describe("earbuds without an equalizer of the owner's", () => {
   it.each(["hr", "huilian-presets-only"] as const)("%s starts with the maker's sound styles", async (demo) => {
     const { page, errors, close } = await openStudio({ demo, tab: "eq", width: 390, height: 844, touch: true });

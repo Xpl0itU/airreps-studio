@@ -23,6 +23,16 @@ describe("which code is loaded when", () => {
     expect(tooMuch).toEqual([]);
   });
 
+  it("starts without the demo earbuds, the iPhone check and the masking of reports", () => {
+    const later = ["src/connect/demoEarbuds.ts", "src/lib/demo/airoha.ts", "src/lib/iphoneIdentity.ts", "src/report/redact.ts"];
+    for (const file of later) {
+      expect(fs.existsSync(file), file).toBe(true);
+      expect(start, file).not.toContain(file);
+    }
+    // Only `?demo=` fetches the demo earbuds: no other part may bring them along.
+    expect([...firmware].filter((f) => f.startsWith("src/lib/demo/"))).toEqual([]);
+  });
+
   it("has all of flashing in memory once Firmware is open", () => {
     // An import() here would be a download in the middle of an update.
     for (const engine of engines) expect(firmware, engine).toContain(engine);

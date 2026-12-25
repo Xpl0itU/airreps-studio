@@ -413,6 +413,28 @@ describe("Battery history", () => {
     await close();
   });
 
+  it("draws a chart from the third reading on, over a range that holds them", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery" });
+    const chart = page.getByRole("img", { name: EN["battHist.chartAria"] });
+    await page.getByText(EN["battHist.few"], { exact: true }).waitFor();
+    expect(await chart.count()).toBe(0);
+    await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((k) => k.startsWith("airreps.batteryHistory.v1:"))!;
+      const ago = (hours: number, level: number) => [Date.now() - hours * 3_600_000, level, level, 80, 0];
+      localStorage.setItem(key, JSON.stringify([ago(50, 90), ago(49, 80)]));
+    });
+    await page.reload();
+    await chart.waitFor();
+    expect(await page.getByText(EN["battHist.few"], { exact: true }).count()).toBe(0);
+    // Two of the three are from the day before yesterday.
+    expect(await page.getByRole("radio", { name: EN["battHist.range7d"] }).getAttribute("aria-checked")).toBe("true");
+    await page.getByRole("radio", { name: EN["battHist.range24h"] }).click();
+    expect(await page.getByRole("radio", { name: EN["battHist.range24h"] }).getAttribute("aria-checked")).toBe("true");
+    await page.getByText(EN["battHist.fewToday"], { exact: true }).waitFor();
+    expect(await chart.count()).toBe(0);
+    await close();
+  });
+
   it("asks before it deletes the readings", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery" });
     await button(page, "battHist.clear").click();

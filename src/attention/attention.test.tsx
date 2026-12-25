@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { describeSession } from "../deviceView";
 import { I18nProvider } from "../i18n";
 import type { Session, YfySession } from "../session";
-import { huilianDemo, tigerBuilderDemo } from "../testing/demo";
+import { controlItems } from "../controls/useControlItems";
+import { runInstalledCheck } from "../firmware/installedCheck";
+import type { FirmwareVerificationResult } from "../lib/yfy";
+import { fakeStudio, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES } from "../lib/models";
 import { attentionFor, type AttentionFacts } from "./attention";
@@ -31,6 +34,7 @@ const facts = (session: Session | null, more: Partial<AttentionFacts> = {}): Att
   settingsReset: false,
   updateWaits: false,
   appleModeDismissed: false,
+  lacksPopup: false,
   testerBuild: false,
   news: false,
   fotaLock: false,
@@ -153,6 +157,25 @@ describe("the notice on Home", () => {
     for (const { version } of COMMUNITY_FIRMWARES.filter((f) => f.tester)) {
       expect(shortBuildName(version).length, version).toBeLessThan(50);
     }
+  });
+
+  it("asks for an update for the popup until the comparison finds a build that has it", async () => {
+    const session = await tigerBuilder({ firmwareVersion: "V310.1.865.10", isUnpatched86510: true });
+    studio.session = session;
+    const popupSwitch = () => controlItems(fakeStudio(session).api, session).find((item) => item.id === "popup")!;
+    const compare = async (channel: string) => {
+      const matchedEntry = COMMUNITY_FIRMWARES.find((f) => f.modelId === describeSession(session).model?.id && f.channel === channel);
+      expect(matchedEntry, channel).toBeTruthy();
+      session.yfy.verifyInstalledFirmware = async () => ({ matchedEntry }) as FirmwareVerificationResult;
+      await runInstalledCheck(session);
+    };
+    expect(render()).toContain(MESSAGES.en["home.attention.popup"]);
+    await compare("official");
+    expect(render()).toContain(MESSAGES.en["home.attention.popup"]);
+    expect(popupSwitch().blocked).toBeTruthy();
+    await compare("community-mod");
+    expect(render()).toBe("");
+    expect(popupSwitch().blocked).toBeUndefined();
   });
 
   it("stays on Home", async () => {

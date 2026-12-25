@@ -252,7 +252,6 @@ export const SOUND_EN = {
   "sound.duplicate": "Duplicate",
   "sound.delete": "Delete",
   "sound.deleted": "“{name}” was deleted",
-  "sound.undoDelete": "Undo",
 
   // Share or load a sound
   "sound.shareTitle": "Share or load a sound",

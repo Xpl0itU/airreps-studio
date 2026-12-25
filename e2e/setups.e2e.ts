@@ -334,22 +334,68 @@ describe("a setup link", () => {
     await close();
   });
 
-  it("opens the list of the browser, waits for the earbuds, and then shows the preview", async () => {
-    const { page, close } = await openStudio(withBluetooth({ device: "windows", list: "close" }));
-    await page.evaluate((code) => void (location.hash = `setup=${code}`), code);
+  it("connects right there, and the preview takes over", { timeout: 60_000 }, async () => {
+    const { page, errors, close } = await openStudio({
+      width: 390,
+      height: 844,
+      touch: true,
+      ...withBluetooth({ device: "android", list: "close" }),
+    });
+    await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);
     await says(page, /^Connect your earbuds to see what it would change/);
+    // The button makes room for what is going on. The page behind must not pick up the focus.
+    const inSheet = () => sheet(page).evaluate((el) => el.contains(document.activeElement));
     await press(page, "Connect earbuds");
-    await gone(page);
-    const waits = page.getByText("“Night train” opens as soon as your earbuds are connected.");
-    await waits.waitFor();
-    await expect.poll(() => fake.lists(page)).toBe(1);
-
-    // Still so after the list was closed without a choice.
-    const connect = page.locator("main .studio-actions").getByRole("button", { name: "Connect earbuds" });
-    await connect.waitFor();
-    await waits.waitFor();
+    await sheet(page).locator(".connect-progress").waitFor();
+    expect(await inSheet()).toBe(true);
+    // A closed list leaves the setup where it is, with the help one press away.
+    await says(page, "No earbuds were picked");
+    expect(await inSheet()).toBe(true);
+    expect(await problems(page, true, OPEN_SHEET)).toEqual([]);
     await fake.set(page, { list: "pick" });
-    await connect.click();
+    await press(page, "Connect earbuds");
+    await says(page, "What changes");
+    expect(await inSheet()).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("makes room for the help on the start page, and comes back once earbuds are connected", { timeout: 60_000 }, async () => {
+    const start = (page: Page) => page.locator(".studio-start");
+    const failed = await openStudio(withBluetooth({ device: "windows", list: "close" }));
+    await failed.page.goto(`${new URL(failed.page.url()).origin}/#setup=${code}`);
+    await press(failed.page, "Connect earbuds");
+    await press(failed.page, "What to try");
+    await gone(failed.page);
+    await start(failed.page).getByRole("heading", { name: "Were your earbuds in the list?" }).waitFor();
+    await failed.page.getByText("“Night train” opens as soon as your earbuds are connected.").waitFor();
+    await fake.set(failed.page, { list: "pick" });
+    await start(failed.page).getByRole("button", { name: "Open the list again" }).click();
+    await says(failed.page, "What changes");
+    await failed.close();
+
+    // On a new Mac it depends on the earbuds what has to be opened, so Studio asks first.
+    const mac = await openStudio(withBluetooth({ device: "mac" }));
+    await mac.page.goto(`${new URL(mac.page.url()).origin}/#setup=${code}`);
+    await press(mac.page, "Connect earbuds");
+    await gone(mac.page);
+    await start(mac.page).getByRole("button", { name: "AirPods Pro", exact: true }).click();
+    await says(mac.page, "What changes");
+    await mac.close();
+  });
+
+  it("shows the preview as soon as earbuds that are on their way answer", async () => {
+    const { page, close } = await openStudio();
+    // The demo earbuds connect after a moment, and here that has to last until the sheet was read.
+    await page.addInitScript(() => {
+      const real = window.setTimeout;
+      const wait = Object.assign(window, { slow: 30 });
+      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
+    });
+    await page.goto(linkTo(page, code));
+    await says(page, /^Connect your earbuds to see what it would change/);
+    await sheet(page).locator(".connect-progress").waitFor();
+    await page.evaluate(() => Object.assign(window, { slow: 1 }));
     await says(page, "What changes");
     await close();
   });

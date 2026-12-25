@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BluetrumDemoTransport } from "../lib/bluetrum";
+import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
 import { classifyConnectError } from "../lib/connectGuidance";
-import { HrDemoTransport } from "../lib/hr";
-import { HuilianDemoTransport } from "../lib/huilian";
+import { HrDemoTransport } from "../lib/demo/hr";
+import { HuilianDemoTransport } from "../lib/demo/huilian";
 import type { ByteTransport } from "../lib/race";
-import { AIROHA_RACE_SPP_UUID, DemoTransport } from "../lib/transport";
+import { AIROHA_RACE_SPP_UUID } from "../lib/transport";
+import { DemoTransport } from "../lib/demo/airoha";
 import type { Chipset } from "../session";
 import { DemoSerialPort } from "../testing/serialPort";
 import { formatAutoHandshakeError, openEarbuds, type OpenHooks, type OpenTrace } from "./openEarbuds";

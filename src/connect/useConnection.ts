@@ -39,7 +39,7 @@ import { bestEntry, nextEntry, sameEntry } from "./bridgeEntries";
 import { failureReason } from "./failureReason";
 import { focusConnect } from "./focusConnect";
 import { listWasOpen } from "./helper";
-import type { MainRoute } from "./mainRoute";
+import { needsStartPage, type MainRoute } from "./mainRoute";
 import { openReport } from "../report/store";
 import { currentPlace, type Place, type TabId } from "../navigation";
 import { clearJournal, describeJournal, noteAttempt, readJournal } from "./journal";
@@ -526,7 +526,7 @@ export function useConnection(host: ConnectionHost) {
         focusConnect();
       };
       if (route === "mac-question") setAskingMac(true);
-      if (route === "mac-question" || route === "get-bluefy" || route === "none") return openStart();
+      if (needsStartPage(route)) return openStart();
       const result = await connect(route === "reconnect" ? "known" : route);
       if (result === "connected" || result === "cancelled") return;
       if (result === "failed" && tabRef.current === from) return openStart();

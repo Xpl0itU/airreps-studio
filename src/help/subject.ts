@@ -58,12 +58,16 @@ const modelById = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? n
 
 /**
  * Boards whose model the catalog doesn't name. A pair on S82 reported model A3065 on an AB1563E,
- * which is how `resolveModel` recognises a connected Pro 3 V6 TB (#54).
+ * which is how `resolveModel` recognises a connected Pro 3 V6 TB (#54). S52 is the V5.2 TB on the
+ * AB1562F, with numbers of its own kind: `130.6.52.29` (#78).
  */
-const SEEN_ON_BOARD: Record<string, string> = { S82: "pro3-v6-tb" };
+const SEEN_ON_BOARD: Record<string, string> = { S82: "pro3-v6-tb", S52: "pro2-v52-tb" };
+
+const isBoard = (code: string) => code in SEEN_ON_BOARD || knownChipForProject(code) !== null;
 
 /** The number a TigerBuilder version starts with, for owners who only give the last two parts. */
 function versionPrefix(board: string): string {
+  if (board === "S52") return "130.6";
   if (knownChipForProject(board) === "AB1561M") return "152.6";
   return knownChipForProject(board) === "AB1571AM" ? "310.1" : "31.6";
 }
@@ -88,17 +92,17 @@ const readDigits = (text: string): string =>
 function decodeTigerBuilder(pasted: string): Subject | null {
   const text = readDigits(pasted);
   // A letter right behind it is a typing error, and without it the number would be another one.
-  const full = /(?<![\d.])V?(?:31|310|152)\.\d{1,3}\.\d{1,3}\.\d{1,4}(?![\da-z])/i.exec(text)?.[0];
+  const full = /(?<![\d.])V?(?:(?:31|310|152)\.\d{1,3}\.\d{1,3}|130\.6\.52)\.\d{1,4}(?![\da-z])/i.exec(text)?.[0];
   if (full) return tigerBuilder(extractProjectCode(full)!, full);
 
   // `S505_cc ultra_...` in a file name, or just the board.
   const code = /(?:^|\s)(S\d{2,3}|H\d{2,3}|F01)(?:_cc|$|[\s,])/i.exec(text)?.[1].toUpperCase();
-  if (code && knownChipForProject(code)) return tigerBuilder(code, null);
+  if (code && isBoard(code)) return tigerBuilder(code, null);
 
   // "865.10" or "23.50": how owners write it, and only for numbers that are a known board.
   const short = /^V?(\d{2,3})\.(\d{1,3})(?![\da-z.])/i.exec(text);
   if (!short) return null;
-  const board = [`S${short[1]}`, `H${short[1]}`].find(knownChipForProject);
+  const board = [`S${short[1]}`, `H${short[1]}`].find(isBoard);
   return board ? tigerBuilder(board, `${versionPrefix(board)}.${short[1]}.${short[2]}`) : null;
 }
 
@@ -153,7 +157,7 @@ function decodeImitated(text: string): Decoded | null {
 }
 
 /** How the numbers of the three makers begin. Nobody is told off for one they are still typing. */
-const UNFINISHED = [/^V?(?:31|310|152)(?:\.\d{1,3}){0,2}\.?$/i, /^2\d{3,8}$/, /^[A-Z0-9]{3}_(?:B|BY_?|H|HR_?|HR_V)?$/i];
+const UNFINISHED = [/^V?(?:31|310|152|130)(?:\.\d{1,3}){0,2}\.?$/i, /^2\d{3,8}$/, /^[A-Z0-9]{3}_(?:B|BY_?|H|HR_?|HR_V)?$/i];
 
 /** Reads a firmware number out of whatever was pasted. Never guesses: unknown stays unknown. */
 export function decodeFirmwareText(raw: string): Decoded {
@@ -169,11 +173,17 @@ export function subjectOfModel(model: AirRepsModelSpec): Subject {
   return { ...EMPTY, maker: model.chipset, models: [model], board: soleBoard(model) };
 }
 
-/** The board of a model that only exists on one. AirPods 4 and Max come on several. */
+/** The boards a TigerBuilder model is known to come on. */
+export function boardsOf(model: AirRepsModelSpec): string[] {
+  const built = COMMUNITY_FIRMWARES.filter((f) => f.modelId === model.id).map((f) => f.targetProject);
+  const seen = Object.keys(SEEN_ON_BOARD).filter((board) => SEEN_ON_BOARD[board] === model.id);
+  return [...new Set([model.yfyProject, ...built, ...seen])].filter((board) => board !== undefined);
+}
+
+/** The board of a model that only exists on one. AirPods 4, Pro 2 V5.2 TB and Max come on several. */
 function soleBoard(model: AirRepsModelSpec): string | null {
-  const boards = new Set(COMMUNITY_FIRMWARES.filter((f) => f.modelId === model.id).map((f) => f.targetProject));
-  boards.delete(undefined);
-  return boards.size > 1 ? null : (model.yfyProject ?? null);
+  const boards = boardsOf(model);
+  return boards.length === 1 ? boards[0] : null;
 }
 
 export function subjectOfSession(session: Session): Subject {

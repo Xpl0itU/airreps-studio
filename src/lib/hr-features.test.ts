@@ -5,7 +5,6 @@ import {
   HR_EQ_PRESETS,
   HR_SERIAL_MAX_LEN,
   HrClient,
-  HrDemoTransport,
   ancCodeFromMode,
   ancModeFromCode,
   decodeAncCycleMask,
@@ -16,6 +15,7 @@ import {
   parseHrEqRead,
   type HrEvent,
 } from "./hr";
+import { HrDemoTransport } from "./demo/hr";
 
 afterEach(() => vi.useRealTimers());
 

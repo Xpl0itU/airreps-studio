@@ -407,7 +407,8 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
     await page.locator("header [aria-haspopup]").last().click();
     await page.getByRole("menuitem").first().waitFor();
     expect(await bareKeys()).toEqual([]);
-    expect(server.requests.filter(isLateText)).not.toEqual([]);
+    // They were asked for, or are as soon as a busy computer gets to it.
+    await until(() => server.requests.some(isLateText), true);
   });
 
   it("hold a section back until they are there, and are fetched again", async ({ server, newPage }) => {
@@ -483,7 +484,7 @@ describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
   it("keeps the main script small", () => {
     // Everyone waits for it before Studio can be used. New sections and dialogs belong in
     // files of their own: `lazyView` in src/lazyView.tsx.
-    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(160);
+    expect(Math.round(gzipSync(release.get(MAIN.slice(1))!).length / 1024)).toBeLessThan(150);
   });
 });
 

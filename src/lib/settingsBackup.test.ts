@@ -26,7 +26,7 @@ import {
   restoreYfySettingsBackup,
   serializeSettingsBackup,
 } from "./settingsBackup";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import { YfyDevice, YFY_PROJECT_MAX_1MIC, type YfyCapabilities } from "./yfy";
 
 describe("Pre-flash settings backup & post-flash restore", () => {

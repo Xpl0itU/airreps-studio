@@ -2,7 +2,7 @@
  * The list of sounds in the demo earbuds. The five curves are the presets of the Pro 2 V5.2 TB
  * (S505), read from its firmware package: a real tuning, so the demo behaves like real earbuds.
  */
-import { PEQ_NVKEY_AB1562, PEQ_NVKEY_AB157X, buildSavePeqCoefPayload, upsertPeqSubsetNvkey, type PeqChipFamily } from "./peq";
+import { PEQ_NVKEY_AB1562, PEQ_NVKEY_AB157X, buildSavePeqCoefPayload, upsertPeqSubsetNvkey, type PeqChipFamily } from "../peq";
 
 /** [level in dB, then per band: Hz, dB, Q] */
 const PRESETS: ReadonlyArray<readonly [number, ReadonlyArray<readonly [number, number, number]>]> = [

@@ -1,5 +1,5 @@
 import type { Session } from "../session";
-import { isGenericDeviceName, type KnownIdentifiers } from "./redact";
+import { isGenericDeviceName, type KnownIdentifiers } from "./knownIdentifiers";
 
 /** Every identifier the current session exposes, for the known-value masking layer. */
 export function sessionIdentifiers(session: Session | null): KnownIdentifiers {

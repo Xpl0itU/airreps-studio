@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { HuilianClient, HuilianDemoTransport } from "./huilian";
+import { HuilianClient } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import {
   HUILIAN_OTA_CMD,
   HUILIAN_OTA_SIDE,

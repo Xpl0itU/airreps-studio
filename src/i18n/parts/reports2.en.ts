@@ -7,7 +7,7 @@ export const REPORTS2_EN = {
   "reports2.known.solvedToast": "No report was sent",
   "reports2.known.issue": "Read more on GitHub",
   "reports2.goTo.connect": "Go to Connect",
-  "reports2.goTo.firmware": "Open Firmware",
+  "reports2.goTo.iphone": "See what helps",
   "reports2.goTo.device": "Open Device",
 
   // Steps that belong to several answers
@@ -103,8 +103,8 @@ export const REPORTS2_EN = {
   "reports2.known.refused.title": "Is it your iPhone that won’t connect?",
   "reports2.known.refused.body":
     "Studio itself is connected right now. iPhones on iOS 26 and 27 refuse some firmware versions of these replicas. Pairing again or a reset doesn’t change that.",
-  "reports2.known.refused.firmware":
-    "Open Firmware. Studio only lists builds that fit your exact version. If none of them is for this problem, there is no fix for your version yet.",
+  "reports2.known.refused.lookUp":
+    "Studio has an answer for your exact version: a fix, a test build, an update from the maker, or nothing yet.",
 
   "reports2.known.appleMode.title": "Apple mode is off on your earbuds",
   "reports2.known.appleMode.body":

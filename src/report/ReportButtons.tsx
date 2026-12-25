@@ -7,7 +7,10 @@ import { openReport, type ReportOpenRequest } from "./store";
 
 // The buttons are on every page, so nothing of the form behind them is imported here.
 
-/** Header entry point: one click from anywhere, connected or not. */
+/**
+ * Header entry point: one click from anywhere, connected or not. Its words wait for 1280 px:
+ * below that, the sections and the name of the earbuds need the room.
+ */
 export function ReportHeaderButton() {
   const { t } = useI18n();
   const news = useMyReports().some((r) => r.news);
@@ -22,7 +25,7 @@ export function ReportHeaderButton() {
       onClick={() => openReport({ source: "header" })}
     >
       <LifeBuoy size={15} />
-      <span className="hidden lg:inline">{t("report.open")}</span>
+      <span className="hidden xl:inline">{t("report.open")}</span>
       {news && (
         <span aria-hidden className="absolute end-1 top-1.5 size-2 rounded-full bg-coral ring-2 ring-surface" />
       )}

@@ -8,7 +8,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.solvedToast": "没有发送反馈",
   "reports2.known.issue": "在 GitHub 上了解更多",
   "reports2.goTo.connect": "前往连接",
-  "reports2.goTo.firmware": "打开固件页面",
+  "reports2.goTo.iphone": "看看怎么解决",
   "reports2.goTo.device": "打开设备页面",
 
   "reports2.known.useComputer": "请在电脑上用 Chrome 或 Edge 打开 Studio，或在安卓手机上用 Chrome 打开。",
@@ -85,8 +85,8 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.refused.title": "是你的 iPhone 连接不上吗？",
   "reports2.known.refused.body":
     "Studio 本身现在已连接。iOS 26 和 27 的 iPhone 会拒绝这类复刻耳机的某些固件版本，重新配对或重置都无法改变。",
-  "reports2.known.refused.firmware":
-    "打开固件页面，Studio 只会列出与你的版本完全匹配的固件。如果其中没有针对这个问题的，说明你的版本暂时没有修复。",
+  "reports2.known.refused.lookUp":
+    "Studio 会针对你的具体版本给出答案：有修复、有测试固件、有厂家更新，或者暂时还没有。",
 
   "reports2.known.appleMode.title": "你的耳机关闭了 Apple 模式",
   "reports2.known.appleMode.body":

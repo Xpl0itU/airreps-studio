@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   ChevronDown,
   CircleCheck,
@@ -7,6 +6,7 @@ import {
   Lock,
   ScanSearch,
   TriangleAlert,
+  Undo2,
   Wrench,
 } from "lucide-react";
 import { describeSession } from "../deviceView";
@@ -21,7 +21,6 @@ import {
   IdentityCheckStoppedError,
   appleModeIsOnlyFault,
   canEnableAppleMode,
-  enableAppleMode,
   identityRules,
   isIdentityRecordOptional,
   isIdentityRecordTooLong,
@@ -34,13 +33,13 @@ import {
   type IdentityRules,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
-import { textOf } from "../lib/say";
 import { YFY_NVKEY } from "../lib/yfy";
 import { ReportThisButton } from "../report/ReportButtons";
 import { asYfy, useSession, type Session, type YfySession } from "../session";
 import { useTechNames } from "../techNames";
 import { cx, hex16 } from "../util";
 import { Button, Card, type IconType } from "./ui";
+import { useAppleModeRepair, type AppleModeOutcome } from "./useAppleModeRepair";
 
 const RECORD_LABEL: Record<IdentityRecordId, MessageKey> = {
   mode: "identity.check.rec.mode",
@@ -380,6 +379,54 @@ function Verdict({
   );
 }
 
+/** How switching Apple mode on or back off ended. That it is on for both is told by the verdict. */
+export function RepairNotice({
+  outcome,
+  undoing,
+  disabled,
+  onUndo,
+}: {
+  outcome: AppleModeOutcome;
+  undoing: boolean;
+  disabled: boolean;
+  onUndo: () => void;
+}) {
+  const { t } = useI18n();
+  if (outcome.kind === "on") return null;
+  if (outcome.kind === "undone") {
+    return (
+      <div className="notice notice-ok mb-4" role="status">
+        <CircleCheck size={17} className="mt-0.5 flex-none" />
+        <div>{t("identity.repair.undone")}</div>
+      </div>
+    );
+  }
+  if (outcome.kind === "failed") {
+    return (
+      <div className="notice notice-bad mb-4" role="alert">
+        <TriangleAlert size={17} className="mt-0.5 flex-none" />
+        <div className="min-w-0">
+          <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
+          {outcome.reason && <div className="mt-0.5 opacity-85">{outcome.reason}</div>}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="notice notice-warn mb-4" role="alert">
+      <TriangleAlert size={17} className="mt-0.5 flex-none" />
+      <div className="min-w-0">
+        <div className="font-medium text-[#f6d48f]">{t("identity.repair.halfTitle")}</div>
+        <div className="mt-0.5 opacity-85">{outcome.reason || t("identity.repair.halfBody")}</div>
+        <div className="mt-2 opacity-85">{t("identity.repair.halfUndo")}</div>
+        <Button size="sm" className="mt-3" icon={Undo2} loading={undoing} disabled={disabled} onClick={onUndo}>
+          {t("common.undo")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * iPhone says "Unknown"? For Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705): reads whether
  * the eight records iOS depends on are stored on each bud and whether Apple mode is on, and
@@ -399,15 +446,6 @@ export function IPhoneIdentityCard({
   const { t } = useI18n();
   const techNames = useTechNames();
   const result = useIdentityCheck(session.id);
-  const [repairing, setRepairing] = useState(false);
-  const [repairDone, setRepairDone] = useState(false);
-  const [repairError, setRepairError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setRepairing(false);
-    setRepairDone(false);
-    setRepairError(null);
-  }, [session.id]);
 
   const resolvedProject = project ?? describeSession(session).model?.yfyProject ?? null;
   const rules = identityRules(resolvedProject, session.info.firmwareVersion);
@@ -427,9 +465,16 @@ export function IPhoneIdentityCard({
     }
   };
 
+  const { running, outcome, switchOn, undo, forget } = useAppleModeRepair({
+    session,
+    project: resolvedProject,
+    partnerFirmwareVersion,
+    onChecked: remember,
+  });
+  const busy = running !== null || !!pending.identityCheck || fotaLock;
+
   const run = async () => {
-    setRepairDone(false);
-    setRepairError(null);
+    forget(null);
     const out = await act(
       "identityCheck",
       async (s) => {
@@ -453,40 +498,9 @@ export function IPhoneIdentityCard({
       },
       { errorTitle: t("identity.check.failed") },
     );
-    if (out) remember(out.id, out.result);
-  };
-
-  const runEnableAppleMode = async () => {
-    if (repairing || pending.identityCheck || !repairEligibility.ok) return;
-    if (isFotaLocked()) return;
-    const activeSessionId = session.id;
-    setRepairing(true);
-    setRepairDone(false);
-    setRepairError(null);
-    // Register in the same check/busy counter so FOTA cannot overlap.
-    const finished = identityCheckStarted();
-    try {
-      const res = await enableAppleMode(
-        session.race,
-        {
-          project: resolvedProject,
-          firmwareVersion: session.info.firmwareVersion,
-          partnerFirmwareVersion,
-        },
-        { shouldStop: isFotaLocked },
-      );
-      remember(activeSessionId, res.after);
-      if (res.verified) {
-        setRepairDone(true);
-      } else {
-        setRepairError("");
-      }
-    } catch (e) {
-      if (e instanceof IdentityCheckStoppedError) return;
-      setRepairError(textOf(t, e));
-    } finally {
-      finished();
-      setRepairing(false);
+    if (out) {
+      remember(out.id, out.result);
+      forget(out.result);
     }
   };
 
@@ -503,21 +517,15 @@ export function IPhoneIdentityCard({
               rules={rules}
               project={resolvedProject}
               repairEligibility={repairEligibility}
-              repairing={repairing}
-              repairDone={repairDone}
-              repairDisabled={repairing || pending.identityCheck || fotaLock}
-              onEnableAppleMode={() => void runEnableAppleMode()}
+              repairing={running === "on"}
+              repairDone={outcome?.kind === "on"}
+              repairDisabled={busy}
+              onEnableAppleMode={() => void switchOn()}
             />
           </div>
         )}
-        {repairError !== null && (
-          <div className="notice notice-bad mb-4" role="alert">
-            <TriangleAlert size={17} className="mt-0.5 flex-none" />
-            <div className="min-w-0">
-              <div className="font-medium">{t("identity.check.enableAppleModeFailed")}</div>
-              {repairError && <div className="mt-0.5 opacity-85">{repairError}</div>}
-            </div>
-          </div>
+        {outcome && (
+          <RepairNotice outcome={outcome} undoing={running === "undo"} disabled={busy} onUndo={() => void undo()} />
         )}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
           <Button
@@ -525,7 +533,7 @@ export function IPhoneIdentityCard({
             className="max-sm:w-full"
             icon={ScanSearch}
             loading={pending.identityCheck}
-            disabled={repairing || pending.identityCheck || fotaLock}
+            disabled={busy}
             onClick={() => void run()}
           >
             {t(result ? "identity.check.rerun" : "identity.check.run")}
@@ -599,7 +607,8 @@ export function iphoneRowState(
   result: IphoneIdentityResult | null,
   t: I18nContextValue["t"],
 ): string | undefined {
-  if (result?.verdict === "ok") return t("identity.check.rowOk");
+  // "All fine" is about both earbuds, so not after a check that reached only one.
+  if (result?.verdict === "ok") return result.partner ? t("identity.check.rowOk") : undefined;
   if (session.chipset === "yfy" && session.info.appleModeOff) return t("identity.check.rowModeOff");
   return result && result.verdict !== "inconclusive" ? t("identity.check.rowProblem") : undefined;
 }

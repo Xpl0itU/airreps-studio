@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { appendBluetrumCrc16, BluetrumClient, BluetrumDemoTransport } from "../../lib/bluetrum";
-import { DemoTransport } from "../../lib/transport";
+import { appendBluetrumCrc16, BluetrumClient } from "../../lib/bluetrum";
+import { BluetrumDemoTransport } from "../../lib/demo/bluetrum";
+import { DemoTransport } from "../../lib/demo/airoha";
 import type { BluetrumSession, Session } from "../../session";
 import { demoSession } from "../../testing/demoSession";
 import { READ_STAGES, readFacts, readLink, type Fresh, type ReadStage } from "./facts";

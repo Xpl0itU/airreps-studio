@@ -103,14 +103,16 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.noneBody": "有些复刻耳机会拒绝较新的 iPhone，Studio 只能修复其中一部分。这个版本号目前还没有对应的修复。",
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要这个版本。",
   "help.ios.fineBody":
-    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这一款目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
+    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB。这副耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
   "help.ios.fineBodyMaker":
-    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这个厂家的耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
+    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂家的耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
   "help.ios.startFresh": "如果配对不上，请重新来一遍",
   "help.ios.stillNot": "还是配对不上？告诉我们",
   "help.ios.dependsMax": "AirPods Max 复刻耳机使用不同的主板，要靠版本号来区分。请点选你的版本号，或直接输入。",
   "help.ios.dependsHr": "HR 耳机使用不同的主板，连接后 Studio 会自动读取。如果你已经知道，请在这里点选。",
   "help.ios.dependsHrNumber": "HR 耳机使用不同的主板，而这个版本号看不出是哪一种。连接后 Studio 会读取主板型号。",
+  "help.ios.dependsS52":
+    "这一款有两种不同的主板。大多数耳机目前没有已知的新版 iOS 问题。如果你的版本号以 130.6.52 开头，iOS 27 可能会拒绝它，而且目前还没有修复。请输入你的版本号，或连接耳机。",
   "help.ios.dependsUnread":
     "Studio 没能读出这副耳机用的是哪种主板，所以无法判断有没有对应的修复。请断开并重新连接，再回到这里查看。如果还是一样，请反馈给我们。",
   "help.ios.notListedHr": "你的是其他主板？目前还没有对应的修复。",
@@ -224,10 +226,10 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   // 常见问题
   "help.q.pair": "iPhone 再也配对不上耳机，是坏了吗？",
   "help.q.pairA":
-    "多半没有坏。从 iOS 26 开始，有些 AirPods Max 和 HR 复刻耳机会拒绝 iPhone，其中好几款已有修复。请查询你的耳机。",
+    "多半没有坏。有些 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB，会拒绝新版 iOS 的 iPhone，其中好几款已有修复。请查询你的耳机。",
   "help.q.ios27": "我可以把 iPhone 更新到 iOS 27 吗？",
   "help.q.ios27A":
-    "请先查询你的耳机。已知有问题的是部分 AirPods Max 和 HR 复刻耳机。其他型号目前没有确认过的案例，但这并不是保证。",
+    "请先查询你的耳机。已知有问题的是部分 AirPods Max 和 HR 复刻耳机，以及一种 AirPods Pro 2 V5.2 TB。其他型号目前没有确认过的案例，但这并不是保证。",
   "help.q.android": "一定要有安卓手机吗？",
   "help.q.androidA":
     "不需要。在 Windows、Mac 或 Linux 电脑上用 Chrome 或 Edge 就能完成所有操作。在 Mac 上，有些耳机需要一个小型辅助程序，Studio 会告诉你怎样启动它。安卓手机上的 Chrome 也支持大多数耳机，只是升级可能需要更长时间。",

@@ -10,7 +10,7 @@
 import type { MessageKey } from "../i18n";
 import { isBridgeOutdated } from "../lib/bridge";
 import type { ConnectFailureReason, ConnectTransport, HostOs } from "../lib/connectGuidance";
-import type { TabId } from "../navigation";
+import type { Place } from "../navigation";
 import type { ReportCategory, ReportDiagnostics } from "./schema";
 
 export interface ProblemFacts {
@@ -31,7 +31,7 @@ export interface KnownProblem {
   /** What to do, most promising first. */
   steps: readonly MessageKey[];
   /** The page in Studio where the answer continues. */
-  goTo?: { tab: TabId; label: MessageKey };
+  goTo?: Place & { label: MessageKey };
   /** The public issue where this is being worked on. */
   issue?: number;
   matches: (facts: ProblemFacts) => boolean;
@@ -77,7 +77,15 @@ function otherEarbudMissing(facts: ProblemFacts): boolean {
 
 const NOT_MAC_OR_IPHONE: readonly HostOs[] = ["windows", "linux", "chromeos", "android"];
 
-const TO_CONNECT = { tab: "home", label: "reports2.goTo.connect" } as const;
+const TO_CONNECT = { tab: "home", section: null, label: "reports2.goTo.connect" } as const;
+
+/** Connected to Studio, so it is the iPhone that turns them away. Help knows what there is for this version. */
+const IPHONE_REFUSES = {
+  title: "reports2.known.refused.title",
+  body: "reports2.known.refused.body",
+  steps: ["reports2.known.refused.lookUp"],
+  goTo: { tab: "help", section: "iphone", label: "reports2.goTo.iphone" },
+} as const;
 
 /** The first rule that matches wins, so a sure cause stands before a likely one. */
 export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
@@ -215,11 +223,8 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     matches: (f) => ["connect", "firmware", "sound"].includes(f.category) && otherEarbudMissing(f),
   },
   {
+    ...IPHONE_REFUSES,
     id: "iphone-refuses",
-    title: "reports2.known.refused.title",
-    body: "reports2.known.refused.body",
-    steps: ["reports2.known.refused.firmware"],
-    goTo: { tab: "firmware", label: "reports2.goTo.firmware" },
     issue: 36,
     matches: (f) => {
       const device = connectedDevice(f);
@@ -227,11 +232,19 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     },
   },
   {
+    ...IPHONE_REFUSES,
+    id: "iphone-refuses-earbuds",
+    issue: 78,
+    matches: (f) =>
+      f.category === "connect" &&
+      Object.values(connectedDevice(f)?.firmware ?? {}).some((version) => /^V?130\.6\.52\./.test(version ?? "")),
+  },
+  {
     id: "apple-mode-off",
     title: "reports2.known.appleMode.title",
     body: "reports2.known.appleMode.body",
     steps: ["reports2.known.appleMode.check"],
-    goTo: { tab: "identity", label: "reports2.goTo.device" },
+    goTo: { tab: "identity", section: "iphone", label: "reports2.goTo.device" },
     matches: (f) =>
       ["connect", "settings", "other"].includes(f.category) &&
       (connectedDevice(f)?.flags.appleModeOff === true || f.diagnostics.identityCheck?.verdict === "mode-off"),

@@ -147,7 +147,7 @@ export function RunView({ run }: { run: Run }) {
                 )}
                 {back && (run.undoes === null || undoAgain) && (
                   <Button icon={Undo2} className={wide} onClick={() => void undo(earbuds, back)}>
-                    {t(undoAgain ? "setups.again" : "setups.undo")}
+                    {t(undoAgain ? "setups.again" : "common.undo")}
                   </Button>
                 )}
               </>

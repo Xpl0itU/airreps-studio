@@ -3,7 +3,7 @@ import { ListCard, ListRow } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import type { CapabilityId } from "../lib/capabilities";
 import { useSession, type Session } from "../session";
-import { capabilitiesForSession } from "./capabilities";
+import { capabilitiesForSession, iphoneGaps } from "./capabilities";
 
 const TEXT: Record<CapabilityId, { title: MessageKey; desc: MessageKey }> = {
   noise: { title: "setup.cap.noise", desc: "setup.cap.noiseDesc" },
@@ -23,6 +23,7 @@ export function SupportsPage({ session }: { session: Session }) {
   const { t } = useI18n();
   const items = capabilitiesForSession(session);
   const missing = items.filter((i) => !i.available);
+  const iphone = iphoneGaps(session);
   return (
     <>
       <ListCard>
@@ -49,6 +50,17 @@ export function SupportsPage({ session }: { session: Session }) {
                 icon={Minus}
                 title={<span className="text-ink-2">{t(TEXT[id].title)}</span>}
               />
+            ))}
+          </ListCard>
+        </section>
+      )}
+      {iphone && (
+        <section>
+          <h2 className="text-[15px] font-semibold">{t("device.supports.iphone")}</h2>
+          <p className="mt-1 mb-2.5 max-w-[62ch] text-[13.5px] leading-relaxed text-ink-2">{t(iphone.about)}</p>
+          <ListCard>
+            {iphone.gaps.map(({ title, why }) => (
+              <ListRow key={title} icon={Minus} title={<span className="text-ink-2">{t(title)}</span>} sub={why && t(why)} />
             ))}
           </ListCard>
         </section>

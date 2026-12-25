@@ -1067,7 +1067,6 @@ export const ZH: Record<MessageKey, string> = {
   "battHist.range24h": "24 小时",
   "battHist.range7d": "7 天",
   "battHist.rangeAria": "历史范围",
-  "battHist.empty": "还没有记录。耳机每次报告电量时，Studio 都会记下来。",
   "battHist.charging": "正在充电。重新使用电池后，你会看到耗电速度。",
   "battHist.noEstimate": "记录还不够，无法判断耗电速度。听歌时请保持和 Studio 的连接。",
   "battHist.drainShort": "约 {rate}%/小时 · 剩余约 {time}",

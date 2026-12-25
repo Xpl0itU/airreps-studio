@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type Locale } from "../../i18n";
 import { RaceClient } from "../../lib/race";
-import { DemoTransport } from "../../lib/transport";
+import { DemoTransport } from "../../lib/demo/airoha";
 import { DUMP_PRESETS, DUMP_PRESETS_AB1562F, FlashDumpError } from "../../lib/dumper";
 import { YFY_NVKEY } from "../../lib/yfy";
 import { reportLog } from "../../report/sessionLog";

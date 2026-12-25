@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { PeqController } from "./peq";
 import { RaceClient } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   buildWebMcpTools,
   getWebMcpModelContext,
@@ -11,7 +11,8 @@ import {
   type WebMcpToolDefinition,
 } from "./webmcp";
 import { YfyDevice, type YfySettings } from "./yfy";
-import { HuilianClient, HuilianDemoTransport } from "./huilian";
+import { HuilianClient } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import type { HuilianSession, YfySession } from "../session";
 
 async function makeYfyAdapter(opts?: {

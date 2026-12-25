@@ -243,7 +243,6 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.duplicate": "复制一份",
   "sound.delete": "删除",
   "sound.deleted": "已删除“{name}”",
-  "sound.undoDelete": "撤销",
 
   // 分享或载入声音
   "sound.shareTitle": "分享或载入声音",

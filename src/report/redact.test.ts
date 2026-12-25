@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Redactor, maskAddress, maskName, maskSerial, normalizeAddress } from "./redact";
+import { normalizeAddress } from "./knownIdentifiers";
+import { Redactor, maskAddress, maskName, maskSerial } from "./redact";
 
 const hex = (s: string) =>
   Array.from(new TextEncoder().encode(s))

@@ -5,7 +5,6 @@ import {
   HUILIAN_EQ_PARAM_TYPE,
   HUILIAN_HEARING_TUNES,
   HuilianClient,
-  HuilianDemoTransport,
   HuilianStreamParser,
   buildSleqBuffer,
   decodeHuilianBatteryByte,
@@ -19,6 +18,7 @@ import {
   parseSleqBuffer,
   type HuilianEvent,
 } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 
 describe("Huilian (StarFun) extended features", () => {
   it("encodes hearing assistance as C0 82 64 + 25 LE floats and round-trips", () => {

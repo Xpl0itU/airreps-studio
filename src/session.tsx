@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import type { PacketLogEntry, RaceClient } from "./lib/race";
-import type { DemoFirmwareProfile } from "./lib/transport";
+import type { DemoFirmwareProfile } from "./lib/demo/airoha";
 import { StudioError, textOf } from "./lib/say";
 import { keepScreenAwake } from "./lib/wakeLock";
 import type { YfyDevice, DeviceInfo, YfySettings } from "./lib/yfy";

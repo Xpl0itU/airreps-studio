@@ -2,25 +2,19 @@
  * From a click to a session: open the link, find out which chipset answers on it, read the
  * earbuds. Knows nothing about React or about what happens on a failure.
  */
-import {
-  BluetrumClient,
-  BluetrumDemoTransport,
-  tryReadBluetrumBleDeviceInfo,
-} from "../lib/bluetrum";
+import { BluetrumClient, tryReadBluetrumBleDeviceInfo } from "../lib/bluetrum";
 import { LocalBridgeTransport } from "../lib/bridge";
 import { ConnectError, detectHostOs, type SerialEntry } from "../lib/connectGuidance";
 import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrace";
-import { HrClient, HrDemoTransport } from "../lib/hr";
-import { HuilianClient, HuilianDemoTransport } from "../lib/huilian";
+import { HrClient } from "../lib/hr";
+import { HuilianClient } from "../lib/huilian";
 import { PeqController, detectPeqChipFamily } from "../lib/peq";
 import { RaceClient, type ByteTransport } from "../lib/race";
 import {
-  DemoTransport,
   WebBluetoothRaceTransport,
   WebSerialTransport,
   type BleDevice,
   type BleScanMode,
-  type DemoFirmwareProfile,
   type SerialWay,
 } from "../lib/transport";
 import { YfyDevice } from "../lib/yfy";
@@ -165,7 +159,7 @@ export function linkDropped(details: readonly string[] = []): ConnectError {
 
 const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-interface PnpHint {
+export interface PnpHint {
   vendorId?: number | null;
   productId?: number | null;
   modelNumber?: string | null;
@@ -250,24 +244,6 @@ async function detectChipset(
   throw new ConnectError("handshake", "connect2.errHandshake", { details }, nobody(failures));
 }
 
-function openDemo(profile: DemoProfile, chips: Record<Chipset, Handshake>): { transport: ByteTransport; read(): Promise<Session> } {
-  const start = (transport: ByteTransport, chip: Chipset, pnp?: PnpHint) => ({
-    transport,
-    read: () => chips[chip](transport, transport.name, pnp),
-  });
-  switch (profile) {
-    case "huilian-377h3":
-    case "huilian-presets-only":
-      return start(new HuilianDemoTransport({ customEq: profile === "huilian-377h3" }), "huilian");
-    case "hr-v53":
-      return start(new HrDemoTransport(), "hr");
-    case "bluetrum-pro3-se":
-      return start(new BluetrumDemoTransport(), "bluetrum", { vendorId: 0x004c, productId: 0x2027, modelNumber: "A3065" });
-    default:
-      return start(new DemoTransport(profile as DemoFirmwareProfile), "yfy");
-  }
-}
-
 const SERIAL_NAMES: Record<Chipset, string> = {
   yfy: "Bluetooth RFCOMM · Airoha RACE",
   huilian: "Bluetooth SPP · StarFun 0xC0",
@@ -294,8 +270,11 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
     hooks.signal?.throwIfAborted();
   };
   switch (req.kind) {
-    case "demo":
-      return { ...openDemo(req.profile, chips), label: "demo" };
+    case "demo": {
+      const { demoEarbuds } = await fetchPart(() => import("./demoEarbuds"));
+      const { transport, chip, pnp } = demoEarbuds(req.profile);
+      return { transport, label: "demo", read: () => chips[chip](transport, transport.name, pnp) };
+    }
     case "webbluetooth": {
       if (!req.device) hooks.onStage("choosing");
       const transport = await WebBluetoothRaceTransport.connect({

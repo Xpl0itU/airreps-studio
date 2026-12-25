@@ -667,7 +667,7 @@ export function ListRow({
         <span className="block text-[15px] leading-tight font-medium text-ink">{title}</span>
         {sub && <span className="mt-1 block text-[13px] leading-snug text-ink-3">{sub}</span>}
       </span>
-      {value && <span className="max-w-[45%] flex-none text-end text-[13px] text-ink-3">{value}</span>}
+      {value && <span className="max-w-[45%] flex-none text-end text-[13px] [overflow-wrap:anywhere] text-ink-3">{value}</span>}
       {trailing ?? ((onClick || href) && <ChevronRight size={16} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />)}
     </>
   );

@@ -19,7 +19,7 @@ import {
   buildRaceFrame,
 } from "./race";
 import { lineOf, saying } from "./testing/flashLines";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 
 const BASE = 0x08300000;
 

@@ -142,7 +142,7 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
       </div>
       <EarbudFill run={run} />
       <div className="text-center">
-        <p className="font-mono text-[64px] leading-none tracking-[-0.06em] text-ink">
+        <p translate="no" className="font-mono text-[64px] leading-none tracking-[-0.06em] text-ink">
           {percent}
           <span className="ms-1 text-[28px] tracking-normal text-ink-3">%</span>
         </p>

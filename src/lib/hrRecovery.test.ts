@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HrClient, HrDemoTransport } from "./hr";
+import { HrClient } from "./hr";
+import { HrDemoTransport } from "./demo/hr";
 import {
   clearHrOtaRecovery,
   type HrRecoverySession,

@@ -19,7 +19,7 @@ import {
   type SettingsBackupSnapshot,
 } from "./settingsBackup";
 import { saying } from "./testing/flashLines";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import { YfyDevice } from "./yfy";
 
 const curve = (bass: number) => createDefaultBands([bass, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
