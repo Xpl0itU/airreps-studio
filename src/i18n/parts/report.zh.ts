@@ -30,7 +30,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
 
   "report.contactLabel": "怎么联系你？",
   "report.optional": "选填",
-  "report.contactPlaceholder": "Discord 或 Reddit 用户名",
+  "report.contactPlaceholder": "GitHub、Discord 或 Reddit 用户名",
   "report.contactHint": "需要回复时再填写，留空即为匿名。",
 
   "report.includedTitle": "随反馈一起发送",

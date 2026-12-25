@@ -34,7 +34,7 @@ export const REPORT_EN = {
 
   "report.contactLabel": "How can we reach you?",
   "report.optional": "Optional",
-  "report.contactPlaceholder": "Discord or Reddit username",
+  "report.contactPlaceholder": "GitHub, Discord or Reddit name",
   "report.contactHint": "Only if you want a reply. Leave it empty to stay anonymous.",
 
   "report.includedTitle": "Sent with your report",
