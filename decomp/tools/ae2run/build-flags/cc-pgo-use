@@ -1,0 +1,7 @@
+#!/bin/bash
+# PGO pass 2 (optimised): -fprofile-correction plus the
+# missing-profile demotions RESULTS-GR found necessary
+# (QEMU's configure probes compile with -Werror; files
+# with no profile data would otherwise fail the build).
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+exec /usr/bin/cc "$@" -O3 -march=native -fprofile-use="$DIR/target/pgo-data" -fprofile-correction -Wno-error=missing-profile -Wno-missing-profile

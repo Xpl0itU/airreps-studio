@@ -1,0 +1,4 @@
+#!/bin/bash
+# See cc-pgo-use.
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+exec /usr/bin/c++ "$@" -O3 -march=native -fprofile-use="$DIR/target/pgo-data" -fprofile-correction -Wno-error=missing-profile -Wno-missing-profile

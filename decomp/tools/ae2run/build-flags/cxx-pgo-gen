@@ -1,0 +1,4 @@
+#!/bin/bash
+# See cc-pgo-gen.
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+exec /usr/bin/c++ "$@" -O3 -march=native -fprofile-generate="$DIR/target/pgo-data"

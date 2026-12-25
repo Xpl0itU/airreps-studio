@@ -1,0 +1,7 @@
+#!/bin/bash
+# libunicorn C-core flags wrapper (Task GS phase 0): the
+# cc/cmake flag path silently drops bare -O* flags, so the
+# optimisation flags are appended at the END of every
+# compile line by wrapping the compiler itself (the route
+# RESULTS-GR proved reaches the translator objects).
+exec /usr/bin/cc "$@" -O3 -march=native

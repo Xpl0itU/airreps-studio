@@ -12,7 +12,7 @@
 # A plain `cargo build --release` still works and yields
 # the baseline-flags daemon (the sys crate's default
 # -O3/-march=x86-64); only this script applies the winning
-# flags, via the compiler wrappers in build/ (the
+# flags, via the compiler wrappers in build-flags/ (the
 # cc/cmake path silently drops bare -O* flags -- see
 # RESULTS-GR section 1). The script verifies afterwards
 # that the wrapper actually reached the sys build
@@ -35,7 +35,7 @@ if [ "$MODE" = "--pgo" ]; then
   # host-triple build; keeps the flags out of build
   # scripts).
   echo "=== PGO pass 1: instrumented build ==="
-  CC="$PWD/build/cc-pgo-gen" CXX="$PWD/build/cxx-pgo-gen" \
+  CC="$PWD/build-flags/cc-pgo-gen" CXX="$PWD/build-flags/cxx-pgo-gen" \
   CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C link-args=-lgcov" \
   cargo build --release
   echo "=== PGO training run (standard bench sample) ==="
@@ -44,10 +44,10 @@ if [ "$MODE" = "--pgo" ]; then
     python3 gr_bench.py "$PWD/target/release/ae2run" pgo-train)
   echo "gcda files: $(find "$PWD/target/pgo-data" -name '*.gcda' | wc -l)"
   echo "=== PGO pass 2: optimised build (same target dir) ==="
-  CC="$PWD/build/cc-pgo-use" CXX="$PWD/build/cxx-pgo-use" \
+  CC="$PWD/build-flags/cc-pgo-use" CXX="$PWD/build-flags/cxx-pgo-use" \
   cargo build --release
 else
-  CC="$PWD/build/cc-native" CXX="$PWD/build/cxx-native" \
+  CC="$PWD/build-flags/cc-native" CXX="$PWD/build-flags/cxx-native" \
   cargo build --release
 fi
 
