@@ -36,6 +36,8 @@ export interface KeptStore<T> extends Store<T> {
   hold(next: T): void;
   /** Whether the value is only held. */
   isHeld(): boolean;
+  /** How often another tab has changed the value since this one first read it. */
+  changedElsewhere(): number;
 }
 
 /**
@@ -46,9 +48,12 @@ export function createKeptStore<T>(key: string, read: (text: string | null) => T
   const listeners = new Set<() => void>();
   /** The value, and the text that was stored when it became that. */
   let last: { text: string | null; value: T; held?: true } | null = null;
+  let elsewhere = 0;
   const now = () => {
     const text = readStore(key);
-    return last?.text === text ? last : (last = { text, value: read(text) });
+    if (last?.text === text) return last;
+    if (last) elsewhere++;
+    return (last = { text, value: read(text) });
   };
   const get = () => now().value;
   const change = (next: typeof last) => {
@@ -73,6 +78,7 @@ export function createKeptStore<T>(key: string, read: (text: string | null) => T
     },
     hold: (value) => change({ text: readStore(key), value, held: true }),
     isHeld: () => now().held === true,
+    changedElsewhere: () => elsewhere,
     use: () => useSyncExternalStore(subscribe, get, get),
   };
 }

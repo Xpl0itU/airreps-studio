@@ -84,6 +84,23 @@ describe("two open tabs", () => {
   });
 });
 
+describe("a value that every tab can change", () => {
+  it("counts the changes of the others, and not its own", () => {
+    const stored = fakeStorage(vi.stubGlobal);
+    stored.set("k", "[1]");
+    const list = createKeptStore("k", (text) => JSON.parse(text!) as number[]);
+    expect(list.get()).toEqual([1]);
+    list.set([2]);
+    list.hold([3]);
+    expect(list.get()).toEqual([3]);
+    expect(list.changedElsewhere()).toBe(0);
+    stored.set("k", "[4]");
+    expect(list.get()).toEqual([4]);
+    list.set([5]);
+    expect(list.changedElsewhere()).toBe(1);
+  });
+});
+
 describe("a value the browser does not store", () => {
   it("counts until the page is closed, or until another tab stores one", () => {
     const stored = fakeStorage(vi.stubGlobal);

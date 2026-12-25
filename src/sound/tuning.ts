@@ -26,6 +26,8 @@ export interface Tuning {
   notKept: "unnamed" | "refused" | null;
   /** Changes with the pair, so a running test never saves its result for another one. */
   scope: string;
+  /** Grows with every change another tab makes. */
+  changedElsewhere: number;
 }
 
 /** Null without earbuds: the result belongs to the pair it was heard with. */
@@ -35,6 +37,7 @@ export function useTuning(): Tuning | null {
   const lasts = session !== null && stableDeviceKey(session) !== null;
   const kept = scope === null ? null : resultFor(scope);
   const result = (kept ?? nobody).use();
+  const changedElsewhere = kept?.changedElsewhere() ?? 0;
   return useMemo(() => {
     if (scope === null || !kept) return null;
     const set = (next: StoredTuning) => void ((lasts && kept.set(next)) || kept.hold(next));
@@ -42,13 +45,14 @@ export function useTuning(): Tuning | null {
       result,
       notKept: !lasts ? "unnamed" : kept.isHeld() ? "refused" : null,
       scope,
+      changedElsewhere,
       set,
       adjust(use) {
         const now = kept.get();
         if (now) set({ ...now, ...use });
       },
     };
-  }, [scope, kept, result]);
+  }, [scope, kept, result, changedElsewhere]);
 }
 
 /** The result added to a curve, when it is switched on. */

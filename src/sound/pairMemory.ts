@@ -114,6 +114,9 @@ function memoryOf(s: YfySession): KeptStore<PairMemory> {
 
 export const pairMemory = (s: YfySession): PairMemory => memoryOf(s).get();
 
+/** How often another tab has changed what is remembered about the pair. */
+export const pairChangedElsewhere = (s: YfySession): number => memoryOf(s).changedElsewhere();
+
 export function rememberPair(s: YfySession, patch: Partial<PairMemory>): void {
   const memory = memoryOf(s);
   const next = { ...memory.get(), ...patch };

@@ -17,7 +17,7 @@ import {
 import { keepSound } from "./library";
 import { useMusic } from "./music";
 import { isFlat } from "./onTop";
-import { SLOTS, pairMemory, usePairMemory, type Side, type Slot } from "./pairMemory";
+import { SLOTS, pairChangedElsewhere, pairMemory, usePairMemory, type Side, type Slot } from "./pairMemory";
 import { curveState, playingOn, useReadPlaying, type CurveState } from "./playing";
 import { latestOnly } from "./queue";
 import {
@@ -80,6 +80,9 @@ const queue = latestOnly();
 const GIVE_UP_AFTER = 2;
 
 const ON_EARBUDS: readonly CurveState[] = ["trying", "saved", "oneSide"];
+
+/** The changes of other tabs this page has seen. Not in the page, because they also happen while it is closed. */
+let elsewhereSeen = 0;
 
 export function useSound() {
   const { session, act, toast, setSettings, pending } = useSession();
@@ -182,15 +185,22 @@ export function useSound() {
   const endComparison = () => (comparing.current || state.original) && hold(false);
 
   const shown = useRef(curve.sig);
+  const elsewhere = (tuning?.changedElsewhere ?? 0) + (yfy ? pairChangedElsewhere(yfy) : 0);
   useEffect(() => {
     if (drawing) return;
     const changed = shown.current !== curve.sig;
     shown.current = curve.sig;
-    if (following && heard.sig !== curve.sig) {
+    const byOtherTab = elsewhereSeen !== elsewhere;
+    elsewhereSeen = elsewhere;
+    const behind = following && heard.sig !== curve.sig;
+    if (byOtherTab) {
+      // Nobody changed anything here, and by now the earbuds may play what the other tab sent.
+      if (session && behind) setEarbudState(session, { follow: false });
+    } else if (behind) {
       comparing.current = false;
       void send("soundFollow");
     } else if (changed) endComparison();
-  }, [following, curve.sig, drawing]);
+  }, [following, curve.sig, drawing, elsewhere]);
 
   // Nobody finds the button again from another page, so leaving brings the curve back.
   const leave = useRef(endComparison);
