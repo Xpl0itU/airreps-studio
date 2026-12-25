@@ -1,4 +1,4 @@
-import { Component, useState, type ErrorInfo, type ReactNode } from "react";
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { RotateCw, TriangleAlert } from "lucide-react";
 import { useI18n } from "../i18n";
 import { ViewLoadError, retryFailedViews } from "../lazyView";
@@ -17,9 +17,14 @@ interface Props {
   disconnect?: () => Promise<void>;
   /** Firmware is being written: never offer to reload. */
   updating?: boolean;
-  /** For dialogs: the message comes in a dialog of its own, closed with this. */
-  onClose?: () => void;
+  /** What is inside is a dialog: the message comes in one too, and only while it is open. */
+  dialog?: { open: boolean; onClose: () => void };
+  /** What is inside is all of Studio: there is no other section to go to, and no page around it. */
+  wholePage?: boolean;
 }
+
+/** A port that does not close must not keep someone on a broken page. */
+const DISCONNECT_WAIT_MS = 5000;
 
 /** Keeps a crash inside one section, instead of a blank page and a lost connection. */
 export class ErrorBoundary extends Component<Props, { error: Error | null }> {
@@ -48,74 +53,101 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
-    const { disconnect, updating = false, onClose } = this.props;
+    const { disconnect, updating = false, dialog, wholePage = false } = this.props;
     const missing = error instanceof ViewLoadError;
+    const title = <CrashTitle missing={missing} wholePage={wholePage} />;
     const message = (
-      <CrashMessage error={error} missing={missing} updating={updating} disconnect={disconnect} onRetry={this.retry} />
+      <CrashMessage
+        error={error}
+        missing={missing}
+        updating={updating}
+        wholePage={wholePage}
+        // The report form is a dialog itself, and may be the one that crashed.
+        canReport={!missing && !dialog}
+        disconnect={disconnect}
+        onRetry={this.retry}
+      />
     );
-    if (onClose) {
+    if (dialog) {
       return (
-        <Modal open onClose={onClose} title={<CrashTitle missing={missing} />}>
+        <Modal open={dialog.open} onClose={dialog.onClose} title={title}>
           {message}
         </Modal>
       );
     }
-    return (
+    const card = (
       <section className="card p-6 sm:p-8" role="alert">
         <div className="flex items-start gap-3">
           <TriangleAlert size={20} className="mt-0.5 flex-none text-warn" />
           <div className="min-w-0">
-            <h2 className="mb-1.5 text-[16px] font-semibold">
-              <CrashTitle missing={missing} />
-            </h2>
+            <h2 className="mb-1.5 text-[16px] font-semibold">{title}</h2>
             {message}
           </div>
         </div>
       </section>
     );
+    return wholePage ? <main className="mx-auto max-w-[680px] px-4 pt-[14vh] pb-10">{card}</main> : card;
   }
 }
 
-function CrashTitle({ missing }: { missing: boolean }) {
+function CrashTitle({ missing, wholePage }: { missing: boolean; wholePage: boolean }) {
   const { t } = useI18n();
-  return <>{t(missing ? "crash.missingTitle" : "crash.title")}</>;
+  return <>{t(missing ? "crash.missingTitle" : wholePage ? "boot.crashedTitle" : "crash.title")}</>;
 }
 
 function CrashMessage({
   error,
   missing,
   updating,
+  wholePage,
+  canReport,
   disconnect,
   onRetry,
 }: {
   error: Error;
   missing: boolean;
   updating: boolean;
+  wholePage: boolean;
+  canReport: boolean;
   disconnect?: () => Promise<void>;
   onRetry: () => void;
 }) {
   const { t } = useI18n();
   const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (!missing) return;
+    window.addEventListener("online", onRetry);
+    return () => window.removeEventListener("online", onRetry);
+  }, [missing, onRetry]);
   const reload = async () => {
     setLeaving(true);
-    await disconnect?.();
+    await Promise.race([disconnect?.(), new Promise((done) => setTimeout(done, DISCONNECT_WAIT_MS))]);
     window.location.reload();
   };
+  // Without internet a reload would replace a page that mostly works with the browser's own error.
+  const offline = missing && !navigator.onLine;
+  const body = updating
+    ? "crash.updating"
+    : offline
+      ? "crash.offlineBody"
+      : missing
+        ? "crash.missingBody"
+        : wholePage
+          ? "crash.pageBody"
+          : "crash.body";
   return (
     <>
-      <p className="max-w-[60ch] text-[13.5px] leading-relaxed text-ink-2">
-        {t(updating ? "crash.updating" : missing ? "crash.missingBody" : "crash.body")}
-      </p>
+      <p className="max-w-[60ch] text-[13.5px] leading-relaxed text-ink-2">{t(body)}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="primary" size="sm" onClick={onRetry}>
           {t("crash.retry")}
         </Button>
-        {!updating && (
+        {!updating && !offline && (
           <Button variant="secondary" size="sm" icon={RotateCw} loading={leaving} onClick={() => void reload()}>
             {t(disconnect ? "crash.disconnectReload" : "crash.reload")}
           </Button>
         )}
-        {!missing && <ReportThisButton source="crash" message={error.message} />}
+        {canReport && <ReportThisButton source="crash" message={error.message} />}
       </div>
     </>
   );

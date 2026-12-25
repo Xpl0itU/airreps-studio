@@ -33,10 +33,10 @@ async function start() {
     new Promise((done) => setTimeout(done, LANGUAGE_WAIT_MS)),
   ]);
   createRoot(document.getElementById("root")!, {
-    // Nothing of the app could be drawn.
+    // Nothing is left on screen.
     onUncaughtError: (error) => {
       console.error(error);
-      globalThis.studioBoot?.failed(`crash: ${error instanceof Error ? error.message : String(error)}`);
+      globalThis.studioBoot?.crashed(`crash: ${error instanceof Error ? error.message : String(error)}`);
     },
   }).render(
     <StrictMode>

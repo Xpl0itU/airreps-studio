@@ -2206,7 +2206,9 @@ export const EN = {
   "crash.title": "This section stopped working",
   "crash.body": "This is a fault in the page, not in your earbuds. Try again, or open another section.",
   "crash.missingTitle": "This part of Studio could not be loaded",
-  "crash.missingBody": "You are offline, or Studio was updated while this page was open. Try again, or reload the page.",
+  "crash.pageBody": "This is a fault in the page, not in your earbuds. Try again. If that does not help, reload the page.",
+  "crash.missingBody": "Studio may have been updated while this page was open. Try again, or reload the page.",
+  "crash.offlineBody": "You are offline. Studio loads it as soon as you have internet again.",
   "crash.updating":
     "The firmware update may still be running. Keep this page open and leave the earbuds out of the case, then try again.",
   "crash.retry": "Try again",

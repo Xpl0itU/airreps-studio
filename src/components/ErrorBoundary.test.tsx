@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ComponentProps } from "react";
 import { I18nProvider } from "../i18n";
@@ -18,9 +18,12 @@ const crash = new Error("x is undefined");
 const missing = new ViewLoadError(new TypeError("Failed to fetch"));
 
 describe("ErrorBoundary", () => {
+  beforeEach(() => void vi.stubGlobal("navigator", { onLine: true, language: "en" }));
+  afterEach(() => void vi.unstubAllGlobals());
+
   it("offers a reload while nothing is connected", () => {
     expect(shown(missing).buttons).toEqual(["Try again", "Reload page"]);
-    expect(shown(missing).html).toContain("Studio was updated while this page was open");
+    expect(shown(missing).html).toContain("updated while this page was open");
     expect(shown(crash).buttons).toEqual(["Try again", "Reload page", "Report this problem"]);
   });
 
@@ -36,5 +39,28 @@ describe("ErrorBoundary", () => {
       expect(buttons.join()).not.toMatch(/reload/i);
       expect(html).toContain("update");
     }
+  });
+
+  it("offers no reload without internet: that would lose the page", () => {
+    vi.stubGlobal("navigator", { onLine: false, language: "en" });
+    expect(shown(missing).buttons).toEqual(["Try again"]);
+    expect(shown(missing).html).toContain("You are offline");
+    expect(shown(crash).buttons).toContain("Reload page");
+  });
+
+  it("doesn't send anyone to another section when all of the page is gone", () => {
+    const { html, buttons } = shown(crash, { wholePage: true });
+    expect(html).toContain("Studio stopped working");
+    expect(html).not.toContain("section stopped");
+    expect(html).not.toContain("another section");
+    expect(buttons).toContain("Report this problem");
+  });
+
+  it("shows nothing for a dialog that is closed", () => {
+    const onClose = () => {};
+    expect(shown(missing, { dialog: { open: false, onClose } }).html).toBe("");
+    const { html, buttons } = shown(missing, { dialog: { open: true, onClose } });
+    expect(html).toContain('role="dialog"');
+    expect(buttons).toContain("Try again");
   });
 });

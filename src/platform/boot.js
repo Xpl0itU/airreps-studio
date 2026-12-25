@@ -3,8 +3,8 @@
  * even when nothing else arrives. It shows the first screen in the reader's language,
  * repairs a start that failed, and explains itself when it can't.
  *
- * It only acts while the app has never been on screen: no earbuds can be connected yet, so a
- * reload is safe. Old JavaScript on purpose (the build checks it): a browser that is too old
+ * It only acts by itself while the app has never been on screen: no earbuds can be connected
+ * yet, so a reload is safe. Old JavaScript on purpose (the build checks it): a browser that is too old
  * for Studio still has to say so.
  */
 (function () {
@@ -122,6 +122,14 @@
     if (tries && tries.count === 1) countDown(SECOND_RETRY_S);
   }
 
+  /** The app took itself off the screen. Earbuds may be connected: only a person may reload. */
+  function crashed(why) {
+    if (!isMounted) return failed(why);
+    isMounted = false;
+    isFailed = true;
+    showHelp("crashed", why);
+  }
+
   function countDown(seconds) {
     var line = document.getElementById("boot-countdown");
     if (!line || isMounted) return;
@@ -225,7 +233,7 @@
   window.studioBoot = {
     paint: paint,
     mounted: mounted,
-    failed: failed,
+    crashed: crashed,
     refetch: refetch,
     forgetSavedCopy: forgetSavedCopy,
     trouble: trouble

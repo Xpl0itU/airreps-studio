@@ -283,11 +283,11 @@ function TabSkeleton() {
 }
 
 /** Catches a crash below the session, so the earbuds stay connected and a running update goes on. */
-function SafeArea({ resetKey, children }: { resetKey?: string; children: ReactNode }) {
+function SafeArea({ children, ...props }: { resetKey?: string; wholePage?: boolean; children: ReactNode }) {
   const { session, disconnect, fotaLock } = useSession();
   return (
     <ErrorBoundary
-      resetKey={resetKey}
+      {...props}
       disconnect={session && session.kind !== "demo" ? disconnect : undefined}
       updating={fotaLock}
     >
@@ -535,7 +535,6 @@ function Shell() {
       <LazyDialog open={qcOpen} onClose={() => setQcOpen(false)}>
         <QcCardModal />
       </LazyDialog>
-      <ReportHost />
       <Toasts aboveTabBar={!start} />
     </>
   );
@@ -543,12 +542,12 @@ function Shell() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <SessionProvider>
-        <SafeArea>
-          <Shell />
-        </SafeArea>
-      </SessionProvider>
-    </ErrorBoundary>
+    <SessionProvider>
+      <SafeArea wholePage>
+        <Shell />
+      </SafeArea>
+      {/* Outside, so that a crash of the page can still be reported. */}
+      <ReportHost />
+    </SessionProvider>
   );
 }

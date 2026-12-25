@@ -3,8 +3,8 @@ interface StudioBoot {
   paint(): void;
   /** The app is on screen: the start-up script stops watching. */
   mounted(): void;
-  /** The app can't start: repair once, then explain. Ignored once mounted. */
-  failed(reason: string): void;
+  /** Nothing of the app is on screen: repairs a start that failed, explains a later crash. */
+  crashed(reason: string): void;
   /** Fetches this page's scripts and `more` again, past the browser's cache. Never rejects. */
   refetch(more?: string[]): Promise<void>;
   /** Removes the offline worker and everything it saved. Settings stay. Never rejects. */

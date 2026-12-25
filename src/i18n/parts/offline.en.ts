@@ -1,17 +1,22 @@
 export const OFFLINE_EN = {
-  // In index.html, before the app runs. `src/platform/build.ts` puts every language in.
+  // In index.html, for when the app does not run. `src/platform/build.ts` puts every language in.
   "boot.starting": "Studio is starting",
   "boot.slowTitle": "This takes longer than usual",
   "boot.slowBody": "Studio is still loading. Your internet connection may be slow.",
   "boot.failedTitle": "Studio could not start",
   "boot.failedBody":
     "A part of the page did not arrive. Check your internet connection, then try again. Nothing was sent to your earbuds.",
+  "boot.crashedTitle": "Studio stopped working",
+  "boot.crashedBody":
+    "This is a fault in the page, not in your earbuds. Try again. If your earbuds do not connect after that, close the browser completely and open it again.",
   "boot.oldTitle": "This browser is too old for Studio",
   "boot.oldBody": "Update your browser, or open this page in the current version of Chrome or Edge.",
   "boot.countdown": "Studio tries again by itself in {s} s.",
   "boot.retry": "Try again",
   "boot.copy": "Copy details",
   "boot.copied": "Copied",
+  // Read out while the code of a dialog is on its way
+  "offline.dialogLoading": "Loading",
   // Offline copy and updates
   "offline.title": "You are offline",
   "offline.savedTitle": "You are offline and using the saved copy, version {version}",
