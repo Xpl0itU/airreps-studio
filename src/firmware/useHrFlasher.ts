@@ -5,10 +5,8 @@ import {
   detectFotaSideHint,
   parseFotaPackage,
   type FotaPackageInfo,
-  type FotaProgress,
 } from "../lib/fota";
-import { installUpdate, nothingInstalled } from "../lib/afterUpdate";
-import { canContinueLater } from "../lib/fotaResume";
+import { installUpdate } from "../lib/afterUpdate";
 import {
   assessHrBoard,
   buildDemoHrFotaPackage,
@@ -35,7 +33,7 @@ import { buildLabel, MIN_BATTERY } from "./builds";
 import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
-import { airohaProgress, airohaWroteSomething } from "./progress";
+import { followAiroha } from "./progress";
 import { beginRun } from "./run";
 import { runDevice } from "./runDevice";
 import { placeFiles, sidesSay } from "./sides";
@@ -397,7 +395,7 @@ export function useHrFlasher() {
       },
       ...runDevice(hr, "pair"),
     });
-    let last: FotaProgress | null = null;
+    const update = followAiroha();
     let committing = false;
     setFotaLock(true);
     try {
@@ -415,10 +413,7 @@ export function useHrFlasher() {
         hrChipModel: hr.info.chipModel,
         probe: raceProbe,
         boardGate: { ...boardGate, confirmation: boardConfirm },
-        onProgress: (p) => {
-          last = p;
-          run.report(airohaProgress(p));
-        },
+        onProgress: (p) => run.report(update.report(p)),
       });
       // Stop was pressed while the last comparison ran.
       if (run.signal.aborted) throw new StudioError("firmware.statusCancelled");
@@ -437,13 +432,7 @@ export function useHrFlasher() {
       if (isDemo) await hr.hr.transport.close();
     } catch (error) {
       expectRestart(null);
-      const maybeInstalled = committing && !nothingInstalled(error);
-      run.fail({
-        error,
-        stopped: run.signal.aborted,
-        aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !maybeInstalled && canContinueLater(last),
-      });
+      run.fail({ error, stopped: run.signal.aborted, ...update.ending(error, committing) });
     } finally {
       setFotaLock(false);
     }

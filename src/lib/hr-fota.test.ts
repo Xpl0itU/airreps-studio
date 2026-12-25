@@ -599,9 +599,10 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     // selection it was typed for.
     const card = fs.readFileSync("src/firmware/useHrFlasher.ts", "utf8");
     expect(card).toMatch(/const selectionKey = hrConsentKey\(/);
-    expect(card).toMatch(/const consentCurrent = consentFor === selectionKey;/);
-    expect(card).toMatch(/const boardConfirm = consentCurrent \? boardConfirmRaw : "";/);
-    expect(card).toMatch(/const ack = consentCurrent && ackRaw;/);
+    expect(card).toMatch(/const current = \(c: Consent\) => \(c\.for === selectionKey \? c : NO_CONSENT\);/);
+    expect(card).toMatch(/const consent = current\(given\);/);
+    expect(card).toMatch(/const boardConfirm = consent\.board;/);
+    expect(card).toMatch(/const canInstall = allOk && sidesOk && consent\.risk;/);
   });
 
   it("refuses a catalog build for another product, or a withheld one, on the HR card", async () => {
@@ -872,7 +873,31 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     expect(accepting.committedAgent).toBe(true);
     expect(acc.stages).toContain("complete");
 
-    // 4c. Both commits leave but the earbuds never reboot: at the deadline the message
+    // 4c. The partner took its commit and the connected bud refuses: one of the two may have
+    //     the update now, whatever the reason was.
+    class AgentRefusesCommit extends PartnerAcceptsCommit {
+      status = 21;
+      override async write(frame: Uint8Array): Promise<void> {
+        if (!isCommit(frame, false)) return super.write(frame);
+        const reply = buildRaceFrame(RACE_CMD.FOTA_COMMIT, new Uint8Array([this.status]), RACE_TYPE_RESPONSE);
+        queueMicrotask(() => {
+          for (const cb of (this as unknown as { cbs: Set<(c: Uint8Array) => void> }).cbs) cb(reply);
+        });
+      }
+    }
+    for (const [status, key] of [
+      [21, "flash.commit.refusedOneBattery"],
+      [7, "flash.commit.refusedOne"],
+    ] as const) {
+      const refusing = new AgentRefusesCommit({ chipName: "AB1562AE" });
+      refusing.status = status;
+      const half = await stage(refusing);
+      await expect(half.commit(), key).rejects.toEqual(saying(key));
+      expect(refusing.committedPartner, key).toBe(true);
+      expect(half.stages, key).not.toContain("complete");
+    }
+
+    // 4d. Both commits leave but the earbuds never reboot: at the deadline the message
     //     says what was sent, and does not claim the earbuds accepted anything.
     class SwallowsCommits extends DemoHrRaceTransport {
       override async write(frame: Uint8Array): Promise<void> {

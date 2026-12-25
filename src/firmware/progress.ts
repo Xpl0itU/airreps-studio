@@ -1,5 +1,7 @@
+import { nothingInstalled, oneOfTwoInstalled } from "../lib/afterUpdate";
 import type { FotaProgress } from "../lib/fota";
-import { STEP, type RunProgress, type Step } from "./run";
+import { canContinueLater } from "../lib/fotaResume";
+import { STEP, type RunFailure, type RunProgress, type Step } from "./run";
 
 /** Below this the engine compares the first earbud, and the second still has to be written. */
 const LAST_COMPARE_FROM = 90;
@@ -30,7 +32,26 @@ export function airohaProgress(p: FotaProgress): RunProgress {
   };
 }
 
-/** Whether anything was written yet. Airoha chips write to a spare area and switch over last. */
-export function airohaWroteSomething(p: FotaProgress | null): boolean {
-  return p !== null && !["preflight", "query-partition", "start-transaction"].includes(p.stage);
+/**
+ * Follows an Airoha update, for what is certain when it stops. These chips write to a spare area
+ * and switch over last.
+ */
+export function followAiroha() {
+  let last: FotaProgress | null = null;
+  // The second earbud starts from the beginning again, so the last report alone does not tell.
+  let wrote = false;
+  return {
+    report(p: FotaProgress): RunProgress {
+      last = p;
+      wrote ||= !["preflight", "query-partition", "start-transaction"].includes(p.stage);
+      return airohaProgress(p);
+    },
+    /** `installing`: the error comes from the last step, which installs the update. */
+    ending(error: unknown, installing: boolean): Pick<RunFailure, "aftermath" | "canContinue"> {
+      if (installing && !nothingInstalled(error)) {
+        return { aftermath: oneOfTwoInstalled(error) ? "one-of-two" : "unknown", canContinue: false };
+      }
+      return { aftermath: wrote ? "old-version-runs" : "nothing-written", canContinue: canContinueLater(last) };
+    },
+  };
 }

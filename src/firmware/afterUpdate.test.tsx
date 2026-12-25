@@ -219,7 +219,7 @@ describe("when an update fails", () => {
     );
 
   it("says what is certain about the earbuds, and never more", () => {
-    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, unknown: false } as const;
+    const good = { "nothing-written": true, "old-version-runs": true, "partly-written": false, incomplete: false, "one-of-two": false, unknown: false } as const;
     for (const [aftermath, isGood] of Object.entries(good)) {
       const html = failed({ aftermath: aftermath as keyof typeof good });
       expect(html).toContain(`data-aftermath="${aftermath}"`);
@@ -240,6 +240,17 @@ describe("when an update fails", () => {
     expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
     expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
     expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
+  });
+
+  it("sends the update again when only one earbud may have it, instead of asking for the version", () => {
+    const error = new StudioError("flash.commit.refusedOneBattery");
+    state.session = { ...session, id: 1 };
+    expect(failed({ aftermath: "one-of-two", error })).toContain(MESSAGES.en["fw.restart.connect"]);
+    state.session = session;
+    const html = failed({ aftermath: "one-of-two", error });
+    expect(html).toContain(MESSAGES.en["fw.fail.oneOfTwo"]);
+    expect(html).toContain(MESSAGES.en["fw.fail.again"]);
+    expect(html).not.toContain(MESSAGES.en["fw.fail.showVersion"]);
   });
 
   it("offers to continue only where the written part is kept", () => {

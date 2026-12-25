@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { FlashError } from "../lib/flashText";
 import type { FotaProgress } from "../lib/fota";
 import { reportLog } from "../report/sessionLog";
 import type { Session } from "../session";
 import { earbudParts } from "./EarbudFill";
-import { airohaProgress, airohaWroteSomething } from "./progress";
+import { airohaProgress, followAiroha } from "./progress";
 import {
   beginRun,
   clearRun,
@@ -158,10 +159,33 @@ describe("progress of the Airoha engines", () => {
     expect(p("committing", 99).step).toBe(STEP.restart);
   });
 
+  const ended = (stages: FotaProgress["stage"][], error: unknown = new Error("stopped"), installing = false) => {
+    const update = followAiroha();
+    for (const stage of stages) update.report({ stage, percent: 5, message: "" });
+    return update.ending(error, installing).aftermath;
+  };
+
   it("knows whether anything was written", () => {
-    expect(airohaWroteSomething(null)).toBe(false);
-    expect(airohaWroteSomething({ stage: "start-transaction", percent: 5, message: "" })).toBe(false);
-    expect(airohaWroteSomething({ stage: "erase", percent: 8, message: "" })).toBe(true);
+    expect(ended([])).toBe("nothing-written");
+    expect(ended(["preflight", "query-partition", "start-transaction"])).toBe("nothing-written");
+    expect(ended(["start-transaction", "erase"])).toBe("old-version-runs");
+    // The second earbud starts from the beginning again, and the first one is written by then.
+    expect(ended(["erase", "program", "integrity-check", "query-partition", "start-transaction"])).toBe("old-version-runs");
+  });
+
+  it("knows after the last step what may have been installed", () => {
+    const after = (key: ConstructorParameters<typeof FlashError>[0]) => ended(["program"], new FlashError(key), true);
+    expect(after("flash.commit.unknown")).toBe("unknown");
+    expect(ended(["program"], new Error("whatever"), true)).toBe("unknown");
+    expect(after("flash.commit.refused.both")).toBe("old-version-runs");
+    // The last look at both earbuds, before the command that installs.
+    for (const key of ["flash.swapped", "flash.unsure", "flash.checkFailed.left", "flash.noAnswer.right"] as const) {
+      expect(after(key), key).toBe("old-version-runs");
+    }
+    for (const key of ["oneOnly", "oneUnknown", "refusedOne", "refusedOneBattery"] as const) {
+      expect(after(`flash.commit.${key}`), key).toBe("one-of-two");
+      expect(after(`flash.commit.${key}.headset`), key).toBe("one-of-two");
+    }
   });
 });
 

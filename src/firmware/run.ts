@@ -45,6 +45,8 @@ export type Aftermath =
   | "partly-written"
   /** Sent only in part, so the new version is not installed. More is not known. */
   | "incomplete"
+  /** One of the two may have the new version. They need the same one, so it is sent again. */
+  | "one-of-two"
   | "unknown";
 
 export interface RunFailure {
@@ -296,4 +298,5 @@ export function markBack(sessionId: number, version: string | null): void {
 
 /** Whether what the earbuds report next says how this update ended. */
 export const waitsForVersion = (r: FlashRun): boolean =>
-  r.phase === "restarting" || (r.phase === "failed" && r.failure?.aftermath === "unknown");
+  r.phase === "restarting" ||
+  (r.phase === "failed" && (r.failure?.aftermath === "unknown" || r.failure?.aftermath === "one-of-two"));

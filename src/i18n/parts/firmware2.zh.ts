@@ -356,6 +356,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
     "在更新完成之前，这只耳机可能无法使用。请将两只耳机放在充电盒外，重新连接并安装同一版本。",
   "fw.fail.unknown": "Studio 无法判断新版本是否已安装。请重新连接以读取版本。",
   "fw.fail.incomplete": "更新未完成，因此新版本尚未安装。",
+  "fw.fail.oneOfTwo": "其中一侧可能已经在运行新版本。两侧需要相同版本才能协同工作，因此请再次安装此版本。",
   "fw.fail.askVersion": "Studio 无法判断新版本是否已安装。你可以让耳机报告当前运行的版本。",
   "fw.fail.nowReports": "你的耳机现在报告的版本是 {version}。",
   "fw.fail.again": "重试",

@@ -13,5 +13,6 @@ export function pausedUpdateText({ phase, failure, progress: { side } }: FlashRu
     const cutOff = { left: "fw.second.cutOffLeft", right: "fw.second.cutOffRight", both: title } as const;
     return { title: cutOff[side ?? "both"], body: "fw.paused.partlyWritten" };
   }
+  if (failure?.aftermath === "one-of-two") return { title, body: "fw.fail.oneOfTwo" };
   return { title, body: failure?.aftermath === "unknown" ? "fw.fail.unknown" : "fw.paused.failedBody" };
 }

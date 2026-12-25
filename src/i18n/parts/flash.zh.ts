@@ -62,6 +62,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "右耳失去了连接。请将两只耳机都从充电盒中取出并放在一起。正在等待它恢复连接…",
   "flash.away.second":
     "第二只耳机失去了连接。请将两只耳机都从充电盒中取出并放在一起。正在等待它恢复连接…",
+  "flash.away.headset": "头戴耳机的一侧失去了连接。请让头戴耳机靠近此设备。正在等待它恢复连接…",
   "flash.ready.both": "更新已写入双耳并通过校验，可以安装。",
   "flash.ready.headset": "更新已写入头戴耳机并通过校验，可以安装。",
   "flash.installing.both": "正在安装。耳机会自动重启，请勿将其放入充电盒。",
@@ -117,6 +118,8 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "右耳失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示双耳电量后再次开始同一个更新。",
   "flash.gone.second":
     "第二只耳机失去了连接且没有恢复。没有安装任何内容。请将两只耳机都从充电盒中取出，等到 Studio 显示双耳电量后再次开始同一个更新。",
+  "flash.gone.headset":
+    "头戴耳机的一侧失去了连接且没有恢复。没有安装任何内容。请重新连接并再次开始同一个更新。",
   "flash.buildRefused":
     "耳机上的固件内容完整，但耳机不接受此固件。没有安装任何内容。请选择其他版本。",
   "flash.notReady":
@@ -125,20 +128,29 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "更新过程中两只耳机互换了主副角色，因此 Studio 已停止。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始更新。",
   "flash.unsure":
     "Studio 无法确认当前连接的仍是同一只耳机，因此已停止。没有安装任何内容。请将两只耳机都从充电盒中取出，重新连接并再次开始更新。",
+  "flash.swapped.headset":
+    "更新过程中头戴耳机的两侧互换了主副角色，因此 Studio 已停止。没有安装任何内容。请重新连接并再次开始更新。",
+  "flash.unsure.headset":
+    "Studio 无法确认当前连接的仍是头戴耳机的同一侧，因此已停止。没有安装任何内容。请重新连接并再次开始更新。",
 
   // Never started
   "flash.cancelledEarly": "更新已取消。没有写入任何内容。",
   "flash.needBoth":
     "两只耳机都必须处于连接状态。请将它们从充电盒中取出，等到 Studio 显示双耳电量。没有写入任何内容。",
+  "flash.needBoth.headset": "头戴耳机的一侧没有回应，而更新需要两侧都在线。没有写入任何内容。请重新连接后再试。",
   "flash.sideUnknown":
     "Studio 无法读取当前连接的是哪一只耳机，因此无法判断哪个文件对应哪一侧。没有写入任何内容。请将两只耳机都从充电盒中取出，重新连接后再试。",
   "flash.sideChanged":
     "当前连接的耳机不是之前检查过的那一只。没有写入任何内容。请重新连接并再次开始更新。",
-  // In an HR update the second earbud answers after the first one is written.
+  "flash.sideUnknown.headset":
+    "Studio 无法读取当前连接的是头戴耳机的哪一侧，因此无法判断哪个文件对应哪一侧。没有写入任何内容。请重新连接后再试。",
+  "flash.sideChanged.headset":
+    "当前连接的头戴耳机一侧不是之前检查过的那一侧。没有写入任何内容。请重新连接并再次开始更新。",
+  // Where the two are updated one after the other, the second answers after the first is written.
   "flash.badReply.both":
     "Studio 无法识别耳机的回复，因此已停止。没有安装任何内容。请重新连接后再试。",
   "flash.badReply.headset":
-    "Studio 无法识别头戴耳机的回复，因此更新没有开始。没有写入任何内容。请重新连接后再试。",
+    "Studio 无法识别头戴耳机的回复，因此已停止。没有安装任何内容。请重新连接后再试。",
   "flash.batteryUnknown.both":
     "无法读取电量。没有写入任何内容。请将两只耳机都从充电盒中取出，刷新电量后再试。",
   "flash.batteryUnknown.headset":
@@ -156,7 +168,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.file.tooBig.both":
     "此固件超出了这款耳机的容量。没有安装任何内容。请选择适合你机型的版本。",
   "flash.file.tooBig.headset":
-    "此固件超出了这款头戴耳机的容量。没有写入任何内容。请选择适合你机型的版本。",
+    "此固件超出了这款头戴耳机的容量。没有安装任何内容。请选择适合你机型的版本。",
   "flash.file.needsPair": "这款头戴耳机需要左右两个文件。没有写入任何内容。",
   "flash.file.notAPair": "这两个文件不是同一版本的左右文件。没有写入任何内容。",
   "flash.model.bothUnknown":
@@ -192,6 +204,18 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "耳机拒绝安装此更新：等待时间过长，或两只耳机之间失去了联系。原有固件未被改动。请再次开始同一个更新。",
   "flash.commit.refusedOne":
     "其中一只耳机拒绝安装此更新。两只耳机现在可能运行不同的固件。请将它们从充电盒中取出，重新连接并再次运行更新。",
+  "flash.commit.refusedOneBattery":
+    "其中一只耳机因电量过低拒绝安装此更新。另一只可能已经安装，因此两只耳机现在可能运行不同的固件。请为两只耳机充电，重新连接并再次运行更新。",
+  "flash.commit.oneOnly.headset":
+    "头戴耳机只有一侧收到安装指令后连接就断开了。两侧现在可能运行不同的固件。请重新连接并再次运行更新。",
+  "flash.commit.oneUnknown.headset":
+    "向头戴耳机的第一侧发送安装指令时连接断开。Studio 无法判断安装是否已开始，另一侧没有收到指令。两侧现在可能运行不同的固件。请重新连接并再次运行更新。",
+  "flash.commit.notPassedOn.headset":
+    "头戴耳机已连接的一侧无法联系另一侧来启动安装。没有安装任何内容，当前固件仍在运行。请重新连接并再次运行更新。",
+  "flash.commit.refusedOne.headset":
+    "头戴耳机的一侧拒绝安装此更新。两侧现在可能运行不同的固件。请重新连接并再次运行更新。",
+  "flash.commit.refusedOneBattery.headset":
+    "头戴耳机的一侧因电量过低拒绝安装此更新。另一侧可能已经安装，因此两侧现在可能运行不同的固件。请为头戴耳机充电，重新连接并再次运行更新。",
   "flash.commit.batteryLow.both":
     "电量过低，耳机拒绝安装此更新。请为两只耳机充电后再次开始同一个更新。",
   "flash.commit.batteryLow.headset":
@@ -206,6 +230,8 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
     "安装已启动，但头戴耳机在 10 分钟内没有重启，也没有任何确认。请重新连接并先查看已安装的版本，再进行其他操作。",
   "flash.commit.stuck":
     "安装在 10 分钟内没有开始。Studio 无法判断它是否已启动。请将两只耳机都从充电盒中取出，重新连接并先查看已安装的版本，再进行其他操作。",
+  "flash.commit.stuck.headset":
+    "安装在 10 分钟内没有开始。Studio 无法判断它是否已启动。请重新连接并先查看已安装的版本，再进行其他操作。",
 
   // HR earbuds: does this file belong on this board?
   "flash.hr.notSupported":
