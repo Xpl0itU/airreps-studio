@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
-import { COMMUNITY_FIRMWARES } from "../lib/models";
+import { COMMUNITY_FIRMWARES, OFFERED_FIRMWARES } from "../lib/models";
+import { buildName } from "./builds";
 
 vi.mock("../session", () => ({ isIosHost: () => false, useSession: () => ({}) }));
 const { knownMarks, lineFor, marksAfter, newBuilds } = await import("./news");
@@ -23,7 +24,9 @@ const allBut = (version: string, ...ids: string[]) =>
   knownMarks(subject(version)).filter((mark) => !ids.some((id) => mark.startsWith(file(id))));
 
 const ULTRA = "s865-865.10-ultra";
-const TEST = "s865-865.10-ultra-v180t2-tester";
+/** The test build for the same earbuds. The next one replaces it in the catalog. */
+const NEXT = OFFERED_FIRMWARES.find((f) => f.tester?.fromVersions.includes("310.1.865.10"))!;
+const TEST = NEXT.id;
 
 describe("newBuilds", () => {
   it("has no news on the first visit, and none when nothing was added", () => {
@@ -33,7 +36,7 @@ describe("newBuilds", () => {
 
   it("names what was added since, finished builds before test builds", () => {
     const seen = allBut("310.1.865.10", ULTRA, TEST);
-    expect(news("310.1.865.10", seen)).toEqual(["finished ULTRA v1.7.0", "test ULTRA v1.8.0 · Test 2"]);
+    expect(news("310.1.865.10", seen)).toEqual(["finished ULTRA v1.7.0", `test ${buildName(NEXT)}`]);
   });
 
   it("leaves out a test build made for another version", () => {

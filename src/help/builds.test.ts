@@ -49,7 +49,7 @@ describe("buildName", () => {
   const name = (id: string) => buildName(OFFERED_FIRMWARES.find((f) => f.id === id)!);
   it("is short and says what the build is", () => {
     expect(name("s865-865.10-ultra")).toBe("ULTRA v1.7.0");
-    expect(name("s865-865.10-ultra-v180t2-tester")).toBe("ULTRA v1.8.0 · Test 2");
+    expect(buildName({ version: "V310.1.865.10.ULTRA.v1.8T2 (ULTRA v1.8.0 · Test 2)" })).toBe("ULTRA v1.8.0 · Test 2");
     expect(name("s865-865.10-ultra-v150")).toBe("ULTRA v1.5.0");
     expect(name("h22-22.131-ios27-tester")).toBe("iOS 26/27 pairing");
     expect(name("s505-505.190-ultra-chimes")).toBe("Chimes + Name");
