@@ -1039,8 +1039,9 @@ h1:focus-visible {
     flex: 1;
     filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
   }
+  /* AirPods Max fill 436 of the 500 px of their picture, the earbuds only 317. */
   .pair-whole {
-    margin-block: calc((var(--pair-h) - var(--square)) / 2);
+    margin-block: calc(var(--pair-h) * (1 - 500 / 436) / 2);
     background: center / contain no-repeat;
   }
   .pair-bud {
