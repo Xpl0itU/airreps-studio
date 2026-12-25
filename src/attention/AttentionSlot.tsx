@@ -4,6 +4,7 @@ import { dismissAppleModeHint } from "../appleModeHintStore";
 import { IDENTITY_CHECK_ID } from "../components/IPhoneIdentityCard";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
+import { useKeepFocus } from "../controls/keepFocus";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import { useI18n, type MessageKey } from "../i18n";
 import { openReport } from "../report/store";
@@ -184,6 +185,7 @@ export function AttentionSlot(): ReactNode {
   const facts = useAttentionFacts();
   const [putAway, put] = usePutAway(facts.session?.id ?? null);
   const [all, setAll] = useState(false);
+  useKeepFocus("[data-attention-slot]");
   const ids = attentionFor({ ...facts, putAway });
   if (tab !== "home" || !ids.length) return null;
   const rest = ids.length - 1;
@@ -191,7 +193,7 @@ export function AttentionSlot(): ReactNode {
     <div
       // Without earbuds the page starts right under the header.
       className={cx("grid grid-cols-1 gap-2", !facts.session && "mt-4 sm:mt-6")}
-      data-testid="attention"
+      data-attention-slot
     >
       {(all ? ids : ids.slice(0, 1)).map((id) => (
         <Item key={id} id={id} facts={facts} putAway={() => put(id)} />

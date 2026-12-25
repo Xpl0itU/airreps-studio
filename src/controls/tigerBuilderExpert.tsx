@@ -301,7 +301,8 @@ export function FitTest({ session }: Props) {
               <Button size="sm" onClick={() => void run()}>
                 {t("dsp.fitRunAnyway")}
               </Button>
-              <Button size="sm" variant="ghost" onClick={() => setArmed(false)}>
+              {/* The focus of the button that was here. Never on the one that runs the test. */}
+              <Button size="sm" variant="ghost" autoFocus onClick={() => setArmed(false)}>
                 {t("common.cancel")}
               </Button>
             </div>

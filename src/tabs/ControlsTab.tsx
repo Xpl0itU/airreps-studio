@@ -3,6 +3,7 @@ import { CircleHelp, RefreshCw, Search, X } from "lucide-react";
 import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { ControlRow, controlRowId } from "../controls/ControlRow";
 import { intoCards } from "../controls/cards";
+import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { searchControls } from "../controls/search";
 import { CONTROL_GROUPS, isUnread, type ControlGroup, type ControlItem } from "../controls/types";
 import { useControlItems, useReadAgain } from "../controls/useControlItems";
@@ -15,7 +16,7 @@ import { cx } from "../util";
 const WIDE_QUERY = "(min-width: 1024px)";
 const FOUND_MS = 1200;
 
-/** Lights the setting up that search opened, and brings it into view. */
+/** Lights the setting up that search opened, brings it into view and puts the focus on it. */
 function useFoundRow() {
   const [found, setFound] = useState<string | null>(null);
   useEffect(() => {
@@ -27,6 +28,7 @@ function useFoundRow() {
         if (n > 0) return next(n - 1);
         const row = document.getElementById(controlRowId(found));
         row?.scrollIntoView({ block: "center" });
+        controlsIn(row)[0]?.focus({ preventScroll: true });
       });
     };
     next(3);
@@ -37,6 +39,17 @@ function useFoundRow() {
     };
   }, [found]);
   return [found, setFound] as const;
+}
+
+const pageRowId = (id: string) => `controls-page-${id}`;
+
+/** Back in the list the focus is on the page that was left, so the keyboard goes on from there. */
+function useFocusOnReturn(open: string | undefined) {
+  const left = useRef(open);
+  useEffect(() => {
+    if (!open && left.current) document.getElementById(pageRowId(left.current))?.focus({ preventScroll: true });
+    left.current = open;
+  }, [open]);
 }
 
 function SearchField({ query, onChange }: { query: string; onChange: (q: string) => void }) {
@@ -110,9 +123,11 @@ type Page = ControlGroup & { items: ControlItem[] };
 /** The one setting of a page worth showing in the list. */
 const PAGE_VALUE: Partial<Record<ControlGroup["id"], string>> = { noise: "noise", devices: "popup" };
 
-function usePageValue() {
+function usePageValue(wide: boolean) {
   const { t } = useI18n();
   return (page: Page): string | undefined => {
+    // The list next to the page is too narrow for a long name and the popup.
+    if (wide && page.id !== "noise") return undefined;
     const item = page.items.find((i) => i.id === PAGE_VALUE[page.id]);
     if (item?.control.kind === "note") return undefined;
     if (item?.id === "popup" && item.control.kind === "switch" && item.control.checked !== null) {
@@ -169,7 +184,8 @@ export function ControlsTab() {
   const wide = useMediaQuery(WIDE_QUERY);
   const [query, setQuery] = useState("");
   const [found, setFound] = useFoundRow();
-  const pageValue = usePageValue();
+  const pageValue = usePageValue(wide);
+  useKeepFocus(".subpage");
 
   const pages = useMemo<Page[]>(
     () =>
@@ -178,9 +194,10 @@ export function ControlsTab() {
       ),
     [items],
   );
+  const open = pages.find((p) => p.id === section) ?? (wide ? pages[0] : undefined);
+  useFocusOnReturn(open?.id);
   if (!session) return null;
 
-  const open = pages.find((p) => p.id === section) ?? (wide ? pages[0] : undefined);
   const results = query.trim() ? searchControls(items, query, locale) : null;
   const pick = (item: ControlItem) => {
     setQuery("");
@@ -218,6 +235,7 @@ export function ControlsTab() {
                 {list.map((p) => (
                   <ListRow
                     key={p.id}
+                    id={pageRowId(p.id)}
                     icon={p.icon}
                     title={t(p.titleKey)}
                     sub={subtitle(p)}
