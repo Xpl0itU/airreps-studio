@@ -318,7 +318,7 @@ function TabSkeleton() {
 }
 
 function TabPanel() {
-  const { tab, session } = useSession();
+  const { tab, section, session } = useSession();
   const { t } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
   // The button that connected them is gone. Go on here instead of from the top of the page.
@@ -328,6 +328,14 @@ function TabPanel() {
       panel.current?.focus({ preventScroll: true });
     }
   }, [connection]);
+  // So is what was pressed to open another page, where that page does not take the focus itself.
+  const place = `${tab} ${section ?? ""}`;
+  const shown = useRef(place);
+  useEffect(() => {
+    if (shown.current === place) return;
+    shown.current = place;
+    if (document.activeElement === document.body) panel.current?.focus({ preventScroll: true });
+  }, [place]);
   const run = useFlashRun();
   // An update that waits for the earbuds has its own button to connect them again.
   const updateWaits = tab === "firmware" && run !== null;
@@ -363,6 +371,7 @@ function TabPanel() {
     <div
       ref={panel}
       tabIndex={-1}
+      data-section
       role={inTabs ? "tabpanel" : undefined}
       id={`panel-${tab}`}
       aria-label={label}

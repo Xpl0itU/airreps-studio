@@ -792,7 +792,11 @@ export function Subpage({
 }) {
   const { t } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), [title]);
+  useEffect(() => {
+    // Arrow keys walk along the sections in the header. A heading that took the focus would end that.
+    if (document.activeElement?.getAttribute("role") === "tab") return;
+    heading.current?.focus({ preventScroll: true });
+  }, [title]);
   return (
     <div className="subpage grid min-w-0 grid-cols-1 gap-3 sm:gap-5">
       <header>

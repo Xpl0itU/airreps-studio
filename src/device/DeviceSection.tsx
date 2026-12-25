@@ -143,6 +143,7 @@ function PageList({
           {group.map((id) => (
             <ListRow
               key={id}
+              id={`device-${id}`}
               icon={DEVICE_PAGES[id].icon}
               title={t(DEVICE_PAGES[id].title)}
               sub={(id === "battery" && left) || t(DEVICE_PAGES[id].sub)}
@@ -156,6 +157,7 @@ function PageList({
       ))}
       <ListCard>
         <ListRow
+          id="device-lab"
           icon={FlaskConical}
           title={t("tabs.lab")}
           sub={t("device.lab.sub")}
