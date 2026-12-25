@@ -496,9 +496,15 @@ describe("a lost connection", () => {
     await open(page, "Controls");
     await page.getByRole("button", { name: /Listening and wearing/ }).click();
     await page.locator("#panel-controls .setting-item").first().waitFor();
-    await page.evaluate(() => window.scrollTo(0, 400));
+    // A page that opens goes to its top a moment later. Nobody scrolls before that, but a test does.
+    const scrolled = () =>
+      page.evaluate(async () => {
+        window.scrollTo(0, 400);
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        return window.scrollY;
+      });
+    await expect.poll(scrolled).toBeGreaterThan(100);
     const place = await page.evaluate(() => window.scrollY);
-    expect(place).toBeGreaterThan(100);
     await fake.set(page, { here: false });
     await fake.drop(page);
     await page.locator("#panel-controls").getByText(/Studio is trying to get back/).waitFor();
