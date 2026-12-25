@@ -13,6 +13,7 @@
  */
 
 import { extractProjectCode } from "./airohaProject";
+import { fnv1a } from "./deviceKey";
 import { IDENTITY_KEY } from "./updateRecords";
 import type { DeviceInfo } from "./yfy";
 
@@ -31,6 +32,16 @@ export function isFactoryName(name: string | null | undefined): boolean {
 export function usableSerial(value: unknown): value is string {
   return typeof value === "string" && /^[a-z0-9]{6,24}$/i.test(value) && !/^(.)\1+$/.test(value);
 }
+
+/**
+ * Serial numbers that a package brings along, as `fnv1a` of each: some for the AirPods Max with
+ * 152.6 firmware write one over the headset's own. It looks real and says nothing about whose
+ * headset it is. `packageSerials.test.ts` reads them out of the packages.
+ */
+const PACKAGE_SERIALS = new Set(["ab2a2591"]);
+
+/** A serial number that says which pair this is: it reads like one, and no update wrote it. */
+const tellsApart = (serial: string | null): serial is string => usableSerial(serial) && !PACKAGE_SERIALS.has(fnv1a(serial));
 
 /** Studio 1 also stored what its demo earbuds reported. Nobody owns those. */
 const DEMO_SERIALS = ["D499MQFGQ1", "TH54W71MW1"];
@@ -110,7 +121,7 @@ function read(): SavedIdentity | null {
     return {
       ...saved,
       name: isFactoryName(saved.name) ? null : saved.name,
-      serial: usableSerial(saved.serial) ? saved.serial : null,
+      serial: tellsApart(saved.serial) ? saved.serial : null,
     };
   } catch {
     return null;
@@ -129,7 +140,7 @@ function write(saved: SavedIdentity): void {
 function ownerOf(saved: SavedIdentity, { info }: IdentitySession): "same" | "maybe" | null {
   if (saved.project && (saved.project !== projectOf(info) || saved.modelNumber !== info.modelNumber)) return null;
   if (saved.serial && saved.serial === info.serial) return "same";
-  return usableSerial(info.serial) ? null : "maybe";
+  return tellsApart(info.serial) ? null : "maybe";
 }
 
 /** What of this record is still reset, judged by the values of now. */
@@ -153,13 +164,14 @@ export function rememberIdentity(session: IdentitySession): void {
   if (session.kind === "demo" || !project) return;
   const now = { ...identityOf(session), samePair: true };
   const old = read();
+  const owner = old && ownerOf(old, session);
   // An earlier update reset the name and the owner has not put it back: that one still counts.
-  const lost =
-    old && ownerOf(old, session) === "same"
-      ? identityDrift({ ...old, after: old.after?.samePair ? old.after : now }, now.name, now.serial)
-      : null;
+  let after = owner === "same" ? (old?.after?.samePair ? old.after : now) : undefined;
+  // The same for a pair whose serial number a package wrote over, unless it is known to be another.
+  if (owner === "maybe" && usableSerial(now.serial) && !old?.notThese?.includes(now.name ?? "")) after = old?.after;
+  const lost = old && after ? identityDrift({ ...old, after }, now.name, now.serial) : null;
   const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
-  const serial = usableSerial(now.serial) ? now.serial : null;
+  const serial = tellsApart(now.serial) ? now.serial : (lost?.serial ?? null);
   savedOn = session.id;
   // Nothing here to put back. An older record may still be worth asking about.
   if (!name && !serial) return;
