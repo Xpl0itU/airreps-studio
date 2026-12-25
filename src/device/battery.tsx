@@ -21,20 +21,23 @@ export interface SessionBattery {
   clear: () => void;
   estimate: DrainEstimate | null;
   charging: boolean;
+  /** When the battery was last read; 0 when it never was. */
+  readAt: number;
 }
 
 /** The battery history of the connected pair. Records each new reading while it is in use. */
 export function useSessionBattery(session: Session): SessionBattery {
   const stable = stableDeviceKey(session);
   const reading = batteryReading(session);
+  const readAt = session.chipset === "bluetrum" ? 0 : (session.info.batteryUpdatedAt ?? 0);
   const [points, clear] = useBatteryHistory(
     reading ? (stable ?? `session-${session.id}`) : null,
     reading,
-    session.chipset === "bluetrum" ? 0 : (session.info.batteryUpdatedAt ?? 0),
+    readAt,
     stable !== null,
   );
   const estimate = useDrainEstimate(points);
-  return { points, clear, estimate, charging: reading?.chL === true || reading?.chR === true };
+  return { points, clear, estimate, charging: reading?.chL === true || reading?.chR === true, readAt };
 }
 
 /** Records on every page. A history with holes says nothing about how fast a battery drains. */

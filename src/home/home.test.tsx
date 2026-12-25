@@ -12,7 +12,7 @@ import { parseYfyBattery } from "../lib/battery";
 import { splitModelName } from "../productName";
 import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
-import { readingAge } from "./Battery";
+import { readingAge } from "../components/BatteryHistory";
 import { firmwareText } from "./cards";
 import { batteryGap, batteryParts, earbudsTogether, historyReading, isLow } from "./pair";
 import { Stage } from "./Stage";

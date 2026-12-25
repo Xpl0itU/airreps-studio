@@ -98,7 +98,8 @@ export const DEVICE_EN = {
 
   // Battery history
   "battHist.few": "There are too few readings for a chart yet. Keep Studio connected while you listen, and look here again later.",
-  "battHist.fewToday": "There are too few readings from the last 24 hours for a chart.",
+  "battHist.fewHere": "There are too few readings from this time for a chart.",
+  "battHist.readAt": "Read at {time}",
   "battHist.left": "About {time} left",
   "battHist.sideLeft": "Left: {rate} % an hour, about {time} left",
   "battHist.sideRight": "Right: {rate} % an hour, about {time} left",

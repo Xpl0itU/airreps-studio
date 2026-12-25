@@ -100,7 +100,8 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
 
   // 电量记录
   "battHist.few": "记录还太少，暂时没有图表。听歌时请保持和 Studio 的连接，过一段时间再来看。",
-  "battHist.fewToday": "过去 24 小时的记录太少，无法显示图表。",
+  "battHist.fewHere": "这段时间的记录太少，无法显示图表。",
+  "battHist.readAt": "读取于 {time}",
   "battHist.left": "大约还能用 {time}",
   "battHist.sideLeft": "左：每小时 {rate} %，大约还剩 {time}",
   "battHist.sideRight": "右：每小时 {rate} %，大约还剩 {time}",

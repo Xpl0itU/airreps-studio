@@ -1,30 +1,23 @@
 import { useState } from "react";
-import { RefreshCw, Zap } from "lucide-react";
-import { BatteryHistoryPanel, DrainSummary, useBatteryHistory, useDrainEstimate } from "../components/BatteryHistory";
-import { Button, Sheet } from "../components/ui";
+import { Zap } from "lucide-react";
+import {
+  BatteryHistoryPanel,
+  DrainSummary,
+  FRESH_MS,
+  readingAge,
+  useBatteryHistory,
+  useDrainEstimate,
+} from "../components/BatteryHistory";
+import { Sheet } from "../components/ui";
 import type { DeviceView } from "../deviceView";
-import { useI18n, type Locale } from "../i18n";
+import { useI18n } from "../i18n";
 import { stableDeviceKey } from "../lib/deviceKey";
-import { useSession, type Session } from "../session";
+import type { Session } from "../session";
 import { cx } from "../util";
 import { batteryGap, historyReading, isLow, type BatteryPart } from "./pair";
 import { useNow } from "./useNow";
 
-/** Readings come in on their own. A recent one needs no remark, an old one may no longer be true. */
-const FRESH_MS = 2 * 60_000;
 const STALE_MS = 15 * 60_000;
-
-/** "4 min. ago", in the words of the language itself. */
-export function readingAge(ageMs: number, locale: Locale): string {
-  const minutes = Math.max(1, Math.round(ageMs / 60_000));
-  const [value, unit] =
-    minutes < 60
-      ? ([minutes, "minute"] as const)
-      : minutes < 48 * 60
-        ? ([Math.floor(minutes / 60), "hour"] as const)
-        : ([Math.floor(minutes / 1440), "day"] as const);
-  return new Intl.RelativeTimeFormat(locale, { style: "short" }).format(-value, unit);
-}
 
 function tone(part: BatteryPart): string {
   if (part.charging === true) return "bg-ok";
@@ -77,7 +70,6 @@ export function Battery({
   arriving: boolean;
 }) {
   const { t, locale } = useI18n();
-  const { refreshBattery, pending, fotaLock } = useSession();
   const [open, setOpen] = useState(false);
   const now = useNow();
   const readAt = session.chipset === "bluetrum" ? 0 : session.info.batteryUpdatedAt ?? 0;
@@ -127,20 +119,10 @@ export function Battery({
       )}
       <Sheet open={open} onClose={() => setOpen(false)} title={t("home.battery.title")}>
         <div className="grid grid-cols-1 gap-5">
-          <Button
-            size="sm"
-            icon={RefreshCw}
-            className="justify-self-start"
-            loading={pending.battery}
-            disabled={fotaLock}
-            onClick={() => void refreshBattery()}
-          >
-            {t("home.battery.refresh")}
-          </Button>
           {gap !== null && (
             <p className="text-[13px] leading-snug text-ink-2">{t("home.battery.gap", { points: gap })}</p>
           )}
-          <BatteryHistoryPanel points={history} estimate={estimate} charging={charging} onClear={clearHistory} now={now} />
+          <BatteryHistoryPanel points={history} estimate={estimate} charging={charging} onClear={clearHistory} now={now} readAt={readAt} />
         </div>
       </Sheet>
     </div>

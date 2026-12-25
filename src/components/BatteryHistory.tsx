@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { RefreshCw } from "lucide-react";
 import {
   DRAIN_MAX_GAP_MS,
   appendBatteryPoint,
+  chartStart,
   compareDrain,
   drainsAlike,
   estimateBudsDrain,
@@ -15,8 +17,9 @@ import {
   type DrainEstimate,
 } from "../lib/batteryHistory";
 import { DoubleTapGuard } from "./DoubleTapGuard";
-import { Button, Segmented, type SegOption } from "./ui";
-import { useI18n } from "../i18n";
+import { Button, Segmented } from "./ui";
+import { useI18n, type Locale } from "../i18n";
+import { useSession } from "../session";
 import { cx } from "../util";
 
 /** Series colours, validated as a categorical set against the dark surface (#1c1c1c). */
@@ -245,18 +248,81 @@ function chargingSpans(points: BatteryPoint[], start: number, end: number) {
   return out;
 }
 
-function formatTick(t: number, range: RangeId): string {
+/** Precise enough that the marks of one chart differ. */
+function formatTick(t: number, span: number): string {
   const d = new Date(t);
-  return range === "day"
-    ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString([], { weekday: "short", day: "numeric" });
+  const time = { hour: "2-digit", minute: "2-digit" } as const;
+  if (span <= RANGES.day) return d.toLocaleTimeString([], time);
+  return d.toLocaleDateString([], { weekday: "short", ...(span < 3 * RANGES.day ? time : { day: "numeric" }) });
 }
 
 const W = 600;
 const H = 150;
 
-/** One or two readings make a few dots in an empty frame, and no line. */
-const CHART_MIN_POINTS = 3;
+/** Readings come in on their own. A recent one needs no remark, an old one may no longer be true. */
+export const FRESH_MS = 2 * 60_000;
+
+/** "4 min. ago", in the words of the language itself. */
+export function readingAge(ageMs: number, locale: Locale): string {
+  const minutes = Math.max(1, Math.round(ageMs / 60_000));
+  const [value, unit] =
+    minutes < 60
+      ? ([minutes, "minute"] as const)
+      : minutes < 48 * 60
+        ? ([Math.floor(minutes / 60), "hour"] as const)
+        : ([Math.floor(minutes / 1440), "day"] as const);
+  return new Intl.RelativeTimeFormat(locale, { style: "short" }).format(-value, unit);
+}
+
+const seriesOf = (points: BatteryPoint[]) => SERIES.filter((s) => points.some((p) => p[s.key] !== null));
+
+/** What was read last, part by part. With `lines` it also says which line in the chart is which. */
+function Levels({ points, age, lines, children }: { points: BatteryPoint[]; age: number; lines?: boolean; children?: ReactNode }) {
+  const { t, locale } = useI18n();
+  const latest = points[points.length - 1];
+  return (
+    <div className={cx("flex flex-wrap items-center gap-x-4 gap-y-1.5 text-ink-2", lines ? "text-[13px]" : "text-[15px]")}>
+      {seriesOf(points).map((s) => (
+        <span key={s.key} className="inline-flex items-center gap-1.5">
+          {lines && (
+            <svg width="16" height="6" aria-hidden>
+              <line
+                x1="1" x2="15" y1="3" y2="3"
+                stroke={s.color} strokeWidth="2" strokeLinecap="round"
+                strokeDasharray={s.dashed ? "3 3" : undefined}
+              />
+            </svg>
+          )}
+          {t(s.labelKey)}
+          {latest[s.key] !== null && <span className={lines ? "text-ink-3" : "text-ink"}>{latest[s.key]}%</span>}
+        </span>
+      ))}
+      {children}
+      {age >= FRESH_MS && <span className="text-ink-3">{t("home.battery.updated", { age: readingAge(age, locale) })}</span>}
+    </div>
+  );
+}
+
+/** The levels are often the same as before, so it also says when they were read. */
+function ReadNow({ readAt }: { readAt: number }) {
+  const { refreshBattery, pending, fotaLock } = useSession();
+  const { t } = useI18n();
+  const [askedAt, setAskedAt] = useState(Infinity);
+  const read = () => {
+    setAskedAt(Date.now());
+    void refreshBattery();
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Button className="max-sm:w-full" icon={RefreshCw} loading={pending.battery} disabled={fotaLock} onClick={read}>
+        {t("device.battery.refresh")}
+      </Button>
+      <p role="status" className="text-[13px] text-ink-3 empty:hidden">
+        {!pending.battery && readAt >= askedAt && t("battHist.readAt", { time: new Date(readAt).toLocaleTimeString([]) })}
+      </p>
+    </div>
+  );
+}
 
 export function BatteryHistoryPanel({
   points,
@@ -264,64 +330,66 @@ export function BatteryHistoryPanel({
   charging,
   onClear,
   now,
+  readAt,
 }: {
   points: BatteryPoint[];
   estimate: DrainEstimate | null;
   charging: boolean;
   onClear: () => void;
   now: number;
+  /** When the battery was last read, also when that brought nothing new. */
+  readAt: number;
 }) {
   const { t } = useI18n();
   const comparison = useMemo(() => compareDrain(points), [points]);
-  const few = points.length < CHART_MIN_POINTS;
+  const [picked, setPicked] = useState<RangeId | null>(null);
+  const latest = points.at(-1)?.t ?? 0;
+  const end = Math.max(now, latest);
+  const age = end - Math.max(readAt, latest);
+  const starts = { day: chartStart(points, end, RANGES.day), week: chartStart(points, end, RANGES.week) };
+  const few = starts.day === null && starts.week === null;
+  const range = picked ?? (starts.day === null ? "week" : "day");
+  const start = starts[range];
   return (
     <div className="grid gap-4">
       {(!few || estimate || charging) && (
         <DrainText points={points} estimate={estimate} comparison={comparison} charging={charging} />
       )}
-      {few ? (
-        <p className="max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t("battHist.few")}</p>
+      {/* Both ranges show the same while everything is from the last 24 hours. */}
+      {!few && points[0].t < end - RANGES.day && (
+        <Segmented
+          options={[
+            { value: "day", label: t("battHist.range24h") },
+            { value: "week", label: t("battHist.range7d") },
+          ]}
+          value={range}
+          onChange={setPicked}
+          label={t("battHist.rangeAria")}
+        />
+      )}
+      {start !== null ? (
+        <Plot points={points} start={start} end={end} age={age} />
       ) : (
-        <Chart points={points} now={now} />
+        <>
+          {points.length > 0 && <Levels points={points} age={age} />}
+          <p className="max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t(few ? "battHist.few" : "battHist.fewHere")}</p>
+        </>
       )}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] leading-relaxed text-ink-3">
         <span className="max-w-[56ch]">{t("battHist.passiveNote")}</span>
         {points.length > 0 && <ClearHistory onClear={onClear} />}
       </div>
+      <ReadNow readAt={readAt} />
     </div>
   );
 }
 
-function Chart({ points, now }: { points: BatteryPoint[]; now: number }) {
-  const { t } = useI18n();
-  const [picked, setPicked] = useState<RangeId | null>(null);
-  const rangeOptions: SegOption<RangeId>[] = [
-    { value: "day", label: t("battHist.range24h") },
-    { value: "week", label: t("battHist.range7d") },
-  ];
-  const end = Math.max(now, points[points.length - 1].t);
-  const fewToday = points.filter((p) => p.t >= end - RANGES.day).length < CHART_MIN_POINTS;
-  const range = picked ?? (fewToday ? "week" : "day");
-  return (
-    <>
-      <Segmented options={rangeOptions} value={range} onChange={setPicked} label={t("battHist.rangeAria")} />
-      {range === "day" && fewToday ? (
-        <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.fewToday")}</p>
-      ) : (
-        <Plot points={points} end={end} range={range} />
-      )}
-    </>
-  );
-}
-
-function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; range: RangeId }) {
+function Plot({ points, start, end, age }: { points: BatteryPoint[]; start: number; end: number; age: number }) {
   const { t } = useI18n();
   const [hover, setHover] = useState<number | null>(null);
   const plotRef = useRef<HTMLDivElement>(null);
-  const latest = points[points.length - 1];
-  const start = end - RANGES[range];
   const visible = points.filter((p) => p.t >= start);
-  const series = SERIES.filter((s) => points.some((p) => p[s.key] !== null));
+  const series = seriesOf(points);
   const paths = series.map((s) => ({
     ...s,
     d: segmentsToPath(stepSegments(points, s.key, start, end), W, H),
@@ -341,28 +409,14 @@ function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; ran
 
   return (
     <>
-      {/* Legend: always present, values in text ink beside the colour swatch. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-ink-2">
-        {series.map((s) => (
-          <span key={s.key} className="inline-flex items-center gap-1.5">
-            <svg width="16" height="6" aria-hidden>
-              <line
-                x1="1" x2="15" y1="3" y2="3"
-                stroke={s.color} strokeWidth="2" strokeLinecap="round"
-                strokeDasharray={s.dashed ? "3 3" : undefined}
-              />
-            </svg>
-            {t(s.labelKey)}
-            {latest[s.key] !== null && <span className="text-ink-3">{latest[s.key]}%</span>}
-          </span>
-        ))}
+      <Levels points={points} age={age} lines>
         {chargeSpans.length > 0 && (
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="h-1.5 w-3.5 rounded-sm bg-ok/50" />
             {t("battHist.chargingLegend")}
           </span>
         )}
-      </div>
+      </Levels>
 
       <div dir="ltr" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 pt-1.5">
         <div className="relative h-[150px] w-7 text-right font-mono text-[12px] text-ink-3" aria-hidden>
@@ -461,8 +515,8 @@ function Plot({ points, end, range }: { points: BatteryPoint[]; end: number; ran
         </div>
         <div />
         <div className="mt-2 flex justify-between text-[12px] text-ink-3" aria-hidden>
-          <span>{formatTick(start, range)}</span>
-          <span>{formatTick((start + end) / 2, range)}</span>
+          <span>{formatTick(start, end - start)}</span>
+          <span>{formatTick((start + end) / 2, end - start)}</span>
           <span>{t("battHist.now")}</span>
         </div>
       </div>

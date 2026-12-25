@@ -11,7 +11,6 @@ export const HOME_ZH: Record<keyof typeof HOME_EN, string> = {
   "home.battery.notReported": "耳机尚未上报电量。",
   "home.battery.never": "这款耳机不会通过此连接上报电量。",
   "home.battery.updated": "更新于{age}",
-  "home.battery.refresh": "重新读取",
   "home.battery.gap": "左右耳电量相差 {points} 个百分点。请将双耳充至 100%，使用一段时间后再比较。如果差距再次出现，可能是其中一只的电池较弱。",
   "home.pair.both": "双耳已连接",
   "home.pair.leftMissing": "左耳未连接",

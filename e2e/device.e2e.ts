@@ -413,25 +413,45 @@ describe("Battery history", () => {
     await close();
   });
 
-  it("draws a chart from the third reading on, over a range that holds them", async () => {
+  it("shows the levels and a sentence until there is enough to draw, and then a chart that is filled", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "identity/battery" });
     const chart = page.getByRole("img", { name: EN["battHist.chartAria"] });
-    await page.getByText(EN["battHist.few"], { exact: true }).waitFor();
+    const few = page.getByText(EN["battHist.few"], { exact: true });
+    const range = (key: "battHist.range24h" | "battHist.range7d") => page.getByRole("radio", { name: EN[key] });
+    const comeBackWith = async (...hoursAgo: number[]) => {
+      await page.evaluate((all) => {
+        const key = Object.keys(localStorage).find((k) => k.startsWith("airreps.batteryHistory.v1:"))!;
+        localStorage.setItem(key, JSON.stringify(all.map((h) => [Date.now() - h * 3_600_000, 60 + h, 60 + h, 80, 0])));
+      }, hoursAgo);
+      await page.reload();
+    };
+    await few.waitFor();
+    await expect.poll(() => page.locator("main").innerText()).toMatch(/Left\s*88%/);
+    // The levels are the same as before, so only the time says that the button did something.
+    await button(page, "device.battery.refresh").click();
+    await page.getByText(new RegExp(EN["battHist.readAt"].replace("{time}", "\\d"))).waitFor();
+
+    // Two stretches far apart are dots in an empty frame.
+    await comeBackWith(50, 49);
+    await few.waitFor();
     expect(await chart.count()).toBe(0);
-    await page.evaluate(() => {
-      const key = Object.keys(localStorage).find((k) => k.startsWith("airreps.batteryHistory.v1:"))!;
-      const ago = (hours: number, level: number) => [Date.now() - hours * 3_600_000, level, level, 80, 0];
-      localStorage.setItem(key, JSON.stringify([ago(50, 90), ago(49, 80)]));
-    });
-    await page.reload();
+
+    await comeBackWith(30, 29, 28, 27);
     await chart.waitFor();
-    expect(await page.getByText(EN["battHist.few"], { exact: true }).count()).toBe(0);
-    // Two of the three are from the day before yesterday.
-    expect(await page.getByRole("radio", { name: EN["battHist.range7d"] }).getAttribute("aria-checked")).toBe("true");
-    await page.getByRole("radio", { name: EN["battHist.range24h"] }).click();
-    expect(await page.getByRole("radio", { name: EN["battHist.range24h"] }).getAttribute("aria-checked")).toBe("true");
-    await page.getByText(EN["battHist.fewToday"], { exact: true }).waitFor();
+    expect(await few.count()).toBe(0);
+    // They are all from yesterday.
+    expect(await range("battHist.range7d").getAttribute("aria-checked")).toBe("true");
+    await range("battHist.range24h").click();
+    await page.getByText(EN["battHist.fewHere"], { exact: true }).waitFor();
     expect(await chart.count()).toBe(0);
+
+    await comeBackWith(3, 2, 1);
+    await chart.waitFor();
+    // A week would show the same.
+    expect(await range("battHist.range7d").count()).toBe(0);
+    const line = (await chart.locator("path").first().boundingBox())!;
+    const frame = (await chart.boundingBox())!;
+    expect(line.width).toBeGreaterThan(0.95 * frame.width);
     await close();
   });
 
