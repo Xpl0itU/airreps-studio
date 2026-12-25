@@ -66,7 +66,7 @@ function drawBattery(ctx: Ctx, battery: QcCardContent["battery"], y: number) {
     ctx.fillStyle = INK_3;
     fitText(ctx, label, x, y, { max: w - 86, weight: 500, px: 21, minPx: 17 });
     ctx.fillStyle = level === null ? INK_3 : INK;
-    fitText(ctx, level === null ? "–" : `${level} %`, x + w, y, { max: 84, weight: 600, px: 25, minPx: 19, align: "right" });
+    fitText(ctx, level === null ? "–" : `${level}%`, x + w, y, { max: 84, weight: 600, px: 25, minPx: 19, align: "right" });
     ctx.beginPath();
     ctx.roundRect(x, y + 16, w, 9, 5);
     ctx.fillStyle = "rgba(255,255,255,0.1)";

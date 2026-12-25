@@ -65,7 +65,7 @@ export function SoundCheckCard() {
   return (
     <Card title={t("testSound.title")} bodyClassName="grid gap-5">
       <p className="text-[13.5px] leading-relaxed text-ink-3">{t("testSound.desc")}</p>
-      {failed && <p className="notice notice-warn">{t("check.soundFailed")}</p>}
+      {failed && <p className="notice notice-warn">{t("sound.errNoAudio")}</p>}
 
       <Group title={t("testSound.sides")} help={t("testSound.sidesHelp")}>
         {CHANNELS.map(({ id, label }) => {
@@ -125,7 +125,7 @@ export function SoundCheckCard() {
             max={100}
             step={5}
             value={volume}
-            valueText={`${volume} %`}
+            valueText={`${volume}%`}
             onChange={(v) => bench().setVolume(v / 100)}
           />
         </div>

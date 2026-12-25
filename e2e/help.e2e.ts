@@ -60,11 +60,11 @@ const cutOff = (page: Page) =>
   });
 
 const GOALS: Array<{ goal: string; tile: RegExp; page?: string; landing: string; hint: RegExp | null }> = [
-  { goal: "pair", tile: /won’t pair with them/, page: "help/iphone", landing: "help/iphone", hint: null },
+  { goal: "pair", tile: /won’t pair with my earbuds/, page: "help/iphone", landing: "help/iphone", hint: null },
   { goal: "popup", tile: /popup doesn’t appear/, landing: "controls/devices", hint: null },
   { goal: "sound", tile: /Better sound/, landing: "eq", hint: /ready-made sound/ },
   { goal: "taps", tile: /Change what taps do/, landing: "controls/touch", hint: /Choose a press/ },
-  { goal: "update", tile: /Update them/, landing: "firmware", hint: /fits your earbuds/ },
+  { goal: "update", tile: /Update my earbuds/, landing: "firmware", hint: /fits your earbuds/ },
   { goal: "broken", tile: /Something is wrong/, page: "help/problems", landing: "identity/check", hint: /Start with the check/ },
 ];
 
@@ -173,7 +173,7 @@ describe("goals", () => {
     expect(await icon.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
     // The same advice as on the start page, which wants them in the case.
     await go("tab=help&section=problems");
-    await page.getByText("Studio can’t find them or connect to them").tap();
+    await page.getByText("Studio can’t find my earbuds or connect to them").tap();
     await page.getByText(/Put both earbuds in the case, leave the lid open/).waitFor();
     await close();
   });
@@ -200,7 +200,7 @@ describe("goals", () => {
 
   it("lets Back undo a picked goal, and Forward bring it back", async () => {
     const { page, close } = await openStudio({ width: 390, height: 600, touch: true });
-    const tile = page.getByRole("button", { name: /Update them/ });
+    const tile = page.getByRole("button", { name: /Update my earbuds/ });
     await tile.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => scrollY);
     await tile.tap();
@@ -217,7 +217,7 @@ describe("goals", () => {
 
   it("ignores the second half of a double tap", async () => {
     const { page, close } = await openStudio(PHONE);
-    const tile = page.getByRole("button", { name: /won’t pair with them/ });
+    const tile = page.getByRole("button", { name: /won’t pair with my earbuds/ });
     // Low on the screen, where the next page has its tab bar.
     await tile.evaluate((el) => el.scrollIntoView({ block: "end" }));
     const { x, y } = await tile.evaluate((el) => {
@@ -512,7 +512,7 @@ describe("an answer that leads to a setting", () => {
 
   it("opens the help for finding earbuds, without a goal left over", async () => {
     const { page, close } = await openStudio({ ...PHONE, query: "goal=broken" });
-    await page.getByText("Studio can’t find them or connect to them").tap();
+    await page.getByText("Studio can’t find my earbuds or connect to them").tap();
     await page.getByRole("button", { name: "Show the next steps" }).tap();
     const help = page.locator("#connect-help");
     await expect.poll(() => help.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);

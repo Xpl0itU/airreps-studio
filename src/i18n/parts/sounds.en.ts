@@ -90,7 +90,7 @@ export const SOUNDS_EN = {
   "sounds.comparing": "Comparing the chimes on both earbuds with the original…",
   "sounds.done": "Both earbuds have all their chimes again.",
   "sounds.err.stopped":
-    "Stopped. An earbud that was not finished makes no chimes until you start again. Studio then continues with what is missing.",
+    "Stopped. An earbud that was not finished makes no chimes until the repair is finished. Start again, and Studio continues with what is missing.",
   "sounds.err.linkDropped":
     "The Bluetooth connection was lost. Connect again and start once more. Studio continues with what is missing.",
   "sounds.err.silent":
@@ -102,7 +102,7 @@ export const SOUNDS_EN = {
   "sounds.err.refused":
     "The earbuds refused a step, so Studio stopped. Connect again and start once more. If it happens twice, send a report.",
   "sounds.err.mismatch":
-    "Some chimes could not be stored correctly. The earbuds work, but may stay silent. Connect again and start once more. If it happens twice, send a report.",
+    "Some chimes could not be stored correctly. The earbuds work, but may play no chimes. Connect again and start once more. If it happens twice, send a report.",
   "sounds.err.inCase": "An earbud is charging in the case. Take both out. Nothing was written.",
   "sounds.err.batteryUnknown":
     "Studio could not read both batteries. Take both earbuds out of the case and try again. Nothing was written.",

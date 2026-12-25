@@ -26,7 +26,7 @@ export function NvkeyInspector() {
         <Inspector key={session.id} session={session} />
       ) : (
         <p className="notice notice-info mt-4">
-          {session ? t("lab.nvkeyAirohaOnly", { chip: t(MAKER_KEYS[session.chipset]) }) : t("lab.nvkeyConnectFirst")}
+          {session ? t("lab.nvkeyAirohaOnly", { maker: t(MAKER_KEYS[session.chipset]) }) : t("lab.nvkeyConnectFirst")}
         </p>
       )}
     </Card>

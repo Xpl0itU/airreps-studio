@@ -222,7 +222,7 @@ describe("firmware update", () => {
     const { page, errors, close } = await open({ demo, ...view });
     await openDemoFile(page);
     if (demo === "hr") await button(page, "Open the connection").click();
-    else await button(page, "Check my earbuds").click();
+    else await button(page, "Run the checks").click();
     await page.getByText(/^Checks passed: \d$/).waitFor();
     await expectPlainScreen(page);
     await install(page);

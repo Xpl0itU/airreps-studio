@@ -296,6 +296,7 @@ export const SOUND_EN = {
   "sound.incomingIphone":
     "On an iPhone or iPad, only the Bluefy browser can reach the earbuds. Copy the link and open it there.",
   "sound.incomingNoName": "A shared sound",
+  "sound.noName": "Sound without a name",
   "sound.incomingBroken": "This sound can’t be opened",
   "sound.keepMine": "Keep mine",
   "sound.errBrokenCode":
@@ -341,7 +342,7 @@ export const SOUND_EN = {
   "sound.hearing.on": "On",
   "sound.hearing.off": "Off",
   "sound.hearing.intro":
-    "You hear quiet beeps in each ear. Studio then lifts the tones you hear a little less, on top of any sound you pick.",
+    "You hear quiet beeps in each ear. Studio then lifts the tones that are harder for you to hear, on top of any sound you pick.",
   "sound.hearing.connectFirst":
     "Connect your earbuds first. The result is only for the earbuds you do the test with.",
   "sound.hearing.notKept":

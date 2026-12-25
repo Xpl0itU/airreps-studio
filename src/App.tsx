@@ -169,7 +169,7 @@ function Header() {
                 <span className="truncate tabular-nums" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
                     ? t("header.batteryShort", { left: device.values[0], right: device.values[1], case: device.values[2] })
-                    : `${device.values[0]} %`}
+                    : `${device.values[0]}%`}
                 </span>
               )}
             </div>

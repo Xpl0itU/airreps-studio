@@ -77,7 +77,7 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.writing": "正在把提示音写入第 {bud} 只耳机（共 2 只）…",
   "sounds.comparing": "正在把两只耳机的提示音与原来的进行比对…",
   "sounds.done": "两只耳机的提示音都已完整恢复。",
-  "sounds.err.stopped": "已停止。还没写完的那只耳机在你重新开始之前不会有提示音。重新开始后，Studio 会继续写入缺少的部分。",
+  "sounds.err.stopped": "已停止。还没写完的那只耳机在修复完成之前不会有提示音。重新开始后，Studio 会继续写入缺少的部分。",
   "sounds.err.linkDropped": "蓝牙连接已断开。请重新连接，然后重新开始。Studio 会继续写入缺少的部分。",
   "sounds.err.silent": "已连接的耳机没有回应。请将两只耳机从充电盒中取出，重新连接，然后重新开始。Studio 会继续写入缺少的部分。",
   "sounds.err.otherSilent": "另一只耳机没有回应。请将两只耳机从充电盒中取出并放在一起，然后重新开始。Studio 会继续写入缺少的部分。",

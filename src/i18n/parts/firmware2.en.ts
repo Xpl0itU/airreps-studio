@@ -5,7 +5,7 @@ export const FIRMWARE2_EN = {
   // First page
   "fw.status.now": "Now on your earbuds",
   "fw.status.recommended": "Recommended for your earbuds",
-  "fw.status.fullVersions": "Show the full versions",
+  "fw.status.fullVersions": "Show the full version numbers",
   "fw.status.notAsked": "Not read yet",
   "fw.status.askedLater": "Studio asks these earbuds for their version right before an update.",
   "fw.channel.official": "The maker’s firmware",
@@ -67,7 +67,7 @@ export const FIRMWARE2_EN = {
   "fw.benefit.tuningUnchanged": "Sound and noise cancelling stay as they are",
   "fw.benefit.calibrationKept": "Keeps the factory tuning of your earbuds",
   "fw.benefit.appleModeRepair":
-    "Turns on Apple mode if that is all that hides the model and serial number on the iPhone",
+    "Turns on Apple mode when nothing else hides the model and serial number on the iPhone",
   "fw.benefit.twoAppleDevices": "An iPhone and a Mac can be connected at the same time",
   "fw.benefit.conversationInStep": "Conversation Awareness shows the same in Studio and on the iPhone",
   "fw.benefit.appleTvVolume": "Should let an Apple TV control the volume",
@@ -103,8 +103,8 @@ export const FIRMWARE2_EN = {
   "fw.build.source": "Where it comes from",
   "fw.chime.play": "Play the chime “{name}”",
   "fw.chime.stop": "Stop the chime “{name}”",
-  "fw.chime.name.connect": "Connect",
-  "fw.chime.name.disconnect": "Disconnect",
+  "fw.chime.name.connect": "Connected",
+  "fw.chime.name.disconnect": "Disconnected",
   "fw.chime.name.ancOn": "ANC on",
   "fw.chime.name.ancOff": "ANC off",
   "fw.chime.name.lowBattery": "Low battery",
@@ -170,11 +170,11 @@ export const FIRMWARE2_EN = {
   "fw.verify.unknown": "Studio does not know this version",
   "fw.verify.unknownBody":
     "It can be a version from someone else, or one that Studio has no record of. That alone is no fault.",
-  "fw.verify.unsupported": "Your earbuds did not answer",
+  "fw.verify.unsupported": "Studio could not compare your version",
   "fw.verify.unsupportedBody": "Some versions cannot be compared this way. Everything else in Studio works.",
   "fw.verify.match": "The left and the right earbud have the same version.",
   "fw.verify.differ":
-    "The left and the right earbud have different versions. Install one version again, so that both have the same.",
+    "The left and the right earbud have different versions. Install the version you want once more, so that both have the same.",
   "fw.verify.get": "Get {name}",
   "fw.verify.copyHash": "Copy the fingerprint: {label}",
 
@@ -193,7 +193,7 @@ export const FIRMWARE2_EN = {
   "fw.ready.titleFile": "Install a version",
   "fw.ready.loading": "Getting the file…",
   "fw.ready.install": "Install now",
-  "fw.ready.checkNow": "Check my earbuds",
+  "fw.ready.checkNow": "Run the checks",
   "fw.ready.otherVersion": "Choose another version",
   "fw.ready.waiting": "Studio is still checking.",
   "fw.ready.openFirst": "Open the update connection first.",
@@ -221,7 +221,7 @@ export const FIRMWARE2_EN = {
     "{levels}. Studio needs both levels, and both must be {min}% or more. Take both earbuds out of the case.",
   "fw.check.batteryLow": "{levels}. Charge to at least {min}% first.",
   "fw.check.batteryFinish":
-    "{levels}. Finishing the update takes at least {min}%. Earbuds only charge in the case. The one whose update was interrupted may not start again after that. If you charge them, take both out afterwards, connect again and finish the update. If that earbud no longer answers, report the problem.",
+    "{levels}. Finishing the update takes at least {min}%. Earbuds only charge in the case. Once in the case, the one whose update was interrupted may not start again. If you charge them, take both out afterwards, connect again and finish the update. If that earbud no longer answers, report the problem.",
   "fw.check.batteryOther":
     "{levels}. An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Updating this one takes at least {min}%. To finish the other one first, put this one in the case, leave the other one out and connect again.",
   "fw.oneBud.why": "Why is this blocked?",
@@ -230,10 +230,10 @@ export const FIRMWARE2_EN = {
   "fw.oneBud.asleep":
     "The other earbud is in the case or asleep. Take both out and wait until Studio shows both batteries. Then check again.",
   "fw.oneBud.unlinked":
-    "The two earbuds lost each other. Forget them on every device. Put both in the case and leave the lid open. Hold the button until the light turns amber and then white. Then pair them again.",
+    "The two earbuds lost each other. Forget them on every device. Put both in the case and leave the lid open. Hold the button on the case until the light turns amber and then white. Then pair them again.",
   "fw.oneBud.lost":
     "One earbud is missing, or both say that they are the same side. Studio cannot update such a pair. Both have to get the same version, or they may stop working together.",
-  "fw.problem.damaged": "The file is damaged or not the one Studio expects. Get it again.",
+  "fw.problem.damaged": "The file is damaged or not the one Studio expects. Download it again.",
   "fw.problem.otherModel": "This version is made for another model.",
   "fw.problem.offline":
     "The version could not be downloaded. Check your internet connection and try again.",
@@ -387,13 +387,14 @@ export const FIRMWARE2_EN = {
   "fw.second.left": "Update the left earbud",
   "fw.second.right": "Update the right earbud",
   "fw.second.otherBody":
-    "One earbud has {name}. The other one needs the same version now. These earbuds do not report which of the two is connected, so make sure that it is the other one.",
+    "One earbud has {name}. The other one needs the same version now. These earbuds do not report which of the two is connected, so make sure that it is the one that still needs the update.",
   "fw.second.other": "Update the other earbud",
   "fw.second.later": "Not now",
   "fw.second.leftWaits": "The left earbud still needs the update",
   "fw.second.rightWaits": "The right earbud still needs the update",
   "fw.second.otherWaits": "The other earbud still needs the update",
-  "fw.second.waitsBody": "The other one got {name} on {date}. Both need the same version to work together.",
+  "fw.second.waitsBody":
+    "One earbud got {name} on {date}. Both need the same version to work together.",
   "fw.second.cutOffLeft": "An update of the left earbud was interrupted",
   "fw.second.cutOffRight": "An update of the right earbud was interrupted",
   "fw.second.cutOffBoth": "An update of both earbuds was interrupted",

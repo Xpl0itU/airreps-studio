@@ -3,14 +3,14 @@ export const HELP_EN = {
   "help.start.title": "What do you want to do?",
   "help.start.note": "You don’t need an Android phone. A Windows, Mac or Linux computer does it all.",
   "help.start.noteIos": "Settings and sound can work on an iPhone. Updates need a computer or an Android phone.",
-  "help.goal.pair": "My iPhone won’t pair with them",
+  "help.goal.pair": "My iPhone won’t pair with my earbuds",
   "help.goal.pairSub": "See if there is a fix for your earbuds",
   "help.goal.popupSub": "Turn it on, or see if it needs an update",
   "help.goal.sound": "Better sound",
   "help.goal.soundSub": "Ready-made sounds, or your own",
   "help.goal.taps": "Change what taps do",
   "help.goal.tapsSub": "Press, hold or swipe, left and right",
-  "help.goal.update": "Update them",
+  "help.goal.update": "Update my earbuds",
   "help.goal.updateSub": "See what fits your earbuds",
   "help.goal.brokenSub": "One side is quiet, hiss, missing features",
 
@@ -73,7 +73,7 @@ export const HELP_EN = {
   "help.check.title": "Will my earbuds work with iOS 26 and 27?",
   "help.check.sub": "Pick your model and get one answer",
   "help.check.intro":
-    "Some AirReps refuse to pair with newer iPhones. Look up yours to see if that is known, and what helps.",
+    "Newer iPhones refuse to pair with some AirReps. Look up yours to see if that is known, and what helps.",
   "help.check.pick": "Pick your model",
   "help.check.other": "Check other earbuds",
   "help.check.group.pro": "AirPods Pro",
@@ -111,7 +111,7 @@ export const HELP_EN = {
   "help.ios.includedBody":
     "The maker adapted version {version} to newer iPhones. That is no promise for every iPhone.",
   "help.ios.noneBody":
-    "Some replicas refuse newer iPhones, and Studio can repair a few of them. For this number there is nothing yet.",
+    "Newer iPhones refuse some replicas, and Studio can repair a few kinds of them. For this number there is nothing yet.",
   "help.ios.noneNext": "Yours won’t pair? Report it, so we know that somebody needs a fix.",
   "help.ios.noneKnown":
     "This problem is known, so you don’t need to report it. GitHub has the details and shows how you can help.",
@@ -129,7 +129,7 @@ export const HELP_EN = {
   "help.ios.dependsHrNumber":
     "HR earbuds have different boards inside, and this number doesn’t say which one is in yours. Studio reads the board when you connect.",
   "help.ios.dependsS52":
-    "This model comes with two different boards. For most of them no trouble with newer iPhones is known. If your number starts with 130.6.52, iOS 27 may refuse them, and there is no fix yet. Type in your number, or connect them.",
+    "This model is made with one of two boards. Most pairs have no known trouble with newer iPhones. If your number starts with 130.6.52, iOS 27 may refuse your earbuds, and there is no fix yet. Type in your number, or connect them.",
   "help.ios.dependsUnread":
     "Studio could not read which board is inside your earbuds, so it can’t say if there is a fix for them. Disconnect, connect again and look here once more. If nothing changes, report it.",
   "help.ios.notListedHr": "Yours is a different board? There is nothing for it yet.",
@@ -187,9 +187,9 @@ export const HELP_EN = {
   "help.which.connected": "Connected now",
   "help.which.either": "{a} or {b}",
   "help.which.unknownModel": "A model Studio doesn’t know yet",
-  "help.which.madeBy": "Made by {maker}",
+  "help.which.madeBy": "Made by {maker}.",
   "help.which.madeByApp": "Made by {maker}. Their phone app is {app}.",
-  "help.which.imitates": "It imitates {shell}.",
+  "help.which.imitates": "Yours imitate {shell}.",
   "help.which.can": "With Studio you can",
   "help.which.cantSay": "Connect them to see what works with Studio.",
   "help.which.sure": "The number is a strong hint. Connect them to be sure.",
@@ -197,6 +197,15 @@ export const HELP_EN = {
   "help.which.builds": "Updates for them",
   "help.which.buildsSub": "From the AirReps community or the maker",
   "help.which.pairingFix": "Pairing fix for iOS 27",
+  "help.build.name": "Name fix",
+  "help.build.chimes": "AirPods chime pack",
+  "help.build.chimesPro": "AirPods Pro chime pack",
+  "help.build.chimesUltra": "ULTRA v1.7.0 chimes",
+  "help.build.longChimes": "Longer chimes",
+  "help.build.chimesName": "Chimes + name fix",
+  "help.build.longChimesName": "Longer chimes + name fix",
+  "help.build.icloudChimes": "iCloud Connect + chimes",
+  "help.build.icloudName": "iCloud Connect + name fix",
   "help.which.makerBuild": "Version {version}",
   "help.which.noBuilds":
     "None from the community yet. The maker’s own updates are under “Firmware”.",
@@ -233,7 +242,7 @@ export const HELP_EN = {
   "help.offer.body":
     "Studio reads what it can, plays test sounds and asks what you hear. In the end you know if it is a setting or looks like a defect.",
   "help.offer.connect": "Connect and start the check",
-  "help.p.connect": "Studio can’t find them or connect to them",
+  "help.p.connect": "Studio can’t find my earbuds or connect to them",
   "help.p.connectA":
     "Close FlyCC, StarFun or BullSuper on your phone. Take both earbuds out of the case and try again. If it still fails, look at the next steps for your device.",
   "help.p.connectIosA":
@@ -258,7 +267,7 @@ export const HELP_EN = {
   "help.p.otherA": "Tell us what happens. The report already contains the technical details, with your serial number hidden.",
 
   // Questions
-  "help.q.pair": "My iPhone won’t pair with them any more. Are they broken?",
+  "help.q.pair": "My iPhone won’t pair with my earbuds any more. Are they broken?",
   "help.q.pairA":
     "Often they are fine. Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For several of them there is a fix. Look up yours.",
   "help.q.ios27": "Can I update my iPhone to iOS 27?",

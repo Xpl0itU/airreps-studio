@@ -694,7 +694,7 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
           { project: "S865", firmwareVersion: `V310.1.865.10.ULTRA.${version}` },
           FAST,
         ),
-      ).rejects.toThrow(/missing or unreadable/i);
+      ).rejects.toThrow(/missing, too long or unreadable/i);
     }
 
     await expect(
@@ -804,7 +804,7 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     for (const [key, value] of [[0xfb02, new Uint8Array(0)], [0xfb01, new Uint8Array(13).fill(1)]] as const) {
       const broken = pair(bud({ ...none, [key]: value }), bud());
       await expect(enableAppleMode(broken.io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(
-        /missing or unreadable/,
+        /missing, too long or unreadable/,
       );
       expect(broken.writes).toEqual([]);
     }

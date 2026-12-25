@@ -30,7 +30,7 @@ export const SETUPS_EN = {
   "setups.sleep.pressStrength": "Needs a very firm press, so a pillow is less likely to trigger it.",
   "setups.sleep.press": "Two accidental presses do nothing.",
   "setups.sleep.touchWorn": "An earbud that fell out does not react.",
-  "setups.sleep.headGestures": "Turning your head does not answer a call.",
+  "setups.sleep.headGestures": "Moving your head does not answer a call.",
   "setups.sleep.siri": "Siri does not listen for its name.",
   "setups.sleep.caseSound": "The case stays silent.",
   "setups.sleep.chimeVolume": "The chimes of the earbuds stay quiet.",
@@ -135,7 +135,7 @@ export const SETUPS_EN = {
   "setups.stopped": "Stopped",
   "setups.lost": "The earbuds disconnected",
   "setups.lostBody":
-    "The settings with a tick were changed. Connect the earbuds again to see the others.",
+    "Below you see what became of each setting. Connect the earbuds again to see how they are set now.",
   "setups.progress": "Changed: {done} of {total}. The others are as they were.",
   "setups.progressMixed": "Below you see what became of each setting.",
   "setups.half": "One earbud took the change, the other did not.",

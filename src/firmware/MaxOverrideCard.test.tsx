@@ -98,7 +98,7 @@ describe("MaxOverrideCard, iOS 27 pairing fix", () => {
   it("shows the verified iOS 27 fix copy and the forget-and-pair-again steps in EN", () => {
     const { text } = render(cand, "en");
     expect(text).toContain("H23 152.6.23.50 with the pairing fix for iOS 27");
-    expect(text).toContain("Checked before installing");
+    expect(text).toContain("Check before installing");
     expect(text).toContain(
       "This is the maker’s 152.6.23.50 with one small change that fixes pairing with iOS 27.",
     );

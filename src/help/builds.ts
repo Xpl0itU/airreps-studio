@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n";
 import { isCatalogEntryCompatible } from "../lib/fota";
 import {
   OFFERED_FIRMWARES,
@@ -62,7 +63,7 @@ export function isFallback(f: CommunityFirmwareEntry): boolean {
 
 /**
  * "ULTRA v1.7.0" from `V310.1.865.10.ULTRA.v1.7.0 (...)`, or else what the brackets say the build
- * is. Names stay English, as they are printed in the Firmware section.
+ * is. It is the English name; `buildLabel` says it in the reader's language.
  */
 export function buildName(f: Pick<CommunityFirmwareEntry, "version">): string {
   const about = /\((.+)\)\s*$/.exec(f.version)?.[1] ?? "";
@@ -70,4 +71,24 @@ export function buildName(f: Pick<CommunityFirmwareEntry, "version">): string {
   const release = /\.ULTRA\.v(\d+(?:\.\d+)+)/.exec(f.version)?.[1];
   if (release) return `ULTRA v${release}`;
   return about.split(" · ").at(-1) || f.version;
+}
+
+/** What a build does, for every name that is not just "ULTRA" and a number. */
+const BUILD_WORDS: Readonly<Record<string, MessageKey>> = {
+  "Name Fix": "help.build.name",
+  "Chimes Pack": "help.build.chimes",
+  "48 kHz AirPods Pro Chime Pack": "help.build.chimesPro",
+  "v1.7.0 chimes": "help.build.chimesUltra",
+  "Longer chimes": "help.build.longChimes",
+  "Chimes + Name": "help.build.chimesName",
+  "Longer Chimes + Name": "help.build.longChimesName",
+  "iCloud Connect + Chimes": "help.build.icloudChimes",
+  "iCloud Connect + Name": "help.build.icloudName",
+  "iOS 26/27 pairing": "help.which.ios",
+  "iOS 27 Compatibility Patch": "help.which.pairingFix",
+};
+
+export function buildLabel(t: (key: MessageKey) => string, name: string): string {
+  const words = BUILD_WORDS[name];
+  return words ? t(words) : name;
 }

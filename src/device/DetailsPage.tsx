@@ -84,8 +84,8 @@ function detailFacts(session: Session, t: I18nContextValue["t"]): Fact[] {
           expert: true,
         },
         {
-          label: t("bt.idDualBudOta"),
-          value: info.fot && (info.fot.superTws ? "FOT_SUPER_TWS" : t("bt.idSingleBudOta")),
+          label: t("bt.idUpdateWay"),
+          value: info.fot && t(info.fot.superTws ? "bt.idDualBudOta" : "bt.idSingleBudOta"),
           tech: "DEV_FEATURE",
           expert: true,
         },
