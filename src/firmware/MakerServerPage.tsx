@@ -55,7 +55,7 @@ export function MakerServerPage({
           {answer.notes && <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{answer.notes}</p>}
           {older && <p className="mt-2 text-[13px] leading-relaxed text-warn">{t("fw.older.note", older)}</p>}
           {tech && has && (
-            <p className="mt-2 font-mono text-[12px] break-all text-ink-3">{answer.fileNames.join(" · ")}</p>
+            <p className="mt-2 font-mono text-[12px] [overflow-wrap:anywhere] text-ink-3">{answer.fileNames.join(" · ")}</p>
           )}
         </div>
       )}

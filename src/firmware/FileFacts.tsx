@@ -57,7 +57,7 @@ export function FileFacts({ flasher, flashers }: { flasher: Flasher; flashers: F
             value && (
               <div key={label} className="contents">
                 <dt>{label}</dt>
-                <dd className="break-all">{value}</dd>
+                <dd className="[overflow-wrap:anywhere]">{value}</dd>
               </div>
             ),
         )}
