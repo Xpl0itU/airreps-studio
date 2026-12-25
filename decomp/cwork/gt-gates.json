@@ -1,0 +1,34 @@
+{
+ "gate_a": {
+  "checked": 109,
+  "mechanism": 21,
+  "sampled": 88,
+  "problems": []
+ },
+ "gate_b": {
+  "payload_rows": 1359,
+  "pool_rows": 1217,
+  "rederived_promotions": 889,
+  "payload_promotions": 889,
+  "population_covered": 1358,
+  "population_total": 1358,
+  "swallowed_covered": 142,
+  "swallowed_total": 142,
+  "mismatches": []
+ },
+ "gate_c": {
+  "checked": 889,
+  "failures": []
+ },
+ "gate_d": {
+  "files_scanned": 918,
+  "hits": []
+ },
+ "gate_e": {
+  "ran": true,
+  "rc": 0,
+  "confinement_pass": true,
+  "diff_bytes_total": 8012,
+  "caveat": "payload not integrated into the ledger; staged sources are inert for the build until the parent integrates adjudication-gt.json \u2014 the post-integration rebuild is the parent's check"
+ }
+}

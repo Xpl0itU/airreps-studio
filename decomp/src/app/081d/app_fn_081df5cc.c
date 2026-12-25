@@ -1,0 +1,20 @@
+/*
+ * app_fn_081df5cc -- S865 stock function at 0x081DF5CC.
+ *
+ * C conversion (Task GT, 2026-12-25) -- promoted to C-byte
+ * under the no-assembly rule: the candidate below compiles
+ * byte-identical to the stock bytes over the adjudicated
+ * span.
+ * Proof (ae2_probe byte ladder, fresh Task GT run, 2026-12-25):
+ * byte-identical builds: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1.
+ * Candidate generated locally by tools/gen_band.py (nat backend);
+ * source of record for the proof is
+ * cwork/fp-band1/nat/fn_081df5cc__081df5cc.c.
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t fn_081df5cc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    return a0;
+}
