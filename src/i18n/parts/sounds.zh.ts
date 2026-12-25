@@ -40,7 +40,7 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.why.model": "这副耳机报告的不是此检查所适用的型号，因此 Studio 没有比对它的提示音。",
   "sounds.check.why.layout": "这副耳机的存储布局与 Studio 预期的不同，因此结果不可靠。",
   "sounds.check.why.sides":
-    "两只耳机报告的是同一侧。可能是其中一只替另一只作了回答，因此结果不可靠。请将两只耳机从充电盒中取出，然后重新检查。如果再次出现，请把结果发送给我们。",
+    "两只耳机都报告自己是左侧，或都报告自己是右侧。可能是其中一只替另一只作了回答，因此结果不可靠。请将两只耳机从充电盒中取出，然后重新检查。如果再次出现，请把结果发送给我们。",
   "sounds.check.why.update":
     "耳机里还有一条关于更新未完成的记录，或者 Studio 无法读取该记录。在弄清原因之前，Studio 不会改动这副耳机。",
   "sounds.check.why.updateOnly":
@@ -96,5 +96,5 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.refuse.update":
     "这副耳机报告有未完成的更新，或者 Studio 无法读取更新状态。没有写入任何内容。",
   "sounds.refuse.other": "这副耳机已经有提示音，但不是 Studio 认识的那些。Studio 不会改动它们。没有写入任何内容。",
-  "sounds.refuse.sides": "两只耳机报告的是同一侧，Studio 无法区分它们。没有写入任何内容。",
+  "sounds.refuse.sides": "两只耳机都报告自己是左侧，或都报告自己是右侧，Studio 无法区分它们。没有写入任何内容。",
 };

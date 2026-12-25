@@ -352,7 +352,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.multipoint": "同时连接两台设备",
   "controls.multipointDesc": "耳机同时保持与两台设备的连接，例如手机和电脑。这不是苹果的自动切换。",
   "controls.empAlwaysOn": "始终开启",
-  "controls.empBuiltInNotice": "此固件始终允许同时连接两到三台设备。要添加设备，请在那台设备的蓝牙设置中配对耳机。",
+  "controls.empBuiltInNotice": "此固件始终允许同时连接多台设备：两台，有时三台。要添加设备，请在那台设备的蓝牙设置中配对耳机。",
   "controls.switchingSetupDesc": "一次开启“同时连接两台设备”，并让耳机自动切换。",
   "controls.setUpSwitching": "两项都开启",
   "controls.empUnknownNotice": "此固件不会告诉 Studio 能否同时连接两台设备。请在各设备的蓝牙设置中查看哪些已连接。",
@@ -389,6 +389,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.gameModeDesc": "减少画面与声音之间的延迟。",
   "controls.inEarDetection": "摘下时暂停",
   "controls.inEarDetectionDesc": "取下一只耳机时，音乐会暂停。",
+  "controls.inEarDetectionDesc.headset": "摘下头戴耳机时，音乐会暂停。",
   "controls.heySiri": "嘿 Siri",
   "controls.heySiriDesc": "耳机会聆听“嘿 Siri”。",
   "controls.caseChime": "充电盒提示音",
@@ -452,6 +453,7 @@ export const ZH: Record<MessageKey, string> = {
   "extras.endCallOnceDesc": "按一下耳机柄即可挂断。",
   "extras.endCallTwiceDesc": "按两下耳机柄挂断。误触一下不会结束通话。",
   "extras.inEarSensDesc": "数值越高，越容易判定为已佩戴。标准值为 {value}%。",
+  "extras.inEarSensDesc.headset": "数值越高，越容易判定头戴耳机已佩戴。标准值为 {value}%。",
   "extras.lessSensitive": "低",
   "extras.moreSensitive": "高",
   "extras.crownEyebrow": "数码表冠方向",
@@ -614,7 +616,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.budMissing": "{bud}，缺少：{list}",
   "identity.check.budTooLong": "{bud}，太长：{list}",
   "identity.check.cellTooLong": "{n} 字节，上限 {max}",
-  "identity.check.tooLongTitle": "有一项太长了",
+  "identity.check.tooLongTitle": "有 iPhone 需要的信息太长",
   "identity.check.tooLongBody":
     "只要有一项超过固件接受的长度，耳机就会丢弃全部八项，什么都不告诉 iPhone。这时 iPhone 会显示“未知”，并可能隐藏功能。",
   "identity.check.tooLongFix":
@@ -695,7 +697,7 @@ export const ZH: Record<MessageKey, string> = {
   "lab.relayUnreadable": "之后 Studio 无法读取另一只耳机，因此不知道它是否接受了写入。",
   "lab.relayFailed": "另一只耳机没有接受写入。只有已连接的那一只有新的值。",
   "lab.identityKeyNotice":
-    "0xFB00–0xFB24 保存耳机告诉 iPhone 的内容：序列号、型号和 Apple 模式开关。这里写错值，可能会使耳机无法再以 AirPods 的身份配对，而且很难恢复。请先读取该键并记下它的值。对于这些键，“同时写入另一只耳机”默认关闭。如果新值的长度不同，需要手动输入键名。请不要手动写入 0xFB00。",
+    "0xFB00–0xFB24 保存耳机告诉 iPhone 的内容：序列号、型号和 Apple 模式开关。这里写错值，可能会使耳机无法再以 AirPods 的身份配对，而且很难恢复。请先读取该键并记下它的值。对于这些键，“同时写入另一只耳机”默认关闭。如果新值的长度不同，需要手动输入键号（例如 0xFB01）来确认。请不要手动写入 0xFB00。",
   "lab.identityReadFirst": "请先从这副耳机读取 {key}，然后才能写入。",
   "lab.identityLengthChange": "长度不同。{key} 原来的字节数：{from}。新值的字节数：{to}。请输入 {key} 以确认新的长度。",
   "lab.identityTypeKey": "输入 {key} 以确认",
@@ -715,7 +717,7 @@ export const ZH: Record<MessageKey, string> = {
 
   // Copy of the firmware on Huilian earbuds, continued after a disconnect
   "huilianDump.partialTitle": "副本在 {percent}% 处停止",
-  "huilianDump.partialBody": "在你关闭本页之前，Studio 会保留已读取的 {bytes}。请把耳机放入充电盒片刻以唤醒它们，重新连接，然后继续。",
+  "huilianDump.partialBody": "在你关闭本页之前，Studio 会保留已读取的 {bytes}。请把耳机放入充电盒片刻以唤醒它们，取出后重新连接，然后继续。",
   "huilianDump.resume": "继续复制",
   "huilianDump.startOver": "重新开始",
   "huilianDump.resumedAt": "已从 {percent}% 处继续。中断前的最后一部分已重新读取，内容一致。",
@@ -734,7 +736,7 @@ export const ZH: Record<MessageKey, string> = {
     "我了解更新慧联耳机是实验性功能，风险高于更新悦虎耳机。文件错误或更新中断，可能让我的耳机彻底无法使用。除非 Studio 另有提示，我会把两只耳机放在充电盒外。如果第二只耳机还需要更新，我会重新连接。",
 
   // Firmware: HR earbuds
-  "hrFota.swappedWarn": "两个文件的名称看起来左右颠倒了。",
+  "hrFota.swappedWarn": "从名称看，左耳机和右耳机的文件好像放反了。",
   "hrFota.swapLr": "互换左右",
   "hrFota.checkSides": "已识别左耳机和右耳机",
   "hrFota.sidesBlocked": "Studio 无法区分左耳机和右耳机，因此不会安装两个不同的文件。请将两只耳机从充电盒中取出，然后重新检查。",
@@ -755,7 +757,8 @@ export const ZH: Record<MessageKey, string> = {
     "其他主板的固件可能导致耳机无法启动。只有在你确定这个文件正是这款型号的固件时，才继续。例如，更新失败后耳机不再报告版本时，可能需要这样做。",
   "hrFota.boardConfirmPrompt": "如果仍要继续，请输入 {token}",
   "hrFota.boardConfirmInputLabel": "主板确认",
-  "hrFota.ackBody": "我了解安装 HR 固件的风险由我自行承担。Studio 会先保存名称、序列号、图标和 EQ。在耳机重启完成前，我会把两只耳机放在充电盒外。",
+  "hrFota.ackBody":
+    "我了解安装 HR 固件的风险由我自行承担。Studio 会先保存名称、序列号、iPhone 上的图片和均衡器开关。在耳机重启完成前，我会把两只耳机放在充电盒外。",
 
   // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
   "firmware.officialNewerIosHint":
@@ -772,7 +775,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.badgeBeta": "实验版",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "尚未在真实设备上确认。含有同一 iCloud 部分的 AirPods Max V3 (H25) 版本已暂停提供，等待验证。安装它之后，有一副头戴耳机的按钮、主动降噪和佩戴检测停止工作。后来一份社区报告找到了原因：每次更新 Max 都会重置入盒状态。把头戴耳机放进智能耳机套即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
+    "尚未在真实设备上确认。另一个含有同一 iCloud 部分的版本，也就是 AirPods Max V3 (H25) 的版本，已暂停提供，等待验证。安装它之后，有一副头戴耳机的按钮、主动降噪和佩戴检测停止工作。后来一份社区报告找到了原因：每次更新 Max 都会重置入盒状态。把头戴耳机放进智能耳机套即可解决。在用 H25 按这一步重新测试之前，H25 的版本仍不提供。",
   "firmware.advisoryEmulationOnly": "只在电脑上的模拟环境中测试过。尚未在真实耳机上确认。",
   "firmware.advisoryArcadeChimes": "此版本早于提示音修复。它的提示音开头没有短暂的静音，音量比出厂提示音高约 7 dB。",
   "firmware.advisoryPatchedFallback": "ULTRA 出现问题时，请使用此版本。它只解锁弹窗并修复名称，不包含 iCloud Connect。",

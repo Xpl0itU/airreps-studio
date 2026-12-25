@@ -102,8 +102,8 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
   return { page, errors, close: () => context.close() };
 }
 
-/** The "Demo" mark in the header, there as long as the demo earbuds are connected. */
-export const connected = (page: Page) => page.getByText(/^(Demo|演示)$/).filter({ visible: true }).first();
+/** The "Demo" mark, there in every language as long as the demo earbuds are connected. */
+export const connected = (page: Page) => page.locator("[data-demo]").filter({ visible: true }).first();
 
 /** A one-finger swipe with real touch events, from a point in page coordinates. */
 export async function swipe(page: Page, from: { x: number; y: number }, dx: number, dy: number, steps = 12): Promise<void> {

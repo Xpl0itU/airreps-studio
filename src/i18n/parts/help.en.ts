@@ -255,7 +255,7 @@ export const HELP_EN = {
     "A small difference between left and right is normal. The battery history shows how fast each side really runs down. Use them for a while with Studio connected, then look there.",
   "help.p.hiss": "I hear hiss",
   "help.p.hissA":
-    "Hiss often comes from Transparency. On TigerBuilder earbuds, open “Controls” and lower the Transparency strength by 2 to 4 dB.",
+    "Hiss often comes from Transparency. On TigerBuilder earbuds, open “Controls”, go to “Fine level” and turn “Transparency” down by 2 to 4 dB.",
   "help.p.update": "An update stopped or failed",
   "help.p.updateA":
     "Connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped.",

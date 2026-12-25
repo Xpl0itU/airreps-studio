@@ -692,7 +692,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       items.push(
         toggle("inEar", "wear", Ear, "inEar", "inEarDetection", YFY_SETTING_ID.IN_EAR_DETECTION, {
           titleKey: "controls.inEarDetection",
-          help: t("controls.inEarDetectionDesc"),
+          help: t(settings.isAirPodsMax ? "controls.inEarDetectionDesc.headset" : "controls.inEarDetectionDesc"),
           keywordsKey: "controls2.find.inEar",
         }),
       );
@@ -772,7 +772,9 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       group: "wear",
       icon: Gauge,
       titleKey: "extras.inEarSensTitle",
-      help: t("extras.inEarSensDesc", { value: IN_EAR_SENSITIVITY_DEFAULT }),
+      help: t(settings.isAirPodsMax ? "extras.inEarSensDesc.headset" : "extras.inEarSensDesc", {
+        value: IN_EAR_SENSITIVITY_DEFAULT,
+      }),
       keywordsKey: "controls2.find.inEar",
       tech: setting(t, YFY_SETTING_ID.IN_EAR_SENSITIVITY_L, YFY_SETTING_ID.IN_EAR_SENSITIVITY_R),
       // Headphones have one sensor, stored as the left one.

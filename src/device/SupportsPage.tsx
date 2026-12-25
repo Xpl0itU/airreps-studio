@@ -1,5 +1,6 @@
 import { AudioLines, Check, Minus } from "lucide-react";
 import { ListCard, ListRow } from "../components/ui";
+import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { useSession, type Session } from "../session";
 import { useEarbudState } from "../sound/earbudSounds";
@@ -8,11 +9,15 @@ import { reachOf } from "../sound/useSound";
 import { capabilitiesForSession, iphoneGaps, withSound, type SupportItem } from "./capabilities";
 
 /** Settings and pages have the names they have where the row leads. */
-const TEXT: Record<SupportItem["id"], { title: MessageKey; desc: MessageKey }> = {
+const TEXT: Record<SupportItem["id"], { title: MessageKey; desc: MessageKey; headset?: MessageKey }> = {
   noise: { title: "controls.noiseControl", desc: "setup.cap.noiseDesc" },
   popup: { title: "controls.popupTitle", desc: "setup.cap.popupDesc" },
   gestures: { title: "controls2.group.touch", desc: "setup.cap.gesturesDesc" },
-  inEar: { title: "controls.inEarDetection", desc: "controls.inEarDetectionDesc" },
+  inEar: {
+    title: "controls.inEarDetection",
+    desc: "controls.inEarDetectionDesc",
+    headset: "controls.inEarDetectionDesc.headset",
+  },
   eq: { title: "setup.cap.eq", desc: "setup.cap.eqDesc" },
   styles: { title: "setup.cap.styles", desc: "setup.cap.stylesDesc" },
   soundChecking: { title: "tabs.sound", desc: "sound.state.checking" },
@@ -30,6 +35,7 @@ export function SupportsPage({ session }: { session: Session }) {
   const items = withSound(capabilitiesForSession(session), reachOf(session, useEarbudState(session)));
   const missing = items.filter((i) => !i.available);
   const iphone = iphoneGaps(session);
+  const headset = describeSession(session).singleUnit;
   return (
     <>
       <ListCard>
@@ -40,7 +46,7 @@ export function SupportsPage({ session }: { session: Session }) {
               key={id}
               icon={id === "soundChecking" ? AudioLines : Check}
               title={t(TEXT[id].title)}
-              sub={t(TEXT[id].desc)}
+              sub={t((headset && TEXT[id].headset) || TEXT[id].desc)}
               disabled={fotaLock && tab !== "firmware"}
               onClick={() => setTab(tab, section)}
             />

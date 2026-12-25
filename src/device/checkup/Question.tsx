@@ -34,10 +34,11 @@ export function Question({
   const { host } = useSession();
   const { t } = useI18n();
   const view = STEP_VIEW[step];
-  const headsetSwap = facts.headset && step === "swap";
-  const body = headsetSwap
-    ? "check.q.swapHeadsetBody"
-    : ((step === "phone-balance" && PHONE_BALANCE_HELP[host.os]) || (!facts.tips && view.noTips) || view.body);
+  const body =
+    (step === "phone-balance" && PHONE_BALANCE_HELP[host.os]) ||
+    (facts.headset && view.headset) ||
+    (!facts.tips && view.noTips) ||
+    view.body;
   const options = view.options as Record<string, MessageKey>;
   const heading = useStartHere();
   // Answering a question about a sound nobody played would only look like a test.
@@ -78,7 +79,7 @@ export function Question({
         tabIndex={-1}
         className="mt-1 scroll-mt-32 text-[19px] leading-snug font-semibold tracking-[-0.02em] !outline-none"
       >
-        {t(headsetSwap ? "check.q.swapHeadset" : view.title)}
+        {t(facts.headset && step === "swap" ? "check.q.swapHeadset" : view.title)}
       </h2>
       <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">{t(body)}</p>
       {view.dropsLink && (

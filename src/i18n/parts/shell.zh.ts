@@ -11,7 +11,7 @@ export const SHELL_ZH: Record<keyof typeof SHELL_EN, string> = {
   "session.noAnswer": "耳机没有回应。请将两只耳机从充电盒中取出，放在这台设备旁边，然后重试。",
   "session.unfinished": "Studio 没能完成这项操作。请让两只耳机都留在充电盒外，然后重试。",
   "session.wearBoth": "请佩戴两只耳机，然后重试。",
-  "session.reconnectFirst": "Studio 刚刚查看过这副耳机的固件。请断开连接，重新连接，然后重试。",
+  "session.reconnectFirst": "为了查看固件，Studio 已让这副耳机进入更新模式。请断开连接，重新连接，然后重试。",
   "tabs.home": "主页",
   "tabs.sound": "声音",
   "tabs.device": "设备",

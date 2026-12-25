@@ -323,6 +323,14 @@ export function chartStart(points: BatteryPoint[], end: number, rangeMs: number)
   return filled >= CHART_MIN_MS && filled >= CHART_MIN_FILLED * (end - start) ? start : null;
 }
 
+/** Percent per hour the way the language writes numbers. A tenth only counts below 10. */
+export function drainRate(percentPerHour: number, locale: string): string {
+  const digits = percentPerHour < 10 ? 1 : 0;
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(
+    percentPerHour,
+  );
+}
+
 /**
  * An estimate in hours and minutes for display. It is a guess from a few readings, so it is
  * rounded to half an hour, and below one hour to ten minutes.

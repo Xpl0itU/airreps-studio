@@ -47,7 +47,7 @@ export const FIRMWARE2_EN = {
   "fw.older.note":
     "Your earbuds run {from}. This version is made from the older {to}, so fixes from the newer version may be lost.",
   "fw.older.ack":
-    "I understand that my earbuds run {from}, that this version is made from the older {to}, and that fixes from the newer version may be lost.",
+    "I understand that my earbuds run {from}, that the version I picked is made from the older {to}, and that fixes from the newer version may be lost.",
 
   // What a build does for an owner
   "fw.benefit.icloud": "Pairs through iCloud like real AirPods",
@@ -157,7 +157,8 @@ export const FIRMWARE2_EN = {
     "At least one of the two files does not say which earbud it is for. Check that each file is with the correct earbud.",
   "fw.sides.confirm": "I checked it: {left} is for the left earbud and {right} is for the right earbud.",
 
-  "fw.verify.intro": "Studio reads from the earbuds and compares. Nothing is changed.",
+  "fw.verify.intro":
+    "Studio reads data from the earbuds and compares it with the versions it knows. Nothing is changed.",
   "fw.verify.start": "Check now",
   "fw.verify.running": "Reading from your earbuds. This takes a moment.",
   "fw.verify.latest": "This is {name}, the recommended version",
@@ -226,13 +227,13 @@ export const FIRMWARE2_EN = {
     "{levels}. An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Updating this one takes at least {min}%. To finish the other one first, put this one in the case, leave the other one out and connect again.",
   "fw.oneBud.why": "Why is this blocked?",
   "fw.oneBud.interrupted":
-    "This try wrote nothing. An earlier try was interrupted. Connect both earbuds again and continue it.",
+    "This try wrote nothing. An earlier try was interrupted. Connect both earbuds again and continue the update.",
   "fw.oneBud.asleep":
     "The other earbud is in the case or asleep. Take both out and wait until Studio shows both batteries. Then check again.",
   "fw.oneBud.unlinked":
     "The two earbuds lost each other. Forget them on every device. Put both in the case and leave the lid open. Hold the button on the case until the light turns amber and then white. Then pair them again.",
   "fw.oneBud.lost":
-    "One earbud is missing, or both say that they are the same side. Studio cannot update such a pair. Both have to get the same version, or they may stop working together.",
+    "One earbud is missing, or both say “left” or both say “right”. Studio cannot update such a pair. Both have to get the same version, or they may stop working together.",
   "fw.problem.damaged": "The file is damaged or not the one Studio expects. Download it again.",
   "fw.problem.otherModel": "This version is made for another model.",
   "fw.problem.offline":
@@ -347,7 +348,7 @@ export const FIRMWARE2_EN = {
     "{name} was sent. Your earbuds show the same version number before and after it. So the number alone cannot confirm it.",
   "fw.receipt.listen": "Listen for the new chimes. They tell you that it worked.",
   "fw.receipt.compare":
-    "To be sure, press “Check” below. Studio then compares what is stored on the earbuds.",
+    "To be sure, press “Check” below. Studio then compares what is stored on the earbuds with the versions it knows.",
   "fw.receipt.unread":
     "{name} was sent. Studio has no version number to compare. So it cannot confirm the update.",
   "fw.receipt.old": "The old version still runs",
@@ -358,8 +359,8 @@ export const FIRMWARE2_EN = {
     "Studio expected {name}, but your earbuds report {version}. Check that these are the earbuds you updated.",
   "fw.receipt.firmware": "Firmware",
   "fw.receipt.to": "now",
-  "fw.receipt.sides": "Left and right match",
-  "fw.receipt.sidesYes": "Yes",
+  "fw.receipt.sides": "Left and right versions",
+  "fw.receipt.sidesYes": "They match",
   "fw.receipt.sidesNo": "They differ. Install the update again.",
   "fw.receipt.sidesUnknown": "Could not be compared",
   "fw.receipt.check": "Check",

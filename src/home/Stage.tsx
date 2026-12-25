@@ -44,7 +44,13 @@ function useArrival(sessionId: number): boolean {
 
 function PairBadge({ demo, together }: { demo: boolean; together: Together }) {
   const { t } = useI18n();
-  if (demo) return <span className="badge badge-warn">{t("header.demo")}</span>;
+  if (demo) {
+    return (
+      <span data-demo className="badge badge-warn">
+        {t("header.demo")}
+      </span>
+    );
+  }
   const key = TOGETHER_TEXT[together];
   if (!key) return null;
   const complete = together === "both" || together === "single";

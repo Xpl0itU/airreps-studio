@@ -238,8 +238,8 @@ function TestedList({
   result: Result;
   changed: readonly Changed[];
 }) {
-  const { t } = useI18n();
-  const rows = testedRows(checked, changed, session.chipset, t);
+  const { locale, t } = useI18n();
+  const rows = testedRows(checked, changed, session.chipset, locale, t);
   return (
     <details className="card group" open={result.verdict.kind !== "hardware" && rows.length <= 10}>
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">

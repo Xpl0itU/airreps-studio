@@ -95,7 +95,7 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
     expect(nvkeyCautionKey(0xfaff)).toBeNull();
     expect(nvkeyCautionKey(0xfb25)).toBeNull();
     expect(MESSAGES.en["lab.identityKeyNotice"]).toMatch(
-      /0xFB00–0xFB24.*“Also write to the other earbud” starts off.*typed/,
+      /0xFB00–0xFB24.*“Also write to the other earbud” starts off.*type the key/,
     );
     expect(MESSAGES.zh["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24/);
   });

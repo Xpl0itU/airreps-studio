@@ -171,9 +171,9 @@ export const FLASH_EN = {
   "flash.badReply.headset":
     "Studio does not understand what the headset answered, so it stopped. Nothing was installed. Connect again and try again.",
   "flash.batteryUnknown.both":
-    "The battery level could not be read. Nothing was written. Take both earbuds out of the case, refresh the battery reading and try again.",
+    "The battery level could not be read. Nothing was written. Take both earbuds out of the case, try again and press “Check again”.",
   "flash.batteryUnknown.headset":
-    "The battery level could not be read. Nothing was written. Wake the headset, refresh the battery reading and try again.",
+    "The battery level could not be read. Nothing was written. Wake the headset, try again and press “Check again”.",
   "flash.batteryLow.both":
     "The battery is too low ({lowest}%). Nothing was written. Charge both earbuds to at least {needed}% and start again.",
   "flash.batteryLow.headset":
@@ -200,7 +200,7 @@ export const FLASH_EN = {
   "flash.model.fileUnknown":
     "This file does not say which model it is for. So Studio cannot confirm that it fits your earbuds ({device}). Nothing was written.",
   "flash.model.wrong":
-    "This firmware is for another model ({file}). Your earbuds are {device}. Installing it could leave them unusable.",
+    "This firmware is for another model ({file}). Your earbuds are {device}. Installing it could leave them unusable. Nothing was written.",
   "flash.model.wipesSounds":
     "Installing this file erases the chimes and all other sounds on these earbuds, and Studio cannot put them back yet. Nothing was written.",
   "flash.maxLayout.checking": "Checking that the update fits this headset. Nothing is written yet…",
@@ -241,17 +241,17 @@ export const FLASH_EN = {
   "flash.commit.refusedOneBattery.headset":
     "The battery of one side of the headset is too low, so it refused to install the update. The other side may have installed it. The two may now run different versions. Charge the headset, connect again and run the update again.",
   "flash.commit.batteryLow.both":
-    "The battery is too low, so the earbuds refused to install the update. Charge both earbuds and start the same update again.",
+    "The battery is too low, so the earbuds refused to install the update. Your old firmware is untouched. Charge both earbuds and start the same update again.",
   "flash.commit.batteryLow.headset":
-    "The battery is too low, so the headset refused to install the update. Charge it and start the same update again.",
+    "The battery is too low, so the headset refused to install the update. Your old firmware is untouched. Charge it and start the same update again.",
   "flash.commit.noRestart.both":
     "The earbuds accepted the update but did not restart within 10 minutes. Leave both out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestart.headset":
     "The headset accepted the update but did not restart within 10 minutes. Connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestartUnconfirmed.both":
-    "The install was started, but the earbuds did not restart within 10 minutes, and nothing confirmed it. Leave both out of the case and connect again. Check the installed version before you do anything else.",
+    "Studio told the earbuds to install the update, but they did not confirm it and did not restart within 10 minutes. Leave both out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.noRestartUnconfirmed.headset":
-    "The install was started, but the headset did not restart within 10 minutes, and nothing confirmed it. Connect again. Check the installed version before you do anything else.",
+    "Studio told the headset to install the update, but it did not confirm it and did not restart within 10 minutes. Connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck":
     "10 minutes passed without a sign that the install started, so Studio cannot tell whether it did. Leave both earbuds out of the case and connect again. Check the installed version before you do anything else.",
   "flash.commit.stuck.headset":
@@ -304,7 +304,7 @@ export const FLASH_EN = {
   "flash.hl.done.connected":
     "The update is on the connected earbud, and it is restarting. Connect again when it is back, then install the same file on the other earbud.",
   "flash.hl.done.both":
-    "The update is on both earbuds, and they are restarting. Put both in the case and close the lid for 5 seconds.",
+    "The update is on both earbuds, and they are restarting. Put both in the case and close the lid for 5 seconds. Then take them out and connect again.",
   "flash.hl.doneUnconfirmed.left":
     "The update is on the left earbud and passed its check. The restart was not confirmed. Connect again to check the version, then install the same file on the right earbud.",
   "flash.hl.doneUnconfirmed.right":
@@ -332,13 +332,13 @@ export const FLASH_EN = {
   "flash.hl.checkFailed.both":
     "The copy on the earbuds did not pass its check. They may not start normally until the update is finished. Keep both out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.left":
-    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
+    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
   "flash.hl.notRestarted.right":
-    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
+    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
   "flash.hl.notRestarted.connected":
-    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then connect again and check the version.",
+    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
   "flash.hl.notRestarted.both":
-    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case and close the lid for 5 seconds. Then connect again and check the version.",
+    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case and close the lid for 5 seconds. Then take them out, connect again and check the version.",
   "flash.hl.otherDevice":
     "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
   "flash.hl.finishLow":

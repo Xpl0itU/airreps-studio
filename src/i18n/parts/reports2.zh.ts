@@ -7,7 +7,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.sendAnyway": "仍要发送",
   "reports2.known.solvedToast": "没有发送反馈",
   "reports2.known.issue": "在 GitHub 上了解更多",
-  "reports2.goTo.connect": "前往“连接”",
+  "reports2.goTo.connect": "打开“主页”",
   "reports2.goTo.device": "打开“设备”",
 
   "reports2.known.useComputer": "请在电脑上用 Chrome 或 Edge 打开 Studio，或在安卓手机上用 Chrome 打开。",
@@ -24,7 +24,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.browserOff.title": "这个浏览器关闭了蓝牙",
   "reports2.known.browserOff.body": "浏览器对所有网站都禁用了蓝牙。Brave 默认就是这样，需要你来更改。",
-  "reports2.known.browserOff.turnOn": "如果使用 Brave，请前往“连接”。Studio 会告诉你怎样开启。",
+  "reports2.known.browserOff.turnOn": "如果使用 Brave，请点按下面的按钮。Studio 会告诉你怎样开启。",
   "reports2.known.browserOff.other": "如果是其他浏览器，请用 Chrome 或 Edge 打开 Studio。",
 
   "reports2.known.iphoneConnection.title": "从 iPhone 或 iPad 连接经常会失败",
@@ -32,16 +32,17 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.iphoneConnection.caseFirst": "请把两只耳机放入充电盒，保持盒盖打开，然后立即连接。这帮到了一位用户。",
 
   "reports2.known.browser.title": "这个浏览器无法连接耳机",
-  "reports2.known.browser.body": "Firefox、Safari 和其他一些浏览器没有 Studio 可以使用的蓝牙连接。",
+  "reports2.known.browser.body": "Safari、大多数版本的 Firefox 和其他一些浏览器没有 Studio 可以使用的蓝牙连接。",
 
   "reports2.known.noList.title": "你的浏览器没有显示列表",
   "reports2.known.noList.body": "它自行结束了搜索，所以没有设备可选。例如，安卓上的 Yandex 浏览器就会这样。",
   "reports2.known.noList.chrome": "请在 Chrome 或 Edge 中打开 Studio，并在那里连接。",
-  "reports2.known.noList.permission": "已经在使用 Chrome 或 Edge？请打开地址旁边的网站设置，确认蓝牙和串口没有被禁用。然后重新加载本页。",
+  "reports2.known.noList.permission":
+    "已经在使用 Chrome 或 Edge？请点按地址栏旁的图标，打开网站设置，确认蓝牙和串口没有被禁用。然后重新加载本页。",
 
   "reports2.known.oldBridge.title": "这台 Mac 上的 Bridge 是旧版本",
   "reports2.known.oldBridge.body": "旧版本可能会打开错误的蓝牙通道，耳机就不会回应。",
-  "reports2.known.oldBridge.step": "请前往“连接”。Studio 会告诉你怎样更换 Bridge。",
+  "reports2.known.oldBridge.step": "请点按下面的按钮。Studio 会告诉你怎样更换 Bridge。",
 
   "reports2.known.bridgeEmpty.title": "Bridge 没有在这台 Mac 上找到耳机",
   "reports2.known.bridgeEmpty.body": "它只能看到已连接到这台 Mac 的耳机。",
@@ -52,7 +53,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.mac.title": "在 Mac 上，请用 Bridge 连接",
   "reports2.known.mac.body":
     "对于许多耳机，macOS 不让浏览器打开正确的蓝牙通道。于是列表里没有它们，或者它们始终不回应。Bridge 是你 Mac 上的小型辅助程序，可以绕过这个限制。",
-  "reports2.known.mac.step": "请前往“连接”。Studio 会告诉你怎样启动 Bridge。",
+  "reports2.known.mac.step": "请点按下面的按钮。Studio 会告诉你怎样启动 Bridge。",
 
   "reports2.known.silent.title": "连接已打开，但没有回应",
   "reports2.known.silent.body": "你选择的条目在很多蓝牙耳机上都有，包括 Studio 不支持的耳机。",
@@ -60,7 +61,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.le.title": "请不要用低功耗蓝牙连接",
   "reports2.known.le.body": "在 Windows、Linux 和安卓上，我们收到的反馈中，没有一次低功耗蓝牙连接成功。普通连接可以。",
-  "reports2.known.le.connect": "请前往“连接”，点按“连接耳机”，然后在列表中选择它们。",
+  "reports2.known.le.connect": "请点按下面的按钮，再点按“连接耳机”，然后在列表中选择它们。",
 
   "reports2.known.notInList.title": "列表里没有你的耳机？",
   "reports2.known.notInList.body": "列表只显示已在这台设备的蓝牙设置中连接的耳机。",
@@ -74,7 +75,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.refused.title": "是你的 iPhone 连接不上吗？",
   "reports2.known.refused.body":
-    "Studio 本身现在已连接。iOS 26 和 27 的 iPhone 会拒绝这种复刻耳机的某些固件版本。重新配对或重置都无法改变这一点。",
+    "Studio 本身现在已连接。使用较新 iOS 版本的 iPhone 会拒绝这种复刻耳机的某些固件版本。重新配对或重置都无法改变这一点。",
   "reports2.known.refused.lookUp": "Studio 可以告诉你，你的准确版本现在有什么办法：修复、测试版、厂商的更新，或者暂时没有。",
 
   "reports2.known.appleMode.title": "你耳机上的 Apple 模式已关闭",
