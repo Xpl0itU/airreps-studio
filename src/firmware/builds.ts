@@ -1,5 +1,6 @@
 import type { MessageKey } from "../i18n/en";
 import {
+  COMMUNITY_FIRMWARES,
   OFFERED_FIRMWARES,
   SUPPORTED_MODELS,
   readBaseVersion,
@@ -134,6 +135,8 @@ export function groupBuilds(builds: CommunityFirmwareEntry[], pick = true): Buil
 export type Recommendation =
   /** `installed` only when the earbuds themselves say so. */
   | { state: "update" | "installed"; build: CommunityFirmwareEntry }
+  /** They run a test build that is no older than our pick. `test` is null when the list has lost it. */
+  | { state: "testing"; build: CommunityFirmwareEntry; test: CommunityFirmwareEntry | null }
   /** The catalog's pick is made from older firmware than these earbuds run. */
   | { state: "newer-base"; build: CommunityFirmwareEntry }
   /** There are builds, but none the catalog recommends. */
@@ -141,6 +144,39 @@ export type Recommendation =
   /** Nobody knows which model these earbuds are, so nothing can be recommended. */
   | { state: "unread"; build: null }
   | { state: "none"; build: null };
+
+/** The release a version names, "V310.1.865.10.ULTRA.v1.8T2": 1.8, and a test of it. */
+function releaseOf(version: string | null | undefined): { number: number[]; test: boolean } | null {
+  const m = /\.ULTRA\.v(\d+(?:\.\d+)*)(T\d+)?$/i.exec(splitVersion((version ?? "").trim()).code);
+  return m && { number: m[1].split(".").map(Number), test: Boolean(m[2]) };
+}
+
+function isLower(a: number[], b: number[]): boolean {
+  const at = b.findIndex((n, i) => n !== (a[i] ?? 0));
+  return at !== -1 && (a[at] ?? 0) < b[at];
+}
+
+/**
+ * The test build these earbuds run, where our pick is no newer than it: `null` for one that is no
+ * longer in the list. `undefined`: they run none, or there is something newer by now.
+ */
+function testRunning(
+  pick: CommunityFirmwareEntry,
+  compatible: CommunityFirmwareEntry[],
+  reported: string | null,
+  verifiedId: string | null,
+  noted: CommunityFirmwareEntry | null,
+): CommunityFirmwareEntry | null | undefined {
+  const test = verifiedId
+    ? COMMUNITY_FIRMWARES.find((b) => b.tester && b.id === verifiedId)
+    : (COMMUNITY_FIRMWARES.find((b) => b.tester && sameVersion(reported, b.version)) ?? (noted?.tester ? noted : undefined));
+  if (verifiedId && !test) return undefined;
+  const runs = releaseOf(test?.version ?? reported);
+  const picked = releaseOf(pick.version);
+  if (runs?.test && picked) return isLower(picked.number, runs.number) ? (test ?? null) : undefined;
+  // Without a release number, a test build counts until another one has taken its place.
+  return test && compatible.includes(test) ? test : undefined;
+}
 
 /**
  * What the catalog already recommends for this pair. The choice is the entry's `recommended`
@@ -151,12 +187,16 @@ export function recommendFor(
   reported: string | null,
   /** The catalog build a check of the earbuds' memory found. */
   verifiedId: string | null = null,
+  /** The build Studio installed or found here before, where the earbuds say nothing against it. */
+  noted: CommunityFirmwareEntry | null = null,
 ): Recommendation {
   const build = compatible.find((b) => b.recommended && !b.tester);
   if (!build) return { state: compatible.length > 0 ? "choose" : "none", build: null };
   if (verifiedId === build.id || (verifiedId === null && sameVersion(reported, build.version))) {
     return { state: "installed", build };
   }
+  const test = testRunning(build, compatible, reported, verifiedId, noted);
+  if (test !== undefined) return { state: "testing", build, test };
   if (compareBaseVersion(reported, build.version) === "older") return { state: "newer-base", build };
   return { state: "update", build };
 }

@@ -24,6 +24,9 @@ export const FIRMWARE2_EN = {
   "fw.status.latest": "You have the recommended version",
   "fw.status.latestBody":
     "There is nothing to do. If you want to try another version, you find them below.",
+  "fw.status.testing": "You are testing {name}",
+  "fw.status.testingBody": "This is a test build. If something does not work, go back to {recommended}.",
+  "fw.status.goBack": "Go back to {name}",
   "fw.status.noted": "You installed this version",
   "fw.status.notedBody":
     "Studio installed it on these earbuds on {date}. They report {version} before and after it. So this is a note from this browser, not read from the earbuds.",

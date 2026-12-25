@@ -790,6 +790,7 @@ export const ZH: Record<MessageKey, string> = {
     "实验版：目前只有两副真实的头戴耳机在运行此版本。两副都能重新与 iOS 27 配对，但都不能在 iPhone 和 Mac 之间自动切换。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
   "firmware.advisoryTesterRough":
     "实验版：目前只有三副真实耳机在运行此版本。它们的两位用户在刚更新后都遇到了问题：两只耳机播放不同步、降噪模式混乱，或 Studio 无法连接。重置后恢复正常。",
+  "firmware.advisoryAppleTv": "连接 Apple TV 时，播放开始的瞬间可能会是最大音量。请先开始播放，再戴上耳机。",
   "firmware.advisoryBeforeFlash": "安装前请了解",
   "firmware.auditionChimes": "试听提示音",
   "firmware.useDemoPkg": "使用演示文件",

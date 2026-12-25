@@ -395,11 +395,12 @@ export interface ActivePartitionMap {
  *     go back to it.
  *   - `testerBuild`, `testerBuildMax`: nobody has run this build on real hardware yet. It is
  *     offered to find testers (owner decision, 2026-12-22), see `CommunityFirmwareEntry.tester`.
- *   - `testerBuildOne`: one owner runs this tester build on real earbuds. The release notes say
+ *   - `testerBuildOne`: one or two owners run this tester build on real earbuds. The release notes say
  *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
  *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
  *     the update until the buds had been reset.
+ *   - `appleTvFullVolume`: loud enough to matter before the first song, so it is not left to the notes.
  */
 export type FirmwareAdvisory =
   | "icloudBetaUnconfirmed"
@@ -414,7 +415,8 @@ export type FirmwareAdvisory =
   | "testerBuildOne"
   | "testerBuildMax"
   | "testerBuildMaxFew"
-  | "testerRoughStart";
+  | "testerRoughStart"
+  | "appleTvFullVolume";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
 export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
@@ -754,7 +756,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    advisories: ["testerBuildOne", "appleTvFullVolume"],
     sha256: S705_ULTRA_V180_TEST4_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1016,7 +1018,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
-    advisories: ["testerBuild"],
+    advisories: ["testerBuild", "appleTvFullVolume"],
     sha256: S865_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {

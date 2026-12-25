@@ -61,7 +61,7 @@ export function firmwareStatus(
     builds,
     recommendation: modelUnread(session)
       ? { state: "unread", build: null }
-      : recommendFor(builds, reported, verified?.id ?? null),
+      : recommendFor(builds, reported, verified?.id ?? null, noted?.build ?? null),
     // What the memory of the earbuds says beats what Studio remembers.
     noted: verified ? null : noted,
     check,
@@ -80,7 +80,7 @@ export function summaryOf({ reported, recommendation, noted }: FirmwareStatus): 
   const { state, build } = recommendation;
   if (state === "installed") return { installed, recommended: null, state: "latest" };
   if (state === "none" || state === "unread") return { installed, recommended: null, state: "none" };
-  // Installed by Studio before, or made from older firmware: nothing to push.
+  // Installed by Studio before, older than a test build, or made from older firmware: nothing to push.
   if (state !== "update" || noted?.build.id === build.id) return { installed, recommended: null, state: "unknown" };
   return { installed, recommended: buildLabel(build), state: "update" };
 }

@@ -949,6 +949,8 @@ export const EN = {
     "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterRough":
     "Experimental: only three real pairs run this version so far. Both of their owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
+  "firmware.advisoryAppleTv":
+    "With an Apple TV, playback can start with a short moment at full volume. Start playing before you put the earbuds in.",
   "firmware.advisoryBeforeFlash": "Good to know before you install it",
   "firmware.auditionChimes": "Listen to the chimes",
   "firmware.useDemoPkg": "Use a demo file",
