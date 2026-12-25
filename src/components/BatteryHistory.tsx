@@ -255,6 +255,9 @@ function formatTick(t: number, range: RangeId): string {
 const W = 600;
 const H = 150;
 
+/** One or two readings make a few dots in an empty frame, and no line. */
+const CHART_MIN_POINTS = 3;
+
 export function BatteryHistoryPanel({
   points,
   estimate,
@@ -269,16 +272,40 @@ export function BatteryHistoryPanel({
   now: number;
 }) {
   const { t } = useI18n();
-  const [range, setRange] = useState<RangeId>("day");
+  const comparison = useMemo(() => compareDrain(points), [points]);
+  const few = points.length < CHART_MIN_POINTS;
+  return (
+    <div className="grid gap-4">
+      {(!few || estimate || charging) && (
+        <DrainText points={points} estimate={estimate} comparison={comparison} charging={charging} />
+      )}
+      {few ? (
+        <p className="max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t("battHist.few")}</p>
+      ) : (
+        <Chart points={points} now={now} />
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] leading-relaxed text-ink-3">
+        <span className="max-w-[56ch]">{t("battHist.passiveNote")}</span>
+        {points.length > 0 && <ClearHistory onClear={onClear} />}
+      </div>
+    </div>
+  );
+}
+
+function Chart({ points, now }: { points: BatteryPoint[]; now: number }) {
+  const { t } = useI18n();
+  const [picked, setPicked] = useState<RangeId | null>(null);
   const [hover, setHover] = useState<number | null>(null);
   const plotRef = useRef<HTMLDivElement>(null);
-  const comparison = useMemo(() => compareDrain(points), [points]);
   const rangeOptions: SegOption<RangeId>[] = [
     { value: "day", label: t("battHist.range24h") },
     { value: "week", label: t("battHist.range7d") },
   ];
 
-  const end = Math.max(now, points[points.length - 1]?.t ?? now);
+  const latest = points[points.length - 1];
+  const end = Math.max(now, latest.t);
+  const today = points.filter((p) => p.t >= end - RANGES.day);
+  const range = picked ?? (today.length < CHART_MIN_POINTS ? "week" : "day");
   const start = end - RANGES[range];
   const visible = points.filter((p) => p.t >= start);
   const series = SERIES.filter((s) => points.some((p) => p[s.key] !== null));
@@ -287,7 +314,6 @@ export function BatteryHistoryPanel({
     d: segmentsToPath(stepSegments(points, s.key, start, end), W, H),
   }));
   const chargeSpans = chargingSpans(points, start, end);
-  const latest = points[points.length - 1] ?? null;
 
   const hoverPoint =
     hover === null
@@ -301,9 +327,8 @@ export function BatteryHistoryPanel({
   };
 
   return (
-    <div className="grid gap-4">
-      <DrainText points={points} estimate={estimate} comparison={comparison} charging={charging} />
-      <Segmented options={rangeOptions} value={range} onChange={setRange} label={t("battHist.rangeAria")} />
+    <>
+      <Segmented options={rangeOptions} value={range} onChange={setPicked} label={t("battHist.rangeAria")} />
 
       {/* Legend: always present, values in text ink beside the colour swatch. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-ink-2">
@@ -317,7 +342,7 @@ export function BatteryHistoryPanel({
               />
             </svg>
             {t(s.labelKey)}
-            {latest?.[s.key] != null && <span className="text-ink-3">{latest[s.key]}%</span>}
+            {latest[s.key] !== null && <span className="text-ink-3">{latest[s.key]}%</span>}
           </span>
         ))}
         {chargeSpans.length > 0 && (
@@ -328,118 +353,107 @@ export function BatteryHistoryPanel({
         )}
       </div>
 
-      {visible.length === 0 && points.length === 0 ? (
-        <div className="well px-4 py-6 text-center text-[13px] text-ink-3">
-          {t("battHist.empty")}
+      <div dir="ltr" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 pt-1.5">
+        <div className="relative h-[150px] w-7 text-right font-mono text-[12px] text-ink-3" aria-hidden>
+          <span className="absolute top-0 right-0 -translate-y-1/2">100</span>
+          <span className="absolute top-1/2 right-0 -translate-y-1/2">50</span>
+          <span className="absolute bottom-0 right-0 translate-y-1/2">0</span>
         </div>
-      ) : (
-        <div dir="ltr" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 pt-1.5">
-          <div className="relative h-[150px] w-7 text-right font-mono text-[12px] text-ink-3" aria-hidden>
-            <span className="absolute top-0 right-0 -translate-y-1/2">100</span>
-            <span className="absolute top-1/2 right-0 -translate-y-1/2">50</span>
-            <span className="absolute bottom-0 right-0 translate-y-1/2">0</span>
-          </div>
-          <div
-            ref={plotRef}
-            // Sideways drags read the chart, up and down scrolls the page.
-            className="relative h-[150px] touch-pan-y"
-            onPointerMove={onMove}
-            onPointerDown={onMove}
-            // A finger leaves the screen to read what it found.
-            onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
-            onPointerCancel={() => setHover(null)}
+        <div
+          ref={plotRef}
+          // Sideways drags read the chart, up and down scrolls the page.
+          className="relative h-[150px] touch-pan-y"
+          onPointerMove={onMove}
+          onPointerDown={onMove}
+          // A finger leaves the screen to read what it found.
+          onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
+          onPointerCancel={() => setHover(null)}
+        >
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            preserveAspectRatio="none"
+            className="absolute inset-0 size-full overflow-visible"
+            role="img"
+            aria-label={t("battHist.chartAria")}
           >
-            <svg
-              viewBox={`0 0 ${W} ${H}`}
-              preserveAspectRatio="none"
-              className="absolute inset-0 size-full overflow-visible"
-              role="img"
-              aria-label={t("battHist.chartAria")}
-            >
-              {[0, 0.5, 1].map((f) => (
-                <line
-                  key={f}
-                  x1={0} x2={W} y1={f * H} y2={f * H}
-                  stroke="rgba(255,255,255,0.07)"
-                  vectorEffect="non-scaling-stroke"
-                />
-              ))}
-              {chargeSpans.map((c, i) => (
-                <rect
-                  key={i}
-                  x={c.x0 * W}
-                  width={Math.max(1, (c.x1 - c.x0) * W)}
-                  y={H - 6}
-                  height={6}
-                  rx={2}
-                  className="fill-ok/40"
-                />
-              ))}
-              {paths.map((s) => (
-                <path
-                  key={s.key}
-                  d={s.d}
-                  fill="none"
-                  stroke={s.color}
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeDasharray={s.dashed ? "4 4" : undefined}
-                  vectorEffect="non-scaling-stroke"
-                />
-              ))}
-            </svg>
-            {hover !== null && (
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 w-px bg-white/25"
-                style={{ left: `${hover * 100}%` }}
+            {[0, 0.5, 1].map((f) => (
+              <line
+                key={f}
+                x1={0} x2={W} y1={f * H} y2={f * H}
+                stroke="rgba(255,255,255,0.07)"
+                vectorEffect="non-scaling-stroke"
               />
-            )}
-            {hover !== null && hoverPoint && (
-              <div
-                className={cx(
-                  "pointer-events-none absolute top-1 z-10 min-w-[8.5rem] rounded-xl border border-line-strong bg-raised/95 px-3 py-2 text-[12px] shadow-lg backdrop-blur",
-                  hover > 0.6 ? "-translate-x-[calc(100%+10px)]" : "translate-x-[10px]",
-                )}
-                style={{ left: `${hover * 100}%` }}
-              >
-                <div className="mb-1 text-ink-3">
-                  {new Date(hoverPoint.t).toLocaleString([], {
-                    weekday: "short",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </div>
-                {series.map((s) =>
-                  hoverPoint[s.key] === null ? null : (
-                    <div key={s.key} className="flex items-center justify-between gap-3 text-ink">
-                      <span className="inline-flex items-center gap-1.5 text-ink-2">
-                        <span aria-hidden className="size-2 rounded-full" style={{ background: s.color }} />
-                        {t(s.labelKey)}
-                      </span>
-                      <span className="font-mono">{hoverPoint[s.key]}%</span>
-                    </div>
-                  ),
-                )}
-                {(hoverPoint.chL || hoverPoint.chR) && (
-                  <div className="mt-1 text-ok">{t("battHist.chargingLegend")}</div>
-                )}
+            ))}
+            {chargeSpans.map((c, i) => (
+              <rect
+                key={i}
+                x={c.x0 * W}
+                width={Math.max(1, (c.x1 - c.x0) * W)}
+                y={H - 6}
+                height={6}
+                rx={2}
+                className="fill-ok/40"
+              />
+            ))}
+            {paths.map((s) => (
+              <path
+                key={s.key}
+                d={s.d}
+                fill="none"
+                stroke={s.color}
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={s.dashed ? "4 4" : undefined}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          {hover !== null && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 w-px bg-white/25"
+              style={{ left: `${hover * 100}%` }}
+            />
+          )}
+          {hover !== null && hoverPoint && (
+            <div
+              className={cx(
+                "pointer-events-none absolute top-1 z-10 min-w-[8.5rem] rounded-xl border border-line-strong bg-raised/95 px-3 py-2 text-[12px] shadow-lg backdrop-blur",
+                hover > 0.6 ? "-translate-x-[calc(100%+10px)]" : "translate-x-[10px]",
+              )}
+              style={{ left: `${hover * 100}%` }}
+            >
+              <div className="mb-1 text-ink-3">
+                {new Date(hoverPoint.t).toLocaleString([], {
+                  weekday: "short",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
               </div>
-            )}
-          </div>
-          <div />
-          <div className="mt-2 flex justify-between text-[12px] text-ink-3" aria-hidden>
-            <span>{formatTick(start, range)}</span>
-            <span>{formatTick((start + end) / 2, range)}</span>
-            <span>{t("battHist.now")}</span>
-          </div>
+              {series.map((s) =>
+                hoverPoint[s.key] === null ? null : (
+                  <div key={s.key} className="flex items-center justify-between gap-3 text-ink">
+                    <span className="inline-flex items-center gap-1.5 text-ink-2">
+                      <span aria-hidden className="size-2 rounded-full" style={{ background: s.color }} />
+                      {t(s.labelKey)}
+                    </span>
+                    <span className="font-mono">{hoverPoint[s.key]}%</span>
+                  </div>
+                ),
+              )}
+              {(hoverPoint.chL || hoverPoint.chR) && (
+                <div className="mt-1 text-ok">{t("battHist.chargingLegend")}</div>
+              )}
+            </div>
+          )}
         </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] leading-relaxed text-ink-3">
-        <span className="max-w-[56ch]">{t("battHist.passiveNote")}</span>
-        {points.length > 0 && <ClearHistory onClear={onClear} />}
+        <div />
+        <div className="mt-2 flex justify-between text-[12px] text-ink-3" aria-hidden>
+          <span>{formatTick(start, range)}</span>
+          <span>{formatTick((start + end) / 2, range)}</span>
+          <span>{t("battHist.now")}</span>
+        </div>
       </div>
 
       {/* Table view for screen readers. */}
@@ -464,6 +478,6 @@ export function BatteryHistoryPanel({
           ))}
         </tbody>
       </table>
-    </div>
+    </>
   );
 }

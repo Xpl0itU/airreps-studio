@@ -1173,7 +1173,6 @@ export const EN = {
   "battHist.range24h": "24 h",
   "battHist.range7d": "7 days",
   "battHist.rangeAria": "History range",
-  "battHist.empty": "No readings yet. Studio notes the level each time your earbuds report it.",
   "battHist.charging": "Charging. You see how fast they drain once they run on battery again.",
   "battHist.noEstimate":
     "Not enough readings yet to say how fast they drain. Keep Studio connected while you listen.",
