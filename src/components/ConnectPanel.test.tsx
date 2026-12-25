@@ -62,13 +62,18 @@ describe("ConnectPanel on Apple devices", () => {
   it("greets owners who have connected before, also with a version that did not keep the name", () => {
     const before = renderPanel(5, true, "en", { "airreps.chipset": "yfy" });
     expect(before).toContain("Connect again");
-    expect(before).toContain("What Studio can do");
+    expect(before).toContain("What do you want to do?");
     expect(before).not.toContain("studio-known");
     const earbuds = { chipset: "yfy", via: "webbluetooth", name: "AirPods Pro 3 V7 TB", headset: false, icon: "" };
     const known = renderPanel(5, true, "en", { "airreps.lastEarbuds": JSON.stringify(earbuds) });
     expect(known).toContain("Connect again");
     expect(known).toContain("AirPods Pro 3 V7 TB");
-    expect(renderPanel(5, true)).not.toContain("What Studio can do");
+  });
+
+  it("does not promise a Mac or an iPhone that there is nothing to install", () => {
+    for (const html of [renderPanel(0, true), renderPanel(5, true), renderPanel(5)]) {
+      expect(html).not.toContain("Nothing to install");
+    }
   });
 
   it.each(["en", "zh"] as const)(

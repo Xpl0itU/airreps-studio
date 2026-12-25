@@ -13,7 +13,8 @@ import { openReport } from "../report/store";
 import { useSession, type ConnectFailure } from "../session";
 import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "./BridgeSteps";
 import { BRIDGE_STEP, VERDICT_SEEN, type HelperCard } from "./helper";
-import { describeJournal, noteListed, noteTried, readJournal, restartSteps } from "./journal";
+import { ignoreDoubleTap } from "../navigation";
+import { describeJournal, forgetTried, noteListed, noteTried, readJournal, restartSteps } from "./journal";
 import { OtherDevice } from "./OtherDevice";
 import { STEP_LOOK } from "./steps";
 import { useConnectAction } from "./useConnectAction";
@@ -45,6 +46,7 @@ function Frame({
   useEffect(() => {
     if (shown.current === id) return;
     shown.current = id;
+    ignoreDoubleTap();
     heading.current?.focus({ preventScroll: true });
   }, [id]);
   return (
@@ -201,7 +203,7 @@ export function ConnectHelper({
       );
 
     case "step": {
-      const { step, action, number, of } = card;
+      const { step, action, number, of, previous } = card;
       const look = STEP_LOOK[step];
       if (!look) return null;
       const other = action === "other-device";
@@ -215,6 +217,7 @@ export function ConnectHelper({
             <>
               {!other && main(action, repeats(action) ? "connect2.doneAgain" : label[action], step)}
               {quiet(other ? "connect2.keepTrying" : "connect2.next", () => noteTried(step))}
+              {previous && quiet("connect2.previous", () => forgetTried(previous))}
             </>
           }
         >

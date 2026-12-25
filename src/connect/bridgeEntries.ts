@@ -36,6 +36,18 @@ export function bestEntry(
   );
 }
 
+/**
+ * The entry that was open before, in a new list: the same channel, or else another one of the very
+ * same earbuds. Never other earbuds, whoever else is listed.
+ */
+export function sameEntry(devices: readonly BridgeDeviceInfo[], opened: BridgeDeviceInfo): BridgeDeviceInfo | null {
+  return (
+    devices.find((d) => d.id === opened.id) ??
+    devices.find((d) => d.mode === "rfcomm" && opened.mode === "rfcomm" && d.address !== null && d.address === opened.address) ??
+    null
+  );
+}
+
 /** Another channel of the pair that was tried last, first one not tried yet. */
 export function nextEntry(
   devices: readonly BridgeDeviceInfo[],

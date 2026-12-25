@@ -3,7 +3,6 @@ export const CONNECT2_EN = {
   // Start page
   "connect2.connectAgain": "Connect again",
   "connect2.otherEarbuds": "Use other earbuds",
-  "connect2.whatStudioDoes": "What Studio can do",
   "connect2.allTips": "All tips",
   "connect2.otherWays": "Other ways to connect",
   "connect2.browserList": "Use the browser’s list",
@@ -14,6 +13,7 @@ export const CONNECT2_EN = {
     "Studio has not been tested with Firefox yet. Firefox asks you to add a site permission first, and its list may leave your earbuds out. Chrome or Edge is the safe choice, above all for firmware.",
   "connect2.firefoxTooOld":
     "This Firefox can’t list Bluetooth earbuds for Studio. Open Studio in Chrome or Edge to connect. Sound and Firmware open in any browser.",
+  "connect2.barOffline": "Not connected.",
   "connect2.bridgeRunning": "Ready. The Bridge is running on this Mac.",
   "connect2.headsetOnTitle": "Switch your headphones on",
   "connect2.headsetOnBody": "Keep them on and close by while you connect.",
@@ -52,6 +52,10 @@ export const CONNECT2_EN = {
   "connect2.iosWorkedTell": "Tell us",
   "connect2.reconnecting": "Reconnecting",
   "connect2.reconnectingTo": "Connection lost. Studio is trying to get back to {name}.",
+  "connect2.gaveUp":
+    "Studio could not get back to {name}. Take both earbuds out of the case, then press Connect again.",
+  "connect2.gaveUpHeadset":
+    "Studio could not get back to {name}. Check that the headphones are switched on and close to you, then press Connect again.",
   "connect2.stop": "Stop",
   "connect2.stopReconnecting": "Stop reconnecting",
   "connect2.disconnectLocked": "Disconnecting now would interrupt it. Cancel the update first.",
@@ -60,6 +64,9 @@ export const CONNECT2_EN = {
   "connect2.stepOf": "Step {n} of {total}",
   "connect2.doneAgain": "Done, connect again",
   "connect2.next": "I did that already",
+  "connect2.previous": "Previous step",
+  "connect2.noPickTitle": "No earbuds were picked",
+  "connect2.noPickBody": "Nothing was changed on them.",
   "connect2.listAgain": "Open the list again",
   "connect2.askListTitle": "Were your earbuds in the list?",
   "connect2.askListBody": "Look for their Bluetooth name. Your answer decides what to try next.",
@@ -99,7 +106,6 @@ export const CONNECT2_EN = {
   "connect2.tBusy": "Close what else may be using them",
   "connect2.tOut": "Take both earbuds out",
   "connect2.tOther": "Try the other entry",
-  "connect2.tTb": "Look for TigerBuilder earbuds only",
   "connect2.tFullList": "Use the list with all earbuds",
   "connect2.tWrong": "Check what you picked",
   "connect2.tPairingMode": "Put them in pairing mode",
@@ -140,7 +146,7 @@ export const CONNECT2_EN = {
     "It ended the search at once, so there was nothing to choose from. Your earbuds are not the problem.",
   "connect2.iosRefusedTitle": "Bluefy refused the connection",
   "connect2.iosRefusedSummary":
-    "An earlier try on this page ran out of time, and Bluefy has refused new ones since. Loading the page again may clear that.",
+    "An earlier try on this page ended before the earbuds answered, and Bluefy has refused new ones since. Loading the page again may clear that.",
   "connect2.iosReload": "Load this page again and try once more.",
   "connect2.iosAllowBluefy":
     "Check that Bluetooth is on. Then open Bluefy in the Settings app of your iPhone or iPad and allow Bluetooth.",
@@ -177,6 +183,7 @@ export const CONNECT2_EN = {
   "connect2.errBridgeBlocked": "The browser blocked the connection to the Bridge on this Mac (127.0.0.1:47321).",
   "connect2.errBridgeSilent": "The Bridge did not answer in time.",
   "connect2.errBridgeNoDevices": "The macOS Bridge is running, but no connected AirPods replicas were found.",
+  "connect2.errBridgeOther": "The macOS Bridge found other earbuds, but not the ones that were connected before.",
   "connect2.errCancelled": "The connection was cancelled.",
   "connect2.errBleDropped": "The Bluetooth LE connection was lost while it was being set up.",
   "connect2.errBleTimeout": "The earbuds did not answer within {seconds} seconds.",

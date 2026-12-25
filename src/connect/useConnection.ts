@@ -8,6 +8,7 @@ import type { MessageKey } from "../i18n";
 import type { TextParams } from "../i18n/format";
 import { localAccess, noBridgeDevices, probeLocalBridge, type BridgeDeviceInfo, type LocalAccess } from "../lib/bridge";
 import {
+  ConnectError,
   detectHostEnv,
   isChooserDismissal,
   probeBluetoothAvailability,
@@ -33,10 +34,13 @@ import { reportLog } from "../report/sessionLog";
 import type { Chipset, ConnectTarget, DemoProfile, LogEntry, RestartNote, Session, Toast } from "../session";
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
-import { bestEntry, nextEntry } from "./bridgeEntries";
+import { bestEntry, nextEntry, sameEntry } from "./bridgeEntries";
 import { failureReason } from "./failureReason";
+import { focusConnect } from "./focusConnect";
+import { listWasOpen } from "./helper";
+import type { MainRoute } from "./mainRoute";
 import { openReport } from "../report/store";
-import type { TabId } from "../navigation";
+import { currentPlace, type Place, type TabId } from "../navigation";
 import { clearJournal, describeJournal, noteAttempt, readJournal } from "./journal";
 import { readKnown, rememberKnown, type KnownEarbuds } from "./known";
 import { needsBridge, rememberMacRoute } from "./macRoute";
@@ -56,7 +60,7 @@ export interface ConnectFailure {
   serialEntry?: SerialEntry;
   /** Web Serial only: the list held nothing but TigerBuilder control channels. */
   serialTbOnly?: boolean;
-  /** Web Serial only: Studio went straight to earbuds the browser already allows. */
+  /** Studio went straight back to earbuds that were connected before. */
   knownEntry?: boolean;
   /** Bridge only: another channel of the same earbuds that has not been tried. */
   bridgeOther?: string;
@@ -70,7 +74,11 @@ export interface ConnectOptions {
   bleScan?: BleScanMode;
 }
 
-export type ConnectKind = OpenRequest["kind"];
+/** `known`: back to the earbuds of the last connection, without a device list. */
+export type ConnectKind = OpenRequest["kind"] | "known";
+
+/** `dismissed`: the device list was closed without a choice. `cancelled`: the owner stopped it. */
+export type ConnectResult = "connected" | "failed" | "dismissed" | "cancelled";
 
 /**
  * The device list a plain "Connect via BLE" opens. Android starts with the list filtered
@@ -84,12 +92,15 @@ export function defaultBleScan(os: HostEnv["os"]): BleScanMode {
   return os === "android" ? "filtered" : "all";
 }
 
-/** An attempt without the id each try gets. A Bridge plan without an entry picks the best one. */
+/**
+ * An attempt without the id each try gets. A Bridge plan names the entry the owner chose, or the
+ * one to go `back` to (kept in memory only, it holds an address), or neither: then the best one.
+ */
 type Plan =
   | { kind: "demo"; profile: DemoProfile }
   | { kind: "webserial"; tbOnly?: boolean; way?: SerialWay }
   | { kind: "webbluetooth"; scan?: BleScanMode; device?: BleDevice }
-  | { kind: "bridge"; deviceId?: string };
+  | { kind: "bridge"; deviceId?: string; back?: BridgeDeviceInfo };
 
 /** Chrome's question about programs on this computer stays open until somebody answers it. */
 const ASK_TIMEOUT_MS = 60_000;
@@ -112,7 +123,7 @@ function describePlan(plan: Plan): string {
     case "webbluetooth":
       return plan.device ? "webbluetooth, same device" : `webbluetooth (${plan.scan} list)`;
     case "bridge":
-      return "bridge";
+      return plan.back ? "bridge, same earbuds" : "bridge";
   }
 }
 
@@ -122,10 +133,10 @@ const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
  * A drop empties the section somebody is in. This shows the message that takes its place, and
  * returns the way back to where they were reading, for when the earbuds return.
  */
-function leaveSection(tabRef: RefObject<TabId>): () => void {
+function leaveSection(tab: TabId): () => void {
   const top = window.scrollY;
   const place = window.location.search;
-  if (!NEED_EARBUDS.includes(tabRef.current)) return () => {};
+  if (!NEED_EARBUDS.includes(tab)) return () => {};
   const scroll = (to: number) =>
     requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: to })));
   scroll(0);
@@ -156,8 +167,8 @@ export interface ConnectionHost {
   pushLog(entry: LogEntry): void;
   /** Forget what was in progress on a connection that is gone. */
   clearPending(): void;
-  tabRef: RefObject<TabId>;
-  openStart(): void;
+  tab: TabId;
+  setTab(tab: TabId, section?: string | null): void;
   guardLeaving(): void;
   isFotaLocked(): boolean;
   /** When the firmware lock was last let go (epoch ms). */
@@ -167,7 +178,7 @@ export interface ConnectionHost {
 }
 
 export function useConnection(host: ConnectionHost) {
-  const { sessionRef, commitSession, tRef, toast, pushLog, clearPending, tabRef, openStart } = host;
+  const { sessionRef, commitSession, tRef, toast, pushLog, clearPending, tab, setTab } = host;
   const { guardLeaving, isFotaLocked, fotaUnlockedAt, restartingRef, expectRestart } = host;
   const [support] = useState<WebSerialSupport>(checkWebSerialSupport);
   const [bleSupport] = useState<WebSerialSupport>(checkWebBluetoothSupport);
@@ -187,10 +198,25 @@ export function useConnection(host: ConnectionHost) {
   const [known, setKnown] = useState<KnownEarbuds | null>(readKnown);
   const knownRef = useRef(known);
   const [canReconnect, setCanReconnect] = useState(() => readKnown()?.via === "bridge");
-  const [reconnecting, setReconnecting] = useState<Pick<KnownEarbuds, "name" | "headset"> | null>(null);
+  const [reconnecting, setReconnecting] = useState<KnownEarbuds | null>(null);
+  /** Studio tried to get back to these by itself, and stopped trying. */
+  const [gaveUp, setGaveUp] = useState<KnownEarbuds | null>(null);
+  /** On a Mac: the question that decides between the ways in is open on the start page. */
+  const [askingMac, setAskingMac] = useState(false);
+  /** Where a connection was started that needs the start page. It is where the owner goes on afterwards. */
+  const cameFrom = useRef<Place | null>(null);
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  useEffect(() => {
+    if (tab === "home") return;
+    cameFrom.current = null;
+    setAskingMac(false);
+  }, [tab]);
 
   const attemptSeq = useRef(0);
   const running = useRef<{ abort: AbortController; quiet: boolean } | null>(null);
+  /** Settles when the last attempt has let go of the earbuds, also one that was given up on the way. */
+  const released = useRef<Promise<unknown>>(Promise.resolve());
   const stopRetrying = useRef<(() => void) | null>(null);
   /** The way back to the earbuds of this visit, without the device list. */
   const wayBack = useRef<Plan | null>(null);
@@ -201,19 +227,23 @@ export function useConnection(host: ConnectionHost) {
   /** The Bridge's last list, and which of its entries were tried since. */
   const bridgeSeen = useRef<{ devices: BridgeDeviceInfo[]; tried: string[] }>({ devices: [], tried: [] });
 
-  const pickBridgeEntry = useCallback(async (connectTimeoutMs: number | undefined, signal: AbortSignal) => {
+  const pickBridgeEntry = useCallback(async (connectTimeoutMs: number | undefined, signal: AbortSignal, back?: BridgeDeviceInfo) => {
     const probe = await probeLocalBridge({ connectTimeoutMs, signal });
     reportLog.noteBridgeDevices(probe.devices);
     reportLog.event("connect.bridge-list", describeBridgeProbe(probe.version, probe.devices));
     setBridgeDetected({ version: probe.version, deviceCount: probe.devices.length });
     bridgeSeen.current = { devices: probe.devices, tried: [] };
     if (probe.devices.length === 0) throw noBridgeDevices(probe.bluetooth);
-    return bestEntry(probe.devices, knownRef.current?.bridgeEntry);
+    if (!back) return bestEntry(probe.devices, knownRef.current?.bridgeEntry);
+    // The Bridge only lists what is connected to this Mac, so these may be missing while others are there.
+    const again = sameEntry(probe.devices, back);
+    if (!again) throw new ConnectError("earbuds-away", "connect2.errBridgeOther");
+    return again;
   }, []);
 
   /** What went wrong, turned into the guidance on the start page. */
   const explain = useCallback(
-    (e: unknown, plan: Plan, trace: OpenTrace, ms: number) => {
+    (e: unknown, plan: Plan, trace: OpenTrace, ms: number): ConnectFailureReason => {
       const cancelled = isUserCancel(e);
       const timedOut = e instanceof BleTimeoutError;
       const reason = failureReason(e, trace.linkOpened, {
@@ -239,7 +269,7 @@ export function useConnection(host: ConnectionHost) {
         reportLog.error(`connect.${plan.kind}`, `${messageOf(e)} (after ${ms} ms)`);
       }
       const tbOnly = plan.kind === "webserial" && plan.tbOnly === true;
-      const knownEntry = plan.kind === "webserial" && plan.way !== undefined;
+      const knownEntry = (plan.kind === "webserial" && !!plan.way) || (plan.kind === "bridge" && !!plan.back);
       if (plan.kind !== "demo") {
         noteAttempt({
           transport: plan.kind,
@@ -269,21 +299,24 @@ export function useConnection(host: ConnectionHost) {
         ...(knownEntry ? { knownEntry } : {}),
         ...(other ? { bridgeOther: other.id } : {}),
       });
+      return reason;
     },
     [env.os, isMacOs],
   );
 
   /** One attempt. A quiet one leaves the page as it is, whatever comes of it. */
   const attempt = useCallback(
-    async (plan: Plan, quiet: boolean, outer?: AbortSignal): Promise<boolean> => {
-      if (sessionRef.current) return true;
+    async (plan: Plan, quiet: boolean, outer?: AbortSignal): Promise<ConnectResult> => {
+      if (sessionRef.current) return "connected";
       if (running.current) {
-        if (quiet || !running.current.quiet) return false;
+        if (quiet || !running.current.quiet) return "cancelled";
         running.current.abort.abort();
       }
       const before = failureRef.current;
       if (!quiet) {
         stopRetrying.current?.();
+        setGaveUp(null);
+        setAskingMac(false);
         setConnectFailure(null);
         setBridgeDevices([]);
         setConnecting(plan.kind === "webserial" ? "airoha" : plan.kind === "webbluetooth" ? "ble" : plan.kind);
@@ -305,16 +338,17 @@ export function useConnection(host: ConnectionHost) {
       try {
         let request: OpenRequest;
         if (plan.kind === "bridge") {
+          await Promise.race([released.current, cancelled]);
           const access = await localAccess();
           setBridgeAccess(access);
           if (!quiet) reportLog.event("connect.bridge-access", access);
           const connectTimeoutMs = access === "prompt" ? ASK_TIMEOUT_MS : undefined;
           const deviceId =
-            plan.deviceId ?? (await Promise.race([pickBridgeEntry(connectTimeoutMs, signal), cancelled]))?.id;
+            plan.deviceId ?? (await Promise.race([pickBridgeEntry(connectTimeoutMs, signal, plan.back), cancelled]))?.id;
           if (!deviceId) {
             // Different earbuds are connected to this Mac: only the owner knows which ones.
-            if (!quiet) setBridgeDevices(bridgeSeen.current.devices);
-            return false;
+            setBridgeDevices(bridgeSeen.current.devices);
+            return "failed";
           }
           bridgeSeen.current.tried.push(deviceId);
           request = { ...plan, id, deviceId, connectTimeoutMs };
@@ -324,6 +358,7 @@ export function useConnection(host: ConnectionHost) {
           request,
           {
             signal,
+            free: released.current,
             onLog: pushLog,
             onStage: (stage) => {
               if (!quiet && !signal.aborted) setConnectStage(stage);
@@ -336,7 +371,7 @@ export function useConnection(host: ConnectionHost) {
           trace,
         );
         // Cancelled in the very moment it succeeded: nobody is waiting for it anymore.
-        void opening.then((o) => signal.aborted && void o.transport.close()).catch(() => {});
+        released.current = opening.then((o) => (signal.aborted ? o.transport.close() : undefined)).catch(() => {});
         const { session: next, transport, way, service, bridgeEntry } = await Promise.race([opening, cancelled]);
 
         transport.onDisconnect(() => {
@@ -347,6 +382,9 @@ export function useConnection(host: ConnectionHost) {
         commitSession(next);
         setConnectFailure(null);
         setBridgeDevices([]);
+        // The start page is gone. Its place is Home, from the top, or the section that led to it.
+        const landing: Place | null =
+          quiet || tabRef.current !== "home" ? null : (cameFrom.current ?? { tab: "home", section: null });
         const { modelName: name, singleUnit, model, iconSvg } = describeSession(next);
         if (plan.kind !== "demo") {
           guardLeaving();
@@ -366,10 +404,13 @@ export function useConnection(host: ConnectionHost) {
           setLastChipset(next.chipset);
           writeStore("airreps.chipset", next.chipset);
           if (via === "webserial") wayBack.current = { kind: "webserial", way };
-          else if (via === "bridge") wayBack.current = { kind: "bridge" };
-          else if (pickedBle.current) wayBack.current = { kind: "webbluetooth", device: pickedBle.current };
+          else if (via === "bridge") {
+            const back = bridgeSeen.current.devices.find((d) => d.id === bridgeSeen.current.tried.at(-1));
+            wayBack.current = back ? { kind: "bridge", back } : null;
+          } else if (pickedBle.current) wayBack.current = { kind: "webbluetooth", device: pickedBle.current };
           setCanReconnect(true);
           if (isMacOs && via !== "webbluetooth") rememberMacRoute(via);
+          if (landing) setTab(landing.tab, landing.section);
         }
         expectRestart(null);
         const ms = Math.round(performance.now() - startedAt);
@@ -391,7 +432,7 @@ export function useConnection(host: ConnectionHost) {
               run: () => openReport({ source: "connect-worked", category: "connect", message: `Connected after: ${story}` }),
             },
           });
-        } else if (tabRef.current !== "home") {
+        } else if ((landing?.tab ?? tabRef.current) !== "home") {
           // On Home the earbuds themselves appear, which says it better.
           toast({
             tone: "success",
@@ -401,26 +442,25 @@ export function useConnection(host: ConnectionHost) {
             ),
           });
         }
-        return true;
+        return "connected";
       } catch (e) {
         const ms = Math.round(performance.now() - startedAt);
         if (e instanceof Cancelled || signal.aborted) {
           reportLog.event(quiet ? "reconnect.stopped" : "connect.cancelled", `${plan.kind}: stopped after ${ms} ms`);
           const waited = trace.pickedAt === undefined ? 0 : performance.now() - trace.pickedAt;
           if (trace.pickedAt !== undefined) gaveUpHere.current = true;
-          if (quiet) return false;
+          if (quiet) return "cancelled";
           if (waited < PATIENCE_MS) setConnectFailure(before);
           else {
             const seconds = Math.round(waited / 1000);
             const log = `Cancelled by the owner ${seconds} s after picking the earbuds, still waiting for an answer.`;
             explain(new BleTimeoutError("ble-connect", "connect2.errBleTimeout", { seconds }, log), plan, trace, ms);
           }
-        } else if (quiet) {
-          reportLog.event("reconnect.failed", `${messageOf(e)} (after ${ms} ms)`);
-        } else {
-          explain(e, plan, trace, ms);
+          return "cancelled";
         }
-        return false;
+        if (quiet) reportLog.event("reconnect.failed", `${messageOf(e)} (after ${ms} ms)`);
+        else if (listWasOpen(explain(e, plan, trace, ms))) return "dismissed";
+        return "failed";
       } finally {
         if (plan.kind === "bridge") void localAccess().then(setBridgeAccess);
         if (running.current === mine) {
@@ -428,6 +468,7 @@ export function useConnection(host: ConnectionHost) {
           if (!quiet) {
             setConnecting(null);
             setConnectStage(null);
+            focusConnect();
           }
         }
         outer?.removeEventListener("abort", stop);
@@ -435,32 +476,78 @@ export function useConnection(host: ConnectionHost) {
     },
     [
       commitSession, env.os, expectRestart, explain, guardLeaving, isMacOs, pickBridgeEntry, pushLog, sessionRef,
-      tabRef, tRef, toast,
+      setTab, tRef, toast,
     ],
   );
 
-  const reconnectLast = useCallback(async (): Promise<boolean> => {
-    if (sessionRef.current) return true;
-    const last = knownRef.current;
-    let plan = wayBack.current;
-    if (!plan && last?.via === "bridge") plan = { kind: "bridge" };
-    if (!plan && last?.via === "webserial" && last.service) {
-      const way = await findSerialWay(last.service);
-      if (way) plan = { kind: "webserial", way };
-    }
-    if (!plan) {
-      setCanReconnect(false);
-      return false;
-    }
-    return attempt(plan, false);
-  }, [attempt, sessionRef]);
+  const connect = useCallback(
+    async (kind: ConnectKind, opts: ConnectOptions = {}): Promise<ConnectResult> => {
+      if (sessionRef.current) return "connected";
+      switch (kind) {
+        case "demo":
+          return attempt({ kind, profile: opts.profile ?? "865.8" }, false);
+        case "webbluetooth":
+          return attempt({ kind, scan: opts.bleScan ?? defaultBleScan(env.os) }, false);
+        case "bridge":
+          return attempt({ kind, deviceId: opts.bridgeDeviceId }, false);
+        case "webserial":
+          return attempt({ kind, tbOnly: opts.target === "airoha" }, false);
+        case "known": {
+          const last = knownRef.current;
+          let plan = wayBack.current;
+          if (!plan && last?.via === "bridge") plan = { kind: "bridge" };
+          if (!plan && last?.via === "webserial" && last.service) {
+            const way = await findSerialWay(last.service);
+            if (way) plan = { kind: "webserial", way };
+          }
+          if (plan) return attempt(plan, false);
+          setCanReconnect(false);
+          return "failed";
+        }
+      }
+    },
+    [attempt, env.os, sessionRef],
+  );
+
+  const reconnectLast = useCallback(async (): Promise<boolean> => (await connect("known")) === "connected", [connect]);
+
+  /**
+   * The Connect button, wherever it is. The owner stays in the section they are in. Only what needs
+   * the start page leads there: a question, Bluefy, and the help after a failure.
+   */
+  const connectVia = useCallback(
+    async (route: MainRoute): Promise<void> => {
+      const from = tabRef.current;
+      const openStart = () => {
+        if (tabRef.current === "home") return;
+        cameFrom.current = currentPlace();
+        setTab("home");
+        focusConnect();
+      };
+      if (route === "mac-question") setAskingMac(true);
+      if (route === "mac-question" || route === "get-bluefy" || route === "none") return openStart();
+      const result = await connect(route === "reconnect" ? "known" : route);
+      if (result === "connected" || result === "cancelled") return;
+      if (result === "failed" && tabRef.current === from) return openStart();
+      if (tabRef.current === "home") return;
+      // Closing the list, or walking on in the meantime, is no reason to be taken away from here.
+      const t = tRef.current;
+      toast({
+        tone: result === "dismissed" ? "info" : "warning",
+        title: t(result === "dismissed" ? "connect2.noPickTitle" : "connect.couldntConnect"),
+        action: { label: t("guide.whatToTry"), run: openStart },
+      });
+    },
+    [connect, setTab, tRef, toast],
+  );
 
   /** The link of the current session is gone, and nobody asked for it. */
   const onDrop = (lost: Session) => {
     reportLog.event("disconnect", "link dropped");
-    const back = leaveSection(tabRef);
+    const back = leaveSection(tabRef.current);
     commitSession(null);
     clearPending();
+    setGaveUp(null);
     // A restart at the end of an update is not a fault: Firmware shows what comes next.
     if (restartingRef.current) return;
     const plan = wayBack.current;
@@ -482,7 +569,7 @@ export function useConnection(host: ConnectionHost) {
       toast({ tone: "warning", title: t("connect2.lostFrom", { name: last.name }) });
       const way = plan.kind === "webserial" ? plan.way : undefined;
       stopRetrying.current = startReconnecting({
-        attempt: (signal) => attempt(plan, true, signal),
+        attempt: async (signal) => (await attempt(plan, true, signal)) === "connected",
         ready: () => document.visibilityState === "visible" && way?.here() !== false,
         onHere: way?.onHere,
         onEnd: (result) => {
@@ -490,6 +577,7 @@ export function useConnection(host: ConnectionHost) {
           setReconnecting(null);
           reportLog.event("reconnect.end", result);
           if (result === "connected") back();
+          if (result === "gave-up") setGaveUp(last);
         },
       });
       return;
@@ -509,37 +597,23 @@ export function useConnection(host: ConnectionHost) {
       // During an update the firmware engine decides what happens to the earbuds next.
       action: demo || isFotaLocked()
         ? undefined
-        : {
-            label: t("connect2.connectAgain"),
-            run: () =>
-              void reconnectLast().then((ok) => {
-                if (!ok) openStart();
-              }),
-          },
+        : { label: t("connect2.connectAgain"), run: () => void connectVia("reconnect") },
     });
   };
   const onDropRef = useRef(onDrop);
   onDropRef.current = onDrop;
 
-  const connect = useCallback(
-    async (kind: ConnectKind, opts: ConnectOptions = {}): Promise<void> => {
-      if (sessionRef.current) return;
-      if (kind === "demo") await attempt({ kind, profile: opts.profile ?? "865.8" }, false);
-      else if (kind === "webbluetooth") await attempt({ kind, scan: opts.bleScan ?? defaultBleScan(env.os) }, false);
-      else if (kind === "bridge") await attempt({ kind, deviceId: opts.bridgeDeviceId }, false);
-      else await attempt({ kind, tbOnly: opts.target === "airoha" }, false);
-    },
-    [attempt, env.os, sessionRef],
-  );
-
   /** iPhone: the same device again, because opening Bluefy's list anew is the hard part. */
   const connectPicked = useCallback(async (): Promise<void> => {
-    if (pickedBle.current) await attempt({ kind: "webbluetooth", device: pickedBle.current }, false);
-  }, [attempt]);
+    await attempt({ kind: "webbluetooth", scan: defaultBleScan(env.os), device: pickedBle.current ?? undefined }, false);
+  }, [attempt, env.os]);
 
   const cancelConnect = useCallback(() => running.current?.abort.abort(), []);
-  const stopReconnecting = useCallback(() => stopRetrying.current?.(), []);
-  useEffect(() => stopReconnecting, [stopReconnecting]);
+  const stopReconnecting = useCallback(() => {
+    stopRetrying.current?.();
+    focusConnect();
+  }, []);
+  useEffect(() => () => stopRetrying.current?.(), []);
 
   // Whether the browser still allows the earbuds of the last visit. This only looks: connecting
   // without a click would take their channel from the phone app, the Bridge or another tab.
@@ -611,13 +685,16 @@ export function useConnection(host: ConnectionHost) {
       connectStage,
       connectPaused,
       connect,
+      connectVia,
       connectPicked,
       cancelConnect,
+      askingMac,
       lastChipset,
       known,
       canReconnect,
       reconnectLast,
       reconnecting,
+      gaveUp,
       stopReconnecting,
     }),
     [
@@ -634,13 +711,16 @@ export function useConnection(host: ConnectionHost) {
       connectStage,
       connectPaused,
       connect,
+      connectVia,
       connectPicked,
       cancelConnect,
+      askingMac,
       lastChipset,
       known,
       canReconnect,
       reconnectLast,
       reconnecting,
+      gaveUp,
       stopReconnecting,
     ],
   );

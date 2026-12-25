@@ -890,8 +890,8 @@ describe("Huilian over BLE copy", () => {
       "guide.bleStepChipsets",
     ];
     for (const key of keys) {
-      expect(MESSAGES.en[key], key).toMatch(/Huilian over BLE (is untested|hasn’t been tested)/);
-      expect(MESSAGES.zh[key], key).toMatch(/慧联.*BLE 连接尚未/);
+      expect(MESSAGES.en[key], key).toMatch(/Huilian earbuds have not been tested (this way|there) yet/);
+      expect(MESSAGES.zh[key], key).toMatch(/慧联耳机尚未.*测试过/);
     }
   });
 });

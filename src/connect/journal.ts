@@ -23,7 +23,7 @@ export interface Attempt {
 
 export interface Journal {
   attempts: Attempt[];
-  /** Steps the owner did or skipped. */
+  /** Steps the owner did or skipped, in that order. */
   tried: MessageKey[];
   /** Whether the earbuds were in the device list, for the lists of each transport. */
   listed: Partial<Record<ConnectTransport, boolean>>;
@@ -75,6 +75,12 @@ export function noteTried(step: MessageKey): void {
   if (!j.tried.includes(step)) update({ ...j, tried: [...j.tried, step] });
 }
 
+/** Back to this step. */
+export function forgetTried(step: MessageKey): void {
+  const j = readJournal();
+  update({ ...j, tried: j.tried.filter((k) => k !== step) });
+}
+
 export function noteListed(transport: ConnectTransport, listed: boolean): void {
   const j = readJournal();
   update({ ...j, listed: { ...j.listed, [transport]: listed } });
@@ -112,5 +118,5 @@ function subscribe(cb: () => void): () => void {
 }
 
 export function useJournal(): Journal {
-  return useSyncExternalStore(subscribe, readJournal, () => EMPTY);
+  return useSyncExternalStore(subscribe, readJournal, readJournal);
 }

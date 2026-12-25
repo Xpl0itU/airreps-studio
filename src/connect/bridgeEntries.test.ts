@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BridgeDeviceInfo } from "../lib/bridge";
-import { bestEntry, bridgePairs, nextEntry } from "./bridgeEntries";
+import { bestEntry, bridgePairs, nextEntry, sameEntry } from "./bridgeEntries";
 
 function entry(id: string, over: Partial<BridgeDeviceInfo> = {}): BridgeDeviceInfo {
   return {
@@ -40,6 +40,17 @@ describe("bridge entries", () => {
 
   it("leaves the choice to the owner when different earbuds are connected", () => {
     expect(bestEntry([race, other])).toBeNull();
+  });
+
+  it("goes back to the same earbuds only, whoever else is listed", () => {
+    expect(sameEntry([other, race, spp], spp)).toBe(spp);
+    // The Bridge gave the channels new ids, or the one that was open is gone.
+    expect(sameEntry([other, race], spp)).toBe(race);
+    expect(sameEntry([other], spp)).toBeNull();
+    // Bluetooth LE has no address to tell by, and a name is not enough.
+    expect(sameEntry([race, { ...ble, id: "new" }], ble)).toBeNull();
+    expect(sameEntry([entry("x", { address: null })], entry("y", { address: null }))).toBeNull();
+    expect(sameEntry([], race)).toBeNull();
   });
 
   it("offers the next channel of the pair that was tried, never another pair", () => {

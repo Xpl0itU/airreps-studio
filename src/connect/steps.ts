@@ -35,7 +35,7 @@ export const STEP_LOOK: Partial<Record<MessageKey, { icon: IconType; title: Mess
   "guide.handshakeWrongDevice": { icon: ListChecks, title: "connect2.tWrong" },
   "guide.bleStepName": { icon: ListChecks, title: "connect.iosTilePickTitle" },
   "guide.iosPickName": { icon: ListChecks, title: "connect.iosTilePickTitle" },
-  "guide.standardEntryTb": { icon: ListFilter, title: "connect2.tTb" },
+  "guide.standardEntryTb": { icon: ListFilter, title: "connect2.tOther" },
   "guide.tbListEmpty": { icon: ListFilter, title: "connect2.tFullList" },
   "connect.filteredMissed": { icon: ListFilter, title: "connect2.tWiden" },
   "connect2.bridgeOtherChannel": { icon: ListChecks, title: "connect2.tryChannel" },

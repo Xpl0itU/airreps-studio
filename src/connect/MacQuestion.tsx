@@ -12,7 +12,7 @@ const ANSWERS: ReadonlyArray<{ earbuds: MacEarbuds; label: MessageKey }> = [
 ];
 
 /** On a Mac the shape of the earbuds decides the way in. Everybody can tell that much by looking. */
-export function MacQuestion({ onAnswer }: { onAnswer(): void }) {
+export function MacQuestion() {
   const { connect } = useSession();
   const { t } = useI18n();
   return (
@@ -22,10 +22,7 @@ export function MacQuestion({ onAnswer }: { onAnswer(): void }) {
           <ListRow
             key={earbuds}
             title={t(label)}
-            onClick={() => {
-              onAnswer();
-              void connect(routeFor(earbuds));
-            }}
+            onClick={() => void connect(routeFor(earbuds))}
           />
         ))}
       </div>

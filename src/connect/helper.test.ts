@@ -7,7 +7,7 @@ import {
   type HostOs,
 } from "../lib/connectGuidance";
 import { BRIDGE_STEP, VERDICT_SEEN, helperCard, offerOtherDevice, type HelperCard } from "./helper";
-import { clearJournal, describeJournal, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
+import { clearJournal, describeJournal, forgetTried, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
 import { STEP_LOOK } from "./steps";
 import { likelyUnsupported } from "./verdict";
 
@@ -155,6 +155,29 @@ describe("the step-by-step help", () => {
     ]);
   });
 
+  it("goes back to the same earbuds over the Bridge too, and never on to another pair", () => {
+    const away: Failure = { os: "macos", transport: "bridge", reason: "earbuds-away", bridgeRunning: true, knownEntry: true };
+    const c = card(away);
+    expect(c).toMatchObject({ kind: "step", action: "known" });
+    // The way in is running, so nothing about setting it up.
+    expect(walk(away).join()).not.toContain("bridge ");
+  });
+
+  it("goes back one step at a time, also to the Bridge", () => {
+    const failure: Failure = { os: "windows", transport: "webserial", reason: "port-open" };
+    expect(card(failure)).toMatchObject({ step: "guide.portBusy", number: 1, previous: null });
+    noteTried("guide.portBusy");
+    expect(card(failure)).toMatchObject({ number: 2, previous: "guide.portBusy" });
+    forgetTried("guide.portBusy");
+    expect(card(failure)).toMatchObject({ step: "guide.portBusy", number: 1, previous: null });
+    clearJournal();
+    // A step of another failure is not part of this path.
+    noteTried("guide.iosCaseFirst");
+    expect(card(failure)).toMatchObject({ previous: null });
+    noteTried(BRIDGE_STEP);
+    expect(card({ ...failure, os: "macos" })).toMatchObject({ kind: "step", previous: BRIDGE_STEP });
+  });
+
   it("sends a Mac to the Bridge unless its browser has reached these earbuds before", () => {
     const away: Failure = { os: "macos", transport: "webserial", reason: "earbuds-away" };
     expect(card(away)).toEqual({ kind: "bridge", mode: "setup" });
@@ -213,7 +236,14 @@ describe("earbuds that most likely can't work with Studio", () => {
   const silent = attempt({ serialEntry: "spp" });
   const noTigerBuilder = attempt({ reason: "picker-dismissed", tbOnly: true });
 
+  /** Awake, and not in the hands of a phone app. */
+  const ruledOut = () => {
+    noteTried("guide.stepBudsOut");
+    noteTried("guide.stepCloseApps");
+  };
+
   it("takes two different signs, not the same one twice", () => {
+    ruledOut();
     noteAttempt(silent);
     noteAttempt(silent);
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
@@ -226,7 +256,27 @@ describe("earbuds that most likely can't work with Studio", () => {
     expect(card(verdict).kind).toBe("step");
   });
 
+  it("waits for the usual causes of silence to be out of the way, and for a second try", () => {
+    noteAttempt(silent);
+    noteAttempt(noTigerBuilder);
+    // Most earbuds are not in the TigerBuilder list, and these may just be asleep.
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteAttempt(silent);
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.stepBudsOut");
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.phoneCloseApps");
+    expect(likelyUnsupported(readJournal(), false)).toHaveLength(2);
+    clearJournal();
+    ruledOut();
+    noteAttempt(silent);
+    noteAttempt(noTigerBuilder);
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+  });
+
   it("does not count what proves nothing", () => {
+    ruledOut();
+    noteAttempt(silent);
     noteAttempt(silent);
     // Closed too fast to have looked, a lost link, an entry that only echoes, a port that did not open.
     noteAttempt(attempt({ reason: "picker-dismissed", tbOnly: true, ms: 400 }));
@@ -237,20 +287,27 @@ describe("earbuds that most likely can't work with Studio", () => {
   });
 
   it("ignores silence in a Mac's browser, where macOS may have opened the wrong channel", () => {
+    ruledOut();
+    noteAttempt(silent);
     noteAttempt(silent);
     noteAttempt(noTigerBuilder);
-    expect(likelyUnsupported(readJournal(), true)).toBeNull();
     noteAttempt(attempt({ transport: "bridge" }));
-    expect(likelyUnsupported(readJournal(), true)).toEqual(["connect2.signNoTbEntry", "connect2.signBridgeSilent"]);
+    noteAttempt(attempt({ transport: "bridge" }));
+    // Silence over the Bridge counts, but it is one sign and not two.
+    expect(likelyUnsupported(readJournal(), true)).toBeNull();
+    noteAttempt(attempt({ transport: "webbluetooth", reason: "ble-no-service" }));
+    expect(likelyUnsupported(readJournal(), true)).toEqual(["connect2.signBridgeSilent", "connect2.signNoService"]);
   });
 
   it("only believes 'not in the list' after they were paired again", () => {
+    ruledOut();
+    noteAttempt(silent);
     noteAttempt(silent);
     noteAttempt(attempt({ reason: "picker-dismissed" }));
     noteListed("webserial", false);
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
     noteTried("guide.winRepair");
-    expect(likelyUnsupported(readJournal(), false)).toContain("connect2.signNotListed");
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
   });
 });
 

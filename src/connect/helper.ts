@@ -14,7 +14,8 @@ export type HelperCard =
   | { kind: "bridge"; mode: "setup" | "ready" | "update" }
   /** Several parts of one instruction. */
   | { kind: "list"; steps: MessageKey[]; action: ConnectAction | null }
-  | { kind: "step"; step: MessageKey; number: number; of: number; action: ConnectAction }
+  /** `previous`: the step or card before this one, to go back to. */
+  | { kind: "step"; step: MessageKey; number: number; of: number; action: ConnectAction; previous: MessageKey | null }
   | { kind: "unlikely"; signs: MessageKey[] }
   /** Nothing left to try here. */
   | { kind: "end" };
@@ -71,7 +72,7 @@ const WIDEN: MessageKey = "connect.filteredMissed";
 export const BRIDGE_STEP: MessageKey = "connect.bridgeTitle";
 export const VERDICT_SEEN: MessageKey = "connect2.unlikelyTitle";
 
-/** After these the browser's list is needed, also for earbuds it already allows. */
+/** After these a list is needed, also for earbuds Studio can go straight back to. */
 const NEEDS_LIST: readonly MessageKey[] = [
   "guide.pickEntry",
   "guide.tryOtherEntry",
@@ -90,10 +91,11 @@ function again(transport: ConnectTransport, actions: ConnectAction[]): ConnectAc
 /** What the button of a step does: its own way in, or the last try once more. */
 function actionFor(step: MessageKey, transport: ConnectTransport, actions: ConnectAction[]): ConnectAction {
   const action = STEP_ACTION[step] ?? again(transport, actions);
-  return action === "serial" && actions.includes("known") && !NEEDS_LIST.includes(step) ? "known" : action;
+  const onceMore = action === "serial" || action === "bridge";
+  return onceMore && actions.includes("known") && !NEEDS_LIST.includes(step) ? "known" : action;
 }
 
-function listWasOpen(reason: ConnectFailureReason): boolean {
+export function listWasOpen(reason: ConnectFailureReason): boolean {
   return reason === "picker-dismissed" || reason === "ble-nothing-found";
 }
 
@@ -130,6 +132,7 @@ export function helperCard({ guidance, transport, reason, os, filtered, journal 
     number: path.filter((k) => tried.includes(k)).length + 1,
     of: path.length,
     action: actionFor(step, transport, guidance.actions),
+    previous: tried.filter((k) => path.includes(k) || (k === BRIDGE_STEP && guidance.bridge !== "hidden")).at(-1) ?? null,
   };
 }
 

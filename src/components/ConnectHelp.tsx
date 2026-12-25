@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { ChevronDown, CircleHelp, TriangleAlert } from "lucide-react";
 import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "../connect/BridgeSteps";
 import { ConnectHelper, helpReportText } from "../connect/ConnectHelper";
-import { helperCard, offerOtherDevice, type HelperCard } from "../connect/helper";
+import { helperCard, listWasOpen, offerOtherDevice, type HelperCard } from "../connect/helper";
 import { useJournal } from "../connect/journal";
 import { OtherDevice } from "../connect/OtherDevice";
 import { useConnectAction } from "../connect/useConnectAction";
@@ -115,9 +115,9 @@ export function ConnectFailureNotice() {
     if (!connectFailure) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     anchor.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
-    // The button that started the attempt went away with the previous help. Go on from here
-    // instead of from the top of the page.
-    if (document.activeElement === document.body) anchor.current?.focus({ preventScroll: true });
+    // The button that started the attempt went away with the previous help, or takes no presses for a
+    // moment. Go on from here instead of from the top of the page.
+    if (document.activeElement?.matches("body, :disabled")) anchor.current?.focus({ preventScroll: true });
   }, [connectFailure]);
   return connectFailure ? (
     <div ref={anchor} tabIndex={-1} className="scroll-mt-24 scroll-mb-6 outline-none">
@@ -157,6 +157,13 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
           filtered: connectFailure.bleScan === "filtered",
           journal,
         });
+  // Whether they were in the list is the next question, so the title does not answer it in advance.
+  const closed =
+    transport !== "demo" &&
+    listWasOpen(reason) &&
+    guidance.title === "guide.pickerTitle" &&
+    !connectFailure.serialTbOnly &&
+    journal.listed[transport] !== false;
   /** The verdict takes the place of what this one attempt said. */
   const verdict = card?.kind === "unlikely";
   const isError = guidance.tone === "error" && !verdict;
@@ -173,8 +180,8 @@ export function ConnectFailureView({ connectFailure }: { connectFailure: Connect
         <div className="flex gap-3" role={isError ? "alert" : "status"}>
           <Icon size={17} className="mt-0.5 flex-none" />
           <div className="min-w-0 flex-1">
-            <div className="font-medium">{t(guidance.title)}</div>
-            <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
+            <div className="font-medium">{t(closed ? "connect2.noPickTitle" : guidance.title)}</div>
+            <p className="mt-0.5 text-[13px]">{t(closed ? "connect2.noPickBody" : guidance.summary)}</p>
           </div>
         </div>
       )}

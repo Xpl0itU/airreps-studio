@@ -23,6 +23,7 @@ import type { HrClient, HrDeviceInfo, HrSettings } from "./lib/hr";
 import type { BluetrumClient, BluetrumDeviceInfo, BluetrumSettings } from "./lib/bluetrum";
 import type { PeqController } from "./lib/peq";
 import { isIosNavigator } from "./lib/connectGuidance";
+import { focusConnect } from "./connect/focusConnect";
 import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
@@ -342,8 +343,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       toast({ tone: "warning", title: tRef.current("nav.leaveTitle"), body: tRef.current("nav.leaveBody") }),
   });
   const { tab, section } = place;
-  const tabRef = useRef(tab);
-  tabRef.current = tab;
 
   const pushLog = useCallback((entry: LogEntry) => {
     reportLog.packet(entry);
@@ -368,7 +367,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const clearPending = useCallback(() => setPending({}), []);
-  const openStart = useCallback(() => setTab("home"), [setTab]);
   const connection = useConnection({
     sessionRef,
     commitSession,
@@ -376,8 +374,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     toast,
     pushLog,
     clearPending,
-    tabRef,
-    openStart,
+    tab,
+    setTab,
     guardLeaving,
     isFotaLocked,
     fotaUnlockedAt,
@@ -401,6 +399,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     commitSession(null);
     clearPending();
     setQcOpen(false);
+    focusConnect();
     try {
       if (s.chipset === "huilian") await s.hl.close();
       else if (s.chipset === "hr") await s.hr.close();

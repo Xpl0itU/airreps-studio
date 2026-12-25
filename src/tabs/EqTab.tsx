@@ -89,6 +89,8 @@ export function EqTab() {
   const [{ name, bands }, setState] = useState<Stored>(loadStored);
   const [selected, setSelected] = useState(0);
   const [live, setLive] = useState(false);
+  // A new connection gets nothing sent before somebody asks for it, whoever is connected now.
+  useEffect(() => setLive(false), [session?.id]);
   const [slot, setSlot] = useState(1);
   const [importOpen, setImportOpen] = useState(false);
   const [lastApplied, setLastApplied] = useState<string | null>(null);

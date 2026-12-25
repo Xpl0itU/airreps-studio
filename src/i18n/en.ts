@@ -96,12 +96,12 @@ export const EN = {
   "connect.headlineTop": "Your AirReps,",
   "connect.headlineAccent": "fully unlocked.",
   "connect.subtitle":
-    "Bring back the iPhone popup, tune the sound, change what taps do and update your replica AirPods. Nothing to install.",
+    "Bring back the iPhone popup, tune the sound, change what taps do and update your replica AirPods.",
   "connect.connectEarbuds": "Connect earbuds",
   "connect.browseFirmware": "Browse firmware",
-  "connect.readyInBrowser": "Ready in this browser",
+  "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "Ready for TigerBuilder earbuds. Huilian over BLE is untested. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "Ready for TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
     "Open Studio in Chrome or Edge on a computer or an Android phone to connect. Sound and Firmware open in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on iPhone / iPad",
@@ -112,19 +112,6 @@ export const EN = {
   "connect.copiedCmd": "Copied command",
   "connect.copyCmd": "Copy command",
   "connect.chooseBridgeTitle": "Which earbuds do you want to connect?",
-  "connect.pillarsAria": "Key capabilities",
-  "connect.pillar1Title": "Firmware & iOS Popup",
-  "connect.pillar1Body":
-    "Flash community builds like Ultra, restore the native iOS popup, and keep both earbuds in sync.",
-  "connect.pillar2Title": "10-Band Parametric EQ",
-  "connect.pillar2Body":
-    "Sculpt sound live with a real-time curve, curated presets, shareable codes, and Huilian profiles.",
-  "connect.pillar3Title": "ANC, Spatial & Gestures",
-  "connect.pillar3Body":
-    "Tune noise control, wind filters, hearing assistance, head tracking, press timing, and call nods.",
-  "connect.pillar4Title": "Identity & Live Battery",
-  "connect.pillar4Body":
-    "Verify chipset and firmware, repair Bluetooth names on both earbuds, track charge, and export QC cards.",
   "connect.beforeYouConnect": "Before you connect",
   "connect.cantFindBuds": "Can’t find your earbuds?",
   "connect.helpBody":
@@ -162,18 +149,18 @@ export const EN = {
   "guide.handshakeWrongDevice":
     "Check that you picked your earbuds and not another Bluetooth device.",
   "guide.tryOtherEntry":
-    "Are your earbuds listed more than once? Try the other entry. Only one of them is the control channel.",
+    "Are your earbuds in the list more than once? Pick the other one. Only one of them answers Studio.",
   // The standard serial entry (0x1101) was opened and stayed silent
   "guide.standardEntrySummary":
-    "You opened the standard serial entry, and nothing answered there. Huilian, HR and Bluetrum earbuds use that entry, TigerBuilder earbuds have their own. Nothing was changed on your earbuds.",
+    "Your earbuds connected but did not answer. They may be in the list twice, and only one of the two answers. Nothing was changed on them.",
   "guide.standardEntryTb":
-    "TigerBuilder earbuds? Press Show TigerBuilder only and pick your earbuds in that list.",
+    "Press Show TigerBuilder only and pick your earbuds in that list. Not in it? Then close it, and Studio shows the next step.",
   "guide.unknownChip":
     "Still nothing? Then they are probably genuine AirPods, or use a chip Studio can’t talk to, which is common in very cheap copies.",
   "guide.tbListSummary":
-    "This list only shows earbuds with a TigerBuilder control channel. Nothing was changed on your earbuds.",
+    "This list only shows earbuds with a TigerBuilder chip. Nothing was changed on your earbuds.",
   "guide.tbListEmpty":
-    "Connected, but not in the list? Then they are most likely not TigerBuilder earbuds. Huilian, HR and Bluetrum earbuds only show up under Connect earbuds.",
+    "Connected, but not in that list? Then they most likely have another chip. Press Connect earbuds: that list shows all of them.",
   "guide.unsupportedSummary": "This browser cannot connect to earbuds.",
   "guide.useChromeEdge":
     "Open Studio in Chrome or Edge on a computer or an Android phone.",
@@ -202,7 +189,7 @@ export const EN = {
   "guide.macBtPermission":
     "If the list says Bluetooth is off or not allowed, open System Settings → Privacy & Security → Bluetooth, switch your browser on, then quit and reopen the browser.",
   "guide.macBleAlt":
-    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder; Huilian over BLE is untested; HR and Bluetrum are not supported.",
+    "No Terminal? Try Connect via BLE (Beta): first disconnect the earbuds in macOS Bluetooth settings (or open the lid in pairing mode) so they show up in the Bluetooth LE list. It works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way.",
   "guide.bridgeWhy":
     "macOS stops browsers from opening the right Bluetooth channel on many of these earbuds. The Bridge is a small helper that runs only on this Mac and passes the Bluetooth data to this page.",
   "guide.bridgeReady":
@@ -259,9 +246,9 @@ export const EN = {
   "guide.androidSerialAlt":
     "Connect earbuds is faster and more reliable. Connect the earbuds in Android’s Bluetooth settings first.",
   "guide.pickEntry":
-    "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. If the same name is listed twice, the entries are two different channels: TigerBuilder earbuds use the one ending in 0099-aabbccddeeff, Huilian and HR earbuds use the other one.",
+    "In the browser’s list, pick the entry with your earbuds’ Bluetooth name. Is it there twice? Try one, then the other. Only one of them answers. The long number tells them apart: with a TigerBuilder chip it is the one that ends in 0099-aabbccddeeff.",
   "guide.portOpenSummary":
-    "The browser found the earbuds but could not open their Bluetooth serial port. Nothing was changed on them.",
+    "The browser found the earbuds but could not open the connection to them. Nothing was changed on them.",
   "guide.portBusy":
     "Close anything else that may be using the earbuds: other Studio tabs or browsers on this computer, and FlyCC / StarFun / BullSuper on your phone.",
   // Bluetooth LE (Web Bluetooth)
@@ -272,7 +259,7 @@ export const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put the earbuds in pairing mode (both earbuds in the case, lid open) and open the list again. If they still do not appear, disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "BLE (Beta) works with TigerBuilder earbuds. Huilian over BLE hasn’t been tested on hardware yet. HR (BullSuper) and Bluetrum earbuds cannot connect over BLE: use Connect earbuds in Chrome or Edge on a computer or an Android phone.",
+    "Connect via BLE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR (BullSuper) and Bluetrum earbuds can’t connect this way: use Connect earbuds in Chrome or Edge on a computer or an Android phone.",
   "guide.serialAlt":
     "Connect earbuds is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -309,7 +296,7 @@ export const EN = {
     "That list only showed devices that look like earbuds. If yours weren’t in it, open the full list and pick the row that isn’t a speaker, a phone or genuine AirPods.",
   "connect.iosGetBluefy": "Get Bluefy (free)",
   "connect.iosBluefyBody":
-    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian over BLE hasn’t been tested on hardware yet. Firmware updates need Chrome or Edge on a computer or an Android phone.",
+    "Safari and Chrome on iPhone can’t use Bluetooth. Install Bluefy, then open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. Firmware updates need Chrome or Edge on a computer or an Android phone.",
   "connect.iosCopyLink": "Copy link",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",

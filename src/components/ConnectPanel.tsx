@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import {
   Bluetooth,
   ChevronDown,
@@ -13,14 +12,14 @@ import {
 import { bridgePairs } from "../connect/bridgeEntries";
 import { CopyableValue } from "../connect/BridgeSteps";
 import { ConnectProgress } from "../connect/ConnectProgress";
-import { BLUEFY_APP_STORE, STUDIO_URL } from "../connect/links";
+import { BLUEFY_APP_STORE, useStudioLink } from "../connect/links";
 import { MacQuestion } from "../connect/MacQuestion";
 import { Question } from "../connect/Question";
-import { readMacRoute } from "../connect/macRoute";
-import { mainRoute, type MainRoute } from "../connect/mainRoute";
+import type { MainRoute } from "../connect/mainRoute";
 import { defaultBleScan } from "../connect/useConnection";
+import { useMainRoute } from "../connect/useMainRoute";
+import { useReconnectLine } from "../connect/useReconnectLine";
 import { GoalNote } from "../help/GoalNote";
-import { useGoal } from "../help/goals";
 import { StartGoals } from "../help/StartGoals";
 import { useI18n, type MessageKey } from "../i18n";
 import { connectGuidance, shouldShowBraveBluetoothNotice } from "../lib/connectGuidance";
@@ -127,7 +126,7 @@ function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
           bridgeRunning: false,
         }).steps
       : [];
-  const ways: Array<{ label: MessageKey; go(): Promise<void> }> = [];
+  const ways: Array<{ label: MessageKey; go(): Promise<unknown> }> = [];
   if (isMacOs) ways.push({ label: "connect.connectBridge", go: () => connect("bridge") });
   if (isMacOs && support.supported) ways.push({ label: "connect2.browserList", go: () => connect("webserial") });
   if (support.supported) {
@@ -137,7 +136,8 @@ function FindingHelp({ route, failed }: { route: MainRoute; failed: boolean }) {
   if (bleToo) ways.push({ label: "connect.connectBle", go: () => connect("webbluetooth") });
   if (steps.length === 0 && ways.length === 0) return null;
   return (
-    <details id="connect-help" className="studio-help">
+    // `?section=connect` opens it, from the answers in Help.
+    <details id="connect-help" className="studio-help scroll-mt-32">
       <summary>
         <CircleHelp size={15} aria-hidden="true" /> {t(failed ? "connect2.otherWays" : "connect.cantFindBuds")}
         <ChevronDown size={14} aria-hidden="true" />
@@ -202,7 +202,6 @@ function BridgeChoice() {
 function ReadyLine({ route }: { route: MainRoute }) {
   const { host, support, bleSupport, bleAvailability, bridgeDetected, bridgeAccess, known } = useSession();
   const { t } = useI18n();
-  if (route === "get-bluefy") return null;
   // Brave with Web Bluetooth switched off: the notice below explains it, so do not also
   // claim that this browser is ready.
   const braveBlocked = shouldShowBraveBluetoothNotice({
@@ -212,95 +211,69 @@ function ReadyLine({ route }: { route: MainRoute }) {
     bleAvailability,
   });
   if (braveBlocked) return null;
-  const again = route === "reconnect";
-  if ((route === "bridge" || (again && known?.via === "bridge")) && !bridgeDetected && bridgeAccess === "prompt") {
-    return <p className="studio-support">{t("connect2.bridgeWillAsk")}</p>;
-  }
-  if (again) return null;
-  const ready: MessageKey | null = bridgeDetected
-    ? "connect2.bridgeRunning"
-    : support.supported
-      ? host.firefox === undefined
-        ? "connect.readyInBrowser"
-        : null
-      : bleSupport.supported
-        ? "connect.readyInBleBrowser"
-        : null;
-  if (ready) {
-    return (
-      <p className="studio-support">
-        <span className="studio-ready" />
-        {t(ready)}
-      </p>
-    );
-  }
-  if (support.supported) return <p className="studio-support">{t("connect2.firefoxNew")}</p>;
-  const why = window.isSecureContext && host.firefox === undefined ? null : support.reason;
-  return (
-    <p className="studio-support" role="status">
-      {why ? t(why.key, why.params) : t("connect.unsupportedBrowser")}
+  const plain = (key: MessageKey) => <p className="studio-support">{t(key)}</p>;
+  const ready = (key: MessageKey) => (
+    <p className="studio-support">
+      <span className="studio-ready" />
+      {t(key)}
     </p>
   );
+  switch (route) {
+    case "reconnect":
+    case "bridge":
+      if (route === "reconnect" && known?.via !== "bridge") return null;
+      if (bridgeDetected) return route === "bridge" ? ready("connect2.bridgeRunning") : null;
+      return bridgeAccess === "prompt" ? plain("connect2.bridgeWillAsk") : null;
+    case "webserial":
+      return host.firefox === undefined ? ready("connect.readyInBrowser") : plain("connect2.firefoxNew");
+    case "webbluetooth":
+      return ready("connect.readyInBleBrowser");
+    // Most Macs need the Bridge, so nothing is ready before the question is answered.
+    case "mac-question":
+      return host.firefox === undefined ? null : plain("connect2.firefoxNew");
+    case "get-bluefy":
+      return null;
+    case "none": {
+      const why = window.isSecureContext && host.firefox === undefined ? null : support.reason;
+      return (
+        <p className="studio-support" role="status">
+          {why ? t(why.key, why.params) : t("connect.unsupportedBrowser")}
+        </p>
+      );
+    }
+  }
 }
-
-const ROUTE_LABEL: Partial<Record<MainRoute, MessageKey>> = {
-  reconnect: "connect2.connectAgain",
-  webbluetooth: "connect.findBuds",
-};
 
 export function ConnectPanel() {
   const {
-    support,
     bleSupport,
     host,
-    bridgeDetected,
     connect,
+    connectVia,
     connecting,
     connectPaused,
     connectFailure,
+    askingMac,
     known,
     lastChipset,
-    canReconnect,
-    reconnectLast,
     reconnecting,
     stopReconnecting,
     setTab,
   } = useSession();
-  const { goal } = useGoal();
   const { t } = useI18n();
-  const [asking, setAsking] = useState(false);
+  const link = useStudioLink();
+  const line = useReconnectLine();
+  const { route, fresh } = useMainRoute();
   const busy = connecting !== null;
-  const actions = useRef<HTMLDivElement>(null);
-  const wasBusy = useRef(false);
-  useEffect(() => {
-    // Cancel is gone together with the attempt. Its place in the page is the button that started it.
-    if (wasBusy.current && !busy && !connectFailure && document.activeElement === document.body) {
-      actions.current?.querySelector("button")?.focus({ preventScroll: true });
-    }
-    wasBusy.current = busy;
-  }, [busy, connectFailure]);
   /** Versions before 2.0 only stored the chipset, so there may be no name to show. */
   const returning = known !== null || lastChipset !== null;
-  const here = {
-    os: host.os,
-    serial: support.supported,
-    ble: bleSupport.supported,
-    bridgeRunning: bridgeDetected !== null,
-  };
-  const route = mainRoute({ ...here, known, canReconnect, macRoute: readMacRoute() });
-  /** The way in for a pair Studio does not know yet. */
-  const freshRoute = mainRoute({ ...here, known: null, canReconnect: false, macRoute: null });
   // Android opens a device list filtered to earbuds first; "Show all devices" is the way out.
   const filteredFirst = route === "webbluetooth" && defaultBleScan(host.os) === "filtered";
   /** Something below the button asks for attention, so it is no longer the next step. */
-  const answering = connectFailure !== null || (asking && !busy);
-
-  const go = (way: MainRoute) => {
-    if (way === "mac-question") return setAsking(true);
-    setAsking(false);
-    if (way === "reconnect") void reconnectLast();
-    else if (way === "webserial" || way === "webbluetooth" || way === "bridge") void connect(way);
-  };
+  const answering = connectFailure !== null || askingMac;
+  let label: MessageKey = route === "webbluetooth" ? "connect.findBuds" : "connect.connectEarbuds";
+  if (returning) label = "connect2.connectAgain";
+  if (busy) label = "common.connecting";
 
   return (
     <section className={cx("studio-start", (busy || reconnecting) && "studio-connecting")} aria-labelledby="studio-headline">
@@ -336,13 +309,14 @@ export function ConnectPanel() {
 
           <GoalNote />
 
-          <div ref={actions} className="studio-actions">
+          <div className="studio-actions">
             {route === "get-bluefy" ? (
               <a
                 href={BLUEFY_APP_STORE}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-lg studio-connect"
+                data-connect
               >
                 <Bluetooth size={17} aria-hidden="true" />
                 {t("connect.iosGetBluefy")}
@@ -354,11 +328,10 @@ export function ConnectPanel() {
                 className={answering ? "studio-secondary" : "studio-connect"}
                 loading={busy}
                 disabled={connectPaused || route === "none"}
-                onClick={() => go(route)}
+                data-connect
+                onClick={() => void connectVia(route)}
               >
-                {busy
-                  ? t("common.connecting")
-                  : t(returning ? "connect2.connectAgain" : (ROUTE_LABEL[route] ?? "connect.connectEarbuds"))}
+                {t(label)}
               </Button>
             )}
             <Button
@@ -374,12 +347,14 @@ export function ConnectPanel() {
 
           {busy && <ConnectProgress />}
 
-          {reconnecting && !busy && (
+          {line && !busy && (
             <div className="connect-progress">
-              <p role="status">{t("connect2.reconnectingTo", { name: reconnecting.name })}</p>
-              <Button size="sm" variant="ghost" onClick={stopReconnecting}>
-                {t("connect2.stop")}
-              </Button>
+              <p role="status">{line}</p>
+              {reconnecting && (
+                <Button size="sm" variant="ghost" onClick={stopReconnecting}>
+                  {t("connect2.stop")}
+                </Button>
+              )}
             </div>
           )}
 
@@ -387,8 +362,8 @@ export function ConnectPanel() {
             <div className="studio-known">
               <Glyph src={known.icon} width={22} height={22} className="flex-none text-ink" />
               <span className="min-w-0">{known.name}</span>
-              {route === "reconnect" && freshRoute !== "none" && freshRoute !== "get-bluefy" && (
-                <Button size="sm" variant="ghost" disabled={connectPaused} onClick={() => go(freshRoute)}>
+              {route === "reconnect" && fresh !== "none" && fresh !== "get-bluefy" && (
+                <Button size="sm" variant="ghost" disabled={connectPaused} onClick={() => void connectVia(fresh)}>
                   {t("connect2.otherEarbuds")}
                 </Button>
               )}
@@ -417,7 +392,7 @@ export function ConnectPanel() {
                 <div className="font-medium">{t("connect.iosBluefyTitle")}</div>
                 <p className="mt-0.5 text-[13px] text-ink-2">{t("connect.iosBluefyBody")}</p>
                 <CopyableValue
-                  value={goal ? `${STUDIO_URL}/?goal=${goal}` : STUDIO_URL}
+                  value={link}
                   copyLabel={t("connect.iosCopyLink")}
                   copiedLabel={t("connect2.handoffCopied")}
                 />
@@ -425,7 +400,7 @@ export function ConnectPanel() {
             </div>
           )}
 
-          {asking && !busy && <MacQuestion onAnswer={() => setAsking(false)} />}
+          {askingMac && <MacQuestion />}
 
           <BridgeChoice />
 
@@ -465,17 +440,7 @@ export function ConnectPanel() {
         </div>
       </div>
 
-      {/* Who has connected before knows what Studio is for. */}
-      {returning ? (
-        <details className="studio-what">
-          <summary>
-            {t("connect2.whatStudioDoes")} <ChevronDown size={14} aria-hidden="true" />
-          </summary>
-          <StartGoals />
-        </details>
-      ) : (
-        <StartGoals />
-      )}
+      <StartGoals />
     </section>
   );
 }

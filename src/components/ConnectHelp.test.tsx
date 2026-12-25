@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
 import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
@@ -80,7 +81,10 @@ function renderPanel(nav: object) {
 }
 
 describe("connect failure guidance", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    clearJournal();
+    vi.unstubAllGlobals();
+  });
 
   it("takes a Mac from a failed serial connect straight to the Bridge steps", () => {
     const html = renderFailure(NAV.mac, {
@@ -139,7 +143,25 @@ describe("connect failure guidance", () => {
     }
   });
 
+  it("does not say why nothing was picked before the owner does", () => {
+    for (const listed of [undefined, true]) {
+      if (listed) noteListed("webserial", listed);
+      const html = renderFailure(NAV.windows, { transport: "webserial", reason: "picker-dismissed", detail: "" });
+      expect(html).toContain("No earbuds were picked");
+      expect(html).not.toContain("Earbuds not in the list?");
+    }
+    // A list of TigerBuilder entries only answers that by itself.
+    const tb = renderFailure(NAV.windows, {
+      transport: "webserial",
+      reason: "picker-dismissed",
+      detail: "",
+      serialTbOnly: true,
+    });
+    expect(tb).not.toContain("No earbuds were picked");
+  });
+
   it("gives Windows its own picker guidance for the serial list", () => {
+    noteListed("webserial", false);
     const html = renderFailure(NAV.windows, {
       transport: "webserial",
       reason: "picker-dismissed",
@@ -147,10 +169,9 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain("Earbuds not in the list?");
     expect(html).toContain("Windows Settings → Bluetooth &amp; devices");
-    // Which of two same-named entries to pick depends on the chipset (HR and Huilian
-    // answer on the standard serial entry, not on the RACE one).
-    expect(html).toContain("TigerBuilder earbuds use the one ending in 0099-aabbccddeeff");
-    expect(html).toContain("Huilian and HR earbuds use the other one");
+    // Which of two same-named entries to pick depends on the chipset, and few owners know theirs.
+    expect(html).toContain("Try one, then the other");
+    expect(html).toContain("ends in 0099-aabbccddeeff");
     expect(html).toContain("No compatible devices found");
     expect(html).toContain("Try again");
     // Off the Mac, Bluetooth LE never got anybody connected, so nothing leads there.
@@ -159,6 +180,7 @@ describe("connect failure guidance", () => {
   });
 
   it("explains the unnamed rows of the Bluetooth LE list on Windows", () => {
+    noteListed("webbluetooth", false);
     const html = renderFailure(NAV.windows, {
       transport: "webbluetooth",
       reason: "picker-dismissed",

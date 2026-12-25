@@ -365,7 +365,7 @@ export interface ConnectGuidanceInput {
   serialEntry?: SerialEntry;
   /** The serial list only held TigerBuilder control channels. */
   serialTbOnly?: boolean;
-  /** Studio went straight to a serial entry the browser already allows, without its list. */
+  /** Studio went straight back to earbuds that were connected before, without asking which ones. */
   knownEntry?: boolean;
   /** The Bridge listed another channel of the same earbuds that has not been tried yet. */
   bridgeOther?: boolean;
@@ -571,7 +571,7 @@ function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
     ],
     bridge: "hidden",
     braveFlag: false,
-    actions: mac ? ["serial", "bridge"] : ["serial"],
+    actions: i.transport === "bridge" ? ["bridge"] : mac ? ["serial", "bridge"] : ["serial"],
   };
 }
 
@@ -851,11 +851,14 @@ export function connectGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (!i.serialSupported) {
     return { ...guidance, actions: guidance.actions.filter((a) => a !== "serial" && a !== "serial-tb") };
   }
-  // The entry itself is right when it is only busy or out of reach, so the list is the second choice.
-  const sameEntry = i.reason === "earbuds-away" || i.reason === "port-open" || i.reason === "link-dropped";
-  return i.knownEntry && sameEntry && guidance.actions.includes("serial")
-    ? { ...guidance, actions: ["known", ...guidance.actions] }
-    : guidance;
+  if (!i.knownEntry) return guidance;
+  // A serial entry is right when it is only busy or out of reach, so the list is the second choice.
+  // Over the Bridge, "once more" must not end at whoever else is connected to this Mac.
+  const sameAgain =
+    i.transport === "bridge"
+      ? guidance.actions.includes("bridge")
+      : guidance.actions.includes("serial") && ["earbuds-away", "port-open", "link-dropped"].includes(i.reason);
+  return sameAgain ? { ...guidance, actions: ["known", ...guidance.actions] } : guidance;
 }
 
 /** The browser never showed a list, so nothing about pairing or picking a device helps. */

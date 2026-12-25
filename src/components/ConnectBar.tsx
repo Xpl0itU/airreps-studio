@@ -1,6 +1,7 @@
-import { Bluetooth } from "lucide-react";
+import type { ReactNode } from "react";
+import { ConnectButton } from "../connect/ConnectButton";
 import { ConnectProgress } from "../connect/ConnectProgress";
-import { useQuickConnect } from "../connect/useQuickConnect";
+import { useReconnectLine } from "../connect/useReconnectLine";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { Button, Spinner } from "./ui";
@@ -12,39 +13,34 @@ import { Button, Spinner } from "./ui";
 export function ConnectBar({ hint }: { hint: string }) {
   const { connecting, reconnecting, stopReconnecting } = useSession();
   const { t } = useI18n();
-  const { label, press } = useQuickConnect();
-  const waiting = <Spinner size={16} className="flex-none text-warn" />;
-  let content;
+  const line = useReconnectLine();
+  let content: ReactNode;
   if (connecting !== null) {
-    content = (
-      <>
-        {waiting}
-        <ConnectProgress className="min-w-0 flex-1 justify-between !text-[13px]" />
-      </>
-    );
-  } else if (reconnecting) {
-    content = (
-      <>
-        {waiting}
-        <p className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2" role="status">
-          {t("connect2.reconnectingTo", { name: reconnecting.name })}
-        </p>
-        <Button size="sm" onClick={stopReconnecting}>
-          {t("connect2.stop")}
-        </Button>
-      </>
-    );
+    content = <ConnectProgress className="min-w-0 flex-1 justify-between !text-[13px]" />;
   } else {
     content = (
       <>
-        <p className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2">
-          <b className="font-medium text-ink">{t("header.notConnected")}.</b> {hint}
+        <p className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2" role="status">
+          {line ?? (
+            <>
+              <b className="font-medium text-ink">{t("connect2.barOffline")}</b> {hint}
+            </>
+          )}
         </p>
-        <Button size="sm" variant="primary" icon={Bluetooth} onClick={press}>
-          {t(label)}
-        </Button>
+        {reconnecting ? (
+          <Button size="sm" onClick={stopReconnecting}>
+            {t("connect2.stop")}
+          </Button>
+        ) : (
+          <ConnectButton size="sm" />
+        )}
       </>
     );
   }
-  return <div className="card flex min-h-14 items-center gap-3 !rounded-2xl py-2 pe-2 ps-4">{content}</div>;
+  return (
+    <div className="card flex min-h-14 items-center gap-3 !rounded-2xl py-2 pe-2 ps-4">
+      {(connecting !== null || reconnecting) && <Spinner size={16} className="flex-none text-warn" />}
+      {content}
+    </div>
+  );
 }
