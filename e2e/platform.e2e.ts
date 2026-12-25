@@ -131,6 +131,85 @@ describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () 
   });
 });
 
+describe.concurrent("a crash", { timeout: 3 * PATIENCE_MS }, () => {
+  /** Breaks what the header draws from now on, or what every part of Studio draws. */
+  const breakPage = (page: Page, what: "header" | "everything") =>
+    page.evaluate((everything) => {
+      const fail = () => {
+        throw new Error("made up");
+      };
+      const { join } = Array.prototype;
+      Array.prototype.join = function (separator) {
+        return separator === " · " ? fail() : join.call(this, separator);
+      };
+      if (everything) Array.prototype.map = fail;
+    }, what === "everything");
+
+  it("of the whole page is explained, and can be reported", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.goto(`${server.base}/?demo=tb`);
+    await connected(page).waitFor();
+    await breakPage(page, "header");
+    await page.locator("#tab-controls").click();
+    await page.getByRole("heading", { name: "Studio stopped working" }).waitFor();
+    await page.getByRole("button", { name: "Report this problem" }).click();
+    await page.getByRole("dialog").locator("textarea").first().waitFor();
+  });
+
+  it("that takes even that message away still leaves a page", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await breakPage(page, "everything");
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.getByRole("heading", { name: "Studio stopped working" }).waitFor();
+    // Earbuds may be connected: nothing happens by itself.
+    expect(await page.locator("#boot-countdown").innerText()).toBe("");
+    await page.getByRole("button", { name: "Try again" }).click();
+    await connectButton(page).waitFor();
+  });
+});
+
+describe.concurrent("a dialog whose code is missing", { timeout: 3 * PATIENCE_MS }, () => {
+  const isDrawer = (url: string) => /\/ModelsDrawer-.*\.js$/.test(url);
+  const openModels = async (page: Page) => {
+    await page.locator("header [aria-haspopup]").last().click();
+    await page.getByRole("menuitem", { name: "Compatible models" }).click();
+  };
+
+  it("says so in a dialog, and leaves nothing behind when it is closed", async ({ server, newPage }) => {
+    server.fault = (url) => (isDrawer(url) ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await openModels(page);
+    const dialog = page.getByRole("dialog", { name: "This part of Studio could not be loaded" });
+    await dialog.waitFor();
+    const asked = () => server.requests.filter(isDrawer).length;
+    const before = asked();
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    // Studio tries again in the background, and fails again.
+    await until(() => asked() >= before + 3, true);
+    await page.waitForTimeout(500);
+    expect(await page.getByRole("alert").count()).toBe(0);
+    server.fault = () => undefined;
+    await openModels(page);
+    await page.getByRole("dialog", { name: "Compatible models" }).waitFor();
+  });
+
+  it("can be given up on while it is still loading", async ({ server, newPage }) => {
+    server.fault = (url) => (isDrawer(url) ? "hang" : undefined);
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await openModels(page);
+    await page.getByRole("dialog", { name: "Loading" }).waitFor();
+    await page.keyboard.press("Escape");
+    await until(() => page.getByRole("dialog").count(), 0);
+  });
+});
+
 describe.concurrent("the first screen", { timeout: 3 * PATIENCE_MS }, () => {
   it.for([
     [390, 844],
@@ -352,7 +431,12 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     const off = html.replace('name="studio-offline" content="on"', 'name="studio-offline" content="off"');
     expect(off).not.toBe(html);
     server.release = new Map(release).set("index.html", new TextEncoder().encode(off));
-    await page.goto(server.base);
+    await page.goto(`${server.base}/?demo=tb&tab=firmware`);
+    // The worker still answers this page. It must not start a new copy with what it fetches.
+    await page.locator("#panel-firmware:not(:has(.skeleton))").waitFor();
+    await page.locator("header select, header [aria-haspopup]").last().click();
+    await page.locator("select").first().selectOption("zh");
+    await page.locator('html[lang="zh-CN"]').waitFor();
     await nothingLeft(page);
   });
 
@@ -385,7 +469,19 @@ describe.concurrent("a new version while Studio is open", { timeout: 3 * PATIENC
     await page.locator("header [aria-haspopup]").last().click();
     await page.getByRole("menuitem", { name: "Leave demo" }).click();
     await page.getByText("A new version of Studio is ready").waitFor();
-    await notice(page).getByRole("button", { name: "Reload" }).click();
+    // While someone picks their earbuds the line stays where it is, but can't reload the page.
+    const reload = notice(page).getByRole("button", { name: "Reload" });
+    await page.evaluate(() => {
+      const picker = new Promise<never>((_, reject) => {
+        window.addEventListener("cancel-picker", () => reject(new DOMException("No port selected", "NotFoundError")));
+      });
+      (navigator as unknown as { serial: { requestPort(): Promise<never> } }).serial.requestPort = () => picker;
+    });
+    await connectButton(page).click();
+    await until(() => reload.isDisabled(), true);
+    await page.evaluate(() => window.dispatchEvent(new Event("cancel-picker")));
+    await until(() => reload.isEnabled(), true);
+    await reload.click();
     await page.locator(`script[type=module][src*="NextOne1"]`).waitFor({ state: "attached" });
   });
 });
@@ -412,6 +508,26 @@ describe.concurrent("installing", { timeout: 3 * PATIENCE_MS }, () => {
     await page.locator("body[data-asked]").waitFor();
     await menu.click();
     expect(await row.count()).toBe(0);
+  });
+
+  it("opens a shortcut of the icon in the window that is already there", async ({ server, newPage }) => {
+    const page = await newPage();
+    await page.addInitScript(() => {
+      const setConsumer = (consumer: unknown) => Object.assign(window, { launch: consumer });
+      Object.defineProperty(window, "launchQueue", { value: { setConsumer } });
+    });
+    await page.goto(`${server.base}/?demo=tb`);
+    await connected(page).waitFor();
+    const launch = (targetURL: string) =>
+      page.evaluate((url) => (window as unknown as { launch(l: { targetURL: string }): void }).launch({ targetURL: url }), targetURL);
+    const { shortcuts, start_url } = JSON.parse(new TextDecoder().decode(release.get("manifest.webmanifest")));
+    await launch(new URL(shortcuts[0].url, server.base).href);
+    await page.locator("#panel-eq").waitFor();
+    expect(await connected(page).count()).toBe(1);
+    // The icon itself only brings the window to the front.
+    await launch(new URL(start_url, server.base).href);
+    await page.waitForTimeout(300);
+    expect(await page.locator("#panel-eq").count()).toBe(1);
   });
 });
 
@@ -479,8 +595,12 @@ describe.concurrent("a page translated by the browser", { timeout: 3 * PATIENCE_
     await page.evaluate(translatePage);
     await page.locator(".studio-connect font").first().waitFor();
     await page.locator("header [aria-haspopup]").last().click();
-    await page.locator("select").first().selectOption("zh");
-    await until(async () => /^ü[^A-Za-z]+$/.test(await connectButton(page).innerText()), true);
+    const language = page.locator("select").first();
+    // More than once: a percentage changes a hundred times.
+    for (const [id, text] of [["zh", /^ü[^A-Za-z]+$/], ["en", /^üConnect earbuds$/], ["zh", /^ü[^A-Za-z]+$/]] as const) {
+      await language.selectOption(id);
+      await until(async () => text.test(await connectButton(page).innerText()), true);
+    }
     expect(await page.locator("h1").innerText()).not.toMatch(/Your/);
   });
 });
