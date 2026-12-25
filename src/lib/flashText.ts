@@ -34,7 +34,7 @@ export class FlashError extends StudioError {
  * looks open leads nowhere then, so the screen offers a new one first.
  */
 const NEEDS_NEW_LINK =
-  /^flash\.(noAnswer|refused|checkFailed|badReply|commit\.refused|hl\.partway|hl\.checkFailed)\.|^flash\.(linkDropped|notReady|swapped|unsure|sideUnknown|sideChanged)$|^flash\.commit\.(notSent|notPassedOn|oneOnly|oneUnknown|refusedOne)$|^flash\.hl\.(noUpdateReply|layoutUnreadable)$|^flash\.bt\.(damaged|partnerLost|paused|stopped|cancelled|linkDropped|noAnswer)$/;
+  /^flash\.(noAnswer|refused|checkFailed|badReply|commit\.refused|hl\.partway|hl\.checkFailed|hl\.otherLow)\.|^flash\.(linkDropped|notReady|swapped|unsure|sideUnknown|sideChanged)$|^flash\.commit\.(notSent|notPassedOn|oneOnly|oneUnknown|refusedOne)$|^flash\.hl\.(noUpdateReply|layoutUnreadable|finishLow)$|^flash\.bt\.(damaged|partnerLost|paused|stopped|cancelled|linkDropped|noAnswer)$/;
 
 export const asksToReconnect = (error: unknown): boolean => NEEDS_NEW_LINK.test(textKey(error) ?? "");
 

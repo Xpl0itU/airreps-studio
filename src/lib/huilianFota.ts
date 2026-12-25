@@ -84,6 +84,11 @@ export const HUILIAN_OTA_MAX_RETRIES = 6;
 export const HUILIAN_OTA_TIMEOUT_MS = 6000;
 /** StarFun `BtOtaHelper.java:146` requires >= 50% on both earbuds before OTA. */
 export const HUILIAN_MIN_BATTERY_PERCENT = 50;
+/**
+ * Enough to finish an update that was cut off. Charging means the case, and that is the one place
+ * a half-written earbud must not go.
+ */
+export const HUILIAN_FINISH_BATTERY_PERCENT = 20;
 export const HUILIAN_MAX_UP_FILE_BYTES = 16 * 1024 * 1024;
 export const HUILIAN_INDEX_START_ADDRESS = 0x3000;
 export const HUILIAN_INDEX_READ_LENGTH = 200;
@@ -324,6 +329,16 @@ export interface HuilianOtaOptions {
   isDemo?: boolean;
   /** Preserve the connected earbuds' live `EQ2P` partition via `C0 83` before flashing. */
   preserveLiveEq2p?: boolean;
+  /**
+   * The earbud an earlier update left half-written, where the caller knows it. The one that
+   * answers can be the other one, and then it says nothing about it. `null`: none is, also when
+   * the earbud reports update mode. Left out, only `C0 11` counts.
+   */
+  halfWritten?: HuilianEarbud | null;
+  /** The EQ calibration read from this earbud before, for one that no longer gives it away. */
+  savedEq2p?: (earbud: HuilianEarbud) => Uint8Array | null;
+  /** The EQ calibration that was read; once more when the earbud has said which one it is. */
+  onEq2p?: (eq2p: Uint8Array, earbud: HuilianEarbud | null) => void;
   onProgress?: (progress: HuilianOtaProgress) => void;
 }
 
@@ -1669,10 +1684,8 @@ export class HuilianOtaStreamParser {
  */
 export async function checkHuilianOtaPreflight(
   client: HuilianClient,
-  opts: { minBatteryPercent?: number } = {},
+  opts: Pick<HuilianOtaOptions, "minBatteryPercent" | "halfWritten"> = {},
 ): Promise<HuilianOtaPreflightResult> {
-  const minBatteryPercent =
-    opts.minBatteryPercent ?? HUILIAN_MIN_BATTERY_PERCENT;
   const refusals: Refusal[] = [];
 
   const safeCmd = async (hex: string): Promise<Uint8Array | null> => {
@@ -1723,6 +1736,11 @@ export async function checkHuilianOtaPreflight(
   const inOtaMode =
     workResp && workResp.length >= 4 ? workResp[3] === 0x01 : null;
 
+  const finishing = opts.halfWritten === undefined ? inOtaMode === true : opts.halfWritten !== null;
+  const minBatteryPercent = finishing
+    ? HUILIAN_FINISH_BATTERY_PERCENT
+    : (opts.minBatteryPercent ?? HUILIAN_MIN_BATTERY_PERCENT);
+
   if (!battResp || battResp.length < 6) {
     refusals.push(refusal("flash.batteryUnknown.both", {}, "C009"));
   } else {
@@ -1738,7 +1756,7 @@ export async function checkHuilianOtaPreflight(
     if (lowest < minBatteryPercent) {
       refusals.push(
         refusal(
-          "flash.batteryLow.both",
+          finishing ? "flash.hl.finishLow" : "flash.batteryLow.both",
           { lowest, needed: minBatteryPercent },
           `L: ${leftBattery ?? "?"}%, R: ${rightBattery ?? "?"}%`,
         ),
@@ -1802,20 +1820,26 @@ type HuilianWriteState = "untouched" | "partway" | "complete";
 
 type HuilianStop = "cancelled" | "linkDropped" | "noAnswer" | "refused" | "checkFailed";
 
-/** The error an owner gets, by what stopped the update and what that means for the earbud. */
+/**
+ * The error an owner gets, by what stopped the update and what that means for the earbuds.
+ * `halfWritten` is the one an earlier update left behind: it needs the rest whatever happens now.
+ */
 function huilianStopped(
   state: HuilianWriteState,
   earbud: HuilianEarbud,
+  halfWritten: HuilianEarbud | null,
   why: HuilianStop,
   detail?: string,
 ): FlashError {
-  if (state === "partway") {
-    const what = why === "checkFailed" ? "checkFailed" : "partway";
-    return new FlashError(`flash.hl.${what}.${earbud}`, {}, detail);
-  }
   if (state === "complete") {
     return new FlashError(`flash.hl.notRestarted.${earbud}`, {}, detail);
   }
+  if (why === "checkFailed") return new FlashError(`flash.hl.checkFailed.${earbud}`, {}, detail);
+  if (state === "partway") {
+    const both = halfWritten !== null && halfWritten !== earbud;
+    return new FlashError(`flash.hl.partway.${both ? "both" : earbud}`, {}, detail);
+  }
+  if (halfWritten) return new FlashError(`flash.hl.partway.${halfWritten}`, {}, detail);
   if (why === "cancelled") return new FlashError("flash.cancelledEarly", {}, detail);
   if (why === "linkDropped") return new FlashError("flash.linkDropped", {}, detail);
   return new FlashError(
@@ -1855,15 +1879,18 @@ export async function flashHuilianOta(
     expectedDeviceVersion,
     isDemo = false,
     preserveLiveEq2p = false,
+    savedEq2p,
+    onEq2p,
     onProgress,
   } = options;
 
   const emit = (p: HuilianOtaProgress) => onProgress?.(p);
 
   let written: HuilianWriteState = "untouched";
-  let earbud: HuilianEarbud = "connected";
+  let earbud = "connected" as HuilianEarbud;
+  let halfWritten = options.halfWritten ?? null;
   const stopped = (why: HuilianStop, detail?: string) =>
-    huilianStopped(written, earbud, why, detail);
+    huilianStopped(written, earbud, halfWritten, why, detail);
   const throwIfAborted = () => {
     if (signal?.aborted) throw stopped("cancelled");
   };
@@ -1879,20 +1906,23 @@ export async function flashHuilianOta(
   throwIfAborted();
   const preflight = await checkHuilianOtaPreflight(client, {
     minBatteryPercent,
+    halfWritten: options.halfWritten,
   });
+  // Left behind by an update that was cut off: stopping now does not make it whole.
+  if (options.halfWritten === undefined && preflight.inOtaMode === true) halfWritten = "connected";
   if (!preflight.ok) {
     // Without a link every check comes back empty, which would read as a battery fault.
     if (!client.transport.connected) throw stopped("linkDropped", "preflight: not connected");
     throw refusalError(preflight.refusals[0]);
   }
-  // Left behind by an update that was cut off: stopping now does not make it whole.
-  if (preflight.inOtaMode === true) written = "partway";
+  /** The earbud that answers waits for the rest of an update. */
+  const waiting = halfWritten !== null && preflight.inOtaMode === true;
 
   let liveTable = providedLiveTable ?? null;
   if (
     !liveTable &&
     (enforceLivePartitionLock ||
-      (preserveLiveEq2p && preflight.inOtaMode !== true))
+      (preserveLiveEq2p && !waiting))
   ) {
     emit({
       stage: "preflight",
@@ -1921,37 +1951,54 @@ export async function flashHuilianOta(
     }
   }
 
-  const eqNotKept = preserveLiveEq2p
-    ? huilianEqRefusal({ pkg, livePartitionTable: liveTable, inOtaMode: preflight.inOtaMode })
+  let eqNotKept = preserveLiveEq2p
+    ? huilianEqRefusal({ pkg, livePartitionTable: liveTable, inOtaMode: waiting })
     : null;
-  if (eqNotKept) {
-    emit({ stage: "preflight", percent: 2, message: eqNotKept.reason, text: eqNotKept.text });
-  }
+  /** Until the earbud says which one it is, nobody knows whether there is a copy from before. */
+  const askForCopy =
+    preserveLiveEq2p && savedEq2p && eqNotKept?.text.key !== "flash.hl.eq.notInFile" ? savedEq2p : null;
+  const sayNotKept = ({ reason, text }: Refusal) =>
+    emit({ stage: "preflight", percent: 2, message: reason, text });
+  if (eqNotKept && !askForCopy) sayNotKept(eqNotKept);
   const eqToKeep = preserveLiveEq2p && !eqNotKept ? liveTable?.eq2p : null;
+  /** The calibration that goes onto the earbud with this update. */
+  let eq2p = null as Uint8Array | null;
+  let eqProblem: unknown = null;
+  const keepEq2p = async (calibration: Uint8Array) => {
+    pkg = await patchHuilianUpPartition(pkg.rawBytes, "EQ2P", calibration);
+    eq2p = calibration;
+  };
   if (eqToKeep) {
     emit({
       stage: "preflight",
       percent: 2,
       ...sayWith(`${eqToKeep.length} bytes of EQ2P via C0 83`, "flash.hl.eq.saving"),
     });
-    const liveEq2p = await readHuilianFlashRange(client, eqToKeep.offset, eqToKeep.length, {
-      signal,
-    });
-    if (eqToKeep.crc !== 0) {
-      const calcEqCrc = crc16Ccitt(0xffff, liveEq2p);
-      if (calcEqCrc !== (eqToKeep.crc & 0xffff)) {
-        throw new FlashError(
-          "flash.hl.eq.unreadable",
-          {},
-          `EQ2P ${crcMismatch(eqToKeep.crc, calcEqCrc)}`,
-        );
+    try {
+      const liveEq2p = await readHuilianFlashRange(client, eqToKeep.offset, eqToKeep.length, {
+        signal,
+      });
+      if (eqToKeep.crc !== 0) {
+        const calcEqCrc = crc16Ccitt(0xffff, liveEq2p);
+        if (calcEqCrc !== (eqToKeep.crc & 0xffff)) {
+          throw new FlashError(
+            "flash.hl.eq.unreadable",
+            {},
+            `EQ2P ${crcMismatch(eqToKeep.crc, calcEqCrc)}`,
+          );
+        }
       }
+      await keepEq2p(liveEq2p);
+      // Without a checksum, nothing tells the calibration from what a cut-off update left there.
+      if (eqToKeep.crc !== 0 || !halfWritten) onEq2p?.(liveEq2p, null);
+    } catch (e) {
+      if (!askForCopy || signal?.aborted || !client.transport.connected) throw e;
+      eqProblem = e;
     }
-    pkg = await patchHuilianUpPartition(pkg.rawBytes, "EQ2P", liveEq2p);
   }
 
   let activeSide: number = HUILIAN_OTA_SIDE.LEFT;
-  const chunks = packHuilianOtaChunks(pkg);
+  let chunks = packHuilianOtaChunks(pkg);
   const parser = new HuilianOtaStreamParser();
   const pendingWaiters: Array<{
     cmd: number;
@@ -2066,6 +2113,32 @@ export async function flashHuilianOta(
     if (enterResp.status !== 0x00) {
       throw stopped("refused", `55 AA 80: ${hexStatus(enterResp.status)}`);
     }
+
+    // The one that said it is waiting for the rest of an update is the one that answers.
+    if (waiting && halfWritten === "connected") halfWritten = earbud;
+    /** This earbud is the one that needs the rest of an update, not the other one. */
+    const resumes =
+      halfWritten === "both" || (halfWritten === earbud && (earbud !== "connected" || waiting));
+    const lowest = Math.min(preflight.leftBattery ?? 0, preflight.rightBattery ?? 0);
+    if (!resumes && lowest < minBatteryPercent) {
+      throw new FlashError(
+        earbud === "left" || earbud === "right" ? `flash.hl.otherLow.${earbud}` : "flash.hl.finishLow",
+        { lowest, needed: minBatteryPercent },
+      );
+    }
+
+    if (askForCopy) {
+      const copy = askForCopy(earbud);
+      if (copy && (resumes || !eq2p)) {
+        await keepEq2p(copy);
+        chunks = packHuilianOtaChunks(pkg);
+        eqNotKept = null;
+      }
+      if (!eq2p && eqProblem) throw eqProblem;
+      if (eqNotKept) sayNotKept(eqNotKept);
+    }
+    if (eq2p) onEq2p?.(eq2p, earbud);
+    throwIfAborted();
 
     // Stage 2: Prepare / erase OTA slot (`55 AA 81`)
     emit({
@@ -2234,7 +2307,7 @@ export async function flashHuilianOta(
       crc16Ccitt: pkg.crc16Ccitt,
       restart,
       needsSecondBudPass,
-      eq2pPreserved: Boolean(eqToKeep),
+      eq2pPreserved: eq2p !== null,
       eqNotKept,
     };
   } finally {
