@@ -1758,6 +1758,7 @@ export const EN = {
   "postFlashRestore.group.gestures": "stem gestures",
   "postFlashRestore.group.noiseControl": "noise control",
   "postFlashRestore.group.eq": "EQ preset",
+  "postFlashRestore.group.savedSounds": "saved sounds",
   "postFlashRestore.group.gameMode": "game mode",
   "postFlashRestore.group.windNoise": "wind noise reduction",
   "postFlashRestore.group.pressFeel": "press sensitivity and timing",

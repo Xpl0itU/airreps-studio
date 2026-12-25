@@ -48,6 +48,10 @@ describe("post-flash checklist", () => {
       "postFlash.yfySettingsSaved",
       "postFlash.repair",
     ]);
+    // Sounds that are missing from that copy are named before the owner relies on it.
+    expect(postFlashSteps({ family: "yfy", settingsSaved: true, soundsMissing: true })).toContain(
+      "flash.soundsNotSaved",
+    );
     // Older chips only report a plain number, so the line says which one to expect.
     const plain = postFlashSteps({ family: "yfy", shownVersion: "31.6.505.190" });
     expect(plain[1]).toBe("postFlash.yfyShownVersion");
@@ -236,7 +240,7 @@ describe("post-flash checklist", () => {
       // Both ways a flash finishes (commit straight away, or a staged commit) record it.
       const finishes =
         source.match(
-          /phase: "done",\s*after: \{\s*headset: isMaxHeadset,\s*chimePackOnly: rofsOnly,\s*settingsSaved: settingsSavedRef\.current,/g,
+          /phase: "done",\s*after: \{\s*headset: isMaxHeadset,\s*chimePackOnly: rofsOnly,\s*settingsSaved/g,
         ) ?? [];
       expect(finishes.length).toBe(2);
       expect(source).toMatch(/<PostFlashChecklist\s+family="yfy"\s+headset=\{flash\.after\.headset\}/);

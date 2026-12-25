@@ -25,6 +25,8 @@ export interface PostFlashContext {
   shownVersion?: string | null;
   /** Studio saved the settings right before the update and offers to restore them. */
   settingsSaved?: boolean;
+  /** Not all of the owner's own sounds are in that copy. */
+  soundsMissing?: boolean;
 }
 
 /** The checklist lines for a flash that just succeeded, in the order they are shown. */
@@ -45,6 +47,7 @@ export function postFlashSteps(ctx: PostFlashContext): MessageKey[] {
         ...(ctx.chimePackOnly
           ? []
           : ([ctx.settingsSaved ? "postFlash.yfySettingsSaved" : "postFlash.yfySettings"] as const)),
+        ...(ctx.soundsMissing ? (["flash.soundsNotSaved"] as const) : []),
         "postFlash.repair",
       ];
     case "hr":

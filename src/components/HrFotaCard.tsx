@@ -50,13 +50,14 @@ import {
   isHrBoardCleared,
   loadHrOtaRecovery,
   probeHrRaceChannel,
+  notThisHrPair,
   restoreHrOtaRecovery,
-  saveHrOtaRecovery,
   type HrFotaProbe,
-  type HrOtaRecoverySnapshot,
+  type HrOtaRecovery,
   type HrPackageSource,
 } from "../lib/hrFota";
 import { canContinueLater } from "../lib/fotaResume";
+import { installUpdate } from "../lib/afterUpdate";
 import { RaceClient } from "../lib/race";
 import { hrIcForChipCode } from "../lib/hr";
 import { rememberHrRaceProbe } from "../hrRaceProbeStore";
@@ -69,6 +70,7 @@ import {
 import { LocalBridgeTransport, probeLocalBridge } from "../lib/bridge";
 import { Button, Card, CheckItem, ProgressBar } from "./ui";
 import { PostFlashChecklist } from "./PostFlashChecklist";
+import { SamePairQuestion } from "./SamePairQuestion";
 import { copyText, cx, formatBytes } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
 import {
@@ -167,9 +169,8 @@ export function HrFotaCard({
   // Which selection (mode and exact images) the two values above were given for.
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [flash, setFlash] = useState<FlashState>({ phase: "idle" });
-  const [recovery, setRecovery] = useState<HrOtaRecoverySnapshot | null>(
-    () => (hr && loadHrOtaRecovery(hr)?.snapshot) ?? null,
-  );
+  const [offer, setOffer] = useState<HrOtaRecovery | null>(() => hr && loadHrOtaRecovery(hr));
+  const recovery = offer?.snapshot ?? null;
   const [restoring, setRestoring] = useState(false);
   const [otaChecking, setOtaChecking] = useState(false);
   const [otaResult, setOtaResult] = useState<BullsuperOtaCheckResult | null>(
@@ -753,18 +754,17 @@ export function HrFotaCard({
             "Verified on both HR buds — committing and rebooting automatically…",
         },
       });
-      // Save the BullSuper RecoverBean identity: the update may reset it.
-      saveHrOtaRecovery(hr);
-      await commit();
+      const { outcome } = await installUpdate(hr, commit);
+      const confirmed = outcome === "acknowledged";
       setFlash({
         phase: "done",
         progress: {
           stage: "complete",
           percent: 100,
-          message:
-            "Both HR earbuds rebooted into the new firmware. Reconnect to verify version or restore your saved name/serials if reset.",
+          message: t(confirmed ? "flash.done.both" : "flash.doneUnconfirmed.both"),
         },
       });
+      if (!confirmed) return;
       toast({
         tone: "success",
         title: "HR firmware update complete",
@@ -797,7 +797,7 @@ export function HrFotaCard({
         ...(recovery.eqEnable !== null ? { eqEnable: recovery.eqEnable } : {}),
       });
       clearHrOtaRecovery(recovery);
-      setRecovery(null);
+      setOffer(null);
       toast({ tone: "success", title: "HR settings restored" });
     } catch (e) {
       toast({
@@ -948,7 +948,21 @@ export function HrFotaCard({
         </div>
       )}
       {/* Post-OTA BullSuper RecoverBean banner */}
-      {recovery && !busy && (
+      {offer && !offer.samePair && !busy && (
+        <SamePairQuestion
+          className="mb-5"
+          name={offer.was.btName}
+          serial={offer.was.serial}
+          onAnswer={(same) => {
+            if (same) setOffer({ ...offer, samePair: true });
+            else {
+              notThisHrPair(hr, offer.snapshot);
+              setOffer(loadHrOtaRecovery(hr));
+            }
+          }}
+        />
+      )}
+      {recovery && offer?.samePair && !busy && (
         <div className="notice notice-info mb-5 items-center justify-between gap-3">
           <div className="flex items-start gap-2.5 text-[12.5px]">
             <RotateCcw size={15} className="mt-0.5 flex-none" />
@@ -982,7 +996,7 @@ export function HrFotaCard({
               variant="ghost"
               onClick={() => {
                 clearHrOtaRecovery(recovery);
-                setRecovery(null);
+                setOffer(null);
               }}
             >
               {t("common.dismiss")}

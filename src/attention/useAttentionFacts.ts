@@ -7,6 +7,7 @@ import {
   hasResetSettings,
   loadPreFlashSettings,
   preFlashSettingsMatch,
+  SETTINGS_OFFER_CHANGED,
   settingsResetReport,
 } from "../lib/postFlashSettings";
 import { asHl, useSession } from "../session";
@@ -38,7 +39,7 @@ function useSettingsReset(): boolean {
   const [version, setVersion] = useState(0);
   useEffect(() => {
     const again = () => setVersion((v) => v + 1);
-    const events = ["storage", "studio:pre-flash-settings-changed"];
+    const events = ["storage", SETTINGS_OFFER_CHANGED];
     events.forEach((e) => window.addEventListener(e, again));
     return () => events.forEach((e) => window.removeEventListener(e, again));
   }, []);

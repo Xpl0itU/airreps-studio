@@ -1674,6 +1674,7 @@ export const ZH: Record<MessageKey, string> = {
   "postFlashRestore.group.gestures": "耳柄手势",
   "postFlashRestore.group.noiseControl": "降噪模式",
   "postFlashRestore.group.eq": "EQ 预设",
+  "postFlashRestore.group.savedSounds": "已保存的声音",
   "postFlashRestore.group.gameMode": "游戏模式",
   "postFlashRestore.group.windNoise": "抗风噪",
   "postFlashRestore.group.pressFeel": "按压灵敏度与时长",

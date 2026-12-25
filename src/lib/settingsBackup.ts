@@ -134,6 +134,8 @@ export interface SettingsBackupSnapshot {
    * saved since then must not be replaced by the old one.
    */
   beforeUpdate?: true;
+  /** The saved sounds the update removed, once the earbuds were asked, see `findLostSounds`. */
+  lostSlots?: PeqSlot[];
 }
 
 export interface RestoreBackupOptions {
@@ -156,6 +158,8 @@ export interface RestoreBackupResult {
   bluetoothNameRestored: string | null;
   /** Everything the backup holds. "restored" means: written, and read back from the earbuds. */
   items: RestoreItem[];
+  /** Sounds of the backup that are not on the earbuds. Without the backup they are gone. */
+  missingSlots: PeqSlot[];
   /** The same, as English lists for logs. */
   restored: string[];
   unchanged: string[];
@@ -361,44 +365,55 @@ export function backupDevice(info: DeviceInfo, chipFamily: PeqChipFamily): Setti
   };
 }
 
+type ReadNvkey = (nvkey: number) => Promise<Uint8Array | null>;
+
+/**
+ * Where each slot is on the list of sounds the earbuds can play. A slot that is not on it
+ * was never saved by the owner, whatever its record holds. Null when the list did not come.
+ */
+async function readSlotList(read: ReadNvkey, chipFamily: PeqChipFamily): Promise<Array<number | undefined> | null> {
+  const map = getPeqNvkeyMap(chipFamily);
+  try {
+    const list = await read(parsePeqAudioPathSubsetKey(await read(map.audioPath), map.groupBase));
+    return (
+      list &&
+      PEQ_SLOTS.map((slot) => (list.length ? findPeqGroupIndex(list, map.customCoefBase + slot - 1) : undefined))
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** Which slots hold a sound. Null when the earbuds did not say. */
+export async function readUsedSlots(race: RaceClient, chipFamily: PeqChipFamily): Promise<PeqSlot[] | null> {
+  const listed = await readSlotList((nvkey) => race.readNvkey(nvkey, 1200).catch(() => null), chipFamily);
+  return listed && PEQ_SLOTS.filter((slot) => listed[slot - 1] !== undefined);
+}
+
 /**
  * The sounds saved in the four slots, and which of them was on. Only reads, and never
- * fails: what does not answer within `budgetMs` is reported as `soundsNotRead`.
- *
- * Earbuds keep a list of the sounds they can play. A slot that is not on it was never
- * saved by the owner, whatever its record holds. Without a readable list, every slot with
- * a curve in it is kept.
+ * fails: what does not answer within `budgetMs` is reported as `soundsNotRead`. Without a
+ * readable list, every slot with a curve in it is kept.
  */
 export async function readSavedSounds(
   race: RaceClient,
   chipFamily: PeqChipFamily,
   current: Pick<YfySettings, "eqPresetIndex" | "eqPresetCount">,
   budgetMs = Infinity,
+  signal?: AbortSignal,
 ): Promise<Pick<SettingsBackupSnapshot, "customPeqSlots" | "activeSlot" | "soundCount" | "soundsNotRead">> {
   const deadline = Date.now() + budgetMs;
-  const read = async (nvkey: number) => {
-    const left = deadline - Date.now();
+  const read: ReadNvkey = async (nvkey) => {
+    const left = signal?.aborted ? 0 : deadline - Date.now();
     return left > 0 ? await race.readNvkey(nvkey, Math.min(1200, left)).catch(() => null) : null;
   };
-  const map = getPeqNvkeyMap(chipFamily);
-  const coefKey = (slot: PeqSlot) => map.customCoefBase + (slot - 1);
-
-  /** Where each slot is on the list. Null when the list itself did not come. */
-  let listed: Array<number | undefined> | null = null;
-  try {
-    const list = await read(parsePeqAudioPathSubsetKey(await read(map.audioPath), map.groupBase));
-    if (list) {
-      listed = PEQ_SLOTS.map((slot) => (list.length ? findPeqGroupIndex(list, coefKey(slot)) : undefined));
-    }
-  } catch {
-    // An incomplete list. The slots themselves may still answer.
-  }
+  const listed = await readSlotList(read, chipFamily);
 
   let soundsNotRead = listed === null;
   const customPeqSlots: CustomPeqSlotBackup[] = [];
   for (const slot of PEQ_SLOTS) {
     if (listed && listed[slot - 1] === undefined) continue;
-    const raw = await read(coefKey(slot));
+    const raw = await read(getPeqNvkeyMap(chipFamily).customCoefBase + slot - 1);
     // An empty record is an answer: the slot is on the list, but holds no sound.
     if (raw?.length === 0) continue;
     if (isValidAirohaPeqBlob(raw)) customPeqSlots.push({ slot, coefHex: bytesToHex(raw) });
@@ -468,6 +483,13 @@ export async function captureYfySettingsBackup(
   };
 }
 
+/**
+ * What the owner has to hear about after a restore: every item that is not back and can be
+ * missed. A setting the firmware does not have is named before the restore already.
+ */
+export const notRestored = (items: RestoreItem[]): RestoreItem[] =>
+  items.filter((item) => item.why && item.why.text.key !== "flash.restore.notOffered");
+
 /** Serialize a settings backup snapshot to formatted JSON. */
 export function serializeSettingsBackup(
   snapshot: SettingsBackupSnapshot,
@@ -481,7 +503,9 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    throw new FlashError("flash.backup.otherFile", {}, "not valid JSON");
+    // Every backup starts like this. One that breaks off later was not saved completely.
+    const begun = rawText.trimStart().startsWith("{");
+    throw new FlashError(begun ? "flash.backup.incomplete" : "flash.backup.otherFile", {}, "not valid JSON");
   }
 
   if (!isPlainObject(parsed)) {
@@ -717,6 +741,10 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
 
   const activeSlot = assertOptionalInt(parsed, "activeSlot", 1, 4) as PeqSlot | undefined;
   const soundCount = assertOptionalInt(parsed, "soundCount", 0, 15);
+  const { lostSlots } = parsed;
+  if (lostSlots !== undefined && !(Array.isArray(lostSlots) && lostSlots.every((slot) => PEQ_SLOTS.includes(slot)))) {
+    throw damaged("Invalid lostSlots in settings backup");
+  }
 
   return {
     format: SETTINGS_BACKUP_FORMAT,
@@ -746,6 +774,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
     ...(soundCount !== undefined ? { soundCount } : {}),
     ...(assertOptionalBool(parsed, "soundsNotRead") ? { soundsNotRead: true as const } : {}),
     ...(assertOptionalBool(parsed, "beforeUpdate") ? { beforeUpdate: true as const } : {}),
+    ...(lostSlots ? { lostSlots } : {}),
   };
 }
 
@@ -928,11 +957,13 @@ async function restoreSettings(
   const groupOfSlot = new Map<PeqSlot, number>();
   const wantsSlots = options.restoreCustomPeq !== false;
   const slots = wantsSlots ? (snapshot.customPeqSlots ?? []) : [];
+  const missingSlots: PeqSlot[] = [];
   let slotFailed = false;
   let firstUnbackedGroup = Infinity;
   if (slots.length > 0 && targetFamily !== snapshot.device.chipFamily) {
     const log = `Custom PEQ slots (chip mismatch: backup ${snapshot.device.chipFamily} vs device ${targetFamily})`;
     await run(named(log, "flash.setting.sounds"), async () => ({ skipped: "otherChip" }));
+    missingSlots.push(...slots.map((entry) => entry.slot));
   } else if (slots.length > 0) {
     const map = getPeqNvkeyMap(targetFamily);
     let missingRegistration = false;
@@ -953,7 +984,8 @@ async function restoreSettings(
       const coefs = hexToBytes(coefHex);
       if (!isValidAirohaPeqBlob(coefs)) throw damaged("Invalid Airoha PEQ coefficient header");
       const nvkey = map.customCoefBase + (slot - 1);
-      const existing = await race.readNvkey(nvkey, 1200).catch(() => null);
+      const readOwn = () => race.readNvkey(nvkey, 1200).catch(() => null);
+      let existing = await readOwn();
       const partner = await readPartner(nvkey);
       // An earlier save or restore may have reached one earbud only.
       const partnerDiffers = partner !== null && !bytesEqual(partner, coefs);
@@ -961,11 +993,14 @@ async function restoreSettings(
       missingRegistration = added;
       groupList = list;
 
-      const coefsDiffer = !bytesEqual(existing, coefs);
-      // On the list after an update, with another curve: the owner saved it since.
-      if (snapshot.beforeUpdate && !added && coefsDiffer && isValidAirohaPeqBlob(existing)) {
-        return { skipped: "slotUsed" };
+      // On the list after an update, so the owner may have saved another sound there since.
+      const mayBeNewer = snapshot.beforeUpdate && !added;
+      if (mayBeNewer && existing === null) {
+        existing = await readOwn();
+        if (existing === null) return { failed: "unconfirmed" };
       }
+      const coefsDiffer = !bytesEqual(existing, coefs);
+      if (mayBeNewer && coefsDiffer && isValidAirohaPeqBlob(existing)) return { skipped: "slotUsed" };
       if (!coefsDiffer && !added && !partnerDiffers) {
         groupOfSlot.set(slot, groupIndex);
         return "unchanged";
@@ -994,14 +1029,14 @@ async function restoreSettings(
     for (const entry of slots) {
       const name = named(`Custom EQ Slot ${entry.slot}`, "flash.setting.slot", { slot: entry.slot });
       // A later slot would take the missing one's place on the list.
-      if (missingRegistration) await run(name, async () => ({ skipped: "earlierSlot" }));
-      else {
-        await run(name, () => restoreSlot(entry));
-        if (!groupOfSlot.has(entry.slot)) slotFailed = true;
-      }
+      const back = missingRegistration
+        ? await run(name, async () => ({ skipped: "earlierSlot" }))
+        : await run(name, () => restoreSlot(entry));
+      if (!back) missingSlots.push(entry.slot);
     }
 
     // A manual save before retry can shift every backed-up group by one.
+    slotFailed = groupOfSlot.size < slots.length;
     if (groupList && !slotFailed) {
       for (const slot of PEQ_SLOTS) {
         if (slots.some((entry) => entry.slot === slot)) continue;
@@ -1118,6 +1153,7 @@ async function restoreSettings(
     settings,
     bluetoothNameRestored,
     items,
+    missingSlots,
     restored: logOf("restored"),
     unchanged: logOf("unchanged"),
     skipped: logOf("skipped"),

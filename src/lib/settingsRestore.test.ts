@@ -18,6 +18,7 @@ import {
   type PeqSlot,
   type SettingsBackupSnapshot,
 } from "./settingsBackup";
+import { saying } from "./testing/flashLines";
 import { DemoTransport } from "./transport";
 import { YfyDevice } from "./yfy";
 
@@ -147,6 +148,20 @@ describe("the backup before an update", () => {
   });
 });
 
+describe("cancelling while the sounds are read", () => {
+  it("stops at once, before any update command", async () => {
+    const pair = await connect();
+    const silent = vi.spyOn(pair.race, "readNvkey").mockImplementation(() => new Promise(() => {}));
+    const stop = new AbortController();
+    const capture = capturePreFlashSettings(pair, stop.signal);
+    stop.abort();
+    await expect(capture).rejects.toEqual(saying("flash.cancelledEarly"));
+    const asked = silent.mock.calls.length;
+    await expect(capturePreFlashSettings(pair, stop.signal)).rejects.toEqual(saying("flash.cancelledEarly"));
+    expect(silent.mock.calls.length).toBe(asked);
+  });
+});
+
 describe("putting saved sounds back after an update", () => {
   it("restores every slot on both earbuds and turns the right one on", async () => {
     const pair = await withSavedSounds(3);
@@ -216,6 +231,32 @@ describe("putting saved sounds back after an update", () => {
     delete backup.beforeUpdate;
     await restore(pair, backup);
     expect(buds.nvkeys.get(coefKey(1))).not.toEqual(newer);
+  });
+
+  it("never writes over a sound it could not read", async () => {
+    const pair = await withSavedSounds(1);
+    const { backup, buds, peq, race, update } = pair;
+    update();
+    await peq.saveCustomSlot(1, curve(-6));
+    const newer = buds.nvkeys.get(coefKey(1));
+    const read = race.readNvkey.bind(race);
+    let lost = 1;
+    const readNvkey = vi.spyOn(race, "readNvkey").mockImplementation((key, ms) =>
+      key === coefKey(1) && lost-- > 0 ? Promise.reject(new Error("Timeout")) : read(key, ms),
+    );
+    // One lost reply: asked again, and the newer sound stays.
+    expect(reasons(await restore(pair, backup))[0]).toEqual([
+      "flash.setting.slot",
+      "skipped",
+      "flash.restore.slotUsed",
+    ]);
+    // No reply at all: nothing is written there either.
+    lost = Infinity;
+    const silent = await restore(pair, backup);
+    expect(reasons(silent)[0]).toEqual(["flash.setting.slot", "failed", "flash.restore.unconfirmed"]);
+    expect(silent.missingSlots).toEqual([1]);
+    readNvkey.mockRestore();
+    expect(buds.nvkeys.get(coefKey(1))).toEqual(newer);
   });
 
   it("writes over a record the update left there, which is on no list", async () => {
@@ -317,6 +358,7 @@ describe("reading a backup file", () => {
 
   it.each([
     ["a photo", "GIF89a", "flash.backup.otherFile"],
+    ["a backup that was not saved completely", file().slice(0, 90), "flash.backup.incomplete"],
     ["another list", "[]", "flash.backup.otherFile"],
     ["another app's file", JSON.stringify({ format: "x" }), "flash.backup.otherFile"],
     ["other earbuds", file({ device: { chipset: "huilian" } }), "flash.backup.otherFamily"],
