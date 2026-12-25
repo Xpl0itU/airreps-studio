@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type MessageKey } from "../i18n";
-import { StudioError } from "../lib/say";
+import { StudioError, say } from "../lib/say";
 import { MESSAGES } from "../testing/messages";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import type { Session } from "../session";
@@ -42,6 +42,7 @@ const run = (patch: Partial<FlashRun> = {}): FlashRun => ({
   stopping: false,
   progress: { step: STEP.restart, percent: 100 },
   samples: [],
+  timeLeft: { minutes: null, higherSince: null },
   restartedAt: 0,
   result: RESULT,
   failure: null,
@@ -251,14 +252,21 @@ describe("while firmware is written", () => {
   });
 
   it("keeps the numbers that count out of the hands of a page translator", () => {
-    const counting = /^\d+%?$/;
+    const counting = /\d/;
     const loose = (html: string) =>
       html
         .replace(/<(\w+)[^>]*translate="no"[^>]*>.*?<\/\1>/g, "")
+        // Changes with every tenth percent only.
+        .replace(/<p[^>]*role="status".*?<\/p>/g, "")
+        .replaceAll(run().build.name, "")
         .split(/<[^>]*>/)
         .filter((text) => counting.test(text));
-    const html = writing();
-    expect(html).toMatch(/translate="no"[^>]*>41</);
+    const html = writing({
+      timeLeft: { minutes: 3, higherSince: null },
+      progress: { step: STEP.copy, percent: 41.6, bud: 2, report: say("flash.clear.both", { done: 9, total: 395 }) },
+    });
+    for (const n of [41, 3, 9, 395]) expect(html).toMatch(new RegExp(`translate="no"[^>]*>${n}<`));
+    expect(html.replace(/<[^>]*>/g, "")).toContain("Making room on both earbuds (9 of 395)…");
     expect(loose(html)).toEqual([]);
     vi.useFakeTimers({ now: 1_000 });
     const restarting = restart("en", run({ restartedAt: 1_000 }));
@@ -272,16 +280,13 @@ describe("while firmware is written", () => {
   });
 
   it("says which earbud it is and counts only that one, where each needs an update of its own", () => {
-    const samples = [
-      { at: Date.now() - 25_000, done: 0 },
-      { at: Date.now(), done: 90 },
-    ];
+    const timeLeft = { minutes: 0, higherSince: null };
     const huilian = (otherSideDone?: "left") =>
       writing({
         family: "huilian",
         device: { ...PAIR, units: "one-by-one" },
         progress: { step: STEP.copy, percent: 80, side: otherSideDone ? "right" : "left", done: 90, total: 100 },
-        samples,
+        timeLeft,
         otherSideDone,
       });
     expect(huilian()).toContain("Earbud 1 of 2");
@@ -290,7 +295,7 @@ describe("while firmware is written", () => {
     // One percentage on the page: the picture does not add another one.
     expect(huilian().match(/\d+%</g)).toBeNull();
     // A pair in one go: the time is for both.
-    const pair = writing({ progress: { step: STEP.copy, percent: 90, bud: 2, done: 90, total: 100 }, samples });
+    const pair = writing({ progress: { step: STEP.copy, percent: 90, bud: 2, done: 90, total: 100 }, timeLeft });
     expect(pair).toContain(MESSAGES.en["fw.install.lessThanMinute"]);
     expect(pair).not.toMatch(/Earbud \d of 2/);
   });

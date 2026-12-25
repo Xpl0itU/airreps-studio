@@ -1,13 +1,13 @@
 import { Check, MonitorSmartphone, PackageOpen, TriangleAlert, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CountingText } from "../components/CountingText";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { textOf, type Said } from "../lib/say";
 import { useTechNames } from "../techNames";
 import { cx } from "../util";
 import { EarbudFill } from "./EarbudFill";
-import { STEP, stopRun, unitsLeft, type FlashRun, type Step } from "./run";
-import { minutesLeft } from "./timeLeft";
+import { STEP, stopRun, type FlashRun, type Step } from "./run";
 
 const STEPS: { step: Step; label: MessageKey }[] = [
   { step: STEP.check, label: "fw.step.check" },
@@ -73,7 +73,7 @@ function earbudNumber({ device, progress: { side }, otherSideDone }: FlashRun): 
 }
 
 function timeText(run: FlashRun): { key: MessageKey; params: { n: number } } | null {
-  const n = minutesLeft(run.samples, unitsLeft(run), Date.now());
+  const n = run.timeLeft.minutes;
   if (n === null) return null;
   const words = TIME_LEFT[earbudNumber(run) ? "earbud" : "whole"];
   return { key: words[Math.min(n, 2)], params: { n } };
@@ -129,8 +129,9 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
   useTitlePercent(`${percent}% · ${title}`);
   const time = timeText(run);
   const which = earbudNumber(run);
+  const text = (report as Partial<Said> | undefined)?.text;
   // What an engine says without a translation is for the log.
-  const says = (report as Partial<Said> | undefined)?.text || (tech && report) ? textOf(t, report) : null;
+  const says = text ? <CountingText text={text} /> : tech && report ? textOf(t, report) : null;
   const headset = run.device.units === "headset";
   return (
     <div className="grid gap-6">
@@ -146,7 +147,7 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
           {percent}
           <span className="ms-1 text-[28px] tracking-normal text-ink-3">%</span>
         </p>
-        <p className="mt-3 min-h-[1.5em] text-[15px] text-ink-2">{time && t(time.key, time.params)}</p>
+        <p className="mt-3 min-h-[1.5em] text-[15px] text-ink-2">{time && <CountingText text={time} />}</p>
         {says && <p className="mt-1 min-h-[2.8em] text-[13px] leading-snug text-ink-3">{says}</p>}
       </div>
       <div className="grid gap-4">

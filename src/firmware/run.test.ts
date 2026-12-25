@@ -18,7 +18,7 @@ import {
   unitsLeft,
   type RunStart,
 } from "./run";
-import { addSample, minutesLeft, type RateSample } from "./timeLeft";
+import { addSample, holdMinutes, minutesLeft, type RateSample, type TimeLeft } from "./timeLeft";
 import { demoProfileAfter } from "./useReconnect";
 
 const start = (patch: Partial<RunStart> = {}): RunStart => ({
@@ -218,6 +218,16 @@ describe("time left", () => {
     for (let s = 61; s <= 95; s++) samples = addSample(samples, { at: s * 1000, done: 600 + (s - 60) });
     expect(samples[0].at).toBeGreaterThanOrEqual(60_000);
     expect(minutesLeft(samples, 120, 95_000)).toBe(2);
+  });
+
+  it("stays the same while the guess goes up and down around a whole minute", () => {
+    let shown: TimeLeft = { minutes: null, higherSince: null };
+    const show = (guesses: Array<number | null>, from: number) =>
+      guesses.map((guess, i) => (shown = holdMinutes(shown, guess, from + i * 5_000)).minutes);
+    expect(show([2, 3, 2, 3, 3, 2, 3], 0)).toEqual([2, 2, 2, 2, 2, 2, 2]);
+    // It really takes longer now. Less is good news and is shown at once.
+    expect(show([3, 4, 4, 4, 4], 35_000)).toEqual([2, 2, 4, 4, 4]);
+    expect(show([1, null, 5], 200_000)).toEqual([1, null, 5]);
   });
 
   it("starts over with the next earbud", () => {
