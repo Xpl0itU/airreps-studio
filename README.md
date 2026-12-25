@@ -82,6 +82,7 @@ Paste these when somebody asks. They work before anything is connected; a goal o
 | `/?goal=pair` | "My iPhone won't pair with them" |
 | `/?goal=sound`, `/?goal=taps`, `/?goal=update` | Sound, touch controls or firmware, after connecting |
 | `/?goal=broken` | "Something is wrong", with the guided check |
+| `/?section=connect` | "Can't find your earbuds?" on the start page, already open |
 | `/?tab=help&section=iphone` | "Will my earbuds work with iOS 26 and 27?" Add `&for=152.6.23.41` to answer for one firmware number |
 | `/?tab=help&section=which` | "Which AirReps do I have?" from a firmware number |
 | `/?tab=help` | The ten most asked questions. Each answer has its own link |

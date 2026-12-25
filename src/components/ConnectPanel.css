@@ -243,6 +243,30 @@
   }
 }
 
+.studio-tone-coral {
+  background: rgb(236 100 93 / 0.14);
+  color: #ff9a91;
+  border: 1px solid rgb(236 100 93 / 0.24);
+}
+
+.studio-tone-teal {
+  background: rgb(92 169 190 / 0.14);
+  color: #8fd2e3;
+  border: 1px solid rgb(92 169 190 / 0.24);
+}
+
+.studio-tone-hl {
+  background: rgb(78 161 255 / 0.14);
+  color: #8cc2ff;
+  border: 1px solid rgb(78 161 255 / 0.24);
+}
+
+.studio-tone-tb {
+  background: rgb(245 185 66 / 0.14);
+  color: #f8cd73;
+  border: 1px solid rgb(245 185 66 / 0.24);
+}
+
 /* Before you connect strip */
 .studio-setup {
   position: relative;
@@ -608,9 +632,20 @@
 
 /* Phones: full-width thumb-reach actions and a smaller hero render. */
 @media (max-width: 639px) {
+  /* What people come for belongs on the first screen. The picture closes the page instead. */
+  .studio-start {
+    display: flex;
+    flex-direction: column;
+  }
   .studio-stage {
-    padding: 14px 0 22px;
-    gap: 18px;
+    display: contents;
+  }
+  .studio-product {
+    order: 1;
+    margin-top: 28px;
+  }
+  .studio-copy {
+    padding: 14px 0 28px;
   }
   .studio-chip-pill {
     padding: 5px 12px 5px 10px;

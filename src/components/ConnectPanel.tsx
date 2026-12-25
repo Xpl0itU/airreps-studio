@@ -25,6 +25,7 @@ import {
 } from "./ConnectHelp";
 import { IosConnectChecklist } from "./IosConnectChecklist";
 import { GoalNote } from "../help/GoalNote";
+import { useGoal } from "../help/goals";
 import { StartGoals } from "../help/StartGoals";
 import "./ConnectPanel.css";
 
@@ -81,6 +82,7 @@ export function ConnectPanel() {
     setTab,
   } = useSession();
   const { t } = useI18n();
+  const { goal } = useGoal();
   const isIos = isIosHost();
   const busy = connecting !== null;
   const preferBridge = isMacOs && bridgeDetected !== null;
@@ -268,7 +270,7 @@ export function ConnectPanel() {
                   {t("connect.iosBluefyBody")}
                 </p>
                 <CopyableValue
-                  value={STUDIO_URL}
+                  value={goal ? `${STUDIO_URL}/?goal=${goal}` : STUDIO_URL}
                   copyLabel={t("connect.iosCopyLink")}
                   copiedLabel={t("connect.copiedCmd")}
                 />
@@ -344,7 +346,8 @@ export function ConnectPanel() {
       <section className="studio-setup" aria-labelledby="setup-heading">
         <div className="studio-setup-head">
           <h2 id="setup-heading">{t("connect.beforeYouConnect")}</h2>
-          <details>
+          {/* `?section=connect` opens it. Without Bluetooth, the way to Bluefy above is the answer. */}
+          <details id={iosNoBluetooth ? undefined : "connect-help"} className="scroll-mt-32">
             <summary>
               <CircleHelp size={15} /> {t("connect.cantFindBuds")}{" "}
               <ChevronDown size={14} />
