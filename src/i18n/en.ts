@@ -611,6 +611,12 @@ export const EN = {
   "identity.nameHelpChars": "Up to {max} characters.",
   "identity.renameFailed": "The name was not saved",
   "identity.renameRefused": "The earbuds did not accept the new name.",
+  "identity.nameKept":
+    "The earbuds said yes, but still have the old name. On some models the name is built into the firmware, and settings can’t change it.",
+  "identity.nameHalf":
+    "Only one earbud took the new name. Check that both are connected, then save it again.",
+  "identity.nameNeedsBoth": "Both earbuds have to be connected, because each of them stores the name.",
+  "identity.nameUnread": "The earbuds did not say which name they have now, so nothing was changed. Try again.",
   "identity.hrReadbackDiffTitle": "The earbuds kept a different name",
   "identity.hrReadbackDiffBody": "They are now called “{name}”.",
   "identity.driftNotice": "The last update changed the name or serial number",

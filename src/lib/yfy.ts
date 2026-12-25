@@ -6,6 +6,7 @@
  * YFY 0x2100/0x0A settings-array response so non-YFY Airoha devices are never touched.
  */
 
+import { StudioError } from "./say";
 import {
   type PeerDestination,
   RACE_CMD,
@@ -1658,12 +1659,12 @@ export class YfyDevice {
     }
     if (!peer) {
       if (!this.isSingleUnitHeadset) {
-        throw new Error("Both earbuds must be connected to verify the name.");
+        throw new StudioError("identity.nameNeedsBoth");
       }
       const records: Array<{ key: number; agent: string | null; partner: null }> = [];
       for (const key of NAME_KEYS) {
         const agent = await this.race.readNvkey(key);
-        if (!agent) throw new Error("Incomplete name response from the headset.");
+        if (!agent) throw new StudioError("identity.nameUnread");
         if (!agent.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
         records.push({ key, agent: decodeName(agent), partner: null });
       }
@@ -1673,7 +1674,7 @@ export class YfyDevice {
     for (const key of NAME_KEYS) {
       const agent = await this.race.readNvkey(key);
       const partner = await this.race.readPeerNvkey(key, peer);
-      if (!agent || !partner) throw new Error("Incomplete name response from the earbuds.");
+      if (!agent || !partner) throw new StudioError("identity.nameUnread");
       if (!agent.length && !partner.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
       records.push({ key, agent: decodeName(agent), partner: decodeName(partner) });
     }
@@ -1691,27 +1692,28 @@ export class YfyDevice {
     // The factory fields hold the raw UTF-8 bytes without a trailing NUL.
     for (const { key, agent, partner } of records) {
       if (agent !== clean && !(await this.race.writeNvkey(key, bytes))) {
-        throw new Error("Primary earbud rejected the name.");
+        throw new StudioError("identity.renameRefused");
       }
       if (peer && partner !== clean) {
         await this.race.relayFrame(buildWriteNvkeyFrame(key, bytes), peer, RACE_CMD.NVKEY_WRITE);
       }
     }
-    if (!peer) {
-      // Single-unit headset: verify its own copy only.
+    // Some firmware answers "written" and keeps the name that is built into it (seen on an S235).
+    const wrong = async () => {
+      const keptOld = { agent: false, partner: false };
       for (const { key } of records) {
-        if (decodeName(await this.race.readNvkey(key)) !== clean) {
-          throw new Error(`Name verification failed on the headset (0x${key.toString(16)}).`);
-        }
+        if (decodeName(await this.race.readNvkey(key)) !== clean) keptOld.agent = true;
+        if (peer && decodeName(await this.race.readPeerNvkey(key, peer)) !== clean) keptOld.partner = true;
       }
-      return true;
+      return keptOld;
+    };
+    let kept = await wrong();
+    if (kept.agent || kept.partner) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      kept = await wrong();
     }
-    for (const { key } of records) {
-      const agent = decodeName(await this.race.readNvkey(key));
-      const partner = decodeName(await this.race.readPeerNvkey(key, peer));
-      if (agent !== clean || partner !== clean) {
-        throw new Error(`Name verification failed on the ${agent !== clean ? "primary" : "partner"} earbud (0x${key.toString(16)}).`);
-      }
+    if (kept.agent || kept.partner) {
+      throw new StudioError(peer && kept.agent !== kept.partner ? "identity.nameHalf" : "identity.nameKept");
     }
     return true;
   }

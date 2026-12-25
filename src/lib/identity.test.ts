@@ -49,7 +49,19 @@ describe("TB identity read-back", () => {
     const relay = race.relayFrame.bind(race);
     vi.spyOn(race, "relayFrame").mockImplementation(async (...args) =>
       args[2] === RACE_CMD.NVKEY_WRITE ? null : relay(...args));
-    await expect(dev.setBluetoothName("New name")).rejects.toThrow("partner");
+    await expect(dev.setBluetoothName("New name")).rejects.toThrow("Only one earbud");
+    await race.close();
+  });
+
+  it("says so when the earbuds answer yes and keep the old name", async () => {
+    // An S235: every write was acknowledged, and both earbuds still read back the old name.
+    const { dev, race } = setup();
+    await dev.handshakeAndRead();
+    const relay = race.relayFrame.bind(race);
+    vi.spyOn(race, "relayFrame").mockImplementation(async (...args) =>
+      args[2] === RACE_CMD.NVKEY_WRITE ? null : relay(...args));
+    vi.spyOn(race, "writeNvkey").mockResolvedValue(true);
+    await expect(dev.setBluetoothName("New name")).rejects.toThrow("still have the old name");
     await race.close();
   });
 
