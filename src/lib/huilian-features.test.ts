@@ -12,13 +12,11 @@ import {
   decodeHuilianBatteryPayload,
   decodeHuilianHearing,
   encodeHuilianHearing,
-  getHuilianLongPressOptions,
   hearingGains,
   hearingSliders,
   huilianCustomEqSendState,
   huilianFlashSaveState,
   huilianCustomEqSupport,
-  huilianProductTypeName,
   isHuilianTimeout,
   parseSleqBuffer,
   type HuilianEvent,
@@ -473,7 +471,7 @@ describe("Huilian (StarFun) extended features", () => {
     await c.close();
   }, 15_000);
 
-  it("validates UTF-8 byte length on rename and provides context-aware StarFun labels", async () => {
+  it("refuses a name of more than 32 UTF-8 bytes", async () => {
     const t = new HuilianDemoTransport();
     const c = new HuilianClient(t);
     await c.handshakeAndRead();
@@ -484,18 +482,6 @@ describe("Huilian (StarFun) extended features", () => {
     ).rejects.toThrow(/32 UTF-8 bytes/i);
 
     await c.setBluetoothName("Towy Pods 3");
-    expect(huilianProductTypeName("03")).toBe("AirPods Pro (TWS Pro)");
-    expect(huilianProductTypeName("02")).toBe("AirPods 2 (TWS Gen 2)");
-    expect(huilianProductTypeName("04")).toBe("AirPods 3 (TWS Gen 3)");
-
-    const optsFull = getHuilianLongPressOptions(true, true);
-    expect(optsFull[1].label).toContain("Adaptive");
-    expect(optsFull[2].label).toContain("Spatial Audio");
-
-    const optsBasic = getHuilianLongPressOptions(false, false);
-    expect(optsBasic[1].label).not.toContain("Adaptive");
-    expect(optsBasic[2].label).toBe("Low Latency Mode");
-
     await c.close();
   });
 

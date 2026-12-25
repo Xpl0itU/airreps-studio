@@ -1400,14 +1400,6 @@ export class YfyDevice {
     return this.setSetting(id, clamped);
   }
 
-  async resetPressSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setPressSensitivity("L", PRESS_SENSITIVITY_DEFAULT);
-      return this.setPressSensitivity("R", PRESS_SENSITIVITY_DEFAULT);
-    }
-    return this.setPressSensitivity(side, PRESS_SENSITIVITY_DEFAULT);
-  }
-
   /** Setting 31 (L) / 32 (R): In-Ear Detection sensitivity (0–100%, FlyCC default reset 40%). */
   async setInEarSensitivity(side: "L" | "R", percent: number): Promise<YfySettings> {
     const clamped = Math.max(0, Math.min(100, Math.round(percent)));
@@ -1416,14 +1408,6 @@ export class YfyDevice {
         ? YFY_SETTING_ID.IN_EAR_SENSITIVITY_L
         : YFY_SETTING_ID.IN_EAR_SENSITIVITY_R;
     return this.setSetting(id, clamped);
-  }
-
-  async resetInEarSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setInEarSensitivity("L", IN_EAR_SENSITIVITY_DEFAULT);
-      return this.setInEarSensitivity("R", IN_EAR_SENSITIVITY_DEFAULT);
-    }
-    return this.setInEarSensitivity(side, IN_EAR_SENSITIVITY_DEFAULT);
   }
 
   /** Setting 26 (Call Control): 0 = Press Once (Click), 1 = Press Twice (Double click). */

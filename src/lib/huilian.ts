@@ -126,22 +126,6 @@ export function decodeHuilianBatteryPayload(
   };
 }
 
-/** Human-readable product type label for `C0 08` (`BtBusinessManager.java:584-634`). */
-export function huilianProductTypeName(code: string): string {
-  switch (code.toUpperCase()) {
-    case "02":
-      return "AirPods 2 (TWS Gen 2)";
-    case "03":
-      return "AirPods Pro (TWS Pro)";
-    case "04":
-      return "AirPods 3 (TWS Gen 3)";
-    case "0A":
-      return "YP3";
-    default:
-      return code ? `Type 0x${code.toUpperCase()}` : "Unknown";
-  }
-}
-
 /** `null`: the earbuds have not said. Never replaced by a default that would look like a reading. */
 export interface HuilianSettings {
   popupEnabled: boolean | null;
@@ -182,34 +166,6 @@ const SETTING_READS = [
   "C050", "C052", "C055", "C056", "C057", "C058", "C059",
   "C05A", "C05B", "C05C", "C05D", "C075", "C076", "C077",
 ];
-
-export const HUILIAN_LONG_PRESS_OPTIONS = [
-  { code: "01", label: "Voice Assistant" },
-  { code: "02", label: "Noise Control" },
-  { code: "03", label: "Spatial Audio / Low Latency" },
-] as const;
-
-/** Context-aware long-press labels matching StarFun's 4 device-capability arrays (`HomeActivity2.java:3084-3177`). */
-export function getHuilianLongPressOptions(
-  supportsAdaptive: boolean,
-  supportsSpatial: boolean,
-): Array<{ code: "01" | "02" | "03"; label: string }> {
-  return [
-    { code: "01", label: "Voice Assistant" },
-    {
-      code: "02",
-      label: supportsAdaptive
-        ? "Noise Control (Wind / Transparency / Adaptive / ANC)"
-        : "Noise Control (Wind / ANC / Transparency)",
-    },
-    {
-      code: "03",
-      label: supportsSpatial
-        ? "Spatial Audio (Off / Head Tracked / Fixed / Low Latency)"
-        : "Low Latency Mode",
-    },
-  ];
-}
 
 export const HUILIAN_AUDIO_PRESETS = [
   { code: 1, label: "Near Field Surround" },
