@@ -420,11 +420,12 @@ describe("a lost connection", () => {
   });
 
   it("brings people back to where they were reading", async () => {
-    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android" }) });
+    const { page, errors, close } = await openStudio({ ...PHONE, height: 560, ...withBluetooth({ device: "android" }) });
     await press(page, "Connect earbuds");
     await connected(page);
-    await page.locator(".mobile-tabbar button", { hasText: "Controls" }).click();
-    await page.locator("#panel-controls h2, #panel-controls h3").first().waitFor();
+    await open(page, "Controls");
+    await page.getByRole("button", { name: /Listening and wearing/ }).click();
+    await page.locator("#panel-controls .setting-item").first().waitFor();
     await page.evaluate(() => window.scrollTo(0, 400));
     const place = await page.evaluate(() => window.scrollY);
     expect(place).toBeGreaterThan(100);
