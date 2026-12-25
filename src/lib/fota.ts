@@ -146,13 +146,9 @@ export function extractProjectCode(version: string | null | undefined): string |
   if (dotted) {
     const [, major, , projNum] = dotted;
     if (projNum === "1") return "F01";
-    if (
-      major === "152" ||
-      projNum === "20" ||
-      projNum === "22" ||
-      projNum === "230" ||
-      (projNum === "25" && (major === "31" || major === "310"))
-    ) {
+    // The number alone does not tell: 152.6.230.x is an AirPods Max (H230), 130.6.230.x are
+    // small earbuds (S230), and a Max package would destroy them.
+    if (major === "152" || (projNum === "25" && (major === "31" || major === "310"))) {
       return `H${projNum}`;
     }
     return `S${projNum}`;

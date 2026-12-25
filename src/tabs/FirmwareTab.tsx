@@ -295,7 +295,17 @@ export function MaxOverrideCard({
 }) {
   const { t } = useI18n();
   const passed = Boolean(verdict?.ok);
+  const failed = Boolean(error || (verdict && !verdict.ok));
+  // Real headsets confirmed this one, so a passed check is the go-ahead. The official file for a
+  // version its maker left out still waits for a look at the report.
   const modified = target.variant === "ios27-byte";
+  const reportHint: MessageKey | null = !modified
+    ? "firmware.maxOverrideReportHint"
+    : passed
+      ? "firmware.maxCandidatePassedHint"
+      : failed
+        ? "firmware.maxCandidateFailedHint"
+        : null;
   const titleKey = modified ? "firmware.maxCandidateTitle" : "firmware.maxOverrideTitle";
   return (
     <section
@@ -338,7 +348,7 @@ export function MaxOverrideCard({
           >
             {checking ? t("firmware.maxOverrideChecking") : t("firmware.maxOverrideRunCheck")}
           </Button>
-          {(verdict || error) && (
+          {(modified ? failed : verdict || error) && (
             <Button
               size="sm"
               variant="ghost"
@@ -387,7 +397,7 @@ export function MaxOverrideCard({
             </ul>
           </>
         )}
-        <p className="mt-2 leading-relaxed text-ink-3">{t("firmware.maxOverrideReportHint")}</p>
+        {reportHint && <p className="mt-2 leading-relaxed text-ink-3">{t(reportHint)}</p>}
       </div>
 
       <div className="mt-3 border-t border-line pt-3">

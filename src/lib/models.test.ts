@@ -320,9 +320,9 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 45)).length - 1;
-      // ULTRA v1.8.0 on S865 and S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(7);
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
+      // ULTRA v1.8.0 on S865, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
@@ -338,8 +338,8 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // One owner runs this one on two pairs (#76).
-  const ONE_REAL = "s705-705.59-ultra-v180t1-tester";
+  // Test 1 runs on one owner's two pairs, Test 2 on the earbuds of two owners (#76).
+  const ONE_REAL = ["s705-705.59-ultra-v180t1-tester", "s705-705.59-ultra-v180t2-tester"];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the eleven builds for testers, each marked with what is known", () => {
@@ -363,7 +363,7 @@ describe("tester builds", () => {
       expect(f.advisories?.[0], f.id).toBe(
         f.id === FEW_REAL
           ? "testerBuildMaxFew"
-          : f.id === ONE_REAL
+          : ONE_REAL.includes(f.id)
             ? "testerBuildOne"
             : max
               ? "testerBuildMax"
@@ -374,7 +374,7 @@ describe("tester builds", () => {
         f.id.startsWith("s865-")
           ? ".v1.8T3"
           : f.id.startsWith("s705-")
-            ? f.id === ONE_REAL
+            ? f.id === "s705-705.59-ultra-v180t1-tester"
               ? ".v1.8T1"
               : ".v1.8T2"
             : ".TST1",
@@ -563,7 +563,7 @@ describe("tester builds", () => {
           ? "firmware.testerAckMaxFew"
           : f.targetProject === "H20"
             ? "firmware.testerAckMax"
-            : f.id === ONE_REAL
+            : ONE_REAL.includes(f.id)
               ? "firmware.testerAckOne"
               : "firmware.testerAck",
       );
@@ -924,7 +924,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     const text = catalogText("s705-705.59-ultra-v180t2-tester");
-    expect(text).toMatch(/only make them quieter, never louder/);
+    // Tried on a real Apple TV 4K (3rd generation), 2026-12-25: still at full volume.
+    expect(text).toMatch(/Apple TV does not work yet/);
     expect(text).toMatch(/Stop and go back if/);
   });
 

@@ -1598,7 +1598,7 @@ const EN = {
   "firmware.advisoryTester":
     "Experimental: nobody has run this build on real earbuds yet, it has only been checked offline. Help us test it.",
   "firmware.advisoryTesterOne":
-    "Experimental: only one owner has reported on real earbuds so far. The notes say what they found. Help us confirm it.",
+    "Experimental: only one or two owners have reported on real earbuds so far. The notes say what they found. Help us confirm it.",
   "firmware.advisoryTesterMax":
     "Experimental: nobody has run this build on a real headset yet, it has only been checked offline. A Max can’t be recovered from a failed flash, so only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
@@ -1684,7 +1684,7 @@ const EN = {
   "firmware.testerAck":
     "I understand this is an experimental build that nobody has tried on real earbuds, and I want to test it.",
   "firmware.testerAckOne":
-    "I understand this is an experimental build that only one real pair runs so far, and I want to test it.",
+    "I understand this is an experimental build that only a few real pairs run so far, and I want to test it.",
   "firmware.testerAckMax":
     "I understand this is an experimental build that nobody has tried on a real headset, that a Max can’t be recovered from a failed flash, and I want to test it.",
   "firmware.testerAckMaxFew":
@@ -1826,6 +1826,10 @@ const EN = {
   "firmware.maxOverrideSendReport": "Send layout report",
   "firmware.maxOverrideReportHint":
     "Send the report first and give us its ID (AR-…) before you flash. The report includes this check, with no serial numbers or Bluetooth addresses.",
+  "firmware.maxCandidatePassedHint":
+    "Your headset fits this update. You don't need to send a report or wait for an answer. Go on with step 2.",
+  "firmware.maxCandidateFailedHint":
+    "Don't install this update. Send the report, so we can see what is different. It has no serial numbers or Bluetooth addresses.",
   "firmware.maxOverrideStep2": "2. Confirm",
   "firmware.maxOverrideOptIn":
     "The vendor didn't list my version ({current}) for this update. I understand this is a tester build, and that a Max can't be recovered from a failed flash.",
@@ -3737,7 +3741,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTester":
     "实验版：尚未有人在真机上运行过，只做过离线检查。欢迎帮忙测试。",
   "firmware.advisoryTesterOne":
-    "实验版：目前只有一位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
+    "实验版：目前只有一两位用户反馈过真实耳机上的使用情况，具体发现见说明。欢迎帮助我们确认。",
   "firmware.advisoryTesterMax":
     "实验版：尚未有人在真机上运行过，只做过离线检查。Max 一旦刷机失败将无法恢复，请仅在能承担风险时测试。",
   "firmware.advisoryTesterMaxFew":
@@ -3816,7 +3820,7 @@ const ZH: Record<MessageKey, string> = {
   "firmware.ackText":
     "我已了解刷入固件（尤其是社区改包）存在一定风险。刷机完成前我会保持双耳在仓外且不关闭此页面。",
   "firmware.testerAck": "我了解这是尚未在真机上测试过的实验版，愿意作为测试者刷入。",
-  "firmware.testerAckOne": "我了解这是目前只有一副真实耳机在使用的实验版，愿意作为测试者刷入。",
+  "firmware.testerAckOne": "我了解这是目前只有几副真实耳机在使用的实验版，愿意作为测试者刷入。",
   "firmware.testerAckMax":
     "我了解这是尚未在真机上测试过的实验版，且 Max 刷机失败后无法恢复，愿意作为测试者刷入。",
   "firmware.testerAckMaxFew":
@@ -3946,6 +3950,10 @@ const ZH: Record<MessageKey, string> = {
   "firmware.maxOverrideSendReport": "发送布局报告",
   "firmware.maxOverrideReportHint":
     "刷写前请先发送报告，并把报告编号（AR-…）告诉我们。报告包含这次检查的结果，不含序列号或蓝牙地址。",
+  "firmware.maxCandidatePassedHint":
+    "您的头戴耳机适用此更新。无需发送报告，也无需等待答复。请继续第 2 步。",
+  "firmware.maxCandidateFailedHint":
+    "请不要安装此更新。请发送报告，方便我们查看哪里不同。报告不含序列号或蓝牙地址。",
   "firmware.maxOverrideStep2": "2. 确认",
   "firmware.maxOverrideOptIn":
     "厂商没有把我的版本（{current}）列入这次更新。我明白这是测试版本，并且 Max 刷写失败后无法恢复。",
