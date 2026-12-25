@@ -42,7 +42,7 @@ export function Button({
   loading,
   children,
   className,
-  disabled,
+  onClick,
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: BtnVariant;
@@ -55,8 +55,11 @@ export function Button({
     <button
       type="button"
       className={cx("btn", `btn-${variant}`, size && `btn-${size}`, className)}
-      disabled={disabled || loading}
       aria-busy={loading || undefined}
+      // Not `disabled` while it works: that would throw the keyboard focus away.
+      aria-disabled={loading || undefined}
+      // `preventDefault` also holds back the form that Enter in a text field would send.
+      onClick={loading ? (e) => e.preventDefault() : onClick}
       {...rest}
     >
       {loading ? (
