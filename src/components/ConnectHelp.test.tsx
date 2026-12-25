@@ -226,7 +226,7 @@ describe("connect failure guidance", () => {
         detail: "Web Bluetooth API globally disabled.",
       },
     );
-    expect(html).toContain("Brave has Web Bluetooth switched off");
+    expect(html).toContain("Brave has Web Bluetooth turned off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("Copy address");
     expect(html).toContain("“Connect earbuds” works in Brave as it is");
@@ -234,14 +234,14 @@ describe("connect failure guidance", () => {
 
   it("warns Brave on Android before the first click, where Bluetooth is the only way in", () => {
     const html = renderPanel(NAV.androidBrave);
-    expect(html).toContain("Brave has Web Bluetooth switched off");
+    expect(html).toContain("Brave has Web Bluetooth turned off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("open Studio in Chrome or Edge");
 
     // Desktop Brave connects over Web Serial as it is: no notice.
     expect(
       renderPanel({ ...NAV.windows, brave: { isBrave: async () => true } }),
-    ).not.toContain("Brave has Web Bluetooth switched off");
+    ).not.toContain("Brave has Web Bluetooth turned off");
     expect(renderPanel(NAV.windows)).not.toContain("brave://");
   });
 
