@@ -5,11 +5,10 @@ import {
   type ChipsetFamily,
 } from "./lib/models";
 import { resolveBluetrumAppleModel } from "./lib/bluetrum";
-import type { HuilianDeviceInfo } from "./lib/huilian";
+import { normalizeHuilianProductMode, type HuilianDeviceInfo } from "./lib/huilian";
 import { hrIcForChipCode, hrProfileFamily, type HrDeviceInfo } from "./lib/hr";
 import type { Chipset, Session } from "./session";
 import { resolveModel } from "./util";
-import { normalizeHuilianProductMode } from "./lib/huilian";
 
 /** Chipset-agnostic snapshot of the connected earbuds, used by hero, QC card and tabs. */
 export interface DeviceView {
