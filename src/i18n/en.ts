@@ -121,19 +121,6 @@ export const EN = {
   "connect.retryBridge": "Retry macOS Bridge",
   "connect.chooseBridgeAria": "Select earbuds from macOS Bridge",
   "connect.chooseBridgeTitle": "Choose earbuds from macOS Bridge",
-  "connect.pillarsAria": "Key capabilities",
-  "connect.pillar1Title": "Firmware & iOS Popup",
-  "connect.pillar1Body":
-    "Flash community builds like Ultra, restore the native iOS popup, and keep both buds in sync.",
-  "connect.pillar2Title": "10-Band Parametric EQ",
-  "connect.pillar2Body":
-    "Sculpt sound live with a real-time curve, curated presets, shareable codes, and Huilian profiles.",
-  "connect.pillar3Title": "ANC, Spatial & Gestures",
-  "connect.pillar3Body":
-    "Tune noise control, wind filters, hearing assistance, head tracking, press timing, and call nods.",
-  "connect.pillar4Title": "Identity & Live Battery",
-  "connect.pillar4Body":
-    "Verify chipset and firmware, repair Bluetooth names on both buds, track charge, and export QC cards.",
   "connect.beforeYouConnect": "Before you connect",
   "connect.cantFindBuds": "Can’t find your earbuds?",
   "connect.helpBody":

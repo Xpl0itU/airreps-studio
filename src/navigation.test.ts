@@ -6,6 +6,7 @@ describe("places in the address bar", () => {
     expect(readPlace("?tab=eq")).toEqual({ tab: "eq", section: null });
     expect(readPlace("?demo=tb&tab=controls&section=touch")).toEqual({ tab: "controls", section: "touch" });
     expect(readPlace("?tab=lab")).toEqual({ tab: "lab", section: null });
+    expect(readPlace("?section=connect")).toEqual({ tab: "home", section: "connect" });
   });
 
   it("ignores places that don't exist", () => {
@@ -20,5 +21,6 @@ describe("places in the address bar", () => {
     expect(search).toBe("?demo&tab=controls&section=noise");
     expect(readPlace(search)).toEqual(place);
     expect(placeSearch({ tab: "home", section: null }, "?tab=eq&section=x")).toBe("");
+    expect(placeSearch({ tab: "home", section: "connect" }, "?tab=help")).toBe("?section=connect");
   });
 });
