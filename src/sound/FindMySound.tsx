@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FileAudio, Pause, Play } from "lucide-react";
+import { FileAudio, Pause, Play, Undo2 } from "lucide-react";
 import { MiniCurve } from "../components/EqGraph";
 import { Button, ProgressBar, Segmented, type SegOption } from "../components/ui";
 import { useI18n } from "../i18n";
@@ -33,6 +33,10 @@ type Phase = "setup" | "rounds" | "result";
 
 const FLAT = createDefaultBands();
 
+/** So long the answers rest after each one: the second tap of a double tap is not an answer. */
+const REST_MS = 500;
+const NOTHING_HEARD: Record<AbSide, boolean> = { a: false, b: false };
+
 /** Closer than this in shape and the owner may as well know the ready-made sound's name. */
 const ALIKE_DB = 1.5;
 
@@ -57,10 +61,32 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
   const [plan, setPlan] = useState<RoundPlan | null>(null);
   const [playing, setPlaying] = useState(false);
   const [side, setSide] = useState<AbSide>("a");
+  /** Which versions of this round were played: an answer is worth something after both. */
+  const [heard, setHeard] = useState(NOTHING_HEARD);
+  const [resting, setResting] = useState(false);
+  const question = useRef<HTMLHeadingElement>(null);
+  /** The rounds before this one, to go back to. */
+  const [past, setPast] = useState<Array<{ search: SoundSearch; plan: RoundPlan }>>([]);
 
   const getPlayer = () => (player.current ??= new AbPlayer());
 
   useEffect(() => () => player.current?.dispose(), []);
+
+  useEffect(() => {
+    if (playing) setHeard((was) => (was[side] ? was : { ...was, [side]: true }));
+  }, [playing, side, plan]);
+
+  useEffect(() => {
+    // The button that was used can't be pressed for now and would drop the keyboard focus.
+    const at = document.activeElement;
+    if (at === document.body || (at instanceof HTMLButtonElement && at.disabled)) question.current?.focus();
+  }, [plan]);
+
+  useEffect(() => {
+    if (!resting) return;
+    const timer = window.setTimeout(() => setResting(false), REST_MS);
+    return () => window.clearTimeout(timer);
+  }, [resting, plan]);
 
   const result = useMemo(() => finalBands(search), [search]);
 
@@ -145,12 +171,8 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
       const p = getPlayer();
       p.setBuffer(buf);
       activeBuffer.current = buf;
-      const s = createSearch(DEFAULT_ROUNDS);
-      setSearch(s);
-      setPlan(planRound(s));
-      setPhase("rounds");
-      p.select("a");
-      setSide("a");
+      setPast([]);
+      showRound(createSearch(DEFAULT_ROUNDS));
       p.play();
       setPlaying(p.playing);
     } catch (e) {
@@ -160,15 +182,28 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
     }
   };
 
-  const pick = (choice: Pick) => {
-    if (!plan) return;
-    const next = answerRound(search, plan, choice);
+  /** Shows a round from its start, or the result after the last one. */
+  const showRound = (next: SoundSearch, round = planRound(next)) => {
     setSearch(next);
-    const nextPlan = planRound(next);
-    setPlan(nextPlan);
+    setPlan(round);
+    setPhase(round ? "rounds" : "result");
+    setHeard(NOTHING_HEARD);
+    setResting(true);
     getPlayer().select("a");
     setSide("a");
-    if (!nextPlan) setPhase("result");
+  };
+
+  const pick = (choice: Pick) => {
+    if (!plan) return;
+    setPast([...past, { search, plan }]);
+    showRound(answerRound(search, plan, choice));
+  };
+
+  const goBack = () => {
+    const last = past.at(-1);
+    if (!last) return;
+    setPast(past.slice(0, -1));
+    showRound(last.search, last.plan);
   };
 
   const again = () => {
@@ -217,31 +252,41 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
     </Button>
   );
 
+  const backButton = past.length > 0 && (
+    <Button variant="ghost" icon={Undo2} className="!h-11" onClick={goBack}>
+      {t("sound.find.back")}
+    </Button>
+  );
+
   if (phase === "rounds" && plan) {
+    const ready = heard.a && heard.b && !resting;
     return (
       <>
         <ProgressBar percent={(plan.round / search.totalRounds) * 100} label={t("sound.find.progressLabel")} />
         <p className="mt-2 text-[13px] text-ink-3">{t("sound.find.round", { n: plan.round + 1, total: search.totalRounds })}</p>
         <div className="flex flex-1 flex-col justify-center py-8">
-          <h3 className="mb-4 text-center text-[18px] font-semibold">{t("sound.find.question")}</h3>
+          <h3 ref={question} tabIndex={-1} className="mb-4 text-center text-[18px] font-semibold outline-none">{t("sound.find.question")}</h3>
           <div className="flex gap-2.5">
             {sideButton("a", "A")}
             {sideButton("b", "B")}
           </div>
-          <p className="mt-3 text-center text-[13px] leading-snug text-ink-3">{t("sound.find.switchHint")}</p>
+          <p className="mt-3 text-center text-[13px] leading-snug text-ink-3">{t(heard.a && heard.b ? "sound.find.switchHint" : "sound.find.bothHint")}</p>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="primary" className="btn-wrap !min-h-14" onClick={() => pick("a")}>
+          <Button variant="primary" className="btn-wrap !min-h-14" disabled={!ready} onClick={() => pick("a")}>
             {t("sound.find.preferA")}
           </Button>
-          <Button variant="primary" className="btn-wrap !min-h-14" onClick={() => pick("b")}>
+          <Button variant="primary" className="btn-wrap !min-h-14" disabled={!ready} onClick={() => pick("b")}>
             {t("sound.find.preferB")}
           </Button>
         </div>
-        <Button className="mt-2 !h-12" onClick={() => pick("same")}>
+        <Button className="mt-2 !h-12" disabled={!ready} onClick={() => pick("same")}>
           {t("sound.find.same")}
         </Button>
-        {playButton}
+        <div className="mt-1 flex flex-wrap justify-center gap-2">
+          {backButton}
+          {playButton}
+        </div>
       </>
     );
   }
@@ -272,9 +317,12 @@ export function FindMySound({ onUse }: { onUse: (bands: EqBand[]) => void }) {
         >
           {t("sound.useThis")}
         </Button>
-        <Button variant="ghost" className="mt-2 !h-11 w-full" onClick={again}>
-          {t("sound.find.again")}
-        </Button>
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
+          {backButton}
+          <Button variant="ghost" className="!h-11" onClick={again}>
+            {t("sound.find.again")}
+          </Button>
+        </div>
       </>
     );
   }
