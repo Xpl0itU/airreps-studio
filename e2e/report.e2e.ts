@@ -348,6 +348,8 @@ describe("report a problem", () => {
     await dialog.getByText(/Image ready/).waitFor();
     await page.keyboard.press("Escape");
     await eventually(() => dialog.count()).toBe(0);
+    // A tap on the spot of the last one, right after a dialog closed, counts as a double tap.
+    await page.waitForTimeout(450);
     await page.getByRole("button", { name: "Report a problem" }).first().click();
     await dialog.getByText(/Image ready/).waitFor();
     await dialog.getByRole("button", { name: "Remove image" }).click();
