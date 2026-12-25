@@ -309,7 +309,7 @@ function Levels({ points, age, lines, children }: { points: BatteryPoint[]; age:
 /** The levels are often the same as before, so it also says when they were read. */
 function ReadNow({ readAt }: { readAt: number }) {
   const { refreshBattery, pending, fotaLock } = useSession();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [askedAt, setAskedAt] = useState(Infinity);
   const read = () => {
     setAskedAt(Date.now());
@@ -321,7 +321,9 @@ function ReadNow({ readAt }: { readAt: number }) {
         {t("device.battery.refresh")}
       </Button>
       <p role="status" className="text-[13px] text-ink-3 empty:hidden">
-        {!pending.battery && readAt >= askedAt && t("battHist.readAt", { time: new Date(readAt).toLocaleTimeString([]) })}
+        {!pending.battery &&
+          readAt >= askedAt &&
+          t("battHist.readAt", { time: new Date(readAt).toLocaleTimeString(locale, { timeStyle: "medium", hourCycle }) })}
       </p>
     </div>
   );
