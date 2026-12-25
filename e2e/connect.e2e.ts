@@ -10,6 +10,12 @@ const press = (page: Page, name: string) => page.getByRole("button", { name, exa
 const heading = (page: Page, name: string) => page.getByRole("heading", { name, exact: true });
 const PHONE = { width: 390, height: 844, touch: true };
 const start = (page: Page) => page.locator(".studio-start");
+const connectButton = (page: Page) => page.locator("[data-connect]");
+const focused = (page: Page) => page.evaluate(() => document.activeElement?.textContent?.trim() ?? "");
+const section = (page: Page) => new URL(page.url()).searchParams.get("tab") ?? "home";
+/** A phone's bottom bar or the tabs in the header, whichever is there. */
+const open = (page: Page, tab: string) =>
+  page.locator(".mobile-tabbar button, header [role=tab]").filter({ hasText: tab, visible: true }).click();
 /** Home shows the earbuds instead of the start page. */
 const connected = (page: Page) => start(page).waitFor({ state: "detached", timeout: 30_000 });
 const reconnecting = (page: Page) => page.locator("header").getByText("Reconnecting", { exact: true });
@@ -25,9 +31,9 @@ describe("the start page", () => {
     const top = async (locator: ReturnType<Page["locator"]>) => (await locator.boundingBox())!.y;
     const button = await top(page.getByRole("button", { name: "Connect earbuds" }));
     const prep = await top(heading(page, "Before you connect"));
+    const goals = await top(heading(page, "What do you want to do?"));
     const picture = await top(page.locator(".studio-art img"));
-    const goals = await top(page.locator(".studio-pillars"));
-    expect([button, prep, picture, goals]).toEqual([button, prep, picture, goals].sort((a, b) => a - b));
+    expect([button, prep, goals, picture]).toEqual([button, prep, goals, picture].sort((a, b) => a - b));
     // All three lines are on the first screen.
     const last = (await page.locator(".studio-prep li").last().boundingBox())!;
     expect(last.y + last.height).toBeLessThan(844);
@@ -41,6 +47,113 @@ describe("the start page", () => {
     await heading(page, "Were your earbuds in the list?").waitFor();
     await press(page, "No, they were missing");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await close();
+  });
+
+  it("only promises that nothing has to be installed where that is true", async () => {
+    const promise = /Nothing to install/;
+    for (const [device, promised] of [["windows", true], ["android", true], ["mac", false], ["iphoneSafari", false]] as const) {
+      const { page, close } = await openStudio(withBluetooth({ device }));
+      await connectButton(page).waitFor();
+      expect(await start(page).getByText(promise).count(), device).toBe(promised ? 1 : 0);
+      await close();
+    }
+  });
+
+  it("sends people in Firefox to a browser that works, whatever this one lacks", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "firefox" }));
+    await start(page).getByText(/Open Studio in Chrome or Edge to connect/).waitFor();
+    expect(await page.getByText(/Web Serial/).count()).toBe(0);
+    await close();
+  });
+
+  it.each([320, 390, 640, 768, 1024, 1280, 1440])("keeps the Chinese headline on two lines at %i px", async (width) => {
+    const { page, close } = await openStudio({ width, locale: "zh-CN", ...withBluetooth({ device: "windows" }) });
+    const lines = await page.locator("#studio-headline").evaluate((h1) => {
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.bottom / 10))).size;
+    });
+    expect(lines).toBe(2);
+    await close();
+  });
+});
+
+describe("connecting from another section", () => {
+  it("opens the list right there and stays, also when it is closed", async () => {
+    const { page, errors, close } = await openStudio({
+      ...PHONE,
+      tab: "firmware",
+      ...withBluetooth({ device: "android", list: "close" }),
+    });
+    await press(page, "Connect earbuds");
+    await page.getByText("No earbuds were picked", { exact: true }).waitFor();
+    expect(await fake.lists(page)).toBe(1);
+    expect(section(page)).toBe("firmware");
+    await expect.poll(() => focused(page)).toBe("Connect earbuds");
+    // The help is one press away, and the way back is remembered.
+    await press(page, "What to try");
+    await heading(page, "Were your earbuds in the list?").waitFor();
+    await fake.set(page, { list: "pick" });
+    await press(page, "Open the list again");
+    await page.getByText(/^Connected to /).waitFor({ timeout: 30_000 });
+    expect(section(page)).toBe("firmware");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("asks the Mac question on the start page and returns afterwards", async () => {
+    const { page, close } = await openStudio({ tab: "eq", ...withBluetooth({ device: "mac" }) });
+    await press(page, "Connect earbuds");
+    await expect.poll(() => focused(page)).toBe("Which ones look like yours?");
+    await press(page, "AirPods Pro");
+    await page.getByText(/^Connected to /).waitFor({ timeout: 30_000 });
+    expect(section(page)).toBe("eq");
+    await close();
+  });
+
+  it("leads to Bluefy in Safari on an iPhone", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "controls", ...withBluetooth({ device: "iphoneSafari" }) });
+    await press(page, "Connect earbuds");
+    await expect.poll(() => focused(page)).toBe("Get Bluefy (free)");
+    await close();
+  });
+
+  it("stays put after Cancel, and after a failure the owner has walked away from", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await disconnect(page);
+    await fake.set(page, { openMs: 1_500, here: false });
+    await open(page, "Sound");
+    await press(page, "Connect again");
+    await press(page, "Cancel");
+    await expect.poll(() => focused(page)).toBe("Connect again");
+    expect(section(page)).toBe("eq");
+    await press(page, "Connect again");
+    await open(page, "Firmware");
+    await page.getByText("Couldn’t connect", { exact: true }).waitFor({ timeout: 20_000 });
+    expect(section(page)).toBe("firmware");
+    await press(page, "What to try");
+    await page.getByText("Your earbuds are not connected to this device").waitFor();
+    await close();
+  });
+
+  it("brings Back to Home first, and only then warns before leaving", async () => {
+    const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android" }) });
+    await page.waitForFunction(() => history.state?.studio);
+    await press(page, "Browse firmware");
+    await press(page, "Connect earbuds");
+    await page.getByText(/^Connected to /).waitFor({ timeout: 30_000 });
+    const home = page.locator("#panel-home");
+    await page.evaluate(() => history.back());
+    await home.waitFor();
+    expect(await page.getByText("Press Back again to leave").count()).toBe(0);
+    await page.waitForFunction(() => history.state?.index === 1);
+    await page.evaluate(() => history.back());
+    await page.getByText("Press Back again to leave").waitFor();
+    expect(await home.isVisible()).toBe(true);
+    expect(await start(page).count()).toBe(0);
     await close();
   });
 });
@@ -62,12 +175,29 @@ describe("the step-by-step help", () => {
     await heading(page, "Forget them and pair again").waitFor();
     expect(await fake.lists(page)).toBe(2);
 
+    await press(page, "Previous step");
+    await first.waitFor();
+    // The second tap of a double tap is not an answer to the step that has just appeared.
+    await page.getByRole("button", { name: "I did that already" }).dblclick();
+    await heading(page, "Forget them and pair again").waitFor();
+    await page.waitForTimeout(450);
     await press(page, "I did that already");
+    await page.waitForTimeout(450);
     await press(page, "I did that already");
     await heading(page, "Those were all the steps for this device").waitFor();
     await press(page, "Send the details");
     await page.getByRole("dialog").waitFor();
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("does not say they were missing before the owner does", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows", list: "close" }));
+    await press(page, "Connect earbuds");
+    await press(page, "Yes, they were there");
+    await heading(page, "Pick the right entry").waitFor();
+    expect(await page.getByText("No earbuds were picked").isVisible()).toBe(true);
+    expect(await page.getByText("Earbuds not in the list?").count()).toBe(0);
     await close();
   });
 
@@ -100,28 +230,33 @@ describe("the step-by-step help", () => {
     await close();
   });
 
-  it("says when earbuds most likely can't work, after two separate signs", async () => {
+  it("says when earbuds most likely can't work, but not before the usual causes are out of the way", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows", entry: "spp", silent: true }));
+    const verdict = heading(page, "These earbuds most likely can’t work with Studio");
     await press(page, "Connect earbuds");
-    await heading(page, "Look for TigerBuilder earbuds only").waitFor({ timeout: 45_000 });
-    await fake.set(page, { list: "close" });
-    await page.evaluate(() => {
-      // Long enough to have looked at the list.
-      const serial = (navigator as unknown as { serial: { requestPort(): Promise<unknown> } }).serial;
-      const ask = serial.requestPort.bind(serial);
-      serial.requestPort = async () => {
-        await new Promise((r) => setTimeout(r, 1_500));
-        return ask();
-      };
-    });
-    await page.getByRole("button", { name: "Show TigerBuilder only" }).first().click();
-    await heading(page, "These earbuds most likely can’t work with Studio").waitFor();
+    await heading(page, "Try the other entry").waitFor({ timeout: 45_000 });
+    // Long enough to have looked at the list.
+    await fake.set(page, { list: "close", listMs: 1_600 });
+    await press(page, "Show TigerBuilder only");
+    const pair = heading(page, "Connect them in the Bluetooth settings");
+    await pair.waitFor();
+    // Asleep, or in the hands of the phone app: that looks the same so far.
+    expect(await verdict.count()).toBe(0);
+    await fake.set(page, { list: "pick", listMs: 0 });
+    await page.locator(".helper").getByRole("button", { name: "Connect earbuds" }).click();
+    await heading(page, "Take both earbuds out").waitFor({ timeout: 45_000 });
+    expect(await verdict.count()).toBe(0);
+    await press(page, "I did that already");
+    await heading(page, "Close the app on your phone").waitFor();
+    await page.waitForTimeout(450);
+    await press(page, "I did that already");
+    await verdict.waitFor();
     // The verdict stands alone, without what this one try said.
-    expect(await page.getByText("Earbuds not in the list?").count()).toBe(0);
+    expect(await page.getByText("Couldn’t connect").count()).toBe(0);
     await press(page, "Keep trying");
-    expect(await page.getByText(/^Step \d of \d$/).isVisible()).toBe(true);
+    await verdict.waitFor({ state: "detached" });
     await close();
-  });
+  }, 120_000);
 });
 
 describe("a Mac with the Bridge", () => {
@@ -155,6 +290,20 @@ describe("a Mac with the Bridge", () => {
     expect(await fake.opens(page)).toBe(0);
     await press(page, "Office earbuds");
     await connected(page);
+    // They drop, and the Bridge only lists the other pair. That one is none of Studio's business.
+    const office = await fake.bridged(page);
+    await fake.set(page, { gone: "Office earbuds" });
+    await fake.drop(page);
+    await reconnecting(page).waitFor();
+    await page.waitForTimeout(6_000);
+    expect(await fake.bridged(page)).toEqual(office);
+    await press(page, "Connect again");
+    await page.getByText("Your earbuds are not connected to this device").waitFor();
+    expect(await fake.bridged(page)).toEqual(office);
+    await fake.set(page, { gone: "" });
+    await press(page, "Done, connect again");
+    await connected(page);
+    expect(await fake.bridged(page)).toEqual([...office, ...office]);
     await close();
   });
 
@@ -182,6 +331,37 @@ describe("a Mac with the Bridge", () => {
 });
 
 describe("an iPhone", () => {
+  it("shows the earbuds from the top after a connection that started in the help", async () => {
+    const { page, close } = await openStudio({
+      width: 360,
+      height: 640,
+      touch: true,
+      ...withBluetooth({ device: "iphone", list: "close" }),
+    });
+    await press(page, "Find my earbuds");
+    await press(page, "No, they were missing");
+    await fake.set(page, { list: "pick", gatt: "answers" });
+    await press(page, "Done, connect again");
+    await connected(page);
+    await page.waitForFunction(() => window.scrollY === 0);
+    await close();
+  });
+
+  it("goes on in the help when Bluefy never opens its list", async () => {
+    const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", list: "never-opens" }) });
+    await press(page, "Find my earbuds");
+    await expect.poll(() => focused(page)).toMatch(/^Bluefy did not open its list/);
+    await close();
+  });
+
+  it("opens the list when there is no device to go back to", async () => {
+    const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", list: "breaks" }) });
+    await press(page, "Find my earbuds");
+    await press(page, "Done, connect again");
+    await expect.poll(() => fake.lists(page)).toBe(2);
+    await close();
+  });
+
   it("tells a refusal after a cancelled try from silence, and asks what helped in the end", async () => {
     const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", gatt: "hangs" }) });
     await press(page, "Find my earbuds");
@@ -282,6 +462,75 @@ describe("a lost connection", () => {
     expect(await start(page).count()).toBe(1);
     expect(await fake.lists(page)).toBe(1);
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it.each(["windows", "mac", "androidBle"] as const)("lets a press take over from a try that is still running (%s)", async (device) => {
+    const { page, errors, close } = await openStudio(withBluetooth({ device, gatt: "answers" }));
+    await connectButton(page).click();
+    if (device === "mac") await press(page, "AirPods Pro");
+    await connected(page);
+    await fake.set(page, { openMs: 2_500, gatt: "hangs" });
+    await fake.drop(page);
+    await page.waitForFunction(() => (window as unknown as { fake: { trying: boolean } }).fake.trying);
+    await fake.set(page, { gatt: "answers" });
+    await press(page, "Connect again");
+    await connected(page);
+    expect(await fake.lists(page)).toBe(1);
+    // Studio was in its own way, which says nothing about this Mac.
+    if (device === "mac") expect(await page.evaluate(() => localStorage.getItem("airreps.macRoute"))).toBe("webserial");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("connects right after Cancel, although the browser is still busy with the port", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await disconnect(page);
+    await fake.set(page, { openMs: 2_000 });
+    await press(page, "Connect again");
+    await press(page, "Cancel");
+    await press(page, "Connect again");
+    await connected(page);
+    await close();
+  });
+
+  it("says so when it gives up", async () => {
+    const { page, close } = await openStudio({
+      ...withBluetooth({ device: "windows" }),
+      storage: { "airreps.chipset": "yfy" },
+    });
+    await press(page, "Connect again");
+    await connected(page);
+    await fake.set(page, { here: false });
+    await page.clock.install();
+    await fake.drop(page);
+    await reconnecting(page).waitFor();
+    const line = page.getByText(/Studio could not get back to .+ then press Connect again\.$/);
+    for (let i = 0; i < 12 && !(await line.isVisible()); i++) await page.clock.runFor(15_000);
+    expect(await line.isVisible()).toBe(true);
+    expect(await reconnecting(page).count()).toBe(0);
+    for (const tab of ["Controls", "Sound"]) {
+      await open(page, tab);
+      expect(await line.isVisible(), tab).toBe(true);
+    }
+    await close();
+  });
+
+  it("keeps the keyboard at the Connect button after Stop and Disconnect", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows" }));
+    await press(page, "Connect earbuds");
+    await connected(page);
+    await fake.set(page, { here: false });
+    await fake.drop(page);
+    await press(page, "Stop");
+    await expect.poll(() => focused(page)).toBe("Connect again");
+    await fake.set(page, { here: true });
+    await press(page, "Connect again");
+    await connected(page);
+    await disconnect(page);
+    await expect.poll(() => focused(page)).toBe("Connect again");
     await close();
   });
 

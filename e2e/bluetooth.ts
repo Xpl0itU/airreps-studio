@@ -5,18 +5,43 @@ export const DEVICES = {
   windows: { platform: "Win32", userAgent: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${CHROME}`, serial: true },
   mac: { platform: "MacIntel", userAgent: `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${CHROME}`, serial: true },
   android: { platform: "Linux armv81", userAgent: `Mozilla/5.0 (Linux; Android 10; K) ${CHROME}`, serial: true },
+  /** An Android browser that only has Bluetooth LE. */
+  androidBle: { platform: "Linux armv81", userAgent: `Mozilla/5.0 (Linux; Android 10; K) ${CHROME}`, serial: false },
   iphone: {
     platform: "iPhone",
     userAgent:
       "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Bluefy",
     serial: false,
   },
+  iphoneSafari: {
+    platform: "iPhone",
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+    serial: false,
+    bluetooth: false,
+  },
+  firefox: {
+    platform: "Win32",
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0",
+    serial: false,
+    bluetooth: false,
+  },
 } as const;
+
+interface Device {
+  platform: string;
+  userAgent: string;
+  serial: boolean;
+  bluetooth?: boolean;
+}
 
 export interface FakeBluetooth {
   device: keyof typeof DEVICES;
-  /** What happens to the browser's list: the earbuds get picked, somebody closes it, or it never opens. */
-  list?: "pick" | "close" | "never-opens";
+  /**
+   * What happens to the browser's list: the earbuds get picked, somebody closes it, it never opens,
+   * or the browser ends it with an error of its own.
+   */
+  list?: "pick" | "close" | "never-opens" | "breaks";
   /** Which entry of the earbuds is in the serial list. */
   entry?: "airoha" | "spp";
   /** Earbuds with a chip Studio doesn't know: the link opens and nothing answers. */
@@ -37,6 +62,16 @@ interface Fake {
   /** Times the browser was asked for its device list. */
   lists: number;
   opens: number;
+  /** The Bridge entries that were opened. */
+  bridged: string[];
+  /** How long the list stays open. */
+  listMs: number;
+  /** Time the browser takes to open a serial port. */
+  openMs: number;
+  /** The browser is on its way to the earbuds. */
+  trying: boolean;
+  /** A pair the Mac is no longer connected to. */
+  gone: string;
   /** Put the earbuds back into the case. */
   drop(): void;
   /** Whether the computer can still reach them. */
@@ -51,22 +86,23 @@ type FakeWindow = { fake: Fake };
 export const fake = {
   lists: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.lists),
   opens: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.opens),
+  bridged: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.bridged),
   drop: (page: Page) => page.evaluate(() => (window as unknown as FakeWindow).fake.drop()),
-  set: (page: Page, change: Partial<Pick<Fake, "here" | "list" | "gatt" | "bridge">>) =>
+  set: (page: Page, change: Partial<Omit<Fake, "lists" | "opens" | "bridged" | "trying" | "drop">>) =>
     page.evaluate((c) => void Object.assign((window as unknown as FakeWindow).fake, c), change),
 };
 
 /** Options for `openStudio()`: this device, with TigerBuilder earbuds that answer the first questions. */
 export function withBluetooth(opts: FakeBluetooth) {
-  const { platform, userAgent, serial } = DEVICES[opts.device];
+  const { platform, userAgent, serial, bluetooth = true } = DEVICES[opts.device] as Device;
   return {
     userAgent,
-    init: (context: BrowserContext) => context.addInitScript(install, { ...opts, platform, serial }),
+    init: (context: BrowserContext) => context.addInitScript(install, { ...opts, platform, serial, bluetooth }),
   };
 }
 
 /** Runs inside the page, so it can't use anything from this file. */
-function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
+function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
   const SERVICE =
     o.entry === "spp" ? "00001101-0000-1000-8000-00805f9b34fb" : "00000000-0000-0000-0099-aabbccddeeff";
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -90,11 +126,18 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
     readable: ReadableStream<Uint8Array> | null = null;
     writable: WritableStream<Uint8Array> | null = null;
     private controller: ReadableStreamDefaultController<Uint8Array> | null = null;
+    private opening = false;
     get connected() {
       return state.here;
     }
     async open() {
+      // As the standard has it: one at a time, and it can't be called off.
+      if (this.opening) throw new DOMException("A call to open() is already in progress.", "InvalidStateError");
+      if (this.readable) throw new DOMException("The port is already open.", "InvalidStateError");
       state.opens++;
+      this.opening = state.trying = true;
+      await wait(state.openMs);
+      this.opening = state.trying = false;
       if (!state.here) throw new DOMException("Failed to open serial port.", "NetworkError");
       let writes = 0;
       this.readable = new ReadableStream({ start: (c) => void (this.controller = c) });
@@ -130,11 +173,23 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
   const state: Fake = {
     lists: 0,
     opens: 0,
+    bridged: [],
+    listMs: 500,
+    openMs: 0,
+    trying: false,
+    gone: "",
     here: true,
     list: o.list ?? "pick",
     gatt: o.gatt ?? "refuses",
     bridge: o.bridge ?? false,
-    drop: () => port.drop(),
+    drop: () => {
+      port.drop();
+      if (gatt.connected) {
+        gatt.connected = false;
+        earbuds.dispatchEvent(new Event("gattserverdisconnected"));
+      }
+      Bridge.hangUp?.();
+    },
   };
   (window as unknown as { fake: Fake }).fake = state;
 
@@ -148,7 +203,8 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
       setTimeout(() => Reflect.deleteProperty(performance, "now"));
       throw closed;
     }
-    await wait(500);
+    await wait(state.listMs);
+    if (state.list === "breaks") throw new Error("Something went wrong");
     if (state.list === "close") throw closed;
   };
   const define = (key: string, value: unknown) =>
@@ -187,7 +243,10 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
     connected: false,
     connect: async () => {
       if (state.gatt === "refuses") throw new Error("Connection failed");
-      if (state.gatt === "hangs") await new Promise(() => {});
+      if (state.gatt === "hangs") {
+        state.trying = true;
+        await new Promise(() => {});
+      }
       gatt.connected = true;
       return gatt;
     },
@@ -197,15 +256,19 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
     }),
   };
   const earbuds = Object.assign(new EventTarget(), { name: "Earbuds", gatt });
-  define("bluetooth", {
-    getAvailability: async () => true,
-    getDevices: async () => [],
-    requestDevice: async () => {
-      // Bluefy closes its list with a bare number.
-      await chosen("2");
-      return earbuds;
-    },
-  });
+  if (o.bluetooth) {
+    define("bluetooth", {
+      getAvailability: async () => true,
+      getDevices: async () => [],
+      requestDevice: async () => {
+        // Bluefy closes its list with a bare number.
+        await chosen("2");
+        return earbuds;
+      },
+    });
+  } else {
+    Reflect.deleteProperty(Navigator.prototype, "bluetooth");
+  }
 
   // A Mac lists one pair as two channels, and the first one is not the control channel.
   const channel = (pair: string, n: number) =>
@@ -214,6 +277,8 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
   const Native = window.WebSocket;
   class Bridge extends EventTarget {
     static readonly OPEN = 1;
+    /** Ends the connection that is open. */
+    static hangUp: (() => void) | null = null;
     binaryType = "arraybuffer";
     readyState = 0;
     onopen: (() => void) | null = null;
@@ -238,12 +303,17 @@ function install(o: FakeBluetooth & { platform: string; serial: boolean }) {
         return;
       }
       const m = JSON.parse(data) as { type: string; id?: string };
-      if (m.type === "list") say(JSON.stringify({ type: "devices", version: "9.0.0", devices: CHANNELS }));
+      if (m.type === "list") say(JSON.stringify({ type: "devices", version: "9.0.0", devices: CHANNELS.filter((c) => c.name !== state.gone) }));
       if (m.type !== "open") return;
       state.opens++;
+      state.bridged.push(m.id!);
       const picked = CHANNELS.find((c) => c.id === m.id)!;
-      if (picked.channel === 1) say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
-      else say(JSON.stringify({ ...picked, type: "opened" }));
+      if (picked.channel === 1) return say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
+      say(JSON.stringify({ ...picked, type: "opened" }));
+      Bridge.hangUp = () => {
+        Bridge.hangUp = null;
+        this.onmessage?.({ data: JSON.stringify({ type: "closed", reason: "RFCOMM channel closed." }) });
+      };
     }
     close() {
       this.readyState = 3;
