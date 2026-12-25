@@ -301,7 +301,7 @@ describe("what a problem report says about an update", () => {
 
   it("names the build, every step and how it ended, and no file name", () => {
     reportLog.clear();
-    const own = { ...start().build, name: "my secret folder.bin", entryId: null, sha256: "0123456789abcdef" };
+    const own = { ...start().build, name: "my secret folder.bin", entryId: null, sha256: `0123456789abcdef${"0".repeat(48)}` };
     const first = beginRun(start({ family: "huilian", build: own }));
     first.report({ step: STEP.copy, percent: 10, side: "left" });
     first.report({ step: STEP.copy, percent: 12, side: "left" });
@@ -312,7 +312,7 @@ describe("what a problem report says about an update", () => {
     second.report({ step: STEP.copy, percent: 43.4, bud: 2 });
     second.fail(failure);
     expect(lines()).toEqual([
-      "update.start: huilian via demo, a file of one's own (0123456789ab), from 1",
+      "update.start: huilian via demo, a file of one's own (0123456789abcdef), from 1",
       "update.step: copy at 10 %, left",
       "update.install: restart at 12 %, left",
       "update.written: written, the restart was not confirmed, expected version unknown, right is next",

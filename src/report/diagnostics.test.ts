@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildRaceFrame, buildReadNvkeyFrame, buildWriteNvkeyFrame, RACE_CMD, RACE_TYPE_RESPONSE, toHex } from "../lib/race";
+import { logRun } from "../firmware/runLog";
+import type { FlashRun } from "../firmware/run";
 import type { Session } from "../session";
 import {
   collectDiagnostics,
@@ -11,7 +13,7 @@ import {
 } from "./diagnostics";
 import { sessionIdentifiers } from "./identifiers";
 import { REPORT_LIMITS, REPORT_SCHEMA, validateReportPayload } from "./schema";
-import { SessionLog } from "./sessionLog";
+import { reportLog, SessionLog } from "./sessionLog";
 
 const NOW = 1_800_000_000_000;
 const ascii = (s: string) => new TextEncoder().encode(s);
@@ -564,6 +566,30 @@ describe("collectDiagnostics log and redaction", () => {
     };
     expect(validateReportPayload(payload).ok).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(payload)).length).toBeLessThan(REPORT_LIMITS.jsonMaxBytes);
+  });
+});
+
+describe("collectDiagnostics: which file an update wrote", () => {
+  it("tells by its fingerprint, which is no identifier", () => {
+    const run = (id: number, entryId: string | null, sha256: string) =>
+      ({
+        id,
+        family: "yfy",
+        phase: "writing",
+        build: { entryId, sha256, name: "Maria's build.bin" },
+        device: { versionBefore: "1.8" },
+        link: { kind: "webserial" },
+      }) as unknown as FlashRun;
+    reportLog.clear();
+    logRun(null, run(1, null, `dbd16c03db6e4a71${"5".repeat(48)}`));
+    logRun(null, run(2, "s865-ultra", `9aabbccddee4f012${"5".repeat(48)}`));
+    const { diagnostics } = collectDiagnostics(input({ log: reportLog, now: Date.now() }));
+    reportLog.clear();
+    expect(diagnostics.log.map((e) => e.text)).toEqual([
+      "yfy via webserial, a file of one's own (dbd16c03db6e4a71), from 1.8",
+      "yfy via webserial, s865-ultra (9aabbccddee4f012), from 1.8",
+    ]);
+    expect(diagnostics.redaction.masked).toBe(0);
   });
 });
 
