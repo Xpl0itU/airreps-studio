@@ -224,7 +224,7 @@ describe("a setup", () => {
     await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => el.click());
     await slowDown(page, 1);
     await says(page, "The earbuds disconnected");
-    await says(page, "The earbuds were gone before they answered.");
+    await says(page, "The earbuds disconnected before they answered.");
     expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
     // The sheet has said it all.
     expect(await page.getByText("Connect your earbuds first").count()).toBe(0);
@@ -424,8 +424,8 @@ describe("a setup link", () => {
   });
 
   it.each([
-    ["iphoneSafari", /only the Bluefy app can reach the earbuds/],
-    ["firefox", /^This browser cannot reach earbuds/],
+    ["iphoneSafari", /only the Bluefy browser can reach the earbuds/],
+    ["firefox", /^This browser cannot connect to earbuds/],
   ] as const)("can be taken along where nothing can be connected (%s)", async (device, why) => {
     const { page, close } = await openStudio({ width: 320, height: 640, touch: true, ...withBluetooth({ device }) });
     await page.goto(`${new URL(page.url()).origin}/#setup=${code}`);

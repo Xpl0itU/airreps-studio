@@ -1223,7 +1223,7 @@ export const EN = {
   "setup.cap.popupDesc": "Show or hide the popup on the iPhone when you open the case.",
   "setup.cap.gesturesDesc": "Choose what taps and presses do on each earbud.",
   "setup.cap.eq": "Equalizer",
-  "setup.cap.eqDesc": "Change the sound with presets or settings of your own.",
+  "setup.cap.eqDesc": "Change the sound with ready-made sounds or your own settings.",
   "setup.cap.findMeDesc": "Play a loud tone to find a lost earbud.",
   "setup.cap.batteryDesc": "See the level of each earbud and how fast it drains.",
   "setup.cap.firmwareDesc": "See what is installed and what is new for this model.",

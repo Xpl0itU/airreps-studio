@@ -34,7 +34,7 @@ export const HOME_ZH: Record<keyof typeof HOME_EN, string> = {
   "home.newModel.body": "Studio 还不认识这个型号，因此没有适合它的固件。设置可以照常使用。请发送反馈，以便我们添加。",
   "home.tiles": "快捷设置",
   "home.tile.notConfirmed": "未确认",
-  "home.sound.open": "预设和你自己的声音",
+  "home.sound.open": "预设声音和你自己的声音",
   "home.sound.saved": "已存入耳机",
   "home.sound.trying": "耳机关机前有效",
   "home.sound.draft": "尚未保存",

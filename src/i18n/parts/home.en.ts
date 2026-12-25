@@ -35,7 +35,7 @@ export const HOME_EN = {
     "Studio does not know this model yet, so it has no firmware for it. The settings work as usual. Send a report so we can add it.",
   "home.tiles": "Quick settings",
   "home.tile.notConfirmed": "Not confirmed",
-  "home.sound.open": "Presets and your own sound",
+  "home.sound.open": "Ready-made sounds and your own",
   "home.sound.saved": "On your earbuds",
   "home.sound.trying": "Until the earbuds switch off",
   "home.sound.draft": "Not saved yet",

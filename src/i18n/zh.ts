@@ -1029,7 +1029,7 @@ export const ZH: Record<MessageKey, string> = {
   "setup.cap.popupDesc": "打开充电盒时，在 iPhone 上显示或隐藏弹窗。",
   "setup.cap.gesturesDesc": "为每只耳机选择轻点和按压的作用。",
   "setup.cap.eq": "均衡器",
-  "setup.cap.eqDesc": "用预设或你自己的设置改变声音。",
+  "setup.cap.eqDesc": "用预设声音或你自己的设置改变声音。",
   "setup.cap.findMeDesc": "播放响亮的提示音，找到丢失的耳机。",
   "setup.cap.batteryDesc": "查看每只耳机的电量和耗电速度。",
   "setup.cap.firmwareDesc": "查看已安装的版本，以及适合这个型号的新版本。",

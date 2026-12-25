@@ -165,7 +165,7 @@ describe("the check for missing chimes", () => {
 
   it("promises no repair: it is not offered, and why", async () => {
     const { text } = await pageAfter(silentPair());
-    expect(text).toContain("This has not been tried on real earbuds yet, so it is not offered here.");
+    expect(text).toContain("This has not been tried on real earbuds yet, so Studio does not offer it here.");
     expect(text).toContain(en["sounds.check.again"]);
   });
 
