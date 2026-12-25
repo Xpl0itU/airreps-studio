@@ -162,7 +162,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.ready.tickFirst": "请先勾选上方的方框。",
   "fw.ready.fixFirst": "上方有一项检查需要你处理。",
   "fw.check.title": "更新前的检查",
-  "fw.check.allPassed": "已通过的检查：{n}",
+  "fw.check.allPassed": "已通过 {n} 项检查",
   "fw.check.state.ok": "已通过",
   "fw.check.state.waiting": "尚未检查",
   "fw.check.state.warning": "请查看这一项",

@@ -48,7 +48,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.value.notConnectedAfter": "未连接，上次尝试：{family}",
   "report.value.demo": "演示，使用模拟耳机",
   "report.value.partner": "另一只耳机：{version}",
-  "report.value.settingsIncluded": "当前的值。设置数量：{count}",
+  "report.value.settingsIncluded": "当前的值，共 {count} 项设置",
   "report.value.identityCheck": "你最近的检查结果：存储了哪些信息、每项的长度、模式和型号代码。不含序列号。",
   "report.value.maxLayoutOk": "你最近的检查，已通过：各存储区域的位置和大小、固件版本和芯片。不含序列号或地址。",
   "report.value.maxLayoutFailed":
@@ -57,7 +57,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.value.activityEmpty": "还没有记录",
   "report.value.lastError": "最近的错误：{message}",
   "report.maskedNote": "任何内容离开这个浏览器之前，Studio 都会隐藏蓝牙地址和序列号。",
-  "report.maskedCount": "这份反馈中已隐藏：{count}",
+  "report.maskedCount": "这份反馈中已隐藏 {count} 处",
   "report.previewShow": "查看将要发送的全部内容",
   "report.previewHide": "隐藏详情",
   "report.previewAria": "将要发送的完整反馈",

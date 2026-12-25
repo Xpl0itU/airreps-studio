@@ -128,7 +128,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "backup.nothingToDo": "全部设置原本就相同，所以没有更改任何内容。",
   "backup.partly": "有些内容没有恢复。",
   "backup.counts": "已更改：{restored}。原本就相同：{unchanged}。",
-  "backup.skipped": "这副耳机不支持，因此跳过：{n}。",
+  "backup.skipped": "已跳过 {n} 项，因为这副耳机不支持。",
 
   // 质检卡
   "qc.badge": "由 Studio 读取",
