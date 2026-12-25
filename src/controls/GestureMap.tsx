@@ -18,12 +18,15 @@ export interface Gesture<T extends string | number> {
   set: (side: Side, value: T) => Promise<boolean>;
 }
 
-/** The press as a picture: dots for short ones, a bar for a long one. */
+/**
+ * The press as a picture: dots for short ones, a bar for a long one. The smallest phones need
+ * its room for the words.
+ */
 function Pattern({ pattern }: { pattern: Gesture<string>["pattern"] }) {
   return (
     <span
       aria-hidden
-      className="flex h-9 w-[52px] flex-none items-center justify-center gap-[3px] rounded-[11px] border border-line bg-well"
+      className="flex h-9 w-[52px] flex-none items-center justify-center gap-[3px] rounded-[11px] border border-line bg-well max-[359px]:hidden"
     >
       {pattern === "hold" ? (
         <span className="h-[5px] w-[22px] rounded-full bg-teal" />
@@ -74,7 +77,7 @@ export function GestureMap<T extends string | number>({ gestures }: { gestures: 
             <div key={g.id} className="flex items-center gap-3 py-2.5">
               <Pattern pattern={g.pattern} />
               <span className="min-w-0 flex-1 text-[14px] leading-tight font-medium text-ink">{g.title}</span>
-              <div className="w-[43%] flex-none sm:w-1/2">
+              <div className="w-1/2 flex-none max-[359px]:w-[56%]">
                 <WrapSelect
                   label={g.title}
                   options={g.options}

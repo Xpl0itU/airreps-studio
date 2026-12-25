@@ -35,7 +35,7 @@ const DOUBLE_PRESS = [
 const huilianLongPress = (info: Pick<HuilianSession["info"], "supportsAdaptive" | "supportsSpatial">) =>
   [
     ["01", "controls.actVoiceControl"],
-    ["02", info.supportsAdaptive ? "controls2.gesture.hlNoiseAll" : "controls2.gesture.hlNoise"],
+    ["02", info.supportsAdaptive ? "controls.actCycleAll4" : "controls2.gesture.allThree"],
     ["03", info.supportsSpatial ? "controls2.gesture.hlSpatial" : "controls.actToggleGameMode"],
   ] as const satisfies ReadonlyArray<readonly [string, MessageKey]>;
 
