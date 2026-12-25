@@ -7,7 +7,7 @@
  * and a hard safety ceiling + soft limiter.
  */
 
-import type { EqBand } from "./peq";
+import { headroomDb, type EqBand } from "./peq";
 
 export type StereoChannel = "left" | "center" | "right";
 export type NoiseProfile = "cabin" | "cafe" | "white";
@@ -701,7 +701,6 @@ export class AudioBench {
     const now = this.ctx.currentTime;
     const active = this.state.browserEqEnabled && this.eqBands.length > 0;
 
-    let maxBoost = 0;
     for (let i = 0; i < this.eqFilters.length; i++) {
       const node = this.eqFilters[i];
       const band = this.eqBands[i];
@@ -710,7 +709,6 @@ export class AudioBench {
         const safeFreq = Math.max(20, Math.min(20000, band.freq));
         const safeQ = Math.max(0.3, Math.min(10, band.q));
         const safeGain = Math.max(-12, Math.min(12, band.gain));
-        if (safeGain > maxBoost) maxBoost = safeGain;
         rampParam(node.frequency, safeFreq, now, 0.025);
         rampParam(node.Q, safeQ, now, 0.025);
         rampParam(node.gain, safeGain, now, 0.025);
@@ -719,8 +717,8 @@ export class AudioBench {
       }
     }
 
-    // Automatic headroom attenuation matching peq.ts so +12 dB boosts never clip.
-    const headroomLinear = active && maxBoost > 0 ? Math.pow(10, -Math.min(maxBoost, 12) / 20) : 1;
+    // The same level change the earbuds get, so a boost never distorts.
+    const headroomLinear = active ? Math.pow(10, headroomDb(this.eqBands) / 20) : 1;
     rampParam(this.eqHeadroom.gain, headroomLinear, now, 0.03);
   }
 

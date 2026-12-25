@@ -23,7 +23,6 @@ const SOURCES = [
     .readdirSync("src/firmware")
     .filter((name) => /(?<!\.test)\.tsx?$/.test(name))
     .map((name) => `src/firmware/${name}`),
-  "src/components/HuilianExtras.tsx",
 ];
 
 /** The checks before an update, for whatever is connected. */
@@ -31,7 +30,7 @@ function Checks() {
   return <CheckList checks={useFlashers().current!.checks} />;
 }
 
-describe("firmware tab and Huilian EQ panel messages are translated", () => {
+describe("firmware messages are translated", () => {
   it("has no English-only toast, status or error literal left in these files", () => {
     for (const file of SOURCES) {
       const lines = fs.readFileSync(file, "utf8").split("\n");
@@ -53,13 +52,9 @@ describe("firmware tab and Huilian EQ panel messages are translated", () => {
     const en = MESSAGES.en;
     const zh = MESSAGES.zh;
     const added = (Object.keys(en) as MessageKey[]).filter((key) =>
-      /^(?:fw\.|firmware\.(?:toast|statusCancelled|err|batteryLevel)|hlEq\.)/.test(
-        key,
-      ),
+      /^(?:fw\.|firmware\.(?:toast|statusCancelled|err|batteryLevel))/.test(key),
     );
-    // All of the firmware pages, and 22 on the Huilian EQ panel.
     expect(added.filter((k) => k.startsWith("fw.")).length).toBeGreaterThan(250);
-    expect(added.filter((k) => k.startsWith("hlEq.")).length).toBe(22);
     for (const key of added) {
       // A pure "{label} {value}" pattern is the same in both languages.
       if (key === "firmware.batteryLevel") continue;

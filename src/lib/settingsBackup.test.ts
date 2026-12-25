@@ -206,18 +206,19 @@ describe("Pre-flash settings backup & post-flash restore", () => {
   });
 
   async function slotBackup(count: number) {
-    const race = new RaceClient(new DemoTransport("865.8"));
+    const transport = new DemoTransport("865.8");
+    const race = new RaceClient(transport);
     const yfy = new YfyDevice(race);
     const peq = new PeqController(race, "ab157x");
     const { info } = await yfy.handshakeAndRead();
     for (let slot = 1; slot <= count; slot++) await peq.saveCustomSlot(slot, createDefaultBands());
     const backup = await captureYfySettingsBackup(yfy, race, peq, info);
-    return { race, yfy, peq, backup };
+    return { race, yfy, peq, backup, transport };
   }
 
   async function resetToFactoryGroups(race: RaceClient) {
     let groups: Uint8Array | null = null;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.coefBase + i).bytes;
     }
     await race.writeNvkey(PEQ_NVKEY_AB157X.groupBase, groups!);
@@ -228,7 +229,7 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     const { race, yfy, peq, backup } = await slotBackup(1);
     backup.settings = { eqPresetIndex: 5 };
 
-    // Four factory groups, with the fifth group added during restore.
+    // Five factory groups, with the sixth (preset 5, counted from 0) added during restore.
     await resetToFactoryGroups(race);
     const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
     expect(result.restored).toContain("Active EQ Preset");
@@ -242,9 +243,9 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     const peq = new PeqController(race, "ab157x");
     const { info } = await yfy.handshakeAndRead();
     const backup = await captureYfySettingsBackup(yfy, race, peq, info);
-    // Four factory groups plus a custom one registered before this restore.
+    // Five factory groups plus a custom one registered before this restore.
     let groups: Uint8Array | null = null;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.coefBase + i).bytes;
     }
     groups = upsertPeqSubsetNvkey(groups, PEQ_NVKEY_AB157X.customCoefBase).bytes;
@@ -296,7 +297,7 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     expect(retry.settings.eqPresetIndex).toBe(5);
     const list = await race.readNvkey(PEQ_NVKEY_AB157X.groupBase);
     expect(upsertPeqSubsetNvkey(list, PEQ_NVKEY_AB157X.customCoefBase)).toMatchObject({
-      groupIndex: 5, added: false,
+      groupIndex: 6, added: false,
     });
     await race.close();
   });
@@ -304,14 +305,14 @@ describe("Pre-flash settings backup & post-flash restore", () => {
   it("skips an ambiguous selection if a manual save took the missing group before retry", async () => {
     const { race, yfy, peq, backup } = await partialRestore();
     const saved = await peq.saveCustomSlotDetailed(2, createDefaultBands());
-    expect(saved.groupIndex).toBe(5);
+    expect(saved.groupIndex).toBe(6);
     const select = vi.spyOn(peq, "setGroupIndex");
     const retry = await restoreYfySettingsBackup(backup, yfy, race, peq);
     expect(retry.skipped).toContain("Active EQ Preset");
     expect(select).not.toHaveBeenCalled();
     const list = await race.readNvkey(PEQ_NVKEY_AB157X.groupBase);
     expect(upsertPeqSubsetNvkey(list, PEQ_NVKEY_AB157X.customCoefBase)).toMatchObject({
-      groupIndex: 6, added: false,
+      groupIndex: 7, added: false,
     });
     await race.close();
   });
@@ -364,7 +365,7 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     backup.settings = { eqPresetIndex: 1 };
     const map = PEQ_NVKEY_AB157X;
     await race.writeNvkey(map.groupBase, new Uint8Array([
-      1, 0, 2, 0, 0, 0, 0x2c, 0xe4, 1, 0, 0x2d, 0xe4,
+      2, 0, 1, 0, 0, 0, 0x10, 0xe4, 2, 0, 0, 0, 0x2c, 0xe4, 1, 0, 0x2d, 0xe4,
     ]));
     const read = race.readNvkey.bind(race);
     let paths = 0;
@@ -382,10 +383,40 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     await race.close();
   });
 
+  it("stays on the current sound when the saved one went with the update", async () => {
+    const { race, yfy, peq, backup } = await slotBackup(1);
+    expect(backup.settings.eqPresetIndex).toBe(0);
+    backup.settings = { eqPresetIndex: 5 };
+    delete backup.customPeqSlots;
+    await resetToFactoryGroups(race);
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.skipped).toContain("Active EQ Preset");
+    expect(result.failed).toEqual([]);
+    expect(result.settings.eqPresetIndex).toBe(0);
+    await race.close();
+  });
+
+  it("says when a sound reached one earbud, and fixes the other on the next restore", async () => {
+    const { race, yfy, peq, backup, transport } = await slotBackup(1);
+    const key = PEQ_NVKEY_AB157X.customCoefBase;
+    for (const keys of [transport.nvkeys, transport.peerNvkeys]) keys.delete(key);
+    transport.peerConnected = false;
+    const alone = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(alone.failed).toContainEqual({ item: "Custom EQ Slot 1", error: expect.stringMatching(/one earbud|connected earbud only/i) });
+    expect(alone.restored).not.toContain("Custom EQ Slot 1");
+    expect(transport.peerNvkeys.has(key)).toBe(false);
+
+    transport.peerConnected = true;
+    const both = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(both.restored).toContain("Custom EQ Slot 1");
+    expect(transport.peerNvkeys.get(key)).toEqual(transport.nvkeys.get(key));
+    await race.close();
+  });
+
   it("prevents a save from overwriting an overlapping restore and releases the guard", async () => {
     const { race, yfy, peq, backup } = await slotBackup(1);
     const restore = restoreYfySettingsBackup(backup, yfy, race, peq);
-    await expect(peq.saveCustomSlot(2, createDefaultBands())).rejects.toThrow(/in progress/i);
+    await expect(peq.saveCustomSlot(2, createDefaultBands())).rejects.toThrow(/being saved right now/);
     await restore;
     expect(await peq.saveCustomSlot(2, createDefaultBands())).toBe(true);
     await race.close();
