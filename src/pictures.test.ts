@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const sources = (fs.readdirSync("src", { recursive: true }) as string[])
-  .filter((f) => /\.(tsx?|css)$/.test(f))
+  .filter((f) => /\.(tsx?|css)$/.test(f) && !/\.test\./.test(f))
   .map((f) => path.join("src", f));
 
 describe("pictures", () => {
