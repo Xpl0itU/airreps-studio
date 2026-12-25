@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MESSAGES } from "../testing/messages";
+import { notesOf } from "../lib/buildNotes";
 import { OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
 import { BENEFIT_TEXT, bringsNewSounds } from "./benefits";
 import {
@@ -142,7 +143,8 @@ describe("what a build brings", () => {
       recordsAtOnce: /voice memos and messages should record from the first second/i,
     } as const;
     for (const b of OFFERED_FIRMWARES) {
-      const notes = [b.version, b.notes, ...b.features, ...(b.releaseNotes ?? []).flatMap((r) => [r.title, ...r.items])].join(" ");
+      const { notes: text, features, releaseNotes = [] } = notesOf(b);
+      const notes = [b.version, text, ...features, ...releaseNotes.flatMap((r) => [r.title, ...r.items])].join(" ");
       for (const benefit of b.benefits ?? []) {
         const words = backing[benefit as keyof typeof backing];
         if (words) expect(notes, `${b.id} ${benefit}`).toMatch(words);

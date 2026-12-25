@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { H23_IOS27_CANDIDATE, hasNewerIosUpdate, resolveActiveMaxTarget } from "../lib/maxLayout";
+import { notesOf } from "../lib/buildNotes";
 import { OFFERED_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import { H230_IOS_VERSION, confirmedOnIos, iosVerdict, type IosVerdict } from "./iosPairing";
 import { decodeFirmwareText, subjectOfModel } from "./subject";
@@ -79,7 +80,7 @@ describe("iosVerdict", () => {
   });
 
   it("covers every pairing build in the catalog, and says test exactly when the catalog does", () => {
-    const builds = OFFERED_FIRMWARES.filter((f) => /iOS ?2\d/.test(`${f.version} ${f.features.join(" ")}`));
+    const builds = OFFERED_FIRMWARES.filter((f) => /iOS ?2\d/.test(`${f.version} ${notesOf(f).features.join(" ")}`));
     expect(builds.length).toBeGreaterThanOrEqual(5);
     for (const f of builds) {
       const asked = f.tester?.fromVersions ?? [f.hrDeviceType!];

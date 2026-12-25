@@ -1,6 +1,7 @@
 import { Copy, ExternalLink } from "lucide-react";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
+import { notesOf } from "../lib/buildNotes";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { useTechNames } from "../techNames";
@@ -21,6 +22,7 @@ export function BuildDetails({
   const { t, locale } = useI18n();
   const { toast } = useSession();
   const tech = useTechNames();
+  const { notes, features, releaseNotes } = notesOf(build);
   return (
     <div className="grid gap-3.5 text-[13px] leading-relaxed text-ink-2">
       {chimes && build.benefits && <Benefits benefits={build.benefits} />}
@@ -30,15 +32,15 @@ export function BuildDetails({
       {/* Written once, for the people who make and test these versions. */}
       {!locale.startsWith("en") && <p className="text-ink-3">{t("fw.build.english")}</p>}
       <div lang="en" dir="ltr" className="grid gap-3">
-        <p>{build.notes}</p>
-        {build.features.length > 0 && (
+        <p>{notes}</p>
+        {features.length > 0 && (
           <ul className="list-disc space-y-1 ps-4 marker:text-ink-3">
-            {build.features.map((f) => (
+            {features.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
         )}
-        {build.releaseNotes?.map((section) => (
+        {releaseNotes?.map((section) => (
           <div key={section.title}>
             <div className="font-medium text-ink">{section.title}</div>
             <ul className="mt-1 list-disc space-y-1 ps-4 marker:text-ink-3">

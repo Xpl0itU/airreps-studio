@@ -6,6 +6,7 @@ import { MESSAGES } from "../testing/messages";
 import fs from "node:fs";
 import { confirmationKey, planYfyFlash } from "./flashGates";
 import { checkFotaProjectMatch, parseFotaPackage } from "./fota";
+import { notesOf } from "./buildNotes";
 import {
   COMMUNITY_FIRMWARES,
   OFFERED_FIRMWARES,
@@ -43,16 +44,17 @@ const entry = (id: string) => {
 };
 
 const catalogText = (id: string) => {
-  const e = entry(id);
-  return [
-    e.version,
-    e.notes,
-    ...e.features,
-    ...(e.releaseNotes ?? []).flatMap((s) => [s.title, ...s.items]),
-  ].join("\n");
+  const { notes, features, releaseNotes = [] } = notesOf({ id });
+  return [entry(id).version, notes, ...features, ...releaseNotes.flatMap((s) => [s.title, ...s.items])].join("\n");
 };
 
 describe("firmware catalog honesty", () => {
+  it("says of every build what it changes", () => {
+    for (const f of [...COMMUNITY_FIRMWARES, ...WITHHELD_FIRMWARES]) {
+      expect(notesOf(f)?.notes.length, f.id).toBeGreaterThan(20);
+    }
+  });
+
   it("marks every remaining AB156x-family iCloud Connect beta as unconfirmed on hardware", () => {
     const betas = COMMUNITY_FIRMWARES.filter((f) => /-icloud-beta$/.test(f.id));
     expect(betas.map((f) => f.id).sort()).toEqual([
@@ -67,7 +69,7 @@ describe("firmware catalog honesty", () => {
       expect(beta.recommended, beta.id).toBeFalsy();
       expect(beta.advisories, beta.id).toContain("icloudBetaUnconfirmed");
       // The stronger wording that was already there stays.
-      expect(beta.notes, beta.id).toMatch(/^Experimental Beta/);
+      expect(notesOf(beta).notes, beta.id).toMatch(/^Experimental Beta/);
     }
     for (const locale of ["en", "zh"] as const) {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
@@ -114,11 +116,11 @@ describe("firmware catalog honesty", () => {
     expect(packs.map((f) => f.id).sort()).toEqual(Object.keys(expected).sort());
     for (const pack of packs) {
       expect(pack.advisories, pack.id).toEqual([expected[pack.id]]);
-      expect(pack.features, pack.id).toContain("Does not include iCloud Connect");
+      expect(notesOf(pack).features, pack.id).toContain("Does not include iCloud Connect");
       expect(pack.version, pack.id).toMatch(/ULTRA/);
       // The pack's own text never claims the feature.
       expect(
-        [pack.notes, ...pack.features.filter((f) => !/^Does not include/.test(f))].join("\n"),
+        [notesOf(pack).notes, ...notesOf(pack).features.filter((f) => !/^Does not include/.test(f))].join("\n"),
         pack.id,
       ).not.toMatch(/iCloud Connect|MagicPairing/i);
     }
@@ -133,7 +135,7 @@ describe("firmware catalog honesty", () => {
       expect(entry(id).advisories ?? [], id).not.toEqual(
         expect.arrayContaining(["chimesAndNameOnly"]),
       );
-      expect(entry(id).features, id).not.toContain("Does not include iCloud Connect");
+      expect(notesOf(entry(id)).features, id).not.toContain("Does not include iCloud Connect");
     }
     const en = MESSAGES.en;
     expect(en["firmware.advisoryChimesAndNameOnly"]).toMatch(
@@ -236,8 +238,8 @@ describe("firmware catalog honesty", () => {
     // A build nobody has flashed on hardware must not carry the "Recommended" badge or sit
     // in the Recommended group above the official stock build.
     expect(s605.recommended).toBeFalsy();
-    expect(s605.notes).toMatch(/directional up\/down volume clicks/i);
-    expect(s605.features).toContain("Directional up/down volume clicks");
+    expect(notesOf(s605).notes).toMatch(/directional up\/down volume clicks/i);
+    expect(notesOf(s605).features).toContain("Directional up/down volume clicks");
     expect(s605.chimePreviews?.map((c) => c.chime)).toEqual(
       expect.arrayContaining(["volumeClick", "volumeMax", "volumeMin"]),
     );
@@ -293,7 +295,7 @@ describe("firmware catalog honesty", () => {
   it("describes the popup-only build as the fallback without the pairing module", () => {
     const patched = entry("s865-865.10-patched");
     expect(patched.advisories).toContain("patchedFallback");
-    expect(patched.notes).toMatch(/without the iCloud Connect pairing module/);
+    expect(notesOf(patched).notes).toMatch(/without the iCloud Connect pairing module/);
     expect(MESSAGES.en["firmware.advisoryPatchedFallback"]).toMatch(
       /fallback if ULTRA misbehaves.*without the iCloud Connect pairing module/,
     );
@@ -385,7 +387,7 @@ describe("tester builds", () => {
               : ".v1.8T4"
             : ".TST1",
       );
-      expect(f.notes, f.id).toMatch(/^Test build/);
+      expect(notesOf(f).notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
       expect(f.tester!.fromVersions, f.id).toEqual([
@@ -538,7 +540,7 @@ describe("tester builds", () => {
     expect(fs.readFileSync("src/firmware/ReadyExtras.tsx", "utf8")).toContain('t("firmware.testerVersionChange", tb.testerChange)');
     // One of a kind: no other catalog entry offers anything for H22.
     expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
-    expect(h22.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
+    expect(notesOf(h22).notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
     // The flasher gets the layout guard for exactly this file, whatever way it was loaded.
     const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain(
@@ -717,8 +719,8 @@ describe("ULTRA v1.7.0 for Pro 3 V7 TB, with v1.5.0 kept as the rollback", () =>
     }
     expect(catalogText("s865-865.10-ultra-v180t5-tester")).toMatch(/Stop and go back to v1\.7\.0 if/);
     // Never on real earbuds, so the two new parts are not promised.
-    expect(test5.features).toContain("Volume control on an Apple TV (untested)");
-    expect(test5.features).toContain("Recording in Voice Memos and Messages (untested)");
+    expect(notesOf(test5).features).toContain("Volume control on an Apple TV (untested)");
+    expect(notesOf(test5).features).toContain("Recording in Voice Memos and Messages (untested)");
     // The reset most people know, holding the case button, does not clear the iCloud pairing.
     expect(catalogText("s865-865.10-ultra-v180t5-tester")).toMatch(
       /Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone/,
@@ -979,8 +981,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     }
     // Nobody has run it, so nothing is promised and it doesn't claim to fix nodding.
     expect(test4.advisories).toEqual(["testerBuild"]);
-    expect(test4.features).toContain("Volume control on an Apple TV (untested)");
-    expect(test4.features).toContain("Recording in Voice Memos and Messages (untested)");
+    expect(notesOf(test4).features).toContain("Volume control on an Apple TV (untested)");
+    expect(notesOf(test4).features).toContain("Recording in Voice Memos and Messages (untested)");
     const text = catalogText("s705-705.59-ultra-v180t4-tester");
     expect(text).toMatch(/This build changes nothing about nodding/);
     expect(text).toMatch(/Stop and go back if/);

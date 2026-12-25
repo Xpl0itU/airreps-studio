@@ -23,8 +23,8 @@ describe("which code is loaded when", () => {
     expect(tooMuch).toEqual([]);
   });
 
-  it("starts without the demo earbuds, the iPhone check and the masking of reports", () => {
-    const later = ["src/connect/demoEarbuds.ts", "src/lib/demo/airoha.ts", "src/lib/iphoneIdentity.ts", "src/report/redact.ts"];
+  it("starts without the demo earbuds, the iPhone check, the notes of the builds and the masking of reports", () => {
+    const later = ["src/connect/demoEarbuds.ts", "src/lib/demo/airoha.ts", "src/lib/iphoneIdentity.ts", "src/lib/buildNotes.ts", "src/report/redact.ts"];
     for (const file of later) {
       expect(fs.existsSync(file), file).toBe(true);
       expect(start, file).not.toContain(file);

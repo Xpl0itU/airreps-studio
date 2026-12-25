@@ -3,6 +3,7 @@
  * the H23 fix and the maker's H230 update, through the same checks the Firmware section uses. A
  * new pairing build in the catalog changes the answer here without an edit.
  */
+import { notesOf } from "../lib/buildNotes";
 import { OFFERED_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import {
   H23_IOS27_CANDIDATE,
@@ -131,6 +132,6 @@ export function iosVerdict(s: Subject): IosVerdict {
  * null when they name none. Then the page simply doesn't claim one.
  */
 export function confirmedOnIos(f: CommunityFirmwareEntry): string | null {
-  const items = f.releaseNotes?.flatMap((n) => n.items) ?? [];
+  const items = notesOf(f).releaseNotes?.flatMap((n) => n.items) ?? [];
   return /iPhone \d+ \/ iOS (\d+(?:\.\d+)*)/.exec(items.join("\n"))?.[1] ?? null;
 }
