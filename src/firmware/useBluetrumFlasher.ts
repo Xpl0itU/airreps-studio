@@ -21,6 +21,11 @@ interface FotFile {
   pkg: BluetrumFotPackage;
 }
 
+/** The same file is refused every time. Only another one helps. */
+const REFUSED = /^flash\.bt\.(sameVersion|wrongFile|badFile)$/;
+/** These come with an answer to a block, or when one gets none: a part of the file can be on them. */
+const PARTLY_SENT = /^flash\.bt\.(wrongFile|badFile|damaged|partnerLost|paused|stopped|cancelled|linkDropped|noAnswer)$/;
+
 const everythingSent = (p: BluetrumFotProgress) => p.phase === "done" || p.bytesSent >= p.totalBytes;
 
 /** The earbuds check the file themselves and restart, so there is no step in between to show. */
@@ -120,7 +125,6 @@ export function useBluetrumFlasher() {
       },
       ...runDevice(bt, "pair"),
     });
-    let last: BluetrumFotProgress | null = null;
     setFotaLock(true);
     try {
       const demo = bt.kind === "demo" ? (bt.bt.transport as BluetrumDemoTransport) : null;
@@ -129,7 +133,6 @@ export function useBluetrumFlasher() {
       const res = await flashBluetrumFot(bt.bt, loaded.bytes, {
         signal: run.signal,
         onProgress: (p) => {
-          last = p;
           run.report(bluetrumProgress(p));
           if (everythingSent(p)) expectRestart({ build: loaded.name });
         },
@@ -144,13 +147,14 @@ export function useBluetrumFlasher() {
       await demo?.close();
     } catch (error) {
       expectRestart(null);
-      const wrote = (last as BluetrumFotProgress | null)?.phase === "writing";
+      const key = textKey(error) ?? "";
       run.fail({
         error,
         stopped: run.signal.aborted,
         // The earbuds install on their own after the last block, so only a break there is unclear.
-        aftermath: textKey(error) === "flash.bt.unsure" ? "unknown" : wrote ? "incomplete" : "nothing-written",
+        aftermath: key === "flash.bt.unsure" ? "unknown" : PARTLY_SENT.test(key) ? "incomplete" : "nothing-written",
         canContinue: false,
+        refused: REFUSED.test(key),
       });
     } finally {
       setFotaLock(false);
@@ -221,5 +225,10 @@ export function useBluetrumFlasher() {
     maker: null,
   };
 
-  return { flasher, pkg };
+  return {
+    flasher,
+    pkg,
+    /** They only say their version when asked, and on this connection nobody did yet. */
+    notAsked: !fot && silent !== sessionId,
+  };
 }

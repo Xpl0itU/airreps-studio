@@ -43,7 +43,7 @@ export function FailedScreen({
   onAgain: () => void;
   /** The same, for the Huilian earbud that already has this update. */
   onAnyway: () => void;
-  /** To the versions to choose from. */
+  /** To the versions to choose from, or to a file of one's own where there are none. */
   onOtherVersion: () => void;
   /** To the page that shows what the earbuds run. */
   onStatus: () => void;
@@ -123,7 +123,8 @@ export function FailedScreen({
       <div className="grid gap-2.5">
         {refused ? (
           <Button variant="primary" size="lg" className="w-full" onClick={onOtherVersion}>
-            {t("fw.ready.otherVersion")}
+            {/* The makers of these earbuds publish no versions to choose from. */}
+            {t(run.family === "bluetrum" ? "fw.fail.otherFile" : "fw.ready.otherVersion")}
           </Button>
         ) : goOn ? (
           <Button variant="primary" size="lg" className="w-full" onClick={aftermath === "unknown" ? onStatus : onAgain}>

@@ -300,6 +300,14 @@ describe("when an update fails", () => {
     for (const key of ["fw.continue", "fw.fail.again", "fw.restart.connect", "firmware.continueHint"] as const) {
       expect(html, key).not.toContain(MESSAGES.en[key]);
     }
+    // There are no versions to choose from for these earbuds, only files.
+    const file = failed(
+      { aftermath: "incomplete", error: new StudioError("flash.bt.wrongFile"), refused: true },
+      { family: "bluetrum" },
+    );
+    expect(file).toContain(MESSAGES.en["fw.fail.otherFile"]);
+    expect(file).not.toContain(MESSAGES.en["fw.ready.otherVersion"]);
+    expect(file).not.toContain(MESSAGES.en["fw.fail.again"]);
   });
 
   it("offers a new connection where the text asks for one, even when the old one looks open", () => {

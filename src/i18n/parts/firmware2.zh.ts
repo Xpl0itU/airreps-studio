@@ -363,6 +363,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.fail.nowReports": "你的耳机现在报告的版本是 {version}。",
   "fw.fail.again": "重试",
   "fw.fail.anyway": "再次更新这只耳机",
+  "fw.fail.otherFile": "选择其他文件",
   "fw.fail.showVersion": "查看版本",
   "fw.fail.sameSide": "连接的还是同一只耳机",
   "fw.fail.sameLeft": "左耳机已完成此更新。请将它放入充电盒，只留右耳机在外面，然后重新连接。",

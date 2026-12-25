@@ -12,7 +12,7 @@ export function demoProfileAfter(run: Pick<FlashRun, "build" | "link">): DemoPro
 
 /** Opens the connection the update was sent over again. The browser wants a tap for that. */
 export function useReconnect(run: FlashRun) {
-  const { session, connect, reconnectLast, canReconnect, disconnect, connecting } = useSession();
+  const { session, connect, reconnectLast, canReconnect, disconnect, connecting, pending } = useSession();
   const [tries, setTries] = useState(0);
   const sessionRef = useRef(session);
   sessionRef.current = session;
@@ -28,5 +28,6 @@ export function useReconnect(run: FlashRun) {
     setTries((n) => n + 1);
   };
 
-  return { reconnect, connecting: connecting !== null, tries };
+  // Bluetrum earbuds are asked for their version first. Until then the page does not know they are back.
+  return { reconnect, connecting: connecting !== null || Boolean(pending.btRecheck), tries };
 }

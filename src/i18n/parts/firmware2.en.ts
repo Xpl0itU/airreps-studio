@@ -402,6 +402,7 @@ export const FIRMWARE2_EN = {
   "fw.fail.nowReports": "Your earbuds now report {version}.",
   "fw.fail.again": "Try again",
   "fw.fail.anyway": "Update this earbud again",
+  "fw.fail.otherFile": "Choose another file",
   "fw.fail.showVersion": "Show the version",
   "fw.fail.sameSide": "This is the same earbud again",
   "fw.fail.sameLeft":
