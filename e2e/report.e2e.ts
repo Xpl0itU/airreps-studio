@@ -37,7 +37,8 @@ async function openForm(options: OpenOptions, answers: Parameters<typeof fakeInt
   const seen = await fakeIntake(studio.page, answers);
   await studio.page.getByRole("button", { name: "Report a problem" }).first().click();
   const dialog = studio.page.getByRole("dialog");
-  await dialog.waitFor();
+  // The form itself: something else may stand in for it while its code is still loading.
+  await dialog.locator("textarea").waitFor();
   return { ...studio, seen, dialog };
 }
 
