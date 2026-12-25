@@ -10,6 +10,8 @@ export interface Entry {
   id: string;
   title: MessageKey;
   answer: MessageKey;
+  /** Where an iPhone or iPad needs other advice. */
+  answerIos?: MessageKey;
   action?: Action;
 }
 
@@ -52,7 +54,8 @@ export const PROBLEMS: readonly Entry[] = [
     id: "connect",
     title: "help.p.connect",
     answer: "help.p.connectA",
-    action: { label: "help.do.start", place: { tab: "home", section: null } },
+    answerIos: "help.p.connectIosA",
+    action: { label: "help.do.connectHelp", place: { tab: "home", section: "connect" } },
   },
   { id: "side", title: "help.p.side", answer: "help.p.sideA", action: { label: "help.do.soundCheck", goal: "broken" } },
   {

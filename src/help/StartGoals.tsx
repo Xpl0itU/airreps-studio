@@ -1,9 +1,12 @@
+import { useEffect } from "react";
 import { AudioLines, CircleHelp, Hand, HardDriveDownload, MessageCircleQuestion, Smartphone, Wrench } from "lucide-react";
 import type { IconType } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
+import { pushStep } from "../navigation";
 import { isIosHost, useSession } from "../session";
 import { cx } from "../util";
 import { GOAL_PAGE, pickGoal, useGoal, type GoalId } from "./goals";
+import { afterArrival } from "./parts";
 
 const GOALS: ReadonlyArray<{ id: GoalId; icon: IconType; tone: string; title: MessageKey; sub: MessageKey }> = [
   { id: "pair", icon: Smartphone, tone: "border-coral/25 bg-coral/14 text-[#ff9a91]", title: "help.goal.pair", sub: "help.goal.pairSub" },
@@ -13,15 +16,33 @@ const GOALS: ReadonlyArray<{ id: GoalId; icon: IconType; tone: string; title: Me
   { id: "broken", icon: Wrench, tone: "border-line-strong bg-white/[0.06] text-ink-2", title: "help.goal.broken", sub: "help.goal.brokenSub" },
 ];
 
+/** `?section=connect`: the start page with "Can't find your earbuds?" open and in view. */
+function useConnectHelpLink(): void {
+  const { section } = useSession();
+  useEffect(() => {
+    if (section !== "connect") return;
+    return afterArrival(() => {
+      const help = document.querySelector<HTMLDetailsElement>("#connect-help");
+      if (!help) return;
+      help.open = true;
+      help.querySelector("summary")?.focus({ preventScroll: true });
+      help.scrollIntoView({ block: "start" });
+    });
+  }, [section]);
+}
+
 /** What people come for, on the start page: they start from their problem, not from a feature list. */
 export function StartGoals() {
   const { setTab } = useSession();
   const { t } = useI18n();
   const { goal } = useGoal();
+  useConnectHelpLink();
   const choose = (id: GoalId) => {
-    pickGoal(id);
     const page = GOAL_PAGE[id];
+    // A step of its own either way, so that Back returns to the tiles.
     if (page) setTab("help", page);
+    else if (!goal) pushStep();
+    pickGoal(id);
   };
   return (
     <section aria-labelledby="goals-heading" className="relative z-[2] pb-9">

@@ -1,6 +1,4 @@
-import { placeSearch, readPlace, type Place } from "../navigation";
-
-const START: Place = { tab: "home", section: null };
+import { currentPlace, placeSearch, type Place } from "../navigation";
 
 /** Changes one key of the address without a new history entry; null removes it. */
 export function writeParam(name: string, value: string | null): void {
@@ -8,7 +6,7 @@ export function writeParam(name: string, value: string | null): void {
   if (params.get(name) === value) return;
   if (value === null) params.delete(name);
   else params.set(name, value);
-  const search = placeSearch(readPlace(window.location.search) ?? START, params.toString());
+  const search = placeSearch(currentPlace(), params.toString());
   history.replaceState(history.state, "", window.location.pathname + search);
 }
 

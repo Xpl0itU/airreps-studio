@@ -1,19 +1,20 @@
-import { useMemo } from "react";
-import { HardDriveDownload, Smartphone } from "lucide-react";
+import { Bluetooth, HardDriveDownload, Smartphone } from "lucide-react";
 import { CHIP_THEME } from "../components/Chipset";
-import { Card, ListCard, ListRow, Subpage } from "../components/ui";
-import { useI18n, type MessageKey } from "../i18n";
+import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
+import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import { deriveCapabilities, type CapabilityId } from "../lib/capabilities";
 import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx } from "../util";
-import { SESSION_CHIPSET, buildName, buildsFor, heldBackFor, isFallback } from "./builds";
+import { SESSION_CHIPSET, buildName, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
 import { iosVerdict } from "./iosPairing";
 import { verdictTitle } from "./IosAnswer";
 import { useLookup } from "./lookup";
-import { NumberInput, SubjectHead, Ticks, makerName } from "./parts";
-import { numberOf, subjectOfSession, type Subject } from "./subject";
+import { NumberInput, OtherPair, SubjectHead, Ticks, makerName, useConnectFor } from "./parts";
+import { numberOf, type Subject } from "./subject";
 import { WhereToFind } from "./WhereToFind";
+
+type T = I18nContextValue["t"];
 
 const CAN: Partial<Record<CapabilityId, MessageKey>> = {
   noise: "help.can.noise",
@@ -24,10 +25,14 @@ const CAN: Partial<Record<CapabilityId, MessageKey>> = {
   firmware: "help.can.firmware",
 };
 
-/** What Studio can do with these earbuds. When the number fits two models: with either of them. */
-function abilities({ maker, models }: Subject): MessageKey[] {
+/**
+ * What Studio can do with these earbuds. When the number fits two models: with either of them. A
+ * connected pair works without a known model too.
+ */
+function abilities({ maker, models }: Subject, live: boolean): MessageKey[] {
   const chipset = SESSION_CHIPSET[maker];
-  const perModel = models.map((model) =>
+  const candidates = models.length === 0 && live ? [null] : models;
+  const perModel = candidates.map((model) =>
     deriveCapabilities({ chipset, model }).flatMap((c) => (c.available && CAN[c.id] ? [c.id] : [])),
   );
   const [first = [], ...rest] = perModel;
@@ -35,11 +40,13 @@ function abilities({ maker, models }: Subject): MessageKey[] {
     .filter((id) => rest.every((ids) => ids.includes(id)))
     .map((id) => (id === "eq" && maker === "huilian" ? "help.can.eqSome" : CAN[id]!));
   // HR earbuds have no equalizer of their own to set, which is all the capability list knows.
-  return maker === "airoha-hr" && models.length ? [...can, "help.can.builtInSounds"] : can;
+  return maker === "airoha-hr" && candidates.length ? [...can, "help.can.builtInSounds"] : can;
 }
 
-type BuildState = "recommended" | "experimental" | "test" | "held";
+type BuildState = "fix" | "maker" | "recommended" | "experimental" | "test" | "held";
 const STATE: Record<BuildState, { cls: string; key: MessageKey }> = {
+  fix: { cls: "badge-ok", key: "help.badge.fix" },
+  maker: { cls: "badge-teal", key: "help.badge.maker" },
   recommended: { cls: "badge-ok", key: "help.badge.recommended" },
   experimental: { cls: "badge-warn", key: "help.badge.experimental" },
   test: { cls: "badge-warn", key: "help.badge.test" },
@@ -52,8 +59,21 @@ function stateOf(f: CommunityFirmwareEntry): BuildState | null {
   return f.recommended ? "recommended" : null;
 }
 
+interface BuildLine {
+  name: string;
+  state: BuildState | null;
+}
+
+/** What repairs pairing with newer iPhones and is no entry of the catalog. */
+function pairingLines(t: T, s: Subject): BuildLine[] {
+  const verdict = iosVerdict(s);
+  if (verdict.kind === "fix" && !verdict.entry) return [{ name: t("help.which.pairingFix"), state: "fix" }];
+  if (verdict.kind === "maker") return [{ name: t("help.which.makerBuild", { version: verdict.version }), state: "maker" }];
+  return [];
+}
+
 /** Community builds, finished ones first. The same pack for two product codes counts once. */
-function buildLines(s: Subject): Array<{ name: string; state: BuildState | null }> {
+function buildLines(s: Subject): BuildLine[] {
   const offered = buildsFor(s).filter((f) => !isFallback(f));
   const rank = (state: BuildState | null) => ["recommended", null, "experimental", "test", "held"].indexOf(state);
   const lines = [
@@ -65,11 +85,16 @@ function buildLines(s: Subject): Array<{ name: string; state: BuildState | null 
     .sort((a, b) => rank(a.state) - rank(b.state));
 }
 
-function Builds({ subject }: { subject: Subject }) {
+function Builds({ subject, live }: { subject: Subject; live: boolean }) {
   const { t } = useI18n();
-  const lines = buildLines(subject);
+  const lines = [...pairingLines(t, subject), ...buildLines(subject)];
   if (lines.length === 0) {
-    return <p className="text-[13.5px] leading-snug text-ink-3">{t("help.which.noBuilds")}</p>;
+    const why = !dependsOnVersion(subject)
+      ? "help.which.noBuilds"
+      : live
+        ? "help.which.buildsUnread"
+        : "help.which.buildsDepend";
+    return <p className="text-[13.5px] leading-snug text-ink-3">{t(why)}</p>;
   }
   return (
     <>
@@ -88,10 +113,21 @@ function Builds({ subject }: { subject: Subject }) {
   );
 }
 
-function Result({ subject, live }: { subject: Subject; live: boolean }) {
-  const { setTab } = useSession();
+/** Comes back to this page with the earbuds connected. */
+function ConnectButton({ label }: { label: MessageKey }) {
   const { t } = useI18n();
-  const can = abilities(subject);
+  const connectFor = useConnectFor();
+  return (
+    <Button variant="primary" icon={Bluetooth} onClick={() => connectFor({ tab: "help", section: "which" })}>
+      {t(label)}
+    </Button>
+  );
+}
+
+function Result({ subject, live, onBack }: { subject: Subject; live: boolean; onBack: () => void }) {
+  const { session, setTab } = useSession();
+  const { t } = useI18n();
+  const can = abilities(subject, live);
   const maker = makerName(t, subject.maker);
   // Bluetrum has no phone app of its own.
   const app = subject.maker === "bluetrum" ? null : CHIP_THEME[subject.maker].app;
@@ -112,12 +148,13 @@ function Result({ subject, live }: { subject: Subject; live: boolean }) {
         ) : (
           <p className="text-[14px] leading-relaxed text-ink-2">{t("help.which.cantSay")}</p>
         )}
+        {!live && <div className="mt-5">{session ? <OtherPair onBack={onBack} /> : <ConnectButton label="help.next.connect" />}</div>}
       </Card>
       <ListCard>
         <ListRow
           icon={Smartphone}
           title={t("help.which.ios")}
-          sub={t(verdictTitle(iosVerdict(subject)))}
+          sub={t(verdictTitle(iosVerdict(subject), subject))}
           onClick={() => setTab("help", "iphone")}
         />
         <ListRow
@@ -127,7 +164,7 @@ function Result({ subject, live }: { subject: Subject; live: boolean }) {
           onClick={() => setTab("firmware")}
         />
         <div className="pt-1 pe-4 pb-4 ps-[63px]">
-          <Builds subject={subject} />
+          <Builds subject={subject} live={live} />
         </div>
       </ListCard>
     </div>
@@ -136,22 +173,26 @@ function Result({ subject, live }: { subject: Subject; live: boolean }) {
 
 /** "Which AirReps do I have?": a firmware number in, model, maker and what is possible out. */
 export function WhichPage() {
-  const { session, goUp } = useSession();
+  const { goUp } = useSession();
   const { t } = useI18n();
   const lookup = useLookup();
-  const connected = useMemo(() => session && subjectOfSession(session), [session]);
-  const subject = lookup.subject ?? connected;
+  const { subject, live, clear } = lookup;
   return (
     <Subpage title={t("help.which.title")} intro={t("help.which.intro")} onBack={goUp}>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
         <Card>
-          <NumberInput value={lookup.number} example="310.1.865.10" onChange={lookup.type} />
+          <NumberInput lookup={lookup} example="310.1.865.10" unknown="help.field.unknownConnect" />
         </Card>
-        {subject && (
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <Result subject={subject} live={subject === connected} />
-          </div>
-        )}
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          {subject ? (
+            <Result subject={subject} live={live} onBack={clear} />
+          ) : (
+            <Card>
+              <p className="mb-3.5 text-[14px] leading-relaxed text-ink-2">{t("help.which.connectBody")}</p>
+              <ConnectButton label="help.which.connect" />
+            </Card>
+          )}
+        </div>
         <WhereToFind />
       </div>
     </Subpage>

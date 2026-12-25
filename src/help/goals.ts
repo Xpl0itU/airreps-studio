@@ -73,12 +73,18 @@ function can(session: Session, id: CapabilityId): boolean {
   return deriveCapabilities({ chipset: session.chipset, model }).some((c) => c.id === id && c.available);
 }
 
+function soundHint(session: Session): MessageKey {
+  // Some Huilian firmware takes no curve of the owner's. Only Sound asks the earbuds for that.
+  if (session.chipset === "huilian") return "help.land.soundHuilian";
+  return can(session, "eq") ? "help.land.sound" : "help.land.builtInSounds";
+}
+
 export function landingFor(goal: GoalId, session: Session): Landing {
   switch (goal) {
     case "pair":
       return { tab: "help", section: "iphone", hint: null };
     case "sound":
-      return { tab: "eq", section: null, hint: can(session, "eq") ? "help.land.sound" : "help.land.builtInSounds" };
+      return { tab: "eq", section: null, hint: soundHint(session) };
     case "taps":
       return can(session, "gestures")
         ? { tab: "controls", section: "touch", hint: "help.land.taps" }
@@ -100,6 +106,21 @@ export function useGoalLanding(): void {
     const page = state.goal && GOAL_PAGE[state.goal];
     if (page && !readPlace(window.location.search)) setTab("help", page);
   }, [setTab]);
+
+  // Back and Forward bring along what was picked at that step. With earbuds connected it is settled.
+  useEffect(() => {
+    if (session) return;
+    const follow = () => {
+      // Back closes an open dialog and nothing else.
+      if (document.documentElement.dataset.dialog) return;
+      const waiting = readParam("goal");
+      const next = isGoal(waiting) ? waiting : null;
+      if (next !== state.goal || state.place) set({ ...NONE, goal: next });
+    };
+    // Captured, to run while that dialog is still open.
+    window.addEventListener("popstate", follow, true);
+    return () => window.removeEventListener("popstate", follow, true);
+  }, [session]);
 
   useEffect(() => {
     if (!goal && !place) {

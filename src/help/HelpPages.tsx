@@ -2,10 +2,10 @@ import { useEffect } from "react";
 import { Bluetooth, CircleHelp, LifeBuoy, Smartphone, Stethoscope, Wrench } from "lucide-react";
 import { Button, ListCard, ListRow, Subpage } from "../components/ui";
 import { useI18n } from "../i18n";
-import { useSession } from "../session";
+import { isIosHost, useSession } from "../session";
 import { CheckPage } from "./CheckPage";
 import { shareLink } from "./params";
-import { Question, ShareButton, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
+import { Question, ShareButton, afterArrival, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
 import { PROBLEMS, QUESTIONS, type Action, type Entry } from "./questions";
 import { WhichPage } from "./WhichPage";
 
@@ -34,9 +34,11 @@ function EntryList({
   const run = useAction();
   return (
     <div className="card divide-y divide-line overflow-hidden">
-      {entries.map(({ id, title, answer, action }) => (
+      {entries.map(({ id, title, answer, answerIos, action }) => (
         <Question key={id} id={id} title={t(title)} startOpen={id === open}>
-          <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-ink-2">{t(answer)}</p>
+          <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-ink-2">
+            {t((isIosHost() && answerIos) || answer)}
+          </p>
           <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 empty:hidden">
             {action && <Button onClick={() => run(action)}>{t(action.label)}</Button>}
             {linked && (
@@ -93,12 +95,7 @@ function QuestionsPage({ open }: { open: string | null }) {
   const { t } = useI18n();
   // A link to one answer brings it into view, not only opens it.
   useEffect(() => {
-    if (!open) return;
-    const later = window.setTimeout(
-      () => document.getElementById(`q-${open}`)?.scrollIntoView({ block: "center" }),
-      60,
-    );
-    return () => window.clearTimeout(later);
+    if (open) return afterArrival(() => document.getElementById(`q-${open}`)?.scrollIntoView({ block: "center" }));
   }, [open]);
   return (
     <Subpage title={t("help.title")}>

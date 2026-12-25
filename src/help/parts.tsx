@@ -1,6 +1,6 @@
 /** Pieces the help pages share. */
 import { useState, type ReactNode } from "react";
-import { Check, ChevronDown, Link2, Monitor, X } from "lucide-react";
+import { Check, ChevronDown, Headphones, Link2, Monitor, X } from "lucide-react";
 import { ModelIcon } from "../components/Chipset";
 import { Button, type IconType } from "../components/ui";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
@@ -9,20 +9,21 @@ import { openReport } from "../report/store";
 import { useSession } from "../session";
 import { copyText, cx } from "../util";
 import type { Place, TabId } from "../navigation";
-import { landingFor, pickGoal, pickPlace, type GoalId } from "./goals";
+import { clearGoal, landingFor, pickGoal, pickPlace, type GoalId } from "./goals";
 import { shareLink } from "./params";
-import { decodeFirmwareText, subjectToken, type Decoded, type Subject } from "./subject";
+import type { Lookup } from "./lookup";
+import { numberOf, subjectToken, type Subject } from "./subject";
 
 /** The model, or both when the number fits two, or the honest "not known". */
-export function subjectName(t: I18nContextValue["t"], { models }: Subject): string {
-  if (models.length === 0) return t("help.which.unknownModel");
+function subjectName(t: I18nContextValue["t"], { models, name }: Subject): string {
+  if (models.length === 0) return name ?? t("help.which.unknownModel");
   return models.length === 1 ? models[0].name : t("help.which.either", { a: models[0].name, b: models[1].name });
 }
 
 /** Picture, name and number of the earbuds an answer is about. */
 export function SubjectHead({ subject, over }: { subject: Subject; over: string }) {
   const { t } = useI18n();
-  const number = subject.version ?? subject.hrProfile ?? subject.board;
+  const number = numberOf(subject) || subject.board;
   return (
     <div className="flex items-center gap-3.5">
       <ModelIcon
@@ -42,24 +43,24 @@ export function SubjectHead({ subject, over }: { subject: Subject; over: string 
   );
 }
 
+/** Single keys. Pasted, filled in or shared text comes as a whole and gets its answer at once. */
+const TYPING = /^(insertText|insertCompositionText|delete)/;
+
 /**
- * A field for a firmware number that answers while people type. It takes whole pasted texts too,
- * and says what is wrong when nothing in them is a firmware number.
+ * A field for a firmware number. It takes whole pasted texts too, and says what is wrong when
+ * nothing in them is a firmware number.
  */
 export function NumberInput({
-  value,
-  onChange,
+  lookup: { number, problem, answer, type },
   example,
+  unknown,
 }: {
-  value: string;
-  onChange: (text: string, decoded: Decoded) => void;
+  lookup: Lookup;
   example: string;
+  /** What to say to a number Studio has never seen, with the way out this page has. */
+  unknown: MessageKey;
 }) {
   const { t } = useI18n();
-  const decoded = decodeFirmwareText(value);
-  // Half a number is not an error yet.
-  const complain = value.trim().length >= 4 && decoded.kind !== "pair";
-  const change = (text: string) => onChange(text, decodeFirmwareText(text));
   return (
     <div>
       <label htmlFor="help-number" className="block text-[14px] font-medium">
@@ -70,36 +71,52 @@ export function NumberInput({
           id="help-number"
           type="text"
           inputMode="text"
+          enterKeyHint="done"
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          className="input !h-12 !pe-12 font-mono !text-[16px]"
-          placeholder={t("help.field.placeholder", { example })}
+          className={cx("input !h-12 font-mono !text-[16px]", number && "!pe-12")}
+          placeholder={example}
           aria-describedby="help-number-note"
-          value={value}
-          onChange={(e) => change(e.target.value)}
+          value={number}
+          onChange={(e) => {
+            const typing = TYPING.test((e.nativeEvent as InputEvent).inputType);
+            (typing ? type : answer)(e.target.value);
+          }}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter") return;
+            answer(number);
+            // The answer is below, where the keyboard of a phone covers it.
+            if (isTouchScreen()) e.currentTarget.blur();
+          }}
         />
-        {value && (
+        {number && (
           <button
             type="button"
             className="icon-btn absolute end-1 top-1 !size-10"
             aria-label={t("help.field.clear")}
-            onClick={() => change("")}
+            onClick={() => answer("")}
           >
             <X size={16} />
           </button>
         )}
       </div>
-      <p id="help-number-note" role="status" className={cx("text-[13px] leading-snug", decoded.kind === "imitated" ? "text-ink-2" : "text-warn", complain && "mt-2")}>
-        {complain && t(decoded.kind === "imitated" ? "help.field.imitated" : "help.field.unknown")}
-        {complain && decoded.kind === "imitated" && decoded.shell && (
-          <> {t("help.which.imitates", { shell: decoded.shell })}</>
-        )}
+      <p
+        id="help-number-note"
+        role="status"
+        className={cx("text-[13px] leading-snug", problem?.kind === "unknown" ? "text-warn" : "text-ink-2", problem && "mt-2")}
+      >
+        {problem?.kind === "unfinished" && t("help.field.unfinished")}
+        {problem?.kind === "unknown" && t(unknown)}
+        {problem?.kind === "imitated" && t("help.field.imitated")}
+        {problem?.kind === "imitated" && problem.shell && <> {t("help.which.imitates", { shell: problem.shell })}</>}
       </p>
     </div>
   );
 }
+
+const isTouchScreen = () => window.matchMedia("(pointer: coarse)").matches;
 
 /** Hands a link to the share sheet of a phone, or copies it where there is none. */
 export function ShareButton({
@@ -119,7 +136,7 @@ export function ShareButton({
   const { t } = useI18n();
   const share = async () => {
     // On computers the share sheet is a detour: people there want the link in their chat.
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+    if (navigator.share && isTouchScreen()) {
       try {
         await navigator.share({ url: link });
         return;
@@ -150,7 +167,8 @@ export function Next({ hint, children }: { hint?: string; children: ReactNode })
 /** On an iPhone: this check goes on with a computer, so the page travels there. */
 export function ComputerStep({ hint, subject }: { hint: string; subject?: Subject }) {
   const { t } = useI18n();
-  const link = shareLink({ tab: "help", section: "iphone" }, subject && { for: subjectToken(subject) });
+  const looked = subject && subjectToken(subject);
+  const link = shareLink({ tab: "help", section: "iphone" }, looked ? { for: looked } : {});
   return (
     <Next hint={hint}>
       <ShareButton variant="primary" icon={Monitor} link={link} label={t("help.share.computer")} />
@@ -166,9 +184,19 @@ export function useOpenGoal(): (goal: GoalId) => void {
       const { tab, section } = landingFor(goal, session);
       setTab(tab, section);
     } else {
-      pickGoal(goal);
+      // In this order the page we leave stays as it is for Back.
       setTab("home");
+      pickGoal(goal);
     }
+  };
+}
+
+/** Sends people to the start page, and to this place as soon as they are connected. */
+export function useConnectFor(): (place: Place) => void {
+  const { setTab } = useSession();
+  return (place) => {
+    setTab("home");
+    pickPlace(place);
   };
 }
 
@@ -178,18 +206,39 @@ const NEEDS_EARBUDS: TabId[] = ["controls", "identity"];
 /** Opens the place an answer leads to, after connecting where that is needed. */
 export function useOpenPlace(): (place: Place) => void {
   const { session, setTab } = useSession();
+  const connectFor = useConnectFor();
   return (place) => {
-    if (session || !NEEDS_EARBUDS.includes(place.tab)) {
-      setTab(place.tab, place.section);
-    } else {
-      pickPlace(place);
-      setTab("home");
-    }
+    if (!session && NEEDS_EARBUDS.includes(place.tab)) return connectFor(place);
+    // They follow this answer now, not what they had picked before.
+    clearGoal();
+    setTab(place.tab, place.section);
   };
+}
+
+/** Under an answer about looked-up earbuds while others are connected. */
+export function OtherPair({ onBack }: { onBack: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Next hint={t("help.other.body")}>
+      <Button variant="primary" icon={Headphones} onClick={onBack}>
+        {t("help.other.back")}
+      </Button>
+    </Next>
+  );
 }
 
 /** `about`: what the page just said, for people who write from a phone without earbuds connected. */
 export const reportFromHelp = (about?: string) => openReport({ source: "help", message: about });
+
+/** Runs `then` when the page that was just opened stands still. Navigation scrolls it to the top first. */
+export function afterArrival(then: () => void): () => void {
+  let frames = 3;
+  let id = requestAnimationFrame(function next() {
+    if (--frames) id = requestAnimationFrame(next);
+    else then();
+  });
+  return () => cancelAnimationFrame(id);
+}
 
 export function Steps({ items }: { items: ReactNode[] }) {
   return (

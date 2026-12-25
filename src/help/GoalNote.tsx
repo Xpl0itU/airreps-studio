@@ -6,6 +6,7 @@ import { clearGoal, useGoal, type GoalId } from "./goals";
 import { shareLink } from "./params";
 import { ShareButton } from "./parts";
 
+/** What the Connect button does for this goal. */
 const NOTE: Record<GoalId, MessageKey> = {
   pair: "help.note.pair",
   sound: "help.note.sound",
@@ -16,18 +17,27 @@ const NOTE: Record<GoalId, MessageKey> = {
 
 /** On the start page, next to the Connect button: what happens after connecting, for what was just picked. */
 export function GoalNote() {
-  const { setTab } = useSession();
+  const { setTab, support, bleSupport } = useSession();
   const { t } = useI18n();
-  const { goal, place } = useGoal();
+  const picked = useGoal();
+  const { goal, place } = picked;
   const box = useRef<HTMLDivElement>(null);
   // It is picked further down the page or on another one; the button it needs is up here. The
   // focus comes along, or the next Tab key would jump back down.
   useEffect(() => {
     box.current?.focus({ preventScroll: true });
     box.current?.scrollIntoView({ block: "center" });
-  }, [goal, place]);
+  }, [picked]);
   if (!goal && !place) return null;
   const needsComputer = goal === "update" && isIosHost();
+  const needsBluefy = isIosHost() && !support.supported && !bleSupport.supported;
+  const note = needsComputer
+    ? "help.note.updateIos"
+    : needsBluefy
+      ? "help.note.bluefy"
+      : goal
+        ? NOTE[goal]
+        : "help.note.place";
   return (
     <div
       ref={box}
@@ -37,9 +47,7 @@ export function GoalNote() {
     >
       <Flag size={17} aria-hidden className="mt-0.5 flex-none text-coral" />
       <div className="min-w-0 flex-1">
-        <p className="text-[14px] leading-snug text-ink">
-          {t(needsComputer ? "help.note.updateIos" : goal ? NOTE[goal] : "help.note.place")}
-        </p>
+        <p className="text-[14px] leading-snug text-ink">{t(note)}</p>
         <div className="mt-1 -mb-2 flex flex-wrap gap-x-4 empty:hidden">
           {needsComputer && (
             <ShareButton

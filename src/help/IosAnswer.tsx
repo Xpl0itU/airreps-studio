@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import {
   Bluetooth,
   CircleCheck,
@@ -24,7 +25,7 @@ import {
   type BoardOption,
   type IosVerdict,
 } from "./iosPairing";
-import { ComputerStep, Next, Steps, SubjectHead, reportFromHelp, useOpenGoal } from "./parts";
+import { ComputerStep, Next, OtherPair, Steps, SubjectHead, reportFromHelp, useOpenGoal } from "./parts";
 import { decodeFirmwareText, subjectToken, type Subject } from "./subject";
 
 type T = I18nContextValue["t"];
@@ -56,11 +57,20 @@ const TEST_FACTS: Partial<Record<FirmwareAdvisory, MessageKey>> = {
   testerRoughStart: "firmware.advisoryTesterRough",
 };
 
-export function verdictTitle(v: IosVerdict): MessageKey {
-  return v.kind === "maker" && v.thenFix ? "help.ios.makerFirst" : LOOK[v.kind].title;
+export function verdictTitle(v: IosVerdict, s: Subject): MessageKey {
+  if (v.kind === "maker" && v.thenFix) return "help.ios.makerFirst";
+  // HR pairs show a number that doesn't name the board.
+  if (v.kind === "depends" && !isMax(s)) return "help.ios.dependsBoard";
+  return LOOK[v.kind].title;
 }
 
-function bodyOf(t: T, v: IosVerdict, s: Subject): string {
+function dependsBody(s: Subject, live: boolean): MessageKey {
+  if (live) return "help.ios.dependsUnread";
+  if (isMax(s)) return "help.ios.dependsMax";
+  return s.version ? "help.ios.dependsHrNumber" : "help.ios.dependsHr";
+}
+
+function bodyOf(t: T, v: IosVerdict, s: Subject, live: boolean): string {
   switch (v.kind) {
     case "fix":
       return v.entry ? t("help.ios.fixBody") : t("help.ios.fixH23Body", { version: H23_IOS27_CANDIDATE.toVersion });
@@ -73,9 +83,9 @@ function bodyOf(t: T, v: IosVerdict, s: Subject): string {
     case "none":
       return t("help.ios.noneBody");
     case "fine":
-      return t("help.ios.fineBody");
+      return t(s.models.length ? "help.ios.fineBody" : "help.ios.fineBodyMaker");
     case "depends":
-      return t(isMax(s) ? "help.ios.dependsMax" : "help.ios.dependsHr");
+      return t(dependsBody(s, live));
   }
 }
 
@@ -128,24 +138,36 @@ const aboutPair = (v: IosVerdict, s: Subject): string =>
   `Looked up ${[s.models.map((m) => m.name).join(" or "), subjectToken(s)].filter(Boolean).join(", ")}. iOS 26/27 answer: ${v.kind}.`;
 
 /** The one thing to do now. */
-function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Subject; live: boolean }) {
+function NextStep({
+  verdict,
+  subject,
+  live,
+  onBack,
+}: {
+  verdict: IosVerdict;
+  subject: Subject;
+  live: boolean;
+  onBack: () => void;
+}) {
   const { session, setTab } = useSession();
   const { t } = useI18n();
   const openGoal = useOpenGoal();
   const updates = verdict.kind === "fix" || verdict.kind === "test" || verdict.kind === "maker";
-  if (verdict.kind === "none") {
+  const unread = verdict.kind === "depends" && live;
+  if (verdict.kind === "none" || unread) {
     return (
-      <Next hint={t("help.ios.noneNext")}>
+      <Next hint={unread ? undefined : t("help.ios.noneNext")}>
         <Button variant="primary" icon={LifeBuoy} onClick={() => reportFromHelp(aboutPair(verdict, subject))}>
           {t("help.do.report")}
         </Button>
       </Next>
     );
   }
-  if (isIosHost() && (updates || verdict.kind === "depends")) {
+  if (!updates && verdict.kind !== "depends") return null;
+  if (isIosHost()) {
     return <ComputerStep hint={t("help.note.updateIos")} subject={subject} />;
   }
-  if (updates && live) {
+  if (live) {
     return (
       <Next hint={t("help.next.firmwareBody")}>
         <Button variant="primary" icon={HardDriveDownload} onClick={() => setTab("firmware")}>
@@ -154,16 +176,14 @@ function NextStep({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
       </Next>
     );
   }
-  if ((updates || verdict.kind === "depends") && !session) {
-    return (
-      <Next hint={t("help.next.connectBody")}>
-        <Button variant="primary" icon={Bluetooth} onClick={() => openGoal("pair")}>
-          {t("help.next.connect")}
-        </Button>
-      </Next>
-    );
-  }
-  return null;
+  if (session) return <OtherPair onBack={onBack} />;
+  return (
+    <Next hint={t("help.next.connectBody")}>
+      <Button variant="primary" icon={Bluetooth} onClick={() => openGoal("pair")}>
+        {t("help.next.connect")}
+      </Button>
+    </Next>
+  );
 }
 
 /** After starting fresh: say so, or look at what else the iPhone may be missing. */
@@ -191,7 +211,15 @@ const OPTION_BADGE: Record<BoardOption["kind"], { cls: string; key: MessageKey }
 };
 
 /** The numbers with an answer, to tap instead of typing eleven characters on a phone. */
-function BoardChoice({ boards, onPick }: { boards: BoardOption[]; onPick: (s: Subject) => void }) {
+function BoardChoice({
+  boards,
+  notListed,
+  onPick,
+}: {
+  boards: BoardOption[];
+  notListed: MessageKey;
+  onPick: (s: Subject) => void;
+}) {
   const { t } = useI18n();
   const pick = (number: string) => {
     const decoded = decodeFirmwareText(number);
@@ -219,7 +247,7 @@ function BoardChoice({ boards, onPick }: { boards: BoardOption[]; onPick: (s: Su
           </div>
         </div>
       ))}
-      <p className="text-[13px] leading-snug text-ink-3">{t("help.ios.notListed")}</p>
+      <p className="text-[13px] leading-snug text-ink-3">{t(notListed)}</p>
     </div>
   );
 }
@@ -228,36 +256,56 @@ function BoardChoice({ boards, onPick }: { boards: BoardOption[]; onPick: (s: Su
 export function IosAnswer({
   subject,
   live,
+  heading,
   onPick,
+  onBack,
 }: {
   subject: Subject;
   /** The answer is about the connected pair, not about a number somebody looked up. */
   live: boolean;
+  /** The verdict, for whoever scrolls here. */
+  heading: Ref<HTMLHeadingElement>;
   onPick: (s: Subject) => void;
+  /** Back from a looked-up pair to the connected one. */
+  onBack: () => void;
 }) {
   const { t, locale } = useI18n();
   const verdict = iosVerdict(subject);
   const { icon: Icon, tone } = LOOK[verdict.kind];
   const facts = factsOf(t, verdict, subject);
   const steps = stepsOf(verdict, subject);
+  // Somebody who has typed the number their HR pair shows doesn't know the board either.
+  const boards = verdict.kind === "depends" && !live && !subject.version ? verdict.boards : null;
   const checked = new Date(`${IOS_FACTS_CHECKED}T12:00:00`).toLocaleDateString(locale, { dateStyle: "long" });
   return (
-    <section className="card rise grid gap-5 p-5 sm:p-6" aria-live="polite" data-verdict={verdict.kind}>
-      <SubjectHead subject={subject} over={t(live ? "help.which.connected" : "help.which.you")} />
-      <div className="divider" />
-      <div className="flex items-start gap-3.5">
-        <span className={cx("grid size-11 flex-none place-items-center rounded-2xl", TONE[tone])}>
-          <Icon size={21} />
-        </span>
-        <div className="min-w-0">
-          <h2 className="pt-0.5 text-[19px] leading-snug font-semibold tracking-[-0.02em] text-balance">
-            {t(verdictTitle(verdict))}
-          </h2>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">{bodyOf(t, verdict, subject)}</p>
+    <section className="card rise grid gap-5 p-5 sm:p-6" data-verdict={verdict.kind}>
+      <div className="grid gap-5" aria-live="polite">
+        <SubjectHead subject={subject} over={t(live ? "help.which.connected" : "help.which.you")} />
+        <div className="divider" />
+        <div className="flex items-start gap-3.5">
+          <span className={cx("grid size-11 flex-none place-items-center rounded-2xl", TONE[tone])}>
+            <Icon size={21} />
+          </span>
+          <div className="min-w-0">
+            <h2
+              ref={heading}
+              tabIndex={-1}
+              className="pt-0.5 text-[19px] leading-snug font-semibold tracking-[-0.02em] text-balance !outline-none"
+            >
+              {t(verdictTitle(verdict, subject))}
+            </h2>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">{bodyOf(t, verdict, subject, live)}</p>
+          </div>
         </div>
       </div>
-      {verdict.kind === "depends" && <BoardChoice boards={verdict.boards} onPick={onPick} />}
-      <NextStep verdict={verdict} subject={subject} live={live} />
+      {boards && (
+        <BoardChoice
+          boards={boards}
+          notListed={isMax(subject) ? "help.ios.notListed" : "help.ios.notListedHr"}
+          onPick={onPick}
+        />
+      )}
+      <NextStep verdict={verdict} subject={subject} live={live} onBack={onBack} />
       {facts.length > 0 && (
         <div>
           <h3 className="mb-2.5 text-[14px] font-medium">{t("help.ios.know")}</h3>

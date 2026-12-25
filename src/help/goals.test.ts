@@ -23,6 +23,7 @@ const pair = (chipset: Session["chipset"], info: object = {}) =>
 const TB = pair("yfy", { firmwareVersion: "V310.1.865.10" });
 const HR = pair("hr", { otaVersion: "A5G_BY_G23_M05_ST_007_20260122_L", chipCode: "03E" });
 const BLUETRUM = pair("bluetrum", { eqCaps: {} });
+const HUILIAN = pair("huilian", { productModel: "A10" });
 
 beforeEach(() => {
   address.search = "";
@@ -66,6 +67,8 @@ describe("landingFor", () => {
 
   it("says so when these earbuds can't do it", () => {
     expect(landingFor("sound", HR)).toEqual({ tab: "eq", section: null, hint: "help.land.builtInSounds" });
+    // Not every Huilian pair takes a curve, and the goal can't know.
+    expect(landingFor("sound", HUILIAN).hint).toBe("help.land.soundHuilian");
     expect(landingFor("taps", HR).hint).toBe("help.land.taps");
     expect(landingFor("taps", BLUETRUM)).toEqual({ tab: "controls", section: null, hint: "help.land.noTaps" });
   });

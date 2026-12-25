@@ -23,6 +23,7 @@ export const HELP_EN = {
     "An iPhone or iPad can’t update earbuds. Open this page on a computer in Chrome or Edge, or on an Android phone in Chrome.",
   "help.note.broken": "Connect your earbuds. Studio then goes through the check with you.",
   "help.note.place": "Connect your earbuds. Studio then takes you to the right place.",
+  "help.note.bluefy": "This browser can’t connect to earbuds. Open this page in the Bluefy app, then connect.",
   "help.note.trySounds": "Look at the sounds first",
   "help.note.browse": "Look at all updates first",
   "help.share.computer": "Send this page to my computer",
@@ -33,6 +34,7 @@ export const HELP_EN = {
 
   // One line after landing
   "help.land.sound": "Pick a ready-made sound below, or draw your own.",
+  "help.land.soundHuilian": "Pick a ready-made sound below. Studio also shows if these earbuds take one of your own.",
   "help.land.builtInSounds": "Pick one of the sounds built into your earbuds. They can’t store a sound of your own.",
   "help.land.taps": "Choose a press, then what it should do.",
   "help.land.noTaps": "Studio can’t change what taps do on these earbuds. This is what it can change.",
@@ -75,9 +77,11 @@ export const HELP_EN = {
   "help.check.group.max": "AirPods Max",
 
   "help.field.label": "Firmware number",
-  "help.field.placeholder": "For example {example}",
   "help.field.clear": "Clear the number",
   "help.field.unknown": "Studio doesn’t know this number. Check it for typing errors, or pick your model.",
+  "help.field.unknownConnect":
+    "Studio doesn’t know this number. Check it for typing errors, or connect the earbuds to find out.",
+  "help.field.unfinished": "The end of this number seems to be missing.",
   "help.field.imitated":
     "This is the number of the AirPods your pair imitates. Every copy shows one like it, so it doesn’t say which one you have.",
 
@@ -89,6 +93,7 @@ export const HELP_EN = {
   "help.ios.none": "No fix yet",
   "help.ios.fine": "No confirmed pairing fault",
   "help.ios.depends": "It depends on the exact number",
+  "help.ios.dependsBoard": "It depends on the board inside",
 
   "help.ios.fixH23Body":
     "Studio can install {version} with a pairing fix for iOS 27. It is confirmed on five real headsets.",
@@ -105,12 +110,19 @@ export const HELP_EN = {
   "help.ios.noneNext": "Yours won’t pair? Report it, so we know that somebody needs this one.",
   "help.ios.fineBody":
     "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For this model Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
+  "help.ios.fineBodyMaker":
+    "The confirmed trouble with newer iPhones is with some AirPods Max and HR copies. For earbuds from this maker Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.startFresh": "If yours won’t pair, start fresh",
   "help.ios.stillNot": "It still won’t pair? Report it",
   "help.ios.dependsMax":
     "AirPods Max copies are built on different boards, and the number tells them apart. Tap yours, or type it in.",
   "help.ios.dependsHr":
     "HR earbuds are built on different boards. Studio reads yours when you connect. If you already know it, tap it here.",
+  "help.ios.dependsHrNumber":
+    "HR earbuds are built on different boards, and this number doesn’t name yours. Studio reads the board when you connect.",
+  "help.ios.dependsUnread":
+    "Studio could not read which board is inside your pair, so it can’t say if there is a fix for it. Disconnect, connect again and look here once more. If nothing changes, report it.",
+  "help.ios.notListedHr": "Yours is a different board? There is nothing for it yet.",
   "help.ios.notListed": "Yours is not in this list? Type it in to be sure. Most likely there is nothing for it yet.",
 
   "help.ios.know": "Good to know",
@@ -129,6 +141,10 @@ export const HELP_EN = {
   "help.fact.noRescue": "An AirPods Max can’t be rescued if an update fails.",
   "help.fact.computer":
     "It is easiest with Chrome or Edge on a computer. That also works when your iPhone refuses the earbuds. An iPhone or iPad can’t install updates.",
+
+  "help.other.body":
+    "This answer is for the earbuds you looked up, not for the pair that is connected now. To go on with them, connect those earbuds instead.",
+  "help.other.back": "Check the connected pair",
 
   "help.next.connect": "Connect to check yours",
   "help.next.connectBody": "Studio reads the exact version from the earbuds and offers only what fits.",
@@ -153,7 +169,10 @@ export const HELP_EN = {
   // Which AirReps do I have?
   "help.which.title": "Which AirReps do I have?",
   "help.which.sub": "Type the firmware number, get the model",
-  "help.which.intro": "Type or paste the firmware number. It stays in your browser.",
+  "help.which.intro":
+    "Type or paste the firmware number. Studio ignores everything else in the text, such as a serial number.",
+  "help.which.connectBody": "You can’t find the number? Connect your earbuds, and Studio reads it from them.",
+  "help.which.connect": "Connect and find out",
   "help.which.you": "You have",
   "help.which.connected": "Connected now",
   "help.which.either": "{a} or {b}",
@@ -166,14 +185,21 @@ export const HELP_EN = {
   "help.which.sure": "The number is a strong hint. Connect them to be sure.",
   "help.which.ios": "Pairing with iOS 26 and 27",
   "help.which.builds": "Updates for them",
-  "help.which.buildsSub": "Made by the AirReps community",
+  "help.which.buildsSub": "From the AirReps community or the maker",
+  "help.which.pairingFix": "Pairing fix for iOS 27",
+  "help.which.makerBuild": "Version {version}",
   "help.which.noBuilds": "None from the community yet. The maker’s own updates are under Firmware.",
+  "help.which.buildsDepend":
+    "There are some, but each fits only one version of these earbuds. Connect yours to see which.",
+  "help.which.buildsUnread":
+    "There are some, but Studio could not read the exact version of your pair. So it can’t say which one fits.",
   "help.which.heldBody": "Held back means: nobody has confirmed it on real earbuds, so Studio doesn’t offer it.",
   "help.where.title": "Where do I find the number?",
   "help.where.studio": "In Studio",
   "help.where.studioBody": "Connect once. The number is then under Device.",
   "help.where.app": "In the maker’s phone app",
-  "help.where.appBody": "FlyCC shows it, for example {example}.",
+  "help.where.appBody":
+    "FlyCC shows it for TigerBuilder earbuds, for example {example}. Do you use StarFun or BullSuper? Then connect the earbuds to Studio, that is easier.",
   "help.where.iphone": "Not in the iPhone settings",
   "help.where.iphoneBody": "The number there, such as 8B40, belongs to the AirPods your pair imitates.",
 
@@ -196,7 +222,9 @@ export const HELP_EN = {
   "help.offer.connect": "Connect and start the check",
   "help.p.connect": "Studio can’t find or connect them",
   "help.p.connectA":
-    "Close FlyCC, StarFun or BullSuper on your phone. Take both earbuds out of the case and try again. If it still fails, the start page shows the next steps for your device.",
+    "Close FlyCC, StarFun or BullSuper on your phone. Take both earbuds out of the case and try again. If it still fails, look at the next steps for your device.",
+  "help.p.connectIosA":
+    "On an iPhone or iPad this needs the Bluefy app. Put both earbuds in the case, leave the lid open, and put real AirPods away. Still nothing? Take the earbuds out and try again right away. A computer is more reliable.",
   "help.p.side": "One side is quiet or silent",
   "help.p.sideA":
     "Put both earbuds in the closed case for about 10 seconds and try again. Then run the check. It plays left and right on their own, so you hear if one side is really quieter.",
@@ -254,7 +282,7 @@ export const HELP_EN = {
   "help.do.iphoneCheck": "Open the iPhone check",
   "help.do.battery": "Open the battery history",
   "help.do.soundCheck": "Start the check",
-  "help.do.start": "Go to the start page",
+  "help.do.connectHelp": "Show the next steps",
   "help.do.problems": "Find the cause",
   "help.do.report": "Report a problem",
 } as const;

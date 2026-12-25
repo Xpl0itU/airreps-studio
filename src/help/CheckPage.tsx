@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Bluetooth } from "lucide-react";
 import { ModelIcon } from "../components/Chipset";
 import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
@@ -9,7 +9,7 @@ import { cx } from "../util";
 import { IosAnswer } from "./IosAnswer";
 import { useLookup } from "./lookup";
 import { ComputerStep, NumberInput, makerName, useOpenGoal } from "./parts";
-import { subjectOfModel, subjectOfSession, type Subject } from "./subject";
+import { subjectOfModel, type Subject } from "./subject";
 import { WhereToFindHint } from "./WhereToFind";
 
 const GROUPS: Array<{ category: AirRepsModelSpec["category"]; title: MessageKey }> = [
@@ -75,31 +75,49 @@ function ConnectOffer() {
   );
 }
 
+/** The header that stays on top of the page, the taller one of computers. */
+const HEADER_PX = 64;
+const isInView = (el: HTMLElement) => el.getBoundingClientRect().bottom <= window.innerHeight;
+
 /** "Will my earbuds work with iOS 26 and 27?": a number, a model or the connected pair in, one answer out. */
 export function CheckPage() {
-  const { session, goUp } = useSession();
+  const { goUp } = useSession();
   const { t } = useI18n();
   const lookup = useLookup();
-  const connected = useMemo(() => session && subjectOfSession(session), [session]);
-  const subject = lookup.subject ?? connected;
-  const answer = useRef<HTMLDivElement>(null);
+  const { subject, live, picked } = lookup;
+  const card = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
+  // On phones the list is below the answer, so what was tapped there changes something out of sight.
+  const tapped = useRef(false);
+  useEffect(() => {
+    if (!tapped.current || !heading.current) return;
+    tapped.current = false;
+    // Whatever was tapped may be gone with the answer it was part of.
+    heading.current.focus({ preventScroll: true });
+    if (card.current!.getBoundingClientRect().top < HEADER_PX || !isInView(heading.current)) {
+      card.current!.scrollIntoView({ block: "start" });
+    }
+  });
   const pick = (s: Subject) => {
+    tapped.current = true;
     lookup.pick(s);
-    // The list is below the answer on phones.
-    answer.current?.scrollIntoView({ block: "nearest" });
+  };
+  const backToConnected = () => {
+    tapped.current = true;
+    lookup.clear();
   };
 
   return (
     <Subpage title={t("help.check.title")} intro={t("help.check.intro")} onBack={goUp}>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
         <Card>
-          <NumberInput value={lookup.number} example="152.6.23.50" onChange={lookup.type} />
+          <NumberInput lookup={lookup} example="152.6.23.50" unknown="help.field.unknown" />
           <WhereToFindHint />
         </Card>
-        <div ref={answer} className="scroll-mt-20 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div ref={card} className="scroll-mt-20 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {subject ? (
-            <IosAnswer subject={subject} live={subject === connected} onPick={pick} />
+            <IosAnswer subject={subject} live={live} heading={heading} onPick={pick} onBack={backToConnected} />
           ) : (
             <ConnectOffer />
           )}
@@ -108,7 +126,7 @@ export function CheckPage() {
           <h2 className="mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em]">
             {t(subject ? "help.check.other" : "help.check.pick")}
           </h2>
-          <ModelList picked={lookup.subject} onPick={pick} />
+          <ModelList picked={picked} onPick={pick} />
         </div>
       </div>
     </Subpage>

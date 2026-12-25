@@ -25,6 +25,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
     "iPhone 和 iPad 无法给耳机升级。请在电脑上用 Chrome 或 Edge 打开本页，或在安卓手机上用 Chrome 打开。",
   "help.note.broken": "请连接耳机，Studio 会带你一步步检查。",
   "help.note.place": "请连接耳机，Studio 会直接带你到对应的页面。",
+  "help.note.bluefy": "这个浏览器无法连接耳机。请在 Bluefy App 中打开本页，再连接耳机。",
   "help.note.trySounds": "先看看有哪些音效",
   "help.note.browse": "先看看所有固件",
   "help.share.computer": "把本页发送到我的电脑",
@@ -35,6 +36,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
 
   // 连接后打开对应页面时的一句话
   "help.land.sound": "在下面选一个现成的音效，或自己画一条曲线。",
+  "help.land.soundHuilian": "在下面选一个现成的音效。Studio 也会显示这副耳机能否使用你自己的音效。",
   "help.land.builtInSounds": "选一个耳机自带的音效。这副耳机无法保存你自己的音效。",
   "help.land.taps": "先选一种按压方式，再选它要执行的功能。",
   "help.land.noTaps": "Studio 无法修改这副耳机的按压功能。这里是可以修改的设置。",
@@ -75,9 +77,10 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.check.group.max": "AirPods Max",
 
   "help.field.label": "固件版本号",
-  "help.field.placeholder": "例如 {example}",
   "help.field.clear": "清空版本号",
   "help.field.unknown": "Studio 不认识这个版本号。请检查有没有输错，或直接选择型号。",
+  "help.field.unknownConnect": "Studio 不认识这个版本号。请检查有没有输错，或连接耳机来确认。",
+  "help.field.unfinished": "这个版本号好像不完整，后面还缺一部分。",
   "help.field.imitated": "这是你的耳机所模仿的 AirPods 的版本号。每一副复刻耳机都会显示类似的号码，所以无法用它判断你的是哪一款。",
 
   "help.ios.fix": "有修复版",
@@ -88,6 +91,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.none": "暂时没有修复",
   "help.ios.fine": "没有已确认的配对故障",
   "help.ios.depends": "取决于具体的版本号",
+  "help.ios.dependsBoard": "取决于耳机内部的主板",
 
   "help.ios.fixH23Body": "Studio 可以安装带有 iOS 27 配对修复的 {version}，已在五副真实头戴耳机上确认有效。",
   "help.ios.fixBody": "Studio 有一个社区固件，可以让这款耳机重新与 iOS 27 配对。",
@@ -100,10 +104,16 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要这个版本。",
   "help.ios.fineBody":
     "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这一款目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
+  "help.ios.fineBodyMaker":
+    "已确认与新版 iOS 配对有问题的，是部分 AirPods Max 和 HR 复刻耳机。这个厂家的耳机目前没有已确认的案例。但这不能保证每一副都没问题，也不能保证下一次 iOS 更新后依然如此。",
   "help.ios.startFresh": "如果配对不上，请重新来一遍",
   "help.ios.stillNot": "还是配对不上？告诉我们",
   "help.ios.dependsMax": "AirPods Max 复刻耳机使用不同的主板，要靠版本号来区分。请点选你的版本号，或直接输入。",
   "help.ios.dependsHr": "HR 耳机使用不同的主板，连接后 Studio 会自动读取。如果你已经知道，请在这里点选。",
+  "help.ios.dependsHrNumber": "HR 耳机使用不同的主板，而这个版本号看不出是哪一种。连接后 Studio 会读取主板型号。",
+  "help.ios.dependsUnread":
+    "Studio 没能读出这副耳机用的是哪种主板，所以无法判断有没有对应的修复。请断开并重新连接，再回到这里查看。如果还是一样，请反馈给我们。",
+  "help.ios.notListedHr": "你的是其他主板？目前还没有对应的修复。",
   "help.ios.notListed": "列表里没有你的？请输入版本号确认。很可能暂时还没有对应的修复。",
   "help.ios.know": "需要了解",
 
@@ -120,6 +130,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.fact.noRescue": "AirPods Max 一旦升级失败就无法救回。",
   "help.fact.computer":
     "最方便的是在电脑上用 Chrome 或 Edge，即使 iPhone 拒绝这副耳机也没关系。iPhone 和 iPad 无法安装升级。",
+
+  "help.other.body": "这里回答的是你查询的耳机，不是当前连接的这一副。要继续处理它，请改为连接那副耳机。",
+  "help.other.back": "查看当前连接的耳机",
 
   "help.next.connect": "连接耳机来确认",
   "help.next.connectBody": "Studio 会从耳机读取准确的版本，只提供适合它的内容。",
@@ -142,7 +155,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   // 我的是哪一款？
   "help.which.title": "我的 AirReps 是哪一款？",
   "help.which.sub": "输入固件版本号，查出型号",
-  "help.which.intro": "输入或粘贴固件版本号，内容只留在你的浏览器里。",
+  "help.which.intro": "输入或粘贴固件版本号。文字里的其他内容（例如序列号），Studio 会忽略。",
+  "help.which.connectBody": "找不到版本号？连接耳机，Studio 会直接从耳机读取。",
+  "help.which.connect": "连接耳机来查看",
   "help.which.you": "你的耳机",
   "help.which.connected": "当前已连接",
   "help.which.either": "{a} 或 {b}",
@@ -155,14 +170,19 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.which.sure": "版本号是很有力的线索，连接耳机才能完全确定。",
   "help.which.ios": "与 iOS 26 和 27 配对",
   "help.which.builds": "适合它的固件",
-  "help.which.buildsSub": "由 AirReps 社区制作",
+  "help.which.buildsSub": "来自 AirReps 社区或厂家",
+  "help.which.pairingFix": "iOS 27 配对修复",
+  "help.which.makerBuild": "{version} 版本",
   "help.which.noBuilds": "暂时没有社区固件。厂家自己的升级在固件页面里。",
+  "help.which.buildsDepend": "有一些，但每个固件只适合其中一种版本。连接耳机，就能看到哪个适合你的。",
+  "help.which.buildsUnread": "有一些，但 Studio 没能读出这副耳机的具体版本，所以无法判断哪个适合。",
   "help.which.heldBody": "“暂不提供”表示还没有人在真实耳机上确认过，所以 Studio 不提供安装。",
   "help.where.title": "在哪里能找到版本号？",
   "help.where.studio": "在 Studio 里",
   "help.where.studioBody": "连接一次，之后在“设备”页面就能看到。",
   "help.where.app": "在厂家的手机 App 里",
-  "help.where.appBody": "FlyCC 会显示它，例如 {example}。",
+  "help.where.appBody":
+    "FlyCC 会显示悦虎 (TigerBuilder) 耳机的版本号，例如 {example}。如果你用的是 StarFun 或 BullSuper，直接把耳机连接到 Studio 更方便。",
   "help.where.iphone": "不在 iPhone 的设置里",
   "help.where.iphoneBody": "那里显示的号码（例如 8B40）属于你的耳机所模仿的 AirPods。",
 
@@ -184,7 +204,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.offer.connect": "连接并开始检查",
   "help.p.connect": "Studio 找不到或连接不上耳机",
   "help.p.connectA":
-    "请关闭手机上的 FlyCC、StarFun 或 BullSuper，把两只耳机从充电盒里取出，再试一次。如果仍然失败，首页会显示适合你设备的后续步骤。",
+    "请关闭手机上的 FlyCC、StarFun 或 BullSuper，把两只耳机从充电盒里取出，再试一次。如果仍然失败，请查看适合你设备的后续步骤。",
+  "help.p.connectIosA":
+    "在 iPhone 或 iPad 上需要使用 Bluefy App。请把两只耳机放进充电盒，盒盖保持打开，并收起正品 AirPods。还是不行？取出耳机后立即重试。用电脑会更可靠。",
   "help.p.side": "一侧声音很小或没有声音",
   "help.p.sideA":
     "把两只耳机放进充电盒并合上盖子约 10 秒，再试一次。然后运行检查：它会分别播放左右两侧，让你听出是否真的有一侧更小声。",
@@ -236,7 +258,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.do.iphoneCheck": "打开 iPhone 检查",
   "help.do.battery": "打开电量记录",
   "help.do.soundCheck": "开始检查",
-  "help.do.start": "前往首页",
+  "help.do.connectHelp": "查看后续步骤",
   "help.do.problems": "查找原因",
   "help.do.report": "反馈问题",
 };
