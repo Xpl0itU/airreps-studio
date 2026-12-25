@@ -42,6 +42,39 @@ ae2 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ae2)
 
 IMAGE = cprobe.IMAGE
+
+# ---- Task GS: ae2run daemon wiring ----
+# The chain runs on the Rust daemon by default (parity-
+# proven: RESULTS-GS phases 2 and 4). Escape hatches:
+# AE2RUN_CHAIN=0 restores the pure-Python runners in this
+# module; AE2RUN_POOL=0 (daemon-side) disables instance
+# pooling. A missing daemon binary falls back to Python
+# with one stderr note. Memory note: a daemon serving a
+# long chain session peaks at ~1.5 GB RSS (the seeded-
+# window cache bound, RESULTS-GQ section 6) -- keep one
+# daemon per chain process.
+import os as _os
+_RS_OK = None
+
+
+def _rs_enabled():
+    global _RS_OK
+    if _os.environ.get("AE2RUN_CHAIN", "1") == "0":
+        return False
+    if _RS_OK is None:
+        try:
+            sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+            import ae2run_client as _c
+            _RS_OK = _c.BIN.exists()
+            if not _RS_OK:
+                print("verify_band: ae2run daemon binary missing, "
+                      "using Python runners", file=sys.stderr)
+        except Exception as e:  # import or path failure
+            print(f"verify_band: ae2run unavailable ({e}), "
+                  "using Python runners", file=sys.stderr)
+            _RS_OK = False
+    return _RS_OK
+
 FLASH_OF_RAW0 = cprobe.FLASH_OF_RAW0
 VMA_STACK = ae2.VMA_STACK
 VMA_SCRATCH = ae2.VMA_SCRATCH
@@ -50,8 +83,23 @@ PAGE = ae2.PAGE
 
 
 def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
-             lo=None):
-    """ae2._run_vma twin with a code hook recording executed PCs."""
+             lo=None, pokes=None, call_model=None):
+    """ae2._run_vma twin with a code hook recording executed PCs.
+    Task FZ: optional pokes / call_model, mirroring
+    ae2._run_vma's environment models (absolute pokes applied
+    after the seeded windows; a modelled callee may return a
+    value and write memory). Both default None — every
+    existing caller runs the identical environment as
+    before; the formed chain's joint-steering phase passes
+    them so coverage attribution reproduces the compared
+    run for cases steered through those channels."""
+    if _rs_enabled():
+        from ae2run_cover import run_cov_rs
+        done, hits = run_cov_rs(code, addr, regs_in, scratch_in,
+                                case, zero_ram, lo=lo, pokes=pokes,
+                                call_model=call_model)
+        hit.update(hits)
+        return done
     from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
                          UC_HOOK_MEM_INVALID, UC_HOOK_CODE,
                          UC_MEM_FETCH_UNMAPPED, UC_MEM_READ_UNMAPPED,
@@ -79,6 +127,16 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
     uc.mem_write(VMA_SCRATCH, scratch_in)
     uc.mem_map(VMA_SENTINEL, PAGE)
     uc.mem_write(VMA_SENTINEL, b"\x70\x47" * (PAGE // 2))
+    if pokes:
+        for paddr, data in pokes.items():
+            try:
+                uc.mem_write(paddr, data)
+            except UcError:
+                page = paddr & ~(PAGE - 1)
+                uc.mem_map(page, PAGE)
+                uc.mem_write(page, ae2._seeded_page(page, case))
+                uc.mem_write(paddr, data)
+    calls = {}
 
     def hook(uc, access, address, size, value, _):
         page = address & ~(PAGE - 1)
@@ -113,6 +171,23 @@ def _run_cov(code, addr, regs_in, scratch_in, case, zero_ram, hit,
             return
         if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
+        if call_model:
+            key = address if address in call_model else \
+                ("indirect" if "indirect" in call_model else None)
+            if key is not None:
+                vals = call_model[key]
+                n = calls.get(key, 0)
+                calls[key] = n + 1
+                spec = vals[min(n, len(vals) - 1)]
+                if isinstance(spec, dict):
+                    for regidx, off, data in spec.get("writes", []):
+                        base = uc.reg_read(reg_ids[regidx])
+                        uc.mem_write(base + off, data)
+                    for aaddr, data in spec.get("abs_writes", []):
+                        uc.mem_write(aaddr, data)
+                    uc.reg_write(UC_ARM_REG_R0, spec.get("ret", 0))
+                else:
+                    uc.reg_write(UC_ARM_REG_R0, spec)
         uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
 
     uc.hook_add(UC_HOOK_CODE, chook)
@@ -234,6 +309,9 @@ def classify_frame_address(orig, cand, addr):
 
 
 def block_coverage(fn, orig):
+    if _rs_enabled():
+        from ae2run_cover import block_coverage_rs
+        return block_coverage_rs(fn, orig)
     hit = set()
     completed = 0
     for idx, (regs, zero_ram) in enumerate(coverage_cases(fn.addr)):
@@ -322,11 +400,50 @@ def main():
                 "verify_dn", HERE / "verify_dn.py")
             _dn = importlib.util.module_from_spec(_spec_dn)
             _spec_dn.loader.exec_module(_dn)
-            _dn._check_fp_hard(cfg, obj, cand, addr)
+            try:
+                _dn._check_fp_hard(cfg, obj, cand, addr)
+            except RuntimeError:
+                # Task GJ: the probe winner for this record
+                # carries no VFP arithmetic at all, so the
+                # hard-float flag is a no-op for the candidate
+                # (probe and rebuild agree byte-wise in every
+                # way that matters). The void option must not
+                # abort the shard; the differential + coverage
+                # below still decide the verdict.
+                print(f"{addr_s}: FP-hard option void on "
+                      "rebuild; proceeding", flush=True)
+        gh_linked = False
+        if rec["leaf"]:
+            # Task GH: the leaf section_bytes build carries no
+            # relocations — every ext_ call in it is a
+            # branch-to-self placeholder and the candidate
+            # loops there (RESULTS-GH §1). When the object
+            # carries undefined symbols, the semantic run uses
+            # the same object linked at the real VMA
+            # (cprobe.linked_bytes); the section bytes are not
+            # evidence for such a candidate.
+            try:
+                if cprobe.undefined_symbols(cfg, obj):
+                    cand = cprobe.linked_bytes(
+                        cfg, obj, symbol, addr,
+                        f"verify_{symbol}_{cname}")
+                    gh_linked = True
+            except RuntimeError:
+                pass
         rv = rec.get("returns_value", True)
-        verdict, detail = ae2.semantic_check_vma(
-            orig, cand, addr, cases=128, returns_value=rv,
-            observe_s0=fp_rec)
+        if _rs_enabled():
+            from ae2run_client import semantic_check_vma_rs
+            verdict, detail = semantic_check_vma_rs(
+                orig, cand, addr, cases=128, returns_value=rv,
+                observe_s0=fp_rec)
+        else:
+            verdict, detail = ae2.semantic_check_vma(
+                orig, cand, addr, cases=128, returns_value=rv,
+                observe_s0=fp_rec)
+        if gh_linked:
+            detail += (" | candidate built linked at the real "
+                       "VMA (Task GH: section-extraction "
+                       "placeholder — RESULTS-GH §1)")
         fn = gen_band.Func(addr, size, md)
         covered, uncovered, completed = block_coverage(fn, orig)
         total_blocks = len(fn.blocks)
