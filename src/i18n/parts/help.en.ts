@@ -95,7 +95,7 @@ export const HELP_EN = {
   "help.ios.makerFirst": "First the maker’s update, then the fix",
   "help.ios.included": "Already prepared for newer iPhones",
   "help.ios.none": "No fix yet",
-  "help.ios.fine": "No known pairing problem",
+  "help.ios.fine": "No confirmed pairing problem",
   "help.ios.depends": "It depends on the exact number",
   "help.ios.dependsBoard": "It depends on the board inside",
 
@@ -116,9 +116,9 @@ export const HELP_EN = {
   "help.ios.noneKnown":
     "This problem is known, so you don’t need to report it. GitHub has the details and shows how you can help.",
   "help.ios.fineBody":
-    "Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. Studio knows of no such case with these earbuds. That is no promise for every pair or for the next iOS update.",
+    "Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For these earbuds Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.fineBodyMaker":
-    "Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. Studio knows of no such case with earbuds from this maker. That is no promise for every pair or for the next iOS update.",
+    "Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For earbuds from this maker Studio has no confirmed case. That is no promise for every pair or for the next iOS update.",
   "help.ios.startFresh": "If yours won’t pair, start fresh",
   "help.ios.stillNot": "It still won’t pair? Report it",
   "help.ios.noPopup": "They pair, but the popup doesn’t show?",
@@ -263,7 +263,7 @@ export const HELP_EN = {
     "Often they are fine. Newer iPhones refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For several of them there is a fix. Look up yours.",
   "help.q.ios27": "Can I update my iPhone to iOS 27?",
   "help.q.ios27A":
-    "Look up your earbuds first. iOS 27 is known to refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For other models Studio knows of no such case, but that is no promise.",
+    "Look up your earbuds first. iOS 27 is known to refuse some AirPods Max replicas, some HR earbuds and one kind of AirPods Pro 2 V5.2 TB. For other models Studio has no confirmed case, but that is no promise.",
   "help.q.android": "Do I need an Android phone?",
   "help.q.androidA":
     "No. Chrome or Edge on a Windows, Mac or Linux computer does everything. On a Mac some earbuds need a small helper program, and Studio shows you how to start it. Chrome on an Android phone works for most earbuds too, but updates can take longer there.",

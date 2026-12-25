@@ -80,11 +80,11 @@ describe("firmware catalog honesty", () => {
     // damage nor promises the build back.
     const en = MESSAGES.en["firmware.advisoryIcloudBeta"];
     expect(en).toMatch(
-      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. After it, the button, ANC and head detection stopped working on one headset\. A community report later found the cause: every Max update resets the case state\. Putting the headset in its Smart Case fixes that\. That version stays unavailable until it has been tested again on an H25 with this step\.$/,
+      /^Not confirmed on real hardware\..*withdrawn until it has been checked\. After it, the button, ANC and wearing detection stopped working on one headset\. A community report later found the cause: every Max update resets the case state\. Putting the headset in its Smart Case fixes that\. That version stays unavailable until it has been tested again on an H25 with this step\.$/,
     );
     expect(en).not.toMatch(/lasting|damage|did not restore|will return|coming back/i);
     const zh = MESSAGES.zh["firmware.advisoryIcloudBeta"];
-    expect(zh).toMatch(/暂停提供.*等待验证.*按键.*降噪.*佩戴检测.*社区报告.*重置入盒状态.*智能耳机套.*仍不提供/);
+    expect(zh).toMatch(/暂停提供.*等待验证.*按钮.*降噪.*佩戴检测.*社区报告.*重置入盒状态.*智能耳机套.*仍不提供/);
     expect(zh).not.toMatch(/无法恢复|损坏|刷回原厂固件后也没有恢复/);
   });
 

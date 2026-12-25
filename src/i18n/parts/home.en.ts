@@ -8,7 +8,7 @@ export const HOME_EN = {
   "home.battery.partUnknown": "{part}: not reported.",
   "home.battery.open": "{levels} Show battery history.",
   "home.battery.notReported": "Your earbuds have not reported their battery yet.",
-  "home.battery.never": "These earbuds do not report their battery this way.",
+  "home.battery.never": "These earbuds do not report their battery over this connection.",
   "home.battery.updated": "Updated {age}",
   "home.battery.gap":
     "The left and the right earbud differ by {points}%. Charge both to 100% and compare again after some use. If the difference comes back, one battery may be weaker.",

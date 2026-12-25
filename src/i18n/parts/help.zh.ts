@@ -89,7 +89,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.makerFirst": "先安装厂商的更新，再安装修复",
   "help.ios.included": "已经适配较新的 iPhone",
   "help.ios.none": "还没有修复",
-  "help.ios.fine": "没有已知的配对问题",
+  "help.ios.fine": "没有已确认的配对问题",
   "help.ios.depends": "取决于准确的版本号",
   "help.ios.dependsBoard": "取决于耳机内部的主板",
 
@@ -104,9 +104,9 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.noneNext": "你的耳机配对不上？请反馈给我们，让我们知道有人需要修复。",
   "help.ios.noneKnown": "这个问题已经知道，不需要再反馈。GitHub 上有详细说明，也写了你可以怎样帮忙。",
   "help.ios.fineBody":
-    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这款耳机目前没有已知的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
+    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这款耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
   "help.ios.fineBodyMaker":
-    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂商的耳机目前没有已知的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
+    "较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。这个厂商的耳机目前没有已确认的案例。但这不保证每一副都没问题，也不保证下一次 iOS 更新后仍然如此。",
   "help.ios.startFresh": "如果配对不上，请从头再来一次",
   "help.ios.stillNot": "还是配对不上？反馈给我们",
   "help.ios.noPopup": "能配对，但弹窗不出现？",
@@ -229,7 +229,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
     "多半没有坏。较新的 iPhone 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其中好几款已有修复。请查询你的耳机。",
   "help.q.ios27": "我可以把 iPhone 更新到 iOS 27 吗？",
   "help.q.ios27A":
-    "请先查询你的耳机。已知 iOS 27 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其他型号目前没有已知的案例，但这不是保证。",
+    "请先查询你的耳机。已知 iOS 27 会拒绝部分 AirPods Max 复刻耳机、部分 HR 耳机，以及一种 AirPods Pro 2 V5.2 TB。其他型号目前没有已确认的案例，但这不是保证。",
   "help.q.android": "我需要安卓手机吗？",
   "help.q.androidA":
     "不需要。在 Windows、Mac 或 Linux 电脑上，用 Chrome 或 Edge 就能完成一切。在 Mac 上，有些耳机需要一个小型辅助程序，Studio 会告诉你怎样启动它。安卓手机上的 Chrome 也支持大多数耳机，但更新可能需要更长时间。",

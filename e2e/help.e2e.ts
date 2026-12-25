@@ -354,7 +354,7 @@ describe("iOS 26 and 27", () => {
 
   it.each<[Demo, RegExp]>([
     ["hr", /could not read which board[\s\S]*Report a problem/],
-    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No known pairing problem[\s\S]*earbuds from this maker/],
+    ["bluetrum", /Connected now\s+AirPods Pro 3 \(Bluetrum\)\s+No confirmed pairing problem[\s\S]*earbuds from this maker/],
   ])("doesn't pretend to know a connected %s pair better than it does", async (demo, said) => {
     const { page, close } = await openStudio({ demo, query: "goal=pair" });
     await expect.poll(() => answer(page).innerText()).toMatch(said);

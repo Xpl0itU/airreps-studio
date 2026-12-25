@@ -749,7 +749,8 @@ export const ZH: Record<MessageKey, string> = {
   "hrFota.boardOtherBoardUnknown": "此版本适用于主板 {pkgBoard}。你的耳机没有报告自己的主板型号。",
   "hrFota.boardUnlisted": "Studio 的列表中没有适用于你的主板（{board}）的这个文件。Studio 也无法从 HR 文件中读出它适用于哪块主板。",
   "hrFota.boardNothingKnown": "你的耳机没有报告主板型号，此文件也不在 Studio 的列表中。因此无法确认两者对应。",
-  "hrFota.boardConfirmRisk": "其他主板的固件可能导致耳机无法启动。只有在你确定这个文件正是这款型号的固件时，才继续。例如：更新失败后，耳机不再报告版本。",
+  "hrFota.boardConfirmRisk":
+    "其他主板的固件可能导致耳机无法启动。只有在你确定这个文件正是这款型号的固件时，才继续。例如，更新失败后耳机不再报告版本时，可能需要这样做。",
   "hrFota.boardConfirmPrompt": "如果仍要继续，请输入 {token}",
   "hrFota.boardConfirmInputLabel": "主板确认",
   "hrFota.ackBody": "我了解安装 HR 固件的风险由我自行承担。Studio 会先保存名称、序列号、图标和 EQ。在耳机重启完成前，我会把两只耳机放在充电盒外。",
@@ -769,7 +770,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.badgeBeta": "实验版",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "尚未在真实设备上确认。含有同一 iCloud 部分的 AirPods Max V3 (H25) 版本已暂停提供，等待验证。安装它之后，有一副头戴耳机的按键、降噪和佩戴检测停止工作。后来一份社区报告找到了原因：每次更新 Max 都会重置入盒状态。把头戴耳机放进智能耳机套即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
+    "尚未在真实设备上确认。含有同一 iCloud 部分的 AirPods Max V3 (H25) 版本已暂停提供，等待验证。安装它之后，有一副头戴耳机的按钮、主动降噪和佩戴检测停止工作。后来一份社区报告找到了原因：每次更新 Max 都会重置入盒状态。把头戴耳机放进智能耳机套即可解决。在用 H25 按这一步重新测试之前，该版本仍不提供。",
   "firmware.advisoryEmulationOnly": "只在电脑上的模拟环境中测试过。尚未在真实耳机上确认。",
   "firmware.advisoryArcadeChimes": "此版本早于提示音修复。它的提示音开头没有短暂的静音，音量比出厂提示音高约 7 dB。",
   "firmware.advisoryPatchedFallback": "ULTRA 出现问题时，请使用此版本。它只解锁弹窗并修复名称，不包含 iCloud Connect。",
@@ -826,8 +827,8 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateSideSpecificLeft": "此文件只适用于左耳机，右耳机会装入错误的版本。请从列表中选择版本，或下载厂商成对的左右文件。",
   "firmware.gateSideSpecificRight": "此文件只适用于右耳机，左耳机会装入错误的版本。请从列表中选择版本，或下载厂商成对的左右文件。",
   "firmware.gateDualCupNeedsPair": "这副头戴耳机的两个耳罩需要不同的文件，而这里只有一个。请从列表中选择版本，或下载厂商成对的左右文件。",
-  "firmware.gateDualCupNeedsPartner": "第二个耳罩没有回应。两个都必须已连接，才能各自装入对应的文件。",
-  "firmware.gatePairNeedsPartner": "左右耳机各有一个文件，但另一只耳机没有回应。两只都必须已连接，才能各自装入对应的文件。",
+  "firmware.gateDualCupNeedsPartner": "第二个耳罩没有回应。两个耳罩都必须处于连接状态，才能各自装入对应的文件。",
+  "firmware.gatePairNeedsPartner": "左右耳机各有一个文件，但另一只耳机没有回应。两只耳机都必须处于连接状态，才能各自装入对应的文件。",
   "firmware.checkTesterVersion": "正在运行 {version}，此测试版正适用于它",
   "firmware.gateTesterVersion": "此测试版只能安装到已经运行 {version} 的耳机上。请先安装 {name}，然后重新连接，再次选择此测试版。",
   "firmware.gateTesterVersionOnly": "此测试版只能安装到已经运行 {version} 的耳机上。",

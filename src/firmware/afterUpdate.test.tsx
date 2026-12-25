@@ -392,7 +392,7 @@ describe("AirPods Max: Smart Case step after an update", () => {
 
   it("says what to do and why, in both languages", () => {
     expect(MESSAGES.en["postFlash.maxSmartCase"]).toBe(
-      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the buttons, ANC and wearing detection may not work.",
+      "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and wearing detection may not work.",
     );
     expect(MESSAGES.zh["postFlash.maxSmartCase"]).toMatch(/AirPods Max.*智能耳机套.*按钮.*降噪.*佩戴检测/);
     expect(MESSAGES.zh["postFlash.maxSmartCaseTitle"]).toMatch(/AirPods Max/);

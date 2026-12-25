@@ -900,7 +900,7 @@ export const EN = {
   "hrFota.boardNothingKnown":
     "Your earbuds did not report a board, and this file is not in Studio’s list. So nothing shows that the two belong together.",
   "hrFota.boardConfirmRisk":
-    "Firmware for another board can leave the earbuds unable to start. Continue only if you know that this exact file is for this exact model. One example: an update failed, and the earbuds no longer report a version.",
+    "Firmware for another board can leave the earbuds unable to start. Continue only if you know that this exact file is for this exact model. You may need this, for example, when an update failed and the earbuds no longer report a version.",
   "hrFota.boardConfirmPrompt": "To continue anyway, type {token}",
   "hrFota.boardConfirmInputLabel": "Board confirmation",
   "hrFota.ackBody":
@@ -922,7 +922,7 @@ export const EN = {
   "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After it, the button, ANC and head detection stopped working on one headset. A community report later found the cause: every Max update resets the case state. Putting the headset in its Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
+    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets the case state. Putting the headset in its Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
   "firmware.advisoryEmulationOnly":
     "Only tested in a simulation on a computer. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -1022,7 +1022,7 @@ export const EN = {
   // After an update
   "postFlash.maxSmartCaseTitle": "AirPods Max: one more step",
   "postFlash.maxSmartCase":
-    "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the buttons, ANC and wearing detection may not work.",
+    "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and wearing detection may not work.",
   "postFlash.yfyCase":
     "If the two earbuds do not come back together, put both in the case and close the lid for 5 seconds.",
   "postFlash.repair":

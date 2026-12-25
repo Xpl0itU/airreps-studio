@@ -66,8 +66,8 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.installingFor": "已安装 {seconds} 秒。耳机会自行完成并重启。请将它们放在充电盒外。",
   "flash.done.both": "耳机已接受更新，并已重启。",
   "flash.done.headset": "头戴耳机已接受更新，并已重启。",
-  "flash.doneUnconfirmed.both": "更新已发送，耳机已断开连接并重启。请重新连接，查看版本。",
-  "flash.doneUnconfirmed.headset": "更新已发送，头戴耳机已断开连接并重启。请重新连接，查看版本。",
+  "flash.doneUnconfirmed.both": "更新已发送，耳机已断开连接以便重启。请重新连接，查看版本。",
+  "flash.doneUnconfirmed.headset": "更新已发送，头戴耳机已断开连接以便重启。请重新连接，查看版本。",
 
   // Stopped before the install: nothing changed for the owner
   "flash.cancelled": "更新已取消。没有安装任何内容。",
@@ -99,7 +99,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Never started
   "flash.cancelledEarly": "更新已取消。没有写入任何内容。",
-  "flash.needBoth": "两只耳机都必须已连接。请将它们从充电盒中取出，等 Studio 显示两只耳机的电量。没有写入任何内容。",
+  "flash.needBoth": "两只耳机都必须处于连接状态。请将它们从充电盒中取出，等 Studio 显示两只耳机的电量。没有写入任何内容。",
   "flash.sideUnknown": "Studio 无法读出连接的是哪一只耳机，因此不知道哪个文件对应哪一只。没有写入任何内容。请将两只耳机从充电盒中取出，重新连接，然后重试。",
   "flash.sideChanged": "连接的耳机不是之前检查过的那一只。没有写入任何内容。请重新连接，再次开始更新。",
   // In an HR update the second earbud answers after the first one is written.
