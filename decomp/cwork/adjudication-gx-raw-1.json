@@ -1,0 +1,188 @@
+{
+ "adjudications": {
+  "0x081dbeac": {
+   "address": "0x081dbeac",
+   "symbol": null,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x08338DBC cand r0=0x00000000) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081dbeca"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x0820a0f4": {
+   "address": "0x0820a0f4",
+   "symbol": null,
+   "extended_verdict": "INCONCLUSIVE",
+   "extended_detail": "candidate did not return (instruction cap or wild branch) where original completed (case 0)",
+   "blocks_total": 34,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x0820a122",
+    "0x0820a13c",
+    "0x0820a170",
+    "0x0820a176",
+    "0x0820a17e",
+    "0x0820a198",
+    "0x0820a1a6",
+    "0x0820a1c8",
+    "0x0820a1d0",
+    "0x0820a1dc",
+    "0x0820a1e2",
+    "0x0820a1ec",
+    "0x0820a1f6",
+    "0x0820a1fc",
+    "0x0820a206",
+    "0x0820a21e",
+    "0x0820a228",
+    "0x0820a23c",
+    "0x0820a25c",
+    "0x0820a260",
+    "0x0820a274",
+    "0x0820a27a",
+    "0x0820a282",
+    "0x0820a296",
+    "0x0820a2b2",
+    "0x0820a322",
+    "0x0820a328",
+    "0x0820a332"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential INCONCLUSIVE"
+  },
+  "0x082124d8": {
+   "address": "0x082124d8",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x082124f6"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised by the coverage case set"
+  },
+  "0x08230b6e": {
+   "address": "0x08230b6e",
+   "symbol": null,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x000002CF cand r0=0x00000000) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 125,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x0825104c": {
+   "address": "0x0825104c",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 25,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x08251074",
+    "0x0825108a",
+    "0x082510ae",
+    "0x082510b4",
+    "0x082510c4",
+    "0x082510ca",
+    "0x082510ce",
+    "0x082510d0",
+    "0x082510dc",
+    "0x082510f2",
+    "0x082510fe",
+    "0x08251104"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 12/25 basic blocks unexercised by the coverage case set"
+  },
+  "0x08265624": {
+   "address": "0x08265624",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "adjudication": "confirmed C-semantic"
+  },
+  "0x0826b964": {
+   "address": "0x0826b964",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0826b990"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set"
+  },
+  "0x0828f0e4": {
+   "address": "0x0828f0e4",
+   "symbol": null,
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 32: r4 differs (orig r0=0x4123227A cand r0=0x4123227A)",
+   "blocks_total": 17,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x0828f108",
+    "0x0828f114",
+    "0x0828f126",
+    "0x0828f136",
+    "0x0828f13c",
+    "0x0828f142"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL"
+  },
+  "0x0829e9c8": {
+   "address": "0x0829e9c8",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x0829e9ea"
+   ],
+   "coverage_cases_completed": 127,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised by the coverage case set"
+  },
+  "0x082b03f8": {
+   "address": "0x082b03f8",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 14,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x082b0454",
+    "0x082b045a"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/14 basic blocks unexercised by the coverage case set"
+  },
+  "0x0834451c": {
+   "address": "0x0834451c",
+   "symbol": null,
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71)",
+   "blocks_total": 13,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x08344598",
+    "0x0834459e"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/13 basic blocks unexercised by the coverage case set"
+  }
+ }
+}
