@@ -8,7 +8,8 @@ import {
   TriangleAlert,
   X,
 } from "lucide-react";
-import { asYfy, errorMessage, useSession } from "../session";
+import { textOf } from "../lib/say";
+import { asYfy, useSession } from "../session";
 import {
   captureYfySettingsBackup,
   parseSettingsBackup,
@@ -17,6 +18,7 @@ import {
   type RestoreBackupResult,
   type SettingsBackupSnapshot,
 } from "../lib/settingsBackup";
+import { RestoreProblems } from "./RestoreProblems";
 import { Button, Card } from "./ui";
 import { useI18n } from "../i18n";
 
@@ -137,7 +139,7 @@ export function SettingsBackupCard() {
                 setLoadError(null);
               } catch (err) {
                 setLoaded(null);
-                setLoadError(errorMessage(err));
+                setLoadError(textOf(t, err));
               }
             }}
           />
@@ -256,14 +258,13 @@ export function SettingsBackupCard() {
             </div>
             {report.restored.length > 0 && (
               <div className="text-[11.5px] opacity-85">
-                {report.restored.join(" · ")}
+                {report.items
+                  .filter((item) => item.outcome === "restored")
+                  .map((item) => textOf(t, item))
+                  .join(" · ")}
               </div>
             )}
-            {report.failed.length > 0 && (
-              <div className="text-[11.5px] text-bad">
-                {report.failed.map((f) => `${f.item}: ${f.error}`).join(" · ")}
-              </div>
-            )}
+            <RestoreProblems items={report.items} />
           </div>
         </div>
       )}

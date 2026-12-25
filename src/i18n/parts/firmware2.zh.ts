@@ -183,7 +183,6 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.hr.connectBle": "改用低功耗蓝牙",
   "fw.hr.connectBridge": "使用 Mac Bridge",
   "fw.hr.bridgeNoChannel": "Mac Bridge 没有找到这副耳机的更新连接。请将两只耳机从充电仓取出后再试。",
-  "fw.hr.item.name": "名称",
   "fw.hr.item.serials": "序列号",
   "fw.hr.item.icon": "iPhone 上的充电仓图片",
   "fw.hr.item.eq": "均衡器开关",

@@ -142,12 +142,11 @@ describe("what an HR update reset", () => {
     eqEnable: null,
     savedAt: 1,
   };
-  const info = { bluetoothName: "Mine", serial: "S1", serialLeft: "L9", serialRight: "" };
 
-  it("lists differences and never calls an empty saved value a loss", () => {
-    expect(hrResetItems(saved, info, { iconId: 3, eqEnable: 1 })).toEqual([]);
-    expect(hrResetItems(saved, { ...info, bluetoothName: "AirPods" }, { iconId: 0, eqEnable: 1 })).toEqual(["name", "icon"]);
-    expect(hrResetItems(saved, { ...info, serial: "" }, { iconId: 3, eqEnable: 1 })).toEqual(["serials"]);
+  it("lists what is in the copy: everything else stayed as it was", () => {
+    expect(hrResetItems(saved)).toEqual(["name", "serials", "icon"]);
+    expect(hrResetItems({ ...saved, btName: "", serial: "", serialRight: "R2" })).toEqual(["serials", "icon"]);
+    expect(hrResetItems({ ...saved, btName: "", serial: "", iconId: null, eqEnable: 0 })).toEqual(["eq"]);
   });
 });
 

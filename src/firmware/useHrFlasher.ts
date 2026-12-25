@@ -7,6 +7,7 @@ import {
   type FotaPackageInfo,
   type FotaProgress,
 } from "../lib/fota";
+import { installUpdate, nothingInstalled } from "../lib/afterUpdate";
 import { canContinueLater } from "../lib/fotaResume";
 import {
   assessHrBoard,
@@ -19,7 +20,6 @@ import {
   hrKnownImagesFromCatalog,
   hrProbeBatteryFor,
   isHrBoardCleared,
-  saveHrOtaRecovery,
   type HrPackageSource,
 } from "../lib/hrFota";
 import {
@@ -385,8 +385,6 @@ export function useHrFlasher() {
       },
       ...runDevice(hr, "pair"),
     });
-    // Name, serial numbers, case icon and EQ switch, for the case that the update resets them.
-    if (!isDemo) saveHrOtaRecovery(hr.info, hr.settings);
     let last: FotaProgress | null = null;
     let committing = false;
     setFotaLock(true);
@@ -416,22 +414,23 @@ export function useHrFlasher() {
       committing = true;
       run.installing();
       expectRestart({ build: name });
-      await commit();
+      const { outcome } = await installUpdate(hr, commit);
       run.finish({
         // This board reports a version that no file names.
         expected: null,
-        restartConfirmed: true,
-        settings: { kept: !isDemo, snapshot: null },
+        restartConfirmed: outcome === "acknowledged",
+        settings: { kept: false, snapshot: null },
       });
       // Real earbuds drop both connections when they restart. The demo ones have to be told.
       if (isDemo) await hr.hr.transport.close();
     } catch (error) {
       expectRestart(null);
+      const maybeInstalled = committing && !nothingInstalled(error);
       run.fail({
         error,
         stopped: run.signal.aborted,
-        aftermath: committing ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !committing && canContinueLater(last),
+        aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
+        canContinue: !maybeInstalled && canContinueLater(last),
       });
     } finally {
       setFotaLock(false);

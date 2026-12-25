@@ -392,7 +392,7 @@ export function useHuilianFlasher() {
       else clearHalfDone();
       run.finish({
         expected: result.version,
-        restartConfirmed: result.rebooted,
+        restartConfirmed: result.restart === "acknowledged",
         settings: { kept: false, snapshot: null },
         nextSide,
         tuningKept: result.eq2pPreserved,

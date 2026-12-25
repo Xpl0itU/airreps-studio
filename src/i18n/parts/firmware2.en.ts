@@ -199,7 +199,6 @@ export const FIRMWARE2_EN = {
   "fw.hr.connectBridge": "Use the Mac Bridge",
   "fw.hr.bridgeNoChannel":
     "The Mac Bridge does not see the update connection of these earbuds. Take both out of the case and try again.",
-  "fw.hr.item.name": "name",
   "fw.hr.item.serials": "serial numbers",
   "fw.hr.item.icon": "case picture on the iPhone",
   "fw.hr.item.eq": "EQ switch",

@@ -2,6 +2,7 @@ import { CONNECT2_ZH } from "./parts/connect2.zh";
 import { CONTROLS2_ZH } from "./parts/controls2.zh";
 import { DEVICE_ZH } from "./parts/device.zh";
 import { FIRMWARE2_ZH } from "./parts/firmware2.zh";
+import { FLASH_ZH } from "./parts/flash.zh";
 import { HELP_ZH } from "./parts/help.zh";
 import { HOME_ZH } from "./parts/home.zh";
 import { OFFLINE_ZH } from "./parts/offline.zh";
@@ -1107,6 +1108,7 @@ export const ZH: Record<MessageKey, string> = {
   "postFlashRestore.group.gestures": "耳柄手势",
   "postFlashRestore.group.noiseControl": "降噪模式",
   "postFlashRestore.group.eq": "EQ 预设",
+  "postFlashRestore.group.savedSounds": "已保存的声音",
   "postFlashRestore.group.gameMode": "游戏模式",
   "postFlashRestore.group.windNoise": "抗风噪",
   "postFlashRestore.group.pressFeel": "按压灵敏度与时长",
@@ -1271,6 +1273,7 @@ export const ZH: Record<MessageKey, string> = {
   ...SOUND_ZH,
   ...FIRMWARE2_ZH,
   ...CONNECT2_ZH,
+  ...FLASH_ZH,
   ...HELP_ZH,
   ...DEVICE_ZH,
   ...SETUPS_ZH,

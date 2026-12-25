@@ -1,61 +1,60 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n";
-import type { HrDeviceInfo, HrSettings } from "../lib/hr";
 import {
   clearHrOtaRecovery,
   loadHrOtaRecovery,
+  notThisHrPair,
   restoreHrOtaRecovery,
   type HrOtaRecoverySnapshot,
 } from "../lib/hrFota";
+import { announceSettingsOffer, SETTINGS_OFFER_CHANGED } from "../lib/postFlashSettings";
 import { textOf } from "../lib/say";
 import { useSession } from "../session";
 
 /** What an update can reset on HR earbuds. */
 export type HrResetItem = "name" | "serials" | "icon" | "eq";
 
-/** Which of the saved values the earbuds no longer report. An empty saved value says nothing. */
-export function hrResetItems(
-  saved: HrOtaRecoverySnapshot,
-  info: Pick<HrDeviceInfo, "bluetoothName" | "serial" | "serialLeft" | "serialRight">,
-  settings: Pick<HrSettings, "iconId" | "eqEnable">,
-): HrResetItem[] {
-  const changed = (before: string, now: string | null) => before !== "" && before !== (now ?? "");
+/** `saved` holds only what the update reset: an empty value means that this one stayed. */
+export function hrResetItems(saved: HrOtaRecoverySnapshot): HrResetItem[] {
   const items: HrResetItem[] = [];
-  if (changed(saved.btName, info.bluetoothName)) items.push("name");
-  if (
-    changed(saved.serial, info.serial) ||
-    changed(saved.serialLeft, info.serialLeft) ||
-    changed(saved.serialRight, info.serialRight)
-  ) {
-    items.push("serials");
-  }
-  if (saved.iconId !== null && saved.iconId !== settings.iconId) items.push("icon");
-  if (saved.eqEnable !== null && saved.eqEnable !== settings.eqEnable) items.push("eq");
+  if (saved.btName) items.push("name");
+  if (saved.serial || saved.serialLeft || saved.serialRight) items.push("serials");
+  if (saved.iconId !== null) items.push("icon");
+  if (saved.eqEnable !== null) items.push("eq");
   return items;
 }
 
-/** Name, serial numbers, case icon and EQ switch, saved right before the last HR update. */
+/** The copy the owner said is from the connected earbuds, by the time it was saved. */
+let confirmed: number | null = null;
+
+/**
+ * Name, serial numbers, case icon and EQ switch from before the last update of this pair.
+ * The page and the receipt show the same offer, so both hear when it changes.
+ */
 export function useHrRestore() {
   const { session, fotaLock, patchHrInfo, patchHrSettings, toast } = useSession();
   const { t } = useI18n();
-  const hr = session?.chipset === "hr" && session.kind !== "demo" ? session : null;
-  const [saved, setSaved] = useState<HrOtaRecoverySnapshot | null>(null);
+  const hr = session?.chipset === "hr" ? session : null;
   const [restoring, setRestoring] = useState(false);
-  // The connection that saved it still reports the old values. Only a later one can differ.
-  const [savedOn, setSavedOn] = useState<number | null>(null);
-  const sessionId = hr?.id ?? null;
+  const [version, setVersion] = useState(0);
   useEffect(() => {
-    if (fotaLock) setSavedOn(sessionId);
-    else setSaved(sessionId === null ? null : loadHrOtaRecovery());
-  }, [sessionId, fotaLock]);
+    const again = () => setVersion((v) => v + 1);
+    window.addEventListener(SETTINGS_OFFER_CHANGED, again);
+    return () => window.removeEventListener(SETTINGS_OFFER_CHANGED, again);
+  }, []);
 
-  const items =
-    hr && saved && !fotaLock && savedOn !== hr.id ? hrResetItems(saved, hr.info, hr.settings) : [];
-  if (!hr || !saved || items.length === 0) return null;
+  const recovery = useMemo(
+    () => (hr && !fotaLock ? loadHrOtaRecovery(hr) : null),
+    // Read again when the offer changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hr, fotaLock, version],
+  );
+  if (!hr || !recovery) return null;
+  const { snapshot: saved, was } = recovery;
 
-  const drop = () => {
-    clearHrOtaRecovery();
-    setSaved(null);
+  const keepDefaults = () => {
+    clearHrOtaRecovery(saved);
+    announceSettingsOffer();
   };
 
   const restore = async () => {
@@ -73,7 +72,7 @@ export function useHrRestore() {
         ...(saved.iconId !== null ? { iconId: saved.iconId } : {}),
         ...(saved.eqEnable !== null ? { eqEnable: saved.eqEnable } : {}),
       });
-      drop();
+      keepDefaults();
       toast({ tone: "success", title: t("postFlashRestore.restoreDone") });
     } catch (e) {
       toast({ tone: "error", title: t("postFlashRestore.restoreFailed"), body: textOf(t, e) });
@@ -82,5 +81,19 @@ export function useHrRestore() {
     }
   };
 
-  return { items, name: saved.btName, restoring, restore, keepDefaults: drop };
+  return {
+    /** False until the owner has said that `was` is this pair: nothing else can tell. */
+    samePair: recovery.samePair || confirmed === saved.savedAt,
+    was,
+    answer: (same: boolean) => {
+      if (same) confirmed = saved.savedAt;
+      else notThisHrPair(hr, saved);
+      announceSettingsOffer();
+    },
+    items: hrResetItems(saved),
+    name: saved.btName || null,
+    restoring,
+    restore,
+    keepDefaults,
+  };
 }

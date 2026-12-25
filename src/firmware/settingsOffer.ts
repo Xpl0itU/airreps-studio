@@ -68,7 +68,17 @@ export function settingsOffer(
       ([k, v]) => v !== undefined && untouched(k as keyof SettingsBackupSettings),
     ),
   ) as SettingsBackupSettings;
-  const snapshot = { ...before, settings };
+  // Of the saved sounds only those the update removed: one the owner has replaced since is
+  // theirs. The one that was on has to be there to be chosen again.
+  const { customPeqSlots, lostSlots } = before;
+  const wanted = settings.eqPresetIndex === undefined ? undefined : before.activeSlot;
+  const snapshot = {
+    ...before,
+    settings,
+    customPeqSlots: lostSlots
+      ? customPeqSlots?.filter(({ slot }) => lostSlots.includes(slot) || slot === wanted)
+      : customPeqSlots,
+  };
   const report = settingsResetReport(snapshot, current, name);
   return {
     ...report,

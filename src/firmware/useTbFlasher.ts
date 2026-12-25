@@ -3,6 +3,7 @@ import { describeSession } from "../deviceView";
 import { buildDemoFotaPackage } from "../demoFota";
 import { useI18n } from "../i18n";
 import { identityCheckRunning } from "../identityCheckStore";
+import { installUpdate, nothingInstalled } from "../lib/afterUpdate";
 import { budsChargingInCase } from "../lib/battery";
 import { detectHostOs } from "../lib/connectGuidance";
 import {
@@ -29,7 +30,6 @@ import {
 } from "../lib/fota";
 import { canContinueLater } from "../lib/fotaResume";
 import { flashYfy1562TwsFota } from "../lib/hrFota";
-import { rememberIdentity } from "../lib/identityGuard";
 import {
   isOfficialMaxOverrideCandidate,
   officialMaxProxyPath,
@@ -49,7 +49,7 @@ import {
   type CommunityFirmwareEntry,
 } from "../lib/models";
 import { checkFlyccOfficialOta, downloadOtaBinary, type FlyccOtaCheckResult } from "../lib/otaClient";
-import { capturePreFlashSettings, savePreFlashSettings } from "../lib/postFlashSettings";
+import { capturePreFlashSettings } from "../lib/postFlashSettings";
 import { buildRaceFrame, RACE_CMD } from "../lib/race";
 import { StudioError, textOf } from "../lib/say";
 import { useSession } from "../session";
@@ -655,16 +655,13 @@ export function useTbFlasher() {
       ...runDevice(yfy, isMaxHeadset ? "headset" : "pair"),
     });
     let last: FotaProgress | null = null;
+    let started = false;
     let committing = false;
-    // 865.10 installs reset the Bluetooth name (and some builds the serial);
-    // remember them so the Identity tab can offer a one-click restore.
-    rememberIdentity(yfy.info.bluetoothName ?? null, yfy.info.serial ?? null);
-    // Snapshot the current session without adding any preflight reads. Publish
-    // the offer only after a successful firmware commit, never for a chime pack.
-    const before = capturePreFlashSettings(yfy.info, yfy.settings);
-    const snapshot = yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg) ? before : null;
     setFotaLock(true);
     try {
+      // The saved sounds are read before the update starts. A sound pack resets nothing.
+      const before = soundsOnly ? null : await capturePreFlashSettings(yfy, run.signal);
+      const snapshot = yfy.kind === "demo" ? null : before;
       const flashOpts = {
         signal: run.signal,
         minBatteryPercent: MIN_BATTERY,
@@ -690,6 +687,7 @@ export function useTbFlasher() {
             { label: "Primary", value: yfy.info.batteryAgent },
             { label: "Partner", value: yfy.info.batteryPartner },
           ];
+      started = true;
       const { commit } =
         flashPlan.route === "left-right-pair"
           ? await (async () => {
@@ -755,23 +753,23 @@ export function useTbFlasher() {
       committing = true;
       run.installing();
       expectRestart({ build: name });
-      await commit();
+      const { outcome, settingsSaved } = await installUpdate(yfy, commit, snapshot);
       if (testerBuild && yfy.kind !== "demo") rememberTesterInstall(testerBuild.id);
-      const kept = snapshot ? savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id) : false;
       run.finish({
         expected: expectedVersion(pkg?.version, soundsOnly),
-        restartConfirmed: true,
-        settings: { kept, snapshot: soundsOnly ? null : before },
+        restartConfirmed: outcome === "acknowledged",
+        settings: { kept: settingsSaved, snapshot: before },
       });
     } catch (error) {
       expectRestart(null);
       const stopped = run.signal.aborted;
-      await sendCancel(stopped ? 0 : 1);
+      const maybeInstalled = committing && !nothingInstalled(error);
+      if (started) await sendCancel(stopped ? 0 : 1);
       run.fail({
         error,
         stopped,
-        aftermath: committing ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
-        canContinue: !committing && canContinueLater(last),
+        aftermath: maybeInstalled ? "unknown" : airohaWroteSomething(last) ? "old-version-runs" : "nothing-written",
+        canContinue: !maybeInstalled && canContinueLater(last),
       });
     } finally {
       setFotaLock(false);

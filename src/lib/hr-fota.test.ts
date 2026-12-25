@@ -14,7 +14,6 @@ import {
   hrProbeBatteryFor,
   isHrBoardCleared,
   probeHrRaceChannel,
-  restoreHrOtaRecovery,
   selectHrFotaProtocol,
 } from "./hrFota";
 import {
@@ -35,8 +34,9 @@ import {
   RaceClient,
   buildRaceFrame,
 } from "./race";
-import { HrClient } from "./hr";
 import { WebSerialTransport } from "./transport";
+import type { MessageKey } from "../i18n/en";
+import { saying } from "./testing/flashLines";
 
 // `flashHrTwsFota` refuses to run without a board check. The transfer tests below use
 // synthetic packages on the simulated transport, which is exactly what the "demo" source is.
@@ -111,7 +111,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
           },
           onProgress: () => {},
         }),
-      ).rejects.toThrow(/not supported yet.*AB1563E.*Nothing was written/i);
+      ).rejects.toEqual(saying("flash.hr.notSupported", "AB1563E"));
     }
     expect(write).not.toHaveBeenCalled();
     await race.close();
@@ -138,7 +138,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     );
     const tbCheck = checkHrFotaCompatibility(tbBuild, "AB1571AM", "AB1571AM");
     expect(tbCheck.ok).toBe(false);
-    expect(tbCheck.reason).toMatch(/TigerBuilder/i);
+    expect(tbCheck.text?.key).toBe("flash.hr.tigerBuilder");
 
     // Block silicon family mismatch (AB1571 package on AB1562AE HR buds)
     const hr1571 = await parseFotaPackage(
@@ -149,7 +149,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     );
     const mismatch = checkHrFotaCompatibility(hr1571, "AB1562AE", "AB1562AE");
     expect(mismatch.ok).toBe(false);
-    expect(mismatch.reason).toMatch(/mismatch/i);
+    expect(mismatch.text?.key).toBe("flash.hr.otherChip");
 
     // Block corrupt SHA-256
     const corruptBytes = await buildDemoHrFotaPackage({
@@ -280,7 +280,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         boardGate: DEMO_BOARD,
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/integrity check/i);
+    ).rejects.toEqual(saying("flash.checkFailed.left"));
     expect(transport.committedAgent).toBe(false);
     expect(transport.committedPartner).toBe(false);
     await race.close();
@@ -444,20 +444,23 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         90,
         { hrChipModel: "AB1562AE", probe, boardGate, onProgress: () => {} },
       );
-    await expect(flashPair(undefined)).rejects.toThrow(
-      /no board check was supplied/i,
+    await expect(flashPair(undefined)).rejects.toEqual(
+      saying("flash.hr.needsConfirmation", "no board check was supplied"),
     );
-    await expect(flashPair(gate(M05))).rejects.toThrow(
-      /catalog build for A5G_BY_G23_M03_EQ2, but the earbuds report A5G_BY_G23_M05_ST.*typed board confirmation/i,
+    await expect(flashPair(gate(M05))).rejects.toEqual(
+      saying(
+        "flash.hr.needsConfirmation",
+        "the board A5G_BY_G23_M03_EQ2, but your earbuds report A5G_BY_G23_M05_ST",
+      ),
     );
-    await expect(flashPair(gate(M05, { confirmation: M05 }))).rejects.toThrow(
-      /typed board confirmation/i,
+    await expect(flashPair(gate(M05, { confirmation: M05 }))).rejects.toEqual(
+      saying("flash.hr.needsConfirmation"),
     );
-    await expect(flashPair(gate(M03), strayData)).rejects.toThrow(
-      /not a catalog build for A5G_BY_G23_M03_EQ2/i,
+    await expect(flashPair(gate(M03), strayData)).rejects.toEqual(
+      saying("flash.hr.needsConfirmation", "it is for your board (A5G_BY_G23_M03_EQ2)"),
     );
-    await expect(flashPair(gate(M03), m05Data)).rejects.toThrow(
-      /two different boards/i,
+    await expect(flashPair(gate(M03), m05Data)).rejects.toEqual(
+      saying("flash.hr.twoBoards"),
     );
     await expect(
       flashHrTwsFota(race, { mode: "unified", data: strayData }, 90, 90, {
@@ -466,7 +469,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         boardGate: gate(null),
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/did not report a board/i);
+    ).rejects.toEqual(saying("flash.hr.needsConfirmation", "did not report which board"));
     expect(write).not.toHaveBeenCalled();
     expect(transport.agentErased.length).toBe(0);
     expect(transport.partnerErased.length).toBe(0);
@@ -520,13 +523,13 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         boardGate: DEMO_BOARD,
         onProgress: () => {},
       });
-    await expect(run(null, null)).rejects.toThrow(
-      /Battery level could not be read \(L: unknown, R: unknown\)/i,
+    await expect(run(null, null)).rejects.toEqual(
+      saying("flash.batteryUnknown.both", "(L: unknown, R: unknown)"),
     );
-    await expect(run(90, null)).rejects.toThrow(
-      /Battery level could not be read \(L: 90%, R: unknown\)/i,
+    await expect(run(90, null)).rejects.toEqual(
+      saying("flash.batteryUnknown.both", "(L: 90%, R: unknown)"),
     );
-    await expect(run(90, 12)).rejects.toThrow(/Battery too low/i);
+    await expect(run(90, 12)).rejects.toEqual(saying("flash.batteryLow.both"));
     expect(write).not.toHaveBeenCalled();
     // Both levels known and high enough: the same call goes through.
     const { commit } = await run(90, 85);
@@ -566,10 +569,10 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         onProgress: () => {},
       });
     // The session reported no level and the probe cannot say which bud is which.
-    await expect(run(10, 80)).rejects.toThrow(/Battery too low \(L: 10%, R: 10%\)/);
-    await expect(run(80, 10)).rejects.toThrow(/Battery too low \(L: 10%, R: 10%\)/);
-    await expect(run(null, 80)).rejects.toThrow(
-      /Battery level could not be read \(L: unknown, R: unknown\)/,
+    await expect(run(10, 80)).rejects.toEqual(saying("flash.batteryLow.both", "(L: 10%, R: 10%)"));
+    await expect(run(80, 10)).rejects.toEqual(saying("flash.batteryLow.both", "(L: 10%, R: 10%)"));
+    await expect(run(null, 80)).rejects.toEqual(
+      saying("flash.batteryUnknown.both", "(L: unknown, R: unknown)"),
     );
     expect(write).not.toHaveBeenCalled();
     // Both readings high enough: the same call goes through.
@@ -673,7 +676,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
         boardGate: gate({ confirmation: M03 }),
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/not firmware for HR earbuds.*Nothing was written/i);
+    ).rejects.toEqual(saying("flash.hr.notHr"));
     expect(write).not.toHaveBeenCalled();
     await race.close();
 
@@ -720,8 +723,8 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     const early = new DemoHrRaceTransport({ chipName: "AB1562AE" });
     const a = await stage(early);
     await early.close();
-    await expect(a.commit()).rejects.toThrow(
-      /dropped before the commit was sent.*not activated/i,
+    await expect(a.commit()).rejects.toEqual(
+      saying("flash.commit.notSent"),
     );
     expect(early.committedPartner).toBe(false);
     expect(early.committedAgent).toBe(false);
@@ -739,8 +742,8 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     }
     const mid = new DropAfterPartnerCommit({ chipName: "AB1562AE" });
     const b = await stage(mid);
-    await expect(b.commit()).rejects.toThrow(
-      /after the commit was sent to the partner bud but before it was sent to the connected bud/i,
+    await expect(b.commit()).rejects.toEqual(
+      saying("flash.commit.oneOnly"),
     );
     expect(mid.committedPartner).toBe(true);
     await new Promise((r) => setTimeout(r, 250));
@@ -760,8 +763,8 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     }
     const midWrite = new DropDuringPartnerCommit({ chipName: "AB1562AE" });
     const b2 = await stage(midWrite);
-    await expect(b2.commit()).rejects.toThrow(
-      /while the commit was being sent to the partner bud.*cannot tell whether it arrived/i,
+    await expect(b2.commit()).rejects.toEqual(
+      saying("flash.commit.oneUnknown"),
     );
     expect(midWrite.committedAgent).toBe(false);
 
@@ -778,7 +781,7 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     }
     const late = new DropDuringAgentCommit({ chipName: "AB1562AE" });
     const c = await stage(late);
-    await expect(c.commit()).rejects.toThrow(/cannot tell whether it arrived/i);
+    await expect(c.commit()).rejects.toEqual(saying("flash.commit.unknown"));
     expect(c.stages).not.toContain("complete");
 
     // 4. The partner's commit is refused: the connected bud is not committed on its own.
@@ -827,17 +830,17 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
       new Uint8Array([0x01]),
       RACE_TYPE_RESPONSE,
     );
-    const refusals: Array<[string, Uint8Array, RegExp]> = [
-      ["bare reply", bareReject, /battery is too low/i],
-      ["wrapped partner reply", wrapped(21), /battery is too low/i],
-      ["wrapped partner reply, other status", wrapped(0x07), /Commit rejected by the earbuds \(status 0x7\)/],
-      ["relay refusal", relayRefused, /could not pass the commit on to the partner bud \(relay status 0x1\).*Neither bud was committed/i],
+    const refusals: Array<[string, Uint8Array, MessageKey, string]> = [
+      ["bare reply", bareReject, "flash.commit.batteryLow.both", "status 0x15"],
+      ["wrapped partner reply", wrapped(21), "flash.commit.batteryLow.both", "status 0x15"],
+      ["wrapped partner reply, other status", wrapped(0x07), "flash.commit.refused.both", "status 0x7"],
+      ["relay refusal", relayRefused, "flash.commit.notPassedOn", "relay status 0x1"],
     ];
-    for (const [label, reply, message] of refusals) {
+    for (const [label, reply, key, detail] of refusals) {
       const rejecting = new PartnerRejectsCommit({ chipName: "AB1562AE" });
       rejecting.reply = reply;
       const d = await stage(rejecting);
-      await expect(d.commit(), label).rejects.toThrow(message);
+      await expect(d.commit(), label).rejects.toEqual(saying(key, detail));
       await new Promise((r) => setTimeout(r, 250));
       expect(rejecting.agentCommitSeen, label).toBe(false);
       expect(rejecting.committedAgent, label).toBe(false);
@@ -882,8 +885,8 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     vi.useFakeTimers();
     try {
       const pending = s4.commit();
-      const settled = expect(pending).rejects.toThrow(
-        /Both commit commands were sent, but the earbuds did not reboot within 10 minutes and nothing confirmed the commit/,
+      const settled = expect(pending).rejects.toEqual(
+        saying("flash.commit.noRestartUnconfirmed.both"),
       );
       await vi.advanceTimersByTimeAsync(10 * 60_000 + 1_000);
       await settled;
@@ -1011,13 +1014,13 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     const writeSpy = vi.spyOn(transport, "write");
     await expect(
       flashSingleFota(race, fotaData, 85, { onProgress: () => {} }),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     await expect(
       flashSingleFota(race, fotaData, null, {
         expectedDeviceVersion: "V310.1.901.8",
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/Battery level could not be read/i);
+    ).rejects.toEqual(saying("flash.batteryUnknown.headset"));
     expect(writeSpy).not.toHaveBeenCalled();
     writeSpy.mockRestore();
 
@@ -1190,60 +1193,6 @@ describe("HR (BullSuper) FOTA & AirPods Max Single-Unit FOTA", () => {
     await commit2();
     void flashSingle1562Fota;
     await race.close();
-  });
-
-  it("restores saved BullSuper RecoverBean name, serials, icon, and EQ flag", async () => {
-    const sent: string[] = [];
-    const dataCbs = new Set<(c: Uint8Array) => void>();
-    const transport: ByteTransport = {
-      kind: "demo",
-      name: "Mock HR AT",
-      connected: true,
-      onData: (cb) => {
-        dataCbs.add(cb);
-        return () => dataCbs.delete(cb);
-      },
-      onDisconnect: () => () => {},
-      async write(data) {
-        const line = new TextDecoder().decode(data).trim();
-        sent.push(line);
-        const reply = (s: string) =>
-          queueMicrotask(() => {
-            const bytes = new TextEncoder().encode(s + "\r\n");
-            for (const cb of dataCbs) cb(bytes);
-          });
-        if (line.startsWith("AT+CA=")) reply(`CA=${line.slice(6)}`);
-        else if (line.startsWith("AT+SN=")) reply(`SN=${line.slice(6)}`);
-        else if (line.startsWith("AT+SNL=")) reply(`SNL=${line.slice(7)}`);
-        else if (line.startsWith("AT+SNR=")) reply(`SNR=${line.slice(7)}`);
-        else if (line.startsWith("AT+ICON=")) reply(`CM=${line.slice(8)}`);
-        else if (line.startsWith("AT+EQE=")) reply(`CN=${line.slice(7)}`);
-      },
-      async close() {},
-    };
-    const hr = new HrClient(transport);
-    const { restored } = await restoreHrOtaRecovery(hr, {
-      btName: "AirPods Pro",
-      serial: "GX9CASE12345",
-      serialLeft: "GX9LEFT12345",
-      serialRight: "GX9RGHT12345",
-      iconId: 2,
-      eqEnable: 1,
-      savedAt: Date.now(),
-    });
-    expect(restored).toEqual([
-      "Bluetooth name",
-      "serial numbers",
-      "case icon",
-      "EQ enable",
-    ]);
-    expect(sent).toContain("AT+CA=AirPods Pro");
-    expect(sent).toContain("AT+SN=GX9CASE12345");
-    expect(sent).toContain("AT+SNL=GX9LEFT12345");
-    expect(sent).toContain("AT+SNR=GX9RGHT12345");
-    expect(sent).toContain("AT+ICON=2");
-    expect(sent).toContain("AT+EQE=1");
-    await hr.close();
   });
 
   it("strictly profile-locks HR iOS 27 community patches by BullSuper deviceType and verifies bundled binaries", async () => {

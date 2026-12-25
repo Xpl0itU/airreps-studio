@@ -1,13 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { restoreToast } from "../components/RestoreProblems";
 import { useI18n, type MessageKey } from "../i18n";
 import {
+  announceSettingsOffer,
   clearPreFlashSettings,
   hasResetSettings,
   loadPreFlashSettings,
   preFlashSettingsMatch,
+  SETTINGS_OFFER_CHANGED,
+  settlePreFlashSettings,
   type ResetGroup,
 } from "../lib/postFlashSettings";
-import { restoreYfySettingsBackup, type SettingsBackupSnapshot } from "../lib/settingsBackup";
+import {
+  restoreYfySettingsBackup,
+  type RestoreBackupResult,
+  type SettingsBackupSnapshot,
+} from "../lib/settingsBackup";
 import { asYfy, useSession, type Session } from "../session";
 import { currentRun, useFlashRun } from "./run";
 import { firstLook, settingsOffer, type SettingsOffer } from "./settingsOffer";
@@ -19,6 +27,7 @@ export const GROUP_LABEL: Record<ResetGroup, MessageKey> = {
   gestures: "postFlashRestore.group.gestures",
   noiseControl: "postFlashRestore.group.noiseControl",
   eq: "postFlashRestore.group.eq",
+  savedSounds: "postFlashRestore.group.savedSounds",
   gameMode: "postFlashRestore.group.gameMode",
   windNoise: "postFlashRestore.group.windNoise",
   pressFeel: "postFlashRestore.group.pressFeel",
@@ -33,15 +42,13 @@ export const GROUP_LABEL: Record<ResetGroup, MessageKey> = {
   multipoint: "postFlashRestore.group.multipoint",
 };
 
-/** Same-window signal: storage events only reach other tabs. */
-const OFFER_CHANGED = "studio:pre-flash-settings-changed";
-const announceOfferChanged = () => window.dispatchEvent(new Event(OFFER_CHANGED));
-
 /** The copy to offer, and how to drop it once it is used or declined. */
 interface Copy {
   id: string;
   before: SettingsBackupSnapshot;
   drop: () => void;
+  /** After a restore: drops the copy, unless a part of it is still only there. */
+  settle: (result: RestoreBackupResult) => void;
 }
 
 /** The demo is never written to storage, so its copy lives as long as the update on screen. */
@@ -52,7 +59,8 @@ function demoCopy(session: Session): Copy | null {
   const before = run?.result?.settings.snapshot;
   if (!run || !before || session.kind !== "demo" || run.after?.sessionId !== session.id) return null;
   if (declinedRuns.has(run.id)) return null;
-  return { id: `demo-${run.startedAt}`, before, drop: () => declinedRuns.add(run.id) };
+  const drop = () => void declinedRuns.add(run.id);
+  return { id: `demo-${run.startedAt}`, before, drop, settle: drop };
 }
 
 /** The stored copy, only while it still belongs to this connection. */
@@ -60,7 +68,12 @@ function storedCopy(session: Session): Copy | null {
   if (session.chipset !== "yfy" || session.kind === "demo") return null;
   const saved = loadPreFlashSettings();
   if (!saved || !preFlashSettingsMatch(saved, session.info, session.id)) return null;
-  return { id: saved.id, before: saved.snapshot, drop: () => clearPreFlashSettings(saved) };
+  return {
+    id: saved.id,
+    before: saved.snapshot,
+    drop: () => clearPreFlashSettings(saved),
+    settle: (result) => settlePreFlashSettings(saved, result),
+  };
 }
 
 const copyFor = (session: Session | null): Copy | null =>
@@ -93,10 +106,10 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
   useEffect(() => {
     const refresh = () => setVersion((v) => v + 1);
     window.addEventListener("storage", refresh);
-    window.addEventListener(OFFER_CHANGED, refresh);
+    window.addEventListener(SETTINGS_OFFER_CHANGED, refresh);
     return () => {
       window.removeEventListener("storage", refresh);
-      window.removeEventListener(OFFER_CHANGED, refresh);
+      window.removeEventListener(SETTINGS_OFFER_CHANGED, refresh);
     };
   }, []);
 
@@ -116,10 +129,12 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
         )
       : null;
   const resetNothing = copy !== null && offer !== null && !hasResetSettings(offer);
+  // The earbuds are asked right after they are back which saved sounds are gone.
+  const askingForSounds = Boolean(copy?.before.customPeqSlots && !copy.before.lostSlots);
   useEffect(() => {
     // The update left everything as it was, or the owner has set it all again by now.
-    if (resetNothing) copy?.drop();
-  }, [resetNothing, copy]);
+    if (resetNothing && !askingForSounds) copy?.drop();
+  }, [resetNothing, askingForSounds, copy]);
 
   if (!yfy || !copy || !offer || resetNothing) return null;
 
@@ -132,7 +147,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
   };
   const offerChanged = () => {
     toast({ tone: "info", title: t("postFlashRestore.offerChanged") });
-    announceOfferChanged();
+    announceSettingsOffer();
   };
 
   const keepDefaults = () => {
@@ -142,7 +157,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
       return;
     }
     current.drop();
-    announceOfferChanged();
+    announceSettingsOffer();
   };
 
   const restore = async () => {
@@ -167,15 +182,10 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
     if (res.bluetoothNameRestored) {
       patchInfo({ bluetoothName: res.bluetoothNameRestored, nameMismatch: false });
     }
-    const failed = res.failed.length > 0;
-    toast({
-      tone: failed ? "warning" : "success",
-      title: t(failed ? "postFlashRestore.restorePartial" : "postFlashRestore.restoreDone"),
-      body: failed ? res.failed.map((f) => `${f.item}: ${f.error}`).join(" · ") : undefined,
-    });
-    // Drops only the copy that was restored, never one saved since.
-    if (!failed) copy.drop();
-    announceOfferChanged();
+    toast(restoreToast(t, res.items));
+    // Only the copy that was restored, never one saved since.
+    copy.settle(res);
+    announceSettingsOffer();
   };
 
   return {

@@ -218,9 +218,7 @@ describe("TigerBuilder flash routing gates", () => {
 
   it("never guesses which bud is left or right", () => {
     const pair = { left: "L-image", right: "R-image" };
-    expect(() => assignLeftRightImages(null, pair)).toThrow(
-      /Could not tell whether the connected earbud is left or right/i,
-    );
+    expect(() => assignLeftRightImages(null, pair)).toThrow(/which earbud is connected/i);
     expect(assignLeftRightImages("left", pair)).toEqual({
       agent: "L-image",
       partner: "R-image",
@@ -375,7 +373,7 @@ describe("device chip family for the \"Target chip matches\" check", () => {
     const S52 = ["130.6.52.29", "V130.6.52.128", "S52_cc pro_AB1562F_V130.6.52.128_left_FotaPackage.bin", "S52_cc pro"] as const;
     const s52 = checkFotaProjectMatch(...S52);
     expect(s52).toMatchObject({ ok: false, deviceProject: "S52", pkgProject: "S52" });
-    expect(s52.reason).toMatch(/erases the sounds/);
+    expect(s52.text?.key).toBe("flash.model.wipesSounds");
     // Typing the model code for earbuds that report nothing does not get around it.
     expect(checkFotaProjectMatch(null, S52[1], S52[2], null, "S52").ok).toBe(false);
     // The other V5.2 TB keeps its sounds outside the area an update is parked in.

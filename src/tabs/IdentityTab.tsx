@@ -14,7 +14,8 @@ import {
   Tag,
   TriangleAlert,
 } from "lucide-react";
-import { clearIdentity, identityDrift, loadIdentity } from "../lib/identityGuard";
+import { SamePairQuestion } from "../components/SamePairQuestion";
+import { clearIdentity, identityDrift, loadIdentity, notThisIdentity } from "../lib/identityGuard";
 import { iphoneIdentityCheckApplies } from "../lib/iphoneIdentity";
 import {
   asHl,
@@ -353,6 +354,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
   useEffect(() => {
     setSerial(session.info.serial ?? "");
     setSerialResult(null);
+    setRestoreOffer(loadIdentity(session));
     let cancelled = false;
     session.yfy
       .readCustomNvkey(YFY_NVKEY.BT_DEVICE_NAME)
@@ -370,7 +372,7 @@ function YfyIdentity({ session }: { session: YfySession }) {
 
   const { info } = session;
   const identityProject = describeSession(session).model?.yfyProject ?? null;
-  const [restoreOffer, setRestoreOffer] = useState(() => loadIdentity());
+  const [restoreOffer, setRestoreOffer] = useState(() => loadIdentity(session));
   const drift = identityDrift(restoreOffer, currentName, info.serial ?? null);
   const restoreIdentity = async () => {
     if (!drift) return;
@@ -421,7 +423,18 @@ function YfyIdentity({ session }: { session: YfySession }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {drift && (
+      {restoreOffer && drift && !restoreOffer.samePair && (
+        <SamePairQuestion
+          className="lg:col-span-2"
+          name={drift.name}
+          serial={drift.serial}
+          onAnswer={(same) => {
+            if (!same) notThisIdentity(session);
+            setRestoreOffer(same ? { ...restoreOffer, samePair: true } : null);
+          }}
+        />
+      )}
+      {drift && restoreOffer?.samePair && (
         <div className="notice notice-warn lg:col-span-2">
           <History size={17} className="mt-0.5 flex-none" />
           <div className="flex flex-1 flex-wrap items-center justify-between gap-3">

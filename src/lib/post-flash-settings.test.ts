@@ -2,15 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import { RaceClient } from "./race";
 import { DemoTransport } from "./transport";
-import { PeqController } from "./peq";
+import { createDefaultBands, PeqController } from "./peq";
 import { YfyDevice } from "./yfy";
-import { loadIdentity, rememberIdentity } from "./identityGuard";
 import { type MessageKey } from "../i18n";
 import { MESSAGES } from "../testing/messages";
 import { parseYfyCheckDevice, parseYfySettings, YFY_SETTING_ID, type YfySettings } from "./yfy";
 import {
   backupSettingsFromCurrent,
   restoreYfySettingsBackup,
+  type RestoreBackupResult,
   SETTINGS_BACKUP_FORMAT,
   type SettingsBackupSnapshot,
 } from "./settingsBackup";
@@ -23,6 +23,7 @@ import {
   RESET_GROUPS,
   savePreFlashSettings,
   settingsResetReport,
+  settlePreFlashSettings,
 } from "./postFlashSettings";
 
 // CHECK_DEVICE as S865 builds it: flags1 is the constant 0xAD in stock 865.10, ULTRA v1.5.0
@@ -115,6 +116,25 @@ describe("settings reset by a firmware update", () => {
     expect(hasResetSettings(report)).toBe(false);
   });
 
+  it("names the saved sounds when they are gone, even if the sound that is on stayed the same", () => {
+    const eight = settings({ [YFY_SETTING_ID.EQ_PRESET]: 0x80 });
+    const five = settings({ [YFY_SETTING_ID.EQ_PRESET]: 0x50 });
+    const saved: SettingsBackupSnapshot = {
+      ...snapshotOf(eight),
+      customPeqSlots: [{ slot: 1, coefHex: "" }],
+      soundCount: 8,
+    };
+    const reset = (now: YfySettings, lostSlots?: SettingsBackupSnapshot["lostSlots"]) =>
+      settingsResetReport({ ...saved, lostSlots }, now, "My test buds").reset;
+    expect(reset(five)).toEqual(["savedSounds"]);
+    expect(reset(eight)).toEqual([]);
+    // Once the earbuds were asked, their number of sounds no longer matters.
+    expect(reset(eight, [1])).toEqual(["savedSounds"]);
+    expect(reset(five, [])).toEqual([]);
+    delete saved.customPeqSlots;
+    expect(settingsResetReport(saved, five, "My test buds").reset).toEqual([]);
+  });
+
   it("offers nothing when the settings and name came through unchanged", () => {
     const same = settings({ [YFY_SETTING_ID.HEY_SIRI]: 1 });
     const report = settingsResetReport(snapshotOf(same), same, "My test buds");
@@ -147,16 +167,6 @@ describe("pre-update settings store", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   const info = { serial: "TESTSERIAL01", modelNumber: "A3065", firmwareVersion: "V310.1.865.10" };
-
-  it.each(["cc pro max", "cc ultra max"])("does not offer an earlier device after capturing %s", (name) => {
-    rememberIdentity("Personal Max", "TESTSERIAL01");
-    expect(loadIdentity()?.name).toBe("Personal Max");
-    rememberIdentity(name, null);
-    expect(loadIdentity()).toBeNull();
-
-    rememberIdentity(name, "TESTSERIAL02");
-    expect(loadIdentity()).toMatchObject({ name: null, serial: "TESTSERIAL02" });
-  });
 
   it("keeps the backup for the same earbuds and drops it when stale or dismissed", () => {
     const snap = snapshotOf(settings({ [YFY_SETTING_ID.HEY_SIRI]: 1 }));
@@ -206,9 +216,16 @@ describe("pre-update settings store", () => {
     const device = new YfyDevice(before);
     const start = await device.handshakeAndRead();
     const current = await device.setGameMode(!start.settings.gameMode);
-    const snap = capturePreFlashSettings({ ...start.info, serial: info.serial }, current);
+    const beforePeq = new PeqController(before, "ab157x");
+    await beforePeq.saveCustomSlot(2, createDefaultBands([3, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+    const snap = await capturePreFlashSettings({
+      race: before,
+      peq: beforePeq,
+      info: { ...start.info, serial: info.serial },
+      settings: current,
+    });
     expect(snap.dsp).toBeUndefined();
-    expect(snap.customPeqSlots).toBeUndefined();
+    expect(snap.customPeqSlots).toMatchObject([{ slot: 2 }]);
     expect(savePreFlashSettings(snap, { ...start.info, serial: info.serial }, Date.now(), 1)).toBe(true);
     await before.close();
 
@@ -223,7 +240,36 @@ describe("pre-update settings store", () => {
     const result = await restoreYfySettingsBackup(saved.snapshot, fresh, after, new PeqController(after, "ab157x"));
     expect(result.failed).toEqual([]);
     expect(result.settings.gameMode).toBe(current.gameMode);
+    expect(result.restored).toContain("Custom EQ Slot 2");
     await after.close();
+  });
+
+  it("keeps the backup until everything in it is back", () => {
+    const back: RestoreBackupResult = {
+      settings: settings(),
+      bluetoothNameRestored: null,
+      items: [],
+      missingSlots: [],
+      restored: [],
+      unchanged: [],
+      skipped: [],
+      failed: [],
+    };
+    const snap = snapshotOf(settings());
+    savePreFlashSettings(snap, info);
+    // A sound that is not back exists only in this backup.
+    settlePreFlashSettings(loadPreFlashSettings()!, { ...back, missingSlots: [2] });
+    expect(loadPreFlashSettings()?.snapshot.lostSlots).toEqual([2]);
+    settlePreFlashSettings(loadPreFlashSettings()!, { ...back, failed: [{ item: "Game Mode", error: "" }] });
+    expect(loadPreFlashSettings()?.snapshot.lostSlots).toEqual([]);
+    settlePreFlashSettings(loadPreFlashSettings()!, back);
+    expect(loadPreFlashSettings()).toBeNull();
+  });
+
+  it("does not accept expert sound settings, which only manual backups hold", () => {
+    const snap = { ...snapshotOf(settings()), dsp: { chimeVolumeLevel: 9 } };
+    expect(savePreFlashSettings(snap, info)).toBe(true);
+    expect(loadPreFlashSettings()).toBeNull();
   });
 
   it("ignores a stored value that is not a valid backup", () => {
@@ -235,16 +281,16 @@ describe("pre-update settings store", () => {
 describe("wiring", () => {
   it("saves the settings before a firmware update and offers the restore on Firmware and on Home", () => {
     const fw = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
-    const capture = fw.indexOf("capturePreFlashSettings(yfy.info, yfy.settings)");
-    const save = fw.indexOf("savePreFlashSettings(snapshot, yfy.info, Date.now(), yfy.id)");
+    const capture = fw.indexOf("await capturePreFlashSettings(yfy, run.signal)");
     const flash = fw.indexOf("await flashTwsFota(");
+    const install = fw.indexOf("await installUpdate(yfy, commit, snapshot)");
     expect(capture).toBeGreaterThan(0);
     expect(flash).toBeGreaterThan(capture);
-    const commit = fw.indexOf("await commit()", flash);
-    expect(commit).toBeGreaterThan(flash);
-    expect(save).toBeGreaterThan(commit);
-    expect(fw).toContain('yfy.kind !== "demo" && pkg && !isRofsOnlyFotaPackage(pkg)');
+    expect(install).toBeGreaterThan(flash);
+    expect(fw).toContain("soundsOnly ? null : await capturePreFlashSettings");
     expect(fs.readFileSync("src/firmware/StatusPage.tsx", "utf8")).toMatch(/<PostFlashRestore \/>/);
     expect(fs.readFileSync("src/attention/AttentionSlot.tsx", "utf8")).toMatch(/<PostFlashRestore \/>/);
+    expect(fs.readFileSync("src/firmware/useHrFlasher.ts", "utf8")).toContain("await installUpdate(hr, commit)");
+    expect(fs.readFileSync("src/session.tsx", "utf8")).toContain("lookAfterUpdate(");
   });
 });

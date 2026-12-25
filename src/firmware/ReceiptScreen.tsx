@@ -54,6 +54,17 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+function PutBackRow({ label, onClick }: { label: string; onClick: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Row label={label}>
+      <Button size="sm" onClick={onClick}>
+        {t("fw.receipt.serialBack")}
+      </Button>
+    </Row>
+  );
+}
+
 /** Both earbuds are compared only when asked: it reads from them for a while. */
 function SidesRow({ session }: { session: Session }) {
   const { t } = useI18n();
@@ -90,7 +101,8 @@ function useOffer() {
   const yfy = useSettingsOffer();
   const hr = useHrRestore();
   if (yfy) return { ...yfy, name: yfy.name !== null, count: yfy.reset.length };
-  if (hr) {
+  // Whether a copy is from this pair at all is asked on the first page.
+  if (hr?.samePair) {
     const name = hr.items.includes("name");
     return { ...hr, name, count: hr.items.length - (name ? 1 : 0), unsupported: [] };
   }
@@ -110,7 +122,7 @@ export function ReceiptScreen({
   /** Null once they are disconnected again, for example because a headset went into its case. */
   session: Session | null;
   onDone: () => void;
-  /** The serial number is put back in the Device section. */
+  /** Name and serial number are put back in the Device section. */
   onDevice: () => void;
   onNextEarbud: () => void;
   onTryAgain: () => void;
@@ -130,9 +142,18 @@ export function ReceiptScreen({
   const { title, body, tone } = VERDICT[verdict];
   const headset = run.device.units === "headset";
   const view = session && describeSession(session);
-  const lostSerial = run.family === "yfy" && view && identityDrift(loadIdentity(), view.btName, view.serial)?.serial;
-  const lostCopy =
-    run.family === "yfy" && run.link.kind !== "demo" && run.result?.settings.snapshot && !run.result.settings.kept;
+  // The Device section puts these back, after asking when nothing tells whose they are.
+  const lost =
+    session?.chipset === "yfy" && view ? identityDrift(loadIdentity(session), view.btName, view.serial) : null;
+  const { snapshot, kept } = run.result?.settings ?? {};
+  const noCopy =
+    run.family !== "yfy" || run.link.kind === "demo" || !snapshot
+      ? null
+      : !kept
+        ? "fw.receipt.noCopy"
+        : snapshot.soundsNotRead
+          ? "flash.soundsNotSaved"
+          : null;
   const params = { name: run.build.name, version: after ? shortVersion(after) : "" };
 
   if (next) {
@@ -193,17 +214,15 @@ export function ReceiptScreen({
           </span>
         </Row>
         {canCompare && <SidesRow session={session} />}
-        {offer?.name && <Row label={t("fw.receipt.name")}>{t("fw.receipt.nameReset")}</Row>}
+        {offer?.name ? (
+          <Row label={t("fw.receipt.name")}>{t("fw.receipt.nameReset")}</Row>
+        ) : (
+          lost?.name && <PutBackRow label={t("fw.receipt.name")} onClick={onDevice} />
+        )}
         {offer && offer.count > 0 && (
           <Row label={t("fw.receipt.settings")}>{t("fw.receipt.settingsReset", { n: offer.count })}</Row>
         )}
-        {lostSerial && (
-          <Row label={t("fw.receipt.serial")}>
-            <Button size="sm" onClick={onDevice}>
-              {t("fw.receipt.serialBack")}
-            </Button>
-          </Row>
-        )}
+        {lost?.serial && <PutBackRow label={t("fw.receipt.serial")} onClick={onDevice} />}
       </dl>
       {offer && offer.unsupported.length > 0 && (
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">
@@ -213,9 +232,7 @@ export function ReceiptScreen({
         </p>
       )}
       {headset && <MaxCaseStep />}
-      {lostCopy && (
-        <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.receipt.noCopy")}</p>
-      )}
+      {noCopy && <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t(noCopy)}</p>}
       <div className="grid gap-2.5">
         {again ? (
           <Button variant="primary" size="lg" className="w-full" onClick={onTryAgain}>

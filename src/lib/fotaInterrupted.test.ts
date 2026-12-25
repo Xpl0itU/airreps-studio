@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { flashSingleFota, flashTwsFota } from "./fota";
+import { type FotaProgress, flashSingleFota, flashTwsFota } from "./fota";
 import { flashHr1562TwsFota } from "./hrFota";
 import { RACE_CMD, RaceClient } from "./race";
 import {
@@ -12,6 +12,7 @@ import {
   type SimOptions,
   simPackage,
 } from "./testing/budSimulator";
+import { lineOf, saying } from "./testing/flashLines";
 
 /** Waits in the flashers are seconds long. Replies here are immediate, so shrink the waits. */
 const SPEEDUP = 300;
@@ -43,6 +44,7 @@ const familyOf = (kind: Kind): SimOptions["family"] =>
   kind === "pair" ? "ab157x" : kind === "headset" ? "ab1568-headset" : "ab1562";
 
 interface Outcome {
+  /** As `key | message`, like `messages`. */
   error: string | null;
   link: SimLink;
   messages: string[];
@@ -68,13 +70,13 @@ async function attempt(
   const race = new RaceClient(link);
   const messages: string[] = [];
   const common = {
-    onProgress: (p: { message: string }) => messages.push(p.message),
+    onProgress: (p: FotaProgress) => messages.push(lineOf(p)),
     expectedDeviceVersion: "V310.1.865.8",
     allowNonAB1571: true,
   };
   let error: string | null = null;
   try {
-    let run: { commit: () => Promise<void> };
+    let run: { commit: () => Promise<unknown> };
     if (kind === "pair") {
       run = await flashTwsFota(race, mine, 90, 90, { ...common, partnerFotaData: other });
     } else if (kind === "per-bud") {
@@ -87,7 +89,7 @@ async function attempt(
     }
     await run.commit();
   } catch (e) {
-    error = e instanceof Error ? e.message : String(e);
+    error = lineOf(e);
   }
   await race.close();
   // Whatever happened: never install on a bud without a complete copy.
@@ -157,11 +159,11 @@ describe("interrupted updates on simulated flash", () => {
     const file = simPackage(0x20000, 21);
     const buds = budsFor("pair", file.length);
     const first = await attempt("pair", buds, [file, file], { fault: atWrite(150, "drop") });
-    expect(first.error).toMatch(/link dropped/);
+    expect(first.error).toMatch(/^flash\.linkDropped/);
     const retry = await attempt("pair", buds, [file, file]);
     expect(retry.error).toBeNull();
-    expect(retry.messages.some((m) => /already on the earbuds/.test(m))).toBe(true);
-    expect(retry.messages.some((m) => /Partner pass 2/.test(m))).toBe(false);
+    expect(retry.messages.some((m) => /^flash\.resume/.test(m))).toBe(true);
+    expect(retry.messages.some((m) => /partner pass 2/.test(m))).toBe(false);
     expect(retry.pages[0]).toBeLessThan(first.pages[0]);
     expect(holds(buds, 0, file) && holds(buds, 1, file)).toBe(true);
   });
@@ -173,7 +175,7 @@ describe("interrupted updates on simulated flash", () => {
     await attempt("pair", buds, [file, file], { ...refuse, fault: atWrite(150, "drop") });
     const retry = await attempt("pair", buds, [file, file], refuse);
     expect(retry.error).toBeNull();
-    expect(retry.messages.some((m) => /Writing everything again/.test(m))).toBe(true);
+    expect(retry.messages.some((m) => /^flash\.again/.test(m))).toBe(true);
     expect(holds(buds, 0, file) && holds(buds, 1, file)).toBe(true);
   });
 
@@ -183,11 +185,11 @@ describe("interrupted updates on simulated flash", () => {
     await attempt("pair", buds, [file, file], { fault: atWrite(100, "drop", 1) });
     const retry = await attempt("pair", buds, [file, file], { failIntegrityChecks: 1 });
     expect(retry.error).toBeNull();
-    expect(retry.messages.some((m) => /Writing everything again/.test(m))).toBe(true);
+    expect(retry.messages.some((m) => /^flash\.again/.test(m))).toBe(true);
     // A first attempt that fails its check is reported, not repeated on its own.
     const other = simPackage(0x20000, 24);
     const failed = await attempt("pair", buds, [other, other], { failIntegrityChecks: 1 });
-    expect(failed.error).toMatch(/rejected its staged firmware/);
+    expect(failed.error).toMatch(/^flash\.checkFailed\.second/);
     expect(failed.link.committed).toEqual([]);
   });
 
@@ -201,7 +203,7 @@ describe("interrupted updates on simulated flash", () => {
         e.cmd === RACE_CMD.STORAGE_PARTITION_SHA256 && hashes++ < 2 ? "no-reply" : lost(e),
     });
     expect(result.error).toBeNull();
-    expect(result.messages.some((m) => /^Pass 2: /.test(m))).toBe(true);
+    expect(result.messages.some((m) => /\(pass 2/.test(m))).toBe(true);
     expect(holds(buds, 0, file)).toBe(true);
   });
 
@@ -212,14 +214,14 @@ describe("interrupted updates on simulated flash", () => {
       const buds = budsFor(kind, file.length);
       const batches = kind === "headset" ? 400 : 800;
       const first = await attempt(kind, buds, [file, file], { fault: atWrite(batches, "drop") });
-      expect(first.error).toMatch(/link dropped/);
+      expect(first.error).toMatch(/^flash\.linkDropped/);
       let reads = 0;
       const retry = await attempt(kind, buds, [file, file], {
         fault: (e) =>
           e.cmd === RACE_CMD.STORAGE_PAGE_READ && reads++ % 5 === 4 ? "no-reply" : undefined,
       });
       expect(retry.error).toBeNull();
-      expect(retry.messages.some((m) => /already on the/.test(m))).toBe(true);
+      expect(retry.messages.some((m) => /^flash\.resume/.test(m))).toBe(true);
       expect(retry.pages[0]).toBeLessThan(300);
       expect(holds(buds, 0, file)).toBe(true);
     },
@@ -254,8 +256,8 @@ describe("interrupted updates on simulated flash", () => {
       flash.fill(0, torn, torn + 64);
       const retry = await attempt(kind, buds, [file, file]);
       expect(retry.error).toBeNull();
-      expect(retry.messages.some((m) => /already on the/.test(m))).toBe(true);
-      expect(retry.messages.some((m) => /from the start|everything again|Pass 2/.test(m))).toBe(false);
+      expect(retry.messages.some((m) => /^flash\.resume/.test(m))).toBe(true);
+      expect(retry.messages.some((m) => /^flash\.again|pass 2/.test(m))).toBe(false);
       expect(holds(buds, 0, file)).toBe(true);
     },
   );
@@ -269,7 +271,7 @@ describe("interrupted updates on simulated flash", () => {
       await attempt(kind, buds, [file, file], { ...clears, fault: atWrite(100, "drop") });
       const retry = await attempt(kind, buds, [file, file], clears);
       expect(retry.error).toBeNull();
-      expect(retry.messages.some((m) => /from the start|everything again|already on the/.test(m))).toBe(false);
+      expect(retry.messages.some((m) => /^flash\.(again|resume)/.test(m))).toBe(false);
       expect(holds(buds, 0, file)).toBe(true);
     },
   );
@@ -312,7 +314,7 @@ describe("interrupted updates on simulated flash", () => {
           ? "drop"
           : undefined,
     });
-    expect(second.error).toMatch(/link dropped/);
+    expect(second.error).toMatch(/^flash\.linkDropped/);
     const third = await attempt("per-bud", buds, [file, file]);
     expect(third.error).toBeNull();
     // Only its first and last 4 KB.
@@ -344,7 +346,7 @@ describe("interrupted updates on simulated flash", () => {
             : undefined,
       });
       expect(result.error).toBeNull();
-      expect(result.messages.some((m) => /Waiting for it to come back/.test(m))).toBe(true);
+      expect(result.messages.some((m) => /^flash\.away/.test(m))).toBe(true);
       // The first bud is not written again, and the second one continues where it was.
       expect(result.pages[0]).toBeLessThan(520);
       expect(result.pages[1]).toBeLessThan(520 + 32);
@@ -361,7 +363,7 @@ describe("interrupted updates on simulated flash", () => {
         },
         partnerAway: () => (agentChecked ? "gone" : undefined),
       });
-      expect(result.error).toMatch(/did not come back\. Nothing was installed/);
+      expect(result.error).toMatch(/^flash\.gone\.second/);
       expect(result.link.committed).toEqual([]);
       const retry = await attempt("per-bud", buds, [file, file]);
       expect(retry.error).toBeNull();
@@ -400,13 +402,13 @@ describe("interrupted updates on simulated flash", () => {
         });
         expect(result.link.committed).toEqual([]);
         if (c.silentSide && right !== file) {
-          expect(result.error).toMatch(/could not read which side.*Nothing was written/);
+          expect(result.error).toMatch(/^flash\.sideUnknown/);
           expect(result.link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
           return;
         }
         // Waiting is no use when nothing can tell the buds apart afterwards.
         if ("noReads" in c) expect(result.error).toMatch(/Partner relay rejected/);
-        else expect(result.error).toMatch(/(switched roles|last check).*Nothing was installed/);
+        else expect(result.error).toMatch(/^flash\.swapped|last check/);
         // The finished bud was not written over with the other side's file.
         expect(holds(buds, 0, file)).toBe(true);
         const retry = await attempt("per-bud", buds, [file, right]);
@@ -433,7 +435,7 @@ describe("interrupted updates on simulated flash", () => {
             return undefined;
           },
         });
-        expect(result.error).toMatch(/Nothing was (installed|written)|integrity check/);
+        expect(result.error).toMatch(/Nothing was (installed|written)/);
         expect(result.link.committed).toEqual([]);
         if (at === 0 && !(silentSide && right !== file)) expect(holds(buds, 0, file)).toBe(true);
       });
@@ -452,7 +454,7 @@ describe("interrupted updates on simulated flash", () => {
       };
       await expect(
         flashHr1562TwsFota(race, file, file, { type: 5, id: 6 }, { onProgress: () => {} }),
-      ).rejects.toThrow(/Failed writing second bud.*status 0x5/);
+      ).rejects.toEqual(saying("flash.refused.second", "status 0x5"));
       // Five tries of one page, and no second round.
       expect(link.count(RACE_CMD.STORAGE_PAGE_PROGRAM, 1)).toBe(5);
       await race.close();
@@ -470,7 +472,7 @@ describe("interrupted updates on simulated flash", () => {
           return undefined;
         },
       });
-      expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+      expect(result.error).toMatch(/^flash\.unsure/);
       expect(holds(buds, 1, file)).toBe(false);
       expect(result.link.committed).toEqual([]);
     });
@@ -527,7 +529,7 @@ describe("interrupted updates on simulated flash", () => {
           return "refused";
         },
       });
-      expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+      expect(result.error).toMatch(/^flash\.unsure/);
       expect(result.link.committed).toEqual([]);
       expect(holds(buds, 0, file)).toBe(true);
     });
@@ -556,7 +558,7 @@ describe("interrupted updates on simulated flash", () => {
                 return undefined;
               },
             });
-            expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+            expect(result.error).toMatch(/^flash\.swapped/);
             expect(result.link.committed).toEqual([]);
           }
         }
@@ -571,7 +573,7 @@ describe("interrupted updates on simulated flash", () => {
           failIntegrityChecks: 1,
         });
         expect(result.error).toBeNull();
-        expect(result.messages.some((m) => /did not pass its check/.test(m))).toBe(true);
+        expect(result.messages.some((m) => /^flash\.again/.test(m))).toBe(true);
       });
 
       it("writes no left or right file to a bud that stopped saying its side", async () => {
@@ -588,14 +590,14 @@ describe("interrupted updates on simulated flash", () => {
               return undefined;
             },
           });
-          expect(result.error).toMatch(/could not confirm.*Nothing was installed/);
+          expect(result.error).toMatch(/^flash\.unsure/);
           expect(result.link.count(RACE_CMD.STORAGE_PAGE_PROGRAM)).toBe(0);
         }
       });
 
       it.each([
-        { lost: 1, swap: true, error: /switched roles.*Nothing was installed/ },
-        { lost: 3, swap: false, error: /could not confirm.*Nothing was installed/ },
+        { lost: 1, swap: true, error: /^flash\.swapped/ },
+        { lost: 3, swap: false, error: /^flash\.unsure/ },
         { lost: 2, swap: false, error: null },
       ])("asks again after $lost lost answers (swap: $swap)", async ({ lost, swap, error }) => {
         const buds = budsFor("per-bud", file.length);
@@ -629,7 +631,7 @@ describe("interrupted updates on simulated flash", () => {
               return undefined;
             },
           });
-          expect(result.error).toMatch(/switched roles.*Nothing was installed/);
+          expect(result.error).toMatch(/^flash\.swapped/);
           expect(result.link.committed).toEqual([]);
           expect(result.link.count(RACE_CMD.FOTA_WRITE_STATE)).toBe(0);
         },
@@ -665,7 +667,7 @@ describe("interrupted updates on simulated flash", () => {
           },
           partnerAway: () => (ready ? "gone" : undefined),
         });
-        expect(result.error).toMatch(/did not answer the last check.*Nothing was installed/);
+        expect(result.error).toMatch(/^flash\.noAnswer\.second.*last check/);
         expect(result.link.committed).toEqual([]);
       });
 
@@ -711,14 +713,14 @@ describe("interrupted updates on simulated flash", () => {
           onProgress: () => {},
           agentSide: "right",
         }),
-      ).rejects.toThrow(/not the one that was checked before\. Nothing was written/);
+      ).rejects.toEqual(saying("flash.sideChanged"));
       expect(link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
       await race.close();
     });
 
     it("stops after two returns, and at once when cancelled or cut off while waiting", async () => {
       const waits = (m: string[]) =>
-        m.filter((x, i) => /Waiting for it/.test(x) && !/Waiting for it/.test(m[i - 1] ?? "")).length;
+        m.filter((x, i) => /^flash\.away/.test(x) && !/^flash\.away/.test(m[i - 1] ?? "")).length;
       const lossy = budsFor("per-bud", file.length);
       let sinceBack = 0;
       let refusals = 0;
@@ -734,7 +736,7 @@ describe("interrupted updates on simulated flash", () => {
           return undefined;
         },
       });
-      expect(flapping.error).toMatch(/second bud/);
+      expect(flapping.error).toMatch(/^flash\.noAnswer\.second/);
       expect(waits(flapping.messages)).toBe(2);
 
       for (const how of ["cancel", "drop"] as const) {
@@ -750,12 +752,14 @@ describe("interrupted updates on simulated flash", () => {
         const run = flashHr1562TwsFota(race, file, file, { type: 5, id: 6 }, {
           signal: stop.signal,
           onProgress: (p) => {
-            if (!/Waiting for it/.test(p.message) || seen++) return;
+            if (p.text?.key !== "flash.away.second" || seen++) return;
             if (how === "cancel") stop.abort();
             else void link.close();
           },
         });
-        await expect(run).rejects.toThrow(how === "cancel" ? /cancelled/ : /link dropped/);
+        await expect(run).rejects.toEqual(
+          saying(how === "cancel" ? "flash.cancelled" : "flash.linkDropped"),
+        );
         expect(seen).toBe(1);
         await race.close();
       }
@@ -764,7 +768,7 @@ describe("interrupted updates on simulated flash", () => {
     it("does not start when it is not answering at all", async () => {
       const buds = budsFor("per-bud", file.length);
       const result = await attempt("per-bud", buds, [file, file], { partnerAway: () => "gone" });
-      expect(result.error).toMatch(/Both buds must be connected.*Nothing was written/);
+      expect(result.error).toMatch(/^flash\.needBoth/);
       expect(result.link.count(RACE_CMD.STORAGE_PARTITION_ERASE)).toBe(0);
       expect(result.pages).toEqual([0, 0]);
     });
@@ -777,7 +781,7 @@ describe("interrupted updates on simulated flash", () => {
     const continued: boolean[] = [];
     for (let i = 0; i < 4; i++) {
       const r = await attempt("max", buds, [file, file], { fault: atWrite(0, "drop-before") });
-      continued.push(r.messages.some((m) => /already on the headset/.test(m)));
+      continued.push(r.messages.some((m) => /^flash\.resume\.headset/.test(m)));
     }
     expect(continued.slice(0, 3)).toEqual([true, true, false]);
     expect((await attempt("max", buds, [file, file])).error).toBeNull();
