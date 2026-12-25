@@ -29,6 +29,12 @@ export function SetupSheet() {
     openSetup(next.source);
   }, [free, next]);
 
+  // Deleted in another tab while it was open here.
+  const deleted = open && !now && source?.kind === "mine" && !setup;
+  useEffect(() => {
+    if (deleted) closeSetup();
+  }, [deleted]);
+
   const link = [next?.source, open && !now ? source : null].find((s) => s?.kind === "link");
   const held = link?.kind === "link" ? link.text : null;
   useEffect(() => holdLink(held), [held]);

@@ -69,8 +69,19 @@ describe("Studio open in two tabs", () => {
     await sheet(other).getByRole("button", { name: "Keep in My setups" }).click();
     await expect.poll(() => moreFor(page)).toEqual(["From a friend", "My usual setup"]);
     await save();
+    const all = ["My usual setup 2", "From a friend", "My usual setup"];
+    await expect.poll(() => moreFor(page)).toEqual(all);
     await page.reload({ waitUntil: "load" });
-    await expect.poll(() => moreFor(page)).toEqual(["My usual setup 2", "From a friend", "My usual setup"]);
+    await expect.poll(() => moreFor(page)).toEqual(all);
+
+    // Open here and deleted there: no empty sheet stays behind.
+    await page.locator("main").getByRole("button", { name: /^From a friend/ }).click();
+    await sheet(page).getByText("From a friend").waitFor();
+    await other.goto(`${new URL(page.url()).origin}/?demo=tb&tab=controls&section=setups`, { waitUntil: "load" });
+    await other.getByRole("button", { name: "More for From a friend" }).click();
+    await other.getByRole("menuitem", { name: "Delete" }).click();
+    await sheet(page).waitFor({ state: "detached" });
+    expect(await moreFor(page)).toEqual(["My usual setup 2", "My usual setup"]);
     await close();
   });
 });
