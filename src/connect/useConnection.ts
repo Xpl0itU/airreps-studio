@@ -75,10 +75,10 @@ export interface ConnectOptions {
 }
 
 /** `known`: back to the earbuds of the last connection, without a device list. */
-export type ConnectKind = OpenRequest["kind"] | "known";
+type ConnectKind = OpenRequest["kind"] | "known";
 
 /** `dismissed`: the device list was closed without a choice. `cancelled`: the owner stopped it. */
-export type ConnectResult = "connected" | "failed" | "dismissed" | "cancelled";
+type ConnectResult = "connected" | "failed" | "dismissed" | "cancelled";
 
 /**
  * The device list a plain "Connect via BLE" opens. Android starts with the list filtered

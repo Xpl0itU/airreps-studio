@@ -112,6 +112,14 @@ describe("connecting from another section", () => {
     await close();
   });
 
+  it("connects from the bar under the sound curve too", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "eq", ...withBluetooth({ device: "android" }) });
+    await press(page, "Connect to save");
+    await page.getByText(/^Connected to /).waitFor({ timeout: 30_000 });
+    expect(section(page)).toBe("eq");
+    await close();
+  });
+
   it("leads to Bluefy in Safari on an iPhone", async () => {
     const { page, close } = await openStudio({ ...PHONE, tab: "controls", ...withBluetooth({ device: "iphoneSafari" }) });
     await press(page, "Connect earbuds");
