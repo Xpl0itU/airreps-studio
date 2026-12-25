@@ -1,6 +1,7 @@
 /** The offline copy, seen from the page. The worker itself is sw.js, its off switch offlineSwitch.ts. */
 import { loadAllTexts } from "../i18n";
 import { reportLog } from "../report/sessionLog";
+import { OFFLINE_COPY } from "./offlineSwitch";
 
 /** Previews and local builds never get a worker: it would outlive them on their address. */
 const HOST = "studio.airpodsreplicas.com";
@@ -27,6 +28,9 @@ export function removeOfflineCopyIfSwitchedOff(): void {
 
 /** Saves this release for use without internet. The browser looks for newer ones by itself. */
 export async function keepOfflineCopy(): Promise<void> {
+  // The browser finds the worker that removes itself without this. Asking for it here at the
+  // same moment can bring it back.
+  if (OFFLINE_COPY === "off") return;
   if (meta("studio-offline")?.content !== "on") return;
   if (!("serviceWorker" in navigator) || !(location.hostname === HOST || isTest())) return;
   // It downloads about half a megabyte that the visit itself does not need.
