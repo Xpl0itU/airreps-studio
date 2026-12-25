@@ -31,10 +31,16 @@ export function verdictOf({ earbuds, refusal }: SoundCheck): Verdict {
   return (["missing", "damaged", "other"] as const).find((state) => found.includes(state)) ?? "present";
 }
 
+/** For what is wrong with one earbud while the other one is different. */
+const TITLE_ONE: Partial<Record<Verdict, MessageKey>> = {
+  missing: "sounds.check.missingOne",
+  other: "sounds.check.otherOne",
+};
+
 export function titleOf(result: SoundCheck): MessageKey {
   const verdict = verdictOf(result);
-  const one = verdict === "missing" && result.earbuds.some((e) => e.found !== "missing");
-  return one ? "sounds.check.missingOne" : TITLE[verdict];
+  const both = result.earbuds.every((e) => e.found === verdict);
+  return (!both && TITLE_ONE[verdict]) || TITLE[verdict];
 }
 
 /** Why Studio leaves this pair alone, where the verdict has not said it already. */
@@ -51,6 +57,7 @@ export function rowStateOf(check: ChimeCheck | null): MessageKey | null {
   if (isRunning(check)) return "common.checking";
   if (check?.state !== "done") return null;
   const verdict = verdictOf(check.result);
-  if (verdict === "present") return "identity.check.rowOk";
+  // With a note about an open update, the page asks for the result. "All fine" would keep it closed.
+  if (verdict === "present") return check.result.refusal ? null : "identity.check.rowOk";
   return verdict === "missing" || verdict === "damaged" ? "identity.check.rowProblem" : null;
 }

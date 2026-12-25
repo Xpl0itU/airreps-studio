@@ -32,8 +32,9 @@ export const SOUNDS_EN = {
   "sounds.check.damagedBody":
     "The earbuds have the original list of sounds, but not all of the sounds are stored correctly. A chime can be missing or sound wrong.",
   "sounds.check.other": "These are not the original sounds",
+  "sounds.check.otherOne": "One earbud has different sounds",
   "sounds.check.otherBody":
-    "The earbuds have sounds, but a different set than the one Studio knows. That does not have to be a fault: if you hear the chimes, there is nothing to do. If you don’t, send us the result.",
+    "There are sounds, but not the set that Studio knows. That does not have to be a fault: if you hear the chimes, there is nothing to do. If you don’t, send us the result.",
   "sounds.check.unsure": "Studio can’t tell",
 
   "sounds.check.outlook": "Can they come back?",

@@ -18,6 +18,14 @@ import { ChimesPage } from "./ChimesPage";
 import { rowStateOf } from "./verdict";
 
 vi.mock("../../session", () => ({ useSession: () => ({ fotaLock: false, setTab: () => {} }) }));
+/** Checks that keep the screen on right now. */
+let awake = 0;
+vi.mock("../../lib/wakeLock", () => ({
+  keepScreenAwake: () => {
+    awake++;
+    return () => void awake--;
+  },
+}));
 
 const IMAGE = new Uint8Array(fs.readFileSync(`public/firmware/${S52_SOUND_IMAGE.file}`));
 const en = MESSAGES.en;
@@ -78,6 +86,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", download);
 });
 afterEach(() => {
+  expect(awake).toBe(0);
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -103,6 +112,11 @@ describe("the check for missing chimes", () => {
     buds.flash[1][0x142000 + 16] ^= 0x40;
     return buds;
   };
+  const ownSetOnBoth = () => {
+    const buds = ownSet();
+    buds.flash[0].set(buds.flash[1].subarray(0x138000, 0x199000), 0x138000);
+    return buds;
+  };
   const oneSilent = () => {
     const buds = silentPair();
     buds.flash[0].set(IMAGE, 0x138000);
@@ -113,7 +127,8 @@ describe("the check for missing chimes", () => {
     ["sounds an update erased", silentPair, "sounds.check.missing", "sounds.check.has.missing", "sounds.check.has.missing"],
     ["one earbud without sounds", oneSilent, "sounds.check.missingOne", "sounds.check.has.present", "sounds.check.has.missing"],
     ["damaged sounds", damaged, "sounds.check.damaged", "sounds.check.has.present", "sounds.check.has.damaged"],
-    ["a set of somebody else", ownSet, "sounds.check.other", "sounds.check.has.present", "sounds.check.has.other"],
+    ["a set of somebody else", ownSetOnBoth, "sounds.check.other", "sounds.check.has.other", "sounds.check.has.other"],
+    ["one earbud with a set of somebody else", ownSet, "sounds.check.otherOne", "sounds.check.has.present", "sounds.check.has.other"],
   ];
   it.each(cases)("shows %s for each earbud, and writes nothing", async (_name, buds, title, left, right) => {
     const { link, text, primary } = await pageAfter(buds());
@@ -162,8 +177,11 @@ describe("the check for missing chimes", () => {
     const { link, text, primary } = await pageAfter(buds);
     expect(text).toContain(en[title]);
     expect(text).toContain(en[why]);
-    expect(primary).toEqual([en[why === "sounds.check.why.sides" ? "sounds.check.again" : "sounds.check.send"]]);
-    expect(text).toContain(en["sounds.check.send"]);
+    const [first, second] = [en["sounds.check.send"], en["sounds.check.again"]];
+    const buttons = why === "sounds.check.why.sides" ? [second, first] : [first, second];
+    expect(primary).toEqual([buttons[0]]);
+    // What to do now comes first.
+    expect(text).toMatch(new RegExp(`\\n${buttons.join("\\n+")}\\n`));
     expect(text).not.toContain(en["sounds.check.outlook"]);
     // No list of what each earbud has when that can't be relied on.
     expect(text.includes(en["sounds.check.left"])).toBe(title !== "sounds.check.unsure");
@@ -172,10 +190,27 @@ describe("the check for missing chimes", () => {
     expect(link.changes).toEqual([]);
   });
 
-  it("needs both earbuds, and says so", async () => {
-    const { text } = await pageAfter(silentPair(), { partnerAway: () => "gone" });
-    expect(text).toContain(en["sounds.err.needBoth"]);
-    expect(text).toContain(en["sounds.check.again"]);
+  it("asks for the result when the sounds are fine but an update was left open", async () => {
+    const buds = new S52Buds(IMAGE);
+    buds.note(1, 0x0311);
+    const { check, text, primary } = await pageAfter(buds);
+    expect(text).toContain(en["sounds.check.present"]);
+    expect(text).toContain(en["sounds.check.why.update"]);
+    expect(text).toContain(en["sounds.check.send"]);
+    expect(primary).toEqual([]);
+    // The row must not call that "All fine": nobody would open the page then.
+    expect(rowStateOf(check)).toBeNull();
+  });
+
+  const away: ["gone" | "refused", MessageKey][] = [
+    ["gone", "sounds.err.needBoth"],
+    // The connected earbud still lists the other one, but passes nothing on.
+    ["refused", "sounds.check.err.otherSilent"],
+  ];
+  it.each(away)("needs both earbuds, and says so when one is %s", async (how, says) => {
+    const { text, primary } = await pageAfter(silentPair(), { partnerAway: () => how });
+    expect(text).toContain(en[says]);
+    expect(primary).toEqual([en["sounds.check.again"]]);
     expect(text).not.toContain(en["sounds.check.left"]);
   });
 
@@ -211,6 +246,8 @@ describe("the check for missing chimes", () => {
     expect(show(session).text).toContain(en["sounds.check.stop"]);
     while (show(session).check?.state !== "reading") await vi.advanceTimersToNextTimerAsync();
     expect(show(session).text).toContain("Reading earbud 1 of 2");
+    // A phone that locks its screen would lose the connection.
+    expect(awake).toBe(1);
     stopChimeCheck();
     expect(show(session).text).toContain(en["sounds.check.stopped"]);
     await ended(running);

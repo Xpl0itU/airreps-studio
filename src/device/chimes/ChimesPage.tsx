@@ -176,7 +176,7 @@ export function ChimesPage({ session }: { session: YfySession }) {
           {content}
         </div>
         <div className="flex flex-wrap gap-2.5 max-sm:flex-col">
-          {next}
+          {!toRun && next}
           {/* The same button all along, so the keyboard stays where it was pressed. */}
           <Button
             key="check"
@@ -187,6 +187,7 @@ export function ChimesPage({ session }: { session: YfySession }) {
           >
             {t(button.label)}
           </Button>
+          {toRun && next}
         </div>
       </section>
     </DoubleTapGuard>

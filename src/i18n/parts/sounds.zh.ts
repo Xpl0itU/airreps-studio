@@ -33,6 +33,7 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.damagedBody":
     "耳机里有原版的提示音列表，但并非每个声音都存储正确。某个提示音可能听不到，或者听起来不对。",
   "sounds.check.other": "这不是原版提示音",
+  "sounds.check.otherOne": "有一只耳机的提示音不同",
   "sounds.check.otherBody":
     "耳机里有提示音，但不是 Studio 认识的那一套。这不一定是故障：如果你能听到提示音，就无需处理。如果听不到，请把结果发送给我们。",
   "sounds.check.unsure": "Studio 无法判断",

@@ -8,6 +8,7 @@
 import { useSyncExternalStore } from "react";
 import { StudioError } from "../../lib/say";
 import { checkSounds, loadSoundImage, soundCheckLines, type SoundCheck } from "../../lib/soundRestore";
+import { keepScreenAwake } from "../../lib/wakeLock";
 import { reportLog } from "../../report/sessionLog";
 import type { Session, YfySession } from "../../session";
 
@@ -61,6 +62,8 @@ export async function startChimeCheck(session: YfySession): Promise<void> {
     if (current?.stop === stop && !signal.aborted) set({ sessionId: session.id, stop, check });
   };
   set({ sessionId: session.id, stop, check: { state: "download" } });
+  // A phone that locks its screen meanwhile takes the connection with it.
+  const letSleep = keepScreenAwake();
   try {
     const original = await loadSoundImage();
     if (signal.aborted) return;
@@ -73,6 +76,8 @@ export async function startChimeCheck(session: YfySession): Promise<void> {
   } catch (error) {
     if (!signal.aborted) reportLog.error("sound-check", error instanceof Error ? error.message : String(error));
     show({ state: "failed", error });
+  } finally {
+    letSleep();
   }
 }
 
