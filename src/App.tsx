@@ -144,7 +144,7 @@ function Header() {
       <div className={cx(SHELL, "flex h-14 items-center gap-2 !pe-2 sm:!pe-6 lg:h-16 lg:gap-3 lg:!pe-10")}>
         <button
           type="button"
-          className="brand-hover flex min-w-0 cursor-pointer items-center gap-2.5"
+          className="brand-hover flex flex-none cursor-pointer items-center gap-2.5"
           disabled={fotaLock}
           onClick={() => setTab("home")}
           aria-label={t("header.homeAria")}
@@ -155,7 +155,7 @@ function Header() {
             className={cx(
               "text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]",
               (named || reconnecting) && "max-lg:hidden",
-              session && "lg:max-[1199px]:hidden",
+              (session || reconnecting) && "lg:max-[1199px]:hidden",
             )}
           >
             AirReps <span className="font-normal text-[#bababe]">Studio</span>
@@ -164,10 +164,10 @@ function Header() {
         {named && (
           <div className="min-w-0 flex-1 lg:hidden">
             <div className="truncate text-[15px] leading-tight font-semibold">{device.name}</div>
-            <div className="mt-0.5 flex items-center gap-2 text-[12px] leading-none text-ink-3">
-              {device.demo && <span className="font-medium text-warn">{t("header.demo")}</span>}
+            <div className="mt-0.5 flex items-center gap-2 text-[12px] leading-tight text-ink-3">
+              {device.demo && <span className="flex-none font-medium text-warn">{t("header.demo")}</span>}
               {device.values.length > 0 && (
-                <span className="font-mono" translate="no" aria-label={device.spoken}>
+                <span className="truncate tabular-nums" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
                     ? `L ${device.values[0]} · R ${device.values[1]} · ${t("common.case")} ${device.values[2]}`
                     : `${device.values[0]} %`}
@@ -177,31 +177,41 @@ function Header() {
           </div>
         )}
         <TabBar />
-        <div className={cx("flex-1", named && "max-lg:hidden")} />
-        {device && (
-          <button
-            type="button"
-            className="device-pill max-lg:hidden"
-            disabled={fotaLock}
-            aria-label={[t("header.openHome", { device: device.name }), device.spoken].filter(Boolean).join(". ")}
-            onClick={() => setTab("home")}
-          >
-            {device.demo ? (
-              <span className="font-medium text-warn">{t("header.demo")}</span>
-            ) : (
-              <span className="dot dot-live" />
-            )}
-            <span className="max-w-[190px] truncate font-medium">{device.name}</span>
-            {device.values.length > 0 && (
-              <span translate="no" className="font-mono text-[12.5px] text-ink-2 max-[1199px]:hidden">{device.values.join(" · ")}</span>
-            )}
-          </button>
-        )}
+        <div className={cx("@container flex flex-1 justify-end", named && "max-lg:hidden")}>
+          {device && <DevicePill device={device} />}
+        </div>
         <ReconnectPill />
         <ReportHeaderButton />
         <MoreMenu />
       </div>
     </header>
+  );
+}
+
+/** From 1024 px. It gets the room the menu leaves: a long name is cut short, and the battery only shows where it fits. */
+function DevicePill({ device }: { device: NonNullable<ReturnType<typeof useHeaderDevice>> }) {
+  const { setTab, fotaLock } = useSession();
+  const { t } = useI18n();
+  return (
+    <button
+      type="button"
+      className="device-pill max-lg:hidden"
+      disabled={fotaLock}
+      aria-label={[t("header.openHome", { device: device.name }), device.spoken].filter(Boolean).join(". ")}
+      onClick={() => setTab("home")}
+    >
+      {device.demo ? (
+        <span className="flex-none font-medium text-warn">{t("header.demo")}</span>
+      ) : (
+        <span className="dot dot-live" />
+      )}
+      <span className="truncate font-medium">{device.name}</span>
+      {device.values.length > 0 && (
+        <span translate="no" className="flex-none font-mono text-[12.5px] text-ink-2 @max-[255px]:hidden">
+          {device.values.join(" · ")}
+        </span>
+      )}
+    </button>
   );
 }
 
@@ -393,7 +403,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
             className="card rise pointer-events-auto flex w-full max-w-[380px] items-start gap-3 !rounded-2xl px-4 py-3 !shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >
             <Icon size={18} className={cx("mt-px flex-none", cls)} />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <div className="text-[13.5px] font-medium">{item.title}</div>
               {item.body && (
                 <div className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
