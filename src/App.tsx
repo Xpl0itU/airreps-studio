@@ -27,6 +27,7 @@ import {
 import { ConnectPanel } from "./components/ConnectPanel";
 import { ConnectBar } from "./components/ConnectBar";
 import { GoalHint } from "./help/GoalHint";
+import { useFlashRun } from "./firmware/run";
 import { useLiveState } from "./controls/liveState";
 import { AttentionSlot } from "./attention/AttentionSlot";
 import { Button, EmptyState, Menu, type IconType } from "./components/ui";
@@ -288,6 +289,9 @@ function TabSkeleton() {
 function TabPanel() {
   const { tab, session, setTab, connecting } = useSession();
   const { t } = useI18n();
+  const run = useFlashRun();
+  // An update that waits for the earbuds has its own button to connect them again.
+  const updateWaits = tab === "firmware" && run !== null;
   const item = TABS[tab];
   const label = t(item.labelKey);
   let content;
@@ -309,7 +313,7 @@ function TabPanel() {
   } else {
     content = (
       <>
-        {!session && (tab === "eq" || tab === "firmware" || tab === "lab") && <ConnectBar hint={t(`bar.${tab}`)} />}
+        {!session && (tab === "eq" || tab === "firmware" || tab === "lab") && !updateWaits && <ConnectBar hint={t(`bar.${tab}`)} />}
         {tab === "controls" ? (
           <ControlsTab />
         ) : tab === "identity" ? (

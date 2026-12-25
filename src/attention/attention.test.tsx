@@ -29,6 +29,7 @@ const facts = (session: Session | null, more: Partial<AttentionFacts> = {}): Att
   view: session && describeSession(session),
   huilian: null,
   settingsReset: false,
+  updateWaits: false,
   appleModeDismissed: false,
   testerBuild: false,
   news: false,
@@ -65,6 +66,16 @@ describe("what asks for attention", () => {
     expect(attentionFor({ ...all, putAway: new Set(["lowBattery"]) })).not.toContain("lowBattery");
     // Nothing gets in the way while firmware is written.
     expect(attentionFor({ ...all, fotaLock: true })).toEqual([]);
+  });
+
+  it("first names an update that was put aside, with or without earbuds", async () => {
+    expect(attentionFor(facts(null, { updateWaits: true }))).toEqual(["updateWaits"]);
+    const session = await tigerBuilder({ batteryLeft: null });
+    expect(attentionFor(facts(session, { updateWaits: true, settingsReset: true }))).toEqual([
+      "updateWaits",
+      "settingsReset",
+      "earbudMissing",
+    ]);
   });
 
   it("says that an earbud is missing only when the earbuds said so", async () => {

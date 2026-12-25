@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAppleModeHintDismissed } from "../appleModeHintStore";
 import { describeSession } from "../deviceView";
+import { useFlashRun } from "../firmware/run";
 import { useSettingsOffer } from "../firmware/useSettingsOffer";
 import { useNewsForPair } from "../help/news";
 import type { HuilianExtraInfo } from "../lib/huilian";
@@ -35,6 +36,7 @@ export function useAttentionFacts(): Omit<AttentionFacts, "putAway"> {
     huilian: useHuilianStatus(),
     // The same question `PostFlashRestore` asks, so this place is never taken by an empty note.
     settingsReset: useSettingsOffer() !== null,
+    updateWaits: useFlashRun()?.open === false,
     appleModeDismissed: useAppleModeHintDismissed(),
     testerBuild: usePendingTesterResult() !== null,
     news: useNewsForPair() !== null,
