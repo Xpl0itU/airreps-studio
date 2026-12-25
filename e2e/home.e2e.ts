@@ -55,8 +55,8 @@ const section = (page: Page, name: "Home" | "Controls") => sections(page).filter
 describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   describe.each([
     [320, 700, ["en-US", "zh-CN"]],
-    [360, 740, ["en-US"]],
-    [390, 844, ["en-US", "zh-CN"]],
+    [360, 740, ["en-US", "ru-RU"]],
+    [390, 844, ["en-US", "zh-CN", "es-ES", "ru-RU"]],
     [768, 1024, ["en-US"]],
     [1024, 768, ["en-US"]],
     [1440, 900, ["en-US", "zh-CN"]],

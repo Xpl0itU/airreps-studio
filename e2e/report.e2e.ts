@@ -283,7 +283,7 @@ describe("report a problem", () => {
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("radio", { name: "Won’t connect" }).check();
     await dialog.getByText("Are your earbuds missing from the list?").waitFor();
-    await dialog.getByRole("button", { name: "Go to Connect" }).click();
+    await dialog.getByRole("button", { name: "Open Home" }).click();
     await eventually(() => dialog.count()).toBe(0);
     expect(await page.getByRole("button", { name: "Connect earbuds" }).first().isVisible()).toBe(true);
     await close();

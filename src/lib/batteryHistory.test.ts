@@ -6,6 +6,7 @@ import {
   appendBatteryPoint,
   chartStart,
   compareDrain,
+  drainRate,
   drainsAlike,
   estimateBudsDrain,
   estimateDrain,
@@ -146,6 +147,11 @@ describe("drain rate", () => {
     expect(splitHoursMinutes(0.98)).toEqual({ h: 1, m: 0 });
     expect(splitHoursMinutes(0.6)).toEqual({ h: 0, m: 40 });
     expect(splitHoursMinutes(0.001)).toEqual({ h: 0, m: 10 });
+  });
+
+  it("writes the drain with the decimal mark of the language", () => {
+    expect(["en", "zh", "es", "ru"].map((locale) => drainRate(4.52, locale))).toEqual(["4.5", "4.5", "4,5", "4,5"]);
+    expect(drainRate(12.4, "ru")).toBe("12");
   });
 });
 

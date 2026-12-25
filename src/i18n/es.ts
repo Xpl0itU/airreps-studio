@@ -399,7 +399,7 @@ export const ES: Dictionary = {
     "Los auriculares se mantienen conectados a dos dispositivos, por ejemplo, tu teléfono y tu computadora. No es el cambio automático de Apple.",
   "controls.empAlwaysOn": "Siempre activado",
   "controls.empBuiltInNotice":
-    "Este firmware siempre permite dos o tres dispositivos a la vez. Para añadir uno, empareja los auriculares en los ajustes de Bluetooth de ese dispositivo.",
+    "Este firmware siempre permite más de un dispositivo a la vez: dos, y a veces tres. Para añadir uno, empareja los auriculares en los ajustes de Bluetooth de ese dispositivo.",
   "controls.switchingSetupDesc":
     "Un solo botón activa “Dos dispositivos a la vez” y deja que los auriculares cambien de uno a otro por sí solos.",
   "controls.setUpSwitching": "Activar las dos opciones",
@@ -442,6 +442,8 @@ export const ES: Dictionary = {
   "controls.gameModeDesc": "Menos retraso entre la imagen y el sonido.",
   "controls.inEarDetection": "Pausar al quitarlos",
   "controls.inEarDetectionDesc": "La música se pausa cuando te quitas un auricular.",
+  "controls.inEarDetectionDesc.headset":
+    "La música se pausa cuando te quitas los auriculares de diadema.",
   "controls.heySiri": "Oye Siri",
   "controls.heySiriDesc": "Los auriculares están atentos a “Oye Siri”.",
   "controls.caseChime": "Sonidos del estuche",
@@ -508,7 +510,9 @@ export const ES: Dictionary = {
   "extras.endCallTwiceDesc":
     "Presiona dos veces el tallo del auricular para colgar. Un toque accidental no finaliza la llamada.",
   "extras.inEarSensDesc":
-    "Con valores más altos se detecta antes que llevas puesto el auricular. El valor estándar es el {value}%.",
+    "Con valores más altos es más fácil que se detecte que llevas puesto el auricular. El valor estándar es el {value}%.",
+  "extras.inEarSensDesc.headset":
+    "Con valores más altos es más fácil que se detecte que llevas puestos los auriculares de diadema. El valor estándar es el {value}%.",
   "extras.lessSensitive": "Baja",
   "extras.moreSensitive": "Alta",
   "extras.crownEyebrow": "Sentido de la Digital Crown",
@@ -695,7 +699,7 @@ export const ES: Dictionary = {
   "identity.check.budMissing": "{bud}, falta: {list}",
   "identity.check.budTooLong": "{bud}, demasiado largo: {list}",
   "identity.check.cellTooLong": "Bytes: {n}, límite {max}",
-  "identity.check.tooLongTitle": "Un dato es demasiado largo",
+  "identity.check.tooLongTitle": "Algo que el iPhone necesita es demasiado largo",
   "identity.check.tooLongBody":
     "Si un dato es más largo de lo que acepta el firmware, los auriculares descartan los ocho y no le dicen nada al iPhone. Entonces el iPhone muestra “Desconocido” y puede que oculte funciones.",
   "identity.check.tooLongFix":
@@ -789,7 +793,7 @@ export const ES: Dictionary = {
   "lab.relayFailed":
     "El otro auricular no aceptó la escritura. Solo el conectado tiene el valor nuevo.",
   "lab.identityKeyNotice":
-    "Las claves 0xFB00–0xFB24 contienen lo que los auriculares le dicen al iPhone: los números de serie, el modelo y el interruptor del modo Apple. Un valor incorrecto aquí puede impedir que los auriculares se emparejen como AirPods y es difícil de deshacer. Lee primero la clave y anota su valor. “Escribir también en el otro auricular” empieza desactivado con estas claves. Para un valor de otra longitud hay que teclear la clave. No escribas 0xFB00 a mano.",
+    "Las claves 0xFB00–0xFB24 contienen lo que los auriculares le dicen al iPhone: los números de serie, el modelo y el interruptor del modo Apple. Un valor incorrecto aquí puede impedir que los auriculares se emparejen como AirPods y es difícil de deshacer. Lee primero la clave y anota su valor. “Escribir también en el otro auricular” empieza desactivado con estas claves. Si el valor nuevo tiene otra longitud, escribe la clave, por ejemplo 0xFB01, para confirmarlo. No escribas 0xFB00 a mano.",
   "lab.identityReadFirst":
     "Lee primero la clave {key} de estos auriculares. Solo después podrás escribirla.",
   "lab.identityLengthChange":
@@ -811,7 +815,7 @@ export const ES: Dictionary = {
   "lab.consolePaused": "En pausa. Los paquetes nuevos se siguen registrando.",
   "huilianDump.partialTitle": "La copia se detuvo en el {percent}%",
   "huilianDump.partialBody":
-    "Hasta que cierres esta página, Studio conserva los {bytes} que ya leyó. Pon los auriculares en el estuche un momento para reactivarlos, vuelve a conectarlos y continúa.",
+    "Hasta que cierres esta página, Studio conserva los {bytes} que ya leyó. Pon los auriculares en el estuche un momento para reactivarlos, sácalos, vuelve a conectarlos y continúa.",
   "huilianDump.resume": "Continuar la copia",
   "huilianDump.startOver": "Empezar de nuevo",
   "huilianDump.resumedAt":
@@ -833,7 +837,8 @@ export const ES: Dictionary = {
     "El auricular izquierdo y el derecho tienen versiones distintas. Es normal mientras solo uno de ellos está actualizado. Instala la misma versión también en el otro auricular.",
   "huilianFota.ackBody":
     "Entiendo que actualizar auriculares Huilian es experimental y más arriesgado que actualizar auriculares TigerBuilder. Un archivo incorrecto o una actualización interrumpida puede dañar mis auriculares para siempre. Dejo los dos auriculares fuera del estuche, salvo que Studio me indique otra cosa, y vuelvo a conectarlos si todavía falta actualizar el segundo.",
-  "hrFota.swappedWarn": "Los nombres de los dos archivos parecen intercambiados.",
+  "hrFota.swappedWarn":
+    "Por sus nombres, el archivo izquierdo y el derecho parecen intercambiados.",
   "hrFota.swapLr": "Intercambiar izquierdo y derecho",
   "hrFota.checkSides": "Izquierdo y derecho reconocidos",
   "hrFota.sidesBlocked":
@@ -864,7 +869,7 @@ export const ES: Dictionary = {
   "hrFota.boardConfirmPrompt": "Para continuar de todos modos, escribe {token}",
   "hrFota.boardConfirmInputLabel": "Confirmación de la placa",
   "hrFota.ackBody":
-    "Entiendo que instalo el firmware HR bajo mi responsabilidad. Studio guarda primero el nombre, los números de serie, el icono y el ecualizador. Dejo los dos auriculares fuera del estuche hasta que se hayan reiniciado.",
+    "Entiendo que instalo el firmware HR bajo mi responsabilidad. Studio guarda primero el nombre, los números de serie, la imagen en el iPhone y el interruptor del ecualizador. Dejo los dos auriculares fuera del estuche hasta que se hayan reiniciado.",
   "firmware.officialNewerIosHint":
     "¿No puedes emparejar estos AirPods Max con un iPhone más nuevo? La versión 152.6.230.5 del fabricante añade compatibilidad con versiones más nuevas de iOS. La encuentras en “Consultar el servidor del fabricante”.",
   "firmware.officialWipesSounds":
@@ -880,7 +885,7 @@ export const ES: Dictionary = {
   "firmware.otherCommunityMods": "Otras versiones de la comunidad",
   "firmware.badgeBeta": "Experimental",
   "firmware.advisoryIcloudBeta":
-    "Sin confirmar en auriculares reales. La versión para los AirPods Max V3 (H25) que tiene la misma parte de iCloud está retirada hasta que se compruebe. Después de instalarla, el botón, la ANC y la detección de si los llevas puestos dejaron de funcionar en un solo par de auriculares de diadema. Más tarde, un informe de la comunidad encontró la causa: cada actualización de los AirPods Max restablece el estado de la funda. Se soluciona poniendo los auriculares en su funda Smart Case. Esa versión sigue sin estar disponible hasta que se pruebe otra vez en unos H25 con este paso.",
+    "Sin confirmar en auriculares reales. Otra versión con la misma parte de iCloud, la de los AirPods Max V3 (H25), está retirada hasta que se compruebe. Después de instalarla, el botón, la ANC y la detección de si los llevas puestos dejaron de funcionar en un solo par de auriculares de diadema. Más tarde, un informe de la comunidad encontró la causa: cada actualización de los AirPods Max restablece lo que los auriculares saben de su funda Smart Case. Se soluciona poniéndolos en la funda. La versión para los H25 sigue sin estar disponible hasta que se pruebe otra vez en unos H25 con este paso.",
   "firmware.advisoryEmulationOnly":
     "Solo se ha probado en una simulación por computadora. Todavía sin confirmar en auriculares reales.",
   "firmware.advisoryArcadeChimes":
@@ -985,7 +990,7 @@ export const ES: Dictionary = {
     "¿Siguen sin conectarse, muestran el nombre anterior o les falta una función? Olvídalos en los ajustes de Bluetooth de tu teléfono o computadora y vuelve a emparejarlos. Con eso, las opciones que habías activado ahí para ellos vuelven a los valores predeterminados, así que actívalas otra vez.",
   "firmware.toastChimeFailed": "No se pudo reproducir el tono de aviso",
   "firmware.errOfficialMissingSide":
-    "A la descarga del fabricante le falta el archivo izquierdo o el derecho.",
+    "En la descarga del fabricante falta el archivo del auricular izquierdo o del derecho.",
   "firmware.maxOverrideTitle": "Versión de prueba: {project} {version} del fabricante",
   "firmware.maxOverrideIntro":
     "El fabricante no incluyó tu versión ({current}) en la actualización a {version}. Por eso, la comprobación normal no ofrece nada. {version} es la versión propia del fabricante, sin cambios. Sus notas dicen que añade compatibilidad con el nuevo iOS. Studio la ofrece solo a quienes hacen pruebas, y solo cuando la distribución de la memoria de tus auriculares de diadema coincide con el archivo.",
@@ -1176,7 +1181,7 @@ export const ES: Dictionary = {
   "setup.cap.gesturesDesc": "Elige qué hacen los toques y las pulsaciones en cada auricular.",
   "setup.cap.eq": "Ecualizador",
   "setup.cap.eqDesc": "Cambia el sonido con sonidos predefinidos o con tus propios ajustes.",
-  "setup.cap.findMeDesc": "Reproduce un tono fuerte para encontrar un auricular perdido.",
+  "setup.cap.findMeDesc": "Reproduce un tono de aviso fuerte para encontrar un auricular perdido.",
   "setup.cap.batteryDesc":
     "Mira el nivel de batería de cada auricular y a qué velocidad se gasta.",
   "setup.cap.firmwareDesc": "Mira qué está instalado y qué hay de nuevo para este modelo.",
@@ -1319,7 +1324,7 @@ export const ES: Dictionary = {
     "Studio no pudo terminar esto. Deja los dos auriculares fuera del estuche e inténtalo de nuevo.",
   "session.wearBoth": "Ponte los dos auriculares en los oídos e inténtalo de nuevo.",
   "session.reconnectFirst":
-    "Studio consultó el firmware de estos auriculares. Desconéctalos, vuelve a conectarlos e inténtalo otra vez.",
+    "Para consultar el firmware, Studio puso estos auriculares en modo de actualización. Desconéctalos, vuelve a conectarlos e inténtalo otra vez.",
   "tabs.home": "Inicio",
   "tabs.sound": "Sonido",
   "tabs.device": "Dispositivo",
@@ -2003,7 +2008,7 @@ export const ES: Dictionary = {
   "sounds.check.why.layout":
     "La distribución de la memoria de estos auriculares no es la que Studio espera, así que un resultado no sería fiable.",
   "sounds.check.why.sides":
-    "Los dos auriculares dicen que son del mismo lado. Puede que uno haya respondido por el otro, así que el resultado no es fiable. Saca los dos del estuche y vuelve a comprobarlo. Si ves esto otra vez, envíanos el resultado.",
+    "Los dos auriculares dicen ser el izquierdo, o los dos dicen ser el derecho. Puede que uno haya respondido por el otro, así que el resultado no es fiable. Saca los dos del estuche y vuelve a comprobarlo. Si ves esto otra vez, envíanos el resultado.",
   "sounds.check.why.update":
     "Además, los auriculares tienen una nota sobre una actualización sin terminar, o Studio no pudo leer esa nota. Hasta que sepamos por qué, Studio los deja como están.",
   "sounds.check.why.updateOnly":
@@ -2076,7 +2081,7 @@ export const ES: Dictionary = {
   "sounds.refuse.other":
     "Estos auriculares ya tienen tonos de aviso, pero no los que Studio conoce. Studio no los toca. No se escribió nada.",
   "sounds.refuse.sides":
-    "Los dos auriculares indican el mismo lado, así que Studio no puede distinguirlos. No se escribió nada.",
+    "Los dos auriculares dicen ser el izquierdo, o los dos dicen ser el derecho, así que Studio no puede distinguirlos. No se escribió nada.",
   "fw.continue": "Continuar",
   "fw.status.now": "Ahora en tus auriculares",
   "fw.status.recommended": "Recomendada para tus auriculares",
@@ -2127,7 +2132,7 @@ export const ES: Dictionary = {
   "fw.older.note":
     "Tus auriculares tienen el firmware {from}. Esta versión se basa en el {to}, que es más antiguo, así que puede que se pierdan correcciones de la versión más nueva.",
   "fw.older.ack":
-    "Entiendo que mis auriculares tienen el firmware {from}, que esta versión se basa en el {to}, que es más antiguo, y que es posible que se pierdan correcciones de la versión más nueva.",
+    "Entiendo que mis auriculares tienen el firmware {from}, que la versión que elegí se basa en el {to}, que es más antiguo, y que es posible que se pierdan correcciones de la versión más nueva.",
   "fw.benefit.icloud": "Se emparejan a través de iCloud como los AirPods de Apple",
   "fw.benefit.popup":
     "La ventana emergente del iPhone funciona y está activada desde el principio",
@@ -2241,7 +2246,8 @@ export const ES: Dictionary = {
     "Al menos uno de los dos archivos no dice para qué auricular es. Comprueba que cada archivo esté con el auricular correcto.",
   "fw.sides.confirm":
     "Lo comprobé: {left} es para el auricular izquierdo y {right} es para el auricular derecho.",
-  "fw.verify.intro": "Studio lee lo que hay en los auriculares y lo compara. No se cambia nada.",
+  "fw.verify.intro":
+    "Studio lee datos de los auriculares y los compara con las versiones que conoce. No se cambia nada.",
   "fw.verify.start": "Comprobar ahora",
   "fw.verify.running": "Leyendo los datos de tus auriculares. Tarda un momento.",
   "fw.verify.latest": "Tienes {name}, la versión recomendada",
@@ -2312,13 +2318,13 @@ export const ES: Dictionary = {
     "{levels}. Se interrumpió una actualización, pero el auricular conectado no parece ser el que la está esperando. Para actualizar este se necesita al menos un {min}%. Si quieres terminar primero el otro, pon este en el estuche, deja el otro fuera y vuelve a conectar.",
   "fw.oneBud.why": "¿Por qué no se puede continuar?",
   "fw.oneBud.interrupted":
-    "En este intento no se escribió nada. Un intento anterior se interrumpió. Vuelve a conectar los dos auriculares y continúalo.",
+    "En este intento no se escribió nada. Un intento anterior se interrumpió. Vuelve a conectar los dos auriculares y continúa la actualización.",
   "fw.oneBud.asleep":
     "El otro auricular está en el estuche o en reposo. Saca los dos y espera hasta que Studio muestre las dos baterías. Luego vuelve a comprobarlo.",
   "fw.oneBud.unlinked":
     "Los dos auriculares perdieron la conexión entre sí. Olvídalos en todos los dispositivos. Pon los dos en el estuche y deja la tapa abierta. Mantén presionado el botón del estuche hasta que la luz cambie a ámbar y luego a blanco. Después, vuelve a emparejarlos.",
   "fw.oneBud.lost":
-    "Falta un auricular, o los dos indican que son del mismo lado. Studio no puede actualizar un par así. Los dos tienen que recibir la misma versión. Si no, puede que dejen de funcionar juntos.",
+    "Falta un auricular, o los dos dicen ser el izquierdo o los dos dicen ser el derecho. Studio no puede actualizar un par así. Los dos tienen que recibir la misma versión. Si no, puede que dejen de funcionar juntos.",
   "fw.problem.damaged":
     "El archivo está dañado o no es el que Studio espera. Descárgalo otra vez.",
   "fw.problem.otherModel": "Esta versión está hecha para otro modelo.",
@@ -2433,7 +2439,7 @@ export const ES: Dictionary = {
   "fw.receipt.listen":
     "Fíjate en si suenan los tonos de aviso nuevos. Si los oyes, la actualización funcionó.",
   "fw.receipt.compare":
-    "Para confirmarlo, pulsa “Comprobar” más abajo. Entonces Studio comparará lo que hay guardado en los auriculares.",
+    "Para confirmarlo, pulsa “Comprobar” más abajo. Entonces Studio comparará lo que hay guardado en los auriculares con las versiones que conoce.",
   "fw.receipt.unread":
     "Se envió {name}. Studio no tiene ningún número de versión para comparar. Por eso, no puede confirmar la actualización.",
   "fw.receipt.old": "Tus auriculares siguen con la versión anterior",
@@ -2444,8 +2450,8 @@ export const ES: Dictionary = {
     "Studio esperaba {name}, pero tus auriculares indican {version}. Comprueba que estos sean los auriculares que actualizaste.",
   "fw.receipt.firmware": "Firmware",
   "fw.receipt.to": "ahora",
-  "fw.receipt.sides": "Izquierdo y derecho coinciden",
-  "fw.receipt.sidesYes": "Sí",
+  "fw.receipt.sides": "Versiones izquierda y derecha",
+  "fw.receipt.sidesYes": "Coinciden",
   "fw.receipt.sidesNo": "Son distintos. Instala otra vez la actualización.",
   "fw.receipt.sidesUnknown": "No se pudieron comparar",
   "fw.receipt.check": "Comprobar",
@@ -2660,7 +2666,7 @@ export const ES: Dictionary = {
     "Un intento anterior en esta página terminó antes de que los auriculares respondieran. Desde entonces, Bluefy rechaza los intentos nuevos. Puede que ayude recargar la página.",
   "connect2.iosReload": "Recarga esta página e inténtalo una vez más.",
   "connect2.iosAllowBluefy":
-    "Comprueba que el Bluetooth esté activado. Luego abre la app Ajustes (o Configuración) de tu iPhone o iPad, elige Bluefy y permite que use el Bluetooth.",
+    "Comprueba que el Bluetooth esté activado. Luego abre en tu iPhone o iPad Ajustes (o Configuración) → Apps → Bluefy y permite que use el Bluetooth. Antes de iOS 18, Bluefy está directamente en Ajustes.",
   "connect2.iosRestartBluefy":
     "Cierra Bluefy por completo, ábrelo de nuevo y vuelve a esta página.",
   "connect2.bridgeMissingTitle": "El Bridge todavía no se está ejecutando",
@@ -2887,9 +2893,9 @@ export const ES: Dictionary = {
   "flash.badReply.headset":
     "Studio no entiende lo que respondieron los auriculares de diadema, así que se detuvo. No se instaló nada. Vuelve a conectarlos e inténtalo de nuevo.",
   "flash.batteryUnknown.both":
-    "No se pudo leer el nivel de batería. No se escribió nada. Saca los dos auriculares del estuche, vuelve a leer la batería e inténtalo de nuevo.",
+    "No se pudo leer el nivel de batería. No se escribió nada. Saca los dos auriculares del estuche, inténtalo de nuevo y pulsa “Volver a comprobar”.",
   "flash.batteryUnknown.headset":
-    "No se pudo leer el nivel de batería. No se escribió nada. Reactiva los auriculares de diadema, vuelve a leer la batería e inténtalo de nuevo.",
+    "No se pudo leer el nivel de batería. No se escribió nada. Reactiva los auriculares de diadema, inténtalo de nuevo y pulsa “Volver a comprobar”.",
   "flash.batteryLow.both":
     "La batería está demasiado baja ({lowest}%). No se escribió nada. Carga los dos auriculares al menos hasta el {needed}% y empieza otra vez.",
   "flash.batteryLow.headset":
@@ -2917,7 +2923,7 @@ export const ES: Dictionary = {
   "flash.model.fileUnknown":
     "Este archivo no indica para qué modelo es. Por eso, Studio no puede confirmar que sea adecuado para tus auriculares ({device}). No se escribió nada.",
   "flash.model.wrong":
-    "Este firmware es para otro modelo ({file}). Tus auriculares son {device}. Instalarlo podría dejarlos inservibles.",
+    "Este firmware es para otro modelo ({file}). Tus auriculares son {device}. Instalarlo podría dejarlos inservibles. No se escribió nada.",
   "flash.model.wipesSounds":
     "Instalar este archivo borra los tonos de aviso y todos los demás sonidos de estos auriculares, y Studio todavía no puede restaurarlos. No se escribió nada.",
   "flash.maxLayout.checking":
@@ -2957,17 +2963,17 @@ export const ES: Dictionary = {
   "flash.commit.refusedOneBattery.headset":
     "La batería de un lado de los auriculares de diadema está demasiado baja, así que ese lado se negó a instalar la actualización. Es posible que el otro lado la haya instalado. Puede que ahora tengan versiones distintas. Carga los auriculares, vuelve a conectarlos y repite la actualización.",
   "flash.commit.batteryLow.both":
-    "La batería está demasiado baja, así que los auriculares se negaron a instalar la actualización. Carga los dos auriculares y empieza otra vez la misma actualización.",
+    "La batería está demasiado baja, así que los auriculares se negaron a instalar la actualización. El firmware que tenías sigue intacto. Carga los dos auriculares y empieza otra vez la misma actualización.",
   "flash.commit.batteryLow.headset":
-    "La batería está demasiado baja, así que los auriculares de diadema se negaron a instalar la actualización. Cárgalos y empieza otra vez la misma actualización.",
+    "La batería está demasiado baja, así que los auriculares de diadema se negaron a instalar la actualización. El firmware que tenías sigue intacto. Cárgalos y empieza otra vez la misma actualización.",
   "flash.commit.noRestart.both":
     "Los auriculares aceptaron la actualización, pero no se reiniciaron en 10 minutos. Deja los dos fuera del estuche y vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
   "flash.commit.noRestart.headset":
     "Los auriculares de diadema aceptaron la actualización, pero no se reiniciaron en 10 minutos. Vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
   "flash.commit.noRestartUnconfirmed.both":
-    "Se inició la instalación, pero los auriculares no se reiniciaron en 10 minutos y no hubo ninguna confirmación. Deja los dos fuera del estuche y vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
+    "Studio pidió a los auriculares que instalaran la actualización, pero no lo confirmaron ni se reiniciaron en 10 minutos. Deja los dos fuera del estuche y vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
   "flash.commit.noRestartUnconfirmed.headset":
-    "Se inició la instalación, pero los auriculares de diadema no se reiniciaron en 10 minutos y no hubo ninguna confirmación. Vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
+    "Studio pidió a los auriculares de diadema que instalaran la actualización, pero no lo confirmaron ni se reiniciaron en 10 minutos. Vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
   "flash.commit.stuck":
     "Pasaron 10 minutos sin señales de que la instalación empezara. Studio no puede saber si empezó. Deja los dos auriculares fuera del estuche y vuelve a conectarlos. Comprueba la versión instalada antes de hacer cualquier otra cosa.",
   "flash.commit.stuck.headset":
@@ -3016,7 +3022,7 @@ export const ES: Dictionary = {
   "flash.hl.done.connected":
     "La actualización está en el auricular conectado, que se está reiniciando. Cuando termine de reiniciarse, vuelve a conectar los auriculares y luego instala el mismo archivo en el otro auricular.",
   "flash.hl.done.both":
-    "La actualización está en los dos auriculares, que se están reiniciando. Pon los dos en el estuche y cierra la tapa durante 5 segundos.",
+    "La actualización está en los dos auriculares, que se están reiniciando. Pon los dos en el estuche y cierra la tapa durante 5 segundos. Luego sácalos y vuelve a conectarlos.",
   "flash.hl.doneUnconfirmed.left":
     "La actualización está en el auricular izquierdo y superó la comprobación. No se confirmó el reinicio. Vuelve a conectar los auriculares para comprobar la versión y luego instala el mismo archivo en el auricular derecho.",
   "flash.hl.doneUnconfirmed.right":
@@ -3042,13 +3048,13 @@ export const ES: Dictionary = {
   "flash.hl.checkFailed.both":
     "La copia en los auriculares no superó la comprobación. Puede que los auriculares no arranquen con normalidad hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.left":
-    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
   "flash.hl.notRestarted.right":
-    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
   "flash.hl.notRestarted.connected":
-    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
   "flash.hl.notRestarted.both":
-    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Pon los dos en el estuche y cierra la tapa durante 5 segundos. Luego vuelve a conectarlos y comprueba la versión.",
+    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Pon los dos en el estuche y cierra la tapa durante 5 segundos. Luego sácalos, vuelve a conectarlos y comprueba la versión.",
   "flash.hl.otherDevice":
     "Los auriculares también están conectados a otro teléfono u otra computadora, así que no aceptan ninguna actualización. No se escribió nada. Desconéctalos de ese dispositivo e inténtalo de nuevo.",
   "flash.hl.finishLow":
@@ -3538,7 +3544,7 @@ export const ES: Dictionary = {
     "Una pequeña diferencia entre el izquierdo y el derecho es normal. El historial de batería muestra con qué rapidez se gasta realmente cada lado. Úsalos un tiempo con Studio conectado y luego míralo ahí.",
   "help.p.hiss": "Oigo un siseo",
   "help.p.hissA":
-    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles” y pon la intensidad de “Sonido ambiente” de 2 a 4 dB más baja.",
+    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles”, ve a “Ajuste fino” y baja “Sonido ambiente” entre 2 y 4 dB.",
   "help.p.update": "Una actualización se detuvo o falló",
   "help.p.updateA":
     "Vuelve a conectarlos y empieza otra vez la misma actualización. En los auriculares TigerBuilder y HR, Studio continúa donde se detuvo.",
@@ -3819,6 +3825,8 @@ export const ES: Dictionary = {
   "check.q.output": "¿Oyes este sonido en los auriculares?",
   "check.q.outputBody":
     "Pon el volumen más o menos a la mitad, ponte los dos auriculares en los oídos y reproduce el sonido.",
+  "check.q.outputBody.headset":
+    "Pon el volumen más o menos a la mitad, ponte los auriculares de diadema y reproduce el sonido.",
   "check.q.outputHelp": "Envía el sonido a los auriculares",
   "check.q.outputHelpBody":
     "Abre los ajustes de sonido o de Bluetooth de este dispositivo y elige los auriculares como salida. Luego reproduce el sonido otra vez.",
@@ -3828,6 +3836,8 @@ export const ES: Dictionary = {
   "check.q.balance": "¿Un lado suena más alto?",
   "check.q.balanceBody":
     "Los dos lados reproducen el mismo sonido. Ponte los dos auriculares de la misma manera y escucha.",
+  "check.q.balanceBody.headset":
+    "Los dos lados reproducen el mismo sonido. Ponte los auriculares de diadema de modo que los dos lados queden igual y escucha.",
   "check.q.swap": "Intercambia los auriculares",
   "check.q.swapBody":
     "Ponte el auricular izquierdo en el oído derecho y el derecho en el oído izquierdo. Sujétalos si no se quedan bien puestos. ¿Dónde suena más alto ahora?",
@@ -3864,6 +3874,8 @@ export const ES: Dictionary = {
   "check.q.noise": "¿En qué lado se reduce el ruido?",
   "check.q.noiseBody":
     "Acércate a un ruido constante, como un ventilador, una campana extractora o agua que corre. Ponte los dos auriculares, sin música, y cambia entre las dos opciones.",
+  "check.q.noiseBody.headset":
+    "Acércate a un ruido constante, como un ventilador, una campana extractora o agua que corre. Ponte los auriculares de diadema, sin música, y cambia entre las dos opciones.",
   "check.q.cleanNoise": "Limpia también la parte exterior",
   "check.q.cleanNoiseBody":
     "La cancelación de ruido escucha a través de unas pequeñas aberturas en la parte exterior. Cepilla esas aberturas y la rejilla interior, y prueba otro tamaño de almohadillas. ¿Está mejor?",
@@ -3882,6 +3894,8 @@ export const ES: Dictionary = {
   "check.q.pairAgain": "Vuelve a emparejar los auriculares",
   "check.q.pairAgainBody":
     "Olvida los auriculares en los ajustes de Bluetooth de tu teléfono. Ponlos en el estuche durante 10 segundos, vuelve a emparejarlos y escucha un rato.",
+  "check.q.pairAgainBody.headset":
+    "Olvida los auriculares de diadema en los ajustes de Bluetooth de tu teléfono, vuelve a emparejarlos y escucha un rato.",
   "check.q.charge": "¿Se cargan del todo los dos auriculares?",
   "check.q.chargeBody":
     "Déjalos en el estuche toda la noche y mira el nivel de batería justo después de sacarlos. ¿Qué lado tiene la batería llena?",
@@ -4140,7 +4154,7 @@ export const ES: Dictionary = {
   "check.t.charged": "Cargados durante 30 minutos",
   "check.t.output": "Sonido de prueba en los auriculares",
   "check.t.channels": "Tonos a la izquierda y a la derecha",
-  "check.t.balance": "Mismo volumen en los dos lados",
+  "check.t.balance": "Volumen a la izquierda y a la derecha",
   "check.t.swap": "Lado que suena más alto tras intercambiarlos",
   "check.t.phoneBalance": "Regulador de balance",
   "check.t.clean": "Mejor después de limpiar",
@@ -4410,7 +4424,7 @@ export const ES: Dictionary = {
   "reports2.known.sendAnyway": "Enviar de todos modos",
   "reports2.known.solvedToast": "No se envió ningún informe",
   "reports2.known.issue": "Leer más en GitHub",
-  "reports2.goTo.connect": "Ir a “Conectar”",
+  "reports2.goTo.connect": "Abrir Inicio",
   "reports2.goTo.device": "Abrir Dispositivo",
   "reports2.known.useComputer":
     "Abre Studio en Chrome o Edge en una computadora, o en Chrome en un teléfono Android.",
@@ -4433,7 +4447,7 @@ export const ES: Dictionary = {
   "reports2.known.browserOff.body":
     "El navegador lo bloquea en todos los sitios web. Brave lo hace hasta que cambies ese ajuste.",
   "reports2.known.browserOff.turnOn":
-    "En Brave, ve a “Conectar”. Studio te muestra cómo activarlo.",
+    "En Brave, pulsa el botón de abajo. Studio te muestra cómo activarlo.",
   "reports2.known.browserOff.other": "Si es otro navegador, abre Studio en Chrome o Edge.",
   "reports2.known.iphoneConnection.title": "La conexión desde un iPhone o iPad falla a menudo",
   "reports2.known.iphoneConnection.body":
@@ -4442,17 +4456,18 @@ export const ES: Dictionary = {
     "Pon los dos auriculares en el estuche, deja la tapa abierta y conéctalos enseguida. Eso ayudó a una persona.",
   "reports2.known.browser.title": "Este navegador no puede conectarse a los auriculares",
   "reports2.known.browser.body":
-    "Firefox, Safari y algunos otros navegadores no tienen una conexión Bluetooth que Studio pueda usar.",
+    "Safari, la mayoría de las versiones de Firefox y algunos otros navegadores no tienen una conexión Bluetooth que Studio pueda usar.",
   "reports2.known.noList.title": "Tu navegador no llegó a mostrar ninguna lista",
   "reports2.known.noList.body":
     "Terminó la búsqueda por su cuenta, así que no había nada que elegir. Es lo que hace, por ejemplo, Yandex Browser en Android.",
   "reports2.known.noList.chrome": "Abre Studio en Chrome o Edge y conecta ahí los auriculares.",
   "reports2.known.noList.permission":
-    "¿Ya estás en Chrome o Edge? Abre la configuración de sitios, junto a la dirección. Comprueba que el Bluetooth y los puertos serie no estén bloqueados. Luego recarga la página.",
+    "¿Ya estás en Chrome o Edge? Pulsa el icono que está junto a la dirección y abre la configuración de sitios. Comprueba que el Bluetooth y los puertos serie no estén bloqueados. Luego recarga la página.",
   "reports2.known.oldBridge.title": "El Bridge de tu Mac es una versión antigua",
   "reports2.known.oldBridge.body":
     "Las versiones antiguas pueden abrir el canal Bluetooth equivocado. Entonces los auriculares no responden.",
-  "reports2.known.oldBridge.step": "Ve a “Conectar”. Studio te muestra cómo reemplazar el Bridge.",
+  "reports2.known.oldBridge.step":
+    "Pulsa el botón de abajo. Studio te muestra cómo reemplazar el Bridge.",
   "reports2.known.bridgeEmpty.title": "El Bridge no encuentra auriculares en tu Mac",
   "reports2.known.bridgeEmpty.body": "Solo ve los auriculares que están conectados a tu Mac.",
   "reports2.known.bridgeSilent.body":
@@ -4462,7 +4477,7 @@ export const ES: Dictionary = {
   "reports2.known.mac.title": "En tu Mac, usa el Bridge para conectar los auriculares",
   "reports2.known.mac.body":
     "Con muchos modelos de auriculares, macOS no deja que el navegador abra el canal Bluetooth correcto. Entonces no aparecen en la lista o no responden nunca. El Bridge es un pequeño programa auxiliar que se ejecuta en tu Mac y evita ese problema.",
-  "reports2.known.mac.step": "Ve a “Conectar”. Studio te muestra cómo iniciar el Bridge.",
+  "reports2.known.mac.step": "Pulsa el botón de abajo. Studio te muestra cómo iniciar el Bridge.",
   "reports2.known.silent.title": "La conexión se abrió, pero no hubo respuesta",
   "reports2.known.silent.body":
     "Elegiste una entrada que tienen muchos auriculares Bluetooth, también algunos con los que Studio no puede comunicarse.",
@@ -4472,7 +4487,7 @@ export const ES: Dictionary = {
   "reports2.known.le.body":
     "En Windows, Linux y Android, Bluetooth LE no funcionó en ninguno de los informes que tenemos. La conexión normal sí funcionó.",
   "reports2.known.le.connect":
-    "Ve a “Conectar”, pulsa “Conectar auriculares” y elígelos en la lista.",
+    "Pulsa el botón de abajo, luego “Conectar auriculares”, y elígelos en la lista.",
   "reports2.known.notInList.title": "¿Tus auriculares no aparecen en la lista?",
   "reports2.known.notInList.body":
     "La lista solo muestra auriculares que están conectados en los ajustes de Bluetooth de este dispositivo.",
@@ -4489,7 +4504,7 @@ export const ES: Dictionary = {
     "¿El otro se perdió o está roto? Entonces Studio no puede actualizar este.",
   "reports2.known.refused.title": "¿Es tu iPhone el que no se conecta?",
   "reports2.known.refused.body":
-    "Studio sí está conectado ahora mismo. Los iPhone con iOS 26 y 27 rechazan algunas versiones de firmware de estas réplicas. Volver a emparejar los auriculares o restablecerlos no cambia eso.",
+    "Studio sí está conectado ahora mismo. Los iPhone con una versión reciente de iOS rechazan algunas versiones de firmware de estas réplicas. Volver a emparejar los auriculares o restablecerlos no cambia eso.",
   "reports2.known.refused.lookUp":
     "Studio puede decirte qué hay para tu versión exacta: una solución, una versión de prueba, una actualización del fabricante o, por ahora, nada.",
   "reports2.known.appleMode.title": "El modo Apple está desactivado en tus auriculares",

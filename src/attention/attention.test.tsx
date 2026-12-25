@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { describeSession } from "../deviceView";
-import { I18nProvider } from "../i18n";
+import { I18nProvider, type Locale } from "../i18n";
 import type { Session, YfySession } from "../session";
 import { controlItems } from "../controls/useControlItems";
 import { lacksPopup, runInstalledCheck } from "../firmware/installedCheck";
@@ -130,7 +130,7 @@ describe("what asks for attention", () => {
 });
 
 describe("the notice on Home", () => {
-  const render = (locale: "en" | "zh" = "en") =>
+  const render = (locale: Locale = "en") =>
     renderToStaticMarkup(
       <I18nProvider initialLocale={locale}>
         <AttentionSlot />
@@ -149,6 +149,22 @@ describe("the notice on Home", () => {
       const html = render(locale);
       expect(html.match(/data-attention="\w+"/g)).toEqual(['data-attention="lowBattery"']);
       expect(html).toContain(MESSAGES[locale]["home.attention.more"].replace("{count}", "1"));
+    }
+  });
+
+  it("keeps the two sides apart in every language when both are low", async () => {
+    studio.session = await tigerBuilder({
+      batteryLeft: 12,
+      batteryRight: 9,
+      batteryCharging: { left: false, right: false, case: null },
+    });
+    for (const [locale, text] of [
+      ["en", "Left 12%, Right 9%"],
+      ["zh", "左耳 12%、右耳 9%"],
+      ["es", "Izquierdo 12% y Derecho 9%"],
+      ["ru", "Левый: 12%, Правый: 9%"],
+    ] as const) {
+      expect(render(locale), locale).toContain(text);
     }
   });
 

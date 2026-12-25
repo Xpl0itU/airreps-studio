@@ -437,7 +437,8 @@ export const EN = {
   "controls.multipointDesc":
     "The earbuds stay connected to two devices, for example your phone and your laptop. This is not Apple’s automatic switching.",
   "controls.empAlwaysOn": "Always on",
-  "controls.empBuiltInNotice": "This firmware always allows two or three devices at once. To add one, pair the earbuds in the Bluetooth settings of that device.",
+  "controls.empBuiltInNotice":
+    "This firmware always allows more than one device at once: two, and sometimes three. To add one, pair the earbuds in the Bluetooth settings of that device.",
   "controls.switchingSetupDesc":
     "One press turns on “Two devices at once” and lets the earbuds switch by themselves.",
   "controls.setUpSwitching": "Turn both on",
@@ -478,6 +479,7 @@ export const EN = {
   "controls.gameModeDesc": "Less delay between picture and sound.",
   "controls.inEarDetection": "Pause when removed",
   "controls.inEarDetectionDesc": "The music pauses when you take an earbud out.",
+  "controls.inEarDetectionDesc.headset": "The music pauses when you take the headset off.",
   "controls.heySiri": "Hey Siri",
   "controls.heySiriDesc": "The earbuds listen for “Hey Siri”.",
   "controls.caseChime": "Case sounds",
@@ -544,7 +546,9 @@ export const EN = {
   "extras.endCallTwiceDesc":
     "Press the stem twice to hang up. A touch by accident does not end the call.",
   "extras.inEarSensDesc":
-    "Higher values notice sooner that you wear the earbud. The standard is {value}%.",
+    "Higher values notice more easily that you wear the earbud. The standard is {value}%.",
+  "extras.inEarSensDesc.headset":
+    "Higher values notice more easily that you wear the headset. The standard is {value}%.",
   "extras.lessSensitive": "Low",
   "extras.moreSensitive": "High",
   "extras.crownEyebrow": "Digital Crown direction",
@@ -733,7 +737,7 @@ export const EN = {
   "identity.check.budMissing": "{bud}, missing: {list}",
   "identity.check.budTooLong": "{bud}, too long: {list}",
   "identity.check.cellTooLong": "Bytes: {n}, limit {max}",
-  "identity.check.tooLongTitle": "One entry is too long",
+  "identity.check.tooLongTitle": "Something the iPhone needs is too long",
   "identity.check.tooLongBody":
     "If one entry is longer than the firmware accepts, the earbuds drop all eight and tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
   "identity.check.tooLongFix":
@@ -828,7 +832,7 @@ export const EN = {
   "lab.relayFailed":
     "The other earbud did not accept the write. Only the connected one has the new value.",
   "lab.identityKeyNotice":
-    "0xFB00–0xFB24 hold what the earbuds tell the iPhone: serial numbers, model and the Apple mode switch. A wrong value here can stop the earbuds from pairing as AirPods and is hard to undo. Read the key first and note its value. “Also write to the other earbud” starts off for these keys. A value of a different length needs the key typed out. Do not write 0xFB00 by hand.",
+    "0xFB00–0xFB24 hold what the earbuds tell the iPhone: serial numbers, model and the Apple mode switch. A wrong value here can stop the earbuds from pairing as AirPods and is hard to undo. Read the key first and note its value. “Also write to the other earbud” starts off for these keys. If the new value has a different length, type the key, such as 0xFB01, to confirm it. Do not write 0xFB00 by hand.",
   "lab.identityReadFirst": "Read {key} from these earbuds first. Only then can you write it.",
   "lab.identityLengthChange":
     "The length differs. Bytes in {key} before: {from}. Bytes in the new value: {to}. Type {key} to confirm the new length.",
@@ -850,7 +854,7 @@ export const EN = {
   // Copy of the firmware on Huilian earbuds, continued after a disconnect
   "huilianDump.partialTitle": "The copy stopped at {percent}%",
   "huilianDump.partialBody":
-    "Studio keeps the {bytes} it has read until you close this page. Put the earbuds in the case for a moment to wake them, connect again and continue.",
+    "Studio keeps the {bytes} it has read until you close this page. Put the earbuds in the case for a moment to wake them, take them out, connect again and continue.",
   "huilianDump.resume": "Continue the copy",
   "huilianDump.startOver": "Start over",
   "huilianDump.resumedAt":
@@ -876,7 +880,7 @@ export const EN = {
     "I understand that updating Huilian earbuds is experimental and riskier than updating TigerBuilder earbuds. A wrong file or an interrupted update can break my earbuds for good. I keep both earbuds out of the case unless Studio tells me otherwise, and I connect again if the second earbud still needs its update.",
 
   // Firmware: HR earbuds
-  "hrFota.swappedWarn": "The names of the two files look swapped.",
+  "hrFota.swappedWarn": "Going by their names, the left and the right file look swapped.",
   "hrFota.swapLr": "Swap left and right",
   "hrFota.checkSides": "Left and right recognized",
   "hrFota.sidesBlocked":
@@ -908,7 +912,7 @@ export const EN = {
   "hrFota.boardConfirmPrompt": "To continue anyway, type {token}",
   "hrFota.boardConfirmInputLabel": "Board confirmation",
   "hrFota.ackBody":
-    "I understand that installing HR firmware is at my own risk. Studio first saves the name, serial numbers, icon and EQ. I keep both earbuds out of the case until they have restarted.",
+    "I understand that installing HR firmware is at my own risk. Studio first saves the name, the serial numbers, the picture on the iPhone and the EQ switch. I keep both earbuds out of the case until they have restarted.",
 
   // Firmware
   "firmware.officialNewerIosHint":
@@ -926,7 +930,7 @@ export const EN = {
   "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. After installing it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets what the headset knows about its Smart Case. Putting it in the Smart Case fixes that. That version stays unavailable until it has been tested again on an H25 with this step.",
+    "Not confirmed on real hardware. Another version with the same iCloud part, the one for AirPods Max V3 (H25), is withdrawn until it has been checked. After installing it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets what the headset knows about its Smart Case. Putting it in the Smart Case fixes that. The H25 version stays unavailable until it has been tested again on an H25 with this step.",
   "firmware.advisoryEmulationOnly":
     "Only tested in a simulation on a computer. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -1035,7 +1039,7 @@ export const EN = {
   // Firmware: AirPods Max and messages
   "firmware.toastChimeFailed": "The chime could not be played",
   "firmware.errOfficialMissingSide":
-    "The download from the maker lacks the left or the right file.",
+    "In the download from the maker, the file for the left or the right earbud is missing.",
   "firmware.maxOverrideTitle": "Test build: {project} {version} from the maker",
   "firmware.maxOverrideIntro":
     "The maker did not list your version ({current}) for the update to {version}. So the normal check offers nothing. {version} is the maker’s own, unchanged version. Its notes say that it adds support for the new iOS. Studio offers it only to testers, and only after the memory layout of your headset matches the file.",
@@ -1227,7 +1231,7 @@ export const EN = {
   "setup.cap.gesturesDesc": "Choose what taps and presses do on each earbud.",
   "setup.cap.eq": "Equalizer",
   "setup.cap.eqDesc": "Change the sound with ready-made sounds or your own settings.",
-  "setup.cap.findMeDesc": "Play a loud tone to find a lost earbud.",
+  "setup.cap.findMeDesc": "Play a loud chime to find a lost earbud.",
   "setup.cap.batteryDesc": "See the level of each earbud and how fast it drains.",
   "setup.cap.firmwareDesc": "See what is installed and what is new for this model.",
   "setup.cap.personalSoundDesc": "A short listening test that sets the equalizer for you.",

@@ -226,12 +226,16 @@ export const DEVICE_EN = {
   "check.q.output": "Do you hear this in the earbuds?",
   "check.q.outputBody":
     "Set the volume to about half, put both earbuds in your ears and play the sound.",
+  "check.q.outputBody.headset":
+    "Set the volume to about half, put the headset on and play the sound.",
   "check.q.outputHelp": "Send the sound to the earbuds",
   "check.q.outputHelpBody": "Open the sound or Bluetooth settings of this device and choose the earbuds as the output. Then play the sound again.",
   "check.q.channels": "Where do you hear the tones?",
   "check.q.channelsBody": "Three short tones: first on the left, then on both sides, then on the right.",
   "check.q.balance": "Is one side louder?",
   "check.q.balanceBody": "Both sides play the same sound. Wear both earbuds the same way and listen.",
+  "check.q.balanceBody.headset":
+    "Both sides play the same sound. Put the headset on so that both sides sit the same, and listen.",
   "check.q.swap": "Swap the earbuds",
   "check.q.swapBody":
     "Put the left earbud in your right ear and the right one in your left ear. Hold them if they do not sit well. Where is it louder now?",
@@ -262,6 +266,8 @@ export const DEVICE_EN = {
   "check.q.sealBody": "You hear one deep tone. Press both earbuds gently into your ears while it plays. Does the bass change?",
   "check.q.noise": "Which side gets quieter?",
   "check.q.noiseBody": "Go near a steady noise, such as a fan, an extractor hood or running water. Wear both earbuds without music and switch between the two.",
+  "check.q.noiseBody.headset":
+    "Go near a steady noise, such as a fan, an extractor hood or running water. Wear the headset without music and switch between the two.",
   "check.q.cleanNoise": "Clean the outside too",
   "check.q.cleanNoiseBody":
     "Noise cancelling listens through small openings on the outside. Brush them and the mesh inside, and try another ear tip size. Is it better?",
@@ -279,6 +285,8 @@ export const DEVICE_EN = {
   "check.q.pairAgain": "Pair the earbuds again",
   "check.q.pairAgainBody":
     "Forget the earbuds in the Bluetooth settings of your phone. Put them in the case for 10 seconds, pair them again and listen for a while.",
+  "check.q.pairAgainBody.headset":
+    "Forget the headset in the Bluetooth settings of your phone, pair it again and listen for a while.",
   "check.q.charge": "Do both earbuds charge fully?",
   "check.q.chargeBody":
     "Leave them in the case overnight and look at the battery level right after you take them out. Which side is full?",
@@ -519,7 +527,7 @@ export const DEVICE_EN = {
   "check.t.charged": "Charged for 30 minutes",
   "check.t.output": "Test sound in the earbuds",
   "check.t.channels": "Left and right tones",
-  "check.t.balance": "Same volume on both sides",
+  "check.t.balance": "Volume left and right",
   "check.t.swap": "Louder side after swapping",
   "check.t.phoneBalance": "Balance slider",
   "check.t.clean": "Better after cleaning",

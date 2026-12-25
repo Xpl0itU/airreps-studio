@@ -6,7 +6,7 @@ export const REPORTS2_EN = {
   "reports2.known.sendAnyway": "Send anyway",
   "reports2.known.solvedToast": "No report was sent",
   "reports2.known.issue": "Read more on GitHub",
-  "reports2.goTo.connect": "Go to Connect",
+  "reports2.goTo.connect": "Open Home",
   "reports2.goTo.device": "Open Device",
 
   // Steps that belong to several answers
@@ -33,7 +33,7 @@ export const REPORTS2_EN = {
   "reports2.known.browserOff.body":
     "The browser blocks it for every website. Brave does that until you change it.",
   "reports2.known.browserOff.turnOn":
-    "In Brave, go to “Connect”. Studio shows you how to turn it on.",
+    "In Brave, press the button below. Studio shows you how to turn it on.",
   "reports2.known.browserOff.other": "If this is another browser, open Studio in Chrome or Edge.",
 
   "reports2.known.iphoneConnection.title": "Connecting from an iPhone or iPad often fails",
@@ -44,19 +44,20 @@ export const REPORTS2_EN = {
 
   "reports2.known.browser.title": "This browser can’t connect to earbuds",
   "reports2.known.browser.body":
-    "Firefox, Safari and some other browsers have no Bluetooth connection that Studio can use.",
+    "Safari, most versions of Firefox and some other browsers have no Bluetooth connection that Studio can use.",
 
   "reports2.known.noList.title": "Your browser never showed a list",
   "reports2.known.noList.body":
     "It ended the search by itself, so you had nothing to choose from. Yandex Browser on Android does this, for example.",
   "reports2.known.noList.chrome": "Open Studio in Chrome or Edge and connect there.",
   "reports2.known.noList.permission":
-    "Already in Chrome or Edge? Open the site settings next to the address. Check that Bluetooth and serial ports are not blocked. Then reload the page.",
+    "Already in Chrome or Edge? Press the icon next to the address and open the site settings. Check that Bluetooth and serial ports are not blocked. Then reload the page.",
 
   "reports2.known.oldBridge.title": "The Bridge on this Mac is an old version",
   "reports2.known.oldBridge.body":
     "Old versions can open the wrong Bluetooth channel. The earbuds then don’t answer.",
-  "reports2.known.oldBridge.step": "Go to “Connect”. Studio shows you how to replace the Bridge.",
+  "reports2.known.oldBridge.step":
+    "Press the button below. Studio shows you how to replace the Bridge.",
 
   "reports2.known.bridgeEmpty.title": "The Bridge finds no earbuds on this Mac",
   "reports2.known.bridgeEmpty.body": "It only sees earbuds that are connected to this Mac.",
@@ -68,7 +69,7 @@ export const REPORTS2_EN = {
   "reports2.known.mac.title": "On a Mac, connect with the Bridge",
   "reports2.known.mac.body":
     "With many of these earbuds, macOS does not let the browser open the right Bluetooth channel. They are then missing from the list or never answer. The Bridge is a small helper program on your Mac that gets around that.",
-  "reports2.known.mac.step": "Go to “Connect”. Studio shows you how to start the Bridge.",
+  "reports2.known.mac.step": "Press the button below. Studio shows you how to start the Bridge.",
 
   "reports2.known.silent.title": "The connection opened, but nothing answered",
   "reports2.known.silent.body":
@@ -80,7 +81,7 @@ export const REPORTS2_EN = {
   "reports2.known.le.body":
     "On Windows, Linux and Android, Bluetooth LE did not work in any report we have. The normal connection did.",
   "reports2.known.le.connect":
-    "Go to “Connect”, press “Connect earbuds” and choose them in the list.",
+    "Press the button below, then “Connect earbuds”, and choose them in the list.",
 
   "reports2.known.notInList.title": "Are your earbuds missing from the list?",
   "reports2.known.notInList.body":
@@ -100,7 +101,7 @@ export const REPORTS2_EN = {
 
   "reports2.known.refused.title": "Is it your iPhone that won’t connect?",
   "reports2.known.refused.body":
-    "Studio itself is connected right now. iPhones with iOS 26 and 27 refuse some firmware versions of these replicas. Pairing again or a reset doesn’t change that.",
+    "Studio itself is connected right now. iPhones with a recent iOS version refuse some firmware versions of these replicas. Pairing again or a reset doesn’t change that.",
   "reports2.known.refused.lookUp":
     "Studio can tell you what there is for your exact version: a fix, a test build, an update from the maker, or nothing yet.",
 

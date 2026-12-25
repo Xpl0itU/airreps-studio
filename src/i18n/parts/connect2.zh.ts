@@ -122,7 +122,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosRefusedTitle": "Bluefy 拒绝了连接",
   "connect2.iosRefusedSummary": "本页上较早的一次尝试在耳机回应之前就结束了。此后 Bluefy 一直拒绝新的连接。重新加载本页可能会有帮助。",
   "connect2.iosReload": "重新加载本页，然后再试一次。",
-  "connect2.iosAllowBluefy": "确认蓝牙已开启。然后打开 iPhone 或 iPad 的“设置”，选择 Bluefy，并允许使用蓝牙。",
+  "connect2.iosAllowBluefy":
+    "确认蓝牙已开启。然后在 iPhone 或 iPad 上打开“设置 → App → Bluefy”，并允许使用蓝牙。在 iOS 18 之前的系统中，Bluefy 直接列在“设置”里。",
   "connect2.iosRestartBluefy": "完全关闭 Bluefy，重新打开，然后回到本页。",
 
   "connect2.bridgeMissingTitle": "Bridge 还没有运行",

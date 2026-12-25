@@ -221,7 +221,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.p.battery": "电量掉得快，或者一侧掉得更快",
   "help.p.batteryA": "左右两侧有一点差别是正常的。电量记录会显示每一侧实际的耗电速度。请在连接 Studio 时使用一段时间，再到那里查看。",
   "help.p.hiss": "我听到底噪",
-  "help.p.hissA": "底噪往往来自通透模式。对于悦虎 (TigerBuilder) 耳机，请打开“控制”，把通透模式强度降低 2 到 4 dB。",
+  "help.p.hissA": "底噪往往来自通透模式。对于悦虎 (TigerBuilder) 耳机，请打开“控制”，进入“精细强度”，把“通透模式”降低 2 到 4 dB。",
   "help.p.update": "更新中断或失败",
   "help.p.updateA": "请重新连接，再次开始同一个更新。对于悦虎 (TigerBuilder) 和 HR 耳机，Studio 会从停下的地方继续。",
   "help.p.updateIosA":

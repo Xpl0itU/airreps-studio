@@ -164,7 +164,11 @@ function Header() {
           <div className="min-w-0 flex-1 lg:hidden">
             <div className="truncate text-[15px] leading-tight font-semibold">{device.name}</div>
             <div className="mt-0.5 flex items-center gap-2 text-[12px] leading-tight text-ink-3">
-              {device.demo && <span className="flex-none font-medium text-warn">{t("header.demo")}</span>}
+              {device.demo && (
+                <span data-demo className="flex-none font-medium text-warn">
+                  {t("header.demo")}
+                </span>
+              )}
               {device.values.length > 0 && (
                 <span className="truncate tabular-nums" translate="no" aria-label={device.spoken}>
                   {device.values.length === 3
@@ -200,7 +204,9 @@ function DevicePill({ device }: { device: NonNullable<ReturnType<typeof useHeade
       onClick={() => setTab("home")}
     >
       {device.demo ? (
-        <span className="flex-none font-medium text-warn">{t("header.demo")}</span>
+        <span data-demo className="flex-none font-medium text-warn">
+          {t("header.demo")}
+        </span>
       ) : (
         <span className="dot dot-live" />
       )}

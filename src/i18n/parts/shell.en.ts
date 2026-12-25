@@ -10,7 +10,7 @@ export const SHELL_EN = {
   "session.unfinished": "Studio could not finish this. Keep both earbuds out of the case and try again.",
   "session.wearBoth": "Put both earbuds in your ears and try again.",
   "session.reconnectFirst":
-    "Studio looked at the firmware on these earbuds. Disconnect them, connect again and try once more.",
+    "Studio put these earbuds in update mode to look at their firmware. Disconnect them, connect again and try once more.",
   "tabs.home": "Home",
   "tabs.sound": "Sound",
   "tabs.device": "Device",

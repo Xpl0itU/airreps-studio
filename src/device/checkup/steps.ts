@@ -18,6 +18,8 @@ interface StepView<S extends StepId> {
   body: MessageKey;
   /** Instead of `body` for earbuds without silicone tips. */
   noTips?: MessageKey;
+  /** Instead of `body` for an AirPods Max, which has no case and is one piece. */
+  headset?: MessageKey;
   /** Name of the test in the list of what was tested. */
   test: MessageKey;
   sound?: SoundId;
@@ -55,6 +57,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   output: {
     title: "check.q.output",
     body: "check.q.outputBody",
+    headset: "check.q.outputBody.headset",
     test: "check.t.output",
     sound: "ping",
     options: { yes: "check.a.outputYes", no: "check.a.outputNo" },
@@ -76,6 +79,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   balance: {
     title: "check.q.balance",
     body: "check.q.balanceBody",
+    headset: "check.q.balanceBody.headset",
     test: "check.t.balance",
     sound: "steady",
     options: { left: "check.a.louderLeft", same: "check.a.even", right: "check.a.louderRight" },
@@ -83,6 +87,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   swap: {
     title: "check.q.swap",
     body: "check.q.swapBody",
+    headset: "check.q.swapHeadsetBody",
     test: "check.t.swap",
     sound: "steady",
     options: { left: "check.a.louderLeftEar", same: "check.a.even", right: "check.a.louderRightEar" },
@@ -131,6 +136,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   noise: {
     title: "check.q.noise",
     body: "check.q.noiseBody",
+    headset: "check.q.noiseBody.headset",
     test: "check.t.noise",
     options: SIDES,
   },
@@ -175,6 +181,7 @@ export const STEP_VIEW: { [S in StepId]: StepView<S> } = {
   "pair-again": {
     title: "check.q.pairAgain",
     body: "check.q.pairAgainBody",
+    headset: "check.q.pairAgainBody.headset",
     test: "check.t.pairAgain",
     dropsLink: true,
     options: HELPED,

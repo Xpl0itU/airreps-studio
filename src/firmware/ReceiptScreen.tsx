@@ -103,7 +103,7 @@ function SidesRow({ session }: { session: Session }) {
         ) : match === true ? (
           <>
             <Check size={18} aria-hidden className="text-ok" />
-            <span className="sr-only">{t("fw.receipt.sidesYes")}</span>
+            {t("fw.receipt.sidesYes")}
           </>
         ) : match === false ? (
           <span className="text-warn">{t("fw.receipt.sidesNo")}</span>

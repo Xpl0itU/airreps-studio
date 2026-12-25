@@ -130,7 +130,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
           tone="warn"
           icon={BatteryLow}
           title={t("home.attention.lowBattery")}
-          body={new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(
+          body={new Intl.ListFormat(locale, { type: "conjunction", style: "narrow" }).format(
             low.map((p) => t("home.attention.lowPart", { part: t(p.labelKey), value: p.value ?? 0 })),
           )}
           onDismiss={putAway}

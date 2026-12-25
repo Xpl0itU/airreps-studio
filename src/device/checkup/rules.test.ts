@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { EN } from "../../i18n/en";
 import {
   answersFor,
   evaluate,
@@ -12,6 +13,7 @@ import {
   type Problem,
   type StepId,
 } from "./rules";
+import { STEP_VIEW } from "./steps";
 
 /** A pair that told everything, and everything is as it should be. */
 const FINE: Facts = {
@@ -346,6 +348,10 @@ describe("headphones", () => {
       walk([]);
       for (const step of ["partner-case", "partner-charge", "wake", "seal", "charge", "contacts", "clean", "taps"] as const) {
         expect(seen.has(step), `${problem}: ${step}`).toBe(false);
+      }
+      for (const step of seen) {
+        const { headset, noTips, body } = STEP_VIEW[step];
+        expect(EN[headset ?? noTips ?? body], step).not.toMatch(/both earbuds|your ears|the case/);
       }
     }
     expect(answersFor("drops", headset)).toEqual(["both", "pauses", "quieter"]);

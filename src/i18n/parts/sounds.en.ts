@@ -46,7 +46,7 @@ export const SOUNDS_EN = {
   "sounds.check.why.layout":
     "The memory of these earbuds is arranged differently from what Studio expects, so a result would not be reliable.",
   "sounds.check.why.sides":
-    "Both earbuds say they are on the same side. One may have answered for the other, so the result is not reliable. Take both out of the case and check again. If you see this again, send us the result.",
+    "Both earbuds say “left”, or both say “right”. One may have answered for the other, so the result is not reliable. Take both out of the case and check again. If you see this again, send us the result.",
   "sounds.check.why.update":
     "The earbuds also have a note about an update that is not finished, or Studio could not read that note. Until we know why, Studio leaves them as they are.",
   "sounds.check.why.updateOnly":
@@ -121,5 +121,5 @@ export const SOUNDS_EN = {
   "sounds.refuse.other":
     "These earbuds already have chimes, but not the ones Studio knows. Studio leaves them alone. Nothing was written.",
   "sounds.refuse.sides":
-    "Both earbuds report the same side, so Studio can’t tell them apart. Nothing was written.",
+    "Both earbuds say “left”, or both say “right”, so Studio can’t tell them apart. Nothing was written.",
 } as const;

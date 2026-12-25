@@ -149,7 +149,7 @@ export const CONNECT2_EN = {
     "An earlier try on this page ended before the earbuds answered. Bluefy has refused new ones since. It may help to load the page again.",
   "connect2.iosReload": "Load this page again and try once more.",
   "connect2.iosAllowBluefy":
-    "Check that Bluetooth is on. Then open the Settings app of your iPhone or iPad, choose Bluefy and allow Bluetooth.",
+    "Check that Bluetooth is on. Then open Settings → Apps → Bluefy on your iPhone or iPad and allow Bluetooth. Before iOS 18, Bluefy is directly in Settings.",
   "connect2.iosRestartBluefy": "Close Bluefy completely, open it again and come back to this page.",
 
   // The Bridge on a Mac

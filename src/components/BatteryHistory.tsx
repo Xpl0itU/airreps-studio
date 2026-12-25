@@ -5,6 +5,7 @@ import {
   appendBatteryPoint,
   chartStart,
   compareDrain,
+  drainRate,
   drainsAlike,
   estimateBudsDrain,
   estimateDrain,
@@ -93,7 +94,7 @@ export function useFormatDuration() {
 
 /** One-line drain summary for the hero meta row. */
 export function DrainSummary({ estimate }: { estimate: DrainEstimate }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const fmt = useFormatDuration();
   return (
     <span
@@ -101,14 +102,12 @@ export function DrainSummary({ estimate }: { estimate: DrainEstimate }) {
       title={t("battHist.estimateNote")}
     >
       {t("battHist.drainShort", {
-        rate: estimate.ratePerHour.toFixed(estimate.ratePerHour < 10 ? 1 : 0),
+        rate: drainRate(estimate.ratePerHour, locale),
         time: fmt(estimate.hoursLeft),
       })}
     </span>
   );
 }
-
-const rateText = (rate: number) => rate.toFixed(rate < 10 ? 1 : 0);
 
 /** Seven days of readings can't come back, so the button asks first. */
 function ClearHistory({ onClear }: { onClear: () => void }) {
@@ -148,7 +147,7 @@ function DrainText({
   comparison: DrainComparison | null;
   charging: boolean;
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const fmt = useFormatDuration();
   if (charging) return <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.charging")}</p>;
   if (!estimate) return <p className="text-[14px] leading-relaxed text-ink-2">{t("battHist.noEstimate")}</p>;
@@ -166,7 +165,7 @@ function DrainText({
           {sides.map(({ side, drain }) => (
             <li key={side}>
               {t(side === "l" ? "battHist.sideLeft" : "battHist.sideRight", {
-                rate: rateText(drain.ratePerHour),
+                rate: drainRate(drain.ratePerHour, locale),
                 time: fmt(drain.hoursLeft),
               })}
             </li>

@@ -1,5 +1,6 @@
 import type { DeviceView } from "../../deviceView";
 import type { I18nContextValue, MessageKey } from "../../i18n";
+import { drainRate } from "../../lib/batteryHistory";
 import type { Chipset } from "../../session";
 import { modelLabel } from "../modelLabel";
 import { cardFileName, shortSerial } from "../qcCardContent";
@@ -35,6 +36,7 @@ export function testedRows(
   { problem, facts, answers }: Case,
   changed: readonly Changed[],
   chipset: Chipset,
+  locale: string,
   t: Translate,
 ): TestedRow[] {
   const rows: TestedRow[] = [];
@@ -78,7 +80,7 @@ export function testedRows(
   }
   if (about("battery") && !facts.headset && chipset !== "bluetrum") {
     const { drain } = facts;
-    const rate = (n: number) => t("check.v.perHour", { rate: n.toFixed(n < 10 ? 1 : 0) });
+    const rate = (n: number) => t("check.v.perHour", { rate: drainRate(n, locale) });
     read(
       "check.t.drain",
       drain && t("check.v.sides", { left: rate(drain.left), right: rate(drain.right) }),
@@ -151,7 +153,7 @@ export function sellerCard(
     facts,
     kind: t(KIND_LABEL[result.verdict.kind]),
     title: findingText(result.verdict, checked.facts, t).title,
-    tested: testedRows(checked, changed, view.chipset, t).map((row) => ({
+    tested: testedRows(checked, changed, view.chipset, opts.locale, t).map((row) => ({
       ...row,
       from: t(row.source === "answer" ? "check.source.owner" : SOURCE_LABEL[row.source]),
     })),
