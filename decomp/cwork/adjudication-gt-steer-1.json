@@ -1,0 +1,2446 @@
+{
+ "adjudications": {
+  "0x081fca18": {
+   "address": "0x081fca18",
+   "symbol": "fn_081fca18",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x081fca28": {
+     "regs": [
+      "0x30000100",
+      "0x1",
+      "0x20",
+      "0x3000010c"
+     ],
+     "case": 10503
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)"
+  },
+  "0x08212bc8": {
+   "address": "0x08212bc8",
+   "symbol": "fn_08212bc8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08212be2",
+    "0x08212c06"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/12 basic blocks unexercised after FQ steering"
+  },
+  "0x08216ed6": {
+   "address": "0x08216ed6",
+   "symbol": "fn_08216ed6",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08216ee2": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10279
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)"
+  },
+  "0x08222d9c": {
+   "address": "0x08222d9c",
+   "symbol": "fn_08222d9c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x08222daa"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised after FQ steering"
+  },
+  "0x08223044": {
+   "address": "0x08223044",
+   "symbol": "fn_08223044",
+   "extended_verdict": "PASS",
+   "extended_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08223050": {
+     "regs": [
+      "0x5",
+      "0xc",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10117
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)"
+  },
+  "0x0822dc44": {
+   "address": "0x0822dc44",
+   "symbol": "fn_0822dc44",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 73,
+   "blocks_covered": 20,
+   "blocks_uncovered": [
+    "0x0822dc86",
+    "0x0822dc90",
+    "0x0822dc94",
+    "0x0822dc9a",
+    "0x0822dc9e",
+    "0x0822dcc4",
+    "0x0822dcea",
+    "0x0822dcf8",
+    "0x0822dd16",
+    "0x0822dd1a",
+    "0x0822dd28",
+    "0x0822dd3e",
+    "0x0822dd4c",
+    "0x0822dd9c",
+    "0x0822ddc2",
+    "0x0822ddd8",
+    "0x0822de0e",
+    "0x0822de18",
+    "0x0822de38",
+    "0x0822de42",
+    "0x0822de62",
+    "0x0822de8e",
+    "0x0822ded0",
+    "0x0822ded4",
+    "0x0822dee0",
+    "0x0822def8",
+    "0x0822df80",
+    "0x0822dfd4",
+    "0x0822dfe8",
+    "0x0822dff4",
+    "0x0822e016",
+    "0x0822e020",
+    "0x0822e036",
+    "0x0822e03a",
+    "0x0822e040",
+    "0x0822e04c",
+    "0x0822e06c",
+    "0x0822e078",
+    "0x0822e086",
+    "0x0822e08a",
+    "0x0822e096",
+    "0x0822e0a8",
+    "0x0822e0b4",
+    "0x0822e0ca",
+    "0x0822e0d8",
+    "0x0822e0fa",
+    "0x0822e104",
+    "0x0822e108",
+    "0x0822e116",
+    "0x0822e128",
+    "0x0822e134",
+    "0x0822e13c",
+    "0x0822e14a"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 53/73 basic blocks unexercised after FQ steering"
+  },
+  "0x08231520": {
+   "address": "0x08231520",
+   "symbol": "fn_08231520",
+   "extended_verdict": "PASS",
+   "extended_detail": "37 seeded input cases (91 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 42,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08231570",
+    "0x082315aa",
+    "0x082315b8",
+    "0x082315c4",
+    "0x082315d2",
+    "0x082315d8",
+    "0x0823163c",
+    "0x0823164c",
+    "0x08231658",
+    "0x08231662",
+    "0x0823166e",
+    "0x08231672",
+    "0x0823167c",
+    "0x0823167e",
+    "0x08231696",
+    "0x082316a2",
+    "0x082316b0",
+    "0x082316b2",
+    "0x082316c0",
+    "0x082316cc",
+    "0x082316dc",
+    "0x082316e6",
+    "0x082316f0",
+    "0x082316f8",
+    "0x0823170c",
+    "0x08231710",
+    "0x08231732",
+    "0x0823173c",
+    "0x08231748",
+    "0x08231754",
+    "0x0823175e",
+    "0x0823180a"
+   ],
+   "coverage_cases_completed": 17,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 32/42 basic blocks unexercised after FQ steering"
+  },
+  "0x0823fb5a": {
+   "address": "0x0823fb5a",
+   "symbol": "fn_0823fb5a",
+   "extended_verdict": "PASS",
+   "extended_detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+   "blocks_total": 16,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0823fb90",
+    "0x0823fb9c",
+    "0x0823fba2",
+    "0x0823fba8",
+    "0x0823fbaa",
+    "0x0823fbb0",
+    "0x0823fbb6",
+    "0x0823fbbe",
+    "0x0823fbc2"
+   ],
+   "coverage_cases_completed": 21,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 9/16 basic blocks unexercised after FQ steering"
+  },
+  "0x08240480": {
+   "address": "0x08240480",
+   "symbol": "fn_08240480",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x0824048a"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised after FQ steering"
+  },
+  "0x08281f12": {
+   "address": "0x08281f12",
+   "symbol": "fn_08281f12",
+   "extended_verdict": "PASS",
+   "extended_detail": "36 seeded input cases (92 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08281f4c"
+   ],
+   "coverage_cases_completed": 27,
+   "steered_blocks": {
+    "0x08281f40": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x08281f3c": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x08281f44": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/8 basic blocks unexercised after FQ steering"
+  },
+  "0x082aaca0": {
+   "address": "0x082aaca0",
+   "symbol": "fn_082aaca0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 45,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x082aad08",
+    "0x082aad12",
+    "0x082aad1e",
+    "0x082aad2a",
+    "0x082aad34",
+    "0x082aad3e",
+    "0x082aad48",
+    "0x082aad52",
+    "0x082aad5c",
+    "0x082aad66",
+    "0x082aad82",
+    "0x082aad8c",
+    "0x082aad96",
+    "0x082aad9e",
+    "0x082aada6",
+    "0x082aadaa",
+    "0x082aadb2",
+    "0x082aadc2",
+    "0x082aadda",
+    "0x082aadf2",
+    "0x082aae0a",
+    "0x082aae1a",
+    "0x082aae22",
+    "0x082aaeda",
+    "0x082aaee2",
+    "0x082aaef4",
+    "0x082aaf04",
+    "0x082aaf06",
+    "0x082aaf0c",
+    "0x082aaf0e",
+    "0x082aaf14",
+    "0x082aaf1a",
+    "0x082aaf1e",
+    "0x082aaf3a",
+    "0x082aaf42"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 35/45 basic blocks unexercised after FQ steering"
+  },
+  "0x082c97d8": {
+   "address": "0x082c97d8",
+   "symbol": "fn_082c97d8",
+   "extended_verdict": "PASS",
+   "extended_detail": "125 seeded input cases (3 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 125 case(s) (not gated, see model note)",
+   "blocks_total": 38,
+   "blocks_covered": 19,
+   "blocks_uncovered": [
+    "0x082c9826",
+    "0x082c985a",
+    "0x082c985c",
+    "0x082c985e",
+    "0x082c9862",
+    "0x082c986c",
+    "0x082c9870",
+    "0x082c9886",
+    "0x082c9898",
+    "0x082c98b2",
+    "0x082c98ba",
+    "0x082c98c4",
+    "0x082c98ce",
+    "0x082c9900",
+    "0x082c990c",
+    "0x082c99b8",
+    "0x082c99bc",
+    "0x082c99ec",
+    "0x082c99f6"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082c998e": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c997a": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 19/38 basic blocks unexercised after FQ steering"
+  },
+  "0x082cce0c": {
+   "address": "0x082cce0c",
+   "symbol": "fn_082cce0c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 108,
+   "blocks_covered": 43,
+   "blocks_uncovered": [
+    "0x082cce24",
+    "0x082cce54",
+    "0x082cce58",
+    "0x082cce6e",
+    "0x082cce9e",
+    "0x082cceb0",
+    "0x082cceb6",
+    "0x082ccee4",
+    "0x082ccee8",
+    "0x082ccefa",
+    "0x082ccf16",
+    "0x082ccf1c",
+    "0x082ccf6e",
+    "0x082ccf9a",
+    "0x082ccfdc",
+    "0x082ccfea",
+    "0x082cd000",
+    "0x082cd006",
+    "0x082cd00c",
+    "0x082cd00e",
+    "0x082cd014",
+    "0x082cd016",
+    "0x082cd01c",
+    "0x082cd02c",
+    "0x082cd042",
+    "0x082cd044",
+    "0x082cd04a",
+    "0x082cd050",
+    "0x082cd052",
+    "0x082cd058",
+    "0x082cd05a",
+    "0x082cd060",
+    "0x082cd066",
+    "0x082cd070",
+    "0x082cd078",
+    "0x082cd084",
+    "0x082cd08a",
+    "0x082cd092",
+    "0x082cd09a",
+    "0x082cd0a0",
+    "0x082cd0aa",
+    "0x082cd0e0",
+    "0x082cd0e6",
+    "0x082cd0fc",
+    "0x082cd106",
+    "0x082cd10c",
+    "0x082cd11e",
+    "0x082cd124",
+    "0x082cd128",
+    "0x082cd12e",
+    "0x082cd13e",
+    "0x082cd18c",
+    "0x082cd1a2",
+    "0x082cd1b2",
+    "0x082cd1ec",
+    "0x082cd21e",
+    "0x082cd224",
+    "0x082cd2a6",
+    "0x082cd2cc",
+    "0x082cd2ce",
+    "0x082cd2d6",
+    "0x082cd2d8",
+    "0x082cd2f0",
+    "0x082cd2f6",
+    "0x082cd2fc"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082cd24a": {
+     "regs": [
+      "0x5",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10111
+    },
+    "0x082cd25a": {
+     "regs": [
+      "0x5",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10111
+    },
+    "0x082cd140": {
+     "regs": [
+      "0x5",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10111
+    },
+    "0x082cd31c": {
+     "regs": [
+      "0x7",
+      "0x7",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10139
+    },
+    "0x082cd32c": {
+     "regs": [
+      "0x7",
+      "0x7",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10139
+    },
+    "0x082cd204": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd208": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd01e": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd022": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd1c2": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd1e4": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd1f8": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd1fa": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082cd266": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10928
+    },
+    "0x082cd29c": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10928
+    },
+    "0x082cd2b2": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10928
+    },
+    "0x082cd2b6": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10928
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 65/108 basic blocks unexercised after FQ steering"
+  },
+  "0x082df0b4": {
+   "address": "0x082df0b4",
+   "symbol": "fn_082df0b4",
+   "extended_verdict": "PASS",
+   "extended_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 126,
+   "steered_blocks": {
+    "0x082df0de": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x20",
+      "0x3000010c"
+     ],
+     "case": 10287
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)"
+  },
+  "0x082e241c": {
+   "address": "0x082e241c",
+   "symbol": "fn_082e241c",
+   "extended_verdict": "PASS",
+   "extended_detail": "89 seeded input cases (39 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 89 case(s) (not gated, see model note)",
+   "blocks_total": 18,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x082e246a",
+    "0x082e2492",
+    "0x082e2494",
+    "0x082e24b2",
+    "0x082e24d0"
+   ],
+   "coverage_cases_completed": 52,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 5/18 basic blocks unexercised after FQ steering"
+  },
+  "0x0822345c": {
+   "address": "0x0822345c",
+   "symbol": "fn_0822345c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 56,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x08223478",
+    "0x082234e2",
+    "0x08223508",
+    "0x08223522",
+    "0x08223528",
+    "0x08223534",
+    "0x08223540",
+    "0x08223546",
+    "0x08223552",
+    "0x0822356e",
+    "0x08223574",
+    "0x0822357c",
+    "0x082235d2",
+    "0x082235ec",
+    "0x082235f2",
+    "0x082235fc",
+    "0x08223602",
+    "0x0822360c",
+    "0x08223632",
+    "0x082237a4",
+    "0x082237aa",
+    "0x082237d4",
+    "0x082237dc",
+    "0x082237f0",
+    "0x082237f8",
+    "0x08223802",
+    "0x08223814",
+    "0x0822381c",
+    "0x08223830",
+    "0x08223844",
+    "0x08223858",
+    "0x0822386c",
+    "0x08223880",
+    "0x08223894",
+    "0x082238a8",
+    "0x082238bc",
+    "0x082238d0",
+    "0x082238e4",
+    "0x08223900",
+    "0x0822390a"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x08223502": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10037
+    },
+    "0x082234dc": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10037
+    },
+    "0x0822349c": {
+     "regs": [
+      "0x6",
+      "0x7",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10127
+    },
+    "0x0822349e": {
+     "regs": [
+      "0x6",
+      "0x7",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10127
+    },
+    "0x082234d8": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0xc",
+      "0x3000010c"
+     ],
+     "case": 10537
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 40/56 basic blocks unexercised after FQ steering"
+  },
+  "0x08245fc4": {
+   "address": "0x08245fc4",
+   "symbol": "fn_08245fc4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 63,
+   "blocks_covered": 30,
+   "blocks_uncovered": [
+    "0x0824600e",
+    "0x0824606a",
+    "0x08246080",
+    "0x082460a2",
+    "0x082460ac",
+    "0x082460ba",
+    "0x082460cc",
+    "0x08246138",
+    "0x0824615c",
+    "0x0824616a",
+    "0x08246172",
+    "0x08246178",
+    "0x08246194",
+    "0x082461a4",
+    "0x082461b4",
+    "0x082461c2",
+    "0x082461ca",
+    "0x082461d2",
+    "0x082461ee",
+    "0x082461fa",
+    "0x08246202",
+    "0x08246208",
+    "0x08246222",
+    "0x08246232",
+    "0x08246242",
+    "0x082462c2",
+    "0x082462d0",
+    "0x082462da",
+    "0x082462ea",
+    "0x082462f4",
+    "0x08246304",
+    "0x0824630c",
+    "0x0824631e"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08246300": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x08246084": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824618a": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824608c": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824621a": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824601c": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824611e": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824619e": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x08246022": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824622c": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x082461ae": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x08246130": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824603a": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x0824623c": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x08246140": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x08246048": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x082462e2": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x082461e4": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x082462e6": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    },
+    "0x082462fc": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 33/63 basic blocks unexercised after FQ steering"
+  },
+  "0x08290b14": {
+   "address": "0x08290b14",
+   "symbol": "fn_08290b14",
+   "extended_verdict": "PASS",
+   "extended_detail": "126 seeded input cases (2 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 126 case(s) (not gated, see model note)",
+   "blocks_total": 45,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x08290b20",
+    "0x08290b3e",
+    "0x08290b54",
+    "0x08290b5c",
+    "0x08290b86",
+    "0x08290bbc",
+    "0x08290bc0",
+    "0x08290bca",
+    "0x08290bd0",
+    "0x08290bda",
+    "0x08290bde",
+    "0x08290bfc",
+    "0x08290c00",
+    "0x08290c0a",
+    "0x08290c0c",
+    "0x08290c0e",
+    "0x08290c18",
+    "0x08290c1e",
+    "0x08290c24",
+    "0x08290c2a",
+    "0x08290c30",
+    "0x08290c54",
+    "0x08290c56",
+    "0x08290c60",
+    "0x08290c64",
+    "0x08290c98",
+    "0x08290c9c",
+    "0x08290cae",
+    "0x08290cb4",
+    "0x08290cc0",
+    "0x08290cc4",
+    "0x08290cd0",
+    "0x08290cdc",
+    "0x08290ce6",
+    "0x08290cf6",
+    "0x08290cfa",
+    "0x08290cfe",
+    "0x08290d44",
+    "0x08290d5a",
+    "0x08290d66",
+    "0x08290d6e",
+    "0x08290d72",
+    "0x08290d7c"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 43/45 basic blocks unexercised after FQ steering"
+  },
+  "0x0829acc0": {
+   "address": "0x0829acc0",
+   "symbol": "fn_0829acc0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 101 case(s) (not gated, see model note)",
+   "blocks_total": 25,
+   "blocks_covered": 24,
+   "blocks_uncovered": [
+    "0x0829ae9c"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/25 basic blocks unexercised after FQ steering"
+  },
+  "0x082c50b0": {
+   "address": "0x082c50b0",
+   "symbol": "fn_082c50b0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 31,
+   "blocks_covered": 20,
+   "blocks_uncovered": [
+    "0x082c50f8",
+    "0x082c5122",
+    "0x082c5140",
+    "0x082c5144",
+    "0x082c5164",
+    "0x082c5178",
+    "0x082c5204",
+    "0x082c5282",
+    "0x082c5296",
+    "0x082c52ac",
+    "0x082c52c0"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082c5238": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c524a": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c511e": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 11/31 basic blocks unexercised after FQ steering"
+  },
+  "0x08305ffe": {
+   "address": "0x08305ffe",
+   "symbol": "fn_08305ffe",
+   "extended_verdict": "PASS",
+   "extended_detail": "41 seeded input cases (87 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 41 case(s) (not gated, see model note)",
+   "blocks_total": 9,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x08306012",
+    "0x0830601e",
+    "0x08306028",
+    "0x0830603c"
+   ],
+   "coverage_cases_completed": 24,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/9 basic blocks unexercised after FQ steering"
+  },
+  "0x0834e8bc": {
+   "address": "0x0834e8bc",
+   "symbol": "fn_0834e8bc",
+   "extended_verdict": "PASS",
+   "extended_detail": "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)",
+   "blocks_total": 53,
+   "blocks_covered": 46,
+   "blocks_uncovered": [
+    "0x0834e978",
+    "0x0834e9cc",
+    "0x0834e9d8",
+    "0x0834ea48",
+    "0x0834ea98",
+    "0x0834eaa6",
+    "0x0834eab2"
+   ],
+   "coverage_cases_completed": 54,
+   "steered_blocks": {
+    "0x0834e9c6": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x0834e94a": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x2",
+      "0x3000010c"
+     ],
+     "case": 10278
+    },
+    "0x0834e950": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x2",
+      "0x3000010c"
+     ],
+     "case": 10278
+    },
+    "0x0834ea54": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10408
+    },
+    "0x0834e924": {
+     "regs": [
+      "0x30000100",
+      "0x6",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10553
+    },
+    "0x0834e928": {
+     "regs": [
+      "0x30000100",
+      "0x6",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10553
+    },
+    "0x0834e910": {
+     "regs": [
+      "0x30000100",
+      "0x6",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10553
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 7/53 basic blocks unexercised after FQ steering"
+  },
+  "0x08358138": {
+   "address": "0x08358138",
+   "symbol": "fn_08358138",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 18,
+   "blocks_covered": 17,
+   "blocks_uncovered": [
+    "0x083581a2"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x08358168": {
+     "regs": [
+      "0x4",
+      "0x8",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10104
+    },
+    "0x083581e8": {
+     "regs": [
+      "0x7",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10138
+    },
+    "0x08358170": {
+     "regs": [
+      "0x10",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10170
+    },
+    "0x0835820a": {
+     "regs": [
+      "0x10",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10172
+    },
+    "0x083581fa": {
+     "regs": [
+      "0x30000100",
+      "0xc",
+      "0x30000108",
+      "0xc"
+     ],
+     "case": 10741
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/18 basic blocks unexercised after FQ steering"
+  },
+  "0x0835f854": {
+   "address": "0x0835f854",
+   "symbol": "fn_0835f854",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 23,
+   "blocks_covered": 17,
+   "blocks_uncovered": [
+    "0x0835f8cc",
+    "0x0835f8e2",
+    "0x0835f8ea",
+    "0x0835f8f0",
+    "0x0835f900",
+    "0x0835f94c"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x0835f8ca": {
+     "regs": [
+      "0x7",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10143
+    },
+    "0x0835f8ce": {
+     "regs": [
+      "0x7",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10143
+    },
+    "0x0835f8b2": {
+     "regs": [
+      "0x7",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10143
+    },
+    "0x0835f8b6": {
+     "regs": [
+      "0x7",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10143
+    },
+    "0x0835f8dc": {
+     "regs": [
+      "0x7",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10143
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 6/23 basic blocks unexercised after FQ steering"
+  },
+  "0x081d4440": {
+   "address": "0x081d4440",
+   "symbol": "fn_081d4440",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 13,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x081d4470"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/13 basic blocks unexercised after FQ steering"
+  },
+  "0x081f3318": {
+   "address": "0x081f3318",
+   "symbol": "fn_081f3318",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 100,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x081f334c",
+    "0x081f3390",
+    "0x081f3398",
+    "0x081f33a2",
+    "0x081f33ac",
+    "0x081f33b6",
+    "0x081f33c0",
+    "0x081f33ca",
+    "0x081f33d4",
+    "0x081f33ec",
+    "0x081f344c",
+    "0x081f3454",
+    "0x081f345a",
+    "0x081f345e",
+    "0x081f346a",
+    "0x081f3482",
+    "0x081f348a",
+    "0x081f34a4",
+    "0x081f34ba",
+    "0x081f34d4",
+    "0x081f351c",
+    "0x081f3536",
+    "0x081f353e",
+    "0x081f3558",
+    "0x081f35ba",
+    "0x081f35dc",
+    "0x081f35e0",
+    "0x081f35e8",
+    "0x081f35ea",
+    "0x081f35ee",
+    "0x081f35fc",
+    "0x081f3606",
+    "0x081f360e",
+    "0x081f3616",
+    "0x081f3618",
+    "0x081f3634",
+    "0x081f3656",
+    "0x081f3662",
+    "0x081f3668",
+    "0x081f366e",
+    "0x081f3676",
+    "0x081f367c",
+    "0x081f3686",
+    "0x081f368c",
+    "0x081f36a2",
+    "0x081f36a8",
+    "0x081f36b2",
+    "0x081f36ba",
+    "0x081f36c2",
+    "0x081f36ca",
+    "0x081f36ce",
+    "0x081f36d6",
+    "0x081f36de",
+    "0x081f36ea",
+    "0x081f36fe",
+    "0x081f3732",
+    "0x081f373c",
+    "0x081f3744",
+    "0x081f3752",
+    "0x081f375c",
+    "0x081f3762",
+    "0x081f3782",
+    "0x081f3792",
+    "0x081f379c",
+    "0x081f37ca",
+    "0x081f37d4",
+    "0x081f37dc",
+    "0x081f37e0",
+    "0x081f37ee",
+    "0x081f37fe",
+    "0x081f3804",
+    "0x081f3824",
+    "0x081f3826",
+    "0x081f3836",
+    "0x081f383c",
+    "0x081f3852",
+    "0x081f3858",
+    "0x081f385c",
+    "0x081f385e",
+    "0x081f3864",
+    "0x081f387e",
+    "0x081f3898",
+    "0x081f38bc",
+    "0x081f38ca",
+    "0x081f38ec",
+    "0x081f38f0",
+    "0x081f38f8",
+    "0x081f3906",
+    "0x081f394c",
+    "0x081f3976",
+    "0x081f397c",
+    "0x081f3988",
+    "0x081f3996",
+    "0x081f39ac",
+    "0x081f39b2"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x081f3340": {
+     "regs": [
+      "0x1",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10063
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 95/100 basic blocks unexercised after FQ steering"
+  },
+  "0x08209f6c": {
+   "address": "0x08209f6c",
+   "symbol": "fn_08209f6c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08209f94",
+    "0x08209f9a"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08209fa4": {
+     "regs": [
+      "0x4",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10004
+    },
+    "0x08209f82": {
+     "regs": [
+      "0x4",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10004
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/6 basic blocks unexercised after FQ steering"
+  },
+  "0x082369dc": {
+   "address": "0x082369dc",
+   "symbol": "fn_082369dc",
+   "extended_verdict": "PASS",
+   "extended_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x082369e4"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised after FQ steering"
+  },
+  "0x0825479c": {
+   "address": "0x0825479c",
+   "symbol": "fn_0825479c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 4,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x082547a6",
+    "0x082547b2"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/4 basic blocks unexercised after FQ steering"
+  },
+  "0x0827512c": {
+   "address": "0x0827512c",
+   "symbol": "fn_0827512c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x082751a8",
+    "0x082751b2"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x082751a0": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10365
+    },
+    "0x082751ba": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10365
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/11 basic blocks unexercised after FQ steering"
+  },
+  "0x082a8878": {
+   "address": "0x082a8878",
+   "symbol": "fn_082a8878",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 38,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x082a8906",
+    "0x082a890c",
+    "0x082a8912",
+    "0x082a891c",
+    "0x082a8924",
+    "0x082a8934",
+    "0x082a8946",
+    "0x082a894c",
+    "0x082a8950",
+    "0x082a895c",
+    "0x082a8966",
+    "0x082a89ac",
+    "0x082a89b4",
+    "0x082a89fe",
+    "0x082a8a06",
+    "0x082a8a0e",
+    "0x082a8a1e",
+    "0x082a8a20",
+    "0x082a8a2a",
+    "0x082a8a36",
+    "0x082a8a42",
+    "0x082a8a54",
+    "0x082a8a68",
+    "0x082a8a6c",
+    "0x082a8a70",
+    "0x082a8a74"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 26/38 basic blocks unexercised after FQ steering"
+  },
+  "0x082bf62c": {
+   "address": "0x082bf62c",
+   "symbol": "fn_082bf62c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 42,
+   "blocks_covered": 26,
+   "blocks_uncovered": [
+    "0x082bf684",
+    "0x082bf6be",
+    "0x082bf6e4",
+    "0x082bf6e8",
+    "0x082bf722",
+    "0x082bf750",
+    "0x082bf766",
+    "0x082bf79c",
+    "0x082bf7b4",
+    "0x082bf7c4",
+    "0x082bf7da",
+    "0x082bf832",
+    "0x082bf886",
+    "0x082bf8d2",
+    "0x082bf8dc",
+    "0x082bf8e4"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082bf894": {
+     "regs": [
+      "0x7",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10136
+    },
+    "0x082bf84c": {
+     "regs": [
+      "0x7",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10136
+    },
+    "0x082bf85e": {
+     "regs": [
+      "0x7",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10136
+    },
+    "0x082bf808": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082bf816": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082bf7fe": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 16/42 basic blocks unexercised after FQ steering"
+  },
+  "0x082d7214": {
+   "address": "0x082d7214",
+   "symbol": "fn_082d7214",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 25,
+   "blocks_covered": 22,
+   "blocks_uncovered": [
+    "0x082d731c",
+    "0x082d7386",
+    "0x082d73da"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/25 basic blocks unexercised after FQ steering"
+  },
+  "0x082dc8e0": {
+   "address": "0x082dc8e0",
+   "symbol": "fn_082dc8e0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 57,
+   "blocks_covered": 36,
+   "blocks_uncovered": [
+    "0x082dc92e",
+    "0x082dc98c",
+    "0x082dc9a6",
+    "0x082dc9e6",
+    "0x082dc9ec",
+    "0x082dca30",
+    "0x082dca4a",
+    "0x082dca72",
+    "0x082dcab4",
+    "0x082dcabe",
+    "0x082dcafc",
+    "0x082dcb06",
+    "0x082dcb0c",
+    "0x082dcb12",
+    "0x082dcb1a",
+    "0x082dcb2e",
+    "0x082dcc02",
+    "0x082dcc40",
+    "0x082dcc84",
+    "0x082dccaa",
+    "0x082dccf2"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x082dcd00": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10031
+    },
+    "0x082dccda": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10031
+    },
+    "0x082dccf8": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10031
+    },
+    "0x082dcb2a": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dc92c": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dca32": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dcb3c": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dc93e": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dca56": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dc95a": {
+     "regs": [
+      "0x20",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10180
+    },
+    "0x082dcbe4": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x10"
+     ],
+     "case": 10370
+    },
+    "0x082dcbec": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x10"
+     ],
+     "case": 10370
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 21/57 basic blocks unexercised after FQ steering"
+  },
+  "0x082e5fe8": {
+   "address": "0x082e5fe8",
+   "symbol": "fn_082e5fe8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x082e6034"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised after FQ steering"
+  },
+  "0x0833b8d0": {
+   "address": "0x0833b8d0",
+   "symbol": "fn_0833b8d0",
+   "extended_verdict": "PASS",
+   "extended_detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 11,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x0833b910"
+   ],
+   "coverage_cases_completed": 16,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/11 basic blocks unexercised after FQ steering"
+  },
+  "0x0833f590": {
+   "address": "0x0833f590",
+   "symbol": "fn_0833f590",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note); s0 (AAPCS float return register) compared bit-exact (Task FQ FP observation for FP_HARD-declared records)",
+   "blocks_total": 16,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0833f5d8",
+    "0x0833f5e6",
+    "0x0833f5ec",
+    "0x0833f608",
+    "0x0833f816",
+    "0x0833f81a",
+    "0x0833f838",
+    "0x0833f862"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/16 basic blocks unexercised after FQ steering"
+  },
+  "0x08346a0c": {
+   "address": "0x08346a0c",
+   "symbol": "fn_08346a0c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08346a4c"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08346a62": {
+     "regs": [
+      "0xc",
+      "0xc",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10165
+    },
+    "0x08346a46": {
+     "regs": [
+      "0xc",
+      "0xc",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10165
+    },
+    "0x08346a5c": {
+     "regs": [
+      "0xc",
+      "0xc",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10165
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised after FQ steering"
+  },
+  "0x083499f4": {
+   "address": "0x083499f4",
+   "symbol": "fn_083499f4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 92 case(s) (not gated, see model note)",
+   "blocks_total": 128,
+   "blocks_covered": 81,
+   "blocks_uncovered": [
+    "0x08349a3e",
+    "0x08349a46",
+    "0x08349a4e",
+    "0x08349adc",
+    "0x08349b6a",
+    "0x08349ba4",
+    "0x08349bb4",
+    "0x08349cc4",
+    "0x08349cca",
+    "0x08349d1e",
+    "0x08349d34",
+    "0x08349d76",
+    "0x08349d7e",
+    "0x08349f1e",
+    "0x08349f26",
+    "0x08349f3c",
+    "0x08349f48",
+    "0x08349f50",
+    "0x08349fde",
+    "0x0834a020",
+    "0x0834a03a",
+    "0x0834a05e",
+    "0x0834a064",
+    "0x0834a070",
+    "0x0834a07a",
+    "0x0834a086",
+    "0x0834a08e",
+    "0x0834a094",
+    "0x0834a0a2",
+    "0x0834a0b4",
+    "0x0834a14c",
+    "0x0834a170",
+    "0x0834a1a0",
+    "0x0834a1e4",
+    "0x0834a1f6",
+    "0x0834a202",
+    "0x0834a208",
+    "0x0834a240",
+    "0x0834a24e",
+    "0x0834a256",
+    "0x0834a25c",
+    "0x0834a26a",
+    "0x0834a286",
+    "0x0834a28c",
+    "0x0834a294",
+    "0x0834a29a",
+    "0x0834a2b4"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0834a13a": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10027
+    },
+    "0x0834a17e": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x0834a184": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x08349aa8": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x08349ac2": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x08349aca": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x08349ad0": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x0834a16c": {
+     "regs": [
+      "0x1",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10062
+    },
+    "0x08349c66": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x30000108",
+      "0x7"
+     ],
+     "case": 10355
+    },
+    "0x08349c6e": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x30000108",
+      "0x7"
+     ],
+     "case": 10355
+    },
+    "0x0834a18a": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a198": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a1a8": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a1b0": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a1c0": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a1d8": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x0834a1dc": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x30000108",
+      "0x1"
+     ],
+     "case": 10361
+    },
+    "0x08349d18": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10416
+    },
+    "0x08349eb2": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349f66": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349e7e": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349eec": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349f72": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349e74": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10444
+    },
+    "0x08349cb2": {
+     "regs": [
+      "0x10",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10464
+    },
+    "0x08349cbe": {
+     "regs": [
+      "0x10",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10464
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 47/128 basic blocks unexercised after FQ steering"
+  },
+  "0x08353340": {
+   "address": "0x08353340",
+   "symbol": "fn_08353340",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08353362",
+    "0x0835336c"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/6 basic blocks unexercised after FQ steering"
+  },
+  "0x08354e04": {
+   "address": "0x08354e04",
+   "symbol": "fn_08354e04",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 56,
+   "blocks_covered": 40,
+   "blocks_uncovered": [
+    "0x08354e86",
+    "0x08354f9c",
+    "0x08354f9e",
+    "0x08354fa0",
+    "0x08354fa4",
+    "0x08354faa",
+    "0x08354fac",
+    "0x08354fb2",
+    "0x08354fbc",
+    "0x08354fc4",
+    "0x08354fcc",
+    "0x08354ff0",
+    "0x08354ffa",
+    "0x0835500e",
+    "0x0835506e",
+    "0x083550ac"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08354e84": {
+     "regs": [
+      "0x1",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10066
+    },
+    "0x083550da": {
+     "regs": [
+      "0x1",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10066
+    },
+    "0x08354f86": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10200
+    },
+    "0x08354f94": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10200
+    },
+    "0x083550a4": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10200
+    },
+    "0x083550ce": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10200
+    },
+    "0x08354fd4": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10200
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 16/56 basic blocks unexercised after FQ steering"
+  },
+  "0x0835b218": {
+   "address": "0x0835b218",
+   "symbol": "fn_0835b218",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x0835b22e"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised after FQ steering"
+  },
+  "0x083615b0": {
+   "address": "0x083615b0",
+   "symbol": "fn_083615b0",
+   "extended_verdict": "PASS",
+   "extended_detail": "36 seeded input cases (92 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 36 case(s) (not gated, see model note)",
+   "blocks_total": 12,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x08361626"
+   ],
+   "coverage_cases_completed": 17,
+   "steered_blocks": {
+    "0x08361602": {
+     "regs": [
+      "0x20",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10184
+    },
+    "0x083615d6": {
+     "regs": [
+      "0x20",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10184
+    },
+    "0x083615fa": {
+     "regs": [
+      "0x20",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10184
+    },
+    "0x083615e2": {
+     "regs": [
+      "0x30000100",
+      "0xc",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10591
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/12 basic blocks unexercised after FQ steering"
+  }
+ }
+}

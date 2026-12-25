@@ -1,0 +1,4055 @@
+{
+ "adjudications": {
+  "0x08223064": {
+   "address": "0x08223064",
+   "symbol": "fn_08223064",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x08223070"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised after FQ steering"
+  },
+  "0x0822e720": {
+   "address": "0x0822e720",
+   "symbol": "fn_0822e720",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 65,
+   "blocks_covered": 22,
+   "blocks_uncovered": [
+    "0x0822e77c",
+    "0x0822e7aa",
+    "0x0822e7ee",
+    "0x0822e7f8",
+    "0x0822e806",
+    "0x0822e818",
+    "0x0822e81c",
+    "0x0822e824",
+    "0x0822e83c",
+    "0x0822e846",
+    "0x0822e850",
+    "0x0822e854",
+    "0x0822e858",
+    "0x0822e87a",
+    "0x0822e8a8",
+    "0x0822e8cc",
+    "0x0822e8da",
+    "0x0822e8e6",
+    "0x0822e902",
+    "0x0822e910",
+    "0x0822e928",
+    "0x0822e93e",
+    "0x0822e96e",
+    "0x0822e98c",
+    "0x0822e9ac",
+    "0x0822e9cc",
+    "0x0822e9ee",
+    "0x0822ea94",
+    "0x0822eac0",
+    "0x0822ead6",
+    "0x0822eaec",
+    "0x0822eb02",
+    "0x0822eb18",
+    "0x0822eb2e",
+    "0x0822eb44",
+    "0x0822eb5a",
+    "0x0822eb70",
+    "0x0822eb86",
+    "0x0822eb9c",
+    "0x0822ebb2",
+    "0x0822ebc6",
+    "0x0822ebdc",
+    "0x0822ec06"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x0822e998": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e89a": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e91c": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e978": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e932": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e9b8": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822ebf8": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822ea7c": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e94a": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e9d8": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e95a": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e85e": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e76c": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e86c": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822e8f6": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822ebfe": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 43/65 basic blocks unexercised after FQ steering"
+  },
+  "0x08234638": {
+   "address": "0x08234638",
+   "symbol": "fn_08234638",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 36,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x08234660",
+    "0x08234668",
+    "0x08234674",
+    "0x08234696",
+    "0x082346be",
+    "0x082346ca",
+    "0x082346e8",
+    "0x082346f6",
+    "0x082346fc",
+    "0x082346fe",
+    "0x08234704",
+    "0x08234724",
+    "0x08234728",
+    "0x08234742",
+    "0x08234748",
+    "0x0823474c",
+    "0x08234752",
+    "0x08234756",
+    "0x08234766",
+    "0x08234772",
+    "0x08234774",
+    "0x0823478c",
+    "0x08234792",
+    "0x082347b4",
+    "0x0823481a",
+    "0x0823481e",
+    "0x0823482e"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 27/36 basic blocks unexercised after FQ steering"
+  },
+  "0x0823fbfa": {
+   "address": "0x0823fbfa",
+   "symbol": "fn_0823fbfa",
+   "extended_verdict": "PASS",
+   "extended_detail": "56 seeded input cases (72 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 56 case(s) (not gated, see model note)",
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 45,
+   "steered_blocks": {
+    "0x0823fc1c": {
+     "regs": [
+      "0x3",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10084
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "confirmed C-semantic (FQ steering: directed cases covered the remaining blocks, all strict-compared equal)"
+  },
+  "0x08240530": {
+   "address": "0x08240530",
+   "symbol": "fn_08240530",
+   "extended_verdict": "PASS",
+   "extended_detail": "63 seeded input cases (65 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 63 case(s) (not gated, see model note)",
+   "blocks_total": 20,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08240576",
+    "0x0824057e",
+    "0x08240584",
+    "0x08240594",
+    "0x0824059e",
+    "0x082405a8",
+    "0x082405b2",
+    "0x082405bc",
+    "0x082405ca",
+    "0x0824061a"
+   ],
+   "coverage_cases_completed": 44,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 10/20 basic blocks unexercised after FQ steering"
+  },
+  "0x082561b4": {
+   "address": "0x082561b4",
+   "symbol": "fn_082561b4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 48,
+   "blocks_covered": 26,
+   "blocks_uncovered": [
+    "0x08256250",
+    "0x08256268",
+    "0x08256270",
+    "0x0825627e",
+    "0x08256298",
+    "0x082562c6",
+    "0x082562e8",
+    "0x082562fc",
+    "0x082562fe",
+    "0x08256306",
+    "0x0825630c",
+    "0x08256326",
+    "0x0825633c",
+    "0x08256348",
+    "0x08256358",
+    "0x08256364",
+    "0x0825636c",
+    "0x08256392",
+    "0x082563ba",
+    "0x082563d4",
+    "0x082563da",
+    "0x082563f6"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 22/48 basic blocks unexercised after FQ steering"
+  },
+  "0x082a8d54": {
+   "address": "0x082a8d54",
+   "symbol": "fn_082a8d54",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 55,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x082a8dac",
+    "0x082a8db2",
+    "0x082a8dc0",
+    "0x082a8dcc",
+    "0x082a8dd4",
+    "0x082a8ddc",
+    "0x082a8de4",
+    "0x082a8dea",
+    "0x082a8dee",
+    "0x082a8e02",
+    "0x082a8e16",
+    "0x082a8e1a",
+    "0x082a8e32",
+    "0x082a8e3e",
+    "0x082a8e44",
+    "0x082a8e54",
+    "0x082a8e62",
+    "0x082a8e70",
+    "0x082a8e7e",
+    "0x082a8e82",
+    "0x082a8e9a",
+    "0x082a8ea4",
+    "0x082a8eb6",
+    "0x082a8ec4",
+    "0x082a8ece",
+    "0x082a8ed8",
+    "0x082a8edc",
+    "0x082a8ee2",
+    "0x082a8ee8",
+    "0x082a8eea",
+    "0x082a8ef4",
+    "0x082a8efc",
+    "0x082a8f1a",
+    "0x082a8f1e",
+    "0x082a8f22",
+    "0x082a8f2e",
+    "0x082a8f3c",
+    "0x082a8f48",
+    "0x082a8f4a",
+    "0x082a8f56",
+    "0x082a8f58",
+    "0x082a8f5e",
+    "0x082a8f68",
+    "0x082a8f6a",
+    "0x082a8f6e",
+    "0x082a8f72"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 46/55 basic blocks unexercised after FQ steering"
+  },
+  "0x082c22d8": {
+   "address": "0x082c22d8",
+   "symbol": "fn_082c22d8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 46,
+   "blocks_covered": 27,
+   "blocks_uncovered": [
+    "0x082c231c",
+    "0x082c2342",
+    "0x082c2344",
+    "0x082c2348",
+    "0x082c2358",
+    "0x082c2396",
+    "0x082c239a",
+    "0x082c23ac",
+    "0x082c23b6",
+    "0x082c23c2",
+    "0x082c23d6",
+    "0x082c23e2",
+    "0x082c23ee",
+    "0x082c23f8",
+    "0x082c23fe",
+    "0x082c243a",
+    "0x082c246a",
+    "0x082c2476",
+    "0x082c24a2"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082c24b0": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c2448": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c245c": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c2460": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c2470": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 19/46 basic blocks unexercised after FQ steering"
+  },
+  "0x082d1942": {
+   "address": "0x082d1942",
+   "symbol": "fn_082d1942",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x082d1970"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/5 basic blocks unexercised after FQ steering"
+  },
+  "0x082df2e4": {
+   "address": "0x082df2e4",
+   "symbol": "fn_082df2e4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 25,
+   "blocks_covered": 17,
+   "blocks_uncovered": [
+    "0x082df32c",
+    "0x082df336",
+    "0x082df34e",
+    "0x082df378",
+    "0x082df3be",
+    "0x082df4f8",
+    "0x082df500",
+    "0x082df544"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 8/25 basic blocks unexercised after FQ steering"
+  },
+  "0x08303d38": {
+   "address": "0x08303d38",
+   "symbol": "fn_08303d38",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 29,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x08303d54",
+    "0x08303d5c",
+    "0x08303d70",
+    "0x08303d80",
+    "0x08303dac",
+    "0x08303db8",
+    "0x08303dc0",
+    "0x08303dca",
+    "0x08303e3a",
+    "0x08303e42",
+    "0x08303e5c",
+    "0x08303e8e",
+    "0x08303ea2",
+    "0x08303ee8",
+    "0x08303f50",
+    "0x08303f5e",
+    "0x08303fb4",
+    "0x08303fd8",
+    "0x08304050",
+    "0x083040b2",
+    "0x083040c0",
+    "0x083040c4",
+    "0x083040e4",
+    "0x083040fa",
+    "0x083040fe",
+    "0x0830410c",
+    "0x0830413a"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 27/29 basic blocks unexercised after FQ steering"
+  },
+  "0x0821643c": {
+   "address": "0x0821643c",
+   "symbol": "fn_0821643c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 48,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x08216498",
+    "0x0821649e",
+    "0x082164be",
+    "0x082164cc",
+    "0x082164d4",
+    "0x082164da",
+    "0x082164e2",
+    "0x082164ec",
+    "0x082164fc",
+    "0x08216502",
+    "0x0821651c",
+    "0x08216530",
+    "0x0821653e",
+    "0x08216560",
+    "0x08216562",
+    "0x0821656c",
+    "0x08216572",
+    "0x08216576",
+    "0x08216584",
+    "0x0821658a",
+    "0x08216594",
+    "0x082165ac",
+    "0x082165b2",
+    "0x082165bc",
+    "0x082165cc",
+    "0x082165d2",
+    "0x082165da",
+    "0x082165de",
+    "0x082165e2",
+    "0x0821660a",
+    "0x08216610",
+    "0x0821661c",
+    "0x08216622",
+    "0x08216634",
+    "0x08216646",
+    "0x08216656",
+    "0x0821665c",
+    "0x08216666",
+    "0x0821666a",
+    "0x0821666e",
+    "0x08216680",
+    "0x0821668c",
+    "0x08216690"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08216492": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10424
+    },
+    "0x0821645e": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10424
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 43/48 basic blocks unexercised after FQ steering"
+  },
+  "0x08222860": {
+   "address": "0x08222860",
+   "symbol": "fn_08222860",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 111,
+   "blocks_covered": 38,
+   "blocks_uncovered": [
+    "0x082228ba",
+    "0x082228c8",
+    "0x08222902",
+    "0x08222912",
+    "0x08222916",
+    "0x08222926",
+    "0x0822292a",
+    "0x08222930",
+    "0x08222934",
+    "0x08222938",
+    "0x0822293c",
+    "0x08222948",
+    "0x0822295a",
+    "0x08222964",
+    "0x08222984",
+    "0x08222988",
+    "0x08222994",
+    "0x0822299a",
+    "0x082229a8",
+    "0x082229b0",
+    "0x082229b6",
+    "0x082229be",
+    "0x082229ce",
+    "0x082229e8",
+    "0x082229f4",
+    "0x082229fe",
+    "0x08222a06",
+    "0x08222a12",
+    "0x08222a22",
+    "0x08222a2c",
+    "0x08222a32",
+    "0x08222a42",
+    "0x08222a60",
+    "0x08222a66",
+    "0x08222a6a",
+    "0x08222a76",
+    "0x08222a7e",
+    "0x08222a8a",
+    "0x08222a90",
+    "0x08222aa0",
+    "0x08222ab0",
+    "0x08222ab6",
+    "0x08222abe",
+    "0x08222acc",
+    "0x08222ad6",
+    "0x08222b3e",
+    "0x08222b4a",
+    "0x08222b62",
+    "0x08222b6a",
+    "0x08222b84",
+    "0x08222b8c",
+    "0x08222b96",
+    "0x08222b9a",
+    "0x08222b9e",
+    "0x08222ba2",
+    "0x08222bb6",
+    "0x08222bbc",
+    "0x08222bce",
+    "0x08222be8",
+    "0x08222bf0",
+    "0x08222bfc",
+    "0x08222c2a",
+    "0x08222c3c",
+    "0x08222c5c",
+    "0x08222c64",
+    "0x08222c6e",
+    "0x08222c78",
+    "0x08222c7e",
+    "0x08222c88",
+    "0x08222c92",
+    "0x08222ca4",
+    "0x08222cac",
+    "0x08222cb2"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082228f6": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10028
+    },
+    "0x082228fa": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10028
+    },
+    "0x082228fe": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10028
+    },
+    "0x08222c0c": {
+     "regs": [
+      "0x30000100",
+      "0x30000104",
+      "0x30000108",
+      "0x6"
+     ],
+     "case": 10042
+    },
+    "0x08222ae0": {
+     "regs": [
+      "0x2",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10073
+    },
+    "0x08222aee": {
+     "regs": [
+      "0x2",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10073
+    },
+    "0x08222978": {
+     "regs": [
+      "0x2",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10073
+    },
+    "0x08222be0": {
+     "regs": [
+      "0x2",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10073
+    },
+    "0x082229ec": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10272
+    },
+    "0x08222bc6": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10520
+    },
+    "0x08222bca": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10520
+    },
+    "0x08222bd4": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10520
+    },
+    "0x08222c14": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08222c1c": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08222c36": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08222c52": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x0822296c": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08222b30": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10656
+    },
+    "0x08222b38": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10656
+    },
+    "0x08222974": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10656
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 73/111 basic blocks unexercised after FQ steering"
+  },
+  "0x08222dc4": {
+   "address": "0x08222dc4",
+   "symbol": "fn_08222dc4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x08222dd2"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised after FQ steering"
+  },
+  "0x0829dc20": {
+   "address": "0x0829dc20",
+   "symbol": "fn_0829dc20",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 30,
+   "blocks_covered": 20,
+   "blocks_uncovered": [
+    "0x0829dc72",
+    "0x0829dc7c",
+    "0x0829dc80",
+    "0x0829dc90",
+    "0x0829dc94",
+    "0x0829dc9a",
+    "0x0829dc9e",
+    "0x0829dcc0",
+    "0x0829dcca",
+    "0x0829dcda"
+   ],
+   "coverage_cases_completed": 126,
+   "steered_blocks": {
+    "0x0829dc66": {
+     "regs": [
+      "0x2",
+      "0x0",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10072
+    },
+    "0x0829dcfe": {
+     "regs": [
+      "0x6",
+      "0x8",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10128
+    },
+    "0x0829dcce": {
+     "regs": [
+      "0xc",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10160
+    },
+    "0x0829dcb0": {
+     "regs": [
+      "0xc",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10160
+    },
+    "0x0829dcbc": {
+     "regs": [
+      "0xc",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10160
+    },
+    "0x0829dcd6": {
+     "regs": [
+      "0xc",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10160
+    },
+    "0x0829dc82": {
+     "regs": [
+      "0x3",
+      "0x0",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10915
+    },
+    "0x0829dcb8": {
+     "regs": [
+      "0x3",
+      "0x0",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10915
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 10/30 basic blocks unexercised after FQ steering"
+  },
+  "0x082c7f54": {
+   "address": "0x082c7f54",
+   "symbol": "fn_082c7f54",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 46,
+   "blocks_covered": 30,
+   "blocks_uncovered": [
+    "0x082c7fb0",
+    "0x082c7fca",
+    "0x082c7fe4",
+    "0x082c7fe8",
+    "0x082c8024",
+    "0x082c8030",
+    "0x082c804a",
+    "0x082c8078",
+    "0x082c8086",
+    "0x082c80b2",
+    "0x082c80b8",
+    "0x082c80cc",
+    "0x082c8112",
+    "0x082c8126",
+    "0x082c8196",
+    "0x082c81aa"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082c8152": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    },
+    "0x082c813c": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x0"
+     ],
+     "case": 10420
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 16/46 basic blocks unexercised after FQ steering"
+  },
+  "0x082d8dd0": {
+   "address": "0x082d8dd0",
+   "symbol": "fn_082d8dd0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 34,
+   "blocks_covered": 25,
+   "blocks_uncovered": [
+    "0x082d8e3c",
+    "0x082d8e44",
+    "0x082d8e60",
+    "0x082d8e62",
+    "0x082d8f00",
+    "0x082d8f26",
+    "0x082d8f3e",
+    "0x082d8f72",
+    "0x082d9002"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 9/34 basic blocks unexercised after FQ steering"
+  },
+  "0x082e3fd8": {
+   "address": "0x082e3fd8",
+   "symbol": "fn_082e3fd8",
+   "extended_verdict": "PASS",
+   "extended_detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x082e4002"
+   ],
+   "coverage_cases_completed": 16,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/7 basic blocks unexercised after FQ steering"
+  },
+  "0x08343578": {
+   "address": "0x08343578",
+   "symbol": "fn_08343578",
+   "extended_verdict": "PASS",
+   "extended_detail": "123 seeded input cases (5 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 123 case(s) (not gated, see model note)",
+   "blocks_total": 75,
+   "blocks_covered": 34,
+   "blocks_uncovered": [
+    "0x083435ea",
+    "0x083435f4",
+    "0x08343646",
+    "0x08343652",
+    "0x0834365a",
+    "0x0834369c",
+    "0x083436a8",
+    "0x083436ee",
+    "0x083436fa",
+    "0x08343714",
+    "0x0834373a",
+    "0x08343742",
+    "0x0834374c",
+    "0x08343798",
+    "0x083437a4",
+    "0x083437b2",
+    "0x083437c2",
+    "0x083437e8",
+    "0x083437f0",
+    "0x083437fa",
+    "0x08343808",
+    "0x08343818",
+    "0x0834383e",
+    "0x08343846",
+    "0x08343852",
+    "0x0834385a",
+    "0x0834389e",
+    "0x083438aa",
+    "0x083438b4",
+    "0x083438c4",
+    "0x083438ea",
+    "0x083438f2",
+    "0x083438fe",
+    "0x08343908",
+    "0x08343912",
+    "0x08343938",
+    "0x08343944",
+    "0x08343980",
+    "0x0834398c",
+    "0x083439a8",
+    "0x083439b4"
+   ],
+   "coverage_cases_completed": 122,
+   "steered_blocks": {
+    "0x0834392c": {
+     "regs": [
+      "0xc",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10009
+    },
+    "0x08343606": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x08343704": {
+     "regs": [
+      "0x4",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10102
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 41/75 basic blocks unexercised after FQ steering"
+  },
+  "0x08351104": {
+   "address": "0x08351104",
+   "symbol": "fn_08351104",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+   "blocks_total": 82,
+   "blocks_covered": 70,
+   "blocks_uncovered": [
+    "0x08351312",
+    "0x08351318",
+    "0x0835132e",
+    "0x08351398",
+    "0x08351460",
+    "0x08351464",
+    "0x0835149c",
+    "0x083514a4",
+    "0x083514a8",
+    "0x083514da",
+    "0x0835153e",
+    "0x08351548"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x0835138c": {
+     "regs": [
+      "0x30000100",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10022
+    },
+    "0x083512a6": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514bc": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514c4": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x08351448": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514d0": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x0835145c": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514e8": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514f8": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x083514fa": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    },
+    "0x08351524": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x0835152a": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x083514e4": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08351450": {
+     "regs": [
+      "0x0",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10059
+    },
+    "0x083513c8": {
+     "regs": [
+      "0xc",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10157
+    },
+    "0x08351288": {
+     "regs": [
+      "0x30000100",
+      "0x1",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10495
+    },
+    "0x0835129a": {
+     "regs": [
+      "0x30000100",
+      "0x1",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10495
+    },
+    "0x0835154a": {
+     "regs": [
+      "0x30000100",
+      "0x1",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10495
+    },
+    "0x0835151e": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08351520": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x5",
+      "0x3000010c"
+     ],
+     "case": 10521
+    },
+    "0x08351540": {
+     "regs": [
+      "0x30000100",
+      "0x10",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10601
+    },
+    "0x083511a2": {
+     "regs": [
+      "0x30000100",
+      "0x5",
+      "0x30000108",
+      "0xc"
+     ],
+     "case": 10693
+    },
+    "0x08351144": {
+     "regs": [
+      "0x0",
+      "0x10",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10933
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 12/82 basic blocks unexercised after FQ steering"
+  },
+  "0x08355d40": {
+   "address": "0x08355d40",
+   "symbol": "fn_08355d40",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 53,
+   "blocks_covered": 24,
+   "blocks_uncovered": [
+    "0x08355e9e",
+    "0x08355eaa",
+    "0x08355ebc",
+    "0x08355f28",
+    "0x08355f30",
+    "0x08355f40",
+    "0x08355f54",
+    "0x08355f62",
+    "0x08355f80",
+    "0x08355f8c",
+    "0x08355f92",
+    "0x08355f96",
+    "0x08355f9c",
+    "0x08355fa8",
+    "0x08355fb2",
+    "0x08355fc6",
+    "0x08355fcc",
+    "0x08355fd6",
+    "0x08355fdc",
+    "0x08355fe8",
+    "0x08355ff4",
+    "0x08355ff8",
+    "0x08356000",
+    "0x0835600a",
+    "0x0835601a",
+    "0x0835601c",
+    "0x08356020",
+    "0x08356024",
+    "0x08356026"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08355e2c": {
+     "regs": [
+      "0x0",
+      "0x1",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10049
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 29/53 basic blocks unexercised after FQ steering"
+  },
+  "0x08358614": {
+   "address": "0x08358614",
+   "symbol": "fn_08358614",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 39,
+   "blocks_covered": 25,
+   "blocks_uncovered": [
+    "0x08358766",
+    "0x08358770",
+    "0x08358784",
+    "0x0835878c",
+    "0x083587ca",
+    "0x083587d4",
+    "0x083587e2",
+    "0x08358804",
+    "0x0835880e",
+    "0x0835884e",
+    "0x08358854",
+    "0x0835885a",
+    "0x0835887c",
+    "0x083588d0"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0835872a": {
+     "regs": [
+      "0x20",
+      "0x5",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10185
+    },
+    "0x08358716": {
+     "regs": [
+      "0x20",
+      "0x5",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10185
+    },
+    "0x0835875e": {
+     "regs": [
+      "0x7",
+      "0x30000104",
+      "0x30000108",
+      "0x10"
+     ],
+     "case": 10430
+    },
+    "0x08358678": {
+     "regs": [
+      "0x30000100",
+      "0xc",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10589
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 14/39 basic blocks unexercised after FQ steering"
+  },
+  "0x0835caa8": {
+   "address": "0x0835caa8",
+   "symbol": "fn_0835caa8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 168,
+   "blocks_covered": 93,
+   "blocks_uncovered": [
+    "0x0835cad0",
+    "0x0835cae2",
+    "0x0835cb08",
+    "0x0835cb1c",
+    "0x0835cb6a",
+    "0x0835cb70",
+    "0x0835cbe8",
+    "0x0835cbf8",
+    "0x0835cc1c",
+    "0x0835cc32",
+    "0x0835cc3e",
+    "0x0835cc46",
+    "0x0835cc52",
+    "0x0835cc5e",
+    "0x0835cc66",
+    "0x0835cc88",
+    "0x0835cc9e",
+    "0x0835ccb4",
+    "0x0835ccd0",
+    "0x0835ccd6",
+    "0x0835ccda",
+    "0x0835cce0",
+    "0x0835ccfa",
+    "0x0835cd04",
+    "0x0835cd08",
+    "0x0835cd10",
+    "0x0835cd3a",
+    "0x0835cd40",
+    "0x0835cd46",
+    "0x0835cd4e",
+    "0x0835cd52",
+    "0x0835cd54",
+    "0x0835cd56",
+    "0x0835cd68",
+    "0x0835cd6c",
+    "0x0835cd7c",
+    "0x0835cd7e",
+    "0x0835cd8c",
+    "0x0835ce06",
+    "0x0835ce0e",
+    "0x0835ce32",
+    "0x0835ce38",
+    "0x0835ce3e",
+    "0x0835ce44",
+    "0x0835ce48",
+    "0x0835ce52",
+    "0x0835cee0",
+    "0x0835ceea",
+    "0x0835cef4",
+    "0x0835cf54",
+    "0x0835cf5c",
+    "0x0835cf64",
+    "0x0835cf7c",
+    "0x0835cf92",
+    "0x0835cfd6",
+    "0x0835d084",
+    "0x0835d08c",
+    "0x0835d090",
+    "0x0835d0cc",
+    "0x0835d13c",
+    "0x0835d142",
+    "0x0835d146",
+    "0x0835d1b4",
+    "0x0835d1ce",
+    "0x0835d1f2",
+    "0x0835d1f8",
+    "0x0835d1fc",
+    "0x0835d238",
+    "0x0835d276",
+    "0x0835d2a2",
+    "0x0835d2be",
+    "0x0835d390",
+    "0x0835d46a",
+    "0x0835d470",
+    "0x0835d4a0"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0835ce5c": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835ce64": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835ce6c": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835ce74": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835ce92": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835cec8": {
+     "regs": [
+      "0x30000100",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10015
+    },
+    "0x0835cefc": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x6",
+      "0x3000010c"
+     ],
+     "case": 10198
+    },
+    "0x0835cfe4": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x6",
+      "0x3000010c"
+     ],
+     "case": 10198
+    },
+    "0x0835cfee": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x6",
+      "0x3000010c"
+     ],
+     "case": 10198
+    },
+    "0x0835d408": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835d410": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835d45c": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835d462": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835d474": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835d49c": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x4"
+     ],
+     "case": 10400
+    },
+    "0x0835cf04": {
+     "regs": [
+      "0x20",
+      "0x30000104",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10471
+    },
+    "0x0835cf0a": {
+     "regs": [
+      "0x20",
+      "0x30000104",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10471
+    },
+    "0x0835cf32": {
+     "regs": [
+      "0x20",
+      "0x30000104",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10471
+    },
+    "0x0835cf4c": {
+     "regs": [
+      "0x20",
+      "0x30000104",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10471
+    },
+    "0x0835cfe0": {
+     "regs": [
+      "0x20",
+      "0x30000104",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10471
+    },
+    "0x0835d21c": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d228": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d242": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d248": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d268": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d27e": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d28c": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d296": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d0c0": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d2c6": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d0c8": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d0dc": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d2ea": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d2fe": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d304": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d31a": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d324": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d348": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d358": {
+     "regs": [
+      "0x30000100",
+      "0x4",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10677
+    },
+    "0x0835d014": {
+     "regs": [
+      "0x30000100",
+      "0x6",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10701
+    },
+    "0x0835d026": {
+     "regs": [
+      "0x30000100",
+      "0x6",
+      "0x30000108",
+      "0x5"
+     ],
+     "case": 10701
+    },
+    "0x0835d208": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    },
+    "0x0835d20a": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    },
+    "0x0835d130": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    },
+    "0x0835d138": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    },
+    "0x0835d38a": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    },
+    "0x0835d398": {
+     "regs": [
+      "0x0",
+      "0x4",
+      "0x0",
+      "0x0"
+     ],
+     "case": 10927
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 75/168 basic blocks unexercised after FQ steering"
+  },
+  "0x08360498": {
+   "address": "0x08360498",
+   "symbol": "fn_08360498",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 46,
+   "blocks_covered": 39,
+   "blocks_uncovered": [
+    "0x0836051e",
+    "0x083606cc",
+    "0x08360710",
+    "0x0836072e",
+    "0x083607ac",
+    "0x0836080a",
+    "0x0836088c"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x08360844": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x0836087c": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 7/46 basic blocks unexercised after FQ steering"
+  },
+  "0x083629b0": {
+   "address": "0x083629b0",
+   "symbol": "fn_083629b0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 98 case(s) (not gated, see model note)",
+   "blocks_total": 14,
+   "blocks_covered": 13,
+   "blocks_uncovered": [
+    "0x08362af0"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/14 basic blocks unexercised after FQ steering"
+  },
+  "0x081d7a14": {
+   "address": "0x081d7a14",
+   "symbol": "fn_081d7a14",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 175,
+   "blocks_covered": 93,
+   "blocks_uncovered": [
+    "0x081d7a48",
+    "0x081d7ade",
+    "0x081d7aec",
+    "0x081d7b04",
+    "0x081d7b42",
+    "0x081d7b58",
+    "0x081d7b60",
+    "0x081d7b66",
+    "0x081d7b6a",
+    "0x081d7b6e",
+    "0x081d7b72",
+    "0x081d7b7e",
+    "0x081d7b86",
+    "0x081d7b96",
+    "0x081d7c42",
+    "0x081d7c48",
+    "0x081d7c4c",
+    "0x081d7c52",
+    "0x081d7c5e",
+    "0x081d7c64",
+    "0x081d7c68",
+    "0x081d7c6e",
+    "0x081d7c7a",
+    "0x081d7c80",
+    "0x081d7c84",
+    "0x081d7c8a",
+    "0x081d7c96",
+    "0x081d7c9c",
+    "0x081d7ca0",
+    "0x081d7ca6",
+    "0x081d7cb2",
+    "0x081d7cb8",
+    "0x081d7cbc",
+    "0x081d7cc2",
+    "0x081d7cce",
+    "0x081d7cd4",
+    "0x081d7cd8",
+    "0x081d7cde",
+    "0x081d7d42",
+    "0x081d7d4e",
+    "0x081d7d58",
+    "0x081d7d6a",
+    "0x081d805e",
+    "0x081d8082",
+    "0x081d8086",
+    "0x081d808a",
+    "0x081d8090",
+    "0x081d8094",
+    "0x081d80b0",
+    "0x081d80d4",
+    "0x081d80d8",
+    "0x081d80de",
+    "0x081d80e2",
+    "0x081d80f4",
+    "0x081d80fa",
+    "0x081d80fe",
+    "0x081d8102",
+    "0x081d811a",
+    "0x081d811e",
+    "0x081d8122",
+    "0x081d8126",
+    "0x081d812c",
+    "0x081d8130",
+    "0x081d8136",
+    "0x081d814e",
+    "0x081d8172",
+    "0x081d8176",
+    "0x081d817c",
+    "0x081d8180",
+    "0x081d81ac",
+    "0x081d81d2",
+    "0x081d81d8",
+    "0x081d81de",
+    "0x081d81e4",
+    "0x081d81ea",
+    "0x081d81f0",
+    "0x081d82a4",
+    "0x081d82a8",
+    "0x081d82ac",
+    "0x081d82b0",
+    "0x081d82b4",
+    "0x081d82b8"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x081d7f52": {
+     "regs": [
+      "0x4",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10004
+    },
+    "0x081d7d8e": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10006
+    },
+    "0x081d7d98": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10006
+    },
+    "0x081d7da2": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10006
+    },
+    "0x081d7df2": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10006
+    },
+    "0x081d8200": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8202": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c2a": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c30": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c32": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8034": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c3a": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8040": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8054": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c56": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d805a": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8062": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c72": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d807a": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d807e": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d827e": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8282": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7c8e": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d828e": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d8292": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d809a": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7caa": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d82bc": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7cc6": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d82d2": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7ce2": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7f26": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7d28": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7d32": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7d66": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7ba2": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d81a4": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7bb8": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7bbe": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d81f6": {
+     "regs": [
+      "0x3",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10087
+    },
+    "0x081d7a3e": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7b14": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7b18": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7b76": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7b82": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7b8a": {
+     "regs": [
+      "0x1",
+      "0x30000104",
+      "0x3",
+      "0x3000010c"
+     ],
+     "case": 10207
+    },
+    "0x081d7e4e": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80a2": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80a6": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80ac": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80b4": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80cc": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80d0": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80e8": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d80f0": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d813e": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d8144": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d814a": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d8152": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d816a": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d7d6e": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d816e": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d8186": {
+     "regs": [
+      "0x2",
+      "0x30000104",
+      "0x7",
+      "0x3000010c"
+     ],
+     "case": 10223
+    },
+    "0x081d7f96": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10253
+    },
+    "0x081d7ba0": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x1",
+      "0x3000010c"
+     ],
+     "case": 10253
+    },
+    "0x081d7d72": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x7"
+     ],
+     "case": 10415
+    },
+    "0x081d81ce": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x7"
+     ],
+     "case": 10415
+    },
+    "0x081d7dd0": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0x7"
+     ],
+     "case": 10415
+    },
+    "0x081d7dec": {
+     "regs": [
+      "0x6",
+      "0x30000104",
+      "0x30000108",
+      "0xc"
+     ],
+     "case": 10417
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 82/175 basic blocks unexercised after FQ steering"
+  },
+  "0x081f3d74": {
+   "address": "0x081f3d74",
+   "symbol": "fn_081f3d74",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 36,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x081f3da4",
+    "0x081f3db6",
+    "0x081f3dcc",
+    "0x081f3de0",
+    "0x081f3dfa",
+    "0x081f3e0a",
+    "0x081f3e22",
+    "0x081f3e34",
+    "0x081f3e4c",
+    "0x081f3e5c",
+    "0x081f3e62",
+    "0x081f3e7a",
+    "0x081f3e9a",
+    "0x081f3ea8",
+    "0x081f3eb8",
+    "0x081f3ed2",
+    "0x081f3efa",
+    "0x081f3efc",
+    "0x081f3f00",
+    "0x081f3f1c",
+    "0x081f3f20",
+    "0x081f3f2e",
+    "0x081f3f34",
+    "0x081f3f40",
+    "0x081f3f5a",
+    "0x081f3f7e",
+    "0x081f3fa6",
+    "0x081f3fac",
+    "0x081f3fae",
+    "0x081f3fba"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 30/36 basic blocks unexercised after FQ steering"
+  },
+  "0x08207880": {
+   "address": "0x08207880",
+   "symbol": "fn_08207880",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 93 case(s) (not gated, see model note)",
+   "blocks_total": 38,
+   "blocks_covered": 33,
+   "blocks_uncovered": [
+    "0x0820790e",
+    "0x08207a2c",
+    "0x08207a70",
+    "0x08207a74",
+    "0x08207a80"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08207a18": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10196
+    },
+    "0x082079cc": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10196
+    },
+    "0x082079ee": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10196
+    },
+    "0x082079d2": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10196
+    },
+    "0x082079b8": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10196
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 5/38 basic blocks unexercised after FQ steering"
+  },
+  "0x0820df48": {
+   "address": "0x0820df48",
+   "symbol": "fn_0820df48",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 18,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x0820df80",
+    "0x0820df9a",
+    "0x0820dfc8"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/18 basic blocks unexercised after FQ steering"
+  },
+  "0x0822caec": {
+   "address": "0x0822caec",
+   "symbol": "fn_0822caec",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 70,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x0822cc74",
+    "0x0822cca8",
+    "0x0822ccac",
+    "0x0822ccb2",
+    "0x0822ccbc",
+    "0x0822ccc2",
+    "0x0822ccc8",
+    "0x0822ccd4",
+    "0x0822ccd8",
+    "0x0822cce6",
+    "0x0822cd4c",
+    "0x0822cd5e",
+    "0x0822cd9c",
+    "0x0822cdba",
+    "0x0822cdde",
+    "0x0822cde2",
+    "0x0822cde4",
+    "0x0822cdf0",
+    "0x0822ce02",
+    "0x0822ce8a",
+    "0x0822ce8e",
+    "0x0822ce92",
+    "0x0822ce96",
+    "0x0822ce9a",
+    "0x0822ceb2",
+    "0x0822ceb6",
+    "0x0822cebc",
+    "0x0822ced4",
+    "0x0822ced8",
+    "0x0822cedc",
+    "0x0822cf08",
+    "0x0822cf0c",
+    "0x0822cf22",
+    "0x0822cf2a",
+    "0x0822cf4a",
+    "0x0822cf82",
+    "0x0822cfb4",
+    "0x0822cfbe",
+    "0x0822cfce",
+    "0x0822cfee",
+    "0x0822d03a",
+    "0x0822d05e",
+    "0x0822d064",
+    "0x0822d08a",
+    "0x0822d090",
+    "0x0822d0b6",
+    "0x0822d0bc",
+    "0x0822d0e2",
+    "0x0822d0e8",
+    "0x0822d10c",
+    "0x0822d110",
+    "0x0822d16e",
+    "0x0822d174",
+    "0x0822d17a"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0822cb36": {
+     "regs": [
+      "0x4",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10098
+    },
+    "0x0822cfa2": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cda6": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cc38": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cec2": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cdca": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cfd6": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cf6e": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cd70": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822cef4": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    },
+    "0x0822ce78": {
+     "regs": [
+      "0x8",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10146
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 54/70 basic blocks unexercised after FQ steering"
+  },
+  "0x082384b8": {
+   "address": "0x082384b8",
+   "symbol": "fn_082384b8",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 15,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x082384ee",
+    "0x082384fc",
+    "0x08238500",
+    "0x0823850e",
+    "0x08238510",
+    "0x08238516"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 6/15 basic blocks unexercised after FQ steering"
+  },
+  "0x082463fc": {
+   "address": "0x082463fc",
+   "symbol": "fn_082463fc",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 42,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x08246434",
+    "0x08246438",
+    "0x08246456",
+    "0x0824648a",
+    "0x08246492",
+    "0x0824649a",
+    "0x0824649e",
+    "0x082464a8",
+    "0x082464b0",
+    "0x082464b2",
+    "0x082464f6",
+    "0x08246510",
+    "0x0824651c",
+    "0x0824652e",
+    "0x0824653c",
+    "0x0824654c",
+    "0x08246552",
+    "0x0824655a",
+    "0x08246560",
+    "0x0824656e",
+    "0x08246576",
+    "0x082465a0",
+    "0x082465a8",
+    "0x082465b2",
+    "0x082465c0",
+    "0x082465c8",
+    "0x082465ca",
+    "0x082465d2",
+    "0x082465d4",
+    "0x082465e4",
+    "0x082465e6",
+    "0x082465e8",
+    "0x082465ee"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 33/42 basic blocks unexercised after FQ steering"
+  },
+  "0x08279e10": {
+   "address": "0x08279e10",
+   "symbol": "fn_08279e10",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 12,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x08279e22",
+    "0x08279e30",
+    "0x08279e64",
+    "0x08279e6c"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 4/12 basic blocks unexercised after FQ steering"
+  },
+  "0x0828b7c0": {
+   "address": "0x0828b7c0",
+   "symbol": "fn_0828b7c0",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 2,
+   "blocks_covered": 1,
+   "blocks_uncovered": [
+    "0x0828b7ca"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/2 basic blocks unexercised after FQ steering"
+  },
+  "0x08296a50": {
+   "address": "0x08296a50",
+   "symbol": "fn_08296a50",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 7,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x08296a90",
+    "0x08296a98"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/7 basic blocks unexercised after FQ steering"
+  },
+  "0x082ac0f4": {
+   "address": "0x082ac0f4",
+   "symbol": "fn_082ac0f4",
+   "extended_verdict": "PASS",
+   "extended_detail": "127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 127 case(s) (not gated, see model note)",
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x082ac12a",
+    "0x082ac130"
+   ],
+   "coverage_cases_completed": 126,
+   "steered_blocks": {
+    "0x082ac156": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10005
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 2/9 basic blocks unexercised after FQ steering"
+  },
+  "0x082cb520": {
+   "address": "0x082cb520",
+   "symbol": "fn_082cb520",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 46,
+   "blocks_covered": 28,
+   "blocks_uncovered": [
+    "0x082cb560",
+    "0x082cb5e6",
+    "0x082cb60a",
+    "0x082cb61a",
+    "0x082cb61e",
+    "0x082cb66c",
+    "0x082cb682",
+    "0x082cb692",
+    "0x082cb69a",
+    "0x082cb6a0",
+    "0x082cb6a8",
+    "0x082cb6b2",
+    "0x082cb6ba",
+    "0x082cb6e0",
+    "0x082cb6e4",
+    "0x082cb6fa",
+    "0x082cb72a",
+    "0x082cb744"
+   ],
+   "coverage_cases_completed": 127,
+   "steered_blocks": {
+    "0x082cb54e": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10053
+    },
+    "0x082cb566": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10053
+    },
+    "0x082cb570": {
+     "regs": [
+      "0x0",
+      "0x5",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10053
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 18/46 basic blocks unexercised after FQ steering"
+  },
+  "0x082dce6c": {
+   "address": "0x082dce6c",
+   "symbol": "fn_082dce6c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 42,
+   "blocks_covered": 39,
+   "blocks_uncovered": [
+    "0x082dcee4",
+    "0x082dd028",
+    "0x082dd096"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x082dd08c": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10512
+    },
+    "0x082dced2": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10512
+    },
+    "0x082dceda": {
+     "regs": [
+      "0x30000100",
+      "0x2",
+      "0x8",
+      "0x3000010c"
+     ],
+     "case": 10512
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/42 basic blocks unexercised after FQ steering"
+  },
+  "0x08339948": {
+   "address": "0x08339948",
+   "symbol": "fn_08339948",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 41,
+   "blocks_covered": 40,
+   "blocks_uncovered": [
+    "0x08339974"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0833998c": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10000
+    },
+    "0x08339a12": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10000
+    },
+    "0x08339a48": {
+     "regs": [
+      "0x0",
+      "0x30000104",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10000
+    },
+    "0x08339a24": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339a28": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339a32": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339a40": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339a68": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339a70": {
+     "regs": [
+      "0x0",
+      "0x3",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10051
+    },
+    "0x08339aa8": {
+     "regs": [
+      "0x0",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10054
+    },
+    "0x08339a7c": {
+     "regs": [
+      "0x0",
+      "0x6",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10054
+    },
+    "0x08339a82": {
+     "regs": [
+      "0x1",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10064
+    },
+    "0x08339a8e": {
+     "regs": [
+      "0x1",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10064
+    },
+    "0x08339a9e": {
+     "regs": [
+      "0x1",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10064
+    },
+    "0x08339b86": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339baa": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339ac4": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339ad4": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339be2": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339b78": {
+     "regs": [
+      "0x5",
+      "0x2",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10110
+    },
+    "0x08339b54": {
+     "regs": [
+      "0x5",
+      "0x4",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10112
+    },
+    "0x08339c08": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339c18": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339c1e": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339c2c": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339bbc": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339c3c": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339bda": {
+     "regs": [
+      "0x5",
+      "0x10",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10118
+    },
+    "0x08339c48": {
+     "regs": [
+      "0x5",
+      "0x20",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10119
+    },
+    "0x08339bc0": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10404
+    },
+    "0x08339bcc": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10404
+    },
+    "0x08339bfe": {
+     "regs": [
+      "0x5",
+      "0x30000104",
+      "0x30000108",
+      "0x8"
+     ],
+     "case": 10404
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/41 basic blocks unexercised after FQ steering"
+  },
+  "0x0833c750": {
+   "address": "0x0833c750",
+   "symbol": "fn_0833c750",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 6,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x0833c76c",
+    "0x0833c774",
+    "0x0833c7b0"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 3/6 basic blocks unexercised after FQ steering"
+  },
+  "0x08346a74": {
+   "address": "0x08346a74",
+   "symbol": "fn_08346a74",
+   "extended_verdict": "PASS",
+   "extended_detail": "32 seeded input cases (96 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+   "blocks_total": 79,
+   "blocks_covered": 27,
+   "blocks_uncovered": [
+    "0x08346ace",
+    "0x08346aea",
+    "0x08346af0",
+    "0x08346af6",
+    "0x08346afc",
+    "0x08346b02",
+    "0x08346b08",
+    "0x08346b0a",
+    "0x08346b14",
+    "0x08346b24",
+    "0x08346b4a",
+    "0x08346b64",
+    "0x08346b68",
+    "0x08346b6c",
+    "0x08346b70",
+    "0x08346b74",
+    "0x08346b88",
+    "0x08346b8c",
+    "0x08346bce",
+    "0x08346bd2",
+    "0x08346bdc",
+    "0x08346be6",
+    "0x08346bf6",
+    "0x08346bfa",
+    "0x08346c08",
+    "0x08346c14",
+    "0x08346c1a",
+    "0x08346c1e",
+    "0x08346c22",
+    "0x08346c2e",
+    "0x08346c70",
+    "0x08346c84",
+    "0x08346c88",
+    "0x08346c92",
+    "0x08346c96",
+    "0x08346c9c",
+    "0x08346ca0",
+    "0x08346caa",
+    "0x08346cb2",
+    "0x08346cb8",
+    "0x08346cc0",
+    "0x08346cd2",
+    "0x08346cd6",
+    "0x08346cdc",
+    "0x08346cee",
+    "0x08346cf4",
+    "0x08346d64",
+    "0x08346d72",
+    "0x08346d7a",
+    "0x08346d82",
+    "0x08346d8a",
+    "0x08346d94"
+   ],
+   "coverage_cases_completed": 16,
+   "steered_blocks": {},
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 52/79 basic blocks unexercised after FQ steering"
+  },
+  "0x0834c558": {
+   "address": "0x0834c558",
+   "symbol": "fn_0834c558",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+   "blocks_total": 301,
+   "blocks_covered": 95,
+   "blocks_uncovered": [
+    "0x0834c58a",
+    "0x0834c5b2",
+    "0x0834c6a2",
+    "0x0834c6b0",
+    "0x0834c6c2",
+    "0x0834c6d2",
+    "0x0834c6e4",
+    "0x0834c6e8",
+    "0x0834c72e",
+    "0x0834c736",
+    "0x0834c73a",
+    "0x0834c778",
+    "0x0834c798",
+    "0x0834c79c",
+    "0x0834c7ac",
+    "0x0834c7b6",
+    "0x0834c7bc",
+    "0x0834c7c2",
+    "0x0834c7c6",
+    "0x0834c7ca",
+    "0x0834c7d4",
+    "0x0834c7e6",
+    "0x0834c7ee",
+    "0x0834c886",
+    "0x0834c894",
+    "0x0834c89a",
+    "0x0834c8b8",
+    "0x0834c8ba",
+    "0x0834c8c2",
+    "0x0834c906",
+    "0x0834c90c",
+    "0x0834c912",
+    "0x0834c938",
+    "0x0834c948",
+    "0x0834c94a",
+    "0x0834c958",
+    "0x0834c966",
+    "0x0834c978",
+    "0x0834c986",
+    "0x0834c9b4",
+    "0x0834c9bc",
+    "0x0834c9c4",
+    "0x0834c9d4",
+    "0x0834c9de",
+    "0x0834c9e2",
+    "0x0834c9e8",
+    "0x0834c9fc",
+    "0x0834ca44",
+    "0x0834ca66",
+    "0x0834ca70",
+    "0x0834ca76",
+    "0x0834ca92",
+    "0x0834ca9c",
+    "0x0834caa8",
+    "0x0834cab4",
+    "0x0834caba",
+    "0x0834cac2",
+    "0x0834cac8",
+    "0x0834cb0e",
+    "0x0834cb14",
+    "0x0834cb26",
+    "0x0834cb2c",
+    "0x0834cb3a",
+    "0x0834cb4e",
+    "0x0834cb82",
+    "0x0834cb88",
+    "0x0834cbbc",
+    "0x0834cbc6",
+    "0x0834cbd4",
+    "0x0834cbdc",
+    "0x0834cbe4",
+    "0x0834cbe8",
+    "0x0834cbf2",
+    "0x0834cbfa",
+    "0x0834cc06",
+    "0x0834cc0a",
+    "0x0834cc1c",
+    "0x0834cc30",
+    "0x0834cc38",
+    "0x0834cc3c",
+    "0x0834cc42",
+    "0x0834cc46",
+    "0x0834cc4c",
+    "0x0834cc56",
+    "0x0834cc5e",
+    "0x0834cc66",
+    "0x0834cc6e",
+    "0x0834cc7a",
+    "0x0834cc86",
+    "0x0834cc90",
+    "0x0834cc9a",
+    "0x0834cca8",
+    "0x0834ccbc",
+    "0x0834ccc4",
+    "0x0834ccd2",
+    "0x0834ccd8",
+    "0x0834cce4",
+    "0x0834ccf2",
+    "0x0834cd18",
+    "0x0834cd1c",
+    "0x0834cd36",
+    "0x0834cd6e",
+    "0x0834cd76",
+    "0x0834cd7e",
+    "0x0834cd82",
+    "0x0834cd8a",
+    "0x0834cda0",
+    "0x0834cdb0",
+    "0x0834cdb8",
+    "0x0834cdc6",
+    "0x0834cdea",
+    "0x0834ce0a",
+    "0x0834ce1c",
+    "0x0834ce28",
+    "0x0834ce36",
+    "0x0834ce40",
+    "0x0834ce88",
+    "0x0834ce90",
+    "0x0834ce94",
+    "0x0834cea0",
+    "0x0834cea8",
+    "0x0834ceb0",
+    "0x0834cece",
+    "0x0834cee2",
+    "0x0834cee6",
+    "0x0834cefa",
+    "0x0834cf18",
+    "0x0834cf1e",
+    "0x0834cf2c",
+    "0x0834cf3a",
+    "0x0834cf48",
+    "0x0834cf4e",
+    "0x0834cf66",
+    "0x0834cf68",
+    "0x0834cf7c",
+    "0x0834cf96",
+    "0x0834cf9c",
+    "0x0834cfb2",
+    "0x0834cfba",
+    "0x0834cfbe",
+    "0x0834cfd0",
+    "0x0834cfe4",
+    "0x0834cfea",
+    "0x0834d000",
+    "0x0834d008",
+    "0x0834d00e",
+    "0x0834d022",
+    "0x0834d034",
+    "0x0834d048",
+    "0x0834d058",
+    "0x0834d0a8",
+    "0x0834d0ae",
+    "0x0834d0ce",
+    "0x0834d0ee",
+    "0x0834d0f6",
+    "0x0834d100",
+    "0x0834d108",
+    "0x0834d10c",
+    "0x0834d122",
+    "0x0834d12a",
+    "0x0834d134",
+    "0x0834d138",
+    "0x0834d14c",
+    "0x0834d19c",
+    "0x0834d1aa",
+    "0x0834d1e0",
+    "0x0834d1e6",
+    "0x0834d1fe",
+    "0x0834d212",
+    "0x0834d218",
+    "0x0834d224",
+    "0x0834d240",
+    "0x0834d294",
+    "0x0834d2aa",
+    "0x0834d2b2",
+    "0x0834d2ec",
+    "0x0834d2f6",
+    "0x0834d2fc",
+    "0x0834d306",
+    "0x0834d310",
+    "0x0834d314",
+    "0x0834d322",
+    "0x0834d326",
+    "0x0834d32c",
+    "0x0834d33a",
+    "0x0834d340",
+    "0x0834d35e",
+    "0x0834d366",
+    "0x0834d36c",
+    "0x0834d370",
+    "0x0834d37a",
+    "0x0834d380",
+    "0x0834d386",
+    "0x0834d38c",
+    "0x0834d396",
+    "0x0834d3aa",
+    "0x0834d3b2",
+    "0x0834d3be",
+    "0x0834d3ca",
+    "0x0834d3cc",
+    "0x0834d3dc",
+    "0x0834d3e8",
+    "0x0834d3ee",
+    "0x0834d3f4",
+    "0x0834d402",
+    "0x0834d416"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x0834c56a": {
+     "regs": [
+      "0x30000100",
+      "0x8",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10020
+    },
+    "0x0834c570": {
+     "regs": [
+      "0x30000100",
+      "0x8",
+      "0x30000108",
+      "0x3000010c"
+     ],
+     "case": 10020
+    },
+    "0x0834c68a": {
+     "regs": [
+      "0x30000100",
+      "0x7",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10711
+    },
+    "0x0834c692": {
+     "regs": [
+      "0x30000100",
+      "0x7",
+      "0x30000108",
+      "0x3"
+     ],
+     "case": 10711
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 206/301 basic blocks unexercised after FQ steering"
+  },
+  "0x08354548": {
+   "address": "0x08354548",
+   "symbol": "fn_08354548",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 26,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08354596",
+    "0x0835459c",
+    "0x083545a4",
+    "0x083545ae",
+    "0x083545ca",
+    "0x083545e8",
+    "0x08354600",
+    "0x08354608",
+    "0x0835461c",
+    "0x0835463e",
+    "0x0835469c",
+    "0x083546a0",
+    "0x083546a8",
+    "0x083546b2",
+    "0x083546d4",
+    "0x083546e4",
+    "0x083546e8",
+    "0x083546fa",
+    "0x08354766",
+    "0x08354778"
+   ],
+   "coverage_cases_completed": 128,
+   "steered_blocks": {
+    "0x08354590": {
+     "regs": [
+      "0x8",
+      "0x30000104",
+      "0x4",
+      "0x3000010c"
+     ],
+     "case": 10292
+    }
+   },
+   "steer_failures": [],
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 20/26 basic blocks unexercised after FQ steering"
+  }
+ }
+}
