@@ -84,6 +84,8 @@ export interface MakerServer {
   name: string;
   /** False when the earbuds did not report what the server is asked with. */
   canAsk: boolean;
+  /** What the maker's own server is asked with for these earbuds, where a browser can open that. */
+  address: string | null;
   asking: boolean;
   answer: MakerUpdate | null;
   problem: string | null;

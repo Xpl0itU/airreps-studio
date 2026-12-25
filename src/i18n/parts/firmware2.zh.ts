@@ -125,6 +125,8 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.server.nothing": "厂商没有为这副耳机列出更新",
   "fw.server.get": "获取此版本",
   "fw.server.getting": "正在下载…",
+  "fw.server.copyAddress": "复制服务器地址",
+  "fw.server.answer": "查看服务器的回复",
 
   "fw.file.intro": "文件只保留在本设备上。写入之前，Studio 会先进行检查。",
   "fw.file.drop": "将 {kind} 文件拖到这里，或点击选择。",

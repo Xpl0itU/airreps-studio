@@ -1,9 +1,10 @@
-import { CloudDownload, RefreshCw, TriangleAlert } from "lucide-react";
+import { CloudDownload, Copy, ExternalLink, RefreshCw, TriangleAlert } from "lucide-react";
 import { Button, ProgressBar } from "../components/ui";
 import { useI18n } from "../i18n";
 import { shownVersionAfterUpdate } from "../lib/models";
 import { useSession } from "../session";
 import { useTechNames } from "../techNames";
+import { copyText } from "../util";
 import { olderBase, sameVersion, shortVersion } from "./builds";
 import type { MakerServer } from "./flasher";
 
@@ -22,7 +23,7 @@ export function MakerServerPage({
   onReady?: () => void;
 }) {
   const { t } = useI18n();
-  const { fotaLock } = useSession();
+  const { fotaLock, toast } = useSession();
   const tech = useTechNames();
   const { answer, asking, downloading } = maker;
   const problem = maker.problem ?? loadProblem;
@@ -32,6 +33,10 @@ export function MakerServerPage({
   const older = olderBase(reported, answer?.version);
   const same = sameVersion(reported, answer?.version);
 
+  const copyAddress = async (address: string) => {
+    const copied = await copyText(address);
+    toast(copied ? { tone: "info", title: t("common.copied") } : { tone: "error", title: t("common.clipboardBlocked") });
+  };
   const get = async () => {
     if (await maker.download()) onReady?.();
   };
@@ -102,6 +107,16 @@ export function MakerServerPage({
           </Button>
         )}
       </div>
+      {tech && maker.address && (
+        <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+          <Button size="sm" variant="ghost" icon={Copy} onClick={() => void copyAddress(maker.address!)}>
+            {t("fw.server.copyAddress")}
+          </Button>
+          <a className="btn btn-ghost btn-sm" href={maker.address} target="_blank" rel="noreferrer">
+            <ExternalLink size={14} aria-hidden /> {t("fw.server.answer")}
+          </a>
+        </div>
+      )}
     </section>
   );
 }

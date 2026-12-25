@@ -224,6 +224,7 @@ export function useHrFlasher() {
   const maker = useMakerServer<BullsuperOtaCheckResult>({
     name: "BullSuper",
     sessionId,
+    address: otaLookup?.url,
     ask: otaVersion && otaLookup ? () => checkBullsuperOfficialOta(otaVersion) : null,
     read: (r) => ({
       version:

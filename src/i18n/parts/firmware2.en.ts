@@ -135,6 +135,8 @@ export const FIRMWARE2_EN = {
   "fw.server.nothing": "The maker lists no update for this pair",
   "fw.server.get": "Get this version",
   "fw.server.getting": "Downloading…",
+  "fw.server.copyAddress": "Copy the server address",
+  "fw.server.answer": "Open the server’s answer",
 
   "fw.file.intro": "The file stays on this device. Studio checks it before anything is written.",
   "fw.file.drop": "Drop a {kind} file here, or choose one.",

@@ -9,12 +9,14 @@ type OnProgress = (loaded: number, total: number) => void;
 export function useMakerServer<R>({
   name,
   sessionId,
+  address = null,
   ask,
   read,
   fetchFiles,
 }: {
   name: string;
   sessionId: number | null;
+  address?: string | null;
   /** Null when the earbuds did not report what the server is asked with. */
   ask: (() => Promise<R>) | null;
   read: (answer: R) => MakerUpdate;
@@ -56,6 +58,7 @@ export function useMakerServer<R>({
   return {
     name,
     canAsk: ask !== null,
+    address,
     raw,
     asking,
     answer,
