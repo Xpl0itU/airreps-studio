@@ -399,6 +399,8 @@ export async function readSavedSounds(
   for (const slot of PEQ_SLOTS) {
     if (listed && listed[slot - 1] === undefined) continue;
     const raw = await read(coefKey(slot));
+    // An empty record is an answer: the slot is on the list, but holds no sound.
+    if (raw?.length === 0) continue;
     if (isValidAirohaPeqBlob(raw)) customPeqSlots.push({ slot, coefHex: bytesToHex(raw) });
     else if (listed) soundsNotRead = true;
   }

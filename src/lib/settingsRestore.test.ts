@@ -115,6 +115,25 @@ describe("the backup before an update", () => {
     expect(backup.activeSlot).toBeUndefined();
   });
 
+  it("tells a slot without a sound from a slot that did not answer", async () => {
+    const pair = await connect();
+    await pair.peq.saveCustomSlot(1, curve(1));
+    await pair.peq.saveCustomSlot(2, curve(2));
+    // Slot 2 is still on the list, but its record is gone.
+    pair.buds.nvkeys.delete(coefKey(2));
+    const empty = await capturePreFlashSettings(pair);
+    expect(empty.customPeqSlots?.map((s) => s.slot)).toEqual([1]);
+    expect(empty.soundsNotRead).toBeUndefined();
+
+    const read = pair.race.readNvkey.bind(pair.race);
+    vi.spyOn(pair.race, "readNvkey").mockImplementation((key, ms) =>
+      key === coefKey(2) ? Promise.reject(new Error("Timeout")) : read(key, ms),
+    );
+    const silent = await capturePreFlashSettings(pair);
+    expect(silent.customPeqSlots?.map((s) => s.slot)).toEqual([1]);
+    expect(silent.soundsNotRead).toBe(true);
+  });
+
   it("never holds the update up when the earbuds stay silent", async () => {
     const { race, settings } = await connect();
     const read = vi
