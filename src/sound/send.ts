@@ -17,9 +17,11 @@ import {
   fromBase64,
   pairMemory,
   rememberPair,
+  rememberSide,
   rememberSlot,
   toBase64,
   type KeptSlot,
+  type Side,
   type Slot,
 } from "./pairMemory";
 
@@ -49,6 +51,13 @@ function notePreset(s: HuilianSession, current: number): void {
   const { huilian } = earbudState(s);
   const presets = huilian && huilian !== "reading" ? huilian.presets : null;
   if (presets) patchHuilian(s, { presets: { ...presets, current } });
+}
+
+/** The maker's style that plays on Huilian earbuds; null for a curve or when it isn't known. */
+function chosenStyle(s: Session): number | null {
+  const { huilian } = earbudState(s);
+  const current = huilian && huilian !== "reading" ? huilian.presets?.current : undefined;
+  return s.chipset !== "huilian" || current === HUILIAN_EQ_CUSTOM_ID ? null : (current ?? null);
 }
 
 /** Huilian earbuds play a custom curve only while their preset "Custom" is chosen. */
@@ -85,11 +94,19 @@ async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
 /** Plays a curve until the earbuds restart. False when the earbuds refuse it. */
 export async function tryCurve(s: Session, { curve, name }: NamedCurve): Promise<boolean> {
   const presetIndex = presetIndexOf(s);
+  const { live, styleBefore } = earbudState(s);
+  const style = chosenStyle(s);
   const ok = await transmit(s, curve);
   setEarbudState(
     s,
     ok
-      ? { live: { curve, name, presetIndex, kept: false }, follow: true, refused: 0, original: false }
+      ? {
+          live: { curve, name, presetIndex, kept: false },
+          follow: true,
+          styleBefore: live && style === null ? styleBefore : style,
+          refused: 0,
+          original: false,
+        }
       : { follow: false, refused: earbudState(s).refused + 1 },
   );
   return ok;
@@ -132,31 +149,50 @@ export async function playAgain(s: Session, playing: SendableCurve): Promise<boo
   return ok;
 }
 
+/** Stores a record in a slot, and remembers it and whether an earbud missed it. */
+async function writeSlot(s: YfySession, slot: Slot, kept: KeptSlot, activate = false) {
+  const partnerMissedIt = pairMemory(s).oneSided[slot] !== undefined;
+  const saved = await s.peq.saveSlotCoefs(slot, fromBase64(kept.coefs), { activate, partnerMissedIt });
+  if (!saved.ok || saved.groupIndex === null) throw new StudioError("sound.errSaveRefused");
+  const whole = saved.partner === "written" || s.yfy.isSingleUnitHeadset;
+  const onlyOn: Side | null = whole ? null : ((await s.race.getAudioChannel().catch(() => null)) ?? "unknown");
+  rememberSlot(s, slot, kept);
+  rememberSide(s, slot, onlyOn);
+  return { presetIndex: groupToPresetIndex(saved.groupIndex), activated: saved.activated, onlyOn };
+}
+
 export interface SaveOutcome {
-  /** The new settings, or null when the earbuds did not switch to the slot. */
+  /** The newest settings, or null when they could not be read. */
   settings: YfySettings | null;
+  /** The earbuds switched to the slot; null when Studio could not check. */
+  plays: boolean | null;
   /** The only earbud that got it, or null when nothing is missing. */
-  onlyOn: "left" | "right" | "unknown" | null;
+  onlyOn: Side | null;
 }
 
 /** Saves to a slot, switches it on, and remembers its name. */
 export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): Promise<SaveOutcome> {
   const { curve, name, bands, base } = sound;
-  const saved = await s.peq.saveSlotCoefs(slot, curve.coefs!, { activate: true });
-  if (!saved.ok || saved.groupIndex === null) throw new StudioError("sound.errSaveRefused");
+  const kept = { sig: curve.sig, name, bands, base, coefs: toBase64(curve.coefs!) };
+  const { presetIndex, activated, onlyOn } = await writeSlot(s, slot, kept, true);
 
-  const whole = saved.partner === "written" || s.yfy.isSingleUnitHeadset;
-  const onlyOn = whole ? null : ((await s.race.getAudioChannel().catch(() => null)) ?? "unknown");
-  rememberSlot(s, slot, { sig: curve.sig, name, bands, base, coefs: toBase64(curve.coefs!) });
-  const { [slot]: _, ...others } = pairMemory(s).oneSided;
-  rememberPair(s, { oneSided: onlyOn ? { ...others, [slot]: onlyOn } : others });
+  const read =
+    (await s.yfy.setEqPreset(presetIndex).catch(() => null)) ?? (await s.yfy.readSettings().catch(() => null));
+  // The earbuds already confirmed the switch once, so a lost answer to the second one says nothing.
+  const settings = read ?? (activated ? { ...s.settings, eqPresetIndex: presetIndex } : null);
+  const plays = settings && settings.eqPresetIndex === presetIndex;
+  if (plays) {
+    const { refused } = earbudState(s);
+    setEarbudState(s, { live: { curve, name, presetIndex, kept: true }, follow: refused === 0, original: false });
+  }
+  return { settings, plays, onlyOn };
+}
 
-  const presetIndex = groupToPresetIndex(saved.groupIndex);
-  const settings = await s.yfy.setEqPreset(presetIndex).catch(() => null);
-  if (settings?.eqPresetIndex !== presetIndex) return { settings: null, onlyOn };
-  const { refused } = earbudState(s);
-  setEarbudState(s, { live: { curve, name, presetIndex, kept: true }, follow: refused === 0, original: false });
-  return { settings, onlyOn };
+/** The curve on Huilian earbuds. Read again when there seemed to be none: that answer may have been lost. */
+export async function storedCurve(s: HuilianSession): Promise<SendableCurve | null> {
+  const { huilian } = earbudState(s);
+  const saved = huilian && huilian !== "reading" ? huilian.saved : null;
+  return saved ?? (await readHuilianSaved(s, paramTypes(s))).saved;
 }
 
 /** Huilian earbuds have one place for a curve. False when they stored a different one. */
@@ -170,6 +206,7 @@ export async function saveHuilian(s: HuilianSession, { curve, name }: NamedCurve
   setEarbudState(s, {
     live: { curve, name, presetIndex: null, kept: true },
     follow: true,
+    styleBefore: null,
     refused: 0,
     original: false,
   });
@@ -196,7 +233,7 @@ export async function chooseSound(s: YfySession, sound: EarbudSound): Promise<Yf
 
 export async function chooseHuilianStyle(s: HuilianSession, id: number): Promise<void> {
   await chooseHuilianPreset(s, id);
-  setEarbudState(s, { live: null, follow: false, original: false });
+  setEarbudState(s, { live: null, follow: false, styleBefore: null, original: false });
 }
 
 export const TRIAL_SLOT: Slot = 4;
@@ -234,20 +271,17 @@ export async function tryInSlot(s: YfySession, sound: NamedCurve): Promise<SaveO
 
 export const keepTrial = (s: YfySession) => rememberPair(s, { trial: null });
 
-/** Puts slot 4 back as it was and plays the sound from before. */
-export async function endTrial(s: YfySession): Promise<YfySettings> {
+/**
+ * Puts slot 4 back as it was and plays the sound from before. `stays`: there was nothing to put
+ * back, so the slot keeps the curve that was tried.
+ */
+export async function endTrial(s: YfySession): Promise<{ settings: YfySettings; onlyOn: Side | null; stays: boolean }> {
   const { trial } = pairMemory(s);
-  if (trial?.before) await restoreSlot(s, TRIAL_SLOT, trial.before);
+  const back = trial?.before ? await writeSlot(s, TRIAL_SLOT, trial.before) : null;
   const settings = await s.yfy.setEqPreset(trial?.presetIndex ?? 0);
   rememberPair(s, { trial: null });
-  setEarbudState(s, { live: null, follow: false });
-  return settings;
-}
-
-async function restoreSlot(s: YfySession, slot: Slot, kept: KeptSlot): Promise<void> {
-  const saved = await s.peq.saveSlotCoefs(slot, fromBase64(kept.coefs));
-  if (!saved.ok) throw new StudioError("sound.errSaveRefused");
-  rememberSlot(s, slot, kept);
+  setEarbudState(s, { live: null, follow: false, original: false });
+  return { settings, onlyOn: back?.onlyOn ?? null, stays: !back };
 }
 
 /** Slots this pair had when Studio last looked and that are empty now, as after an update. */
@@ -258,8 +292,11 @@ export function lostSlots(s: YfySession): Slot[] {
   return SLOTS.filter((slot) => slots[slot] && !sounds.some((x) => x.slot === slot));
 }
 
-export async function putSlotsBack(s: YfySession): Promise<void> {
-  for (const slot of lostSlots(s)) await restoreSlot(s, slot, pairMemory(s).slots[slot]!);
+/** Writes the copies of the lost slots. Returns the only earbud that got them, if one missed any. */
+export async function putSlotsBack(s: YfySession): Promise<Side | null> {
+  let onlyOn: Side | null = null;
+  for (const slot of lostSlots(s)) onlyOn = (await writeSlot(s, slot, pairMemory(s).slots[slot]!)).onlyOn ?? onlyOn;
+  return onlyOn;
 }
 
 export function forgetLostSlots(s: YfySession): void {

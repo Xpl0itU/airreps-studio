@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Ellipsis, PencilLine, SlidersVertical } from "lucide-react";
+import { Ellipsis, PencilLine, RefreshCw, SlidersVertical } from "lucide-react";
 import { MiniCurve } from "../components/EqGraph";
 import { Button, Menu, Spinner } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
@@ -46,7 +46,28 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
   const { t } = useI18n();
   const { sounds, memory, playing, choosing, choose } = sound;
   const [naming, setNaming] = useState<Slot | null>(null);
-  if (!sounds) return null;
+  const heading = (
+    <h2 id="earbud-sounds" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.015em]">
+      {t("sound.savedTitle")}
+      {(choosing || (!sounds && sound.state.sounds !== "unreadable")) && <Spinner size={14} className="text-ink-3" />}
+    </h2>
+  );
+  const unread = (
+    <div className="notice notice-warn mt-3 flex-wrap items-center" role="status">
+      <span className="min-w-0 basis-52 grow">{t(sounds ? "sound.someUnread" : "sound.listUnread")}</span>
+      <Button icon={RefreshCw} className="!h-10" onClick={sound.checkAgain}>
+        {t("sound.checkAgain")}
+      </Button>
+    </div>
+  );
+  if (!sounds) {
+    return (
+      <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5" aria-labelledby="earbud-sounds">
+        {heading}
+        {sound.state.sounds === "unreadable" && unread}
+      </section>
+    );
+  }
 
   const chosen = playing?.kind === "curve" ? playing : null;
   const plays = (x: EarbudSound) => chosen?.sound === x && !chosen.temporary;
@@ -56,10 +77,8 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
   return (
     <>
       <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5" aria-labelledby="earbud-sounds">
-        <h2 id="earbud-sounds" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.015em]">
-          {t("sound.savedTitle")}
-          {choosing && <Spinner size={14} className="text-ink-3" />}
-        </h2>
+        {heading}
+        {sounds.some((x) => x.curve === null) && unread}
 
         {lost.length > 0 && (
           <div className="notice notice-info mt-3 flex-wrap items-center">
@@ -79,7 +98,7 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
           {SLOTS.map((slot) => {
             const there = sounds.find((x) => x.slot === slot);
             const side = memory.oneSided[slot];
-            const name = there ? soundTitle(t, there, memory) : t("sound.empty");
+            const name = sound.slotName(slot);
             return (
               <li key={slot} className={cx("flex items-center gap-3", there ? "min-h-13" : "min-h-10")}>
                 <span className="grid size-6 flex-none place-items-center rounded-md bg-well font-mono text-[12px] text-ink-3" aria-hidden>

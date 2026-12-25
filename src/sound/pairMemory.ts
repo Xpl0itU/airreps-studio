@@ -13,6 +13,8 @@ import { createStore } from "./store";
 export type Slot = 1 | 2 | 3 | 4;
 export const SLOTS: readonly Slot[] = [1, 2, 3, 4];
 
+export type Side = "left" | "right" | "unknown";
+
 export interface KeptSlot {
   /** Fingerprint of the record in the slot (`curveSig`). */
   sig: string;
@@ -38,7 +40,7 @@ export interface PairMemory {
   /** Coefficient key of the maker's sound that changes are added to; null until one was used. */
   base: number | null;
   /** Slots whose last save reached only this earbud. */
-  oneSided: Partial<Record<Slot, "left" | "right" | "unknown">>;
+  oneSided: Partial<Record<Slot, Side>>;
   trial: Trial | null;
 }
 
@@ -108,6 +110,12 @@ export function rememberPair(s: YfySession, patch: Partial<PairMemory>): void {
 export function rememberSlot(s: YfySession, slot: Slot, kept: KeptSlot | null): void {
   const { [slot]: _, ...others } = pairMemory(s).slots;
   rememberPair(s, { slots: kept ? { ...others, [slot]: kept } : others });
+}
+
+/** Which earbud is the only one that has a slot's sound; null when nothing is missing. */
+export function rememberSide(s: YfySession, slot: Slot, side: Side | null): void {
+  const { [slot]: before, ...others } = pairMemory(s).oneSided;
+  if (before !== (side ?? undefined)) rememberPair(s, { oneSided: side ? { ...others, [slot]: side } : others });
 }
 
 /** Re-renders when anything about the pair's memory changes. */

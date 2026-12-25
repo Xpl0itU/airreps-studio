@@ -1,15 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { HUILIAN_EQ_CUSTOM_ID } from "../lib/huilian";
-import { DEFAULT_FREQUENCIES, PEQ_NVKEY_AB157X } from "../lib/peq";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { HUILIAN_EQ_CUSTOM_ID, HUILIAN_EQ_PARAM_TYPE } from "../lib/huilian";
+import { DEFAULT_FREQUENCIES, PEQ_NVKEY_AB157X, createDefaultBands } from "../lib/peq";
 import { MESSAGES } from "../testing/messages";
 import { closeSessions, huilianSession, yfySession } from "../testing/soundSessions";
 import { sendable } from "./curve";
-import { earbudState, readEarbudSounds, readHuilianEq, type EarbudSound } from "./earbudSounds";
+import { bandsSig, earbudState, readEarbudSounds, readHuilianEq, setEarbudState, type EarbudSound } from "./earbudSounds";
 import { gallerySound } from "./gallery";
 import { forgetPairsForTest, pairMemory, rememberSlot } from "./pairMemory";
 import { gainsOf, playingOn, soundPicture } from "./playing";
-import { chooseHuilianStyle, saveToSlot, tryCurve } from "./send";
-import { playingTitle, type Translate } from "./titles";
+import { chooseHuilianStyle, saveHuilian, saveToSlot, tryCurve } from "./send";
+import { playingTitle, soundTitle, type Translate } from "./titles";
 
 const t: Translate = (key, params = {}) =>
   Object.entries(params).reduce((text, [name, value]) => text.replace(`{${name}}`, String(value)), MESSAGES.en[key]);
@@ -23,6 +23,15 @@ function soundsOf(s: { id: number }): EarbudSound[] {
   if (!Array.isArray(sounds)) throw new Error("not read");
   return sounds;
 }
+
+describe("telling two curves apart", () => {
+  it("looks at the place of a band when the earbuds take nothing but gains", () => {
+    const onlyGains = [HUILIAN_EQ_PARAM_TYPE.GAIN];
+    const [bass, treble] = [createDefaultBands([3]), createDefaultBands([0, 0, 0, 0, 0, 0, 0, 0, 0, 3])];
+    expect(bandsSig(bass, onlyGains)).not.toBe(bandsSig(treble, onlyGains));
+    expect(bandsSig(bass, onlyGains)).toBe(bandsSig(bass.map((b) => ({ ...b, freq: b.freq + 5, q: 2 })), onlyGains));
+  });
+});
 
 describe("the name of what plays", () => {
   it("is the maker's sound, then the curve that is tried, then the slot by its name", async () => {
@@ -58,6 +67,28 @@ describe("the name of what plays", () => {
   });
 });
 
+describe("Huilian earbuds that miss an answer", () => {
+  it("are asked a second time whether they have an equalizer", async () => {
+    const { session } = await huilianSession();
+    const ask = vi.spyOn(session.hl, "readCustomEqCapabilities").mockResolvedValueOnce(null);
+    await readHuilianEq(session);
+    expect(ask).toHaveBeenCalledTimes(2);
+    expect(earbudState(session).huilian).toMatchObject({ caps: { freqCount: 10 } });
+  });
+
+  it("don't get a curve called playing when their styles are unknown", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const curve = sendable(session, earbudState(session), vocal, null);
+    await saveHuilian(session, { curve, name: "", bands: vocal, base: null });
+    vi.spyOn(session.hl, "readEqPresets").mockResolvedValue(null);
+    await readHuilianEq(session, true);
+    setEarbudState(session, { live: null });
+    expect(earbudState(session).huilian).toMatchObject({ saved: { sig: curve.sig } });
+    expect(playingOn(session, earbudState(session))).toEqual({ kind: "unknown" });
+  });
+});
+
 describe("the small picture of a stored sound", () => {
   it("is what the owner drew, or the whole curve around its average", async () => {
     const { session } = await yfySession();
@@ -78,6 +109,38 @@ describe("the small picture of a stored sound", () => {
 });
 
 describe("the list of sounds on the earbuds", () => {
+  it("is asked for twice before it counts as unreadable, and never as empty", async () => {
+    const { session } = await yfySession();
+    const read = vi.spyOn(session.race, "readNvkey");
+    const lost = new Error("timeout");
+    read.mockRejectedValueOnce(lost);
+    await readEarbudSounds(session, "all");
+    expect(soundsOf(session).length).toBeGreaterThan(0);
+
+    read.mockRejectedValueOnce(lost).mockRejectedValueOnce(lost);
+    await readEarbudSounds(session, "all", true);
+    expect(earbudState(session).sounds).toBe("unreadable");
+  });
+
+  it("keeps a slot whose sound can't be read apart from an empty one", async () => {
+    const { buds, session } = await yfySession();
+    const curve = sendable(session, earbudState(session), vocal, null);
+    const { settings } = await saveToSlot(session, 1, { curve, name: "Evening", bands: vocal, base: null });
+    const after = { ...session, settings: settings! };
+    const slotKey = PEQ_NVKEY_AB157X.customCoefBase;
+    const record = buds.nvkeys.get(slotKey)!;
+    buds.nvkeys.set(slotKey, new Uint8Array([1, 2, 3]));
+    await readEarbudSounds(after, "all", true);
+    const slot = soundsOf(after).find((x) => x.slot === 1)!;
+    expect(slot).toMatchObject({ curve: null, sig: null });
+    expect(soundTitle(t, slot, pairMemory(after))).toBe("Could not be read");
+    expect(soundsOf(after).some((x) => x.slot === 2)).toBe(false);
+
+    buds.nvkeys.set(slotKey, record);
+    await readEarbudSounds(after, "all", true);
+    expect(soundTitle(t, soundsOf(after).find((x) => x.slot === 1)!, pairMemory(after))).toBe("Evening");
+  });
+
   it("leaves out an entry that holds no curve and keeps the places of the others", async () => {
     const { buds, session } = await yfySession();
     const list = buds.nvkeys.get(PEQ_NVKEY_AB157X.groupBase)!;

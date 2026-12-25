@@ -6,6 +6,7 @@ import { decodeEqImport, type ImportedSound, type SharedSound } from "../lib/eqS
 import { padBandsToTen } from "../lib/peq";
 import { textOf } from "../lib/say";
 import { useSession } from "../session";
+import { INEXACT_DB } from "./curve";
 import { loadSound } from "./draft";
 import { SharedPreview } from "./SharedPreview";
 import { copySoundLink, shareSound } from "./share";
@@ -35,9 +36,9 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
   };
   const use = () => {
     if (!found) return;
-    loadSound({ ...found, bands: padBandsToTen(found.bands) });
+    loadSound({ ...found, from: found.source === "file" ? "file" : "link", bands: padBandsToTen(found.bands) });
     close();
-    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t("sound.ownCurve") }), body: t("sound.loadedBody") });
+    toast({ tone: "success", title: t("sound.loaded", { name: found.name || t("sound.found") }), body: t("sound.loadedBody") });
   };
   return (
     <Sheet open={open} onClose={close} title={t("sound.shareTitle")}>
@@ -92,10 +93,11 @@ export function ShareSheet({ open, onClose, current }: { open: boolean; onClose:
       )}
       {found && (
         <div className="mt-5 border-t border-line pt-4" role="group" aria-label={t("sound.found")}>
-          <h4 className="mb-2 text-[15px] font-semibold wrap-anywhere">{found.name || t("sound.ownCurve")}</h4>
+          <h4 className="mb-2 text-[15px] font-semibold wrap-anywhere">{found.name || t("sound.found")}</h4>
           <SharedPreview sound={found} madeOn={current.madeOn} />
           <ul className="mt-2 grid gap-1 text-[12.5px] leading-snug text-ink-3">
             {found.redrawnFrom && <li>{t("sound.redrawn", { count: found.redrawnFrom })}</li>}
+            {found.errorDb > INEXACT_DB && <li>{t("sound.redrawnOff", { db: found.errorDb.toFixed(1) })}</li>}
             {found.skipped > 0 && <li>{t("sound.skipped", { count: found.skipped })}</li>}
             {found.source === "file" && <li>{t("sound.otherHeadphone")}</li>}
           </ul>

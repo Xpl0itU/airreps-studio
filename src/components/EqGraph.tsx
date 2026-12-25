@@ -75,6 +75,7 @@ interface Editing {
 export function EqGraph({
   bands,
   height,
+  added,
   flat = false,
   under,
   words,
@@ -83,6 +84,8 @@ export function EqGraph({
 }: {
   bands: EqBand[];
   height: number;
+  /** The curve to draw when something is added to the bands, such as Tune to my hearing. */
+  added?: EqBand[];
   /** Shows the zero line, as while "Hold for original" plays. */
   flat?: boolean;
   /** Another curve behind it in grey, as a function of frequency. */
@@ -108,7 +111,7 @@ export function EqGraph({
   const plotH = height - padT - padB;
 
   const freqs = useMemo(() => logFreqs(Math.max(80, Math.round(plotW / 4))), [plotW]);
-  const total = useMemo(() => computeFrequencyResponse(bands, freqs), [bands, freqs]);
+  const total = useMemo(() => computeFrequencyResponse(added ?? bands, freqs), [added, bands, freqs]);
   // While a band can be dragged the scale has to stand still.
   const scale = editing ? DB : scaleFor(total, 8);
   const xOf = (f: number) => padL + ((Math.log10(f) - LOG_MIN) / LOG_SPAN) * plotW;
@@ -359,8 +362,8 @@ export function VerticalFader({
     ArrowLeft: value - 0.5,
     PageUp: value + 3,
     PageDown: value - 3,
-    Home: DB,
-    End: -DB,
+    Home: -DB,
+    End: DB,
     "0": 0,
   };
   return (

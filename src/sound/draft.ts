@@ -10,11 +10,16 @@ import { asRecord, parseJson, readBands, readTone } from "./storedBands";
 import { createStore } from "./store";
 import { NO_TONE, applyTone, hasTone, type ToneMix } from "./tone";
 
+/** A Studio link or code from somebody, or an equalizer file. */
+export type SoundSource = "link" | "file";
+
 export interface Draft {
   /** The ready-made sound this started as, or null. */
   origin: string | null;
   /** The owner's own name for it; empty until they give it one. */
   name: string;
+  /** Where a curve came from that the owner loaded and has not changed; null for their own. */
+  from: SoundSource | null;
   /** Always ten. */
   bands: EqBand[];
   /** The Simple sliders on top of `bands`. */
@@ -41,7 +46,7 @@ const prefersOnTop = () => readStore(FROM_ZERO_KEY) !== "1";
 /** What a first visitor sees: a gentle curve that makes the difference easy to try. */
 function firstDraft(): Draft {
   const start = gallerySound("airpods-target")!;
-  return { origin: start.id, name: "", bands: start.bands, tone: NO_TONE, onTop: prefersOnTop() };
+  return { origin: start.id, name: "", from: null, bands: start.bands, tone: NO_TONE, onTop: prefersOnTop() };
 }
 
 const sameBands = (a: readonly EqBand[], b: readonly EqBand[]) => JSON.stringify(a) === JSON.stringify(b);
@@ -53,7 +58,8 @@ export function readDraft(text: string | null): Draft {
   const name = cleanSoundName(raw.name);
   if (typeof raw.onTop !== "boolean") return olderDraft(name, bands);
   const origin = typeof raw.origin === "string" && gallerySound(raw.origin) ? raw.origin : null;
-  return { origin, name, bands, tone: readTone(raw.tone), onTop: raw.onTop };
+  const from = raw.from === "link" || raw.from === "file" ? raw.from : null;
+  return { origin, name, from, bands, tone: readTone(raw.tone), onTop: raw.onTop };
 }
 
 /**
@@ -63,8 +69,8 @@ export function readDraft(text: string | null): Draft {
  */
 function olderDraft(name: string, bands: EqBand[]): Draft {
   const same = GALLERY.find((g) => sameBands(g.bands, bands));
-  if (same) return { origin: same.id, name: "", bands, tone: NO_TONE, onTop: prefersOnTop() };
-  return { origin: null, name: name.replace(/ \(edited\)$/, ""), bands, tone: NO_TONE, onTop: false };
+  if (same) return { origin: same.id, name: "", from: null, bands, tone: NO_TONE, onTop: prefersOnTop() };
+  return { origin: null, name: name.replace(/ \(edited\)$/, ""), from: null, bands, tone: NO_TONE, onTop: false };
 }
 
 export const editor = createStore<Editor>(() => {
@@ -84,6 +90,8 @@ export function moveDraft(patch: Partial<Draft>): void {
 export function settleDraft(patch: Partial<Draft> = {}): void {
   const e = editor.get();
   const next = { ...e.now, ...patch };
+  // Changed by the owner, it is theirs.
+  if (!patch.from && (!sameBands(next.bands, e.settled.bands) || hasTone(next.tone))) next.from = null;
   if (JSON.stringify(next) === JSON.stringify(e.settled)) {
     if (e.now !== e.settled) editor.set({ ...e, now: e.settled });
     return;
@@ -101,9 +109,9 @@ export function undoDraft(): void {
 }
 
 /** Puts another curve in the editor. Without its own `onTop` it follows what the owner prefers. */
-export function loadSound(sound: { origin?: string | null; name?: string; bands: EqBand[]; onTop?: boolean | null }): void {
-  const { origin = null, name = "", bands, onTop } = sound;
-  settleDraft({ origin, name, bands, tone: NO_TONE, onTop: onTop ?? prefersOnTop() });
+export function loadSound(sound: Partial<Pick<Draft, "origin" | "name" | "from">> & { bands: EqBand[]; onTop?: boolean | null }): void {
+  const { origin = null, name = "", from = null, bands, onTop } = sound;
+  settleDraft({ origin, name, from, bands, tone: NO_TONE, onTop: onTop ?? prefersOnTop() });
 }
 
 /** The switch on the page: for this curve, and for sounds picked later. */

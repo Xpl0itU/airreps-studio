@@ -47,6 +47,7 @@ describe("reading the curve kept in the browser", () => {
     expect(readDraft(JSON.stringify({ name: "Deep Bass (edited)", bands }))).toEqual({
       origin: null,
       name: "Deep Bass",
+      from: null,
       bands,
       tone: NO_TONE,
       onTop: false,
@@ -74,6 +75,16 @@ describe("reading the curve kept in the browser", () => {
 
 describe("changing the curve", () => {
   const now = () => editor.get().now;
+
+  it("calls a loaded curve somebody else's until the owner changes it", () => {
+    loadSound({ name: "Evening", from: "link", bands: createDefaultBands([3]) });
+    settleDraft({ name: "Late evening" });
+    expect(readDraft(stored.get(KEY)!).from).toBe("link");
+    settleDraft({ tone: { ...NO_TONE, bass: 1 } });
+    expect(now()).toMatchObject({ name: "Late evening", from: null });
+    undoDraft();
+    expect(now().from).toBe("link");
+  });
 
   it("stores a change when it is finished, not while it moves", () => {
     moveDraft({ tone: { ...NO_TONE, bass: 2 } });

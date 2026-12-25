@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Copy, Ellipsis, PencilLine, Share2, Trash2, Undo2 } from "lucide-react";
 import { MiniCurve } from "../components/EqGraph";
 import { Button, Menu, Sheet } from "../components/ui";
@@ -10,18 +10,20 @@ import { isUntouched, loadSound, useEditor } from "./draft";
 import { GALLERY } from "./gallery";
 import { duplicateSound, removeSound, renameSound, useMySounds, type MySound } from "./library";
 import { shareSound } from "./share";
-import { galleryAbout, galleryTitle } from "./titles";
+import { galleryAbout, galleryTitle, type Layers } from "./titles";
 
 /** Every sound there is to pick from: the owner's own first, then the ready-made ones. */
 export function SoundsSheet({
   open,
   onClose,
-  onTop,
+  title,
+  layers,
   madeOn,
 }: {
   open: boolean;
   onClose: () => void;
-  onTop: boolean;
+  title: string;
+  layers: Layers;
   madeOn: string | null;
 }) {
   const { t } = useI18n();
@@ -30,6 +32,11 @@ export function SoundsSheet({
   const mine = useMySounds();
   const [naming, setNaming] = useState<MySound | null>(null);
   const [removed, setRemoved] = useState<{ name: string; restore: () => void } | null>(null);
+  const top = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // The sheet stays where it was scrolled to, and "My sounds" is at the top.
+    if (open) top.current!.parentElement!.scrollTop = 0;
+  }, [open]);
   const close = () => {
     setRemoved(null);
     onClose();
@@ -40,8 +47,8 @@ export function SoundsSheet({
   };
   return (
     <>
-      <Sheet open={open} onClose={close} title={t("sound.allSounds")}>
-        <h3 className="text-[15px] font-semibold">{t("sound.mySounds")}</h3>
+      <Sheet open={open} onClose={close} title={title}>
+        <h3 ref={top} className="text-[15px] font-semibold">{t("sound.mySounds")}</h3>
         <p className="mt-1 text-[13px] leading-snug text-ink-3">{t(mine.length ? "sound.mySoundsHelp" : "sound.mySoundsEmpty")}</p>
         <ul className="mt-1 divide-y divide-line">
           {mine.map((s) => (
@@ -113,10 +120,10 @@ export function SoundsSheet({
                   <MiniCurve bands={bands} width={64} height={28} className="flex-none" />
                   <span className="min-w-0 flex-1">
                     <span className={cx("block text-[14.5px] leading-tight font-medium", chosen && "text-coral")}>
-                      {galleryTitle(t, id, onTop)}
+                      {galleryTitle(t, id, layers.onTop)}
                     </span>
                     <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-3">
-                      {galleryAbout(t, id, onTop)}
+                      {galleryAbout(t, id, layers)}
                     </span>
                   </span>
                 </button>

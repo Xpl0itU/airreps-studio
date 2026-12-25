@@ -21,7 +21,7 @@ import { decodePeqCoefs, liveCoefs, type StoredCurve } from "../lib/peqDecode";
 import type { HuilianSession, Session, YfySession } from "../session";
 import type { SendableCurve } from "./curve";
 import { activeBands } from "./onTop";
-import { pairMemory, rememberPair, rememberSlot, toBase64, type Slot } from "./pairMemory";
+import { pairMemory, rememberPair, rememberSide, rememberSlot, toBase64, type Slot } from "./pairMemory";
 import { createStore } from "./store";
 
 /** One entry of the list of sounds on TigerBuilder earbuds. */
@@ -40,7 +40,7 @@ export interface EarbudSound {
 }
 
 export interface HuilianEq {
-  /** Null when the earbuds did not answer. */
+  /** Null when the earbuds did not answer, which is not the same as "no equalizer". */
   caps: HuilianCustomEqCapabilities | null;
   presets: HuilianEqPresets | null;
   /** The curve saved on the earbuds; null when there is none or it could not be read. */
@@ -66,6 +66,8 @@ export interface EarbudState {
   live: LiveCurve | null;
   /** Later changes are sent by themselves, because the owner is listening to this curve. */
   follow: boolean;
+  /** The maker's style that played until Studio sent a curve, on Huilian earbuds. */
+  styleBefore: number | null;
   /** How often in a row the earbuds refused a temporary curve. */
   refused: number;
   /** "Hold for original" is on. */
@@ -78,6 +80,7 @@ const fresh = (sessionId: number): EarbudState => ({
   huilian: null,
   live: null,
   follow: false,
+  styleBefore: null,
   refused: 0,
   original: false,
 });
@@ -109,6 +112,8 @@ export function bandsSig(bands: readonly EqBand[], params?: readonly number[]): 
   return activeBands(bands)
     .map((b) =>
       [
+        // Earbuds that take only gains know a band by its place, and so do two such curves.
+        bands.indexOf(b),
         has(HUILIAN_EQ_PARAM_TYPE.FREQ) && Math.round(b.freq),
         b.gain.toFixed(1),
         has(HUILIAN_EQ_PARAM_TYPE.Q) && b.q.toFixed(2),
@@ -152,6 +157,18 @@ function rememberSlots(s: YfySession, sounds: EarbudSound[]): void {
   }
 }
 
+/** A save that missed one earbud can be made up for elsewhere, such as from a backup. */
+async function recheckOneSided(s: YfySession, sounds: EarbudSound[]): Promise<void> {
+  const { oneSided } = pairMemory(s);
+  const doubtful = sounds.filter(({ slot, sig }) => slot && sig && oneSided[slot]);
+  const peer = doubtful.length > 0 && (await s.race.getPeerDestination());
+  if (!peer) return;
+  for (const { slot, key, sig } of doubtful) {
+    const there = decodePeqCoefs(await s.race.readPeerNvkey(key, peer).catch(() => null));
+    if (there && curveSig(there.coefs) === sig) rememberSide(s, slot!, null);
+  }
+}
+
 async function readSoundsNow(peq: YfySession["peq"], scope: "playing" | "all", again: boolean): Promise<void> {
   const s = latest.get(peq)!;
   const before = earbudState(s).sounds;
@@ -160,7 +177,9 @@ async function readSoundsNow(peq: YfySession["peq"], scope: "playing" | "all", a
     if (before === "unreadable" && !again) return;
     if (sounds.length === 0) setEarbudState(s, { sounds: "reading" });
     try {
-      sounds = await readList(s, sounds);
+      const known = sounds;
+      // One lost reply is common, and without the list nobody can say which slots are free.
+      sounds = await readList(s, known).catch(() => readList(s, known));
     } catch {
       setEarbudState(s, { sounds: "unreadable" });
       return;
@@ -172,15 +191,19 @@ async function readSoundsNow(peq: YfySession["peq"], scope: "playing" | "all", a
   const wanted = sounds
     .filter((x) => x.curve === undefined && (scope === "all" || x.presetIndex === playing))
     .sort((a, b) => Number(b.presetIndex === playing) - Number(a.presetIndex === playing));
+  // A key that isn't answered at all would hold up everything else on the link.
+  let answered = true;
   for (const { key } of wanted) {
-    const raw = await s.race.readNvkey(key).catch(() => null);
+    const raw: Uint8Array | null = answered ? await s.race.readNvkey(key).catch(() => null) : null;
+    answered = raw !== null;
     const curve = decodePeqCoefs(raw);
     sounds = sounds.map((x) => (x.key === key ? { ...x, curve, sig: curve && curveSig(curve.coefs) } : x));
     setEarbudState(s, { sounds });
-    // A key that isn't answered at all would hold up everything else on the link.
-    if (!raw) break;
   }
-  if (scope === "all") rememberSlots(s, sounds);
+  if (scope === "all") {
+    rememberSlots(s, sounds);
+    await recheckOneSided(s, sounds);
+  }
   const now = sounds.find((x) => x.presetIndex === playing);
   if (now) buildOn(s, now);
 }
@@ -212,7 +235,7 @@ export function readEarbudSounds(s: YfySession, scope: "playing" | "all", again 
   if (!latest.has(s.peq)) {
     // Saves come from this page, a restored backup or an AI agent, and all end up here.
     s.peq.onChange((what) => {
-      if (what === "choice") setEarbudState(s, { live: null, follow: false });
+      if (what === "choice") setEarbudState(s, { live: null, follow: false, original: false });
       else void readEarbudSounds(latest.get(s.peq)!, "all", true);
     });
   }
@@ -234,9 +257,10 @@ export async function readHuilianSaved(
 export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
   return inTurn(s.hl, async () => {
     if (earbudState(s).huilian && !again) return;
-    setEarbudState(s, { huilian: "reading", refused: 0 });
-    const caps = await s.hl.readCustomEqCapabilities();
+    setEarbudState(s, { huilian: "reading", refused: 0, styleBefore: null });
+    const first = await s.hl.readCustomEqCapabilities();
     const presets = await s.hl.readEqPresets();
+    const caps = first ?? (await s.hl.readCustomEqCapabilities());
     const custom = huilianCustomEqSupport(caps) === "supported";
     const stored = custom ? await readHuilianSaved(s, caps?.paramTypes) : { saved: null, preGainDb: 0 };
     setEarbudState(s, { huilian: { caps, presets, ...stored } });

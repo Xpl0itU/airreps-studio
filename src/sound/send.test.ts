@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PEQ_NVKEY_AB157X, computeFrequencyResponse, createDefaultBands, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
+import type { DemoTransport } from "../lib/transport";
 import type { Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
 import { ownSound, sendable } from "./curve";
@@ -21,6 +22,7 @@ import {
   putSlotsBack,
   saveHuilian,
   saveToSlot,
+  storedCurve,
   trialRunning,
   trialSlotCopy,
   tryCurve,
@@ -56,6 +58,7 @@ async function withSettings(s: YfySession, settings: YfySession["settings"] | nu
 
 async function connected(profile?: Parameters<typeof yfySession>[0]) {
   const { buds, session } = await yfySession(profile);
+  session.race.getAudioChannel = async () => "left";
   await readEarbudSounds(session, "all");
   return { buds, session };
 }
@@ -260,7 +263,9 @@ describe("trying a curve in slot 4", () => {
 
     // A second curve in between must not become the one to go back to.
     s = await withSettings(s, (await tryInSlot(s, named(s, createDefaultBands([1])))).settings);
-    s = await withSettings(s, await endTrial(s));
+    const back = await endTrial(s);
+    expect(back).toMatchObject({ onlyOn: null, stays: false });
+    s = await withSettings(s, back.settings);
     expect(buds.nvkeys.get(SLOT_KEY + 3)).toEqual(record);
     expect(s.settings.eqPresetIndex).toBe(1);
     expect(trialRunning(s)).toBe(false);
@@ -281,6 +286,22 @@ describe("trying a curve in slot 4", () => {
     expect(trialSlotCopy(s)).toBeNull();
     await tryInSlot(s, named(s, vocal));
     expect(pairMemory(s).trial?.before).toBeNull();
+  });
+
+  it("says when the curve stays there, because the slot was empty before", async () => {
+    const { session } = await connected();
+    const s = await withSettings(session, (await tryInSlot(session, named(session, vocal, { name: "Evening" }))).settings);
+    expect(await endTrial(s)).toMatchObject({ onlyOn: null, stays: true });
+    expect(pairMemory(s).slots[4]?.name).toBe("Evening");
+  });
+
+  it("says when only one earbud got the old sound back", async () => {
+    const { buds, session } = await connected();
+    let s = await withSettings(session, (await saveToSlot(session, 4, named(session, deep))).settings);
+    s = await withSettings(s, (await tryInSlot(s, named(s, vocal))).settings);
+    buds.peerConnected = false;
+    expect(await endTrial(s)).toMatchObject({ onlyOn: "left", stays: false });
+    expect(pairMemory(s).oneSided[4]).toBe("left");
   });
 
   it("can be kept", async () => {
@@ -315,13 +336,83 @@ describe("slots that an update emptied", () => {
     setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
     expect(lostSlots(s)).toEqual([1]);
     const write = vi.spyOn(s.peq, "saveSlotCoefs");
-    await putSlotsBack(s);
-    expect(write).toHaveBeenCalledWith(1, sound.curve.coefs);
+    expect(await putSlotsBack(s)).toBeNull();
+    expect(write.mock.calls[0].slice(0, 2)).toEqual([1, sound.curve.coefs]);
     expect(pairMemory(s).slots[1]?.name).toBe("Evening");
 
     setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
     forgetLostSlots(s);
     expect(lostSlots(s)).toEqual([]);
+  });
+});
+
+describe("a save that reached one earbud only", () => {
+  const partnerHas = (buds: DemoTransport, key: number) => buds.peerNvkeys.get(key);
+
+  it("is remembered for a slot that is put back too", async () => {
+    const { buds, session } = await connected();
+    const s = await withSettings(session, (await saveToSlot(session, 1, named(session, vocal))).settings);
+    const { sounds } = earbudState(s);
+    if (!Array.isArray(sounds)) throw new Error("not read");
+    setEarbudState(s, { sounds: sounds.filter((x) => !x.slot) });
+    buds.peerConnected = false;
+    expect(await putSlotsBack(s)).toBe("left");
+    expect(pairMemory(s).oneSided).toEqual({ 1: "left" });
+  });
+
+  it("is whole again after saving with both, also in the other earbud's list", async () => {
+    const { buds, session } = await connected();
+    buds.peerConnected = false;
+    const sound = named(session, vocal);
+    const s = await withSettings(session, (await saveToSlot(session, 1, sound)).settings);
+    expect(pill(s, sound)).toBe("oneSide");
+    expect(partnerHas(buds, PEQ_NVKEY_AB157X.groupBase)).not.toEqual(buds.nvkeys.get(PEQ_NVKEY_AB157X.groupBase));
+
+    buds.peerConnected = true;
+    expect((await saveToSlot(s, 1, sound)).onlyOn).toBeNull();
+    expect(pill(s, sound)).toBe("saved");
+    for (const key of [SLOT_KEY, PEQ_NVKEY_AB157X.groupBase]) expect(partnerHas(buds, key)).toEqual(buds.nvkeys.get(key));
+  });
+
+  it("is forgotten once something else gave the other earbud the same sound", async () => {
+    const { buds, session } = await connected();
+    buds.peerConnected = false;
+    const s = await withSettings(session, (await saveToSlot(session, 1, named(session, vocal))).settings);
+    buds.peerConnected = true;
+    await readEarbudSounds(s, "all", true);
+    expect(pairMemory(s).oneSided).toEqual({ 1: "left" });
+
+    // As a restored backup does it.
+    buds.peerNvkeys.set(SLOT_KEY, buds.nvkeys.get(SLOT_KEY)!);
+    await readEarbudSounds(s, "all", true);
+    expect(pairMemory(s).oneSided).toEqual({});
+  });
+});
+
+describe("what plays after a save", () => {
+  it("is read again when the answer to the switch got lost", async () => {
+    const { session } = await connected();
+    const sound = named(session, vocal);
+    vi.spyOn(session.yfy, "setEqPreset").mockRejectedValue(new Error("timeout"));
+    const out = await saveToSlot(session, 1, sound);
+    expect(out.plays).toBe(true);
+    expect(pill(await withSettings(session, out.settings), sound)).toBe("saved");
+  });
+
+  it("is what the earbuds confirmed first when nothing can be read, and unknown without that", async () => {
+    const { session } = await connected();
+    vi.spyOn(session.yfy, "setEqPreset").mockRejectedValue(new Error("timeout"));
+    vi.spyOn(session.yfy, "readSettings").mockResolvedValue(null);
+    expect((await saveToSlot(session, 1, named(session, vocal))).plays).toBe(true);
+
+    vi.spyOn(session.peq, "setGroupIndex").mockRejectedValue(new Error("timeout"));
+    expect(await saveToSlot(session, 2, named(session, deep))).toMatchObject({ plays: null, settings: null });
+  });
+
+  it("is another sound when the earbuds say so", async () => {
+    const { session } = await connected();
+    vi.spyOn(session.yfy, "setEqPreset").mockResolvedValue({ ...session.settings, eqPresetIndex: 1 });
+    expect((await saveToSlot(session, 1, named(session, vocal))).plays).toBe(false);
   });
 });
 
@@ -349,6 +440,31 @@ describe("Huilian earbuds", () => {
     await readHuilianEq(session, true);
     setEarbudState(session, { live: null });
     expect(pill(session, sound)).toBe("saved");
+  });
+
+  it("remember the style a curve took the place of, until one is chosen or the curve is saved", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    await chooseHuilianStyle(session, 2);
+    await tryCurve(session, named(session, vocal));
+    await tryCurve(session, named(session, deep));
+    expect(earbudState(session).styleBefore).toBe(2);
+    await chooseHuilianStyle(session, 2);
+    expect(earbudState(session).styleBefore).toBeNull();
+    await tryCurve(session, named(session, deep));
+    await saveHuilian(session, named(session, deep));
+    expect(earbudState(session).styleBefore).toBeNull();
+  });
+
+  it("say which curve would be lost, also when its first reading got no answer", async () => {
+    const { session } = await huilianSession();
+    await readHuilianEq(session);
+    const sound = named(session, deep);
+    await saveHuilian(session, sound);
+    const { huilian } = earbudState(session);
+    if (!huilian || huilian === "reading") throw new Error("not read");
+    setEarbudState(session, { huilian: { ...huilian, saved: null } });
+    expect((await storedCurve(session))?.sig).toBe(sound.curve.sig);
   });
 
   it("count an unanswered curve as refused", async () => {

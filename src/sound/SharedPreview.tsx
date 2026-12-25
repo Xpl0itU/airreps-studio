@@ -29,7 +29,7 @@ export function SharedPreview({ sound, madeOn }: { sound: SharedSound; madeOn: s
           bands={bands}
           height={140}
           flat={side === "a" && state === "playing"}
-          label={t("sound.graph", { name: sound.name || t("sound.ownCurve") })}
+          label={t("sound.graph", { name: sound.name || t("sound.found") })}
           words={[t("sound.tone.bass"), t("sound.tone.voices"), t("sound.tone.treble")]}
         />
       </div>

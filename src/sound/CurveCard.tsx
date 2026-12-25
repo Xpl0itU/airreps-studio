@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bookmark, Check, Pencil, Undo2, Volume1 } from "lucide-react";
+import { Bookmark, Check, Ear, Pencil, Undo2, Volume1 } from "lucide-react";
 import { EqGraph } from "../components/EqGraph";
 import { Button, Segmented, Spinner, Switch } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
@@ -7,23 +7,27 @@ import type { EqBand } from "../lib/peq";
 import { useMediaQuery } from "../useMediaQuery";
 import { cx, readStore, writeStore } from "../util";
 import { BandEditor } from "./BandEditor";
+import { INEXACT_DB, QUIET_DB } from "./curve";
 import { chooseOnTop, draftBands, isUntouched, moveDraft, settleDraft, undoDraft } from "./draft";
-import { gallerySound } from "./gallery";
 import { NameDialog } from "./dialogs";
+import { HuilianLevel } from "./HuilianSoundCard";
 import { findKept, useMySounds } from "./library";
 import { centered, type CurveState } from "./playing";
 import { NO_TONE } from "./tone";
 import { ToneSliders } from "./ToneSliders";
-import { draftTitle, galleryAbout } from "./titles";
+import { draftAbout, draftTitle, type Translate } from "./titles";
+import { withTuning } from "./tuning";
 import type { Sound } from "./useSound";
 
 const PILLS: Record<CurveState, { key: MessageKey; tone?: string }> = {
   saved: { key: "sound.state.saved", tone: "badge-ok" },
   oneSide: { key: "sound.state.oneSide", tone: "badge-warn" },
   trying: { key: "sound.state.trying", tone: "badge-teal" },
+  original: { key: "sound.state.original" },
   draft: { key: "sound.state.draft" },
   checking: { key: "sound.state.checking" },
   notSent: { key: "sound.state.notSent" },
+  browser: { key: "sound.state.browser" },
   offline: { key: "sound.state.offline" },
 };
 
@@ -43,43 +47,39 @@ function StatePill({ where }: { where: CurveState }) {
 type Mode = "simple" | "bands";
 const MODE_KEY = "airreps.eq.mode";
 
-/** More than this and the owner will notice that everything got quieter. */
-const QUIET_DB = -9;
-const REDUCED_TO_DB = 7;
+/** What the earbuds do with this curve now, in one line; null when the pill says it all. */
+function earbudNote(t: Translate, { where, onEarbuds, music, title, playingInstead, reach }: Sound): string | null {
+  const elsewhere = where === "draft" || where === "notSent";
+  if (elsewhere && music.state === "playing") return t("sound.musicWithout", { name: title });
+  if (playingInstead) return t("sound.playingInstead", { name: playingInstead });
+  return onEarbuds && where === "trying" && reach !== "temporary" ? t("sound.tryingHint") : null;
+}
 
-export function CurveCard({ sound }: { sound: Sound }) {
+export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () => void }) {
   const { t } = useI18n();
-  const { editor, where, holding, own, state, session, reach, curve } = sound;
+  const { editor, where, holding, own, state, session, reach, curve, tuned, inBrowser } = sound;
   const draft = editor.now;
   const [mode, setMode] = useState<Mode>(() => (readStore(MODE_KEY) === "bands" ? "bands" : "simple"));
   const [selected, setSelected] = useState(0);
   const [naming, setNaming] = useState(false);
-  const kept = findKept(useMySounds(), { bands: draftBands(draft), onTop: draft.onTop }) !== undefined;
+  const bands = useMemo(() => draftBands(draft), [draft]);
+  const added = useMemo(() => (tuned ? withTuning(bands, tuned) : undefined), [bands, tuned]);
+  const kept = findKept(useMySounds(), { bands, onTop: draft.onTop }) !== undefined;
   const wide = useMediaQuery("(min-width: 1024px)");
 
   const onTop = draft.onTop && own !== null;
   const ownResponse = useMemo(() => (own?.curve ? centered(own.curve) : undefined), [own]);
   const title = draftTitle(t, draft, onTop);
-  const origin = gallerySound(draft.origin);
-  const about =
-    origin && isUntouched(draft)
-      ? galleryAbout(t, origin.id, onTop)
-      : t(onTop ? "sound.aboutOnTop" : "sound.aboutOwn");
 
   const openMode = (next: Mode) => {
     setMode(next);
     writeStore(MODE_KEY, next);
     // The ten bands show the whole curve, so the sliders' share moves into them.
-    if (next === "bands") settleDraft({ bands: draftBands(draft), tone: NO_TONE });
+    if (next === "bands") settleDraft({ bands, tone: NO_TONE });
   };
   const moveBand = (i: number, patch: Partial<EqBand>) =>
     moveDraft({ bands: draft.bands.map((b, k) => (k === i ? { ...b, ...patch } : b)) });
   const endBand = (done: boolean) => (done ? settleDraft() : moveDraft({ bands: editor.settled.bands }));
-  const reduce = () => {
-    const share = -REDUCED_TO_DB / curve.levelDb;
-    const less = (v: number) => Math.round(v * share * 2) / 2;
-    settleDraft({ bands: draftBands(draft).map((b) => ({ ...b, gain: less(b.gain) })), tone: NO_TONE });
-  };
 
   return (
     <>
@@ -91,16 +91,22 @@ export function CurveCard({ sound }: { sound: Sound }) {
           </button>
           <StatePill where={where} />
         </header>
-        <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-3">{about}</p>
-        {sound.playingInstead && (
-          <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-2 wrap-anywhere">
-            {t("sound.playingInstead", { name: sound.playingInstead })}
+        <p className="mt-0.5 max-w-[60ch] text-[13px] leading-snug text-ink-3">{draftAbout(t, draft, { onTop, tuned: tuned !== null })}</p>
+        {tuned && (
+          <p className="mt-0.5 flex items-center gap-1.5 text-[13px] leading-snug text-teal">
+            <Ear size={14} className="flex-none" />
+            {t("sound.tuned")}
           </p>
+        )}
+        {/* Keeps its height when there is nothing to say, so the sliders stay under the finger. */}
+        {!inBrowser && (
+          <p className="mt-0.5 min-h-[18px] max-w-[60ch] text-[13px] leading-snug text-ink-2 wrap-anywhere">{earbudNote(t, sound)}</p>
         )}
 
         <div className="well mt-3 overflow-hidden">
           <EqGraph
-            bands={draftBands(draft)}
+            bands={bands}
+            added={added}
             height={wide ? 230 : mode === "simple" ? 150 : 180}
             flat={holding}
             under={mode === "bands" && onTop ? ownResponse : undefined}
@@ -134,10 +140,10 @@ export function CurveCard({ sound }: { sound: Sound }) {
           <button
             type="button"
             className={cx("icon-btn !size-10 flex-none", kept && "!text-coral")}
-            aria-label={t("sound.keep")}
-            title={t("sound.keep")}
+            aria-label={t(kept ? "sound.keptOpen" : "sound.keep")}
+            title={t(kept ? "sound.keptOpen" : "sound.keep")}
             disabled={isUntouched(draft)}
-            onClick={sound.keep}
+            onClick={kept ? onOpenMine : sound.keep}
           >
             <Bookmark size={18} fill={kept ? "currentColor" : "none"} />
           </button>
@@ -150,15 +156,19 @@ export function CurveCard({ sound }: { sound: Sound }) {
             <BandEditor bands={draft.bands} selected={selected} onSelect={setSelected} onMove={moveBand} onEnd={endBand} />
           )}
         </div>
+        {session?.chipset === "huilian" && reach === "one" && sound.playing?.kind !== "style" && <HuilianLevel sound={sound} />}
 
         {curve.levelDb < QUIET_DB && (
           <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
             <Volume1 size={17} className="flex-none" />
             <span className="min-w-0 flex-1 basis-52">{t(reach === "one" ? "sound.mayDistort" : "sound.quieter")}</span>
-            <Button className="!h-10" onClick={reduce}>
+            <Button className="!h-10" onClick={sound.reduce}>
               {t("sound.reduceBoost")}
             </Button>
           </div>
+        )}
+        {!inBrowser && curve.errorDb > INEXACT_DB && (
+          <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.inexact", { db: curve.errorDb.toFixed(1) })}</p>
         )}
         {/* Simple only shows it while it is off, so that nobody is left there without knowing. */}
         {own && (mode === "bands" || !draft.onTop) && (

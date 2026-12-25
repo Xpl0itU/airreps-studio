@@ -1,13 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Bluetooth, ChevronDown, Ear, Headphones, Pause, Play, Save } from "lucide-react";
 import { ActionBar, Button, Menu, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { cx } from "../util";
 import { draftBands } from "./draft";
-import { listenTo, playMusic, setMusicCurve, stopMusic, useMusic } from "./music";
+import { listenTo, playMusic, setMusicCurve, stopMusic } from "./music";
 import { SLOTS } from "./pairMemory";
-import { soundTitle } from "./titles";
 import { withTuning } from "./tuning";
 import type { Sound } from "./useSound";
 
@@ -15,14 +14,16 @@ import type { Sound } from "./useSound";
 const TAP_MS = 250;
 
 /** Held down it plays the original, released it brings the curve back. A tap switches. */
-function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void }) {
+function HoldButton({ button, on, onHold }: { button: RefObject<HTMLButtonElement | null>; on: boolean; onHold: (on: boolean) => void }) {
   const { t } = useI18n();
   const downAt = useRef<number | null>(null);
   const wasOn = useRef(false);
+  const [down, setDown] = useState(false);
   // The time of the event, not of the handler: starting the music can keep the page busy.
   const press = (at: number) => {
     if (downAt.current !== null) return;
     downAt.current = at;
+    setDown(true);
     wasOn.current = on;
     if (!on) onHold(true);
   };
@@ -30,12 +31,13 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
     if (downAt.current === null) return;
     const tapped = timeStamp - downAt.current < TAP_MS;
     downAt.current = null;
+    setDown(false);
     if (!tapped || wasOn.current) onHold(false);
   };
   return (
     <button
+      ref={button}
       type="button"
-      aria-pressed={on}
       className={cx("btn min-w-0 flex-1 touch-none select-none [-webkit-touch-callout:none]", on ? "btn-teal" : "btn-secondary")}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -54,7 +56,7 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
       onBlur={release}
     >
       <Ear size={16} className="flex-none max-sm:hidden" />
-      <span>{on ? t("sound.holding") : t("sound.hold")}</span>
+      <span>{t(!on ? "sound.hold" : down && !wasOn.current ? "sound.holding" : "sound.backToMine")}</span>
     </button>
   );
 }
@@ -62,24 +64,31 @@ function HoldButton({ on, onHold }: { on: boolean; onHold: (on: boolean) => void
 export function SoundBar({ sound }: { sound: Sound }) {
   const { t } = useI18n();
   const { setTab, connecting, toast } = useSession();
-  const { reach, where, canHold, editor, tuning } = sound;
-  const music = useMusic();
-  const { inBrowser } = sound;
-  const bands = inBrowser ? withTuning(draftBands(editor.now), tuning?.result ?? null) : null;
+  const { reach, where, onEarbuds, canHold, editor, tuned, inBrowser, music } = sound;
+  const bands = inBrowser ? withTuning(draftBands(editor.now), tuned) : null;
   // While a slider moves, the music follows.
-  useEffect(() => setMusicCurve(bands), [inBrowser, editor.now, tuning]);
+  useEffect(() => setMusicCurve(bands), [inBrowser, editor.now, tuned]);
   useEffect(() => stopMusic, []);
 
   const start = (side: "a" | "b") =>
     void playMusic(bands, side).catch(() => toast({ tone: "warning", title: t("sound.errNoAudio") }));
   const holdInBrowser = (on: boolean) => (on && music.state === "off" ? start("a") : listenTo(on ? "a" : "b"));
 
-  const sent = where === "trying" || where === "saved" || where === "oneSide";
   const canSave = reach === "slots" || reach === "one";
-  const middle = inBrowser || (sent && canHold) ? "hold" : sent ? null : "try";
+  const middle = inBrowser || where === "original" || (onEarbuds && canHold) ? "hold" : onEarbuds ? null : "try";
   const saveLabel = reach === "slots" ? t("sound.saveToSlot", { n: sound.freeSlot }) : t("sound.save");
   const save = () => (reach === "slots" ? sound.saveSlot(sound.freeSlot) : sound.saveOne());
-  const saveTone = sent ? "btn-primary" : "btn-secondary";
+  const saveTone = onEarbuds ? "btn-primary" : "btn-secondary";
+
+  // "Try" makes way for another button. Somebody at the keyboard goes on from that one.
+  const holdButton = useRef<HTMLButtonElement>(null);
+  const saveButton = useRef<HTMLButtonElement>(null);
+  const tried = useRef(false);
+  useEffect(() => {
+    if (middle === "try" || !tried.current) return;
+    tried.current = false;
+    if (document.activeElement === document.body) (holdButton.current ?? saveButton.current)?.focus({ preventScroll: true });
+  }, [middle]);
 
   return (
     <ActionBar label={t("sound.actions")}>
@@ -94,14 +103,17 @@ export function SoundBar({ sound }: { sound: Sound }) {
         <span className="max-[359px]:hidden">{t("sound.music")}</span>
       </Button>
 
-      {middle === "hold" && <HoldButton on={sound.holding} onHold={inBrowser ? holdInBrowser : sound.hold} />}
+      {middle === "hold" && <HoldButton button={holdButton} on={sound.holding} onHold={inBrowser ? holdInBrowser : sound.hold} />}
       {middle === "try" && (
         <Button
           variant="primary"
           icon={Headphones}
           className={cx("min-w-0 flex-1", !sound.trying && "max-sm:[&>svg]:hidden")}
           loading={sound.trying}
-          onClick={sound.tryIt}
+          onClick={() => {
+            tried.current = true;
+            sound.tryIt();
+          }}
         >
           <span>{t(sound.mustUseSlot ? "sound.tryInSlot" : "sound.try")}</span>
         </Button>
@@ -115,11 +127,13 @@ export function SoundBar({ sound }: { sound: Sound }) {
       {canSave && (
         <div className="flex flex-none">
           <button
+            ref={saveButton}
             type="button"
             className={cx("btn", saveTone, reach === "slots" && "!rounded-e-none !pe-3")}
             aria-label={saveLabel}
-            disabled={sound.saving}
-            onClick={save}
+            // Not `disabled`: that would drop the keyboard focus in the middle of a save.
+            aria-disabled={sound.saving}
+            onClick={() => !sound.saving && save()}
           >
             {sound.saving ? <Spinner size={16} /> : <Save size={16} className="max-sm:hidden" />}
             <span className="max-sm:hidden">{saveLabel}</span>
@@ -130,11 +144,11 @@ export function SoundBar({ sound }: { sound: Sound }) {
               label={t("sound.chooseSlot")}
               triggerClassName={cx("btn !rounded-s-none !border-s !border-black/20 !px-2.5", saveTone)}
               trigger={<ChevronDown size={16} />}
-              items={SLOTS.map((n) => {
-                const there = sound.inSlot(n);
-                const name = there ? soundTitle(t, there, sound.memory) : t("sound.empty");
-                return { icon: Save, label: t("sound.slotWith", { n, name }), onSelect: () => sound.saveSlot(n) };
-              })}
+              items={SLOTS.map((n) => ({
+                icon: Save,
+                label: t("sound.slotWith", { n, name: sound.slotName(n) }),
+                onSelect: () => sound.saveSlot(n),
+              }))}
             />
           )}
         </div>

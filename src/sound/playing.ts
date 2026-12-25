@@ -51,7 +51,10 @@ export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): P
       const { presets, saved } = huilian;
       if (presets && presets.current !== HUILIAN_EQ_CUSTOM_ID) return { kind: "style", id: presets.current };
       if (live && !(live.kept && saved)) return sent({ ...live, kept: live.kept || saved?.sig === live.curve.sig });
-      return saved ? { kind: "curve", curve: saved, temporary: false, sound: null, name: "" } : { kind: "unknown" };
+      // Without the list of styles nobody knows whether one of them plays instead.
+      return saved && (presets || live)
+        ? { kind: "curve", curve: saved, temporary: false, sound: null, name: "" }
+        : { kind: "unknown" };
     }
     case "hr":
       return s.settings.eqPreset === null ? { kind: "unknown" } : { kind: "style", id: s.settings.eqPreset };
@@ -60,8 +63,20 @@ export function playingOn(s: Session, { sounds, huilian, live }: EarbudState): P
   }
 }
 
-/** Where the curve in the editor is, compared with what plays. */
-export type CurveState = "saved" | "oneSide" | "trying" | "draft" | "checking" | "notSent" | "offline";
+/**
+ * Where the curve in the editor is, compared with what plays. `original`: "Hold for original"
+ * is on. `browser`: these earbuds take no curve, so only the browser plays it.
+ */
+export type CurveState =
+  | "saved"
+  | "oneSide"
+  | "trying"
+  | "original"
+  | "draft"
+  | "checking"
+  | "notSent"
+  | "browser"
+  | "offline";
 
 export function curveState(playing: Playing | null, sig: string, memory?: PairMemory): CurveState {
   if (!playing) return "offline";

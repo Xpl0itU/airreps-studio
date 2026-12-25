@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Copy } from "lucide-react";
 import { Button, Modal } from "../components/ui";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { decodeSound } from "../lib/eqShare";
 import { padBandsToTen } from "../lib/peq";
 import { isIosHost, useSession } from "../session";
@@ -9,9 +9,12 @@ import { loadSound } from "./draft";
 import { setIncomingLink, useIncomingLink } from "./link";
 import { copySoundLink } from "./share";
 import { SharedPreview } from "./SharedPreview";
+import type { Reach } from "./useSound";
+
+const INTRO: Partial<Record<Reach, MessageKey>> = { none: "sound.incomingOffline", styles: "sound.incomingStyles" };
 
 /** What a `#eq=` link opens. Nothing is replaced or sent before the owner says so. */
-export function IncomingSound({ madeOn, connected }: { madeOn: string | null; connected: boolean }) {
+export function IncomingSound({ madeOn, reach, onUsed }: { madeOn: string | null; reach: Reach; onUsed: () => void }) {
   const { t } = useI18n();
   const { bleSupport, toast } = useSession();
   const text = useIncomingLink();
@@ -24,8 +27,10 @@ export function IncomingSound({ madeOn, connected }: { madeOn: string | null; co
   }, [text]);
   const close = () => setIncomingLink(null);
   const use = () => {
-    if (sound) loadSound({ ...sound, bands: padBandsToTen(sound.bands) });
+    if (!sound) return;
+    loadSound({ ...sound, from: "link", bands: padBandsToTen(sound.bands) });
     close();
+    onUsed();
   };
   return (
     <Modal
@@ -52,7 +57,7 @@ export function IncomingSound({ madeOn, connected }: { madeOn: string | null; co
     >
       {sound ? (
         <>
-          <p className="mb-3 text-[13.5px] leading-relaxed text-ink-2">{t(connected ? "sound.incoming" : "sound.incomingOffline")}</p>
+          <p className="mb-3 text-[13.5px] leading-relaxed text-ink-2">{t(INTRO[reach] ?? "sound.incoming")}</p>
           <SharedPreview sound={sound} madeOn={madeOn} />
           {isIosHost() && !bleSupport.supported && (
             <div className="notice notice-info mt-3 flex-wrap items-center">

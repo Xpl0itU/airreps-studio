@@ -8,15 +8,46 @@ import { setHuilianLevel } from "./send";
 import { HuilianEffectPicker, HuilianEqPresetPicker } from "./Styles";
 import type { Sound } from "./useSound";
 
+const equalizerOf = ({ state }: Sound) => (state.huilian && state.huilian !== "reading" ? state.huilian : null);
+
+/** How loud the owner's curve plays. The earbuds keep it next to the curve. */
+export function HuilianLevel({ sound }: { sound: Sound }) {
+  const { t } = useI18n();
+  const { act } = useSession();
+  const [moving, setMoving] = useState<number | null>(null);
+  const eq = equalizerOf(sound);
+  if (!eq?.caps?.supportsPreGain) return null;
+  const shown = moving ?? eq.preGainDb;
+  const value = t("sound.db", { value: formatDb(shown) });
+  return (
+    <div className="mt-3 border-t border-line pt-3">
+      <div className="flex min-h-11 items-center gap-3 text-[14px]">
+        <span className="flex-none">{t("sound.level")}</span>
+        <RangeSlider
+          label={t("sound.level")}
+          valueText={value}
+          min={-12}
+          max={12}
+          step={0.5}
+          value={shown}
+          onChange={setMoving}
+          onCommit={(db) =>
+            void act("hlLevel", (s) => setHuilianLevel(s as HuilianSession, db), { errorTitle: t("sound.tryFailed") }).then(() =>
+              setMoving(null),
+            )
+          }
+        />
+        <span className="w-16 flex-none text-end font-mono text-[13px] tabular-nums">{value}</span>
+      </div>
+      <p className="text-[12.5px] leading-snug text-ink-3">{t("sound.levelHelp")}</p>
+    </div>
+  );
+}
+
 /** The maker's presets and effects on Huilian earbuds. They lead the page without a custom EQ. */
 export function HuilianSoundCard({ sound, session }: { sound: Sound; session: HuilianSession }) {
   const { t } = useI18n();
-  const { act } = useSession();
-  const { huilian } = sound.state;
-  const eq = huilian && huilian !== "reading" ? huilian : null;
-  const [level, setLevel] = useState<number | null>(null);
-  const shown = level ?? eq?.preGainDb ?? 0;
-  const custom = eq !== null && hasCustomEq(eq);
+  const eq = equalizerOf(sound);
   return (
     <section className="card rise grid gap-3 px-4 pt-4 pb-5 sm:px-6 sm:pt-5" aria-labelledby="huilian-sounds">
       <h2 id="huilian-sounds" className="text-[16px] font-semibold tracking-[-0.015em]">
@@ -26,32 +57,12 @@ export function HuilianSoundCard({ sound, session }: { sound: Sound; session: Hu
       {eq?.presets && (
         <HuilianEqPresetPicker
           presets={eq.presets}
-          allowCustom={custom}
+          allowCustom={hasCustomEq(eq)}
           pending={sound.choosing}
           onChoose={sound.chooseStyle}
         />
       )}
       {eq && !eq.presets && <p className="text-[13px] leading-snug text-ink-3">{t("sound.stylesUnread")}</p>}
-      {custom && eq.caps?.supportsPreGain && (
-        <div className="flex min-h-11 items-center gap-3 text-[13.5px]">
-          <span className="flex-none">{t("sound.level")}</span>
-          <RangeSlider
-            label={t("sound.level")}
-            valueText={t("sound.db", { value: formatDb(shown) })}
-            min={-12}
-            max={12}
-            step={0.5}
-            value={shown}
-            onChange={setLevel}
-            onCommit={(db) =>
-              void act("hlLevel", (s) => setHuilianLevel(s as HuilianSession, db), { errorTitle: t("sound.tryFailed") }).then(() =>
-                setLevel(null),
-              )
-            }
-          />
-          <span className="w-11 flex-none text-end font-mono tabular-nums">{formatDb(shown)}</span>
-        </div>
-      )}
       <h3 className="mt-2 text-[14px] font-medium">{t("sound.effects")}</h3>
       <HuilianEffectPicker session={session} />
     </section>
