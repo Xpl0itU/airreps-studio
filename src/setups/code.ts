@@ -55,8 +55,13 @@ function parse(base64: string): Record<string, unknown> {
 
 /** Reads a whole link, a message around one, or the bare code. */
 export function decodeSetup(text: string): NamedValues {
-  const code = /[#&]setup=([^&\s]*)/.exec(text)?.[1] ?? text.trim();
+  const linked = /[#&]setup=([^&\s]*)/.exec(text)?.[1];
+  const code = linked ?? text.trim();
   const [, version, base64] = /^(\d{1,3})\.([\w-]+)$/.exec(code) ?? [];
+  // Asking for the link again only helps when there was one.
+  if (!version && linked === undefined) {
+    throw new StudioError(/[#&]eq=/.test(text) ? "setups.errSound" : "setups.errNoLink");
+  }
   if (!version || code.length > MAX_CHARS) throw broken();
   if (version !== VERSION) throw newer();
   const { n, v } = parse(base64);

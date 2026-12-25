@@ -20,6 +20,10 @@ export interface Holding {
   now: Plain[] | null;
   /** For what the settings leave out: asks the earbuds for `now`. */
   read?: () => Promise<Plain[] | null>;
+  /** That was asked, and there was no answer. Firmware without the setting does the same. */
+  silent?: boolean;
+  /** Where a bare number does not say which way is more: the two ends of the scale, in words. */
+  scale?: { min: string; max: string; ends: readonly [string, string] };
   /** A value in the words of its control; null when this pair does not have it. */
   words: (value: Plain) => string | null;
   /** Writes the sides that change. Resolves to true unless the earbuds kept an old value. */
@@ -87,12 +91,13 @@ export const gestureHoldings = <T extends string | number>(gestures: ReadonlyArr
 export function levels(
   about: Pick<Holding, "id" | "title">,
   now: number[] | null,
-  { min, max, format }: { min: number; max: number; format: (v: number) => string },
+  { min, max, format, ends }: { min: number; max: number; format: (v: number) => string; ends?: readonly [string, string] },
   write: (change: SideChange) => Promise<boolean>,
 ): Holding {
   return {
     ...about,
     now,
+    scale: ends && { min: format(min), max: format(max), ends },
     words: (v) => (typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? format(v) : null),
     set: (next) => {
       const [left, right] = next.map((v, at) => (v === now?.[at] ? undefined : (v as number)));

@@ -1,5 +1,6 @@
 /** What the setup sheet shows and what can be undone. It outlives the page it was started from. */
 import type { Plain } from "../controls/holdings";
+import { ignoreDoubleTap } from "../navigation";
 import { createStore } from "../sound/store";
 import type { ReadyId } from "./ready";
 import type { Line, SettingId } from "./settings";
@@ -14,8 +15,8 @@ export const sheet = createStore<{ open: boolean; source: Source | null; turn: n
   turn: 0,
 }));
 
-/** A setup that is opened as soon as earbuds are connected. */
-export const waiting = createStore<Source | null>(() => null);
+/** A setup that is opened as soon as earbuds are connected, and what it is called. */
+export const waiting = createStore<{ source: Source; name: string | null } | null>(() => null);
 
 /** Why the earbuds did not take a change. */
 export interface Reason {
@@ -36,22 +37,27 @@ export interface Step {
   id: SettingId;
   title: string;
   lines: Line[];
+  /** Which end of the scale is which, for a bare number. */
+  scale: string | null;
   before: Plain[] | null;
   to: Plain[];
   /** Does nothing without this other step. */
   needs: SettingId | null;
   state: StepState;
   reason?: Reason;
-  /** What it holds after a write that got through, or only half: one earbud took it. */
-  holds?: Plain[];
+  /** What it holds after a write that changed something. Null: something may have changed, and nobody knows. */
+  holds?: Plain[] | null;
+  /** The same in words, where it is not what was asked for. */
+  says?: string;
   /** What is left to do by hand. */
   then?: string;
 }
 
-/** Something that keeps the value it has when the rest is undone. */
+/** Something that keeps the value it has when the rest is undone. After `silent` it can be tried again. */
 export interface Stays {
+  id: SettingId;
   title: string;
-  why: "unknown" | "changed";
+  why: "unknown" | "changed" | "silent";
 }
 
 /** One setup being written, or written back. */
@@ -64,6 +70,8 @@ export interface Run {
   undoes: number | null;
   steps: Step[];
   stays: Stays[];
+  /** The name under which My setups has the settings from before, if they were kept. */
+  kept: string | null;
   state: "busy" | "stopping" | "stopped" | "failed" | "done" | "lost";
 }
 
@@ -76,19 +84,15 @@ export interface Undo {
   run: number;
   session: number;
   name: string;
-  /** False when some of it was skipped, was never written, or is already undone. */
-  whole: boolean;
-  values: Array<{ id: SettingId; title: string; before: Plain[]; after: Plain[] }>;
+  /** Whether all of the setup was written, a part of it, or a part is already put back. */
+  extent: "whole" | "part" | "halfUndone";
+  /** `after` is null when nobody knows whether the change got through. */
+  values: Array<{ id: SettingId; title: string; before: Plain[]; after: Plain[] | null }>;
   stays: Stays[];
 }
 
 /** Of the connected pair, the last one first. */
 export const undos = createStore<Undo[]>(() => []);
-
-/** What the list of settings leaves out, as the earbuds last told it. */
-export const asked = createStore<{ session: number; values: Partial<Record<SettingId, Plain[] | null>> } | null>(
-  () => null,
-);
 
 /** Shows what a setup would change. While one is being written, that stays on screen. */
 export function openSetup(source: Source): void {
@@ -107,7 +111,10 @@ export function closeSetup(): void {
   sheet.set({ ...sheet.get(), open: false });
 }
 
+/** Another button takes the place of Stop in a moment, and no second tap is meant for that. */
 export function stopRun(): void {
   const now = run.get();
-  if (now?.state === "busy") run.set({ ...now, state: "stopping" });
+  if (now?.state !== "busy") return;
+  ignoreDoubleTap();
+  run.set({ ...now, state: "stopping" });
 }

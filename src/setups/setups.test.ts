@@ -6,7 +6,8 @@ import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { decodeSetup, encodeSetup } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups, readMySetups, removeSetup, renameSetup } from "./library";
-import { chosen, planFor } from "./plan";
+import { outcomeOf } from "./outcome";
+import { chosen, leftBehind, planFor } from "./plan";
 import { READY, readyFor, readyValues } from "./ready";
 import { apply, earbudsOf, resume, undo, undoable } from "./run";
 import { isSettingId, readAll, settingsOf, valuesOf, type Setting, type SettingId, type Values } from "./settings";
@@ -38,10 +39,17 @@ function connected(session: Session) {
 
 const steps = () => run.get()!.steps.map((s) => [s.id, s.state]);
 
+/** Changes on their own, to settings that are switched. */
+const toggled = async ({ plan, values }: ReturnType<typeof connected>, ...ids: SettingId[]) => {
+  const now = await values();
+  return (await plan(Object.fromEntries(ids.map((id) => [id, [!now[id]![0]]])))).changes;
+};
+
 beforeEach(() => {
   run.set(null);
   undos.set([]);
   mySetups.set([]);
+  sheet.set({ ...sheet.get(), open: true });
 });
 
 describe("ready-made setups", () => {
@@ -54,6 +62,23 @@ describe("ready-made setups", () => {
       expect(leftOut, ready.id).toEqual([]);
       expect(changes.length + same.length, ready.id).toBeGreaterThan(1);
     }
+  });
+
+  it("leave out a volume that this firmware does not have", async () => {
+    const { session } = await tigerBuilderDemo();
+    session.race.readNvkey = async () => null;
+    const { earbuds, read } = connected(session);
+    for (const id of ["sleep", "home"]) {
+      const ready = READY.find((r) => r.id === id)!;
+      const planned = async () => {
+        const settings = await read();
+        return planFor(t, readyValues(ready, settings), settings);
+      };
+      await apply(earbuds, id, (await planned()).changes);
+      expect(await planned(), id).toMatchObject({ changes: [], leftOut: [] });
+    }
+    // Somebody else's setup asks for it, so it says why it can't.
+    expect(planFor(t, { chimeVolume: [3] }, await read()).leftOut).toMatchObject([{ id: "chimeVolume", why: t("setups.left.unread") }]);
   });
 
   it("are not offered where they would come down to one setting", async () => {
@@ -213,26 +238,25 @@ describe("applying a setup", () => {
   });
 
   it("skips what needs the skipped setting, and says that only a part was applied", async () => {
-    const { session, transport } = await tigerBuilderDemo();
-    session.settings = { ...session.settings, headGestures: false, headGestureAcceptShake: false, gameMode: false };
+    const { session } = await tigerBuilderDemo();
+    session.settings = await session.yfy.setHeadGestures(false, session.settings.headGesturesRaw);
+    session.settings = { ...session.settings, gameMode: false };
     const { earbuds, plan } = connected(session);
     const { changes } = await plan({ headGestures: [true], headAnswer: ["shake"], game: [true] });
     expect(changes.map((c) => c.id)).toEqual(["headGestures", "headAnswer", "game"]);
-    const send = transport.write.bind(transport);
-    transport.write = async () => {
+    session.yfy.setHeadGestures = async () => {
       throw new Error("Lost");
     };
     await apply(earbuds, "Test", changes);
-    transport.write = send;
     await resume(earbuds, "skip");
     expect(steps()).toEqual([["headGestures", "skipped"], ["headAnswer", "skipped"], ["game", "done"]]);
-    expect(undos.get()[0]).toMatchObject({ whole: false, values: [{ id: "game" }] });
+    expect(undos.get()[0]).toMatchObject({ extent: "part", values: [{ id: "game" }] });
 
     run.set(null);
     undos.set([]);
     session.settings = { ...session.settings, gameMode: false };
     await apply(earbuds, "Test", (await plan({ game: [true] })).changes);
-    expect(undos.get()[0].whole).toBe(true);
+    expect(undos.get()[0].extent).toBe("whole");
   });
 
   it("tells a change without an answer from a confirmed one", async () => {
@@ -260,6 +284,7 @@ describe("applying a setup", () => {
     await apply(earbuds, "Test", changes);
     const [step] = run.get()!.steps;
     expect([step.state, step.reason?.error, step.holds]).toEqual(["failed", true, [changes[0].to[0], right]]);
+    expect(step.says).toBe(t("setups.half"));
     await undo(earbuds, undos.get()[0]);
     expect(await values()).toEqual(before);
   });
@@ -269,7 +294,6 @@ describe("applying a setup", () => {
     session.settings = { ...session.settings, gameMode: false, voiceWake: false };
     const { earbuds, plan } = connected(session);
     const { changes } = await plan({ siri: [true], game: [true] });
-    sheet.set({ ...sheet.get(), open: true });
     const writing = apply(earbuds, "Test", changes);
     await new Promise((r) => setTimeout(r));
     closeSetup();
@@ -277,6 +301,28 @@ describe("applying a setup", () => {
     expect(run.get()!.state).toBe("stopped");
     expect(steps()).toEqual([["siri", "done"], ["game", "waiting"]]);
     expect(undos.get()[0].values.map((v) => v.id)).toEqual(["siri"]);
+
+    await resume(earbuds, "on");
+    expect(run.get()!.state).toBe("done");
+    expect(steps()).toEqual([["siri", "done"], ["game", "done"]]);
+    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "siri" }, { id: "game" }] }]);
+  });
+
+  it("says outside the sheet what a closed sheet can't", async () => {
+    const { session } = await huilianDemo();
+    const pair = connected(session);
+    session.hl.setGameMode = async () => {
+      await new Promise((r) => setTimeout(r, 20));
+      throw new Error("Timeout");
+    };
+    const writing = apply(pair.earbuds, "Night", await toggled(pair, "game"));
+    closeSetup();
+    await writing;
+    expect(run.get()!.state).toBe("failed");
+    const said = pair.toasts as Array<(typeof pair.toasts)[number] & { action?: { run(): void } }>;
+    expect(said).toMatchObject([{ tone: "warning", title: "Night", body: t("setups.failed", { setting: t("controls.gameMode") }) }]);
+    said[0].action!.run();
+    expect(sheet.get().open).toBe(true);
   });
 
   it("is done when it is stopped during the last change", async () => {
@@ -307,6 +353,95 @@ describe("applying a setup", () => {
   });
 });
 
+describe("a change whose answer got lost", () => {
+  /** TigerBuilder earbuds that take a new game mode, and then keep silent for `lost.answers` questions. */
+  async function forgetful(answers: number) {
+    const { session } = await tigerBuilderDemo();
+    const { yfy } = session;
+    const read = yfy.readSettings.bind(yfy);
+    const before = (await read())!.gameMode;
+    const lost = { answers };
+    yfy.readSettings = async () => {
+      const now = await read();
+      return now!.gameMode !== before && lost.answers-- > 0 ? null : now;
+    };
+    return { ...connected(session), lost, before, held: async () => (await read())!.gameMode };
+  }
+
+  it("counts as done when the earbuds say so on the second question", async () => {
+    const pair = await forgetful(1);
+    await apply(pair.earbuds, "Test", await toggled(pair, "game"));
+    expect(steps()).toEqual([["game", "done"]]);
+    expect(await pair.held()).toBe(!pair.before);
+    await undo(pair.earbuds, undos.get()[0]);
+    expect(await pair.held()).toBe(pair.before);
+  });
+
+  it("counts as done on Huilian too, where answers get lost on real pairs", async () => {
+    const { session } = await huilianDemo();
+    const pair = connected(session);
+    const send = session.hl.setGameMode.bind(session.hl);
+    session.hl.setGameMode = async (on) => {
+      await send(on);
+      throw new Error("Timeout waiting for Huilian response 0x67");
+    };
+    await apply(pair.earbuds, "Test", await toggled(pair, "game"));
+    expect(steps()).toEqual([["game", "done"]]);
+    expect(undos.get()).toMatchObject([{ values: [{ id: "game" }] }]);
+  });
+
+  it("is called unknown while they stay silent, and can still be undone", async () => {
+    const pair = await forgetful(Infinity);
+    await apply(pair.earbuds, "Test", await toggled(pair, "siri", "game", "caseSound"));
+    expect(steps()).toEqual([["siri", "done"], ["game", "failed"], ["caseSound", "waiting"]]);
+    expect(run.get()!.steps[1]).toMatchObject({ holds: null, says: t("setups.unknown") });
+    // No count, and no word about the others being as they were.
+    expect(outcomeOf(t, run.get()!).body).toBe(t("setups.progressMixed"));
+    expect(await pair.held()).toBe(!pair.before);
+
+    // One more question without an answer: not put back, not forgotten either.
+    pair.lost.answers = 1;
+    const last = async () => undoable(undos.get(), pair.earbuds.session, await pair.read())!;
+    await undo(pair.earbuds, await last());
+    expect(steps()).toEqual([["siri", "done"]]);
+    expect(run.get()!.stays).toEqual([{ id: "game", title: t("controls.gameMode"), why: "silent" }]);
+    expect(outcomeOf(t, run.get()!)).toEqual({ tone: "warn", title: t("setups.undoneNotAll") });
+    expect(await last()).toMatchObject({ extent: "halfUndone", values: [{ id: "game", before: [pair.before] }] });
+
+    await undo(pair.earbuds, await last());
+    expect(steps()).toEqual([["game", "done"]]);
+    expect(await pair.held()).toBe(pair.before);
+    expect(undos.get()).toEqual([]);
+  });
+
+  it("does not hide what one earbud took when the other one is missing", async () => {
+    const { session } = await tigerBuilderDemo();
+    const { earbuds, plan, values } = connected(session);
+    const before = (await values()).chimeVolume;
+    session.info = { ...session.info, peer: { type: 5, id: 6 } };
+    session.race.relayFrame = async () => {
+      throw new Error("Timed out");
+    };
+    const { changes } = await plan({ chimeVolume: [3] });
+    await apply(earbuds, "Test", changes);
+    expect((await values()).chimeVolume).toEqual([3]);
+    expect(run.get()!.steps).toMatchObject([
+      { state: "failed", reason: { error: true }, holds: [3], says: t("setups.reports", { value: "3" }) },
+    ]);
+    await undo(earbuds, undos.get()[0]);
+    expect((await values()).chimeVolume).toEqual(before);
+  });
+});
+
+it("says what a setting is now when the earbuds chose something else", async () => {
+  const { session } = await hrDemo();
+  session.settings = { ...session.settings, ancStrength: 80 };
+  const { earbuds, plan } = connected(session);
+  session.hr.setAncStrength = async () => ({ ancStrength: 90 });
+  await apply(earbuds, "Test", (await plan({ ancStrength: [100] })).changes);
+  expect(run.get()!.steps).toMatchObject([{ state: "failed", holds: [90], says: "The earbuds now report: 90%." }]);
+});
+
 describe("undo", () => {
   it("leaves alone what was changed again since then", async () => {
     const { session } = await huilianDemo();
@@ -316,7 +451,7 @@ describe("undo", () => {
     session.settings = { ...session.settings, gameMode: false };
     await undo(earbuds, undoable(undos.get(), earbuds.session, await read())!);
     expect(steps()).toEqual([["siri", "done"]]);
-    expect(run.get()!.stays).toEqual([{ title: t("controls.gameMode"), why: "changed" }]);
+    expect(run.get()!.stays).toEqual([{ id: "game", title: t("controls.gameMode"), why: "changed" }]);
     expect((await values()).game).toEqual([false]);
   });
 
@@ -338,7 +473,100 @@ describe("undo", () => {
     await apply(earbuds, "Test", (await plan({ conversation: [true], game: [true] })).changes);
     await undo(earbuds, undos.get()[0]);
     expect(steps()).toEqual([["game", "done"]]);
-    expect(run.get()!.stays).toEqual([{ title: t("controls.conversationAwareness"), why: "unknown" }]);
+    expect(run.get()!.stays).toEqual([
+      { id: "conversation", title: t("controls.conversationAwareness"), why: "unknown" },
+    ]);
+  });
+
+  it("asks once more before it gives up on a value, and keeps it when nobody answers", async () => {
+    const { session } = await tigerBuilderDemo();
+    const { earbuds, plan, values, read } = connected(session);
+    const before = (await values()).chimeVolume;
+    const answer = session.race.readNvkey.bind(session.race);
+    let lost = 0;
+    session.race.readNvkey = async (...asked) => (lost-- > 0 ? null : answer(...asked));
+
+    const { changes } = await plan({ chimeVolume: [3] });
+    await apply(earbuds, "Test", changes);
+    lost = 1;
+    await undo(earbuds, undos.get()[0]);
+    expect(run.get()).toMatchObject({ state: "done", stays: [] });
+    expect((await values()).chimeVolume).toEqual(before);
+
+    await apply(earbuds, "Test", changes);
+    lost = 2;
+    await undo(earbuds, undos.get()[0]);
+    expect(run.get()!.stays).toEqual([{ id: "chimeVolume", title: t("dsp.chimeTitle"), why: "silent" }]);
+    expect((await values()).chimeVolume).toEqual([3]);
+    await undo(earbuds, undoable(undos.get(), earbuds.session, await read())!);
+    expect((await values()).chimeVolume).toEqual(before);
+    expect(undos.get()).toEqual([]);
+  });
+
+  it("tells a part that was put back from a setup that is still there as a whole", async () => {
+    const { session } = await huilianDemo();
+    const pair = connected(session);
+    await apply(pair.earbuds, "Test", await toggled(pair, "siri", "game"));
+    const stopped = async () => {
+      const undoing = undo(pair.earbuds, undos.get()[0]);
+      stopRun();
+      await undoing;
+      expect(run.get()!.state).toBe("stopped");
+    };
+    await stopped();
+    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "siri" }, { id: "game" }] }]);
+
+    const { earbuds } = pair;
+    const write = earbuds.write.bind(earbuds);
+    earbuds.write = (step) => {
+      stopRun();
+      return write(step);
+    };
+    await undo(earbuds, undos.get()[0]);
+    earbuds.write = write;
+    expect(undos.get()).toMatchObject([{ extent: "halfUndone", values: [{ id: "siri" }] }]);
+    await resume(earbuds, "on");
+    expect(run.get()!.state).toBe("done");
+    expect(undos.get()).toEqual([]);
+  });
+});
+
+describe("one setup after another", () => {
+  it("offers to put back what the earlier one changed and this one does not need", async () => {
+    const pair = connected((await tigerBuilderDemo()).session);
+    const { earbuds, read, values } = pair;
+    const before = await values();
+    const planned = async (id: string) => {
+      const settings = await read();
+      const own = readyValues(READY.find((r) => r.id === id)!, settings);
+      return planFor(t, own, settings, leftBehind(undos.get(), own, settings));
+    };
+    const go = async (id: string) => apply(earbuds, id, (await planned(id)).changes);
+    await go("sleep");
+    expect((await planned("sleep")).changes).toEqual([]);
+
+    const commute = await planned("commute");
+    const back = commute.changes.filter((c) => c.leftBy);
+    expect(back.map((c) => c.id)).toEqual(expect.arrayContaining(["pressStrength", "chimeVolume", "caseSound"]));
+    expect(new Set(back.map((c) => c.leftBy))).toEqual(new Set(["sleep"]));
+    for (const c of back) expect(c.to, c.id).toEqual(before[c.id]);
+
+    // The gym leaves a very firm press as it is, and the way back still leads past it to the first value.
+    await go("gym");
+    await go("commute");
+    const after = await values();
+    for (const id of ["pressStrength", "chimeVolume", "caseSound"]) expect(after[id], id).toEqual(before[id]);
+    expect((await planned("commute")).changes).toEqual([]);
+  });
+
+  it("leaves alone what somebody set by hand since then", async () => {
+    const { session } = await huilianDemo();
+    session.settings = { ...session.settings, gameMode: false, voiceWake: false };
+    const pair = connected(session);
+    await apply(pair.earbuds, "Night", await toggled(pair, "siri", "game"));
+    session.settings = { ...session.settings, gameMode: false };
+    expect([...leftBehind(undos.get(), {}, await pair.read())]).toEqual([["siri", { to: [false], name: "Night" }]]);
+    expect(leftBehind(undos.get(), { siri: [true] }, await pair.read()).size).toBe(0);
   });
 });
 
@@ -370,9 +598,8 @@ describe("a setup as a link", () => {
   it("is refused as a whole when anything in it is off", () => {
     const code = encodeSetup({ name: "Night", values });
     for (const text of [
-      "",
-      "hello",
       "#setup=",
+      "#setup=hello",
       code.slice(0, -5),
       `1.${"A".repeat(5000)}`,
       coded(null),
@@ -386,11 +613,16 @@ describe("a setup as a link", () => {
       coded({ v: { pressStrength: 1.5 } }),
       coded({ v: { siri: null } }),
       coded({ v: { "a b": true } }),
-      coded({ v: [true] }).replace("1.", "x."),
+      `#setup=${coded({ v: [true] }).replace("1.", "x.")}`,
       `1.${toBase64Url('{"v":{"__proto__":true}}')}`,
     ]) {
       expect(errorOf(text), text.slice(0, 60)).toBe("setups.errBroken");
     }
+  });
+
+  it("is not called broken when it is something else", () => {
+    for (const text of ["", "hello", "https://example.org/"]) expect(errorOf(text), text).toBe("setups.errNoLink");
+    expect(errorOf("https://example.org/#eq=1.abc")).toBe("setups.errSound");
   });
 
   it("asks for a reload when it knows more than this version", () => {
@@ -438,7 +670,7 @@ describe("my setups", () => {
   it("do not break on what somebody else wrote there", () => {
     expect(readMySetups("{")).toEqual([]);
     expect(readMySetups('{"a":1}')).toEqual([]);
-    const good = { id: "1", ...setup("Night") };
+    const good = { id: "1", shared: true, ...setup("Night") };
     expect(readMySetups(JSON.stringify([null, good, { ...good, values: { siri: 3 } }, { ...good, name: " " }]))).toEqual([good]);
   });
 

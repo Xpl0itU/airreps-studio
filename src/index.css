@@ -1486,6 +1486,7 @@ h1:focus-visible,
     box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9);
     animation: rise 160ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
   }
+  .menu-up,
   .action-bar .menu {
     top: auto;
     bottom: calc(100% + 8px);
@@ -1731,18 +1732,23 @@ body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
   }
 
   /*
-   * Phones: a row of chips (device specs, firmware model filters) becomes one swipeable
-   * line that bleeds to the card edge, instead of wrapping over several lines.
+   * Phones: a row of chips becomes one swipeable line that bleeds to the card edge, instead of
+   * wrapping over several lines. It fades out where it goes on.
    */
   @media (max-width: 639.98px) {
     .scroll-row {
-      flex-wrap: nowrap;
+      --to-end: 90deg;
+      --fade: linear-gradient(var(--to-end), transparent, #000 16px, #000 calc(100% - 28px), transparent);
       overflow-x: auto;
-      margin-inline: -20px;
-      padding: 2px 20px;
+      margin-inline: -16px;
+      padding-block: 2px;
+      padding-inline: 16px 28px;
       scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+      -webkit-mask-image: var(--fade);
+      mask-image: var(--fade);
+    }
+    [dir="rtl"] .scroll-row {
+      --to-end: 270deg;
     }
     .scroll-row::-webkit-scrollbar {
       display: none;

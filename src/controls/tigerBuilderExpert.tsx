@@ -15,6 +15,7 @@ import {
   setChimeVolume,
   writeA2dpLatency,
   type A2dpLatencyUpdate,
+  type ChimeVolumeConfig,
   type EarTipFitResult,
   type EnvironmentDetectionResult,
 } from "../lib/dspControls";
@@ -26,6 +27,7 @@ import { levels, type Holding } from "./holdings";
 import { setMark } from "./marks";
 import { NotThere } from "./NotThere";
 import { DeviceSlider } from "./SidePair";
+import { keepTable, storedTable, useStoredTables } from "./storedTables";
 import type { ControlsApi } from "./writers";
 
 interface Props {
@@ -36,34 +38,30 @@ interface Props {
  * One of the stored tables that are not part of the settings: read when its row appears. Changes
  * are written one after the other, and each gets what the one before it left behind.
  */
-function useStoredTable<T>(session: YfySession, key: string, read: () => Promise<T | null>, errorKey: MessageKey) {
+function useStoredTable<T>({ race }: YfySession, key: string, read: () => Promise<T | null>, errorKey: MessageKey) {
   const { t } = useI18n();
   const { act } = useSession();
-  const [value, setValue] = useState<T | null | undefined>(undefined);
-  const held = useRef<T | null>(null);
+  useStoredTables();
   const [turn] = useState(oneAtATime);
+  // The old table stays until there is a new one: a change that is still on its way builds on it.
+  const [asking, setAsking] = useState(true);
   const readRef = useRef(read);
-  const hold = (next: T | null) => {
-    held.current = next;
-    setValue(next);
-  };
   const reload = useCallback(async () => {
-    setValue(undefined);
+    setAsking(true);
     // Firmware without the table does not answer. That is a normal state, not an error to report.
-    hold(await readRef.current().catch(() => null));
-    // The session object changes with every setting; the connection is what is read from.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.race]);
+    keepTable(race, key, await readRef.current().catch(() => null));
+    setAsking(false);
+  }, [race, key]);
   useEffect(() => void reload(), [reload]);
   const change = (write: (held: T) => Promise<T>) =>
     turn(async () => {
-      const now = held.current;
+      const now = storedTable<T>(race, key);
       const next = now && (await act(key, () => write(now), { errorTitle: t(errorKey) }));
       if (!next) return;
-      hold(next);
+      keepTable(race, key, next);
       setMark(key, "done");
     });
-  return { value, reload, change };
+  return { value: asking ? undefined : storedTable<T>(race, key), reload, change };
 }
 
 /** A slider with its name above it, and the way back while it is not at its factory value. */
@@ -220,23 +218,33 @@ export function ChimeVolume({ session }: Props) {
   );
 }
 
-/** The same volume for a setup, which reads it without this row on screen. */
-export const chimeVolumeHolding = ({ t, studio }: ControlsApi, { race, info }: YfySession): Holding => ({
-  ...levels(
-    { id: "chimeVolume", title: t("dsp.chimeTitle") },
-    null,
-    { min: 0, max: CHIME_VOLUME_MAX_LEVEL, format: String },
-    async ({ left: level }) => {
-      setMark("chimeVolume", null);
-      const next = await studio.act("chimeVolume", () => setChimeVolume(race, info.peer, level!), {
-        errorTitle: t("dsp.chimeFailed"),
-      });
-      if (next) setMark("chimeVolume", "done");
-      return Boolean(next);
-    },
-  ),
-  read: () => readChimeVolume(race).then(({ level }) => [level], () => null),
-});
+/** The same volume for a setup, which reads and writes it without this row on screen. */
+export function chimeVolumeHolding({ t, studio }: ControlsApi, { race, info }: YfySession): Holding {
+  const table = storedTable<ChimeVolumeConfig>(race, "chimeVolume");
+  const keep = (next: ChimeVolumeConfig | null) => {
+    keepTable(race, "chimeVolume", next);
+    return next && [next.level];
+  };
+  return {
+    ...levels(
+      { id: "chimeVolume", title: t("dsp.chimeTitle") },
+      table ? [table.level] : null,
+      { min: 0, max: table?.maxLevel ?? CHIME_VOLUME_MAX_LEVEL, format: String, ends: [t("dsp.chimeQuiet"), t("dsp.chimeLoud")] },
+      async ({ left: level }) => {
+        setMark("chimeVolume", null);
+        const next = await studio.act("chimeVolume", () => setChimeVolume(race, info.peer, level!), {
+          errorTitle: t("dsp.chimeFailed"),
+        });
+        if (!next) return false;
+        keep(next);
+        setMark("chimeVolume", "done");
+        return true;
+      },
+    ),
+    silent: table === null,
+    read: () => readChimeVolume(race).then(keep, () => keep(null)),
+  };
+}
 
 const FIT_TEXT = { good: "dsp.goodSeal", adjust: "dsp.adjustFit", unknown: "dsp.notDetected" } as const;
 

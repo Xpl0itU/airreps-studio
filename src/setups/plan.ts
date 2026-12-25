@@ -1,6 +1,20 @@
 import type { Plain } from "../controls/holdings";
 import type { ControlsApi } from "../controls/writers";
-import { equal, find, idsOf, inWords, kindOf, linesOf, missing, type Line, type Setting, type SettingId, type Values } from "./settings";
+import {
+  equal,
+  find,
+  idsOf,
+  inWords,
+  kindOf,
+  linesOf,
+  missing,
+  scaleOf,
+  type Line,
+  type Setting,
+  type SettingId,
+  type Values,
+} from "./settings";
+import type { Undo } from "./state";
 
 type Translate = ControlsApi["t"];
 
@@ -12,8 +26,11 @@ export interface Change {
   from: Plain[] | null;
   to: Plain[];
   lines: Line[];
+  scale: string | null;
   /** Does nothing without this other change. */
   needs: SettingId | null;
+  /** The earlier setup that this comes from, when it only goes back to how it was before. */
+  leftBy: string | null;
 }
 
 export interface LeftOut {
@@ -40,9 +57,29 @@ const turn = ({ id, to }: Pick<Change, "id" | "to">) => (id === "inEar" ? (to[0]
 export const inTurn = <T extends Pick<Change, "id" | "to">>(changes: T[]): T[] =>
   [...changes].sort((a, b) => turn(a) - turn(b));
 
+type LeftBehind = ReadonlyMap<SettingId, { to: Plain[]; name: string }>;
+
+/**
+ * What earlier setups changed on this connection, still is so, and means nothing to this one: how
+ * it was before them. Otherwise a very firm press for the night would stay for the train.
+ */
+export function leftBehind(earlier: readonly Undo[], values: Values, settings: readonly Setting[]): LeftBehind {
+  const left = new Map<SettingId, { to: Plain[]; name: string }>();
+  const nowOf = (id: SettingId) => find(settings, id)?.now ?? null;
+  for (const { name, values: changed } of earlier) {
+    for (const { id, before, after } of changed) {
+      const newer = left.get(id);
+      if (values[id] || !after || !equal(newer?.to ?? nowOf(id), after)) continue;
+      left.set(id, { to: before, name: newer?.name ?? name });
+    }
+  }
+  return new Map([...left].filter(([id, { to }]) => !equal(nowOf(id), to)));
+}
+
 /** What a setup would do to this pair. Nothing here writes. */
-export function planFor(t: Translate, values: Values, settings: readonly Setting[]): Plan {
+export function planFor(t: Translate, own: Values, settings: readonly Setting[], left: LeftBehind = new Map()): Plan {
   const plan: Plan = { changes: [], same: [], leftOut: [] };
+  const values: Values = { ...Object.fromEntries([...left].map(([id, { to }]) => [id, to])), ...own };
   const titleOf = (id: SettingId) => find(settings, id)?.title ?? t(kindOf(id).titleKey);
 
   const whyIdle = ([parent, value]: readonly [SettingId, Plain]) => {
@@ -53,7 +90,9 @@ export function planFor(t: Translate, values: Values, settings: readonly Setting
 
   const place = (id: SettingId, wanted: Plain[]) => {
     const title = titleOf(id);
-    const leave = (why: string) => void plan.leftOut.push({ id, title, why });
+    const leftBy = left.get(id)?.name ?? null;
+    // Only what the setup itself asks for needs a reason.
+    const leave = (why: string) => void (leftBy ?? plan.leftOut.push({ id, title, why }));
     const setting = find(settings, id);
     const needs = missing(id, settings);
     // Unless this setup changes that as well.
@@ -64,7 +103,8 @@ export function planFor(t: Translate, values: Values, settings: readonly Setting
     const to = fitted(wanted, now?.length ?? 1);
     if (to.some((v) => words(v) === null)) return leave(t("setups.left.noChoice"));
     if (equal(now, to)) return void plan.same.push({ id, title, text: inWords(t, setting, to) });
-    plan.changes.push({ id, title, from: now, to, lines: linesOf(t, setting, now, to), needs: needs && needs[0] });
+    const lines = linesOf(t, setting, now, to);
+    plan.changes.push({ id, title, from: now, to, lines, scale: scaleOf(t, setting), needs: needs && needs[0], leftBy });
   };
 
   // As on the Controls page, then what this pair does not have.

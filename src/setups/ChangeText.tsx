@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { useI18n } from "../i18n";
 import type { Line } from "./settings";
 
-/** The old value and the new one, on a line for each earbud where they differ. */
-export function ChangeText({ lines }: { lines: Line[] }) {
+/** The old value and the new one, on a line for each earbud where they differ, and what the numbers mean. */
+export function ChangeText({ lines, scale }: { lines: Line[]; scale: string | null }) {
   const { t } = useI18n();
   return (
     <span className="mt-1 grid gap-0.5 text-[13.5px] leading-snug">
@@ -21,6 +21,7 @@ export function ChangeText({ lines }: { lines: Line[] }) {
           </span>
         );
       })}
+      {scale && <span className="text-[13px] text-ink-3">{scale}</span>}
     </span>
   );
 }

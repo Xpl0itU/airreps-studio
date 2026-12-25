@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Sheet } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
+import { runTitle } from "./outcome";
 import { RunView } from "./RunView";
 import { AskingEarbuds, BrokenSetup, OfflineSetup, SetupPreview } from "./SetupPreview";
 import { closeSetup, isBusy, openSetup, run, sheet, waiting } from "./state";
@@ -24,10 +25,10 @@ export function SetupSheet() {
   useEffect(() => {
     if (!free || !next) return;
     waiting.set(null);
-    openSetup(next);
+    openSetup(next.source);
   }, [free, next]);
 
-  const title = now ? (now.undoes === null ? now.name : t("setups.undoTitle", { name: now.name })) : setup?.name;
+  const title = now ? runTitle(t, now) : setup?.name;
   return (
     <Sheet open={shown} onClose={closeSetup} title={<span className="wrap-anywhere">{title}</span>}>
       {now ? (

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "../i18n";
 import { useSession, type Session } from "../session";
 import { bluetrumItems } from "./bluetrum";
@@ -29,23 +29,47 @@ export function useControlItems(): ControlItem[] {
   return studio.session ? controlItems({ studio, t }, studio.session) : [];
 }
 
-/** Asks the earbuds again for their settings, for the ones that did not answer. */
-export function useReadAgain(): { reading: boolean; readAgain: () => void } {
-  const { act, setSettings, patchHlSettings, patchHrSettings } = useSession();
-  const [reading, setReading] = useState(false);
-  const readAgain = useCallback(async () => {
-    setReading(true);
-    await act("readSettings", async (s) => {
-      if (s.chipset === "yfy") {
-        const next = await s.yfy.readSettings();
-        if (next) setSettings(next);
-      } else if (s.chipset === "huilian") {
-        patchHlSettings(await s.hl.readSettings());
-      } else if (s.chipset === "hr") {
-        patchHrSettings(await s.hr.readSettings());
+/** What no earbuds have said yet: every setting is unknown. */
+const unread = <S extends object>(settings: S) => Object.fromEntries(Object.keys(settings).map((k) => [k, null])) as S;
+
+/**
+ * Asks the earbuds again how they are set, and shows it. The session that comes back holds only
+ * what they said now: a setting without an answer is null there. Null: not a word.
+ */
+export async function askAgain({ act, setSettings, patchHlSettings, patchHrSettings }: ControlsApi["studio"]): Promise<Session | null> {
+  const told = await act("readSettings", async (s): Promise<Session | null> => {
+    switch (s.chipset) {
+      case "yfy": {
+        const settings = await s.yfy.readSettings();
+        if (!settings) return null;
+        setSettings(settings);
+        return { ...s, settings };
       }
-    });
+      case "huilian": {
+        const said = await s.hl.readSettings();
+        patchHlSettings(said);
+        return { ...s, settings: { ...unread(s.settings), ...said } };
+      }
+      case "hr": {
+        const said = await s.hr.readSettings();
+        patchHrSettings(said);
+        return { ...s, settings: { ...unread(s.settings), ...said } };
+      }
+      case "bluetrum":
+        return null;
+    }
+  });
+  return told ?? null;
+}
+
+/** For the settings that did not answer. */
+export function useReadAgain(): { reading: boolean; readAgain: () => void } {
+  const studio = useSession();
+  const [reading, setReading] = useState(false);
+  const readAgain = async () => {
+    setReading(true);
+    await askAgain(studio);
     setReading(false);
-  }, [act, setSettings, patchHlSettings, patchHrSettings]);
+  };
   return { reading, readAgain: () => void readAgain() };
 }

@@ -292,6 +292,7 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
   }
   const { pressSensitivityLeft: pressL, pressSensitivityRight: pressR } = settings;
   const pressTitle = info.isTapLayout ? "extras.hrTapSens" : "controls.pressSensTiming";
+  const pressRange = { ...range, ends: [t("controls.firm"), t("controls.light")] } as const;
   const setPress = ({ left, right }: SideChange) =>
     write(
       "hrPress",
@@ -317,17 +318,16 @@ export function hrItems(api: ControlsApi, session: HrSession): ControlItem[] {
       body: pressL !== null && pressR !== null && (
         <SidePair
           key={session.id}
-          {...range}
+          {...pressRange}
           label={t(pressTitle)}
           left={pressL}
           right={pressR}
-          ends={[t("controls.firm"), t("controls.light")]}
           write={setPress}
         />
       ),
     },
     holds: [
-      levels({ id: "pressStrength", title: t(pressTitle) }, pressL === null || pressR === null ? null : [pressL, pressR], range, setPress),
+      levels({ id: "pressStrength", title: t(pressTitle) }, pressL === null || pressR === null ? null : [pressL, pressR], pressRange, setPress),
     ],
     card: true,
   });

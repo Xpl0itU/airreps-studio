@@ -1,23 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
+import { useStoredTables } from "../controls/storedTables";
 import type { ControlsApi } from "../controls/writers";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { decodeSetup } from "./code";
 import { mySetups } from "./library";
+import { leftBehind, planFor } from "./plan";
 import { readyById, readyFor, readyValues } from "./ready";
 import { earbudsOf, undoable, type Earbuds } from "./run";
 import { readAll, settingsOf, type Setting, type Values } from "./settings";
-import { asked, undos, type Source, type Undo } from "./state";
+import { undos, type Source, type Undo } from "./state";
 
 /** Everything a setup may change on the connected pair. Null without earbuds. */
 export function useSettings(): Setting[] | null {
   const studio = useSession();
   const { t } = useI18n();
-  const extra = asked.use();
-  const { session } = studio;
-  if (!session) return null;
-  const known = extra?.session === session.id ? extra.values : {};
-  return settingsOf({ studio, t }, session).map((s) => (s.read ? { ...s, now: known[s.id] ?? null } : s));
+  useStoredTables();
+  return studio.session && settingsOf({ studio, t }, studio.session);
 }
 
 /**
@@ -49,11 +48,7 @@ export function useAsking(active: boolean): boolean {
   useEffect(() => {
     if (!active || id === undefined || !toAsk.length) return;
     let gone = false;
-    void readAll(toAsk).then((all) => {
-      if (gone) return;
-      asked.set({ session: id, values: Object.fromEntries(all.map((s) => [s.id, s.now])) });
-      setAnswered(true);
-    });
+    void readAll(toAsk).then(() => !gone && setAnswered(true));
     return () => {
       gone = true;
       setAnswered(false);
@@ -96,6 +91,15 @@ export function useSetup(source: Source | null, settings: Setting[] | null): Set
   }
   const own = source?.kind === "mine" && mine.find((s) => s.id === source.id);
   return own ? { name: own.name, about: null, values: own.values, error: null } : null;
+}
+
+/** What a setup would do right now, with what earlier ones have left behind. */
+export function usePlanner(settings: Setting[]) {
+  const { t } = useI18n();
+  const all = undos.use();
+  const id = useSession().session?.id;
+  const earlier = all.filter((u) => u.session === id);
+  return (values: Values) => planFor(t, values, settings, leftBehind(earlier, values, settings));
 }
 
 /** The setup that can be undone right now. */

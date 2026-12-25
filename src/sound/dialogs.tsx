@@ -33,6 +33,8 @@ export function QuestionDialog({ question, answer }: { question: Question | null
 interface Naming {
   /** Asks to name a sound when left out. */
   title?: string;
+  /** What the button says, when it does more than keep a name. */
+  save?: string;
   name: string;
   onDone: (name: string) => void;
   onClose: () => void;
@@ -44,7 +46,7 @@ export function NameDialog({ open, ...naming }: Naming & { open: boolean }) {
   return open && <NameForm {...naming} />;
 }
 
-function NameForm({ title, name, onDone, onClose }: Naming) {
+function NameForm({ title, save, name, onDone, onClose }: Naming) {
   const { t } = useI18n();
   const [text, setText] = useState(name);
   const done = () => {
@@ -63,7 +65,7 @@ function NameForm({ title, name, onDone, onClose }: Naming) {
             {t("common.cancel")}
           </Button>
           <Button variant="primary" className="!h-11" onClick={done}>
-            {t("sound.nameSave")}
+            {save ?? t("sound.nameSave")}
           </Button>
         </>
       }

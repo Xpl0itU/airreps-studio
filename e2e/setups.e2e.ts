@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Locator, Page } from "playwright-core";
 import { encodeSetup } from "../src/setups/code";
+import { fake, withBluetooth } from "./bluetooth";
 import { connected, openStudio, startBrowser, stopBrowser, type Demo, type OpenOptions, type Studio } from "./harness";
 import { atRest, problems } from "./layout";
 
@@ -17,15 +18,35 @@ const closeSheet = (page: Page) => sheet(page).locator(".btn", { hasText: "Close
 const pick = (page: Page, name: string) => page.locator("main button.list-row").filter({ hasText: name }).click();
 const gone = (page: Page) => sheet(page).waitFor({ state: "detached" });
 const linkTo = (page: Page, code: string) => `${new URL(page.url()).origin}/?demo=tb#setup=${code}`;
+const states = (page: Page) =>
+  sheet(page).locator("li[data-state]").evaluateAll((all) => all.map((el) => el.getAttribute("data-state")));
+
+/** So many saved setups. */
+const own = (count: number) => ({
+  "airreps.setups.v1": JSON.stringify(
+    Array.from({ length: count }, (_, i) => ({ id: `${i}`, name: `Night ${i}`, values: { siri: [true] } })),
+  ),
+});
+
+/** Slows the demo earbuds down, so that a test can press something halfway. 1 is their own speed. */
+const slowDown = (page: Page, times: number) =>
+  page.evaluate((times) => {
+    const w = window as typeof window & { slow?: number };
+    if (w.slow === undefined) {
+      const real = window.setTimeout;
+      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * w.slow!, ...rest)) as typeof setTimeout;
+    }
+    w.slow = times;
+  }, times);
 
 /** The changes in the sheet: what is set, on which earbud, from what to what. */
 const changes = (page: Page) =>
   sheet(page)
-    .locator("label:has(input[type=checkbox])")
+    .locator("li label:has(input[type=checkbox])")
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
         const [title, lines] = row.querySelectorAll<HTMLElement>(":scope > span > span");
-        return [...lines.children].map((line) => {
+        return [...lines.querySelectorAll(":scope > :has([aria-hidden])")].map((line) => {
           const [from, to] = [...line.querySelectorAll("[aria-hidden] > span")].map((s) => s.textContent!);
           const side = line.children.length > 2 ? line.children[0].textContent! : null;
           return { title: title.textContent!, side, from, to };
@@ -168,15 +189,14 @@ describe("a setup", () => {
     await says(page, "Stopped at “Noise mode”");
     await says(page, "Changed: 1 of 3. The others are as they were.");
     await says(page, "Your earbuds did not switch to Transparency");
-    const states = () => sheet(page).locator("li[data-state]").evaluateAll((all) => all.map((el) => el.getAttribute("data-state")));
-    expect(await states()).toEqual(["done", "failed", "waiting"]);
+    expect(await states(page)).toEqual(["done", "failed", "waiting"]);
 
     // The same again, then without it.
     await press(page, "Try again");
     await says(page, "Stopped at “Noise mode”");
     await press(page, "Skip it and go on");
     await says(page, "Done, without what was skipped");
-    expect(await states()).toEqual(["done", "skipped", "done"]);
+    expect(await states(page)).toEqual(["done", "skipped", "done"]);
     await press(page, "Done");
     await gone(page);
     expect(await controls(page)).toEqual({ ...before, "Pause when removed": "Off", "How hard to press": "40" });
@@ -196,20 +216,13 @@ describe("a setup", () => {
     const { page, errors, close } = await openStudio({ demo: "huilian", tab: "controls/setups", width: 390, height: 844, touch: true });
     await pick(page, "Gym");
     await says(page, "What changes");
-    // From here on the demo earbuds take their time, until they are gone.
-    await page.evaluate(() => {
-      const real = window.setTimeout;
-      const wait = Object.assign(window, { slow: 25 });
-      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
-    });
+    await slowDown(page, 25);
     await press(page, "Apply");
     await sheet(page).locator("li[data-state=done]").first().waitFor();
     // The menu is behind the sheet, where only a script can reach it.
     await page.locator("header [aria-haspopup=menu]").evaluate((el: HTMLElement) => el.click());
-    await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => {
-      el.click();
-      Object.assign(window, { slow: 1 });
-    });
+    await page.locator("[role=menuitem]", { hasText: "Leave demo" }).evaluate((el: HTMLElement) => el.click());
+    await slowDown(page, 1);
     await says(page, "The earbuds disconnected");
     await says(page, "The earbuds were gone before they answered.");
     expect(await sheet(page).getByRole("button", { name: "Undo" }).count()).toBe(0);
@@ -305,9 +318,7 @@ describe("a setup link", () => {
   });
 
   it.each([[390, 844], [1440, 900]])("keeps its buttons free of messages at %i px", async (width, height) => {
-    const full = Array.from({ length: 20 }, (_, i) => ({ id: `${i}`, name: `Night ${i}`, values: { siri: [true] } }));
-    const storage = { "airreps.setups.v1": JSON.stringify(full) };
-    const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage });
+    const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage: own(20) });
     await page.goto(linkTo(page, code));
     await press(page, "Keep in My setups");
     const note = page.locator(".toasts [role=status]").filter({ hasText: "There is room for 20 setups" });
@@ -323,20 +334,38 @@ describe("a setup link", () => {
     await close();
   });
 
-  it("waits for the earbuds, and then shows the preview", async () => {
-    const { page, close } = await openStudio();
-    // The demo earbuds connect after a moment, and here that has to last until the button is pressed.
-    await page.addInitScript(() => {
-      const real = window.setTimeout;
-      const wait = Object.assign(window, { slow: 30 });
-      window.setTimeout = ((f: TimerHandler, ms = 0, ...rest: unknown[]) => real(f, ms * wait.slow, ...rest)) as typeof setTimeout;
-    });
-    await page.goto(linkTo(page, code));
+  it("opens the list of the browser, waits for the earbuds, and then shows the preview", async () => {
+    const { page, close } = await openStudio(withBluetooth({ device: "windows", list: "close" }));
+    await page.evaluate((code) => void (location.hash = `setup=${code}`), code);
     await says(page, /^Connect your earbuds to see what it would change/);
     await press(page, "Connect earbuds");
     await gone(page);
-    await page.evaluate(() => Object.assign(window, { slow: 1 }));
+    const waits = page.getByText("“Night train” opens as soon as your earbuds are connected.");
+    await waits.waitFor();
+    await expect.poll(() => fake.lists(page)).toBe(1);
+
+    // Still so after the list was closed without a choice.
+    const connect = page.locator("main .studio-actions").getByRole("button", { name: "Connect earbuds" });
+    await connect.waitFor();
+    await waits.waitFor();
+    await fake.set(page, { list: "pick" });
+    await connect.click();
     await says(page, "What changes");
+    await close();
+  });
+
+  it("shows its change in Controls, when it was opened there", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/wear" });
+    const slider = page.getByRole("slider", { name: "Chime volume" });
+    await slider.waitFor();
+    const before = Number(await slider.inputValue());
+    const next = before === 4 ? 5 : 4;
+    await page.evaluate((code) => void (location.hash = `setup=${code}`), encodeSetup({ name: "Soft", values: { chimeVolume: [next] } }));
+    await press(page, "Apply");
+    await says(page, "Your earbuds have the new settings");
+    await press(page, "Done");
+    await gone(page);
+    expect(Number(await slider.inputValue())).toBe(next);
     await close();
   });
 
@@ -359,12 +388,156 @@ describe("a setup link", () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "controls/setups" });
     await page.getByRole("button", { name: "Open a setup link" }).click();
     const dialog = page.getByRole("dialog", { name: "Open a setup link" });
-    await dialog.getByRole("textbox").fill("https://example.org/");
-    await dialog.getByRole("button", { name: "Show setup" }).click();
-    await dialog.getByRole("alert").waitFor();
+    for (const [text, answer] of [
+      ["https://example.org/", /^This is not a setup link/],
+      ["https://example.org/#eq=abc", /^This link is for a sound/],
+      [`https://example.org/#setup=${code.slice(0, -7)}`, /^The link is incomplete/],
+    ] as const) {
+      await dialog.getByRole("textbox").fill(text);
+      await dialog.getByRole("button", { name: "Show setup" }).click();
+      await dialog.getByRole("alert").filter({ hasText: answer }).waitFor();
+    }
     await dialog.getByRole("textbox").fill(`Here: https://example.org/#setup=${code}`);
     await dialog.getByRole("button", { name: "Show setup" }).click();
     await says(page, "Somebody shared this setup with you.");
+    await close();
+  });
+});
+
+describe.each([
+  [390, 844],
+  [1440, 900],
+])("double taps at %i px", (width, height) => {
+  const opts: OpenOptions = { demo: "tb", tab: "controls/setups", width, height, touch: width < 640 };
+
+  it("open a setup, write all of it, and put all of it back", { timeout: 120_000 }, async () => {
+    const { page, errors, close } = await openStudio(opts);
+    const main = page.locator("main .subpage");
+    const all = async (heading: string) => {
+      await says(page, heading);
+      expect(new Set(await states(page)), heading).toEqual(new Set(["done"]));
+    };
+    await main.locator("button.list-row").filter({ hasText: "Sleep" }).dblclick();
+    await says(page, "What changes");
+    // Longer than a second tap can take.
+    await page.waitForTimeout(500);
+    expect(await sheet(page).count()).toBe(1);
+    await sheet(page).getByRole("button", { name: "Apply" }).dblclick();
+    await all("Your earbuds have the new settings");
+    await sheet(page).getByRole("button", { name: "Undo" }).dblclick();
+    await all("The old settings are back");
+    await sheet(page).getByRole("button", { name: "Done" }).dblclick();
+    await gone(page);
+    await page.waitForTimeout(500);
+    expect(await sheet(page).count()).toBe(0);
+    await main.waitFor();
+
+    await main.locator("button.list-row").filter({ hasText: "Sleep" }).click();
+    await press(page, "Apply");
+    await all("Your earbuds have the new settings");
+    await press(page, "Done");
+    await gone(page);
+    await page.locator("[role=tab], .mobile-tab").filter({ hasText: "Home", visible: true }).click();
+    await page.getByRole("region", { name: "Setups" }).getByRole("button", { name: "Undo" }).dblclick();
+    await all("The old settings are back");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("save a setup once, and open nothing behind the dialog", async () => {
+    const { page, close } = await openStudio(opts);
+    await page.getByRole("button", { name: "Save my settings" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Save setup" }).dblclick();
+    await page.getByText("“My usual setup” was saved").waitFor();
+    await page.waitForTimeout(500);
+    expect(await page.getByRole("dialog").count()).toBe(0);
+    expect(await page.getByRole("button", { name: /^More for/ }).count()).toBe(1);
+    await close();
+  });
+});
+
+describe("one setup after another", () => {
+  it("puts back what the first one left, and keeps the settings from before both", { timeout: 120_000 }, async () => {
+    const { page, errors, close } = await openStudio({ demo: "tb", tab: "controls" });
+    const before = await controls(page);
+    await toSetups(page);
+    await pick(page, "Sleep");
+    await sheet(page).getByRole("checkbox", { name: /^Save my settings first/ }).waitFor();
+    await press(page, "Apply");
+    await says(page, "Your earbuds have the new settings");
+    await says(page, "“My usual setup” in My setups has your settings from before.");
+    await press(page, "Done");
+    await gone(page);
+
+    await pick(page, "Commute");
+    const left = sheet(page).getByRole("region", { name: "Still set from “Sleep”" });
+    await left.getByRole("checkbox", { name: /^Conversation Awareness/ }).waitFor();
+    expect(await sheet(page).getByRole("checkbox", { name: /^Save my settings first/ }).count()).toBe(0);
+    await press(page, "Apply");
+    await says(page, "Your earbuds have the new settings");
+    await press(page, "Done");
+    await gone(page);
+    // Nothing of Sleep is left, but for what Commute wants as well.
+    expect(await controls(page)).toEqual({ ...before, "Presses only while worn": "On" });
+
+    await toSetups(page);
+    await page.getByRole("button", { name: /^My usual setup/ }).click();
+    await press(page, "Apply");
+    await says(page, "Your earbuds have the new settings");
+    await press(page, "Done");
+    await gone(page);
+    expect(await controls(page)).toEqual(before);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("can be stopped, and goes on where it stopped", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/setups" });
+    await pick(page, "Sleep");
+    await says(page, "What changes");
+    await slowDown(page, 25);
+    await press(page, "Apply");
+    await sheet(page).locator("li[data-state=done]").first().waitFor();
+    await press(page, "Stop");
+    await slowDown(page, 1);
+    await sheet(page).getByRole("heading", { name: "Stopped", exact: true }).waitFor();
+    expect(await states(page)).toContain("waiting");
+    await press(page, "Go on");
+    await says(page, "Your earbuds have the new settings");
+    expect(new Set(await states(page))).toEqual(new Set(["done"]));
+    await close();
+  });
+});
+
+describe("on a phone", () => {
+  it("shows all of a menu above the tab bar", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls/setups", width: 390, height: 844, touch: true, storage: own(4) });
+    const buttons = page.getByRole("button", { name: /^More for/ });
+    await buttons.first().waitFor();
+    const bar = (await page.locator(".mobile-tabbar").boundingBox())!.y;
+    for (const button of await buttons.all()) {
+      // Just above the bar, where there is no room below.
+      await button.evaluate((el, bar) => window.scrollBy(0, el.getBoundingClientRect().bottom - bar + 8), bar);
+      await button.click();
+      const menu = page.locator(".menu");
+      await atRest(page);
+      const { y, height } = (await menu.boundingBox())!;
+      expect(y).toBeGreaterThan(56);
+      expect(y + height).toBeLessThanOrEqual(bar);
+      await page.keyboard.press("Escape");
+      await menu.waitFor({ state: "detached" });
+    }
+    await close();
+  });
+
+  it("leaves room for the ready-made setups on Home", async () => {
+    const { page, close } = await openStudio({ demo: "tb", width: 390, height: 844, touch: true, storage: own(4) });
+    const row = page.locator(".home-setups .scroll-row");
+    await row.getByRole("button", { name: "Night 0" }).waitFor();
+    expect((await row.getByRole("button").allTextContents()).map((s) => s.trim())).toEqual(["Night 0", "Night 1", ...READY]);
+    // One line, with the next one cut at its end.
+    expect((await row.boundingBox())!.height).toBeLessThan(60);
+    expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
     await close();
   });
 });
