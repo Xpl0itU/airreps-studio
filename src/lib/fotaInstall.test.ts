@@ -147,7 +147,7 @@ describe("a headset whose two sides get their own file", () => {
       fault: (e) => fault(e.cmd, e.role === 1),
     });
     const said: string[] = [];
-    const error = await flashHr1562TwsFota(
+    const failure = await flashHr1562TwsFota(
       new RaceClient(link),
       HR_FILE,
       HR_FILE,
@@ -155,8 +155,9 @@ describe("a headset whose two sides get their own file", () => {
       { onProgress: (p) => void said.push(p.text!.key), agentSide: "left", headset: true },
     )
       .then(({ commit }) => commit())
-      .then(() => null, (e: FlashError) => e.text.key);
-    return { error, keys: [...new Set([...said, ...(error ? [error] : [])])] as (keyof typeof FLASH_EN)[] };
+      .then(() => null, (e: FlashError) => e);
+    const error = failure?.text.key ?? null;
+    return { error, log: failure?.message, keys: [...new Set([...said, ...(error ? [error] : [])])] as (keyof typeof FLASH_EN)[] };
   };
   const at = (command: number, onOther: boolean, fault: SimFault) => (cmd: number, relayed: boolean) =>
     cmd === command && relayed === onOther ? fault : undefined;
@@ -173,6 +174,20 @@ describe("a headset whose two sides get their own file", () => {
     for (const key of keys) {
       expect(FLASH_EN[key], key).not.toMatch(/earbud|\bcase\b/i);
       expect(FLASH_ZH[key], key).not.toMatch(/两只耳机|充电盒|左耳|右耳/);
+    }
+  });
+
+  it.each<[string, number, SimFault, string]>([
+    ["start", RACE_CMD.FOTA_START, "no-reply", "flash.noAnswer.headset"],
+    ["erase", RACE_CMD.STORAGE_PARTITION_ERASE, "no-reply", "flash.noAnswer.headset"],
+    ["write", RACE_CMD.STORAGE_PAGE_PROGRAM, "no-reply", "flash.noAnswer.headset"],
+    // Pages that were confirmed and never arrived make the check fail.
+    ["check", RACE_CMD.STORAGE_PAGE_PROGRAM, "lost", "flash.checkFailed.headset"],
+  ])("names the side in the log when the %s fails", async (_, command, fault, key) => {
+    for (const [onOther, side] of [[false, "left"], [true, "right"]] as const) {
+      const { error, log } = await read(at(command, onOther, fault));
+      expect(error).toBe(key);
+      expect(log).toContain(`${side} earbud`);
     }
   });
 });

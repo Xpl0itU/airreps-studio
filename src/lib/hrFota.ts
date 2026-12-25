@@ -592,7 +592,7 @@ function parse1562PartitionResp(
   }
   const status = payload[0];
   if (status !== 0) {
-    throw refusedStep(shown, "Query FOTA partition", status);
+    throw refusedStep(shown, `Query FOTA partition, ${name} earbud`, status);
   }
   const count = payload[1];
   if (count < 1) {
@@ -721,7 +721,7 @@ export async function flashHr1562TwsFota(
     partnerLabel = "second bud",
   } = options;
   const [connectedBud, otherBud] = earbudNames(options.agentSide);
-  /** What the owner reads. The log always names the side. */
+  /** What the owner reads. It never names a side of a headset, so the detail of the error does. */
   const shownAs = <T extends EarbudName>(name: T) => (options.headset ? "headset" : name);
   const all = options.headset ? "headset" : "both";
   const stop = (key: OnBothSides, detail?: string) =>
@@ -951,7 +951,7 @@ export async function flashHr1562TwsFota(
       checkAbort();
       if (!race.transport.connected) throw new FlashError("flash.linkDropped");
     }
-    throw new FlashError(`flash.gone.${shownAs(otherBud)}`);
+    throw new FlashError(`flash.gone.${shownAs(otherBud)}`, {}, `${otherBud} earbud`);
   };
 
   if (!partnerListed && !(await partnerAnswers())) {
@@ -1027,7 +1027,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (startResp.payload.length > 0 && !is1562OkStatus(startResp.payload[0])) {
-      throw refusedStep(shown, "Start FOTA", startResp.payload[0]);
+      throw refusedStep(shown, `Start FOTA, ${name} earbud`, startResp.payload[0]);
     }
 
     const txResp = await sendBudCmd(
@@ -1039,7 +1039,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (txResp.payload.length > 0 && !is1562OkStatus(txResp.payload[0])) {
-      throw refusedStep(shown, "Start transaction", txResp.payload[0]);
+      throw refusedStep(shown, `Start transaction, ${name} earbud`, txResp.payload[0]);
     }
 
     // Unlock flash partition (0x0430: [count=1, recipient, storageType, 0=unlock])
@@ -1055,7 +1055,7 @@ export async function flashHr1562TwsFota(
       unlockResp.payload.length > 0 &&
       !is1562OkStatus(unlockResp.payload[0])
     ) {
-      throw refusedStep(shown, "Unlock flash", unlockResp.payload[0]);
+      throw refusedStep(shown, `Unlock flash, ${name} earbud`, unlockResp.payload[0]);
     }
 
     // Starting a transaction must not have cleared the staged pages: look again first.
@@ -1161,7 +1161,7 @@ export async function flashHr1562TwsFota(
           throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
             `flash.${unanswered ? "noAnswer" : "refused"}.${shown}`,
             {},
-            `Erase sector ${hexAddress(addr)} failed: ${lastErr}`,
+            `Erase sector ${hexAddress(addr)}, ${name} earbud, failed: ${lastErr}`,
           );
         }
         if (s % 8 === 0 || s + 1 === sectors) {
@@ -1273,7 +1273,7 @@ export async function flashHr1562TwsFota(
           throw new (isPartner && unanswered ? PartnerLostError : FlashError)(
             `flash.${unanswered ? "noAnswer" : "refused"}.${shown}`,
             {},
-            `Write page ${hexAddress(pg.addr)} failed: ${lastErr}`,
+            `Write page ${hexAddress(pg.addr)}, ${name} earbud, failed: ${lastErr}`,
           );
         }
         // Only of use on firmware that reads back what was just written.
@@ -1339,7 +1339,7 @@ export async function flashHr1562TwsFota(
       throw new FlashError(
         `flash.checkFailed.${shown}`,
         {},
-        `integrity check: ${hexStatus(checkResp.payload[0])}`,
+        `integrity check, ${name} earbud: ${hexStatus(checkResp.payload[0])}`,
       );
     }
 
@@ -1357,7 +1357,7 @@ export async function flashHr1562TwsFota(
       5000,
     );
     if (stateResp.payload.length > 0 && !is1562OkStatus(stateResp.payload[0])) {
-      throw refusedStep(shown, "Write ready state", stateResp.payload[0]);
+      throw refusedStep(shown, `Write ready state, ${name} earbud`, stateResp.payload[0]);
     }
 
     // Firmware may keep the ready state in the first page. The page says nothing after that.
@@ -1424,7 +1424,7 @@ export async function flashHr1562TwsFota(
           throw noAnswer(
             race.transport,
             shownAs(name),
-            "last check before installing",
+            `last check before installing, ${name} earbud`,
             e,
           );
         },
@@ -1433,7 +1433,7 @@ export async function flashHr1562TwsFota(
         throw new FlashError(
           `flash.checkFailed.${shownAs(name)}`,
           {},
-          `last check before installing: ${hexStatus(status)}`,
+          `last check before installing, ${name} earbud: ${hexStatus(status)}`,
         );
       }
       checkAbort();
