@@ -40,8 +40,9 @@ if [ "$MODE" = "--pgo" ]; then
   cargo build --release
   echo "=== PGO training run (standard bench sample) ==="
   GL="$PWD/../gl"
+  CRATE="$PWD"
   (cd "$GL" && PYTHONPATH=/home/hatch/.local/lib/python3.12/site-packages \
-    python3 gr_bench.py "$PWD/target/release/ae2run" pgo-train)
+    python3 gr_bench.py "$CRATE/target/release/ae2run" pgo-train)
   echo "gcda files: $(find "$PWD/target/pgo-data" -name '*.gcda' | wc -l)"
   echo "=== PGO pass 2: optimised build (same target dir) ==="
   CC="$PWD/build-flags/cc-pgo-use" CXX="$PWD/build-flags/cxx-pgo-use" \
