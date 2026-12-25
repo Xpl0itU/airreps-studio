@@ -54,6 +54,10 @@ export function shortVersion(version: string): string {
   return `${number} ${tag}`;
 }
 
+/** The version a package names. Official AB156x and HR packages only have a placeholder there. */
+export const namedVersion = (version: string | null | undefined): string | null =>
+  version && version !== "version_string" ? version : null;
+
 /** What a build is called on screen. Two builds of one model never share a name. */
 export const buildLabel = ({ label, version }: Pick<CommunityFirmwareEntry, "label" | "version">): string =>
   label ?? shortVersion(version);

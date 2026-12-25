@@ -4,6 +4,7 @@ import type { FotaPackageInfo } from "../lib/fota";
 import type { HuilianUpPackageInfo } from "../lib/huilianFota";
 import { useTechNames } from "../techNames";
 import { formatBytes, hex32 } from "../util";
+import { namedVersion } from "./builds";
 import type { Flasher } from "./flasher";
 import type { Flashers } from "./flashers";
 
@@ -70,7 +71,7 @@ export function FileDetails({
   const { t } = useI18n();
   const facts: [string, ReactNode][] = [
     [t("fw.look.known"), build],
-    [t("firmware.version"), version ?? tb?.version ?? huilian?.version],
+    [t("firmware.version"), version ?? namedVersion(tb?.version) ?? huilian?.version],
     [t("firmware.targetChip"), tb?.targetChip ?? huilian?.chipId],
     [t("firmware.board"), tb?.targetBoard ?? huilian?.productMode],
     [t("fw.file.name"), `${fileNames.join(" · ")} (${formatBytes(size)})`],

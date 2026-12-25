@@ -11,6 +11,14 @@ describe("what the reported version proves about an update", () => {
     expect(expectedVersion(null, false, before)).toBeNull();
   });
 
+  it("expects no number of an official package that names none", () => {
+    // What AB156x and HR packages of the maker have in place of a version.
+    const expected = expectedVersion("version_string", false, "31.6.505.153");
+    expect(expected).toBeNull();
+    expect(judgeUpdate({ before: "31.6.505.153", after: "31.6.505.190", expected })).toBe("changed");
+    expect(judgeUpdate({ before: "V152.6.20.126", after: "V152.6.20.126", expected })).toBe("same-number");
+  });
+
   it("does not take another pair for the one that got a sound pack", () => {
     // Sounds leave the number alone, so another number is from other earbuds.
     const expected = expectedVersion("V310.1.865.10.ULTRA", true, before);

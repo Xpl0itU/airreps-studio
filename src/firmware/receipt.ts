@@ -1,5 +1,5 @@
 import { shownVersionAfterUpdate } from "../lib/models";
-import { sameVersion } from "./builds";
+import { namedVersion, sameVersion } from "./builds";
 
 /**
  * What the reported version says about an update that was sent.
@@ -23,8 +23,7 @@ export function expectedVersion(
   before: string | null,
 ): string | null {
   if (soundsOnly) return before;
-  if (!packageVersion) return null;
-  return shownVersionAfterUpdate(packageVersion) ?? packageVersion;
+  return shownVersionAfterUpdate(packageVersion) ?? namedVersion(packageVersion);
 }
 
 export function judgeUpdate(v: {

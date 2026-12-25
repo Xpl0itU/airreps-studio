@@ -29,6 +29,7 @@ describe("a firmware file opened without earbuds", () => {
     expect(file).toMatchObject({ whole: true, size: ULTRA.bytes.length, tb: { targetProject: "S865" } });
     expect(knownAs(file)).toMatch(/^ULTRA [\d.]+ · AirPods Pro 3 V7 TB/);
     const html = screen(file);
+    expect(html).toContain(`<dt>${en["firmware.version"]}</dt>`);
     for (const text of [ULTRA.name, file.sha256, file.tb!.version!, file.tb!.targetChip!, knownAs(file)]) expect(html).toContain(text);
     expect(html).toContain(en["fw.look.connect"]);
     expect(html).toMatch(new RegExp(`<button[^>]* disabled=""[^>]*>[^<]*${en["fw.ready.install"]}`));
@@ -43,6 +44,16 @@ describe("a firmware file opened without earbuds", () => {
     const file = await open(name, bytes);
     expect(file).toMatchObject({ whole: true, tb: null });
     expect(screen(file)).toContain(file.huilian!.partitions[0].tag);
+  });
+
+  it("shows no version when the file names none", async () => {
+    const { name, bytes } = catalog("hr-m03-eq2-v012-ios27");
+    const file = await open(name, bytes);
+    expect(file.tb!.version).toBe("version_string");
+    const html = screen(file);
+    expect(html).toContain(file.sha256);
+    expect(html).not.toContain("version_string");
+    expect(html).not.toContain(`<dt>${en["firmware.version"]}</dt>`);
   });
 
   it("offers no way to install a file that is not whole", async () => {
