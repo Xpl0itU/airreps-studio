@@ -140,7 +140,7 @@ describe("what a build brings", () => {
       iosPairing: /ios/i,
       newerIphonesTest: /ios (26\/)?27/i,
       appleTvVolume: /apple tv/i,
-      recordsAtOnce: /voice memos and messages should record from the first second/i,
+      recordsAtOnce: /(voice memos and messages should|messages, voice memos and notes) record from the first second/i,
     } as const;
     for (const b of OFFERED_FIRMWARES) {
       const { notes: text, features, releaseNotes = [] } = notesOf(b);
