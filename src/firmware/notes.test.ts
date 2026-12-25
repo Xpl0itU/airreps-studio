@@ -4,7 +4,7 @@ import { SETTINGS_BACKUP_FORMAT, backupSettingsFromCurrent, type SettingsBackupS
 import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/yfy";
 import type { Session } from "../session";
 import { findInstall, rememberInstall } from "./installs";
-import { isSamePair, parseHalfDone, type HalfDone } from "./secondEarbud";
+import { cutOffNote, doneSide, isSamePair, parseHalfDone, sideAfter, type HalfDone } from "./secondEarbud";
 import { firstLook, settingsOffer } from "./settingsOffer";
 import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
@@ -70,6 +70,28 @@ describe("the earbud that still waits for its turn", () => {
     for (const broken of [null, "", "{", "{}", JSON.stringify({ ...note, side: "both" }), JSON.stringify({ ...note, pair: null })]) {
       expect(parseHalfDone(broken, note.at), String(broken)).toBeNull();
     }
+  });
+
+  it("still knows the finished side after the other one was cut off", () => {
+    // Left is done. Right starts, and the connection drops.
+    expect(doneSide(note, "aa")).toBe("left");
+    const cutOff = { ...note, ...cutOffNote("right", doneSide(note, "aa")) };
+    expect(cutOff).toMatchObject({ state: "cut-off", side: "right" });
+    const kept = parseHalfDone(JSON.stringify(cutOff), note.at);
+    expect(doneSide(kept, "aa")).toBe("left");
+    // Right is finished: both have it, nothing is asked for any more.
+    expect(sideAfter("right", doneSide(kept, "aa"))).toBeNull();
+  });
+
+  it("asks for the other side whenever that one has not got the file", () => {
+    expect(sideAfter("left", undefined)).toBe("right");
+    // The finished one was updated once more.
+    expect(sideAfter("left", "left")).toBe("right");
+    expect(cutOffNote("left", "left").otherDone).toBe(false);
+    expect(doneSide({ ...note, state: "cut-off", side: "left" }, "aa")).toBeUndefined();
+    // Another file makes both sides start over.
+    expect(doneSide(note, "bb")).toBeUndefined();
+    expect(doneSide(null, "aa")).toBeUndefined();
   });
 
   it("is only about the same pair", () => {

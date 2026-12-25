@@ -33,7 +33,6 @@ export function HrRestoreNotice() {
             variant="primary"
             icon={RotateCcw}
             loading={offer.restoring}
-            disabled={offer.restoring}
             onClick={() => void offer.restore()}
           >
             {t("postFlashRestore.restoreBtn")}

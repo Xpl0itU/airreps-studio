@@ -1,5 +1,5 @@
-import { Bluetooth, ChevronRight, RotateCw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Bluetooth, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
@@ -10,6 +10,9 @@ import { useReconnect } from "./useReconnect";
 /** How long earbuds take to restart. The demo ones are only pretending. */
 const RESTART_MS = 15_000;
 const DEMO_RESTART_MS = 2_000;
+
+/** Huilian earbuds find each other again in the case, once both are updated. */
+const CASE_STEPS: MessageKey[] = ["fw.restart.caseIn", "fw.restart.caseOut", "fw.restart.thenConnect"];
 
 /** What helps when they do not come back, in the order to try it. */
 export function restartHelp(run: Pick<FlashRun, "family" | "device" | "result">): MessageKey[] {
@@ -56,7 +59,7 @@ function Ring({ seconds, total }: { seconds: number; total: number }) {
       {seconds > 0 ? (
         <span className="font-mono text-[26px] text-ink">{seconds}</span>
       ) : (
-        <RotateCw size={28} className="text-teal" />
+        <Bluetooth size={30} className="text-teal" />
       )}
     </span>
   );
@@ -66,8 +69,11 @@ function Ring({ seconds, total }: { seconds: number; total: number }) {
 function Help({ steps }: { steps: MessageKey[] }) {
   const { t } = useI18n();
   const [at, setAt] = useState(0);
+  const place = useRef<HTMLElement>(null);
+  // The button that opened this is gone, or the text above the one that was pressed is new.
+  useEffect(() => place.current?.focus({ preventScroll: true }), [at]);
   return (
-    <section className="card grid gap-3 p-4" aria-live="polite">
+    <section ref={place} tabIndex={-1} className="card grid gap-3 p-4 outline-none">
       <p className="text-[13px] text-ink-3">{t("fw.restart.helpStep", { n: at + 1, total: steps.length })}</p>
       <p className="text-[14px] leading-relaxed text-ink-2">{t(steps[at])}</p>
       {at < steps.length - 1 && (
@@ -94,28 +100,33 @@ export function RestartScreen({ run, onLeave }: { run: FlashRun; onLeave: () => 
         <Ring seconds={seconds} total={run.link.kind === "demo" ? DEMO_RESTART_MS : RESTART_MS} />
         <div role="status">
           <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
-            {t(headset ? "fw.restart.headset" : next ? "fw.restart.oneEarbud" : "fw.restart.title")}
+            {t(ready ? "fw.restart.ready" : headset ? "fw.restart.headset" : next ? "fw.restart.oneEarbud" : "fw.restart.title")}
           </h1>
           <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
             {next
               ? t(next === "left" ? "fw.restart.nextLeft" : "fw.restart.nextRight")
               : t(run.result?.restartConfirmed ? "fw.restart.sent" : "fw.restart.unconfirmed", { name: run.build.name })}
           </p>
-          {run.family === "huilian" && !next && (
-            <p className="mx-auto mt-2 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
-              {t("postFlash.huilianCase")}
-            </p>
-          )}
         </div>
       </div>
       {headset && <MaxCaseStep />}
+      {run.family === "huilian" && !next && (
+        <ol className="card grid gap-2.5 p-4 text-[15px] leading-snug text-ink">
+          {CASE_STEPS.map((step, i) => (
+            <li key={step} className="flex items-start gap-3">
+              <span className="font-mono text-ink-3">{i + 1}.</span>
+              {t(step)}
+            </li>
+          ))}
+        </ol>
+      )}
       <Button
         variant="primary"
         size="lg"
         icon={Bluetooth}
         className="w-full"
         loading={connecting}
-        disabled={!ready || connecting}
+        disabled={!ready}
         onClick={() => void reconnect()}
       >
         {t(connecting ? "common.connecting" : "fw.restart.connect")}

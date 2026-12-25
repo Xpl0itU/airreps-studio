@@ -13,10 +13,16 @@ const MAX_AGE_MS = 14 * 24 * 3600 * 1000;
 /** Each earbud can report an address of its own; right after the first one that is fine. */
 const SAME_SITTING_MS = 2 * 3600 * 1000;
 
+export type Side = "left" | "right";
+
+const otherSide = (side: Side): Side => (side === "left" ? "right" : "left");
+
 export interface HalfDone {
   /** `cut-off`: this side was being written. `other-left`: this side is done. */
   state: "cut-off" | "other-left";
-  side: "left" | "right";
+  side: Side;
+  /** Cut off: the other side got this file before, and does not need it again. */
+  otherDone?: boolean;
   sha256: string;
   /** Catalog build, or null for a file of one's own. */
   entryId: string | null;
@@ -67,6 +73,24 @@ export function parseHalfDone(raw: string | null, now = Date.now()): HalfDone | 
     return null;
   }
 }
+
+/** The side that already has this file, as far as the note knows. */
+export function doneSide(note: HalfDone | null, sha256: string | undefined): Side | undefined {
+  if (!note || note.sha256 !== sha256) return undefined;
+  if (note.state === "other-left") return note.side;
+  return note.otherDone ? otherSide(note.side) : undefined;
+}
+
+/** What to note while `side` is written: nothing about the other one gets lost. */
+export const cutOffNote = (side: Side, done: Side | undefined): Pick<HalfDone, "state" | "side" | "otherDone"> => ({
+  state: "cut-off",
+  side,
+  otherDone: done === otherSide(side),
+});
+
+/** The side that still needs the file once `side` has it, or null when both have it. */
+export const sideAfter = (side: Side, done: Side | undefined): Side | null =>
+  done === otherSide(side) ? null : otherSide(side);
 
 /** Whether the connected earbuds are the pair the note is about. */
 export function isSamePair(note: HalfDone, pair: PairId, now = Date.now()): boolean {

@@ -980,7 +980,6 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.colSource": "源偏移",
   "firmware.colLength": "长度",
   "firmware.colDestination": "目标地址",
-  "firmware.nvdmWarning": "此版本以不同方式保存设置，您的设置可能会恢复为默认值。",
   "firmware.budsInCase": "至少有一只耳机仍在充电仓中充电。请将两只都取出，更新完成前不要放回。在充电仓中耳机会休眠，更新会中断。",
   "firmware.projectMismatch": "此文件适用于其他型号，不能安装到您的耳机上。",
   "firmware.ackText":
@@ -1019,8 +1018,8 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateDualCupNeedsPartner": "另一侧耳罩没有响应。两侧都必须已连接，才能各自装入对应的文件。",
   "firmware.gatePairNeedsPartner": "左右两侧各有一个文件，但另一侧没有响应。两侧都必须已连接，才能各自装入对应的文件。",
   "firmware.checkTesterVersion": "正在运行 {version}（此测试版本对应的版本）",
-  "firmware.gateTesterVersion":
-    "此实验版只能刷入正在运行 {version} 的设备。请先安装该版本的官方固件或上方的社区版，再重新连接。",
+  "firmware.gateTesterVersion": "此测试版本只能安装到正在运行 {version} 的耳机上。请先安装 {name}，重新连接后再选择此测试版本。",
+  "firmware.gateTesterVersionOnly": "此测试版本只能安装到正在运行 {version} 的耳机上。",
   "firmware.gateTesterVersionMax":
     "此实验版仅适用于 {version}，而这副耳机正在运行 {current}。请只使用与你的版本对应的实验版，不要仅为了测试而更换其他版本。",
   "firmware.gateTesterUnread": "Studio 无法读取此设备的固件版本。请重新连接后再试。",
@@ -1036,8 +1035,6 @@ export const ZH: Record<MessageKey, string> = {
     "请把 AirPods Max 放入 Smart Case 几秒钟，然后再取出。在此之前，按键、降噪和佩戴检测可能没有反应。",
   "postFlash.yfyCase":
     "如果两只耳机没有一起恢复连接，请把它们都放回充电仓并合盖 5 秒。",
-  "postFlash.huilianCase":
-    "两只耳机都更新完成后，请把它们放回充电仓并合盖 5 秒。",
   "postFlash.repair": "如果仍无法连接、仍显示旧名称或缺少某项功能，请在手机或电脑的蓝牙设置中忽略此设备，然后重新配对。之前在那里为它开启的选项会恢复默认，请重新开启。",
 
   // Firmware: AirPods Max and messages
@@ -1093,7 +1090,7 @@ export const ZH: Record<MessageKey, string> = {
   "postFlashRestore.resetList": "固件更新重置了：{items}。",
   "postFlashRestore.heySiriNote":
     "嘿 Siri（FlyCC 中的「语音唤醒」）已重新关闭。通过耳机麦克风录音的应用可能需要开启它。",
-  "postFlashRestore.unsupported": "此固件不支持以下项目，因此未恢复：{items}。",
+  "postFlashRestore.unsupported": "此版本不支持你之前的全部设置，以下项目不会恢复：{items}。",
   "postFlashRestore.restoreBtn": "恢复您的设置",
   "postFlashRestore.dismissBtn": "保留新的默认值",
   "postFlashRestore.restoreDone": "设置已恢复",
@@ -1200,7 +1197,7 @@ export const ZH: Record<MessageKey, string> = {
   "btFota.riskTitle": "更新前请阅读",
   "btFota.riskNoRollback": "目前还没有公开的原厂固件文件，装入错误的文件后无法直接撤销。",
   "btFota.riskWriteOnly": "Studio 无法从此型号读取固件，因此无法为您保存当前版本的副本。",
-  "btFota.riskKeepLinked": "在耳机重启之前，请将两只耳机放在充电仓外，并靠近这台电脑。",
+  "btFota.riskKeepLinked": "在耳机重启之前，请将两只耳机放在充电仓外，并靠近本设备。",
   "btFota.tooLarge": "此文件超过 8 MB，这款耳机的文件不会这么大。",
   "btFota.ack":
     "我了解中科蓝讯目前没有公开的原厂回滚包，也无法备份固件，刷入此固件包的风险由我自行承担。在耳机重启完成前，我会保持两只耳机互联。",

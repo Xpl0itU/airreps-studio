@@ -993,7 +993,7 @@ export const EN = {
   "firmware.badgeBeta": "Experimental",
   // Catalog advisories (what to know before choosing a build)
   "firmware.advisoryIcloudBeta":
-    "Not confirmed on real hardware. A sibling build of this iCloud Connect module for AirPods Max V3 (H25) is pulled pending verification. One headset lost its button, ANC and head detection after that build. A community report later traced that to the case-state reset that follows every Max flash, which the case step fixes. That build stays unavailable until it has been re-tested on an H25 with the case step.",
+    "Not confirmed on real hardware. The version for AirPods Max V3 (H25) with the same iCloud part is withdrawn until it has been checked. One headset lost its button, ANC and head detection after it. A community report later traced that to the case state, which every Max update resets, and the case step fixes that. That version stays unavailable until it has been tested again on an H25 with the case step.",
   "firmware.advisoryEmulationOnly":
     "Verified in an emulator only. Not yet confirmed on real earbuds.",
   "firmware.advisoryArcadeChimes":
@@ -1028,8 +1028,6 @@ export const EN = {
   "firmware.colSource": "Source",
   "firmware.colLength": "Length",
   "firmware.colDestination": "Destination",
-  "firmware.nvdmWarning":
-    "This version stores settings in another way. Yours may go back to default.",
   "firmware.budsInCase":
     "At least one earbud is still charging in the case. Take both out and leave them out until the update is finished. In the case they fall asleep and the update stops.",
   "firmware.projectMismatch":
@@ -1080,7 +1078,8 @@ export const EN = {
     "There is a file for each side, but the other side does not answer. Both have to be connected, so that each gets its own file.",
   "firmware.checkTesterVersion": "Runs {version}, the version this test build is made for",
   "firmware.gateTesterVersion":
-    "This test build only goes on a device that already runs {version}. Install the official firmware or the pack above for that version first, then reconnect.",
+    "This test build only goes on earbuds that already run {version}. Install {name} first, connect again, then choose the test build once more.",
+  "firmware.gateTesterVersionOnly": "This test build only goes on earbuds that already run {version}.",
   "firmware.gateTesterVersionMax":
     "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
   "firmware.gateTesterUnread":
@@ -1098,8 +1097,6 @@ export const EN = {
     "Put the AirPods Max in its Smart Case for a few seconds, then take it out. Until you do, the button, ANC and head detection may not respond.",
   "postFlash.yfyCase":
     "If the two earbuds do not come back together, put both in the case and close the lid for 5 seconds.",
-  "postFlash.huilianCase":
-    "When both earbuds are updated, put them in the case and close the lid for 5 seconds.",
   "postFlash.repair":
     "If they still do not connect, show the old name or miss a feature, forget them in the Bluetooth settings of your phone or computer and pair them again. What you had switched on for them there goes back to its default, so switch it on again.",
 
@@ -1167,7 +1164,8 @@ export const EN = {
   "postFlashRestore.resetList": "The firmware update reset: {items}.",
   "postFlashRestore.heySiriNote":
     "Hey Siri (Voice Control in FlyCC) is off again. Apps that record through the earbuds' microphone may need it on.",
-  "postFlashRestore.unsupported": "Not available on this firmware, so not restored: {items}.",
+  "postFlashRestore.unsupported":
+    "This version does not have everything you had set. These will not come back: {items}.",
   "postFlashRestore.restoreBtn": "Restore your settings",
   "postFlashRestore.dismissBtn": "Keep the new defaults",
   "postFlashRestore.restoreDone": "Settings restored",
@@ -1278,8 +1276,7 @@ export const EN = {
     "There is no public file with the original firmware yet. A bad file cannot simply be undone.",
   "btFota.riskWriteOnly":
     "Studio cannot read the firmware from this model, so it cannot save a copy of what you have now.",
-  "btFota.riskKeepLinked":
-    "Leave both earbuds out of the case and close to this computer until they restart.",
+  "btFota.riskKeepLinked": "Leave both earbuds out of the case and close to this device until they restart.",
   "btFota.tooLarge": "This file is larger than 8 MB. Files for these earbuds are smaller.",
   "btFota.ack":
     "I understand there is no public stock rollback and no firmware backup for Bluetrum, and that I flash this package at my own risk. I’ll keep both buds linked until they reboot.",

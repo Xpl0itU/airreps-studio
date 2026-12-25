@@ -19,11 +19,11 @@ vi.mock("../session", () => ({ useSession: () => state }));
 const PAIR: RunDevice = {
   modelId: "pro3-v7-tb",
   modelName: "AirPods Pro 3 V7 TB",
-  drawing: "./buds/airpods-pro.svg",
+  image: "./buds/pro.webp",
   units: "pair",
   versionBefore: "V310.1.865.8",
 };
-const HEADSET: RunDevice = { ...PAIR, drawing: "./buds/airpods-max.svg", units: "headset" };
+const HEADSET: RunDevice = { ...PAIR, image: "./buds/airpods-max.webp", units: "headset" };
 const RESULT: RunResult = {
   expected: "V310.1.865.10.ULTRA.v1.7.0",
   restartConfirmed: true,
@@ -99,7 +99,7 @@ describe("while the earbuds restart", () => {
   });
 
   it("asks for both Huilian earbuds to go into the case together, once both are done", () => {
-    const step = MESSAGES.en["postFlash.huilianCase"];
+    const step = MESSAGES.en["fw.restart.caseIn"];
     expect(restart("en", run({ family: "huilian" }))).toContain(step);
     expect(restart("en", run({ family: "huilian", result: { ...RESULT, nextSide: "right" } }))).not.toContain(step);
     expect(restart("en", run())).not.toContain(step);
@@ -107,6 +107,28 @@ describe("while the earbuds restart", () => {
 });
 
 describe("the receipt", () => {
+  it("says when the sound tuning of an earbud was replaced, on both of its receipts", () => {
+    const lost = MESSAGES.en["fw.receipt.tuningFile"];
+    const huilian = (more: Partial<RunResult>) =>
+      receipt("en", back("261212", { family: "huilian", result: { ...RESULT, ...more } }));
+    expect(huilian({ tuningLost: true })).toContain(lost);
+    expect(huilian({ tuningLost: true, nextSide: "right" })).toContain(lost);
+    expect(huilian({ tuningLost: false })).not.toContain(lost);
+  });
+
+  it("asks testers how it went, also when the build was opened as a file", () => {
+    const send = MESSAGES.en["firmware.testerSendResult"];
+    const real = (tester: boolean) =>
+      receipt("en", back("V310.1.865.10.ULTRA.v1.7.0", { build: { ...run().build, tester }, link: { ...run().link, kind: "webserial" } }));
+    expect(real(true)).toContain(send);
+    expect(real(true)).toContain(MESSAGES.en["fw.receipt.tester"]);
+    expect(real(false)).not.toContain(send);
+    // The file is known by its fingerprint, so the result names the build and not the file.
+    expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toContain(
+      "entryId: (catalogEntry ?? testerBuild)?.id ?? null,",
+    );
+  });
+
   const says = (version: string | null, patch: Partial<FlashRun> = {}) => {
     const html = receipt("en", back(version, patch));
     return (["finished", "back", "old", "other"] as const).filter((k) => html.includes(MESSAGES.en[`fw.receipt.${k}`]));
@@ -178,9 +200,10 @@ describe("when an update fails", () => {
           result: null,
           failure: { error: new StudioError("fw.problem.damaged"), stopped: false, aftermath: "unknown", canContinue: false, ...failure },
         })}
-        session={session}
+        session={state.session as Session}
         onAgain={nothing}
         onAnyway={nothing}
+        onStatus={nothing}
         onDone={nothing}
       />,
     );
@@ -195,9 +218,24 @@ describe("when an update fails", () => {
     expect(MESSAGES.en["fw.fail.partlyWritten"]).not.toMatch(/old version|still run/i);
   });
 
+  it("asks for a new connection where only that shows how it stands", () => {
+    const connect = MESSAGES.en["fw.restart.connect"];
+    // Still on the connection the update was sent over.
+    state.session = { ...session, id: 1 };
+    expect(failed({ aftermath: "unknown" })).toContain(connect);
+    expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(connect);
+    expect(failed({ aftermath: "nothing-written" })).not.toContain(connect);
+    state.session = session;
+    const back = failed({ aftermath: "unknown" });
+    expect(back).toContain(MESSAGES.en["fw.fail.showVersion"]);
+    expect(back).not.toContain(MESSAGES.en["fw.fail.again"]);
+    expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
+  });
+
   it("offers to continue only where the written part is kept", () => {
-    expect(failed({ canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
-    expect(failed({ canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
+    const aftermath = "old-version-runs";
+    expect(failed({ aftermath, canContinue: true })).toContain(MESSAGES.en["fw.continue"]);
+    expect(failed({ aftermath, canContinue: false })).toContain(MESSAGES.en["fw.fail.again"]);
     expect(failed({ stopped: true })).toContain(MESSAGES.en["fw.fail.stopped"]);
   });
 });
@@ -215,6 +253,30 @@ describe("while firmware is written", () => {
   it("offers to stop until the update is being installed", () => {
     expect(writing()).toContain(MESSAGES.en["fw.install.stop"]);
     expect(writing({ installing: true })).not.toContain(MESSAGES.en["fw.install.stop"]);
+  });
+
+  it("says which earbud it is and counts only that one, where each needs an update of its own", () => {
+    const samples = [
+      { at: Date.now() - 25_000, done: 0 },
+      { at: Date.now(), done: 90 },
+    ];
+    const huilian = (otherSideDone?: "left") =>
+      writing({
+        family: "huilian",
+        device: { ...PAIR, units: "one-by-one" },
+        progress: { step: STEP.copy, percent: 80, side: otherSideDone ? "right" : "left", done: 90, total: 100 },
+        samples,
+        otherSideDone,
+      });
+    expect(huilian()).toContain("Earbud 1 of 2");
+    expect(huilian()).toContain(MESSAGES.en["fw.install.lessThanMinuteEach"]);
+    expect(huilian("left")).toContain("Earbud 2 of 2");
+    // One percentage on the page: the picture does not add another one.
+    expect(huilian().match(/\d+%</g)).toBeNull();
+    // A pair in one go: the time is for both.
+    const pair = writing({ progress: { step: STEP.copy, percent: 90, bud: 2, done: 90, total: 100 }, samples });
+    expect(pair).toContain(MESSAGES.en["fw.install.lessThanMinute"]);
+    expect(pair).not.toMatch(/Earbud \d of 2/);
   });
 
   it("shows no text of an engine that is not translated", () => {

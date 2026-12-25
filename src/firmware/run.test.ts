@@ -23,7 +23,7 @@ import { demoProfileAfter } from "./useReconnect";
 const start = (patch: Partial<RunStart> = {}): RunStart => ({
   family: "yfy",
   build: { name: "ULTRA 1.7.0", entryId: "x", sha256: "aa", soundsOnly: false, newSounds: true, tester: false },
-  device: { modelId: "m", modelName: "Pro", drawing: "./buds/airpods-pro.svg", units: "pair", versionBefore: "1" },
+  device: { modelId: "m", modelName: "Pro", image: "./buds/pro.webp", units: "pair", versionBefore: "1" },
   link: { kind: "demo", demoProfile: "865.8", sessionId: 7 },
   ...patch,
 });
@@ -182,9 +182,13 @@ describe("the picture of the earbuds", () => {
     expect(fillOf(run())).toEqual({ first: 1, second: 0.5 });
     expect(earbudParts(run())).toEqual([
       { title: "fw.side.left", status: "fw.install.updated" },
-      { title: "fw.side.right", status: 50 },
+      { title: "fw.side.right", status: "fw.install.writing" },
     ]);
     expect(unitsLeft(run())).toBe(5);
+    // The finished one once more, because the owner asked for it: the other one is not done.
+    report({ step: STEP.copy, percent: 50, side: "left", done: 5, total: 10 });
+    expect(fillOf(run())).toEqual({ first: 0.5, second: 0 });
+    expect(earbudParts(run())?.[1].status).toBe("fw.install.next");
   });
 });
 

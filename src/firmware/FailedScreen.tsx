@@ -21,23 +21,32 @@ export function FailedScreen({
   session,
   onAgain,
   onAnyway,
+  onStatus,
   onDone,
 }: {
   run: FlashRun;
   session: Session | null;
   /** Back to the checks, with the same file. */
   onAgain: () => void;
+  /** The same, for the Huilian earbud that already has this update. */
   onAnyway: () => void;
+  /** To the page that shows what the earbuds run. */
+  onStatus: () => void;
   onDone: () => void;
 }) {
   const { t } = useI18n();
   const { reconnect, connecting, tries } = useReconnect(run);
   const { failure } = run;
   if (!failure) return null;
-  const { sameSide } = failure;
-  const { text, good } = AFTERMATH[failure.aftermath];
+  const { sameSide, aftermath } = failure;
+  const { text, good } = AFTERMATH[aftermath];
   const Icon = good ? CircleCheck : TriangleAlert;
   const connected = session?.chipset === run.family;
+  // The other earbud, or the version after a restart, only shows on a new connection.
+  const needsNewLink = Boolean(sameSide) || aftermath === "unknown";
+  const goOn = connected && !(needsNewLink && session.id === run.link.sessionId);
+  // What a Huilian engine reports already says in what state it left this earbud.
+  const told = run.family === "huilian" && !failure.stopped && aftermath !== "nothing-written";
   const title: MessageKey = sameSide
     ? "fw.fail.sameSide"
     : failure.stopped
@@ -66,18 +75,20 @@ export function FailedScreen({
           )}
         </div>
       </div>
-      <div className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={failure.aftermath}>
-        <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
-        <div className="leading-relaxed text-ink">
-          <p>{t(text)}</p>
-          {failure.canContinue && <p className="mt-1 text-ink-2">{t("firmware.continueHint")}</p>}
+      {!told && (
+        <div className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={aftermath}>
+          <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
+          <div className="leading-relaxed text-ink">
+            <p>{t(text)}</p>
+            {failure.canContinue && <p className="mt-1 text-ink-2">{t("firmware.continueHint")}</p>}
+          </div>
         </div>
-      </div>
+      )}
       {!connected && tries > 0 && !connecting && <ConnectFailureNotice />}
       <div className="grid gap-2.5">
-        {connected && !sameSide ? (
-          <Button variant="primary" size="lg" className="w-full" onClick={onAgain}>
-            {t(failure.canContinue ? "fw.continue" : "fw.fail.again")}
+        {goOn ? (
+          <Button variant="primary" size="lg" className="w-full" onClick={aftermath === "unknown" ? onStatus : onAgain}>
+            {t(aftermath === "unknown" ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "fw.fail.again")}
           </Button>
         ) : (
           <Button
@@ -86,7 +97,6 @@ export function FailedScreen({
             icon={Bluetooth}
             className="w-full"
             loading={connecting}
-            disabled={connecting}
             onClick={() => void reconnect()}
           >
             {t(connecting ? "common.connecting" : "fw.restart.connect")}

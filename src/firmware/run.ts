@@ -56,8 +56,8 @@ export interface RunFailure {
 export interface RunDevice {
   modelId: string | null;
   modelName: string;
-  /** White drawing of the model. */
-  drawing: string;
+  /** Photo of the model. */
+  image: string;
   /** One headset, a pair written in one go, or one earbud per pass (Huilian). */
   units: "headset" | "pair" | "one-by-one";
   versionBefore: string | null;
@@ -94,8 +94,8 @@ export interface RunResult {
   settings: { kept: boolean; snapshot: SettingsBackupSnapshot | null };
   /** Huilian: this earbud is done and the other one still needs the update. */
   nextSide?: "left" | "right";
-  /** Huilian: the earbud's own sound tuning was carried over. */
-  tuningKept?: boolean;
+  /** Huilian: the tuning in the file took the place of the earbud's own. */
+  tuningLost?: boolean;
 }
 
 export interface FlashRun extends RunStart {
@@ -222,7 +222,7 @@ export function fillOf(r: FlashRun): { first: number; second: number } {
   const { step, bud, side, done, total, percent } = r.progress;
   const written = step > STEP.copy ? 1 : step < STEP.copy ? 0 : total ? (done ?? 0) / total : percent / 100;
   if (r.device.units === "one-by-one") {
-    const other = r.otherSideDone ? 1 : 0;
+    const other = r.otherSideDone && r.otherSideDone !== side ? 1 : 0;
     return side === "right" ? { first: other, second: written } : { first: written, second: side === "both" ? written : other };
   }
   if (step > STEP.copy || r.device.units === "headset" || !bud) return { first: written, second: written };

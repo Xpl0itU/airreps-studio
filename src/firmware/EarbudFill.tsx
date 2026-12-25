@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Glyph } from "../components/Earbuds";
 import { useI18n, type MessageKey } from "../i18n";
 import { cx } from "../util";
 import { fillOf, STEP, type FlashRun } from "./run";
@@ -9,29 +8,24 @@ const lit = (fill: number, left = 0, right = 0): CSSProperties => ({
   clipPath: `inset(${(1 - fill) * 100}% ${right}% 0 ${left}%)`,
 });
 
-const DIM = "block opacity-[0.22] grayscale";
-
-function ProBud({ fill, mirrored }: { fill: number; mirrored?: boolean }) {
-  const picture = (className: string, style?: CSSProperties) => (
-    <img src="./buds/pro-bud.webp" alt="" className={cx("h-[170px] w-auto", className)} style={style} />
-  );
-  return (
-    <span className={cx("relative block justify-self-center", mirrored && "-scale-x-100")}>
-      {picture(DIM)}
-      {picture("bud-lit absolute inset-0 block", lit(fill))}
-    </span>
-  );
-}
-
-/** Other models are drawn: a headset in one piece, or both earbuds side by side. */
-function Drawing({ src, fills }: { src: string; fills: [number] | [number, number] }) {
-  const picture = (className: string, style?: CSSProperties) => (
-    <Glyph src={src} width={210} height={170} className={cx("text-ink", className)} style={style} />
-  );
+/**
+ * The photo of the model, dark first and filled with light on top. A pair is one square picture
+ * with empty space above and below the earbuds, which is cut off here so that the light starts
+ * at their lower end.
+ */
+function Picture({ src, fills }: { src: string; fills: [number] | [number, number] }) {
   const [first, second] = fills;
+  const picture = (className: string, style?: CSSProperties) => (
+    <img
+      src={src}
+      alt=""
+      className={cx(second === undefined ? "size-[190px]" : "h-[170px] w-[267px] max-w-none object-cover", className)}
+      style={style}
+    />
+  );
   return (
     <span className="relative col-span-2 block justify-self-center">
-      {picture(DIM)}
+      {picture("block opacity-[0.22] grayscale")}
       {second === undefined ? (
         picture("bud-lit absolute inset-0", lit(first))
       ) : (
@@ -58,8 +52,9 @@ export function earbudParts(run: FlashRun): [Part, Part] | null {
   const fill = fillOf(run);
   if (run.device.units === "one-by-one") {
     if (side !== "left" && side !== "right") return null;
-    const writing = step <= STEP.copy ? percentOf(side === "left" ? fill.first : fill.second) : "fw.install.written";
-    const other = run.otherSideDone ? "fw.install.updated" : "fw.install.next";
+    // The large number on the page already counts this earbud alone.
+    const writing = step <= STEP.copy ? "fw.install.writing" : "fw.install.written";
+    const other = (side === "left" ? fill.second : fill.first) ? "fw.install.updated" : "fw.install.next";
     return [
       { title: "fw.side.left", status: side === "left" ? writing : other },
       { title: "fw.side.right", status: side === "right" ? writing : other },
@@ -90,20 +85,11 @@ function Label({ part }: { part: Part }) {
 export function EarbudFill({ run }: { run: FlashRun }) {
   const { first, second } = fillOf(run);
   const parts = earbudParts(run);
-  const { drawing, units } = run.device;
+  const { image, units } = run.device;
   return (
     // Left is left, also where text runs from right to left.
     <div dir="ltr" className="grid grid-cols-[repeat(2,minmax(0,137px))] justify-center gap-x-5 gap-y-3">
-      {units === "headset" ? (
-        <Drawing src={drawing} fills={[first]} />
-      ) : drawing.includes("airpods-pro") ? (
-        <>
-          <ProBud fill={first} />
-          <ProBud fill={second} mirrored />
-        </>
-      ) : (
-        <Drawing src={drawing} fills={[first, second]} />
-      )}
+      <Picture src={image} fills={units === "headset" ? [first] : [first, second]} />
       {parts && (
         <>
           <Label part={parts[0]} />

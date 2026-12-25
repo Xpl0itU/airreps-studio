@@ -2,6 +2,7 @@ import { Bluetooth } from "lucide-react";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { ProgressBar, Subpage } from "../components/ui";
 import { describeSession } from "../deviceView";
+import { controlsIn, useKeepFocus } from "../controls/keepFocus";
 import { BuildList } from "../firmware/BuildList";
 import { buildsForModel, modelName } from "../firmware/builds";
 import { reportedVersion } from "../firmware/compatible";
@@ -15,7 +16,7 @@ import { MaxOverrideCard } from "../firmware/MaxOverrideCard";
 import { ModelPicker } from "../firmware/ModelPicker";
 import { OwnFilePage } from "../firmware/OwnFilePage";
 import { judgeUpdate } from "../firmware/receipt";
-import { clearRun, isReturn, markBack, useFlashRun, type FlashRun } from "../firmware/run";
+import { clearRun, hideRun, isReturn, markBack, useFlashRun, type FlashRun } from "../firmware/run";
 import { StatusPage } from "../firmware/StatusPage";
 import { useFirmwareStatus } from "../firmware/summary";
 import { UpdateLayer } from "../firmware/UpdateLayer";
@@ -67,10 +68,13 @@ function useReturn(run: FlashRun | null, session: Session | null) {
   }, [run, session, patchInfo, patchHlInfo]);
 }
 
-/** Firmware cannot be sent from an iPhone or iPad. Say so before a version is chosen. */
+/** Firmware cannot be sent from an iPhone or iPad. */
+const canUpdateHere = () => detectHostOs() !== "ios";
+
+/** Say so before a version is chosen. */
 function IosNotice() {
   const { t } = useI18n();
-  if (detectHostOs() !== "ios") return null;
+  if (canUpdateHere()) return null;
   return (
     <div className="notice notice-warn text-[13px]" role="status" data-ios-firmware-notice>
       <Bluetooth size={16} aria-hidden className="mt-0.5 flex-none" />
@@ -127,6 +131,23 @@ export function FirmwareTab() {
     void current.loadBuild(build);
     ready();
   };
+  const offer = canUpdateHere() ? choose : undefined;
+  useEffect(() => {
+    // What went wrong with a file is over once the owner looks at another page.
+    if (section !== "ready" && current?.problem) current.forget();
+    // Only on the way to another page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section]);
+  const closeRun = () => {
+    clearRun();
+    setTab("firmware");
+  };
+  /** Back to the checks with the same file. A failure stays known until the next try. */
+  const again = () => {
+    if (run?.phase === "failed") hideRun();
+    else clearRun();
+    ready();
+  };
   /** The other earbud needs the very same file. */
   const finishPair = () => {
     const { halfDone } = huilian;
@@ -136,6 +157,28 @@ export function FirmwareTab() {
     else open("file");
   };
 
+  /** An update that was put aside: only the connection it was sent over takes it further. */
+  const paused = run && !run.open ? run : null;
+  const half = run ? null : huilian.halfDone;
+  /** The page before an update has a way on of its own. */
+  const getReady = section === "ready" && session !== null;
+  // A file of one's own is not kept: on this page the owner chooses it again.
+  const mustChoose = section === "file" && !half?.entryId && huilian.flasher.chosen?.sha256 !== half?.sha256;
+
+  const area = useRef<HTMLDivElement>(null);
+  useKeepFocus("[data-firmware]");
+  const covered = Boolean(run?.open);
+  const wasCovered = useRef(covered);
+  useEffect(() => {
+    // The update took the focus with it. The page behind it is read out from its heading on, or
+    // from the one thing left to do when the earbuds are away.
+    if (wasCovered.current && !covered && document.activeElement === document.body) {
+      const start = area.current?.querySelector<HTMLElement>("h1") ?? controlsIn(area.current)[0];
+      start?.focus({ preventScroll: true });
+    }
+    wasCovered.current = covered;
+  }, [covered]);
+
   const subpage = (page: { title: string; intro?: string; content: ReactNode }) => (
     <Subpage title={page.title} intro={page.intro} onBack={goUp} backLabel={t("tabs.firmware")}>
       {page.content}
@@ -144,6 +187,7 @@ export function FirmwareTab() {
 
   const page = (): ReactNode => {
     if (!session || !status) {
+      if (paused) return null;
       const model = section?.startsWith(MODEL_PAGE) ? section.slice(MODEL_PAGE.length) : null;
       const builds = model ? buildsForModel(model) : [];
       if (!model || builds.length === 0) return <ModelPicker onPick={(id) => open(MODEL_PAGE + id)} />;
@@ -155,11 +199,11 @@ export function FirmwareTab() {
     }
     switch (section) {
       case "ready":
-        return <GetReadyPage flashers={flashers} onRetry={() => wanted.current && choose(wanted.current)} onBack={goUp} />;
+        return <GetReadyPage flashers={flashers} onRetry={() => wanted.current && choose(wanted.current)} onChoose={choose} onBack={goUp} />;
       case "versions":
         if (status.builds.length === 0) break;
         return subpage({
-          title: t("fw.row.others"),
+          title: t("fw.row.all"),
           content: (
             <BuildList
               builds={status.builds}
@@ -167,7 +211,7 @@ export function FirmwareTab() {
               installedId={status.check?.result?.matchedEntry?.id ?? status.noted?.build.id ?? null}
               reported={status.reported}
               locked={fotaLock}
-              onChoose={choose}
+              onChoose={offer}
             />
           ),
         });
@@ -175,7 +219,14 @@ export function FirmwareTab() {
         if (!current?.maker) break;
         return subpage({
           title: t("fw.row.maker"),
-          content: <MakerServerPage maker={current.maker} reported={status.reported} onReady={ready} />,
+          content: (
+            <MakerServerPage
+              maker={current.maker}
+              loadProblem={current.problem}
+              reported={status.reported}
+              onReady={offer && ready}
+            />
+          ),
         });
       case "file":
         if (!current) break;
@@ -188,7 +239,7 @@ export function FirmwareTab() {
         return subpage({
           title: t("fw.row.check"),
           intro: t("fw.verify.intro"),
-          content: <InstalledPage session={session} onChoose={choose} />,
+          content: <InstalledPage session={session} onChoose={offer} />,
         });
       case "headset":
         if (!tb.maxOverride) break;
@@ -201,24 +252,29 @@ export function FirmwareTab() {
         });
     }
     return (
-      <StatusPage session={session} status={status} flashers={flashers} chimes={chimes} onChoose={choose} onOpen={open} />
+      <StatusPage session={session} status={status} flashers={flashers} chimes={chimes} onChoose={offer} onOpen={open} />
     );
   };
 
   return (
     <>
-      <IosNotice />
-      <PausedUpdate />
-      {huilian.halfDone && !run && section !== "ready" && (
-        <SecondEarbudNote note={huilian.halfDone} locked={fotaLock} onFinish={finishPair} />
-      )}
-      {page()}
+      <div ref={area} data-firmware className="grid min-w-0 grid-cols-1 gap-3 sm:gap-5">
+        <IosNotice />
+        {paused && !getReady && <PausedUpdate run={paused} />}
+        {half && !getReady && (
+          <SecondEarbudNote note={half} locked={fotaLock} onFinish={mustChoose ? undefined : finishPair} />
+        )}
+        {page()}
+      </div>
       {run?.open && (
         <UpdateLayer
           run={run}
           session={session}
-          onAgain={ready}
-          onAnyway={() => void huilian.installAnyway()}
+          onAgain={again}
+          onAnyway={() => {
+            huilian.updateAgain();
+            again();
+          }}
           onNextEarbud={() => {
             clearRun();
             finishPair();
@@ -227,10 +283,8 @@ export function FirmwareTab() {
             clearRun();
             setTab("identity");
           }}
-          onDone={() => {
-            clearRun();
-            setTab("firmware");
-          }}
+          onStatus={closeRun}
+          onDone={closeRun}
         />
       )}
     </>

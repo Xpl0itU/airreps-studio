@@ -14,6 +14,7 @@ import {
 import {
   restoreYfySettingsBackup,
   type RestoreBackupResult,
+  type RestoreItem,
   type SettingsBackupSnapshot,
 } from "../lib/settingsBackup";
 import { asYfy, useSession, type Session } from "../session";
@@ -81,7 +82,8 @@ const copyFor = (session: Session | null): Copy | null =>
 
 export interface OpenSettingsOffer extends SettingsOffer {
   restoring: boolean;
-  restore: () => Promise<void>;
+  /** What came back and what did not, or null when nothing was written. */
+  restore: () => Promise<RestoreItem[] | null>;
   keepDefaults: () => void;
 }
 
@@ -163,7 +165,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
   const restore = async () => {
     if (!stillOffered(sessionRef.current)) {
       offerChanged();
-      return;
+      return null;
     }
     const res = await act(
       "postFlashRestore",
@@ -177,7 +179,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
       },
       { errorTitle: t("postFlashRestore.restoreFailed") },
     );
-    if (!res || sessionRef.current?.id !== shownSessionId) return;
+    if (!res || sessionRef.current?.id !== shownSessionId) return null;
     setSettings(res.settings);
     if (res.bluetoothNameRestored) {
       patchInfo({ bluetoothName: res.bluetoothNameRestored, nameMismatch: false });
@@ -186,6 +188,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
     // Only the copy that was restored, never one saved since.
     copy.settle(res);
     announceSettingsOffer();
+    return res.items;
   };
 
   return {

@@ -9,6 +9,7 @@ import {
 } from "../lib/hrFota";
 import { announceSettingsOffer, SETTINGS_OFFER_CHANGED } from "../lib/postFlashSettings";
 import { textOf } from "../lib/say";
+import type { RestoreItem } from "../lib/settingsBackup";
 import { useSession } from "../session";
 
 /** What an update can reset on HR earbuds. */
@@ -57,8 +58,8 @@ export function useHrRestore() {
     announceSettingsOffer();
   };
 
-  const restore = async () => {
-    if (restoring) return;
+  const restore = async (): Promise<RestoreItem[] | null> => {
+    if (restoring) return null;
     setRestoring(true);
     try {
       await restoreHrOtaRecovery(hr.hr, saved);
@@ -74,8 +75,10 @@ export function useHrRestore() {
       });
       keepDefaults();
       toast({ tone: "success", title: t("postFlashRestore.restoreDone") });
+      return [];
     } catch (e) {
       toast({ tone: "error", title: t("postFlashRestore.restoreFailed"), body: textOf(t, e) });
+      return null;
     } finally {
       setRestoring(false);
     }

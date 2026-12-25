@@ -61,12 +61,22 @@ function Steps({ current }: { current: Step }) {
   );
 }
 
-function timeText(run: FlashRun): { key: MessageKey; params?: Record<string, number> } | null {
-  const minutes = minutesLeft(run.samples, unitsLeft(run), Date.now());
-  if (minutes === null) return null;
-  return minutes === 0
-    ? { key: "fw.install.lessThanMinute" }
-    : { key: minutes === 1 ? "fw.install.oneMinute" : "fw.install.minutes", params: { n: minutes } };
+const TIME_LEFT = {
+  whole: ["fw.install.lessThanMinute", "fw.install.oneMinute", "fw.install.minutes"],
+  earbud: ["fw.install.lessThanMinuteEach", "fw.install.oneMinuteEach", "fw.install.minutesEach"],
+} as const satisfies Record<string, readonly [MessageKey, MessageKey, MessageKey]>;
+
+/** Which of the two earbuds this is, where each one needs an update of its own. */
+function earbudNumber({ device, progress: { side }, otherSideDone }: FlashRun): 1 | 2 | null {
+  if (device.units !== "one-by-one" || (side !== "left" && side !== "right")) return null;
+  return otherSideDone && otherSideDone !== side ? 2 : 1;
+}
+
+function timeText(run: FlashRun): { key: MessageKey; params: { n: number } } | null {
+  const n = minutesLeft(run.samples, unitsLeft(run), Date.now());
+  if (n === null) return null;
+  const words = TIME_LEFT[earbudNumber(run) ? "earbud" : "whole"];
+  return { key: words[Math.min(n, 2)], params: { n } };
 }
 
 /** Huilian earbuds have no second copy: stopping halfway can leave one without firmware. */
@@ -83,7 +93,6 @@ function StopUpdate({ run }: { run: FlashRun }) {
         size="lg"
         className="justify-self-center"
         loading={run.stopping}
-        disabled={run.stopping}
         onClick={() => (stoppingIsRisky(run) ? setAsking(true) : stopRun())}
       >
         {t(run.stopping ? "fw.install.stopping" : "fw.install.stop")}
@@ -119,14 +128,18 @@ export function InstallingScreen({ run }: { run: FlashRun }) {
   const title = t("fw.install.title", { name: run.build.name });
   useTitlePercent(`${percent}% · ${title}`);
   const time = timeText(run);
+  const which = earbudNumber(run);
   // What an engine says without a translation is for the log.
   const says = (report as Partial<Said> | undefined)?.text || (tech && report) ? textOf(t, report) : null;
   const headset = run.device.units === "headset";
   return (
     <div className="grid gap-6">
-      <h1 tabIndex={-1} data-autofocus className="text-center font-mono text-[14px] [overflow-wrap:anywhere] text-ink-2 outline-none">
-        {title}
-      </h1>
+      <div className="text-center">
+        <h1 tabIndex={-1} data-autofocus className="font-mono text-[14px] [overflow-wrap:anywhere] text-ink-2 outline-none">
+          {title}
+        </h1>
+        {which && <p className="mt-1.5 text-[15px] font-medium text-ink">{t("fw.install.which", { n: which })}</p>}
+      </div>
       <EarbudFill run={run} />
       <div className="text-center">
         <p className="font-mono text-[64px] leading-none tracking-[-0.06em] text-ink">

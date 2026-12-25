@@ -1,13 +1,16 @@
 import { ArrowRight, Check, FlaskConical, TriangleAlert } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { RestoreProblems } from "../components/RestoreProblems";
 import { Button, Spinner } from "../components/ui";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
 import { identityDrift, loadIdentity } from "../lib/identityGuard";
 import { textOf } from "../lib/say";
+import { notRestored, type RestoreItem } from "../lib/settingsBackup";
 import { openReport } from "../report/store";
 import { useSession, type Session } from "../session";
 import { shortVersion } from "./builds";
+import { HR_ITEM_LABEL } from "./HrRestoreNotice";
 import { canCheckInstalled, runInstalledCheck, useInstalledCheck } from "./installedCheck";
 import { MaxCaseStep } from "./MaxCaseStep";
 import { judgeUpdate, type Verdict } from "./receipt";
@@ -45,10 +48,13 @@ function Mark({ tone }: { tone: keyof typeof TONE }) {
   );
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+function Row({ label, sub, children }: { label: string; sub?: string; children: ReactNode }) {
   return (
     <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
-      <dt className="text-[14px] text-ink">{label}</dt>
+      <dt className="min-w-0 text-[14px] text-ink">
+        {label}
+        {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{sub}</span>}
+      </dt>
       <dd className="min-w-0 text-end text-[14px] text-ink-2">{children}</dd>
     </div>
   );
@@ -59,9 +65,20 @@ function PutBackRow({ label, onClick }: { label: string; onClick: () => void }) 
   return (
     <Row label={label}>
       <Button size="sm" onClick={onClick}>
-        {t("fw.receipt.serialBack")}
+        {t("fw.receipt.putItBack")}
       </Button>
     </Row>
+  );
+}
+
+/** What this row is about is on the earbuds again. */
+function PutBack() {
+  const { t } = useI18n();
+  return (
+    <span className="flex items-center justify-end gap-2">
+      <Check size={18} aria-hidden className="text-ok" />
+      {t("fw.receipt.isBack")}
+    </span>
   );
 }
 
@@ -96,15 +113,22 @@ function SidesRow({ session }: { session: Session }) {
   );
 }
 
+interface Reset {
+  name: boolean;
+  /** The settings in words. */
+  items: string[];
+}
+
 /** What the update put back to default, whichever family's copy it comes from. */
 function useOffer() {
+  const { t } = useI18n();
   const yfy = useSettingsOffer();
   const hr = useHrRestore();
-  if (yfy) return { ...yfy, name: yfy.name !== null, count: yfy.reset.length };
+  if (yfy) return { ...yfy, name: yfy.name !== null, items: yfy.reset.map((g) => t(GROUP_LABEL[g])) };
   // Whether a copy is from this pair at all is asked on the first page.
   if (hr?.samePair) {
-    const name = hr.items.includes("name");
-    return { ...hr, name, count: hr.items.length - (name ? 1 : 0), unsupported: [] };
+    const items = hr.items.flatMap((i) => (i === "name" ? [] : [t(HR_ITEM_LABEL[i])]));
+    return { ...hr, name: hr.items.includes("name"), items, unsupported: [] };
   }
   return null;
 }
@@ -130,6 +154,7 @@ export function ReceiptScreen({
   const { t } = useI18n();
   const { fotaLock } = useSession();
   const offer = useOffer();
+  const [restored, setRestored] = useState<(Reset & { result: RestoreItem[] }) | null>(null);
   const before = run.device.versionBefore;
   const after = run.after?.version ?? null;
   const next = run.result?.nextSide;
@@ -155,6 +180,11 @@ export function ReceiptScreen({
           ? "flash.soundsNotSaved"
           : null;
   const params = { name: run.build.name, version: after ? shortVersion(after) : "" };
+  const list = (items: string[]) => items.join(t("postFlashRestore.listSep"));
+  const problems = notRestored(restored?.result ?? []);
+  const tuning = run.result?.tuningLost && (
+    <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t("fw.receipt.tuningFile")}</p>
+  );
 
   if (next) {
     return (
@@ -170,6 +200,7 @@ export function ReceiptScreen({
             </p>
           </div>
         </div>
+        {tuning}
         <Button variant="primary" size="lg" className="w-full" onClick={onNextEarbud}>
           {t(next === "left" ? "fw.second.left" : "fw.second.right")}
         </Button>
@@ -216,21 +247,43 @@ export function ReceiptScreen({
         {canCompare && <SidesRow session={session} />}
         {offer?.name ? (
           <Row label={t("fw.receipt.name")}>{t("fw.receipt.nameReset")}</Row>
+        ) : lost?.name ? (
+          <PutBackRow label={t("fw.receipt.name")} onClick={onDevice} />
         ) : (
-          lost?.name && <PutBackRow label={t("fw.receipt.name")} onClick={onDevice} />
+          restored?.name &&
+          problems.length === 0 && (
+            <Row label={t("fw.receipt.name")}>
+              <PutBack />
+            </Row>
+          )
         )}
-        {offer && offer.count > 0 && (
-          <Row label={t("fw.receipt.settings")}>{t("fw.receipt.settingsReset", { n: offer.count })}</Row>
+        {offer && offer.items.length > 0 ? (
+          <Row label={t("fw.receipt.settings")} sub={list(offer.items)}>
+            {t("fw.receipt.nameReset")}
+          </Row>
+        ) : (
+          restored &&
+          restored.items.length > 0 &&
+          problems.length === 0 && (
+            <Row label={t("fw.receipt.settings")} sub={list(restored.items)}>
+              <PutBack />
+            </Row>
+          )
         )}
         {lost?.serial && <PutBackRow label={t("fw.receipt.serial")} onClick={onDevice} />}
       </dl>
+      {problems.length > 0 && (
+        <div className="notice notice-warn block text-[13px]" role="status">
+          <p className="mb-1 font-medium text-ink">{t("postFlashRestore.restorePartial")}</p>
+          <RestoreProblems items={problems} />
+        </div>
+      )}
       {offer && offer.unsupported.length > 0 && (
         <p className="px-1 text-[13px] leading-relaxed text-ink-3">
-          {t("postFlashRestore.unsupported", {
-            items: offer.unsupported.map((g) => t(GROUP_LABEL[g])).join(t("postFlashRestore.listSep")),
-          })}
+          {t("postFlashRestore.unsupported", { items: list(offer.unsupported.map((g) => t(GROUP_LABEL[g]))) })}
         </p>
       )}
+      {tuning}
       {headset && <MaxCaseStep />}
       {noCopy && <p className="px-1 text-[13px] leading-relaxed text-ink-3">{t(noCopy)}</p>}
       <div className="grid gap-2.5">
@@ -245,10 +298,14 @@ export function ReceiptScreen({
               size="lg"
               className="w-full"
               loading={offer.restoring}
-              disabled={offer.restoring || fotaLock}
-              onClick={() => void offer.restore()}
+              disabled={fotaLock}
+              onClick={async () => {
+                const { name, items } = offer;
+                const result = await offer.restore();
+                if (result) setRestored({ name, items, result });
+              }}
             >
-              {t(offer.name ? (offer.count > 0 ? "fw.receipt.putBack" : "fw.receipt.putNameBack") : "fw.receipt.putSettingsBack")}
+              {t(offer.name ? (offer.items.length > 0 ? "fw.receipt.putBack" : "fw.receipt.putNameBack") : "fw.receipt.putSettingsBack")}
             </Button>
             <Button
               variant="ghost"
@@ -274,17 +331,19 @@ export function ReceiptScreen({
             {t("fw.receipt.done")}
           </Button>
         )}
-        {run.build.tester && run.build.entryId && run.link.kind !== "demo" && (
+      </div>
+      {run.build.tester && run.build.entryId && run.link.kind !== "demo" && (
+        <section className="card grid gap-3 p-4">
+          <p className="text-[14px] leading-relaxed text-ink-2">{t("fw.receipt.tester")}</p>
           <Button
-            variant="ghost"
             icon={FlaskConical}
-            className="justify-self-center"
+            className="justify-self-start"
             onClick={() => openReport({ source: "tester-result", category: "firmware", message: run.build.entryId! })}
           >
             {t("firmware.testerSendResult")}
           </Button>
-        )}
-      </div>
+        </section>
+      )}
     </div>
   );
 }

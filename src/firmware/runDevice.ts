@@ -13,7 +13,7 @@ export function runDevice(
     device: {
       modelId: view.model?.id ?? null,
       modelName: view.modelName,
-      drawing: view.iconSvg,
+      image: view.image,
       units,
       versionBefore: reportedVersion(session),
     },

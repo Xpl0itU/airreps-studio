@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useDialog } from "../components/useDialog";
+import { useKeepFocus } from "../controls/keepFocus";
 import { useI18n } from "../i18n";
 import type { Session } from "../session";
 import { FailedScreen } from "./FailedScreen";
@@ -7,7 +8,7 @@ import "./firmware.css";
 import { InstallingScreen } from "./InstallingScreen";
 import { ReceiptScreen } from "./ReceiptScreen";
 import { RestartScreen } from "./RestartScreen";
-import { clearRun, hideRun, type FlashRun } from "./run";
+import { hideRun, type FlashRun } from "./run";
 
 /**
  * An update has the whole screen, from the first page to the receipt. While firmware is
@@ -20,6 +21,7 @@ export function UpdateLayer({
   onAgain,
   onAnyway,
   onNextEarbud,
+  onStatus,
   onDevice,
   onDone,
 }: {
@@ -29,6 +31,8 @@ export function UpdateLayer({
   onAgain: () => void;
   onAnyway: () => void;
   onNextEarbud: () => void;
+  /** The first page of the section, which shows what the earbuds run. */
+  onStatus: () => void;
   onDevice: () => void;
   onDone: () => void;
 }) {
@@ -41,6 +45,7 @@ export function UpdateLayer({
     else hideRun();
   };
   useDialog(panel, true, close);
+  useKeepFocus("[data-update]");
   // The next screen is read out from its heading on.
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
@@ -64,7 +69,14 @@ export function UpdateLayer({
           ) : phase === "restarting" ? (
             <RestartScreen run={run} onLeave={hideRun} />
           ) : phase === "failed" ? (
-            <FailedScreen run={run} session={session} onAgain={onAgain} onAnyway={onAnyway} onDone={hideRun} />
+            <FailedScreen
+              run={run}
+              session={session}
+              onAgain={onAgain}
+              onAnyway={onAnyway}
+              onStatus={onStatus}
+              onDone={hideRun}
+            />
           ) : (
             <ReceiptScreen
               run={run}
@@ -72,10 +84,7 @@ export function UpdateLayer({
               onDone={onDone}
               onDevice={onDevice}
               onNextEarbud={onNextEarbud}
-              onTryAgain={() => {
-                clearRun();
-                onAgain();
-              }}
+              onTryAgain={onAgain}
             />
           )}
         </div>
