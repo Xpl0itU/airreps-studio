@@ -104,7 +104,7 @@ export const EN = {
   "connect.browseFirmware": "Browse firmware",
   "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "TigerBuilder earbuds can connect here. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "TigerBuilder earbuds can connect here. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
     "To connect, open Studio in Chrome or Edge on a computer or an Android phone. Sound and Firmware open in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on your iPhone or iPad",
@@ -260,7 +260,7 @@ export const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
+    "Bluetooth LE works with TigerBuilder earbuds. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
   "guide.serialAlt":
     "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -297,7 +297,7 @@ export const EN = {
     "That list only showed devices that look like earbuds. If yours were not in it, open the full list and pick the row that is not a speaker, a phone or real AirPods.",
   "connect.iosGetBluefy": "Get Bluefy for free",
   "connect.iosBluefyBody":
-    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
+    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. One pair of Huilian earbuds has connected there so far. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",

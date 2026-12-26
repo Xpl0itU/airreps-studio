@@ -79,7 +79,7 @@ export const VI: Dictionary = {
   "connect.browseFirmware": "Xem firmware",
   "connect.readyInBrowser": "Dùng được ngay trong trình duyệt này. Không cần cài gì thêm.",
   "connect.readyInBleBrowser":
-    "Tai nghe TigerBuilder kết nối được tại đây. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Tai nghe TigerBuilder kết nối được tại đây. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
   "connect.unsupportedBrowser":
     "Để kết nối, hãy mở Studio bằng Chrome hoặc Edge trên máy tính hoặc điện thoại Android. “Âm thanh” và “Firmware” mở được trong mọi trình duyệt.",
   "connect.iosBluefyTitle": "Không có máy tính? Thử Bluefy trên iPhone hoặc iPad",
@@ -222,7 +222,7 @@ export const VI: Dictionary = {
   "guide.bleStepPairingMode":
     "Không có ở đó? Đặt cả hai tai nghe vào hộp sạc, để nắp mở rồi mở lại danh sách. Vẫn không thấy? Ngắt kết nối tai nghe trong cài đặt Bluetooth của thiết bị này rồi thử thêm một lần nữa.",
   "guide.bleStepChipsets":
-    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
+    "Bluetooth LE dùng được với tai nghe TigerBuilder. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "guide.serialAlt":
     "“Kết nối tai nghe” nhanh hơn và ổn định hơn khi tai nghe đã ghép đôi với máy tính này.",
   "guide.androidPerms":
@@ -257,7 +257,7 @@ export const VI: Dictionary = {
     "Danh sách vừa rồi chỉ hiện những thiết bị có vẻ là tai nghe. Nếu không có tai nghe của bạn trong đó, hãy mở danh sách đầy đủ và chọn dòng không phải là loa, điện thoại hay AirPods chính hãng.",
   "connect.iosGetBluefy": "Tải Bluefy miễn phí",
   "connect.iosBluefyBody":
-    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Tai nghe Huilian chưa được thử trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
+    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Đến nay đã có một cặp tai nghe Huilian kết nối được trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
   "connect.iosTileBudsTitle": "Tai nghe trong hộp sạc",
   "connect.iosTileBudsBody": "Đặt cả hai vào, để nắp mở",
   "connect.iosTileGenuineTitle": "Cất AirPods chính hãng",
@@ -2876,6 +2876,8 @@ export const VI: Dictionary = {
   "connect2.iosRefusedTitle": "Bluefy từ chối kết nối",
   "connect2.iosRefusedSummary":
     "Một lần thử trước đó trên trang này đã kết thúc khi tai nghe chưa kịp phản hồi. Từ đó, Bluefy từ chối các kết nối mới. Tải lại trang có thể giúp ích.",
+  "connect2.iosNoServiceSummary":
+    "Bluefy đã kết nối tới một thiết bị, nhưng không tìm thấy kết nối mà Studio cần. Có thể đó là thiết bị khác trong danh sách. Điều này cũng xảy ra với đúng tai nghe, và một người dùng đã kết nối được sau vài lần thử.",
   "connect2.iosReload": "Tải lại trang này rồi thử thêm một lần nữa.",
   "connect2.iosAllowBluefy":
     "Kiểm tra xem Bluetooth đã bật chưa. Sau đó mở Cài đặt → Ứng dụng → Bluefy trên iPhone hoặc iPad và cho phép Bluetooth. Trước iOS 18, Bluefy nằm ngay trong Cài đặt.",

@@ -147,6 +147,8 @@ export const CONNECT2_EN = {
   "connect2.iosRefusedTitle": "Bluefy refused the connection",
   "connect2.iosRefusedSummary":
     "An earlier try on this page ended before the earbuds answered. Bluefy has refused new ones since. It may help to load the page again.",
+  "connect2.iosNoServiceSummary":
+    "Bluefy reached a device, but did not find the connection Studio needs. It may be something else from the list. It also happens with the right earbuds, and one owner got in after several tries.",
   "connect2.iosReload": "Load this page again and try once more.",
   "connect2.iosAllowBluefy":
     "Check that Bluetooth is on. Then open Settings → Apps → Bluefy on your iPhone or iPad and allow Bluetooth. Before iOS 18, Bluefy is directly in Settings.",

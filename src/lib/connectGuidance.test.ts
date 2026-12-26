@@ -622,6 +622,13 @@ describe("connectGuidance on Android", () => {
     expect(textOf(g)).toContain("HR or Bluetrum");
   });
 
+  it("does not tell iPhone owners that their earbuds are the wrong ones", () => {
+    const g = guide({ os: "ios", transport: "webbluetooth", reason: "ble-no-service", serialSupported: false });
+    expect(g.summary).toBe("connect2.iosNoServiceSummary");
+    expect(g.steps.slice(0, 2)).toEqual(["guide.iosPickName", "guide.iosCaseFirst"]);
+    expect(textOf(g)).toContain("HR and Bluetrum");
+  });
+
   it("never sends HR or Bluetrum owners to Bluetooth LE without saying it cannot work", () => {
     const keys: MessageKey[] = [
       "guide.macBleAlt",
@@ -901,17 +908,13 @@ describe("Bluefy on iOS", () => {
 });
 
 describe("Huilian over BLE copy", () => {
-  it("never claims Huilian works over BLE: it has not been tested on hardware", () => {
-    const keys: MessageKey[] = [
-      "connect.readyInBleBrowser",
-      "connect.iosBluefyBody",
-      "guide.macBleAlt",
-      "guide.bleStepChipsets",
-    ];
-    for (const key of keys) {
-      expect(MESSAGES.en[key], key).toMatch(/Huilian earbuds have not been tested (this way|there) yet/);
-      expect(MESSAGES.zh[key], key).toMatch(/慧联耳机还没有.*测试过/);
+  it("says that one Huilian pair has connected on an iPhone (AR-BC4D42), and none on a Mac", () => {
+    for (const key of ["connect.readyInBleBrowser", "connect.iosBluefyBody", "guide.bleStepChipsets"] as const) {
+      expect(MESSAGES.en[key], key).toMatch(/One pair of Huilian earbuds has connected (this way|there) so far/);
+      expect(MESSAGES.zh[key], key).toMatch(/一副慧联耳机.*连接成功过/);
     }
+    expect(MESSAGES.en["guide.macBleAlt"]).toContain("Huilian earbuds have not been tested this way yet");
+    expect(MESSAGES.zh["guide.macBleAlt"]).toMatch(/慧联耳机还没有.*测试过/);
   });
 
   it("names both makers that a phone can only reach with an Android browser", () => {

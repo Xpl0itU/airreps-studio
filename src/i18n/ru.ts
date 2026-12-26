@@ -79,7 +79,7 @@ export const RU: Dictionary = {
   "connect.browseFirmware": "Посмотреть прошивки",
   "connect.readyInBrowser": "Этот браузер подходит. Установка не нужна.",
   "connect.readyInBleBrowser":
-    "Здесь можно подключить наушники TigerBuilder. Наушники Huilian этим способом ещё не проверяли. Наушникам HR и Bluetrum нужен Chrome или Edge на компьютере или телефоне Android.",
+    "Здесь можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключилась одна пара. Наушникам HR и Bluetrum нужен Chrome или Edge на компьютере или телефоне Android.",
   "connect.unsupportedBrowser":
     "Чтобы подключить наушники, откройте Studio в Chrome или Edge на компьютере или телефоне Android. Разделы «Звук» и «Прошивка» открываются в любом браузере.",
   "connect.iosBluefyTitle": "Нет компьютера? Попробуйте Bluefy на iPhone или iPad",
@@ -222,7 +222,7 @@ export const RU: Dictionary = {
   "guide.bleStepPairingMode":
     "Их нет в списке? Положите оба наушника в кейс, оставьте крышку открытой и откройте список снова. Всё ещё ничего? Отключите наушники в настройках Bluetooth этого устройства и попробуйте ещё раз.",
   "guide.bleStepChipsets":
-    "По Bluetooth LE можно подключить наушники TigerBuilder. Наушники Huilian этим способом ещё не проверяли. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. Наушники с чипом BES или Realtek со Studio не работают. Для них есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
+    "По Bluetooth LE можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключилась одна пара. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. Наушники с чипом BES или Realtek со Studio не работают. Для них есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
   "guide.serialAlt":
     "Когда наушники уже в паре с этим компьютером, кнопка «Подключить наушники» работает быстрее и надёжнее.",
   "guide.androidPerms":
@@ -257,7 +257,7 @@ export const RU: Dictionary = {
     "В том списке были только устройства, похожие на наушники. Если ваших там не было, откройте полный список и выберите строку, где указана не колонка, не телефон и не оригинальные AirPods.",
   "connect.iosGetBluefy": "Скачать Bluefy бесплатно",
   "connect.iosBluefyBody":
-    "Safari и Chrome на iPhone не могут использовать Bluetooth. Установите Bluefy и откройте в нём эту ссылку, чтобы менять настройки и звук. Наушники TigerBuilder там работают. Наушники Huilian там ещё не проверяли. Наушники HR и Bluetrum там подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. То же самое нужно для любого обновления прошивки.",
+    "Safari и Chrome на iPhone не могут использовать Bluetooth. Установите Bluefy и откройте в нём эту ссылку, чтобы менять настройки и звук. Наушники TigerBuilder там работают. Из наушников Huilian там пока подключилась одна пара. Наушники HR и Bluetrum там подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. То же самое нужно для любого обновления прошивки.",
   "connect.iosTileBudsTitle": "Наушники в кейсе",
   "connect.iosTileBudsBody": "Оба внутри, крышка открыта",
   "connect.iosTileGenuineTitle": "Оригинальные AirPods убраны",
@@ -2921,6 +2921,8 @@ export const RU: Dictionary = {
   "connect2.iosRefusedTitle": "Bluefy отклонил подключение",
   "connect2.iosRefusedSummary":
     "Одна из прошлых попыток подключиться на этой странице закончилась раньше, чем наушники ответили. С тех пор Bluefy отклоняет новые попытки. Может помочь перезагрузка страницы.",
+  "connect2.iosNoServiceSummary":
+    "Bluefy подключился к устройству, но не нашёл соединение, которое нужно Studio. Возможно, это другое устройство из списка. Так бывает и с нужными наушниками: у одного владельца всё получилось после нескольких попыток.",
   "connect2.iosReload": "Перезагрузите эту страницу и попробуйте ещё раз.",
   "connect2.iosAllowBluefy":
     "Проверьте, что Bluetooth включён. Затем откройте на iPhone или iPad Настройки → Приложения → Bluefy и разрешите доступ к Bluetooth. До iOS 18 Bluefy находится прямо в Настройках.",

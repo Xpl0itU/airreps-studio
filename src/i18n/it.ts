@@ -79,7 +79,7 @@ export const IT: Dictionary = {
   "connect.browseFirmware": "Sfoglia firmware",
   "connect.readyInBrowser": "Funziona in questo browser. Niente da installare.",
   "connect.readyInBleBrowser":
-    "Qui possono connettersi gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
+    "Qui possono connettersi gli auricolari TigerBuilder. Finora un paio di auricolari Huilian si è connesso in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
   "connect.unsupportedBrowser":
     "Per connettere gli auricolari, apri Studio in Chrome o Edge su un computer o su un telefono Android. “Suono” e “Firmware” si aprono in qualsiasi browser.",
   "connect.iosBluefyTitle": "Non hai un computer? Prova Bluefy su iPhone o iPad",
@@ -225,7 +225,7 @@ export const IT: Dictionary = {
   "guide.bleStepPairingMode":
     "Non ci sono? Metti entrambi gli auricolari nella custodia, lascia aperto il coperchio e apri di nuovo l’elenco. Ancora niente? Disconnettili nelle impostazioni Bluetooth di questo dispositivo e riprova un’altra volta.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funziona con gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android. Gli auricolari con chip BES o Realtek non funzionano con Studio. Hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
+    "Bluetooth LE funziona con gli auricolari TigerBuilder. Finora un paio di auricolari Huilian si è connesso in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android. Gli auricolari con chip BES o Realtek non funzionano con Studio. Hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
   "guide.serialAlt":
     "“Connetti auricolari” è più veloce e affidabile, una volta che gli auricolari sono abbinati a questo computer.",
   "guide.androidPerms":
@@ -260,7 +260,7 @@ export const IT: Dictionary = {
     "Quell’elenco mostrava solo i dispositivi che sembrano auricolari. Se i tuoi non c’erano, apri l’elenco completo e scegli la riga che non è né un altoparlante, né un telefono, né gli AirPods di Apple.",
   "connect.iosGetBluefy": "Scarica Bluefy gratis",
   "connect.iosBluefyBody":
-    "Safari e Chrome su iPhone non possono usare il Bluetooth. Installa Bluefy e apri questo link da lì per cambiare le impostazioni e il suono. Con Bluefy gli auricolari TigerBuilder funzionano. Gli auricolari Huilian non sono ancora stati provati in Bluefy. Gli auricolari HR e Bluetrum non possono connettersi lì: serve Chrome o Edge su un computer o su un telefono Android. Serve anche per tutti gli aggiornamenti del firmware.",
+    "Safari e Chrome su iPhone non possono usare il Bluetooth. Installa Bluefy e apri questo link da lì per cambiare le impostazioni e il suono. Con Bluefy gli auricolari TigerBuilder funzionano. Finora un paio di auricolari Huilian si è connesso in Bluefy. Gli auricolari HR e Bluetrum non possono connettersi lì: serve Chrome o Edge su un computer o su un telefono Android. Serve anche per tutti gli aggiornamenti del firmware.",
   "connect.iosTileBudsTitle": "Auricolari nella custodia",
   "connect.iosTileBudsBody": "Entrambi dentro, coperchio aperto",
   "connect.iosTileGenuineTitle": "Metti via gli AirPods di Apple",
@@ -2958,6 +2958,8 @@ export const IT: Dictionary = {
   "connect2.iosRefusedTitle": "Bluefy ha rifiutato la connessione",
   "connect2.iosRefusedSummary":
     "Un tentativo precedente in questa pagina è terminato prima che gli auricolari rispondessero. Da allora Bluefy ha rifiutato ogni nuova connessione. Ricaricare la pagina potrebbe aiutare.",
+  "connect2.iosNoServiceSummary":
+    "Bluefy ha raggiunto un dispositivo, ma non ha trovato la connessione di cui Studio ha bisogno. Potrebbe essere un altro dispositivo dell’elenco. Succede anche con gli auricolari giusti, e a una persona è riuscito dopo vari tentativi.",
   "connect2.iosReload": "Ricarica questa pagina e prova ancora una volta.",
   "connect2.iosAllowBluefy":
     "Controlla che il Bluetooth sia attivo. Poi, sull’iPhone o sull’iPad, apri “Impostazioni” → “App” → “Bluefy” e consenti il Bluetooth. Prima di iOS 18, “Bluefy” si trova direttamente in “Impostazioni”.",

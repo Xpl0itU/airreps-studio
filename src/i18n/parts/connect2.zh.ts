@@ -121,6 +121,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosNoListSummary": "它立即结束了搜索，因此没有设备可选。这不是耳机的问题。",
   "connect2.iosRefusedTitle": "Bluefy 拒绝了连接",
   "connect2.iosRefusedSummary": "本页上较早的一次尝试在耳机回应之前就结束了。此后 Bluefy 一直拒绝新的连接。重新加载本页可能会有帮助。",
+  "connect2.iosNoServiceSummary":
+    "Bluefy 连上了一个设备，但没有找到 Studio 需要的连接。你选的可能是列表中的其他设备。选对了耳机时也会出现这种情况，有一位用户试了几次后就连上了。",
   "connect2.iosReload": "重新加载本页，然后再试一次。",
   "connect2.iosAllowBluefy":
     "确认蓝牙已开启。然后在 iPhone 或 iPad 上打开“设置 → App → Bluefy”，并允许使用蓝牙。在 iOS 18 之前的系统中，Bluefy 直接列在“设置”里。",
