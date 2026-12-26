@@ -127,6 +127,38 @@ GI_EXT = False
 # specs on one site key is unsolvable, like the shared-
 # buffer seed conflict it replaces.
 M1 = False
+# Task HA: multi-function formed model (RESULTS-HA). When
+# on (a driver opts in; default off — every earlier
+# tranche's behaviour is unchanged), the sites sweep
+# tracks three caller-produced provenance families the
+# single-function model cannot derive, plus two transport
+# forms:
+#   * ('entry', reg): r4-r12 live-in at entry, and
+#     registers restored by pop/ldm (the restored value is
+#     the entry value); loads through an entry pointer
+#     give ('eld', reg, off, w, sgn);
+#   * ('stackin', eoff, w, sgn): a load from an sp slot
+#     the sweep never saw stored — an incoming stack
+#     argument at entry-sp + eoff (sp tracked linearly);
+#   * ('cretd', tgt, site, delta): a callee-returned
+#     pointer transported by add/sub #imm — loads through
+#     it become ordinary 'rld' at delta + disp;
+#   * ('derived', sites-form, +-imm): add/sub #imm on any
+#     raw sites scalar form, mapped by _operand_form to
+#     the existing ('X', inner, 'add', delta) transform.
+# Locations: ('E', reg) entry register, ('EP', reg, off,
+# w, sgn) entry-pointer field, ('S', eoff, w, sgn) stack
+# argument. The sweep PROPOSES these locations; the
+# per-record production table HA_ENTRY (set by the HA
+# driver from ha_produce.analyse: verified callers, their
+# call-site register/stack production) DISPOSES —
+# _operand_form reports a location only when a producing
+# path exists, and _joint_case refuses draws the table
+# does not cover. HA_ENTRY empty (the default) makes the
+# whole mechanism inert even with HA_EXT on.
+HA_EXT = False
+HA_ENTRY = {}
+STACK_ENTRY_SP = 0x20008000  # ae2run VMA_STACK + 0x8000
 RAM_RANGES = [(lo, lo + sz) for lo, sz in ae2.RAM_WINDOWS]
 
 
@@ -214,7 +246,8 @@ def _derive_site(ins, mn, base_mn, ops, pv, pv_reg, sites):
 
 
 def _gi_mem_hook(ins, base_mn, ops, mem_op, bname, is_load,
-                 width, disp, prov, slots):
+                 width, disp, prov, slots, sp_delta=0,
+                 escaped=frozenset()):
     """Task GI (sites mode, GI_EXT): provenance forms the
     base sweep does not model — stack slots, loads through
     callee-return pointers, const-base arrays indexed by a
@@ -228,13 +261,49 @@ def _gi_mem_hook(ins, base_mn, ops, mem_op, bname, is_load,
     if bname == "sp" and mem_op.mem.index == 0 and \
             base_mn not in ("ldrd", "strd"):
         if is_load and dst:
-            prov[dst] = slots.get(disp)
+            v = slots.get(disp)
+            if v is None and disp not in slots and HA_EXT:
+                # Task HA: a slot the sweep never saw
+                # stored holds state produced outside the
+                # function when it is an incoming stack
+                # argument (at/above the entry sp: the
+                # caller stored it) or a callee-written
+                # buffer slot (its entry-relative offset
+                # escaped to a call as a pointer argument
+                # before this load: the callee stored
+                # through it). Anything else is frame
+                # residue and stays unmodelled.
+                eoff = disp + sp_delta
+                if eoff >= 0 or any(
+                        0 <= eoff - b < 0x100
+                        for b in escaped):
+                    v = ("stackin", eoff, width, sgn)
+            prov[dst] = v
         elif not is_load and dst:
             slots[disp] = prov.get(dst)
         return True
     rawp = prov.get(bname)
     if rawp is None:
         return False
+    if HA_EXT and rawp[0] == "entry":
+        if is_load and dst:
+            prov[dst] = ("eld", rawp[1], disp, width,
+                         sgn) if \
+                mem_op.mem.index == 0 else None
+        return True
+    if HA_EXT and rawp[0] == "cretd":
+        if is_load and dst:
+            prov[dst] = ("rld", rawp[1], rawp[2],
+                         rawp[3] + disp, width, sgn) if \
+                mem_op.mem.index == 0 else None
+        return True
+    if HA_EXT and rawp[0] in ("eld", "stackin"):
+        # second-level loads through an entry pointer or
+        # a stack-argument pointer: deferred (RESULTS-HA
+        # census classes ENTRY-NEST / stack-arg pointer)
+        if is_load and dst:
+            prov[dst] = None
+        return True
     if rawp[0] == "callret":
         if is_load and dst:
             prov[dst] = ("rld", rawp[1], rawp[2], disp,
@@ -344,6 +413,15 @@ def derive(addr, size, img, sites=None):
     prov = {f"r{i}": ("arg", i, 0) for i in range(4)}
     prov.update({f"r{i}": None for i in range(4, 13)})
     prov["lr"] = None
+    if sites is not None and HA_EXT:
+        # Task HA: callee-saved registers are live-in
+        # caller-produced state until written.
+        for i in range(4, 13):
+            prov[f"r{i}"] = ("entry", f"r{i}")
+    sp_delta = 0  # Task HA: linear sp offset from entry
+    stack_escaped = set()  # Task HA: entry-relative
+    # offsets of stack buffers whose address escaped to a
+    # call as an argument (callee-written state)
     accesses = []      # arg accesses {arg,off,width,kind,dyn}
     fields = {}        # (arg,off) -> {width,pointer,scalar}
     nested = {}        # (arg,off) -> [{off,width,kind,dyn}]
@@ -405,6 +483,17 @@ def derive(addr, size, img, sites=None):
                     "rld", "garr", "ftab", "shl", "shr", "sar",
                     "arr", "pand", "pbic", "porr", "peor"):
                 return raw
+            if HA_EXT and raw and raw[0] in (
+                    "entry", "eld", "stackin", "cretd"):
+                return raw
+            if HA_EXT and raw and raw[0] == "derived" and \
+                    resolve(raw) is None:
+                # derived over an unresolvable sites form:
+                # resolve() would drop it; HA keeps it raw
+                # for the ('X', ..., 'add', ...) mapping.
+                # Derived over a resolvable base keeps the
+                # established fld+/gld+ conversion below.
+                return raw
             return resolve(raw)
         return None
 
@@ -416,6 +505,12 @@ def derive(addr, size, img, sites=None):
                 "rld", "garr", "ftab", "shl", "shr", "sar",
                 "arr", "pand", "pbic", "porr", "peor"):
             return raw
+        if HA_EXT and raw and raw[0] in (
+                "entry", "eld", "stackin", "cretd"):
+            return raw
+        if HA_EXT and raw and raw[0] == "derived" and \
+                resolve(raw) is None:
+            return raw
         return resolve(raw)
 
     for ins in MD.disasm(code, addr):
@@ -425,6 +520,35 @@ def derive(addr, size, img, sites=None):
         if sites is not None:
             _derive_site(ins, mn, base_mn, ops, _pv, _pv_reg,
                          sites)
+        if sites is not None and HA_EXT:
+            # Task HA: linear sp tracking for the stackin
+            # entry-offset computation. push/pop register
+            # counts and sp-relative add/sub immediates
+            # only; the HA driver's frame guard refuses
+            # records whose sp writes leave the prologue,
+            # so the linear delta is path-true wherever a
+            # stackin location is produced.
+            if mn == "push":
+                sp_delta -= 4 * len([o for o in ops
+                                     if o.type == ARM_OP_REG])
+            elif mn == "pop":
+                sp_delta += 4 * len([o for o in ops
+                                     if o.type == ARM_OP_REG])
+            elif base_mn in ("add", "adds", "addw", "sub",
+                             "subs", "subw") and len(ops) >= 2 \
+                    and ops[0].type == ARM_OP_REG and \
+                    ins.reg_name(ops[0].reg) == "sp":
+                imm = None
+                if len(ops) >= 3 and \
+                        ops[1].type == ARM_OP_REG and \
+                        ins.reg_name(ops[1].reg) == "sp" and \
+                        ops[2].type == ARM_OP_IMM:
+                    imm = ops[2].imm
+                elif ops[1].type == ARM_OP_IMM:
+                    imm = ops[1].imm
+                if imm is not None:
+                    sp_delta += imm if base_mn.startswith(
+                        "add") else -imm
         if mn in ("bl", "blx", "bx"):
             if mn in ("bl", "blx"):
                 flags["calls"] = True
@@ -438,6 +562,16 @@ def derive(addr, size, img, sites=None):
                 if ops and ops[0].type == ARM_OP_IMM:
                     tgt = ops[0].imm & ~1
                 prov["r0"] = ("callret", tgt, ins.address)
+            if sites is not None and HA_EXT and \
+                    mn in ("bl", "blx"):
+                # Task HA: a stack-buffer pointer passed
+                # to a callee marks the buffer's
+                # entry-relative offset as escaped (the
+                # callee may write through it).
+                for r in ("r0", "r1", "r2", "r3"):
+                    p = prov.get(r)
+                    if p and p[0] == "spaddr":
+                        stack_escaped.add(p[1])
             if mn == "bl" and sites is None:
                 prov["r0"] = None
             continue
@@ -479,7 +613,9 @@ def derive(addr, size, img, sites=None):
                 # case formation is unchanged.
                 handled = _gi_mem_hook(ins, base_mn, ops,
                                        mem_op, bname, is_load,
-                                       width, disp, prov, slots)
+                                       width, disp, prov, slots,
+                                       sp_delta=sp_delta,
+                                       escaped=stack_escaped)
                 if handled:
                     continue
             if bname != "sp":
@@ -546,11 +682,18 @@ def derive(addr, size, img, sites=None):
                  ins.reg_name(ops[0].reg) == "sp")):
             # Task GI: registers restored from the stack
             # carry stack provenance the sweep does not
-            # track — clear, never stale.
+            # track — clear, never stale. Task HA: the
+            # restored value is the register's ENTRY value
+            # (the production analysis in ha_produce
+            # verifies the push/pop pairing per record;
+            # unproduced registers are refused at
+            # _operand_form / _joint_case).
             reg_ops = ops[1:] if mn.startswith("ldm") else ops
             for op in reg_ops:
                 if op.type == ARM_OP_REG:
-                    prov[ins.reg_name(op.reg)] = None
+                    nm = ins.reg_name(op.reg)
+                    prov[nm] = ("entry", nm) if HA_EXT \
+                        else None
             continue
         if mn.startswith(("ldm", "stm")):
             for op in ops:
@@ -614,7 +757,11 @@ def derive(addr, size, img, sites=None):
                        "rev", "rev16", "revsh"):
             if len(ops) >= 2 and ops[0].type == ARM_OP_REG:
                 dst = ins.reg_name(ops[0].reg)
-                if ops[1].type == ARM_OP_REG:
+                if ops[1].type == ARM_OP_REG and \
+                        ins.reg_name(ops[1].reg) == "sp" and \
+                        sites is not None and HA_EXT:
+                    prov[dst] = ("spaddr", sp_delta)
+                elif ops[1].type == ARM_OP_REG:
                     prov[dst] = prov.get(ins.reg_name(ops[1].reg))
                 elif ops[1].type == ARM_OP_IMM:
                     prov[dst] = ("const", ops[1].imm & 0xFFFFFFFF)
@@ -648,6 +795,22 @@ def derive(addr, size, img, sites=None):
                 if len(regs) >= 3:
                     other = prov.get(ins.reg_name(regs[2].reg))
                 sign = -1 if base_mn.startswith("sub") else 1
+                if sites is not None and HA_EXT and imms:
+                    # Task HA: stack-address formation. A
+                    # register holding sp + imm carries the
+                    # buffer's entry-relative offset.
+                    srcname = None
+                    if len(regs) >= 2:
+                        srcname = ins.reg_name(regs[1].reg)
+                    if srcname == "sp":
+                        prov[dst] = ("spaddr", sp_delta +
+                                     sign * imms[0].imm)
+                        continue
+                    if srcp is not None and \
+                            srcp[0] == "spaddr":
+                        prov[dst] = ("spaddr", srcp[1] +
+                                     sign * imms[0].imm)
+                        continue
                 if srcp is not None and imms and \
                         not (len(regs) >= 2 and
                              ops[1].type == ARM_OP_REG and
@@ -664,6 +827,31 @@ def derive(addr, size, img, sites=None):
                         prov[dst] = ("const",
                                      (srcp[1] + sign * imms[0].imm)
                                      & 0xFFFFFFFF)
+                    elif sites is not None and HA_EXT and \
+                            srcp[0] in ("rld", "rld+", "nld",
+                                        "callret", "cretd",
+                                        "entry", "eld",
+                                        "stackin", "derived",
+                                        "shl", "shr", "sar",
+                                        "pand", "pbic", "porr",
+                                        "peor", "garr", "ftab"):
+                        # Task HA transport: affine add/sub
+                        # on a raw sites scalar form. A
+                        # callee-returned POINTER keeps its
+                        # object identity as cretd (loads
+                        # through it become rld); everything
+                        # else becomes a derived scalar.
+                        if srcp[0] == "callret":
+                            prov[dst] = ("cretd", srcp[1],
+                                         srcp[2],
+                                         sign * imms[0].imm)
+                        elif srcp[0] == "cretd":
+                            prov[dst] = ("cretd", srcp[1],
+                                         srcp[2], srcp[3] +
+                                         sign * imms[0].imm)
+                        else:
+                            prov[dst] = ("derived", srcp,
+                                         sign * imms[0].imm)
                     else:
                         prov[dst] = None
                 elif srcp is not None and other is not None:
@@ -1465,7 +1653,7 @@ def _rep_ok(loc, x, struct, fields):
             if nacc["off"] == loc[3]:
                 w = nacc["width"]
                 break
-    elif loc[0] in ("R", "A"):
+    elif loc[0] in ("R", "A", "EP", "S"):
         w, sgn = loc[-2], loc[-1]
     if not w or w >= 4:
         return True
@@ -1559,6 +1747,70 @@ def _operand_form(op, struct, fields):
                 v = _shift_val(op[0], inner[1], op[2])
                 return v, None, "shifted-const"
             return None, None, f"{op[0]}-unmodelled"
+    if HA_EXT:
+        # Task HA forms (RESULTS-HA §3/§4). Every location
+        # below is production-gated: HA_ENTRY is the
+        # per-record table ha_produce computed from
+        # verified callers; a form whose producing path
+        # does not exist is reported unproduced, never
+        # drawn.
+        if op[0] == "entry":
+            gate = HA_ENTRY.get(("E", op[1]))
+            if gate is None:
+                return None, None, "entry-unproduced"
+            if gate[0] == "const":
+                return gate[1] & _M32, None, "entry-const"
+            return None, ("E", op[1]), "entry-reg"
+        if op[0] == "eld":
+            gate = HA_ENTRY.get(("E", op[1]))
+            if gate is None:
+                return None, None, "entry-unproduced"
+            if gate[0] == "const":
+                a = (gate[1] + op[2]) & _M32
+                img = _img_bytes()
+                if FLASH <= a and a + op[3] <= \
+                        FLASH + len(img):
+                    v = int.from_bytes(
+                        img[a - FLASH: a - FLASH + op[3]],
+                        "little")
+                    if op[4] and op[3] < 4 and \
+                            v >> (8 * op[3] - 1):
+                        v -= 1 << (8 * op[3])
+                    return v & _M32, None, \
+                        "entry-const-flash"
+                if _in_ram(a):
+                    return None, ("g", a), \
+                        "entry-const-global"
+                return None, None, "entry-const-unmodelled"
+            if gate[0] != "ptr":
+                return None, None, "entry-not-pointer"
+            return None, ("EP", op[1], op[2], op[3],
+                          op[4]), "entry-field"
+        if op[0] == "stackin":
+            gate = HA_ENTRY.get(("S", op[1]))
+            if gate is None:
+                return None, None, "stackin-unproduced"
+            if gate[0] == "const":
+                return gate[1] & _M32, None, "stack-arg-const"
+            return None, ("S", op[1], op[2], op[3]), \
+                "stack-arg"
+        if op[0] == "derived":
+            _, iloc, iform = _operand_form(op[1], struct,
+                                           fields)
+            if iloc is None:
+                return None, None, iform
+            if iloc[0] == "pv":
+                return None, None, "derived-pointer"
+            if iloc[0] == "X":
+                if iloc[2] == "add":
+                    return None, ("X", iloc[1], "add",
+                                  iloc[3] + op[2]), \
+                        "derived-scalar"
+                return None, None, "derived-transform"
+            return None, ("X", iloc, "add", op[2]), \
+                "derived-scalar"
+        if op[0] == "cretd":
+            return None, None, "callret-pointer-arith"
     if op[0] == "arg":
         k, off = op[1], op[2]
         if off != 0:
@@ -1666,6 +1918,8 @@ def _base_value(loc, struct, fields, regs0):
     if GI_EXT:
         if loc[0] in ("R", "A"):
             return 0
+        if HA_EXT and loc[0] == "E":
+            return regs0[int(loc[1][1:])]
         if loc[0] == "pv":
             base, delta = loc[1], loc[2]
             if base[0] == "pf":
@@ -2055,6 +2309,19 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
     n_ptr = sum(1 for fv in _fields(struct).values()
                 if fv["pointer"])
     rbase = SUB_BASE + n_ptr * SUB_SIZE
+    ebuf = {}          # Task HA: entry reg -> buffer addr
+    if gi and HA_EXT:
+        # entry-pointer buffers sit above the return
+        # buffers; allocation order is sorted so addresses
+        # are deterministic across draws.
+        for key in sorted(assignments, key=str):
+            if key[0] == "EP":
+                if key[1] not in ebuf:
+                    ebuf[key[1]] = SCRATCH + 0xC000 + \
+                        len(ebuf) * 0x400
+        if ebuf and SCRATCH + 0xC000 + len(ebuf) * 0x400 > \
+                SCRATCH + 0x10000:
+            return None, None, None, None
     for key, val in assignments.items():
         if key[0] == "f":
             scalar_overrides[(key[1], key[2])] = val
@@ -2127,7 +2394,53 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
             extra_pokes[key[1]] = \
                 (val & ((1 << (8 * key[2])) - 1)).to_bytes(
                     key[2], "little")
+        elif gi and HA_EXT and key[0] == "E":
+            # Task HA: entry register value. Refused when
+            # the production table does not cover the
+            # register, covers it as a constant (constants
+            # are fixed operands, never drawn), or covers
+            # it as a set the draw falls outside; also
+            # refused when an entry-pointer field in the
+            # same draw claims the register for its buffer.
+            gate = HA_ENTRY.get(("E", key[1]))
+            if gate is None or gate[0] == "const":
+                return None, None, None, None
+            if gate[0] == "set" and val not in gate[1]:
+                return None, None, None, None
+            if key[1] in ebuf and ebuf[key[1]] != val:
+                return None, None, None, None
+            regs[int(key[1][1:])] = val
+        elif gi and HA_EXT and key[0] == "EP":
+            # Task HA: field of the object an entry
+            # register points at. The register is claimed
+            # for the formed buffer; the field is seeded
+            # through the same __rseed__ channel as the
+            # callret-object fields.
+            gate = HA_ENTRY.get(("E", key[1]))
+            if gate is None or gate[0] != "ptr":
+                return None, None, None, None
+            regs[int(key[1][1:])] = ebuf[key[1]]
+            seeds = extra_pokes.setdefault("__rseed__", {})
+            sk = (ebuf[key[1]] + key[2], key[3])
+            if sk in seeds and seeds[sk] != val:
+                return None, None, None, None
+            seeds[sk] = val
+        elif gi and HA_EXT and key[0] == "S":
+            # Task HA: incoming stack argument, seeded as
+            # an absolute poke at the runner's entry sp
+            # (joint cases never run with sp_shift).
+            gate = HA_ENTRY.get(("S", key[1]))
+            if gate is None or gate[0] == "const":
+                return None, None, None, None
+            if gate[0] == "set" and val not in gate[1]:
+                return None, None, None, None
+            extra_pokes[STACK_ENTRY_SP + key[1]] = \
+                (val & ((1 << (8 * key[2])) - 1)).to_bytes(
+                    key[2], "little")
     if gi and rbase + len(rbuf) * 0x400 > SCRATCH + 0x10000:
+        return None, None, None, None
+    if gi and HA_EXT and ebuf and \
+            rbase + len(rbuf) * 0x400 > SCRATCH + 0xC000:
         return None, None, None, None
     image, pokes = build_case(struct, "count2", PROFILES[2][1],
                               img, null_fields=null_fields,
@@ -2190,6 +2503,12 @@ def _loc_str(key):
         return f"garr{key[1]:#x}[arg{key[2]}*{key[3]}]+{key[4]}"
     if key[0] == "poke":
         return f"poke{key[1]:#x}:{key[2]}"
+    if key[0] == "E":
+        return f"entry{key[1]}"
+    if key[0] == "EP":
+        return f"entryobj{key[1]}+{key[2]}"
+    if key[0] == "S":
+        return f"stackarg+{key[1]:#x}"
     return str(key)
 
 
