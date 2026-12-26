@@ -736,6 +736,19 @@ export const S705_ULTRA_V180_TEST5_BUILD = {
 } as const;
 
 /**
+ * ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): the code of `S705_ULTRA_V180_TEST5_BUILD` bit for bit, only
+ * the version text and its check bytes differ. So CM4 and ROFS have Test 5's hashes, and
+ * `verifyInstalledFirmware` needs the version the earbuds report to tell the two apart.
+ */
+export const S705_ULTRA_V180_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8.0_fota.bin",
+  fileSha256: "04fc31377738504d032fe9cd23b4ea1c5cf8b62463665579ded4454118eb5881",
+  headerSha256: "7feae4f88efdd067e04b289b82a9dafe1d0606ccd742e652ee48310cf1fca7aa",
+  cm4Sha256: S705_ULTRA_V180_TEST5_BUILD.cm4Sha256,
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * The sixth test build of ULTRA v1.8.0 for Pro 3 V7 TB (S865), in place of the fifth: Test 5 plus the
  * change of `S705_ULTRA_V180_TEST5_BUILD`, from the same source. The earbuds report
  * `V310.1.865.10.ULTRA.v1.8T6`. Never run on real earbuds when it was added.
@@ -865,6 +878,47 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
   },
   {
+    id: "s705-705.59-ultra-v180",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8.0 (ULTRA v1.8.0 · finished, not yet confirmed)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // The code of Test 5, which two owners run (#76, #80, #84). It stays here until one of them has
+    // installed this very file, called with it and gone back to v1.7.0 once.
+    advisories: ["testerBuildOne"],
+    sha256: S705_ULTRA_V180_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_BUILD.file}?v=${S705_ULTRA_V180_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
+      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+  },
+  {
     id: "s705-705.59-ultra-v180t5-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T5 (ULTRA v1.8.0 · Test 5)",
@@ -874,6 +928,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-25 (#76, 8077936344): the Apple TV volume holds, swipes cover the whole range.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -914,7 +969,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-26 (#80, 8094170500): switching between an iPhone and a Mac got worse.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST9_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1035,7 +1090,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): recording works on the iPhone, the Apple TV volume follows but jumps.
     advisories: ["testerBuildOne", "appleTvFullVolume"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST4_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1076,7 +1131,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): runs on their earbuds, but neither new part does its job yet.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1117,7 +1172,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // First real pair: report of 2026-12-24, both earbuds, linked on #65.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1158,7 +1213,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
