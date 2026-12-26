@@ -712,7 +712,8 @@ export const S865_ULTRA_V180_TEST5_BUILD = {
  * 13 of 15. The level is now kept in RAM per address, copied to the other bud, and carried over a role
  * switch; an unknown Apple TV starts at 8. For the log only, vendor status `0D 40` with last byte 04
  * names the host that is disconnected because a fourth one connected. They report
- * `V310.1.705.59.ULTRA.v1.8T5`. Never run on real earbuds when it was added.
+ * `V310.1.705.59.ULTRA.v1.8T5`. One owner confirmed the Apple TV part on
+ * 2026-12-25; the rest is Test 4.
  */
 export const S705_ULTRA_V180_TEST5_BUILD = {
   file: "V310.1.705.59_ultra_v1.8T5_TEST5_fota.bin",
@@ -784,7 +785,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-25 (#76, 8077936344): the Apple TV volume holds, swipes cover the whole range.
+    advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -825,6 +827,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): recording works on the iPhone, the Apple TV volume follows but jumps.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST4_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -865,7 +868,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): runs on their earbuds, but neither new part does its job yet.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t4-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -906,7 +909,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // First real pair: report of 2026-12-24, both earbuds, linked on #65.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t4-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -947,7 +950,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t4-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
