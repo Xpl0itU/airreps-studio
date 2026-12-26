@@ -141,9 +141,12 @@ export function detectInitialLocale(opts?: {
   return "en";
 }
 
+/** What became of a language someone picked: on screen, not to be had, or another one was picked meanwhile. */
+export type LanguageChange = "shown" | "failed" | "replaced";
+
 export interface I18nContextValue {
   locale: Locale;
-  setLocale: (next: Locale) => void;
+  setLocale: (next: Locale) => Promise<LanguageChange>;
   /** The language being fetched, while the page still shows the old one. */
   loadingLocale: Locale | null;
   t: (key: MessageKey, params?: TextParams) => string;
@@ -151,7 +154,7 @@ export interface I18nContextValue {
 
 const DEFAULT_CTX: I18nContextValue = {
   locale: "en",
-  setLocale: () => {},
+  setLocale: async () => "shown",
   loadingLocale: null,
   t: (key, params) => translate("en", key, params),
 };
@@ -171,8 +174,7 @@ export function I18nProvider({
   const [loadingLocale, setLoadingLocale] = useState<Locale | null>(null);
   const wantedRef = useRef(initial);
 
-  /** Resolves to whether this is now the language on screen. */
-  const show = useCallback(async (next: Locale): Promise<boolean> => {
+  const show = useCallback(async (next: Locale): Promise<LanguageChange> => {
     wantedRef.current = next;
     setLoadingLocale(whole.has(next) ? null : next);
     // All of it: any section may be open.
@@ -182,20 +184,22 @@ export function I18nProvider({
       () => false,
     );
     // A second pick while this one was loading wins.
-    if (wantedRef.current !== next) return false;
+    if (wantedRef.current !== next) return "replaced";
     if (loaded) setLocaleState((onScreen = next));
     setLoadingLocale(null);
-    return loaded;
+    return loaded ? "shown" : "failed";
   }, []);
 
   const setLocale = useCallback(
     async (next: Locale) => {
-      if (!(await show(next))) return;
+      const change = await show(next);
+      if (change !== "shown") return change;
       try {
         window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
       } catch {
         // ignore storage errors
       }
+      return change;
     },
     [show],
   );
@@ -217,7 +221,7 @@ export function I18nProvider({
       window.clearTimeout(timer);
       // Unless someone picked another language, before or meanwhile.
       const wanted = () => wantedRef.current === initial;
-      if (!wanted() || (await show(initial)) || !wanted()) return stop();
+      if (!wanted() || (await show(initial)) !== "failed" || !wanted()) return stop();
       busy = false;
       timer = window.setTimeout(attempt, pause);
       pause *= 2;
@@ -257,7 +261,7 @@ export function useI18n(): I18nContextValue {
  * The language, as a row of the menu in the header. A native select lies over the whole row: the
  * phone's own picker opens on touch, and keyboards and screen readers work without extra code.
  */
-export function LanguageMenu() {
+export function LanguageMenu({ onFailed }: { onFailed: () => void }) {
   const { locale, setLocale, loadingLocale, t } = useI18n();
   return (
     <label className={cx("menu-item relative w-full", loadingLocale && "opacity-60")}>
@@ -271,8 +275,8 @@ export function LanguageMenu() {
         aria-label={t("header.language")}
         aria-busy={loadingLocale !== null}
         value={loadingLocale ?? locale}
-        onChange={(e) => {
-          if (isLocale(e.target.value)) setLocale(e.target.value);
+        onChange={async (e) => {
+          if (isLocale(e.target.value) && (await setLocale(e.target.value)) === "failed") onFailed();
         }}
         className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-[16px] opacity-0"
       >

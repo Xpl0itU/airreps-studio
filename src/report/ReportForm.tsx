@@ -4,6 +4,7 @@ import { Button, ProgressBar, Select } from "../components/ui";
 import { useI18n } from "../i18n";
 import { localeInfo } from "../i18n/locales";
 import { SUPPORTED_MODELS } from "../lib/models";
+import { modelChoice } from "../productName";
 import { useSession } from "../session";
 import { clearTesterResult } from "../testerResultStore";
 import { cx, formatBytes } from "../util";
@@ -296,7 +297,7 @@ export function ReportForm({
                   disabled={sending}
                   options={[
                     { value: "", label: t("reports2.model.unsure") },
-                    ...SUPPORTED_MODELS.map(({ name }) => ({ value: name, label: name })),
+                    ...SUPPORTED_MODELS.map(({ name }) => ({ value: name, label: modelChoice(name, t) })),
                   ]}
                   onChange={(next) => patch({ model: next })}
                 />

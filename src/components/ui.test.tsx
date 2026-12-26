@@ -1,6 +1,7 @@
+import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Button, RangeSlider } from "./ui";
+import { Button, RangeSlider, SettingRow, Switch } from "./ui";
 
 describe("Button", () => {
   it("can keep the keyboard focus while it works", () => {
@@ -9,6 +10,35 @@ describe("Button", () => {
     // The attribute, not the ARIA one: a browser takes the focus away from such a button.
     expect(working).not.toMatch(/ disabled/);
     expect(renderToStaticMarkup(<Button disabled>Save</Button>)).toMatch(/ disabled/);
+  });
+});
+
+describe("SettingRow", () => {
+  const row = (props: Partial<ComponentProps<typeof SettingRow>>) =>
+    renderToStaticMarkup(
+      <SettingRow title="Fine level" help="Wear both earbuds." badge="Saved" {...props}>
+        {props.children ?? <Switch label="Fine level" checked onChange={() => {}} />}
+      </SettingRow>,
+    );
+  /** What the attribute of the first element that has it points to. */
+  const target = (html: string, attribute: string) => {
+    const id = new RegExp(`${attribute}="([^"]+)"`).exec(html)?.[1];
+    return id && new RegExp(`id="${id}"[^>]*>([^<]*)<`).exec(html)?.[1];
+  };
+
+  it("explains its switch to screen readers", () => {
+    const html = row({});
+    expect(html).toMatch(/<button[^>]* aria-describedby=/);
+    expect(target(html, "aria-describedby")).toBe("Wear both earbuds.");
+    expect(html).not.toContain('role="group"');
+    expect(row({ help: undefined })).not.toContain("aria-describedby");
+  });
+
+  it("gives its title and help to several controls together", () => {
+    const html = row({ group: true, children: "sliders" });
+    expect(html).toContain('role="group"');
+    expect(target(html, "aria-labelledby")).toBe("Fine level");
+    expect(target(html, "aria-describedby")).toBe("Wear both earbuds.");
   });
 });
 

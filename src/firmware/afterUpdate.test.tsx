@@ -57,6 +57,7 @@ const run = (patch: Partial<FlashRun> = {}): FlashRun => ({
   open: true,
   startedAt: 0,
   installing: true,
+  installingSince: null,
   stopping: false,
   progress: { step: STEP.restart, percent: 100 },
   samples: [],
@@ -309,6 +310,37 @@ describe("when an update fails", () => {
     expect(failed({ aftermath: "nothing-written", sameSide: "left" })).toContain(MESSAGES.en["fw.continue"]);
   });
 
+  it("goes on with the other earbud after the same one answered twice", () => {
+    const failure = { aftermath: "update-mode", sameSide: "left" } as const;
+    state.session = { ...session, id: 1 };
+    const same = failed(failure);
+    expect(same).toContain(MESSAGES.en["fw.fail.sameLeft"]);
+    expect(same).toContain(MESSAGES.en["fw.fail.anyway"]);
+    // A new connection can be the other one. It goes on with both out of the case.
+    state.session = session;
+    const html = failed(failure);
+    expect(html).toContain(MESSAGES.en["fw.fail.sameBack"]);
+    expect(html).toContain(MESSAGES.en["fw.fail.sameLeftBack"]);
+    for (const over of ["fw.fail.sameSide", "fw.fail.sameLeft", "fw.fail.anyway", "fw.fail.updateMode"] as const) {
+      expect(html, over).not.toContain(MESSAGES.en[over]);
+    }
+  });
+
+  it("has a heading that leads to what is below it: the error, and the earbud that may not start", () => {
+    const described = (html: string) => {
+      const [, ids] = /<h1[^>]*aria-describedby="([^"]+)"/.exec(html)!;
+      return ids.split(" ").map((id) => html.slice(html.indexOf(`id="${id}"`)).split(/<\/(?:p|div)>/)[0]).join(" ");
+    };
+    const stopped = failed(
+      { stopped: true, aftermath: "partly-written", halfWritten: "left", error: new StudioError("flash.hl.partway.left") },
+      { family: "huilian" },
+    );
+    expect(described(stopped)).toContain(MESSAGES.en["fw.fail.halfLeft"]);
+    const damaged = described(failed({ aftermath: "nothing-written" }));
+    expect(damaged).toContain(MESSAGES.en["fw.problem.damaged"]);
+    expect(damaged).toContain(MESSAGES.en["fw.fail.nothingWritten"]);
+  });
+
   it("sends the update again when only one earbud may have it, instead of asking for the version", () => {
     const error = new StudioError("flash.commit.refusedOneBattery");
     state.session = { ...session, id: 1 };
@@ -434,6 +466,23 @@ describe("while firmware is written", () => {
   it("offers to stop until the update is being installed", () => {
     expect(writing()).toContain(MESSAGES.en["fw.install.stop"]);
     expect(writing({ installing: true })).not.toContain(MESSAGES.en["fw.install.stop"]);
+  });
+
+  it("counts on while the earbuds install it and report nothing, and says how long that may take", () => {
+    vi.useFakeTimers({ now: 1_000_000 });
+    const since = (seconds: number) =>
+      writing({
+        installing: true,
+        installingSince: Date.now() - seconds * 1000,
+        progress: { step: STEP.restart, percent: 99, report: say("flash.installing.both") },
+      });
+    const words = (html: string) => html.replace(/<[^>]*>/g, "");
+    expect(words(since(5))).toContain("Installing for 0:05");
+    expect(words(since(5))).not.toContain(MESSAGES.en["fw.install.longWait"]);
+    expect(words(since(125))).toContain("Installing for 2:05");
+    expect(words(since(125))).toContain(MESSAGES.en["fw.install.longWait"]);
+    // The clock is not read out every second.
+    expect(since(125)).not.toMatch(/role="status"[^>]*>[^<]*2:05/);
   });
 
   it("says which earbud it is and counts only that one, where each needs an update of its own", () => {

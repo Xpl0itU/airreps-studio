@@ -11,7 +11,7 @@ import { resetsText } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import { SidesWarning } from "./OwnFilePage";
-import { CUT_OFF, MAY_NOT_START } from "./pausedUpdate";
+import { CUT_OFF, MAY_NOT_START, noteText } from "./pausedUpdate";
 import type { HrChannelKind } from "./useHrChannel";
 import type { HrFlasher } from "./useHrFlasher";
 import type { HuilianFlasher } from "./useHuilianFlasher";
@@ -218,11 +218,8 @@ export function HuilianExtras({ huilian }: { huilian: HuilianFlasher }) {
   return (
     <>
       {halfDone?.cutOff ? (
-        <Warning title={t(CUT_OFF[halfDone.cutOff])}>
-          {t(halfDone.cutOff === "both" ? "fw.second.cutOffBothBody" : "fw.second.cutOffBody", {
-            name: halfDone.name,
-            date: longDate(halfDone.at, locale),
-          })}
+        <Warning title={t(noteText(halfDone).title)}>
+          {t(noteText(halfDone).body, { name: halfDone.name, date: longDate(halfDone.at, locale) })}
         </Warning>
       ) : (
         // No note about it. With its tuning gone, the text below says it.

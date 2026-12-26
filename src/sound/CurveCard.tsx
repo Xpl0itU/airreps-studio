@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Bookmark, Check, Ear, Pencil, Undo2, Volume1 } from "lucide-react";
 import { EqGraph } from "../components/EqGraph";
 import { Button, Segmented, Spinner, Switch } from "../components/ui";
@@ -62,6 +62,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
   const [mode, setMode] = useState<Mode>(() => (readStore(MODE_KEY) === "bands" ? "bands" : "simple"));
   const [selected, setSelected] = useState(0);
   const [naming, setNaming] = useState(false);
+  const undoButton = useRef<HTMLButtonElement>(null);
   const bands = useMemo(() => draftBands(draft), [draft]);
   const added = useMemo(() => (tuned ? withTuning(bands, tuned) : undefined), [bands, tuned]);
   const kept = findKept(useMySounds(), { bands, onTop: draft.onTop }) !== undefined;
@@ -87,7 +88,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
     <>
       <section className="card rise px-4 pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-6" aria-label={t("sound.curveCard")}>
         <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-          <button type="button" className="group -ms-1 flex min-h-8 min-w-0 items-center gap-1.5 rounded-lg px-1 text-start" onClick={() => setNaming(true)}>
+          <button type="button" className="group relative -my-1 -ms-1 flex min-h-10 min-w-0 items-center gap-1.5 rounded-lg px-1 text-start" onClick={() => setNaming(true)}>
             <h2 className="min-w-0 text-[20px] leading-tight font-semibold tracking-[-0.02em] wrap-anywhere">{title}</h2>
             <Pencil size={14} className="flex-none text-ink-3 group-hover:text-ink" aria-label={t("sound.rename")} />
           </button>
@@ -134,7 +135,9 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
             className="icon-btn !size-10 flex-none"
             aria-label={t("sound.undo")}
             title={t("sound.undo")}
-            disabled={editor.undo.length === 0}
+            // `disabled` would drop the keyboard focus after the last step.
+            aria-disabled={editor.undo.length === 0 || undefined}
+            ref={undoButton}
             onClick={sound.undo}
           >
             <Undo2 size={18} />
@@ -164,7 +167,14 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
           <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
             <Volume1 size={17} className="flex-none" />
             <span className="min-w-0 flex-1 basis-52">{t(reach === "one" ? "sound.mayDistort" : "sound.quieter")}</span>
-            <Button className="!h-10" onClick={sound.reduce}>
+            <Button
+              className="!h-10"
+              onClick={() => {
+                sound.reduce();
+                // This one goes away with what it was about.
+                undoButton.current?.focus({ preventScroll: true });
+              }}
+            >
               {t("sound.reduceBoost")}
             </Button>
           </div>
@@ -191,7 +201,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
         open={naming}
         name={title}
         onClose={() => setNaming(false)}
-        onDone={(name) => name !== title && settleDraft({ name })}
+        onDone={(name) => name !== title && sound.rename(name)}
       />
     </>
   );

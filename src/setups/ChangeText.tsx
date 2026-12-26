@@ -17,7 +17,7 @@ export function ChangeText({ lines, scale }: { lines: Line[]; scale: string | nu
             ) : (
               <>
                 <span className="sr-only">{t("setups.arrow", { from: old, to })}</span>
-                <span aria-hidden className="min-w-0">
+                <span aria-hidden className="min-w-0 break-keep wrap-anywhere">
                   <span className="text-ink-3">{old}</span>
                   <ArrowRight size={13} className="mx-1.5 inline-block align-[-2px] text-ink-3 rtl:rotate-180" />
                   <span className="font-medium text-ink">{to}</span>

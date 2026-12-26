@@ -979,7 +979,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // Two owners run it, 2026-12-25: the notes say what works and what doesn't.
-    expect(test4.advisories).toEqual(["testerBuildOne"]);
+    expect(test4.advisories).toEqual(["testerBuildOne", "appleTvFullVolume"]);
     const text = catalogText("s705-705.59-ultra-v180t4-tester");
     expect(text).toMatch(/It runs on the earbuds of two owners/);
     expect(text).toMatch(/goes back to about 85 % by itself/);

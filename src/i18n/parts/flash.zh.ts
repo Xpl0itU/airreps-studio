@@ -64,7 +64,6 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.ready.headset": "更新已写入头戴耳机，并通过检查。可以安装了。",
   "flash.installing.both": "正在安装。耳机会自动重启。请将它们放在充电盒外。",
   "flash.installing.headset": "正在安装。头戴耳机会自动重启。",
-  "flash.installingFor": "已安装 {seconds} 秒。耳机会自行完成并重启。请将它们放在充电盒外。",
   "flash.done.both": "耳机已接受更新，并已重启。",
   "flash.done.headset": "头戴耳机已接受更新，并已重启。",
   "flash.doneUnconfirmed.both": "更新已发送，耳机已断开连接以便重启。请重新连接，查看版本。",
@@ -103,7 +102,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
 
   // Never started
   "flash.cancelledEarly": "更新已取消。没有写入任何内容。",
-  "flash.needBoth": "两只耳机都必须处于连接状态。请将它们从充电盒中取出，等 Studio 显示两只耳机的电量。没有写入任何内容。",
+  "flash.needBoth": "两只耳机都必须处于连接状态。请将它们从充电盒中取出，靠近放置，等待 10 秒。没有写入任何内容。",
   "flash.needBoth.headset": "头戴耳机的一侧没有回应，而更新需要两侧。没有写入任何内容。请重新连接，然后重试。",
   "flash.sideUnknown": "Studio 无法读出连接的是哪一只耳机，因此不知道哪个文件对应哪一只。没有写入任何内容。请将两只耳机从充电盒中取出，重新连接，然后重试。",
   "flash.sideChanged": "连接的耳机不是之前检查过的那一只。没有写入任何内容。请重新连接，再次开始更新。",
@@ -167,10 +166,10 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.commit.stuck.headset": "10 分钟过去了，没有安装已开始的迹象，Studio 无法判断它是否已经开始。请重新连接，先查看已安装的版本，再做其他操作。",
 
   // HR earbuds: does this file belong on this board?
-  "flash.hr.notSupported": "Studio 还不知道这种 HR 主板怎样接收更新，因此无法更新它。没有写入任何内容。设置仍可正常使用。",
+  "flash.hr.notSupported": "Studio 还不知道这种洛达 HR 主板怎样接收更新，因此无法更新它。没有写入任何内容。设置仍可正常使用。",
   "flash.hr.notFirmware": "Studio 看不出此文件是这副耳机的固件。没有写入任何内容。",
-  "flash.hr.notHr": "此文件是 {build}。它不是为 HR 耳机制作的，不能安装到 HR 耳机上。",
-  "flash.hr.tigerBuilder": "这是悦虎 (TigerBuilder) 固件（{file}）。它不是为 HR 耳机制作的，安装后耳机将无法使用。",
+  "flash.hr.notHr": "此文件是 {build}。它不是为洛达 HR 耳机制作的，不能安装到洛达 HR 耳机上。",
+  "flash.hr.tigerBuilder": "这是悦虎 (TigerBuilder) 固件（{file}）。它不是为洛达 HR 耳机制作的，安装后耳机将无法使用。",
   "flash.hr.otherChip": "此固件适用于 {fileChip} 芯片，但你的耳机使用 {earbudChip}。请选择适合你型号的版本。",
   "flash.hr.otherFamily": "此文件是 {build}，适用于主板 {fileBoard}。你的耳机使用另一种主板（{earbudBoard}）。它不能安装到这副耳机上。",
   "flash.hr.twoBoards":
@@ -221,11 +220,11 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.finishLow":
     "电量太低，无法完成更新：现在 {lowest}%，至少需要 {needed}%。这次没有写入任何内容。耳机只能在充电盒中充电。更新中断的那只放回去之后，可能无法再启动。如果你给它们充电，充好后请将两只耳机都取出，重新连接，再次安装同一个文件。如果那只耳机不再回应，请反馈给我们。",
   "flash.hl.otherLow.left":
-    "回应的是左耳机，但更新中断的是右耳机。没有写入任何内容。更新左耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把左耳机放入充电盒，将右耳机留在外面，然后重新连接。连接后把左耳机也取出，再重新开始。",
+    "回应的是左耳机，但更新中断的是右耳机。没有写入任何内容。更新左耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把左耳机放入充电盒，将右耳机留在外面，然后重新连接。右耳机连接后，再取出左耳机并重试。",
   "flash.hl.otherLow.right":
-    "回应的是右耳机，但更新中断的是左耳机。没有写入任何内容。更新右耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把右耳机放入充电盒，将左耳机留在外面，然后重新连接。连接后把右耳机也取出，再重新开始。",
+    "回应的是右耳机，但更新中断的是左耳机。没有写入任何内容。更新右耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把右耳机放入充电盒，将左耳机留在外面，然后重新连接。左耳机连接后，再取出右耳机并重试。",
   "flash.hl.otherLow.connected":
-    "之前有一次更新中断了，但当前连接的耳机似乎不是等待更新的那只。没有写入任何内容。更新当前连接的耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把当前连接的耳机放入充电盒，将另一只留在外面，然后连接外面的那只。连接后把充电盒里的那只也取出，再重新开始。",
+    "之前有一次更新中断了，但当前连接的耳机似乎不是等待更新的那只。没有写入任何内容。更新当前连接的耳机至少需要 {needed}% 的电量，现在最低的是 {lowest}%。请把当前连接的耳机放入充电盒，将另一只留在外面，然后重新连接。另一只连接后，再取出刚才那只并重试。",
   "flash.hl.missing.left": "左耳机没有连接。没有写入任何内容。请将两只耳机从充电盒中取出，等 Studio 显示两只耳机的电量。",
   "flash.hl.missing.right": "右耳机没有连接。没有写入任何内容。请将两只耳机从充电盒中取出，等 Studio 显示两只耳机的电量。",
   "flash.hl.missing.both": "两只耳机都没有报告电量。没有写入任何内容。请将两只耳机从充电盒中取出，等 Studio 显示两只耳机的电量。",

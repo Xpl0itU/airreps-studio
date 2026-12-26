@@ -7,9 +7,10 @@ import type { ControlItem } from "../controls/types";
 import { yfyItems } from "../controls/yfy";
 import { describeSession } from "../deviceView";
 import type { FirmwareSummary } from "../firmware/summary";
-import { I18nProvider, translate } from "../i18n";
+import { I18nProvider, translate, type MessageKey } from "../i18n";
 import { parseYfyBattery } from "../lib/battery";
-import { productName, splitModelName } from "../productName";
+import { SUPPORTED_MODELS } from "../lib/models";
+import { modelChoice, productName, splitModelName } from "../productName";
 import type { Session } from "../session";
 import { bluetrumDemo, fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { readingAge } from "../components/BatteryHistory";
@@ -202,10 +203,24 @@ describe("words", () => {
   });
 
   it("split a model's name into its product and its version", () => {
-    expect(splitModelName("AirPods Pro 3 V7 TB")).toEqual({ title: "AirPods Pro 3", detail: "V7 TigerBuilder" });
-    expect(splitModelName("AirPods Max V3 TB")).toEqual({ title: "AirPods Max", detail: "V3 TigerBuilder" });
-    expect(splitModelName("AirPods 4 (Bluetrum)")).toEqual({ title: "AirPods 4", detail: "Bluetrum" });
-    expect(splitModelName("Bluetrum earbuds")).toEqual({ title: "Bluetrum earbuds", detail: "" });
+    const split = (name: string) => splitModelName(name, (key) => translate("en", key));
+    expect(split("AirPods Pro 3 V7 TB")).toEqual({ title: "AirPods Pro 3", detail: "V7 TigerBuilder" });
+    expect(split("AirPods Max V3 TB")).toEqual({ title: "AirPods Max", detail: "V3 TigerBuilder" });
+    expect(split("AirPods 4 (Bluetrum)")).toEqual({ title: "AirPods 4", detail: "Bluetrum" });
+    expect(split("Bluetrum earbuds")).toEqual({ title: "Bluetrum earbuds", detail: "" });
+  });
+
+  it("name the maker in the language of the page, for every model in the list", () => {
+    const zh = (key: MessageKey) => translate("zh", key);
+    const detail = (name: string) => splitModelName(name, zh).detail;
+    expect(detail("AirPods Pro 3 V7 TB")).toBe("V7 悦虎");
+    expect(detail("AirPods Pro 3 V7 / V6 Huilian")).toBe("V7 / V6 慧联");
+    expect(detail("AirPods Pro 2 V5.3 / V5.2 HR")).toBe("V5.3 / V5.2 洛达 HR");
+    expect(detail("AirPods 4 (Bluetrum)")).toBe("中科蓝讯");
+
+    expect(modelChoice("AirPods Pro 3 V7 TB", zh)).toBe("AirPods Pro 3 V7 TB · 悦虎");
+    expect(modelChoice("AirPods Pro 3 V7 / V6 Huilian", (key) => translate("en", key))).toBe("AirPods Pro 3 V7 / V6 Huilian");
+    for (const { name } of SUPPORTED_MODELS) expect(modelChoice(name, zh)).toMatch(/ · (悦虎|慧联|洛达 HR|中科蓝讯)$/);
   });
 
   it("come from the board where the earbuds report no model number, and stay no answer about firmware", async () => {

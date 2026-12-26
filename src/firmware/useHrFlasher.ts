@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { hrIcForChipCode } from "../lib/hr";
 import { useI18n } from "../i18n";
 import {
@@ -7,12 +7,12 @@ import {
   type FotaPackageInfo,
 } from "../lib/fota";
 import { installUpdate } from "../lib/afterUpdate";
+import { getBullSuperOtaLookup } from "../lib/bullSuper";
 import {
   assessHrBoard,
   buildDemoHrFotaPackage,
   checkHrFotaCompatibility,
   flashHrTwsFota,
-  getBullSuperOtaLookup,
   hrConsentKey,
   hrForeignImagesFromCatalog,
   hrKnownImagesFromCatalog,
@@ -34,6 +34,7 @@ import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
 import { followAiroha } from "./progress";
+import { keptFile } from "./keptFile";
 import { beginRun } from "./run";
 import { runDevice } from "./runDevice";
 import { placeFiles, sidesSay } from "./sides";
@@ -71,6 +72,8 @@ interface HrFiles {
 }
 
 const NO_FILES: HrFiles = { mode: "unified", left: null, right: null, unified: null, entry: null };
+
+const { choice, set: setFiles, use: useFiles } = keptFile<HrFiles>(NO_FILES);
 
 /** What was agreed to, for one selection only (mode and exact images, see `hrConsentKey`). */
 interface Consent {
@@ -110,12 +113,10 @@ export function useHrFlasher() {
   const { t } = useI18n();
   const hr = session?.chipset === "hr" ? session : null;
   const isDemo = hr?.kind === "demo";
-  const [files, setFiles] = useState<HrFiles>(NO_FILES);
+  const files = useFiles();
   const [loading, setLoading] = useState<Loading | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [given, setConsent] = useState<Consent>(NO_CONSENT);
-  /** Goes up with every choice, so a slow download never replaces a newer one. */
-  const choice = useRef(0);
   const channel = useHrChannel(hr);
   const { client: raceClient, probe: raceProbe } = channel;
   const { mode, left: leftBin, right: rightBin, unified: unifiedBin, entry: catalogEntry } = files;

@@ -178,6 +178,22 @@ describe("goals", () => {
     await close();
   });
 
+  it("answers about the missing popup in Safari, where nothing can be connected", async () => {
+    const { page, close } = await openStudio(PHONE);
+    const go = await asIphone(page);
+    const popup = page.locator("#q-popup");
+    await go("goal=popup");
+    await page.getByTestId("goal-note").getByRole("button", { name: "Try this first" }).tap();
+    await expect.poll(() => place(page)).toBe("help/popup");
+    await popup.getByText(/^Choose “Forget This Device”/).waitFor();
+    expect(query(page).get("goal")).toBe("popup");
+    await go("tab=help&section=iphone&for=310.1.865.10");
+    await page.getByRole("button", { name: /popup doesn’t show/ }).tap();
+    await expect.poll(() => place(page)).toBe("help/popup");
+    await expect.poll(() => popup.evaluate((el) => el.getBoundingClientRect().top < innerHeight)).toBe(true);
+    await close();
+  });
+
   it.each(["en-US", "zh-CN"])("asks for the goal on the first screen of a small phone (%s)", async (locale) => {
     const { page, close } = await openStudio({ width: 360, height: 740, touch: true, locale });
     const question = page.locator("#goals-heading");
@@ -410,6 +426,22 @@ describe("Which AirReps do I have?", () => {
     const { page, close } = await openStudio({ tab: "help/which", query: `for=${number}` });
     await expect.poll(() => page.locator("main").innerText()).toMatch(said);
     expect(await page.locator("main").innerText()).not.toMatch(/None from the community/);
+    await close();
+  });
+
+  it("names the updates like Firmware does, and opens the list for that model", async () => {
+    const { page, close } = await openStudio({ ...PHONE, tab: "help/which" });
+    await field(page).fill("31.6.505.190");
+    const updates = page.getByRole("button", { name: /^Updates for them/ });
+    await updates.waitFor();
+    const names = await page
+      .locator("main li > span:first-child")
+      .filter({ hasText: /505/ })
+      .evaluateAll((all) => all.map((el) => el.firstChild!.textContent!));
+    expect(names.length).toBeGreaterThan(1);
+    await updates.tap();
+    await expect.poll(() => place(page)).toBe("firmware/m-pro2-v52-tb");
+    for (const name of names) await page.locator("main").getByText(name, { exact: true }).first().waitFor();
     await close();
   });
 

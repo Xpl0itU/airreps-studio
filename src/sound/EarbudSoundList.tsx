@@ -9,7 +9,7 @@ import { fitBands } from "../lib/peqFit";
 import { useSession, type YfySession } from "../session";
 import { cx } from "../util";
 import { NameDialog } from "./dialogs";
-import { loadSound } from "./draft";
+import { loadSound, renameDraft } from "./draft";
 import { buildOn, type EarbudSound } from "./earbudSounds";
 import { SLOTS, rememberSlot, type PairMemory, type Slot } from "./pairMemory";
 import { soundPicture } from "./playing";
@@ -182,7 +182,10 @@ export function EarbudSoundList({ sound, session, onOpened }: { sound: Sound; se
         onClose={() => setNaming(null)}
         onDone={(name) => {
           const kept = naming && memory.slots[naming];
-          if (kept && !rememberSlot(session, naming, { ...kept, name })) toast(refusedToast(t));
+          if (!kept) return;
+          if (!rememberSlot(session, naming, { ...kept, name })) toast(refusedToast(t));
+          // The page shows the same curve.
+          if (kept.sig === sound.curve.sig) renameDraft(name);
         }}
       />
     </>

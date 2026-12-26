@@ -28,7 +28,7 @@ export function galleryAbout(t: Translate, id: PresetId, { onTop, tuned }: Layer
   return t(id === "flat" && onTop ? "sound.presetDesc.original" : `sound.presetDesc.${id}`);
 }
 
-const UNNAMED = { link: "sound.incomingNoName", file: "sound.noName" } as const satisfies Record<SoundSource, MessageKey>;
+export const UNNAMED = { link: "sound.incomingNoName", file: "sound.loadedNoName" } as const satisfies Record<SoundSource, MessageKey>;
 
 /** The owner's name for the curve in the editor, else one that says where it came from. */
 export function draftTitle(t: Translate, draft: Draft, onTop: boolean): string {

@@ -28,6 +28,7 @@
   var round = 0; // goes up when the app arrives: a repair that began before must not reload it
   var reason = ""; // why the page is not there
   var pendingStyles = [];
+  var scripts = {}; // address: its running download
   var lastError = "";
   var texts = TEXTS[pickLocale()];
 
@@ -78,16 +79,36 @@
     return { count: +stored[0] || 0, why: stored.slice(1).join("|") };
   }
 
-  function refetch(more) {
+  /**
+   * Fetches a script again, and whoever asks for it meanwhile waits for the same download. One
+   * that the browser has stored whole stays, unless it is the one that failed: when the
+   * connection drops, many parts fail together, and all of Studio once for each is too much.
+   */
+  function fetchScript(url, hasFailed) {
+    if (scripts[url]) return scripts[url];
+    var get = function (cache) {
+      return fetch(url, { cache: cache }).then(function (r) {
+        // To its end: the browser stores it only then.
+        return r.arrayBuffer().then(function () {
+          return r.ok && /javascript/.test(r.headers.get("content-type"));
+        });
+      });
+    };
+    // "reload" replaces what the browser has stored under this name.
+    var again = function (isGood) { return isGood || get("reload"); };
+    return (scripts[url] = (hasFailed ? again() : get("force-cache").then(again)).catch(noop).then(function () {
+      delete scripts[url];
+    }));
+  }
+
+  /** The scripts of this page, and `failed`. Without it the page itself never started: any of them may be bad. */
+  function refetch(failed) {
     var nodes = document.querySelectorAll("script[type=module][src],link[rel=modulepreload]");
-    var urls = (more || []).concat([].map.call(nodes, function (n) { return n.src || n.href; }));
-    var all = Promise.all(
-      urls.map(function (url) {
-        // "reload" replaces what the browser has stored under this name.
-        return fetch(url, { cache: "reload" }).catch(noop);
-      })
-    );
-    return Promise.race([all, wait(10000)]).then(noop);
+    var urls = [].map.call(nodes, function (n) { return n.src || n.href; });
+    var all = (failed || []).concat(urls).map(function (url) {
+      return fetchScript(url, !failed || failed.indexOf(url) >= 0);
+    });
+    return Promise.race([Promise.all(all), wait(10000)]).then(noop);
   }
 
   /** Resolves to whether the worker and all it saved are gone. */

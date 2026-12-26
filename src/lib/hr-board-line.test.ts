@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { getBullSuperOtaLookup } from "./bullSuper";
 import {
   DemoHrRaceTransport,
   HR_UNVERIFIED_BOARD_PHRASE,
   assessHrBoard,
   flashHrTwsFota,
-  getBullSuperOtaLookup,
   hrForeignImagesFromCatalog,
   hrKnownImagesFromCatalog,
   isHrBoardCleared,

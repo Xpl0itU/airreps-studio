@@ -604,7 +604,12 @@ describe("a setup as a link", () => {
   it("comes back as it was, from a link or a message around it", () => {
     const code = encodeSetup({ name: "Night train 😴", values });
     expect(decodeSetup(code)).toEqual({ name: "Night train 😴", values });
-    expect(decodeSetup(`Try this https://example.org/#setup=${code} and tell me`).values).toEqual(values);
+    const link = `https://example.org/#setup=${code}`;
+    for (const text of [`Try this ${link} and tell me`, `${link}.`, `<${link}>`, `[Night](${link}).`, `试试${link}。很好`]) {
+      expect(decodeSetup(text).values, text).toEqual(values);
+    }
+    const gym = "\u{1F3CB}\u{1F3FD}\u200D\u2640\uFE0F Gym";
+    expect(decodeSetup(encodeSetup({ name: gym, values })).name).toBe(gym);
   });
 
   it.each(PAIRS)("holds everything %s can keep", async (_, open) => {

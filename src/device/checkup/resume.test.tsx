@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { beginRun, clearRun } from "../../firmware/run";
 import { I18nProvider } from "../../i18n";
 import { fill } from "../../i18n/format";
 import type { Session } from "../../session";
@@ -12,6 +13,7 @@ import { SKIP, type Answers, type Finding } from "./rules";
 import { clearCheckup, dropChange, keepChange, startCheckup, updateCheckup, usePassedEverything } from "./store";
 
 vi.mock("../../session", () => ({
+  isIosHost: () => false,
   useSession: () => ({ host: { os: "android" }, pending: {}, fotaLock: false }),
 }));
 
@@ -39,6 +41,27 @@ describe("Check my earbuds after the connection dropped", () => {
     const { session: other } = await demoSession("huilian");
     expect(page(other)).toContain(EN["check.p.battery"]);
     expect(page(other)).not.toContain(EN["check.q.tapsAgain"]);
+  });
+});
+
+describe("an earbud with only half an update", () => {
+  it("gets the rest of it first: most steps of the check begin in the case", async () => {
+    const { session } = await demoSession("huilian");
+    expect(page(session)).toContain(EN["check.p.quiet"]);
+    beginRun({
+      family: "huilian",
+      build: { name: "own.up", entryId: null, sha256: "aa", soundsOnly: false, newSounds: false, tester: false },
+      device: { modelId: "m", modelName: "Pro", image: "", units: "one-by-one", versionBefore: "1" },
+      link: { kind: "webserial", demoProfile: null, sessionId: 1 },
+    }).fail({ error: new Error("x"), stopped: false, aftermath: "partly-written", halfWritten: "right", canContinue: false });
+    try {
+      const html = page(session);
+      expect(html).not.toContain(EN["check.p.quiet"]);
+      expect(html).toContain(EN["fw.fail.halfRight"]);
+      expect(html).toContain(EN["common.openFirmware"]);
+    } finally {
+      clearRun();
+    }
   });
 });
 

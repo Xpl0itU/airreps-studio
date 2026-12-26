@@ -5,6 +5,7 @@ import { QcCard } from "../components/QcCard";
 import { SettingsBackupCard } from "../components/SettingsBackupCard";
 import { ListCard, ListRow, Subpage } from "../components/ui";
 import { describeSession } from "../deviceView";
+import { HrRestoreNotice } from "../firmware/HrRestoreNotice";
 import { useI18n } from "../i18n";
 import { useIdentityCheck } from "../identityCheckStore";
 import { ReportThisButton } from "../report/ReportButtons";
@@ -46,9 +47,12 @@ export function DeviceSection({ session }: { session: Session }) {
   const chosen = readDevicePage(session, section);
   const page = chosen ?? (wide ? devicePageGroups(session)[0][0] : null);
 
-  const restore = session.chipset === "yfy" && (
-    <RestoreIdentityNotice key={session.id} session={session} storedName={name} onStoredName={setName} />
-  );
+  const restore =
+    session.chipset === "yfy" ? (
+      <RestoreIdentityNotice key={session.id} session={session} storedName={name} onStoredName={setName} />
+    ) : (
+      session.chipset === "hr" && <HrRestoreNotice />
+    );
   const content = page && (
     <Subpage
       key={page}

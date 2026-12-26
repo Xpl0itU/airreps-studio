@@ -15,6 +15,7 @@ const ENGINE_FILES = [
   "fota",
   "fotaResume",
   "hrFota",
+  "hrRecovery",
   "huilianFota",
   "identityGuard",
   "otaClient",

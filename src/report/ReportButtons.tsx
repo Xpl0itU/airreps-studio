@@ -18,7 +18,7 @@ export function ReportHeaderButton() {
   return (
     <button
       type="button"
-      className="btn btn-ghost btn-sm relative -ms-1.5 !h-10 !px-2 sm:ms-0 lg:!px-[11px]"
+      className="btn btn-ghost btn-sm relative -ms-1.5 !h-10 min-w-10 !px-2 sm:ms-0 lg:!px-[11px]"
       aria-haspopup="dialog"
       aria-label={label}
       title={label}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { buildDemoBluetrumFot } from "../demoFota";
 import { useI18n } from "../i18n";
 import type { BluetrumDemoTransport } from "../lib/demo/bluetrum";
@@ -12,6 +12,7 @@ import {
 import { StudioError, textKey, textOf } from "../lib/say";
 import { asBluetrum, useSession } from "../session";
 import type { Flasher, FlashCheck } from "./flasher";
+import { keptFile } from "./keptFile";
 import { beginRun, STEP, type RunProgress } from "./run";
 import { runDevice } from "./runDevice";
 
@@ -36,19 +37,19 @@ const bluetrumProgress = (p: BluetrumFotProgress): RunProgress => ({
   report: p,
 });
 
+const { choice, set: setLoaded, use: useLoaded } = keptFile<FotFile | null>(null);
+
 /** Everything the Bluetrum update needs: the .fot file, what blocks it, and the run. */
 export function useBluetrumFlasher() {
   const { session, fotaLock, setFotaLock, expectRestart, act, patchBluetrumInfo, pending } = useSession();
   const { t } = useI18n();
   const bt = session?.chipset === "bluetrum" ? session : null;
-  const [loaded, setLoaded] = useState<FotFile | null>(null);
+  const loaded = useLoaded();
   const [parsing, setParsing] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [ack, setAck] = useState(false);
   /** The connection on which the earbuds did not say whether they take updates. */
   const [silent, setSilent] = useState<number | null>(null);
-  /** Goes up with every choice, so a slow file never replaces a newer one. */
-  const choice = useRef(0);
 
   const forget = () => {
     choice.current++;

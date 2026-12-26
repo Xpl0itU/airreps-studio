@@ -11,6 +11,7 @@ import { textOf } from "../lib/say";
 import { useSession } from "../session";
 import { refusedToast } from "../sound/refused";
 import { copyLink } from "../sound/share";
+import { sentences } from "../util";
 import { ChangeText } from "./ChangeText";
 import { encodeSetup, type NamedValues } from "./code";
 import { keepSetup, MAX_MY_SETUPS, mySetups } from "./library";
@@ -258,6 +259,8 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
   if (!values) return null;
   const { changes, same, leftOut } = plan(values);
   const picked = chosen(changes, off);
+  // Only a value that is known can come back.
+  const undoable = picked.some((c) => c.from && !c.again);
   const wishes = source.kind === "ready" ? readyById(source.id).wishes : [];
   const why = (id: SettingId) => {
     const wish = wishes.find((w) => w.id === id);
@@ -344,7 +347,11 @@ export function SetupPreview({ setup, source, settings }: { setup: Setup; source
             {t("setups.usualRefused", { option: t("setups.usual") })}
           </p>
         )}
-        {changes.length > 0 && <p className="mb-3 text-[13px] leading-snug text-ink-3">{t("setups.applyHint")}</p>}
+        {changes.length > 0 && (
+          <p className="mb-3 text-[13px] leading-snug text-ink-3">
+            {sentences([t("setups.applyHint"), ...(undoable ? [t("setups.applyUndo")] : [])])}
+          </p>
+        )}
         <div className="grid gap-2">
           {changes.length > 0 ? (
             <Button variant="primary" className="!h-12" disabled={!picked.length} onClick={write}>

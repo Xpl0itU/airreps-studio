@@ -1,14 +1,16 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { describeSession } from "../deviceView";
 import { I18nProvider, type Locale } from "../i18n";
-import type { Session, YfySession } from "../session";
+import type { HrSession, Session, YfySession } from "../session";
 import { controlItems } from "../controls/useControlItems";
 import { lacksPopup, runInstalledCheck } from "../firmware/installedCheck";
 import type { FirmwareVerificationResult } from "../lib/yfy";
-import { fakeStudio, huilianDemo, tigerBuilderDemo } from "../testing/demo";
+import { loadHrOtaRecovery, notThisHrPair, saveHrOtaRecovery } from "../lib/hrRecovery";
+import { fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
 import { fakeStorage } from "../testing/soundSessions";
+import { hideNote, pairId, parseNotes, type HalfDone, type Unfinished } from "../firmware/secondEarbud";
 import { COMMUNITY_FIRMWARES } from "../lib/models";
 import { attentionFor, type AttentionFacts } from "./attention";
 import { AttentionSlot, shortBuildName } from "./AttentionSlot";
@@ -28,10 +30,25 @@ vi.mock("../session", () => ({
 
 const S705 = "V310.1.705.59.ULTRA.v1.7.0";
 
+const NOTHING: Unfinished = { note: null, waits: false, onlyAsked: false };
+const NOTE: HalfDone = {
+  done: null,
+  cutOff: "left",
+  sha256: "aa",
+  entryId: null,
+  name: "own.up",
+  fileName: "own.up",
+  pair: { key: null, product: "H2S Ultra" },
+  at: Date.now(),
+};
+/** Left is done, right still needs it. */
+const ONE_DONE: HalfDone = { ...NOTE, done: "left", cutOff: null };
+
 const facts = (session: Session | null, more: Partial<AttentionFacts> = {}): AttentionFacts => ({
   session,
   view: session && describeSession(session),
   huilian: null,
+  unfinished: NOTHING,
   settingsReset: false,
   updateWaits: false,
   appleModeDismissed: false,
@@ -57,8 +74,9 @@ describe("what asks for attention", () => {
   it("puts what can break the earbuds before what is only useful", async () => {
     const { session } = await huilianDemo();
     session.info = { ...session.info, rightConnected: false, batteryLeft: 9 };
-    const huilian = { inOtaMode: true, versionMismatch: true, singleBudOnly: true };
-    const all = facts(session, { huilian, settingsReset: true, testerBuild: true, news: true });
+    const huilian = { versionMismatch: true, singleBudOnly: true };
+    const unfinished = { ...NOTHING, waits: true };
+    const all = facts(session, { huilian, unfinished, settingsReset: true, testerBuild: true, news: true });
     expect(attentionFor(all)).toEqual([
       "unfinishedUpdate",
       "differentFirmware",
@@ -73,6 +91,21 @@ describe("what asks for attention", () => {
     expect(attentionFor({ ...all, fotaLock: true })).toEqual([]);
   });
 
+  it("names an earbud that was cut off before the one that is missing, by the note alone", async () => {
+    const { session } = await huilianDemo();
+    // The whole one answers and says that nothing is wrong with it.
+    const huilian = { versionMismatch: true, singleBudOnly: true };
+    session.info = { ...session.info, leftConnected: false };
+    const about = (unfinished: Partial<Unfinished>) =>
+      attentionFor(facts(session, { huilian, unfinished: { ...NOTHING, ...unfinished } }));
+    expect(about({ note: NOTE })).toEqual(["unfinishedUpdate", "differentFirmware", "earbudMissing"]);
+    // That they differ is the very reason for the update of the second one.
+    expect(about({ note: ONE_DONE })).toEqual(["secondWaits", "earbudMissing"]);
+    expect(about({ onlyAsked: true })).toEqual(["onlyAsked", "differentFirmware", "earbudMissing"]);
+    // It asks for the rest itself, whatever the note says.
+    expect(about({ note: ONE_DONE, waits: true })[0]).toBe("unfinishedUpdate");
+  });
+
   it("first names an update that was put aside, with or without earbuds", async () => {
     expect(attentionFor(facts(null, { updateWaits: true }))).toEqual(["updateWaits"]);
     const session = await tigerBuilder({ batteryLeft: null });
@@ -85,7 +118,7 @@ describe("what asks for attention", () => {
 
   it("says that an earbud is missing only when the earbuds said so", async () => {
     const { session } = await huilianDemo();
-    const single = { inOtaMode: false, versionMismatch: false, singleBudOnly: true };
+    const single = { versionMismatch: false, singleBudOnly: true };
     session.info = { ...session.info, leftConnected: false, rightConnected: false };
     expect(attentionFor(facts(session))).toEqual([]);
     expect(attentionFor(facts(session, { huilian: single }))).toEqual(["earbudMissing"]);
@@ -166,6 +199,85 @@ describe("the notice on Home", () => {
     ] as const) {
       expect(render(locale), locale).toContain(text);
     }
+  });
+
+  describe("about an update of Huilian earbuds that is not finished", () => {
+    const START = "airreps.huilianUpdate";
+    const withNotes = (...notes: HalfDone[]) =>
+      fakeStorage(vi.stubGlobal).set(START, JSON.stringify(notes));
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("is there without earbuds, says what not to do, and has no way on that leads nowhere", () => {
+      studio.session = null;
+      withNotes(NOTE);
+      for (const locale of ["en", "zh"] as const) {
+        const html = render(locale);
+        expect(html).toContain(MESSAGES[locale]["fw.second.cutOffLeft"]);
+        expect(html).toContain(MESSAGES[locale]["fw.fail.halfLeft"]);
+        expect(html).not.toContain(MESSAGES[locale]["common.openFirmware"]);
+      }
+      withNotes(ONE_DONE);
+      expect(render()).toContain(MESSAGES.en["fw.second.rightWaits"]);
+    });
+
+    it("says nothing about demo earbuds once they are gone", async () => {
+      studio.session = null;
+      withNotes({ ...NOTE, pair: { ...NOTE.pair, key: "demo-huilian-default" } });
+      expect(render()).toBe("");
+    });
+
+    it("is there for the connected pair until it was put away in Firmware", async () => {
+      const { session } = await huilianDemo();
+      studio.session = session;
+      const note = { ...NOTE, pair: pairId(session) };
+      withNotes(note);
+      expect(render()).toContain(MESSAGES.en["fw.second.cutOffLeft"]);
+      hideNote(note);
+      expect(render()).toBe("");
+      // Studio still knows it: such an earbud must not be sent into the case.
+      expect(parseNotes(window.localStorage.getItem(START))).toEqual([note]);
+    });
+  });
+
+  describe("about what an update reset on HR earbuds", () => {
+    let lastId = 7000;
+    /** The same pair on a new connection, with what it reports by then. */
+    const connect = async (info: Partial<HrSession["info"]> = {}) => {
+      const { session } = await hrDemo();
+      const pair = { bluetoothName: "Night pods", serial: "TESTCASE000A", serialLeft: "TESTLEFT000A", serialRight: "TESTRGHT000A" };
+      const next: HrSession = { ...session, id: ++lastId, kind: "webserial", info: { ...session.info, ...pair, ...info } };
+      studio.session = next;
+      return next;
+    };
+    beforeEach(() => {
+      const kept = fakeStorage(vi.stubGlobal);
+      vi.stubGlobal("localStorage", { ...window.localStorage, removeItem: (key: string) => void kept.delete(key) });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("offers to put it back", async () => {
+      saveHrOtaRecovery(await connect());
+      expect(render(), "still the connection of the update").toBe("");
+      await connect({ bluetoothName: "AirPods Pro" });
+      const html = render();
+      expect(html).toContain(MESSAGES.en["postFlashRestore.title"]);
+      expect(html).toContain("Night pods");
+      expect(html).toContain(MESSAGES.en["postFlashRestore.restoreBtn"]);
+    });
+
+    it("asks first when it may be another pair, and not again after a no", async () => {
+      saveHrOtaRecovery(await connect());
+      const other = await connect({ bluetoothName: "AirPods Pro", serial: "FACTORY00001", serialLeft: "", serialRight: "" });
+      expect(render()).toContain(MESSAGES.en["flash.whose.name"].replace("{name}", "Night pods"));
+      expect(render()).not.toContain(MESSAGES.en["postFlashRestore.restoreBtn"]);
+      notThisHrPair(other, loadHrOtaRecovery(other)!.snapshot);
+      expect(render()).toBe("");
+    });
+
+    it("says nothing without an update before", async () => {
+      await connect();
+      expect(render()).toBe("");
+    });
   });
 
   it("names a test build by the words people know", () => {

@@ -24,6 +24,9 @@ export const FIRMWARE2_EN = {
   "fw.status.latest": "You have the recommended version",
   "fw.status.latestBody":
     "There is nothing to do. If you want to try another version, you find them below.",
+  "fw.status.testing": "You are testing {name}",
+  "fw.status.testingBody": "This is a test build. If something does not work, go back to {recommended}.",
+  "fw.status.goBack": "Go back to {name}",
   "fw.status.noted": "You installed this version",
   "fw.status.notedBody":
     "Studio installed it on these earbuds on {date}. They report {version} before and after it. So this is a note from this browser, not read from the earbuds.",
@@ -225,12 +228,11 @@ export const FIRMWARE2_EN = {
   "fw.check.batteryFinish":
     "{levels}. Finishing the update takes at least {min}%. Earbuds only charge in the case. Once in the case, the one whose update was interrupted may not start again. If you charge them, take both out afterwards, connect again and finish the update. If that earbud no longer answers, report the problem.",
   "fw.check.batteryOther":
-    "{levels}. An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Updating this one takes at least {min}%. To finish the other one first, put this one in the case, leave the other one out and connect again.",
+    "{levels}. An update was interrupted, but the connected earbud does not seem to be the one that waits for it. Updating this one takes at least {min}%. To finish the other one first, put this one in the case, leave the other one out and connect again. Once the other one is connected, take this one out again.",
   "fw.oneBud.why": "Why is this blocked?",
   "fw.oneBud.interrupted":
     "This try wrote nothing. An earlier try was interrupted. Connect both earbuds again and continue the update.",
-  "fw.oneBud.asleep":
-    "The other earbud is in the case or asleep. Take both out and wait until Studio shows both batteries. Then check again.",
+  "fw.oneBud.asleep": "The other earbud is in the case or asleep. Take both out and wait 10 seconds. Then check again.",
   "fw.oneBud.unlinked":
     "The two earbuds lost each other. Forget them on every device. Put both in the case and leave the lid open. Hold the button on the case until the light turns amber and then white. Then pair them again.",
   "fw.oneBud.lost":
@@ -305,6 +307,9 @@ export const FIRMWARE2_EN = {
   "fw.install.minutesEach": "About {n} min left for this earbud",
   "fw.install.oneMinuteEach": "About 1 min left for this earbud",
   "fw.install.lessThanMinuteEach": "Less than 1 min left for this earbud",
+  "fw.install.elapsed": "Installing for {time}",
+  "fw.install.longWait":
+    "This can take a few minutes. If nothing has restarted after 10 minutes, Studio tells you what to do.",
   "fw.install.keepOut": "Leave both earbuds out of the case",
   "fw.install.keepNear": "Keep the headset close and turned on",
   "fw.install.keepOpen": "Keep this page open and the screen on",
@@ -360,7 +365,7 @@ export const FIRMWARE2_EN = {
     "Studio expected {name}, but your earbuds report {version}. Check that these are the earbuds you updated.",
   "fw.receipt.firmware": "Firmware",
   "fw.receipt.to": "now",
-  "fw.receipt.sides": "Left and right versions",
+  "fw.receipt.sides": "Do left and right match?",
   "fw.receipt.sidesYes": "They match",
   "fw.receipt.sidesNo": "They differ. Install the update again.",
   "fw.receipt.sidesUnknown": "Could not be compared",
@@ -403,8 +408,11 @@ export const FIRMWARE2_EN = {
   "fw.second.cutOffOne": "An update of one earbud was interrupted",
   "fw.second.cutOffBody": "{name} was being written on {date}. The earbud may not work until that is finished.",
   "fw.second.cutOffBothBody": "{name} was being written on {date}. The earbuds may not work until that is finished.",
+  "fw.second.reportedBody":
+    "The earbud may not work until that is finished. Keep both earbuds out of the case and install the same version again. If you started the update in another browser or on another device, finish it there. The copy of its factory tuning is there.",
   "fw.second.chooseFile": "Choose the file {file} again to finish.",
   "fw.second.finish": "Finish the interrupted update",
+  "fw.second.askedTitle": "One earbud needs a restart",
 
   // When it did not work
   "fw.fail.title": "The update did not finish",
@@ -433,7 +441,12 @@ export const FIRMWARE2_EN = {
   "fw.fail.showVersion": "Show the version",
   "fw.fail.sameSide": "This is the same earbud again",
   "fw.fail.sameLeft":
-    "The left earbud already has this update. Put it in the case, leave the right one out and connect again.",
+    "The left earbud already has this update. Put it in the case, leave the right one out and connect again. Once the right one is connected, take the left one out again and go on.",
   "fw.fail.sameRight":
-    "The right earbud already has this update. Put it in the case, leave the left one out and connect again.",
+    "The right earbud already has this update. Put it in the case, leave the left one out and connect again. Once the left one is connected, take the right one out again and go on.",
+  "fw.fail.sameBack": "You are connected again",
+  "fw.fail.sameLeftBack":
+    "If the left earbud was in the case and the right one was out, take the left one out again now. Then continue with the right one.",
+  "fw.fail.sameRightBack":
+    "If the right earbud was in the case and the left one was out, take the right one out again now. Then continue with the left one.",
 } as const;

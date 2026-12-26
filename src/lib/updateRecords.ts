@@ -1,13 +1,13 @@
 /**
  * What an update may reset is stored in this browser: the name and serial numbers of
- * TigerBuilder (`identityGuard.ts`) and HR earbuds (`hrFota.ts`), and the settings of
+ * TigerBuilder (`identityGuard.ts`) and HR earbuds (`hrRecovery.ts`), and the settings of
  * TigerBuilder earbuds (`postFlashSettings.ts`). This file knows only where, so that a
  * connection without such a record does not have to load any of them.
  */
 export const IDENTITY_KEY = "studio.identityBeforeUpdate";
 export const SETTINGS_KEY = "studio.settingsBeforeUpdate";
 export const HR_KEY = "airreps.hrOtaRecovery.v2";
-/** What Studio 1 stored for HR earbuds. `hrFota.ts` moves it over on the first look. */
+/** What Studio 1 stored for HR earbuds. `hrRecovery.ts` moves it over on the first look. */
 export const HR_KEY_V1 = "airreps.hrOtaRecovery.v1";
 const KEYS = [IDENTITY_KEY, SETTINGS_KEY, HR_KEY, HR_KEY_V1];
 

@@ -4,8 +4,11 @@ import { dismissAppleModeHint } from "../appleModeHintStore";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
 import { useKeepFocus } from "../controls/keepFocus";
+import { HrRestoreNotice } from "../firmware/HrRestoreNotice";
 import { useFlashRun } from "../firmware/run";
-import { pausedUpdateText } from "../firmware/pausedUpdate";
+import { longDate } from "../firmware/dates";
+import { MAY_NOT_START, noteText, pausedUpdateText } from "../firmware/pausedUpdate";
+import { hideNote } from "../firmware/secondEarbud";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import { useNewsForPair } from "../help/useNewsForPair";
 import { useI18n, type MessageKey } from "../i18n";
@@ -70,6 +73,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
   const run = useFlashRun();
   const news = useNewsForPair();
   const { session, view } = facts;
+  const { note, waits } = facts.unfinished;
   const openFirmware = { label: t("common.openFirmware"), run: () => setTab("firmware") };
   switch (id) {
     case "updateWaits": {
@@ -88,14 +92,36 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
       );
     }
     case "unfinishedUpdate":
+    case "secondWaits": {
+      const { title, body } = note
+        ? noteText(note)
+        : { title: "home.attention.unfinished" as const, body: "home.attention.unfinishedBody" as const };
+      // Without earbuds the Firmware section has nothing to go on with, so all of it is said here.
+      const alone = !session && note?.cutOff;
       return (
         <Notice
           id={id}
-          tone="bad"
+          tone={id === "secondWaits" ? "warn" : "bad"}
           icon={TriangleAlert}
-          title={t("home.attention.unfinished")}
-          body={t("home.attention.unfinishedBody")}
-          action={openFirmware}
+          title={t(title)}
+          body={
+            alone
+              ? t(MAY_NOT_START[alone])
+              : t(body, note ? { name: note.name, date: longDate(note.at, locale) } : undefined)
+          }
+          action={session ? openFirmware : undefined}
+          onDismiss={note && !waits ? () => hideNote(note) : undefined}
+        />
+      );
+    }
+    case "onlyAsked":
+      return (
+        <Notice
+          id={id}
+          tone="warn"
+          icon={TriangleAlert}
+          title={t("fw.second.askedTitle")}
+          body={t("fw.huilian.onlyAsked")}
         />
       );
     case "differentFirmware":
@@ -110,7 +136,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
         />
       );
     case "settingsReset":
-      return <PostFlashRestore />;
+      return session?.chipset === "hr" ? <HrRestoreNotice /> : <PostFlashRestore />;
     case "earbudMissing":
       return (
         <Notice

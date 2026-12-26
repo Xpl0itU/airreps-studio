@@ -1,9 +1,10 @@
-import { useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { Button, Modal } from "../components/ui";
 import { useDialog } from "../components/useDialog";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { MAX_SOUND_NAME, cleanSoundName } from "../lib/eqShare";
+import { cx } from "../util";
 import type { Question } from "./useSound";
 
 export function QuestionDialog({ question, answer }: { question: Question | null; answer: (yes: boolean) => void }) {
@@ -94,6 +95,32 @@ function NameForm({ title, save, name, onDone, onClose }: Naming) {
   );
 }
 
+/** What closing now would lose, and how Studio asks about it. */
+const AT_STAKE = {
+  answers: { title: "sound.leave.test", body: "sound.leave.testBody", stay: "sound.leave.goOn", leave: "sound.leave.stop" },
+  sound: { title: "sound.leave.sound", body: "sound.leave.soundBody", stay: "common.back", leave: "common.close" },
+} as const satisfies Record<string, Record<string, MessageKey>>;
+type AtStake = keyof typeof AT_STAKE;
+
+const Leaving = createContext<{ asking: boolean; setAtStake: (what: AtStake | null) => void }>({
+  asking: false,
+  setAtStake: () => {},
+});
+
+/**
+ * For a step inside a `Flow`: what closing it now would lose, or null. True while the owner is
+ * asked about that, when nothing may play.
+ */
+export function useAskBeforeClosing(what: AtStake | null): boolean {
+  const { asking, setAtStake } = useContext(Leaving);
+  // Before anything else can be pressed.
+  useLayoutEffect(() => {
+    setAtStake(what);
+    return () => setAtStake(null);
+  }, [what, setAtStake]);
+  return asking;
+}
+
 /** A task with a few steps: the whole screen on a phone, a dialog on a computer. */
 export function Flow({
   open,
@@ -108,11 +135,29 @@ export function Flow({
 }) {
   const { t } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
-  useDialog(panel, open, onClose);
+  const [atStake, setAtStake] = useState<AtStake | null>(null);
+  const [asked, setAsked] = useState(false);
+  const asking = asked && atStake !== null;
+  /** What had the focus when the question came. */
+  const before = useRef<Element | null>(null);
+  // Not a second dialog: Back closes the one on top, and must find the browser's history unchanged.
+  const close = () => {
+    if (!atStake) return onClose();
+    if (!asking) before.current = document.activeElement;
+    setAsked(!asking);
+  };
+  useDialog(panel, open, close);
+  useEffect(() => {
+    if (!atStake) setAsked(false);
+  }, [atStake]);
+  useEffect(() => {
+    if (!asking && before.current instanceof HTMLElement) before.current.focus({ preventScroll: true });
+  }, [asking]);
+  const leaving = useMemo(() => ({ asking, setAtStake }), [asking]);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 grid place-items-center sm:p-6" role="presentation">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm max-sm:hidden" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm max-sm:hidden" onClick={atStake ? undefined : onClose} />
       <div
         ref={panel}
         tabIndex={-1}
@@ -123,11 +168,41 @@ export function Flow({
       >
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-inherit px-5 pt-[max(12px,env(safe-area-inset-top))] pb-2 sm:px-6 sm:pt-5">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em]">{title}</h2>
-          <button type="button" className="icon-btn !size-10" onClick={onClose} aria-label={t("common.close")}>
+          <button type="button" className="icon-btn !size-10" onClick={close} aria-label={t("common.close")}>
             <X size={18} />
           </button>
         </header>
-        <div className="flex flex-1 flex-col px-5 pt-2 pb-[max(20px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">{children}</div>
+        {asking && <StayOrLeave what={atStake} onStay={close} onLeave={onClose} />}
+        {/* Stays in place under the question, with every answer in it. */}
+        <div className={cx("flex flex-1 flex-col", FLOW_BODY, asking && "!hidden")}>
+          <Leaving value={leaving}>{children}</Leaving>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const FLOW_BODY = "px-5 pt-2 pb-[max(20px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6";
+
+function StayOrLeave({ what, onStay, onLeave }: { what: AtStake; onStay: () => void; onLeave: () => void }) {
+  const { t } = useI18n();
+  const id = useId();
+  const { title, body, stay, leave } = AT_STAKE[what];
+  return (
+    <div className={cx("flex flex-1 flex-col justify-center", FLOW_BODY)}>
+      <h3 id={`${id}title`} className="text-[18px] font-semibold">
+        {t(title)}
+      </h3>
+      <p id={`${id}body`} className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
+        {t(body)}
+      </p>
+      <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <Button autoFocus variant="primary" className="!h-12" aria-describedby={`${id}title ${id}body`} onClick={onStay}>
+          {t(stay)}
+        </Button>
+        <Button className="!h-12" onClick={onLeave}>
+          {t(leave)}
+        </Button>
       </div>
     </div>
   );

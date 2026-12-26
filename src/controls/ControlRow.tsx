@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
@@ -52,6 +52,8 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
   const notReported = <span className="flex-none text-[13px] text-ink-3">{t("common.notReported")}</span>;
   const buttons = control.kind === "choice" && !control.list;
   const stack = control.kind === "custom" || buttons;
+  const helpId = useId();
+  const describedBy = item.help ? helpId : undefined;
 
   let body: ReactNode = null;
   if (control.kind === "switch") {
@@ -61,6 +63,7 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
     ) : control.checked === null ? (
       <Segmented
         label={title}
+        describedBy={describedBy}
         className="!w-[132px] flex-none"
         options={[
           { value: "off", label: t("common.off") },
@@ -85,6 +88,7 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
       <div className="w-[46%] max-w-[300px] flex-none">
         <WrapSelect
           label={title}
+          describedBy={describedBy}
           options={control.options}
           value={control.value}
           placeholder={t("common.notReported")}
@@ -99,6 +103,7 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
       <>
         <Segmented
           label={title}
+          describedBy={describedBy}
           options={control.options}
           value={control.value}
           tall={control.tall}
@@ -106,7 +111,11 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
           disabled={disabled}
           onChange={control.set}
         />
-        {item.help && <div className="text-[13px] leading-snug text-ink-3">{item.help}</div>}
+        {item.help && (
+          <div id={helpId} className="text-[13px] leading-snug text-ink-3">
+            {item.help}
+          </div>
+        )}
       </>
     );
   } else if (control.kind === "custom") {
@@ -134,8 +143,10 @@ export function ControlRow({ item, found }: { item: ControlItem; found?: boolean
         badge={stack && unread && notReported}
         // Often about the option that is picked, so for buttons it comes after them.
         help={buttons ? undefined : item.help}
+        helpId={helpId}
         tech={item.tech}
         stack={stack}
+        group={item.card && control.kind === "custom"}
       >
         {body}
       </SettingRow>

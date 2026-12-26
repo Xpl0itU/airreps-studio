@@ -18,6 +18,7 @@ import {
   type TuningThresholds,
 } from "../lib/personalTuning";
 import { cx, formatDb } from "../util";
+import { useAskBeforeClosing } from "./dialogs";
 import type { Tuning } from "./tuning";
 
 const TRACKS = tuningTracks();
@@ -92,6 +93,7 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
   useEffect(() => cancel, [tuning?.scope]);
 
   const track = TRACKS[trackIndex];
+  const asking = useAskBeforeClosing(phase === "test" && (trackIndex > 0 || stair.trials > 0) ? "answers" : null);
 
   const playTrial = () => {
     if (!track) return;
@@ -107,8 +109,8 @@ export function HearingTest({ tuning }: { tuning: Tuning | null }) {
   useEffect(() => {
     if (phase !== "test") return;
     halt();
-    later(playTrial, 450 + Math.random() * 500);
-  }, [phase, trackIndex, stair.trials]);
+    if (!asking) later(playTrial, 450 + Math.random() * 500);
+  }, [phase, trackIndex, stair.trials, asking]);
 
   const finish = (final: TuningThresholds) => {
     halt();

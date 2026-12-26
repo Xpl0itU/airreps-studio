@@ -1,4 +1,5 @@
 import { Bluetooth, CircleCheck, TriangleAlert } from "lucide-react";
+import { useId } from "react";
 import { ConnectFailureNotice } from "../components/ConnectHelp";
 import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
@@ -9,6 +10,8 @@ import type { Session } from "../session";
 import { shortVersion } from "./builds";
 import { MAY_NOT_START } from "./pausedUpdate";
 import type { Aftermath, FlashRun, RunFailure } from "./run";
+import type { Side } from "./secondEarbud";
+import { UpdateHeading } from "./UpdateHeading";
 import { useReconnect } from "./useReconnect";
 
 /** What is certain about the earbuds now. Good news only when the last step proves it. */
@@ -19,6 +22,12 @@ const AFTERMATH: Record<Exclude<Aftermath, "partly-written">, { text: MessageKey
   incomplete: { text: "fw.fail.incomplete", good: false },
   "one-of-two": { text: "fw.fail.oneOfTwo", good: false },
   unknown: { text: "fw.fail.unknown", good: false },
+};
+
+/** The same earbud answered twice. Once there is a new connection, it can be the other one. */
+const SAME_SIDE: Record<Side, { again: MessageKey; back: MessageKey }> = {
+  left: { again: "fw.fail.sameLeft", back: "fw.fail.sameLeftBack" },
+  right: { again: "fw.fail.sameRight", back: "fw.fail.sameRightBack" },
 };
 
 const RESTART_FAILED = /^flash\.hl\.notRestarted\./;
@@ -53,6 +62,7 @@ export function FailedScreen({
 }) {
   const { t } = useI18n();
   const { reconnect, connecting, tries } = useReconnect(run);
+  const id = useId();
   const { failure } = run;
   if (!failure) return null;
   const { sameSide, aftermath, refused, halfWritten } = failure;
@@ -76,16 +86,22 @@ export function FailedScreen({
   };
   /** What is certain, and which earbud may not start. Not once more what the error says already. */
   const notices: { text: string; good: boolean }[] = [];
-  if (aftermath !== "partly-written" && !RESTART_FAILED.test(said)) {
+  const otherNow = sameSide && goOn;
+  if (aftermath !== "partly-written" && !RESTART_FAILED.test(said) && !otherNow) {
     const { text, good } = AFTERMATH[aftermath];
     notices.push({ text: statement(text), good });
   }
   if (halfWritten && !namesHalfWritten(said, failure)) notices.push({ text: t(MAY_NOT_START[halfWritten]), good: false });
-  const title: MessageKey = sameSide
-    ? "fw.fail.sameSide"
-    : failure.stopped
-      ? "fw.fail.stopped"
-      : "fw.fail.title";
+  const title: MessageKey = otherNow
+    ? "fw.fail.sameBack"
+    : sameSide
+      ? "fw.fail.sameSide"
+      : failure.stopped
+        ? "fw.fail.stopped"
+        : "fw.fail.title";
+  const explanation = sameSide ? t(SAME_SIDE[sameSide][otherNow ? "back" : "again"]) : explains ? textOf(t, failure.error) : null;
+  // The heading has the focus, and what matters most stands below it.
+  const describedBy = [explanation !== null && `${id}-why`, ...notices.map((_, i) => `${id}-${i}`)].filter(Boolean).join(" ");
   return (
     <div className="grid gap-5">
       <div className="grid justify-items-center gap-5 text-center">
@@ -93,26 +109,26 @@ export function FailedScreen({
           <TriangleAlert size={32} />
         </span>
         <div role="alert">
-          <h1 tabIndex={-1} data-autofocus className="text-[26px] leading-tight font-semibold tracking-[-0.03em] outline-none">
-            {t(title)}
-          </h1>
-          {sameSide ? (
-            <p className="mx-auto mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
-              {t(sameSide === "left" ? "fw.fail.sameLeft" : "fw.fail.sameRight")}
+          <UpdateHeading describedBy={describedBy}>{t(title)}</UpdateHeading>
+          {explanation !== null && (
+            <p
+              id={`${id}-why`}
+              className="mx-auto mt-2.5 max-w-[46ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2"
+            >
+              {explanation}
             </p>
-          ) : (
-            explains && (
-              <p className="mx-auto mt-2.5 max-w-[46ch] text-[15px] leading-relaxed [overflow-wrap:anywhere] text-ink-2">
-                {textOf(t, failure.error)}
-              </p>
-            )
           )}
         </div>
       </div>
-      {notices.map(({ text, good }) => {
+      {notices.map(({ text, good }, i) => {
         const Icon = good ? CircleCheck : TriangleAlert;
         return (
-          <div key={text} className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`} data-aftermath={aftermath}>
+          <div
+            key={text}
+            id={`${id}-${i}`}
+            className={`notice text-[14px] ${good ? "notice-ok" : "notice-warn"}`}
+            data-aftermath={aftermath}
+          >
             <Icon size={17} aria-hidden className="mt-0.5 flex-none" />
             <div className="leading-relaxed text-ink">
               <p>{text}</p>
@@ -144,7 +160,7 @@ export function FailedScreen({
             {t(connecting ? "common.connecting" : "common.connectAgain")}
           </Button>
         )}
-        {connected && sameSide && (
+        {connected && sameSide && !otherNow && (
           <Button variant="ghost" size="lg" className="w-full" onClick={onAnyway}>
             {t("fw.fail.anyway")}
           </Button>

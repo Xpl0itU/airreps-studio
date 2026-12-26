@@ -1,4 +1,5 @@
 import {
+  cloneElement,
   isValidElement,
   useEffect,
   useId,
@@ -6,6 +7,7 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type ComponentProps,
   type ComponentType,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -138,12 +140,15 @@ export function Switch({
   pending,
   disabled,
   label,
+  describedBy,
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
   pending?: boolean;
   disabled?: boolean;
   label: string;
+  /** The id of its explanation, for screen readers. */
+  describedBy?: string;
 }) {
   return (
     <button
@@ -151,6 +156,7 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       aria-label={label}
+      aria-describedby={describedBy}
       aria-busy={pending || undefined}
       // Not `disabled` while a write runs: that would throw the keyboard focus away.
       aria-disabled={pending || undefined}
@@ -232,6 +238,7 @@ export function Segmented<T extends string | number>({
   disabled,
   tall,
   label,
+  describedBy,
   className,
 }: {
   options: SegOption<T>[];
@@ -242,6 +249,8 @@ export function Segmented<T extends string | number>({
   disabled?: boolean;
   tall?: boolean;
   label: string;
+  /** The id of its explanation, for screen readers. */
+  describedBy?: string;
   className?: string;
 }) {
   const at = options.findIndex((o) => o.value === value);
@@ -293,6 +302,7 @@ export function Segmented<T extends string | number>({
     <div
       role="radiogroup"
       aria-label={label}
+      aria-describedby={describedBy}
       aria-busy={pending || undefined}
       data-count={options.length}
       className={cx("seg", tall && "seg-tall", disabled && "opacity-45", className)}
@@ -557,7 +567,7 @@ export function Modal({
         </div>
         <div className="px-6 pt-4 pb-6">{children}</div>
         {footer && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">
+          <div className="modal-footer flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">
             {footer}
           </div>
         )}
@@ -748,37 +758,55 @@ export function Tile({
  */
 export function SettingRow({
   id,
+  helpId,
   title,
   help,
   tech,
   badge,
   stack,
+  group,
   found,
   children,
 }: {
   id?: string;
+  /** For a control that has to name the help itself. A switch gets it from here. */
+  helpId?: string;
   title: ReactNode;
   help?: ReactNode;
   tech?: ReactNode;
   badge?: ReactNode;
   stack?: boolean;
+  /** Several controls with names of their own: title and help go to all of them together. */
+  group?: boolean;
   /** Search landed here: light the row up once. */
   found?: boolean;
   children?: ReactNode;
 }) {
   const showTech = useTechNames();
-  const Row = isValidElement(children) && children.type === Switch ? "label" : "div";
+  const ownId = useId();
+  const titleId = `${ownId}-title`;
+  const describedBy = help ? (helpId ?? `${ownId}-help`) : undefined;
+  const flips = isValidElement<ComponentProps<typeof Switch>>(children) && children.type === Switch;
+  const Row = flips ? "label" : "div";
   return (
-    <Row id={id} className={cx("setting", stack && "setting-stack", found && "setting-found")}>
+    <Row
+      id={id}
+      className={cx("setting", stack && "setting-stack", found && "setting-found")}
+      {...(group && { role: "group", "aria-labelledby": titleId, "aria-describedby": describedBy })}
+    >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-[15px] leading-tight font-medium text-ink">
-          {title}
+          <span id={titleId}>{title}</span>
           {badge}
         </div>
-        {help && <div className="mt-1 text-[13px] leading-snug text-ink-3">{help}</div>}
+        {help && (
+          <div id={describedBy} className="mt-1 text-[13px] leading-snug text-ink-3">
+            {help}
+          </div>
+        )}
         {showTech && tech && <div className="mt-1 font-mono text-[12px] text-ink-3">{tech}</div>}
       </div>
-      {children}
+      {flips ? cloneElement(children, { describedBy }) : children}
     </Row>
   );
 }

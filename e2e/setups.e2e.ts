@@ -321,7 +321,7 @@ describe("a setup link", () => {
     const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage: own(20) });
     await page.goto(linkTo(page, code));
     await press(page, "Keep in My setups");
-    const note = page.locator(".toasts [role=status]").filter({ hasText: "There is room for 20 setups" });
+    const note = page.locator(".toasts [data-tone]").filter({ hasText: "There is room for 20 setups" });
     await note.waitFor();
     await atRest(page);
     const box = async (of: Locator) => (await of.boundingBox())!;
@@ -672,6 +672,49 @@ describe("setups with a keyboard and the Back button", () => {
     await page.getByRole("heading", { level: 1, name: "Setups" }).waitFor();
     await page.getByRole("button", { name: "Back", exact: true }).click();
     await page.locator("main .stage").waitFor();
+    await close();
+  });
+
+  it("can be reached on earbuds with too few settings once there is one", async () => {
+    const { page, errors, close } = await openStudio({ demo: "bluetrum" });
+    const card = page.getByRole("region", { name: "Setups" });
+    const open = async (name: string) => {
+      await page.goto(`${new URL(page.url()).origin}/?demo=bluetrum#setup=${encodeSetup({ name, values: { noise: ["transparency"] } })}`);
+      await says(page, "What changes");
+    };
+    expect(await card.count()).toBe(0);
+    await open("Night train");
+    // Nobody knows the mode the earbuds are in, so nothing could bring it back.
+    await says(page, /This can’t be undone/);
+    expect(await sheet(page).getByText(/You can undo it until/).count()).toBe(0);
+    await press(page, "Keep in My setups");
+    await says(page, "“Night train” is in “My setups”");
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await card.getByRole("button", { name: "Night train" }).waitFor();
+    await card.getByRole("button", { name: "Setups" }).click();
+    await page.getByRole("button", { name: "More for Night train" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    // The page stays, or there would be no way back.
+    await page.getByText("“Night train” was deleted").waitFor();
+    await page.getByRole("tab").filter({ hasText: "Home" }).first().click();
+    expect(await card.count()).toBe(0);
+
+    await page.getByRole("tab").filter({ hasText: "Controls" }).first().click();
+    const anc = page.locator("main").getByRole("radio", { name: "ANC" });
+    await anc.click();
+    await expect.poll(() => anc.getAttribute("aria-checked")).toBe("true");
+    await page.evaluate((hash) => (window.location.hash = hash), `setup=${encodeSetup({ name: "Night train", values: { noise: ["transparency"] } })}`);
+    await says(page, /You can undo it until the earbuds disconnect/);
+    await press(page, "Apply");
+    await says(page, /^(Your earbuds have the new settings|Sent to your earbuds)$/);
+    await press(page, "Done");
+    await gone(page);
+    await page.getByRole("tab").filter({ hasText: "Home" }).first().click();
+    await card.getByRole("button", { name: "My usual setup" }).waitFor();
+    await card.getByRole("button", { name: "Undo" }).click();
+    await says(page, "The old settings are back");
+    expect(errors).toEqual([]);
     await close();
   });
 

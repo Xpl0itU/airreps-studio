@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MESSAGES } from "../testing/messages";
 import { notesOf } from "../lib/buildNotes";
-import { OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
+import { COMMUNITY_FIRMWARES, OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
 import { BENEFIT_TEXT, bringsNewSounds } from "./benefits";
 import {
   buildLabel,
@@ -102,6 +102,40 @@ describe("recommendation", () => {
     // The number is the same with and without these sounds, so nothing is claimed about them.
     expect(recommendFor([pick], "31.6.505.190").state).toBe("update");
     expect(recommendFor([pick], "31.6.505.68").state).toBe("update");
+  });
+
+  it("offers no way back to an older release as an update for a test build", () => {
+    const s705 = buildsForModel("pro2-v53-tb");
+    const pick = s705.find((b) => b.recommended)!;
+    const state = (builds: typeof s705, version: string) => recommendFor(builds, version).state;
+    for (const test of ["1.8T4", "1.8T2", "1.8T1"]) {
+      expect(recommendFor(s705, `V310.1.705.59.ULTRA.v${test}`), test).toMatchObject({ state: "testing", build: pick });
+    }
+    expect(recommendFor(s865, "V310.1.865.10.ULTRA.v1.8T5")).toEqual({
+      state: "testing",
+      build: ultra,
+      // Still known, although another one has taken its place in the list.
+      test: COMMUNITY_FIRMWARES.find((b) => b.id === "s865-865.10-ultra-v180t5-tester")!,
+    });
+    // A test build this Studio has never heard of.
+    expect(recommendFor(s865, "V310.1.865.10.ULTRA.v1.8.0T9")).toEqual({ state: "testing", build: ultra, test: null });
+    // The release it was a test of is out.
+    expect(state(s705, "V310.1.705.59.ULTRA.v1.7T1")).toBe("update");
+    const done = s705.map((b) => (b === pick ? { ...b, version: "V310.1.705.59.ULTRA.v1.8.0" } : b));
+    expect(state(done, "V310.1.705.59.ULTRA.v1.8T4")).toBe("update");
+  });
+
+  it("knows a test build with the maker's number only from a comparison or a note", () => {
+    const s505 = buildsForModel("pro2-v52-tb");
+    const test = build("s505-505.190-chimes-tester");
+    const state = (verified: string | null, noted: typeof test | null) => recommendFor(s505, "31.6.505.190", verified, noted).state;
+    expect(state(null, null)).toBe("update");
+    expect(state(test.id, null)).toBe("testing");
+    expect(state(null, test)).toBe("testing");
+    // The memory of the earbuds says something else than the note.
+    expect(state("s505-505.190-ultra-chimes", test)).toBe("installed");
+    // Another build has taken its place.
+    expect(recommendFor(s505.filter((b) => b !== test), "31.6.505.190", test.id).state).toBe("update");
   });
 
   it("never recommends a build for testers", () => {

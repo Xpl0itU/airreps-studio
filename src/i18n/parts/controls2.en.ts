@@ -10,6 +10,7 @@ export const CONTROLS2_EN = {
   "controls2.group.expertIntro": "The standard values suit most ears.",
   "controls2.search": "Find a setting",
   "controls2.searchClear": "Clear search",
+  "controls2.searchCount": "Results: {n}",
   "controls2.searchNone": "Nothing found. Try another word, or look under Sound, Firmware or Device.",
   "controls2.section.firmware": "Updates and the version on your earbuds",
   "controls2.section.device": "Name, serial number and battery",

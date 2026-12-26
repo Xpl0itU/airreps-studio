@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { Bluetooth, CircleHelp, LifeBuoy, Smartphone, Stethoscope, Wrench } from "lucide-react";
 import { SoundCheckCard } from "../components/SoundCheckCard";
 import { Button, ListCard, ListRow, Subpage } from "../components/ui";
+import { HalfWrittenAdvice, HalfWrittenNotice } from "../firmware/HalfWrittenNotice";
+import { useHalfWritten } from "../firmware/pausedUpdate";
 import { useI18n } from "../i18n";
 import { isIosHost, useSession } from "../session";
 import { CheckPage } from "./CheckPage";
@@ -9,10 +11,11 @@ import { shareLink } from "./params";
 import { afterArrival } from "./page";
 import { Question, reportFromHelp, useOpenGoal, useOpenPlace } from "./parts";
 import { ShareButton } from "./ShareButton";
-import { QUESTIONS, problemsFor, type Action, type Entry } from "./questions";
+import { FINISH_UPDATE, QUESTIONS, problemsFor, type Action, type Entry } from "./questions";
 import { WhichPage } from "./WhichPage";
 
 const HEADING = "mb-3 px-1 text-[16px] font-semibold tracking-[-0.015em]";
+const ANSWER = "max-w-[62ch] text-[14.5px] leading-relaxed text-ink-2";
 
 function useAction(): (action: Action) => void {
   const openPlace = useOpenPlace();
@@ -35,26 +38,33 @@ function EntryList({
 }) {
   const { t } = useI18n();
   const run = useAction();
+  const half = useHalfWritten();
   return (
     <div className="card divide-y divide-line overflow-hidden">
-      {entries.map(({ id, title, answer, answerIos, action }) => (
-        <Question key={id} id={id} title={t(title)} startOpen={id === open}>
-          <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-ink-2">
-            {t((isIosHost() && answerIos) || answer)}
-          </p>
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 empty:hidden">
-            {action && <Button onClick={() => run(action)}>{t(action.label)}</Button>}
-            {linked && (
-              <ShareButton
-                variant="ghost"
-                className="-ms-2.5 !px-2.5"
-                link={shareLink({ tab: "help", section: id })}
-                label={t("help.copyAnswer")}
-              />
+      {entries.map(({ id, title, answer, answerIos, action, notHalfWritten }) => {
+        const updateFirst = half && (notHalfWritten === "all" || (notHalfWritten === "ios" && isIosHost()));
+        const next = updateFirst ? FINISH_UPDATE : action;
+        return (
+          <Question key={id} id={id} title={t(title)} startOpen={id === open}>
+            {updateFirst ? (
+              <HalfWrittenAdvice side={half} className={ANSWER} />
+            ) : (
+              <p className={ANSWER}>{t((isIosHost() && answerIos) || answer)}</p>
             )}
-          </div>
-        </Question>
-      ))}
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 empty:hidden">
+              {next && <Button onClick={() => run(next)}>{t(next.label)}</Button>}
+              {linked && (
+                <ShareButton
+                  variant="ghost"
+                  className="-ms-2.5 !px-2.5"
+                  link={shareLink({ tab: "help", section: id })}
+                  label={t("help.copyAnswer")}
+                />
+              )}
+            </div>
+          </Question>
+        );
+      })}
     </div>
   );
 }
@@ -64,6 +74,14 @@ function CheckOffer() {
   const { session } = useSession();
   const { t } = useI18n();
   const openGoal = useOpenGoal();
+  const half = useHalfWritten();
+  if (half) {
+    return (
+      <div className="lg:col-start-2 lg:row-start-1">
+        <HalfWrittenNotice side={half} onUpdate={() => openGoal("update")} />
+      </div>
+    );
+  }
   return (
     <section className="card p-5 sm:p-6 lg:col-start-2 lg:row-start-1">
       <span className="grid size-11 place-items-center rounded-2xl bg-teal/14 text-teal max-lg:hidden">
@@ -94,7 +112,7 @@ function ProblemsPage({ toSounds }: { toSounds: boolean }) {
         </div>
         {/* The guided check has them too, but only for earbuds that this browser can connect. */}
         {!session && (
-          <div ref={sounds} className="scroll-mt-24 lg:col-start-2">
+          <div ref={sounds} className="scroll-mt-5 lg:col-start-2">
             <SoundCheckCard />
           </div>
         )}

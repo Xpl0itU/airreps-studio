@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { describeSession, reportedVersion } from "../deviceView";
 import { buildDemoFotaPackage } from "../demoFota";
 import { useI18n } from "../i18n";
@@ -62,6 +62,7 @@ import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
 import { followAiroha } from "./progress";
 import { expectedVersion } from "./receipt";
+import { keptFile } from "./keptFile";
 import { beginRun } from "./run";
 import { runDevice } from "./runDevice";
 import { useMakerServer } from "./useMakerServer";
@@ -90,11 +91,13 @@ const fileNameOf = (url: string, fallback: string) => url.split("?")[0].split("/
 
 const sameSha = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
+const { choice, set: setLoaded, use: useLoaded } = keptFile<TbPackage | null>(null);
+
 /** Everything the TigerBuilder (YFY) update needs: the loaded file, its gates and the run itself. */
 export function useTbFlasher() {
   const { session, toast, fotaLock, setFotaLock, expectRestart, patchInfo, act, pending } = useSession();
   const { t } = useI18n();
-  const [loaded, setLoaded] = useState<TbPackage | null>(null);
+  const loaded = useLoaded();
   const [loading, setLoading] = useState<Loading | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   // What each box was ticked for, see `confirming`.
@@ -103,8 +106,6 @@ export function useTbFlasher() {
   const [olderAckFor, setOlderAckFor] = useState<string | null>(null);
   // Typed recovery confirmation for earbuds that cannot report their model.
   const [recoveryText, setRecoveryText] = useState("");
-  /** Goes up with every choice, so a slow download never replaces a newer one. */
-  const choice = useRef(0);
 
   const yfy = session?.chipset === "yfy" ? session : null;
   const info = yfy?.info ?? null;

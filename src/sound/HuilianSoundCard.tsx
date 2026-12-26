@@ -21,8 +21,11 @@ export function HuilianLevel({ sound }: { sound: Sound }) {
   const value = t("sound.db", { value: formatDb(shown) });
   return (
     <div className="mt-3 border-t border-line pt-3">
-      <div className="flex min-h-11 items-center gap-3 text-[14px]">
-        <span className="flex-none">{t("sound.level")}</span>
+      <div className="flex items-baseline justify-between gap-3 text-[14px]">
+        <span className="min-w-0">{t("sound.level")}</span>
+        <span className="flex-none font-mono text-[13px] whitespace-nowrap tabular-nums">{value}</span>
+      </div>
+      <div className="flex min-h-11 items-center">
         <RangeSlider
           label={t("sound.level")}
           valueText={value}
@@ -37,7 +40,6 @@ export function HuilianLevel({ sound }: { sound: Sound }) {
             )
           }
         />
-        <span className="w-16 flex-none text-end font-mono text-[13px] tabular-nums">{value}</span>
       </div>
       <p className="text-[12.5px] leading-snug text-ink-3">{t("sound.levelHelp")}</p>
     </div>

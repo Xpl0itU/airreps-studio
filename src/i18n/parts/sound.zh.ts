@@ -21,7 +21,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.preset.soft-bass": "轻柔低音",
   "sound.presetDesc.soft-bass": "低音稍多一点，其他保持不变",
   "sound.preset.clean-bass": "减少轰鸣",
-  "sound.presetDesc.clean-bass": "收紧浑厚或轰鸣的低音",
+  "sound.presetDesc.clean-bass": "收紧浑浊或轰鸣的低音",
   "sound.preset.detail": "更多细节",
   "sound.presetDesc.detail": "突出镲片、弦乐和细小的声音",
   "sound.preset.less-sharp": "减少刺耳",
@@ -258,6 +258,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.loadTitle": "载入声音",
   "sound.loadHelp": "粘贴 Studio 链接、旧的分享码，或者 AutoEQ、Squiglink、Equalizer APO 文件的文字。",
   "sound.found": "找到声音",
+  "sound.loadedNoName": "载入的曲线",
   "sound.useThis": "使用这个声音",
   "sound.loaded": "“{name}”已在编辑器中打开",
   "sound.loadedBody": "可以在耳机上试听，或直接保存。",
@@ -283,11 +284,12 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.errBrokenCode": "这个链接或代码不完整，或在传递中被改动。请重新索取。",
   "sound.errNotACode":
     "Studio 读不懂这段内容。请粘贴 Studio 声音链接，或均衡器文件的文字，例如“Filter 1: ON PK Fc 250 Hz Gain -1.0 dB Q 1.41”。",
+  "sound.errSetup": "这个链接是情景设置，不是声音。请在“控制”的“情景设置”里打开。",
   "sound.errTooLarge": "这段文字太长，不像是一个声音。Studio 最多读取 128 KB。",
   "sound.errOnlyOtherFilters": "这个文件里只有耳机不支持的滤波器类型，例如低通或陷波。Studio 可以读取峰值和搁架滤波器。",
 
-  // 找到我的声音
-  "sound.find.title": "找到我的声音",
+  // 找到我喜欢的声音
+  "sound.find.title": "找到我喜欢的声音",
   "sound.find.sub": "在 A 和 B 之间选 10 次，约 3 分钟",
   "sound.find.intro": "你会听到同一段音乐的两个版本，选出更喜欢的一个。10 轮之后，Studio 会得出适合你口味的曲线。",
   "sound.find.source": "用来对比的音乐",
@@ -308,11 +310,11 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.find.preferB": "B 更好",
   "sound.find.same": "没有区别",
   "sound.find.back": "上一轮",
-  "sound.find.resultTitle": "这就是你的声音",
+  "sound.find.resultTitle": "这就是你喜欢的声音",
   "sound.find.alike": "它接近“{name}”。",
   "sound.find.yours": "你的",
   "sound.find.again": "重新开始",
-  "sound.find.name": "我的声音",
+  "sound.find.name": "我喜欢的声音",
 
   // 按我的听力调整
   "sound.hearing.title": "按我的听力调整",
@@ -345,4 +347,10 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.hearing.use": "使用我的结果",
   "sound.hearing.amount": "强度",
   "sound.hearing.disclaimer": "这不是医学听力检查。它只会让音调更响，最多 {max} dB。",
+  "sound.leave.test": "停止测试？",
+  "sound.leave.testBody": "你的回答会丢失。",
+  "sound.leave.goOn": "继续",
+  "sound.leave.stop": "停止测试",
+  "sound.leave.sound": "不使用这个声音就关闭？",
+  "sound.leave.soundBody": "它还没有保存在任何地方，关闭后需要重新测试。",
 };

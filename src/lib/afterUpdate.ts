@@ -1,7 +1,7 @@
 import type { Session } from "../session";
 import { FlashError } from "./flashText";
 import type { InstallResult } from "./fota";
-import { loadHrOtaRecovery, saveHrOtaRecovery } from "./hrFota";
+import { loadHrOtaRecovery, saveHrOtaRecovery } from "./hrRecovery";
 import { loadIdentity, rememberIdentity } from "./identityGuard";
 import { findLostSounds, savePreFlashSettings } from "./postFlashSettings";
 import type { SettingsBackupSnapshot } from "./settingsBackup";

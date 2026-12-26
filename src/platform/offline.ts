@@ -39,7 +39,13 @@ export async function keepOfflineCopy(): Promise<void> {
     // The worker saves a language only when this browser already has all of it.
     await loadAllTexts();
     // "none": the browser's own cache must never answer the question whether there is a new worker.
-    await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+    const fresh: RegistrationOptions = { updateViaCache: "none" };
+    const { active, installing, waiting } = await navigator.serviceWorker.register("./sw.js", fresh);
+    // The copy was removed while another tab still used its worker. The browser then brings that
+    // worker back as it is, and only a new one saves files. For the browser another address is a new one.
+    if (active && !installing && !waiting && !(await caches.match("./__complete"))) {
+      await navigator.serviceWorker.register("./sw.js?again", fresh);
+    }
   } catch (e) {
     reportLog.event("offline.copy", `not saved: ${e instanceof Error ? e.message : String(e)}`);
   }

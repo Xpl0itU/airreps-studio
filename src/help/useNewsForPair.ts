@@ -108,7 +108,7 @@ export function useNewsForPair(): PairNews | null {
   const { name, kind } = line.build;
   return {
     title: t("help.news.title"),
-    body: name === null ? t("help.news.pairingFix") : t(`help.news.${kind}`, { build: logic.buildLabel(t, name) }),
+    body: name === null ? t("help.news.pairingFix") : t(`help.news.${kind}`, { build: name }),
     action: t("common.openFirmware"),
     open: open(() => setTab("firmware")),
     dismiss,

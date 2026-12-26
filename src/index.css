@@ -28,6 +28,13 @@
   --color-hl: #4ea1ff;
   --color-hr: #5ca9be;
   --color-bt: #8b5cf6;
+
+  /* In px like the media queries below and in the code. In rem they would follow the text size of the browser alone. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
 :root {
@@ -43,6 +50,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html {
+  /* All text has its size in px, so spacing must not grow around it. */
+  font-size: 16px;
+  /* The header and a little air, so nothing that gets the focus ends up behind it. */
+  scroll-padding-top: 68px;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
 
 body {
@@ -79,10 +98,13 @@ body::before {
   background: rgb(236 100 93 / 0.35);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
-  border-radius: 8px;
+/* In a layer, so that a control keeps its own corners and a place that is no control can do without. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
 }
 
 /* A page heading or a dialog takes the focus when it opens. Neither is a control. */
@@ -256,12 +278,13 @@ h1:focus-visible,
       color 140ms ease;
   }
   @media (hover: hover) {
-    .icon-btn:hover:not(:disabled) {
+    .icon-btn:hover:not(:disabled, [aria-disabled="true"]) {
       background: rgb(255 255 255 / 0.06);
       color: var(--color-ink);
     }
   }
-  .icon-btn:disabled {
+  .icon-btn:disabled,
+  .icon-btn[aria-disabled="true"] {
     opacity: 0.4;
   }
 
@@ -1345,7 +1368,7 @@ h1:focus-visible,
     gap: 14px;
     min-height: 56px;
     padding: 12px 16px;
-    scroll-margin-top: 96px;
+    scroll-margin-top: 20px;
   }
   .setting-stack {
     flex-direction: column;
@@ -1355,7 +1378,7 @@ h1:focus-visible,
   /* A setting with what belongs to it: a warning, a picture. */
   .setting-item {
     position: relative;
-    scroll-margin-top: 96px;
+    scroll-margin-top: 20px;
   }
   .setting + .setting::before,
   .setting-item + .setting-item::before {
@@ -1430,7 +1453,9 @@ h1:focus-visible,
     background: var(--color-well);
     font-size: 14px;
     line-height: 1.25;
-    overflow-wrap: break-word;
+    /* Chinese breaks between the names in a list and not inside one. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     color: var(--color-ink);
     transition:
       border-color 140ms ease,
@@ -1513,6 +1538,9 @@ h1:focus-visible,
 
   /* On a computer the bar stays at the bottom of the window while the card is longer. Nothing shows below it. */
   @media (min-width: 1024px) {
+    html:has(.action-dock) {
+      scroll-padding-bottom: 86px;
+    }
     .action-dock {
       position: sticky;
       bottom: 0;
@@ -1638,6 +1666,7 @@ h1:focus-visible,
     max-width: 520px;
     background: #181818;
     border-inline-start: 1px solid var(--color-line);
+    border-radius: 0;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.6);
     transform: translateX(100%);
     transition: transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1);
@@ -1743,12 +1772,12 @@ h1:focus-visible,
   }
 }
 
-/* A message must not cover the buttons at the lower edge of an open sheet. */
+/* A message must not cover the buttons at the lower edge of an open sheet or window. */
 body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
   align-items: flex-start;
 }
 @media (max-width: 1023.98px) {
-  body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
+  body:has(.sheet-panel[data-open="true"] .sheet-footer, .modal-footer) .toasts {
     inset-block: env(safe-area-inset-top) auto;
     align-items: center;
   }

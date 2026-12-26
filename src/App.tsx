@@ -100,7 +100,7 @@ function useHeaderDevice() {
 }
 
 function MoreMenu() {
-  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
+  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab, toast } = useSession();
   const { t } = useI18n();
   const install = useInstallOffer();
   return (
@@ -127,7 +127,9 @@ function MoreMenu() {
           : []),
       ]}
     >
-      <LanguageMenu />
+      <LanguageMenu
+        onFailed={() => toast({ tone: "warning", title: t("header.languageFailed"), body: t("header.languageFailedBody") })}
+      />
     </Menu>
   );
 }
@@ -143,7 +145,7 @@ function Header() {
       <div className={cx(SHELL, "flex h-14 items-center gap-2 !pe-2 sm:!pe-6 lg:h-16 lg:gap-3 lg:!pe-10")}>
         <button
           type="button"
-          className="brand-hover flex flex-none cursor-pointer items-center gap-2.5"
+          className="brand-hover relative flex flex-none cursor-pointer items-center gap-2.5 before:absolute before:-inset-[5px]"
           disabled={fotaLock}
           onClick={() => setTab("home")}
           aria-label={t("header.homeAria")}
@@ -413,7 +415,8 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
         return (
           <div
             key={item.id}
-            role={item.tone === "error" ? "alert" : "status"}
+            // The list around it is read out already. Said twice, a screen reader reads it twice.
+            role={item.tone === "error" ? "alert" : undefined}
             data-tone={item.tone}
             className="card rise pointer-events-auto flex w-full max-w-[380px] items-start gap-3 !rounded-2xl px-4 py-3 !shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >
@@ -449,7 +452,7 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
             </div>
             <button
               type="button"
-              className="icon-btn !size-6"
+              className="icon-btn relative !size-6 before:absolute before:-inset-2"
               aria-label={t("common.dismiss")}
               onClick={() => dismissToast(item.id)}
             >
@@ -558,13 +561,13 @@ function Shell() {
               })}
             </span>
           </span>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4">
             <ReportFooterLink />
             <button
               type="button"
               disabled={fotaLock}
               onClick={() => setTab("lab")}
-              className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-10 items-center gap-1.5 text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FlaskConical size={12} /> {t("tabs.lab")}
             </button>
@@ -572,7 +575,7 @@ function Shell() {
               href="https://github.com/airpodsreplicas/airreps-studio"
               target="_blank"
               rel="noreferrer"
-              className="text-ink-2 hover:text-ink"
+              className="inline-flex min-h-10 items-center text-ink-2 hover:text-ink"
             >
               {t("footer.sourceOnGithub")}
             </a>

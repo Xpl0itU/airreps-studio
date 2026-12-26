@@ -1,6 +1,7 @@
 import type { Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { connected, openStudio, startBrowser, stopBrowser, swipe } from "./harness";
+import { atRest } from "./layout";
 
 /** What in the header lies on top of something else, sticks out of it or breaks into a second line. */
 const headerProblems = (page: Page) =>
@@ -165,6 +166,98 @@ describe("shell", () => {
     const shown = page.getByText(name, { exact: true });
     await shown.waitFor();
     expect(await shown.evaluate((el) => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().left > 100)).toBe(true);
+    await close();
+  });
+
+  it.each([
+    [1280, 800, "controls/touch"],
+    [1280, 800, "controls/expert"],
+    [640, 400, "firmware"],
+  ])("never hides what has the focus behind the header at %i x %i, going up through %s", async (width, height, tab) => {
+    const { page, close } = await openStudio({ demo: "tb", tab, width, height });
+    await page.locator("main .subpage, main .card").first().waitFor();
+    await atRest(page);
+    await page.locator("footer a").last().focus();
+    const hidden: string[] = [];
+    let stops = 0;
+    for (; stops < 80; stops++) {
+      await page.keyboard.press("Shift+Tab");
+      const at = await page.evaluate(() => {
+        const el = document.activeElement!;
+        const header = document.querySelector("header")!;
+        if (header.contains(el)) return null;
+        const box = el.getBoundingClientRect();
+        const top = header.getBoundingClientRect().bottom;
+        const fits = box.height < innerHeight - top - 100;
+        return { name: el.getAttribute("aria-label") ?? el.textContent!, behind: fits && !el.closest(".mobile-tabbar") && box.top < top };
+      });
+      if (!at) break;
+      if (at.behind) hidden.push(at.name);
+    }
+    expect(hidden).toEqual([]);
+    expect(stops).toBeGreaterThan(5);
+    expect(stops).toBeLessThan(80);
+    await close();
+  });
+
+  it("keeps the layout of a computer when the browser is set to larger text", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "eq", width: 1280, height: 800 });
+    const text = await page.context().newCDPSession(page);
+    await text.send("Page.setFontSizes", { fontSizes: { standard: 24, fixed: 20 } });
+    await page.reload();
+    await connected(page).waitFor();
+    const save = page.getByRole("button", { name: "Try on earbuds" });
+    await save.waitFor();
+    await atRest(page);
+    expect(await page.evaluate(() => matchMedia("(min-width: 60rem)").matches), "the browser does have larger text").toBe(false);
+    expect(await page.getByRole("tab", { name: "Sound" }).isVisible()).toBe(true);
+    expect(await page.locator(".mobile-tabbar").isVisible()).toBe(false);
+    const box = (await save.boundingBox())!;
+    expect(box.y + box.height).toBeLessThan(800);
+    await close();
+  });
+
+  it("gives a thumb 40 px in the header, the footer and on a message", async () => {
+    const { page, close } = await openStudio({
+      demo: "tb",
+      tab: "controls/noise",
+      width: 390,
+      height: 844,
+      touch: true,
+      // Messages go away by themselves after a few seconds. On a busy computer that is too soon.
+      init: (context) =>
+        context.addInitScript(() => {
+          const later = window.setTimeout;
+          window.setTimeout = ((run: TimerHandler, ms = 0, ...rest: unknown[]) => later(run, ms < 3000 ? ms : ms * 20, ...rest)) as typeof setTimeout;
+        }),
+    });
+    /** How far to each side of its middle a control answers. Its box does not tell: some reach beyond it. */
+    const small = (selector: string) =>
+      page.locator(selector).evaluateAll((all) =>
+        all
+          .filter((el) => el.checkVisibility())
+          .map((el) => {
+            el.scrollIntoView({ block: "center" });
+            const box = el.getBoundingClientRect();
+            const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+            const reach = (dx: number, dy: number) => {
+              let n = 0;
+              while (n < 30 && el.contains(document.elementFromPoint(x + dx * (n + 1), y + dy * (n + 1)))) n++;
+              return n;
+            };
+            return { name: el.getAttribute("aria-label") ?? el.textContent, width: reach(-1, 0) + reach(1, 0) + 1, height: reach(0, -1) + reach(0, 1) + 1 };
+          })
+          .filter(({ width, height }) => width < 39 || height < 39),
+      );
+    // The demo starts with a message.
+    const message = page.locator(".toasts .icon-btn");
+    await message.waitFor();
+    await atRest(page);
+    expect(await small(".toasts .icon-btn")).toEqual([]);
+    await message.tap();
+    await message.waitFor({ state: "detached" });
+    expect(await small("header button")).toEqual([]);
+    expect(await small("footer :is(button, a)")).toEqual([]);
     await close();
   });
 });

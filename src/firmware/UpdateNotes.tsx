@@ -5,9 +5,9 @@ import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { withGap } from "../util";
 import { longDate } from "./dates";
-import { CUT_OFF, pausedUpdateText } from "./pausedUpdate";
+import { CUT_OFF, noteText, pausedUpdateText } from "./pausedUpdate";
 import { clearRun, showRun, type FlashRun, type NextEarbud } from "./run";
-import { nextEarbud, replaceNote, type HalfDone } from "./secondEarbud";
+import { hideNote, nextEarbud, type HalfDone } from "./secondEarbud";
 import { useReconnect } from "./useReconnect";
 
 /** Brings back an update that was put aside while the earbuds restart, or after it failed. */
@@ -54,29 +54,29 @@ export function PausedUpdate({ run }: { run: FlashRun }) {
   );
 }
 
-const WAITS: Record<NextEarbud, { title: MessageKey; button: MessageKey }> = {
-  left: { title: "fw.second.leftWaits", button: "fw.second.left" },
-  right: { title: "fw.second.rightWaits", button: "fw.second.right" },
-  other: { title: "fw.second.otherWaits", button: "fw.second.other" },
+const FINISH: Record<NextEarbud, MessageKey> = {
+  left: "fw.second.left",
+  right: "fw.second.right",
+  other: "fw.second.other",
 };
 
 /** Huilian earbuds are updated one by one: one of them still waits for its turn. */
 export function SecondEarbudNote({
   note,
+  waits,
   locked,
   onFinish,
 }: {
   note: HalfDone;
+  /** The connected earbud itself asks for the rest of the update, so this cannot be put off. */
+  waits: boolean;
   locked: boolean;
   /** Leave out where the owner has to choose the file first. */
   onFinish?: () => void;
 }) {
   const { t, locale } = useI18n();
   const { cutOff } = note;
-  const { title, button } = cutOff
-    ? { title: CUT_OFF[cutOff], button: "fw.second.finish" as const }
-    : WAITS[nextEarbud(note) ?? "other"];
-  const body = !cutOff ? "fw.second.waitsBody" : cutOff === "both" ? "fw.second.cutOffBothBody" : "fw.second.cutOffBody";
+  const { title, body } = noteText(note);
   return (
     <div className="notice notice-warn" role="status" data-half-done={cutOff ? "cut-off" : "other-left"}>
       <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
@@ -89,13 +89,46 @@ export function SecondEarbudNote({
         <div className="mt-2.5 flex flex-wrap gap-2">
           {onFinish && (
             <Button variant="primary" disabled={locked} onClick={onFinish}>
-              {t(button)}
+              {t(cutOff ? "fw.second.finish" : FINISH[nextEarbud(note) ?? "other"])}
             </Button>
           )}
-          <Button variant="ghost" icon={X} disabled={locked} onClick={() => replaceNote(note, null)}>
-            {t("common.dismiss")}
-          </Button>
+          {!waits && (
+            <Button variant="ghost" icon={X} disabled={locked} onClick={() => hideNote(note)}>
+              {t("common.dismiss")}
+            </Button>
+          )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** What the connected Huilian earbud says about itself, where this browser has no note about it. */
+export function EarbudWaits({
+  onlyAsked,
+  ways,
+}: {
+  /** Nothing was written: it only needs a restart. */
+  onlyAsked: boolean;
+  /** Where the version to install again can come from. */
+  ways: { label: string; open: () => void }[];
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="notice notice-warn" role="status" data-half-done={onlyAsked ? "asked" : "reported"}>
+      <TriangleAlert size={16} aria-hidden className="mt-0.5 flex-none" />
+      <div className="min-w-0 flex-1 text-[13px]">
+        <div className="text-[14px] font-medium text-ink">{t(onlyAsked ? "fw.second.askedTitle" : CUT_OFF.one)}</div>
+        <p className="mt-0.5 leading-relaxed">{t(onlyAsked ? "fw.huilian.onlyAsked" : "fw.second.reportedBody")}</p>
+        {!onlyAsked && ways.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {ways.map(({ label, open }, i) => (
+              <Button key={label} variant={i === 0 ? "primary" : "secondary"} onClick={open}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

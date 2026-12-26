@@ -21,13 +21,13 @@ import { ChimesOffer } from "../device/chimes/ChimesOffer";
 import { canCheckSounds } from "../device/pages";
 import { detectHostOs } from "../lib/connectGuidance";
 import { hasNewerIosUpdate } from "../lib/maxLayout";
-import type { CommunityFirmwareEntry } from "../lib/models";
+import { replacementFor, type CommunityFirmwareEntry } from "../lib/models";
 import { useSession, type Session, type YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
 import { Benefits } from "./Benefits";
 import { BuildDetails } from "./BuildDetails";
-import { buildLabel, olderBase } from "./builds";
+import { buildLabel, olderBase, shortVersion } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
 import { modelUnread, pairFacts, resetsText, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
@@ -71,10 +71,11 @@ function PairNotices({ session, status }: { session: Session; status: FirmwareSt
   );
 }
 
-function Good({ title, children }: { title: string; children?: ReactNode }) {
+function Headline({ test, title, children }: { test?: boolean; title: string; children?: ReactNode }) {
+  const Icon = test ? FlaskConical : CircleCheck;
   return (
     <div className="flex items-start gap-3">
-      <CircleCheck size={22} aria-hidden className="mt-0.5 flex-none text-ok" />
+      <Icon size={22} aria-hidden className={cx("mt-0.5 flex-none", test ? "text-warn" : "text-ok")} />
       <div className="min-w-0">
         <h2 className="text-[17px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
         {children && <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{children}</p>}
@@ -162,11 +163,17 @@ function Recommended({
     );
   }
 
+  const testing = recommendation.state === "testing";
+  /** What this page describes: our pick, or the test build that runs. */
+  const about = testing ? recommendation.test : build;
+  const testName = about ? buildLabel(about) : reported ? shortVersion(reported) : "";
+  /** The test build that took the place of the one that runs. */
+  const newerTest = testing && about ? replacementFor(about) : null;
   const older = state === "newer-base" ? olderBase(reported, build.version) : null;
   const installedBefore = state === "update" && noted?.build.id === build.id;
   const offer = state === "update" && !installedBefore;
-  const previews = build.chimePreviews ?? [];
-  const resets = offer && !build.advisories?.includes("chimesOnly") ? resetsText(session) : null;
+  const previews = about?.chimePreviews ?? [];
+  const resets = (offer || testing) && !build.advisories?.includes("chimesOnly") ? resetsText(session) : null;
   const get = onChoose && (
     <Button
       variant={offer ? "primary" : "secondary"}
@@ -175,17 +182,24 @@ function Recommended({
       disabled={locked}
       onClick={() => onChoose(build)}
     >
-      {t(offer ? "fw.status.get" : older ? "fw.status.getAnyway" : "fw.status.again")}
+      {testing
+        ? t("fw.status.goBack", { name: buildLabel(build) })
+        : t(offer ? "fw.status.get" : older ? "fw.status.getAnyway" : "fw.status.again")}
     </Button>
   );
   return (
     <section className="card grid grid-cols-1 gap-5 p-4 sm:p-6">
-      <VersionPair reported={reported} channel={channel} target={state === "installed" ? null : build} />
-      {state === "installed" && <Good title={t("fw.status.latest")}>{t("fw.status.latestBody")}</Good>}
+      <VersionPair reported={reported} channel={channel} target={state === "installed" || testing ? null : build} />
+      {state === "installed" && <Headline title={t("fw.status.latest")}>{t("fw.status.latestBody")}</Headline>}
+      {testing && (
+        <Headline test title={t("fw.status.testing", { name: testName })}>
+          {t("fw.status.testingBody", { recommended: buildLabel(build) })}
+        </Headline>
+      )}
       {installedBefore && (
-        <Good title={t(noted.found ? "fw.status.found" : "fw.status.noted")}>
+        <Headline title={t(noted.found ? "fw.status.found" : "fw.status.noted")}>
           {t(noted.found ? "fw.status.foundBody" : "fw.status.notedBody", { date: longDate(noted.at, locale), version: reported ?? "" })}
-        </Good>
+        </Headline>
       )}
       {older && (
         <div className="notice notice-warn text-[13px]">
@@ -198,17 +212,22 @@ function Recommended({
           {t(noted.found ? "fw.status.lastFound" : "fw.status.lastInstalled", { name: buildLabel(noted.build), date: longDate(noted.at, locale) })}
         </p>
       )}
-      {build.benefits && (
+      {about?.benefits && (
         <div>
           <h2 className="mb-3 text-[16px] leading-tight font-semibold tracking-[-0.02em]">
-            {t(state === "installed" ? "fw.status.have" : "fw.status.gets")}
+            {t(state === "installed" || testing ? "fw.status.have" : "fw.status.gets")}
           </h2>
-          <Benefits benefits={build.benefits} />
+          <Benefits benefits={about.benefits} />
         </div>
       )}
-      <FirmwareAdvisories advisories={build.advisories} />
+      <FirmwareAdvisories advisories={about?.advisories} />
       <div>
         <div className="flex flex-wrap gap-2.5">
+          {newerTest && onChoose && (
+            <Button variant="primary" size="lg" className="flex-auto px-3.5" disabled={locked} onClick={() => onChoose(newerTest)}>
+              {t("fw.verify.get", { name: buildLabel(newerTest) })}
+            </Button>
+          )}
           {get}
           {previews.length > 0 && (
             <Button
@@ -230,21 +249,23 @@ function Recommended({
           ? resets && <p className="mt-3.5 text-[13px] leading-relaxed text-ink-3">{t(resets)}</p>
           : offer && <p className="mt-3.5 text-[14px] leading-relaxed text-ink-2">{t("fw.status.notHere")}</p>}
       </div>
-      <div className="border-t border-line pt-1">
-        <button
-          type="button"
-          className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 text-start text-[14px] text-ink-2 hover:text-ink"
-          aria-expanded={everything}
-          aria-controls={detailsId}
-          onClick={() => setEverything((v) => !v)}
-        >
-          {t("fw.status.everything")}
-          <ChevronDown size={16} aria-hidden className={cx("transition-transform", everything && "rotate-180")} />
-        </button>
-        <div id={detailsId} hidden={!everything} className="pb-1">
-          <BuildDetails build={build} />
+      {about && (
+        <div className="border-t border-line pt-1">
+          <button
+            type="button"
+            className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 text-start text-[14px] text-ink-2 hover:text-ink"
+            aria-expanded={everything}
+            aria-controls={detailsId}
+            onClick={() => setEverything((v) => !v)}
+          >
+            {t("fw.status.everything")}
+            <ChevronDown size={16} aria-hidden className={cx("transition-transform", everything && "rotate-180")} />
+          </button>
+          <div id={detailsId} hidden={!everything} className="pb-1">
+            <BuildDetails build={about} />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -200,6 +200,8 @@ describe.concurrent("a start that goes wrong", { timeout: 3 * PATIENCE_MS }, () 
     // It arrives after all: the page changes over by itself.
     server.fault = () => undefined;
     await page.locator('html[lang="zh-CN"] .studio-connect').waitFor();
+    // Nobody picked it by hand, so nobody needs to hear that it was late.
+    expect(await messages(page)).toEqual([]);
   });
 });
 
@@ -438,6 +440,52 @@ describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
     await retry.click();
     await page.locator('html[lang="zh-CN"] #panel-controls [role=switch]').first().waitFor();
     expect(await page.locator("#tab-controls").innerText()).toBe("控制");
+  });
+});
+
+describe.concurrent("a connection that drops while Studio loads", { timeout: 3 * PATIENCE_MS }, () => {
+  it("costs only the parts that were lost, not all of Studio once for each", async ({ server, newPage }) => {
+    const parts = new Set([...release.keys()].filter((file) => /\/(?!index-|vendor-)[\w-]+\.js$/.test(file)).map((file) => `/${file}`));
+    const lost = new Set<string>();
+    server.fault = (url) => {
+      if (!parts.has(url) || lost.has(url)) return undefined;
+      lost.add(url);
+      return NOT_FOUND;
+    };
+    const page = await newPage();
+    await page.goto(`${server.base}/?demo=tb&tab=firmware`);
+    await until(async () => (await page.locator("#panel-firmware button").count()) > 3, true);
+    expect(lost.size).toBeGreaterThan(10);
+    expect(mainRequests(server)).toBe(1);
+    const most = Math.max(...[...lost].map((url) => requestsFor(server, url)));
+    expect(most).toBeLessThanOrEqual(3);
+  });
+});
+
+/** What a message on top of the page says. */
+const messages = (page: Page) => page.locator(".toasts [data-tone]").allInnerTexts();
+
+describe.concurrent("a language that does not arrive", { timeout: 3 * PATIENCE_MS }, () => {
+  const isChinese = (url: string) => /\/zh-[\w-]+\.js$/.test(url);
+  const pickChinese = async (page: Page) => {
+    await page.locator("header [aria-haspopup=menu]").last().click();
+    await page.getByRole("combobox", { name: "Language" }).selectOption("zh");
+  };
+
+  it("is explained once, and the old one stays", async ({ server, newPage }) => {
+    server.fault = (url) => (isChinese(url) ? NOT_FOUND : undefined);
+    const page = await newPage();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
+    await pickChinese(page);
+    await page.locator(".toasts [data-tone=warning]").waitFor();
+    expect(await messages(page)).toEqual([expect.stringContaining("This language could not be loaded")]);
+    expect(await page.evaluate(() => [document.documentElement.lang, localStorage.getItem("airreps.locale")])).toEqual(["en", null]);
+    // The menu is still there, so it can be tried again.
+    server.fault = () => undefined;
+    await page.getByRole("combobox", { name: "Language" }).selectOption("zh");
+    await page.locator('html[lang="zh-CN"]').waitFor();
+    expect(await page.evaluate(() => localStorage.getItem("airreps.locale"))).toBe("zh");
   });
 });
 
@@ -685,6 +733,24 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await page.getByText("Studio was reset").waitFor();
     expect(page.url()).toBe(`${server.base}/?tab=eq`);
     expect(await page.evaluate(() => localStorage.getItem("airreps.locale"))).toBe("en");
+    // A fresh copy takes its place.
+    await savedReleases(page, 1);
+  });
+
+  it("is saved anew after the support link, also while another tab keeps the old worker", async ({ server, newPage }) => {
+    const page = await newPage();
+    await visitAndSave(server, page);
+    await controlled(page);
+    const other = await page.context().newPage();
+    await other.goto(`${server.base}/?demo=tb`);
+    await controlled(other);
+    await page.goto(`${server.base}/?tab=eq&reset=1`);
+    await page.getByText("Studio was reset").waitFor();
+    await savedReleases(page, 1);
+    await controlled(page);
+    await server.stop();
+    await page.goto(server.base);
+    await connectButton(page).waitFor();
   });
 
   it("stays when the support link is opened without internet, and Studio says that", async ({ server, newPage }) => {

@@ -8,7 +8,7 @@ import { isUnknownModel } from "../device/modelLabel";
 import { extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/airohaProject";
 import { resolveBluetrumAppleModel } from "../lib/bluetrum";
 import { hrProfileFamily } from "../lib/hr";
-import { getBullSuperOtaLookup } from "../lib/hrFota";
+import { getBullSuperOtaLookup } from "../lib/bullSuper";
 import { normalizeHuilianProductMode } from "../lib/huilian";
 import {
   COMMUNITY_FIRMWARES,

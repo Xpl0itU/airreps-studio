@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { getBullSuperOtaLookup } from "./bullSuper";
 import {
   DemoHrRaceTransport,
   HR_UNVERIFIED_BOARD_PHRASE,
@@ -7,7 +8,6 @@ import {
   buildDemoHrFotaPackage,
   checkHrFotaCompatibility,
   flashHrTwsFota,
-  getBullSuperOtaLookup,
   hrConsentKey,
   hrForeignImagesFromCatalog,
   hrKnownImagesFromCatalog,

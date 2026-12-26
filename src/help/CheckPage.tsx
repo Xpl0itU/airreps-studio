@@ -115,7 +115,7 @@ export function CheckPage() {
           <NumberInput lookup={lookup} example="152.6.23.50" unknown="help.field.unknown" />
           <WhereToFindHint />
         </Card>
-        <div ref={card} className="scroll-mt-20 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div ref={card} className="scroll-mt-1 lg:sticky lg:top-[88px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {subject ? (
             <IosAnswer subject={subject} live={live} heading={heading} onPick={pick} onBack={backToConnected} />
           ) : (

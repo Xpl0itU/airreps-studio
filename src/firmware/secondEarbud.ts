@@ -62,10 +62,14 @@ export const pairId = (session: Extract<Session, { chipset: "huilian" }>): PairI
 export type Match = (typeof MATCHES)[number];
 const MATCHES = ["same", "likely", "maybe", "model"] as const;
 
+const isDemo = ({ key }: PairId) => Boolean(key?.startsWith("demo-"));
+/** What is noted about demo earbuds says nothing about real ones, and the other way round. */
+const sameModel = (a: PairId, b: PairId) => a.product === b.product && isDemo(a) === isDemo(b);
+
 const haveOtherAddress = (a: PairId, b: PairId) => isAddressKey(a.key) && isAddressKey(b.key) && a.key !== b.key;
 
 export function matchOf(noted: { pair: PairId; at: number }, pair: PairId, now = Date.now()): Match | null {
-  if (noted.pair.product !== pair.product) return null;
+  if (!sameModel(noted.pair, pair)) return null;
   if (pair.key !== null && pair.key === noted.pair.key) return "same";
   if (now - noted.at >= SAME_SITTING_MS) return "model";
   return haveOtherAddress(pair, noted.pair) ? "maybe" : "likely";
@@ -92,15 +96,37 @@ export function findNote(notes: HalfDone[], pair: PairId, now = Date.now()): Fou
 export function maybeCutOff(notes: HalfDone[], pair: PairId, found: Found | null): WhichEarbud | null {
   if (!found || found.note.cutOff) return found?.note.cutOff ?? null;
   // Cut off on the side that is done here: that one is from another pair.
-  const fits = (n: HalfDone) => n.pair.product === pair.product && (n.cutOff === "one" || n.cutOff !== found.note.done);
+  const fits = (n: HalfDone) => sameModel(n.pair, pair) && (n.cutOff === "one" || n.cutOff !== found.note.done);
   return notes.find((n) => n.cutOff && fits(n))?.cutOff ?? null;
+}
+
+export interface PairStatus {
+  found: Found | null;
+  /** Cut off, as far as the notes can tell. */
+  warned: WhichEarbud | null;
+  asked: WhichEarbud | null;
+  /** The connected earbud says that it waits for the rest of an update. */
+  waits: boolean;
+  /** Half-written: Studio noted which one, or the one that is connected says so. */
+  cutOff: WhichEarbud | null;
+  /** It waits for an update for no other reason than that Studio told it to. */
+  onlyAsked: boolean;
+}
+
+/** What the notes and the connected earbud say together. `inOtaMode` is null until it has answered. */
+export function pairStatus(notes: HalfDone[], pair: PairId, inOtaMode: boolean | null): PairStatus {
+  const found = findNote(notes, pair);
+  const warned = maybeCutOff(notes, pair, found);
+  const asked = askedEarbud(pair);
+  const waits = inOtaMode === true && !asked;
+  return { found, warned, asked, waits, cutOff: warned ?? (waits ? "one" : null), onlyAsked: inOtaMode === true && !waits && !warned };
 }
 
 const listeners = new Set<() => void>();
 
 /** "Left is done" and "right is done" can be one pair, where each earbud reports its own address. */
 const completes = (a: HalfDone, b: HalfDone) =>
-  a.pair.product === b.pair.product && !a.cutOff && !b.cutOff && (a.done !== b.done || a.done === "one");
+  sameModel(a.pair, b.pair) && !a.cutOff && !b.cutOff && (a.done !== b.done || a.done === "one");
 
 /** Puts a note in the place of another one. Null: there is none, or there is no more to note. */
 export function replaceNote(old: HalfDone | null, next: HalfDone | null): void {
@@ -232,19 +258,58 @@ export function whenWritten({ done, cutOff }: PairState, which: WhichEarbud, wai
 export const nextEarbud = (state: PairState | null): NextEarbud | undefined =>
   !state?.done ? undefined : state.done === "one" ? "other" : otherSide(state.done);
 
+function subscribe(l: () => void) {
+  listeners.add(l);
+  window.addEventListener("storage", l);
+  return () => {
+    listeners.delete(l);
+    window.removeEventListener("storage", l);
+  };
+}
+
 /** All of them, whichever earbuds are connected. */
 export function useNotes(): HalfDone[] {
   const raw = useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      window.addEventListener("storage", l);
-      return () => {
-        listeners.delete(l);
-        window.removeEventListener("storage", l);
-      };
-    },
+    subscribe,
     () => readStore(KEY),
     () => readStore(KEY),
   );
   return parseNotes(raw);
+}
+
+/** The notes about the connected earbuds, or about any real ones while none are connected. */
+export function notesFor(notes: HalfDone[], session: Session | null): HalfDone[] {
+  if (!session) return notes.filter((n) => !isDemo(n.pair));
+  return session.chipset === "huilian" ? notes.filter((n) => matchOf(n, pairId(session)) !== null) : [];
+}
+
+/** Put away on this visit. Studio still has to know which earbud must not go into the case. */
+const putAway = new Set<string>();
+const idOf = (note: HalfDone) => `${note.at} ${note.pair.key}`;
+
+/** Takes a note off the screen. One about an earbud that may not start comes back on the next visit. */
+export function hideNote(note: HalfDone): void {
+  if (!note.cutOff) return replaceNote(note, null);
+  putAway.add(idOf(note));
+  listeners.forEach((l) => l());
+}
+
+/** What there is to say about an update that is not finished on both earbuds. */
+export interface Unfinished extends Pick<PairStatus, "waits" | "onlyAsked"> {
+  note: HalfDone | null;
+}
+
+/** For the connected earbuds. Without any, it is about the pair that was updated last. */
+export function useUnfinished(session: Session | null, inOtaMode: boolean | null): Unfinished {
+  const notes = notesFor(useNotes(), session);
+  const count = () => putAway.size;
+  useSyncExternalStore(subscribe, count, count);
+  if (session?.chipset === "huilian") {
+    const { found, waits, onlyAsked } = pairStatus(notes, pairId(session), inOtaMode);
+    const note = found?.note ?? null;
+    // Once the earbud itself asks for the rest of the update, putting it off does not count.
+    return { note: note && (waits || !putAway.has(idOf(note))) ? note : null, waits, onlyAsked };
+  }
+  const shown = notes.filter((n) => !putAway.has(idOf(n)));
+  return { note: shown.find((n) => n.cutOff) ?? shown[0] ?? null, waits: false, onlyAsked: false };
 }

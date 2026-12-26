@@ -1,7 +1,7 @@
 import type { MessageKey } from "../i18n";
 import { extractProjectCode } from "../lib/airohaProject";
 import { isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
-import { getBullSuperOtaLookup } from "../lib/hrFota";
+import { getBullSuperOtaLookup } from "../lib/bullSuper";
 import { projectOf, usableSerial } from "../lib/identityGuard";
 import { OFFERED_FIRMWARES, type CommunityFirmwareEntry } from "../lib/models";
 import type { Session } from "../session";

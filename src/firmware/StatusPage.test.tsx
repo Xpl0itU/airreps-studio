@@ -131,6 +131,27 @@ describe("earbuds that lose their sounds to an update", () => {
   });
 });
 
+describe("a test build", () => {
+  it("is described itself, with our pick as the way back and not as an update", async () => {
+    const session = await earbuds({ firmwareVersion: "V310.1.865.10.ULTRA.v1.8T5" });
+    const status = firmwareStatus(session, null, null);
+    expect(summaryOf(status)).toMatchObject({ recommended: null, state: "unknown" });
+    const html = page(session);
+    expect(html).toContain("You are testing ULTRA 1.8 Test 5");
+    expect(html).toContain("Go back to ULTRA 1.7.0");
+    expect(html).toContain(en["fw.status.have"]);
+    expect(html).toContain(en["firmware.advisoryAppleTv"]);
+    for (const wrong of ["fw.status.get", "fw.status.recommended", "fw.status.gets"] as const) {
+      expect(html, wrong).not.toContain(`>${en[wrong]}<`);
+    }
+  });
+
+  it("leads to the one that took its place, if there is one", async () => {
+    expect(page(await earbuds({ firmwareVersion: "V310.1.865.10.ULTRA.v1.8T5" }))).toContain("Get ULTRA 1.8 Test 6");
+    expect(page(await earbuds({ firmwareVersion: "V310.1.865.10.ULTRA.v1.8T6" }))).not.toMatch(/Get ULTRA/);
+  });
+});
+
 describe("the way to an update", () => {
   it("promises a copy of the settings only when Studio can keep one", async () => {
     const withSerial = await earbuds({ serial: "TESTSERIAL01" });

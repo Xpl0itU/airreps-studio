@@ -52,7 +52,7 @@ async function fakeIntake(page: Page, answers: Answers) {
 async function openForm(options: OpenOptions, answers: Answers = {}) {
   const studio = await openStudio(options);
   const seen = await fakeIntake(studio.page, answers);
-  await studio.page.getByRole("button", { name: "Report a problem" }).first().click();
+  await studio.page.getByRole("button", { name: /^(Report a problem|反馈问题)$/ }).first().click();
   const dialog = studio.page.getByRole("dialog");
   // The form itself: something else may stand in for it while its code is still loading.
   await dialog.locator("textarea").waitFor();
@@ -132,6 +132,21 @@ describe("report a problem", () => {
     await close();
   });
 
+  it("lists the models with their maker in Chinese, and still sends the name everybody knows", async () => {
+    const { page, dialog, seen, close } = await openForm({ locale: "zh-CN", width: 320, height: 640, touch: true }, { send: [201, SENT] });
+    await dialog.getByRole("radio").first().check();
+    await dialog.locator("textarea").fill("耳机连接不上。");
+    const model = dialog.locator("#report-model");
+    await model.selectOption({ label: "AirPods Pro 3 SE / V5.5 / Pro 2 V4.2 Bluetrum · 中科蓝讯" });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await dialog.getByRole("button", { name: "查看" }).click();
+    await dialog.getByText(/^Chromium|^Chrome/).filter({ hasText: "、" }).waitFor();
+    await dialog.getByRole("button", { name: "发送" }).click();
+    await dialog.getByText(SENT.id).waitFor();
+    expect(seen.sent[0]).toContain('"saidModel":"AirPods Pro 3 SE / V5.5 / Pro 2 V4.2 Bluetrum"');
+    await close();
+  });
+
   it("sends a report and then shows what became of it", async () => {
     const answers: Answers = {
       send: [201, SENT],
@@ -144,6 +159,13 @@ describe("report a problem", () => {
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(SENT.id).waitFor();
     expect(seen.sent[0]).toContain("The left earbud is much quieter.");
+    // The focus goes to the button, and with it a screen reader hears that it worked.
+    const copy = dialog.getByRole("button", { name: "Copy the ID" });
+    await eventually(() => hasFocus(copy)).toBe(true);
+    const said = await copy.evaluate((el) =>
+      el.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent).join(" "),
+    );
+    expect(said).toMatch(/^Report sent Thank you/);
     await dialog.getByRole("button", { name: "Done" }).click();
 
     // Something else is half written meanwhile. It must not end up in the answer.

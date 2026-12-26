@@ -8,7 +8,7 @@ import {
   notThisHrPair,
   restoreHrOtaRecovery,
   saveHrOtaRecovery,
-} from "./hrFota";
+} from "./hrRecovery";
 import { hasUpdateRecords, keepUpdateRecords } from "./updateRecords";
 
 const KEY = "airreps.hrOtaRecovery.v2";

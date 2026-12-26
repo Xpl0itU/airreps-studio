@@ -129,7 +129,7 @@ export function ConnectFailureNotice({ duringUpdate }: { duringUpdate?: boolean 
     return afterArrival(() => bringIntoView(anchor.current));
   }, [connectFailure]);
   return connectFailure ? (
-    <div ref={anchor} tabIndex={-1} className="scroll-mt-24 scroll-mb-6 outline-none">
+    <div ref={anchor} tabIndex={-1} className="scroll-mt-5 scroll-mb-6 outline-none">
       <ConnectFailureView connectFailure={connectFailure} duringUpdate={duringUpdate} />
     </div>
   ) : null;

@@ -94,7 +94,8 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.nothingToDo": "耳机已经是这样设置的。",
   "setups.nothingHere": "这副耳机没有这些设置。",
   "setups.apply": "应用",
-  "setups.applyHint": "在你点按“应用”之前，不会写入任何内容。在耳机断开连接之前都可以撤销。",
+  "setups.applyHint": "在你点按“应用”之前，不会写入任何内容。",
+  "setups.applyUndo": "在耳机断开连接之前都可以撤销。",
   "setups.arrow": "更改前：{from}。更改后：{to}。",
 
   // 分享的情景
@@ -110,7 +111,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.errBroken": "链接不完整，或在传递中被改动。请重新索取链接，并完整复制。",
   "setups.errNoLink": "这不是情景链接。请完整复制收到的链接，然后粘贴到这里。",
   "setups.errSound": "这个链接是声音，不是情景设置。请在“声音”里打开。",
-  "setups.errNewer": "这个情景来自更新版本的 Studio。请重新加载本页，然后再次打开链接。",
+  "setups.errNewer": "这个情景来自较新版本的 Studio。请重新加载本页，然后再次打开链接。",
 
   // 写入时与写入后
   "setups.busy": "正在更改设置",

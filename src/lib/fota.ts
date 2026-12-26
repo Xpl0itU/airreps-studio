@@ -780,11 +780,9 @@ async function installAndWait(
     refused: (status: number) => FlashError;
     /** A frame that announces the restart, besides the link closing. */
     restarting?: (f: RaceFrame) => boolean;
-    /** Count the seconds on screen with every frame that arrives. */
-    reportWait?: boolean;
   },
 ): Promise<InstallResult> {
-  const { cmd, frame, onProgress, accepted, refused, restarting, reportWait } = options;
+  const { cmd, frame, onProgress, accepted, refused, restarting } = options;
   onProgress({ stage: "committing", percent: 99, ...say(`flash.installing.${target}`) });
   if (!race.transport.connected) throw new FlashError("flash.commit.notSent");
   const result = await new Promise<InstallResult>((resolve, reject) => {
@@ -801,7 +799,6 @@ async function installAndWait(
     const fail = (e: FlashError) => settle(() => reject(e));
     const restarted = () =>
       settle(() => resolve({ outcome: acknowledged ? "acknowledged" : "link-closed" }));
-    const started = Date.now();
     const timer = setTimeout(
       () =>
         fail(
@@ -824,16 +821,6 @@ async function installAndWait(
       }
       if (restarting?.(f)) {
         restarted();
-        return;
-      }
-      if (reportWait) {
-        onProgress({
-          stage: "committing",
-          percent: 99,
-          ...say("flash.installingFor", {
-            seconds: Math.round((Date.now() - started) / 1000),
-          }),
-        });
       }
     });
     race.sendRaw(frame).then(
@@ -1873,7 +1860,6 @@ export async function flashTwsFota(
         ),
       // RACE 0x0900: the earbuds handed the link over, which they do before they restart.
       restarting: (f) => f.cmd === 0x0900 && f.type === RACE_TYPE_REQUEST,
-      reportWait: true,
     });
   };
 

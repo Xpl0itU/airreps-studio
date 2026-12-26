@@ -31,17 +31,16 @@ import { fitsPair } from "./compatible";
 import { fetchWithProgress } from "./download";
 import type { Confirmation, FlashCheck, Flasher, Loading } from "./flasher";
 import { forgetTuning, keepTuning, keptTuning } from "./earbudTuning";
+import { keptFile } from "./keptFile";
 import { beginRun, currentRun, STEP, type RunProgress, type Step, type WhichEarbud } from "./run";
 import { runDevice } from "./runDevice";
 import {
-  askedEarbud,
-  findNote,
   forgetAsked,
   isOtherPair,
-  maybeCutOff,
   nextEarbud,
   NOTHING,
   pairId,
+  pairStatus,
   rememberAsked,
   replaceNote,
   stateFor,
@@ -49,6 +48,7 @@ import {
   whenWritten,
   whileWriting,
   type PairState,
+  type PairStatus,
   type Side,
 } from "./secondEarbud";
 import { useMakerServer } from "./useMakerServer";
@@ -82,6 +82,8 @@ const CAN_BE: Record<WhichEarbud, WhichEarbud[]> = {
   one: ["left", "right", "both", "one"],
 };
 
+const NO_PAIR: PairStatus = { found: null, warned: null, asked: null, waits: false, cutOff: null, onlyAsked: false };
+
 const huilianProgress = (p: HuilianOtaProgress): RunProgress => ({
   step: STEP_OF[p.stage],
   percent: p.percent,
@@ -90,12 +92,14 @@ const huilianProgress = (p: HuilianOtaProgress): RunProgress => ({
   report: p,
 });
 
+const { choice, set: setLoaded, use: useLoaded } = keptFile<UpPackage | null>(null);
+
 /** Everything the Huilian update needs: the file, the live checks, the gates and the run. */
 export function useHuilianFlasher() {
   const { session, fotaLock, setFotaLock, expectRestart, patchHlInfo } = useSession();
   const { t } = useI18n();
   const huilian = session?.chipset === "huilian" ? session : null;
-  const [loaded, setLoaded] = useState<UpPackage | null>(null);
+  const loaded = useLoaded();
   const [loading, setLoading] = useState<Loading | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [ack, setAck] = useState(false);
@@ -110,8 +114,6 @@ export function useHuilianFlasher() {
   const [again, setAgain] = useState(false);
   /** This earbud answered on this connection, and no copy of its tuning is known to be its own. */
   const [noCopyOf, setNoCopyOf] = useState<WhichEarbud | null>(null);
-  /** Goes up with every choice, so a slow download never replaces a newer one. */
-  const choice = useRef(0);
   const notes = useNotes();
   const pkg = loaded?.pkg ?? null;
   const catalogEntry = loaded?.entry ?? null;
@@ -287,19 +289,14 @@ export function useHuilianFlasher() {
     preflight && (preflight.leftCharging || preflight.rightCharging),
   );
   const pair = huilian ? pairId(huilian) : null;
-  const found = pair && findNote(notes, pair);
   const inOtaMode = preflight?.inOtaMode ?? null;
-  const asked = pair && askedEarbud(pair);
-  const warned = pair && maybeCutOff(notes, pair, found);
+  const { found, asked, warned, waits, cutOff, onlyAsked } = pair ? pairStatus(notes, pair, inOtaMode) : NO_PAIR;
   const known: HuilianBefore = {
     halfWritten: earbudOf(warned),
     // A note without an address does not speak louder than an earbud that says it is whole.
     sure: Boolean(found?.note.cutOff) && (found?.match === "same" || (found?.match === "likely" && inOtaMode === null)),
     onlyAsked: earbudOf(asked),
   };
-  const waits = huilianWaits(known, inOtaMode);
-  /** Half-written: Studio noted which one, or the one that is connected says so. */
-  const cutOff: WhichEarbud | null = warned ?? (waits ? "one" : null);
   const finishes = huilianFinishes(known, inOtaMode);
   const minBattery = finishes ? HUILIAN_FINISH_BATTERY_PERCENT : HUILIAN_MIN_BATTERY_PERCENT;
   const batteryOk =
@@ -666,8 +663,8 @@ export function useHuilianFlasher() {
     versionsDiffer: Boolean(preflight?.versionMismatch),
     halfDone: found?.note ?? null,
     cutOff,
-    /** It waits for an update for no other reason than that Studio told it to. */
-    onlyAsked: inOtaMode === true && !waits && !cutOff,
+    onlyAsked,
+    inOtaMode,
     tuningLost,
     /** The earbuds said in what state they are. Until then nothing is offered that depends on it. */
     answered: preflight !== null,

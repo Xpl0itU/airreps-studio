@@ -52,6 +52,16 @@ async function eachControlsPage(page: Page, look: (name: string) => Promise<void
 const sections = (page: Page) => page.locator("[role=tab], .mobile-tabbar button").filter({ visible: true });
 const section = (page: Page, name: "Home" | "Controls") => sections(page).filter({ hasText: name });
 
+it("shows Home from the top after connecting, also in a low window", async () => {
+  const { page, close } = await openStudio({ demo: "tb", width: 844, height: 390 });
+  await page.locator("main .stage").waitFor();
+  await page.locator(".studio-start").waitFor({ state: "detached" });
+  await atRest(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(50);
+  await close();
+});
+
 describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   describe.each([
     [320, 700, ["en-US", "zh-CN"]],
@@ -276,6 +286,24 @@ describe("Home and Controls", () => {
     await page.waitForTimeout(1500);
     expect(await page.getByRole("alert").count()).toBe(0);
     expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("say how much a search found, once the typing stops", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls", width: 1440, height: 900 });
+    const search = page.getByRole("textbox", { name: "Find a setting" });
+    const told = () => page.locator("[role=search] [role=status]").innerText();
+    expect(await told()).toBe("");
+    await search.fill("siri");
+    await expect.poll(told).toBe("Results: 3");
+    await search.fill("sirr");
+    await expect.poll(told).toMatch(/^Nothing found/);
+    expect(await page.locator("[role=status]", { hasText: "Nothing found" }).count()).toBe(1);
+    // What was heard last has to be true again.
+    await search.press("Backspace");
+    await expect.poll(told).toBe("Results: 3");
+    await search.fill("");
+    await expect.poll(told).toBe("");
     await close();
   });
 

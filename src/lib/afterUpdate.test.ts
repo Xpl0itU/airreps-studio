@@ -4,7 +4,7 @@ import type { HrSession, YfySession } from "../session";
 import { installUpdate, lookAfterUpdate } from "./afterUpdate";
 import { FlashError } from "./flashText";
 import type { InstallResult } from "./fota";
-import { loadHrOtaRecovery } from "./hrFota";
+import { loadHrOtaRecovery } from "./hrRecovery";
 import { loadIdentity } from "./identityGuard";
 import { buildSavePeqCoefPayload, createDefaultBands } from "./peq";
 import { hasResetSettings, loadPreFlashSettings, settingsResetReport } from "./postFlashSettings";

@@ -170,6 +170,21 @@ describe("an update of Bluetrum earbuds that stops", () => {
   });
 });
 
+describe("a Bluetrum earbud that went missing after the checks", () => {
+  it("shows once they are asked again, and so does its return", async () => {
+    const earbuds = await connect();
+    const ask = async (both: boolean) => {
+      earbuds.twsConnected = both;
+      await hook.during(() => hook.now!.flasher.recheck!());
+      await settle();
+      return hook.now!.flasher.checks.find((c) => c.id === "buds")?.state;
+    };
+    expect(await ask(true)).toBe("ok");
+    expect(await ask(false)).toBe("failed");
+    expect(await ask(true)).toBe("ok");
+  });
+});
+
 describe("Bluetrum earbuds that are back after an update", () => {
   it("are asked for their version once, and only then", async () => {
     expect(await install(new Earbuds())).toMatchObject({ phase: "restarting", before: formatBluetrumVersion(OLD) });

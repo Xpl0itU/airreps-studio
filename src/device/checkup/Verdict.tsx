@@ -137,7 +137,7 @@ export function Verdict({
         <h2
           ref={heading}
           tabIndex={-1}
-          className="mt-1 scroll-mt-48 text-[22px] leading-tight font-semibold tracking-[-0.03em] !outline-none"
+          className="mt-1 scroll-mt-29 text-[22px] leading-tight font-semibold tracking-[-0.03em] !outline-none"
         >
           {fixed ? t("check.fixedTitle") : words.title}
         </h2>
