@@ -91,6 +91,18 @@ def main():
         rec = pop[addr_s]
         prior = rec["prior"]
         t0 = time.time()
+        if prior is None:
+            entry = {"address": addr_s, "size": rec["size"],
+                     "census_row": rec.get("census_row", True),
+                     "origin": rec.get("origin"),
+                     "verdict": "no-candidate",
+                     "fail_detail": "no prior candidate from any source "
+                                    "(origin payload, GX probe, dp/)"}
+            entry["secs"] = 0.0
+            done[addr_s] = entry
+            out_path.write_text(json.dumps(done, indent=1))
+            print(f"[{n}/{len(todo)}] {addr_s} no-candidate", flush=True)
+            continue
         try:
             res = gi_formed.adjudicate_sized(
                 addr_s, prior, img, MD, rec["size"])
