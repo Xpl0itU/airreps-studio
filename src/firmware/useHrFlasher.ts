@@ -7,12 +7,12 @@ import {
   type FotaPackageInfo,
 } from "../lib/fota";
 import { installUpdate } from "../lib/afterUpdate";
+import { getBullSuperOtaLookup } from "../lib/bullSuper";
 import {
   assessHrBoard,
   buildDemoHrFotaPackage,
   checkHrFotaCompatibility,
   flashHrTwsFota,
-  getBullSuperOtaLookup,
   hrConsentKey,
   hrForeignImagesFromCatalog,
   hrKnownImagesFromCatalog,

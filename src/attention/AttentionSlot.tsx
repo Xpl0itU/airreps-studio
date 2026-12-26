@@ -4,6 +4,7 @@ import { dismissAppleModeHint } from "../appleModeHintStore";
 import { PostFlashRestore } from "../components/PostFlashRestore";
 import { Button, type IconType } from "../components/ui";
 import { useKeepFocus } from "../controls/keepFocus";
+import { HrRestoreNotice } from "../firmware/HrRestoreNotice";
 import { useFlashRun } from "../firmware/run";
 import { longDate } from "../firmware/dates";
 import { MAY_NOT_START, noteText, pausedUpdateText } from "../firmware/pausedUpdate";
@@ -135,7 +136,7 @@ function Item({ id, facts, putAway }: { id: AttentionId; facts: Omit<AttentionFa
         />
       );
     case "settingsReset":
-      return <PostFlashRestore />;
+      return session?.chipset === "hr" ? <HrRestoreNotice /> : <PostFlashRestore />;
     case "earbudMissing":
       return (
         <Notice

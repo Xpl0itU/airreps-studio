@@ -2,11 +2,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { describeSession } from "../deviceView";
 import { I18nProvider } from "../i18n";
-import type { Session, YfySession } from "../session";
+import type { HrSession, Session, YfySession } from "../session";
 import { controlItems } from "../controls/useControlItems";
 import { lacksPopup, runInstalledCheck } from "../firmware/installedCheck";
 import type { FirmwareVerificationResult } from "../lib/yfy";
-import { fakeStudio, huilianDemo, tigerBuilderDemo } from "../testing/demo";
+import { loadHrOtaRecovery, notThisHrPair, saveHrOtaRecovery } from "../lib/hrRecovery";
+import { fakeStudio, hrDemo, huilianDemo, tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
 import { fakeStorage } from "../testing/soundSessions";
 import { hideNote, pairId, parseNotes, type HalfDone, type Unfinished } from "../firmware/secondEarbud";
@@ -219,6 +220,47 @@ describe("the notice on Home", () => {
       expect(render()).toBe("");
       // Studio still knows it: such an earbud must not be sent into the case.
       expect(parseNotes(window.localStorage.getItem(START))).toEqual([note]);
+    });
+  });
+
+  describe("about what an update reset on HR earbuds", () => {
+    let lastId = 7000;
+    /** The same pair on a new connection, with what it reports by then. */
+    const connect = async (info: Partial<HrSession["info"]> = {}) => {
+      const { session } = await hrDemo();
+      const pair = { bluetoothName: "Night pods", serial: "TESTCASE000A", serialLeft: "TESTLEFT000A", serialRight: "TESTRGHT000A" };
+      const next: HrSession = { ...session, id: ++lastId, kind: "webserial", info: { ...session.info, ...pair, ...info } };
+      studio.session = next;
+      return next;
+    };
+    beforeEach(() => {
+      const kept = fakeStorage(vi.stubGlobal);
+      vi.stubGlobal("localStorage", { ...window.localStorage, removeItem: (key: string) => void kept.delete(key) });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("offers to put it back", async () => {
+      saveHrOtaRecovery(await connect());
+      expect(render(), "still the connection of the update").toBe("");
+      await connect({ bluetoothName: "AirPods Pro" });
+      const html = render();
+      expect(html).toContain(MESSAGES.en["postFlashRestore.title"]);
+      expect(html).toContain("Night pods");
+      expect(html).toContain(MESSAGES.en["postFlashRestore.restoreBtn"]);
+    });
+
+    it("asks first when it may be another pair, and not again after a no", async () => {
+      saveHrOtaRecovery(await connect());
+      const other = await connect({ bluetoothName: "AirPods Pro", serial: "FACTORY00001", serialLeft: "", serialRight: "" });
+      expect(render()).toContain(MESSAGES.en["flash.whose.name"].replace("{name}", "Night pods"));
+      expect(render()).not.toContain(MESSAGES.en["postFlashRestore.restoreBtn"]);
+      notThisHrPair(other, loadHrOtaRecovery(other)!.snapshot);
+      expect(render()).toBe("");
+    });
+
+    it("says nothing without an update before", async () => {
+      await connect();
+      expect(render()).toBe("");
     });
   });
 

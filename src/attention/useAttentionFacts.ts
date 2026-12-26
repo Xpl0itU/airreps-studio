@@ -4,6 +4,7 @@ import { describeSession } from "../deviceView";
 import { lacksPopup, useInstalledCheck } from "../firmware/installedCheck";
 import { useFlashRun } from "../firmware/run";
 import { useUnfinished } from "../firmware/secondEarbud";
+import { useHrRestore } from "../firmware/useHrRestore";
 import { useSettingsOffer } from "../firmware/useSettingsOffer";
 import { useNewsForPair } from "../help/useNewsForPair";
 import type { HuilianExtraInfo } from "../lib/huilian";
@@ -37,14 +38,16 @@ export function useAttentionFacts(): Omit<AttentionFacts, "putAway"> {
   const huilian = useHuilianStatus();
   const unfinished = useUnfinished(session, huilian?.inOtaMode ?? null);
   const run = useFlashRun();
+  const settingsOffer = useSettingsOffer();
+  const hrOffer = useHrRestore();
   return {
     session,
     view: session && describeSession(session),
     huilian,
     // An update that was put aside says all of it itself.
     unfinished: run ? NOTHING_UNFINISHED : unfinished,
-    // The same question `PostFlashRestore` asks, so this place is never taken by an empty note.
-    settingsReset: useSettingsOffer() !== null,
+    // The same questions the two notices ask, so this place is never taken by an empty one.
+    settingsReset: settingsOffer !== null || hrOffer !== null,
     updateWaits: run?.open === false,
     appleModeDismissed: useAppleModeHintDismissed(),
     lacksPopup: lacksPopup(session, useInstalledCheck(session)),

@@ -6,7 +6,7 @@ import {
   notThisHrPair,
   restoreHrOtaRecovery,
   type HrOtaRecoverySnapshot,
-} from "../lib/hrFota";
+} from "../lib/hrRecovery";
 import { announceSettingsOffer, SETTINGS_OFFER_CHANGED } from "../lib/postFlashSettings";
 import { textOf } from "../lib/say";
 import type { RestoreItem } from "../lib/settingsBackup";

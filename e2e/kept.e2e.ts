@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page } from "playwright-core";
 import { stableDeviceKeyFrom } from "../src/lib/deviceKey";
 import { DemoTransport } from "../src/lib/demo/airoha";
+import { HrDemoTransport } from "../src/lib/demo/hr";
 import { createDefaultBands } from "../src/lib/peq";
 import { emptyThresholds, tuningStorageKey, type StoredTuning } from "../src/lib/personalTuning";
 import { encodeSetup } from "../src/setups/code";
@@ -96,11 +97,12 @@ const state = (page: Page) => page.getByRole("region", { name: "Your curve" }).g
 const says = (page: Page, text: string) => expect.poll(() => state(page).textContent()).toBe(text);
 
 /**
- * Options for simulated TigerBuilder earbuds that Studio takes for real ones. They run out here,
- * so every tab of the browser is connected to the same pair.
+ * Options for simulated earbuds that Studio takes for real ones, TigerBuilder ones if nothing else
+ * is asked for. They run out here, so every tab of the browser is connected to the same pair.
  */
-function realPair() {
-  const buds = new DemoTransport("865.10-ultra");
+function realPair<T extends DemoTransport | HrDemoTransport = DemoTransport>(
+  buds = new DemoTransport("865.10-ultra") as T,
+) {
   let turn = Promise.resolve<number[][]>([]);
   const answer = (bytes: number[]) =>
     (turn = turn.then(async () => {
@@ -145,6 +147,36 @@ async function renameSlot1(page: Page, from: string, to: string): Promise<void> 
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: `Play slot 1: ${to}` }).waitFor();
 }
+
+describe("HR earbuds after an update that reset them", () => {
+  it("get their name back from Home, or from the page of the name", async () => {
+    const before = { btName: "Night pods", serial: "TESTCASE000A", serialLeft: "", serialRight: "", iconId: null, eqEnable: null };
+    const { buds, options } = realPair(new HrDemoTransport());
+    const record = { savedAt: Date.now() - 1000, deviceType: "03E_HR_V53_1_1", before };
+    const { page, errors, close } = await openStudio({
+      ...options,
+      width: 390,
+      height: 844,
+      // Also what Studio knows from the last visit: it asks for this kind of earbuds first.
+      storage: { "airreps.chipset": "hr", "airreps.hrOtaRecovery.v2": JSON.stringify([record]) },
+    });
+    await fake.set(page, { listMs: 0 });
+    await page.getByRole("button", { name: /^Connect (earbuds|again)$/ }).first().click();
+    // Nothing but the owner can tell that these are the ones.
+    await page.locator("[data-same-pair]").getByText(/Night pods/).waitFor({ timeout: 40_000 });
+    await page.getByRole("button", { name: "Yes, the same earbuds" }).click();
+    const restore = page.getByRole("button", { name: "Restore your settings" });
+    await restore.waitFor();
+    await page.locator(".mobile-tabbar").getByText("Device", { exact: true }).click();
+    await page.locator("#device-name").click();
+    await restore.click();
+    await page.locator("main").getByText("Night pods", { exact: true }).waitFor();
+    expect(await restore.count()).toBe(0);
+    expect(buds.state.ca).toBe("Night pods");
+    expect(errors).toEqual([]);
+    await close();
+  }, 120_000);
+});
 
 describe("one pair in two tabs", () => {
   it("plays what the owner sends, and nothing because of a change in the other tab", async () => {

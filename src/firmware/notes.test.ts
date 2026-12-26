@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stableDeviceKey } from "../lib/deviceKey";
-import type { HrOtaRecoverySnapshot } from "../lib/hrFota";
+import type { HrOtaRecoverySnapshot } from "../lib/hrRecovery";
 import { SETTINGS_BACKUP_FORMAT, backupSettingsFromCurrent, type SettingsBackupSnapshot } from "../lib/settingsBackup";
 import { parseYfyCheckDevice, parseYfySettings, type YfySettings } from "../lib/yfy";
 import type { Session } from "../session";
