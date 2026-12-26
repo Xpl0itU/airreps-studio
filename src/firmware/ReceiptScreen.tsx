@@ -57,7 +57,7 @@ function Mark({ tone }: { tone: keyof typeof TONE }) {
 function Row({ label, sub, children }: { label: string; sub?: string; children: ReactNode }) {
   return (
     <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
-      <dt className="min-w-0 text-[14px] text-ink">
+      <dt className="text-[14px] text-ink">
         {label}
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{sub}</span>}
       </dt>

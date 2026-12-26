@@ -75,7 +75,7 @@ export const IT: Dictionary = {
     "Fai tornare il popup dell’iPhone, regola il suono, cambia cosa fanno le pressioni e aggiorna le tue repliche di AirPods.",
   "connect.connectEarbuds": "Connetti auricolari",
   "connect.browseFirmware": "Sfoglia firmware",
-  "connect.readyInBrowser": "Funziona già in questo browser. Non devi installare nulla.",
+  "connect.readyInBrowser": "Funziona in questo browser. Niente da installare.",
   "connect.readyInBleBrowser":
     "Qui possono connettersi gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
   "connect.unsupportedBrowser":
@@ -533,7 +533,7 @@ export const IT: Dictionary = {
   "extras.hearingEarB": "Auricolare secondario",
   "dsp.gainTitle": "Regolazione fine",
   "dsp.gainDesc":
-    "Rende l’ANC e la Trasparenza un po’ più forti o più deboli. Se senti un fruscio, abbassa “Trasparenza” di 2-4 dB.",
+    "Rafforza o attenua un po’ l’ANC e la Trasparenza. Se senti un fruscio, abbassa “Trasparenza” di 2-4 dB.",
   "dsp.transGain": "Trasparenza",
   "dsp.ancGain": "ANC",
   "dsp.gainFailed": "La regolazione fine non è stata salvata",
@@ -1328,7 +1328,7 @@ export const IT: Dictionary = {
   "header.disconnect": "Disconnetti",
   "header.leaveDemo": "Esci dalla demo",
   "bar.eq": "Qui puoi comunque provare i suoni.",
-  "bar.firmware": "Puoi guardare. Connetti gli auricolari per vedere cosa è adatto.",
+  "bar.firmware": "Puoi dare un’occhiata. Connetti gli auricolari per vedere cosa è adatto.",
   "bar.lab": "Connetti gli auricolari per usare il Laboratorio.",
   "home.battery.title": "Batteria",
   "home.battery.main": "Auricolare principale",
@@ -3355,7 +3355,7 @@ export const IT: Dictionary = {
   "help.questions": "Le domande più frequenti",
   "help.copyAnswer": "Copia il link a questa risposta",
   "help.reportSub": "Se qui non trovi una soluzione",
-  "help.check.title": "I miei auricolari funzioneranno con iOS 26 e 27?",
+  "help.check.title": "I miei auricolari funzioneranno con iOS 26 e 27?",
   "help.check.sub": "Scegli il tuo modello e ottieni una risposta",
   "help.check.intro":
     "Gli iPhone più recenti rifiutano l’abbinamento con alcuni AirReps. Cerca il tuo modello per vedere se il problema è noto e cosa aiuta.",
@@ -3407,7 +3407,7 @@ export const IT: Dictionary = {
     "Gli iPhone più recenti rifiutano alcune repliche delle AirPods Max, alcuni auricolari HR e un tipo di AirPods Pro 2 V5.2 TB. Per gli auricolari di questo produttore Studio non conosce casi confermati. Non è però una garanzia per ogni paio, né per il prossimo aggiornamento di iOS.",
   "help.ios.startFresh": "Se l’abbinamento non riesce, ricomincia da capo",
   "help.ios.stillNot": "Non si abbinano ancora? Segnalalo",
-  "help.ios.noPopup": "Si abbinano, ma il popup non compare?",
+  "help.ios.noPopup": "Si abbinano, ma niente popup?",
   "help.ios.dependsMax":
     "Le repliche delle AirPods Max hanno schede interne diverse, e il numero permette di distinguerle. Scegli il tuo, o digitalo.",
   "help.ios.dependsHr":

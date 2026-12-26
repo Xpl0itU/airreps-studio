@@ -242,8 +242,8 @@
 }
 @media (max-width: 359.98px) {
   .report-cat {
-    gap: 8px;
-    padding-inline: 8px;
+    gap: 6px;
+    padding-inline: 7px;
   }
 }
 .report-cat:has(input:checked) {
