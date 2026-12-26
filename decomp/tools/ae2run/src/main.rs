@@ -240,7 +240,18 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         lo: None,
         call_model: job.get("call_model").and_then(parse_call_model),
         env_advance: None,
-        callees: Vec::new(),
+        // Task HE: the pair job honours the same "callees"
+        // declaration as the semantic job — out-of-span
+        // direct call targets of the original are abstracted
+        // on BOTH sides (before HE they were abstracted only
+        // for the original, so a target falling inside a
+        // longer candidate blob executed the candidate's own
+        // bytes there: the 0x081ca76c shape).
+        callees: job
+            .get("callees")
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default(),
         pokes: parse_pokes(job.get("pokes")),
         sp_shift: 0,
         entry_apsr: job
@@ -248,7 +259,13 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
             .and_then(|v| v.as_u64())
             .map(|x| x as u32),
         observe_s0: false,
-        entry_regs_addr: None,
+        // Task HE: likewise the entry-register page (the
+        // ENTRY_REGS / entry-LR model), previously dropped
+        // by the pair job.
+        entry_regs_addr: job
+            .get("entry_regs_addr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
         it_arms: HashSet::new(),
     };
     let mut o_opts = base.clone();

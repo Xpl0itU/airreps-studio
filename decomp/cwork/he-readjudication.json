@@ -1,0 +1,394 @@
+{
+ "0x081ca76c": {
+  "verdict": "FAIL",
+  "comparable": 28,
+  "blocks_covered": 10,
+  "blocks_total": 12,
+  "fail_detail": "case arg3=0x0: r0 differs",
+  "size": 348
+ },
+ "0x08301ef8": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 165,
+  "fail_detail": "candidate did not return at cap 300000 where the original completed (32 case(s); first: case all-zero: did not return (instruction cap or wild branch))",
+  "size": 2250
+ },
+ "0x0834a300": {
+  "verdict": "coverage-partial",
+  "comparable": 320,
+  "blocks_covered": 81,
+  "blocks_total": 105,
+  "fail_detail": null,
+  "size": 1664
+ },
+ "0x08228f7c": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 38
+ },
+ "0x082aeb40": {
+  "verdict": "C-semantic",
+  "comparable": 80,
+  "blocks_covered": 9,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 50
+ },
+ "0x082f7820": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 38
+ },
+ "0x08339818": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 10,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 62
+ },
+ "0x0833f2ac": {
+  "verdict": "C-semantic",
+  "comparable": 45,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 96
+ },
+ "0x081d2aa8": {
+  "verdict": "coverage-partial",
+  "comparable": 117,
+  "blocks_covered": 17,
+  "blocks_total": 20,
+  "fail_detail": null,
+  "size": 808
+ },
+ "0x082282b4": {
+  "verdict": "coverage-partial",
+  "comparable": 97,
+  "blocks_covered": 34,
+  "blocks_total": 67,
+  "fail_detail": null,
+  "size": 866
+ },
+ "0x081d9bac": {
+  "verdict": "C-semantic",
+  "comparable": 41,
+  "blocks_covered": 12,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 86
+ },
+ "0x082498e4": {
+  "verdict": "coverage-partial",
+  "comparable": 149,
+  "blocks_covered": 17,
+  "blocks_total": 52,
+  "fail_detail": null,
+  "size": 518
+ },
+ "0x0824f324": {
+  "verdict": "coverage-partial",
+  "comparable": 53,
+  "blocks_covered": 17,
+  "blocks_total": 27,
+  "fail_detail": null,
+  "size": 318
+ },
+ "0x0828b604": {
+  "verdict": "C-semantic",
+  "comparable": 88,
+  "blocks_covered": 11,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 160
+ },
+ "0x0828bcd6": {
+  "verdict": "C-semantic",
+  "comparable": 64,
+  "blocks_covered": 16,
+  "blocks_total": 16,
+  "fail_detail": null,
+  "size": 100
+ },
+ "0x0828f0e4": {
+  "verdict": "coverage-partial",
+  "comparable": 51,
+  "blocks_covered": 16,
+  "blocks_total": 17,
+  "fail_detail": null,
+  "size": 98
+ },
+ "0x082a297c": {
+  "verdict": "coverage-partial",
+  "comparable": 46,
+  "blocks_covered": 30,
+  "blocks_total": 34,
+  "fail_detail": null,
+  "size": 338
+ },
+ "0x082beafc": {
+  "verdict": "coverage-partial",
+  "comparable": 70,
+  "blocks_covered": 23,
+  "blocks_total": 25,
+  "fail_detail": null,
+  "size": 278
+ },
+ "0x082d60e8": {
+  "verdict": "coverage-partial",
+  "comparable": 86,
+  "blocks_covered": 22,
+  "blocks_total": 32,
+  "fail_detail": null,
+  "size": 820
+ },
+ "0x082d7d80": {
+  "verdict": "coverage-partial",
+  "comparable": 251,
+  "blocks_covered": 67,
+  "blocks_total": 118,
+  "fail_detail": null,
+  "size": 2066
+ },
+ "0x0834451c": {
+  "verdict": "coverage-partial",
+  "comparable": 57,
+  "blocks_covered": 12,
+  "blocks_total": 13,
+  "fail_detail": null,
+  "size": 172
+ },
+ "0x08357338": {
+  "verdict": "coverage-partial",
+  "comparable": 128,
+  "blocks_covered": 28,
+  "blocks_total": 60,
+  "fail_detail": null,
+  "size": 1428
+ },
+ "0x0835d598": {
+  "verdict": "coverage-partial",
+  "comparable": 118,
+  "blocks_covered": 47,
+  "blocks_total": 68,
+  "fail_detail": null,
+  "size": 1360
+ },
+ "0x0825ceec": {
+  "verdict": "FAIL",
+  "comparable": 102,
+  "blocks_covered": 13,
+  "blocks_total": 18,
+  "fail_detail": "case arg0=0x0: r0 differs",
+  "size": 264
+ },
+ "0x082cbe78": {
+  "verdict": "FAIL",
+  "comparable": 1,
+  "blocks_covered": 3,
+  "blocks_total": 34,
+  "fail_detail": "case all-one: memory writes differ (['page_2a000000'])",
+  "size": 382
+ },
+ "0x082d4fac": {
+  "verdict": "FAIL",
+  "comparable": 1,
+  "blocks_covered": 2,
+  "blocks_total": 3,
+  "fail_detail": "case all-one: r0 differs",
+  "size": 74
+ },
+ "0x08359f4c": {
+  "verdict": "FAIL",
+  "comparable": 35,
+  "blocks_covered": 3,
+  "blocks_total": 6,
+  "fail_detail": "joint steering joint@08359f98:glob0x402447c=0x5: r0 differs",
+  "size": 154
+ },
+ "0x08298b3c": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 32
+ },
+ "0x0833efe4": {
+  "verdict": "coverage-partial",
+  "comparable": 44,
+  "blocks_covered": 9,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 146
+ },
+ "0x08342dd8": {
+  "verdict": "FAIL",
+  "comparable": 1,
+  "blocks_covered": 4,
+  "blocks_total": 5,
+  "fail_detail": "case all-one: memory writes differ (['scratch'])",
+  "size": 56
+ },
+ "0x08342ea8": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 5,
+  "fail_detail": "case all-zero: memory writes differ (['scratch'])",
+  "size": 62
+ },
+ "0x083466c8": {
+  "verdict": "C-semantic",
+  "comparable": 79,
+  "blocks_covered": 9,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 118
+ },
+ "0x08346810": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 18
+ },
+ "0x0834714c": {
+  "verdict": "coverage-partial",
+  "comparable": 98,
+  "blocks_covered": 11,
+  "blocks_total": 24,
+  "fail_detail": null,
+  "size": 306
+ },
+ "0x08362458": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x0836248c": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 40
+ },
+ "0x083624bc": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 38
+ },
+ "0x0830e3d6": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 1,
+  "fail_detail": "case count8: r4 differs",
+  "size": 176
+ },
+ "0x0830f55c": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 1,
+  "fail_detail": "case all-zero: r4 differs",
+  "size": 236
+ },
+ "0x0830c414": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 1,
+  "fail_detail": "case all-zero: r4 differs",
+  "size": 108
+ },
+ "0x08313296": {
+  "verdict": "no-comparable",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 888
+ },
+ "0x081ce970": {
+  "verdict": "C-semantic",
+  "comparable": 79,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 70
+ },
+ "0x081d0f8c": {
+  "verdict": "C-semantic",
+  "comparable": 39,
+  "blocks_covered": 17,
+  "blocks_total": 17,
+  "fail_detail": null,
+  "size": 176
+ },
+ "0x081d1c48": {
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 114
+ },
+ "0x081d4768": {
+  "verdict": "C-semantic",
+  "comparable": 104,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 88
+ },
+ "0x081ca8da": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 1,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 98
+ },
+ "0x081cad98": {
+  "verdict": "FAIL",
+  "comparable": 35,
+  "blocks_covered": 5,
+  "blocks_total": 11,
+  "fail_detail": "joint steering joint@081cad9c:arg2=0x0,arg3=0x0: r0 differs",
+  "size": 160
+ },
+ "0x081cc0d4": {
+  "verdict": "coverage-partial",
+  "comparable": 79,
+  "blocks_covered": 10,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 186
+ },
+ "0x081cd214": {
+  "verdict": "coverage-partial",
+  "comparable": 86,
+  "blocks_covered": 16,
+  "blocks_total": 18,
+  "fail_detail": null,
+  "size": 218
+ }
+}

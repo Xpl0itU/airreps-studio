@@ -1,0 +1,94 @@
+{
+ "0x08298b3c": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_08298b3c__08298b3c.c",
+  "build": "gcc13@-Os",
+  "size": 32
+ },
+ "0x0833efe4": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_0833efe4__0833efe4.c",
+  "build": "gcc13@-Os",
+  "size": 146
+ },
+ "0x08342dd8": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_08342dd8__08342dd8.c",
+  "build": "gcc13@-Os",
+  "size": 56
+ },
+ "0x08342ea8": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_08342ea8__08342ea8.c",
+  "build": "gcc13@-Os",
+  "size": 62
+ },
+ "0x083466c8": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_083466c8__083466c8.c",
+  "build": "gcc13@-Os",
+  "size": 118
+ },
+ "0x08346810": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_08346810__08346810.c",
+  "build": "gcc13@-Os",
+  "size": 18
+ },
+ "0x0834714c": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_0834714c__0834714c.c",
+  "build": "gcc13@-Os",
+  "size": 306
+ },
+ "0x08362458": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_08362458__08362458.c",
+  "build": "gcc13@-Os",
+  "size": 42
+ },
+ "0x0836248c": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_0836248c__0836248c.c",
+  "build": "gcc13@-Os",
+  "size": 40
+ },
+ "0x083624bc": {
+  "kind": "lr",
+  "source": "cwork/he-gen/sim/fn_083624bc__083624bc.c",
+  "build": "gcc13@-Os",
+  "size": 38
+ },
+ "0x0830e3d6": {
+  "kind": "frag",
+  "source": "cwork/he-gen/sim/fn_0830e3d6__0830e3d6.c",
+  "build": "gcc13@-Os",
+  "size": 176
+ },
+ "0x0830f55c": {
+  "kind": "frag",
+  "source": "cwork/he-gen/sim/fn_0830f55c__0830f55c.c",
+  "build": "gcc13@-Os",
+  "size": 236
+ },
+ "0x0830c414": {
+  "kind": "frag",
+  "source": "cwork/he-gen/sim/fn_0830c414__0830c414.c",
+  "build": "gcc13@-Os",
+  "size": 108
+ },
+ "0x083115f6": {
+  "kind": "frag",
+  "error": "None"
+ },
+ "0x083127d2": {
+  "kind": "frag",
+  "error": "None"
+ },
+ "0x08313296": {
+  "kind": "frag",
+  "source": "cwork/he-gen/sim/fn_08313296__08313296.c",
+  "build": "gcc13@-Os",
+  "size": 888
+ }
+}

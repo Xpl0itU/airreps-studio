@@ -1081,6 +1081,55 @@ FRAME_RELATIVIZE = False
 ENTRY_APSR = None
 
 
+# ------------------------------------------------------------ Task HE
+# Two convicted compare-environment shapes (RESULTS-HE):
+#   CALLEES — run_case declares the original's out-of-span
+#     direct call targets to BOTH runners on every case
+#     (the std chain's Task EB model; ae2._run_vma's
+#     `callees` and the daemon pair job's "callees" field,
+#     the latter hardcoded empty before HE). Undeclared, an
+#     out-of-span target falling inside a longer candidate
+#     blob is abstracted for the original but EXECUTED (as
+#     the candidate's own bytes) for the candidate —
+#     convicted on 0x081ca76c (2,574 candidate steps inside
+#     the beyond-span region) and on the GX non-completion
+#     records 0x08301ef8 / 0x0834a300, whose "candidate
+#     non-completion" was this shape.
+#   ENTRY_LR_RECORDS — records declared for the Task FI
+#     entry-register model because the function consumes
+#     its entry LR (mov rX, lr at entry; the saved value is
+#     stored or returned later). FY declared the first 7
+#     for its own runner; the formed chain never carried
+#     the declaration, so no runner seeded the entry page
+#     and the render's lr_ read an unmapped page / 0 —
+#     0x0833f2ac, an FY record, failed in GX for exactly
+#     this. HE adds 10 trace-convicted records (original
+#     stores the sentinel entry LR; the candidate stored
+#     0). This set is the declaration's single home:
+#     run_case seeds gen_band.ENTRY_REGS for the Python
+#     reference and forwards entry_regs_addr to the pair
+#     job.
+ENTRY_LR_RECORDS = {
+    0x0824274C, 0x0833EF0C, 0x0833F2AC, 0x08346F84,
+    0x08347138, 0x083472A4, 0x08362428,
+    0x08298B3C, 0x0833EFE4, 0x08342DD8, 0x08342EA8,
+    0x083466C8, 0x08346810, 0x0834714C, 0x08362458,
+    0x0836248C, 0x083624BC}
+
+_callees_cache = {}
+
+
+def _callees_for(orig, addr):
+    """The original's out-of-span direct call targets
+    (sorted list), cached per (addr, span, bytes)."""
+    key = (addr, len(orig), hash(bytes(orig)))
+    got = _callees_cache.get(key)
+    if got is None:
+        got = sorted(_span_callsites(orig, addr))
+        _callees_cache[key] = got
+    return got
+
+
 # ------------------------------------------------------------ Task GW fix
 # M1_TRANSLATE (default True; the A/B control in
 # gw_m1_check turns it off): per-callsite ("site:") model
@@ -1202,6 +1251,13 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     if call_model and M1_TRANSLATE:
         model_cand = _translate_model(call_model, orig, cand,
                                       addr)
+    # Task HE: the callee declaration + entry-LR seeding
+    # (see the Task HE block above).
+    callees = _callees_for(orig, addr)
+    er_addr = None
+    if addr in ENTRY_LR_RECORDS:
+        gen_band.ENTRY_REGS.add(addr)
+        er_addr = gen_band.ENTRY_REGS_ADDR
     if _os.environ.get("AE2RUN_CHAIN", "1") != "0":
         sys.path.insert(0, str(DECOMP / "tools" / "gl"))
         from ae2run_formed import run_case_rs
@@ -1211,7 +1267,9 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
                                call_model=call_model,
                                entry_apsr=ENTRY_APSR,
                                frame_relativize=FRAME_RELATIVIZE,
-                               call_model_cand=model_cand)
+                               call_model_cand=model_cand,
+                               callees=callees or None,
+                               entry_regs_addr=er_addr)
         except RuntimeError as e:
             # Task GU: an oversize formed scratch image
             # (> the 64 KB modelled VMA_SCRATCH window)
@@ -1239,6 +1297,8 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
         kw["call_model"] = call_model
     if ENTRY_APSR is not None:
         kw["entry_apsr"] = ENTRY_APSR
+    if callees:
+        kw["callees"] = callees
     o, oerr, _ = ae2._run_vma(orig, addr, regs, image, case, **kw)
     if o is None:
         return "skip", oerr
@@ -1327,10 +1387,24 @@ def _link_extract(cfg, obj, symbol, addr, span, tag, base):
                 f"binding or the record's own func_ self-call")
     build = cprobe.BUILD
     script = build / f"{tag}_vma.ld"
+    # Task HE: the candidate's own read-only data sections
+    # (.rodata, .rodata.* — compiler-emitted lookup tables
+    # and literal data the render references PC-relatively)
+    # are placed immediately after the text section and
+    # extracted with it. Before HE only .text.<symbol> was
+    # extracted, so the compiled candidate read the
+    # ORIGINAL image's bytes as its table (convicted on
+    # 0x08228f7c: the deciding load's effective address sat
+    # past the extracted blob, in original-image bytes).
+    # The blob becomes text + alignment gap + rodata at
+    # exactly the linked offsets; a candidate with no
+    # rodata extracts exactly as before.
     script.write_text(
         "\n".join(assigns) + "\nSECTIONS {\n"
         f"  .text.{symbol} {base:#x} : "
         f"{{ *(.text.{symbol}) }}\n"
+        f"  .cand_rodata {base:#x} + SIZEOF(.text.{symbol}) : "
+        "{ *(.rodata) *(.rodata.*) }\n"
         "  /DISCARD/ : { *(.ARM.attributes) *(.comment) "
         "*(.note*) }\n}\n")
     elf = build / f"{tag}_vma.elf"
@@ -1344,6 +1418,27 @@ def _link_extract(cfg, obj, symbol, addr, span, tag, base):
     if not data:
         raise RuntimeError(
             f"section .text.{symbol} empty after VMA link")
+    # Append the rodata section at its linked offset.
+    import subprocess as _sp2
+    r = _sp2.run([cprobe._readelf(cfg), "-S", "-W", str(elf)],
+                 capture_output=True, text=True)
+    for line in r.stdout.splitlines():
+        m = _re.search(r"\]\s+\.cand_rodata\s+PROGBITS\s+"
+                       r"([0-9a-f]+)\s+[0-9a-f]+\s+([0-9a-f]+)",
+                       line)
+        if m and int(m.group(2), 16) > 0:
+            raddr = int(m.group(1), 16)
+            rout = build / f"{tag}_vma_ro.bin"
+            cprobe.run([cfg["objcopy"], "-O", "binary",
+                        "--only-section=.cand_rodata",
+                        str(elf), str(rout)])
+            rdata = rout.read_bytes()
+            gap = raddr - base - len(data)
+            if gap < 0:
+                raise RuntimeError(
+                    "cand_rodata overlaps text section")
+            data = data + b"\x00" * gap + rdata
+            break
     cprobe._check_vma_orphans(cfg, elf, symbol, base, data)
     return data
 
