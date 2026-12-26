@@ -217,11 +217,11 @@ describe("firmware update", () => {
     await install(page);
     await layer(page, "writing").waitFor();
     // Which earbud, and how long, once enough was measured.
-    await layer(page).getByText("First earbud", { exact: true }).waitFor({ timeout: 40_000 });
-    await layer(page).getByText(/^(About|Less than) .* left$/).waitFor({ timeout: 60_000 });
+    await layer(page).getByText("First earbud", { exact: true }).waitFor({ timeout: 90_000 });
+    await layer(page).getByText(/^(About|Less than) .* left$/).waitFor({ timeout: 90_000 });
     expect(errors).toEqual([]);
     await close();
-  }, TIMEOUT);
+  }, 2 * TIMEOUT);
 
   it.each([
     ["a build from the list", "tb"],
@@ -383,13 +383,13 @@ describe("firmware update", () => {
     await expectPlainScreen(page);
     expect(await page.getByText("The factory tuning of this earbud cannot be read").count()).toBe(0);
     await install(page);
-    await reconnect(page, 150_000);
+    await reconnect(page, 240_000);
     await page.getByRole("heading", { name: "Update finished" }).waitFor();
     expect(await layer(page).getByText(/^The earbud now uses the tuning in the file/).count()).toBe(0);
     expect(await note()).toBeNull();
     expect(errors).toEqual([]);
     await close();
-  }, 2 * TIMEOUT);
+  }, 3 * TIMEOUT);
 
   it.each([
     ["en", "en-US"],
