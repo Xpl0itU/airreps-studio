@@ -16,6 +16,7 @@ Run with the decomp-tools venv python.
 import argparse
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,6 +30,13 @@ import gen_band  # noqa: E402
 _spec = importlib.util.spec_from_file_location("ae2_probe", HERE / "ae2_probe.py")
 ae2 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ae2)
+
+sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+import ae2run_probe  # noqa: E402
+
+# Pool runs use the daemon probe's parallel ladder (Task HD);
+# the parity harness drives probe_fn_rs directly at ladder_par=1.
+os.environ.setdefault("AE2RUN_PROBE_PAR", "4")
 
 TIER_RANK = {"C-byte": 3, "C-semantic": 2, "asm": 1, "unproven": 0}
 
@@ -155,7 +163,9 @@ def main():
             continue
         best = None
         for cand in cands:
-            res, _, _ = ae2.probe_fn(cand, args.cases)
+            # Daemon probe (Task HD); ae2.probe_fn stays as ground
+            # truth and as the shim's tripwire fallback.
+            res, _, _ = ae2run_probe.probe_fn_rs(cand, args.cases)
             if best is None or TIER_RANK.get(res["tier"], 0) > TIER_RANK.get(best["tier"], 0):
                 best = res
             if best["tier"] == "C-byte":

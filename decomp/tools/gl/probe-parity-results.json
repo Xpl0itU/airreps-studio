@@ -1,0 +1,180 @@
+{
+ "records": [
+  {
+   "address": "0x0828e88e",
+   "cls": "byte",
+   "tier_py": "C-byte",
+   "ok": true,
+   "diff": null,
+   "t_py": 1.69,
+   "t_rs": 0.88
+  },
+  {
+   "address": "0x082ba8f8",
+   "cls": "byte",
+   "tier_py": "C-byte",
+   "ok": true,
+   "diff": null,
+   "t_py": 1.1,
+   "t_rs": 0.91
+  },
+  {
+   "address": "0x082d9650",
+   "cls": "byte",
+   "tier_py": "C-byte",
+   "ok": true,
+   "diff": null,
+   "t_py": 0.91,
+   "t_rs": 0.83
+  },
+  {
+   "address": "0x082eb4c8",
+   "cls": "byte",
+   "tier_py": "C-byte",
+   "ok": true,
+   "diff": null,
+   "t_py": 0.91,
+   "t_rs": 0.83
+  },
+  {
+   "address": "0x081cb500",
+   "cls": "sem",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 6.36,
+   "t_rs": 153.78
+  },
+  {
+   "address": "0x081cba16",
+   "cls": "sem",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.81,
+   "t_rs": 1.16
+  },
+  {
+   "address": "0x081ce440",
+   "cls": "sem",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.51,
+   "t_rs": 1.4
+  },
+  {
+   "address": "0x081ce970",
+   "cls": "sem",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.2,
+   "t_rs": 1.19
+  },
+  {
+   "address": "0x081cee80",
+   "cls": "sem",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 4.79,
+   "t_rs": 1.1
+  },
+  {
+   "address": "0x081cb512",
+   "cls": "partial",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.23,
+   "t_rs": 1.38
+  },
+  {
+   "address": "0x081cbca4",
+   "cls": "partial",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 4.29,
+   "t_rs": 1.31
+  },
+  {
+   "address": "0x081cc8e0",
+   "cls": "partial",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 4.93,
+   "t_rs": 1.36
+  },
+  {
+   "address": "0x081cedc8",
+   "cls": "partial",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.35,
+   "t_rs": 1.39
+  },
+  {
+   "address": "0x081d0bfc",
+   "cls": "partial",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 7.8,
+   "t_rs": 1.35
+  },
+  {
+   "address": "0x081cb26c",
+   "cls": "nocomp",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.43,
+   "t_rs": 1.17
+  },
+  {
+   "address": "0x081cb2d4",
+   "cls": "nocomp",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 4.23,
+   "t_rs": 1.48
+  },
+  {
+   "address": "0x081cb5ca",
+   "cls": "nocomp",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.36,
+   "t_rs": 1.05
+  },
+  {
+   "address": "0x081cbec0",
+   "cls": "nocomp",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.99,
+   "t_rs": 1.32
+  },
+  {
+   "address": "0x081cbee4",
+   "cls": "nocomp",
+   "tier_py": "C-semantic",
+   "ok": true,
+   "diff": null,
+   "t_py": 5.8,
+   "t_rs": 1.37
+  }
+ ],
+ "bad": 0,
+ "fallbacks": {
+  "count": 0,
+  "reasons": []
+ }
+}

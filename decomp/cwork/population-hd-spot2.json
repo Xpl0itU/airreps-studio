@@ -1,0 +1,22 @@
+{
+ "functions": [
+  {
+   "address": "0x0828e88e",
+   "symbol": "fn_0828e88e",
+   "size": 32,
+   "leaf": true,
+   "extent_class": "gap-after",
+   "confidence": "probable",
+   "has_literal_pool": false
+  },
+  {
+   "address": "0x082ba8f8",
+   "symbol": "fn_082ba8f8",
+   "size": 64,
+   "leaf": true,
+   "extent_class": "exact",
+   "confidence": "heuristic",
+   "has_literal_pool": false
+  }
+ ]
+}
