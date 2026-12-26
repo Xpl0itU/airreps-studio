@@ -100,6 +100,8 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.reduceBoost": "减少提升",
   "sound.hearingLowered": "“按我的听力调整”也一起减弱了",
   "sound.hearingLoweredBody": "现在是 {percent}%。你可以在那里更改。",
+  "sound.inexactFixed":
+    "这副耳机各频段的频率是固定的，所以这条曲线在个别位置最多可能相差 {db} dB。",
   "sound.inexact": "这副耳机只有十个滤波器，所以这条曲线在个别位置最多可能相差 {db} dB。",
   "sound.keepOwn": "以出厂声音为基础",
   "sound.keepOwnHelp": "把你的调整叠加在耳机的出厂声音（灰线）上。关闭后从零开始。",

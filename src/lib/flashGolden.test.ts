@@ -279,7 +279,7 @@ describe("frames sent by the Huilian engine", () => {
 
   it.each([
     { name: "clean", preserveLiveEq2p: false, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },
-    { name: "clean", preserveLiveEq2p: true, golden: { frames: 24, ms: 129, sha256: "600bea68df73c34d4e2d472ac121cf4f83d1490516bfbbe34ea29da8f124baca" } },
+    { name: "clean", preserveLiveEq2p: true, golden: { frames: 24, ms: 129, sha256: "7bd7d4ae2a9bc1c4caf5caf8a2892257d22acb2b9daf6b188d8ae27ded761ad0" } },
     { name: "with lost answers", preserveLiveEq2p: false, golden: { frames: 21, ms: 195, sha256: "0199822faac873b3c7a51d51be737022a7532302b6962173ebac3c2c06285326" } },
     { name: "earbud already in update mode", preserveLiveEq2p: true, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },
     { name: "earbud restarts at once", preserveLiveEq2p: false, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },

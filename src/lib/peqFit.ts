@@ -50,6 +50,8 @@ interface Problem {
   target: Vec;
   weight: Vec;
   maxGainDb: number;
+  /** Frequencies, widths and the level stay as they are. */
+  onlyGains?: boolean;
 }
 
 /** Per band ln(frequency), gain and ln(Q), so that a step in each means about the same; then the level. */
@@ -105,11 +107,23 @@ function dot(a: Vec, b: Vec, weight: Vec): number {
   return sum;
 }
 
+/**
+ * What bands that can't move pay for loud gains. Without it, neighbours that overlap end up far
+ * apart (+8 next to -5 dB) to win a tenth of a dB, and filters are never exactly as computed.
+ */
+const CALM = 4;
+const gainsOf = (p: Params) => [...p.keys()].filter((i) => i % 3 === 1);
+
+function costOf({ weight, onlyGains }: Problem, p: Params, rest: Vec): number {
+  const cost = dot(rest, rest, weight);
+  return onlyGains ? gainsOf(p).reduce((sum, i) => sum + CALM * p[i] ** 2, cost) : cost;
+}
+
 function look(problem: Problem, p: Params): Guess {
   const slopes = Array.from(p, () => vec(POINTS));
   slopes[p.length - 1].fill(1);
   const rest = restOf(problem, p, slopes);
-  return { p, rest, slopes, cost: dot(rest, rest, problem.weight) };
+  return { p, rest, slopes, cost: costOf(problem, p, rest) };
 }
 
 /** Every slope times every other, for the equations of one step. */
@@ -153,7 +167,8 @@ const downhill = ({ slopes, rest }: Guess, weight: Vec) => Float64Array.from(slo
 
 /** Improves a guess for up to `rounds` steps, or until a step gains less than `least` of the cost. */
 function polish(problem: Problem, start: Params, rounds: number, least: number): Guess {
-  const limits = Array.from(start, (_, i): [low: number, high: number, step: number] => {
+  const limits = Array.from(start, (v, i): [low: number, high: number, step: number] => {
+    if (problem.onlyGains && (i === start.length - 1 || i % 3 !== 1)) return [v, v, 0];
     if (i === start.length - 1) return [-99, 99, 99];
     if (i % 3 === 0) return [Math.log(LOW), Math.log(HIGH), 0.5];
     if (i % 3 === 1) return [-problem.maxGainDb, problem.maxGainDb, 6];
@@ -164,6 +179,12 @@ function polish(problem: Problem, start: Params, rounds: number, least: number):
   for (let round = 0; round < rounds; round++) {
     const all = products(now.slopes, problem.weight);
     const wish = downhill(now, problem.weight);
+    if (problem.onlyGains) {
+      for (const i of gainsOf(now.p)) {
+        all[i][i] += CALM;
+        wish[i] -= CALM * now.p[i];
+      }
+    }
     // What is at its limit and wants to go further stays where it is.
     const free = [...wish.keys()].filter(
       (i) => !(now.p[i] <= limits[i][0] && wish[i] < 0) && !(now.p[i] >= limits[i][1] && wish[i] > 0),
@@ -173,7 +194,7 @@ function polish(problem: Problem, start: Params, rounds: number, least: number):
       const step = stepFor(all, wish, damping, free);
       const p = now.p.map((v, i) => clamp(v + clamp(step[i], -limits[i][2], limits[i][2]), limits[i][0], limits[i][1]));
       const rest = restOf(problem, p);
-      if (dot(rest, rest, problem.weight) < now.cost) better = p;
+      if (costOf(problem, p, rest) < now.cost) better = p;
       damping = better ? Math.max(1e-7, damping / 5) : damping * 6;
     }
     if (!better) break;
@@ -240,13 +261,21 @@ function bandsAlong(target: Vec): Params {
   );
 }
 
-/** `known`: bands the curve was added up from, or is close to. */
+/**
+ * `known`: bands the curve was added up from, or is close to. `onlyGains`: the earbuds have
+ * exactly these bands, and only their gains can change.
+ */
 export function fitBands(
   curve: Curve,
   known: readonly EqBand[] = [],
-  { maxGainDb = 12, maxBands = MAX_FIT_BANDS }: { maxGainDb?: number; maxBands?: number } = {},
+  {
+    maxGainDb = 12,
+    maxBands = MAX_FIT_BANDS,
+    onlyGains = false,
+  }: { maxGainDb?: number; maxBands?: number; onlyGains?: boolean } = {},
 ): FitResult {
-  const problem: Problem = { target: Float64Array.from(curve(FREQS)), weight: WEIGHT, maxGainDb };
+  const problem: Problem = { target: Float64Array.from(curve(FREQS)), weight: WEIGHT, maxGainDb, onlyGains };
+  if (onlyGains) return resultOf(curve, evenOut(problem, polish(problem, paramsOf(known, 0), 40, 1e-3)));
   const usable = known.length > 0 && known.length <= MAX_START_BANDS;
   const strongest = [...known].sort((a, b) => Math.abs(b.gain) - Math.abs(a.gain)).slice(0, maxBands);
   let best = usable ? polish(problem, paramsOf(strongest, 0), 40, 1e-3) : null;
@@ -256,8 +285,10 @@ export function fitBands(
     all = polish(problem, all.p, 40, 1e-3);
     if (!best || worst(all) < worst(best)) best = all;
   }
-  const { p } = evenOut(problem, best);
+  return resultOf(curve, evenOut(problem, best));
+}
 
+function resultOf(curve: Curve, { p }: Guess): FitResult {
   const bands = Array.from({ length: bandsIn(p) }, (_, i): EqBand => {
     const [lnFreq, gain, lnQ] = p.subarray(i * 3);
     return { freq: Math.exp(lnFreq), gain, q: Math.exp(lnQ), type: "peaking", enabled: true };

@@ -99,6 +99,8 @@ export const SOUND_EN = {
   "sound.reduceBoost": "Reduce boost",
   "sound.hearingLowered": "“Tune to my hearing” was lowered too",
   "sound.hearingLoweredBody": "It is at {percent}% now. You can change it there.",
+  "sound.inexactFixed":
+    "The bands of these earbuds sit at fixed frequencies, so this curve can be up to {db} dB off in places.",
   "sound.inexact": "These earbuds take ten filters, so this curve can be up to {db} dB off in places.",
   "sound.keepOwn": "Build on the original sound",
   "sound.keepOwnHelp":

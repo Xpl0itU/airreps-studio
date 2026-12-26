@@ -1688,6 +1688,8 @@ export const ES: Dictionary = {
   "sound.reduceBoost": "Reducir el realce",
   "sound.hearingLowered": "“Adaptar a mi oído” también se redujo",
   "sound.hearingLoweredBody": "Ahora está al {percent}%. Puedes cambiarlo ahí.",
+  "sound.inexactFixed":
+    "Las bandas de estos auriculares tienen frecuencias fijas, así que esta curva puede desviarse hasta {db} dB en algunos puntos.",
   "sound.inexact":
     "Estos auriculares admiten diez filtros, así que esta curva puede desviarse hasta {db} dB en algunos puntos.",
   "sound.keepOwn": "Usar el sonido original como base",

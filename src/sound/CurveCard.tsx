@@ -180,7 +180,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
           </div>
         )}
         {!inBrowser && curve.errorDb > INEXACT_DB && (
-          <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.inexact", { db: curve.errorDb.toFixed(1) })}</p>
+          <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t(session?.chipset === "huilian" ? "sound.inexactFixed" : "sound.inexact", { db: curve.errorDb.toFixed(1) })}</p>
         )}
         {/* Simple only shows it while it is off, so that nobody is left there without knowing. */}
         {own && (mode === "bands" || !draft.onTop) && (

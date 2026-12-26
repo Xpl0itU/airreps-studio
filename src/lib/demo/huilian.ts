@@ -1,12 +1,12 @@
 import {
-  DEFAULT_CUSTOM_EQ_FREQS,
   HUILIAN_HEARING_TUNES,
-  buildSleqBuffer,
   crc16Ccitt,
   crc8Maxim,
   encodeHuilianHearing,
   huilianLfsrEncrypt,
 } from "../huilian";
+import { buildHuilianEq } from "../huilianEq";
+import { createDefaultBands } from "../peq";
 import type { ByteTransport } from "../race";
 
 /**
@@ -36,7 +36,7 @@ export class HuilianDemoTransport implements ByteTransport {
   otaWrittenChunks: Array<{ offset: number; data: Uint8Array }> = [];
   /** When true, mimics StarFun hardware requiring both buds in-ear (`C00A === 01`) for ANC & Spatial writes. */
   enforceBothInEar = false;
-  /** Stored SLEQ `.eq2` binary buffer in demo flash (read via `C093`/`C094`, written via `C0A4`). */
+  /** The stored `.eq2` file (read via `C093`/`C094`, written via `C0A4`). */
   customEqFlash: Uint8Array;
   private customEqUploadChunks: Uint8Array[] = [];
   private otaExpectedCrc = 0;
@@ -79,16 +79,11 @@ export class HuilianDemoTransport implements ByteTransport {
     this.state[0x17] = new Uint8Array([0x01]); // EQ supported
     this.state[0x90] = new Uint8Array([6, 0, 0, 1, 2, 6, 17, 18]); // 6 presets, current Default
     this.state[0x92] = new Uint8Array([10, 6, 0, 1, 2, 3, 221, 252]); // 10 bands, all 6 param types
-    this.customEqFlash = buildSleqBuffer({
-      preGain: 0,
-      bands: DEFAULT_CUSTOM_EQ_FREQS.map((freq) => ({
-        freq,
-        gain: 0,
-        q: 1.4,
-        enabled: true,
-        type: "peaking",
-      })),
-    });
+    this.customEqFlash = buildHuilianEq(
+      { preGain: 0, bands: createDefaultBands() },
+      { freqCount: 10, paramTypes: [0, 1, 2, 3, 221, 252], supportsPreGain: true, supportsFilterType: true },
+      null,
+    );
     this.state[0x16] = new Uint8Array([0x01]); // hearing assistance supported
     this.state[0x72] = encodeHuilianHearing({
       enable: false, aTune: HUILIAN_HEARING_TUNES["Balanced · Mid"], aGain: 0, aTone: 0, aConvBoost: false, aAmbientNr: 0.3,
@@ -192,7 +187,7 @@ export class HuilianDemoTransport implements ByteTransport {
     for (const cb of this.dataListeners) cb(out);
   }
 
-  private reply(cmdByte: number, payload: Uint8Array): void {
+  protected reply(cmdByte: number, payload: Uint8Array): void {
     const out = new Uint8Array(3 + payload.length);
     out[0] = 0xc0;
     out[1] = cmdByte;

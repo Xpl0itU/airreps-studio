@@ -56,6 +56,8 @@ import type {
   YfySettings,
 } from "./yfy";
 import type { Session } from "../session";
+import { sendable } from "../sound/curve";
+import { earbudState, readHuilianEq } from "../sound/earbudSounds";
 import { noteLive } from "../sound/send";
 
 export interface WebMcpToolAnnotations {
@@ -1492,10 +1494,13 @@ export function buildWebMcpTools(
                 );
               }
               const padded = padBandsToTen(bands);
-              await session.hl.applyCustomEqGains(padded, {
+              // Some earbuds have bands of their own, so the curve is fitted to those.
+              await readHuilianEq(session);
+              const fitted = sendable(session, earbudState(session), padded, null);
+              await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
+              await session.hl.applyCustomEqGains(fitted.bands, {
                 paramTypes: caps?.paramTypes,
               });
-              await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
               noteLive(session, padded, label);
               return okResult({
                 ok: true,

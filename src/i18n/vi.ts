@@ -1634,6 +1634,8 @@ export const VI: Dictionary = {
   "sound.reduceBoost": "Giảm mức tăng",
   "sound.hearingLowered": "“Chỉnh theo thính lực của tôi” cũng đã được giảm",
   "sound.hearingLoweredBody": "Hiện ở mức {percent}%. Bạn có thể thay đổi ở đó.",
+  "sound.inexactFixed":
+    "Các dải tần của tai nghe này có tần số cố định, nên đường cong có thể lệch tối đa {db} dB ở vài chỗ.",
   "sound.inexact":
     "Tai nghe này nhận mười bộ lọc, nên đường EQ này có thể lệch tới {db} dB ở một số chỗ.",
   "sound.keepOwn": "Dựa trên chất âm gốc",
