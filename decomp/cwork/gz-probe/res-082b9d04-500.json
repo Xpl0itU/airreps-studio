@@ -1,0 +1,137 @@
+{
+ "functions": {
+  "0x082b9d04": {
+   "address": "0x082b9d04",
+   "symbol": "fn_082b9d04",
+   "probe_symbol": "fn_082b9d04",
+   "size": 500,
+   "manifest_size": 500,
+   "leaf": true,
+   "group": "fp-band1-sim",
+   "source": "cwork/fp-band1/sim/fn_082b9d04__082b9d04.c",
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 252,
+      "class": "length differs (orig 500 vs cand 252)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 252,
+      "class": "length differs (orig 500 vs cand 252)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 500 vs cand 264)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2672,
+      "class": "length differs (orig 500 vs cand 2672)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 244,
+      "class": "length differs (orig 500 vs cand 244)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 256,
+      "class": "length differs (orig 500 vs cand 256)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 280,
+      "class": "length differs (orig 500 vs cand 280)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2672,
+      "class": "length differs (orig 500 vs cand 2672)"
+     }
+    },
+    "clang-sys": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 254,
+      "class": "length differs (orig 500 vs cand 254)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 522,
+      "class": "length differs (orig 500 vs cand 522)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 262,
+      "class": "length differs (orig 500 vs cand 262)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2016,
+      "class": "length differs (orig 500 vs cand 2016)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 268,
+      "class": "length differs (orig 500 vs cand 268)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 472,
+      "class": "length differs (orig 500 vs cand 472)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 268,
+      "class": "length differs (orig 500 vs cand 268)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2048,
+      "class": "length differs (orig 500 vs cand 2048)"
+     }
+    }
+   },
+   "cand_bytes": {
+    "gcc13": {
+     "-Os": 252,
+     "-O2": 252,
+     "-O1": 264,
+     "-O0": 2672
+    },
+    "gcc15": {
+     "-Os": 244,
+     "-O2": 256,
+     "-O1": 280,
+     "-O0": 2672
+    },
+    "clang-sys": {
+     "-Os": 254,
+     "-O2": 522,
+     "-O1": 262,
+     "-O0": 2016
+    },
+    "llvm-et": {
+     "-Os": 268,
+     "-O2": 472,
+     "-O1": 268,
+     "-O0": 2048
+    }
+   },
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "linked_build": true,
+   "semantic": "INCONCLUSIVE",
+   "semantic_detail": "only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+   "tier": "asm",
+   "tier_detail": "semantic INCONCLUSIVE: only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: INCONCLUSIVE: only 0 comparable cases completed (32 skipped) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)"
+  }
+ }
+}

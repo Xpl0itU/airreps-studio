@@ -1,0 +1,137 @@
+{
+ "functions": {
+  "0x082ba358": {
+   "address": "0x082ba358",
+   "symbol": "fn_082ba358",
+   "probe_symbol": "fn_082ba358",
+   "size": 298,
+   "manifest_size": 298,
+   "leaf": true,
+   "group": "fp-band1-sim",
+   "source": "cwork/fp-band1/sim/fn_082ba358__082ba358.c",
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 432,
+      "class": "length differs (orig 298 vs cand 432)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 432,
+      "class": "length differs (orig 298 vs cand 432)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 512,
+      "class": "length differs (orig 298 vs cand 512)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3812,
+      "class": "length differs (orig 298 vs cand 3812)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 440,
+      "class": "length differs (orig 298 vs cand 440)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 448,
+      "class": "length differs (orig 298 vs cand 448)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 512,
+      "class": "length differs (orig 298 vs cand 512)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3832,
+      "class": "length differs (orig 298 vs cand 3832)"
+     }
+    },
+    "clang-sys": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 382,
+      "class": "length differs (orig 298 vs cand 382)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 662,
+      "class": "length differs (orig 298 vs cand 662)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 422,
+      "class": "length differs (orig 298 vs cand 422)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3600,
+      "class": "length differs (orig 298 vs cand 3600)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 420,
+      "class": "length differs (orig 298 vs cand 420)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 640,
+      "class": "length differs (orig 298 vs cand 640)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 432,
+      "class": "length differs (orig 298 vs cand 432)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3618,
+      "class": "length differs (orig 298 vs cand 3618)"
+     }
+    }
+   },
+   "cand_bytes": {
+    "gcc13": {
+     "-Os": 432,
+     "-O2": 432,
+     "-O1": 512,
+     "-O0": 3812
+    },
+    "gcc15": {
+     "-Os": 440,
+     "-O2": 448,
+     "-O1": 512,
+     "-O0": 3832
+    },
+    "clang-sys": {
+     "-Os": 382,
+     "-O2": 662,
+     "-O1": 422,
+     "-O0": 3600
+    },
+    "llvm-et": {
+     "-Os": 420,
+     "-O2": 640,
+     "-O1": 432,
+     "-O0": 3618
+    }
+   },
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "linked_build": true,
+   "semantic": "PASS",
+   "semantic_detail": "only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+   "tier": "C-semantic",
+   "tier_detail": "semantic PASS (gcc13@-Os): only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)"
+  }
+ }
+}

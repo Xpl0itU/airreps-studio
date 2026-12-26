@@ -1,0 +1,137 @@
+{
+ "functions": {
+  "0x08276c1c": {
+   "address": "0x08276c1c",
+   "symbol": "fn_08276c1c",
+   "probe_symbol": "fn_08276c1c",
+   "size": 1464,
+   "manifest_size": 1464,
+   "leaf": true,
+   "group": "fp-band1-sim",
+   "source": "cwork/fp-band1/sim/fn_08276c1c__08276c1c.c",
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1820,
+      "class": "length differs (orig 1464 vs cand 1820)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1888,
+      "class": "length differs (orig 1464 vs cand 1888)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1964,
+      "class": "length differs (orig 1464 vs cand 1964)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 16712,
+      "class": "length differs (orig 1464 vs cand 16712)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1924,
+      "class": "length differs (orig 1464 vs cand 1924)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1964,
+      "class": "length differs (orig 1464 vs cand 1964)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1992,
+      "class": "length differs (orig 1464 vs cand 1992)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 17168,
+      "class": "length differs (orig 1464 vs cand 17168)"
+     }
+    },
+    "clang-sys": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1992,
+      "class": "length differs (orig 1464 vs cand 1992)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 2330,
+      "class": "length differs (orig 1464 vs cand 2330)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 2030,
+      "class": "length differs (orig 1464 vs cand 2030)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 11052,
+      "class": "length differs (orig 1464 vs cand 11052)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 2070,
+      "class": "length differs (orig 1464 vs cand 2070)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 2232,
+      "class": "length differs (orig 1464 vs cand 2232)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 2190,
+      "class": "length differs (orig 1464 vs cand 2190)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 11250,
+      "class": "length differs (orig 1464 vs cand 11250)"
+     }
+    }
+   },
+   "cand_bytes": {
+    "gcc13": {
+     "-Os": 1820,
+     "-O2": 1888,
+     "-O1": 1964,
+     "-O0": 16712
+    },
+    "gcc15": {
+     "-Os": 1924,
+     "-O2": 1964,
+     "-O1": 1992,
+     "-O0": 17168
+    },
+    "clang-sys": {
+     "-Os": 1992,
+     "-O2": 2330,
+     "-O1": 2030,
+     "-O0": 11052
+    },
+    "llvm-et": {
+     "-Os": 2070,
+     "-O2": 2232,
+     "-O1": 2190,
+     "-O0": 11250
+    }
+   },
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "linked_build": true,
+   "semantic": "PASS",
+   "semantic_detail": "only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)",
+   "tier": "C-semantic",
+   "tier_detail": "semantic PASS (gcc13@-Os): only 0 comparable cases completed (32 skipped: original faults / no return on synthetic inputs) | VMA-runner retry: PASS: 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note) | VMA-runner candidate built linked at the real VMA (Task GH: the leaf section_bytes build leaves ext_ relocations as branch-to-self placeholders \u2014 RESULTS-GH \u00a71)"
+  }
+ }
+}
