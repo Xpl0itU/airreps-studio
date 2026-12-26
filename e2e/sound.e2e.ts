@@ -433,7 +433,7 @@ describe("editing by keyboard", () => {
     await tenBands(page);
     const field = page.getByLabel("Frequency");
     await field.click();
-    await page.keyboard.press("Control+A");
+    await page.keyboard.press("ControlOrMeta+a");
     await page.keyboard.type("1000", { delay: 60 });
     expect(await field.inputValue()).toBe("1000");
     await page.keyboard.press("Enter");
