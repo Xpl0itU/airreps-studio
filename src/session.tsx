@@ -28,7 +28,7 @@ import type { RestartNote } from "./connect/restart";
 import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
 import { useI18n } from "./i18n";
-import { isNodTestBuild } from "./lib/nodCorrection";
+import { isNodTestBuild, isTwoDevicesBuild } from "./lib/testBuild";
 import { hasUpdateRecords } from "./lib/updateRecords";
 import { reportLog } from "./report/sessionLog";
 
@@ -49,6 +49,7 @@ export type DemoProfile =
  * Supports `?demo=tb`, `?demo=huilian`, `?demo=huilian-presets-only` (a Huilian model
  * without custom EQ), `?demo=hr`, `?demo=1`, `?demo=865.10`, `?demo=865.10-patched`,
  * `?demo=865.10-ultra`, `?demo=705.59-ultra`, `?demo=705.59-t8` (corrects nods),
+ * `?demo=705.59-t10` (measures two devices),
  * `?demo=505` (AB1562), or bare `?demo`.
  */
 export function parseDemoQuery(search: string): DemoProfile | null {
@@ -86,6 +87,7 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   if (v === "705.59") return "705.59";
   if (v === "705.59-ultra") return "705.59-ultra";
   if (v === "705.59-t8") return "705.59-t8";
+  if (v === "705.59-t10") return "705.59-t10";
   if (v === "505" || v === "505.190") return "505.190";
   return "865.8";
 }
@@ -320,13 +322,30 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     void import("./lib/afterUpdate").then((m) => m.lookAfterUpdate(connected)).catch(() => {});
   }, [sessionId]);
 
-  // One test build forgets in the case how it corrects nods. Nobody else loads this.
-  const correctsNods = session?.chipset === "yfy" && isNodTestBuild(session.info.firmwareVersion);
+  // Two test builds forget in the case what was set for the test. Nobody else loads this.
+  const testVersion = session?.chipset === "yfy" ? session.info.firmwareVersion : null;
+  const correctsNods = isNodTestBuild(testVersion);
   useEffect(() => {
     const connected = sessionRef.current;
     if (!correctsNods || connected?.chipset !== "yfy") return;
     void import("./device/lab/nodStore").then((m) => m.restoreNod(connected, isFotaLocked)).catch(() => {});
   }, [sessionId, correctsNods, isFotaLocked]);
+  const measures = isTwoDevicesBuild(testVersion);
+  useEffect(() => {
+    const connected = sessionRef.current;
+    if (!measures || connected?.chipset !== "yfy") return;
+    let ended = false;
+    let stop = () => {};
+    void import("./device/lab/twoDevicesStore")
+      .then((m) => {
+        if (!ended) stop = m.watchTwoDevices(connected, isFotaLocked);
+      })
+      .catch(() => {});
+    return () => {
+      ended = true;
+      stop();
+    };
+  }, [sessionId, measures, isFotaLocked]);
 
   const dismissToast = useCallback((id: number) => {
     setToasts((ts) => ts.filter((t) => t.id !== id));

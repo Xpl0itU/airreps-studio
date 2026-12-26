@@ -4,7 +4,8 @@ import { BudGlyph } from "../../components/Earbuds";
 import { Button, Card, RangeSlider, SettingRow, Switch } from "../../components/ui";
 import { useDeviceValue } from "../../controls/deviceValue";
 import { useI18n } from "../../i18n";
-import { NOD_MAX, NOD_STEP, isNodTestBuild } from "../../lib/nodCorrection";
+import { NOD_MAX, NOD_STEP } from "../../lib/nodCorrection";
+import { isNodTestBuild } from "../../lib/testBuild";
 import { asYfy, useSession, type YfySession } from "../../session";
 import { askNod, isKept, meetNod, nodStatus, sendNodAgain, setNod, turnNodOff, useNod } from "./nodStore";
 

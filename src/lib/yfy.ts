@@ -25,7 +25,7 @@ import {
   type VerifyInstalledFirmwareOptions,
 } from "./firmwareVerify";
 import { extractProjectCode } from "./airohaProject";
-import { NOD_SETTING_ID, isNodTestBuild, parseNodReport, type NodReport } from "./nodCorrection";
+import { TEST_SETTING_ID, type TestBuild } from "./testBuild";
 
 export type {
   FirmwareVerificationResult,
@@ -1167,34 +1167,34 @@ export class YfyDevice {
   }
 
   /**
-   * One command of `nodCorrection.ts` and what the earbuds report to it. Never sent to other firmware:
-   * the values belong to setting 33, which is Conversation Awareness there.
+   * One command that only a test build knows, and the line the earbuds send for it. Never sent to
+   * other firmware: there the values belong to Conversation Awareness.
    */
-  async nodCommand(code: number): Promise<NodReport> {
+  async testCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
     this.assertVerified();
-    if (!isNodTestBuild(this.lastFirmwareVersion)) {
-      throw new Error("Refusing a nod command on firmware that does not know it.");
+    if (!build.runs(this.lastFirmwareVersion)) {
+      throw new Error(`Refusing a ${build.name} command on firmware that does not know it.`);
     }
-    let report: NodReport | null = null;
+    let line: T | null = null;
     let heard = () => {};
     const stopListening = this.race.onFrame((f) => {
-      const said = f.cmd === RACE_CMD.YFY_VENDOR ? parseNodReport(f.payload) : null;
+      const said = f.cmd === RACE_CMD.YFY_VENDOR ? build.answer(f.payload) : null;
       if (!said) return;
-      report = said;
+      line = said;
       heard();
     });
     try {
       await this.race.request(
         // Always the single write. The old way sends every setting along.
-        buildSetSettingFrame(NOD_SETTING_ID, code),
+        buildSetSettingFrame(TEST_SETTING_ID, code),
         (f) =>
           f.cmd === RACE_CMD.YFY_VENDOR &&
           f.type === RACE_TYPE_RESPONSE &&
           f.payload[0] === YFY_SUB.SET_SETTING,
         2000,
       );
-      // The report comes first. Over Bluetooth LE the two may still change places.
-      if (!report) {
+      // The line comes just before the usual answer or a moment after it.
+      if (!line) {
         await new Promise<void>((resolve) => {
           heard = resolve;
           setTimeout(resolve, 500);
@@ -1203,8 +1203,8 @@ export class YfyDevice {
     } finally {
       stopListening();
     }
-    if (!report) throw noReply("The earbuds took the nod command but sent no report.");
-    return report;
+    if (!line) throw noReply(`The earbuds took the ${build.name} command but sent no report.`);
+    return line;
   }
 
   async setPopup(

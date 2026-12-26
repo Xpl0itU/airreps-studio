@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EN, type MessageKey } from "../src/i18n/en";
@@ -628,6 +629,77 @@ describe("Lab", () => {
     const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
     await page.getByText(EN["lab.nvkeyTitle"], { exact: true }).waitFor();
     expect(await page.locator("[data-nod-status]").count()).toBe(0);
+    await close();
+  });
+
+  it("measures two devices on the one test build that can, and sends the measurement along", async () => {
+    for (const width of [320, 1280]) {
+      const phone = width < 700;
+      const { page, errors, close } = await openStudio({ demo: "705.59-t10", tab: "lab", width, height: 800, touch: phone });
+      const bodies: string[] = [];
+      await page.route("https://reports.airpodsreplicas.com/**", (route) => {
+        const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
+        if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers });
+        bodies.push(route.request().postDataBuffer()?.toString("utf8") ?? "");
+        return route.fulfill({
+          status: 200,
+          headers,
+          json: { ok: true, id: "AR-7F3K2Q", statusKey: null, dropped: ["measurement"], retentionDays: 90 },
+        });
+      });
+      const lines = page.locator("[data-two-lines]");
+      const count = async () => Number(await lines.getAttribute("data-two-lines"));
+      await expect.poll(count, until).toBeGreaterThan(0);
+      expect(await page.getByRole("radio", { name: /^Round/, checked: true }).count()).toBe(0);
+
+      // The demo ends round 4 with one silent earbud. Studio asks once and then says so.
+      await page.getByRole("radio", { name: /^Round 4/ }).check();
+      await page.getByText(/^The two earbuds follow different devices/).waitFor();
+      await button(page, "lab.two.heard.oneSide").click();
+      await page.getByText(/^Noted at \d\d:\d\d:\d\d: Only one earbud played$/).waitFor();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      const small = await page
+        .locator("section", { has: page.getByRole("radio", { name: /^Round 4/ }) })
+        .locator("button, label")
+        .evaluateAll((all) => all.filter((el) => (el as HTMLElement).offsetHeight < 40).map((el) => el.textContent));
+      expect(small).toEqual([]);
+
+      if (!phone) {
+        // On the wide page the packets are in view: what Studio sent, and nothing more when its window gets the focus.
+        await page.getByRole("radio", { name: "TX", exact: true }).click();
+        const sent = await page.getByRole("log").innerText();
+        expect(sent).toMatch(/21 ?00 ?00 ?d4/i);
+        await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+        await page.waitForTimeout(1500);
+        expect(await page.getByRole("log").innerText()).toBe(sent);
+      }
+
+      const saving = page.waitForEvent("download");
+      await button(page, "lab.two.save").click();
+      const file = await saving;
+      expect(file.suggestedFilename()).toMatch(/^airreps-two-devices-\d{8}-\d{4}\.txt$/);
+      const saved = readFileSync(await file.path(), "utf8");
+      expect(saved).toMatch(/\| Round 4: A on, B on\n/);
+      expect(saved).toMatch(/\| HEARD: only one earbud played\n/);
+
+      await button(page, "lab.two.send").click();
+      const dialog = page.getByRole("dialog");
+      expect(await dialog.locator("textarea").inputValue()).toBe("Result of the two devices test. Rounds: 4.");
+      expect(await dialog.getByRole("checkbox", { name: EN["reports2.measurement.label"] }).isChecked()).toBe(true);
+      await dialog.getByRole("button", { name: EN["reports2.measurement.show"] }).click();
+      const shown = await dialog.getByLabel(EN["reports2.measurement.aria"]).innerText();
+      expect(shown).toContain("HEARD: only one earbud played");
+      await dialog.getByRole("button", { name: EN["report.send"], exact: true }).click();
+      await dialog.getByText(EN["reports2.sent.noMeasurement"]).waitFor();
+      expect(bodies).toHaveLength(1);
+      expect(bodies[0]).toContain('name="attachment.measurement"; filename="measurement.txt"');
+      expect(bodies[0]).toContain(shown.trim().split("\n").at(-1)!);
+      expect(errors).toEqual([]);
+      await close();
+    }
+    const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
+    await page.getByText(EN["lab.nvkeyTitle"], { exact: true }).waitFor();
+    expect(await page.locator("[data-two-lines]").count()).toBe(0);
     await close();
   });
 

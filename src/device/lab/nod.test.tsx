@@ -41,8 +41,8 @@ async function connect(profile: Parameters<typeof tigerBuilderDemo>[0] = "705.59
   const { session, transport } = await tigerBuilderDemo(profile);
   const pair = { ...session, kind: "webserial", id: nextId++, info: { ...session.info, ...info } } as YfySession;
   const sent: number[] = [];
-  const send = pair.yfy.nodCommand.bind(pair.yfy);
-  vi.spyOn(pair.yfy, "nodCommand").mockImplementation((code) => (sent.push(code), send(code)));
+  const send = pair.yfy.testCommand.bind(pair.yfy);
+  vi.spyOn(pair.yfy, "testCommand").mockImplementation((build, code) => (sent.push(code), send(build, code)));
   return { session: pair, transport, sent };
 }
 
@@ -122,7 +122,7 @@ describe("the values for nods", () => {
   it("are not kept when the earbuds do not answer, or have nothing to be told apart by", async () => {
     const { session } = await connect();
     await setNod(session, { right: 15 });
-    vi.spyOn(session.yfy, "nodCommand").mockRejectedValue(new Error("no answer"));
+    vi.spyOn(session.yfy, "testCommand").mockRejectedValue(new Error("no answer"));
     await expect(setNod(session, { right: 30 })).rejects.toThrow("no answer");
     expect(kept()).toMatchObject([{ right: 15 }]);
     expect(lab(session)).toContain('aria-valuetext="+15°, 12:30 to 6:30"');
