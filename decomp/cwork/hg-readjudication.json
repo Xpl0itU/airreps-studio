@@ -1,0 +1,50 @@
+{
+ "0x0825ceec": {
+  "verdict": "coverage-partial",
+  "comparable": 114,
+  "blocks_covered": 15,
+  "blocks_total": 18,
+  "fail_detail": null,
+  "size": 264
+ },
+ "0x082cbe78": {
+  "verdict": "coverage-partial",
+  "comparable": 112,
+  "blocks_covered": 3,
+  "blocks_total": 34,
+  "fail_detail": null,
+  "size": 382
+ },
+ "0x082d4fac": {
+  "verdict": "coverage-partial",
+  "comparable": 81,
+  "blocks_covered": 2,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 74
+ },
+ "0x08359f4c": {
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 154
+ },
+ "0x08342dd8": {
+  "verdict": "FAIL",
+  "comparable": 1,
+  "blocks_covered": 4,
+  "blocks_total": 5,
+  "fail_detail": "case all-one: memory writes differ (['scratch'])",
+  "size": 56
+ },
+ "0x08342ea8": {
+  "verdict": "FAIL",
+  "comparable": 0,
+  "blocks_covered": 0,
+  "blocks_total": 5,
+  "fail_detail": "case all-zero: memory writes differ (['scratch'])",
+  "size": 62
+ }
+}

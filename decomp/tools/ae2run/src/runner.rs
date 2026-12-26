@@ -550,7 +550,15 @@ fn install_vma_hooks(uc: &mut Unicorn<Ctx>, with_env: bool) -> Result<(), RunErr
 /// APSR is the flags view of CPSR, so it is written after
 /// CPSR to land the captured flag bits). Entry writes
 /// (R0–R12, SP, LR, APSR-when-given) are applied after the
-/// reset, exactly as on a fresh instance.
+/// reset, exactly as on a fresh instance. Task HG: the
+/// M-class special registers a guest can write via MSR
+/// (BASEPRI / BASEPRI_MAX / PRIMASK / FAULTMASK / CONTROL)
+/// close the list — an interrupt-mask helper that executes
+/// `msr basepri` left BASEPRI set in the pooled instance,
+/// and the next run's `mrs basepri_max` read the residue
+/// instead of the fresh 0 (0x08342dd8 / 0x08342ea8: the
+/// pooled daemon diverged from the fresh/Python run on
+/// every case after the first).
 pub(crate) const RESET_REGS: &[RegisterARM] = &[
     RegisterARM::R0,
     RegisterARM::R1,
@@ -604,6 +612,11 @@ pub(crate) const RESET_REGS: &[RegisterARM] = &[
     RegisterARM::FPEXC,
     RegisterARM::CPSR,
     RegisterARM::APSR,
+    RegisterARM::BASEPRI,
+    RegisterARM::BASEPRI_MAX,
+    RegisterARM::PRIMASK,
+    RegisterARM::FAULTMASK,
+    RegisterARM::CONTROL,
 ];
 
 pub(crate) fn capture_reset_regs<D>(uc: &Unicorn<D>) -> Vec<(RegisterARM, u64)> {
