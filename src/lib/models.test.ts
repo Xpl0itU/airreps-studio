@@ -333,7 +333,7 @@ describe("firmware catalog honesty", () => {
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
       // ULTRA v1.8.0 on S865 (two), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
       expect(lines("firmware.advisoryTester"), locale).toBe(7);
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
