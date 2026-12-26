@@ -3683,7 +3683,7 @@ export const ES: Dictionary = {
   "help.ios.depends": "Depende del número exacto",
   "help.ios.dependsBoard": "Depende de la placa que llevan dentro",
   "help.ios.fixH23Body":
-    "Studio puede instalar {version} con una corrección del emparejamiento para iOS 27. Está confirmada en cinco pares reales de auriculares de diadema.",
+    "Studio puede instalar {version} con una corrección del emparejamiento para iOS 27. Está confirmada en seis pares reales de auriculares de diadema.",
   "help.ios.fixBody":
     "Studio tiene una versión de la comunidad con la que estos auriculares pueden volver a emparejarse con iOS 27.",
   "help.ios.fixConfirmed": "Está confirmada en un iPhone con iOS {ios}.",

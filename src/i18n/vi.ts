@@ -3573,7 +3573,7 @@ export const VI: Dictionary = {
   "help.ios.depends": "Tùy vào số phiên bản chính xác",
   "help.ios.dependsBoard": "Tùy vào bo mạch bên trong",
   "help.ios.fixH23Body":
-    "Studio có thể cài {version} kèm bản sửa lỗi ghép đôi với iOS 27. Bản sửa lỗi này đã được xác nhận trên năm chiếc tai nghe chụp tai thực tế.",
+    "Studio có thể cài {version} kèm bản sửa lỗi ghép đôi với iOS 27. Bản sửa lỗi này đã được xác nhận trên sáu chiếc tai nghe chụp tai thực tế.",
   "help.ios.fixBody":
     "Studio có một phiên bản của cộng đồng giúp tai nghe này ghép đôi lại được với iOS 27.",
   "help.ios.fixConfirmed": "Đã được xác nhận trên iPhone chạy iOS {ios}.",

@@ -3626,7 +3626,7 @@ export const RU: Dictionary = {
   "help.ios.depends": "Зависит от точного номера",
   "help.ios.dependsBoard": "Зависит от платы внутри",
   "help.ios.fixH23Body":
-    "Studio может установить версию {version} с исправлением сопряжения для iOS 27. Оно подтверждено на пяти реальных экземплярах AirPods Max.",
+    "Studio может установить версию {version} с исправлением сопряжения для iOS 27. Оно подтверждено на шести реальных экземплярах AirPods Max.",
   "help.ios.fixBody":
     "В Studio есть версия сообщества, с которой эти наушники снова могут создать пару с iPhone на iOS 27.",
   "help.ios.fixConfirmed": "Подтверждено на iPhone с iOS {ios}.",

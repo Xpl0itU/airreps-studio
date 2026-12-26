@@ -94,7 +94,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.ios.depends": "取决于准确的版本号",
   "help.ios.dependsBoard": "取决于耳机内部的主板",
 
-  "help.ios.fixH23Body": "Studio 可以安装带有 iOS 27 配对修复的 {version}。它已在五副真实的头戴耳机上确认有效。",
+  "help.ios.fixH23Body": "Studio 可以安装带有 iOS 27 配对修复的 {version}。它已在六副真实的头戴耳机上确认有效。",
   "help.ios.fixBody": "Studio 有一个社区版本，可以让这副耳机重新与 iOS 27 配对。",
   "help.ios.fixConfirmed": "已在 iOS {ios} 的 iPhone 上确认有效。",
   "help.ios.fixExperimental": "在更多用户确认之前，它会一直标为实验版。",

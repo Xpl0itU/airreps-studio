@@ -101,7 +101,7 @@ export const HELP_EN = {
   "help.ios.dependsBoard": "It depends on the board inside",
 
   "help.ios.fixH23Body":
-    "Studio can install {version} with a pairing fix for iOS 27. It is confirmed on five real headsets.",
+    "Studio can install {version} with a pairing fix for iOS 27. It is confirmed on six real headsets.",
   "help.ios.fixBody":
     "Studio has a community version that lets these earbuds pair with iOS 27 again.",
   "help.ios.fixConfirmed": "Confirmed on an iPhone with iOS {ios}.",

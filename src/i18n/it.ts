@@ -3683,7 +3683,7 @@ export const IT: Dictionary = {
   "help.ios.depends": "Dipende dal numero esatto",
   "help.ios.dependsBoard": "Dipende dalla scheda interna",
   "help.ios.fixH23Body":
-    "Studio può installare {version} con una correzione dell’abbinamento per iOS 27. È confermata su cinque paia di cuffie reali.",
+    "Studio può installare {version} con una correzione dell’abbinamento per iOS 27. È confermata su sei paia di cuffie reali.",
   "help.ios.fixBody":
     "Studio ha una versione della community che permette a questi auricolari di abbinarsi di nuovo con iOS 27.",
   "help.ios.fixConfirmed": "Confermata su un iPhone con iOS {ios}.",
