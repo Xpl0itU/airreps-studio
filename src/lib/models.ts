@@ -745,7 +745,8 @@ export const S865_ULTRA_V180_TEST6_BUILD = {
  * waits up to 1.75 seconds, and a stream that is over by then never pauses the first. Packets that are
  * true silence don't count, up to 10 seconds in all, if they reach the main processor. Calls and voice
  * assistants don't wait. For the log only, vendor status `0D 42` says how each wait ended. They report
- * `V310.1.705.59.ULTRA.v1.8T6`. Never run on real earbuds when it was added.
+ * `V310.1.705.59.ULTRA.v1.8T6`. Runs on one real pair since 2026-12-26; the change itself, with two
+ * devices, is untested.
  */
 export const S705_ULTRA_V180_TEST6_BUILD = {
   file: "V310.1.705.59_ultra_v1.8T6_TEST6_fota.bin",
@@ -857,7 +858,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-26 (#80): installs and works in general use. Nobody has tried two devices yet.
+    advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V180_TEST6_BUILD.headerSha256,
     activePartitions: {
       cm4: {

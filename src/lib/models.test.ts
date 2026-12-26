@@ -331,8 +331,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two) and S705 (Test 6), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 on S865 (two), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(7);
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -349,8 +349,8 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // One owner confirmed what Test 5 changes, two run Test 4, which it is made from (#76).
-  const ONE_REAL = ["s705-705.59-ultra-v180t5-tester"];
+  // Test 5: two owners (#76, #80). Test 6: one owner installed it, its change needs two devices (#80).
+  const ONE_REAL = ["s705-705.59-ultra-v180t5-tester", "s705-705.59-ultra-v180t6-tester"];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the twelve builds for testers, each marked with what is known", () => {
@@ -1067,8 +1067,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(OFFERED_FIRMWARES, id).toContain(item);
       expect(OFFERED_FIRMWARES, id).toContain(entry(beforeId));
       expect(replacementFor(entry(beforeId)), id).toBeNull();
-      // Never run on real earbuds, and the notes say what it costs and what is uncertain.
-      expect(item.advisories, id).toEqual(["testerBuild"]);
+      // The S705 one runs on one real pair. The notes say what it costs and what is uncertain.
+      expect(item.advisories, id).toEqual([project === "S705" ? "testerBuildOne" : "testerBuild"]);
       const text = catalogText(id);
       expect(text, id).toMatch(/A short notification on the other device is not heard/);
       expect(text, id).toMatch(/It is not certain that this helps with Telegram/);
