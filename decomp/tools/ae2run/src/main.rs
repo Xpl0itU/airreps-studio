@@ -21,6 +21,7 @@ mod compare;
 mod cover;
 mod formed;
 mod mt;
+mod probe;
 mod runner;
 
 use std::collections::HashSet;
@@ -511,6 +512,7 @@ fn main() {
         let resp = match job.get("kind").and_then(|v| v.as_str()) {
             Some("cover") => run_cover_job(&image, &job),
             Some("pair") => run_pair_job(&image, &job),
+            Some("probe") => probe::run_probe_job(&job),
             _ => run_job(&image, &job),
         };
         writeln!(out, "{resp}").unwrap();
