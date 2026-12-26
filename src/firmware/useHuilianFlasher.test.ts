@@ -49,6 +49,8 @@ class Earbud extends HuilianDemoTransport {
   sent: number[] = [];
   /** `swallow`: the frame gets no answer. */
   on: (cmd: number) => "swallow" | void = () => {};
+  /** It is on its way out and hears nothing more, also when Studio asks a second time. */
+  restarting = false;
   readonly tuning: Uint8Array;
 
   constructor(side: number, seed: number) {
@@ -75,9 +77,12 @@ class Earbud extends HuilianDemoTransport {
   override async write(data: Uint8Array): Promise<void> {
     if (data[0] === 0x55) {
       this.sent.push(data[2]);
-      if (this.on(data[2]) === "swallow") return;
+      if (this.on(data[2]) === "swallow" || this.restarting) return;
       if (data[2] === DATA) this.setDemoFlashBytes(0x7000, new Uint8Array(64).fill(0xff));
-      if (data[2] === REBOOT) this.hold(this.received()!);
+      if (data[2] === REBOOT) {
+        this.restarting = true;
+        this.hold(this.received()!);
+      }
     }
     return super.write(data);
   }
@@ -106,7 +111,7 @@ let hook: ReturnType<typeof mountHook<ReturnType<typeof useHuilianFlasher>>>;
 
 /** A new connection. An earbud that was there before still holds what was done to it. */
 async function connect(earbud: Earbud, state: Record<number, number[]> = {}): Promise<Earbud> {
-  Object.assign(earbud, { _connected: true, sent: [], on: () => {} });
+  Object.assign(earbud, { _connected: true, restarting: false, sent: [], on: () => {} });
   earbud.setState(0x03, enc("SL6801"));
   earbud.setState(0x04, enc(MODEL));
   for (const [cmd, bytes] of Object.entries(state)) earbud.setState(Number(cmd), Uint8Array.from(bytes));
