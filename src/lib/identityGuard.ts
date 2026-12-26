@@ -15,7 +15,7 @@
 import { extractProjectCode } from "./airohaProject";
 import { fnv1a } from "./deviceKey";
 import { IDENTITY_KEY } from "./updateRecords";
-import type { DeviceInfo } from "./yfy";
+import { SERIAL_MAX_LEN, type DeviceInfo } from "./yfy";
 
 /** Older offers belong to a long-forgotten update. */
 const MAX_AGE_MS = 30 * 24 * 3600 * 1000;
@@ -207,7 +207,10 @@ export function loadIdentity(session: IdentitySession): IdentityOffer | null {
     saved.after = { ...identityOf(session), samePair };
     write(saved);
   }
-  if (identityDrift(saved, saved.after.name, saved.after.serial)) return { ...saved, samePair };
+  // Keep long serials for matching across updates, but never offer a write setSerial rejects.
+  const serial = saved.serial && saved.serial.length > SERIAL_MAX_LEN ? null : saved.serial;
+  const offer = { ...saved, serial, samePair };
+  if (identityDrift(offer, saved.after.name, saved.after.serial)) return offer;
   if (samePair) clearIdentity();
   return null;
 }
