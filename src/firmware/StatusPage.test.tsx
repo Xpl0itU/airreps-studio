@@ -240,11 +240,12 @@ describe("a test build", () => {
     for (const current of ["T6", "T7"]) {
       expect(page(await earbuds({ firmwareVersion: `V310.1.865.10.ULTRA.v1.8${current}` })), current).not.toMatch(/Get ULTRA/);
     }
-    // Test 9 was withdrawn, so on this board it leads back to Test 5. Test 8 is only for nods, Test 10 only measures.
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T9" }))).toContain("Get ULTRA 1.8 Test 5");
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T5" }))).not.toMatch(/Get ULTRA/);
-    for (const own of ["T8", "T10"]) {
-      expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1.8${own}` })), own).not.toMatch(/Get ULTRA/);
+    // On this board v1.8.0 is finished. Test 8 is only for nods and Test 10 only measures, so they stay as they are.
+    for (const old of ["T5", "T9"]) {
+      expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1.8${old}` })), old).toContain("Get ULTRA 1.8.0");
+    }
+    for (const current of [".0", "T8", "T10"]) {
+      expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1.8${current}` })), current).not.toMatch(/Get ULTRA/);
     }
   });
 });
