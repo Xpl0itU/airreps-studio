@@ -881,7 +881,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateTitle": "{project} {version}，带 iOS 27 配对修复",
   "firmware.maxCandidateBadge": "安装前先检查",
   "firmware.maxCandidateIntro":
-    "这是厂商的 {version}，只有一处小改动，用来修复与 iOS 27 的配对。厂商在更新的版本中也用了同样的改动。它已在 5 副真实的 H23 头戴耳机上确认有效。更新后，请在 iPhone 和 Mac 上选择“忽略此设备”。然后先与 iPhone 配对，再与 Mac 配对，这样才能在两者之间切换。如果 Mac 找不到头戴耳机，请暂时关闭 iPhone 的蓝牙。并不是每副头戴耳机都恢复了 iPhone 弹窗。你的头戴耳机运行 {current}。Studio 在安装任何内容之前，会先检查它的存储布局。",
+    "这是厂商的 {version}，只有一处小改动，用来修复与 iOS 27 的配对。厂商在更新的版本中也用了同样的改动。它已在 6 副真实的 H23 头戴耳机上确认有效。更新后，请在 iPhone 和 Mac 上选择“忽略此设备”。然后先与 iPhone 配对，再与 Mac 配对，这样才能在两者之间切换。如果 Mac 找不到头戴耳机，请暂时关闭 iPhone 的蓝牙。并不是每副头戴耳机都恢复了 iPhone 弹窗。你的头戴耳机运行 {current}。Studio 在安装任何内容之前，会先检查它的存储布局。",
   "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复",
   "firmware.maxCandidateOptIn":
     "我的头戴耳机运行 {current}。我了解更新会重置设置，之后需要在 iPhone 和 Mac 上忽略这副耳机并重新配对，而且如果更新失败，AirPods Max 无法恢复。",

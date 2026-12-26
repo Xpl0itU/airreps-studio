@@ -1077,7 +1077,7 @@ export const EN = {
   "firmware.maxCandidateTitle": "{project} {version} with the pairing fix for iOS 27",
   "firmware.maxCandidateBadge": "Check before installing",
   "firmware.maxCandidateIntro":
-    "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 5 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
+    "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 6 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
   "firmware.maxCandidateStep3": "3. Download the fix for iOS 27",
   "firmware.maxCandidateOptIn":
     "My headset runs {current}. I understand that the update resets the settings, that I then have to forget the headset on the iPhone and the Mac and pair it again, and that an AirPods Max can’t be recovered if the update fails.",

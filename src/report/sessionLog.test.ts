@@ -44,8 +44,10 @@ describe("SessionLog ring buffer", () => {
     log.error("part.load", text, 1012);
     log.error("part.load", "something else", 1013);
     log.error("part.load", text, 40_000);
-    expect(log.errorsSnapshot().map((e) => e.ts)).toEqual([1000, 1013, 40_000]);
-    expect(log.snapshot().map((e) => e.ts)).toEqual([1000, 1011, 1013, 40_000]);
+    // The clock of the computer was put back in between.
+    log.error("part.load", text, 20_000);
+    expect(log.errorsSnapshot().map((e) => e.ts)).toEqual([1000, 1013, 40_000, 20_000]);
+    expect(log.snapshot().map((e) => e.ts)).toEqual([1000, 1011, 1013, 40_000, 20_000]);
   });
 
   it("snapshots are copies", () => {

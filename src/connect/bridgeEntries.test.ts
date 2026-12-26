@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BridgeDeviceInfo } from "../lib/bridge";
-import { bestEntry, bridgePairs, nextEntry, sameEntry } from "./bridgeEntries";
+import { bestEntry, bridgePairs, nextChannel, nextEntry, sameEntry } from "./bridgeEntries";
 
 function entry(id: string, over: Partial<BridgeDeviceInfo> = {}): BridgeDeviceInfo {
   return {
@@ -59,5 +59,14 @@ describe("bridge entries", () => {
     expect(nextEntry(devices, ["a", "b"])).toBeNull();
     expect(nextEntry(devices, ["d"])).toBeNull();
     expect(nextEntry(devices, [])).toBeNull();
+  });
+
+  it("goes on by itself only where the address says that it is the same pair", () => {
+    expect(nextChannel([race, other, spp, ble], ["a"])?.id).toBe("b");
+    expect(nextChannel([race, spp, ble], ["a", "b"])).toBeNull();
+    // Two pairs of the same name: from the Bluetooth LE entry of one, the other looks like its channel.
+    expect(nextEntry([ble, race], ["c"])?.id).toBe("a");
+    expect(nextChannel([ble, race], ["c"])).toBeNull();
+    expect(nextChannel([entry("x", { address: null }), entry("y", { address: null })], ["x"])).toBeNull();
   });
 });

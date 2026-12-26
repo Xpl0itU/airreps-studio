@@ -36,7 +36,7 @@ import type { Chipset, ConnectTarget, DemoProfile, LogEntry, Session, Toast } fr
 import { isRestartDrop, type RestartNote } from "./restart";
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
-import { bestEntry, nextEntry, sameEntry } from "./bridgeEntries";
+import { bestEntry, nextChannel, nextEntry, sameEntry } from "./bridgeEntries";
 import { failureReason } from "./failureReason";
 import { focusConnect } from "./focusConnect";
 import { listWasOpen } from "./helper";
@@ -383,8 +383,8 @@ export function useConnection(host: ConnectionHost) {
           if (plan.kind !== "bridge" || plan.deviceId || plan.back || signal.aborted) throw e;
           if (classifyConnectError(e, trace.linkOpened, env.os) !== "handshake") throw e;
           const { devices, tried } = bridgeSeen.current;
-          const other = nextEntry(devices, tried);
-          if (other?.mode !== "rfcomm") throw e;
+          const other = nextChannel(devices, tried);
+          if (!other) throw e;
           reportLog.event("connect.next-channel", `no answer: ${messageOf(e).split("\n")[0]}`);
           tried.push(other.id);
           await Promise.race([new Promise((r) => setTimeout(r, NEXT_CHANNEL_MS)), cancelled]);

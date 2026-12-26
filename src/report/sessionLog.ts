@@ -398,7 +398,7 @@ export class SessionLog {
   error(source: string, message: string, ts = Date.now()): void {
     const clipped = (message || "Unknown error").slice(0, TEXT_KEEP_CHARS);
     const last = this.errorEntries.at(-1);
-    if (last?.source === source && last.message === clipped && ts - last.ts < SAME_FAILURE_MS) return;
+    if (last?.source === source && last.message === clipped && Math.abs(ts - last.ts) < SAME_FAILURE_MS) return;
     this.push({ ts, kind: "error", tag: source, text: clipped });
     this.errorEntries.push({ ts, source, message: clipped });
     if (this.errorEntries.length > this.errorCapacity) {
