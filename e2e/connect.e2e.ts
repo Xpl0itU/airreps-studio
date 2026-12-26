@@ -307,6 +307,24 @@ describe("a Mac with the Bridge", () => {
     await close();
   });
 
+  it("tries the other channel by itself when nothing answers on the first one", async () => {
+    const { page, errors, close } = await openStudio(
+      withBluetooth({ device: "mac", bridge: true, mute: true, localAccess: "granted" }),
+    );
+    await page.getByText("Ready. The Bridge is running on this Mac.").waitFor();
+    await press(page, "Connect earbuds");
+    await connected(page);
+    const tried = await fake.bridged(page);
+    expect(new Set(tried).size).toBe(2);
+    // And only the one that answered from now on.
+    await disconnect(page);
+    await press(page, "Connect again");
+    await connected(page);
+    expect(await fake.bridged(page)).toEqual([...tried, tried[1]]);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("asks which earbuds are meant when there are two pairs", async () => {
     const { page, close } = await openStudio(
       withBluetooth({ device: "mac", bridge: true, twoPairs: true, localAccess: "granted" }),
