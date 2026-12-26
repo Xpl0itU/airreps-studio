@@ -39,6 +39,33 @@ Production rules (depth 1):
   dominates every load of the slot in the target
   (block-graph dominators). Kinds from the callee's
   stored value.
+- Depth-2 callee stores (Task HB): the depth-1 callee
+  forwards the buffer pointer to a sub-callee, whose
+  own stream stores through it. The guard set mirrors
+  depth 1 exactly — no more, no less: (a) the
+  forwarding call is a real bl/blx in the depth-1
+  callee and the pointer's offset at that call is
+  PATH-EXACT (meet-over-paths over the callee's block
+  graph: every reaching path agrees on the offset, any
+  other writer voids it); (b) the sub-callee's store
+  is evidenced by the same linear `track` as depth 1;
+  (c) the depth-1 guards (outer-call dominance over
+  the target's loads) hold unchanged. Depth 1 does not
+  require the callee's store to dominate the callee's
+  returns, so depth 2 does not require the forwarding
+  call to dominate the depth-1 callee's returns
+  either: production claims a realisable post-call
+  content, as at depth 1.
+- Depth 3 (Task HB, fall-out): where the depth-2
+  function forwards AGAIN through a direct call, the
+  same chase recurses one more hop — identical guards
+  per hop, the full hop chain named in the path
+  string. It fell out of the depth-2 code as the same
+  loop, so it is built; a fourth hop is not. Chains
+  that end in indirect dispatch (a tail call through
+  a loaded pointer) still refuse: no static hop can
+  evidence them, and that refusal is the soundness
+  rule working, not a missing hop.
 - Frame guard: every sp-modifying instruction before a
   stackin load must lie in the prologue (the maximal
   prefix with no conditional branch and no branch
@@ -578,6 +605,236 @@ def _dominators(addr, size, img):
     return dom, block_of
 
 
+def _track_block(insns, state):
+    """Offset tracker over one basic block. `state` maps
+    register name -> exact offset from the buffer base,
+    or None (unknown / voided). Only mov and
+    add/sub-immediate chains propagate; any other writer
+    voids the register. Returns (exit state, snapshots)
+    where a snapshot is (site, target, j, delta): at
+    call `site` to `target`, register rj holds
+    buffer_base + delta."""
+    val = dict(state)
+    out = []
+    for ins in insns:
+        mn = base_mn(ins)
+        ops = ins.operands
+        if mn in ("bl", "blx"):
+            tgt = None
+            if ops and ops[0].type == ARM_OP_IMM:
+                tgt = ops[0].imm & ~1
+            if tgt is not None:
+                for j in range(4):
+                    d = val.get(f"r{j}")
+                    if d is not None:
+                        out.append((ins.address, tgt, j, d))
+            for r in ("r0", "r1", "r2", "r3", "r12"):
+                val[r] = None
+            continue
+        if mn == "pop" or mn.startswith("ldm"):
+            reg_ops = ops[1:] if mn.startswith("ldm") \
+                else ops
+            for o in reg_ops:
+                if o.type == ARM_OP_REG:
+                    val[reg_of(ins, o)] = None
+            continue
+        if mn in MOV_MN:
+            if len(ops) >= 2 and \
+                    ops[0].type == ARM_OP_REG:
+                dst = reg_of(ins, ops[0])
+                plain_copy = (
+                    ops[1].type == ARM_OP_REG
+                    and mn not in ("mvn", "mvns")
+                    and ops[1].shift.type == 0)
+                if plain_copy:
+                    val[dst] = val.get(reg_of(ins, ops[1]))
+                else:
+                    val[dst] = None
+            continue
+        if mn in ("add", "adds", "addw", "sub", "subs",
+                  "subw"):
+            if ops and ops[0].type == ARM_OP_REG:
+                dst = reg_of(ins, ops[0])
+                regs = [o for o in ops
+                        if o.type == ARM_OP_REG]
+                imms = [o for o in ops
+                        if o.type == ARM_OP_IMM]
+                srcv = None
+                if imms:
+                    if len(regs) >= 2:
+                        srcv = val.get(reg_of(ins, regs[1]))
+                    elif len(regs) == 1:
+                        srcv = val.get(dst)
+                    if srcv is not None:
+                        sign = -1 if mn.startswith("sub") \
+                            else 1
+                        val[dst] = srcv + sign * imms[0].imm
+                    else:
+                        val[dst] = None
+                else:
+                    val[dst] = None
+            continue
+        # any other writing instruction voids its dst
+        if ops and ops[0].type == ARM_OP_REG and \
+                mn not in ("cmp", "cmn", "tst", "b", "bx",
+                           "cbz", "cbnz") and \
+                not mn.startswith(("b", "str", "stm",
+                                   "push", "it")):
+            val[reg_of(ins, ops[0])] = None
+    return val, out
+
+
+def _blocks_of(addr, size, img):
+    """-> (blocks, graph) for one function extent, or
+    None when the block graph cannot be built. Same
+    construction as _dominators."""
+    fn = None
+    for growth in (0, 64, 256, 512, 1024, 2048, 4096):
+        try:
+            fn = gen_band.Func(addr, size + growth, MD)
+            break
+        except Exception:
+            continue
+    if fn is None:
+        return None
+    blocks = {b: blk for b, blk in fn.blocks.items()
+              if b < addr + size}
+    if addr not in blocks:
+        return None
+    return blocks, ft._block_graph(fn, blocks)
+
+
+def _forward_of(tgt, argk, img):
+    """Path-exact forwarding sites of callee `tgt` for
+    its buffer argument `argk`: [(fsite, h2, j, delta)]
+    where at fsite tgt calls h2 with rj = buffer +
+    delta, and EVERY path from tgt's entry to fsite
+    agrees on that offset (meet over paths; a register
+    carried around a loop or merged from disagreeing
+    paths is void). Mirrors depth 1's guard standard:
+    no dominance requirement on the forwarding call
+    itself. Empty when tgt's block graph cannot be
+    built."""
+    tsz = extent_of(tgt)
+    if not tsz:
+        return []
+    bg = _blocks_of(tgt, tsz, img)
+    if bg is None:
+        return []
+    blocks, graph = bg
+    preds = {b: set() for b in blocks}
+    for s, succs in graph.items():
+        for t, _ in succs:
+            if t in preds:
+                preds[t].add(s)
+    # reverse postorder over reachable blocks
+    reach = []
+    seen = set()
+    stack = [(tgt, False)]
+    while stack:
+        b, expanded = stack.pop()
+        if expanded:
+            reach.append(b)
+            continue
+        if b in seen or b not in blocks:
+            continue
+        seen.add(b)
+        stack.append((b, True))
+        for t, _ in graph.get(b, []):
+            stack.append((t, False))
+    rpo = reach[::-1]
+    entry_state = {f"r{i}": None for i in range(13)}
+    entry_state[f"r{argk}"] = 0
+    entry_state["lr"] = None
+    in_state = {tgt: entry_state}
+    out_state = {}
+    # values only degrade (offset -> None on merge
+    # disagreement), so the iteration converges;
+    # unprocessed preds contribute void, which is the
+    # refusal-safe direction.
+    for _ in range(4 * len(blocks) + 4):
+        changed = False
+        for b in rpo:
+            st = in_state.get(b)
+            if st is None:
+                continue
+            exit_st, _ = _track_block(blocks[b], st)
+            if out_state.get(b) != exit_st:
+                out_state[b] = exit_st
+                changed = True
+            for t, _ in graph.get(b, []):
+                if t not in blocks or t == tgt:
+                    continue
+                cur = in_state.get(t)
+                if cur is None:
+                    in_state[t] = dict(exit_st)
+                    changed = True
+                else:
+                    merged = {
+                        r: (exit_st.get(r)
+                            if exit_st.get(r) ==
+                            cur.get(r) else None)
+                        for r in cur}
+                    if merged != cur:
+                        in_state[t] = merged
+                        changed = True
+        if not changed:
+            break
+    out = []
+    for b in rpo:
+        st = in_state.get(b)
+        if st is None:
+            continue
+        _, snaps = _track_block(blocks[b], st)
+        out.extend(snaps)
+    return out
+
+
+def _deep_store_obs(fn, argk, off, img, store_cache,
+                    fwd_cache, hops=(), depth_left=2,
+                    seen=frozenset()):
+    """Obs for stores at buffer offset `off` (relative
+    to fn's argument `argk`) in functions fn forwards
+    the pointer to, over at most `depth_left`
+    forwarding hops (2 = through depth 3). Every hop is
+    a path-exact forward (_forward_of); the final store
+    is evidenced by the same linear `track` as depth 1.
+    Returns [(cat, val, path)] with the full hop chain
+    in the path string."""
+    if (fn, argk) in seen:
+        return []
+    seen = seen | {(fn, argk)}
+    out = []
+    if (fn, argk) not in fwd_cache:
+        fwd_cache[(fn, argk)] = _forward_of(fn, argk, img)
+    for fsite, h2, j, fd in fwd_cache[(fn, argk)]:
+        need = off - fd
+        hop = (f"0x{fn:08x} forwards arg{argk}{fd:+#x} "
+               f"to 0x{h2:08x} @0x{fsite:08x} as arg{j}")
+        if h2 not in store_cache:
+            h2sz = extent_of(h2)
+            if not h2sz:
+                store_cache[h2] = {}
+            else:
+                _, st2 = track(disasm(h2, h2sz, img), img,
+                               want_stores=True)
+                store_cache[h2] = st2
+        st2 = store_cache[h2]
+        if (j, need) in st2:
+            cat, val, desc = st2[(j, need)]
+            if cat != "spaddr":
+                chain = "; ".join(hops + (hop,))
+                out.append((cat, val,
+                            f"depth-{len(hops) + 2}: "
+                            f"{chain}; 0x{h2:08x} stores "
+                            f"[arg{j}{need:+#x}]: {desc}"))
+        if depth_left > 1:
+            out.extend(_deep_store_obs(
+                h2, j, need, img, store_cache, fwd_cache,
+                hops + (hop,), depth_left - 1, seen))
+    return out
+
+
 def _reg_order(regs):
     def key(r):
         if r[1:].isdigit():
@@ -840,6 +1097,8 @@ def analyse(addr, size, img):
                         mn in LOAD_MN:
                     prov[reg_of(ins, ops[0])] = None
             callee_stores = {}
+            fwd_cache = {}
+            h2_stores = {}
             cw_obs = {}
             for site, tgt, argk, base in esc_calls:
                 if tgt not in callee_stores:
@@ -854,8 +1113,6 @@ def analyse(addr, size, img):
                 st = callee_stores[tgt]
                 for eoff in neg:
                     off = eoff - base
-                    if (argk, off) not in st:
-                        continue
                     # dominator guard: the call must
                     # dominate every load of this slot
                     ok = dom is not None
@@ -870,14 +1127,29 @@ def analyse(addr, size, img):
                                 break
                     if not ok:
                         continue
-                    cat, val, desc = st[(argk, off)]
-                    if cat == "spaddr":
-                        continue
-                    obs = (cat, val,
-                           f"callee 0x{tgt:08x} called "
-                           f"@0x{site:08x} stores "
-                           f"[arg{argk}{off:+#x}]: {desc}")
-                    cw_obs.setdefault(eoff, []).append(obs)
+                    if (argk, off) in st:
+                        cat, val, desc = st[(argk, off)]
+                        if cat != "spaddr":
+                            obs = (cat, val,
+                                   f"callee 0x{tgt:08x} "
+                                   f"called @0x{site:08x} "
+                                   f"stores [arg{argk}"
+                                   f"{off:+#x}]: {desc}")
+                            cw_obs.setdefault(
+                                eoff, []).append(obs)
+                    # --- depth-2/3: tgt forwards the
+                    # buffer pointer onward; the chase
+                    # follows evidenced hops to the
+                    # function whose stream stores it
+                    for cat2, val2, path2 in \
+                            _deep_store_obs(
+                                tgt, argk, off, img,
+                                h2_stores, fwd_cache):
+                        obs = (cat2, val2,
+                               f"callee 0x{tgt:08x} called "
+                               f"@0x{site:08x}; {path2}")
+                        cw_obs.setdefault(
+                            eoff, []).append(obs)
             for eoff, obs in cw_obs.items():
                 agg = _aggregate(obs)
                 if agg:
