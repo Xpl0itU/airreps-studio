@@ -895,6 +895,7 @@ impl VmaPool {
         // 0x081cf1f4 case 21) — then write the code and
         // evict TBs over the whole touched pages (a host
         // rewrite inside a live instance).
+        let mut overlay_pages: Vec<u32> = Vec::new();
         if !code.is_empty() {
             let first_page = addr & !(PAGE - 1);
             let last_page = (addr + code.len() as u32 - 1) & !(PAGE - 1);
@@ -902,6 +903,7 @@ impl VmaPool {
             loop {
                 let pristine = image_page(&self.image, page);
                 self.uc.mem_write(page as u64, &pristine).ok();
+                overlay_pages.push(page);
                 if page >= last_page {
                     break;
                 }
@@ -1022,6 +1024,24 @@ impl VmaPool {
         };
         let mut img_pages: Vec<u32> = img_dirty;
         for p in &host_img {
+            if !img_pages.contains(p) {
+                img_pages.push(*p);
+            }
+        }
+        // Task HG: the code overlay's pages join the
+        // restore set. The start-of-run restore above only
+        // covers the NEXT run's own code pages, so a longer
+        // candidate overlay left its tail bytes in image
+        // pages past a shorter original's span — and the
+        // original's literal pool can live in exactly that
+        // page (0x082d4fac: pool word at 0x082d5000, one
+        // page past its 74-byte span; the pooled original
+        // read the previous candidate's bytes there and
+        // diverged from the fresh/Python run). Restoring
+        // the overlay pages at cleanup makes "the image
+        // window is pristine between runs" a pool
+        // invariant, not a per-run hope.
+        for p in &overlay_pages {
             if !img_pages.contains(p) {
                 img_pages.push(*p);
             }
