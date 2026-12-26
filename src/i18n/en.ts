@@ -74,6 +74,8 @@ export const EN = {
   "header.connected": "Connected",
   "header.compatibleModels": "Supported models",
   "header.language": "Language",
+  "header.languageFailed": "This language could not be loaded",
+  "header.languageFailedBody": "Check your internet connection, then try again.",
 
   // Tabs
   "tabs.sectionsAria": "Sections",

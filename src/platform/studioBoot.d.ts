@@ -5,8 +5,8 @@ interface StudioBoot {
   mounted(): void;
   /** Nothing of the app is on screen: repairs a start that failed, explains a later crash. */
   crashed(reason: string): void;
-  /** Fetches this page's scripts and `more` again, past the browser's cache. Never rejects. */
-  refetch(more?: string[]): Promise<void>;
+  /** Fetches `failed` again, and those of this page's scripts that the browser has not stored well. Never rejects. */
+  refetch(failed: string[]): Promise<void>;
   /** Removes the offline worker and everything it saved. Settings stay. Resolves to whether that worked. */
   forgetSavedCopy(): Promise<boolean>;
   /** Only with `?reset=1`: the app starts after this, because the page may be loaded again. */

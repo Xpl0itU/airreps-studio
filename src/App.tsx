@@ -100,7 +100,7 @@ function useHeaderDevice() {
 }
 
 function MoreMenu() {
-  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab } = useSession();
+  const { session, connecting, restarting, disconnect, fotaLock, setModelsOpen, setTab, toast } = useSession();
   const { t } = useI18n();
   const install = useInstallOffer();
   return (
@@ -127,7 +127,9 @@ function MoreMenu() {
           : []),
       ]}
     >
-      <LanguageMenu />
+      <LanguageMenu
+        onFailed={() => toast({ tone: "warning", title: t("header.languageFailed"), body: t("header.languageFailedBody") })}
+      />
     </Menu>
   );
 }

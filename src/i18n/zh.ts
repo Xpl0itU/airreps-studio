@@ -74,6 +74,8 @@ export const ZH: Record<MessageKey, string> = {
   "header.connected": "已连接",
   "header.compatibleModels": "支持的型号",
   "header.language": "语言",
+  "header.languageFailed": "无法加载这种语言",
+  "header.languageFailedBody": "请检查网络连接，然后重试。",
 
   // Tabs
   "tabs.sectionsAria": "页面",
