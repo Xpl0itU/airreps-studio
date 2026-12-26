@@ -533,7 +533,7 @@ export const IT: Dictionary = {
   "extras.hearingEarB": "Auricolare secondario",
   "dsp.gainTitle": "Regolazione fine",
   "dsp.gainDesc":
-    "Rafforza o attenua un po’ l’ANC e la Trasparenza. Se senti un fruscio, abbassa “Trasparenza” di 2-4 dB.",
+    "Rafforza o attenua un po’ l’ANC e la Trasparenza. Se senti un fruscio, abbassa “Trasparenza” di 2-4 dB.",
   "dsp.transGain": "Trasparenza",
   "dsp.ancGain": "ANC",
   "dsp.gainFailed": "La regolazione fine non è stata salvata",
@@ -3541,7 +3541,7 @@ export const IT: Dictionary = {
     "Una piccola differenza tra sinistro e destro è normale. La cronologia della batteria mostra quanto in fretta si scarica davvero ogni lato. Usa gli auricolari per un po’ con Studio connesso, poi guarda lì.",
   "help.p.hiss": "Sento un fruscio",
   "help.p.hissA":
-    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB.",
+    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB.",
   "help.p.update": "Un aggiornamento si è interrotto o non è riuscito",
   "help.p.updateA":
     "Riconnetti gli auricolari e fai ripartire lo stesso aggiornamento. Con gli auricolari TigerBuilder e HR, Studio riprende da dove si era fermato.",
