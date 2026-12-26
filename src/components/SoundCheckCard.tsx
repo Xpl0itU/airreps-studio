@@ -125,7 +125,7 @@ export function SoundCheckCard() {
             max={100}
             step={5}
             value={volume}
-            valueText={`${volume} %`}
+            valueText={`${volume}%`}
             onChange={(v) => bench().setVolume(v / 100)}
           />
         </div>

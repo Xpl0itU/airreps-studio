@@ -501,7 +501,7 @@ export const DEVICE_EN = {
   "check.v.playPause": "Play and pause",
   "check.v.lowWhere": "Very firm ({where})",
   "check.v.changed": "Was: {was}. Now: {now}.",
-  "check.t.link": "Both earbuds linked",
+  "check.t.link": "Link between the earbuds",
   "check.t.versions": "Firmware on both sides",
   "check.t.level": "Battery level",
   "check.t.settings": "Settings",

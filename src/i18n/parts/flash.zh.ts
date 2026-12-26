@@ -165,10 +165,10 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.commit.stuck.headset": "安装在 10 分钟内没有开始。Studio 无法判断它是否已启动。请重新连接，先查看已安装的版本，再做其他操作。",
 
   // HR earbuds: does this file belong on this board?
-  "flash.hr.notSupported": "Studio 还不知道这种 HR 主板怎样接收更新，因此无法更新它。没有写入任何内容。设置仍可正常使用。",
+  "flash.hr.notSupported": "Studio 还不知道这种洛达 HR 主板怎样接收更新，因此无法更新它。没有写入任何内容。设置仍可正常使用。",
   "flash.hr.notFirmware": "Studio 看不出此文件是这副耳机的固件。没有写入任何内容。",
-  "flash.hr.notHr": "此文件是 {build}。它不是为 HR 耳机制作的，不能安装到 HR 耳机上。",
-  "flash.hr.tigerBuilder": "这是悦虎 (TigerBuilder) 固件（{file}）。它不是为 HR 耳机制作的，安装后耳机将无法使用。",
+  "flash.hr.notHr": "此文件是 {build}。它不是为洛达 HR 耳机制作的，不能安装到洛达 HR 耳机上。",
+  "flash.hr.tigerBuilder": "这是悦虎 (TigerBuilder) 固件（{file}）。它不是为洛达 HR 耳机制作的，安装后耳机将无法使用。",
   "flash.hr.otherChip": "此固件适用于 {fileChip} 芯片，但你的耳机使用 {earbudChip}。请选择适合你型号的版本。",
   "flash.hr.otherFamily": "此文件是 {build}，适用于主板 {fileBoard}。你的耳机使用另一种主板（{earbudBoard}）。它不能安装到这副耳机上。",
   "flash.hr.twoBoards":

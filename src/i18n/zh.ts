@@ -127,7 +127,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.pickerTitle": "列表里没有你的耳机？",
   "guide.whatToTry": "可以试试",
   "guide.otherOptions": "其他办法",
-  "guide.details": "技术细节",
+  "guide.details": "技术信息",
   "guide.stepBudsOut": "将两只耳机从充电盒中取出，让它们保持唤醒并互连。AirPods Max 请先开机。",
   "guide.stepCloseApps": "关闭手机上的 FlyCC、StarFun 和 BullSuper，或暂时关闭手机的蓝牙。同一时间只能有一个 App 与耳机通信。",
   "guide.phoneCloseApps": "关闭这部手机上的 FlyCC、StarFun 和 BullSuper，但保持蓝牙开启。同一时间只能有一个 App 与耳机通信。",
@@ -193,12 +193,12 @@ export const ZH: Record<MessageKey, string> = {
   "guide.androidOtherChip":
     "安卓的蓝牙设置中显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片。这在很便宜的复刻耳机中很常见。",
   "guide.androidBleConnectSummary": "低功耗蓝牙连接没有完成。在安卓上，“连接耳机”效果最好。",
-  "guide.androidPortBusy": "关闭其他可能占用耳机的程序：其他 Studio 标签页、其他浏览器，以及这部手机上的 FlyCC、StarFun 和 BullSuper。",
+  "guide.androidPortBusy": "请关闭其他 Studio 标签页和其他浏览器，以及这部手机上的 FlyCC、StarFun 和 BullSuper。它们可能正在占用耳机。",
   "guide.androidSerialAlt": "“连接耳机”更快也更可靠。请先在安卓的蓝牙设置中连接耳机。",
   "guide.pickEntry":
     "在浏览器的列表中，选择显示你耳机蓝牙名称的条目。出现了两次？先试一个，再试另一个。只有其中一个会回应。可以用后面的长编号区分：如果是悦虎芯片，请选以 0099-aabbccddeeff 结尾的那一个。",
   "guide.portOpenSummary": "浏览器找到了耳机，但无法打开与它们的连接。",
-  "guide.portBusy": "关闭其他可能占用耳机的程序：这台电脑上的其他 Studio 标签页和浏览器，以及手机上的 FlyCC、StarFun 和 BullSuper。",
+  "guide.portBusy": "请关闭这台电脑上的其他 Studio 标签页和浏览器，以及手机上的 FlyCC、StarFun 和 BullSuper。它们可能正在占用耳机。",
   // 低功耗蓝牙 (Web Bluetooth)
   "guide.blePickerSummary": "低功耗蓝牙列表会显示附近的所有设备。“未知或不受支持的设备”是没有发送名称的设备，无法知道它是哪一个。",
   "guide.bleStepName": "找到你耳机的蓝牙名称。列表打开时会一直搜索，请等几秒钟。",
@@ -350,7 +350,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.ancSceneOutdoor": "室外",
 
   "controls.multipoint": "同时连接两台设备",
-  "controls.multipointDesc": "耳机同时保持与两台设备的连接，例如手机和电脑。这不是苹果的自动切换。",
+  "controls.multipointDesc": "耳机同时保持与两台设备的连接，例如手机和电脑。这不是 Apple 的自动切换。",
   "controls.empAlwaysOn": "始终开启",
   "controls.empBuiltInNotice": "此固件始终允许同时连接两到三台设备。要添加设备，请在那台设备的蓝牙设置中配对耳机。",
   "controls.switchingSetupDesc": "一次开启“同时连接两台设备”，并让耳机自动切换。",
@@ -526,10 +526,10 @@ export const ZH: Record<MessageKey, string> = {
   "identity.rename": "保存名称",
   "identity.reapply": "再保存一次",
   "identity.nameControlErr": "名称不能包含换行或控制字符。",
-  "identity.nameTooLong": "太长了：已用 {used}，最多 {max}。带重音的字母、表情和汉字会按多个计算。",
+  "identity.nameTooLong": "太长了：已用 {used}，最多 {max}。一个汉字算 3 个，所以最多 10 个汉字。表情占用更多。",
   "identity.forgetRepairHint": "手机还显示旧名称？请在手机的蓝牙设置中忽略耳机，然后重新配对。",
   "identity.nameMismatchNotice": "耳机保存了不止一份名称，而且并不一致。手机可能会显示旧名称。再保存一次名称，就能让它们一致。",
-  "identity.nameHelpBytes": "最多 {max} 个字母。带重音的字母、表情和汉字会按多个计算。",
+  "identity.nameHelpBytes": "最多 {max} 个英文字母或数字。一个汉字算 3 个，所以最多 10 个汉字。表情占用更多。",
   "identity.nameHelpChars": "最多 {max} 个字符。",
   "identity.renameFailed": "名称没有保存",
   "identity.renameRefused": "耳机没有接受新名称。",
@@ -567,7 +567,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.earbudHw": "耳机硬件版本",
   "identity.caseHw": "充电盒硬件版本",
   "identity.caseFw": "充电盒固件版本",
-  "identity.otaVersion": "更新版本",
+  "identity.otaVersion": "用于更新的版本号",
   "identity.hrSerialVerified": "已保存。{label}：{val}",
   "identity.hrSerialMismatch": "{label}：耳机仍然报告 {actual}，而不是 {expected}。请将两只都从充电盒中取出，然后重试。",
   "identity.copiedToast": "已复制：{label}",
@@ -741,21 +741,21 @@ export const ZH: Record<MessageKey, string> = {
   "hrFota.chooseBothBins": "请分别为左耳机和右耳机选择文件。",
   // Firmware: is the file made for these HR earbuds?
   "hrFota.boardTwoBoards": "两个文件适用于不同的主板。请选择配套的一对。",
-  "hrFota.boardNotHr": "此文件适用于其他耳机，不适用于 HR 耳机。不能在这里安装。",
-  "hrFota.boardOtherFamily": "此文件适用于另一系列的 HR 耳机。不能安装到这副耳机上。",
-  "hrFota.protocolUnconfirmed": "Studio 暂时无法更新这种 HR 耳机。读取信息和更改设置仍可正常使用。",
+  "hrFota.boardNotHr": "此文件适用于其他耳机，不适用于洛达 HR 耳机。不能在这里安装。",
+  "hrFota.boardOtherFamily": "此文件适用于另一系列的洛达 HR 耳机。不能安装到这副耳机上。",
+  "hrFota.protocolUnconfirmed": "Studio 暂时无法更新这种洛达 HR 耳机。读取信息和更改设置仍可正常使用。",
   "hrFota.boardNeedsConfirm": "尚未确认适用于这块主板。请阅读下方的警告。",
   "hrFota.boardConfirmedByYou": "Studio 没有验证这一点。你已输入 {token} 确认。",
   "hrFota.boardConfirmTitle": "Studio 无法确认此文件适合你的耳机",
   "hrFota.boardOtherBoard": "此版本适用于主板 {pkgBoard}，但你的耳机报告的是 {board}。这是两种不同的主板。",
   "hrFota.boardOtherBoardUnknown": "此版本适用于主板 {pkgBoard}。你的耳机没有报告自己的主板型号。",
-  "hrFota.boardUnlisted": "Studio 的列表中没有适用于你的主板（{board}）的这个文件。Studio 也无法从 HR 文件中读出它适用于哪块主板。",
+  "hrFota.boardUnlisted": "Studio 的列表中没有适用于你的主板（{board}）的这个文件。Studio 也无法从洛达 HR 文件中读出它适用于哪块主板。",
   "hrFota.boardNothingKnown": "你的耳机没有报告主板型号，此文件也不在 Studio 的列表中。因此无法确认两者对应。",
   "hrFota.boardConfirmRisk":
     "其他主板的固件可能导致耳机无法启动。只有在你确定这个文件正是这款型号的固件时，才继续。例如，更新失败后耳机不再报告版本时，可能需要这样做。",
   "hrFota.boardConfirmPrompt": "如果仍要继续，请输入 {token}",
   "hrFota.boardConfirmInputLabel": "主板确认",
-  "hrFota.ackBody": "我了解安装 HR 固件的风险由我自行承担。Studio 会先保存名称、序列号、图标和 EQ。在耳机重启完成前，我会把两只耳机放在充电盒外。",
+  "hrFota.ackBody": "我了解安装洛达 HR 固件的风险由我自行承担。Studio 会先保存名称、序列号、图标和 EQ。在耳机重启完成前，我会把两只耳机放在充电盒外。",
 
   // Firmware Tab (full dictionary ready for FirmwareTab.tsx)
   "firmware.officialNewerIosHint":
@@ -782,7 +782,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryNameFixOnly":
     "只包含默认名称修复，没有其他改动。它不包含 iCloud Connect，也不包含新的提示音。版本号里的“ULTRA”只表示这是社区版本。",
   "firmware.advisoryPreviousRelease":
-    "较早的版本，保留它是为了让你可以退回。推荐版本更新。安装其中任何一个，都会把耳机的名称和设置恢复为默认值。配对信息会保留。",
+    "较早的版本，保留它是为了让你可以退回。推荐版本比它新。安装其中任何一个，都会把耳机的名称和设置恢复为默认值。配对信息会保留。",
   "firmware.advisoryTester": "实验版：还没有人在真实耳机上运行过此版本，只在电脑上检查过。欢迎帮忙测试。",
   "firmware.advisoryTesterOne": "实验版：目前只有一两位用户反馈过它在真实耳机上的情况。说明中写了他们的发现。欢迎帮忙确认。",
   "firmware.advisoryTesterMax": "实验版：还没有人在真实的头戴耳机上运行过此版本，只在电脑上检查过。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",

@@ -34,18 +34,23 @@ function deviceRows(t: Translate, { connection, device, settings }: ReportDiagno
   }
   const { firmware: fw, battery } = device;
   const versions = [fw.primary ?? fw.reported, fw.partner && t("report.value.partner", { version: fw.partner })];
+  const sep = t("common.listSep");
   const level = (v: number | boolean | null | undefined) => (typeof v === "number" ? `${v}%` : "-");
   const rows: Row[] = [
-    ["report.row.device", [device.model, t(FAMILY_KEYS[device.family])].filter(Boolean).join(", ")],
+    ["report.row.device", [device.model, t(FAMILY_KEYS[device.family])].filter(Boolean).join(sep)],
     [
       "report.row.connection",
       connection.demo ? t("report.value.demo") : (connection.transportName ?? "-"),
     ],
   ];
-  if (versions.some(Boolean)) rows.push(["report.row.firmware", versions.filter(Boolean).join(", ")]);
+  if (versions.some(Boolean)) rows.push(["report.row.firmware", versions.filter(Boolean).join(sep)]);
   rows.push([
     "report.row.battery",
-    `${t("common.left")} ${level(battery.left)}, ${t("common.right")} ${level(battery.right)}, ${t("common.case")} ${level(battery.case)}`,
+    [
+      `${t("common.left")} ${level(battery.left)}`,
+      `${t("common.right")} ${level(battery.right)}`,
+      `${t("common.case")} ${level(battery.case)}`,
+    ].join(sep),
   ]);
   if (settings) {
     const count = Object.keys(settings).length;
@@ -58,7 +63,7 @@ function rowsFor(t: Translate, diagnostics: ReportDiagnostics): Row[] {
   const { app, platform, log, errors } = diagnostics;
   return [
     ["report.row.app", app.commit ? `${app.version} (${app.commit})` : app.version],
-    ["report.row.browser", `${platform.browser}, ${platform.os}`],
+    ["report.row.browser", [platform.browser, platform.os].join(t("common.listSep"))],
     ...deviceRows(t, diagnostics),
     [
       "report.row.activity",

@@ -98,7 +98,7 @@ const localDate = (d: Date) =>
 /** The card as text, in the notation Discord and Reddit understand. */
 export function qcCardText(content: QcCardContent, t: I18nContextValue["t"]): string {
   const battery = content.battery
-    .map(({ label, level }) => `${label} ${level === null ? t("common.notReported") : `${level} %`}`)
+    .map(({ label, level }) => `${label} ${level === null ? t("common.notReported") : `${level}%`}`)
     .join(" · ");
   return [
     `**${content.model}** (${content.maker})`,

@@ -86,7 +86,7 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
   "report.sentBody": "谢谢。在 AirReps Discord 或 r/AirReps 提到这个编号，我们就能马上找到你的反馈。",
   "report.idLabel": "你的反馈编号",
   "report.copyId": "复制编号",
-  "report.sentNoReply": "只有你留了用户名，我们才能给你发私信。我们可能会在那里联系你。",
+  "report.sentNoReply": "只有你留了用户名，我们才能给你发私信。我们可能会通过这个用户名联系你。",
   "report.sentKept": "私密保存 {days} 天",
   "report.another": "再反馈一个问题",
 

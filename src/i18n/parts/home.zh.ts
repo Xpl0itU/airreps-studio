@@ -35,7 +35,7 @@ export const HOME_ZH: Record<keyof typeof HOME_EN, string> = {
   "home.tiles": "快捷设置",
   "home.tile.notConfirmed": "未确认",
   "home.sound.open": "预设声音和你自己的声音",
-  "home.sound.saved": "已存入耳机",
+  "home.sound.saved": "已在耳机上",
   "home.sound.trying": "耳机关机前有效",
   "home.sound.draft": "尚未保存",
   "home.sound.unknown": "耳机没有报告正在使用哪一个",

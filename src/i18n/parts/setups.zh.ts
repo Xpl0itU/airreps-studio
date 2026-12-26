@@ -111,7 +111,7 @@ export const SETUPS_ZH: Record<keyof typeof SETUPS_EN, string> = {
   "setups.errBroken": "链接不完整，或在传递中被改动。请重新索取链接，并完整复制。",
   "setups.errNoLink": "这不是情景链接。请完整复制收到的链接，然后粘贴到这里。",
   "setups.errSound": "这个链接是声音，不是情景设置。请在“声音”里打开。",
-  "setups.errNewer": "这个情景来自更新版本的 Studio。请重新加载本页，然后再次打开链接。",
+  "setups.errNewer": "这个情景来自较新版本的 Studio。请重新加载本页，然后再次打开链接。",
 
   // 写入时与写入后
   "setups.busy": "正在更改设置",

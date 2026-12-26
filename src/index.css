@@ -1432,7 +1432,9 @@ h1:focus-visible,
     background: var(--color-well);
     font-size: 14px;
     line-height: 1.25;
-    overflow-wrap: break-word;
+    /* Chinese breaks between the names in a list and not inside one. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     color: var(--color-ink);
     transition:
       border-color 140ms ease,
