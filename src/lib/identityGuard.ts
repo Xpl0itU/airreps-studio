@@ -183,11 +183,9 @@ export function rememberIdentity(session: IdentitySession): void {
   // A long serial is useful only for matching. A shared package serial alone cannot
   // tie it to a different name. Writable serials still need recovery after a rename.
   const matchingOnly = old?.serial && old.serial.length > SERIAL_MAX_LEN;
-  if (owner === "maybe" && old?.after && !old.notThese?.includes(now.name ?? "")) {
-    // A restore may have reached the device before Studio recorded its completion.
-    const restoredName = now.name && now.name === old.name;
-    const samePackage = usableSerial(now.serial) && old.after.name === now.name;
-    if (matchingOnly ? restoredName || samePackage : usableSerial(now.serial)) after = old.after;
+  if (owner === "maybe" && old?.after && usableSerial(now.serial) && !old.notThese?.includes(now.name ?? "")) {
+    // Accept either end of an interrupted rename. A third name could be a different pair.
+    if (!matchingOnly || (now.name && (now.name === old.name || now.name === old.after.name))) after = old.after;
   }
   const lost = old && after ? identityDrift({ ...old, after }, now.name, now.serial) : null;
   const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
@@ -220,7 +218,8 @@ export function loadIdentity(session: IdentitySession): IdentityOffer | null {
   // Keep long serials for matching across updates, but never offer a write setSerial rejects.
   const serial = saved.serial && saved.serial.length > SERIAL_MAX_LEN ? null : saved.serial;
   const finish: IdentityOffer["finish"] = (result) => {
-    // Another tab may have saved a different pair during the write.
+    // Check for a newer backup after the device write. localStorage has no atomic
+    // compare-and-set, so another tab can still write between this check and the update.
     if (JSON.stringify(read()) !== persisted) return;
     // The owner confirmed this pair before restoring the name. A later connection
     // with its original serial must not reopen that decision.
