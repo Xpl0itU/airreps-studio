@@ -279,6 +279,24 @@ describe("Home and Controls", () => {
     await close();
   });
 
+  it("say how much a search found, once the typing stops", async () => {
+    const { page, close } = await openStudio({ demo: "tb", tab: "controls", width: 1440, height: 900 });
+    const search = page.getByRole("textbox", { name: "Find a setting" });
+    const told = () => page.locator("[role=search] [role=status]").innerText();
+    expect(await told()).toBe("");
+    await search.fill("siri");
+    await expect.poll(told).toBe("Results: 3");
+    await search.fill("sirr");
+    await expect.poll(told).toMatch(/^Nothing found/);
+    expect(await page.locator("[role=status]", { hasText: "Nothing found" }).count()).toBe(1);
+    // What was heard last has to be true again.
+    await search.press("Backspace");
+    await expect.poll(told).toBe("Results: 3");
+    await search.fill("");
+    await expect.poll(told).toBe("");
+    await close();
+  });
+
   it("lead from search to a page and to the other sections", async () => {
     const { page, close } = await openStudio({ demo: "huilian", tab: "controls", ...PHONE });
     const search = page.getByRole("textbox", { name: "Find a setting" });

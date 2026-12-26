@@ -245,7 +245,7 @@ describe("the check for chimes", () => {
     await said(page, "sounds.checking").waitFor(until);
     gate.after = Infinity;
     gate.open();
-    const toast = page.getByRole("status").filter({ hasText: EN["sounds.check.reportRow"] });
+    const toast = page.locator(".toasts [data-tone]").filter({ hasText: EN["sounds.check.reportRow"] });
     await toast.getByText(EN["sounds.check.missing"], { exact: true }).waitFor(until);
     await said(page, "sounds.check.missing").waitFor(until);
     expect(await said(page, "sounds.check.offer").count()).toBe(0);

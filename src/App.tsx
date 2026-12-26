@@ -407,7 +407,8 @@ function Toasts({ aboveTabBar }: { aboveTabBar: boolean }) {
         return (
           <div
             key={item.id}
-            role={item.tone === "error" ? "alert" : "status"}
+            // The list around it is read out already. Said twice, a screen reader reads it twice.
+            role={item.tone === "error" ? "alert" : undefined}
             data-tone={item.tone}
             className="card rise pointer-events-auto flex w-full max-w-[380px] items-start gap-3 !rounded-2xl px-4 py-3 !shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >

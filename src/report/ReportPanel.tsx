@@ -120,7 +120,7 @@ export function ReportPanel({ request, start }: { request: ReportOpenRequest | n
         </div>
 
         {mine && <YourReports />}
-        {!mine && sent && <SentView sent={sent} onAnother={reportAnother} onClose={closeReport} />}
+        {!mine && sent && <SentView titleId={titleId} sent={sent} onAnother={reportAnother} onClose={closeReport} />}
         {!sent && start === "form" && (
           // Hidden, not removed, behind "Your reports": a chosen image would be lost.
           <div className={mine ? "hidden" : "flex min-h-0 flex-1 flex-col"}>

@@ -321,7 +321,7 @@ describe("a setup link", () => {
     const { page, close } = await openStudio({ demo: "tb", width, height, touch: width < 640, storage: own(20) });
     await page.goto(linkTo(page, code));
     await press(page, "Keep in My setups");
-    const note = page.locator(".toasts [role=status]").filter({ hasText: "There is room for 20 setups" });
+    const note = page.locator(".toasts [data-tone]").filter({ hasText: "There is room for 20 setups" });
     await note.waitFor();
     await atRest(page);
     const box = async (of: Locator) => (await of.boundingBox())!;

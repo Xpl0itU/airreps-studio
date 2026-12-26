@@ -159,6 +159,13 @@ describe("report a problem", () => {
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(SENT.id).waitFor();
     expect(seen.sent[0]).toContain("The left earbud is much quieter.");
+    // The focus goes to the button, and with it a screen reader hears that it worked.
+    const copy = dialog.getByRole("button", { name: "Copy the ID" });
+    await eventually(() => hasFocus(copy)).toBe(true);
+    const said = await copy.evaluate((el) =>
+      el.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent).join(" "),
+    );
+    expect(said).toMatch(/^Report sent Thank you/);
     await dialog.getByRole("button", { name: "Done" }).click();
 
     // Something else is half written meanwhile. It must not end up in the answer.

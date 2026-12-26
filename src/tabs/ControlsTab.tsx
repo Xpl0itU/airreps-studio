@@ -82,9 +82,27 @@ function useFocusOnReturn(open: string | undefined) {
   return result;
 }
 
-function SearchField({ query, onChange }: { query: string; onChange: (q: string) => void }) {
+/** Long enough that nobody hears the results of half a word. */
+const TELL_AFTER_MS = 700;
+
+function SearchField({
+  query,
+  count,
+  onChange,
+}: {
+  query: string;
+  /** How much was found. Null without a search. */
+  count: number | null;
+  onChange: (q: string) => void;
+}) {
   const { t } = useI18n();
   const input = useRef<HTMLInputElement>(null);
+  const outcome = count === null ? "" : count ? t("controls2.searchCount", { n: count }) : t("controls2.searchNone");
+  const [told, setTold] = useState(outcome);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setTold(outcome), TELL_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [query, outcome]);
   return (
     <div className="relative" role="search">
       <Search size={17} aria-hidden className="pointer-events-none absolute inset-y-0 start-3.5 my-auto text-ink-3" />
@@ -119,6 +137,9 @@ function SearchField({ query, onChange }: { query: string; onChange: (q: string)
           <X size={16} />
         </button>
       )}
+      <p role="status" className="sr-only">
+        {told}
+      </p>
     </div>
   );
 }
@@ -144,11 +165,7 @@ function Results({ found, onPick }: { found: Found[]; onPick: (found: Found) => 
   const { t } = useI18n();
   const summary = usePageSummary();
   if (!found.length) {
-    return (
-      <p role="status" className="px-1 py-3 text-[14px] leading-relaxed text-ink-3">
-        {t("controls2.searchNone")}
-      </p>
-    );
+    return <p className="px-1 py-3 text-[14px] leading-relaxed text-ink-3">{t("controls2.searchNone")}</p>;
   }
   const sub = (f: Found) =>
     "items" in f ? summary(f) : "group" in f ? t(CONTROL_GROUPS.find((g) => g.id === f.group)!.titleKey) : t(f.subKey);
@@ -294,7 +311,7 @@ export function ControlsTab() {
     return (
       <div className="grid grid-cols-1 gap-3 sm:gap-5">
         <h1 className="text-[20px] leading-tight font-semibold tracking-[-0.025em]">{t("tabs.controls")}</h1>
-        <SearchField query={query} onChange={setQuery} />
+        <SearchField query={query} count={results?.length ?? null} onChange={setQuery} />
         {results ? (
           <Results found={results} onPick={pick} />
         ) : (
@@ -323,7 +340,7 @@ export function ControlsTab() {
   return (
     <div className="grid grid-cols-[270px_minmax(0,720px)] items-start gap-8">
       <div className="sticky top-[88px] grid grid-cols-1 gap-3">
-        <SearchField query={query} onChange={setQuery} />
+        <SearchField query={query} count={results?.length ?? null} onChange={setQuery} />
         {results ? (
           <Results found={results} onPick={pick} />
         ) : (

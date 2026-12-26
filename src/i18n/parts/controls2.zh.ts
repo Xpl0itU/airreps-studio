@@ -11,6 +11,7 @@ export const CONTROLS2_ZH: Record<keyof typeof CONTROLS2_EN, string> = {
   "controls2.group.expertIntro": "标准值适合大多数人的耳朵。",
   "controls2.search": "查找设置",
   "controls2.searchClear": "清除搜索",
+  "controls2.searchCount": "搜索结果：{n}",
   "controls2.searchNone": "没有找到相关内容。请换个词试试，或到“声音”“固件”“设备”中查看。",
   "controls2.section.firmware": "更新和耳机上的版本",
   "controls2.section.device": "名称、序列号和电量",

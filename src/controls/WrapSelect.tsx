@@ -10,6 +10,7 @@ export function WrapSelect<T extends string | number>({
   options,
   onChange,
   label,
+  describedBy,
   placeholder,
   pending,
   disabled,
@@ -18,6 +19,8 @@ export function WrapSelect<T extends string | number>({
   options: ReadonlyArray<SelectOption<T>>;
   onChange: (v: T) => void;
   label: string;
+  /** The id of its explanation, for screen readers. */
+  describedBy?: string;
   /** Shown when `value` is null or not in the list. */
   placeholder: string;
   pending?: boolean;
@@ -34,6 +37,7 @@ export function WrapSelect<T extends string | number>({
       </span>
       <select
         aria-label={label}
+        aria-describedby={describedBy}
         aria-busy={pending || undefined}
         aria-disabled={pending || undefined}
         value={current ? String(current.value) : ""}
