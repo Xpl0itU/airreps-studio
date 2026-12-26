@@ -72,10 +72,10 @@ export const VI: Dictionary = {
   "connect.headlineTop": "AirReps của bạn,",
   "connect.headlineAccent": "mở khóa trọn vẹn.",
   "connect.subtitle":
-    "Lấy lại popup trên iPhone, tinh chỉnh âm thanh, đổi chức năng của các thao tác nhấn và cập nhật AirPods rep của bạn.",
+    "Lấy lại popup trên iPhone, tinh chỉnh âm thanh, đổi chức năng của các thao tác nhấn và cập nhật AirPods rep của bạn.",
   "connect.connectEarbuds": "Kết nối tai nghe",
   "connect.browseFirmware": "Xem firmware",
-  "connect.readyInBrowser": "Dùng được ngay trong trình duyệt này. Không cần cài gì thêm.",
+  "connect.readyInBrowser": "Dùng được ngay trong trình duyệt này. Không cần cài gì thêm.",
   "connect.readyInBleBrowser":
     "Tai nghe TigerBuilder kết nối được tại đây. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
   "connect.unsupportedBrowser":
@@ -2514,7 +2514,7 @@ export const VI: Dictionary = {
   "connect2.noPickTitle": "Chưa chọn tai nghe nào",
   "connect2.nothingChanged": "Không có gì thay đổi trên tai nghe của bạn.",
   "connect2.listAgain": "Mở lại danh sách",
-  "connect2.askListTitle": "Tai nghe của bạn có trong danh sách không?",
+  "connect2.askListTitle": "Tai nghe của bạn có trong danh sách không?",
   "connect2.askListBody":
     "Tìm tên Bluetooth của tai nghe. Studio dựa vào câu trả lời của bạn để gợi ý bước tiếp theo.",
   "connect2.askListNo": "Không, tôi không thấy",
@@ -2548,7 +2548,7 @@ export const VI: Dictionary = {
   "connect2.tPair": "Kết nối tai nghe trong cài đặt Bluetooth",
   "connect2.tRepair": "Xóa tai nghe khỏi Bluetooth rồi ghép đôi lại",
   "connect2.tPick": "Chọn đúng mục",
-  "connect2.tApps": "Đóng ứng dụng của nhà sản xuất trên điện thoại",
+  "connect2.tApps": "Đóng ứng dụng của nhà sản xuất trên điện thoại",
   "connect2.tBusy": "Đóng mọi thứ khác có thể đang dùng tai nghe",
   "connect2.tOut": "Lấy cả hai tai nghe ra",
   "connect2.tOther": "Thử mục còn lại",
@@ -3192,15 +3192,15 @@ export const VI: Dictionary = {
   "help.start.noteIos":
     "Trên iPhone, có thể bạn chỉnh được cài đặt và âm thanh. Để cập nhật, bạn cần máy tính hoặc điện thoại Android.",
   "help.goal.pair": "iPhone của tôi không ghép đôi được với tai nghe",
-  "help.goal.pairSub": "Xem đã có bản sửa lỗi cho tai nghe của bạn chưa",
-  "help.goal.popupSub": "Bật popup, hoặc xem có cần cập nhật không",
+  "help.goal.pairSub": "Xem tai nghe đã có bản sửa lỗi chưa",
+  "help.goal.popupSub": "Bật popup, hoặc xem có cần cập nhật không",
   "help.goal.sound": "Âm thanh hay hơn",
   "help.goal.soundSub": "Chất âm có sẵn hoặc của riêng bạn",
   "help.goal.taps": "Đổi chức năng chạm và nhấn",
   "help.goal.tapsSub": "Nhấn, giữ hoặc vuốt, trái và phải",
   "help.goal.update": "Cập nhật tai nghe của tôi",
   "help.goal.updateSub": "Xem bản nào hợp với tai nghe",
-  "help.goal.brokenSub": "Một bên nghe nhỏ, có tiếng xì, thiếu tính năng",
+  "help.goal.brokenSub": "Một bên nghe nhỏ, có tiếng xì, thiếu tính năng",
   "help.note.pair":
     "Kết nối tai nghe của bạn. Sau đó, Studio cho biết đã có bản sửa lỗi cho tai nghe hay chưa.",
   "help.note.popup": "Kết nối tai nghe của bạn. Sau đó, Studio đưa bạn đến công tắc của popup.",
@@ -3954,7 +3954,7 @@ export const VI: Dictionary = {
   "check.f.tapsBoth": "Không bên nào phản hồi",
   "check.f.tapsBothBody":
     "Khi cả hai bên cùng không nhận thao tác, hiếm khi đó là do lỗi. Mở “Điều khiển” để xem chức năng của từng thao tác nhấn, và thử một ứng dụng hoặc điện thoại khác.",
-  "check.f.tapsUnknown": "{earbud}: không có phản ứng",
+  "check.f.tapsUnknown": "{earbud}: không phản ứng",
   "check.f.tapsUnknownBody":
     "Studio không đọc được chức năng của thao tác nhấn trên tai nghe này, nên có thể là do cài đặt. Hãy xem trong ứng dụng của nhà sản xuất. Nếu thao tác nhấn đang bật ở đó, hãy báo cho người bán.",
   "check.f.dropsBoth": "Mất kết nối với mọi điện thoại",
