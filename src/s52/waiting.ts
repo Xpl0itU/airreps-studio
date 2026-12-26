@@ -4,13 +4,13 @@
  * `useWaiting.ts`.
  */
 import { chimeCheckOf, onChimeCheck } from "../device/chimes/check";
-import { canComeBack, titleOf } from "../device/chimes/verdict";
+import { areGone, canComeBack, titleOf } from "../device/chimes/verdict";
 import type { MessageKey } from "../i18n";
 import { stableDeviceKey } from "../lib/deviceKey";
 import type { SoundCheck } from "../lib/soundRestore";
 import type { Session, YfySession } from "../session";
-import { onFlow, readFlow } from "./flow";
-import { chimesWritten, isUnderWay, journalOf, onJournal, readJournal, waitsForEarbuds } from "./journal";
+import { check, onFlow, readFlow, soundsFrom } from "./flow";
+import { chimesWritten, isUnderWay, journalOf, note, onJournal, readJournal, waitsForEarbuds } from "./journal";
 import { isS52 } from "./place";
 
 export interface Waiting {
@@ -47,11 +47,9 @@ function chimesGone(result: SoundCheck): Waiting | null {
 /** What the guided page or the page "Are the chimes missing?" found on this connection. */
 function soundsOf(session: Session): SoundCheck | null {
   const { inspection } = readFlow();
-  if (inspection?.sessionId === session.id) {
-    return { earbuds: [...inspection.earbuds], refusal: inspection.soundRefusal, complete: inspection.soundsComplete };
-  }
-  const check = chimeCheckOf(session);
-  return check?.state === "done" ? check.result : null;
+  if (inspection?.sessionId === session.id) return soundsFrom(inspection);
+  const asked = chimeCheckOf(session);
+  return asked?.state === "done" ? asked.result : null;
 }
 
 /** Without earbuds it is about the pair that was here last. */
@@ -65,15 +63,16 @@ export function waitingFor(session: Session | null): Waiting | null {
 }
 
 /**
- * Whether the guided page asks a new connection at once how far its earbuds are: halfway through,
- * or when the notes say that the chimes are back and a check has just found them missing. Not one
- * that was worked on already: the reason why that ended is still on the screen.
+ * The guided page asks a new connection at once how far its earbuds are: halfway through, or when
+ * the page "Are the chimes missing?" has just found that they are gone again. Not one that was
+ * worked on already: the reason why that ended is still on the screen.
  */
-export function asksAtOnce(session: YfySession): boolean {
-  if (readFlow().sessionId === session.id) return false;
-  const known = readJournal();
-  if (isUnderWay(known) || waitsForEarbuds(known)) return true;
-  return chimesWritten(known) && waitingFor(session)?.state === "chimes";
+export function goOn(session: YfySession): void {
+  if (readFlow().sessionId === session.id) return;
+  const sounds = soundsOf(session);
+  // Written down first. If this check is cut off, nothing says any longer that they are back.
+  if (sounds && areGone(sounds) && chimesWritten(readJournal())) note("chimes-gone");
+  if (isUnderWay(readJournal()) || waitsForEarbuds(readJournal())) void check(session);
 }
 
 export function onWaiting(listener: () => void): () => void {

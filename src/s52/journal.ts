@@ -28,6 +28,8 @@ export type Happened =
   | "chimes-done"
   /** Something was still open here, and a check found nothing missing: another browser has finished it, or nothing was erased. */
   | "complete"
+  /** They were written here, and later a check found them missing: something else has erased them. */
+  | "chimes-gone"
   /** Only the chimes were put back, and now the owner wants the test version too. */
   | "more";
 
@@ -75,6 +77,15 @@ function load(key: string): Journal[] {
   }
 }
 
+/** One without a fingerprint can be about any pair. */
+const samePair = (a: Journal, b: Journal): boolean =>
+  a.pair.length === 0 || b.pair.length === 0 || a.pair.some((p) => b.pair.includes(p));
+
+/** The last thing written down about a pair, by this tab or another one. */
+const stored = (pair: string): Journal | undefined =>
+  [...load(JOURNAL_KEY), ...load(OTHERS_KEY)].find((j) => j.pair.includes(pair));
+
+/** The pair this tab is at. Another tab can be at a different one. */
 let journal: Journal | null = null;
 const listeners = new Set<() => void>();
 
@@ -83,21 +94,29 @@ export const readJournal = (): Journal => (journal ??= load(JOURNAL_KEY)[0] ?? E
 // Another tab has written to it. Without this the older of the two would overwrite the newer one.
 globalThis.addEventListener?.("storage", ({ key }) => {
   if (key !== JOURNAL_KEY) return;
-  journal = null;
+  const [theirs] = load(JOURNAL_KEY);
+  if (!theirs || !samePair(theirs, readJournal())) return;
+  journal = theirs;
   listeners.forEach((l) => l());
 });
 
 /** Whether the browser has kept it. */
 export function patchJournal(patch: Partial<Journal>): boolean {
-  journal = { ...readJournal(), ...patch };
+  const next = (journal = { ...readJournal(), ...patch });
+  const [last] = load(JOURNAL_KEY);
+  if (last && !samePair(last, next)) {
+    const others = load(OTHERS_KEY).filter((j) => !samePair(j, last) && !samePair(j, next));
+    writeStore(OTHERS_KEY, JSON.stringify([last, ...others].slice(0, MAX_OTHERS)));
+  }
   const kept = writeStore(JOURNAL_KEY, JSON.stringify(journal));
   listeners.forEach((l) => l());
   return kept;
 }
 
-export function note(what: Happened, now = Date.now()): void {
+/** Whether the browser has kept it. */
+export function note(what: Happened, now = Date.now()): boolean {
   reportLog.event("s52", what);
-  patchJournal({ events: [...readJournal().events, { at: now, what }].slice(-MAX_EVENTS) });
+  return patchJournal({ events: [...readJournal().events, { at: now, what }].slice(-MAX_EVENTS) });
 }
 
 /** What the owner says about the earbuds. What was sent before doesn't have it. */
@@ -115,17 +134,14 @@ export function openJournal(pair: string | null): void {
   if (pair === null || now.pair.includes(pair)) return;
   // Earbuds that come back from the installation are the same ones, whatever they are called now.
   if (now.pair.length === 0 || waitsForEarbuds(now)) return void patchJournal({ pair: [...now.pair, pair] });
-  const others = load(OTHERS_KEY);
-  const known = others.find((j) => j.pair.includes(pair));
-  writeStore(OTHERS_KEY, JSON.stringify([now, ...others.filter((j) => j !== known)].slice(0, MAX_OTHERS)));
-  patchJournal(known ?? { ...EMPTY, pair: [pair] });
+  patchJournal(stored(pair) ?? { ...EMPTY, pair: [pair] });
 }
 
 /** The journal `openJournal` would go on with, for places that only want to know how far a pair is. */
 export function journalOf(pair: string | null): Journal {
   const now = readJournal();
   if (pair === null || now.pair.includes(pair) || now.pair.length === 0 || waitsForEarbuds(now)) return now;
-  return load(OTHERS_KEY).find((j) => j.pair.includes(pair)) ?? EMPTY;
+  return stored(pair) ?? EMPTY;
 }
 
 export function onJournal(listener: () => void): () => void {
@@ -151,18 +167,27 @@ export const didNotInstall = (j: Journal): boolean => lastInstall(j) === "not-in
 
 /** The chimes were written, and nothing has erased them since. */
 export const chimesWritten = (j: Journal): boolean =>
-  lastOf(j, "install-start", "chimes-start", "chimes-done", "more") === "chimes-done";
+  lastOf(j, "install-start", "chimes-start", "chimes-done", "chimes-gone", "more") === "chimes-done";
 
 /** An install has begun, and the chimes were not complete again since. */
 export const installBegun = (j: Journal): boolean => lastOf(j, "install-start", "chimes-done", "complete") === "install-start";
 
+/** When the last install began, or `undefined`. */
+export const lastInstallAt = (j: Journal): number | undefined =>
+  [...j.events].reverse().find((e) => e.what === "install-start")?.at;
+
 /** Only the chimes are being put back. No test version was involved. */
 export const onlyChimes = (j: Journal): boolean =>
-  !wasInstalled(j) && ["chimes-start", "chimes-done"].includes(lastOf(j, "install-start", "chimes-start", "chimes-done", "more") ?? "");
+  !wasInstalled(j) &&
+  ["chimes-start", "chimes-done", "chimes-gone"].includes(
+    lastOf(j, "install-start", "chimes-start", "chimes-done", "chimes-gone", "more") ?? "",
+  );
 
-/** Something was begun that the earbuds have to be asked about. */
+/** Something was begun that the earbuds have to be asked about, or the chimes are gone again. */
 export const isUnderWay = (j: Journal): boolean =>
-  ["install-start", "chimes-start"].includes(lastOf(j, "install-start", "chimes-start", "chimes-done", "more", "complete") ?? "");
+  ["install-start", "chimes-start", "chimes-gone"].includes(
+    lastOf(j, "install-start", "chimes-start", "chimes-done", "chimes-gone", "more", "complete") ?? "",
+  );
 
 const clock = (at: number) => new Date(at).toISOString().slice(5, 19).replace("T", " ");
 

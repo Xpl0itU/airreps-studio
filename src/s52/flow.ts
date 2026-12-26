@@ -8,6 +8,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { forgetChimeCheck } from "../device/chimes/check";
+import { areGone } from "../device/chimes/verdict";
 import { installedOn, rememberFound, rememberInstall } from "../firmware/installs";
 import type { MessageKey } from "../i18n/en";
 import { english, type TextParams } from "../i18n/format";
@@ -28,6 +29,7 @@ import {
   restoreSounds,
   soundCheckLines,
   SoundRestoreError,
+  type SoundCheck,
 } from "../lib/soundRestore";
 import { keepScreenAwake } from "../lib/wakeLock";
 import { reportLog } from "../report/sessionLog";
@@ -35,7 +37,17 @@ import type { useSession, YfySession } from "../session";
 import { fence } from "./fence";
 import { BUILD_ID, fileAddress, PACKAGE_SPACE, SIDES, TEST_FILES, TEST_VERSION, type Pair, type Side, type TestFile } from "./files";
 import { COPY_COMPLETE, decide, inspect, isComplete, passFor, UPDATE_BATTERY, type Inspection, type Way } from "./inspect";
-import { installBegun, isUnderWay, note, openJournal, patchJournal, readJournal, waitsForEarbuds } from "./journal";
+import {
+  chimesWritten,
+  installBegun,
+  isUnderWay,
+  lastInstallAt,
+  note,
+  openJournal,
+  patchJournal,
+  readJournal,
+  waitsForEarbuds,
+} from "./journal";
 import { takeBack, type S52Pass } from "./pass";
 
 /** What the guided page itself has to say. `detail` is for logs and reports, where there is more. */
@@ -196,9 +208,16 @@ async function run(
   }
 }
 
+/** What it says about the chimes, like the page "Are the chimes missing?" has it. */
+export const soundsFrom = (i: Inspection): SoundCheck => ({
+  earbuds: [...i.earbuds],
+  refusal: i.soundRefusal,
+  complete: i.soundsComplete,
+});
+
 /** Both earbuds in two lines, with what only this page asks about. */
 export function linesOf(i: Inspection): string[] {
-  const lines = soundCheckLines({ earbuds: [...i.earbuds], refusal: i.soundRefusal, complete: i.soundsComplete });
+  const lines = soundCheckLines(soundsFrom(i));
   return lines.map((line, n) => {
     const e = i.earbuds[n];
     return e ? `${line}, runs ${e.runs ?? "unknown"}${e.holdsPackage ? ", holds package" : ""}, battery ${e.battery}` : line;
@@ -238,6 +257,7 @@ export const recognise = (session: YfySession): void => openJournal(stableDevice
 export const check = (session: YfySession): Promise<boolean> =>
   run("check", session, say("s52.check.files"), async (signal) => {
     recognise(session);
+    const begun = lastInstallAt(readJournal());
     set({ inspection: null, prefer: null });
     await unlessStopped(loadAll(), signal);
     progress(say("s52.check.running", { bud: 1 }), 2);
@@ -247,7 +267,9 @@ export const check = (session: YfySession): Promise<boolean> =>
     const { installed } = decide(found);
     const justNow = waitsForEarbuds(readJournal());
     if (justNow) note(installed === 2 ? "installed" : "not-installed");
-    if (isComplete(found) && isUnderWay(readJournal())) note("complete");
+    if (areGone(soundsFrom(found)) && chimesWritten(readJournal())) note("chimes-gone");
+    // Not when another tab has begun to install since: this answer is from before that.
+    if (isComplete(found) && isUnderWay(readJournal()) && lastInstallAt(readJournal()) === begun) note("complete");
     noteBuild(session, installed === 2, justNow);
     const { copies } = flow;
     const useless = copies && !(await areCopies(copies, found));
@@ -341,12 +363,14 @@ export const install = (session: YfySession, { setFotaLock, expectRestart }: Hos
 
       // If it is cut off and this page is closed, only the journal says that a piece of the test
       // version in the middle of the chimes is ours. Without it neither would come back.
-      if (!patchJournal({})) throw new TestError("sound.refusedBody");
-
+      const { events } = readJournal();
+      if (!note("install-start")) {
+        patchJournal({ events });
+        throw new TestError("sound.refusedBody");
+      }
+      started = true;
       // From here on the earbuds change, and nothing read before counts anymore.
       forgetAnswers();
-      note("install-start");
-      started = true;
       const sides = assignLeftRightImages(connected.side, packages);
       const { commit } = await flashYfy1562TwsFota(
         race,

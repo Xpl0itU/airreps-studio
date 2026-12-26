@@ -46,6 +46,9 @@ export function titleOf(result: SoundCheck): MessageKey {
 /** Nothing is missing, and nothing else is odd. */
 export const allFine = ({ complete, refusal }: SoundCheck) => complete && !refusal;
 
+/** At least one earbud no longer has the maker's chimes, whether Studio can put them back or not. */
+export const areGone = (result: SoundCheck): boolean => !["present", "unsure"].includes(verdictOf(result));
+
 /** Studio can put them back. When something is in the way of that, `reasonOf` has words for it. */
 export function canComeBack(result: SoundCheck): boolean {
   const verdict = verdictOf(result);

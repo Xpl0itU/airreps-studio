@@ -6,6 +6,7 @@ import { fill } from "../src/i18n/format";
 import { S52_SOUND_IMAGE } from "../src/lib/soundRestore";
 import { S52Buds, S52Link } from "../src/lib/testing/soundSimulator";
 import { TEST_FILES } from "../src/s52/files";
+import { JOURNAL_KEY } from "../src/s52/place";
 import { fake, withBluetooth } from "./bluetooth";
 import { openStudio, startBrowser, stopBrowser, type OpenOptions } from "./harness";
 import { atRest, problems } from "./layout";
@@ -28,8 +29,10 @@ async function studioWith(buds: S52Buds, version: number, open: OpenOptions) {
   let page: Page;
   let link: S52Link;
   let replies: number[][] = [];
+  let answerAfter = 0;
   const answer = async (command: number[]) => {
     replies = [];
+    if (answerAfter) await new Promise((resolve) => setTimeout(resolve, answerAfter));
     await link.write(Uint8Array.from(command));
     // The simulator answers right after the command, not during it.
     await new Promise(setImmediate);
@@ -57,6 +60,8 @@ async function studioWith(buds: S52Buds, version: number, open: OpenOptions) {
     packages,
     button,
     changes: () => link.changes,
+    /** For what has to happen while a check is still reading. */
+    answersAfter: (ms: number) => void (answerAfter = ms),
     step: (id: string) => page.locator(`[data-step=${id}][data-state=now]`),
     said: (key: MessageKey) => page.getByText(EN[key], { exact: true }),
     async press(name: string) {
@@ -185,6 +190,32 @@ describe("S52 earbuds without their chimes", () => {
       expect(buds.findSound(bud, 0x2018)).not.toBeNull();
     }
     expect(s.changes().every(({ from, to }) => from >= 0x138000 && to <= 0x199000)).toBe(true);
+    expect(s.errors).toEqual([]);
+    await s.close();
+  }, TIMEOUT);
+
+  it("are asked again by themselves when a check finds them gone while the page is open", async () => {
+    const buds = new S52Buds(SOUNDS);
+    buds.update();
+    const s = await studioWith(buds, 128, { width: 1440, height: 900, tab: "identity/chimes" });
+    const { page } = s;
+    // They were put back here once, and another app has installed something since.
+    await page.evaluate(
+      ([key, journal]) => localStorage.setItem(key, journal),
+      [JOURNAL_KEY, JSON.stringify({ pair: [], events: [{ at: Date.now(), what: "chimes-done" }] })] as const,
+    );
+    await page.reload();
+    await s.connect(page.getByRole("button", { name: "Connect earbuds", exact: true }));
+    s.answersAfter(200);
+    await s.press(EN["sounds.check.start"]);
+    await page.getByRole("tab").filter({ hasText: EN["tabs.firmware"] }).first().click();
+    await s.press(EN["s52.offer.open"]);
+    // The notes are all there is until that check has its answer.
+    await s.step("listen").waitFor(until);
+    s.answersAfter(0);
+    await s.step("chimes").waitFor(until);
+    await s.said("s52.found.missing").waitFor(until);
+    expect(s.changes()).toEqual([]);
     expect(s.errors).toEqual([]);
     await s.close();
   }, TIMEOUT);

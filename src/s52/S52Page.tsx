@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoubleTapGuard } from "../components/DoubleTapGuard";
 import { Button, CheckItem, ProgressBar, Subpage } from "../components/ui";
 import { ConnectHere } from "../connect/ConnectHere";
+import { onChimeCheck } from "../device/chimes/check";
 import { canCheckSounds } from "../device/pages";
 import { saveBytes } from "../device/lab/dumpFiles";
 import { useI18n, type MessageKey } from "../i18n";
@@ -39,7 +40,7 @@ import {
   type Journal,
 } from "./journal";
 import { currentStep, stepsFor, waysOf, type StepId } from "./steps";
-import { asksAtOnce } from "./waiting";
+import { goOn } from "./waiting";
 
 type Translate = ReturnType<typeof useI18n>["t"];
 
@@ -732,7 +733,9 @@ export function S52Page() {
   useEffect(() => {
     if (!pair || !idle) return;
     recognise(pair);
-    if (asksAtOnce(pair)) void check(pair);
+    goOn(pair);
+    // The page "Are the chimes missing?" may not have its answer yet.
+    return onChimeCheck(() => goOn(pair));
   }, [pair, idle]);
 
   return (

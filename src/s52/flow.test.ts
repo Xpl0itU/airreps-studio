@@ -191,6 +191,15 @@ function expectFinished(buds: S52Buds) {
 const detail = ({ page }: Page) => page.detailOf(page.readFlow().failure!.error);
 const states = ({ page }: Page) => page.readFlow().inspection!.earbuds.map((e) => e.updateState);
 
+/** What the page does by itself with earbuds that connect. Resolves with whether it asked them. */
+async function opens({ page, session }: Page): Promise<boolean> {
+  page.recognise(session);
+  page.goOn(session);
+  const asked = page.readFlow().job?.kind === "check";
+  while (page.readFlow().job) await vi.advanceTimersToNextTimerAsync();
+  return asked;
+}
+
 /** Does what the page asks for until both earbuds are finished. */
 async function goOn(owner: Page) {
   for (let i = 0; i < 6; i++) {
@@ -1151,7 +1160,7 @@ describe("what the rest of Studio says about these earbuds", () => {
     expect(says(owner, false)).toBeNull();
     owner.connect();
     expect(says(owner)).toBeNull();
-    expect(owner.page.asksAtOnce(owner.session)).toBe(false);
+    expect(await opens(owner)).toBe(false);
   });
 
   it("is nothing anymore after a check that finds an install refused before it erased anything", async () => {
@@ -1161,8 +1170,7 @@ describe("what the rest of Studio says about these earbuds", () => {
     await owner.reopen();
     owner.connect();
     expect(says(owner)).toBe("unfinished");
-    expect(owner.page.asksAtOnce(owner.session)).toBe(true);
-    expect(await owner.check()).toBe(true);
+    expect(await opens(owner)).toBe(true);
     expect(owner.page.readJournal().events.at(-1)!.what).toBe("complete");
     expect(says(owner)).toBeNull();
     // They can still take the test version, and what was saved is still saved.
@@ -1200,9 +1208,8 @@ describe("what the rest of Studio says about these earbuds", () => {
     expect(says(owner)).toBe("unfinished");
   });
 
-  it("asks earbuds at once that have lost their chimes again since they were put back", async () => {
-    for (const heard of ["both", null] as const) {
-      stored.clear();
+  describe("when the chimes are gone again since they were put back", () => {
+    async function goneAgain(heard: "both" | null = null) {
       const buds = silentPair();
       const owner = await openPage(buds);
       owner.connect();
@@ -1212,16 +1219,66 @@ describe("what the rest of Studio says about these earbuds", () => {
       // Another app has installed something.
       buds.update();
       await owner.reopen();
+      return { buds, owner };
+    }
+
+    it.each(["both", null] as const)("is that, once a check has found it, and the page asks at once (%s)", async (heard) => {
+      const { owner } = await goneAgain(heard);
       owner.connect();
-      // Until a check has found that, the notes are all there is.
-      expect(owner.page.asksAtOnce(owner.session)).toBe(false);
+      // Until then the notes are all there is.
+      expect(await opens(owner)).toBe(false);
       await ended(owner.page.startChimeCheck(owner.session));
-      expect(owner.page.asksAtOnce(owner.session)).toBe(true);
-      expect(await owner.check()).toBe(true);
+      expect(await opens(owner)).toBe(true);
       expect(owner.step()).toBe("chimes");
       expect(await owner.putBack(), owner.problem() ?? "").toBe(true);
       expect(owner.step()).toBe("listen");
-    }
+      expect(says(owner)).toBeNull();
+    });
+
+    it.each(["loses its link", "is stopped"])("never says that they are back when that check %s", async (how) => {
+      const { owner } = await goneAgain();
+      let armed = false;
+      owner.connect(() => {
+        if (!armed) return undefined;
+        if (how === "loses its link") return "drop";
+        owner.page.stopJob();
+        return undefined;
+      });
+      await ended(owner.page.startChimeCheck(owner.session));
+      armed = true;
+      expect(await opens(owner)).toBe(true);
+      expect(owner.page.readFlow().failure).toMatchObject({ kind: "check", stopped: how === "is stopped" });
+      expect(owner.step()).toBe("check");
+      // Not again by itself on the same connection, but on the next one, also in a new tab.
+      expect(await opens(owner)).toBe(false);
+      await owner.reopen();
+      expect(owner.step()).toBe("check");
+      expect(says(owner, false)).toBe("unfinished");
+      owner.connect();
+      expect(await opens(owner)).toBe(true);
+      expect(owner.step()).toBe("chimes");
+    });
+
+    it("also when an update that is still open keeps Studio from putting them back", async () => {
+      const { buds, owner } = await goneAgain();
+      buds.addNote(1, 0x0311);
+      owner.connect();
+      await ended(owner.page.startChimeCheck(owner.session));
+      expect(await opens(owner)).toBe(true);
+      expect(owner.verdict()).toMatchObject({ next: null, blocked: ["copied"] });
+      expect(owner.step()).toBe("check");
+      owner.link.close();
+      expect(owner.step()).toBe("check");
+    });
+
+    it("also when the page itself finds it", async () => {
+      const { owner } = await goneAgain();
+      owner.connect();
+      expect(await owner.check()).toBe(true);
+      await owner.reopen();
+      expect(owner.step()).toBe("check");
+      expect(says(owner, false)).toBe("unfinished");
+    });
   });
 
   it("does not keep an old answer about the chimes while something is written", async () => {
@@ -1281,6 +1338,22 @@ it("installs nothing when the browser keeps no note of it", async () => {
   expect(owner.locked.at(-1)).toBe(false);
 });
 
+it("installs nothing when the browser has room for all notes but that one", async () => {
+  const buds = new TestBuds(SOUNDS);
+  const owner = await ready(buds);
+  const { setItem } = window.localStorage;
+  window.localStorage.setItem = (key, value) => {
+    if (value.includes("install-start")) throw new Error("QuotaExceededError");
+    setItem(key, value);
+  };
+  expect(await owner.install()).toBe(false);
+  expect(owner.problem()).toBe(EN["sound.refusedBody"]);
+  expect(owner.changes.update).toEqual([]);
+  expect(owner.link.log.some((c) => c.cmd === BEGIN || c.cmd === ERASE)).toBe(false);
+  expect(owner.page.isUnderWay(owner.page.readJournal())).toBe(false);
+  expect(owner.step()).toBe("agree");
+});
+
 it("does not wait for a download that hangs when the owner stops", async () => {
   const owner = await openPage(new TestBuds(SOUNDS));
   vi.stubGlobal("fetch", () => new Promise(() => {}));
@@ -1315,24 +1388,119 @@ it("warns of a complete copy until the earbud has answered that it is gone", asy
   expect(seen.slice(seen.indexOf(true))).not.toContain(false);
 });
 
-it("goes on with what another tab has written down", async () => {
-  const heard: ((e: { key: string }) => void)[] = [];
-  vi.stubGlobal("addEventListener", (type: string, listener: (e: { key: string }) => void) => type === "storage" && heard.push(listener));
-  const buds = new TestBuds(SOUNDS);
-  const one = await ready(buds);
-  const [tellOne] = heard.slice(-1);
-  const two = await openPage(buds);
-  const [tellTwo] = heard.slice(-1);
-  expect(two.page.readJournal().events).toHaveLength(1);
-  expect(await one.install(), one.problem() ?? "").toBe(true);
-  tellTwo({ key: JOURNAL_KEY });
-  two.connect();
-  expect(await two.check()).toBe(true);
-  expect(two.page.readJournal().events.map((e) => e.what)).toEqual(["check", "install-start", "install-sent", "check", "installed"]);
-  tellOne({ key: "something else" });
-  expect(one.step()).toBe("install");
-  tellOne({ key: JOURNAL_KEY });
-  expect(one.page.waitsForEarbuds(one.page.readJournal())).toBe(false);
+describe("in two tabs", () => {
+  const whats = ({ page }: Page) => page.readJournal().events.map((e) => e.what);
+
+  /** Every tab hears what was stored, a moment later. */
+  function hearEachOther() {
+    const heard: ((e: { key: string }) => void)[] = [];
+    vi.stubGlobal("addEventListener", (type: string, listener: (e: { key: string }) => void) => type === "storage" && heard.push(listener));
+    const { setItem } = window.localStorage;
+    window.localStorage.setItem = (key, value) => {
+      setItem(key, value);
+      queueMicrotask(() => heard.forEach((tell) => tell({ key })));
+    };
+  }
+
+  it("goes on with what the other one has written down about the same pair", async () => {
+    hearEachOther();
+    const buds = new TestBuds(SOUNDS);
+    const one = await ready(buds);
+    const two = await openPage(buds);
+    expect(whats(two)).toEqual(["check"]);
+    expect(await one.install(), one.problem() ?? "").toBe(true);
+    expect(one.step()).toBe("install");
+    two.connect();
+    expect(await two.check()).toBe(true);
+    for (const tab of [one, two]) expect(whats(tab)).toEqual(["check", "install-start", "install-sent", "check", "installed"]);
+    expect(one.page.waitsForEarbuds(one.page.readJournal())).toBe(false);
+  });
+
+  /** One pair is about to be updated in the first tab, and the second tab looks at another pair. */
+  async function twoPairs(fault?: (e: SimEvent) => SimFault) {
+    hearEachOther();
+    const first = new TestBuds(SOUNDS);
+    const one = await ready(first, fault);
+    const second = new TestBuds(SOUNDS);
+    second.serial = "H1TEST00Q1L9";
+    const two = await openPage(second);
+    two.connect();
+    expect(await two.check()).toBe(true);
+    return { first, one, second, two };
+  }
+
+  it("keeps the notes of two pairs apart", async () => {
+    const { first, one, two } = await twoPairs();
+    expect(whats(one)).toEqual(["check"]);
+    expect(await one.install(), one.problem() ?? "").toBe(true);
+    one.connect();
+    expect(await one.check()).toBe(true);
+    expect(await one.putBack(), one.problem() ?? "").toBe(true);
+    expectFinished(first);
+    expect(one.step()).toBe("listen");
+    // Nothing of that has happened to the other pair, not even after a restart of the tab.
+    expect(whats(two)).toEqual(["check"]);
+    await two.reopen();
+    two.connect();
+    two.page.recognise(two.session);
+    expect(whats(two)).toEqual(["check"]);
+    expect(two.step()).toBe("check");
+    expect(await two.check()).toBe(true);
+    expect(whats(two)).toEqual(["check", "check"]);
+    expect(one.step()).toBe("listen");
+  });
+
+  it("still repairs what an update has left behind, whichever tab it is opened in", async () => {
+    for (const where of ["one", "two"] as const) {
+      stored.clear();
+      const { first, one, two } = await twoPairs(nth(WRITE, 0, 1500));
+      expect(await one.install()).toBe(false);
+      // The other tab writes something about its pair last.
+      expect(await two.check()).toBe(true);
+      const tab = where === "one" ? one : await openPage(first);
+      if (where === "two") tab.page.openJournal(two.page.readJournal().pair[0]);
+      first.connected = 1;
+      tab.connect();
+      expect(await tab.check()).toBe(true);
+      expect(tab.page.readFlow().inspection!.begunHere).toBe(true);
+      expect(tab.verdict()).toMatchObject({ next: "install", begun: true });
+      await goOn(tab);
+      expectFinished(first);
+      expect(whats(two)).toEqual(["check", "check"]);
+    }
+  });
+
+  it("finds a pair that only the other tab has written about last", async () => {
+    const { first, one, two } = await twoPairs(nth(WRITE, 0, 1500));
+    expect(await one.install()).toBe(false);
+    // The second tab is still at its own pair. Now the first one is connected here.
+    const pair = one.page.readJournal().pair[0];
+    expect(two.page.isUnderWay(two.page.journalOf(pair))).toBe(true);
+    two.page.openJournal(pair);
+    expect(whats(two)).toEqual(["check", "install-start", "install-stopped"]);
+    expect(first.installs).toEqual([]);
+  });
+
+  it("does not call it finished with an answer from before the install", async () => {
+    hearEachOther();
+    const buds = new TestBuds(SOUNDS);
+    const one = await ready(buds);
+    one.page.note("chimes-start");
+    const two = await openPage(buds);
+    let began = false;
+    two.connect(() => {
+      if (!began) one.page.note("install-start");
+      began = true;
+      return undefined;
+    });
+    expect(await two.check()).toBe(true);
+    expect(whats(two)).toEqual(["check", "chimes-start", "install-start", "check"]);
+    expect(two.page.installBegun(two.page.readJournal())).toBe(true);
+    // The next answer is from after it.
+    two.connect();
+    expect(await two.check()).toBe(true);
+    expect(whats(two).at(-1)).toBe("complete");
+  });
 });
 
 it("does one thing at a time", async () => {
