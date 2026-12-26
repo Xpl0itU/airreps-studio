@@ -2407,6 +2407,7 @@ export const RU: Dictionary = {
   "fw.benefit.playTakesOver":
     "После нажатия на воспроизведение звук должен появляться сразу, даже если играет другое устройство",
   "fw.benefit.nodCorrection": "Должна помочь, если iPhone не распознаёт ваши кивки",
+  "fw.benefit.twoDevicesLog": "Записывает, как два устройства передают друг другу звук, чтобы найти ошибку",
   "fw.benefit.iosPairing": "Исправляет сопряжение и воспроизведение с iOS 27",
   "fw.benefit.newerIphonesTest": "Должна позволить создать пару с iPhone на iOS 26 и 27",
   "fw.benefit.previousUltra": "Предыдущая ULTRA, если захотите к ней вернуться",

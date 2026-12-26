@@ -18,6 +18,7 @@ import {
   S705_ULTRA_V180_TEST4_BUILD,
   S705_ULTRA_V180_TEST6_BUILD,
   S705_ULTRA_V180_TEST8_BUILD,
+  S705_ULTRA_V180_TEST10_BUILD,
   S705_ULTRA_V180_TEST9_BUILD,
   S865_ULTRA_V180_TEST7_BUILD,
   S865_ULTRA_V180_TEST9_BUILD,
@@ -334,8 +335,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two) and S705 (Test 8), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 on S865 (two) and S705 (Test 8 and Test 10), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(9);
       // ULTRA v1.8.0 on S705 (Test 5 and Test 6), and the S52 build for iOS 27.
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(3);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
@@ -360,7 +361,7 @@ describe("tester builds", () => {
   const ONE_REAL = ["s705-705.59-ultra-v180t5-tester", "s705-705.59-ultra-v180t6-tester", S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
+  it("lists exactly the fifteen builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -371,6 +372,7 @@ describe("tester builds", () => {
       "s52-52.128-ios27-tester",
       "s605-605.27-chimes-tester",
       "s65-65.6-chimes-tester",
+      "s705-705.59-ultra-v180t10-tester",
       "s705-705.59-ultra-v180t5-tester",
       "s705-705.59-ultra-v180t6-tester",
       "s705-705.59-ultra-v180t8-tester",
@@ -392,7 +394,7 @@ describe("tester builds", () => {
       );
       // The S865 and S705 builds report a short tag; the field holds no more than v1.7.0's did.
       expect(f.version, f.id).toContain(
-        /^s(705|865)-/.test(f.id) ? `.v1.8T${/-v180t(\d)-/.exec(f.id)![1]}` : ".TST1",
+        /^s(705|865)-/.test(f.id) ? `.v1.8T${/-v180t(\d+)-/.exec(f.id)![1]}` : ".TST1",
       );
       expect(notesOf(f).notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
@@ -1193,6 +1195,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(listed).toEqual([
       "s705-705.59-ultra-v180t5-tester",
       id,
+      "s705-705.59-ultra-v180t10-tester",
       "s705-705.59-ultra-v180t6-tester",
     ]);
     // Nobody has run it when it was added, and the notes say what it lacks and how to test it.
@@ -1205,6 +1208,64 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/Everything is off until you switch it on in Studio/);
     expect(text).toMatch(/12:30 to 6:30 is \+15/);
     expect(text).toMatch(/one earbud at a time/);
+    expect(text).toMatch(/To go back, flash v1\.8\.0 Test 5, ULTRA v1\.7\.0 or the official firmware/);
+    expect(text).toMatch(/Stop and go back if/);
+  });
+
+  it("offers Test 10 only to measure two devices, between the others and untested", async () => {
+    const id = "s705-705.59-ultra-v180t10-tester";
+    const build = S705_ULTRA_V180_TEST10_BUILD;
+    const item = entry(id);
+    const read = async (file: string) =>
+      parseFotaPackage(new Uint8Array(fs.readFileSync(`public/firmware/${file}`)));
+    expect(item.bundledUrl).toBe(`./firmware/${build.file}?v=${build.headerSha256.slice(0, 8)}`);
+    expect(await fileSha256(item.bundledUrl!)).toBe(build.fileSha256);
+    const pkg = await read(build.file);
+    expect(pkg.sha256Valid).toBe(true);
+    expect(pkg.version).toBe("V310.1.705.59.ULTRA.v1.8T10");
+    expect(item.version.startsWith(`${pkg.version} `)).toBe(true);
+    expect(pkg.targetProject).toBe("S705");
+    expect(pkg.headerSha256).toBe(build.headerSha256);
+    expect(pkg.regionShas[1]).toBe(build.cm4Sha256);
+    expect(pkg.regionShas[3]).toBe(build.rofsSha256);
+    expect(item.activePartitions).toEqual({
+      cm4: { addr: 0x001ca000, length: 0x00195000, sha256: build.cm4Sha256 },
+      rofs: { addr: 0x0046f000, length: 0x00032000, sha256: build.rofsSha256 },
+    });
+    expect(testerBuildForSha(pkg.headerSha256)).toBe(item);
+    // Same DSP, sounds and partition layout as Test 5; other code.
+    const test5 = await read(S705_ULTRA_V180_TEST5_BUILD.file);
+    expect(pkg.movers).toEqual(test5.movers);
+    expect(pkg.regionShas[0]).toBe(test5.regionShas[0]);
+    expect(pkg.regionShas[3]).toBe(test5.regionShas[3]);
+    expect(pkg.regionShas[1]).not.toBe(test5.regionShas[1]);
+    // From every version of this board, and back again. No other board.
+    const release = await read(S705_ULTRA_V170_BUILD.file);
+    const test9 = await read(S705_ULTRA_V180_TEST9_BUILD.file);
+    for (const v of ["V310.1.705.59", release.version!, test5.version!, test9.version!, pkg.version!]) {
+      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
+    }
+    for (const back of [test5, test9, release]) {
+      expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
+    }
+    for (const v of ["V310.1.865.10.ULTRA.v1.8T9", "V310.1.605.27", "V31.6.505.190"]) {
+      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
+    }
+    // It takes nobody's place, and nothing takes its place. Its place in the list is checked with Test 8.
+    expect(replacementFor(item)).toBeNull();
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id)).toEqual([]);
+    expect(item.advisories).toEqual(["testerBuild"]);
+    expect(item.recommended).toBeFalsy();
+    const text = catalogText(id);
+    expect(text).toMatch(/only for people we asked for it on GitHub, in #80 or #84/);
+    expect(text).toMatch(/It doesn't fix anything/);
+    expect(text).toMatch(/Until you choose a round in Studio, this build handles two devices just like Test 5/);
+    expect(text).toMatch(/not a candidate for the final v1\.8\.0/);
+    expect(text).toMatch(/Nobody has run it on real earbuds yet/);
+    expect(text).toMatch(/no name and no address in these lines/);
+    expect(text).toMatch(/If only one earbud plays, press that button at once/);
     expect(text).toMatch(/To go back, flash v1\.8\.0 Test 5, ULTRA v1\.7\.0 or the official firmware/);
     expect(text).toMatch(/Stop and go back if/);
   });

@@ -2366,6 +2366,7 @@ export const VI: Dictionary = {
     "Dự kiến khi bạn nhấn phát, âm thanh sẽ có ngay, kể cả khi thiết bị khác đang phát",
   "fw.benefit.nodCorrection":
     "Dự kiến bạn chỉnh lại được cử chỉ gật đầu mà iPhone không nhận ra",
+  "fw.benefit.twoDevicesLog": "Ghi lại cách hai thiết bị thay nhau dùng âm thanh để tìm lỗi",
   "fw.benefit.iosPairing": "Sửa lỗi ghép đôi và phát âm thanh trên iOS 27",
   "fw.benefit.newerIphonesTest": "Dự kiến iPhone chạy iOS 26 và 27 sẽ ghép đôi được",
   "fw.benefit.previousUltra": "Phiên bản ULTRA trước đó, nếu bạn muốn quay về",
