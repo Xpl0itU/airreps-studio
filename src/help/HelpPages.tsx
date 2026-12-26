@@ -112,7 +112,7 @@ function ProblemsPage({ toSounds }: { toSounds: boolean }) {
         </div>
         {/* The guided check has them too, but only for earbuds that this browser can connect. */}
         {!session && (
-          <div ref={sounds} className="scroll-mt-24 lg:col-start-2">
+          <div ref={sounds} className="scroll-mt-5 lg:col-start-2">
             <SoundCheckCard />
           </div>
         )}

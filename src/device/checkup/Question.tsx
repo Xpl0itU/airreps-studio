@@ -76,7 +76,7 @@ export function Question({
       <h2
         ref={heading}
         tabIndex={-1}
-        className="mt-1 scroll-mt-32 text-[19px] leading-snug font-semibold tracking-[-0.02em] !outline-none"
+        className="mt-1 scroll-mt-13 text-[19px] leading-snug font-semibold tracking-[-0.02em] !outline-none"
       >
         {t(headsetSwap ? "check.q.swapHeadset" : view.title)}
       </h2>

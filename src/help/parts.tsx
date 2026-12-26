@@ -238,7 +238,6 @@ export function Question({
     <details
       id={`q-${id}`}
       open={open}
-      className="scroll-mt-[72px]"
       onToggle={({ currentTarget: details }) => {
         setOpen(details.open);
         // The last question on the screen opens out of sight. One from a link has its own place.

@@ -145,7 +145,7 @@ function FindingHelp({ fresh, failed }: { fresh: MainRoute; failed: boolean }) {
   if (steps.length === 0 && ways.length === 0) return null;
   return (
     // `?section=connect` opens it, from the answers in Help.
-    <details id="connect-help" className="studio-help scroll-mt-32">
+    <details id="connect-help" className="studio-help scroll-mt-13">
       <summary>
         <CircleHelp size={15} aria-hidden="true" /> {t(failed ? "connect2.otherWays" : "connect.cantFindBuds")}
         <ChevronDown size={14} aria-hidden="true" />
@@ -288,7 +288,7 @@ function Progress() {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => bringIntoView(box.current), []);
   return (
-    <div ref={box} className="scroll-mt-24 scroll-mb-6">
+    <div ref={box} className="scroll-mt-5 scroll-mb-6">
       <ConnectProgress />
     </div>
   );

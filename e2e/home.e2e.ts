@@ -52,6 +52,16 @@ async function eachControlsPage(page: Page, look: (name: string) => Promise<void
 const sections = (page: Page) => page.locator("[role=tab], .mobile-tabbar button").filter({ visible: true });
 const section = (page: Page, name: "Home" | "Controls") => sections(page).filter({ hasText: name });
 
+it("shows Home from the top after connecting, also in a low window", async () => {
+  const { page, close } = await openStudio({ demo: "tb", width: 844, height: 390 });
+  await page.locator("main .stage").waitFor();
+  await page.locator(".studio-start").waitFor({ state: "detached" });
+  await atRest(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(50);
+  await close();
+});
+
 describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   describe.each([
     [320, 700, ["en-US", "zh-CN"]],

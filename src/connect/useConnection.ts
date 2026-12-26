@@ -410,6 +410,9 @@ export function useConnection(host: ConnectionHost) {
           setCanReconnect(true);
           if (isMacOs && via !== "webbluetooth") rememberMacRoute(via);
           if (landing) setTab(landing.tab, landing.section);
+        } else if (landing) {
+          // The address of a demo stays as it was. Only the scrolling of the start page has to go.
+          scrollBack(0);
         }
         expectRestart(null);
         const ms = Math.round(performance.now() - startedAt);

@@ -28,6 +28,13 @@
   --color-hl: #4ea1ff;
   --color-hr: #5ca9be;
   --color-bt: #8b5cf6;
+
+  /* In px like the media queries below and in the code. In rem they would follow the text size of the browser alone. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
 :root {
@@ -43,6 +50,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html {
+  /* All text has its size in px, so spacing must not grow around it. */
+  font-size: 16px;
+  /* The header and a little air, so nothing that gets the focus ends up behind it. */
+  scroll-padding-top: 68px;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
 
 body {
@@ -1347,7 +1366,7 @@ h1:focus-visible,
     gap: 14px;
     min-height: 56px;
     padding: 12px 16px;
-    scroll-margin-top: 96px;
+    scroll-margin-top: 20px;
   }
   .setting-stack {
     flex-direction: column;
@@ -1357,7 +1376,7 @@ h1:focus-visible,
   /* A setting with what belongs to it: a warning, a picture. */
   .setting-item {
     position: relative;
-    scroll-margin-top: 96px;
+    scroll-margin-top: 20px;
   }
   .setting + .setting::before,
   .setting-item + .setting-item::before {

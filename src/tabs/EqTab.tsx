@@ -111,7 +111,7 @@ export function EqTab() {
       {editing && reach === "styles" && (
         <div className="mt-2 flex items-start gap-3">
           <div className="min-w-0 flex-1">
-            <h2 ref={editorTitle} tabIndex={-1} className="scroll-mt-24 text-[18px] font-semibold tracking-[-0.015em] outline-none">
+            <h2 ref={editorTitle} tabIndex={-1} className="scroll-mt-5 text-[18px] font-semibold tracking-[-0.015em] outline-none">
               {t("sound.browserTitle")}
             </h2>
             <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{t("sound.browserHelp")}</p>
