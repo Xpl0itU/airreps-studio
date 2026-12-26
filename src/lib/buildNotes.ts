@@ -193,11 +193,11 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         ],
       },
       {
-        title: "From Test 5, confirmed by owners",
+        title: "From Test 5",
         items: [
           "The earbuds follow the volume of an Apple TV and remember it. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
           "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. If dictation on the iPhone's keyboard writes nothing, forget the earbuds on the iPhone and pair them again.",
-          "Apple mode switches itself on once if that is why the iPhone shows no model or serial number, and an iPhone and a Mac can connect at the same moment.",
+          "Only tested on a computer: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, and an iPhone and a Mac can connect at the same moment.",
         ],
       },
       {
