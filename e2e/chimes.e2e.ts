@@ -18,8 +18,9 @@ import { atRest, problems } from "./layout";
 beforeAll(startBrowser);
 afterAll(stopBrowser);
 
-const TIMEOUT = 120_000;
-const until = { timeout: 20_000 };
+const TIMEOUT = 180_000;
+/** A whole check asks the simulated earbuds about 200 times, one after the other. */
+const until = { timeout: 60_000 };
 const PHONE = { width: 390, height: 844, touch: true };
 const IMAGE = new Uint8Array(readFileSync(`public/firmware/${S52_SOUND_IMAGE.file}`));
 
