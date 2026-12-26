@@ -3365,9 +3365,9 @@ export const VI: Dictionary = {
   "flash.installed.testerBack":
     "Phiên bản đã cài là bản thử nghiệm: {version}. Để quay lại, hãy cài {latest}.",
   "flash.installed.testerNewer":
-    "Phiên bản đã cài là bản thử nghiệm: {version}. Đã có bản mới hơn: {newer}.",
+    "Phiên bản đã cài là bản thử nghiệm: {version}. Nay đã được thay bằng {newer}.",
   "flash.installed.testerNewerBack":
-    "Phiên bản đã cài là bản thử nghiệm: {version}. Đã có bản mới hơn: {newer}. Để quay lại, hãy cài {latest}.",
+    "Phiên bản đã cài là bản thử nghiệm: {version}. Nay đã được thay bằng {newer}. Để quay lại, hãy cài {latest}.",
   "flash.installed.otherChimes":
     "Firmware là {version}, nhưng âm báo khác với âm báo đi kèm phiên bản này. Có thể ai đó đã thay đổi âm báo.",
   "flash.installed.unknownBuild":

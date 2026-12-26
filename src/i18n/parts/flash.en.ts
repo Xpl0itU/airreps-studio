@@ -468,9 +468,9 @@ export const FLASH_EN = {
   "flash.installed.testerBack":
     "A test build is installed: {version}. To go back, install {latest}.",
   "flash.installed.testerNewer":
-    "A test build is installed: {version}. There is a newer one: {newer}.",
+    "A test build is installed: {version}. {newer} has taken its place.",
   "flash.installed.testerNewerBack":
-    "A test build is installed: {version}. There is a newer one: {newer}. To go back, install {latest}.",
+    "A test build is installed: {version}. {newer} has taken its place. To go back, install {latest}.",
   "flash.installed.otherChimes":
     "The firmware is {version}, but it has other chimes than the ones it came with. Someone may have changed them.",
   "flash.installed.unknownBuild":

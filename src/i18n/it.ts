@@ -3472,9 +3472,9 @@ export const IT: Dictionary = {
   "flash.installed.testerBack":
     "È installata una versione di test: {version}. Per tornare indietro, installa {latest}.",
   "flash.installed.testerNewer":
-    "È installata una versione di test: {version}. Ce n’è una più recente: {newer}.",
+    "È installata una versione di test: {version}. Ora la sostituisce {newer}.",
   "flash.installed.testerNewerBack":
-    "È installata una versione di test: {version}. Ce n’è una più recente: {newer}. Per tornare indietro, installa {latest}.",
+    "È installata una versione di test: {version}. Ora la sostituisce {newer}. Per tornare indietro, installa {latest}.",
   "flash.installed.otherChimes":
     "Il firmware è {version}, ma ha avvisi sonori diversi da quelli inclusi in questa versione. Qualcuno potrebbe averli cambiati.",
   "flash.installed.unknownBuild":

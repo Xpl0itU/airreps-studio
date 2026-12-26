@@ -3421,9 +3421,9 @@ export const RU: Dictionary = {
   "flash.installed.testerBack":
     "Установлена тестовая версия: {version}. Чтобы вернуться, установите {latest}.",
   "flash.installed.testerNewer":
-    "Установлена тестовая версия: {version}. Есть более новая: {newer}.",
+    "Установлена тестовая версия: {version}. Теперь вместо неё {newer}.",
   "flash.installed.testerNewerBack":
-    "Установлена тестовая версия: {version}. Есть более новая: {newer}. Чтобы вернуться, установите {latest}.",
+    "Установлена тестовая версия: {version}. Теперь вместо неё {newer}. Чтобы вернуться, установите {latest}.",
   "flash.installed.otherChimes":
     "Установлена прошивка {version}, но сигналы в ней не те, с которыми она выпущена. Возможно, их кто-то изменил.",
   "flash.installed.unknownBuild":

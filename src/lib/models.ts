@@ -779,13 +779,13 @@ export const S865_ULTRA_V180_TEST7_BUILD = {
 } as const;
 
 /**
- * Release candidate of ULTRA v1.8.0 for Pro 2 V5.3 TB (S705), in place of the fifth test build:
+ * First candidate for ULTRA v1.8.0 on Pro 2 V5.3 TB (S705), withdrawn after the first real pair (#80):
+ * switching between an iPhone and a Mac got worse, so `S705_ULTRA_V180_TEST5_BUILD` is listed again.
  * `S705_ULTRA_V180_TEST5_BUILD` plus two fixes for two devices at once, both for faults the maker's
  * firmware has too. A device that kept its stream open and reports "playing" again now counts as a new
  * start (#80). A device that starts a sound of its own no longer gets our "play" afterwards. The full
- * reset clears the iCloud record as on S865. The log line `0D 41` is gone, `0D 40` stays. The final
- * v1.8.0 will be this code with another version text. They report `V310.1.705.59.ULTRA.v1.8T9`, because
- * the repair of Apple mode only knows that form. Never run on real earbuds when it was added.
+ * reset clears the iCloud record as on S865. The log line `0D 41` is gone, `0D 40` stays. They report
+ * `V310.1.705.59.ULTRA.v1.8T9`.
  */
 export const S705_ULTRA_V180_TEST9_BUILD = {
   file: "V310.1.705.59_ultra_v1.8T9_RC1_fota.bin",
@@ -796,10 +796,10 @@ export const S705_ULTRA_V180_TEST9_BUILD = {
 } as const;
 
 /**
- * Nod test for Pro 2 V5.3 TB (S705), beside the release candidate: `S705_ULTRA_V180_TEST5_BUILD` plus a
+ * Nod test for Pro 2 V5.3 TB (S705), next to the build it comes from: `S705_ULTRA_V180_TEST5_BUILD` plus a
  * correction of the head movement the earbuds send to an iPhone, for pairs whose straight nods iOS does
  * not recognise (#76). One angle per earbud and an "upright" mode, both off after every start; Studio sets
- * them with `src/lib/nodCorrection.ts`. It lacks the two fixes of Test 9 and is no candidate for v1.8.0.
+ * them with `src/lib/nodCorrection.ts`. It is no candidate for v1.8.0.
  * The earbuds report `V310.1.705.59.ULTRA.v1.8T8`. Never run on real earbuds when it was added.
  */
 export const S705_ULTRA_V180_TEST8_BUILD = {
@@ -811,9 +811,9 @@ export const S705_ULTRA_V180_TEST8_BUILD = {
 } as const;
 
 /**
- * Release candidate of ULTRA v1.8.0 for Pro 3 V7 TB (S865), in place of the sixth test build: Test 6 plus
- * the changes of `S705_ULTRA_V180_TEST9_BUILD`, from the same source. The earbuds report
- * `V310.1.865.10.ULTRA.v1.8T9`. Never run on real earbuds when it was added.
+ * First candidate for ULTRA v1.8.0 on Pro 3 V7 TB (S865): Test 6 plus the changes of
+ * `S705_ULTRA_V180_TEST9_BUILD`, from the same source, and withdrawn with it. The earbuds report
+ * `V310.1.865.10.ULTRA.v1.8T9`. Never run on real earbuds when it was withdrawn.
  */
 export const S865_ULTRA_V180_TEST9_BUILD = {
   file: "V310.1.865.10_ultra_v1.8T9_RC1_fota.bin",
@@ -865,6 +865,46 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
   },
   {
+    id: "s705-705.59-ultra-v180t5-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T5 (ULTRA v1.8.0 · Test 5)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-25 (#76, 8077936344): the Apple TV volume holds, swipes cover the whole range.
+    advisories: ["testerBuildOne"],
+    sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST5_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST5_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST5_BUILD.file}?v=${S705_ULTRA_V180_TEST5_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
+      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+  },
+  {
     id: "s705-705.59-ultra-v180t9-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T9 (ULTRA v1.8.0 · Test 9)",
@@ -872,7 +912,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-26 (#80, 8094170500): switching between an iPhone and a Mac got worse.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST9_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -943,47 +985,6 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["nodCorrection", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
-    id: "s705-705.59-ultra-v180t5-tester",
-    modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.8T5 (ULTRA v1.8.0 · Test 5)",
-    chip: "AB1571AM_Earbuds",
-    channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["310.1.705.59"] },
-    // One owner, 2026-12-25 (#76, 8077936344): the Apple TV volume holds, swipes cover the whole range.
-    advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t9-tester",
-    sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
-    activePartitions: {
-      cm4: {
-        addr: 0x001ca000,
-        length: 0x00195000,
-        sha256: S705_ULTRA_V180_TEST5_BUILD.cm4Sha256,
-      },
-      rofs: {
-        addr: 0x0046f000,
-        length: 0x00032000,
-        sha256: S705_ULTRA_V180_TEST5_BUILD.rofsSha256,
-      },
-    },
-    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST5_BUILD.file}?v=${S705_ULTRA_V180_TEST5_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
-    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
-  },
-  {
     id: "s705-705.59-ultra-v180t6-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T6 (ULTRA v1.8.0 · Test 6)",
@@ -1034,7 +1035,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): recording works on the iPhone, the Apple TV volume follows but jumps.
     advisories: ["testerBuildOne", "appleTvFullVolume"],
-    supersededBy: "s705-705.59-ultra-v180t9-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST4_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1075,7 +1076,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): runs on their earbuds, but neither new part does its job yet.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t9-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1116,7 +1117,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // First real pair: report of 2026-12-24, both earbuds, linked on #65.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t9-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1157,7 +1158,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t9-tester",
+    supersededBy: "s705-705.59-ultra-v180t5-tester",
     sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1290,45 +1291,6 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["icloud", "popup", "chimesQuieter", "volumeTicks"],
   },
   {
-    id: "s865-865.10-ultra-v180t9-tester",
-    modelId: "pro3-v7-tb",
-    version: "V310.1.865.10.ULTRA.v1.8T9 (ULTRA v1.8.0 · Test 9)",
-    chip: "AB1571AM_Earbuds",
-    channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["310.1.865.10"] },
-    advisories: ["testerBuild"],
-    sha256: S865_ULTRA_V180_TEST9_BUILD.headerSha256,
-    activePartitions: {
-      cm4: {
-        addr: 0x001ca000,
-        length: 0x0019d000,
-        sha256: S865_ULTRA_V180_TEST9_BUILD.cm4Sha256,
-      },
-      rofs: {
-        addr: 0x0046f000,
-        length: 0x00032000,
-        sha256: S865_ULTRA_V180_TEST9_BUILD.rofsSha256,
-      },
-    },
-    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST9_BUILD.file}?v=${S865_ULTRA_V180_TEST9_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
-    benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
-  },
-  {
     id: "s865-865.10-ultra-v180t6-tester",
     modelId: "pro3-v7-tb",
     version: "V310.1.865.10.ULTRA.v1.8T6 (ULTRA v1.8.0 · Test 6)",
@@ -1337,7 +1299,6 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild"],
-    supersededBy: "s865-865.10-ultra-v180t9-tester",
     sha256: S865_ULTRA_V180_TEST6_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1367,6 +1328,47 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
     ],
     benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+  },
+  {
+    id: "s865-865.10-ultra-v180t9-tester",
+    modelId: "pro3-v7-tb",
+    version: "V310.1.865.10.ULTRA.v1.8T9 (ULTRA v1.8.0 · Test 9)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.865.10"] },
+    // The same two changes made switching worse on a real S705 pair (#80, 8094170500).
+    advisories: ["testerBuild"],
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
+    sha256: S865_ULTRA_V180_TEST9_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256: S865_ULTRA_V180_TEST9_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S865_ULTRA_V180_TEST9_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST9_BUILD.file}?v=${S865_ULTRA_V180_TEST9_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: [
+      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
+      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
+      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
+      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
+    ],
+    benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
     id: "s865-865.10-ultra-v180t7-tester",
@@ -1416,7 +1418,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild", "appleTvFullVolume"],
-    supersededBy: "s865-865.10-ultra-v180t9-tester",
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
     sha256: S865_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1456,7 +1458,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild"],
-    supersededBy: "s865-865.10-ultra-v180t9-tester",
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
     sha256: S865_ULTRA_V180_TEST3_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1496,7 +1498,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild"],
-    supersededBy: "s865-865.10-ultra-v180t9-tester",
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
     sha256: S865_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1536,7 +1538,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     experimental: true,
     tester: { fromVersions: ["310.1.865.10"] },
     advisories: ["testerBuild"],
-    supersededBy: "s865-865.10-ultra-v180t9-tester",
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
     sha256: S865_ULTRA_V180_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {

@@ -233,15 +233,16 @@ describe("a test build", () => {
   });
 
   it("leads to the one that took its place, if there is one", async () => {
-    for (const old of ["T5", "T6"]) {
-      expect(page(await earbuds({ firmwareVersion: `V310.1.865.10.ULTRA.v1.8${old}` })), old).toContain("Get ULTRA 1.8 Test 9");
+    for (const old of ["T5", "T9"]) {
+      expect(page(await earbuds({ firmwareVersion: `V310.1.865.10.ULTRA.v1.8${old}` })), old).toContain("Get ULTRA 1.8 Test 6");
     }
     // Test 7 has something the others don't, so it stays as it is.
-    for (const current of ["T7", "T9"]) {
+    for (const current of ["T6", "T7"]) {
       expect(page(await earbuds({ firmwareVersion: `V310.1.865.10.ULTRA.v1.8${current}` })), current).not.toMatch(/Get ULTRA/);
     }
-    // So does Test 8, which is only for nods.
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T5" }))).toContain("Get ULTRA 1.8 Test 9");
+    // Test 9 was withdrawn, so on this board it leads back to Test 5. Test 8 is only for nods.
+    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T9" }))).toContain("Get ULTRA 1.8 Test 5");
+    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T5" }))).not.toMatch(/Get ULTRA/);
     expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T8" }))).not.toMatch(/Get ULTRA/);
   });
 });
