@@ -3,10 +3,10 @@
  * iOS does not recognise a straight nod (#76), because each earbud sits in the ear at another angle.
  * This build can turn the head movement that the earbuds send to the iPhone.
  *
- * It is a write to setting 33 with values that setting does not have. No other firmware knows them, so
- * `YfyDevice.nodCommand` sends them to this build only. In front of the usual answer the earbuds send a
+ * How the commands are sent is in `testBuild.ts`. In front of the usual answer the earbuds send a
  * report, `0D 43`. Everything is kept in RAM: in the case, or switched off, it is gone.
  */
+import { isNodTestBuild, type TestBuild } from "./testBuild";
 
 /** What can be set. Angles in degrees, by the line on the wearer's own clock: 12:30 to 6:30 is +15. */
 export interface NodSetting {
@@ -29,17 +29,12 @@ export const NOD_OFF: NodSetting = { upright: false, left: 0, right: 0 };
 export const NOD_MAX = 60;
 export const NOD_STEP = 5;
 
-export const NOD_SETTING_ID = 33;
 /** Changes nothing, only answers. The answering earbud also passes its values to the other one again. */
 export const NOD_ASK = 0xc0;
 
 const REPORT = [0x0d, 0x43, 0x01];
 const SETTLED = 8;
 const ZERO = { right: 0x4c, left: 0x6c };
-
-/** Whether the earbuds run the one build that knows these commands. */
-export const isNodTestBuild = (version: string | null | undefined): boolean =>
-  /^V?310\.1\.705\.59\.ULTRA\.v1\.8T8$/i.test(version?.trim() ?? "");
 
 /** The command for each part that is given: upright, then right, then left. */
 export function nodCommands(change: Partial<NodSetting>): number[] {
@@ -74,3 +69,5 @@ export function parseNodReport(payload: Uint8Array): NodReport | null {
     changed: payload[8] | (payload[9] << 8),
   };
 }
+
+export const NOD_TEST: TestBuild<NodReport> = { name: "nod", runs: isNodTestBuild, answer: parseNodReport };

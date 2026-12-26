@@ -4,14 +4,15 @@ import { DemoTransport } from "./demo/airoha";
 import {
   NOD_ASK,
   NOD_OFF,
+  NOD_TEST,
   isNodOff,
-  isNodTestBuild,
   nodCommands,
   nodDifference,
   parseNodReport,
 } from "./nodCorrection";
 import { RaceClient, fromHex, toHex } from "./race";
 import { isNoReply } from "./say";
+import { isNodTestBuild } from "./testBuild";
 import { YfyDevice, buildSetSettingFrame } from "./yfy";
 
 const T8 = "V310.1.705.59.ULTRA.v1.8T8";
@@ -95,8 +96,8 @@ describe("the one build that knows them", () => {
     const conversation = session.settings.conversationAwareness;
     expect(session.info.firmwareVersion).toBe(T8);
     expect(typeof conversation).toBe("boolean");
-    expect(await session.yfy.nodCommand(0x4f)).toMatchObject({ right: 15, left: 0, upright: false, changed: 0 });
-    expect(await session.yfy.nodCommand(NOD_ASK)).toMatchObject({ right: 15, changed: 214 });
+    expect(await session.yfy.testCommand(NOD_TEST, 0x4f)).toMatchObject({ right: 15, left: 0, upright: false, changed: 0 });
+    expect(await session.yfy.testCommand(NOD_TEST, NOD_ASK)).toMatchObject({ right: 15, changed: 214 });
     expect(transport.nod).toMatchObject({ right: 15 });
     // It shares a number with Conversation Awareness, which stays as it is.
     expect((await session.yfy.readSettings())?.conversationAwareness).toBe(conversation);
@@ -104,7 +105,7 @@ describe("the one build that knows them", () => {
     for (const profile of ["705.59", "705.59-ultra", "865.10-ultra", "505.190"] as const) {
       const other = await tigerBuilderDemo(profile);
       const write = vi.spyOn(other.transport, "write");
-      await expect(other.session.yfy.nodCommand(NOD_ASK), profile).rejects.toThrow(/does not know/);
+      await expect(other.session.yfy.testCommand(NOD_TEST, NOD_ASK), profile).rejects.toThrow(/does not know/);
       expect(write, profile).not.toHaveBeenCalled();
     }
   });
@@ -132,7 +133,7 @@ describe("an answer without the report", () => {
 
   it("may come a moment later", async () => {
     const { yfy, say } = await connected();
-    const asked = yfy.nodCommand(NOD_ASK);
+    const asked = yfy.testCommand(NOD_TEST, NOD_ASK);
     await vi.advanceTimersByTimeAsync(100);
     say(fromHex("05 5b 0c 00 00 21 0d 43 01 00 00 00 dd 00 05 00"));
     await vi.advanceTimersByTimeAsync(1);
@@ -141,7 +142,7 @@ describe("an answer without the report", () => {
 
   it("counts as none when it never comes", async () => {
     const { yfy } = await connected();
-    const asked = yfy.nodCommand(NOD_ASK).catch((e: unknown) => e);
+    const asked = yfy.testCommand(NOD_TEST, NOD_ASK).catch((e: unknown) => e);
     await vi.advanceTimersByTimeAsync(3000);
     expect(isNoReply(await asked)).toBe(true);
   });

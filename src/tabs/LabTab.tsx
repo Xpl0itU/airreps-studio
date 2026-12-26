@@ -4,6 +4,7 @@ import { FirmwareDumper } from "../device/lab/FirmwareDumper";
 import { NodPanel } from "../device/lab/NodPanel";
 import { NvkeyInspector } from "../device/lab/NvkeyInspector";
 import { PacketConsole, usePacketView } from "../device/lab/PacketConsole";
+import { TwoDevicesPanel } from "../device/lab/TwoDevicesPanel";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { useMediaQuery } from "../useMediaQuery";
@@ -33,6 +34,7 @@ export function LabTab() {
       backLabel={t("tabs.device")}
     >
       <NodPanel />
+      <TwoDevicesPanel />
       {!wide && <Segmented label={t("lab.tool.aria")} options={tools} value={tool} onChange={setTool} />}
       <div className={cx("grid grid-cols-1 items-start gap-3 sm:gap-5 xl:grid-cols-2", !wide && tool === "packets" && "hidden")}>
         <div className={only("firmware")}>
