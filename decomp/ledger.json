@@ -340,10 +340,10 @@
  "0x081ca76c": {
   "address": 136095596,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 2: r0 differs (orig r0=0xAC7A5C76 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 the HE callees fix cleared the record's original failing case (the GX suspect, the render's hand-modelled flag state, is EXONERATED for that case: the standalone render returns the original's exact value and the case passes fully with callees declared). A second case (arg3=0x0, pointer-drawn buffer operands) still diverges inside the soft-float helper's final packing: the original's last writer is orr r0, r0, ip, lsr #2 producing the finite 0xff4bf712, the candidate's is orr r0, r0, ip, lsr #3 producing NaN 0xfffff000, on identical seeded buffer inputs. Deciding evidence: a standalone differential of the helper routine alone over the drawn operand pair, isolating whether the render's helper arithmetic or an unmodelled FPSCR/flag input decides the packing path. Traces: he-trace-0x081ca76c.json (both cases)."
   },
   "caller_count": 2,
   "calls": [
@@ -5460,10 +5460,10 @@
  "0x081d0074": {
   "address": 136118388,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 candidate-side non-completion: candidate did not return at cap 300000 where the original completed (75 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID)). The candidate does not complete where the original does; reproduced on the wired daemon and on the Python ground-truth pair (gate harness). Not convicted as a render defect: the deciding evidence is an instruction-level trace of the candidate's faulting/wild path (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 indirect-call placement asymmetry (compare-environment): the candidate loads a function pointer from image data (0x081d014d) that lies inside its longer blob (224 B vs span 116 B) but outside the original span, so the original's indirect call is abstracted while the candidate executes its own overlaid bytes there and faults (UC_ERR_INSN_INVALID). Trace: he-trace-0x081d0074.json. Named fix (not built): paired per-case modelling \u2014 abstract in the candidate run any indirect-call target the original's run abstracted at the same value."
   },
   "caller_count": 0,
   "calls": [
@@ -7908,10 +7908,11 @@
  "0x081d2aa8": {
   "address": 136129192,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 50: r0 differs (orig r0=0x00000001 cand r0=0x00000122)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 76 truncated the true 808-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 117, blocks 17/20, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 76 -> adjudicated 808 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -7921,7 +7922,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 76,
+  "size": 808,
   "tier": "identified/bounded"
  },
  "0x081d2e68": {
@@ -12614,10 +12615,12 @@
  "0x081d9bac": {
   "address": 136158124,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 126: r0 differs (orig r0=0x00000003 cand r0=0x0424B06C)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: adjudicated span 82 truncated the true 86-byte body (candidate header and GZ oracle agree); re-adjudicated at the corrected extent on the wired daemon: comparable 41, blocks 12/12, fail_detail None (Task HE)",
+   "size_correction": "census span 82 -> adjudicated 86 (Task HE extent correction)",
+   "source": "src/app/081d/app_fn_081d9bac.c"
   },
   "caller_count": 2,
   "calls": [],
@@ -12628,7 +12631,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 82,
+  "size": 86,
   "tier": "identified/bounded"
  },
  "0x081d9c3c": {
@@ -60889,10 +60892,10 @@
  "0x08218508": {
   "address": 136414472,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 case all-zero: sp differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (no declared-model verdict). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 sp-at-abstraction-exit (compare-environment): the only difference is exit sp; the original's run terminates via a call abstraction with its frame still pushed (exit sp 0x20007fd8 mid-frame), so the compared sp is an artefact of where the abstraction cut the execution, not behaviour. Trace: he-trace-0x08218508.json."
   },
   "caller_count": 0,
   "calls": [
@@ -69383,10 +69386,10 @@
  "0x08223954": {
   "address": 136460628,
   "c_conversion": {
-   "by": "Task HB",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: FAIL (formed chain, Task HB)"
+   "reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original returns 2, the candidate 1 (movs r0,#2 vs #1), decided entirely by the jointly drawn stack-argument slot whose production HB verified as an image fact. Whether the drawn value is jointly realisable depends on the caller's executed state, which the single-function model does not carry. Deciding evidence (beyond a trace): the caller-executed value at the produced slot in an in-image caller run (linked multi-function execution). Trace: he-trace-0x08223954.json."
   },
   "caller_count": 1,
   "calls": [
@@ -70778,10 +70781,10 @@
  "0x082272a0": {
   "address": 136475296,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0xFFFFFFC4 cand r0=0xFFFFFF9C)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): the returned value is sxtb of a stack address held in a callee-saved register (0xffffffc4 vs 0xffffff9c \u2014 the two frames' low bytes). The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x082272a0.json."
   },
   "caller_count": 1,
   "calls": [
@@ -71135,10 +71138,11 @@
  "0x082282b4": {
   "address": 136479412,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 113: r0 differs (orig r0=0xDC561363 cand r0=0x08338908)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 68 truncated the true 866-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 97, blocks 34/67, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 68 -> adjudicated 866 (Task HE extent correction)"
   },
   "caller_count": 0,
   "calls": [],
@@ -71148,7 +71152,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 68,
+  "size": 866,
   "tier": "identified/bounded"
  },
  "0x0822880c": {
@@ -71377,10 +71381,11 @@
  "0x08228f7c": {
   "address": 136482684,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 18: r0 differs (orig r0=0x00000000 cand r0=0x00000020)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the candidate's compiler-emitted .rodata table was never extracted with its text, so it read original-image bytes as its table (deciding load at cand 0x08228fb6 read image byte 0x20); ft_formed's _link_extract now places and extracts the candidate's .rodata with its text; re-adjudicated on the wired daemon: comparable 35, blocks 6/6, fail_detail None (Task HE)",
+   "source": "src/app/0822/app_fn_08228f7c.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -82515,10 +82520,10 @@
  "0x0823c870": {
   "address": 136562800,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x00000000 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): the original stores the low byte of sp+0xc (an abstraction-returned frame pointer) into a structure (0xec vs the candidate's 0xd4 \u2014 each side's own frame low byte). The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x0823c870.json."
   },
   "caller_count": 0,
   "calls": [
@@ -92752,10 +92757,11 @@
  "0x082498e4": {
   "address": 136616164,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 117: r0 differs (orig r0=0x0000006E cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 416 truncated the true 518-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 149, blocks 17/52, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 416 -> adjudicated 518 (Task HE extent correction)"
   },
   "caller_count": 0,
   "calls": [],
@@ -92765,7 +92771,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 416,
+  "size": 518,
   "tier": "identified/bounded"
  },
  "0x08249b10": {
@@ -94240,10 +94246,10 @@
  "0x0824cec0": {
   "address": 136629952,
   "c_conversion": {
-   "by": "Task HB",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: FAIL (formed chain, Task HB)"
+   "reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original writes a zero byte to scratch+0x8003 on a path gated by the drawn stack slot ([sp-0x12] = 0x3); the candidate takes the other arm and writes nothing. Production verified by HB; joint realisability of the drawn value is the open question. Deciding evidence: the caller-executed value at the produced slot in an in-image caller run. Trace: he-trace-0x0824cec0.json."
   },
   "caller_count": 0,
   "calls": [
@@ -95615,10 +95621,10 @@
  "0x0824f230": {
   "address": 136639024,
   "c_conversion": {
-   "by": "Task HB",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: FAIL (formed chain, Task HB)"
+   "reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original returns r4 = 0x30000100, the candidate r1 = 0x30003c00 \u2014 two scratch pointers selected under the jointly drawn stack values. Production verified by HB; which selection the caller's real state drives is undecidable single-function. Deciding evidence: the caller-executed values at the produced slots in an in-image caller run. Trace: he-trace-0x0824f230.json."
   },
   "caller_count": 0,
   "calls": [
@@ -95667,10 +95673,11 @@
  "0x0824f324": {
   "address": 136639268,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 42: r4 differs (orig r0=0x000000BE cand r0=0x000000BE)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 172 truncated the true 318-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 53, blocks 17/27, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 172 -> adjudicated 318 (Task HE extent correction)"
   },
   "caller_count": 0,
   "calls": [],
@@ -95680,7 +95687,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 172,
+  "size": 318,
   "tier": "identified/bounded"
  },
  "0x0824f478": {
@@ -106501,10 +106508,10 @@
  "0x0825ceec": {
   "address": 136695532,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 case arg0=0x0: r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 84: r0 differs (orig r0=0xF9E0F7E3 cand r0=0x060B8D59)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 114, blocks 15/18, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x0825ceec.json."
   },
   "caller_count": 0,
   "calls": [
@@ -120053,10 +120060,10 @@
  "0x082702e8": {
   "address": 136774376,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x1C007FF4 cand r0=0x1C007BE4)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): the original passes a stack address (sp+0xc) to an abstracted callee, masks the returned pointer's top byte (bic/orr #0x1c000000) and returns it as float bits; the candidate's deeper frame makes the masked value differ (0x1c007ff4 vs 0x1c007be4) and the word-aligned relativizer cannot recognise a masked pointer. The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x082702e8.json."
   },
   "caller_count": 0,
   "calls": [
@@ -140319,10 +140326,12 @@
  "0x0828b604": {
   "address": 136885764,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 68: r0 differs (orig r0=0x33C4CA74 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: adjudicated span 76 truncated the true 160-byte body; re-adjudicated at the corrected extent on the wired daemon: comparable 88, blocks 11/11, fail_detail None (Task HE)",
+   "size_correction": "census span 76 -> adjudicated 160 (Task HE extent correction)",
+   "source": "src/app/0828/app_fn_0828b604.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -140332,7 +140341,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 76,
+  "size": 160,
   "tier": "identified/bounded"
  },
  "0x0828b6b8": {
@@ -140981,10 +140990,12 @@
  "0x0828bcd6": {
   "address": 136887510,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 3: r0 differs (orig r0=0x00000012 cand r0=0x0000000A)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: adjudicated span 92 truncated the true 100-byte body; re-adjudicated at the corrected extent on the wired daemon: comparable 64, blocks 16/16, fail_detail None (Task HE)",
+   "size_correction": "census span 92 -> adjudicated 100 (Task HE extent correction)",
+   "source": "src/app/0828/app_fn_0828bcd6.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -140994,7 +141005,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 92,
+  "size": 100,
   "tier": "identified/bounded"
  },
  "0x0828bd3c": {
@@ -144145,10 +144156,11 @@
  "0x0828f0e4": {
   "address": 136900836,
   "c_conversion": {
-   "by": "Task GZ",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: fragment (Task GZ) \u2014 true parent established by the extent oracle: unit 0x0828f0e4+98 (head 0x0828f0e4, oracle confidence strong, votes census-entry, ghidra-entry, ledger-called, ledger-callers). The unit was adjudicated as a whole on the wired chain (formed, GC fix set, Task GY run): stay \u2014 comparable 44, block coverage 10/17, fail None. The parent did not promote at full standard, so this fragment remains a slice of an unconverted body; its GX/GD fragment exit-state conviction stands."
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 32 truncated the true 98-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 51, blocks 16/17, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 32 -> adjudicated 98 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -144158,7 +144170,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 32,
+  "size": 98,
   "tier": "identified/bounded"
  },
  "0x0828f146": {
@@ -152097,10 +152109,11 @@
  "0x08298b3c": {
   "address": 136940348,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x1424239C cand r0=0x1424239C)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 35, blocks 3/3, fail_detail None (Task HE)",
+   "source": "src/app/0829/app_fn_08298b3c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -159536,10 +159549,11 @@
  "0x082a297c": {
   "address": 136980860,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 48: r0 differs (orig r0=0x000000E8 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 120 truncated the true 338-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 46, blocks 30/34, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 120 -> adjudicated 338 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -159549,7 +159563,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 120,
+  "size": 338,
   "tier": "identified/bounded"
  },
  "0x082a2ad0": {
@@ -168585,10 +168599,11 @@
  "0x082aeb40": {
   "address": 137030464,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['scratch']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 90: memory writes differ (['win_00000000']) (orig r0=0x00000002 cand r0=0x00000002)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: same convicted shape as 0x08228f7c (candidate .rodata not extracted); fixed in _link_extract; re-adjudicated on the wired daemon: comparable 80, blocks 9/9, fail_detail None (Task HE)",
+   "source": "src/app/082a/app_fn_082aeb40.c"
   },
   "caller_count": 1,
   "calls": [
@@ -179903,10 +179918,11 @@
  "0x082beafc": {
   "address": 137095932,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 88: r0 differs (orig r0=0x30000108 cand r0=0x00000001)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 100 truncated the true 278-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 70, blocks 23/25, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 100 -> adjudicated 278 (Task HE extent correction)"
   },
   "caller_count": 0,
   "calls": [],
@@ -179916,7 +179932,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 100,
+  "size": 278,
   "tier": "identified/bounded"
  },
  "0x082bec18": {
@@ -185164,10 +185180,10 @@
  "0x082cbe78": {
   "address": 137150072,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 case all-one: memory writes differ (['page_2a000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 1: memory writes differ (['win_14000000', 'page_2a000000']) (orig r0=0x00000001 cand r0=0x00000001)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 112, blocks 3/34, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x082cbe78.json."
   },
   "caller_count": 0,
   "calls": [
@@ -192150,10 +192166,10 @@
  "0x082d4fac": {
   "address": 137187244,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 case all-one: r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 1: r0 differs (orig r0=0x3C050074 cand r0=0x04297F50)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 81, blocks 2/3, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x082d4fac.json."
   },
   "caller_count": 0,
   "calls": [
@@ -193205,10 +193221,11 @@
  "0x082d60e8": {
   "address": 137191656,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 28: r0 differs (orig r0=0x30000128 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 510 truncated the true 820-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 86, blocks 22/32, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 510 -> adjudicated 820 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -193219,7 +193236,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 510,
+  "size": 820,
   "tier": "identified/bounded"
  },
  "0x082d6420": {
@@ -193546,10 +193563,11 @@
  "0x082d7d80": {
   "address": 137198976,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 1: r0 differs (orig r0=0x30000118 cand r0=0x6244007A)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 92 truncated the true 2066-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 251, blocks 67/118, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 92 -> adjudicated 2066 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -193560,7 +193578,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 92,
+  "size": 2066,
   "tier": "identified/bounded"
  },
  "0x082d85c0": {
@@ -198256,10 +198274,10 @@
  "0x082e3e30": {
   "address": 137248304,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['page_0000d000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['page_00004000']) (orig r0=0x000000DB cand r0=0x000000DB)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): a frame pointer is stored at an UNALIGNED address (packed struct field); the relativizer checks aligned words only, so the 4-byte difference at offset 1386 of the compared window is invisible to it (sp equal, no other difference). The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x082e3e30.json."
   },
   "caller_count": 0,
   "calls": [
@@ -202871,10 +202889,11 @@
  "0x082f7820": {
   "address": 137328672,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 18: r0 differs (orig r0=0x00000001 cand r0=0x00000035)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: same convicted shape as 0x08228f7c (candidate .rodata not extracted); fixed in _link_extract; re-adjudicated on the wired daemon: comparable 35, blocks 6/6, fail_detail None (Task HE)",
+   "source": "src/app/082f/app_fn_082f7820.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -205367,10 +205386,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 candidate-side non-completion: candidate did not return at cap 300000 where the original completed (32 case(s); first: case all-zero: did not return (instruction cap or wild branch)). The candidate does not complete where the original does; reproduced on the wired daemon and on the Python ground-truth pair (gate harness). Not convicted as a render defect: the deciding evidence is an instruction-level trace of the candidate's faulting/wild path (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 the HE callees fix cleared the GX non-completion shape for 0x0834a300 but this record (2,250 B) still drives the candidate into a loop the original exits (candidate iterates ~1,025 times at 0x08301f0e-0x08301f18 / 0x08302030; the original completes in 415 steps). Deciding evidence: the provenance of the loop-bound value \u2014 which input or memory word bounds the loop and what each side read there (a value-level differential at the loop header, not an exit-state trace). Trace: he-trace-0x08301ef8.json."
   },
   "caller_count": 1,
   "calls": [
@@ -216585,10 +216604,10 @@
  "0x0830c414": {
   "address": 137413652,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x00000070 cand r0=0xFC961510)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x0830c414.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -217131,10 +217150,10 @@
  "0x0830e3d6": {
   "address": 137421782,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: INCONCLUSIVE \u2014 candidate fault: Invalid memory read (UC_ERR_READ_UNMAPPED) where original completed (case 0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x0830e3d6.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -218442,10 +218461,10 @@
  "0x0830f55c": {
   "address": 137426268,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: INCONCLUSIVE \u2014 candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x0830f55c.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -221548,10 +221567,10 @@
  "0x083115f6": {
   "address": 137434614,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 case count2: r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x00000064 cand r0=0x2B544169)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x083115f6.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -222952,10 +222971,10 @@
  "0x083127d2": {
   "address": 137439186,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: INCONCLUSIVE \u2014 candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x083127d2.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -224471,10 +224490,10 @@
  "0x08313296": {
   "address": 137441942,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x00000075 cand r0=0x00000154)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 fragment slice (census-extent artefact): the adjudicated span contains no return instruction; the original exits by fall-through/abstraction while the render, compiled as a standalone function, executes the slice's stores with drawn register values. Regeneration at the fuller extent (candidate header / GZ oracle) still yields no adjudicable function (single-block CFG / generator refusal / no comparable cases). Trace: he-trace-0x08313296.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -230870,10 +230889,10 @@
  "0x083201a8": {
   "address": 137494952,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x200081E8 cand r0=0x20007DD8)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): a frame pointer is stored into compared memory and the original's exit sp is itself imbalanced (0x20007ff0 vs 0x20008000 \u2014 the span's push is unpaired on the taken path), so the relativizer's sp-equality precondition fails. The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x083201a8.json."
   },
   "caller_count": 0,
   "calls": [],
@@ -243593,10 +243612,10 @@
  "0x08339818": {
   "address": 137599000,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: r0 differs (orig r0=0x094C5F00 cand r0=0xD8074603)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 table-not-materialised (compare-environment), same shape as 0x08228f7c; fixed in _link_extract. Re-adjudicated on the wired daemon: comparable 35, blocks 10/11, fail_detail None \u2014 coverage-partial, zero failures."
   },
   "caller_count": 0,
   "calls": [],
@@ -247914,10 +247933,10 @@
  "0x0833efe4": {
   "address": 137621476,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['scratch']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 3: memory writes differ (['win_00000000']) (orig r0=0x000000C8 cand r0=0x000000C8)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 entry-LR consumption (original-side behaviour, Task FI model): the original saves its entry LR and stores it; the record was undeclared, so the render's lr_ was 0. Declared in ft_formed.ENTRY_LR_RECORDS and regenerated; re-adjudicated on the wired daemon: comparable 44, blocks 9/11, fail_detail None \u2014 coverage-partial, zero failures."
   },
   "caller_count": 0,
   "calls": [
@@ -248137,10 +248156,11 @@
  "0x0833f2ac": {
   "address": 137622188,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_04000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 3: memory writes differ (['win_04000000']) (orig r0=0x06017CC1 cand r0=0x06017CC1)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: FY declared this record for the Task FI entry-register model (its render reads entry LR from the runner's entry page), but the formed chain never carried the declaration, so no runner seeded the page; ft_formed.ENTRY_LR_RECORDS now declares it and the daemon pair job honours entry_regs_addr; re-adjudicated on the wired daemon: comparable 45, blocks 7/7, fail_detail None (Task HE)",
+   "source": "src/app/0833/app_fn_0833f2ac.c"
   },
   "caller_count": 1,
   "calls": [
@@ -250730,10 +250750,10 @@
  "0x08340b6c": {
   "address": 137628524,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "maintainer standing instruction 2026-12-26 (best-option delegation); evidence Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_00000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: INCONCLUSIVE \u2014 candidate fault: Invalid instruction (UC_ERR_INSN_INVALID) where original completed (case 0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "dissolved \u2014 not a function (data read as code)",
+   "reason": " Dissolved: Task HE convicted this span as data-as-code (no adjudicable function at any extent), same class as the 372-row data-region dissolution. Prior stay: STAY asm: divergence CONVICTED (Task HE) \u2014 data interpreted as code (census artefact): the span's bytes decode as a repeating movs r0,r0 / s"
   },
   "caller_count": 0,
   "calls": [],
@@ -252107,10 +252127,10 @@
  "0x08342dd8": {
   "address": 137637336,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_04000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 1: memory writes differ (['scratch']) (orig r0=0x00000000 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic with the HE entry-LR candidate (comparable 36, blocks 5/5, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08342dd8.json."
   },
   "caller_count": 1,
   "calls": [
@@ -252153,10 +252173,10 @@
  "0x08342ea8": {
   "address": 137637544,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_04000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_00000000']) (orig r0=0x00000000 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic with the HE entry-LR candidate (comparable 36, blocks 5/5, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08342ea8.json."
   },
   "caller_count": 1,
   "calls": [
@@ -253505,10 +253525,11 @@
  "0x0834451c": {
   "address": 137643292,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 50: r0 differs (orig r0=0x007FFAF3 cand r0=0x00000076)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 70 truncated the true 172-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 57, blocks 12/13, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 70 -> adjudicated 172 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -253519,7 +253540,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 70,
+  "size": 172,
   "tier": "identified/bounded"
  },
  "0x083445d8": {
@@ -255542,10 +255563,11 @@
  "0x083466c8": {
   "address": 137651912,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['scratch']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_00000000']) (orig r0=0xDD5FF09D cand r0=0xDD5FF09D)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 79, blocks 9/9, fail_detail None (Task HE)",
+   "source": "src/app/0834/app_fn_083466c8.c"
   },
   "caller_count": 0,
   "calls": [
@@ -255612,10 +255634,11 @@
  "0x08346810": {
   "address": 137652240,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x14241AC0 cand r0=0x14241AC0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 35, blocks 3/3, fail_detail None (Task HE)",
+   "source": "src/app/0834/app_fn_08346810.c"
   },
   "caller_count": 1,
   "calls": [
@@ -256170,10 +256193,10 @@
  "0x0834714c": {
   "address": 137654604,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['scratch']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_00000000']) (orig r0=0x0832E881 cand r0=0x0832E881)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 entry-LR consumption (original-side behaviour, Task FI model): the original saves its entry LR and stores it; the record was undeclared, so the render's lr_ was 0. Declared in ft_formed.ENTRY_LR_RECORDS and regenerated; re-adjudicated on the wired daemon: comparable 98, blocks 11/24, fail_detail None \u2014 coverage-partial, zero failures."
   },
   "caller_count": 2,
   "calls": [
@@ -257430,10 +257453,10 @@
  "0x0834a300": {
   "address": 137667328,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 candidate-side non-completion: candidate did not return at cap 300000 where the original completed (1 case(s); first: case all-one: fault: Invalid instruction (UC_ERR_INSN_INVALID)). The candidate does not complete where the original does; reproduced on the wired daemon and on the Python ground-truth pair (gate harness). Not convicted as a render defect: the deciding evidence is an instruction-level trace of the candidate's faulting/wild path (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 ext-target-in-blob (compare-environment): the original's out-of-span direct call targets were abstracted for the original but fell inside the longer candidate blob, so the candidate executed its own bytes there and never returned (GX's 'candidate non-completion'). The formed chain now declares the targets to both runners (ft_formed callees; daemon pair job honours 'callees' since HE). Re-adjudicated on the wired daemon: comparable 320, blocks 81/105, fail_detail None \u2014 coverage-partial, zero failures."
   },
   "caller_count": 1,
   "calls": [
@@ -258691,10 +258714,10 @@
  "0x0834d6ec": {
   "address": 137680620,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x04026AF8 cand r0=0x04026AF8)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): the low HALFWORD of a frame pointer is stored (0x7fb0 vs 0x7b88); sub-word stores are outside the relativizer's word rule (sp equal, no other difference). The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x0834d6ec.json."
   },
   "caller_count": 1,
   "calls": [
@@ -262841,10 +262864,11 @@
  "0x08357338": {
   "address": 137720632,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 28: r0 differs (orig r0=0x30000124 cand r0=0x00000000)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 314 truncated the true 1428-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 128, blocks 28/60, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 314 -> adjudicated 1428 (Task HE extent correction)"
   },
   "caller_count": 0,
   "calls": [],
@@ -262854,7 +262878,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 314,
+  "size": 1428,
   "tier": "identified/bounded"
  },
  "0x083578e8": {
@@ -264082,10 +264106,10 @@
  "0x08359a78": {
   "address": 137730680,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_04000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_04000000']) (orig r0=0x00000091 cand r0=0x00000091)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 escaped frame pointer (compare-environment): the original stores the low byte of sp+8 (an abstraction-returned frame pointer) (0xd0 vs the candidate's 0xb0). The Task FY relativizer is deliberately not extended to masked/sub-word/unaligned values (a byte-level delta rule would explain away genuine data differences). Trace: he-trace-0x08359a78.json."
   },
   "caller_count": 1,
   "calls": [
@@ -264227,10 +264251,10 @@
  "0x08359f4c": {
   "address": 137731916,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 joint steering joint@08359f98:glob0x402447c=0x5: r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 7: r4 differs (orig r0=0x30000104 cand r0=0x30000104)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic (comparable 36, blocks 6/6, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08359f4c.json."
   },
   "caller_count": 1,
   "calls": [],
@@ -265289,10 +265313,11 @@
  "0x0835d598": {
   "address": 137745816,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 r0 differs. Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 28: r0 differs (orig r0=0x30000144 cand r0=0x00000001)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 494 truncated the true 1360-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 118, blocks 47/68, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
+   "size_correction": "census span 494 -> adjudicated 1360 (Task HE extent correction)"
   },
   "caller_count": 1,
   "calls": [],
@@ -265303,7 +265328,7 @@
   ],
   "leaf": true,
   "name": null,
-  "size": 494,
+  "size": 1360,
   "tier": "identified/bounded"
  },
  "0x0835db14": {
@@ -269552,10 +269577,11 @@
  "0x08362458": {
   "address": 137765976,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x000000E0 cand r0=0x000000E0)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 28, blocks 1/1, fail_detail None (Task HE)",
+   "source": "src/app/0836/app_fn_08362458.c"
   },
   "caller_count": 2,
   "calls": [
@@ -269574,10 +269600,11 @@
  "0x0836248c": {
   "address": 137766028,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x000000E8 cand r0=0x000000E8)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 28, blocks 1/1, fail_detail None (Task HE)",
+   "source": "src/app/0836/app_fn_0836248c.c"
   },
   "caller_count": 2,
   "calls": [
@@ -269597,10 +269624,11 @@
  "0x083624bc": {
   "address": 137766076,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HE",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task GX) \u2014 memory writes differ (['win_14000000']). Reproduced on the wired chain; NOT explained by the fragment, frame, FY or declared-callee classes (declared-model run: FAIL \u2014 case 0: memory writes differ (['win_14000000']) (orig r0=0x0000002E cand r0=0x0000002E)). Class (d): undecidable with current evidence; the deciding evidence is an instruction-level differential trace of the first diverging case, localising the first state element written differently (named for the bug-hunt successor)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: the original saves its entry LR (mov rX, lr) and stores it into a structure; the render initialised lr_ to 0 because the record was never declared for the Task FI entry-register model. Declared in ft_formed.ENTRY_LR_RECORDS, candidate regenerated with the declaration (lr_ seeded from the runner's entry page), re-adjudicated on the wired daemon: comparable 28, blocks 1/1, fail_detail None (Task HE)",
+   "source": "src/app/0836/app_fn_083624bc.c"
   },
   "caller_count": 1,
   "calls": [
