@@ -245,7 +245,7 @@ export function ReceiptScreen({
                 <ArrowRight size={14} aria-label={t("fw.receipt.to")} />
               </>
             )}
-            <span className="text-ink">
+            <span className="text-ink [overflow-wrap:anywhere]">
               {confirmed ? run.build.name : after ? shortVersion(after) : t("common.notReported")}
             </span>
           </span>
