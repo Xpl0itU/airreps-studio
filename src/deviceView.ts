@@ -4,11 +4,10 @@ import {
   type AirRepsModelSpec,
   type ChipsetFamily,
 } from "./lib/models";
-import { normalizeHuilianProductMode } from "./lib/huilianFota";
 import { resolveBluetrumAppleModel } from "./lib/bluetrum";
-import type { HuilianDeviceInfo } from "./lib/huilian";
-import { hrIcForChipCode, type HrDeviceInfo } from "./lib/hr";
-import { hrProfileFamily } from "./lib/hrFota";
+import { normalizeHuilianProductMode, type HuilianDeviceInfo } from "./lib/huilian";
+import { hrIcForChipCode, hrProfileFamily, type HrDeviceInfo } from "./lib/hr";
+import { projectOf } from "./lib/identityGuard";
 import type { Chipset, Session } from "./session";
 import { resolveModel } from "./util";
 
@@ -43,6 +42,8 @@ export interface DeviceView {
     partner: number | null;
   };
   linked: boolean;
+  /** `linked` is only assumed: the earbuds did not say it, so no page may show it as read. */
+  linkGuessed?: boolean;
   /** True for single-unit over-ear headsets (e.g. AB1561M AirPods Max H20/H21/H22/H23/H230). */
   singleUnit: boolean;
   verifiedLabel: string;
@@ -184,6 +185,13 @@ export function resolveHuilianModel(
   return null;
 }
 
+/**
+ * Boards that name a model and that `resolveModel` leaves out. S52 is the V5.2 TB on the AB1562F
+ * (#78). Only for what a pair is called and looks like: `model` stays empty, so nothing that
+ * offers or checks firmware goes by it.
+ */
+export const NAMED_BY_BOARD: Readonly<Record<string, string>> = { S52: "pro2-v52-tb" };
+
 export function describeSession(s: Session): DeviceView {
   if (s.chipset === "bluetrum") {
     const i = s.info;
@@ -199,11 +207,12 @@ export function describeSession(s: Session): DeviceView {
       family: "bluetrum",
       model: null,
       modelName: shell?.name ?? "Bluetrum earbuds",
-      image: shell?.image ?? "./buds/airpods.svg",
+      image: shell?.image ?? "./buds/airpods.webp",
       iconSvg: shell?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: "./chips/bluetrum.svg",
       chipLabel: `${i.chipModel} · SPP`,
-      firmware: i.firmwareVersion || null,
+      // Until the update link tells the version, `firmwareVersion` only names the equalizer.
+      firmware: i.fot?.versionLabel ?? null,
       sdk:
         i.eqCaps.protocolVersion === 1
           ? `EQ1* (Q27 · ${i.eqCaps.maxBands}-band)`
@@ -222,6 +231,7 @@ export function describeSession(s: Session): DeviceView {
         partner: null,
       },
       linked: i.twsConnected,
+      linkGuessed: i.fot === null,
       singleUnit: false,
       verifiedLabel: i.fot?.superTws
         ? "Bluetrum SPP + FOT_SUPER_TWS verified"
@@ -238,9 +248,9 @@ export function describeSession(s: Session): DeviceView {
       chipset: "hr",
       family: "airoha-hr",
       model,
-      // Unrecognised: a neutral name and a generic picture, never another model's.
+      // Unrecognised: a neutral name and the plain pair, which several models share.
       modelName: model?.name ?? (code ? `HR earbuds (${code})` : "HR earbuds"),
-      image: model?.image ?? "./buds/airpods.svg",
+      image: model?.image ?? "./buds/airpods.webp",
       iconSvg: model?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: model?.chipIcon ?? "./chips/bullsuper.png",
       chipLabel: i.chipModel,
@@ -275,9 +285,9 @@ export function describeSession(s: Session): DeviceView {
       chipset: "huilian",
       family: "huilian",
       model,
-      // Unrecognised: a neutral name and a generic picture, never another model's.
+      // Unrecognised: a neutral name and the plain pair, which several models share.
       modelName: model?.name ?? (code ? `Huilian earbuds (${code})` : "Huilian earbuds"),
-      image: model?.image ?? "./buds/airpods.svg",
+      image: model?.image ?? "./buds/airpods.webp",
       iconSvg: model?.iconSvg ?? "./buds/airpods.svg",
       chipIcon: model?.chipIcon ?? "./chips/starfun.png",
       chipLabel: `Huilian ${i.chipModel} · StarFun`,
@@ -313,6 +323,7 @@ export function describeSession(s: Session): DeviceView {
     fotaCompany: i.fotaCompany,
     fotaModule: i.fotaModule,
   });
+  const looks = model ?? SUPPORTED_MODELS.find((m) => m.id === NAMED_BY_BOARD[projectOf(i) ?? ""]);
   // One model card can cover several chips. Prefer an explicit module ID
   // from the connected hardware and strip board details such as _ENC+_L.
   // This is descriptive only and never feeds firmware compatibility gates.
@@ -326,9 +337,9 @@ export function describeSession(s: Session): DeviceView {
     chipset: "yfy",
     family: model?.chipset ?? "airoha-yfy",
     model,
-    modelName: model?.name ?? "YFY Airoha earbuds",
-    image: model?.image ?? "./buds/airpods-pro-3.png",
-    iconSvg: model?.iconSvg ?? "./buds/airpods-pro.svg",
+    modelName: looks?.name ?? "TigerBuilder earbuds",
+    image: looks?.image ?? "./buds/pro.webp",
+    iconSvg: looks?.iconSvg ?? "./buds/airpods-pro.svg",
     chipIcon: model?.chipIcon ?? "./chips/flycc.png",
     chipLabel: chip ? `Airoha ${chip} · YFY` : model?.chipLabel ?? "Airoha · YFY",
     firmware: i.firmwareVersion,
@@ -353,4 +364,13 @@ export function describeSession(s: Session): DeviceView {
     isEmulator: s.kind === "emulator",
     unrecognizedModelCode: null,
   };
+}
+
+/**
+ * The firmware version the earbuds report. Bluetrum earbuds only say it when asked for it on
+ * the "get ready" page; until then `firmwareVersion` names their equalizer, not their firmware.
+ */
+export function reportedVersion(session: Session): string | null {
+  if (session.chipset === "bluetrum") return session.info.fot?.versionLabel ?? null;
+  return describeSession(session).firmware;
 }

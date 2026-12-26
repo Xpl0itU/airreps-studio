@@ -9,6 +9,8 @@
  *   [6..]    bytes             payload
  */
 
+import { noReply } from "./say";
+
 export const RACE_HEAD = 0x05;
 /**
  * Start byte FlyCC uses for every frame once a FOTA session has started (0x05 | 0x10,
@@ -51,6 +53,7 @@ export const RACE_CMD = {
   FOTA_INTEGRITY_CHECK: 0x1c01,
   FOTA_COMMIT: 0x1c02,
   FOTA_STOP: 0x1c03,
+  FOTA_QUERY_STATE: 0x1c04,
   FOTA_DETACH_RESET: 0x1c05,
   FOTA_WRITE_STATE: 0x1c06,
   FOTA_GET_VERSION: 0x1c07,
@@ -112,6 +115,11 @@ export interface NvkeyReadOptions {
    * replies from the same bud are logged without their value until the link resets.
    */
   privateReply?: boolean;
+  /**
+   * The moment (`Date.now()`) after which nobody waits for this read any more. The timeout
+   * alone starts again each time a late answer to an earlier read means asking once more.
+   */
+  giveUpAt?: number;
 }
 
 export function buildRaceFrame(
@@ -622,13 +630,15 @@ export class RaceClient {
     key: string,
     frame: Uint8Array,
     timeoutMs: number,
-    privateReply = false,
+    { privateReply = false, giveUpAt = Infinity }: NvkeyReadOptions = {},
   ): Promise<RaceFrame> {
     return this.enqueue(async () => {
       const channel = this.nvkeyChannel(key);
       const relayed = key !== NVKEY_DIRECT_CHANNEL;
       const mine = new Set<NvkeyPendingRead>();
       for (;;) {
+        const wait = Math.min(timeoutMs, giveUpAt - Date.now());
+        if (wait <= 0) throw noReply("RACE read given up before it was sent");
         this.dropExpired(channel, Date.now());
         // Owed a reply for as long as the write is still on its way out: the window in
         // which a late reply is expected only starts once the request has really left.
@@ -647,8 +657,8 @@ export class RaceClient {
           const reply = await new Promise<RaceFrame | null>((resolve, reject) => {
             timer = setTimeout(
               () =>
-                reject(new Error(`RACE response timed out after ${timeoutMs}ms`)),
-              timeoutMs,
+                reject(noReply(`RACE response timed out after ${wait}ms`)),
+              wait,
             );
             let askAgain = false;
             this.nvkeyLive = {
@@ -715,7 +725,7 @@ export class RaceClient {
       const timer = setTimeout(() => {
         const idx = this.waiters.findIndex((w) => w.resolve === resolve);
         if (idx >= 0) this.waiters.splice(idx, 1);
-        reject(new Error(`RACE response timed out after ${timeoutMs}ms`));
+        reject(noReply(`RACE response timed out after ${timeoutMs}ms`));
       }, timeoutMs);
       this.waiters.push({ match, resolve, reject, timer });
     });
@@ -732,7 +742,7 @@ export class RaceClient {
         const timer = setTimeout(() => {
           const idx = this.waiters.indexOf(entry);
           if (idx >= 0) this.waiters.splice(idx, 1);
-          reject(new Error(`RACE response timed out after ${timeoutMs}ms`));
+          reject(noReply(`RACE response timed out after ${timeoutMs}ms`));
         }, timeoutMs);
         entry = { match, resolve, reject, timer };
         this.waiters.push(entry);
@@ -762,7 +772,7 @@ export class RaceClient {
       NVKEY_DIRECT_CHANNEL,
       buildReadNvkeyFrame(nvkey),
       timeoutMs,
-      opts.privateReply === true,
+      opts,
     );
     return parseNvkeyPayload(resp.payload);
   }
@@ -830,7 +840,7 @@ export class RaceClient {
             nvkeyRelayChannel(peer),
             wrapped,
             timeoutMs,
-            opts.privateReply === true,
+            opts,
           )
         : await this.request(
             wrapped,
@@ -1090,4 +1100,31 @@ export class RaceClient {
     this.unsubDisc?.();
     await this.transport.close();
   }
+}
+
+/**
+ * Airoha FOTA page CRC-8, exactly as FlyCC's `com.airoha.libutils.CRC8` computes it for
+ * `StoragePageData`: table-driven CRC-8 (poly 0x31, init 0x00), then the 8-bit result is
+ * BIT-REVERSED (its `ByteReverse_Table` nibble swap). Without the reversal every 0x0402
+ * page write is rejected with status 0x0A.
+ */
+const CRC8_TABLE = (() => {
+  const table = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let crc = i;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x80) !== 0 ? ((crc << 1) ^ 0x31) & 0xff : (crc << 1) & 0xff;
+    }
+    table[i] = crc;
+  }
+  return table;
+})();
+const NIBBLE_REVERSE = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15];
+
+export function crc8Airoha(data: Uint8Array): number {
+  let crc = 0;
+  for (let i = 0; i < data.length; i++) {
+    crc = CRC8_TABLE[(crc ^ data[i]) & 0xff];
+  }
+  return (NIBBLE_REVERSE[crc >> 4] | (NIBBLE_REVERSE[crc & 0x0f] << 4)) & 0xff;
 }

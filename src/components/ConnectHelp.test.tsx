@@ -1,7 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
+import { beginRun, clearRun, currentRun, type RunFailure, type RunStart } from "../firmware/run";
+import { MESSAGES } from "../testing/messages";
 import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
@@ -79,8 +82,43 @@ function renderPanel(nav: object) {
   );
 }
 
+const UPDATE: RunStart = {
+  family: "huilian",
+  build: { name: "own.up", entryId: null, sha256: "aa", soundsOnly: false, newSounds: false, tester: false },
+  device: { modelId: "m", modelName: "Pro", image: "", units: "one-by-one", versionBefore: "1" },
+  link: { kind: "webserial", demoProfile: null, sessionId: 1 },
+};
+const BROKEN_OFF: RunFailure = { error: new Error("x"), stopped: false, aftermath: "partly-written", halfWritten: "left", canContinue: false };
+
 describe("connect failure guidance", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    if (currentRun()?.phase === "writing") beginRun(UPDATE).fail(BROKEN_OFF);
+    clearRun();
+    clearJournal();
+    vi.unstubAllGlobals();
+  });
+
+  it("does not say that nothing was changed while an update is unfinished", () => {
+    const untouched = /nothing (was|on them was) changed/i;
+    const failures = (["port-open", "handshake", "earbuds-away", "link-dropped", "picker-dismissed", "picker-not-shown"] as const).map(
+      (reason): ConnectFailure => ({ transport: "webserial", reason, detail: "" }),
+    );
+    const said = () => failures.filter((f) => untouched.test(renderFailure(NAV.windows, f)));
+    expect(said().length).toBeGreaterThan(3);
+    const sent = beginRun(UPDATE);
+    sent.finish({ expected: "2", restartConfirmed: true, settings: { kept: false, snapshot: null } });
+    expect(said()).toEqual([]);
+    beginRun(UPDATE).fail(BROKEN_OFF);
+    expect(said()).toEqual([]);
+  });
+
+  it("does not send a half-written earbud into the case", () => {
+    const charge = MESSAGES.en["connect2.droppedCharge"];
+    const dropped = () => renderFailure(NAV.windows, { transport: "webserial", reason: "link-dropped", detail: "" });
+    expect(dropped()).toContain(charge);
+    beginRun(UPDATE).fail(BROKEN_OFF);
+    expect(dropped()).not.toContain(charge);
+  });
 
   it("takes a Mac from a failed serial connect straight to the Bridge steps", () => {
     const html = renderFailure(NAV.mac, {
@@ -90,9 +128,9 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain('role="alert"');
     expect(html).toContain("Couldn’t connect");
-    expect(html).toContain("macOS would not let the browser open");
+    expect(html).toContain("macOS did not let the browser open");
     // The exact steps, including the Terminal command, without a second click.
-    expect(html).toContain("press ⌘ Space, type Terminal, press Return");
+    expect(html).toContain("press ⌘ Space, type Terminal and press Return");
     expect(html).toContain(BRIDGE_DOWNLOAD);
     expect(html).toContain("Copy command");
     expect(html).toContain("Leave that Terminal window open");
@@ -118,7 +156,7 @@ describe("connect failure guidance", () => {
       { transport: "webserial", reason: "picker-dismissed", detail: "" },
       "zh",
     );
-    expect(zh).toContain("列表里没有耳机？请使用 macOS 蓝牙桥接");
+    expect(zh).toContain("列表里没有你的耳机？请使用 macOS Bridge");
     expect(zh).toContain(BRIDGE_DOWNLOAD);
   });
 
@@ -139,7 +177,25 @@ describe("connect failure guidance", () => {
     }
   });
 
+  it("does not say why nothing was picked before the owner does", () => {
+    for (const listed of [undefined, true]) {
+      if (listed) noteListed("webserial", listed);
+      const html = renderFailure(NAV.windows, { transport: "webserial", reason: "picker-dismissed", detail: "" });
+      expect(html).toContain("No earbuds were picked");
+      expect(html).not.toContain("Earbuds not in the list?");
+    }
+    // A list of TigerBuilder entries only answers that by itself.
+    const tb = renderFailure(NAV.windows, {
+      transport: "webserial",
+      reason: "picker-dismissed",
+      detail: "",
+      serialTbOnly: true,
+    });
+    expect(tb).not.toContain("No earbuds were picked");
+  });
+
   it("gives Windows its own picker guidance for the serial list", () => {
+    noteListed("webserial", false);
     const html = renderFailure(NAV.windows, {
       transport: "webserial",
       reason: "picker-dismissed",
@@ -147,25 +203,26 @@ describe("connect failure guidance", () => {
     });
     expect(html).toContain("Earbuds not in the list?");
     expect(html).toContain("Windows Settings → Bluetooth &amp; devices");
-    // Which of two same-named entries to pick depends on the chipset (HR and Huilian
-    // answer on the standard serial entry, not on the RACE one).
-    expect(html).toContain("TigerBuilder earbuds use the one ending in 0099-aabbccddeeff");
-    expect(html).toContain("Huilian and HR earbuds use the other one");
+    // Which of two same-named entries to pick depends on the chipset, and few owners know theirs.
+    expect(html).toContain("Try one, then the other");
+    expect(html).toContain("ends in 0099-aabbccddeeff");
     expect(html).toContain("No compatible devices found");
     expect(html).toContain("Try again");
-    expect(html).toContain("Try Connect via BLE (Beta)");
+    // Off the Mac, Bluetooth LE never got anybody connected, so nothing leads there.
+    expect(html).not.toContain("BLE");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
   it("explains the unnamed rows of the Bluetooth LE list on Windows", () => {
+    noteListed("webbluetooth", false);
     const html = renderFailure(NAV.windows, {
       transport: "webbluetooth",
       reason: "picker-dismissed",
       detail: "",
     });
     expect(html).toContain("Unknown or unsupported device");
-    expect(html).toContain("pairing mode");
-    expect(html).toContain("Connect earbuds (serial)");
+    expect(html).toContain("leave the lid open");
+    expect(html).toContain("“Connect earbuds” is faster and more reliable");
     expect(html).not.toMatch(/macOS|Terminal/);
   });
 
@@ -178,22 +235,22 @@ describe("connect failure guidance", () => {
         detail: "Web Bluetooth API globally disabled.",
       },
     );
-    expect(html).toContain("Brave has Web Bluetooth switched off");
+    expect(html).toContain("Brave has Web Bluetooth turned off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("Copy address");
-    expect(html).toContain("Connect earbuds (serial) works in Brave as it is");
+    expect(html).toContain("“Connect earbuds” works in Brave as it is");
   });
 
   it("warns Brave on Android before the first click, where Bluetooth is the only way in", () => {
     const html = renderPanel(NAV.androidBrave);
-    expect(html).toContain("Brave has Web Bluetooth switched off");
+    expect(html).toContain("Brave has Web Bluetooth turned off");
     expect(html).toContain("brave://flags/#brave-web-bluetooth-api");
     expect(html).toContain("open Studio in Chrome or Edge");
 
     // Desktop Brave connects over Web Serial as it is: no notice.
     expect(
       renderPanel({ ...NAV.windows, brave: { isBrave: async () => true } }),
-    ).not.toContain("Brave has Web Bluetooth switched off");
+    ).not.toContain("Brave has Web Bluetooth turned off");
     expect(renderPanel(NAV.windows)).not.toContain("brave://");
   });
 
@@ -203,7 +260,7 @@ describe("connect failure guidance", () => {
     expect(html).toContain("Connect your earbuds in Android’s Bluetooth settings first.");
     // Without Web Serial the list is a Bluetooth LE scan, which needs the permissions.
     const ble = renderPanel({ ...NAV.androidBrave, bluetooth: {} });
-    expect(ble).toContain("Allow nearby devices and Location");
+    expect(ble).toContain("Allow nearby devices and location");
     expect(ble).not.toContain("Pair with this phone");
   });
 
@@ -271,6 +328,13 @@ describe("filtered Bluetooth list fallback", () => {
     });
     expect(html).not.toContain("Show all devices");
     expect(html).toContain("Try again");
+  });
+
+  it("has two different buttons for the same earbuds and for the list", () => {
+    const html = renderFailure(NAV.iphoneBluefy, { transport: "webbluetooth", reason: "ble-connect", detail: "" });
+    const tips = html.slice(html.indexOf("All tips"));
+    expect(tips.match(/Try again/g)).toHaveLength(1);
+    expect(tips).toContain("Open the list again");
   });
 
   it("shows the iPhone checklist tiles instead of repeating them as text steps", () => {

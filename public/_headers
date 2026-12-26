@@ -7,6 +7,29 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
+# Studio talks to earbuds, so no other page may show it in a frame. The long policy only
+# reports for now: it has not been seen with the real Turnstile check and the macOS Bridge.
+# What it would block goes into problem reports as "csp". `src/platform/build.ts` fills in the
+# hashes of the scripts that stand inside index.html.
+# Permissions-Policy takes away what Studio never uses. Serial, Bluetooth, screen wake lock and
+# the clipboard are not listed: without a rule this site may use them and embedded ones may not.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self' 'inline-scripts' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://ota.airpodsreplicas.com https://reports.airpodsreplicas.com ws://127.0.0.1:47321; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; form-action 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), hid=(), midi=()
+
 # Vite fingerprints every file in /assets/, so browsers can keep them for a year.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Must always come from the server: a stored copy would keep people on an old version, or keep
+# a switched-off worker alive (src/platform/offlineSwitch.ts).
+/sw.js
+  Cache-Control: no-store
+/version.json
+  Cache-Control: no-store
+/old-assets.json
+  Cache-Control: no-store

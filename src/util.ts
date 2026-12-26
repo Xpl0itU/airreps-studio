@@ -1,6 +1,6 @@
 import { RACE_CMD } from "./lib/race";
-import { getFlyccFotaUrls } from "./lib/fota";
 import { SUPPORTED_MODELS, type AirRepsModelSpec } from "./lib/models";
+import { getFlyccFotaUrls } from "./lib/airohaProject";
 
 /** localStorage helpers — storage can be blocked, so every access is guarded. */
 export function readStore(key: string): string | null {
@@ -11,12 +11,14 @@ export function readStore(key: string): string | null {
   }
 }
 
-export function writeStore(key: string, value: string): void {
+/** False when it is not there afterwards: the storage is blocked or full. */
+export function writeStore(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    // ignore
+    // What is there says it all.
   }
+  return readStore(key) === value;
 }
 
 export function clamp(v: number, min: number, max: number): number {
@@ -146,6 +148,9 @@ export function raceCmdName(cmd: number): string {
   return CMD_NAMES[cmd] ?? "UNKNOWN";
 }
 
+/** A public issue about Studio. */
+export const issueUrl = (issue: number): string => `https://github.com/airpodsreplicas/airreps-studio/issues/${issue}`;
+
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
 }
@@ -156,3 +161,8 @@ export function parseNvkeyId(text: string): number | null {
   if (!/^[0-9a-f]{1,4}$/i.test(t)) return null;
   return parseInt(t, 16);
 }
+
+/** A sentence with the space that goes before the next one. A Chinese full stop brings its own. */
+export const withGap = (sentence: string): string => (/[。！？：]$/.test(sentence) ? sentence : `${sentence} `);
+
+export const sentences = (parts: readonly string[]): string => parts.map(withGap).join("").trimEnd();

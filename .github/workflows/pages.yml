@@ -30,6 +30,8 @@
 #             are known load-flaky, and a test flake must not stop people
 #             testing the site; failures stay visible in the log) + vite
 #             build with VITE_BASE_PATH=/airreps-studio/.
+#   browser   upstream v2's e2e browser tests in four parallel shards
+#             (witness only, never gates the deploy).
 #   deploy    actions/deploy-pages.
 #
 # Secrets (Settings → Secrets and variables → Actions):
@@ -336,6 +338,31 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Upstream v2's browser tests (e2e/), split into four parallel parts
+  # (upstream commit 5f0b02a7). Adopted as a witness like the firmware
+  # jobs: it is NOT in the deploy's needs — the deploy gates on the
+  # build result only, so a browser-test flake cannot block the site.
+  browser:
+    name: Browser tests (${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e -- --shard=${{ matrix.part }}/4
 
   deploy:
     name: Deploy to GitHub Pages

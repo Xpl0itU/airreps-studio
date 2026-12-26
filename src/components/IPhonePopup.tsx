@@ -1,5 +1,5 @@
 import { EyeOff, X } from "lucide-react";
-import { BUD_IMAGES } from "./Earbuds";
+import { useI18n } from "../i18n";
 import { cx } from "../util";
 
 const SF = `-apple-system, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Geist", system-ui, sans-serif`;
@@ -49,11 +49,11 @@ const FADE = "linear-gradient(to bottom, transparent 0, #000 56px)";
 /**
  * Compact, faithful iPhone showing the iOS AirPods connect sheet. Only the bottom half
  * of the titanium phone is shown (the top fades out), so the sheet stays legible while
- * the whole mockup is ~240px tall. Slides the sheet away and shows a
- * "Popup suppressed" capsule when `on` is false.
+ * the whole mockup is ~240px tall. Slides the sheet away and says so when `on` is false.
  */
-export function IPhonePopup({ on, title = "AirPods Pro", image = BUD_IMAGES.pro3 }: { on: boolean; title?: string; image?: string }) {
-  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+export function IPhonePopup({ on, title, image }: { on: boolean; title: string; image: string }) {
+  const { locale } = useI18n();
+  const today = new Date().toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric" });
   return (
     <div className="relative mx-auto flex-none select-none" style={{ width: BOX_W, height: BOX_H }} aria-hidden>
       {/* soft floor shadow */}
@@ -80,6 +80,7 @@ export function IPhonePopup({ on, title = "AirPods Pro", image = BUD_IMAGES.pro3
 }
 
 function Phone({ on, title, image, today }: { on: boolean; title: string; image: string; today: string }) {
+  const { t } = useI18n();
   return (
     <div className="relative size-full">
       {/* side buttons (titanium) */}
@@ -179,12 +180,12 @@ function Phone({ on, title, image, today }: { on: boolean; title: string; image:
                   src={image}
                   alt=""
                   draggable={false}
-                  className="h-[132px] w-auto object-contain"
-                  style={{ filter: "drop-shadow(0 8px 12px rgb(0 0 0 / 0.16)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12))" }}
+                  className="-my-[25px] h-[168px] w-auto max-w-none object-contain"
+                  style={{ filter: "drop-shadow(0 8px 12px rgb(0 0 0 / 0.28)) drop-shadow(0 0 1px rgb(0 0 0 / 0.35))" }}
                 />
               </div>
               <div className="mt-1.5 grid h-[42px] place-items-center rounded-full bg-[#007AFF] text-[16px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_14px_-6px_rgb(0_122_255/0.8)]">
-                Connect
+                {t("controls2.popup.connect")}
               </div>
             </div>
 
@@ -196,7 +197,7 @@ function Phone({ on, title, image, today }: { on: boolean; title: string; image:
               )}
             >
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3.5 py-2 text-[14px] font-medium text-white backdrop-blur-md">
-                <EyeOff size={15} /> Popup suppressed
+                <EyeOff size={15} /> {t("controls2.popup.none")}
               </span>
             </div>
 

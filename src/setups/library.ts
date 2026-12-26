@@ -1,0 +1,55 @@
+/** "My setups": how the owner's earbuds were set at some point, in this browser only. */
+import { cleanSoundName } from "../lib/eqShare";
+import { freeName, newId, removeEntry, type Kept } from "../sound/library";
+import { asRecord, parseJson } from "../sound/storedBands";
+import { createKeptStore } from "../sound/store";
+import { readValues, type NamedValues } from "./code";
+import type { Values } from "./settings";
+
+export interface MySetup extends NamedValues {
+  id: string;
+  /** Came with a link, so it says nothing about how these earbuds were set. */
+  shared?: true;
+}
+
+const KEY = "airreps.setups.v1";
+export const MAX_MY_SETUPS = 20;
+
+function readValuesOrNull(raw: unknown): Values | null {
+  try {
+    return readValues(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function readMySetups(text: string | null): MySetup[] {
+  const raw = parseJson(text);
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((entry): MySetup | null => {
+      const { id, name, values: stored, shared } = asRecord(entry);
+      const values = readValuesOrNull(stored);
+      const clean = cleanSoundName(name);
+      if (!values || !clean || typeof id !== "string") return null;
+      return { id, name: clean, values, ...(shared === true && { shared }) };
+    })
+    .filter((s) => s !== null)
+    .slice(0, MAX_MY_SETUPS);
+}
+
+export const mySetups = createKeptStore(KEY, readMySetups);
+
+/** Newest first. */
+export function keepSetup({ name, ...setup }: Omit<MySetup, "id">): Kept {
+  const all = mySetups.get();
+  if (all.length >= MAX_MY_SETUPS) return { problem: "full" };
+  const free = freeName(name, all);
+  return mySetups.set([{ id: newId(), name: free, ...setup }, ...all]) ? { name: free } : { problem: "refused" };
+}
+
+/** False when the browser did not store it. */
+export const renameSetup = (id: string, name: string): boolean =>
+  !name || mySetups.set(mySetups.get().map((s) => (s.id === id ? { ...s, name } : s)));
+
+export const removeSetup = (id: string) => removeEntry(mySetups, id, MAX_MY_SETUPS);

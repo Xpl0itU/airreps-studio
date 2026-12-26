@@ -8,10 +8,16 @@ import {
 import {
   AIROHA_GATT_SERVICE_UUID,
   AIROHA_RACE_SPP_UUID,
+  BLE_GATT_CONNECT_TIMEOUT_MS,
+  BleTimeoutError,
   HUILIAN_GATT_SERVICE_UUID,
+  IOS_GATT_CONNECT_TIMEOUT_MS,
   WebBluetoothRaceTransport,
   WebSerialTransport,
+  checkWebSerialSupport,
+  findSerialWay,
 } from "./transport";
+import { DemoSerialPort } from "../testing/serialPort";
 
 const MAC = {
   platform: "MacIntel",
@@ -365,6 +371,44 @@ describe("connect failures carry their reason", () => {
     expect((e as Error).message).toContain("Bluefy code 2");
   });
 
+  it("gives an iPhone longer, because Bluefy refuses everything after a try that ran out of time", async () => {
+    vi.useFakeTimers();
+    try {
+      for (const [host, limit] of [
+        [IPHONE_BLUEFY, IOS_GATT_CONNECT_TIMEOUT_MS],
+        [WINDOWS, BLE_GATT_CONNECT_TIMEOUT_MS],
+      ] as const) {
+        vi.stubGlobal("navigator", {
+          ...host,
+          bluetooth: { requestDevice: async () => bleDevice({ connect: () => new Promise(() => {}) }) },
+        });
+        let ended: unknown = null;
+        void failure(() => WebBluetoothRaceTransport.connect({ secondary: true })).then((e) => (ended = e));
+        await vi.advanceTimersByTimeAsync(limit - 1);
+        expect(ended).toBeNull();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(ended).toBeInstanceOf(BleTimeoutError);
+        expect(classifyConnectError(ended)).toBe("ble-connect");
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("goes back to a device that was picked before without opening a list", async () => {
+    const { server } = reusableBleDevice();
+    const picked: unknown[] = [];
+    const first = await WebBluetoothRaceTransport.connect({ onPicked: (d) => picked.push(d) });
+    await first.close();
+    expect(server.connected).toBe(false);
+    const requestDevice = vi.fn();
+    vi.stubGlobal("navigator", { ...IPHONE_BLUEFY, bluetooth: { requestDevice } });
+    const again = await WebBluetoothRaceTransport.connect({ device: picked[0] as never });
+    expect(again.connected).toBe(true);
+    expect(requestDevice).not.toHaveBeenCalled();
+    await again.close();
+  });
+
   it("tells a device without either control service apart from a stalled discovery", async () => {
     vi.stubGlobal("navigator", {
       ...WINDOWS,
@@ -385,6 +429,19 @@ describe("connect failures carry their reason", () => {
       WebBluetoothRaceTransport.connect({ discoveryTimeoutMs: 30 }),
     );
     expect(classifyConnectError(stalled)).toBe("ble-connect");
+  });
+
+  it("does not blame a device that went away before it could answer", async () => {
+    const device = bleDevice({
+      getPrimaryService: async () => {
+        device.gatt.connected = false;
+        throw new DOMException("GATT Server is disconnected.", "NetworkError");
+      },
+    });
+    vi.stubGlobal("navigator", { ...IPHONE_BLUEFY, bluetooth: { requestDevice: async () => device } });
+    const gone = await failure(() => WebBluetoothRaceTransport.connect());
+    expect(classifyConnectError(gone)).toBe("ble-connect");
+    expect((gone as Error).message).toContain("disconnected during setup");
   });
 
   it("reports a serial port that will not open, with the macOS cause only on a Mac", async () => {
@@ -541,5 +598,68 @@ describe("Web Serial port lifecycle", () => {
     const transport = await WebSerialTransport.connect();
     expect(transport.connected).toBe(true);
     await transport.close();
+  });
+});
+
+describe("the way back to allowed earbuds", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const SPP = "00001101-0000-1000-8000-00805f9b34fb";
+  function allow(...ports: DemoSerialPort[]) {
+    const requestPort = vi.fn();
+    vi.stubGlobal("window", { isSecureContext: true });
+    vi.stubGlobal("navigator", { ...WINDOWS, serial: { requestPort, getPorts: async () => ports } });
+    return requestPort;
+  }
+
+  it("opens the known entry without the device list", async () => {
+    const port = new DemoSerialPort(AIROHA_RACE_SPP_UUID, null);
+    const requestPort = allow(new DemoSerialPort(SPP, null), port);
+    const way = await findSerialWay(AIROHA_RACE_SPP_UUID);
+    const { transport, hint } = await way!.open();
+    expect(hint).toBe("airoha");
+    expect(port.isOpen).toBe(true);
+    expect(transport.serviceId).toBe(AIROHA_RACE_SPP_UUID);
+    expect(requestPort).not.toHaveBeenCalled();
+    await transport.close();
+  });
+
+  it("says when the earbuds are somewhere else, instead of blaming the port", async () => {
+    const port = new DemoSerialPort(AIROHA_RACE_SPP_UUID, null);
+    allow(port);
+    port.open = async () => {
+      throw new DOMException("Failed to open serial port.", "NetworkError");
+    };
+    const open = async () => (await findSerialWay(AIROHA_RACE_SPP_UUID))!.open();
+    expect(classifyConnectError(await failure(open))).toBe("port-open");
+    port.connected = false;
+    expect(classifyConnectError(await failure(open))).toBe("earbuds-away");
+  });
+
+  it("shows the list instead when it is not clear which earbuds are meant", async () => {
+    const [a, b] = [new DemoSerialPort(SPP, null), new DemoSerialPort(SPP, null)];
+    allow(a, b);
+    expect(await findSerialWay(SPP)).toBeNull();
+    // Of two allowed pairs, the one that is connected to this computer is meant.
+    a.connected = false;
+    expect((await findSerialWay(SPP))?.here()).toBe(true);
+    allow();
+    expect(await findSerialWay(SPP)).toBeNull();
+  });
+
+  it("does not trust the list of a Firefox that ignores Studio's filter", () => {
+    vi.stubGlobal("window", { isSecureContext: true });
+    const firefox = (version: number) => ({
+      userAgent: `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${version}.0) Gecko/20100101 Firefox/${version}.0`,
+      platform: "Win32",
+      serial: {},
+    });
+    vi.stubGlobal("navigator", firefox(152));
+    expect(checkWebSerialSupport()).toEqual({ supported: false, reason: { key: "connect2.firefoxTooOld" } });
+    // Without Web Serial the way out is the same: another browser.
+    vi.stubGlobal("navigator", { ...firefox(149), serial: undefined });
+    expect(checkWebSerialSupport()).toEqual({ supported: false, reason: { key: "connect2.firefoxTooOld" } });
+    vi.stubGlobal("navigator", firefox(156));
+    expect(checkWebSerialSupport().supported).toBe(true);
   });
 });

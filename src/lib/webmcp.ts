@@ -41,10 +41,13 @@ import {
 import {
   CURATED_PRESETS,
   createDefaultBands,
-  decodeEqShareCode,
+  padBandsToTen,
+  groupToPresetIndex,
   type BandFilterType,
   type EqBand,
 } from "./peq";
+import { decodeSound } from "./eqShare";
+import { english } from "../i18n/format";
 import type {
   AncMode,
   DeviceInfo,
@@ -53,6 +56,7 @@ import type {
   YfySettings,
 } from "./yfy";
 import type { Session } from "../session";
+import { noteLive } from "../sound/send";
 
 export interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
@@ -281,13 +285,6 @@ function parseExplicitBands(raw: unknown): EqBand[] {
       enabled,
     };
   });
-}
-
-function padBandsToTen(bands: EqBand[]): EqBand[] {
-  const defaults = createDefaultBands();
-  return defaults.map(
-    (def, i) => bands[i] ?? { ...def, gain: 0, enabled: false },
-  );
 }
 
 /**
@@ -1081,6 +1078,18 @@ export function buildWebMcpTools(
             const patch: Partial<HrSettings> = {};
             const applied: string[] = [];
             const skipped: string[] = [];
+            const unconfirmed: string[] = [];
+            /** Keeps what the earbuds report, which can differ from what was asked for. */
+            const settle = async <K extends keyof HrSettings>(
+              name: string,
+              key: K,
+              requested: HrSettings[K],
+              write: Promise<Partial<HrSettings> | null>,
+            ) => {
+              const confirmed = (await write)?.[key];
+              if (confirmed !== undefined) patch[key] = confirmed as HrSettings[K];
+              (confirmed === requested ? applied : unconfirmed).push(name);
+            };
             try {
               if (parsed.ancMode !== undefined) {
                 checkAborted(options?.signal);
@@ -1090,47 +1099,44 @@ export function buildWebMcpTools(
                 ) {
                   skipped.push("ancMode");
                 } else {
-                  const confirmed = await session.hr.setAncModeChecked(
-                    parsed.ancMode as HrAncMode,
+                  const mode = parsed.ancMode as HrAncMode;
+                  await settle(
+                    "ancMode",
+                    "ancMode",
+                    mode,
+                    session.hr
+                      .setAncModeChecked(mode)
+                      .then((ancMode) => (ancMode === null ? null : { ancMode })),
                   );
-                  patch.ancMode = confirmed;
-                  applied.push("ancMode");
                 }
               }
               if (parsed.inEarDetection !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setInEarDetection(parsed.inEarDetection);
-                patch.inEarDetection = parsed.inEarDetection;
-                applied.push("inEarDetection");
+                await settle("inEarDetection", "inEarDetection", parsed.inEarDetection, session.hr.setInEarDetection(parsed.inEarDetection));
               }
               if (parsed.gameMode !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setGameMode(parsed.gameMode);
-                patch.gameMode = parsed.gameMode;
-                applied.push("gameMode");
+                await settle("gameMode", "gameMode", parsed.gameMode, session.hr.setGameMode(parsed.gameMode));
               }
               if (parsed.popupEnabled !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setPopup(parsed.popupEnabled);
-                patch.popupEnabled = parsed.popupEnabled;
-                applied.push("popupEnabled");
+                await settle("popupEnabled", "popupEnabled", parsed.popupEnabled, session.hr.setPopup(parsed.popupEnabled));
               }
               if (parsed.heySiri !== undefined) {
                 checkAborted(options?.signal);
-                await session.hr.setVoiceWake(parsed.heySiri);
-                patch.voiceWake = parsed.heySiri;
-                applied.push("heySiri");
+                await settle("heySiri", "voiceWake", parsed.heySiri, session.hr.setVoiceWake(parsed.heySiri));
               }
               if (parsed.conversationAwareness !== undefined) {
                 checkAborted(options?.signal);
                 if (!session.info.supportsConversationAwareness) {
                   skipped.push("conversationAwareness");
                 } else {
-                  await session.hr.setConversationAwareness(
+                  await settle(
+                    "conversationAwareness",
+                    "conversationAwareness",
                     parsed.conversationAwareness,
+                    session.hr.setConversationAwareness(parsed.conversationAwareness),
                   );
-                  patch.conversationAwareness = parsed.conversationAwareness;
-                  applied.push("conversationAwareness");
                 }
               }
               if (parsed.headGestures !== undefined) {
@@ -1138,9 +1144,7 @@ export function buildWebMcpTools(
                 if (!session.info.supportsHeadGestures) {
                   skipped.push("headGestures");
                 } else {
-                  await session.hr.setHeadGestures(parsed.headGestures);
-                  patch.headGestures = parsed.headGestures;
-                  applied.push("headGestures");
+                  await settle("headGestures", "headGestures", parsed.headGestures, session.hr.setHeadGestures(parsed.headGestures));
                 }
               }
               if (parsed.eqPresetIndex !== undefined) {
@@ -1151,9 +1155,12 @@ export function buildWebMcpTools(
                     "HR eqPresetIndex must be between 0 and 5.",
                   );
                 }
-                await session.hr.setEqPreset(parsed.eqPresetIndex);
-                patch.eqPreset = parsed.eqPresetIndex;
-                applied.push("eqPresetIndex");
+                await settle(
+                  "eqPresetIndex",
+                  "eqPreset",
+                  parsed.eqPresetIndex,
+                  session.hr.setEqPreset(parsed.eqPresetIndex),
+                );
               }
             } finally {
               if (
@@ -1164,9 +1171,10 @@ export function buildWebMcpTools(
               }
             }
             return okResult({
-              ok: true,
+              ok: unconfirmed.length === 0,
               applied,
               skipped,
+              unconfirmed,
               settings: { ...session.settings, ...patch },
             });
           } catch (e) {
@@ -1365,7 +1373,7 @@ export function buildWebMcpTools(
     {
       name: "airreps_apply_eq",
       description:
-        "Apply a 10-band parametric EQ curve by curated preset id (flat, airpods-target, bass-boost, vocal, v-shape, treble-smooth), AIRREPS-EQ1 share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
+        "Apply a 10-band parametric EQ curve by curated preset id, a Studio sound link or share code, or explicit bands array. Set saveToSlot (1..4) on TigerBuilder to persist to flash and activate immediately.",
       inputSchema: {
         type: "object",
         properties: {
@@ -1426,7 +1434,7 @@ export function buildWebMcpTools(
           }
           const input = rawInput;
           let bands: EqBand[];
-          let label = "Custom";
+          let label = "";
           let saveToSlot: number | undefined;
           try {
             saveToSlot = parseOptionalInt(input, "saveToSlot", 1, 4);
@@ -1439,7 +1447,7 @@ export function buildWebMcpTools(
                 throw new Error(`Unknown presetId "${input.presetId}".`);
               }
               bands = createDefaultBands(preset.gains);
-              label = preset.name;
+              label = english(`sound.preset.${preset.id}`);
             } else if (input.shareCode !== undefined) {
               if (typeof input.shareCode !== "string") {
                 throw new Error('"shareCode" must be a string.');
@@ -1449,7 +1457,7 @@ export function buildWebMcpTools(
                   `shareCode is too large (max ${MAX_SHARE_CODE_CHARS} characters).`,
                 );
               }
-              const decoded = decodeEqShareCode(input.shareCode);
+              const decoded = decodeSound(input.shareCode);
               bands = decoded.bands;
               label = decoded.name;
             } else if (input.bands !== undefined) {
@@ -1463,6 +1471,7 @@ export function buildWebMcpTools(
               e instanceof Error ? e.message : String(e),
             );
           }
+          const name = label || "Custom";
 
           try {
             checkAborted(options?.signal);
@@ -1474,7 +1483,7 @@ export function buildWebMcpTools(
                 );
               }
               // `supportsEq` (C0 17) only says the earbuds have EQ presets. The custom EQ
-              // has its own capability read (C0 92), the same gate the Equalizer tab uses.
+              // has its own capability read (C0 92), the same gate the Sound page uses.
               const caps = await session.hl.readCustomEqCapabilities();
               if (huilianCustomEqSupport(caps) !== "supported") {
                 return errResult(
@@ -1487,10 +1496,11 @@ export function buildWebMcpTools(
                 paramTypes: caps?.paramTypes,
               });
               await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
+              noteLive(session, padded, label);
               return okResult({
                 ok: true,
                 mode: "live",
-                name: label,
+                name,
                 bands: padded.length,
                 presetId: HUILIAN_EQ_CUSTOM_ID,
               });
@@ -1498,10 +1508,11 @@ export function buildWebMcpTools(
 
             if (session.chipset === "bluetrum") {
               await session.bt.applyLiveEq(bands);
+              noteLive(session, bands, label);
               return okResult({
                 ok: true,
                 mode: "live-ram",
-                name: label,
+                name,
                 bands: bands.length,
               });
             }
@@ -1520,14 +1531,9 @@ export function buildWebMcpTools(
                 );
               }
               let nextSettings: YfySettings | null = null;
-              if (
-                saved.groupIndex !== null &&
-                saved.groupIndex >= 1 &&
-                saved.groupIndex <= 15
-              ) {
-                nextSettings = await session.yfy
-                  .setEqPreset(saved.groupIndex)
-                  .catch(() => null);
+              const presetIndex = saved.groupIndex === null ? null : groupToPresetIndex(saved.groupIndex);
+              if (presetIndex !== null) {
+                nextSettings = await session.yfy.setEqPreset(presetIndex).catch(() => null);
               }
               if (!nextSettings) {
                 nextSettings = await session.yfy.readSettings().catch(() => null);
@@ -1536,18 +1542,20 @@ export function buildWebMcpTools(
                 adapter.setYfySettings(nextSettings);
               }
               const confirmedActive =
-                saved.groupIndex !== null &&
+                presetIndex !== null &&
                 (nextSettings
-                  ? nextSettings.eqPresetIndex === saved.groupIndex
+                  ? nextSettings.eqPresetIndex === presetIndex
                   : saved.activated);
               return okResult({
                 ok: true,
                 mode: "saved",
-                name: label,
+                name,
                 slot: saveToSlot,
                 groupIndex: saved.groupIndex,
                 activated: confirmedActive,
                 eqPresetIndex: nextSettings?.eqPresetIndex ?? null,
+                // `missing` on a pair: only the connected earbud got the sound.
+                partner: session.yfy.isSingleUnitHeadset ? "single-unit" : saved.partner,
               });
             }
 
@@ -1555,10 +1563,11 @@ export function buildWebMcpTools(
             if (!liveOk) {
               return errResult("EQ_REJECTED", "Earbuds rejected live EQ curve.");
             }
+            noteLive(session, bands, label);
             return okResult({
               ok: true,
               mode: "live",
-              name: label,
+              name,
               bands: bands.length,
             });
           } catch (e) {

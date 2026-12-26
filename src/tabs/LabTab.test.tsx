@@ -10,27 +10,35 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider, MESSAGES } from "../i18n";
+import { ZH } from "../i18n/zh";
+
+/** v2 loads non-English dictionaries lazily into MESSAGES; the zh module is the same dictionary, importable directly. */
+const dictFor = (locale: "en" | "zh") => (locale === "zh" ? ZH : MESSAGES.en);
 import {
   DUMP_PRESETS,
   DUMP_PRESETS_AB1562F,
   FlashDumpError,
 } from "../lib/dumper";
 import { YFY_NVKEY } from "../lib/yfy";
+import { LabTab } from "./LabTab";
 import {
   BootRegionDumpButton,
-  CustomDumpRangeFields,
-  DumpOutcomeNotice,
   EmulatorEvidenceDumpButton,
-  LabTab,
-  buildInterruptedDumpState,
+} from "../device/lab/FirmwareDumper";
+import { CustomDumpRangeFields } from "../device/lab/CustomDumpRangeFields";
+import { DumpOutcomeNotice } from "../device/lab/DumpOutcomeNotice";
+import { buildInterruptedDumpState } from "../device/lab/dumpJob";
+import {
   buildPartialDumpFilename,
   customDumpPresetId,
-  formatCustomHexLength,
-  formatCustomHexStart,
+  formatHexLength as formatCustomHexLength,
+  formatHexStart as formatCustomHexStart,
+} from "../device/lab/dumpFiles";
+import {
   identityWriteGate,
   nvkeyCautionKey,
   nvkeyWriteOutcome,
-} from "./LabTab";
+} from "../device/lab/nvkey";
 
 describe("BootRegionDumpButton (Lab tab)", () => {
   it("renders a button labelled for the boot region, with the FOTA-coverage description", () => {
@@ -104,7 +112,7 @@ describe("Lab tab NVKEY 0xF204", () => {
         .split("<button")
         .find((part) => part.includes("0xF204"));
       expect(chip).toBeDefined();
-      expect(chip).toContain(MESSAGES[locale]["lab.qkAacCodec"]);
+      expect(chip).toContain(dictFor(locale)["lab.qkAacCodec"]);
       // The old label called this key the multipoint ("EMP") switch.
       expect(html).not.toMatch(/EMP enable|一拖二开关/);
     },
@@ -118,7 +126,7 @@ describe("Lab tab NVKEY 0xF204", () => {
     expect(MESSAGES.en["lab.f204Notice"]).toMatch(
       /AAC codec switch.*not the multipoint.*drops the earbuds to the SBC codec.*two-step confirmation/,
     );
-    expect(MESSAGES.zh["lab.f204Notice"]).toMatch(/AAC.*SBC/);
+    expect(ZH["lab.f204Notice"]).toMatch(/AAC.*SBC/);
   });
 });
 
@@ -130,34 +138,34 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
     expect(nvkeyCautionKey(0xfaff)).toBeNull();
     expect(nvkeyCautionKey(0xfb25)).toBeNull();
     expect(MESSAGES.en["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24.*Relay.*off.*typed/);
-    expect(MESSAGES.zh["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24/);
+    expect(ZH["lab.identityKeyNotice"]).toMatch(/0xFB00–0xFB24/);
   });
 
   it("needs a read first, and the key typed out when the length changes", () => {
-    const serialRead = { key: 0xfb01, length: 10 };
+    const serialRead = { sessionId: 1, key: 0xfb01, length: 10 };
     // The community report: a 1-byte value written to the 10-byte serial.
-    expect(identityWriteGate({ key: 0xfb01, lastRead: null, newLength: 1, typed: "" })).toEqual({
+    expect(identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: null, newLength: 1, typed: "" })).toEqual({
       needsRead: true,
       needsTyped: false,
       cleared: false,
     });
     expect(
-      identityWriteGate({ key: 0xfb01, lastRead: { key: 0xfc06, length: 10 }, newLength: 10, typed: "" })
+      identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: { sessionId: 1, key: 0xfc06, length: 10 }, newLength: 10, typed: "" })
         .needsRead,
     ).toBe(true);
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "" })).toEqual({
+    expect(identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "" })).toEqual({
       needsRead: false,
       needsTyped: true,
       cleared: false,
     });
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "0xfb00" }).cleared).toBe(false);
+    expect(identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: serialRead, newLength: 1, typed: "0xfb00" }).cleared).toBe(false);
     for (const typed of ["0xFB01", "fb01", " FB01 "]) {
-      expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 1, typed }).cleared, typed).toBe(true);
+      expect(identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: serialRead, newLength: 1, typed }).cleared, typed).toBe(true);
     }
     // Same length: the usual two-step confirmation is enough.
-    expect(identityWriteGate({ key: 0xfb01, lastRead: serialRead, newLength: 10, typed: "" }).cleared).toBe(true);
+    expect(identityWriteGate({ sessionId: 1, key: 0xfb01, lastRead: serialRead, newLength: 10, typed: "" }).cleared).toBe(true);
     // Other keys are not gated.
-    expect(identityWriteGate({ key: 0xf204, lastRead: null, newLength: 1, typed: "" }).cleared).toBe(true);
+    expect(identityWriteGate({ sessionId: 1, key: 0xf204, lastRead: null, newLength: 1, typed: "" }).cleared).toBe(true);
   });
 
   it("only says the partner was written when it reads back the value", () => {
@@ -167,7 +175,7 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
       const o = nvkeyWriteOutcome(p);
       expect(o.tone, p).toBe("warning");
       expect(o.body, p).not.toBe("lab.relayedPartner");
-      expect(MESSAGES.zh[o.body], p).toBeTruthy();
+      expect(ZH[o.body], p).toBeTruthy();
     }
   });
 });
@@ -201,10 +209,10 @@ describe("Lab Firmware Dumper dual-cup H25 controls", () => {
             <LabTab />
           </I18nProvider>,
         );
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSidesTitle"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideLeft"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideRight"]);
-        expect(h25Html).toContain(MESSAGES[locale]["lab.dumpSideChecking"]);
+        expect(h25Html).toContain(dictFor(locale)["lab.dumpSidesTitle"]);
+        expect(h25Html).toContain(dictFor(locale)["lab.dumpSideLeft"]);
+        expect(h25Html).toContain(dictFor(locale)["lab.dumpSideRight"]);
+        expect(h25Html).toContain(dictFor(locale)["lab.dumpSideChecking"]);
 
         (state as { session: unknown }).session = {
           id: "s865-session",
@@ -229,7 +237,7 @@ describe("Lab Firmware Dumper dual-cup H25 controls", () => {
             <LabTab />
           </I18nProvider>,
         );
-        expect(s865Html).not.toContain(MESSAGES[locale]["lab.dumpSidesTitle"]);
+        expect(s865Html).not.toContain(dictFor(locale)["lab.dumpSidesTitle"]);
       } finally {
         (state as { session: unknown }).session = prevSession;
       }
@@ -266,10 +274,10 @@ describe("Lab Firmware Dumper custom hex range and localized flash-size presets"
             <LabTab />
           </I18nProvider>,
         );
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.custom"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.customDesc"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mb"]);
-        expect(ab1562fHtml).toContain(MESSAGES[locale]["lab.dumpPreset.full-2mbDesc"]);
+        expect(ab1562fHtml).toContain(dictFor(locale)["lab.dump.custom"]);
+        expect(ab1562fHtml).toContain(dictFor(locale)["lab.dump.customDesc"]);
+        expect(ab1562fHtml).toContain(dictFor(locale)["lab.dump.full"].replace("{size}", "2 MB"));
+        expect(ab1562fHtml).toContain(dictFor(locale)["lab.dump.fullDesc"]);
 
         (state as { session: unknown }).session = {
           id: "h25-session",
@@ -294,8 +302,8 @@ describe("Lab Firmware Dumper custom hex range and localized flash-size presets"
             <LabTab />
           </I18nProvider>,
         );
-        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mb"]);
-        expect(ab1562Html).toContain(MESSAGES[locale]["lab.dumpPreset.full-4mbDesc"]);
+        expect(ab1562Html).toContain(dictFor(locale)["lab.dump.full"].replace("{size}", "4 MB"));
+        expect(ab1562Html).toContain(dictFor(locale)["lab.dump.fullDesc"]);
       } finally {
         (state as { session: unknown }).session = prevSession;
       }
@@ -474,12 +482,9 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
         pagesRead: 8,
         pagesTotal: 16,
       };
-      const targetLabel = (side: "left" | "right" | "single") =>
-        side === "left"
-          ? MESSAGES[locale]["lab.dumpSideLeft"]
-          : side === "right"
-            ? MESSAGES[locale]["lab.dumpSideRight"]
-            : "";
+      const partialHint = dictFor(locale)["lab.dumpPartialHint"]
+        .replace("{read}", "8")
+        .replace("{total}", "16");
 
       const errorHtml = renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
@@ -487,13 +492,12 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
             state={{
               phase: "error",
               preset,
-              message: "Flash read failed at 0x200000",
+              error: new Error("Flash read failed at 0x200000"),
               files: [completedCup],
               partial,
             }}
-            isDualCup
-            targetLabel={targetLabel}
-            onDownload={() => {}}
+            onSave={() => {}}
+            onClose={() => {}}
           />
         </I18nProvider>,
       );
@@ -501,9 +505,9 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
       expect(errorHtml).toContain("data-dump-partial");
       expect(errorHtml).toContain(partial.file.fileName);
       expect(errorHtml).toContain("2.0 KB");
-      expect(errorHtml).toContain("8/16");
+      expect(errorHtml).toContain(partialHint);
       expect(errorHtml).toContain(completedCup.fileName);
-      expect(errorHtml).toContain(MESSAGES[locale]["lab.downloadAgain"]);
+      expect(errorHtml).toContain(dictFor(locale)["lab.downloadAgain"]);
 
       const cancelledHtml = renderToStaticMarkup(
         <I18nProvider initialLocale={locale}>
@@ -513,17 +517,16 @@ describe("Lab Firmware Dumper partial dump recovery on error and cancel", () => 
               preset,
               partial,
             }}
-            isDualCup={false}
-            targetLabel={targetLabel}
-            onDownload={() => {}}
+            onSave={() => {}}
+            onClose={() => {}}
           />
         </I18nProvider>,
       );
-      expect(cancelledHtml).toContain(MESSAGES[locale]["lab.dumpCancelled"]);
+      expect(cancelledHtml).toContain(dictFor(locale)["lab.dumpCancelled"]);
       expect(cancelledHtml).toContain("data-dump-partial");
       expect(cancelledHtml).toContain(partial.file.fileName);
       expect(cancelledHtml).toContain("2.0 KB");
-      expect(cancelledHtml).toContain("8/16");
+      expect(cancelledHtml).toContain(partialHint);
     },
   );
 });

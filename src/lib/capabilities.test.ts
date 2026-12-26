@@ -16,8 +16,7 @@ describe("deriveCapabilities", () => {
     expect(ids(items)).toContain("findMe");
     expect(ids(items)).toContain("inEar");
     expect(ids(items, false)).toContain("popup");
-    // The optional sound step comes last.
-    expect(items[items.length - 1]).toMatchObject({ id: "personalSound", optional: true, target: "eq" });
+    expect(items.find((i) => i.id === "battery")).toMatchObject({ tab: "identity", section: "battery" });
   });
 
   it("leaves out custom EQ and the sound step on HR, and battery on Bluetrum", () => {
@@ -27,6 +26,14 @@ describe("deriveCapabilities", () => {
     const bt = deriveCapabilities({ chipset: "bluetrum", model: null });
     expect(ids(bt, false)).toEqual(expect.arrayContaining(["battery", "popup", "gestures"]));
     expect(ids(bt)).toContain("eq");
+    expect(ids(bt, false)).toContain("rename");
+  });
+
+  it("believes earbuds that say they have no noise control", () => {
+    for (const chipset of ["huilian", "hr", "bluetrum"] as const) {
+      expect(ids(deriveCapabilities({ chipset, model: null, supportsNoiseControl: false }), false)).toContain("noise");
+      expect(ids(deriveCapabilities({ chipset, model: null, supportsNoiseControl: true }))).toContain("noise");
+    }
   });
 });
 

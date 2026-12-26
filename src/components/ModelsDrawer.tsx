@@ -6,6 +6,7 @@ import { CHIP_THEME, ChipBadge, ChipLogo, ModelIcon } from "./Chipset";
 import { describeSession } from "../deviceView";
 import { cx } from "../util";
 import { useI18n, type MessageKey } from "../i18n";
+import { useTechNames } from "../techNames";
 
 const CAPS: Array<{ key: keyof Omit<AirRepsModelSpec["capabilities"], "liveTranslationNote">; labelKey: MessageKey }> = [
   { key: "popup", labelKey: "models.capPopup" },
@@ -34,11 +35,12 @@ const GROUPS: Array<{ family: ChipsetFamily; blurbKey: MessageKey; nameKey: Mess
 export function ModelsDrawer() {
   const { modelsOpen, setModelsOpen, session } = useSession();
   const { t } = useI18n();
+  const tech = useTechNames();
   const current = session ? describeSession(session).model : null;
 
   return (
     <Drawer open={modelsOpen} onClose={() => setModelsOpen(false)} title={t("models.title")}>
-      <p className="mb-5 text-[13.5px] leading-relaxed text-ink-2">
+      <p className="mb-5 text-[14px] leading-relaxed text-ink-2">
         {t("models.intro")}
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
@@ -59,7 +61,7 @@ export function ModelsDrawer() {
                   <h3 className="text-[14px] font-semibold" style={{ color: theme.text }}>
                     {t(g.nameKey)}
                   </h3>
-                  <p className="text-[11.5px] leading-snug text-ink-3">{t(g.blurbKey)}</p>
+                  {tech && <p className="text-[12px] leading-snug text-ink-3">{t(g.blurbKey)}</p>}
                 </div>
               </header>
               <div className="grid grid-cols-1 gap-2.5">
@@ -80,10 +82,12 @@ export function ModelsDrawer() {
                             <span className={cx("badge", st.cls)}>{t(st.labelKey)}</span>
                             {isCurrent && <span className={cx("badge", theme.badge)}>{t("header.connected")}</span>}
                           </div>
-                          <div className="mt-1 font-mono text-[12px] text-ink-3">
-                            {m.chipLabel}
-                            {m.yfyProject && ` · ${m.yfyProject}`}
-                          </div>
+                          {tech && (
+                            <div className="mt-1 font-mono text-[12px] text-ink-3">
+                              {m.chipLabel}
+                              {m.yfyProject && ` · ${m.yfyProject}`}
+                            </div>
+                          )}
                         </div>
                       </div>
                       <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
@@ -93,7 +97,7 @@ export function ModelsDrawer() {
                             <li
                               key={c.key}
                               className={cx(
-                                "flex items-center gap-1.5 text-[12.5px]",
+                                "flex items-center gap-1.5 text-[13px]",
                                 on ? "text-ink-2" : "text-ink-3/70"
                               )}
                             >
@@ -108,9 +112,11 @@ export function ModelsDrawer() {
                           );
                         })}
                       </ul>
-                      <p className="mt-3 text-[12.5px] leading-relaxed text-ink-3">
-                        {m.capabilities.liveTranslationNote}
-                      </p>
+                      {tech && (
+                        <p className="mt-3 text-[13px] leading-relaxed text-ink-3">
+                          {m.capabilities.liveTranslationNote}
+                        </p>
+                      )}
                     </article>
                   );
                 })}
@@ -119,7 +125,7 @@ export function ModelsDrawer() {
           );
         })}
       </div>
-      <p className="mt-5 text-[12.5px] leading-relaxed text-ink-3">
+      <p className="mt-5 text-[13px] leading-relaxed text-ink-3">
         {t("models.footerNote")}
       </p>
     </Drawer>

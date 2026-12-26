@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { PeqController } from "./peq";
 import { RaceClient } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   buildWebMcpTools,
   getWebMcpModelContext,
@@ -11,7 +11,8 @@ import {
   type WebMcpToolDefinition,
 } from "./webmcp";
 import { YfyDevice, type YfySettings } from "./yfy";
-import { HuilianClient, HuilianDemoTransport } from "./huilian";
+import { HuilianClient } from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
 import type { HuilianSession, YfySession } from "../session";
 
 async function makeYfyAdapter(opts?: {
@@ -215,7 +216,8 @@ describe("Optional WebMCP agent tool surface", () => {
     expect(eq.ok).toBe(true);
     expect(eq.mode).toBe("saved");
     expect(eq.activated).toBe(true);
-    expect(eq.eqPresetIndex).toBe(1);
+    // Five sounds of the maker, then slot 1: group 6, which is preset 5 counted from 0.
+    expect(eq).toMatchObject({ groupIndex: 6, eqPresetIndex: 5, partner: "written" });
 
     // 5. Sync Bluetooth name clears nameMismatch flag
     const renamed = parseJsonResult(

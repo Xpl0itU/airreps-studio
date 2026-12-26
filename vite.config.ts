@@ -1,7 +1,8 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { readFileSync } from "node:fs";
+import { studioPlatform } from "./src/platform/build";
 
 const pkg = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf8"),
@@ -14,14 +15,19 @@ const pkg = JSON.parse(
 //     (.github/workflows/pages.yml sets this in CI)
 // Asset URLs in index.html and src are relative ("./..."), so both work.
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || "/",
-  plugins: [react(), tailwindcss()],
-  // Stamped into problem reports so maintainers know the exact build.
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-    __APP_COMMIT__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? null),
-  },
+  // Fork adaptation: the base stays env-configurable (pages.yml sets
+  // VITE_BASE_PATH=/airreps-studio/ for the GitHub Pages project site);
+  // upstream's default is "./".
+  base: process.env.VITE_BASE_PATH || "./",
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Version and commit go into problem reports, so maintainers know the exact build.
+    studioPlatform({ version: pkg.version, commit: process.env.GITHUB_SHA?.slice(0, 7) ?? null }),
+  ],
   build: {
+    // Small pictures and fonts stay files: inside a script they delay the start for everyone.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -39,6 +45,11 @@ export default defineConfig({
         },
       },
     },
+  },
+  test: {
+    setupFiles: ["./src/testing/setup.ts"],
+    // Some tests wait until simulated earbuds have not answered for as long as Studio allows.
+    testTimeout: 30_000,
   },
   server: {
     // A full page reload while the earbuds are connected orphans the Bluetooth RFCOMM

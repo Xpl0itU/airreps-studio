@@ -8,7 +8,7 @@ import {
   runParityHarvest,
 } from "./parityHarvest";
 import { parseSettingsBackup } from "./settingsBackup";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import { readZip } from "./zipStore";
 import { YfyDevice } from "./yfy";
 

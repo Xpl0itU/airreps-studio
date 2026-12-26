@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider, MESSAGES, type MessageKey } from "../i18n";
+import { I18nProvider, type MessageKey } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import {
   identityCheckFor,
   identityCheckRunning,
@@ -14,8 +15,13 @@ import {
   type IdentityReader,
   type IphoneIdentityResult,
 } from "../lib/iphoneIdentity";
+import type { DemoTransport } from "../lib/demo/airoha";
+import { RACE_CMD } from "../lib/race";
+import type { YfySession } from "../session";
 import { IdentityTab } from "../tabs/IdentityTab";
-import { IPhoneIdentityCard } from "./IPhoneIdentityCard";
+import { IPhoneIdentityCard, RepairNotice, iphoneRowState } from "./IPhoneIdentityCard";
+import { tigerBuilderDemo } from "../testing/demo";
+import { useAppleModeRepair, type AppleModeOutcome } from "./useAppleModeRepair";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
@@ -25,9 +31,12 @@ const state = vi.hoisted(() => ({
   isFotaLocked: () => false,
   toast: () => {},
   patchInfo: () => {},
-  setQcOpen: () => {},
   setTab: () => {},
+  goUp: () => {},
+  section: null as string | null,
 }));
+const tech = vi.hoisted(() => ({ on: false }));
+vi.mock("../techNames", () => ({ useTechNames: () => tech.on, setTechNames: () => {} }));
 vi.mock("../session", () => ({
   useSession: () => state,
   asYfy: (s: unknown) => s,
@@ -133,24 +142,34 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
   /** A table cell showing exactly this text (the verdict may use the same word in a sentence). */
   const hasCell = (html: string, key: MessageKey) => html.includes(`>${m[key]}</span>`);
 
-  it("offers the check before it was run, with every record listed and no verdict", () => {
+  it("only explains and offers the check before it was run", () => {
     const html = render(locale, null);
-    expect(has(html, "identity.check.title")).toBe(true);
+    expect(has(html, "identity.check.intro")).toBe(true);
     expect(has(html, "identity.check.run")).toBe(true);
-    expect(has(html, "identity.check.rerun")).toBe(false);
-    expect(has(html, "lab.readOnly")).toBe(true);
-    for (const { key } of IDENTITY_RECORDS) {
-      expect(html).toContain(`0x${key.toString(16).toUpperCase()}`);
-    }
+    expect(has(html, "common.checkAgain")).toBe(false);
+    expect(html).not.toContain("<table");
     expect(html).not.toContain('role="status"');
-    expect(has(html, "identity.check.cellNotChecked")).toBe(true);
+  });
+
+  it("puts the verdict before the button and the table, and hides record numbers from everyone who did not ask", async () => {
+    const result = await check({}, { 0xfb19: new Uint8Array(0) });
+    const html = render(locale, result);
+    const order = [m["identity.check.missingTitle"], m["common.checkAgain"], "<table"].map((s) => html.indexOf(s));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).not.toMatch(/0x[0-9A-F]{2}/);
+    tech.on = true;
+    const expert = render(locale, result);
+    tech.on = false;
+    for (const { key } of IDENTITY_RECORDS) expect(expert).toContain(`0x${key.toString(16).toUpperCase()}`);
+    expect(expert).toContain(`${m["identity.check.rec.build"]} (0xFB19)`);
   });
 
   it("says so plainly when both buds have all eight records and the mode is on", async () => {
     const html = render(locale, await check());
     expect(has(html, "identity.check.okTitle")).toBe(true);
-    expect(has(html, "identity.check.rerun")).toBe(true);
-    expect(html).toContain(fill(m["identity.check.cellModeOn"], { hex: "01" }));
+    expect(has(html, "common.checkAgain")).toBe(true);
+    expect(hasCell(html, "identity.check.cellModeOn")).toBe(true);
     expect(html).toContain("A3065");
     expect(html).toContain(fill(m["identity.check.cellBytes"], { n: 18 }));
     expect(hasCell(html, "identity.check.cellMissing")).toBe(false);
@@ -162,7 +181,9 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({}, { 0xfb19: new Uint8Array(0) }));
     expect(has(html, "identity.check.missingTitle")).toBe(true);
     expect(html).toContain(m["identity.check.colPartner"]);
-    expect(html).toContain(`${m["identity.check.rec.build"]} (0xFB19)`);
+    expect(html).toContain(
+      fill(m["identity.check.budMissing"], { bud: m["identity.check.colPartner"], list: m["identity.check.rec.build"] }),
+    );
     expect(has(html, "identity.check.missingBody")).toBe(true);
     expect(has(html, "identity.check.noRepair")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeBtn")).toBe(false);
@@ -176,7 +197,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({ 0xfb00: new Uint8Array([0]) }));
     expect(has(html, "identity.check.modeOffTitle")).toBe(true);
     expect(html).toContain(fill(m["identity.check.budModeOff"], { bud: m["identity.check.colConnected"] }));
-    expect(html).toContain(fill(m["identity.check.cellModeOff"], { hex: "00" }));
+    expect(hasCell(html, "identity.check.cellModeOff")).toBe(true);
     expect(has(html, "identity.check.modeOffBody")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeHint")).toBe(true);
     expect(has(html, "identity.check.enableAppleModeBtn")).toBe(true);
@@ -188,6 +209,65 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const partnerOff = render(locale, await check({}, { 0xfb00: new Uint8Array([0]) }));
     expect(has(partnerOff, "identity.check.enableAppleModeBtn")).toBe(true);
     expect(has(partnerOff, "identity.check.enableAppleModeHint")).toBe(true);
+  });
+
+  it("says that all is fine only when both earbuds were checked", async () => {
+    const t = (key: MessageKey) => m[key];
+    const s = session(nextId++);
+    expect(iphoneRowState(s, await check(), t)).toBe(m["identity.check.rowOk"]);
+    expect(iphoneRowState(s, await check({}, null), t)).toBeUndefined();
+    expect(iphoneRowState(s, await check({ 0xfb19: new Uint8Array(0) }, null), t)).toBe(m["identity.check.rowProblem"]);
+  });
+
+  it("offers Undo exactly when one earbud was changed and the other was not, or could not be read", () => {
+    const notice = (outcome: AppleModeOutcome, canSwitchOn = false) => {
+      const nothing = () => {};
+      return renderToStaticMarkup(
+        <I18nProvider initialLocale={locale}>
+          <RepairNotice
+            {...{ outcome, canSwitchOn }}
+            running={null}
+            disabled={false}
+            onSwitchOn={nothing}
+            onUndo={nothing}
+          />
+        </I18nProvider>,
+      );
+    };
+    const HALF = { kind: "half", sure: true, sentBoth: false, reason: "" } as const;
+    const half = notice(HALF);
+    for (const key of [
+      "identity.repair.halfTitle",
+      "identity.repair.halfBody",
+      "identity.repair.halfUndo",
+      "identity.check.enableAppleModeNeedsPartner",
+    ] as const) {
+      expect(has(half, key), key).toBe(true);
+    }
+    expect(half).toContain(`${m["common.undo"]}</`);
+    expect(has(half, "identity.repair.halfSwitchOn")).toBe(false);
+    expect(has(half, "identity.check.enableAppleModeFailed")).toBe(false);
+    const seen = notice(HALF, true);
+    expect(has(seen, "identity.repair.halfSwitchOn")).toBe(true);
+    expect(seen).toContain(`${m["common.undo"]}</`);
+    expect(has(seen, "identity.check.enableAppleModeNeedsPartner")).toBe(false);
+    const why = notice({ ...HALF, reason: m["identity.repair.partnerGone"] });
+    expect(has(why, "identity.repair.partnerGone")).toBe(true);
+    expect(has(why, "identity.repair.halfBody")).toBe(false);
+    const maybe = notice({ ...HALF, sure: false });
+    expect(has(maybe, "identity.repair.maybeTitle")).toBe(true);
+    expect(has(maybe, "identity.repair.maybeBody")).toBe(true);
+    expect(maybe).not.toContain(`>${m["identity.repair.halfTitle"]}`);
+    expect(maybe).toContain(`${m["common.undo"]}</`);
+    for (const outcome of [
+      { kind: "failed", reason: "" },
+      { kind: "unconfirmed" },
+      { kind: "undone" },
+      { kind: "on" },
+    ] as const) {
+      expect(notice(outcome), outcome.kind).not.toContain("<button");
+    }
+    expect(has(notice({ kind: "undone" }), "identity.repair.undone")).toBe(true);
   });
 
   it("does not offer one-click Apple Mode repair on stock 865.10 and explains ULTRA is required", async () => {
@@ -233,7 +313,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({}, { ...short, 0xfb24: new Uint8Array(0) }, rules), opts);
     expect(has(html, "identity.check.okGapsTitle")).toBe(true);
     expect(has(html, "identity.check.okGapsBody")).toBe(true);
-    expect(html).toContain(`${m["identity.check.rec.serialLeft"]} (0xFB17)`);
+    expect(html).toContain(m["identity.check.rec.serialLeft"]);
     expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 18, max: 12 }));
     expect(hasCell(html, "identity.check.cellMissing")).toBe(true);
     for (const key of ["okTitle", "missingTitle", "tooLongTitle", "noRepair"] as const) {
@@ -282,7 +362,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(html, "identity.check.tooLongTitle")).toBe(true);
     expect(has(html, "identity.check.tooLongBody")).toBe(true);
     expect(has(html, "identity.check.tooLongFix")).toBe(true);
-    expect(html).toContain(`${m["identity.check.rec.serial"]} (0xFB01)`);
+    expect(html).toContain(m["identity.check.rec.serial"]);
     expect(html).toContain(fill(m["identity.check.cellTooLong"], { n: 13, max: 12 }));
     expect(html).not.toContain("TESTSERIAL123");
     for (const key of ["okTitle", "modeOffTitle", "missingTitle", "noRepair", "enableAppleModeBtn", "enableAppleModeNeedsUltra"] as const) {
@@ -376,9 +456,169 @@ describe("identity check store", () => {
   });
 });
 
-describe("Identity tab", () => {
-  const tab = (firmwareVersion: string) => {
-    state.session = session(nextId++, firmwareVersion);
+describe("Apple mode on one earbud only", () => {
+  /** What the page shows when it is opened now, and what its buttons do. */
+  function openPage(session: YfySession) {
+    let actions!: ReturnType<typeof useAppleModeRepair>;
+    function Buttons() {
+      const onChecked = rememberIdentityCheck;
+      actions = useAppleModeRepair({ session, project: "S865", onChecked });
+      return null;
+    }
+    const html = renderToStaticMarkup(
+      <I18nProvider initialLocale="en">
+        <IPhoneIdentityCard session={session} />
+        <Buttons />
+      </I18nProvider>,
+    );
+    return { html, actions };
+  }
+  const HALF = MESSAGES.en["identity.repair.halfTitle"];
+  const MAYBE = MESSAGES.en["identity.repair.maybeTitle"];
+  const UNDO = MESSAGES.en["identity.repair.halfUndo"];
+  const stored = (transport: DemoTransport) =>
+    [transport.nvkeys, transport.peerNvkeys].map((bud) => bud.get(0xfb00)![0]);
+
+  async function bothOff() {
+    const { session, transport } = await tigerBuilderDemo("865.10-ultra");
+    session.id = nextId++;
+    transport.nvkeys.set(0xfb00, new Uint8Array([0]));
+    transport.peerNvkeys.set(0xfb00, new Uint8Array([0]));
+    return { session, transport };
+  }
+
+  /** "Check again", as the page does it. */
+  async function checkAgain(session: YfySession) {
+    openPage(session).actions.forget(null);
+    const result = await runIphoneIdentityCheck(session.race);
+    rememberIdentityCheck(session.id, result);
+    openPage(session).actions.forget(result);
+    return openPage(session).html;
+  }
+
+  async function halfChanged() {
+    const { session, transport } = await bothOff();
+    const write = session.race.writeNvkey.bind(session.race);
+    // The other earbud goes away as soon as the first one is changed.
+    vi.spyOn(session.race, "writeNvkey").mockImplementation((...args) => {
+      transport.peerConnected = false;
+      return write(...args);
+    });
+    await openPage(session).actions.switchOn();
+    return { session, transport };
+  }
+
+  it("still offers Undo after the page was left, and only to these earbuds", async () => {
+    const { session, transport } = await halfChanged();
+    expect(stored(transport)).toEqual([1, 0]);
+    expect(openPage(session).html).toContain(HALF);
+    expect(openPage({ ...session, id: nextId++ }).html).not.toContain(HALF);
+    transport.peerConnected = true;
+    await openPage(session).actions.undo();
+    expect(transport.nvkeys.get(0xfb00)![0]).toBe(0);
+    const { html } = openPage(session);
+    expect(html).not.toContain(HALF);
+    expect(html).toContain(MESSAGES.en["identity.repair.undone"]);
+  });
+
+  it("does not say that the other earbud refused when it only went out of reach, and keeps Undo until both are off", async () => {
+    const { session, transport } = await bothOff();
+    const relay = session.race.relayFrame.bind(session.race);
+    vi.spyOn(session.race, "relayFrame").mockImplementation(async (...args) => {
+      const reply = await relay(...args);
+      if (args[2] === RACE_CMD.NVKEY_WRITE) transport.peerConnected = false;
+      return reply;
+    });
+    await openPage(session).actions.switchOn();
+    expect(stored(transport)).toEqual([1, 1]);
+    let { html } = openPage(session);
+    expect(html).toContain(MAYBE);
+    expect(html).toContain(MESSAGES.en["identity.repair.maybeBody"]);
+    expect(html).not.toContain(HALF);
+
+    await openPage(session).actions.undo();
+    expect(stored(transport)).toEqual([0, 1]);
+    ({ html } = openPage(session));
+    expect(html).toContain(MESSAGES.en["identity.repair.undoFailed"]);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.repair.undone"]);
+
+    vi.mocked(session.race.relayFrame).mockRestore();
+    transport.peerConnected = true;
+    await openPage(session).actions.undo();
+    expect(stored(transport)).toEqual([0, 0]);
+    expect(openPage(session).html).toContain(MESSAGES.en["identity.repair.undone"]);
+  });
+
+  it("offers Undo when the first earbud took the change but its reply was lost", async () => {
+    const { session, transport } = await bothOff();
+    const write = session.race.writeNvkey.bind(session.race);
+    vi.spyOn(session.race, "writeNvkey").mockImplementation(async (...args) => {
+      await write(...args);
+      throw new Error("RACE response timed out");
+    });
+    await openPage(session).actions.switchOn();
+    expect(stored(transport)).toEqual([1, 0]);
+    const { html } = openPage(session);
+    expect(html).toContain(HALF);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.check.enableAppleModeFailed"]);
+  });
+
+  it("keeps Undo through a check that did not reach the changed earbud", async () => {
+    const { session, transport } = await halfChanged();
+    // The changed one is in the case now, and the other one has taken over the link.
+    const [changed, other] = [transport.nvkeys.get(0xfb00)!, transport.peerNvkeys.get(0xfb00)!];
+    transport.nvkeys.set(0xfb00, other);
+    transport.peerNvkeys.set(0xfb00, changed);
+    expect(await checkAgain(session)).toContain(MAYBE);
+    transport.peerConnected = true;
+    const html = await checkAgain(session);
+    // One box says it all: what is wrong, how to finish it and how to take it back.
+    expect(html).toContain(HALF);
+    expect(html).toContain(MESSAGES.en["identity.repair.halfSwitchOn"]);
+    expect(html).toContain(UNDO);
+    expect(html).not.toContain(MESSAGES.en["identity.check.modeOffTitle"]);
+    expect(html).not.toContain(MESSAGES.en["identity.check.enableAppleModeBtn"]);
+    // Nothing is left to undo once both were seen to be the same.
+    transport.nvkeys.set(0xfb00, new Uint8Array([1]));
+    expect(await checkAgain(session)).not.toContain(UNDO);
+  });
+
+  it("does not offer to switch off what was on before Studio changed anything", async () => {
+    const { session, transport } = await bothOff();
+    transport.nvkeys.set(0xfb00, new Uint8Array([1]));
+    const relay = session.race.relayFrame.bind(session.race);
+    vi.spyOn(session.race, "relayFrame").mockImplementation(async (...args) => {
+      if (args[2] !== RACE_CMD.NVKEY_WRITE) return relay(...args);
+      transport.peerConnected = false;
+      throw new Error("RACE response timed out");
+    });
+    await openPage(session).actions.switchOn();
+    const { html } = openPage(session);
+    expect(html).toContain(MESSAGES.en["identity.repair.unconfirmed"]);
+    expect(html).not.toContain(UNDO);
+  });
+
+  it("does one thing at a time, also when the page is opened again meanwhile", async () => {
+    const { session, transport } = await halfChanged();
+    const writes = vi.mocked(session.race.writeNvkey);
+    writes.mockClear();
+    transport.peerConnected = true;
+    const first = openPage(session).actions.undo();
+    const again = openPage(session);
+    expect(again.actions.running).toBe("undo");
+    await Promise.all([first, again.actions.undo(), again.actions.switchOn()]);
+    expect(writes).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Device section", () => {
+  const open = (section: string | null, firmwareVersion: string, serial = SERIAL_TEXT) => {
+    const s = session(nextId++, firmwareVersion) as { info: { serial: string } };
+    s.info.serial = serial;
+    state.session = s;
+    state.section = section;
     return renderToStaticMarkup(
       <I18nProvider initialLocale="en">
         <IdentityTab />
@@ -386,39 +626,33 @@ describe("Identity tab", () => {
     );
   };
 
-  it("offers the check on Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and on no other model", () => {
-    const title = MESSAGES.en["identity.check.title"];
-    expect(tab("V310.1.865.10.ULTRA")).toContain(title);
-    expect(tab("V310.1.865.8")).toContain(title);
-    expect(tab("V310.1.705.59")).toContain(title);
-    const other = tab("V310.1.605.27");
-    expect(other).toContain(MESSAGES.en["identity.serialNumber"]);
-    expect(other).not.toContain(title);
+  it("offers the iPhone check on Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and on no other model", () => {
+    const title = MESSAGES.en["device.iphone.title"];
+    for (const v of ["V310.1.865.10.ULTRA", "V310.1.865.8", "V310.1.705.59"]) {
+      expect(open(null, v), v).toContain(title);
+      expect(open("iphone", v), v).toContain(MESSAGES.en["identity.check.run"]);
+    }
+    for (const section of [null, "iphone"]) {
+      const other = open(section, "V310.1.605.27");
+      expect(other).toContain(MESSAGES.en["device.serial.title"]);
+      expect(other).not.toContain(title);
+    }
   });
 
   it("explains a stored serial that keeps the iPhone from getting any, on the models that do that", () => {
-    const withSerial = (firmwareVersion: string, serial: string) => {
-      const s = session(nextId++, firmwareVersion) as { info: { serial: string } };
-      s.info.serial = serial;
-      state.session = s;
-      return renderToStaticMarkup(
-        <I18nProvider initialLocale="en">
-          <IdentityTab />
-        </I18nProvider>,
-      );
-    };
+    const serialPage = (firmwareVersion: string, serial: string) => open("serial", firmwareVersion, serial);
     const notice = fill(MESSAGES.en["identity.serialStoredTooLong"], { count: 14, max: 12 });
     for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.705.59", "V310.1.605.27"]) {
-      expect(withSerial(v, "TESTSERIAL1234"), v).toContain(notice);
-      expect(withSerial(v, "TESTSERIAL12"), v).not.toContain("the firmware takes no more than");
+      expect(serialPage(v, "TESTSERIAL1234"), v).toContain(notice);
+      expect(serialPage(v, "TESTSERIAL12"), v).not.toContain("the firmware takes no more than");
     }
     // The older chips cut a longer serial and keep the rest. S62 shares its model card with S605.
     for (const v of ["31.6.62.15", "31.6.505.190"]) {
-      expect(withSerial(v, "TESTSERIAL1234"), v).not.toContain("the firmware takes no more than");
+      expect(serialPage(v, "TESTSERIAL1234"), v).not.toContain("the firmware takes no more than");
     }
     // What is already stored is not shown as an input error.
-    expect(withSerial("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
-    expect(withSerial("31.6.505.190", "SHORT")).not.toContain("Too short");
-    expect(withSerial("31.6.505.190", "SHORT")).toContain("10 to 12 letters and digits");
+    expect(serialPage("31.6.505.190", "TESTSERIAL1234")).not.toContain("Too long");
+    expect(serialPage("31.6.505.190", "SHORT")).not.toContain("Too short");
+    expect(serialPage("31.6.505.190", "SHORT")).toContain("10 to 12 characters: plain letters, digits and signs");
   });
 });

@@ -17,7 +17,7 @@ import {
   AWS_PEER_TYPE, RACE_CMD, RACE_TYPE_INDICATION, RACE_TYPE_RESPONSE,
   RaceStreamParser, buildRaceFrame, fromHex, type ByteTransport,
 } from "../src/lib/race";
-import { crc8Airoha } from "../src/lib/fota";
+import { crc8Airoha } from "../src/lib/race";
 import {
   ANC_RUNTIME_GAIN_SUBCMD, DEFAULT_ANC_STATUS_RAW, ENV_DETECT_TYPE_AMBIENT,
   ENV_DETECT_TYPE_WIND, NVKEY_A2DP_LATENCY, NVKEY_ANC_STATUS,

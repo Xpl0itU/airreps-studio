@@ -18,6 +18,7 @@
  * else can reach the screen, a log or a problem report from here.
  */
 
+import { iphoneIdentityCheckApplies, isS705RepairableUltra, repairFirmwareOk } from "./appleModeBuilds";
 import {
   PartnerRelayRejectedError,
   RACE_CMD,
@@ -26,9 +27,7 @@ import {
   type PeerDestination,
   type RaceFrame,
 } from "./race";
-
-/** FlyCC projects the finding is verified for. Other AB157x models are not offered the check. */
-export const IPHONE_IDENTITY_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705"]);
+import { StudioError } from "./say";
 
 export type IdentityRecordId =
   | "mode"
@@ -391,11 +390,6 @@ export async function runIphoneIdentityCheck(
   };
 }
 
-/** Whether the check applies to a device, by its resolved FlyCC project. */
-export function iphoneIdentityCheckApplies(project: string | null | undefined): boolean {
-  return project != null && IPHONE_IDENTITY_PROJECTS.has(project);
-}
-
 /**
  * One line for a problem report's context: verdicts and record ids only, never values.
  * Example: `iPhone identity check: connected missing 0xFB19; partner ok`.
@@ -414,55 +408,6 @@ export function summarizeIdentityResult(result: IphoneIdentityResult): string {
   return `iPhone identity check: connected ${bud(result.connected)}; partner ${
     result.partner ? bud(result.partner) : "not reached"
   }`;
-}
-
-/**
- * True only for S865 ULTRA builds (where `0x08263b0c` is patched to return 1 so
- * `0xFB00 = 0x01` activates AACP `0x1D` Accessory Info cleanly). Unpatched stock
- * `865.10` returns false and is never offered the one-click repair.
- */
-export function isS865UltraFirmware(
-  firmwareVersion: string | null | undefined,
-  partnerFirmwareVersion?: string | null,
-): boolean {
-  const isUltra = (v: string | null | undefined) =>
-    /^V?310\.1\.865\.10\.ULTRA\b/i.test((v ?? "").trim());
-  if (!isUltra(firmwareVersion)) return false;
-  if (partnerFirmwareVersion && partnerFirmwareVersion.trim() && !isUltra(partnerFirmwareVersion)) {
-    return false;
-  }
-  return true;
-}
-
-/**
- * True for S705 ULTRA v1.7.0 and later, test builds included (`v1.7T1`, `v1.8T1`): they all load the
- * identity records with the same code. On official 705.59 the switch alone leaves the earbuds half
- * changed: `0xFB00` is on, but Bluetooth still describes a device that is not from Apple.
- */
-export function isS705RepairableUltra(
-  firmwareVersion: string | null | undefined,
-  partnerFirmwareVersion?: string | null,
-): boolean {
-  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.[78](\.\d+|T\d+)\b/i.test(v.trim());
-  if (!isUltra(firmwareVersion ?? "")) return false;
-  return !partnerFirmwareVersion?.trim() || isUltra(partnerFirmwareVersion);
-}
-
-function repairFirmwareOk(input: {
-  project: string | null | undefined;
-  firmwareVersion: string | null | undefined;
-  partnerFirmwareVersion?: string | null;
-}): boolean {
-  const check = input.project === "S705" ? isS705RepairableUltra : isS865UltraFirmware;
-  return check(input.firmwareVersion, input.partnerFirmwareVersion);
-}
-
-/** Whether Studio can switch Apple mode on for this model and firmware. */
-export function canRepairAppleModeOn(
-  project: string | null | undefined,
-  firmwareVersion: string | null | undefined,
-): boolean {
-  return iphoneIdentityCheckApplies(project) && repairFirmwareOk({ project, firmwareVersion });
 }
 
 export type AppleModeRepairEligibility =
@@ -523,9 +468,12 @@ export function canEnableAppleMode(input: {
 export interface EnableAppleModeResult {
   before: IphoneIdentityResult;
   after: IphoneIdentityResult;
-  wroteConnected: boolean;
-  wrotePartner: boolean;
+  /** The change went out to this earbud. Whether it took it is in `after`: a reply can get lost. */
+  sentConnected: boolean;
+  sentPartner: boolean;
   verified: boolean;
+  /** Why nothing could be sent to the second earbud; null when that is not what went wrong. */
+  failure: unknown;
 }
 
 /** The partner's own firmware version (`0xFC06`), or null when it does not say. */
@@ -540,6 +488,44 @@ async function readPartnerFirmware(
     return bytes ? new TextDecoder().decode(bytes).split("\0")[0].trim() || null : null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Writes the Apple mode switch of the connected earbud. Resolves to false when no reply came: it
+ * may hold the new value all the same, and only reading it again tells. Rejects when it refused.
+ */
+async function writeConnectedMode(io: IdentityWriter, value: 0 | 1, options: IdentityCheckOptions): Promise<boolean> {
+  const ok = await io.writeNvkey(MODE_KEY, new Uint8Array([value]), options.timeoutMs ?? 1800).catch(() => null);
+  if (ok === false) throw new StudioError("identity.repair.refused");
+  return ok !== null;
+}
+
+/**
+ * The same for the other earbud, which can be gone for a moment, so it is looked for twice.
+ * Rejects only when nothing reached it.
+ */
+async function writePartnerMode(io: IdentityWriter, value: 0 | 1, options: IdentityCheckOptions): Promise<void> {
+  const stopIfAsked = () => {
+    if (options.shouldStop?.()) throw new IdentityCheckStoppedError();
+  };
+  stopIfAsked();
+  let peer = await io.getPeerDestination();
+  if (!peer) {
+    await new Promise((resolve) => setTimeout(resolve, options.peerRetryDelayMs ?? 250));
+    stopIfAsked();
+    peer = await io.getPeerDestination();
+  }
+  if (!peer) throw new StudioError("identity.repair.partnerGone");
+  try {
+    await io.relayFrame(
+      buildWriteNvkeyFrame(MODE_KEY, new Uint8Array([value])),
+      peer,
+      RACE_CMD.NVKEY_WRITE,
+      options.partnerTimeoutMs ?? 2500,
+    );
+  } catch (e) {
+    if (e instanceof PartnerRelayRejectedError) throw new StudioError("identity.repair.partnerGone");
   }
 }
 
@@ -566,10 +552,10 @@ export async function enableAppleMode(
     if (shouldStop()) throw new IdentityCheckStoppedError();
   };
   if (!iphoneIdentityCheckApplies(input.project)) {
-    throw new Error("Apple Mode repair is only available for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705).");
+    throw new StudioError("identity.repair.wrongModel");
   }
   if (!repairFirmwareOk(input)) {
-    throw new Error("Apple Mode repair requires ULTRA firmware on both earbuds.");
+    throw new StudioError("identity.repair.needsUltra");
   }
 
   // Fresh live pre-check on both buds before writing a single byte.
@@ -577,15 +563,9 @@ export async function enableAppleMode(
   const gate = canEnableAppleMode({ ...input, result: before });
   if (!gate.ok) {
     if (gate.reason === "partner-unreachable") {
-      throw new Error(
-        "Both earbuds must be connected and readable before enabling Apple Mode. Take both buds out of the case and try again.",
-      );
+      throw new StudioError("identity.repair.needsBoth");
     }
-    throw new Error(
-      before.verdict === "ok"
-        ? "Apple Mode is already enabled on both earbuds."
-        : "Cannot enable Apple Mode automatically because one or more identity records are missing or unreadable.",
-    );
+    throw new StudioError(before.verdict === "ok" ? "identity.repair.alreadyOn" : "identity.repair.otherGaps");
   }
 
   // On the S705 both buds must say that they run ULTRA v1.7 or later: official firmware takes the
@@ -594,47 +574,26 @@ export async function enableAppleMode(
     stopIfAsked();
     const partner = await readPartnerFirmware(io, options);
     if (!partner || !isS705RepairableUltra(input.firmwareVersion, partner)) {
-      throw new Error(
-        partner
-          ? "The partner earbud runs different firmware. Flash ULTRA v1.7.0 on both earbuds first."
-          : "The partner earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",
-      );
+      throw new StudioError(partner ? "identity.repair.otherFirmware" : "identity.repair.noVersion");
     }
   }
 
   stopIfAsked();
-  const timeoutMs = options.timeoutMs ?? 1800;
-  const partnerTimeoutMs = options.partnerTimeoutMs ?? 2500;
-  const ONE = new Uint8Array([0x01]);
-  let wroteConnected = false;
-  let wrotePartner = false;
+  const sentConnected = before.connected.mode !== 1;
+  let sentPartner = false;
+  let failure: unknown = null;
 
-  if (before.connected.mode !== 1) {
-    const ok = await io.writeNvkey(MODE_KEY, ONE, timeoutMs);
-    if (!ok) {
-      throw new Error("Connected earbud rejected writing 0xFB00.");
+  // Without a reply from the first one the other stays as it is, until both have been read again.
+  const goOn = !sentConnected || (await writeConnectedMode(io, 1, options));
+  if (goOn && before.partner?.mode !== 1) {
+    try {
+      await writePartnerMode(io, 1, options);
+      sentPartner = true;
+    } catch (e) {
+      // With the first one changed this is no longer "nothing happened": look at what there is now.
+      if (!sentConnected || e instanceof IdentityCheckStoppedError) throw e;
+      failure = e;
     }
-    wroteConnected = true;
-  }
-
-  if (before.partner && before.partner.mode !== 1) {
-    stopIfAsked();
-    let peer = await io.getPeerDestination();
-    if (!peer) {
-      await new Promise((resolve) => setTimeout(resolve, options.peerRetryDelayMs ?? 250));
-      stopIfAsked();
-      peer = await io.getPeerDestination();
-    }
-    if (!peer) {
-      throw new Error("Partner earbud disconnected before 0xFB00 could be written.");
-    }
-    await io.relayFrame(
-      buildWriteNvkeyFrame(MODE_KEY, ONE),
-      peer,
-      RACE_CMD.NVKEY_WRITE,
-      partnerTimeoutMs,
-    );
-    wrotePartner = true;
   }
 
   stopIfAsked();
@@ -645,5 +604,45 @@ export async function enableAppleMode(
     after.connected.mode === 1 &&
     after.partner?.mode === 1;
 
-  return { before, after, wroteConnected, wrotePartner, verified };
+  return { before, after, sentConnected, sentPartner, verified, failure };
+}
+
+/** Off means stored as 0 or not stored at all. A switch that could not be read is neither. */
+function isModeOff(bud: BudIdentity): boolean {
+  return bud.mode === 0 || bud.missing.includes(MODE_KEY);
+}
+
+/** Whether Apple mode is on for `both`, `one` or `none`; `unknown` when one of the two did not say. */
+export function appleModeSpread(result: IphoneIdentityResult): "both" | "one" | "none" | "unknown" {
+  const { connected, partner } = result;
+  if (!partner || [connected, partner].some((bud) => bud.mode === null && !isModeOff(bud))) return "unknown";
+  const on = [connected, partner].filter((bud) => !isModeOff(bud)).length;
+  return on === 2 ? "both" : on === 1 ? "one" : "none";
+}
+
+/**
+ * The way back when `enableAppleMode` ended with only one of two earbuds changed, or with one
+ * that could not be read again: writes `[0x00]` to `0xFB00` wherever it reads 1. By value and not
+ * by side, because the earbuds may have swapped roles. A switch that was never stored stays stored
+ * as 0, which means the same.
+ *
+ * `sentBoth`: the change went out to both, so neither may be taken to be off without a look at it.
+ */
+export async function undoAppleMode(
+  io: IdentityWriter,
+  input: { project: string | null | undefined; firmwareVersion: string | null | undefined },
+  { sentBoth, ...opts }: IdentityCheckOptions & { sentBoth: boolean },
+): Promise<{ after: IphoneIdentityResult; undone: boolean }> {
+  const options = { ...opts, rules: identityRules(input.project, input.firmwareVersion) };
+  const now = await runIphoneIdentityCheck(io, options);
+  const connectedOn = now.connected.mode === 1;
+  if (connectedOn) {
+    if (options.shouldStop?.()) throw new IdentityCheckStoppedError();
+    await writeConnectedMode(io, 0, options);
+  }
+  if (now.partner?.mode === 1) await writePartnerMode(io, 0, options);
+  const after = await runIphoneIdentityCheck(io, options);
+  // An earbud that stays silent is only fine when the other one was the only one changed.
+  const partnerOff = after.partner ? isModeOff(after.partner) : connectedOn && !sentBoth;
+  return { after, undone: isModeOff(after.connected) && partnerOff };
 }

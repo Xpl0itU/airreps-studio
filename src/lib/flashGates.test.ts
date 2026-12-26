@@ -13,13 +13,12 @@ import {
 import {
   checkFotaProjectMatch,
   classifyAirohaChipFamily,
-  getFlyccFotaUrls,
-  knownChipForProject,
   parseFotaPackage,
   resolveDeviceChipFamily,
 } from "./fota";
-import { MESSAGES } from "../i18n";
+import { MESSAGES } from "../testing/messages";
 import { resolveModel } from "../util";
+import { getFlyccFotaUrls, knownChipForProject } from "./airohaProject";
 
 const base: YfyFlashPlanInput = {
   deviceProject: "S865",
@@ -104,7 +103,7 @@ describe("TigerBuilder flash routing gates", () => {
   });
 
   it("feeds the firmware tab's plan from the live transport and host", () => {
-    const tab = fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8");
+    const tab = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(tab).toMatch(/transport: yfy\?\.kind \?\? null,\s+hostOs: detectHostOs\(\),/);
     // The refusal is part of `allOk`, so the Flash button cannot enable around it.
     expect(tab).toMatch(/flashPlan\.ok &&\s+layoutGuardOk/);
@@ -218,9 +217,7 @@ describe("TigerBuilder flash routing gates", () => {
 
   it("never guesses which bud is left or right", () => {
     const pair = { left: "L-image", right: "R-image" };
-    expect(() => assignLeftRightImages(null, pair)).toThrow(
-      /Could not tell whether the connected earbud is left or right/i,
-    );
+    expect(() => assignLeftRightImages(null, pair)).toThrow(/which earbud is connected/i);
     expect(assignLeftRightImages("left", pair)).toEqual({
       agent: "L-image",
       partner: "R-image",
@@ -366,7 +363,7 @@ describe("device chip family for the \"Target chip matches\" check", () => {
     expect(deviceProjectForChipCheck({ connectedProject: null, projectMatch: recovered })).toBe("H20");
     expect(deviceProjectForChipCheck({ connectedProject: null, projectMatch: null })).toBeNull();
     // The firmware tab feeds the chip check from this rule.
-    expect(fs.readFileSync("src/tabs/FirmwareTab.tsx", "utf8")).toMatch(
+    expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toMatch(
       /project: deviceProjectForChipCheck\(\{ connectedProject, projectMatch \}\)/,
     );
   });
@@ -375,7 +372,7 @@ describe("device chip family for the \"Target chip matches\" check", () => {
     const S52 = ["130.6.52.29", "V130.6.52.128", "S52_cc pro_AB1562F_V130.6.52.128_left_FotaPackage.bin", "S52_cc pro"] as const;
     const s52 = checkFotaProjectMatch(...S52);
     expect(s52).toMatchObject({ ok: false, deviceProject: "S52", pkgProject: "S52" });
-    expect(s52.reason).toMatch(/erases the sounds/);
+    expect(s52.text?.key).toBe("flash.model.wipesSounds");
     // Typing the model code for earbuds that report nothing does not get around it.
     expect(checkFotaProjectMatch(null, S52[1], S52[2], null, "S52").ok).toBe(false);
     // The other V5.2 TB keeps its sounds outside the area an update is parked in.

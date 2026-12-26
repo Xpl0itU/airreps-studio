@@ -13,7 +13,7 @@
  *     an error message that quotes one is masked as well.
  */
 
-import { isGenericDeviceName, normalizeAddress, type KnownIdentifiers } from "./redact";
+import { isGenericDeviceName, normalizeAddress, type KnownIdentifiers } from "./knownIdentifiers";
 
 export const SESSION_LOG_CAPACITY = 300;
 export const SESSION_ERROR_CAPACITY = 30;
@@ -160,7 +160,7 @@ function identityText(valueHex: string): string | null {
   // Fixed-size fields are padded with NULs; AT lines end in CR LF.
   while (text.endsWith(String.fromCharCode(0))) text = text.slice(0, -1);
   text = text.trim();
-  if (text.length < 3 || text.length > 40) return null;
+  if (!text || text.length > 40) return null;
   for (let i = 0; i < text.length; i++) {
     const code = text.charCodeAt(i);
     if (code < 0x20 || code === 0x7f) return null;

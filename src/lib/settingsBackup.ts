@@ -10,6 +10,8 @@
  * never overwrites another unit's hardware identity.
  */
 
+import type { MessageKey } from "../i18n/en";
+import type { TextParams } from "../i18n/format";
 import {
   A2DP_LATENCY_BOUNDS,
   ANC_GAIN_BOUNDS,
@@ -24,16 +26,21 @@ import {
   snapA2dpLatencyMs,
   writeA2dpLatency,
 } from "./dspControls";
+import { FlashError, sayWith, whyOf } from "./flashText";
 import { isFactoryName } from "./identityGuard";
 import {
   findPeqGroupIndex,
   getPeqNvkeyMap,
+  groupToPresetIndex,
+  parsePeqAudioPathSubsetKey,
   preparePeqGroupUpdate,
+  presetIndexToGroup,
   readPeqGroupCount,
   type PeqChipFamily,
   type PeqController,
 } from "./peq";
 import { RACE_CMD, buildWriteNvkeyFrame, type RaceClient } from "./race";
+import { type Said, StudioError, say } from "./say";
 import {
   YFY_SETTING_ID,
   type AncMode,
@@ -47,8 +54,11 @@ import {
 
 export const SETTINGS_BACKUP_FORMAT = "airreps-studio-backup-v1" as const;
 
+export type PeqSlot = 1 | 2 | 3 | 4;
+const PEQ_SLOTS: readonly PeqSlot[] = [1, 2, 3, 4];
+
 export interface CustomPeqSlotBackup {
-  slot: 1 | 2 | 3 | 4;
+  slot: PeqSlot;
   /** Exact raw Airoha PEQ NVKEY coefficient payload in lowercase hex. */
   coefHex: string;
 }
@@ -112,6 +122,22 @@ export interface SettingsBackupSnapshot {
   settings: SettingsBackupSettings;
   dsp?: SettingsBackupDsp;
   customPeqSlots?: CustomPeqSlotBackup[];
+  /**
+   * The slot whose sound was on. `settings.eqPresetIndex` alone cannot say that: the same
+   * slot gets another number when the new firmware brings more or fewer sounds of its own.
+   */
+  activeSlot?: PeqSlot;
+  /** How many sounds the earbuds listed. Fewer after an update: saved ones are gone. */
+  soundCount?: number;
+  /** Saved sounds existed, or may have, that could not be read. */
+  soundsNotRead?: true;
+  /**
+   * Taken by Studio right before an update, and offered days later: a sound the owner has
+   * saved since then must not be replaced by the old one.
+   */
+  beforeUpdate?: true;
+  /** The saved sounds the update removed, once the earbuds were asked, see `findLostSounds`. */
+  lostSlots?: PeqSlot[];
 }
 
 export interface RestoreBackupOptions {
@@ -121,9 +147,22 @@ export interface RestoreBackupOptions {
   restoreCustomPeq?: boolean;
 }
 
+/** One setting of a restore, named for the screen (`textOf`) and for the log (`message`). */
+export interface RestoreItem extends Said {
+  /** `skipped` will not work on a second try either, `failed` may. */
+  outcome: "restored" | "unchanged" | "skipped" | "failed";
+  /** Why the owner did not get it back. Null when the earbuds have it. */
+  why: Said | null;
+}
+
 export interface RestoreBackupResult {
   settings: YfySettings;
   bluetoothNameRestored: string | null;
+  /** Everything the backup holds. "restored" means: written, and read back from the earbuds. */
+  items: RestoreItem[];
+  /** Sounds of the backup that are not on the earbuds. Without the backup they are gone. */
+  missingSlots: PeqSlot[];
+  /** The same, as English lists for logs. */
   restored: string[];
   unchanged: string[];
   skipped: string[];
@@ -143,13 +182,16 @@ const VALID_HEAD_TRACKING = new Set<HeadTrackingMode>([
 ]);
 const VALID_EMP_MODES = new Set<EmpSwitchMode>(["smart", "normal"]);
 
+/** The owner cannot repair a file, so the screen says what to do; the log says what is wrong. */
+const damaged = (detail: string) => new FlashError("flash.backup.damaged", {}, detail);
+
 function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function hexToBytes(hex: string): Uint8Array {
   if (!/^[0-9a-fA-F]+$/.test(hex) || hex.length % 2 !== 0) {
-    throw new Error("Invalid hex payload in backup.");
+    throw damaged("Invalid hex payload in backup");
   }
   const out = new Uint8Array(hex.length / 2);
   for (let i = 0; i < out.length; i++) {
@@ -191,10 +233,6 @@ export function isValidAirohaPeqBlob(bytes: Uint8Array | null): bytes is Uint8Ar
   return offset === bytes.length;
 }
 
-function isPopulatedPeqBlob(bytes: Uint8Array | null): bytes is Uint8Array {
-  return isValidAirohaPeqBlob(bytes);
-}
-
 function bytesEqual(a: Uint8Array | null, b: Uint8Array): boolean {
   if (!a || a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) {
@@ -214,7 +252,7 @@ function assertOptionalBool(
   const v = obj[key];
   if (v === undefined) return undefined;
   if (typeof v !== "boolean") {
-    throw new Error(`Invalid boolean field "${key}" in settings backup.`);
+    throw damaged(`Invalid boolean field "${key}" in settings backup`);
   }
   return v;
 }
@@ -228,8 +266,8 @@ function assertOptionalInt(
   const v = obj[key];
   if (v === undefined) return undefined;
   if (typeof v !== "number" || !Number.isInteger(v) || v < min || v > max) {
-    throw new Error(
-      `Invalid integer field "${key}" in settings backup (expected ${min}..${max}).`,
+    throw damaged(
+      `Invalid integer field "${key}" in settings backup (expected ${min}..${max})`,
     );
   }
   return v;
@@ -310,8 +348,86 @@ export function backupSettingsFromCurrent(current: YfySettings): SettingsBackupS
  */
 async function readCurrentSettings(yfy: YfyDevice): Promise<YfySettings> {
   const current = (await yfy.readSettings()) ?? (await yfy.readSettings());
-  if (!current) throw new Error("Could not read current settings from earbuds.");
+  if (!current) {
+    throw new FlashError("flash.backup.notRead", {}, "Could not read current settings from earbuds");
+  }
   return current;
+}
+
+/** The device part of a backup: what it was taken from, never who owns it. */
+export function backupDevice(info: DeviceInfo, chipFamily: PeqChipFamily): SettingsBackupSnapshot["device"] {
+  return {
+    chipset: "yfy",
+    chipFamily,
+    firmwareVersion: info.firmwareVersion ?? null,
+    sdkVersion: info.sdkVersion ?? null,
+    modelNumber: info.modelNumber ?? null,
+    bluetoothName:
+      info.bluetoothName && !isFactoryName(info.bluetoothName) ? info.bluetoothName.trim() : null,
+  };
+}
+
+type ReadNvkey = (nvkey: number) => Promise<Uint8Array | null>;
+
+/**
+ * Where each slot is on the list of sounds the earbuds can play. A slot that is not on it
+ * was never saved by the owner, whatever its record holds. Null when the list did not come.
+ */
+async function readSlotList(read: ReadNvkey, chipFamily: PeqChipFamily): Promise<Array<number | undefined> | null> {
+  const map = getPeqNvkeyMap(chipFamily);
+  try {
+    const list = await read(parsePeqAudioPathSubsetKey(await read(map.audioPath), map.groupBase));
+    return (
+      list &&
+      PEQ_SLOTS.map((slot) => (list.length ? findPeqGroupIndex(list, map.customCoefBase + slot - 1) : undefined))
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** Which slots hold a sound. Null when the earbuds did not say. */
+export async function readUsedSlots(race: RaceClient, chipFamily: PeqChipFamily): Promise<PeqSlot[] | null> {
+  const listed = await readSlotList((nvkey) => race.readNvkey(nvkey, 1200).catch(() => null), chipFamily);
+  return listed && PEQ_SLOTS.filter((slot) => listed[slot - 1] !== undefined);
+}
+
+/**
+ * The sounds saved in the four slots, and which of them was on. Only reads, and never
+ * fails: what does not answer before `deadline` is reported as `soundsNotRead`. Without a
+ * readable list, every slot with a curve in it is kept.
+ */
+export async function readSavedSounds(
+  race: RaceClient,
+  chipFamily: PeqChipFamily,
+  current: Pick<YfySettings, "eqPresetIndex" | "eqPresetCount">,
+  deadline = Infinity,
+  signal?: AbortSignal,
+): Promise<Pick<SettingsBackupSnapshot, "customPeqSlots" | "activeSlot" | "soundCount" | "soundsNotRead">> {
+  const read: ReadNvkey = async (nvkey) => {
+    const left = signal?.aborted ? 0 : deadline - Date.now();
+    if (left <= 0) return null;
+    return await race.readNvkey(nvkey, Math.min(1200, left), { giveUpAt: deadline }).catch(() => null);
+  };
+  const listed = await readSlotList(read, chipFamily);
+
+  let soundsNotRead = listed === null;
+  const customPeqSlots: CustomPeqSlotBackup[] = [];
+  for (const slot of PEQ_SLOTS) {
+    if (listed && listed[slot - 1] === undefined) continue;
+    const raw = await read(getPeqNvkeyMap(chipFamily).customCoefBase + slot - 1);
+    // An empty record is an answer: the slot is on the list, but holds no sound.
+    if (raw?.length === 0) continue;
+    if (isValidAirohaPeqBlob(raw)) customPeqSlots.push({ slot, coefHex: bytesToHex(raw) });
+    else if (listed) soundsNotRead = true;
+  }
+  const activeSlot = PEQ_SLOTS.find((slot) => listed?.[slot - 1] === presetIndexToGroup(current.eqPresetIndex));
+  return {
+    ...(customPeqSlots.length > 0 ? { customPeqSlots } : {}),
+    ...(activeSlot ? { activeSlot } : {}),
+    soundCount: current.eqPresetCount,
+    ...(soundsNotRead ? { soundsNotRead: true as const } : {}),
+  };
 }
 
 /**
@@ -357,41 +473,23 @@ export async function captureYfySettingsBackup(
     }
   }
 
-  const map = getPeqNvkeyMap(chipFamily);
-  const customPeqSlots: CustomPeqSlotBackup[] = [];
-  for (const slot of [1, 2, 3, 4] as const) {
-    try {
-      const raw = await race.readNvkey(map.customCoefBase + (slot - 1), 1200);
-      if (isPopulatedPeqBlob(raw)) {
-        customPeqSlots.push({ slot, coefHex: bytesToHex(raw) });
-      }
-    } catch {
-      // Slot absent or unreadable
-    }
-  }
-
-  const btName =
-    info.bluetoothName && !isFactoryName(info.bluetoothName)
-      ? info.bluetoothName.trim()
-      : null;
-
   return {
     format: SETTINGS_BACKUP_FORMAT,
     version: 1,
     createdAt: new Date().toISOString(),
-    device: {
-      chipset: "yfy",
-      chipFamily,
-      firmwareVersion: info.firmwareVersion ?? null,
-      sdkVersion: info.sdkVersion ?? null,
-      modelNumber: info.modelNumber ?? null,
-      bluetoothName: btName,
-    },
+    device: backupDevice(info, chipFamily),
     settings: s,
     ...(Object.keys(dsp).length > 0 ? { dsp } : {}),
-    ...(customPeqSlots.length > 0 ? { customPeqSlots } : {}),
+    ...(await readSavedSounds(race, chipFamily, current)),
   };
 }
+
+/**
+ * What the owner has to hear about after a restore: every item that is not back and can be
+ * missed. A setting the firmware does not have is named before the restore already.
+ */
+export const notRestored = (items: RestoreItem[]): RestoreItem[] =>
+  items.filter((item) => item.why && item.why.text.key !== "flash.restore.notOffered");
 
 /** Serialize a settings backup snapshot to formatted JSON. */
 export function serializeSettingsBackup(
@@ -406,34 +504,38 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    throw new Error("Backup file is not valid JSON.");
+    // Every backup starts like this. One that breaks off later was not saved completely.
+    const begun = rawText.trimStart().startsWith("{");
+    throw new FlashError(begun ? "flash.backup.incomplete" : "flash.backup.otherFile", {}, "not valid JSON");
   }
 
   if (!isPlainObject(parsed)) {
-    throw new Error("Backup file must contain a JSON object.");
+    throw new FlashError("flash.backup.otherFile", {}, "not a JSON object");
   }
   if (parsed.format !== SETTINGS_BACKUP_FORMAT || parsed.version !== 1) {
-    throw new Error(
-      `Unsupported backup format (expected "${SETTINGS_BACKUP_FORMAT}" v1).`,
+    throw new FlashError(
+      "flash.backup.otherFile",
+      {},
+      `Unsupported backup format, expected "${SETTINGS_BACKUP_FORMAT}" v1`,
     );
   }
   if (typeof parsed.createdAt !== "string" || !parsed.createdAt.trim()) {
-    throw new Error("Backup file is missing a valid createdAt timestamp.");
+    throw damaged("Backup file is missing a valid createdAt timestamp");
   }
   if (!isPlainObject(parsed.device)) {
-    throw new Error("Backup file is missing device metadata.");
+    throw damaged("Backup file is missing device metadata");
   }
   if (parsed.device.chipset !== "yfy") {
-    throw new Error("Only TigerBuilder / Airoha (YFY) backups are supported.");
+    throw new FlashError("flash.backup.otherFamily", {}, "Only TigerBuilder / Airoha (YFY) backups are supported");
   }
   const chipFamily = parsed.device.chipFamily;
   if (chipFamily !== "ab157x" && chipFamily !== "ab1562") {
-    throw new Error("Backup file has an unrecognized chipFamily.");
+    throw damaged("Backup file has an unrecognized chipFamily");
   }
 
   const btNameRaw = parsed.device.bluetoothName;
   if (btNameRaw !== null && btNameRaw !== undefined && typeof btNameRaw !== "string") {
-    throw new Error("Invalid device.bluetoothName in backup.");
+    throw damaged("Invalid device.bluetoothName in backup");
   }
   const bluetoothName =
     typeof btNameRaw === "string" && btNameRaw.trim().length > 0
@@ -444,11 +546,11 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
     (new TextEncoder().encode(bluetoothName).length > 32 ||
       bluetoothName.includes("\0"))
   ) {
-    throw new Error("Backup Bluetooth name exceeds 32 UTF-8 bytes or contains NUL.");
+    throw damaged("Backup Bluetooth name exceeds 32 UTF-8 bytes or contains NUL");
   }
 
   if (!isPlainObject(parsed.settings)) {
-    throw new Error("Backup file is missing the settings section.");
+    throw damaged("Backup file is missing the settings section");
   }
   const rawS = parsed.settings;
   const settings: SettingsBackupSettings = {};
@@ -499,7 +601,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
 
   if (rawS.ancMode !== undefined) {
     if (typeof rawS.ancMode !== "string" || !VALID_ANC_MODES.has(rawS.ancMode as AncMode)) {
-      throw new Error("Invalid ancMode in settings backup.");
+      throw damaged("Invalid ancMode in settings backup");
     }
     settings.ancMode = rawS.ancMode as AncMode;
   }
@@ -512,7 +614,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
       typeof rawS.headTracking !== "string" ||
       !VALID_HEAD_TRACKING.has(rawS.headTracking as HeadTrackingMode)
     ) {
-      throw new Error("Invalid headTracking mode in settings backup.");
+      throw damaged("Invalid headTracking mode in settings backup");
     }
     settings.headTracking = rawS.headTracking as HeadTrackingMode;
   }
@@ -525,7 +627,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
       typeof rawS.empMode !== "string" ||
       !VALID_EMP_MODES.has(rawS.empMode as EmpSwitchMode)
     ) {
-      throw new Error("Invalid empMode in settings backup.");
+      throw damaged("Invalid empMode in settings backup");
     }
     settings.empMode = rawS.empMode as EmpSwitchMode;
   }
@@ -533,12 +635,12 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
   let dsp: SettingsBackupDsp | undefined;
   if (parsed.dsp !== undefined) {
     if (!isPlainObject(parsed.dsp)) {
-      throw new Error("Invalid dsp section in settings backup.");
+      throw damaged("Invalid dsp section in settings backup");
     }
     const nextDsp: SettingsBackupDsp = {};
     if (parsed.dsp.a2dpLatency !== undefined) {
       if (!isPlainObject(parsed.dsp.a2dpLatency)) {
-        throw new Error("Invalid dsp.a2dpLatency in settings backup.");
+        throw damaged("Invalid dsp.a2dpLatency in settings backup");
       }
       const normalMs = parsed.dsp.a2dpLatency.normalMs;
       const gameMs = parsed.dsp.a2dpLatency.gameMs;
@@ -552,7 +654,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
         gameMs < A2DP_LATENCY_BOUNDS.gameMinMs ||
         gameMs > A2DP_LATENCY_BOUNDS.gameMaxMs
       ) {
-        throw new Error("dsp.a2dpLatency values are out of safe bounds.");
+        throw damaged("dsp.a2dpLatency values are out of safe bounds");
       }
       nextDsp.a2dpLatency = {
         normalMs: snapA2dpLatencyMs(
@@ -578,7 +680,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
     }
     if (parsed.dsp.ancRuntimeGain !== undefined) {
       if (!isPlainObject(parsed.dsp.ancRuntimeGain)) {
-        throw new Error("Invalid dsp.ancRuntimeGain in settings backup.");
+        throw damaged("Invalid dsp.ancRuntimeGain in settings backup");
       }
       const ancGainDb = parsed.dsp.ancRuntimeGain.ancGainDb;
       const passthruGainDb = parsed.dsp.ancRuntimeGain.passthruGainDb;
@@ -592,7 +694,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
         passthruGainDb < ANC_GAIN_BOUNDS.passthruMinDb ||
         passthruGainDb > ANC_GAIN_BOUNDS.passthruMaxDb
       ) {
-        throw new Error("dsp.ancRuntimeGain values are out of safe bounds.");
+        throw damaged("dsp.ancRuntimeGain values are out of safe bounds");
       }
       nextDsp.ancRuntimeGain = { ancGainDb, passthruGainDb };
     }
@@ -602,13 +704,13 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
   let customPeqSlots: CustomPeqSlotBackup[] | undefined;
   if (parsed.customPeqSlots !== undefined) {
     if (!Array.isArray(parsed.customPeqSlots)) {
-      throw new Error("Invalid customPeqSlots array in settings backup.");
+      throw damaged("Invalid customPeqSlots array in settings backup");
     }
     const seen = new Set<number>();
     customPeqSlots = [];
     for (const item of parsed.customPeqSlots) {
       if (!isPlainObject(item)) {
-        throw new Error("Invalid entry in customPeqSlots.");
+        throw damaged("Invalid entry in customPeqSlots");
       }
       const slot = item.slot;
       const coefHex = item.coefHex;
@@ -619,23 +721,30 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
         slot > 4 ||
         seen.has(slot)
       ) {
-        throw new Error("customPeqSlots entries must have unique slots 1..4.");
+        throw damaged("customPeqSlots entries must have unique slots 1..4");
       }
       if (typeof coefHex !== "string" || coefHex.length < 28 || coefHex.length > 2048) {
-        throw new Error(`Invalid PEQ coefficient blob for Slot ${slot}.`);
+        throw damaged(`Invalid PEQ coefficient blob for Slot ${slot}`);
       }
       const decoded = hexToBytes(coefHex);
       if (!isValidAirohaPeqBlob(decoded)) {
-        throw new Error(
-          `Slot ${slot} PEQ payload failed Airoha binary header validation.`,
+        throw damaged(
+          `Slot ${slot} PEQ payload failed Airoha binary header validation`,
         );
       }
       seen.add(slot);
       customPeqSlots.push({
-        slot: slot as 1 | 2 | 3 | 4,
+        slot: slot as PeqSlot,
         coefHex: coefHex.toLowerCase(),
       });
     }
+  }
+
+  const activeSlot = assertOptionalInt(parsed, "activeSlot", 1, 4) as PeqSlot | undefined;
+  const soundCount = assertOptionalInt(parsed, "soundCount", 0, 15);
+  const { lostSlots } = parsed;
+  if (lostSlots !== undefined && !(Array.isArray(lostSlots) && lostSlots.every((slot) => PEQ_SLOTS.includes(slot)))) {
+    throw damaged("Invalid lostSlots in settings backup");
   }
 
   return {
@@ -662,15 +771,135 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
     settings,
     ...(dsp ? { dsp } : {}),
     ...(customPeqSlots && customPeqSlots.length > 0 ? { customPeqSlots } : {}),
+    ...(activeSlot !== undefined ? { activeSlot } : {}),
+    ...(soundCount !== undefined ? { soundCount } : {}),
+    ...(assertOptionalBool(parsed, "soundsNotRead") ? { soundsNotRead: true as const } : {}),
+    ...(assertOptionalBool(parsed, "beforeUpdate") ? { beforeUpdate: true as const } : {}),
+    ...(lostSlots ? { lostSlots } : {}),
   };
 }
 
+type SettingName = Exclude<keyof SettingsBackupSettings, "eqPresetIndex" | "holdDuration">;
+type SupportFlag = Extract<keyof YfySettings, `${string}Supported`>;
+
+/** A setting of the earbuds, in the order it is written. */
+interface Control {
+  /** For the log. The screen uses `flash.setting.<name>`. */
+  label: string;
+  name: SettingName;
+  offered: (now: YfySettings) => boolean;
+  matches: (now: YfySettings) => boolean;
+  /** Resolves with the settings as the earbuds report them after the write. */
+  write: (now: YfySettings) => Promise<YfySettings>;
+}
+
+/** The controls a backup holds. `flag` tells whether the connected firmware has them, null: all do. */
+function controlsOf(saved: SettingsBackupSettings, current: YfySettings, yfy: YfyDevice): Control[] {
+  const controls: Control[] = [];
+  const add = <K extends SettingName>(
+    label: string,
+    name: K,
+    flag: SupportFlag | null,
+    write: (value: NonNullable<SettingsBackupSettings[K]>, now: YfySettings) => Promise<YfySettings>,
+  ) => {
+    const value = saved[name];
+    if (value === undefined) return;
+    controls.push({
+      label,
+      name,
+      offered: (now) => flag === null || now[flag],
+      matches: (now) => now[name] === (value as unknown),
+      write: (now) => write(value, now),
+    });
+  };
+  const id = YFY_SETTING_ID;
+  add("iOS Connect Popup", "popupEnabled", null, async (v) => (await yfy.setPopup(v)).settings);
+  add("Case Chime", "caseChime", "caseChimeSupported", (v) => yfy.setCaseChime(v));
+  add("In-Ear Detection", "inEarDetection", "inEarDetectionSupported", (v) => yfy.setInEarDetection(v));
+  add("Hey Siri", "heySiri", "heySiriSupported", (v) => yfy.setHeySiri(v));
+  add("Game Mode", "gameMode", "gameModeSupported", (v) => yfy.setGameMode(v));
+  add("Wind Noise Reduction", "windNoiseReduction", "windNoiseSupported", (v) => yfy.setWindNoiseReduction(v));
+  add("Wind Sensitivity", "windSensitivity", "windSensitivitySupported", (v) => yfy.setWindSensitivity(v));
+  add("Conversation Awareness", "conversationAwareness", "conversationAwarenessSupported", (v) =>
+    yfy.setConversationAwareness(v),
+  );
+  add("Touch Only When Worn", "touchWhileWorn", "touchWhileWornSupported", (v) => yfy.setTouchWhileWorn(v));
+  add("Left In-Ear Sensitivity", "inEarSensitivityL", "inEarSensitivitySupported", (v) =>
+    yfy.setInEarSensitivity("L", v),
+  );
+  add("Right In-Ear Sensitivity", "inEarSensitivityR", "inEarSensitivitySupported", (v) =>
+    yfy.setInEarSensitivity("R", v),
+  );
+  add("Auto-Switch L/R", "leftRightAdapt", "leftRightAdaptSupported", (v) => yfy.setLeftRightAdapt(v));
+  add("Adaptive ANC", "adaptiveAnc", "adaptiveAncSupported", (v) => yfy.setAdaptiveAnc(v));
+  add("Vivid Transparency", "vividTransparency", "vividTransparencySupported", (v) =>
+    yfy.setVividTransparency(v),
+  );
+  add("Spatial Audio", "headTracking", "headTrackingSupported", (v) => yfy.setHeadTracking(v));
+  add("Head Gestures", "headGestures", "headGesturesSupported", (v, now) =>
+    yfy.setHeadGestures(v, now.headGesturesRaw),
+  );
+  add("Head Gesture Motion", "headGestureAcceptShake", "headGesturesSupported", (v, now) =>
+    yfy.setHeadGestureAccept(v, now.headGesturesRaw),
+  );
+  add("Left Press Sensitivity", "pressSensitivityL", "pressSensitivitySupported", (v) =>
+    yfy.setPressSensitivity("L", v),
+  );
+  add("Right Press Sensitivity", "pressSensitivityR", "pressSensitivitySupported", (v) =>
+    yfy.setPressSensitivity("R", v),
+  );
+  if (saved.pressSpeed !== undefined || saved.holdDuration !== undefined) {
+    // One setting on the earbuds holds both.
+    const speed = saved.pressSpeed ?? current.pressSpeed;
+    const hold = saved.holdDuration ?? current.holdDuration;
+    controls.push({
+      label: "Press Timing",
+      name: "pressSpeed",
+      offered: (now) => now.pressTimingSupported,
+      matches: (now) => now.pressSpeed === speed && now.holdDuration === hold,
+      write: () => yfy.setPressTiming(speed, hold),
+    });
+  }
+  add("End Call Gesture", "endCall", "endCallSupported", (v) => yfy.setEndCall(v));
+  add("Double-tap Left", "doubleTapL", null, (v) => yfy.setSetting(id.DOUBLE_TAP_L, v));
+  add("Double-tap Right", "doubleTapR", null, (v) => yfy.setSetting(id.DOUBLE_TAP_R, v));
+  add("Press & hold Left", "pressL", null, (v) => yfy.setSetting(id.PRESS_SENSOR_L, v));
+  add("Press & hold Right", "pressR", null, (v) => yfy.setSetting(id.PRESS_SENSOR_R, v));
+  add("Triple-tap Left", "tripleTapL", null, (v) => yfy.setSetting(id.TRIPLE_TAP_L, v));
+  add("Triple-tap Right", "tripleTapR", null, (v) => yfy.setSetting(id.TRIPLE_TAP_R, v));
+  add("5-tap Left", "fiveTapL", "fiveTapSupported", (v) => yfy.setSetting(id.FIVE_TAP_L, v));
+  add("5-tap Right", "fiveTapR", "fiveTapSupported", (v) => yfy.setSetting(id.FIVE_TAP_R, v));
+  add("ANC Scene", "ancFilter", null, (v) => yfy.setAncFilter(v));
+  add("Noise Control", "ancMode", null, (v) => yfy.setAncMode(v));
+  add("Multipoint", "empEnabled", "empSwitchSupported", (v) => yfy.setEmpMultipoint(v));
+  add("Multipoint Mode", "empMode", "empModeSupported", (v) => yfy.setEmpMode(v));
+  return controls;
+}
+
+/** A name for the screen and one for the log. */
+const named = (log: string, key: MessageKey, params: TextParams = {}): Said => ({
+  message: log,
+  text: { key, params },
+});
+
+type RestoreReason =
+  | "notOffered"
+  | "notKept"
+  | "unconfirmed"
+  | "oneEarbud"
+  | "otherChip"
+  | "slotUsed"
+  | "earlierSlot"
+  | "soundGone"
+  | "notInBackup";
+
+/** What came of one item, before it goes on the list. */
+type Outcome = "restored" | "unchanged" | { skipped: RestoreReason } | { failed: RestoreReason };
+
 /**
- * Diff-based, capability-gated restore of a TigerBuilder / Airoha settings backup.
- *
- * Restores custom PEQ slots (when chipFamily matches) BEFORE `eqPresetIndex` so
- * custom EQ presets (e.g. Preset 5) are registered in `0xE402` / `0xF234` prior to
- * selecting them.
+ * Writes the parts of a backup that differ from what the earbuds have, in a fixed order:
+ * saved sounds first, so that the sound that was on exists again when it is chosen.
+ * An item is "restored" only when the earbuds reported the new value back.
  */
 export async function restoreYfySettingsBackup(
   snapshot: SettingsBackupSnapshot,
@@ -694,555 +923,242 @@ async function restoreSettings(
   options: RestoreBackupOptions,
 ): Promise<RestoreBackupResult> {
   let current = await readCurrentSettings(yfy);
-
-  const restored: string[] = [];
-  const unchanged: string[] = [];
-  const skipped: string[] = [];
-  const failed: Array<{ item: string; error: string }> = [];
+  const items: RestoreItem[] = [];
 
   const assertConnected = () => {
-    if (!race.transport.connected) {
-      throw new Error("Earbuds disconnected during settings restore.");
-    }
+    if (!race.transport.connected) throw new FlashError("flash.restore.disconnected");
   };
 
-  const runSetting = async (
-    label: string,
-    supported: boolean,
-    differs: boolean,
-    fn: () => Promise<YfySettings>,
-    verify?: (next: YfySettings) => boolean,
-  ) => {
+  /** Runs one item and lists what came of it. Only a lost connection ends the whole restore. */
+  const run = async (name: Said, restoreItem: () => Promise<Outcome>): Promise<boolean> => {
     assertConnected();
-    if (!supported) {
-      skipped.push(label);
-      return;
-    }
-    if (!differs) {
-      unchanged.push(label);
-      return;
-    }
+    let outcome: RestoreItem["outcome"] = "failed";
+    let why: Said | null = null;
     try {
-      const next = await fn();
-      current = next;
-      if (verify && !verify(next)) {
-        failed.push({
-          item: label,
-          error: "Firmware did not confirm the updated value.",
-        });
-        return;
-      }
-      restored.push(label);
+      const result = await restoreItem();
+      if (typeof result === "string") outcome = result;
+      else if ("skipped" in result) {
+        outcome = "skipped";
+        why = say(`flash.restore.${result.skipped}`);
+      } else why = say(`flash.restore.${result.failed}`);
     } catch (e) {
       assertConnected();
-      failed.push({
-        item: label,
-        error: e instanceof Error ? e.message : String(e),
-      });
+      why = e instanceof StudioError ? e : sayWith(whyOf(e), "flash.restore.unconfirmed");
     }
+    items.push({ ...name, outcome, why: why && { message: why.message, text: why.text } });
+    return outcome === "restored" || outcome === "unchanged";
   };
 
-  const s = snapshot.settings;
   const peer = await race.getPeerDestination();
   const targetFamily = await peq.resolveChipFamily();
+  const reachesAll = peer !== null || yfy.isSingleUnitHeadset;
 
-  const registeredGroups = new Set<number>();
-  let firstUnbackedGroup = Infinity;
+  // 1. Saved sounds.
+  /** The slots whose sound is on the earbuds for certain, with their place on the list. */
+  const groupOfSlot = new Map<PeqSlot, number>();
+  const wantsSlots = options.restoreCustomPeq !== false;
+  const slots = wantsSlots ? (snapshot.customPeqSlots ?? []) : [];
+  const missingSlots: PeqSlot[] = [];
   let slotFailed = false;
+  let firstUnbackedGroup = Infinity;
+  if (slots.length > 0 && targetFamily !== snapshot.device.chipFamily) {
+    const log = `Custom PEQ slots (chip mismatch: backup ${snapshot.device.chipFamily} vs device ${targetFamily})`;
+    await run(named(log, "flash.setting.sounds"), async () => ({ skipped: "otherChip" }));
+    missingSlots.push(...slots.map((entry) => entry.slot));
+  } else if (slots.length > 0) {
+    const map = getPeqNvkeyMap(targetFamily);
+    let missingRegistration = false;
+    let groupList: Uint8Array | undefined;
 
-  // 1. Restore custom PEQ slots BEFORE selecting eqPresetIndex so registered custom slots exist.
-  if (
-    options.restoreCustomPeq !== false &&
-    snapshot.customPeqSlots &&
-    snapshot.customPeqSlots.length > 0
-  ) {
-    assertConnected();
-    if (targetFamily !== snapshot.device.chipFamily) {
-      skipped.push(
-        `Custom PEQ slots (chip mismatch: backup ${snapshot.device.chipFamily} vs device ${targetFamily})`,
-      );
-    } else {
-      const map = getPeqNvkeyMap(targetFamily);
-      let missingRegistration = false;
-      let groupList: Uint8Array | undefined;
-      for (const entry of snapshot.customPeqSlots) {
-        assertConnected();
-        const label = `Custom EQ Slot ${entry.slot}`;
-        // Later additions could take the missing slot's group index.
-        if (missingRegistration) {
-          skipped.push(label);
-          continue;
-        }
-        let registeredLocally = false;
-        try {
-          const coefBytes = hexToBytes(entry.coefHex);
-          if (!isValidAirohaPeqBlob(coefBytes)) {
-            throw new Error("Invalid Airoha PEQ coefficient header.");
-          }
-          const nvkey = map.customCoefBase + (entry.slot - 1);
-          const existingCoef = await race.readNvkey(nvkey, 1200).catch(() => null);
-          const updatedSubset = await preparePeqGroupUpdate(race, map, nvkey);
-          const { subsetNvkey } = updatedSubset;
-          registeredLocally = !updatedSubset.added;
-          groupList = updatedSubset.bytes;
+    const relay = async (nvkey: number, bytes: Uint8Array) => {
+      if (peer) await race.relayFrame(buildWriteNvkeyFrame(nvkey, bytes), peer, RACE_CMD.NVKEY_WRITE, 2000);
+    };
+    /** Null: no answer. Empty: the earbud has no such record. */
+    const readPartner = async (nvkey: number) =>
+      peer ? await race.readPeerNvkey(nvkey, peer, 1200).catch(() => null) : null;
+    const holds = async (nvkey: number, bytes: Uint8Array) =>
+      bytesEqual(await race.readNvkey(nvkey, 1200).catch(() => null), bytes) &&
+      (!peer || bytesEqual(await readPartner(nvkey), bytes));
 
-          if (bytesEqual(existingCoef, coefBytes) && !updatedSubset.added) {
-            registeredGroups.add(updatedSubset.groupIndex);
-            unchanged.push(label);
-            continue;
-          }
+    const restoreSlot = async ({ slot, coefHex }: CustomPeqSlotBackup): Promise<Outcome> => {
+      missingRegistration = true;
+      const coefs = hexToBytes(coefHex);
+      if (!isValidAirohaPeqBlob(coefs)) throw damaged("Invalid Airoha PEQ coefficient header");
+      const nvkey = map.customCoefBase + (slot - 1);
+      const readOwn = () => race.readNvkey(nvkey, 1200).catch(() => null);
+      let existing = await readOwn();
+      const partner = await readPartner(nvkey);
+      // An earlier save or restore may have reached one earbud only.
+      const partnerDiffers = partner !== null && !bytesEqual(partner, coefs);
+      const { subsetNvkey, bytes: list, groupIndex, added } = await preparePeqGroupUpdate(race, map, nvkey);
+      missingRegistration = added;
+      groupList = list;
 
-          if (!bytesEqual(existingCoef, coefBytes)) {
-            const ok = await race.writeNvkey(nvkey, coefBytes);
-            if (!ok) throw new Error(`Earbuds rejected NVKEY 0x${nvkey.toString(16)}`);
-            if (peer) {
-              await race.relayFrame(
-                buildWriteNvkeyFrame(nvkey, coefBytes),
-                peer,
-                RACE_CMD.NVKEY_WRITE,
-                2000,
-              );
-            }
-          }
-
-          if (updatedSubset.added) {
-            const subOk = await race.writeNvkey(subsetNvkey, updatedSubset.bytes);
-            if (!subOk) {
-              throw new Error(
-                `Earbuds rejected PEQ group NVKEY 0x${subsetNvkey.toString(16)}`,
-              );
-            }
-            registeredLocally = true;
-            if (peer) {
-              await race.relayFrame(
-                buildWriteNvkeyFrame(subsetNvkey, updatedSubset.bytes),
-                peer,
-                RACE_CMD.NVKEY_WRITE,
-                2000,
-              );
-            }
-          }
-
-          registeredGroups.add(updatedSubset.groupIndex);
-          restored.push(label);
-        } catch (e) {
-          assertConnected();
-          slotFailed = true;
-          missingRegistration = !registeredLocally;
-          failed.push({
-            item: label,
-            error: e instanceof Error ? e.message : String(e),
-          });
-        }
+      // On the list after an update, so the owner may have saved another sound there since.
+      const mayBeNewer = snapshot.beforeUpdate && !added;
+      if (mayBeNewer && existing === null) {
+        existing = await readOwn();
+        if (existing === null) return { failed: "unconfirmed" };
+      }
+      const coefsDiffer = !bytesEqual(existing, coefs);
+      if (mayBeNewer && coefsDiffer && isValidAirohaPeqBlob(existing)) return { skipped: "slotUsed" };
+      if (!coefsDiffer && !added && !partnerDiffers) {
+        groupOfSlot.set(slot, groupIndex);
+        return "unchanged";
       }
 
-      // A manual save before retry can shift every backed-up group by one.
-      if (groupList && !slotFailed) {
-        for (let slot = 1; slot <= 4; slot++) {
-          if (snapshot.customPeqSlots.some((entry) => entry.slot === slot)) continue;
-          const index = findPeqGroupIndex(groupList, map.customCoefBase + slot - 1);
-          if (index !== undefined) firstUnbackedGroup = Math.min(firstUnbackedGroup, index);
+      if (coefsDiffer && !(await race.writeNvkey(nvkey, coefs))) {
+        throw new Error(`Earbuds rejected NVKEY 0x${nvkey.toString(16)}`);
+      }
+      if (coefsDiffer || partnerDiffers) await relay(nvkey, coefs);
+      if (added) {
+        if (!(await race.writeNvkey(subsetNvkey, list))) {
+          throw new Error(`Earbuds rejected PEQ group NVKEY 0x${subsetNvkey.toString(16)}`);
         }
+        missingRegistration = false;
+      }
+      const listChanges = added || partnerDiffers;
+      if (listChanges) await relay(subsetNvkey, list);
+
+      if (!(await holds(nvkey, coefs)) || (listChanges && !(await holds(subsetNvkey, list)))) {
+        return { failed: "notKept" };
+      }
+      groupOfSlot.set(slot, groupIndex);
+      return reachesAll ? "restored" : { failed: "oneEarbud" };
+    };
+
+    for (const entry of slots) {
+      const name = named(`Custom EQ Slot ${entry.slot}`, "flash.setting.slot", { slot: entry.slot });
+      // A later slot would take the missing one's place on the list.
+      const back = missingRegistration
+        ? await run(name, async () => ({ skipped: "earlierSlot" }))
+        : await run(name, () => restoreSlot(entry));
+      if (!back) missingSlots.push(entry.slot);
+    }
+
+    // A manual save before retry can shift every backed-up group by one.
+    slotFailed = groupOfSlot.size < slots.length;
+    if (groupList && !slotFailed) {
+      for (const slot of PEQ_SLOTS) {
+        if (slots.some((entry) => entry.slot === slot)) continue;
+        const index = findPeqGroupIndex(groupList, map.customCoefBase + slot - 1);
+        if (index !== undefined) firstUnbackedGroup = Math.min(firstUnbackedGroup, index);
       }
     }
   }
-
-  // 2. Restore Pro DSP NVKEYs (AB157x-only: 0xE440 latency, 0xE084 chime volume, 0xE1E0 ANC gain trim).
-  if (snapshot.dsp) {
-    assertConnected();
-    if (targetFamily !== "ab157x") {
-      skipped.push(
-        `Pro DSP NVKEYs (AB157x only; connected device is ${targetFamily})`,
-      );
-    } else {
-      if (snapshot.dsp.a2dpLatency) {
-        assertConnected();
-        const target = snapshot.dsp.a2dpLatency;
-        try {
-          const cur = await readA2dpLatency(race);
-          if (cur.normalMs === target.normalMs && cur.gameMs === target.gameMs) {
-            unchanged.push("A2DP latency");
-          } else {
-            await writeA2dpLatency(race, peer, target);
-            restored.push("A2DP latency");
-          }
-        } catch (e) {
-          assertConnected();
-          failed.push({
-            item: "A2DP latency",
-            error: e instanceof Error ? e.message : String(e),
-          });
-        }
-      }
-
-      if (snapshot.dsp.chimeVolumeLevel !== undefined) {
-        assertConnected();
-        const level = snapshot.dsp.chimeVolumeLevel;
-        try {
-          const cur = await readChimeVolume(race);
-          if (cur.level === level) {
-            unchanged.push("Chime volume");
-          } else {
-            await setChimeVolume(race, peer, level);
-            restored.push("Chime volume");
-          }
-        } catch (e) {
-          assertConnected();
-          failed.push({
-            item: "Chime volume",
-            error: e instanceof Error ? e.message : String(e),
-          });
-        }
-      }
-
-      if (snapshot.dsp.ancRuntimeGain) {
-        assertConnected();
-        const target = snapshot.dsp.ancRuntimeGain;
-        try {
-          const cur = await readAncRuntimeGain(race);
-          if (
-            Math.abs(cur.ancGainDb - target.ancGainDb) < 0.05 &&
-            Math.abs(cur.passthruGainDb - target.passthruGainDb) < 0.05
-          ) {
-            unchanged.push("ANC / Transparency gain trim");
-          } else {
-            await setAncRuntimeGain(race, peer, {
-              ancGainDb: target.ancGainDb,
-              passthruGainDb: target.passthruGainDb,
-              persist: true,
-            });
-            restored.push("ANC / Transparency gain trim");
-          }
-        } catch (e) {
-          assertConnected();
-          failed.push({
-            item: "ANC / Transparency gain trim",
-            error: e instanceof Error ? e.message : String(e),
-          });
-        }
-      }
-    }
+  if (wantsSlots && snapshot.soundsNotRead) {
+    const log = "Custom EQ slots (not all were read for the backup)";
+    await run(named(log, "flash.setting.sounds"), async () => ({ skipped: "notInBackup" }));
   }
 
-  // 3. Restore YFY controls (gated on target device capability flags, diff-only).
-  if (s.popupEnabled !== undefined) {
-    await runSetting("iOS Connect Popup", true, current.popupEnabled !== s.popupEnabled, async () => {
-      const res = await yfy.setPopup(s.popupEnabled!);
-      if (!res.confirmed) throw new Error("Firmware did not confirm popup state.");
-      return res.settings;
-    });
-  }
-  if (s.caseChime !== undefined) {
-    await runSetting("Case Chime", current.caseChimeSupported, current.caseChime !== s.caseChime, () =>
-      yfy.setCaseChime(s.caseChime!),
-    );
-  }
-  if (s.inEarDetection !== undefined) {
-    await runSetting(
-      "In-Ear Detection",
-      current.inEarDetectionSupported,
-      current.inEarDetection !== s.inEarDetection,
-      () => yfy.setInEarDetection(s.inEarDetection!),
-    );
-  }
-  if (s.heySiri !== undefined) {
-    await runSetting("Hey Siri", current.heySiriSupported, current.heySiri !== s.heySiri, () =>
-      yfy.setHeySiri(s.heySiri!),
-    );
-  }
-  if (s.gameMode !== undefined) {
-    await runSetting("Game Mode", current.gameModeSupported, current.gameMode !== s.gameMode, () =>
-      yfy.setGameMode(s.gameMode!),
-    );
-  }
-  if (s.windNoiseReduction !== undefined) {
-    await runSetting(
-      "Wind Noise Reduction",
-      current.windNoiseSupported,
-      current.windNoiseReduction !== s.windNoiseReduction,
-      () => yfy.setWindNoiseReduction(s.windNoiseReduction!),
-    );
-  }
-  if (s.windSensitivity !== undefined) {
-    await runSetting(
-      "Wind Sensitivity",
-      current.windSensitivitySupported,
-      current.windSensitivity !== s.windSensitivity,
-      () => yfy.setWindSensitivity(s.windSensitivity!),
-    );
-  }
-  if (s.conversationAwareness !== undefined) {
-    await runSetting(
-      "Conversation Awareness",
-      current.conversationAwarenessSupported,
-      current.conversationAwareness !== s.conversationAwareness,
-      () => yfy.setConversationAwareness(s.conversationAwareness!),
-      (next) => next.conversationAwareness === s.conversationAwareness,
-    );
-  }
-  if (s.touchWhileWorn !== undefined) {
-    await runSetting(
-      "Touch Only When Worn",
-      current.touchWhileWornSupported,
-      current.touchWhileWorn !== s.touchWhileWorn,
-      () => yfy.setTouchWhileWorn(s.touchWhileWorn!),
-      (next) => next.touchWhileWorn === s.touchWhileWorn,
-    );
-  }
-  if (s.inEarSensitivityL !== undefined) {
-    await runSetting(
-      "Left In-Ear Sensitivity",
-      current.inEarSensitivitySupported,
-      current.inEarSensitivityL !== s.inEarSensitivityL,
-      () => yfy.setInEarSensitivity("L", s.inEarSensitivityL!),
-    );
-  }
-  if (s.inEarSensitivityR !== undefined) {
-    await runSetting(
-      "Right In-Ear Sensitivity",
-      current.inEarSensitivitySupported,
-      current.inEarSensitivityR !== s.inEarSensitivityR,
-      () => yfy.setInEarSensitivity("R", s.inEarSensitivityR!),
-    );
-  }
-  if (s.leftRightAdapt !== undefined) {
-    await runSetting(
-      "Auto-Switch L/R",
-      current.leftRightAdaptSupported,
-      current.leftRightAdapt !== s.leftRightAdapt,
-      () => yfy.setLeftRightAdapt(s.leftRightAdapt!),
-    );
-  }
-  if (s.adaptiveAnc !== undefined) {
-    await runSetting(
-      "Adaptive ANC",
-      current.adaptiveAncSupported,
-      current.adaptiveAnc !== s.adaptiveAnc,
-      () => yfy.setAdaptiveAnc(s.adaptiveAnc!),
-    );
-  }
-  if (s.vividTransparency !== undefined) {
-    await runSetting(
-      "Vivid Transparency",
-      current.vividTransparencySupported,
-      current.vividTransparency !== s.vividTransparency,
-      () => yfy.setVividTransparency(s.vividTransparency!),
-    );
-  }
-  if (s.headTracking !== undefined) {
-    await runSetting(
-      "Spatial Audio",
-      current.headTrackingSupported,
-      current.headTracking !== s.headTracking,
-      () => yfy.setHeadTracking(s.headTracking!),
-    );
-  }
-  if (s.headGestures !== undefined) {
-    await runSetting(
-      "Head Gestures",
-      current.headGesturesSupported,
-      current.headGestures !== s.headGestures,
-      () => yfy.setHeadGestures(s.headGestures!, current!.headGesturesRaw),
-    );
-  }
-  if (s.headGestureAcceptShake !== undefined) {
-    await runSetting(
-      "Head Gesture Motion",
-      current.headGesturesSupported,
-      current.headGestureAcceptShake !== s.headGestureAcceptShake,
-      () =>
-        yfy.setHeadGestureAccept(
-          s.headGestureAcceptShake!,
-          current!.headGesturesRaw,
-        ),
-    );
-  }
-  if (s.pressSensitivityL !== undefined) {
-    await runSetting(
-      "Left Press Sensitivity",
-      current.pressSensitivitySupported,
-      current.pressSensitivityL !== s.pressSensitivityL,
-      () => yfy.setPressSensitivity("L", s.pressSensitivityL!),
-    );
-  }
-  if (s.pressSensitivityR !== undefined) {
-    await runSetting(
-      "Right Press Sensitivity",
-      current.pressSensitivitySupported,
-      current.pressSensitivityR !== s.pressSensitivityR,
-      () => yfy.setPressSensitivity("R", s.pressSensitivityR!),
-    );
-  }
-  if (s.pressSpeed !== undefined || s.holdDuration !== undefined) {
-    const speed = s.pressSpeed ?? current.pressSpeed;
-    const hold = s.holdDuration ?? current.holdDuration;
-    await runSetting(
-      "Press Timing",
-      current.pressTimingSupported,
-      current.pressSpeed !== speed || current.holdDuration !== hold,
-      () => yfy.setPressTiming(speed, hold),
-    );
-  }
-  if (s.endCall !== undefined) {
-    await runSetting("End Call Gesture", current.endCallSupported, current.endCall !== s.endCall, () =>
-      yfy.setEndCall(s.endCall!),
-    );
-  }
-  if (s.doubleTapL !== undefined) {
-    await runSetting("Double-tap Left", true, current.doubleTapL !== s.doubleTapL, () =>
-      yfy.setSetting(YFY_SETTING_ID.DOUBLE_TAP_L, s.doubleTapL!),
-    );
-  }
-  if (s.doubleTapR !== undefined) {
-    await runSetting("Double-tap Right", true, current.doubleTapR !== s.doubleTapR, () =>
-      yfy.setSetting(YFY_SETTING_ID.DOUBLE_TAP_R, s.doubleTapR!),
-    );
-  }
-  if (s.pressL !== undefined) {
-    await runSetting("Press & hold Left", true, current.pressL !== s.pressL, () =>
-      yfy.setSetting(YFY_SETTING_ID.PRESS_SENSOR_L, s.pressL!),
-    );
-  }
-  if (s.pressR !== undefined) {
-    await runSetting("Press & hold Right", true, current.pressR !== s.pressR, () =>
-      yfy.setSetting(YFY_SETTING_ID.PRESS_SENSOR_R, s.pressR!),
-    );
-  }
-  if (s.tripleTapL !== undefined) {
-    await runSetting("Triple-tap Left", true, current.tripleTapL !== s.tripleTapL, () =>
-      yfy.setSetting(YFY_SETTING_ID.TRIPLE_TAP_L, s.tripleTapL!),
-    );
-  }
-  if (s.tripleTapR !== undefined) {
-    await runSetting("Triple-tap Right", true, current.tripleTapR !== s.tripleTapR, () =>
-      yfy.setSetting(YFY_SETTING_ID.TRIPLE_TAP_R, s.tripleTapR!),
-    );
-  }
-  if (s.fiveTapL !== undefined) {
-    await runSetting(
-      "5-tap Left",
-      current.fiveTapSupported,
-      current.fiveTapL !== s.fiveTapL,
-      () => yfy.setSetting(YFY_SETTING_ID.FIVE_TAP_L, s.fiveTapL!),
-    );
-  }
-  if (s.fiveTapR !== undefined) {
-    await runSetting(
-      "5-tap Right",
-      current.fiveTapSupported,
-      current.fiveTapR !== s.fiveTapR,
-      () => yfy.setSetting(YFY_SETTING_ID.FIVE_TAP_R, s.fiveTapR!),
-    );
-  }
-  if (s.ancFilter !== undefined) {
-    await runSetting(
-      "ANC Scene",
-      true,
-      current.ancFilter !== s.ancFilter,
-      () => yfy.setAncFilter(s.ancFilter!),
-      (next) => next.ancFilter === s.ancFilter,
-    );
-  }
-  if (s.ancMode !== undefined) {
-    await runSetting(
-      "Noise Control",
-      true,
-      current.ancMode !== s.ancMode,
-      () => yfy.setAncMode(s.ancMode!),
-      (next) => next.ancMode === s.ancMode,
-    );
-  }
-  if (s.empEnabled !== undefined) {
-    await runSetting(
-      "Multipoint",
-      current.empSwitchSupported,
-      current.empEnabled !== s.empEnabled,
-      () => yfy.setEmpMultipoint(s.empEnabled!),
-    );
-  }
-  if (s.empMode !== undefined) {
-    await runSetting(
-      "Multipoint Mode",
-      current.empModeSupported,
-      current.empMode !== s.empMode,
-      () => yfy.setEmpMode(s.empMode!),
-    );
-  }
-
-  // 4. Restore active EQ preset AFTER custom PEQ slots have been registered.
-  if (s.eqPresetIndex !== undefined) {
-    assertConnected();
-    const refreshedBeforeEq = await yfy.readSettings().catch(() => current);
-    if (refreshedBeforeEq) current = refreshedBeforeEq;
-    const eqIdx = s.eqPresetIndex;
-    // Backups have no source group map. Reject detected reordering on retry,
-    // but allow multiple phases of one group to reference different slots.
-    const groups = [...registeredGroups];
-    const reordered = groups.some((group, i) => i > 0 && group < groups[i - 1]);
-    const unsafeSelection =
-      slotFailed || eqIdx >= firstUnbackedGroup || (registeredGroups.has(eqIdx) && reordered);
-    let inRange = eqIdx === 0;
-    if (!inRange && !unsafeSelection) {
-      inRange = eqIdx < current.eqPresetCount || registeredGroups.has(eqIdx);
-      // A settings-only restore can select a group already on the earbuds.
-      if (!inRange) {
-        const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
-        inRange = count !== null && eqIdx <= count;
-      }
-    }
-    await runSetting(
-      "Active EQ Preset",
-      inRange,
-      current.eqPresetIndex !== eqIdx,
-      async () => {
-        await peq.setGroupIndex(eqIdx).catch(() => false);
-        return yfy.setEqPreset(eqIdx);
-      },
-      (next) => next.eqPresetIndex === eqIdx,
-    );
-  }
-
-  // 5. Optionally restore Bluetooth name (only when non-factory and different).
-  let bluetoothNameRestored: string | null = null;
-  if (
-    options.restoreBluetoothName !== false &&
-    snapshot.device.bluetoothName &&
-    !isFactoryName(snapshot.device.bluetoothName)
-  ) {
-    assertConnected();
-    try {
-      const { peer, records } = await yfy.readNameRecords();
-      const targetName = snapshot.device.bluetoothName;
-      // A single-unit AirPods Max has no partner copy to compare.
-      const alreadySynced =
-        records.length > 0 &&
-        records.every(
-          (r) => r.agent === targetName && (peer === null || r.partner === targetName),
-        );
-      if (alreadySynced) {
-        unchanged.push("Bluetooth Name");
-      } else {
-        await yfy.setBluetoothName(targetName);
-        bluetoothNameRestored = targetName;
-        restored.push("Bluetooth Name");
-      }
-    } catch (e) {
-      assertConnected();
-      failed.push({
-        item: "Bluetooth Name",
-        error: e instanceof Error ? e.message : String(e),
+  // 2. The expert sound settings, which only the AB157x chips store this way.
+  const { dsp } = snapshot;
+  if (dsp && targetFamily !== "ab157x") {
+    const log = `Pro DSP NVKEYs (AB157x only; connected device is ${targetFamily})`;
+    await run(named(log, "flash.setting.expert"), async () => ({ skipped: "otherChip" }));
+  } else if (dsp) {
+    /** These writers read both earbuds back themselves, and throw when a value did not stay. */
+    const written = ({ partnerSynced }: { partnerSynced?: boolean }): Outcome =>
+      partnerSynced || yfy.isSingleUnitHeadset ? "restored" : { failed: "oneEarbud" };
+    const { a2dpLatency, chimeVolumeLevel, ancRuntimeGain } = dsp;
+    if (a2dpLatency) {
+      await run(named("A2DP latency", "flash.setting.latency"), async () => {
+        const now = await readA2dpLatency(race);
+        return now.normalMs === a2dpLatency.normalMs && now.gameMs === a2dpLatency.gameMs
+          ? "unchanged"
+          : written(await writeA2dpLatency(race, peer, a2dpLatency));
       });
     }
+    if (chimeVolumeLevel !== undefined) {
+      await run(named("Chime volume", "flash.setting.chimeVolume"), async () =>
+        (await readChimeVolume(race)).level === chimeVolumeLevel
+          ? "unchanged"
+          : written(await setChimeVolume(race, peer, chimeVolumeLevel)),
+      );
+    }
+    if (ancRuntimeGain) {
+      await run(named("ANC / Transparency gain trim", "flash.setting.ancGain"), async () => {
+        // No record: nothing has trimmed the gain on this firmware.
+        const now = (await readAncRuntimeGain(race)) ?? { ancGainDb: 0, passthruGainDb: 0 };
+        return Math.abs(now.ancGainDb - ancRuntimeGain.ancGainDb) < 0.05 &&
+          Math.abs(now.passthruGainDb - ancRuntimeGain.passthruGainDb) < 0.05
+          ? "unchanged"
+          : written(await setAncRuntimeGain(race, peer, { ...ancRuntimeGain, persist: true }));
+      });
+    }
+  }
+
+  // 3. The controls.
+  for (const control of controlsOf(snapshot.settings, current, yfy)) {
+    await run(named(control.label, `flash.setting.${control.name}`), async () => {
+      if (!control.offered(current)) return { skipped: "notOffered" };
+      if (control.matches(current)) return "unchanged";
+      current = await control.write(current);
+      return control.matches(current) ? "restored" : { failed: "notKept" };
+    });
+  }
+
+  // 4. The sound that was on.
+  const savedIndex = snapshot.settings.eqPresetIndex;
+  /** A sound of the maker, or a backup without `activeSlot`: the number is all there is. */
+  const sameNumber = async (index: number): Promise<number | null> => {
+    if (index === 0) return 0;
+    const group = presetIndexToGroup(index);
+    // Backups have no source group map. Reject detected reordering on retry,
+    // but allow multiple phases of one group to reference different slots.
+    const groups = [...new Set(groupOfSlot.values())];
+    const reordered = groups.some((g, i) => i > 0 && g < groups[i - 1]);
+    if (slotFailed || group >= firstUnbackedGroup || (groups.includes(group) && reordered)) return null;
+    if (index < current.eqPresetCount || groups.includes(group)) return index;
+    // A settings-only restore can select a group already on the earbuds.
+    const count = await readPeqGroupCount(race, getPeqNvkeyMap(targetFamily));
+    return count !== null && index < count ? index : null;
+  };
+  if (savedIndex !== undefined) {
+    await run(named("Active EQ Preset", "flash.setting.activeSound"), async () => {
+      current = (await yfy.readSettings().catch(() => null)) ?? current;
+      let index: number | null;
+      if (snapshot.activeSlot) {
+        const group = groupOfSlot.get(snapshot.activeSlot);
+        index = group === undefined ? null : groupToPresetIndex(group);
+      } else index = await sameNumber(savedIndex);
+      if (index === null) return { skipped: "soundGone" };
+      if (current.eqPresetIndex === index) return "unchanged";
+      await peq.setGroupIndex(presetIndexToGroup(index)).catch(() => false);
+      current = await yfy.setEqPreset(index);
+      return current.eqPresetIndex === index ? "restored" : { failed: "notKept" };
+    });
+  }
+
+  // 5. The Bluetooth name. `setBluetoothName` reads both earbuds back, and throws otherwise.
+  const savedName = snapshot.device.bluetoothName;
+  let bluetoothNameRestored: string | null = null;
+  if (options.restoreBluetoothName !== false && savedName && !isFactoryName(savedName)) {
+    await run(named("Bluetooth Name", "flash.setting.bluetoothName"), async () => {
+      const { peer: partner, records } = await yfy.readNameRecords();
+      // A single-unit AirPods Max has no partner copy to compare.
+      const same = records.every((r) => r.agent === savedName && (!partner || r.partner === savedName));
+      if (records.length > 0 && same) return "unchanged";
+      await yfy.setBluetoothName(savedName);
+      bluetoothNameRestored = savedName;
+      return "restored";
+    });
   }
 
   assertConnected();
-  const finalSettings = (await yfy.readSettings().catch(() => current)) ?? current;
+  const settings = (await yfy.readSettings().catch(() => null)) ?? current;
+  const logOf = (outcome: RestoreItem["outcome"]) =>
+    items.filter((item) => item.outcome === outcome).map((item) => item.message);
   return {
-    settings: finalSettings,
+    settings,
     bluetoothNameRestored,
-    restored,
-    unchanged,
-    skipped,
-    failed,
+    items,
+    missingSlots,
+    restored: logOf("restored"),
+    unchanged: logOf("unchanged"),
+    skipped: logOf("skipped"),
+    failed: items
+      .filter((item) => item.outcome === "failed")
+      .map((item) => ({ item: item.message, error: item.why?.message ?? "" })),
   };
 }

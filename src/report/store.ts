@@ -11,18 +11,27 @@ export interface ReportOpenRequest {
   source: string;
   /** Pre-selected problem type when the entry point already knows it. */
   category?: ReportCategory;
-  /** The error on screen at that moment; sent (masked) with the report. */
+  /**
+   * The error on screen at that moment; sent (masked) with the report. For `follow-up`, the ID of
+   * the report this one adds to.
+   */
   message?: string;
+  /** First words for the report, for a button that knows what it is about. Can be changed. */
+  description?: string;
+  /** Gets the ID once the report has arrived, for a page that asked for it. */
+  onSent?: (id: string) => void;
 }
 
 export interface ReportUiState {
   open: boolean;
+  /** The form, or only the list of what was sent from this browser. */
+  view: "form" | "mine";
   request: ReportOpenRequest | null;
   /** Bumps on every open so the form can take a fresh diagnostics snapshot. */
   nonce: number;
 }
 
-let state: ReportUiState = { open: false, request: null, nonce: 0 };
+let state: ReportUiState = { open: false, view: "form", request: null, nonce: 0 };
 const listeners = new Set<() => void>();
 
 function set(next: ReportUiState): void {
@@ -31,7 +40,12 @@ function set(next: ReportUiState): void {
 }
 
 export function openReport(request: ReportOpenRequest = { source: "unknown" }): void {
-  set({ open: true, request, nonce: state.nonce + 1 });
+  set({ open: true, view: "form", request, nonce: state.nonce + 1 });
+}
+
+/** "Your reports", for a page that knows its owner has sent one. */
+export function openYourReports(): void {
+  set({ open: true, view: "mine", request: null, nonce: state.nonce + 1 });
 }
 
 export function closeReport(): void {

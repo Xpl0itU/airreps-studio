@@ -32,7 +32,7 @@ import {
   type ByteTransport,
   type PeerDestination,
 } from "./race";
-import { crc8Airoha } from "./fota";
+import { crc8Airoha } from "./race";
 import {
   BOOT_REGION_FILE_NAME,
   buildDualCupDumpFilename,
@@ -1002,7 +1002,10 @@ describe("2 MiB AB1562F presets, custom dump range, and partial dump recovery", 
       pages: 1,
       endAddr: 0x1a6100,
     });
-    expect(parseCustomDumpRange("0x1A6001", "0x100").ok).toBe(false);
+    expect(parseCustomDumpRange("0x1A6001", "0x100")).toMatchObject({
+      ok: false,
+      text: { key: "flash.read.range.startStep" },
+    });
     expect(parseCustomDumpRange("0x1A6000", "0x123").ok).toBe(false);
     expect(parseCustomDumpRange("0x1A6000", "0").ok).toBe(false);
     expect(parseCustomDumpRange("not-hex", "0x100").ok).toBe(false);
@@ -1030,6 +1033,7 @@ describe("2 MiB AB1562F presets, custom dump range, and partial dump recovery", 
     expect(caught).toBeInstanceOf(FlashDumpError);
     const err = caught as FlashDumpError;
     expect(err.message).toContain("reached end of 2 MB flash");
+    expect(err.text).toEqual({ key: "flash.read.end", params: { size: "2 MB" } });
     expect(err.cancelled).toBe(false);
     expect(err.pagesRead).toBe(2);
     expect(err.pagesTotal).toBe(3);
@@ -1062,6 +1066,7 @@ describe("2 MiB AB1562F presets, custom dump range, and partial dump recovery", 
     expect(caught).toBeInstanceOf(FlashDumpError);
     const err = caught as FlashDumpError;
     expect(err.cancelled).toBe(true);
+    expect(err.text?.key).toBe("flash.read.cancelled");
     expect(err.pagesRead).toBe(1);
     expect(err.partialBytes?.length).toBe(256);
     expect(err.partialBytes?.[0]).toBe(0x5a);

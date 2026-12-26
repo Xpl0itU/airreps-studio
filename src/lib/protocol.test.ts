@@ -14,19 +14,20 @@ import {
   parseFotaVersion1562Payload,
   parseNullStrings,
   toHex,
+  crc8Airoha,
 } from "./race";
 import { resolveModel } from "../util";
 import {
   AIROHA_GATT_RX_UUID,
   AIROHA_GATT_SERVICE_UUID,
   AIROHA_GATT_TX_UUID,
-  DemoTransport,
   HUILIAN_GATT_RX_UUID,
   HUILIAN_GATT_SERVICE_UUID,
   HUILIAN_GATT_TX_UUID,
   WebBluetoothRaceTransport,
   formatWebSerialOpenError,
 } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 import {
   YFY_SETTING_ID,
   YfyDevice,
@@ -37,36 +38,33 @@ import {
 } from "./yfy";
 import {
   CURATED_PRESETS,
-  buildRealtimePeqFrame,
+  buildRealtimeCoefFrame,
+  buildSavePeqCoefPayload,
   computeFrequencyResponse,
   createDefaultBands,
-  decodeEqShareCode,
   designBiquad,
-  encodeEqShareCode,
   packAirohaCoefShorts,
 } from "./peq";
 import {
   checkFotaProjectMatch,
   isRofsOnlyFotaPackage,
-  crc8Airoha,
-  extractProjectCode,
   flashSingle1562Fota,
   flashSingleFota,
   flashTwsFota,
-  getFlyccFotaUrls,
   isCatalogEntryCompatible,
   parseFlyccFotaManifest,
   parseFotaPackage,
+  updateWipesSounds,
 } from "./fota";
 import {
   HuilianClient,
-  HuilianDemoTransport,
   crc16Ccitt,
   crc8Maxim,
   huilianLfsrEncrypt,
-} from "./huilian";
-import {
   normalizeHuilianProductMode,
+} from "./huilian";
+import { HuilianDemoTransport } from "./demo/huilian";
+import {
   parseHuilianUpPackage,
 } from "./huilianFota";
 import {
@@ -261,6 +259,14 @@ describe("865.10 YFY handler shapes (decoded from the S865 firmware)", () => {
     expect(parseYfyStatusEvent(fromHex("0d 09 01"))).toEqual({ empEnabled: true });
     // Which device is connected, for the log only (ULTRA v1.8T2 for S705, v1.8T3 for S865).
     expect(parseYfyStatusEvent(fromHex("0d 40 01 4c 00 10 70 0c 02 7a 01 01"))).toBeNull();
+    // The same line with 04: disconnected because a fourth device came (v1.8T5 for S705, v1.8T6 for S865).
+    expect(parseYfyStatusEvent(fromHex("0d 40 01 4c 00 11 75 00 00 68 00 04"))).toBeNull();
+    // Gravity and the strongest head movement, for the log only (v1.8T4 for S705, v1.8T5 for S865).
+    expect(
+      parseYfyStatusEvent(fromHex("0d 41 01 ff d7 00 00 00 bc 02 c6 02 b1 01 fc 00 fd fe 00 00 00 00 00 00 00")),
+    ).toBeNull();
+    // How a waiting sound ended, for the log only (v1.8T6 for S705, v1.8T7 for S865).
+    expect(parseYfyStatusEvent(fromHex("0d 42 01 02 1a 04 5d 01 2b 01 00 01 3c 02"))).toBeNull();
     expect(parseYfyStatusEvent(fromHex("0d 08 03"))).toEqual({ ancMode: "transparency" });
   });
 });
@@ -277,16 +283,9 @@ describe("10-band Parametric EQ (PEQ)", () => {
     const packed = packAirohaCoefShorts(bands, 44100);
     expect(packed.length).toBe((10 * 10 + 3) * 2);
 
-    const frame = buildRealtimePeqFrame(bands);
+    const frame = buildRealtimeCoefFrame(buildSavePeqCoefPayload(bands));
     expect(frame[0]).toBe(0x05);
     expect(frame[4] | (frame[5] << 8)).toBe(RACE_CMD.DSP_REALTIME_PEQ);
-
-    const code = encodeEqShareCode(bands, "Deep Bass");
-    expect(code.startsWith("AIRREPS-EQ1:")).toBe(true);
-    const decoded = decodeEqShareCode(code);
-    expect(decoded.name).toBe("Deep Bass");
-    expect(decoded.bands).toHaveLength(10);
-    expect(decoded.bands[0].gain).toBeCloseTo(5.5, 1);
   });
 });
 
@@ -436,12 +435,12 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       const messages: string[] = [];
       const run = flashTwsFota(race, pkg, 88, 84, {
         ...S865_FLASH,
-        onProgress: (p) => messages.push(p.message),
+        onProgress: (p) => messages.push(lineOf(p)),
       });
       await vi.advanceTimersByTimeAsync(10_000);
       const { pkg: parsed } = await run;
       expect(parsed.isAB1571Compatible).toBe(true);
-      expect(messages.some((m) => /busy.*retrying 2\//.test(m))).toBe(true);
+      expect(messages.some((m) => /^flash\.busy\.\w+ .*2 of 4/.test(m))).toBe(true);
       expect(transport.eraseBusyReplies).toBe(0);
       await race.close();
     } finally {
@@ -514,10 +513,10 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const messages: string[] = [];
     const { pkg: parsed } = await flashTwsFota(race, pkg, 88, 84, {
       ...S865_FLASH,
-      onProgress: (p) => messages.push(p.message),
+      onProgress: (p) => messages.push(lineOf(p)),
     });
     expect(parsed.isAB1571Compatible).toBe(true);
-    expect(messages.some((m) => /^Pass 2: /.test(m))).toBe(true);
+    expect(messages.some((m) => /\(pass 2/.test(m))).toBe(true);
     // 2 sectors erased up front + sector 0x4a1000 erased again on the agent only
     // (the partner is still blank there; it is written later through the relay).
     expect(erases.length).toBe(3);
@@ -555,7 +554,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const messages: string[] = [];
     await flashTwsFota(race, pkg, 88, 84, {
       ...S865_FLASH,
-      onProgress: (p) => messages.push(p.message),
+      onProgress: (p) => messages.push(lineOf(p)),
     });
     // Pass 1 erases both sectors on both buds regardless of what the bitmap claims.
     expect(erases.length).toBe(2);
@@ -564,7 +563,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     expect(erases[1].slice(20, 28)).toBe("00100000"); // partner side erased too
     expect(transport.flash[0].get(0x4a1000)![0]).toBe(0x42);
     expect(transport.flash[1].get(0x4a1000)![0]).toBe(0x42);
-    expect(messages.some((m) => /^Pass 2/.test(m))).toBe(false);
+    expect(messages.some((m) => /pass 2/.test(m))).toBe(false);
     await race.close();
   });
 
@@ -652,8 +651,21 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         expectedDeviceVersion: "V310.1.705.59",
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/S865.*S705|Wrong model/i);
+    ).rejects.toEqual(saying("flash.model.wrong"));
     await race.close();
+  });
+
+  it("never takes small earbuds for an AirPods Max with the same number", () => {
+    // Both numbers are real: the maker has an S230 and an H230 project.
+    expect(extractProjectCode("130.6.230.10")).toBe("S230");
+    expect(extractProjectCode("152.6.230.5")).toBe("H230");
+    expect(extractProjectCode("152.6.20.126")).toBe("H20");
+    expect(extractProjectCode("152.6.22.131")).toBe("H22");
+    expect(extractProjectCode("31.6.25.13")).toBe("H25");
+    expect(extractProjectCode("130.6.25.10")).toBe("S25");
+    const wrong = checkFotaProjectMatch("130.6.230.10", "152.6.230.5");
+    expect(wrong.ok).toBe(false);
+    expect(updateWipesSounds(wrong.deviceProject)).toBe(true);
   });
 
   it("computes FlyCC's bit-reversed page CRC-8 (com.airoha.libutils.CRC8)", () => {
@@ -687,13 +699,11 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     vi.spyOn(race, "getPeerDestination").mockResolvedValue(null);
     await expect(
       flashTwsFota(race, pkg, 80, 80, { ...S865_FLASH, onProgress: () => {} }),
-    ).rejects.toThrow(
-      /Both buds must be connected\. Take both out of the case and wait until Studio shows both batteries\. Nothing was written\./,
-    );
+    ).rejects.toEqual(saying("flash.needBoth"));
     // A bud that reports no battery is refused before the partner is even asked for.
     await expect(
       flashTwsFota(race, pkg, 80, null, { ...S865_FLASH, onProgress: () => {} }),
-    ).rejects.toThrow(/Battery level could not be read.*Partner: unknown.*Nothing was written/i);
+    ).rejects.toEqual(saying("flash.batteryUnknown.both", "Partner: unknown"));
     // Nothing reached the earbuds: no partition query, no erase, no write.
     expect(write).not.toHaveBeenCalled();
     await race.close();
@@ -716,18 +726,18 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const write = vi.spyOn(transport, "write");
     await expect(
       flashTwsFota(race, pkg, 15, 80, { ...S865_FLASH, onProgress: () => {} }),
-    ).rejects.toThrow(/Battery too low/i);
+    ).rejects.toEqual(saying("flash.batteryLow.both", "Agent: 15%"));
     // A level that could not be read is unknown, not a pass.
     await expect(
       flashTwsFota(race, pkg, 80, null, { ...S865_FLASH, onProgress: () => {} }),
-    ).rejects.toThrow(/Battery level could not be read.*Partner: unknown/i);
+    ).rejects.toEqual(saying("flash.batteryUnknown.both", "Partner: unknown"));
     await expect(
       flashSingleFota(race, pkg, null, {
         ...S865_FLASH,
         allowNonAB1571: true,
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/Battery level could not be read.*Headset: unknown/i);
+    ).rejects.toEqual(saying("flash.batteryUnknown.headset", "Headset: unknown"));
     expect(write).not.toHaveBeenCalled();
     await race.close();
   });
@@ -738,7 +748,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const unknown = checkFotaProjectMatch(null, "V310.1.865.10.ULTRA");
     expect(unknown.ok).toBe(false);
     expect(unknown.recoveryToken).toBe("S865");
-    expect(unknown.reason).toMatch(/did not report their model/i);
+    expect(unknown.text?.key).toBe("flash.model.deviceUnknown");
     expect(checkFotaProjectMatch("", "V310.1.705.59").ok).toBe(false);
     // Nothing to compare at all: no override is offered.
     const blind = checkFotaProjectMatch(null, null);
@@ -801,20 +811,20 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     // Every flasher refuses before sending a byte.
     await expect(
       flashTwsFota(race, pkg, 88, 84, { onProgress }),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     await expect(
       flashTwsFota(race, pkg, 88, 84, {
         expectedDeviceVersion: null,
         recoveryProjectConfirmation: "S705",
         onProgress,
       }),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     await expect(
       flashSingleFota(race, pkg, 90, { allowNonAB1571: true, onProgress }),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     await expect(
       flashSingle1562Fota(race, pkg, 90, { onProgress }),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     await expect(
       flashYfy1562TwsFota(
         race,
@@ -827,7 +837,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         ],
         { onProgress },
       ),
-    ).rejects.toThrow(/did not report their model/i);
+    ).rejects.toEqual(saying("flash.model.deviceUnknown"));
     // The two-bud AB156x entry point also refuses an unread battery level.
     await expect(
       flashYfy1562TwsFota(
@@ -841,7 +851,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         ],
         { expectedDeviceVersion: "V310.1.865.8", onProgress },
       ),
-    ).rejects.toThrow(/Battery level could not be read.*Partner: unknown/i);
+    ).rejects.toEqual(saying("flash.batteryUnknown.both", "Partner: unknown"));
     expect(write).not.toHaveBeenCalled();
 
     // Recovery: typing the package's own model code lets the flash through.
@@ -902,6 +912,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
       }
     }
 
+    // The copy on the second earbud reads back as the file, so it is the earbud that says no.
     const transport = new FailingPartnerIntegrityTransport("865.10");
     const race = new RaceClient(transport);
     await expect(
@@ -909,7 +920,7 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
         expectedDeviceVersion: "V310.1.865.10",
         onProgress: () => {},
       }),
-    ).rejects.toThrow(/second bud rejected its staged firmware \(status 0x1\)/i);
+    ).rejects.toEqual(saying("flash.buildRefused", "status 0x1"));
     await race.close();
   });
 
@@ -921,22 +932,22 @@ describe("Airoha AB157x FOTA parser & flasher", () => {
     const write = vi.spyOn(transport, "write");
     const options = { onProgress: () => {}, expectedDeviceVersion: "V310.6.25.13", allowNonAB1571: true };
     for (const single of [flashSingle1562Fota, flashSingleFota]) {
-      await expect(single(race, left, 90, options)).rejects.toThrow(/H25 requires/);
+      await expect(single(race, left, 90, options)).rejects.toEqual(saying("flash.file.needsPair"));
     }
-    await expect(flashTwsFota(race, left, 90, 90, options)).rejects.toThrow(/H25 requires/);
+    await expect(flashTwsFota(race, left, 90, 90, options)).rejects.toEqual(saying("flash.file.needsPair"));
     await expect(flashYfy1562TwsFota(race, left, new Uint8Array(left), { type: AWS_PEER_TYPE, id: 6 },
-      [{ label: "Headset", value: 90 }], options)).rejects.toThrow(/distinct left and right/);
+      [{ label: "Headset", value: 90 }], options)).rejects.toEqual(saying("flash.file.notAPair"));
     expect(write).not.toHaveBeenCalled();
     await race.close();
 
     const a = await parseFotaPackage(left), b = await parseFotaPackage(right);
     expect(() => requireCupPair(a, b)).not.toThrow();
     expect(() => requireCupPair(b, a)).not.toThrow();
-    expect(() => requireCupPair(a, { ...b, version: a.version })).toThrow(/same build/);
-    expect(() => requireCupPair(a, { ...b, version: "V310.6.25.14.ULTRA_R" })).toThrow(/same build/);
+    expect(() => requireCupPair(a, { ...b, version: a.version })).toThrow(/same version/);
+    expect(() => requireCupPair(a, { ...b, version: "V310.6.25.14.ULTRA_R" })).toThrow(/same version/);
     const stock = { version: "version_string", computedSha256: a.computedSha256 };
-    expect(() => requireCupPair(stock, b)).toThrow(/same build/);
-    expect(() => requireCupPair(stock, { ...stock })).toThrow(/distinct/);
+    expect(() => requireCupPair(stock, b)).toThrow(/same version/);
+    expect(() => requireCupPair(stock, { ...stock })).toThrow(/same version/);
     expect(() => requireCupPair(stock, { ...stock, computedSha256: b.computedSha256 })).not.toThrow();
   });
 
@@ -1117,7 +1128,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       expect(res.cm4Sha256).toBe(res.matchedEntry?.activePartitions?.cm4.sha256);
       expect(res.rofsSha256).toBe(res.matchedEntry?.activePartitions?.rofs.sha256);
       expect(res.partnerMatchesAgent).toBe(true);
-      expect(res.detail).toMatch(/both earbuds match/i);
+      expect(res.partner?.text.key).toBe("flash.installed.bothMatch");
       await race.close();
     }
   });
@@ -1164,19 +1175,21 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     await v150Race.close();
 
     // The current v1.8.0 test build is recognized too: neither outdated nor unknown, and never recommended.
-    const test3 = new DemoTransport("865.10-ultra");
-    test3.setActiveFirmwareEntry(0, "s865-865.10-ultra-v180t3-tester");
-    test3.setActiveFirmwareEntry(1, "s865-865.10-ultra-v180t3-tester");
-    const test3Race = new RaceClient(test3);
-    const test3Res = await verifyInstalledFirmware(test3Race, {
-      firmwareVersion: "V310.1.865.10.ULTRA.v1.8T3",
+    const test6 = new DemoTransport("865.10-ultra");
+    test6.setActiveFirmwareEntry(0, "s865-865.10-ultra-v180t6-tester");
+    test6.setActiveFirmwareEntry(1, "s865-865.10-ultra-v180t6-tester");
+    const test6Race = new RaceClient(test6);
+    const test6Res = await verifyInstalledFirmware(test6Race, {
+      firmwareVersion: "V310.1.865.10.ULTRA.v1.8T6",
     });
-    expect(test3Res.status).toBe("tester-build");
-    expect(test3Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180t3-tester");
-    expect(test3Res.latestRecommended?.id).toBe("s865-865.10-ultra");
-    expect(test3Res.partnerMatchesAgent).toBe(true);
-    expect(test3Res.detail).toMatch(/^Verified test build .*To go back, flash V310\.1\.865\.10\.ULTRA\.v1\.7\.0 .*Both earbuds match\.$/);
-    await test3Race.close();
+    expect(test6Res.status).toBe("tester-build");
+    expect(test6Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180t6-tester");
+    expect(test6Res.latestRecommended?.id).toBe("s865-865.10-ultra");
+    expect(test6Res.partnerMatchesAgent).toBe(true);
+    expect(test6Res.text.key).toBe("flash.installed.testerBack");
+    expect(test6Res.text.params?.latest).toMatch(/^V310\.1\.865\.10\.ULTRA\.v1\.7\.0 /);
+    expect(test6Res.partner?.text.key).toBe("flash.installed.bothMatch");
+    await test6Race.close();
 
     // Test 1 is no longer listed. Earbuds that run it are told about the newer one.
     const test1 = new DemoTransport("865.10-ultra");
@@ -1188,7 +1201,8 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     });
     expect(test1Res.status).toBe("tester-build");
     expect(test1Res.matchedEntry?.id).toBe("s865-865.10-ultra-v180-tester");
-    expect(test1Res.detail).toMatch(/A newer test build is in the catalog: V310\.1\.865\.10\.ULTRA\.v1\.8T3 /);
+    expect(test1Res.text.key).toBe("flash.installed.testerNewerBack");
+    expect(test1Res.text.params?.newer).toMatch(/^V310\.1\.865\.10\.ULTRA\.v1\.8T6 /);
     await test1Race.close();
 
     // The S705 test builds are recognized as well.
@@ -1196,6 +1210,9 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v17t1-tester", "V310.1.705.59.ULTRA.v1.7T1"],
       ["s705-705.59-ultra-v180t1-tester", "V310.1.705.59.ULTRA.v1.8T1"],
       ["s705-705.59-ultra-v180t2-tester", "V310.1.705.59.ULTRA.v1.8T2"],
+      ["s705-705.59-ultra-v180t4-tester", "V310.1.705.59.ULTRA.v1.8T4"],
+      ["s705-705.59-ultra-v180t5-tester", "V310.1.705.59.ULTRA.v1.8T5"],
+      ["s705-705.59-ultra-v180t6-tester", "V310.1.705.59.ULTRA.v1.8T6"],
     ] as const) {
       const s705 = new DemoTransport("705.59-ultra");
       s705.setActiveFirmwareEntry(0, id);
@@ -1281,7 +1298,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     const customRace = new RaceClient(custom);
     const customRes = await verifyInstalledFirmware(customRace);
     expect(customRes.status).toBe("unrecognized");
-    expect(customRes.detail).toMatch(/ROFS/i);
+    expect(customRes.text.key).toBe("flash.installed.otherChimes");
     await customRace.close();
   });
 
@@ -1297,11 +1314,12 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(mismatch.status).toBe("latest");
     expect(mismatch.matchedEntry?.id).toBe("s865-865.10-ultra");
     expect(mismatch.partnerMatchesAgent).toBe(false);
-    expect(mismatch.detail).toMatch(/partner bud/i);
+    expect(mismatch.partner?.text.key).toBe("flash.installed.differ");
 
     // Explicitly skipping partner check returns partnerMatchesAgent = null.
     const skipped = await dev.verifyInstalledFirmware({ checkPartner: false });
     expect(skipped.partnerMatchesAgent).toBeNull();
+    expect(skipped.partner?.text.key).toBe("flash.installed.oneChecked");
 
     // Single bud (no AWS peer) returns partnerMatchesAgent = null.
     transport.peerConnected = false;
@@ -1438,7 +1456,10 @@ describe("Browser read-only firmware dumper", () => {
 });
 
 // Keep RACE_TYPE_RESPONSE referenced
-import { HrClient, HrDemoTransport } from "./hr";
+import { HrClient } from "./hr";
+import { HrDemoTransport } from "./demo/hr";
+import { lineOf, saying } from "./testing/flashLines";
+import { extractProjectCode, getFlyccFotaUrls } from "./airohaProject";
 
 describe("HR (BullSuper) AT-over-SPP protocol & serial writes", () => {
   it("completes AT+CB handshake, reads L/R/Case battery, and writes Case/Left/Right serials", async () => {

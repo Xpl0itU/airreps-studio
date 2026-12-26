@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { buildRaceFrame, buildReadNvkeyFrame, buildWriteNvkeyFrame, RACE_CMD, RACE_TYPE_RESPONSE, toHex } from "../lib/race";
+import { logRun } from "../firmware/runLog";
+import type { FlashRun } from "../firmware/run";
 import type { Session } from "../session";
 import {
   collectDiagnostics,
   isGenericDeviceName,
   parseUserAgent,
   reportOsLabel,
-  sessionIdentifiers,
   toJsonSnapshot,
   type DiagnosticsInput,
 } from "./diagnostics";
+import { sessionIdentifiers } from "./identifiers";
 import { REPORT_LIMITS, REPORT_SCHEMA, validateReportPayload } from "./schema";
-import { SessionLog } from "./sessionLog";
+import { reportLog, SessionLog } from "./sessionLog";
 
 const NOW = 1_800_000_000_000;
 const ascii = (s: string) => new TextEncoder().encode(s);
@@ -90,6 +92,7 @@ function huilianSession(): Session {
       supportsAdaptive: true,
       supportsSpatial: true,
       supportsEq: true,
+      supportsHearing: true,
     },
     settings: { popupEnabled: true, noiseMode: "anc", audioPreset: 1 },
   } as unknown as Session;
@@ -150,6 +153,7 @@ function input(overrides: Partial<DiagnosticsInput> = {}): DiagnosticsInput {
     session: null,
     connecting: null,
     connectError: null,
+    connectFailure: null,
     lastChipset: null,
     bridgeDetected: null,
     fotaLock: false,
@@ -219,9 +223,35 @@ describe("collectDiagnostics with zero device data", () => {
     expect(diagnostics.redaction.masked).toBe(3);
     expectNoIdentifiers(diagnostics);
   });
+
+  it("names how the last attempt ended, and nothing the device said", () => {
+    const failure = (connectFailure: DiagnosticsInput["connectFailure"]) =>
+      collectDiagnostics(input({ connectFailure })).diagnostics.connection.failure;
+    expect(failure(null)).toBeNull();
+    // A closed list leaves no error text, so this is the only trace of it.
+    expect(failure({ transport: "webbluetooth", reason: "picker-dismissed", detail: "", bleScan: "filtered" })).toEqual({
+      transport: "webbluetooth",
+      reason: "picker-dismissed",
+      list: "filtered",
+    });
+    expect(
+      failure({ transport: "webserial", reason: "handshake", detail: `No answer from ${ADDRESS}`, serialEntry: "spp", serialTbOnly: true }),
+    ).toEqual({ transport: "webserial", reason: "handshake", list: "tigerbuilder", entry: "spp" });
+  });
 });
 
 describe("collectDiagnostics with a connected device", () => {
+  it("says whether Apple mode is off only when that was read", () => {
+    const flags = (appleModeOff?: boolean) => {
+      const session = yfySession();
+      Object.assign(session.info, { appleModeOff });
+      return collectDiagnostics(input({ session })).diagnostics.device?.flags;
+    };
+    expect(flags(true)).toMatchObject({ appleModeOff: true });
+    expect(flags(false)).toMatchObject({ appleModeOff: false });
+    expect(flags()).not.toHaveProperty("appleModeOff");
+  });
+
   it.each([false, true])("reports Smart only when the device reports its mode (%s)", (supported) => {
     const session = yfySession();
     Object.assign(session.settings, {
@@ -536,6 +566,46 @@ describe("collectDiagnostics log and redaction", () => {
     };
     expect(validateReportPayload(payload).ok).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(payload)).length).toBeLessThan(REPORT_LIMITS.jsonMaxBytes);
+  });
+});
+
+describe("collectDiagnostics: a name of one or two characters", () => {
+  // Learned from the frame that writes it, and from what the earbuds report.
+  it.each(["李娜", "Bo", "娜"])("%s is masked in the warning that quotes it", (name) => {
+    for (const session of [null, yfySession({ info: { ...yfySession().info, bluetoothName: name } })]) {
+      const log = new SessionLog();
+      if (!session) log.packet({ ts: NOW, dir: "tx", cmd: 0, hex: hexOf(`AT+CA=${name}\r\n`), proto: "hr" });
+      log.event("toast.warning", `No answer yet: Connect again to see if “${name}” was saved.`, NOW);
+      const { diagnostics } = collectDiagnostics(input({ log, session }));
+      expect(diagnostics.log.at(-1)?.text).toBe(
+        `No answer yet: Connect again to see if “[custom name, ${name.length} chars]” was saved.`,
+      );
+      expect(JSON.stringify(diagnostics)).not.toContain(name);
+    }
+  });
+});
+
+describe("collectDiagnostics: which file an update wrote", () => {
+  it("tells by its fingerprint, which is no identifier", () => {
+    const run = (id: number, entryId: string | null, sha256: string) =>
+      ({
+        id,
+        family: "yfy",
+        phase: "writing",
+        build: { entryId, sha256, name: "Maria's build.bin" },
+        device: { versionBefore: "1.8" },
+        link: { kind: "webserial" },
+      }) as unknown as FlashRun;
+    reportLog.clear();
+    logRun(null, run(1, null, `dbd16c03db6e4a71${"5".repeat(48)}`));
+    logRun(null, run(2, "s865-ultra", `9aabbccddee4f012${"5".repeat(48)}`));
+    const { diagnostics } = collectDiagnostics(input({ log: reportLog, now: Date.now() }));
+    reportLog.clear();
+    expect(diagnostics.log.map((e) => e.text)).toEqual([
+      "yfy via webserial, a file of one's own (dbd16c03db6e4a71), from 1.8",
+      "yfy via webserial, s865-ultra (9aabbccddee4f012), from 1.8",
+    ]);
+    expect(diagnostics.redaction.masked).toBe(0);
   });
 });
 

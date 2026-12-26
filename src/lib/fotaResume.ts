@@ -19,6 +19,7 @@
  */
 
 import { dumpFlashRegion } from "./dumper";
+import { FlashError } from "./flashText";
 import type { FotaProgress } from "./fota";
 import { flashOffset } from "./maxLayout";
 import { type PeerDestination, type RaceClient, toHex } from "./race";
@@ -144,15 +145,16 @@ export interface StagedReadOptions {
   peer?: () => PeerDestination;
   /** Look up the other earbud's address again after a failed relayed read. */
   refreshPeer?: () => Promise<unknown>;
-  /** Error to throw when the link is gone, so a drop is not mistaken for "nothing staged". */
-  linkDroppedMessage: string;
 }
 
 /** Tries per page: fewer until the unit has answered once, as some firmware can't read back. */
 const READ_TRIES_FIRST = 2;
 const READ_TRIES = 3;
 
-/** Reads one staging page with the read-only 0x0403 command; `null` when it can't be read. */
+/**
+ * Reads one staging page with the read-only 0x0403 command; `null` when it can't be read. A
+ * dropped link throws, so it is not mistaken for "nothing staged".
+ */
 export function stagedPageReader(
   race: RaceClient,
   options: StagedReadOptions,
@@ -170,8 +172,8 @@ export function stagedPageReader(
         answered = true;
         return page;
       } catch {
-        if (options.signal?.aborted) throw new Error("Firmware update cancelled by user.");
-        if (!race.transport.connected) throw new Error(options.linkDroppedMessage);
+        if (options.signal?.aborted) throw new FlashError("flash.cancelled");
+        if (!race.transport.connected) throw new FlashError("flash.linkDropped");
         if (attempt >= (answered ? READ_TRIES : READ_TRIES_FIRST)) return null;
         await options.refreshPeer?.();
       }

@@ -1253,3 +1253,128 @@ MagicPairing/session track's harness work. Everything
 else in v1.8.0 Test 1 is already adopted, deliberately
 kept-ours, or catalogued with its revisit condition
 named.
+
+## 17. Addendum (2026-12-26): ULTRA v1.8.0 test line, Tests 2–7 — Studio v1.22.1 / v2.0.0
+
+The v1.8.0 test line kept moving after Test 1 (§16). Tests 2–3
+(S865) and Tests 1–2 (S705) arrived with the v1.21.1 sync as
+catalogue-only packages (file/header pins SHA-verified there);
+Tests 4–7 arrived with the v1.22.1 line merged into Studio
+v2.0.0 (fork merge of upstream `4cd809e4..dca8a571`). This
+section measures the lineage from Test 4 onward — the builds
+whose deltas were not yet catalogued — with the repo unpacker.
+
+Verification, all six measured packages (S705 T4/T5/T6, S865
+T5/T6/T7): every bundled file in the tree matches its
+`fileSha256` pin in `models.ts` (12 of 12 build consts), and
+each package decrypts and verifies end to end (header SHA-256
+and per-segment mover SHA-256s asserted by the unpacker).
+Measured CM4 segment SHA-256s match the catalog pins exactly
+(e.g. S865 T6 `3b297d96…`, S865 T7 `cd584350…`, S705 T6
+`5981760e…`). Headline packages: S705 Test 6 (whole-file
+`e57f5087…`, 1,595,904 B), S865 Test 6 (`0e48e2e08…`,
+1,617,408 B), S865 Test 7 (`ce6d1ddb…`, 1,617,920 B).
+
+### 17.1 Lineage and segment deltas
+
+Upstream's own lineage (catalog comments in `models.ts`):
+S705 T4 = T2 + three changes; S705 T5 = T4 + one change;
+S865 T5 = the unpublished S865 T3 + T4's three changes;
+S865 T6 = T5 + S705 T5's one change; S705 T6 = T5 + one new
+change (#84); S865 T7 = T6 + that same #84 change. The
+measurements agree with the lineage at every step:
+
+| Step | DSP0 | CM4 | NVDM | ROFS |
+|---|---|---|---|---|
+| S705 T4 → T5 | identical | 818 B differ | 2 B | identical |
+| S865 T5 → T6 | identical | 819 B differ | 2 B | identical |
+| S705 T5 → T6 | identical | 1,010 B differ | 2 B | identical |
+| S865 T6 → T7 | identical | 1,010 B differ | 2 B | identical |
+
+The two ~818 B steps are the same source change on both
+models (the #76 volume-keep, §17.3); the two 1,010 B steps
+are the same source change on both models (the #84
+sound-hold, §17.2) — identical byte counts, same change
+shape, per-model recompile. DSP0 is byte-identical to stock
+on both models across the whole line. ROFS is byte-identical
+across the whole test line and equal to v1.7.0's segment
+(`b35fefee…`) — the adopted chime set stays byte-current.
+NVDM moves exactly 2 bytes per step, at 0x408816 / 0x408818
+(the FC06 version text and its checksum, the §16.4 pattern).
+
+### 17.2 The #84 delta: the second-device sound-hold (S705 T6, S865 T7)
+
+Characterised from upstream's catalog text (issue #84) and
+the measured change shape; the block's internal state
+machine was not disassembled in this pass.
+
+Behaviour: while music plays from one connected device, a
+stream starting on a second device is held for up to
+1.75 s before it may pause the first. A stream that ends
+inside the hold never pauses the first device at all.
+Packets that are true silence do not count toward the hold,
+up to 10 s in all, if they reach the main processor. Calls
+and voice assistants do not wait. For the log only, vendor
+status `0D 42` reports how each wait ended.
+
+Shape: one contiguous cave block of ~995 B (S865:
+0x08230DE0–0x082311C8; S705: 0x08230D74–0x0823115C — the
+usual per-model cave shift), two 4-byte branch sites
+(0x0821DC6A, 0x08222812 on S865), and small patches at
+0x0823002E/0x0823003C and 0x0828E0DC. The block sits in the
+same cave region as the §16.3 counter block.
+
+Real-hardware status (upstream's record): S705 Test 6 was
+installed on one real pair on 2026-12-26 with the Studio 2.0
+preview, both buds in one go; the two-device change itself
+is untested (it needs two devices). S865 Test 7 had never
+run on real earbuds when added. Both were emulator-checked
+upstream.
+
+### 17.3 The #76 steps (T4, T5): Apple TV volume, round two
+
+T4's three changes (issue #76): an Apple TV reporting
+product 0x7511, or a known device class with major class 0,
+sets the volume itself (the §16 noted-only Apple TV target,
+now with its trigger conditions named); feature 0x22
+(Apple's high-quality microphone) is announced as off,
+because the firmware never answered when the phone asked
+for it; and a write to setting 33 also sends vendor status
+`0D 41` carrying gravity and the strongest turn since the
+last one, when the phone asked for head movement (log only).
+
+T5's one change: the firmware keeps a volume only for hosts
+in its own link-key list; an Apple TV paired through iCloud
+is not in it, so every stream start, swipe and reconnect
+took the default level (13 of 15). The level is now kept in
+RAM per address, copied to the other bud, and carried over
+a role switch; an unknown Apple TV starts at 8. Vendor
+status `0D 40` with last byte 04 names, for the log only,
+the host disconnected because a fourth one connected. One
+owner confirmed the Apple TV part on real hardware on
+2026-12-25.
+
+### 17.4 Per-delta recommendations (standing adoption rule, 2026-12-15)
+
+| Delta (§) | Recommendation | Reason |
+|---|---|---|
+| #84 second-device sound-hold (§17.2) | **CATALOGUE-ONLY** | A genuinely new mechanism, characterised at behaviour level only; its state machine is unmeasured and it sits in dual-connection state — the same ground as the open double-connection investigation. Port decision belongs to the AACP/session track after a harness observation, never as a blind port (the §16.3 discipline) |
+| #76 T4/T5 Apple TV volume steps (§17.3) | **CATALOGUE-ONLY** | Extends the §16 noted-only Apple TV volume target with trigger conditions and the per-address RAM volume-keep now named; recorded as target behaviour for our own AACP track, not ported (independence rule: ULTRA code is never a build input) |
+| Feature 0x22 announced off (§17.3) | **CATALOGUE-ONLY** | A one-bit advertisement change whose premise (the firmware never answers the phone's 0x22 ask) is upstream's observation, not ours; revisit if our AACP track measures the same gap |
+| Head-movement log statuses `0D 40`/`0D 41`/`0D 42` (§17.2, §17.3) | **CATALOGUE-ONLY** | Log-only vendor statuses; useful as observation hooks for the session harness, nothing to port |
+| Chimes / ROFS (§17.1) | **ALREADY-ADOPTED** | Byte-identical to v1.7.0's segment across the whole test line; the adopted set in `decomp/src/data/rofs/` remains byte-current |
+| NVDM FC06 version bytes (§17.1) | **CATALOGUE-ONLY** | Their builds' version tags; our builds carry their own. No other NVDM byte moved |
+| DSP0 (§17.1) | — | No delta in any generation: byte-identical to stock |
+
+**Package consequence: none.** No delta carries a PORT
+recommendation, so the custom packages stay at
+**.CUSTOM v3 / v3 / v2** — no rebuild, no manifest change,
+no new audit.
+
+**Named remainder:** the step-level diffs of S865 Tests 2–3
+and S705 Tests 1–3 were not measured in this pass (they
+remain catalogue-only from the v1.21.1 sync, pins verified
+there), and the #84 block's internal state machine is
+characterised from upstream's text plus the change shape
+only — a disassembly pass is queued behind the §16.3
+characterisation lead, not blocking anything.

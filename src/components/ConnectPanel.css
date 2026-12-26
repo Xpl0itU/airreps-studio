@@ -2,6 +2,7 @@
   --studio-muted: #b3b4b9;
   --studio-hint: #8f9199;
   --studio-peach: #ff887b;
+  --studio-art-height: clamp(340px, 46vw, 490px);
   color: #f9f8f6;
   min-width: 0;
   max-width: 100%;
@@ -10,7 +11,8 @@
 .studio-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
+  /* From the top: what stands under the buttons differs per visitor, and nothing may move when it arrives. */
+  align-items: start;
   gap: clamp(24px, 4vw, 56px);
   position: relative;
   padding: clamp(28px, 4vw, 56px) 0 clamp(32px, 4.5vw, 60px);
@@ -44,14 +46,32 @@
 }
 
 .studio-chip-label {
+  flex: none;
   color: #8f9199;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .studio-chip-sep {
   width: 1px;
   height: 11px;
   background: rgb(255 255 255 / 0.12);
+}
+
+/* One row on every phone: what only decorates goes first. */
+@media (max-width: 389.98px) {
+  .studio-chip-pill {
+    padding-inline: 12px;
+  }
+  .studio-chip-icon {
+    display: none;
+  }
+}
+@media (max-width: 339.98px) {
+  .studio-chip-label,
+  .studio-chip-sep {
+    display: none;
+  }
 }
 
 .studio-chip-names {
@@ -75,6 +95,13 @@
   text-wrap: balance;
 }
 
+/* Both lines are wider in Chinese, and a break in the middle of a word is hard to read. */
+@media (min-width: 760px) {
+  .studio-copy h1:lang(zh) {
+    font-size: clamp(40px, 5.3vw, 73px);
+  }
+}
+
 .studio-headline-accent {
   background: linear-gradient(115deg, #ffffff 10%, #cce8f0 56%, #ffb3a9 100%);
   -webkit-background-clip: text;
@@ -82,7 +109,27 @@
   color: transparent;
 }
 
-.studio-copy > p {
+/* The link was lost: only what is being done about it. */
+.studio-lost {
+  margin-bottom: 26px;
+}
+
+.studio-copy .studio-lost h1 {
+  margin-top: 14px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.studio-lost p {
+  max-width: 490px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--studio-muted);
+}
+
+.studio-lead {
   margin-block: 22px 30px;
   max-width: 490px;
   font-size: clamp(16px, 1.3vw, 18px);
@@ -115,12 +162,14 @@
     0 12px 28px -10px rgb(236 100 93 / 0.6);
 }
 
-.studio-actions .studio-connect:hover:enabled {
-  background: linear-gradient(180deg, #ffa49a 0%, #f58176 100%);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.42),
-    0 16px 32px -10px rgb(236 100 93 / 0.72);
+@media (hover: hover) {
+  .studio-actions .studio-connect:hover:enabled {
+    background: linear-gradient(180deg, #ffa49a 0%, #f58176 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.42),
+      0 16px 32px -10px rgb(236 100 93 / 0.72);
+  }
 }
 
 .studio-actions .studio-connect:disabled {
@@ -137,27 +186,26 @@
   color: #f3f2ef;
 }
 
-.studio-actions .studio-secondary:hover:enabled {
-  background: rgb(255 255 255 / 0.09);
-  border-color: rgb(255 255 255 / 0.24);
+@media (hover: hover) {
+  .studio-actions .studio-secondary:hover:enabled {
+    background: rgb(255 255 255 / 0.09);
+    border-color: rgb(255 255 255 / 0.24);
+  }
 }
 
 .studio-support {
-  margin-top: 18px;
+  max-width: 490px;
+  margin-top: 16px;
   font-size: 13px;
-  color: var(--studio-hint);
-}
-
-.studio-support > span {
-  display: inline-block;
   line-height: 1.5;
+  color: var(--studio-hint);
 }
 
 .studio-ready {
   display: inline-block;
   width: 7px;
   height: 7px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   vertical-align: 1px;
   border-radius: 50%;
   background: #5fcf8f;
@@ -169,6 +217,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  margin-top: clamp(20px, 3.4vw, 52px);
   z-index: 1;
 }
 
@@ -208,12 +257,22 @@
   z-index: 1;
   width: auto;
   max-width: 100%;
-  max-height: clamp(340px, 46vw, 490px);
-  height: auto;
+  /* Reserved before the picture arrives, so nothing below it jumps. */
+  height: var(--studio-art-height);
+  aspect-ratio: 569 / 910;
   filter: drop-shadow(0 28px 42px rgb(0 0 0 / 0.62));
   animation:
     studio-arrive 850ms cubic-bezier(0.15, 0.83, 0.3, 1) both,
     studio-float 6.5s ease-in-out 900ms infinite;
+}
+
+/* The earbuds step back while Studio is on its way to them. */
+.studio-art {
+  transition: opacity 400ms ease;
+}
+
+.studio-connecting .studio-art {
+  opacity: 0.4;
 }
 
 @keyframes studio-arrive {
@@ -243,46 +302,6 @@
   }
 }
 
-/* Flagship 4-pillar capability strip */
-.studio-pillars {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  padding-bottom: 34px;
-}
-
-.studio-pillar {
-  position: relative;
-  padding: 20px 20px 22px;
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.028), transparent 45%),
-    var(--color-surface);
-  border: 1px solid var(--color-line);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04),
-    0 12px 28px -18px rgb(0 0 0 / 0.65);
-  transition:
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.studio-pillar:hover {
-  border-color: rgb(255 255 255 / 0.14);
-  transform: translateY(-2px);
-}
-
-.studio-pillar-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  margin-bottom: 14px;
-}
-
 .studio-tone-coral {
   background: rgb(236 100 93 / 0.14);
   color: #ff9a91;
@@ -307,147 +326,166 @@
   border: 1px solid rgb(245 185 66 / 0.24);
 }
 
-.studio-pillar h2 {
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #f6f5f2;
+/* Under the main action: what is going on, or which earbuds it leads to. */
+.studio-start .connect-progress,
+.studio-known {
+  margin-top: 14px;
+  color: #e4e5ea;
 }
 
-.studio-pillar p {
-  margin-top: 7px;
+.studio-known {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* A question before the device list opens. */
+.studio-question {
+  max-width: 440px;
+  margin-top: 26px;
+  text-align: start;
+}
+
+.studio-question h2 {
+  font-size: 17px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.studio-question > p {
+  margin-top: 4px;
   font-size: 13.5px;
-  line-height: 1.54;
+  line-height: 1.5;
   color: var(--studio-hint);
 }
 
-/* Before you connect strip */
-.studio-setup {
-  position: relative;
+.studio-question .list-card,
+.studio-question .studio-help-ways {
+  margin-top: 14px;
+}
+
+/* Before you connect: three short lines right under the main action. */
+.studio-prep {
+  max-width: 490px;
+  margin-top: 26px;
+  padding-top: 20px;
   border-top: 1px solid rgb(255 255 255 / 0.09);
-  padding-top: 28px;
+  text-align: start;
 }
 
-.studio-setup-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 24px;
-}
-
-.studio-setup h2 {
-  font-size: 18px;
+.studio-prep h2 {
+  font-size: 13px;
   font-weight: 560;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
+  color: #eef0f4;
 }
 
-.studio-setup ol {
+.studio-prep ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 20px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
-.studio-setup li {
+.studio-prep li {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 13px;
 }
 
-.studio-setup li svg {
+.studio-prep li svg {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke-width: 1.6;
   color: #8ec9d9;
   margin-top: 1px;
 }
 
-.studio-setup h3 {
+.studio-prep h3 {
+  font-size: 14px;
   font-weight: 500;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
 }
 
-.studio-setup li p {
+.studio-prep li p {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--studio-hint);
-  font-size: 13.5px;
-  line-height: 1.5;
-  margin-top: 3px;
 }
 
-.studio-setup details {
+/* "Can't find your earbuds?" */
+.studio-help {
   max-width: 540px;
+  margin-top: 12px;
+  text-align: start;
 }
 
-.studio-setup summary {
+.studio-help summary {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 40px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--studio-muted);
   list-style: none;
 }
 
-.studio-setup summary::-webkit-details-marker {
+.studio-help summary::-webkit-details-marker {
   display: none;
 }
 
-.studio-setup summary:hover {
-  color: white;
+@media (hover: hover) {
+  .studio-help summary:hover {
+    color: white;
+  }
 }
 
-.studio-setup details[open] summary svg:last-child {
+.studio-help[open] summary svg:last-child {
   transform: rotate(180deg);
 }
 
 .studio-help-body {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  margin-top: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-}
-
-.studio-help-body p {
   color: var(--studio-hint);
   font-size: 13px;
   line-height: 1.5;
 }
 
-/* Platform picker steps inside the help body (resets the 3-column setup list above). */
-.studio-setup .studio-help-steps {
-  display: block;
-  margin: 8px 0 4px;
-  padding-left: 18px;
+.studio-help-body ul {
+  padding-inline-start: 18px;
   list-style: disc;
-  color: var(--studio-hint);
+}
+
+.studio-help-body li + li {
+  margin-top: 6px;
+}
+
+.studio-help-body h3 {
   font-size: 13px;
-  line-height: 1.5;
+  font-weight: 560;
+  color: #eef0f4;
 }
 
-.studio-setup .studio-help-steps li {
-  display: list-item;
-  margin-top: 4px;
+.studio-help-body ul + h3 {
+  margin-top: 16px;
 }
 
-.studio-help-body button {
-  color: var(--studio-peach);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 6px 0 0;
-}
-
-.studio-help-body button:hover:enabled {
-  text-decoration: underline;
-}
-
-.studio-help-body button:disabled {
-  opacity: 0.5;
-  cursor: default;
+.studio-help-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 /* "Lists only devices that look like earbuds. Show all devices" under the main action. */
@@ -463,12 +501,14 @@
   font-weight: 500;
   cursor: pointer;
   /* Comfortable tap area without changing the line's look. */
-  padding: 10px 4px;
-  margin: -10px -4px;
+  padding: 11px 4px;
+  margin: -11px -4px;
 }
 
-.studio-showall button:hover:enabled {
-  text-decoration: underline;
+@media (hover: hover) {
+  .studio-showall button:hover:enabled {
+    text-decoration: underline;
+  }
 }
 
 .studio-showall button:disabled {
@@ -476,10 +516,9 @@
   cursor: default;
 }
 
-/* Notices inside the centred hero copy read left-aligned. */
-.studio-copy .notice,
+/* The tiles inside the centred hero copy keep their reading edge. */
 .studio-copy .ios-check {
-  text-align: left;
+  text-align: start;
 }
 
 /* iPhone / iPad pre-connect checklist: four glanceable tiles. */
@@ -526,7 +565,7 @@
 .ios-check-num {
   position: absolute;
   top: -6px;
-  left: -6px;
+  inset-inline-start: -6px;
   display: grid;
   place-items: center;
   width: 17px;
@@ -567,7 +606,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 36px;
+  min-height: 40px;
   font-size: 12.5px;
   color: var(--studio-muted);
   cursor: pointer;
@@ -584,7 +623,7 @@
 
 .ios-check-why ul {
   margin-top: 2px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   list-style: disc;
   font-size: 12.5px;
   line-height: 1.5;
@@ -615,9 +654,6 @@
 }
 
 @media (max-width: 1023px) {
-  .studio-pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .studio-stage {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
@@ -633,6 +669,9 @@
 }
 
 @media (max-width: 759px) {
+  .studio-start {
+    --studio-art-height: 350px;
+  }
   .studio-stage {
     grid-template-columns: minmax(0, 1fr);
     padding: 20px 0 28px;
@@ -642,13 +681,16 @@
     text-align: center;
     min-width: 0;
   }
+  .studio-product {
+    margin-top: 0;
+  }
   .studio-chip-pill {
     margin-bottom: 16px;
   }
   .studio-copy h1 {
     font-size: clamp(36px, 10.6vw, 54px);
   }
-  .studio-copy > p {
+  .studio-lead {
     font-size: 15px;
     max-width: 390px;
     margin: 16px auto 22px;
@@ -665,7 +707,16 @@
   .studio-support {
     max-width: 345px;
     margin: 14px auto 0;
-    font-size: 12.5px;
+  }
+  .studio-start .connect-progress,
+  .studio-known {
+    justify-content: center;
+  }
+  .studio-question,
+  .studio-prep,
+  .studio-help,
+  .studio-copy .ios-check {
+    margin-inline: auto;
   }
   .studio-product {
     min-width: 0;
@@ -674,29 +725,30 @@
   .studio-art {
     width: min(74%, 280px);
   }
-  .studio-art img {
-    max-height: 350px;
-  }
   .studio-wave {
     width: 150%;
     mask-image: none;
   }
-  .studio-pillars {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-bottom: 26px;
-  }
-  .studio-setup ol {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
 }
 
-/* Phones: full-width thumb-reach actions, a smaller hero render and compact pillars. */
+/* Phones: full-width thumb-reach actions and a smaller hero render. */
 @media (max-width: 639px) {
+  /* What decides whether connecting works comes right after the button, and the question what people
+     came for still starts on the first screen. The picture closes the page instead. */
+  .studio-start {
+    --studio-art-height: 250px;
+    display: flex;
+    flex-direction: column;
+  }
   .studio-stage {
-    padding: 14px 0 22px;
-    gap: 18px;
+    display: contents;
+  }
+  .studio-product {
+    order: 1;
+    margin-top: 28px;
+  }
+  .studio-copy {
+    padding: 8px 0 10px;
   }
   .studio-chip-pill {
     padding: 5px 12px 5px 10px;
@@ -704,6 +756,7 @@
     gap: 7px;
     max-width: 100%;
     border-radius: 16px;
+    margin-bottom: 12px;
   }
   /* Four chipset names: let them wrap instead of overflowing narrow phones. */
   .studio-chip-names {
@@ -715,24 +768,35 @@
   .studio-copy h1 {
     font-size: clamp(34px, 10.4vw, 46px);
   }
-  .studio-copy > p {
+  .studio-copy h1:lang(zh) {
+    font-size: clamp(29px, 9.2vw, 46px);
+  }
+  .studio-lead {
     font-size: 14.5px;
-    margin: 12px auto 20px;
+    margin: 12px auto 18px;
   }
   .studio-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
   }
   .studio-actions .btn {
     width: 100%;
-    height: 50px;
+    height: 48px;
   }
   .studio-showall {
     margin-top: 14px;
     font-size: 12.5px;
   }
   .studio-support {
+    margin-top: 10px;
+  }
+  .studio-prep {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .studio-prep ol {
+    gap: 10px;
     margin-top: 10px;
   }
   .ios-check-grid {
@@ -755,47 +819,6 @@
   }
   .studio-art {
     width: min(58%, 220px);
-  }
-  .studio-art img {
-    max-height: 250px;
-  }
-  .studio-pillars {
-    gap: 8px;
-    padding-bottom: 22px;
-  }
-  .studio-pillar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 13px;
-    padding: 14px 14px 15px;
-    border-radius: 16px;
-  }
-  .studio-pillar-icon {
-    grid-row: span 2;
-    margin-bottom: 0;
-    width: 34px;
-    height: 34px;
-  }
-  .studio-pillar h2 {
-    font-size: 14.5px;
-    align-self: end;
-  }
-  .studio-pillar p {
-    margin-top: 3px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .studio-pillar:hover {
-    transform: none;
-  }
-  .studio-setup {
-    padding-top: 22px;
-  }
-  .studio-setup summary {
-    min-height: 40px;
-  }
-  .studio-help-body button {
-    padding: 10px 0 4px;
   }
 }
 

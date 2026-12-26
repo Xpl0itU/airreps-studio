@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { flashTwsFota } from "../src/lib/fota";
 import { RaceClient } from "../src/lib/race";
-import { DemoTransport } from "../src/lib/transport";
+import { DemoTransport } from "../src/lib/demo/airoha";
 import { YfyDevice } from "../src/lib/yfy";
 
 const [path, profile = "865.10"] = process.argv.slice(2).filter((arg) => arg !== "--");

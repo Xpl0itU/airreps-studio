@@ -6,6 +6,7 @@
  * YFY 0x2100/0x0A settings-array response so non-YFY Airoha devices are never touched.
  */
 
+import { noReply, StudioError } from "./say";
 import {
   type PeerDestination,
   RACE_CMD,
@@ -16,14 +17,14 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
-import { extractProjectCode } from "./fota";
-import { iphoneIdentityCheckApplies } from "./iphoneIdentity";
+import { iphoneIdentityCheckApplies } from "./appleModeBuilds";
 import {
   verifyInstalledFirmware as runVerifyInstalledFirmware,
   type FirmwareVerificationResult,
   type FirmwareVerificationStatus,
   type VerifyInstalledFirmwareOptions,
 } from "./firmwareVerify";
+import { extractProjectCode } from "./airohaProject";
 
 export type {
   FirmwareVerificationResult,
@@ -99,13 +100,6 @@ export const WIND_SENSITIVITY_LABELS = ["Low", "Medium", "High"] as const;
 export const END_CALL_LABELS = ["Press Once", "Press Twice"] as const;
 /** FlyCC digital_crown_select (setting 24, AirPods Max). */
 export const DIGITAL_CROWN_LABELS = ["Back to Front", "Front to Back"] as const;
-/** FlyCC anc_button_select (setting 25, AirPods Max). */
-export const ANC_BUTTON_LABELS = [
-  "ANC / Off",
-  "Transparency / Off",
-  "ANC / Transparency",
-  "ANC / Off / Transparency",
-] as const;
 /** FlyCC max_color_select (setting 27, AirPods Max Gen 1). */
 export const MAX_COLOR_LABELS = [
   "Black",
@@ -945,11 +939,52 @@ export class YfyDevice {
     const rightRaw = await this.safeReadNvkey(YFY_NVKEY.SERIAL_RIGHT);
     const sdkVersion = await this.race.getSdkVersion();
     const buildInfo = await this.race.getBuildInfo();
-    let firmwareVersion = decodeAscii(fwRaw);
     const chipHint = [sdkVersion ?? "", ...buildInfo].join(" ");
-    const looksLikeLegacyAb156x = /AB156[123]/i.test(chipHint);
+    const firmware = await this.readFirmware(fwRaw, chipHint);
+    const peer = await this.race.getPeerDestination(1800);
+    const battery = initialBattery ?? await readRoleBatteries(this.race);
+    this.chipHint = [chipHint, firmware.fotaModule ?? ""].join(" ");
+
+    const resolvedSettings: YfySettings = settings;
+
+    this.lastPeer = peer;
+    this.requiresAppleName ||= !!appleNameRaw?.length;
+    if (peer && this.requiresAppleName) {
+      // A stale partner can become primary after a role swap. A missing read
+      // is inconclusive, so only report disagreements observed on the wire.
+      for (const key of NAME_KEYS) {
+        const value = await this.race.readPeerNvkey(key, peer).catch(() => null);
+        if (!value) break;
+        const name = decodeName(value);
+        if (name) names.push(name);
+      }
+    }
+
+    return {
+      settings: resolvedSettings,
+      info: {
+        compatible: true,
+        ...firmware,
+        sdkVersion,
+        buildInfo,
+        modelNumber: decodeAscii(modelRaw),
+        bluetoothName: decodeName(btNameRaw) ?? names[0] ?? null,
+        nameMismatch: new Set(names).size > 1,
+        serial: decodeAscii(serialRaw),
+        serialLeft: decodeAscii(leftRaw),
+        serialRight: decodeAscii(rightRaw),
+        ...battery,
+        peer,
+      },
+    };
+  }
+
+  /** What runs on the earbuds, and what only depends on that. `fwRaw` is the first answer. */
+  private async readFirmware(fwRaw: Uint8Array | null, chipHint: string) {
+    let firmwareVersion = decodeAscii(fwRaw);
     let fotaCompany: string | null = null;
     let fotaModule: string | null = null;
+    const looksLikeLegacyAb156x = /AB156[123]/i.test(chipHint);
     if (!firmwareVersion || looksLikeLegacyAb156x) {
       if (!firmwareVersion) {
         firmwareVersion = await this.race.getFotaVersion1562(1500);
@@ -965,52 +1000,19 @@ export class YfyDevice {
       const mode = await this.safeReadNvkey(YFY_NVKEY.APPLE_MODE);
       if (mode) appleModeOff = !mode[0];
     }
-    const peer = await this.race.getPeerDestination(1800);
-    const battery = initialBattery ?? await readRoleBatteries(this.race);
-    this.chipHint = [chipHint, fotaModule ?? ""].join(" ");
-
-    const resolvedSettings: YfySettings = settings;
-
     this.lastFirmwareVersion = firmwareVersion;
-    this.lastPeer = peer;
-    this.requiresAppleName = /865\.10\b/.test(firmwareVersion ?? "") || !!appleNameRaw?.length;
-    if (peer && this.requiresAppleName) {
-      // A stale partner can become primary after a role swap. A missing read
-      // is inconclusive, so only report disagreements observed on the wire.
-      for (const key of NAME_KEYS) {
-        const value = await this.race.readPeerNvkey(key, peer).catch(() => null);
-        if (!value) break;
-        const name = decodeName(value);
-        if (name) names.push(name);
-      }
-    }
+    this.requiresAppleName ||= /865\.10\b/.test(firmwareVersion ?? "");
     const isUnpatched86510 = Boolean(
       firmwareVersion &&
       /865\.10\b/i.test(firmwareVersion) &&
       !/patch|ultra|arcade|pro\b/i.test(firmwareVersion),
     );
+    return { firmwareVersion, fotaCompany, fotaModule, appleModeOff, isUnpatched86510 };
+  }
 
-    return {
-      settings: resolvedSettings,
-      info: {
-        compatible: true,
-        firmwareVersion,
-        sdkVersion,
-        buildInfo,
-        modelNumber: decodeAscii(modelRaw),
-        bluetoothName: decodeName(btNameRaw) ?? names[0] ?? null,
-        nameMismatch: new Set(names).size > 1,
-        serial: decodeAscii(serialRaw),
-        serialLeft: decodeAscii(leftRaw),
-        serialRight: decodeAscii(rightRaw),
-        ...battery,
-        peer,
-        isUnpatched86510,
-        appleModeOff,
-        fotaCompany,
-        fotaModule,
-      },
-    };
+  /** The version once more, for a connection on which the first answer was lost. */
+  async readFirmwareAgain(): Promise<Partial<DeviceInfo>> {
+    return this.readFirmware(await this.safeReadNvkey(YFY_NVKEY.FW_VERSION), this.chipHint);
   }
 
   private async safeReadNvkey(nvkey: number): Promise<Uint8Array | null> {
@@ -1158,7 +1160,7 @@ export class YfyDevice {
     await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();
     if (!refreshed) {
-      throw new Error("Could not read back updated settings from earbuds.");
+      throw noReply("Could not read back updated settings from earbuds.");
     }
     return refreshed;
   }
@@ -1194,7 +1196,7 @@ export class YfyDevice {
       }
       const finalRead = await this.readSettings();
       if (!finalRead) {
-        throw new Error("Could not read back updated settings from earbuds.");
+        throw noReply("Could not read back updated settings from earbuds.");
       }
       return pushedMode === mode ? { ...finalRead, ancMode: mode } : finalRead;
     } finally {
@@ -1273,7 +1275,7 @@ export class YfyDevice {
     if (!current) {
       current = await this.readSettings();
       if (!current) {
-        throw new Error("Could not read back updated settings from earbuds.");
+        throw noReply("Could not read back updated settings from earbuds.");
       }
     }
     if (current.headTracking !== mode) return current;
@@ -1407,14 +1409,6 @@ export class YfyDevice {
     return this.setSetting(id, clamped);
   }
 
-  async resetPressSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setPressSensitivity("L", PRESS_SENSITIVITY_DEFAULT);
-      return this.setPressSensitivity("R", PRESS_SENSITIVITY_DEFAULT);
-    }
-    return this.setPressSensitivity(side, PRESS_SENSITIVITY_DEFAULT);
-  }
-
   /** Setting 31 (L) / 32 (R): In-Ear Detection sensitivity (0–100%, FlyCC default reset 40%). */
   async setInEarSensitivity(side: "L" | "R", percent: number): Promise<YfySettings> {
     const clamped = Math.max(0, Math.min(100, Math.round(percent)));
@@ -1423,14 +1417,6 @@ export class YfyDevice {
         ? YFY_SETTING_ID.IN_EAR_SENSITIVITY_L
         : YFY_SETTING_ID.IN_EAR_SENSITIVITY_R;
     return this.setSetting(id, clamped);
-  }
-
-  async resetInEarSensitivity(side: "L" | "R" | "both" = "both"): Promise<YfySettings> {
-    if (side === "both") {
-      await this.setInEarSensitivity("L", IN_EAR_SENSITIVITY_DEFAULT);
-      return this.setInEarSensitivity("R", IN_EAR_SENSITIVITY_DEFAULT);
-    }
-    return this.setInEarSensitivity(side, IN_EAR_SENSITIVITY_DEFAULT);
   }
 
   /** Setting 26 (Call Control): 0 = Press Once (Click), 1 = Press Twice (Double click). */
@@ -1681,12 +1667,12 @@ export class YfyDevice {
     }
     if (!peer) {
       if (!this.isSingleUnitHeadset) {
-        throw new Error("Both earbuds must be connected to verify the name.");
+        throw new StudioError("identity.nameNeedsBoth");
       }
       const records: Array<{ key: number; agent: string | null; partner: null }> = [];
       for (const key of NAME_KEYS) {
         const agent = await this.race.readNvkey(key);
-        if (!agent) throw new Error("Incomplete name response from the headset.");
+        if (!agent) throw new StudioError("identity.nameUnread");
         if (!agent.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
         records.push({ key, agent: decodeName(agent), partner: null });
       }
@@ -1696,7 +1682,7 @@ export class YfyDevice {
     for (const key of NAME_KEYS) {
       const agent = await this.race.readNvkey(key);
       const partner = await this.race.readPeerNvkey(key, peer);
-      if (!agent || !partner) throw new Error("Incomplete name response from the earbuds.");
+      if (!agent || !partner) throw new StudioError("identity.nameUnread");
       if (!agent.length && !partner.length && key !== YFY_NVKEY.BT_DEVICE_NAME && !this.requiresAppleName) continue;
       records.push({ key, agent: decodeName(agent), partner: decodeName(partner) });
     }
@@ -1714,27 +1700,28 @@ export class YfyDevice {
     // The factory fields hold the raw UTF-8 bytes without a trailing NUL.
     for (const { key, agent, partner } of records) {
       if (agent !== clean && !(await this.race.writeNvkey(key, bytes))) {
-        throw new Error("Primary earbud rejected the name.");
+        throw new StudioError("identity.renameRefused");
       }
       if (peer && partner !== clean) {
         await this.race.relayFrame(buildWriteNvkeyFrame(key, bytes), peer, RACE_CMD.NVKEY_WRITE);
       }
     }
-    if (!peer) {
-      // Single-unit headset: verify its own copy only.
+    // Some firmware answers "written" and keeps the name that is built into it (seen on an S235).
+    const wrong = async () => {
+      const keptOld = { agent: false, partner: false };
       for (const { key } of records) {
-        if (decodeName(await this.race.readNvkey(key)) !== clean) {
-          throw new Error(`Name verification failed on the headset (0x${key.toString(16)}).`);
-        }
+        if (decodeName(await this.race.readNvkey(key)) !== clean) keptOld.agent = true;
+        if (peer && decodeName(await this.race.readPeerNvkey(key, peer)) !== clean) keptOld.partner = true;
       }
-      return true;
+      return keptOld;
+    };
+    let kept = await wrong();
+    if (kept.agent || kept.partner) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      kept = await wrong();
     }
-    for (const { key } of records) {
-      const agent = decodeName(await this.race.readNvkey(key));
-      const partner = decodeName(await this.race.readPeerNvkey(key, peer));
-      if (agent !== clean || partner !== clean) {
-        throw new Error(`Name verification failed on the ${agent !== clean ? "primary" : "partner"} earbud (0x${key.toString(16)}).`);
-      }
+    if (kept.agent || kept.partner) {
+      throw new StudioError(peer && kept.agent !== kept.partner ? "identity.nameHalf" : "identity.nameKept");
     }
     return true;
   }

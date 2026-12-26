@@ -25,10 +25,25 @@
  */
 
 import {
+  FlashError,
+  hexAddress,
+  hexStatus,
+  refusal,
+  refusalError,
+  sayWith,
+  whyOf,
+  type Refusal,
+} from "./flashText";
+import type { InstallResult } from "./fota";
+import { say, type Said } from "./say";
+import type { MessageKey } from "../i18n/en";
+import type { TextParams } from "../i18n/format";
+import {
   crc16Ccitt,
   crc8Maxim,
   type HuilianClient,
   type HuilianDeviceInfo,
+  normalizeHuilianProductMode,
 } from "./huilian";
 import {
   partialDumps,
@@ -69,6 +84,11 @@ export const HUILIAN_OTA_MAX_RETRIES = 6;
 export const HUILIAN_OTA_TIMEOUT_MS = 6000;
 /** StarFun `BtOtaHelper.java:146` requires >= 50% on both earbuds before OTA. */
 export const HUILIAN_MIN_BATTERY_PERCENT = 50;
+/**
+ * Enough to finish an update that was cut off. Charging means the case, and that is the one place
+ * a half-written earbud must not go.
+ */
+export const HUILIAN_FINISH_BATTERY_PERCENT = 20;
 export const HUILIAN_MAX_UP_FILE_BYTES = 16 * 1024 * 1024;
 export const HUILIAN_INDEX_START_ADDRESS = 0x3000;
 export const HUILIAN_INDEX_READ_LENGTH = 200;
@@ -193,9 +213,22 @@ export interface HuilianSafetyGateInput {
   isDemo?: boolean;
 }
 
+/** The outcome of one check: `message` for the log, `text` for the screen. */
+export interface HuilianGate extends Said {
+  ok: boolean;
+}
+
 export interface HuilianSafetyGateResult {
   ok: boolean;
-  reasons: string[];
+  /** Every check that failed, in the order an owner should hear about them. */
+  refusals: Refusal[];
+  gates: {
+    partitionLock: HuilianGate;
+    productMode: HuilianGate;
+    chipLock: HuilianGate;
+    crcIntegrity: HuilianGate;
+    versionDate: HuilianGate;
+  };
   partitionLockOk: boolean;
   partitionLockDetail: string;
   productModeOk: boolean;
@@ -233,7 +266,8 @@ export interface HuilianOtaResponse {
 
 export interface HuilianOtaPreflightResult {
   ok: boolean;
-  reasons: string[];
+  /** Everything that keeps the update from starting, in the order an owner should fix it. */
+  refusals: Refusal[];
   minBatteryPercent: number;
   leftConnected: boolean;
   rightConnected: boolean;
@@ -263,8 +297,13 @@ export type HuilianOtaStage =
 export interface HuilianOtaProgress {
   stage: HuilianOtaStage;
   percent: number;
+  /** English, for the log. The screen shows `text`: spread `say(...)` to fill both. */
   message: string;
+  text?: Said["text"];
   activeSide?: number;
+  /** Which earbud this pass is about, to name it on the screen: `flash.earbud.*`. */
+  earbud?: HuilianEarbud;
+  /** English, for the log. */
   sideLabel?: string;
   chunksSent?: number;
   chunksTotal?: number;
@@ -290,27 +329,106 @@ export interface HuilianOtaOptions {
   isDemo?: boolean;
   /** Preserve the connected earbuds' live `EQ2P` partition via `C0 83` before flashing. */
   preserveLiveEq2p?: boolean;
+  /** What earlier tries left behind, where the caller knows it. Left out, only `C0 11` counts. */
+  before?: HuilianBefore;
+  /** The earbud took the start command and said which one it is. `inOtaMode`: `C0 11` before that. */
+  onAnswer?: (earbud: HuilianEarbud, inOtaMode: boolean | null) => void;
+  /**
+   * The EQ calibration read from this earbud before, for one that no longer gives it away.
+   * `finishes`: it is the one that was cut off, not one that only cannot be read right now.
+   */
+  savedEq2p?: (earbud: HuilianEarbud, finishes: boolean) => Uint8Array | null;
+  /** The EQ calibration that goes onto the earbud, right before its own is erased. */
+  onEq2p?: (eq2p: Uint8Array, earbud: HuilianEarbud) => void;
   onProgress?: (progress: HuilianOtaProgress) => void;
 }
 
 export interface HuilianOtaResult {
   activeSide: number;
+  /** Which earbud was updated, to name it on the screen: `flash.earbud.*`. */
+  earbud: HuilianEarbud;
+  /** English, for the log. */
   sideLabel: string;
   version: string;
   chunksSent: number;
   bytesTransferred: number;
   crc16Ccitt: number;
-  rebooted: boolean;
+  /**
+   * How the restart ended. `link-closed`: the earbud left right after the restart command,
+   * without confirming it. The update on it passed its check, but nobody saw it start.
+   */
+  restart: InstallResult["outcome"] | "skipped";
   needsSecondBudPass: boolean;
   eq2pPreserved: boolean;
+  /** Why the EQ calibration was not kept although that was asked for, or `null`. */
+  eqNotKept: Refusal | null;
 }
 
-export function sideLabel(side: number): string {
-  if (side === HUILIAN_OTA_SIDE.LEFT) return "Left bud";
-  if (side === HUILIAN_OTA_SIDE.RIGHT) return "Right bud";
-  if (side === HUILIAN_OTA_SIDE.BOTH) return "Both buds";
-  return `Side 0x${(side & 0xff).toString(16).toUpperCase().padStart(2, "0")}`;
+/** `connected`: the earbud did not say which side it is. */
+export type HuilianEarbud = "left" | "right" | "both" | "connected";
+
+export interface HuilianBefore {
+  /**
+   * Left half-written by an earlier update. The one that answers can be the other one, and then
+   * it says nothing about it.
+   */
+  halfWritten: HuilianEarbud | null;
+  /** That is certain to be about these earbuds. Otherwise it only keeps them out of the case. */
+  sure: boolean;
+  /**
+   * Told to wait for an update by a try that wrote nothing after that. `C0 11` then says the
+   * same as for an earbud that is half-written.
+   */
+  onlyAsked: HuilianEarbud | null;
 }
+
+const NOTHING_BEFORE: HuilianBefore = { halfWritten: null, sure: false, onlyAsked: null };
+
+/** Left and right are two earbuds. Every other name can stand for either of them. */
+const canBeSame = (a: HuilianEarbud, b: HuilianEarbud) =>
+  a === b || ![a, b].every((e) => e === "left" || e === "right");
+
+/**
+ * The earbud waits for the rest of an update, and not because an earlier try told it to.
+ * `earbud`: left out until it has said which one it is.
+ */
+export const huilianWaits = (
+  { onlyAsked }: HuilianBefore,
+  inOtaMode: boolean | null,
+  earbud: HuilianEarbud = "connected",
+): boolean => inOtaMode === true && !(onlyAsked && canBeSame(onlyAsked, earbud));
+
+/**
+ * Whether an update finishes the one that was cut off, so that it may start from
+ * `HUILIAN_FINISH_BATTERY_PERCENT`. Without `earbud`: whether it can be that one.
+ */
+export function huilianFinishes(
+  before: HuilianBefore,
+  inOtaMode: boolean | null,
+  earbud?: HuilianEarbud,
+): boolean {
+  if (huilianWaits(before, inOtaMode, earbud)) return true;
+  const { halfWritten, sure } = before;
+  if (!halfWritten || !sure) return false;
+  if (halfWritten === "both") return true;
+  // Where a side is missing, only an earbud that says it is not waiting is known to be the other one.
+  if (halfWritten === "connected" || earbud === "connected") return inOtaMode !== false;
+  return !earbud || halfWritten === earbud;
+}
+
+function huilianEarbud(side: number): HuilianEarbud {
+  if (side === HUILIAN_OTA_SIDE.LEFT) return "left";
+  if (side === HUILIAN_OTA_SIDE.RIGHT) return "right";
+  if (side === HUILIAN_OTA_SIDE.BOTH) return "both";
+  return "connected";
+}
+
+/** What a pass is about: the raw side for the wire, a name for the screen and the log. */
+const passOf = (activeSide: number, earbud: HuilianEarbud) => ({
+  activeSide,
+  earbud,
+  sideLabel: say(`flash.earbud.${earbud}`).message,
+});
 
 function bytesToHexLower(bytes: Uint8Array): string {
   let out = "";
@@ -341,13 +459,6 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 function alignUp(value: number, alignment = HUILIAN_SECTOR_SIZE): number {
   const rem = value % alignment;
   return rem === 0 ? value : value + (alignment - rem);
-}
-
-/** Normalize a Huilian `product_mode` string for strict comparison (`"H2S Ultra"` -> `"h2sultra"`). */
-export function normalizeHuilianProductMode(
-  mode: string | null | undefined,
-): string {
-  return (mode ?? "").replace(/[\s_-]+/g, "").toLowerCase();
 }
 
 /**
@@ -398,6 +509,9 @@ function extractProductModeFromFirm(firmBytes: Uint8Array): string | null {
   return null;
 }
 
+const crcMismatch = (stored: number, calculated: number) =>
+  `CRC-16 mismatch, stored ${hexAddress(stored)}, calculated ${hexAddress(calculated)}`;
+
 /**
  * Strictly parse and validate a Huilian / StarFun `.up` firmware package.
  * Matches `BtOtaHelper.getUpInfo` + `BtUtils.getUploadContent` + SL6801 `HLKJ`
@@ -413,28 +527,28 @@ export async function parseHuilianUpPackage(
   options: HuilianParseOptions = {},
 ): Promise<HuilianUpPackageInfo> {
   if (bytes.length < HUILIAN_UP_HEADER_LENGTH + 96) {
-    throw new Error(
-      `File is too small to be a Huilian .up firmware image (${bytes.length} bytes; minimum ${HUILIAN_UP_HEADER_LENGTH + 96} bytes).`,
+    throw new FlashError(
+      "flash.hl.notAnUpFile",
+      {},
+      `${bytes.length} bytes, at least ${HUILIAN_UP_HEADER_LENGTH + 96} expected`,
     );
   }
   if (bytes.length > HUILIAN_MAX_UP_FILE_BYTES) {
-    throw new Error(
-      `File exceeds the 16 MB safety limit for Huilian .up images (${bytes.length} bytes).`,
-    );
+    throw new FlashError("flash.hl.notAnUpFile", {}, `${bytes.length} bytes, more than 16 MB`);
   }
 
   const magic = decodeAsciiTag(bytes.subarray(0, 6));
   if (magic.toUpperCase() !== HUILIAN_UP_MAGIC) {
-    throw new Error(
-      `Invalid Huilian .up header magic (expected "CONFIG", got ${magic ? `"${magic}"` : "non-ASCII bytes"}). Make sure you selected a Huilian StarFun .up firmware image, not a TigerBuilder/Airoha .bin.`,
-    );
+    throw new FlashError("flash.hl.notAnUpFile", {}, `starts with "${magic}", not "CONFIG"`);
   }
 
   const hdrDv = new DataView(bytes.buffer, bytes.byteOffset, HUILIAN_UP_HEADER_LENGTH);
   const configTrailerValid = bytes[0xfe] === 0x55 && bytes[0xff] === 0xaa;
   if (!configTrailerValid) {
-    throw new Error(
-      `Invalid Huilian CONFIG header trailer at 0xFE (expected 0x55AA, got 0x${bytes[0xfe].toString(16).padStart(2, "0")}${bytes[0xff].toString(16).padStart(2, "0")}).`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      "CONFIG header trailer at 0xFE is not 55 AA",
     );
   }
 
@@ -444,8 +558,10 @@ export async function parseHuilianUpPackage(
   const hdrBodyLength = hdrDv.getUint32(0x10, true);
   const configBodyLengthValid = hdrBodyLength === body.length;
   if (!configBodyLengthValid) {
-    throw new Error(
-      `Huilian CONFIG body length mismatch (header declares ${hdrBodyLength} B, actual body is ${body.length} B).`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `${body.length} bytes after the header, which announces ${hdrBodyLength}`,
     );
   }
 
@@ -454,8 +570,10 @@ export async function parseHuilianUpPackage(
   // Verify HLKJ boot header & bootloader CRCs (checked on-chip by SL6801 ROM)
   const hlkjMagic = decodeAsciiTag(body.subarray(0, 4));
   if (hlkjMagic !== "HLKJ") {
-    throw new Error(
-      `Invalid Huilian HLKJ boot header magic (expected "HLKJ", got ${hlkjMagic ? `"${hlkjMagic}"` : "non-ASCII bytes"}).`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `boot header starts with "${hlkjMagic}", not "HLKJ"`,
     );
   }
   const bootOff = bodyDv.getUint32(0x0c, true);
@@ -464,35 +582,37 @@ export async function parseHuilianUpPackage(
   const hlkjCrcStored = bodyDv.getUint32(0x5c, true);
   const hlkjHeaderCrcValid = crc16Ccitt(0xffff, body.subarray(0, 0x5c)) === hlkjCrcStored;
   if (!hlkjHeaderCrcValid) {
-    throw new Error("Huilian HLKJ boot header CRC-16 mismatch; refusing corrupted image.");
+    throw new FlashError("flash.file.damaged", {}, "HLKJ boot header CRC-16 mismatch");
   }
   const hlkjBootCrcValid =
     bootLen > 0 &&
     bootOff + bootLen <= body.length &&
     crc16Ccitt(0xffff, body.subarray(bootOff, bootOff + bootLen)) === bootCrcStored;
   if (!hlkjBootCrcValid) {
-    throw new Error("Huilian HLKJ bootloader CRC-16 mismatch; refusing corrupted image.");
+    throw new FlashError("flash.file.damaged", {}, "HLKJ bootloader CRC-16 mismatch");
   }
 
   // BtUtils.getUploadContent: body[32..36] (u32 LE) = indexPosition
   const indexPosition = bodyDv.getUint32(32, true);
   if (indexPosition < 96 || indexPosition + 16 > body.length) {
-    throw new Error(
-      `Invalid Huilian partition index offset 0x${indexPosition.toString(16).toUpperCase()} (body size ${body.length} bytes).`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `partition index at ${hexAddress(indexPosition)}, past the end at ${hexAddress(body.length)}`,
     );
   }
 
   const partitionCount = bodyDv.getUint32(indexPosition, true);
   if (partitionCount < 2 || partitionCount > 64) {
-    throw new Error(
-      `Unexpected Huilian partition count (${partitionCount}); expected between 2 and 64 partitions.`,
-    );
+    throw new FlashError("flash.file.damaged", {}, `partition count ${partitionCount}`);
   }
 
   const indexLength = (partitionCount + 1) * 16;
   if (indexPosition + indexLength > body.length) {
-    throw new Error(
-      `Partition index table (${indexLength} bytes at 0x${indexPosition.toString(16).toUpperCase()}) extends past end of file.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `partition index of ${indexLength} bytes at ${hexAddress(indexPosition)} runs past the end`,
     );
   }
 
@@ -508,9 +628,7 @@ export async function parseHuilianUpPackage(
     const entryOff = indexPosition + i * 16;
     const tag = decodeAsciiTag(body.subarray(entryOff, entryOff + 4));
     if (!tag) {
-      throw new Error(
-        `Partition #${i} has an invalid non-ASCII tag; refusing corrupted .up index table.`,
-      );
+      throw new FlashError("flash.file.damaged", {}, `partition ${i} has no readable name`);
     }
     const offset = bodyDv.getUint32(entryOff + 4, true);
     const length = bodyDv.getUint32(entryOff + 8, true);
@@ -529,14 +647,10 @@ export async function parseHuilianUpPackage(
   }
 
   if (!firmPart) {
-    throw new Error(
-      'Missing required "FIRM" partition in Huilian .up index table.',
-    );
+    throw new FlashError("flash.file.damaged", {}, "no FIRM partition");
   }
   if (!otapPart) {
-    throw new Error(
-      'Missing required "OTAP" partition marker in Huilian .up index table.',
-    );
+    throw new FlashError("flash.file.damaged", {}, "no OTAP partition");
   }
 
   const firmwarePosition = firmPart.offset;
@@ -546,41 +660,57 @@ export async function parseHuilianUpPackage(
   const flashSizeMb: 1 | 2 = otaPosition >= 0x100000 ? 2 : 1;
 
   if (firmwareLength <= 0) {
-    throw new Error('"FIRM" partition has zero length.');
+    throw new FlashError("flash.file.damaged", {}, "FIRM partition is empty");
   }
   if (firmwarePosition < indexPosition + indexLength) {
-    throw new Error(
-      `"FIRM" partition offset (0x${firmwarePosition.toString(16).toUpperCase()}) overlaps the partition index table.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `FIRM at ${hexAddress(firmwarePosition)} overlaps the partition index`,
     );
   }
   if (otaPosition <= firmwarePosition || otaPosition > body.length) {
-    throw new Error(
-      `"OTAP" boundary offset (0x${otaPosition.toString(16).toUpperCase()}) is out of range for firmware at 0x${firmwarePosition.toString(16).toUpperCase()} (body size ${body.length}).`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `OTAP at ${hexAddress(otaPosition)} does not fit after FIRM at ${hexAddress(firmwarePosition)}`,
     );
   }
   if (firmwarePosition + firmwareLength > otaPosition) {
-    throw new Error(
-      `"FIRM" partition (${firmwareLength} bytes at 0x${firmwarePosition.toString(16).toUpperCase()}) exceeds "OTAP" boundary 0x${otaPosition.toString(16).toUpperCase()}.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `FIRM of ${firmwareLength} bytes runs past OTAP at ${hexAddress(otaPosition)}`,
     );
   }
 
   // Verify FIRM & OTAP 48-byte bootstrap CRCs (checked by HLKJ bootloader on boot)
   const check48bBootCrc = (part: HuilianUpPartition, label: string): boolean => {
     if (part.length < 0x34 || part.offset + part.length > body.length) {
-      throw new Error(`${label} partition is too small for 48-byte SL6801 bootstrap header.`);
+      throw new FlashError(
+        "flash.file.damaged",
+        {},
+        `${label} is too small for its 48-byte bootstrap header`,
+      );
     }
     const boot4kLen = bodyDv.getUint32(part.offset + 0x18, true);
     const boot4kCrcStored = bodyDv.getUint32(part.offset + 0x1c, true);
     if (boot4kLen <= 0 || 0x30 + boot4kLen > part.length) {
-      throw new Error(`${label} 48-byte bootstrap length (0x${boot4kLen.toString(16)}) is out of bounds.`);
+      throw new FlashError(
+        "flash.file.damaged",
+        {},
+        `${label} 48-byte bootstrap length ${hexAddress(boot4kLen)} is out of bounds`,
+      );
     }
     const calc = crc16Ccitt(
       0xffff,
       body.subarray(part.offset + 0x30, part.offset + 0x30 + boot4kLen),
     );
     if (calc !== (boot4kCrcStored & 0xffff)) {
-      throw new Error(
-        `${label} 48-byte bootstrap CRC-16 mismatch (stored 0x${boot4kCrcStored.toString(16)}, calc 0x${calc.toString(16)}).`,
+      throw new FlashError(
+        "flash.file.damaged",
+        {},
+        `${label} 48-byte bootstrap ${crcMismatch(boot4kCrcStored, calc)}`,
       );
     }
     return true;
@@ -612,18 +742,24 @@ export async function parseHuilianUpPackage(
     (!configBodyCrcValid || failedPartitions.includes("FIRM"));
 
   if (nonFirmFailed.length > 0) {
-    throw new Error(
-      `Partition CRC-16 mismatch on ${nonFirmFailed.join(", ")}; refusing corrupted .up image.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `CRC-16 mismatch on ${nonFirmFailed.join(", ")}`,
     );
   }
   if (!allPartitionCrcsValid && !allowKnownDrift) {
-    throw new Error(
-      `Partition FIRM CRC-16 mismatch (stored 0x${firmPart.crc.toString(16)}, calc 0x${(firmPart.calcCrc ?? 0).toString(16)}); refusing corrupted .up image.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `FIRM ${crcMismatch(firmPart.crc, firmPart.calcCrc ?? 0)}`,
     );
   }
   if (!configBodyCrcValid && !allowKnownDrift) {
-    throw new Error(
-      `Outer CONFIG CRC-16 mismatch (stored 0x${hdrBodyCrcStored.toString(16)}, calc 0x${hdrBodyCrcCalc.toString(16)}); refusing corrupted .up image.`,
+    throw new FlashError(
+      "flash.file.damaged",
+      {},
+      `CONFIG ${crcMismatch(hdrBodyCrcStored, hdrBodyCrcCalc)}`,
     );
   }
 
@@ -748,7 +884,7 @@ export async function readHuilianFlashInto(
 ): Promise<void> {
   if (length <= 0) return;
   if (offset < 0 || offset + length > into.length) {
-    throw new Error("Huilian flash read target is too small.");
+    throw new RangeError("Huilian flash read target is too small.");
   }
   const chunkSize = Math.max(
     1,
@@ -757,52 +893,54 @@ export async function readHuilianFlashInto(
   const timeoutMs = opts.timeoutMs ?? 2500;
   const maxRetries = opts.maxRetries ?? 4;
   const startedAt = Date.now();
+  const checkCancelled = () => {
+    if (opts.signal?.aborted) throw new FlashError("flash.read.cancelled");
+  };
 
   let done = 0;
   while (done < length) {
-    if (opts.signal?.aborted) {
-      throw new Error("Huilian flash read cancelled.");
-    }
+    checkCancelled();
     const reqAddr = (addr + done) >>> 0;
     const reqLen = Math.min(chunkSize, length - done);
     const frame = buildHuilianReadFlashFrame(reqAddr, reqLen);
 
-    let lastErr: Error | null = null;
+    const badReply = (detail: string) =>
+      new FlashError("flash.read.badReply", {}, `C0 83 at ${hexAddress(reqAddr)}: ${detail}`);
+
+    let lastErr = badReply("no attempt made");
     let payload: Uint8Array | null = null;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      if (opts.signal?.aborted) {
-        throw new Error("Huilian flash read cancelled.");
-      }
+      checkCancelled();
       try {
         const resp = await client.sendCommand(frame, timeoutMs);
         if (resp.length < 10 + reqLen || resp[0] !== 0xc0 || resp[1] !== 0x83) {
-          throw new Error(
-            `Invalid C0 83 flash read response at 0x${reqAddr.toString(16)} (${resp.length} B).`,
-          );
+          throw badReply(`unexpected reply of ${resp.length} bytes`);
         }
         const rdv = new DataView(resp.buffer, resp.byteOffset, resp.byteLength);
         const echoedAddr = rdv.getUint32(2, true);
         const echoedLen = rdv.getUint32(6, true);
         if (echoedAddr !== reqAddr || echoedLen !== reqLen) {
-          throw new Error(
-            `C0 83 echo mismatch (expected 0x${reqAddr.toString(16)}/${reqLen}, got 0x${echoedAddr.toString(16)}/${echoedLen}).`,
+          throw badReply(
+            `asked for ${reqLen} bytes, got ${echoedLen} from ${hexAddress(echoedAddr)}`,
           );
         }
         payload = resp.subarray(10, 10 + reqLen);
         break;
       } catch (e) {
-        lastErr = e instanceof Error ? e : new Error(String(e));
-        if (opts.signal?.aborted || !client.transport.connected) throw lastErr;
+        const linked = client.transport.connected;
+        lastErr =
+          e instanceof FlashError
+            ? e
+            : new FlashError(
+                linked ? "flash.read.noAnswer" : "flash.read.linkDropped",
+                {},
+                `C0 83 at ${hexAddress(reqAddr)}: ${whyOf(e)}`,
+              );
+        if (opts.signal?.aborted) checkCancelled();
+        if (!linked) throw lastErr;
       }
     }
-    if (!payload) {
-      throw (
-        lastErr ??
-        new Error(
-          `Failed reading Huilian flash at 0x${reqAddr.toString(16)} (${reqLen} B).`,
-        )
-      );
-    }
+    if (!payload) throw lastErr;
 
     into.set(payload, offset + done);
     done += reqLen;
@@ -827,22 +965,19 @@ export function parseHuilianPartitionTable(
   bytes: Uint8Array,
   indexPosition = HUILIAN_INDEX_START_ADDRESS,
 ): HuilianLivePartitionTable {
+  const unreadable = (detail: string) => new FlashError("flash.hl.layoutUnreadable", {}, detail);
   if (bytes.length < 32) {
-    throw new Error(
-      `Live Huilian partition table too short (${bytes.length} bytes).`,
-    );
+    throw unreadable(`partition table of only ${bytes.length} bytes`);
   }
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const partitionCount = dv.getUint32(0, true);
   if (partitionCount < 2 || partitionCount > 32) {
-    throw new Error(
-      `Invalid live Huilian partition count (${partitionCount}) at 0x${indexPosition.toString(16).toUpperCase()}.`,
-    );
+    throw unreadable(`${partitionCount} partitions at ${hexAddress(indexPosition)}`);
   }
   const indexLength = (partitionCount + 1) * 16;
   if (bytes.length < indexLength) {
-    throw new Error(
-      `Live partition table truncated (${bytes.length} B read, need ${indexLength} B for ${partitionCount} entries).`,
+    throw unreadable(
+      `${bytes.length} bytes read, ${indexLength} needed for ${partitionCount} partitions`,
     );
   }
   const version = String(dv.getUint32(4, true));
@@ -851,9 +986,7 @@ export function parseHuilianPartitionTable(
     const off = i * 16;
     const tag = decodeAsciiTag(bytes.subarray(off, off + 4));
     if (!tag) {
-      throw new Error(
-        `Live partition entry #${i} has an invalid non-ASCII tag.`,
-      );
+      throw unreadable(`partition ${i} has no readable name`);
     }
     partitions.push({
       tag,
@@ -927,19 +1060,20 @@ export async function patchHuilianUpPartition(
   newData: Uint8Array,
 ): Promise<HuilianUpPackageInfo> {
   const upperTag = tag.toUpperCase();
+  const noFit = (detail: string) => new FlashError("flash.hl.eq.noFit", {}, detail);
   if (HUILIAN_IMMUTABLE_PARTITIONS.has(upperTag)) {
-    throw new Error(`Refusing to mutate protected Huilian partition "${upperTag}".`);
+    throw noFit(`${upperTag} must not be replaced`);
   }
   const orig = await parseHuilianUpPackage(rawBytes);
   const targetIdx = orig.partitions.findIndex(
     (p) => p.tag.toUpperCase() === upperTag,
   );
   if (targetIdx === -1) {
-    throw new Error(`Partition "${upperTag}" not found in Huilian .up image.`);
+    throw noFit(`no ${upperTag} partition in this file`);
   }
   const otap = orig.partitions.find((p) => p.tag === "OTAP");
   if (!otap) {
-    throw new Error('Missing "OTAP" partition in Huilian .up image.');
+    throw noFit("no OTAP partition in this file");
   }
 
   const origBody = rawBytes.subarray(HUILIAN_UP_HEADER_LENGTH);
@@ -978,8 +1112,8 @@ export async function patchHuilianUpPartition(
   for (const p of nextParts) {
     if (!p.data) continue;
     if (p.offset < prevEnd) {
-      throw new Error(
-        `Relocated partition ${p.tag} at 0x${p.offset.toString(16)} overlaps previous end 0x${prevEnd.toString(16)}.`,
+      throw noFit(
+        `${p.tag} at ${hexAddress(p.offset)} would overlap the one before it, up to ${hexAddress(prevEnd)}`,
       );
     }
     const endCheck =
@@ -987,14 +1121,10 @@ export async function patchHuilianUpPartition(
         ? alignUp(p.offset + p.length, HUILIAN_SECTOR_SIZE)
         : p.offset + p.length;
     if (p.tag !== "OTAP" && endCheck > otap.offset) {
-      throw new Error(
-        `Patched partition ${p.tag} exceeds fixed OTAP boundary 0x${otap.offset.toString(16)}.`,
-      );
+      throw noFit(`${p.tag} would run past OTAP at ${hexAddress(otap.offset)}`);
     }
     if (p.offset + p.length > body.length) {
-      throw new Error(
-        `Patched partition ${p.tag} extends past image body size.`,
-      );
+      throw noFit(`${p.tag} would run past the end of the file`);
     }
     body.set(p.data, p.offset);
     p.crc = crc16Ccitt(0xffff, p.data);
@@ -1043,131 +1173,114 @@ export function checkHuilianSafetyGates(
     deviceFirmwareVersion,
     isDemo = false,
   } = input;
-  const reasons: string[] = [];
 
   // Gate 1: Live on-chip partition lock (blocks 2 MB 0x1D2000 <-> 1 MB 0x0D2000 cross-flashes)
-  let partitionLockOk = false;
-  let partitionLockDetail = "";
-  if (!livePartitionTable) {
-    partitionLockDetail =
-      "Could not read live partition table (C0 83 @ 0x3000); refusing to flash without on-chip OTAP/PSMP verification.";
-    reasons.push(partitionLockDetail);
-  } else if (!livePartitionTable.otap) {
-    partitionLockDetail =
-      "Live flash partition table is missing OTAP; refusing to flash.";
-    reasons.push(partitionLockDetail);
-  } else {
-    const liveOtap = livePartitionTable.otap.offset;
-    const pkgOtap = pkg.otaPosition;
-    const livePsmp = livePartitionTable.psmp?.offset ?? null;
-    const pkgPsmp = pkg.psmpPosition;
-    const otapMatches = liveOtap === pkgOtap;
-    const psmpMatches =
-      livePsmp === null && pkgPsmp === null ? true : livePsmp === pkgPsmp;
-
-    if (!otapMatches || !psmpMatches) {
-      const liveMb = livePartitionTable.flashSizeMb
-        ? `${livePartitionTable.flashSizeMb} MB`
-        : "unknown";
-      partitionLockDetail = `Partition layout mismatch! Earbuds (${liveMb}) have OTAP=0x${liveOtap.toString(16).toUpperCase()}${livePsmp !== null ? ` / PSMP=0x${livePsmp.toString(16).toUpperCase()}` : ""}, but image has OTAP=0x${pkgOtap.toString(16).toUpperCase()}${pkgPsmp !== null ? ` / PSMP=0x${pkgPsmp.toString(16).toUpperCase()}` : ""} (${pkg.flashSizeMb} MB). Cross-flashing 2 MB ↔ 1 MB firmware will brick the earbuds.`;
-      reasons.push(partitionLockDetail);
-    } else {
-      partitionLockOk = true;
-      partitionLockDetail = `Locked (${pkg.flashSizeMb} MB · OTAP 0x${liveOtap.toString(16).toUpperCase()}${livePsmp !== null ? ` · PSMP 0x${livePsmp.toString(16).toUpperCase()}` : ""})`;
-    }
-  }
+  const partitionLock = checkPartitionLock(pkg, livePartitionTable);
 
   // Gate 2a: Strict product_mode lock
-  let productModeOk = false;
-  let productModeDetail = "";
   const pkgMode = pkg.productMode?.trim() || "";
   const devMode = deviceProductModel?.trim() || "";
-  if (!pkgMode) {
-    productModeDetail =
-      "Image does not declare a product_mode inside FIRM; refusing unverified cross-model flash.";
-    reasons.push(productModeDetail);
-  } else if (!devMode) {
-    productModeDetail =
-      "Earbuds did not report a product_mode (C0 04); refusing to flash blind.";
-    reasons.push(productModeDetail);
-  } else if (
-    normalizeHuilianProductMode(pkgMode) !== normalizeHuilianProductMode(devMode)
-  ) {
-    productModeDetail = `Product mode mismatch: image targets "${pkgMode}", but earbuds report "${devMode}".`;
-    reasons.push(productModeDetail);
-  } else {
-    productModeOk = true;
-    productModeDetail = `Matched "${pkgMode}"`;
-  }
+  const productMode = checkProductMode(pkgMode, devMode);
 
   // Gate 2b: SL6801 chip lock
-  let chipLockOk = false;
-  let chipLockDetail = "";
-  const pkgChip = pkg.chipId.trim().toUpperCase();
-  const devChip = (deviceChipModel ?? "").trim();
-  const devChipUpper = devChip.toUpperCase();
-  if (pkgChip !== HUILIAN_SUPPORTED_CHIP_ID) {
-    chipLockDetail = `Unsupported .up chip ID "${pkg.chipId || "unknown"}" (only ${HUILIAN_SUPPORTED_CHIP_ID} is supported for flashing).`;
-    reasons.push(chipLockDetail);
-  } else if (
-    !isDemo &&
-    devChipUpper &&
-    (/^SL\d+/i.test(devChipUpper) && devChipUpper !== HUILIAN_SUPPORTED_CHIP_ID)
-  ) {
-    chipLockDetail = `Chip mismatch: image is for ${HUILIAN_SUPPORTED_CHIP_ID}, but earbuds report ${devChip}.`;
-    reasons.push(chipLockDetail);
-  } else if (
-    !isDemo &&
-    /\b377H3\b|\bH3\s*PRO\b/i.test(devChipUpper)
-  ) {
-    chipLockDetail = `Chip lock blocked: image targets ${HUILIAN_SUPPORTED_CHIP_ID}, which is incompatible with ${devChip} (Pro 3 Huilian). Use the C0 83 dumper below to contribute a dump instead.`;
-    reasons.push(chipLockDetail);
-  } else {
-    chipLockOk = true;
-    chipLockDetail = devChip ? `${pkgChip} verified (device: ${devChip})` : `${pkgChip} verified`;
-  }
+  const chipLock = checkChipLock(pkg, (deviceChipModel ?? "").trim(), isDemo);
 
   // Gate 3a: Full container CRC integrity
-  const crcIntegrityOk = pkg.integrity.ok;
-  const crcIntegrityDetail = !crcIntegrityOk
-    ? `Container CRC verification failed (${pkg.integrity.failedPartitions.join(", ") || "header CRC"}).`
-    : pkg.integrity.firmCrcDrift
-      ? "HLKJ + FIRM 48B + OTAP + partition CRCs OK (verified StarFun A10 stock header)"
-      : "CONFIG + HLKJ + FIRM 48B + all partition CRCs verified";
-  if (!crcIntegrityOk) {
-    reasons.push(crcIntegrityDetail);
-  }
+  const crcIntegrity = pkg.integrity.ok
+    ? passed(
+        "flash.hl.file.ok",
+        {},
+        pkg.integrity.firmCrcDrift
+          ? "HLKJ, FIRM 48B, OTAP and partition CRCs, with the known A10 stock header"
+          : "CONFIG, HLKJ, FIRM 48B and all partition CRCs",
+      )
+    : failed(
+        "flash.file.damaged",
+        {},
+        `CRC of ${pkg.integrity.failedPartitions.join(", ") || "the header"}`,
+      );
 
   // Gate 3b: StarFun isVersionDateOk() floor
-  const versionDateOk = isHuilianVersionDateOk(
-    deviceFirmwareVersion,
-    deviceProductModel,
-  );
-  const floorLabel =
-    normalizeHuilianProductMode(deviceProductModel) === "a10"
-      ? "> 220411"
-      : "> 220408";
-  const versionDateDetail = versionDateOk
-    ? `v${deviceFirmwareVersion} (${floorLabel} OK)`
-    : `Earbud firmware version "${deviceFirmwareVersion || "unknown"}" fails StarFun OTA date floor (${floorLabel}).`;
-  if (!versionDateOk) {
-    reasons.push(versionDateDetail);
-  }
+  const floor =
+    normalizeHuilianProductMode(deviceProductModel) === "a10" ? "> 220411" : "> 220408";
+  const version = deviceFirmwareVersion?.trim() ?? "";
+  const versionDate = isHuilianVersionDateOk(deviceFirmwareVersion, deviceProductModel)
+    ? passed("flash.hl.version.ok", { version }, floor)
+    : /^\d{6}/.test(version)
+      ? failed("flash.hl.version.tooOld", { version }, floor)
+      : failed("flash.hl.version.unknown", {}, `"${version}", ${floor}`);
+
+  const refusals = [partitionLock, productMode, chipLock, crcIntegrity, versionDate]
+    .filter((gate) => !gate.ok)
+    .map(({ message, text }) => ({ reason: message, text }));
 
   return {
-    ok: reasons.length === 0,
-    reasons,
-    partitionLockOk,
-    partitionLockDetail,
-    productModeOk,
-    productModeDetail,
-    chipLockOk,
-    chipLockDetail,
-    versionDateOk,
-    versionDateDetail,
-    crcIntegrityOk,
-    crcIntegrityDetail,
+    ok: refusals.length === 0,
+    refusals,
+    gates: { partitionLock, productMode, chipLock, crcIntegrity, versionDate },
+    partitionLockOk: partitionLock.ok,
+    partitionLockDetail: partitionLock.message,
+    productModeOk: productMode.ok,
+    productModeDetail: productMode.message,
+    chipLockOk: chipLock.ok,
+    chipLockDetail: chipLock.message,
+    versionDateOk: versionDate.ok,
+    versionDateDetail: versionDate.message,
+    crcIntegrityOk: crcIntegrity.ok,
+    crcIntegrityDetail: crcIntegrity.message,
   };
+}
+
+const passed = (...args: Parameters<typeof gate>) => ({ ...gate(...args), ok: true });
+const failed = (...args: Parameters<typeof gate>) => ({ ...gate(...args), ok: false });
+const gate = (key: MessageKey, params: TextParams, detail?: string): Said =>
+  sayWith(detail, key, params);
+
+const layoutOf = (otap: number, psmp: number | null) =>
+  `OTAP ${hexAddress(otap)}${psmp === null ? "" : `, PSMP ${hexAddress(psmp)}`}`;
+
+function checkPartitionLock(
+  pkg: HuilianUpPackageInfo,
+  live: HuilianLivePartitionTable | null,
+): HuilianGate {
+  if (!live) return failed("flash.hl.layoutUnreadable", {}, "no partition table");
+  if (!live.otap) return failed("flash.hl.layoutUnreadable", {}, "partition table without OTAP");
+
+  const livePsmp = live.psmp?.offset ?? null;
+  const inEarbuds = layoutOf(live.otap.offset, livePsmp);
+  if (live.otap.offset !== pkg.otaPosition || livePsmp !== pkg.psmpPosition) {
+    const inFile = layoutOf(pkg.otaPosition, pkg.psmpPosition);
+    return failed("flash.hl.layout.other", {}, `earbuds: ${inEarbuds}; file: ${inFile}`);
+  }
+  return passed("flash.hl.layout.ok", {}, `${pkg.flashSizeMb} MB, ${inEarbuds}`);
+}
+
+function checkProductMode(pkgMode: string, devMode: string): HuilianGate {
+  if (!pkgMode) {
+    return devMode
+      ? failed("flash.model.fileUnknown", { device: devMode })
+      : failed("flash.model.bothUnknown", {});
+  }
+  if (!devMode) return failed("flash.model.deviceUnknown", { file: pkgMode });
+  if (normalizeHuilianProductMode(pkgMode) !== normalizeHuilianProductMode(devMode)) {
+    return failed("flash.model.wrong", { file: pkgMode, device: devMode });
+  }
+  return passed("flash.hl.model.ok", { model: pkgMode });
+}
+
+function checkChipLock(pkg: HuilianUpPackageInfo, devChip: string, isDemo: boolean): HuilianGate {
+  const chip = HUILIAN_SUPPORTED_CHIP_ID;
+  const known = devChip.toUpperCase();
+  if (pkg.chipId.trim().toUpperCase() !== chip) {
+    return failed("flash.file.wrongChip", {}, `file: ${pkg.chipId || "no chip id"}`);
+  }
+  if (known === chip) return passed("flash.hl.chip.ok", { chip });
+  if (!known) return passed("flash.hl.chip.notReported", { chip });
+  if (!isDemo && (/^SL\d+/.test(known) || /\b377H3\b|\bH3\s*PRO\b/.test(known))) {
+    return failed("flash.file.wrongChip", {}, `file: ${chip}, earbuds: ${devChip}`);
+  }
+  // Many earbuds report a product code here instead of a chip. The other checks decide then.
+  return passed("flash.hl.chip.other", { chip, earbudChip: devChip });
 }
 
 export type HuilianDumpMode = "partition-table" | "tone-eq" | "full-flash";
@@ -1224,6 +1337,8 @@ export function huilianDumpDeviceId(
   ].join("|");
 }
 
+const labelled = ({ message, text }: Said) => ({ label: message, text });
+
 /**
  * Read-only `C0 83` firmware & partition-table dumper for Huilian earbuds
  * (including newer Pro 3 V7 / Pro 2 V5.4 / AirPods 4 Huilian `377H3` units).
@@ -1249,7 +1364,8 @@ export async function dumpHuilianFirmware(
     /** Called when a kept partial dump is continued or discarded. */
     onResume?: (event: ResumeEvent) => void;
     signal?: AbortSignal;
-    onProgress?: (p: HuilianFlashReadProgress & { label: string }) => void;
+    /** `label` is English, for the log; the screen shows `text`. */
+    onProgress?: (p: HuilianFlashReadProgress & { label: string; text: Said["text"] }) => void;
   },
 ): Promise<HuilianFirmwareDumpResult> {
   const { mode, signal, onProgress } = opts;
@@ -1261,7 +1377,7 @@ export async function dumpHuilianFirmware(
     bytesTotal: HUILIAN_INDEX_READ_LENGTH,
     percent: 0,
     etaSeconds: null,
-    label: "Reading live partition table (C0 83 @ 0x3000)…",
+    ...labelled(sayWith("C0 83 at 0x3000", "flash.read.layout")),
   });
   const liveTable = await readHuilianLivePartitionTable(client, { signal });
 
@@ -1282,7 +1398,7 @@ export async function dumpHuilianFirmware(
   // The live partition table and flash size identify the layout: a partial dump is only
   // continued when they are unchanged.
   const fingerprint = `${liveTable.flashSizeMb ?? "?"}:${await sha256Hex(liveTable.rawIndexBytes)}`;
-  const readRegion = async (regionStart: number, regionLen: number, label: string) => {
+  const readRegion = async (regionStart: number, regionLen: number, line: Said) => {
     const result = await resumableRead({
       store,
       family: HUILIAN_PARTIAL_DUMP_FAMILY,
@@ -1308,7 +1424,7 @@ export async function dumpHuilianFirmware(
               bytesRead: read,
               bytesTotal: regionLen,
               percent: Math.min(100, Math.round((read / regionLen) * 100)),
-              label,
+              ...labelled(line),
             });
           },
         });
@@ -1330,15 +1446,13 @@ export async function dumpHuilianFirmware(
       bytesTotal: bytes.length,
       percent: 100,
       etaSeconds: 0,
-      label: "Partition table read complete.",
+      ...labelled(say("flash.read.layoutDone")),
     });
   } else if (mode === "tone-eq") {
     const startPart = liveTable.tone ?? liveTable.eq2p;
     const endPart = liveTable.eq2p ?? liveTable.tone;
     if (!startPart || !endPart) {
-      throw new Error(
-        "Live partition table does not contain TONE or EQ2P partitions.",
-      );
+      throw new FlashError("flash.read.noSounds", {}, "no TONE or EQ2P partition");
     }
     const regionStart = Math.min(startPart.offset, endPart.offset);
     const regionEnd = Math.max(
@@ -1350,7 +1464,7 @@ export async function dumpHuilianFirmware(
     bytes = await readRegion(
       regionStart,
       regionLen,
-      `Reading TONE + EQ2P (0x${regionStart.toString(16).toUpperCase()} · ${regionLen} B)…`,
+      sayWith(`${regionLen} bytes at ${hexAddress(regionStart)}`, "flash.read.sounds"),
     );
     suffix = "tone_eq2p.bin";
   } else {
@@ -1362,7 +1476,7 @@ export async function dumpHuilianFirmware(
     bytes = await readRegion(
       0,
       totalLength,
-      `Dumping full flash 0x0000 → 0x${totalLength.toString(16).toUpperCase()}…`,
+      sayWith(`${totalLength} bytes`, "flash.read.everything"),
     );
     suffix = `${liveTable.flashSizeMb ?? 2}mb_flash_dump.bin`;
   }
@@ -1620,11 +1734,9 @@ export class HuilianOtaStreamParser {
  */
 export async function checkHuilianOtaPreflight(
   client: HuilianClient,
-  opts: { minBatteryPercent?: number } = {},
+  opts: Pick<HuilianOtaOptions, "minBatteryPercent" | "before"> = {},
 ): Promise<HuilianOtaPreflightResult> {
-  const minBatteryPercent =
-    opts.minBatteryPercent ?? HUILIAN_MIN_BATTERY_PERCENT;
-  const reasons: string[] = [];
+  const refusals: Refusal[] = [];
 
   const safeCmd = async (hex: string): Promise<Uint8Array | null> => {
     try {
@@ -1674,54 +1786,52 @@ export async function checkHuilianOtaPreflight(
   const inOtaMode =
     workResp && workResp.length >= 4 ? workResp[3] === 0x01 : null;
 
+  const { before = NOTHING_BEFORE } = opts;
+  const finishing = huilianFinishes(before, inOtaMode);
+  const minBatteryPercent = finishing
+    ? HUILIAN_FINISH_BATTERY_PERCENT
+    : (opts.minBatteryPercent ?? HUILIAN_MIN_BATTERY_PERCENT);
+
   if (!battResp || battResp.length < 6) {
-    reasons.push("Could not read live battery status (C009) from the earbuds.");
+    refusals.push(refusal("flash.batteryUnknown.both", {}, "C009"));
   } else {
     if (!leftConnected || !rightConnected) {
-      const missing = [
-        !leftConnected ? "Left" : null,
-        !rightConnected ? "Right" : null,
-      ]
-        .filter(Boolean)
-        .join(" and ");
-      reasons.push(
-        `Both earbuds must be out of the case and connected (${missing} bud not detected).`,
-      );
+      const missing = leftConnected ? "right" : rightConnected ? "left" : "both";
+      refusals.push(refusal(`flash.hl.missing.${missing}`, {}, "C009"));
     }
     if (leftCharging || rightCharging) {
-      reasons.push(
-        "Take both earbuds out of the charging case before flashing.",
-      );
+      refusals.push(refusal("flash.hl.inCase"));
     }
-    if (
-      (leftBattery !== null && leftBattery < minBatteryPercent) ||
-      (rightBattery !== null && rightBattery < minBatteryPercent)
-    ) {
-      reasons.push(
-        `Battery too low (Left ${leftBattery ?? "?"}%, Right ${rightBattery ?? "?"}%). Charge both earbuds to at least ${minBatteryPercent}% before flashing.`,
+    const levels = [leftBattery, rightBattery].filter((level) => level !== null);
+    const lowest = Math.min(...levels);
+    if (lowest < minBatteryPercent) {
+      refusals.push(
+        refusal(
+          finishing
+            ? "flash.hl.finishLow"
+            : before.halfWritten
+              ? "flash.hl.otherLow.connected"
+              : "flash.batteryLow.both",
+          { lowest, needed: minBatteryPercent },
+          `L: ${leftBattery ?? "?"}%, R: ${rightBattery ?? "?"}%`,
+        ),
       );
     }
   }
 
   if (singleBudOnly) {
-    reasons.push(
-      "Earbuds reported single-bud mode (C012 = 0x02). Both earbuds must be linked before flashing.",
-    );
+    refusals.push(refusal("flash.needBoth", {}, "C012: only one earbud"));
   }
 
-  if (otaSupported === false) {
-    reasons.push(
-      `This Huilian firmware reported OTA unsupported (C013 = 0x${(otaSupportRaw ?? 0).toString(16).toUpperCase().padStart(2, "0")}).`,
-    );
-  } else if (otaSupported === null) {
-    reasons.push(
-      "Could not verify OTA support flag (C013) from the earbuds; refusing to flash blind.",
-    );
+  if (otaSupportRaw === null) {
+    refusals.push(refusal("flash.hl.noUpdateReply", {}, "C013: no reply"));
+  } else if (!otaSupported) {
+    refusals.push(refusal("flash.hl.noUpdates", {}, `C013: ${hexStatus(otaSupportRaw)}`));
   }
 
   return {
-    ok: reasons.length === 0,
-    reasons,
+    ok: refusals.length === 0,
+    refusals,
     minBatteryPercent,
     leftConnected,
     rightConnected,
@@ -1739,12 +1849,59 @@ export async function checkHuilianOtaPreflight(
   };
 }
 
-function throwIfAborted(signal?: AbortSignal): void {
-  if (signal?.aborted) {
-    throw new Error(
-      "Huilian firmware update aborted before completion. If cancelled before the final index chunk, the previous firmware remains intact.",
-    );
+/** What keeps the EQ calibration that is on the earbuds from surviving an update. */
+export function huilianEqRefusal(input: {
+  pkg: HuilianUpPackageInfo;
+  livePartitionTable: HuilianLivePartitionTable | null;
+  inOtaMode: boolean | null;
+}): Refusal | null {
+  const { pkg, livePartitionTable: live, inOtaMode } = input;
+  if (inOtaMode === true) return refusal("flash.hl.eq.interrupted", {}, "C011: update mode");
+  if (!pkg.partitions.some((p) => p.tag.toUpperCase() === "EQ2P")) {
+    return refusal("flash.hl.eq.notInFile", {}, "no EQ2P partition in this file");
   }
+  const size = live?.eq2p?.length ?? 0;
+  if (size <= 0 || size > 65536) {
+    return refusal("flash.hl.eq.notOnEarbuds", {}, `EQ2P of ${size} bytes`);
+  }
+  return null;
+}
+
+/**
+ * How far an update got. A Huilian earbud has no room for a second copy: from the prepare
+ * command on its old firmware may be damaged, and only the full update makes it whole again.
+ */
+type HuilianWriteState = "untouched" | "partway" | "complete";
+
+type HuilianStop = "cancelled" | "linkDropped" | "noAnswer" | "refused" | "checkFailed";
+
+/**
+ * The error an owner gets, by what stopped the update and what that means for the earbuds.
+ * `halfWritten` is the one an earlier update left behind: it needs the rest whatever happens now.
+ */
+function huilianStopped(
+  state: HuilianWriteState,
+  earbud: HuilianEarbud,
+  halfWritten: HuilianEarbud | null,
+  why: HuilianStop,
+  detail?: string,
+): FlashError {
+  if (state === "complete") {
+    return new FlashError(`flash.hl.notRestarted.${earbud}`, {}, detail);
+  }
+  if (why === "checkFailed") return new FlashError(`flash.hl.checkFailed.${earbud}`, {}, detail);
+  if (state === "partway") {
+    const both = halfWritten !== null && halfWritten !== earbud;
+    return new FlashError(`flash.hl.partway.${both ? "both" : earbud}`, {}, detail);
+  }
+  if (halfWritten) return new FlashError(`flash.hl.partway.${halfWritten}`, {}, detail);
+  if (why === "cancelled") return new FlashError("flash.cancelledEarly", {}, detail);
+  if (why === "linkDropped") return new FlashError("flash.linkDropped", {}, detail);
+  return new FlashError(
+    why === "noAnswer" ? "flash.noAnswer.both" : "flash.refused.both",
+    {},
+    detail,
+  );
 }
 
 /**
@@ -1777,41 +1934,55 @@ export async function flashHuilianOta(
     expectedDeviceVersion,
     isDemo = false,
     preserveLiveEq2p = false,
+    before = NOTHING_BEFORE,
+    onAnswer,
+    savedEq2p,
+    onEq2p,
     onProgress,
   } = options;
 
   const emit = (p: HuilianOtaProgress) => onProgress?.(p);
 
-  throwIfAborted(signal);
-  emit({
-    stage: "preflight",
-    percent: 0,
-    message: "Validating Huilian .up image and running earbud preflight checks…",
-  });
+  let written: HuilianWriteState = "untouched";
+  let earbud = "connected" as HuilianEarbud;
+  let { halfWritten } = before;
+  const stopped = (why: HuilianStop, detail?: string) =>
+    huilianStopped(written, earbud, halfWritten, why, detail);
+  const throwIfAborted = () => {
+    if (signal?.aborted) throw stopped("cancelled");
+  };
+
+  throwIfAborted();
+  emit({ stage: "preflight", percent: 0, ...say("flash.hl.checking") });
 
   let pkg =
     pkgOrBytes instanceof Uint8Array
       ? await parseHuilianUpPackage(pkgOrBytes)
       : pkgOrBytes;
 
-  throwIfAborted(signal);
-  const preflight = await checkHuilianOtaPreflight(client, {
-    minBatteryPercent,
-  });
+  throwIfAborted();
+  const preflight = await checkHuilianOtaPreflight(client, { minBatteryPercent, before });
+  const { inOtaMode } = preflight;
+  /** The earbud that answers waits for the rest of an update, whichever one it is. */
+  const waiting = huilianWaits(before, inOtaMode);
+  // Left behind by an update that was cut off: stopping now does not make it whole.
+  if (waiting) halfWritten ??= "connected";
   if (!preflight.ok) {
-    throw new Error(preflight.reasons[0] ?? "Huilian OTA preflight failed.");
+    // Without a link every check comes back empty, which would read as a battery fault.
+    if (!client.transport.connected) throw stopped("linkDropped", "preflight: not connected");
+    throw refusalError(preflight.refusals[0]);
   }
 
   let liveTable = providedLiveTable ?? null;
   if (
     !liveTable &&
     (enforceLivePartitionLock ||
-      (preserveLiveEq2p && preflight.inOtaMode !== true))
+      (preserveLiveEq2p && !waiting))
   ) {
     emit({
       stage: "preflight",
       percent: 1,
-      message: "Reading live on-chip partition table (C0 83 @ 0x3000)…",
+      ...sayWith("C0 83 at 0x3000", "flash.read.layout"),
     });
     liveTable = await readHuilianLivePartitionTable(client, { signal });
   }
@@ -1831,43 +2002,66 @@ export async function flashHuilianOta(
       isDemo,
     });
     if (!gates.ok) {
-      throw new Error(gates.reasons[0] ?? "Huilian safety gate check failed.");
+      throw refusalError(gates.refusals[0]);
     }
   }
 
-  let eq2pPreserved = false;
-  if (
+  let eqNotKept = preserveLiveEq2p
+    ? huilianEqRefusal({ pkg, livePartitionTable: liveTable, inOtaMode: waiting })
+    : null;
+  /** Until the earbud says which one it is, nobody knows whether there is a copy from before. */
+  const askForCopy =
     preserveLiveEq2p &&
-    preflight.inOtaMode !== true &&
-    liveTable?.eq2p &&
-    liveTable.eq2p.length > 0 &&
-    liveTable.eq2p.length <= 65536 &&
-    pkg.partitions.some((p) => p.tag.toUpperCase() === "EQ2P")
-  ) {
+    savedEq2p &&
+    (halfWritten || inOtaMode === true) &&
+    eqNotKept?.text.key !== "flash.hl.eq.notInFile"
+      ? savedEq2p
+      : null;
+  const sayNotKept = ({ reason, text }: Refusal) =>
+    emit({ stage: "preflight", percent: 2, message: reason, text });
+  if (eqNotKept && !askForCopy) sayNotKept(eqNotKept);
+  const eqToKeep = preserveLiveEq2p && !eqNotKept ? liveTable?.eq2p : null;
+  /** The calibration that goes onto the earbud with this update. */
+  let eq2p = null as Uint8Array | null;
+  /** It was read from the earbud just now and matches its checksum: no copy is better than that. */
+  let eqIntact = false;
+  let eqProblem: unknown = null;
+  const pkgAsItIs = pkg;
+  const keepEq2p = async (calibration: Uint8Array) => {
+    pkg = await patchHuilianUpPartition(pkg.rawBytes, "EQ2P", calibration);
+    eq2p = calibration;
+  };
+  if (eqToKeep) {
     emit({
       stage: "preflight",
       percent: 2,
-      message: `Preserving live EQ2P calibration (${liveTable.eq2p.length} B via C0 83)…`,
+      ...sayWith(`${eqToKeep.length} bytes of EQ2P via C0 83`, "flash.hl.eq.saving"),
     });
-    const liveEq2p = await readHuilianFlashRange(
-      client,
-      liveTable.eq2p.offset,
-      liveTable.eq2p.length,
-      { signal },
-    );
-    if (liveTable.eq2p.crc !== 0) {
-      const calcEqCrc = crc16Ccitt(0xffff, liveEq2p);
-      if (calcEqCrc !== (liveTable.eq2p.crc & 0xffff)) {
-        throw new Error(
-          `Live EQ2P CRC-16 mismatch while backing up calibration (stored 0x${liveTable.eq2p.crc.toString(16)}, calc 0x${calcEqCrc.toString(16)}). Disable EQ2P preservation to use the package default EQ2P.`,
-        );
+    try {
+      const liveEq2p = await readHuilianFlashRange(client, eqToKeep.offset, eqToKeep.length, {
+        signal,
+      });
+      if (eqToKeep.crc !== 0) {
+        const calcEqCrc = crc16Ccitt(0xffff, liveEq2p);
+        if (calcEqCrc !== (eqToKeep.crc & 0xffff)) {
+          throw new FlashError(
+            "flash.hl.eq.unreadable",
+            {},
+            `EQ2P ${crcMismatch(eqToKeep.crc, calcEqCrc)}`,
+          );
+        }
       }
+      await keepEq2p(liveEq2p);
+      // Without a checksum, nothing tells the calibration from what a cut-off update left there.
+      eqIntact = eqToKeep.crc !== 0;
+    } catch (e) {
+      if (!askForCopy || signal?.aborted || !client.transport.connected) throw e;
+      eqProblem = e;
     }
-    pkg = await patchHuilianUpPartition(pkg.rawBytes, "EQ2P", liveEq2p);
-    eq2pPreserved = true;
   }
 
-  const chunks = packHuilianOtaChunks(pkg);
+  let activeSide: number = HUILIAN_OTA_SIDE.LEFT;
+  let chunks = packHuilianOtaChunks(pkg);
   const parser = new HuilianOtaStreamParser();
   const pendingWaiters: Array<{
     cmd: number;
@@ -1896,47 +2090,41 @@ export async function flashHuilianOta(
     }
   });
 
+  let linkDropped = false;
   const unsubDisc = client.transport.onDisconnect(() => {
-    rejectAll(
-      new Error("Bluetooth SPP link dropped during Huilian OTA transfer."),
-    );
+    linkDropped = true;
+    rejectAll(stopped("linkDropped"));
   });
 
-  const onAbort = () => {
-    rejectAll(
-      new Error(
-        "Huilian firmware update cancelled by user before completion.",
-      ),
-    );
-  };
+  const onAbort = () => rejectAll(stopped("cancelled"));
   signal?.addEventListener("abort", onAbort, { once: true });
 
   const sendOtaAndWait = async (
     frame: Uint8Array,
     expectedCmd: number,
+    onSent?: () => void,
   ): Promise<HuilianOtaResponse> => {
-    throwIfAborted(signal);
+    const step = `55 AA ${expectedCmd.toString(16).toUpperCase().padStart(2, "0")}`;
+    throwIfAborted();
     if (!client.transport.connected) {
-      throw new Error("Huilian Bluetooth SPP transport is not connected.");
+      throw stopped("linkDropped", `${step}: not connected`);
     }
     const respPromise = new Promise<HuilianOtaResponse>((resolve, reject) => {
       const timer = setTimeout(() => {
         const idx = pendingWaiters.findIndex((w) => w.timer === timer);
         if (idx !== -1) pendingWaiters.splice(idx, 1);
-        reject(
-          new Error(
-            `Timeout waiting for Huilian OTA response 0x${expectedCmd.toString(16).toUpperCase().padStart(2, "0")}.`,
-          ),
-        );
+        reject(stopped("noAnswer", `${step}: no reply`));
       }, timeoutMs);
       pendingWaiters.push({ cmd: expectedCmd, resolve, reject, timer });
     });
+    // The link can close while the frame is still being written. The rejection is picked up
+    // below either way.
+    respPromise.catch(() => {});
     await client.transport.write(frame);
+    onSent?.();
     const resp = await respPromise;
     if (resp.crcValid === false) {
-      throw new Error(
-        `Corrupted CRC-8 on Huilian OTA response 0x${expectedCmd.toString(16).toUpperCase().padStart(2, "0")}.`,
-      );
+      throw stopped("noAnswer", `${step}: reply with a wrong CRC-8`);
     }
     return resp;
   };
@@ -1944,85 +2132,113 @@ export async function flashHuilianOta(
   const sendWithRetry = async (
     buildFrame: () => Uint8Array,
     expectedCmd: number,
-    validate?: (resp: HuilianOtaResponse) => string | null,
+    opts: {
+      validate?: (resp: HuilianOtaResponse) => string | null;
+      /** The frame has left. Not the same as an answer. */
+      onSent?: () => void;
+    } = {},
   ): Promise<HuilianOtaResponse> => {
-    let lastError: Error | null = null;
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      throwIfAborted(signal);
+    for (let attempt = 0; ; attempt++) {
+      throwIfAborted();
       try {
-        const resp = await sendOtaAndWait(buildFrame(), expectedCmd);
-        if (validate) {
-          const mismatch = validate(resp);
-          if (mismatch) {
-            lastError = new Error(mismatch);
-            if (attempt < maxRetries) continue;
-            throw lastError;
-          }
-        }
+        const resp = await sendOtaAndWait(buildFrame(), expectedCmd, opts.onSent);
+        const mismatch = opts.validate?.(resp);
+        if (mismatch) throw stopped("refused", mismatch);
         return resp;
       } catch (e) {
-        if (signal?.aborted || !client.transport.connected) throw e;
-        lastError = e instanceof Error ? e : new Error(String(e));
-        if (attempt >= maxRetries) throw lastError;
+        throwIfAborted();
+        const linked = client.transport.connected;
+        const error =
+          e instanceof FlashError ? e : stopped(linked ? "noAnswer" : "linkDropped", whyOf(e));
+        if (!linked || attempt >= maxRetries) throw error;
       }
     }
-    throw lastError ?? new Error("Huilian OTA command failed.");
+  };
+
+  const follow = (resp: HuilianOtaResponse) => {
+    activeSide = resp.side || activeSide;
+    if (resp.side) earbud = huilianEarbud(resp.side);
   };
 
   try {
     // Stage 1: Enter OTA mode (`55 AA 80`)
-    let activeSide: number = HUILIAN_OTA_SIDE.LEFT;
-    emit({
-      stage: "enter-ota",
-      percent: 4,
-      message: "Entering Huilian OTA mode (55 AA 80)…",
-    });
+    emit({ stage: "enter-ota", percent: 4, ...sayWith("55 AA 80", "flash.prepare.both") });
 
     const enterResp = await sendWithRetry(
       () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.ENTER, activeSide),
       HUILIAN_OTA_CMD.ENTER,
     );
-    activeSide = enterResp.side || activeSide;
-    const label = sideLabel(activeSide);
+    follow(enterResp);
 
     if (enterResp.status === 0x03) {
-      throw new Error(
-        "Earbuds rejected OTA entry (status 0x03: multipoint active). Disconnect the earbuds from any other phone or device, then retry.",
-      );
+      throw new FlashError("flash.hl.otherDevice", {}, "55 AA 80: status 0x3, multipoint");
     }
     if (enterResp.status !== 0x00) {
-      throw new Error(
-        `Earbuds refused Huilian OTA mode (55 AA 80 status 0x${enterResp.status.toString(16).toUpperCase().padStart(2, "0")}).`,
+      throw stopped("refused", `55 AA 80: ${hexStatus(enterResp.status)}`);
+    }
+
+    onAnswer?.(earbud, inOtaMode);
+    if (huilianWaits(before, inOtaMode, earbud) && (!halfWritten || halfWritten === "connected")) {
+      halfWritten = earbud;
+    }
+    /** This earbud is the one that needs the rest of an update, not the other one. */
+    const finishes = huilianFinishes(before, inOtaMode, earbud);
+    const lowest = Math.min(preflight.leftBattery ?? 0, preflight.rightBattery ?? 0);
+    if (!finishes && lowest < minBatteryPercent) {
+      throw new FlashError(
+        earbud === "both" ? "flash.hl.finishLow" : `flash.hl.otherLow.${earbud}`,
+        { lowest, needed: minBatteryPercent },
       );
     }
+
+    if (askForCopy) {
+      const copy = askForCopy(earbud, finishes);
+      const doubtful = finishes && !eqIntact;
+      if (copy && (!eq2p || doubtful)) {
+        await keepEq2p(copy);
+        eqNotKept = null;
+      } else if (doubtful && !eqNotKept && (eq2p || inOtaMode === true)) {
+        pkg = pkgAsItIs;
+        eq2p = null;
+        eqNotKept = refusal("flash.hl.eq.interrupted", {}, "EQ2P without a valid checksum, no copy");
+      } else if (!eq2p && eqProblem) {
+        throw eqProblem;
+      }
+      chunks = packHuilianOtaChunks(pkg);
+      if (eqNotKept) sayNotKept(eqNotKept);
+    }
+    throwIfAborted();
 
     // Stage 2: Prepare / erase OTA slot (`55 AA 81`)
     emit({
       stage: "prepare",
       percent: 8,
-      activeSide,
-      sideLabel: label,
-      message: `Preparing ${label.toLowerCase()} OTA slot (55 AA 81)…`,
+      ...passOf(activeSide, earbud),
+      ...sayWith("55 AA 81", `flash.prepare.${earbud}`),
     });
 
+    throwIfAborted();
+    if (eq2p) onEq2p?.(eq2p, earbud);
+    // This command may already erase, so from here on the old firmware is no longer safe.
+    written = "partway";
     const prepResp = await sendWithRetry(
       () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.PREPARE, activeSide),
       HUILIAN_OTA_CMD.PREPARE,
     );
-    activeSide = prepResp.side || activeSide;
+    follow(prepResp);
     if (prepResp.status !== 0x00) {
-      throw new Error(
-        `Failed to prepare ${sideLabel(activeSide).toLowerCase()} OTA slot (55 AA 81 status 0x${prepResp.status.toString(16).toUpperCase().padStart(2, "0")}).`,
-      );
+      throw stopped("refused", `55 AA 81: ${hexStatus(prepResp.status)}`);
     }
 
     // Stage 3: Send CRC-16/CCITT + length metadata (`55 AA 82`)
     emit({
       stage: "metadata",
       percent: 12,
-      activeSide,
-      sideLabel: sideLabel(activeSide),
-      message: `Sending image CRC-16 (0x${pkg.crc16Ccitt.toString(16).toUpperCase().padStart(4, "0")}) and size (${pkg.transferRegionLength} B)…`,
+      ...passOf(activeSide, earbud),
+      ...sayWith(
+        `55 AA 82, CRC-16 ${hexAddress(pkg.crc16Ccitt)}, ${pkg.transferRegionLength} bytes`,
+        `flash.prepare.${earbud}`,
+      ),
     });
 
     const metaResp = await sendWithRetry(
@@ -2034,11 +2250,9 @@ export async function flashHuilianOta(
         ),
       HUILIAN_OTA_CMD.METADATA,
     );
-    activeSide = metaResp.side || activeSide;
+    follow(metaResp);
     if (metaResp.status !== 0x00) {
-      throw new Error(
-        `Earbuds rejected OTA metadata (55 AA 82 status 0x${metaResp.status.toString(16).toUpperCase().padStart(2, "0")}).`,
-      );
+      throw stopped("refused", `55 AA 82: ${hexStatus(metaResp.status)}`);
     }
 
     // Stage 4: Chunked data transfer (`55 AA 83`, 512 B chunks + trailing index table)
@@ -2046,28 +2260,22 @@ export async function flashHuilianOta(
     let bytesSent = 0;
 
     for (let i = 0; i < chunks.length; i++) {
-      throwIfAborted(signal);
+      throwIfAborted();
       const chunk = chunks[i];
-      const currentLabel = sideLabel(activeSide);
+      const pass = passOf(activeSide, earbud);
+      const part = `55 AA 83, part ${i + 1} of ${chunks.length}`;
 
-      const resp = await sendWithRetry(
-        () => chunk.frame,
-        HUILIAN_OTA_CMD.DATA,
-        (r) => {
-          if (r.status !== 0x00) {
-            return `Chunk ${i + 1}/${chunks.length} rejected by earbuds (status 0x${r.status.toString(16).toUpperCase().padStart(2, "0")}).`;
-          }
-          if (
-            r.echoedOffset !== chunk.offset ||
-            r.echoedLength !== chunk.length
-          ) {
-            return `Chunk ${i + 1}/${chunks.length} ACK mismatch (expected offset 0x${chunk.offset.toString(16)} len ${chunk.length}, got offset 0x${(r.echoedOffset ?? 0).toString(16)} len ${r.echoedLength ?? 0}).`;
+      const resp = await sendWithRetry(() => chunk.frame, HUILIAN_OTA_CMD.DATA, {
+        validate: (r) => {
+          if (r.status !== 0x00) return `${part}: ${hexStatus(r.status)}`;
+          if (r.echoedOffset !== chunk.offset || r.echoedLength !== chunk.length) {
+            return `${part}: sent ${chunk.length} bytes at ${hexAddress(chunk.offset)}, confirmed ${r.echoedLength ?? 0} at ${hexAddress(r.echoedOffset ?? 0)}`;
           }
           return null;
         },
-      );
+      });
 
-      activeSide = resp.side || activeSide;
+      follow(resp);
       bytesSent += chunk.length;
       const pct = Math.min(
         92,
@@ -2076,15 +2284,16 @@ export async function flashHuilianOta(
       emit({
         stage: "transfer",
         percent: pct,
-        activeSide,
-        sideLabel: currentLabel,
+        ...pass,
         chunksSent: i + 1,
         chunksTotal: chunks.length,
         bytesSent,
         bytesTotal: totalBytes,
-        message: chunk.isIndexChunk
-          ? `Writing partition index table to ${currentLabel.toLowerCase()}…`
-          : `Writing ${currentLabel.toLowerCase()} · chunk ${i + 1}/${chunks.length}`,
+        ...sayWith(
+          chunk.isIndexChunk ? "partition table" : undefined,
+          `flash.write.${pass.earbud}`,
+          { done: i + 1, total: chunks.length },
+        ),
       });
     }
 
@@ -2092,84 +2301,90 @@ export async function flashHuilianOta(
     emit({
       stage: "verify",
       percent: 95,
-      activeSide,
-      sideLabel: sideLabel(activeSide),
+      ...passOf(activeSide, earbud),
       chunksSent: chunks.length,
       chunksTotal: chunks.length,
       bytesSent: totalBytes,
       bytesTotal: totalBytes,
-      message: `Verifying CRC-16 integrity on ${sideLabel(activeSide).toLowerCase()} (55 AA 84)…`,
+      ...sayWith("55 AA 84", `flash.verify.${earbud}`),
     });
 
     const verifyResp = await sendWithRetry(
       () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.VERIFY, activeSide),
       HUILIAN_OTA_CMD.VERIFY,
     );
-    activeSide = verifyResp.side || activeSide;
+    follow(verifyResp);
     if (verifyResp.status !== 0x00) {
-      throw new Error(
-        `On-earbud CRC-16 verification failed (55 AA 84 status 0x${verifyResp.status.toString(16).toUpperCase().padStart(2, "0")}). Do not force-reboot — retry with a verified .up file.`,
-      );
+      throw stopped("checkFailed", `55 AA 84: ${hexStatus(verifyResp.status)}`);
     }
+    written = "complete";
 
     // Stage 6: Reboot to apply (`55 AA 04`)
-    let rebooted = false;
+    let restart: HuilianOtaResult["restart"] = "skipped";
     if (!skipReboot) {
       emit({
         stage: "reboot",
         percent: 98,
-        activeSide,
-        sideLabel: sideLabel(activeSide),
+        ...passOf(activeSide, earbud),
         chunksSent: chunks.length,
         chunksTotal: chunks.length,
         bytesSent: totalBytes,
         bytesTotal: totalBytes,
-        message: `Rebooting ${sideLabel(activeSide).toLowerCase()} to apply v${pkg.version} (55 AA 04)…`,
+        ...sayWith("55 AA 04", `flash.hl.restarting.${earbud}`),
       });
-      const rebootResp = await sendWithRetry(
-        () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.REBOOT, activeSide),
-        HUILIAN_OTA_CMD.REBOOT,
-      );
-      if (rebootResp.status !== 0x00) {
-        throw new Error(
-          `Earbuds did not confirm reboot command (55 AA 04 status 0x${rebootResp.status.toString(16).toUpperCase().padStart(2, "0")}).`,
+      let asked = false;
+      try {
+        const rebootResp = await sendWithRetry(
+          () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.REBOOT, activeSide),
+          HUILIAN_OTA_CMD.REBOOT,
+          { onSent: () => (asked = true) },
         );
+        if (rebootResp.status !== 0x00) {
+          throw stopped("refused", `55 AA 04: ${hexStatus(rebootResp.status)}`);
+        }
+        restart = "acknowledged";
+      } catch (e) {
+        // An earbud that restarts at once has no time to answer: once the command is out, a
+        // closed link is the expected end. Only the version after reconnecting proves it.
+        if (!asked || !linkDropped) throw e;
+        restart = "link-closed";
       }
-      rebooted = true;
     }
 
-    const finalLabel = sideLabel(activeSide);
+    const finalPass = passOf(activeSide, earbud);
     const needsSecondBudPass = activeSide !== HUILIAN_OTA_SIDE.BOTH;
     emit({
       stage: "complete",
       percent: 100,
-      activeSide,
-      sideLabel: finalLabel,
+      ...finalPass,
       chunksSent: chunks.length,
       chunksTotal: chunks.length,
       bytesSent: totalBytes,
       bytesTotal: totalBytes,
-      message: needsSecondBudPass
-        ? `${finalLabel} updated to v${pkg.version}. Wait for it to reboot, then reconnect and flash the second bud with the same .up file.`
-        : `Both buds updated to v${pkg.version}. Place both buds in the case and close the lid for 5 seconds.`,
+      ...sayWith(
+        `version ${pkg.version}`,
+        restart === "acknowledged"
+          ? `flash.hl.done.${earbud}`
+          : `flash.hl.doneUnconfirmed.${earbud}`,
+      ),
     });
 
     return {
-      activeSide,
-      sideLabel: finalLabel,
+      ...finalPass,
       version: pkg.version,
       chunksSent: chunks.length,
       bytesTransferred: totalBytes,
       crc16Ccitt: pkg.crc16Ccitt,
-      rebooted,
+      restart,
       needsSecondBudPass,
-      eq2pPreserved,
+      eq2pPreserved: eq2p !== null,
+      eqNotKept,
     };
   } finally {
     signal?.removeEventListener("abort", onAbort);
     unsubData();
     unsubDisc();
-    rejectAll(new Error("Huilian OTA session ended."));
+    rejectAll(stopped("cancelled", "session ended"));
   }
 }
 

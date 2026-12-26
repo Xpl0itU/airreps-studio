@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { FOTA_LINK_DROPPED_MSG, flashSingleFota, flashTwsFota } from "./fota";
+import { flashSingleFota, flashTwsFota } from "./fota";
 import {
   acceptStagedCopy,
   buildStagedPages,
@@ -18,7 +18,8 @@ import {
   RaceClient,
   buildRaceFrame,
 } from "./race";
-import { DemoTransport } from "./transport";
+import { lineOf, saying } from "./testing/flashLines";
+import { DemoTransport } from "./demo/airoha";
 
 const BASE = 0x08300000;
 
@@ -149,7 +150,7 @@ describe("finding where an interrupted transfer stopped", () => {
 describe("per-bud flasher (AB1562 family)", () => {
   const peer = { type: 0x05, id: 0x06 };
   const flash = (race: RaceClient, a: Uint8Array, b: Uint8Array, messages: string[] = []) =>
-    flashHr1562TwsFota(race, a, b, peer, { onProgress: (p) => messages.push(p.message) });
+    flashHr1562TwsFota(race, a, b, peer, { onProgress: (p) => messages.push(lineOf(p)) });
 
   it("finishes with both buds correct wherever the link dropped", async () => {
     const left = await makePackage(6, 3, { chip: "AB1562AE", tail: 100 });
@@ -163,7 +164,7 @@ describe("per-bud flasher (AB1562 family)", () => {
         t.partnerFlash.set(a, new Uint8Array(256).fill(0x22));
       }
       t.dropAfterWrites = drop;
-      await expect(flash(new RaceClient(t), left, right)).rejects.toThrow(FOTA_LINK_DROPPED_MSG);
+      await expect(flash(new RaceClient(t), left, right)).rejects.toEqual(saying("flash.linkDropped"));
       t.pageWrites.agent = t.pageWrites.partner = 0;
       t.reopen();
       await flash(new RaceClient(t), left, right);
@@ -190,7 +191,7 @@ describe("per-bud flasher (AB1562 family)", () => {
     t.reopen();
     const messages: string[] = [];
     await flash(new RaceClient(t), data, data, messages);
-    expect(messages.some((m) => /already on the second bud/.test(m))).toBe(true);
+    expect(messages.some((m) => /^flash\.resume\.second/.test(m))).toBe(true);
     expect(same(stagedImage(t.agentFlash, data.length), data)).toBe(true);
     expect(same(stagedImage(t.partnerFlash, data.length), data)).toBe(true);
   });
@@ -221,7 +222,7 @@ describe("per-bud flasher (AB1562 family)", () => {
     t.reopen();
     const messages: string[] = [];
     await flash(new RaceClient(t), data, data, messages);
-    expect(messages.some((m) => /did not pass its check/.test(m))).toBe(true);
+    expect(messages.some((m) => /^flash\.again\.first/.test(m))).toBe(true);
     expect(t.pageWrites.agent).toBeGreaterThanOrEqual(pages + (pages - 50));
     expect(same(stagedImage(t.agentFlash, data.length), data)).toBe(true);
   });
@@ -233,7 +234,7 @@ describe("per-bud flasher (AB1562 family)", () => {
     await expect(flash(new RaceClient(t), data, data)).rejects.toThrow();
     t.failIntegrityChecks = 2;
     t.reopen();
-    await expect(flash(new RaceClient(t), data, data)).rejects.toThrow(/integrity check/);
+    await expect(flash(new RaceClient(t), data, data)).rejects.toEqual(saying("flash.checkFailed.first"));
     expect(t.committedAgent || t.committedPartner).toBe(false);
     t.agentErased.length = 0;
     await flash(new RaceClient(t), data, data);
@@ -251,18 +252,18 @@ describe("single-unit flashers", () => {
         allowNonAB1571: true,
         singleProtocol: "ab1562",
         expectedDeviceVersion: "V152.6.23.43",
-        onProgress: (p) => messages.push(p.message),
+        onProgress: (p) => messages.push(lineOf(p)),
       });
     t.dropAfterWrites = 60;
     // A dropped link is reported at once, not after four "headset busy" retries.
     const started = Date.now();
-    await expect(run()).rejects.toThrow(FOTA_LINK_DROPPED_MSG);
+    await expect(run()).rejects.toEqual(saying("flash.linkDropped"));
     expect(Date.now() - started).toBeLessThan(8000);
     t.pageWrites.agent = 0;
     t.reopen();
     const messages: string[] = [];
     await run(messages);
-    expect(messages.some((m) => /already on the headset/.test(m))).toBe(true);
+    expect(messages.some((m) => /^flash\.resume\.headset/.test(m))).toBe(true);
     expect(t.pageWrites.agent).toBeLessThanOrEqual(buildStagedPages(data, BASE).length - 60 + 16);
     expect(same(stagedImage(t.agentFlash, data.length), data)).toBe(true);
   }, 15_000);
@@ -335,7 +336,7 @@ describe("single-unit flashers", () => {
         onProgress: (p) => p.pagesWritten !== undefined && onPages?.(p.pagesWritten),
       });
     const ctrl = new AbortController();
-    await expect(run(ctrl.signal, (n) => n >= 48 && ctrl.abort())).rejects.toThrow(/cancelled/);
+    await expect(run(ctrl.signal, (n) => n >= 48 && ctrl.abort())).rejects.toEqual(saying("flash.cancelled"));
     const kept = writes;
     writes = 0;
     erased.length = 0;
@@ -377,7 +378,7 @@ describe("paired flasher (AB157x)", () => {
       expectedDeviceVersion: "V310.1.865.8",
       signal: ctrl.signal,
       onProgress: (p) => {
-        messages.push(p.message);
+        messages.push(lineOf(p));
         const partner = p.percent >= 56;
         if (stop && p.pagesWritten !== undefined && partner === (stop.phase === "partner")) {
           if (p.pagesWritten >= stop.at) ctrl.abort();
@@ -404,7 +405,7 @@ describe("paired flasher (AB157x)", () => {
     const data = await makePackage(5, 12, { tail: 300 });
     const batches = Math.ceil(buildStagedPages(data, START).length / 2);
     const first = new DemoTransport("865.8");
-    await expect(run(client(first), data, stop).result).rejects.toThrow(/cancelled/);
+    await expect(run(client(first), data, stop).result).rejects.toEqual(saying("flash.cancelled"));
     // Reconnect: a new link to the same buds.
     const t = new DemoTransport("865.8");
     t.flash = first.flash;
@@ -415,7 +416,7 @@ describe("paired flasher (AB157x)", () => {
     await second.result;
     expect(same(imageOf(t, 0, data.length), data)).toBe(true);
     expect(same(imageOf(t, 1, data.length), data)).toBe(true);
-    expect(second.messages.some((m) => /already on the earbuds/.test(m))).toBe(true);
+    expect(second.messages.some((m) => /^flash\.resume\.both/.test(m))).toBe(true);
     if (stop.phase === "partner") {
       expect(n.erase).toBeLessThan(5);
       expect(n.agent).toBe(0);
@@ -433,7 +434,7 @@ describe("paired flasher (AB157x)", () => {
     for (let a = START + 0x3000; a < START + 0x4000; a += 256) t.dropWrites.add(a);
     const { result, messages } = run(client(t), data);
     await result;
-    expect(messages.some((m) => /^Pass 2: /.test(m))).toBe(true);
+    expect(messages.some((m) => /\(pass 2/.test(m))).toBe(true);
     expect(same(imageOf(t, 0, data.length), data)).toBe(true);
     expect(same(imageOf(t, 1, data.length), data)).toBe(true);
   }, 20_000);

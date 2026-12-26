@@ -192,7 +192,7 @@ export class SimLink implements ByteTransport {
     return fault === "drop" || fault === "no-reply" ? null : reply;
   }
 
-  private answer(
+  protected answer(
     role: Role,
     cmd: number,
     p: Uint8Array,

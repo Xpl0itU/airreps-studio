@@ -4,6 +4,10 @@
  * letting the AirReps community back up or dump new firmware releases directly from Chrome.
  */
 
+import type { MessageKey } from "../i18n/en";
+import type { TextParams } from "../i18n/format";
+import { hexAddress, sayWith, whyOf } from "./flashText";
+import { say, type Said } from "./say";
 import {
   RACE_CMD,
   RACE_TYPE_RESPONSE,
@@ -88,137 +92,69 @@ export interface DumpProgress {
 
 export interface DumpPreset {
   id: string;
+  /** English, for the log. The screen shows `text`. */
   label: string;
   description: string;
+  /** Left out for a range the owner typed in. */
+  text?: { label: Said["text"]; description: Said["text"] };
   startAddr: number;
   length: number;
 }
 
+/** What a choice reads. The four are the same for every chip, only the addresses differ. */
+type DumpPart = "chimes" | "settings" | "boot" | "full";
+
+const sizeLabel = (bytes: number) =>
+  bytes >= 0x100000 ? `${bytes / 0x100000} MB` : `${bytes / 1024} KB`;
+
+function preset(
+  id: string,
+  part: DumpPart,
+  startAddr: number,
+  length: number,
+  /** Seconds, or minutes for the whole firmware. */
+  time: string,
+): DumpPreset {
+  const size = sizeLabel(length);
+  const address = `0x${startAddr.toString(16).toUpperCase().padStart(6, "0")}`;
+  const label = say(`flash.read.part.${part}`, { size });
+  const description = say(`flash.read.part.${part}Desc`, { address, size, time });
+  return {
+    id,
+    label: label.message,
+    description: description.message,
+    text: { label: label.text, description: description.text },
+    startAddr,
+    length,
+  };
+}
+
 export const DUMP_PRESETS: DumpPreset[] = [
-  {
-    id: "rofs-chimes",
-    label: "Chimes & Voice Prompts (ROFS)",
-    description: "0x46F000 · 192 KB (~5 sec) — all MP3 chimes & voice prompts",
-    startAddr: 0x0046f000,
-    length: 0x00030000,
-  },
-  {
-    id: "nvdm-config",
-    label: "NVDM / Settings & ANC Backup",
-    description:
-      "0x7E0000 · 128 KB (~4 sec) — backup serial, ANC, EQ & settings",
-    startAddr: 0x007e0000,
-    length: 0x00020000,
-  },
-  {
-    id: "bootloader",
-    label: "Bootloader & Partition Table",
-    description:
-      "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
-    startAddr: 0x00000000,
-    length: 0x00014000,
-  },
-  {
-    id: "full-8mb",
-    label: "Full 8 MB Flash Image",
-    description:
-      "0x000000 · 8 MB (~2–4 min) — complete firmware backup for modding",
-    startAddr: 0x00000000,
-    length: 0x00800000,
-  },
+  preset("rofs-chimes", "chimes", 0x0046f000, 0x00030000, "5"),
+  preset("nvdm-config", "settings", 0x007e0000, 0x00020000, "4"),
+  preset("bootloader", "boot", 0x00000000, 0x00014000, "3"),
+  preset("full-8mb", "full", 0x00000000, 0x00800000, "2–4"),
 ];
 
 export const DUMP_PRESETS_AB1561M: DumpPreset[] = [
-  {
-    id: "rofs-chimes",
-    label: "Chimes & Voice Prompts (ROFS)",
-    description: "0x1EA000 · 740 KB (~20 sec) — AB1561M AirPods Max chimes & prompts",
-    startAddr: 0x001ea000,
-    length: 0x000b9000,
-  },
-  {
-    id: "nvdm-config",
-    label: "NVKEY / Settings & ANC Backup",
-    description: "0x1E0000 · 40 KB (~2 sec) — AB1561M NVKEY table & identity backup",
-    startAddr: 0x001e0000,
-    length: 0x0000a000,
-  },
-  {
-    id: "bootloader",
-    label: "Bootloader & Partition Table",
-    description: "0x000000 · 76 KB (~3 sec) — partition layout & FOTA bootloader",
-    startAddr: 0x00000000,
-    length: 0x00013000,
-  },
-  {
-    id: "full-4mb",
-    label: "Full 4 MB Flash Image",
-    description: "0x000000 · 4 MB (~1–2 min) — complete AB1561M flash backup for modding",
-    startAddr: 0x00000000,
-    length: 0x00400000,
-  },
+  preset("rofs-chimes", "chimes", 0x001ea000, 0x000b9000, "20"),
+  preset("nvdm-config", "settings", 0x001e0000, 0x0000a000, "2"),
+  preset("bootloader", "boot", 0x00000000, 0x00013000, "3"),
+  preset("full-4mb", "full", 0x00000000, 0x00400000, "1–2"),
 ];
 
 export const DUMP_PRESETS_AB1562F: DumpPreset[] = [
-  {
-    id: "rofs-chimes",
-    label: "Chimes & Voice Prompts (ROFS)",
-    description: "0x1A6000 · 360 KB (~10 sec) — AB1562F 2 MB chimes & voice prompts",
-    startAddr: 0x001a6000,
-    length: 0x0005a000,
-  },
-  {
-    id: "nvdm-config",
-    label: "NVKEY / Settings & ANC Backup",
-    description: "0x19B000 · 44 KB (~2 sec) — AB1562F NVKEY table & identity backup",
-    startAddr: 0x0019b000,
-    length: 0x0000b000,
-  },
-  {
-    id: "bootloader",
-    label: "Bootloader & Partition Table",
-    description: "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
-    startAddr: 0x00000000,
-    length: 0x00014000,
-  },
-  {
-    id: "full-2mb",
-    label: "Full 2 MB Flash Image",
-    description: "0x000000 · 2 MB (~35–60 sec) — complete AB1562F 2 MB flash backup for modding",
-    startAddr: 0x00000000,
-    length: 0x00200000,
-  },
+  preset("rofs-chimes", "chimes", 0x001a6000, 0x0005a000, "10"),
+  preset("nvdm-config", "settings", 0x0019b000, 0x0000b000, "2"),
+  preset("bootloader", "boot", 0x00000000, 0x00014000, "3"),
+  preset("full-2mb", "full", 0x00000000, 0x00200000, "1"),
 ];
 
 export const DUMP_PRESETS_AB1562: DumpPreset[] = [
-  {
-    id: "rofs-chimes",
-    label: "Chimes & Voice Prompts (ROFS)",
-    description: "0x1A6000 · 624 KB (~16 sec) — AB1562/1563 chimes & voice prompts",
-    startAddr: 0x001a6000,
-    length: 0x0009c000,
-  },
-  {
-    id: "nvdm-config",
-    label: "NVKEY / Settings & ANC Backup",
-    description: "0x19B000 · 44 KB (~2 sec) — AB1562/1563 NVKEY table & identity backup",
-    startAddr: 0x0019b000,
-    length: 0x0000b000,
-  },
-  {
-    id: "bootloader",
-    label: "Bootloader & Partition Table",
-    description: "0x000000 · 80 KB (~3 sec) — partition layout & FOTA bootloader",
-    startAddr: 0x00000000,
-    length: 0x00014000,
-  },
-  {
-    id: "full-4mb",
-    label: "Full 4 MB Flash Image",
-    description: "0x000000 · 4 MB (~1–2 min) — complete AB1562/1563 flash backup for modding",
-    startAddr: 0x00000000,
-    length: 0x00400000,
-  },
+  preset("rofs-chimes", "chimes", 0x001a6000, 0x0009c000, "16"),
+  preset("nvdm-config", "settings", 0x0019b000, 0x0000b000, "2"),
+  preset("bootloader", "boot", 0x00000000, 0x00014000, "3"),
+  preset("full-4mb", "full", 0x00000000, 0x00400000, "1–2"),
 ];
 
 /**
@@ -251,7 +187,13 @@ export const MAX_CUSTOM_DUMP_END = 0x01000000;
 
 export type CustomDumpRangeResult =
   | { ok: true; startAddr: number; length: number; pages: number; endAddr: number }
-  | { ok: false; error: string };
+  /** `error` is English, for the log. The screen shows `text`. */
+  | { ok: false; error: string; text: Said["text"] };
+
+const badRange = (key: MessageKey, params?: TextParams): CustomDumpRangeResult => {
+  const { message, text } = say(key, params);
+  return { ok: false, error: message, text };
+};
 
 /**
  * Parse and validate user-entered hex start address and length for custom read-only flash dumps.
@@ -269,24 +211,21 @@ export function parseCustomDumpRange(
   };
   const startAddr = parseHex(startText);
   if (startAddr === null) {
-    return { ok: false, error: "Start address must be a valid hex number (e.g. 0x1A6000)." };
+    return badRange("flash.read.range.start");
   }
   const length = parseHex(lengthText);
   if (length === null || length <= 0) {
-    return { ok: false, error: "Length must be a positive hex byte count (e.g. 0x5A000)." };
+    return badRange("flash.read.range.length");
   }
   if (startAddr % 256 !== 0) {
-    return { ok: false, error: "Start address must be 256-byte (0x100) page-aligned." };
+    return badRange("flash.read.range.startStep");
   }
   if (length % 256 !== 0) {
-    return { ok: false, error: "Length must be a multiple of 256 bytes (0x100)." };
+    return badRange("flash.read.range.lengthStep");
   }
   const endAddr = startAddr + length;
   if (endAddr > MAX_CUSTOM_DUMP_END) {
-    return {
-      ok: false,
-      error: `Range exceeds the 16 MB safety limit (0x${MAX_CUSTOM_DUMP_END.toString(16).toUpperCase()}).`,
-    };
+    return badRange("flash.read.range.tooLong", { size: sizeLabel(MAX_CUSTOM_DUMP_END) });
   }
   return { ok: true, startAddr, length, pages: length / 256, endAddr };
 }
@@ -296,6 +235,8 @@ export function parseCustomDumpRange(
  * Retains any contiguous pages already read so callers can still offer a partial download.
  */
 export class FlashDumpError extends Error {
+  /** What to show; missing when only a log message was given. */
+  readonly text?: Said["text"];
   readonly partialBytes: Uint8Array | null;
   readonly startAddr: number;
   readonly pagesRead: number;
@@ -304,7 +245,7 @@ export class FlashDumpError extends Error {
   readonly cancelled: boolean;
 
   constructor(
-    message: string,
+    what: Said | string,
     info: {
       partialBytes: Uint8Array | null;
       startAddr: number;
@@ -314,8 +255,9 @@ export class FlashDumpError extends Error {
       cancelled: boolean;
     },
   ) {
-    super(message);
+    super(typeof what === "string" ? what : what.message);
     this.name = "FlashDumpError";
+    if (typeof what !== "string") this.text = what.text;
     this.partialBytes = info.partialBytes;
     this.startAddr = info.startAddr;
     this.pagesRead = info.pagesRead;
@@ -445,7 +387,7 @@ export async function dumpFlashRegion(
     signal?: AbortSignal;
     /** When set, read the other cup's flash through the 0x0D01 relay. */
     peer?: PeerDestination;
-    /** Optional side label for error messages (e.g. "left chip", "right chip"). */
+    /** Which chip this is, for the log (e.g. "left chip", "right chip"). */
     targetLabel?: string;
     /** How long to wait for one page. Default 3 s, or 5 s through the relay. */
     pageTimeoutMs?: number;
@@ -458,13 +400,19 @@ export async function dumpFlashRegion(
   const out = new Uint8Array(pageCount * 256).fill(0xff);
   const startedAt = Date.now();
   let pagesRead = 0;
+  /** Which chip an error is about, on a headset with one in each cup. */
+  const target = options.targetLabel
+    ? `${options.targetLabel}, `
+    : options.peer
+      ? "other cup, "
+      : "";
 
   const makeError = (
-    message: string,
+    what: Said,
     failedAddr: number | null,
     cancelled: boolean,
   ): FlashDumpError =>
-    new FlashDumpError(message, {
+    new FlashDumpError(what, {
       partialBytes: pagesRead > 0 ? out.slice(0, pagesRead * 256) : null,
       startAddr,
       pagesRead,
@@ -475,7 +423,7 @@ export async function dumpFlashRegion(
 
   for (let i = 0; i < pageCount; i++) {
     if (options.signal?.aborted) {
-      throw makeError("Firmware dump cancelled.", null, true);
+      throw makeError(say("flash.read.cancelled"), null, true);
     }
     const addr = startAddr + i * 256;
     const reqPayload = new Uint8Array(6);
@@ -500,12 +448,13 @@ export async function dumpFlashRegion(
           )
         : await race.request(frame, matchReply, pageTimeoutMs);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      throw makeError(msg, addr, Boolean(options.signal?.aborted));
+      const why = race.transport.connected ? "noAnswer" : "linkDropped";
+      const line = sayWith(`${target}${hexAddress(addr)}: ${whyOf(e)}`, `flash.read.${why}`);
+      throw makeError(line, addr, Boolean(options.signal?.aborted));
     }
 
     if (options.signal?.aborted) {
-      throw makeError("Firmware dump cancelled.", addr, true);
+      throw makeError(say("flash.read.cancelled"), addr, true);
     }
 
     // Response payload: [status(1), storageType(1), pageCount(1), addr(4),
@@ -519,23 +468,17 @@ export async function dumpFlashRegion(
     // one complete page, no more, no less.
     if (resp.payload.length !== 8 + 256 || resp.payload[0] !== 0) {
       const status = resp.payload[0];
-      const statusStr =
-        status !== undefined ? `0x${status.toString(16).toUpperCase()}` : "?";
-      const boundaryHint =
-        status === 0xfd && addr === 0x00200000
-          ? " — reached end of 2 MB flash"
-          : status === 0xfd && addr === 0x00400000
-            ? " — reached end of 4 MB flash"
-            : status === 0xfd && addr === 0x00800000
-              ? " — reached end of 8 MB flash"
-              : "";
-      const targetHint = options.targetLabel
-        ? ` on ${options.targetLabel}`
-        : options.peer
-          ? " on other cup"
-          : "";
+      // Reading past the end of the memory: the preset or range is for a bigger chip.
+      const isEnd = status === 0xfd && [0x200000, 0x400000, 0x800000].includes(addr);
+      const detail = [
+        `${target}${hexAddress(addr)}`,
+        status === undefined ? "empty reply" : `status 0x${status.toString(16).toUpperCase()}`,
+        ...(isEnd ? [`reached end of ${sizeLabel(addr)} flash`] : []),
+      ].join(", ");
       throw makeError(
-        `Flash read failed${targetHint} at 0x${addr.toString(16)} (status ${statusStr}${boundaryHint})`,
+        isEnd
+          ? sayWith(detail, "flash.read.end", { size: sizeLabel(addr) })
+          : sayWith(detail, "flash.read.refused"),
         addr,
         false,
       );

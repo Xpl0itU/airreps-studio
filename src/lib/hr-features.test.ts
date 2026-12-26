@@ -1,19 +1,23 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   HR_ANC_CYCLE_BIT,
   HR_EQ_CUSTOM_ID,
   HR_EQ_PRESETS,
   HR_SERIAL_MAX_LEN,
   HrClient,
-  HrDemoTransport,
   ancCodeFromMode,
   ancModeFromCode,
   decodeAncCycleMask,
   decodeChipFromVersion,
   encodeAncCycleMask,
+  hrSettingFromLine,
   parseHrBattery,
   parseHrEqRead,
+  type HrEvent,
 } from "./hr";
+import { HrDemoTransport } from "./demo/hr";
+
+afterEach(() => vi.useRealTimers());
 
 describe("HR (BullSuper) codecs & protocol mappings", () => {
   it("maps AT+CE noise control codes accurately per BullSuper DevFragment", () => {
@@ -102,6 +106,7 @@ describe("HR (BullSuper) codecs & protocol mappings", () => {
     expect(parseHrEqRead("6")).toBe(5); // Treble & Bass
     expect(parseHrEqRead("7")).toBe(HR_EQ_CUSTOM_ID); // Custom
     expect(parseHrEqRead("0")).toBe(0);
+    expect(parseHrEqRead("")).toBeNull();
   });
 
   it("decodes BullSuper IC codes from CB= version strings", () => {
@@ -167,6 +172,14 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     expect(settings.pressSensitivityLeft).toBe(50);
     expect(settings.pressSensitivityRight).toBe(50);
 
+    await hr.close();
+  });
+
+  it("does not claim a sound preset the earbuds did not name", async () => {
+    const transport = new HrDemoTransport();
+    transport.state.ch = Number.NaN;
+    const hr = new HrClient(transport);
+    expect((await hr.handshakeAndRead()).settings.eqPreset).toBeNull();
     await hr.close();
   });
 
@@ -314,6 +327,12 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     expect(transport.state.ca).toBe("Towy Pro HR");
 
     await expect(hr.setBluetoothName("")).rejects.toThrow(/1–32/);
+    // Nobody can say whether a name or a serial number was saved when nothing comes back.
+    transport.dropReplyFor = "AT+CA";
+    expect(await hr.setBluetoothName("Silent")).toBeNull();
+    transport.dropReplyFor = "AT+SN";
+    expect(await hr.setSerial("CASE000000")).toBeNull();
+    transport.dropReplyFor = null;
     await expect(hr.setBluetoothName("A".repeat(33))).rejects.toThrow(/1–32/);
     await expect(hr.setBluetoothName("Bad\r\nAT+CE=0")).rejects.toThrow(
       /control characters/i,
@@ -364,5 +383,130 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     expect(settings.keyRight).toBe(3);
 
     await hr.close();
+  });
+
+  it("leaves a setting without an answer unread instead of showing a default", async () => {
+    const transport = new HrDemoTransport();
+    transport.dropReplyFor = "AT+C"; // Also drops AT+CB, so the burst has to come on its own.
+    const hr = new HrClient(transport);
+    vi.useFakeTimers();
+    const handshake = hr.handshakeAndRead();
+    transport.push("CB=03E_HR_V53_20250901,1");
+    await vi.advanceTimersByTimeAsync(20_000);
+    const { info, settings } = await handshake;
+
+    expect(info.bluetoothName).toBe("");
+    expect(info.batteryUpdatedAt).toBe(0);
+    const { iconId: _icon, eqEnable: _eq, ...shown } = settings;
+    expect(new Set(Object.values(shown))).toEqual(new Set([null]));
+    await hr.close();
+  });
+
+  it("returns the noise mode the earbuds report, and null when they report none", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    await hr.handshakeAndRead();
+
+    // Earbuds that stay in Off whatever they are told.
+    Object.defineProperty(transport.state, "ce", { get: () => "1", set: () => {} });
+    expect(await hr.setAncModeChecked("anc")).toBe("off");
+
+    transport.dropReplyFor = "AT+CE";
+    expect(await hr.setAncModeChecked("anc")).toBeNull();
+    await hr.close();
+  });
+
+  it("asks again for a setting whose answer was lost, but not for ever", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    transport.dropReplyFor = "AT+CJ";
+    const { settings } = await hr.handshakeAndRead();
+    expect(settings.pressSensitivityLeft).toBeNull();
+    const asked = () => transport.sentCommands.filter((c) => c === "AT+CJ").length;
+
+    // Coming back to the page asks for all of them, and one that is lost again stays unread.
+    expect(await hr.readSettings("answering")).not.toHaveProperty("pressSensitivityLeft");
+    transport.dropReplyFor = null;
+    transport.sentCommands.length = 0;
+    expect(await hr.readSettings("missing")).toEqual({ pressSensitivityLeft: 50, pressSensitivityRight: 50 });
+    expect(transport.sentCommands).toEqual(["AT+CJ"]);
+    expect(await hr.readSettings("missing")).toEqual({});
+    await hr.close();
+
+    // This firmware does not know the setting. Each try holds up the next command.
+    const old = new HrDemoTransport();
+    old.dropReplyFor = "AT+CJ";
+    const other = new HrClient(old);
+    await other.handshakeAndRead();
+    for (let i = 0; i < 4; i++) await other.readSettings("missing");
+    await other.readSettings("answering");
+    expect(old.sentCommands.filter((c) => c === "AT+CJ")).toHaveLength(3);
+    await other.readSettings();
+    expect(old.sentCommands.filter((c) => c === "AT+CJ")).toHaveLength(4);
+    expect(asked()).toBe(1);
+    await other.close();
+  }, 20_000);
+
+  it("reads a setting back when the write was not echoed", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    await hr.handshakeAndRead();
+
+    transport.dropReplyFor = "AT+CL=";
+    expect(await hr.setGameMode(true)).toEqual({ gameMode: false });
+    expect(transport.sentCommands.slice(-2)).toEqual(["AT+CL=1", "AT+CL"]);
+
+    // No query exists for head gestures: nothing confirmed, nothing claimed.
+    transport.dropReplyFor = "AT+HEAD=";
+    expect(await hr.setHeadGestures(true)).toBeNull();
+    expect(transport.sentCommands.at(-1)).toBe("AT+HEAD=1");
+    await hr.close();
+  });
+
+  it("does not call a popup change failed when the earbuds restart after it", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    await hr.handshakeAndRead();
+
+    transport.dropReplyFor = "AT+CO";
+    const change = hr.setPopup(false);
+    await vi.waitFor(() => expect(transport.sentCommands.at(-1)).toBe("AT+CO=0"));
+    await transport.close();
+    expect(await change).toBeNull();
+    // Without a link from the start, nothing was sent.
+    await expect(hr.setPopup(true)).rejects.toThrow(/disconnected/);
+  });
+
+  it("passes on what the earbuds say on their own", async () => {
+    const transport = new HrDemoTransport();
+    const hr = new HrClient(transport);
+    await hr.handshakeAndRead();
+    const seen: HrEvent[] = [];
+    const stop = hr.onEvent((e) => seen.push(e));
+
+    transport.push("CE=2");
+    transport.push("CC=50,51,52");
+    await new Promise((r) => setTimeout(r, 20));
+    expect(seen).toEqual([
+      { type: "settings", patch: { ancMode: "transparency" } },
+      { type: "battery", battery: parseHrBattery("50,51,52") },
+    ]);
+
+    stop();
+    transport.push("CE=0");
+    await new Promise((r) => setTimeout(r, 20));
+    expect(seen).toHaveLength(2);
+    await hr.close();
+  });
+
+  it.each([
+    ["CE", "7", null],
+    ["CF", "abc", null],
+    ["CI", "5,1,0", { keyLeft: 5, keyRight: 1, ancCycleMask: 1 }],
+    ["CJ", "30", null],
+    ["NO", "1", { headGestureAccept: "shake" }],
+    ["VER", "1", null],
+  ])("reads %s=%s as %j", (key, raw, expected) => {
+    expect(hrSettingFromLine(key, raw)).toEqual(expected);
   });
 });

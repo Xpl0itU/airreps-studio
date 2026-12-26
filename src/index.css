@@ -18,7 +18,7 @@
   --color-line-strong: rgb(255 255 255 / 0.12);
   --color-ink: #f3f2ef;
   --color-ink-2: #a8a7a3;
-  --color-ink-3: #7c7b77;
+  --color-ink-3: #96958f; /* 5.2:1 on raised surfaces, AA for small text */
   --color-ok: #5fcf8f;
   --color-warn: #f0b44c;
   --color-bad: #f2555a;
@@ -28,6 +28,13 @@
   --color-hl: #4ea1ff;
   --color-hr: #5ca9be;
   --color-bt: #8b5cf6;
+
+  /* In px like the media queries below and in the code. In rem they would follow the text size of the browser alone. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
 :root {
@@ -43,6 +50,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html {
+  /* All text has its size in px, so spacing must not grow around it. */
+  font-size: 16px;
+  /* The header and a little air, so nothing that gets the focus ends up behind it. */
+  scroll-padding-top: 68px;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
 
 body {
@@ -79,10 +98,19 @@ body::before {
   background: rgb(236 100 93 / 0.35);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
-  border-radius: 8px;
+/* In a layer, so that a control keeps its own corners and a place that is no control can do without. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* A page heading or a dialog takes the focus when it opens. Neither is a control. */
+h1:focus-visible,
+[role="dialog"]:focus-visible {
+  outline: none;
 }
 
 @layer components {
@@ -155,6 +183,10 @@ body::before {
     opacity: 0.45;
     cursor: not-allowed;
   }
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+  }
   .btn-sm {
     height: 30px;
     padding: 0 11px;
@@ -183,45 +215,56 @@ body::before {
   }
   .btn-primary {
     background: var(--color-coral);
-    color: #fff;
+    color: #1a0f0e; /* white on coral is only 3.2:1 */
+    font-weight: 600;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.22),
       0 6px 20px -8px rgb(236 100 93 / 0.7);
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-coral-hover);
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      background: #f27a73;
+    }
   }
   .btn-secondary {
     background: var(--color-raised);
     color: var(--color-ink);
     border: 1px solid var(--color-line-strong);
   }
-  .btn-secondary:hover:not(:disabled) {
-    background: #2a2a2a;
+  @media (hover: hover) {
+    .btn-secondary:hover:not(:disabled) {
+      background: #2a2a2a;
+    }
   }
   .btn-ghost {
     background: transparent;
     color: var(--color-ink-2);
   }
-  .btn-ghost:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.05);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .btn-ghost:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.05);
+      color: var(--color-ink);
+    }
   }
   .btn-danger {
     background: rgb(242 85 90 / 0.12);
     color: #ff8a8d;
     border: 1px solid rgb(242 85 90 / 0.3);
   }
-  .btn-danger:hover:not(:disabled) {
-    background: rgb(242 85 90 / 0.2);
+  @media (hover: hover) {
+    .btn-danger:hover:not(:disabled) {
+      background: rgb(242 85 90 / 0.2);
+    }
   }
   .btn-teal {
     background: rgb(92 169 190 / 0.14);
     color: #8fd0e1;
     border: 1px solid rgb(92 169 190 / 0.32);
   }
-  .btn-teal:hover:not(:disabled) {
-    background: rgb(92 169 190 / 0.22);
+  @media (hover: hover) {
+    .btn-teal:hover:not(:disabled) {
+      background: rgb(92 169 190 / 0.22);
+    }
   }
   .icon-btn {
     display: inline-grid;
@@ -234,11 +277,14 @@ body::before {
       background-color 140ms ease,
       color 140ms ease;
   }
-  .icon-btn:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.06);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .icon-btn:hover:not(:disabled, [aria-disabled="true"]) {
+      background: rgb(255 255 255 / 0.06);
+      color: var(--color-ink);
+    }
   }
-  .icon-btn:disabled {
+  .icon-btn:disabled,
+  .icon-btn[aria-disabled="true"] {
     opacity: 0.4;
   }
 
@@ -275,8 +321,10 @@ body::before {
     font-size: 13.5px;
     text-overflow: ellipsis;
   }
-  select.input:hover:not(:disabled) {
-    border-color: rgb(255 255 255 / 0.2);
+  @media (hover: hover) {
+    select.input:hover:not(:disabled) {
+      border-color: rgb(255 255 255 / 0.2);
+    }
   }
   select.input:disabled {
     opacity: 0.55;
@@ -341,17 +389,24 @@ body::before {
     border: 1px solid var(--color-line);
     border-radius: 13px;
   }
+  .seg[aria-busy="true"] {
+    cursor: progress;
+  }
   .seg-indicator {
     position: absolute;
     top: 3px;
     bottom: 3px;
+    inset-inline-start: calc(3px + var(--from) * (100% - 6px));
+    width: calc(var(--size) * (100% - 6px));
     border-radius: 10px;
     background: var(--color-raised);
     border: 1px solid var(--color-line-strong);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.06),
       0 2px 8px rgb(0 0 0 / 0.4);
-    transition: left 240ms cubic-bezier(0.3, 0.7, 0.4, 1);
+    transition:
+      inset-inline-start 240ms cubic-bezier(0.3, 0.7, 0.4, 1),
+      width 240ms cubic-bezier(0.3, 0.7, 0.4, 1);
   }
   .seg-btn {
     position: relative;
@@ -367,12 +422,31 @@ body::before {
     font-size: 13px;
     font-weight: 500;
     color: var(--color-ink-3);
-    transition: color 160ms ease;
+    transition:
+      color 160ms ease,
+      transform 80ms ease;
     border-radius: 10px;
     cursor: pointer;
   }
-  .seg-btn:hover:not(:disabled) {
-    color: var(--color-ink-2);
+  /* Two lines before anything is cut: a mode nobody can read is a mode nobody can pick. */
+  .seg-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: 100%;
+    overflow: hidden;
+    /* Room for accents above tall letters (Ế, ắ), which the box would cut off. */
+    padding-top: 2px;
+    margin-top: -2px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  /* Not the chosen one, which is brighter already. */
+  @media (hover: hover) {
+    .seg-btn:hover:not(:disabled, [aria-checked="true"]) {
+      color: var(--color-ink-2);
+    }
   }
   .seg-btn[aria-checked="true"] {
     color: var(--color-ink);
@@ -383,8 +457,15 @@ body::before {
   .seg-tall .seg-btn {
     flex-direction: column;
     gap: 6px;
-    min-height: 64px;
+    min-height: 62px;
+    padding: 0;
     font-size: 12px;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 1024px) {
+    .seg-tall .seg-btn {
+      font-size: 13px;
+    }
   }
   @media (max-width: 440px) {
     .seg-btn {
@@ -392,9 +473,28 @@ body::before {
       padding: 0 6px;
       font-size: 12px;
     }
-    .seg-tall .seg-btn {
-      padding: 0 4px;
-      font-size: 11px;
+    /* As wide as their words need, because "Transparency" does not fit a quarter. */
+    .seg-tall {
+      grid-auto-flow: row;
+      grid-template-columns: var(--words);
+    }
+    .seg-tall .seg-indicator {
+      --from: var(--words-from);
+      --size: var(--words-size);
+    }
+  }
+
+  /* Two rows when even that is not enough. */
+  @media (max-width: 349.98px) {
+    .seg-tall[data-count="4"] {
+      grid-template-columns: 1fr 1fr;
+    }
+    .seg-tall[data-count="4"] .seg-indicator {
+      display: none;
+    }
+    .seg-tall[data-count="4"] .seg-btn[aria-checked="true"] {
+      background: var(--color-raised);
+      box-shadow: inset 0 0 0 1px var(--color-line-strong);
     }
   }
 
@@ -426,6 +526,26 @@ body::before {
     height: 6px;
     border-radius: 999px;
     background: var(--color-coral);
+  }
+  /* Goes below zero: filled from zero to the knob, with a mark at zero. */
+  .range-signed {
+    --track:
+      linear-gradient(
+        90deg,
+        transparent calc(var(--zero) - 1px),
+        var(--color-ink-3) 0 calc(var(--zero) + 1px),
+        transparent 0
+      ),
+      linear-gradient(90deg, #303030 var(--from), var(--color-coral) 0 var(--to), #303030 0);
+  }
+  .range-signed::-webkit-slider-runnable-track {
+    background: var(--track);
+  }
+  .range-signed::-moz-range-track {
+    background: var(--track);
+  }
+  .range-signed::-moz-range-progress {
+    background: transparent;
   }
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -551,10 +671,12 @@ body::before {
     cursor: pointer;
     white-space: nowrap;
   }
-  .chime-pill:hover {
-    color: var(--color-ink);
-    border-color: rgb(255 255 255 / 0.2);
-    background: rgb(255 255 255 / 0.06);
+  @media (hover: hover) {
+    .chime-pill:hover {
+      color: var(--color-ink);
+      border-color: rgb(255 255 255 / 0.2);
+      background: rgb(255 255 255 / 0.06);
+    }
   }
   .chime-pill-icon {
     display: grid;
@@ -636,6 +758,8 @@ body::before {
     display: flex;
     gap: 12px;
     padding: 12px 14px;
+    /* Names of earbuds and files can be one long word. */
+    overflow-wrap: anywhere;
     border-radius: 14px;
     font-size: 13.5px;
     line-height: 1.5;
@@ -678,8 +802,10 @@ body::before {
       color 140ms ease,
       background-color 140ms ease;
   }
-  .tab:hover {
-    color: var(--color-ink-2);
+  @media (hover: hover) {
+    .tab:hover {
+      color: var(--color-ink-2);
+    }
   }
   .tab[aria-selected="true"] {
     color: var(--color-ink);
@@ -694,11 +820,13 @@ body::before {
 
   .kv {
     display: grid;
-    grid-template-columns: minmax(96px, auto) 1fr;
+    /* A long label wraps instead of squeezing the value into pieces. */
+    grid-template-columns: fit-content(50%) 1fr;
     gap: 8px 16px;
     font-size: 13px;
   }
   .kv dt {
+    min-width: 96px;
     color: var(--color-ink-3);
   }
   .kv dd {
@@ -778,7 +906,8 @@ body::before {
   }
 }
 .rise {
-  animation: rise 320ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  /* Not held at its end: that would keep a card from answering a press. */
+  animation: rise 320ms cubic-bezier(0.3, 0.7, 0.4, 1) backwards;
 }
 
 @keyframes ring {
@@ -850,6 +979,831 @@ body::before {
   animation: stripes 0.9s linear infinite;
 }
 
+/* Building blocks of the v2 screens. */
+@layer components {
+  /* On/off tile: a label, so that all of it presses its switch. */
+  .tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    min-height: 96px;
+    padding: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 80ms ease;
+  }
+  .tile[data-on="true"] {
+    background:
+      linear-gradient(180deg, rgb(236 100 93 / 0.09), rgb(236 100 93 / 0.03)),
+      var(--color-surface);
+    border-color: rgb(236 100 93 / 0.24);
+  }
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--color-ink-2);
+  }
+  .tile[data-on="true"] .tile-icon {
+    background: rgb(236 100 93 / 0.15);
+    color: var(--color-coral);
+  }
+  @media (min-width: 1024px) {
+    .tile {
+      padding: 16px;
+    }
+  }
+
+  label.tile:has(:enabled),
+  label.setting:has(:enabled) {
+    cursor: pointer;
+  }
+  button.tile:active,
+  label.tile:has(:enabled):active,
+  .link-card:active {
+    transform: scale(0.985);
+  }
+
+  /* Home: the pair and its switches; on a computer Sound, Firmware and the chime beside it. */
+  .home-grid,
+  .home-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
+  @media (min-width: 640px) {
+    .home-grid,
+    .home-side {
+      gap: 20px;
+    }
+    .home-side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-actions {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+    .home-side {
+      grid-template-columns: minmax(0, 1fr);
+      grid-area: 1 / 2;
+    }
+    .home-tiles {
+      grid-area: 2 / 1 / auto / -1;
+    }
+  }
+  @media (min-width: 1280px) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) 380px;
+    }
+  }
+  .link-card {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 160ms ease,
+      transform 80ms ease;
+  }
+  @media (hover: hover) {
+    .link-card:hover {
+      border-color: var(--color-line-strong);
+    }
+  }
+  .home-setups {
+    display: grid;
+    gap: 8px;
+    padding: 8px 16px 16px;
+  }
+  .home-setups-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    text-align: start;
+    cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .home-setups {
+      grid-area: 3 / 1 / auto / -1;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 24px;
+      padding-block: 12px;
+    }
+    .home-setups-undo {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .stage {
+    --pair-h: 128px;
+    --field-w: 720px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 16px 10px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .stage-pair {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(var(--pair-h) + 16px);
+  }
+  @media (min-width: 640px) {
+    .stage {
+      --pair-h: 190px;
+      --field-w: 1000px;
+      gap: 15px;
+      padding: 22px 24px 16px;
+    }
+  }
+
+  /* The earbuds. The square picture holds the pair, 317 of its 500 px high, in the middle. */
+  .pair-art {
+    --square: calc(var(--pair-h) * 500 / 317);
+    direction: ltr;
+    display: flex;
+    width: var(--square);
+    height: var(--pair-h);
+  }
+  .pair-half,
+  .pair-whole {
+    position: relative;
+    flex: 1;
+    filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
+  }
+  /* AirPods Max fill 436 of the 500 px of their picture, the earbuds only 317. */
+  .pair-whole {
+    margin-block: calc(var(--pair-h) * (1 - 500 / 436) / 2);
+    background: center / contain no-repeat;
+  }
+  .pair-bud {
+    position: absolute;
+    inset-inline: 0;
+    top: calc((var(--pair-h) - var(--square)) / 2);
+    height: var(--square);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position: 0 0;
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition:
+      transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1),
+      opacity 300ms ease;
+  }
+  .pair-right .pair-bud {
+    background-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  .pair-half[data-charging] .pair-bud {
+    transform: translateY(7%);
+    opacity: 0.6;
+  }
+  .pair-half[data-missing] {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 0.8px rgb(255 255 255 / 0.75)) drop-shadow(0 0 0.8px rgb(255 255 255 / 0.4));
+  }
+  .pair-half[data-missing] .pair-bud {
+    background: #1d1d1d;
+  }
+  .pair-bolt {
+    position: absolute;
+    bottom: -4px;
+    left: calc(50% - 13px);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color-ok);
+    color: var(--color-canvas);
+    box-shadow: 0 0 0 3px var(--color-surface);
+  }
+  .pair-art[data-arriving] .pair-half {
+    animation: pair-arrive 700ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+  .pair-art[data-arriving] .pair-right {
+    animation-name: pair-arrive-right;
+  }
+
+  /* What the noise mode does with the sounds outside, around the earbuds. */
+  .sound-field {
+    position: absolute;
+    inset-block: -14px -18px;
+    inset-inline: -24px;
+    z-index: -1;
+    overflow: hidden;
+    --fade-x: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    --fade-y: linear-gradient(transparent, #000 22%, #000 76%, transparent);
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+  .sound-field svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--field-w);
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+  .sound-field g[class] {
+    transition: opacity 400ms ease;
+  }
+  .field-wave {
+    stroke: var(--color-teal);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.42;
+    animation: field-wave 4s ease-in-out infinite;
+  }
+  .sound-field[data-paused] * {
+    animation-play-state: paused;
+  }
+  .field-line {
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .field-shell {
+    transform-origin: 500px 119px;
+  }
+  .field-inner,
+  .field-streaks,
+  .field-shell {
+    opacity: 0;
+  }
+  .sound-field[data-mode="off"] .field-outer,
+  .sound-field[data-mode="off"] .field-inner,
+  .sound-field[data-mode="unknown"] .field-outer {
+    opacity: 0.4;
+  }
+  .sound-field[data-mode="transparency"] .field-inner,
+  .sound-field[data-mode="wind"] .field-streaks,
+  .sound-field[data-mode="anc"] .field-shell,
+  .sound-field[data-mode="adaptive"] .field-shell,
+  .sound-field[data-pending] .field-shell {
+    opacity: 1;
+  }
+  .sound-field[data-mode="wind"] .field-outer {
+    opacity: 0;
+  }
+  .sound-field[data-mode="wind"] .field-shell {
+    opacity: 0.6;
+  }
+  .sound-field[data-mode="adaptive"] .field-shell {
+    animation: field-breathe 6s ease-in-out infinite alternate;
+  }
+  .sound-field[data-pending] .field-line {
+    stroke-dasharray: 5 8;
+  }
+
+  .battery-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: calc(100% + 12px);
+    min-height: 44px;
+    margin-inline: -6px;
+    padding: 6px;
+    border-radius: 12px;
+    align-items: end;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      transform 80ms ease;
+  }
+  @media (hover: hover) {
+    .battery-row:hover {
+      background: rgb(255 255 255 / 0.03);
+    }
+  }
+  @media (min-width: 640px) {
+    .battery-row {
+      gap: 28px;
+    }
+  }
+  .battery-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 300ms ease;
+  }
+  .battery-fill[data-arriving] {
+    animation: battery-fill 700ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+
+  /* A card that is a list: every row opens something or holds one setting. */
+  .list-card {
+    display: grid;
+    padding: 4px 0;
+  }
+  .list-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 66px;
+    padding: 12px 14px 12px 16px;
+    text-align: start;
+    transition:
+      background-color 140ms ease,
+      transform 80ms ease;
+  }
+  button.list-row,
+  a.list-row {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    button.list-row:hover:not(:disabled),
+    a.list-row:hover {
+      background: rgb(255 255 255 / 0.025);
+    }
+  }
+  button.list-row:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .list-row + .list-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 63px 0;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .list-row-plain + .list-row-plain::before {
+    inset-inline-start: 16px;
+  }
+
+  /* One setting: words on the left, control on the right, or stacked under the words. */
+  .setting {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 12px 16px;
+    scroll-margin-top: 20px;
+  }
+  .setting-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  /* A setting with what belongs to it: a warning, a picture. */
+  .setting-item {
+    position: relative;
+    scroll-margin-top: 20px;
+  }
+  .setting + .setting::before,
+  .setting-item + .setting-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 16px 0;
+    height: 1px;
+    background: var(--color-line);
+  }
+  @media (min-width: 640px) {
+    .setting {
+      padding-inline: 22px;
+    }
+    .setting + .setting::before,
+    .setting-item + .setting-item::before {
+      inset-inline-start: 22px;
+    }
+  }
+  /* Where search or a link landed. */
+  .setting-found {
+    border-radius: 14px;
+    animation: setting-found 1.2s ease-out;
+  }
+
+  .done-mark {
+    animation: done-mark 900ms ease both;
+  }
+
+  /* The pages of Controls, next to the open one. */
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-ink-2);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  @media (hover: hover) {
+    .side-link:hover {
+      background: rgb(255 255 255 / 0.04);
+      color: var(--color-ink);
+    }
+  }
+  .side-link[aria-current="page"] {
+    background: var(--color-raised);
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+
+  /* A select that shows its whole choice, with the real one lying over it. */
+  .wrap-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-well);
+    font-size: 14px;
+    line-height: 1.25;
+    /* Chinese breaks between the names in a list and not inside one. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    color: var(--color-ink);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+  /* On the smallest phones the few pixels keep a long word like "Прозрачность" in one piece. */
+  @media (max-width: 359.98px) {
+    .wrap-select {
+      gap: 4px;
+    }
+  }
+  .wrap-select select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .wrap-select select:disabled {
+    cursor: not-allowed;
+  }
+  .wrap-select select[aria-busy="true"] {
+    cursor: progress;
+  }
+  .wrap-select option {
+    background: #1c1c1c;
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .wrap-select:hover:not([data-disabled]) {
+      border-color: rgb(255 255 255 / 0.2);
+    }
+  }
+  .wrap-select:focus-within {
+    border-color: rgb(92 169 190 / 0.7);
+    box-shadow: 0 0 0 3px rgb(92 169 190 / 0.16);
+  }
+  .wrap-select[data-disabled] {
+    opacity: 0.55;
+  }
+
+  .action-bar {
+    display: flex;
+    gap: 8px;
+  }
+  @media (max-width: 1023.98px) {
+    .action-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      z-index: 30;
+      padding: 10px 16px;
+      background: rgb(21 21 21 / 0.9);
+      border-top: 1px solid rgb(255 255 255 / 0.09);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+    .action-bar .btn {
+      height: 46px;
+      padding: 0 11px;
+      /* Three lines of a long language still fit. */
+      font-size: 13.5px;
+      line-height: 1.1;
+      white-space: normal;
+    }
+    @media (max-width: 359.98px) {
+      .action-bar .btn {
+        padding: 0 8px;
+      }
+    }
+    html:has(.action-bar) {
+      scroll-padding-bottom: calc(64px + 66px + env(safe-area-inset-bottom) + 12px);
+    }
+    /* The page ends with the footer, so the room for the bar goes under it. */
+    body:has(.action-bar) {
+      --action-bar: 66px;
+      padding-bottom: var(--action-bar);
+    }
+  }
+
+  /* On a computer the bar stays at the bottom of the window while the card is longer. Nothing shows below it. */
+  @media (min-width: 1024px) {
+    html:has(.action-dock) {
+      scroll-padding-bottom: 86px;
+    }
+    .action-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      margin: -8px -8px -16px;
+      padding: 8px 8px 16px;
+      background: var(--color-canvas);
+    }
+    .action-dock::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 100%;
+      height: 12px;
+      background: linear-gradient(transparent, var(--color-canvas));
+      pointer-events: none;
+    }
+  }
+
+  /* A sound to pick: a small curve with its name, which may take two lines. */
+  .sound-chip {
+    display: grid;
+    flex: none;
+    align-content: space-between;
+    justify-items: start;
+    gap: 6px;
+    width: 118px;
+    min-height: 78px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--color-line-strong);
+    background: rgb(255 255 255 / 0.03);
+    color: var(--color-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: start;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: transform 80ms ease;
+  }
+  .sound-chip > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .sound-chip:hover {
+      color: var(--color-ink);
+    }
+  }
+  .sound-chip-on {
+    color: var(--color-ink);
+    border-color: rgb(236 100 93 / 0.6);
+    background: rgb(236 100 93 / 0.1);
+  }
+
+  /* Popup menu under a button, or over one at the bottom of the screen. */
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 60;
+    display: grid;
+    min-width: 230px;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--color-line-strong);
+    background: #1f1f1f;
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9);
+    animation: rise 160ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+  .menu-up,
+  .action-bar .menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  /* What was just saved must not cover the menu to save it somewhere else. */
+  .action-bar:has(.menu) {
+    z-index: 61;
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    color: var(--color-ink);
+    text-align: start;
+    cursor: pointer;
+  }
+  .menu-item:focus-visible {
+    background: rgb(255 255 255 / 0.06);
+  }
+  @media (hover: hover) {
+    .menu-item:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.06);
+    }
+  }
+  /* The language: its row is a label, with the select lying over it. */
+  .menu-item:has(select:focus-visible) {
+    outline: 2px solid var(--color-teal);
+    outline-offset: -2px;
+  }
+  .menu-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .menu-item > svg {
+    flex: none;
+    color: var(--color-ink-2);
+  }
+
+  /* Panel from the right on a computer, from the bottom on a phone. */
+  .sheet-panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    background: #181818;
+    border-inline-start: 1px solid var(--color-line);
+    border-radius: 0;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.6);
+    transform: translateX(100%);
+    transition: transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  .sheet-panel[data-open="true"] {
+    transform: none;
+  }
+  @media (max-width: 639.98px) {
+    .sheet-panel {
+      inset-block-start: auto;
+      max-width: none;
+      max-height: 88dvh;
+      border: 0;
+      border-top: 1px solid var(--color-line-strong);
+      border-radius: 24px 24px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      transform: translateY(100%);
+    }
+  }
+
+  .device-pill {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 420px;
+    gap: 10px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .device-pill:hover {
+      background: var(--color-raised);
+    }
+  }
+}
+
+@keyframes pair-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes pair-arrive-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes battery-fill {
+  from {
+    width: 0;
+  }
+}
+@keyframes field-wave {
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes field-breathe {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes done-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes setting-found {
+  from {
+    box-shadow: inset 0 0 0 2px var(--color-teal);
+  }
+  to {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+
+/* A page inside a section slides in from the side it is behind. */
+.subpage {
+  animation: subpage-in 240ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+@keyframes subpage-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* A message must not cover the buttons at the lower edge of an open sheet or window. */
+body:has(.sheet-panel[data-open="true"] .sheet-footer) .toasts {
+  align-items: flex-start;
+}
+@media (max-width: 1023.98px) {
+  body:has(.sheet-panel[data-open="true"] .sheet-footer, .modal-footer) .toasts {
+    inset-block: env(safe-area-inset-top) auto;
+    align-items: center;
+  }
+}
+
+/* Good news can wait while a menu is open: it would cover what can be picked. */
+body:has(.menu) .toasts > [data-tone="success"] {
+  visibility: hidden;
+}
+
+/* A section whose code is still loading. */
+.skeleton {
+  animation: skeleton-breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes skeleton-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -863,6 +1817,11 @@ body::before {
 
 @layer components {
   /* Phone tab bar: fixed to the bottom edge, above the home indicator. */
+  @media (max-width: 1023.98px) {
+    html {
+      scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom) + 12px);
+    }
+  }
   .mobile-tabbar {
     position: fixed;
     inset-inline: 0;
@@ -890,7 +1849,9 @@ body::before {
     color: var(--color-ink-3);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: color 140ms ease;
+    transition:
+      color 140ms ease,
+      transform 80ms ease;
   }
 
   .mobile-tab-icon {
@@ -911,6 +1872,12 @@ body::before {
     font-weight: 500;
     letter-spacing: -0.005em;
   }
+  /* The smallest phones: "Управление" is ten letters wide. */
+  @media (max-width: 349.98px) {
+    .mobile-tab-label {
+      font-size: 10px;
+    }
+  }
 
   .mobile-tab[aria-current="page"] {
     color: var(--color-ink);
@@ -926,18 +1893,23 @@ body::before {
   }
 
   /*
-   * Phones: a row of chips (device specs, firmware model filters) becomes one swipeable
-   * line that bleeds to the card edge, instead of wrapping over several lines.
+   * Phones: a row of chips becomes one swipeable line that bleeds to the card edge, instead of
+   * wrapping over several lines. It fades out where it goes on.
    */
   @media (max-width: 639.98px) {
     .scroll-row {
-      flex-wrap: nowrap;
+      --to-end: 90deg;
+      --fade: linear-gradient(var(--to-end), transparent, #000 16px, #000 calc(100% - 28px), transparent);
       overflow-x: auto;
-      margin-inline: -20px;
-      padding: 2px 20px;
+      margin-inline: -16px;
+      padding-block: 2px;
+      padding-inline: 16px 28px;
       scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+      -webkit-mask-image: var(--fade);
+      mask-image: var(--fade);
+    }
+    [dir="rtl"] .scroll-row {
+      --to-end: 270deg;
     }
     .scroll-row::-webkit-scrollbar {
       display: none;
@@ -951,6 +1923,32 @@ body::before {
     cursor: not-allowed;
     opacity: 0.35;
   }
+
+  /* An answer to the finger: a phone shows no hover. */
+  button.list-row:active:not(:disabled),
+  a.list-row:active,
+  .battery-row:active,
+  .sound-chip:active,
+  .mobile-tab:active:not(:disabled),
+  .seg-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  button.list-row:active:not(:disabled),
+  a.list-row:active,
+  .battery-row:active {
+    background: rgb(255 255 255 / 0.06);
+  }
+  .sound-chip:active,
+  .mobile-tab:active:not(:disabled),
+  .seg-btn:active:not(:disabled) {
+    color: var(--color-ink);
+  }
+  .sound-chip:active:not(.sound-chip-on) {
+    border-color: rgb(255 255 255 / 0.24);
+  }
+  .switch:active:not(:disabled, [aria-disabled="true"]) {
+    filter: brightness(1.2);
+  }
 }
 
 /*
@@ -960,6 +1958,9 @@ body::before {
  */
 @layer components {
   @media (pointer: coarse) {
+    .btn {
+      min-height: 40px;
+    }
     .btn-sm {
       height: 40px;
       padding: 0 13px;

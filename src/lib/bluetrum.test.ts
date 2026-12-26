@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   BLUETRUM_FOT_AUTH_MAGIC,
   BluetrumClient,
-  BluetrumDemoTransport,
   appendBluetrumCrc16,
   bluetrumCrc16,
   buildBluetrumAecFrame,
@@ -17,10 +16,12 @@ import {
   parseBluetrumEqCaps,
   verifyBluetrumCrc16,
 } from "./bluetrum";
+import { BluetrumDemoTransport } from "./demo/bluetrum";
 import {
   flashBluetrumFot,
   parseBluetrumFotPackage,
 } from "./bluetrumFota";
+import { saying } from "./testing/flashLines";
 import { DEFAULT_FREQUENCIES, type EqBand } from "./peq";
 
 const hex = (s: string) =>
@@ -284,7 +285,7 @@ describe("Bluetrum SPP protocol (hardware-verified against AirPods Pro 3 SE)", (
 
     // Refuses when TWS partner is disconnected
     t.twsConnected = false;
-    await expect(flashBluetrumFot(client, validFot)).rejects.toThrow(/TWS linked/i);
+    await expect(flashBluetrumFot(client, validFot)).rejects.toEqual(saying("flash.needBoth"));
     await client.close();
   });
 
@@ -297,6 +298,9 @@ describe("Bluetrum SPP protocol (hardware-verified against AirPods Pro 3 SE)", (
     const truncated = await parseBluetrumFotPackage(fullFot.subarray(0, 512));
     expect(truncated.valid).toBe(false);
     expect(truncated.errors.some((e) => /exceeds file size/i.test(e))).toBe(true);
+    expect(truncated.refusal?.text.key).toBe("flash.file.damaged");
+    const notFot = await parseBluetrumFotPackage(new Uint8Array(600));
+    expect(notFot.refusal?.text.key).toBe("flash.bt.notAFotFile");
 
     // Oversized curve (> advertised maxBands) must reject instead of silently truncating
     const t = new BluetrumDemoTransport();
@@ -319,5 +323,82 @@ describe("Bluetrum SPP protocol (hardware-verified against AirPods Pro 3 SE)", (
     const masked = redactBluetrumRxForLog(withAddr);
     expect(Array.from(masked.subarray(8, 14))).toEqual([0, 0, 0, 0, 0, 0]);
     expect(Array.from(masked.subarray(0, 8))).toEqual([0x92, 0x00, 0x01, 0x02, 0x10, 0x00, 0x05, 0x06]);
+  });
+});
+
+describe("why a Bluetrum update stopped", () => {
+  /** Simulated earbuds that answer one block (512 bytes) in their own way. */
+  class Earbuds extends BluetrumDemoTransport {
+    blocks = 0;
+    answers: Record<number, number | "leave"> = {};
+    /** Where they ask the file to go on, after an update that was cut off. */
+    continueAt = 0;
+
+    override onData(cb: (chunk: Uint8Array) => void) {
+      return super.onData((chunk) => {
+        if (chunk[0] === 0x91 && chunk[2] === 0x02) {
+          const answer = chunk.slice();
+          new DataView(answer.buffer).setUint32(3, this.continueAt, true);
+          return cb(answer);
+        }
+        if (chunk[0] !== 0x90) return cb(chunk);
+        const answer = this.answers[++this.blocks];
+        if (answer === "leave") return void this.close();
+        cb(answer === undefined ? chunk : new Uint8Array([0x90, chunk[1], answer]));
+      });
+    }
+  }
+
+  async function run(prepare: (earbuds: Earbuds, stop: AbortController) => void) {
+    const file = makeTestFot({ payloadSize: 1024 }); // three blocks
+    const earbuds = new Earbuds();
+    earbuds.fotSimulatedFileSize = file.length;
+    const client = new BluetrumClient(earbuds);
+    await client.handshakeAndRead();
+    const stop = new AbortController();
+    prepare(earbuds, stop);
+    try {
+      return await flashBluetrumFot(client, file, {
+        signal: stop.signal,
+        onProgress: (p) => p.phase === "writing" && earbuds.answers[0] === 0 && stop.abort(),
+      });
+    } finally {
+      await client.close();
+    }
+  }
+
+  it.each([
+    [0x02, "flash.bt.wrongFile", "status 0x2, user key"],
+    [0x0c, "flash.bt.badFile", "status 0xc, partition size"],
+    [0x80, "flash.bt.partnerLost", "status 0x80"],
+    [0xfd, "flash.bt.paused", "status 0xfd"],
+    [0x77, "flash.bt.stopped", "status 0x77, unknown"],
+  ] as const)("status 0x%s names the block that failed", async (status, key, detail) => {
+    const stopped = run((earbuds) => (earbuds.answers = { 2: status }));
+    await expect(stopped).rejects.toEqual(saying(key, `block at 0x200: ${detail}`));
+  });
+
+  it("a link that drops partway, or after the last block", async () => {
+    await expect(run((earbuds) => (earbuds.answers = { 1: "leave" }))).rejects.toEqual(
+      saying("flash.bt.linkDropped", "block at 0x0"),
+    );
+    await expect(run((earbuds) => (earbuds.answers = { 3: "leave" }))).rejects.toEqual(
+      saying("flash.bt.unsure", "block at 0x400"),
+    );
+  });
+
+  it("a cancel says nothing was written only when that is true", async () => {
+    await expect(run((_, stop) => stop.abort())).rejects.toEqual(saying("flash.cancelledEarly"));
+    // Cancelled from the first progress line, with one block already on the earbuds.
+    await expect(run((earbuds) => (earbuds.answers = { 0: 0 }))).rejects.toEqual(
+      saying("flash.bt.cancelled", "block at 0x200"),
+    );
+    // Cancelled before the first block, but an earlier attempt already wrote one.
+    await expect(
+      run((earbuds, stop) => {
+        earbuds.continueAt = 0x200;
+        stop.abort();
+      }),
+    ).rejects.toEqual(saying("flash.bt.cancelled", "block at 0x200"));
   });
 });

@@ -1,0 +1,66 @@
+/* Shown only when a dialog's code takes long enough to notice. */
+.late-veil {
+  animation: late-veil 200ms ease-out 250ms both;
+}
+@keyframes late-veil {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * The first screen in index.html. Its gaps are as big as what React puts there, so the
+ * headline stays where it is when the app takes over.
+ */
+.boot-line {
+  color: var(--color-ink-3);
+  font-size: 14px;
+}
+.boot-line::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: start;
+  animation: boot-dots 1.6s steps(1) infinite;
+}
+@keyframes boot-dots {
+  25% {
+    content: ".";
+  }
+  50% {
+    content: "..";
+  }
+  75% {
+    content: "...";
+  }
+}
+#boot-section {
+  display: none;
+  padding-top: 40vh;
+  text-align: center;
+}
+#boot-hero .studio-actions {
+  min-height: 52px;
+}
+.studio-art-space {
+  aspect-ratio: 569 / 910;
+  height: var(--studio-art-height);
+  max-width: 100%;
+}
+@media (max-width: 1023px) {
+  #boot-hero .studio-actions {
+    min-height: 48px;
+  }
+}
+@media (max-width: 759px) {
+  #boot-hero .studio-actions {
+    min-height: 46px;
+  }
+}
+/* Two buttons on top of each other. */
+@media (max-width: 639px) {
+  #boot-hero .studio-actions {
+    min-height: 110px;
+    justify-content: center;
+  }
+}

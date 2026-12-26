@@ -1,18 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveModel } from "../util";
+import { canRepairAppleModeOn, iphoneIdentityCheckApplies, isS705RepairableUltra, isS865UltraFirmware } from "./appleModeBuilds";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
   canEnableAppleMode,
   classifyBud,
-  canRepairAppleModeOn,
+  appleModeSpread,
   enableAppleMode,
   identityRules,
-  iphoneIdentityCheckApplies,
-  isS705RepairableUltra,
-  isS865UltraFirmware,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
+  undoAppleMode,
   type IdentityReader,
   type IdentityRecordResult,
   type IdentityWriter,
@@ -28,7 +27,7 @@ import {
   type PacketLogEntry,
   type PeerDestination,
 } from "./race";
-import { DemoTransport } from "./transport";
+import { DemoTransport } from "./demo/airoha";
 
 const KEYS = IDENTITY_RECORDS.map((r) => r.key);
 /** Stored sizes of a fully provisioned unit, in load order. */
@@ -634,8 +633,7 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
       },
       FAST,
     );
-    expect(res.wroteConnected).toBe(true);
-    expect(res.wrotePartner).toBe(true);
+    expect([res.sentConnected, res.sentPartner]).toEqual([true, true]);
     expect(res.verified).toBe(true);
     expect(res.after.verdict).toBe("ok");
     expect(directWrites).toEqual([{ key: 0xfb00, bytes: [1] }]);
@@ -683,7 +681,7 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
         { project: "S865", firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" },
         FAST,
       ),
-    ).rejects.toThrow(/Both earbuds must be connected/i);
+    ).rejects.toThrow(/Both earbuds have to be connected/i);
 
     for (const [missingKey, version] of [
       [0xfb19, "v1.5.0"],
@@ -696,7 +694,7 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
           { project: "S865", firmwareVersion: `V310.1.865.10.ULTRA.${version}` },
           FAST,
         ),
-      ).rejects.toThrow(/missing or unreadable/i);
+      ).rejects.toThrow(/missing, too long or unreadable/i);
     }
 
     await expect(
@@ -806,7 +804,7 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     for (const [key, value] of [[0xfb02, new Uint8Array(0)], [0xfb01, new Uint8Array(13).fill(1)]] as const) {
       const broken = pair(bud({ ...none, [key]: value }), bud());
       await expect(enableAppleMode(broken.io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(
-        /missing or unreadable/,
+        /missing, too long or unreadable/,
       );
       expect(broken.writes).toEqual([]);
     }
@@ -821,10 +819,111 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     });
   });
 
+  it("keeps the way back when the other earbud goes away between the two writes", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    const never = { 0xfb00: new Uint8Array(0) };
+    for (const [connected, partnerBack] of [[bud(OFF), false], [bud(never), true]] as const) {
+      const { io, writes } = pair(connected, bud(OFF));
+      const { writeNvkey, getPeerDestination } = io;
+      io.writeNvkey = async (...args) => {
+        io.getPeerDestination = async () => null;
+        return writeNvkey(...args);
+      };
+      const half = await enableAppleMode(io, input, FAST);
+      expect(half.verified).toBe(false);
+      expect(half.failure).toMatchObject({ text: { key: "identity.repair.partnerGone" } });
+      expect([half.sentConnected, half.sentPartner]).toEqual([true, false]);
+      expect(half.after.connected.mode).toBe(1);
+
+      // It works without the other earbud, and just as well when it has come back.
+      if (partnerBack) io.getPeerDestination = getPeerDestination;
+      const back = await undoAppleMode(io, input, { ...FAST, sentBoth: false });
+      expect(back.undone).toBe(true);
+      expect(back.after.connected.mode).toBe(0);
+      expect(writes).toEqual(["connected fb00=1", "connected fb00=0"]);
+    }
+  });
+
+  it("takes it back from the earbud that has it, also after they swapped roles", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    const ONE = { ...FAST, sentBoth: false };
+    const swapped = pair(bud(OFF), bud());
+    expect((await undoAppleMode(swapped.io, input, ONE)).undone).toBe(true);
+    expect(swapped.writes).toEqual(["partner fb00=0"]);
+
+    // The changed earbud is the one that does not answer: nothing says that it is off again.
+    const silent = pair(bud(OFF), bud());
+    silent.io.getPeerDestination = async () => null;
+    expect((await undoAppleMode(silent.io, input, ONE)).undone).toBe(false);
+    // The same when a write is confirmed but the switch still reads 1.
+    const deaf = pair(bud(), bud(OFF));
+    deaf.io.writeNvkey = async () => true;
+    expect((await undoAppleMode(deaf.io, input, ONE)).undone).toBe(false);
+  });
+
+  it("does not take an earbud for off that got the change and then went silent", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    for (const replyLost of [false, true]) {
+      const connected = bud(OFF);
+      const partner = bud(OFF);
+      const { io } = pair(connected, partner);
+      const { relayFrame, getPeerDestination } = io;
+      io.relayFrame = async (...args) => {
+        const reply = await relayFrame(...args);
+        io.getPeerDestination = async () => null;
+        if (replyLost) throw TIMEOUT();
+        return reply;
+      };
+      const res = await enableAppleMode(io, input, FAST);
+      expect(res.verified).toBe(false);
+      expect(res.sentPartner).toBe(true);
+      expect(res.failure).toBeNull();
+      expect(appleModeSpread(res.after)).toBe("unknown");
+
+      const both = { ...FAST, sentBoth: true };
+      expect((await undoAppleMode(io, input, both)).undone).toBe(false);
+      expect([connected, partner].map((b) => b.get(0xfb00)![0])).toEqual([0, 1]);
+      Object.assign(io, { getPeerDestination, relayFrame });
+      expect((await undoAppleMode(io, input, both)).undone).toBe(true);
+      expect(partner.get(0xfb00)![0]).toBe(0);
+    }
+  });
+
+  it("reads both again when the first earbud does not confirm the change, and leaves the other alone", async () => {
+    const input = { project: "S705", firmwareVersion: V170 };
+    for (const [landed, spread] of [[true, "one"], [false, "none"]] as const) {
+      const { io, writes } = pair(bud(OFF), bud(OFF));
+      const { writeNvkey } = io;
+      io.writeNvkey = async (...args) => {
+        if (landed) await writeNvkey(...args);
+        throw TIMEOUT();
+      };
+      const res = await enableAppleMode(io, input, FAST);
+      expect([res.sentConnected, res.sentPartner]).toEqual([true, false]);
+      expect(appleModeSpread(res.after)).toBe(spread);
+      expect(writes).toEqual(landed ? ["connected fb00=1"] : []);
+    }
+    // A clear no is not a lost reply: nothing was changed, and the owner gets to read why.
+    const { io, writes } = pair(bud(OFF), bud(OFF));
+    io.writeNvkey = async () => false;
+    await expect(enableAppleMode(io, input, FAST)).rejects.toMatchObject({ text: { key: "identity.repair.refused" } });
+    expect(writes).toEqual([]);
+  });
+
+  it("says nothing was sent to the other earbud when the relay refused it", async () => {
+    const { io } = pair(bud(OFF), bud(OFF));
+    io.relayFrame = async () => {
+      throw new PartnerRelayRejectedError();
+    };
+    const res = await enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST);
+    expect(res.sentPartner).toBe(false);
+    expect(res.failure).toMatchObject({ text: { key: "identity.repair.partnerGone" } });
+  });
+
   it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {
     expect(isS705RepairableUltra(V170, V170)).toBe(true);
     // Test builds made from it load the records with the same code.
-    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2"]) {
+    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2", "V310.1.705.59.ULTRA.v1.8T4", "V310.1.705.59.ULTRA.v1.8T5", "V310.1.705.59.ULTRA.v1.8T6"]) {
       expect(isS705RepairableUltra(t, t), t).toBe(true);
       expect(canRepairAppleModeOn("S705", t), t).toBe(true);
       expect(identityRules("S705", t).fillsGaps, t).toBe(true);
@@ -835,12 +934,15 @@ describe("Pro 2 V5.3 TB (S705)", () => {
       await expect(enableAppleMode(io, { project: "S705", firmwareVersion: v }, FAST), v).rejects.toThrow(/ULTRA/);
       expect(writes).toEqual([]);
     }
-    for (const [partnerVersion, message] of [
-      ["V310.1.705.59", /different firmware/],
-      ["", /did not report/],
+    // Reasons an owner reads in their own language, not only in English.
+    for (const [partnerVersion, key] of [
+      ["V310.1.705.59", "identity.repair.otherFirmware"],
+      ["", "identity.repair.noVersion"],
     ] as const) {
       const { io, writes } = pair(bud(OFF), bud(OFF, partnerVersion));
-      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toThrow(message);
+      await expect(enableAppleMode(io, { project: "S705", firmwareVersion: V170 }, FAST)).rejects.toMatchObject({
+        text: { key },
+      });
       expect(writes).toEqual([]);
     }
   });

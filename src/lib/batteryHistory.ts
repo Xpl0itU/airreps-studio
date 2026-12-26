@@ -43,9 +43,12 @@ export function pruneHistory(
   return fresh.length > maxPoints ? fresh.slice(fresh.length - maxPoints) : fresh;
 }
 
+/** An unchanged reading is stored again after this long: "still 80 %" is news by then. */
+export const HISTORY_REPEAT_MS = 15 * 60_000;
+
 /**
- * Append a reading. Returns the same array when nothing changed: readings with no
- * level at all, readings identical to the last one, and out-of-order readings are skipped.
+ * Append a reading. Returns the same array when there is nothing to add: readings with no
+ * level at all, repeats of the last one, and out-of-order readings are skipped.
  */
 export function appendBatteryPoint(
   points: BatteryPoint[],
@@ -54,7 +57,9 @@ export function appendBatteryPoint(
 ): BatteryPoint[] {
   if (point.l === null && point.r === null && point.c === null) return points;
   const last = points[points.length - 1];
-  if (last && (point.t < last.t || sameReading(last, point))) return points;
+  if (last && (point.t < last.t || (sameReading(last, point) && point.t - last.t < HISTORY_REPEAT_MS))) {
+    return points;
+  }
   return pruneHistory([...points, point], point.t, opts.maxAgeMs, opts.maxPoints);
 }
 
@@ -242,8 +247,96 @@ export function estimateBudsDrain(points: BatteryPoint[]): DrainEstimate | null 
   return est.reduce((a, b) => (b.hoursLeft < a.hoursLeft ? b : a));
 }
 
-/** Split an estimate into whole hours and minutes (at least one minute) for display. */
+export interface DrainComparison {
+  /** Percentage points per hour, measured over the same stretch of time. */
+  left: number;
+  right: number;
+  /** The side that clearly drains faster; null when both are about the same. */
+  faster: "l" | "r" | null;
+}
+
+export const COMPARE_MIN_SPAN_MS = 30 * 60_000;
+/** The faster side must have dropped at least this much, or the comparison means nothing. */
+export const COMPARE_MIN_DROP = 8;
+/** One earbud always works a little harder, so a small difference is not worth a warning. */
+export const COMPARE_MIN_DIFFERENCE = 5;
+export const COMPARE_MIN_RATIO = 1.4;
+
+/**
+ * Compares both sides over the latest stretch in which neither was charging and both told
+ * their level. Null until there is enough data to say anything.
+ */
+export function compareDrain(points: BatteryPoint[]): DrainComparison | null {
+  const run: Array<{ t: number; l: number; r: number }> = [];
+  for (let i = points.length - 1; i >= 0; i--) {
+    const { t, l, r, chL, chR } = points[i];
+    if (chL === true || chR === true) break;
+    if (l === null || r === null) continue;
+    const next = run[0];
+    if (next && (l < next.l || r < next.r || next.t - t > DRAIN_MAX_GAP_MS)) break;
+    run.unshift({ t, l, r });
+  }
+  if (run.length < 2) return null;
+  const first = run[0];
+  const last = run[run.length - 1];
+  const span = last.t - first.t;
+  const left = first.l - last.l;
+  const right = first.r - last.r;
+  if (span < COMPARE_MIN_SPAN_MS || Math.max(left, right) < COMPARE_MIN_DROP) return null;
+  // Many earbuds only tell their level in steps of 5 or 10, which alone makes a difference.
+  const step = [10, 5].find((n) => run.every((p) => p.l % n === 0 && p.r % n === 0)) ?? 1;
+  const difference = Math.abs(left - right);
+  const uneven =
+    difference >= Math.max(COMPARE_MIN_DIFFERENCE, 2 * step) &&
+    Math.max(left, right) >= COMPARE_MIN_RATIO * Math.min(left, right);
+  const hours = span / 3_600_000;
+  return { left: left / hours, right: right / hours, faster: uneven ? (left > right ? "l" : "r") : null };
+}
+
+/** Close enough to call it the same. Between this and `faster` nothing can be said yet. */
+export const drainsAlike = ({ left, right }: DrainComparison): boolean =>
+  Math.max(left, right) <= 1.25 * Math.min(left, right);
+
+/** Fewer readings, or less time than this, make a few dots in an empty frame, and no line. */
+const CHART_MIN_POINTS = 3;
+const CHART_MIN_MS = 30 * 60_000;
+/** So do a few readings far apart: this much of the chart has to have a level to show. */
+const CHART_MIN_FILLED = 0.1;
+
+/**
+ * Where a chart of the last `rangeMs` begins: at its first reading, so that a short history fills
+ * it. Null when there is too little to draw. A level counts until the next reading, but not across
+ * a long silence.
+ */
+export function chartStart(points: BatteryPoint[], end: number, rangeMs: number): number | null {
+  const from = end - rangeMs;
+  if (points.filter((p) => p.t >= from).length < CHART_MIN_POINTS) return null;
+  let start = end;
+  let filled = 0;
+  points.forEach((p, i) => {
+    const since = Math.max(p.t, from);
+    const until = Math.min(points[i + 1]?.t ?? end, p.t + DRAIN_MAX_GAP_MS, end);
+    if (until <= since) return;
+    start = Math.min(start, since);
+    filled += until - since;
+  });
+  return filled >= CHART_MIN_MS && filled >= CHART_MIN_FILLED * (end - start) ? start : null;
+}
+
+/** Percent per hour the way the language writes numbers. A tenth only counts below 10. */
+export function drainRate(percentPerHour: number, locale: string): string {
+  const digits = percentPerHour < 10 ? 1 : 0;
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(
+    percentPerHour,
+  );
+}
+
+/**
+ * An estimate in hours and minutes for display. It is a guess from a few readings, so it is
+ * rounded to half an hour, and below one hour to ten minutes.
+ */
 export function splitHoursMinutes(hours: number): { h: number; m: number } {
-  const totalMin = Math.max(1, Math.round(hours * 60));
-  return { h: Math.floor(totalMin / 60), m: totalMin % 60 };
+  const step = hours < 1 ? 10 : 30;
+  const minutes = Math.max(10, Math.round((hours * 60) / step) * step);
+  return { h: Math.floor(minutes / 60), m: minutes % 60 };
 }
