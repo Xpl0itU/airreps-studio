@@ -1,0 +1,1744 @@
+{
+ "0x081cb7c8": {
+  "blocks": {}
+ },
+ "0x081cbc74": {
+  "blocks": {
+   "0x081cbc82": {
+    "class": "LOAD-VIA-FLASH-FIXED",
+    "detail": "pool 137413196 ; load [r3+0x0] IDX",
+    "site": "0x081cbc7e",
+    "reg": "r2"
+   },
+   "0x081cbc88": {
+    "class": "LOAD-VIA-FLASH-FIXED",
+    "detail": "pool 137413196 ; load [r3+0x0] IDX",
+    "site": "0x081cbc7e",
+    "reg": "r2"
+   },
+   "0x081cbc8e": {
+    "class": "LOAD-VIA-FLASH-FIXED",
+    "detail": "pool 137413196 ; load [r3+0x0] IDX",
+    "site": "0x081cbc7e",
+    "reg": "r2"
+   },
+   "0x081cbc90": {
+    "class": "LOAD-VIA-FLASH-FIXED",
+    "detail": "pool 137413196 ; load [r3+0x0] IDX",
+    "site": "0x081cbc7e",
+    "reg": "r2"
+   },
+   "0x081cbc94": {
+    "class": "LOAD-VIA-FLASH-FIXED",
+    "detail": "pool 137413196 ; load [r3+0x0] IDX",
+    "site": "0x081cbc7e",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x081ce67c": {
+  "blocks": {
+   "0x081ce6e0": {
+    "class": "CALLRET-DIRECT",
+    "detail": "target 137389688 ; via subs",
+    "site": "0x081ce6da",
+    "reg": "r2"
+   },
+   "0x081ce6ea": {
+    "class": "CALLRET-DIRECT",
+    "detail": "target 137389688 ; via subs",
+    "site": "0x081ce6da",
+    "reg": "r2"
+   },
+   "0x081ce702": {
+    "class": "CALLRET-DIRECT",
+    "detail": "target 137389688 ; via subs",
+    "site": "0x081ce6da",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x081ced78": {
+  "blocks": {
+   "0x081ceda4": {
+    "class": "FLASH-FIXED",
+    "detail": "pool 137414336 ; load [r1+0x11]",
+    "site": "0x081ced8e",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x081d3850": {
+  "blocks": {
+   "0x081d3868": {
+    "class": "STACK-IN",
+    "detail": "slot 0x14",
+    "site": "0x081d3864",
+    "reg": "r2"
+   },
+   "0x081d3872": {
+    "class": "STACK-IN",
+    "detail": "slot 0x14",
+    "site": "0x081d3864",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x081d3ef8": {
+  "blocks": {
+   "0x081d3fc2": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x081d3fa4",
+    "site": "0x081d3fbe",
+    "reg": "r6"
+   },
+   "0x081d3fd2": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x081d3fa4",
+    "site": "0x081d3fbe",
+    "reg": "r6"
+   }
+  }
+ },
+ "0x081d59cc": {
+  "blocks": {
+   "0x081d5a4a": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1b",
+    "site": "0x081d5a18",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x081d5a80": {
+  "blocks": {
+   "0x081d5afe": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1b",
+    "site": "0x081d5acc",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x081d6ed4": {
+  "blocks": {
+   "0x081d6f44": {
+    "class": "STACK-IN",
+    "detail": "slot 0xc",
+    "site": "0x081d6eec",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081d7a14": {
+  "blocks": {
+   "0x081d7b60": {
+    "class": "LOAD-VIA-CLOBBER",
+    "detail": "callee 136147804 at 0x081d7b18",
+    "site": "0x081d7b5c",
+    "reg": "r3"
+   },
+   "0x081d7b6a": {
+    "class": "LOAD-VIA-CLOBBER",
+    "detail": "callee 136147804 at 0x081d7b18",
+    "site": "0x081d7b5c",
+    "reg": "r3"
+   },
+   "0x081d7b72": {
+    "class": "LOAD-VIA-CLOBBER",
+    "detail": "callee 136147804 at 0x081d7b18",
+    "site": "0x081d7b5c",
+    "reg": "r3"
+   },
+   "0x081d7b7e": {
+    "class": "LOAD-VIA-CLOBBER",
+    "detail": "callee 136147804 at 0x081d7b18",
+    "site": "0x081d7b7a",
+    "reg": "r3"
+   },
+   "0x081d7b86": {
+    "class": "LOAD-VIA-CLOBBER",
+    "detail": "callee 136147804 at 0x081d7b18",
+    "site": "0x081d7b7a",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081de5c8": {
+  "blocks": {
+   "0x081de66c": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   },
+   "0x081de6a8": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   },
+   "0x081de6aa": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   },
+   "0x081de6bc": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   },
+   "0x081de6c0": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   },
+   "0x081de6d4": {
+    "class": "VIA-ALU",
+    "detail": "rsblt operand r3: VIA-ALU: sub operand r8: VIA-ALU: asrs operand r5: VIA-ALU: add operand r5: VIA-ALU: add operand sb: STACK-RESTORE: pop at 0x081de630",
+    "site": "0x081de6cc",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081dea30": {
+  "blocks": {
+   "0x081deaa8": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2718433280 ; load [r3+0x8c]",
+    "site": "0x081deaa4",
+    "reg": "r0"
+   }
+  }
+ },
+ "0x081e2818": {
+  "blocks": {
+   "0x081e2832": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e2838": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e283c": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e285a": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e2862": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e286e": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e289e": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e28a6": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e28ae": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e28ba": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   },
+   "0x081e28be": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r4: ALU-DROP: mul",
+    "site": "0x081e282e",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081e2974": {
+  "blocks": {
+   "0x081e29b6": {
+    "class": "LOAD-VIA-ALU-DROP",
+    "detail": "mla",
+    "site": "0x081e29b4",
+    "reg": "r5"
+   },
+   "0x081e29c8": {
+    "class": "LOAD-VIA-ALU-DROP",
+    "detail": "mla",
+    "site": "0x081e29b4",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x081e3348": {
+  "blocks": {}
+ },
+ "0x081e3968": {
+  "blocks": {
+   "0x081e3994": {
+    "class": "INDEX-CONST-BASE",
+    "detail": "pool 337838240 ; index r4",
+    "site": "0x081e3992",
+    "reg": "r1"
+   }
+  }
+ },
+ "0x081e4e34": {
+  "blocks": {
+   "0x081e4e66": {
+    "class": "STACK-IN",
+    "detail": "slot 0xc",
+    "site": "0x081e4e62",
+    "reg": "r3"
+   },
+   "0x081e4e6c": {
+    "class": "STACK-IN",
+    "detail": "slot 0xc",
+    "site": "0x081e4e62",
+    "reg": "r3"
+   },
+   "0x081e4e78": {
+    "class": "STACK-IN",
+    "detail": "slot 0xc",
+    "site": "0x081e4e62",
+    "reg": "r3"
+   },
+   "0x081e4e80": {
+    "class": "STACK-IN",
+    "detail": "slot 0xc",
+    "site": "0x081e4e62",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081e5154": {
+  "blocks": {
+   "0x081e5194": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2718498896 ; load [r3+0x0]",
+    "site": "0x081e5190",
+    "reg": "r3"
+   },
+   "0x081e51b0": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2718498896 ; load [r3+0x0]",
+    "site": "0x081e5190",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081e7538": {
+  "blocks": {}
+ },
+ "0x081ea0bc": {
+  "blocks": {}
+ },
+ "0x081ec934": {
+  "blocks": {
+   "0x081ec9ae": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 3758157056 ; load [r3+0x4] ; via ubfx",
+    "site": "0x081ec952",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x081edfc0": {
+  "blocks": {
+   "0x081edfd6": {
+    "class": "STACK-IN",
+    "detail": "slot 0x7",
+    "site": "0x081edfd4",
+    "reg": "r1"
+   }
+  }
+ },
+ "0x081f1c20": {
+  "blocks": {
+   "0x081f1c44": {
+    "class": "STACK-IN",
+    "detail": "slot 0x17",
+    "site": "0x081f1c42",
+    "reg": "r3"
+   },
+   "0x081f1c4a": {
+    "class": "STACK-IN",
+    "detail": "slot 0x17",
+    "site": "0x081f1c42",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x081f629c": {
+  "blocks": {
+   "0x081f62bc": {
+    "class": "STACK-IN",
+    "detail": "slot 0x3c",
+    "site": "0x081f62ba",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x081f817c": {
+  "blocks": {
+   "0x081f8210": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x081f81b6",
+    "site": "0x081f81cc",
+    "reg": "r1"
+   }
+  }
+ },
+ "0x081fbd8c": {
+  "blocks": {
+   "0x081fbeea": {
+    "class": "VIA-ALU",
+    "detail": "sxth operand r5: ALU-DROP: subs",
+    "site": "0x081fbe1a",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x082020b4": {
+  "blocks": {
+   "0x08202120": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x082020f2",
+    "site": "0x08202108",
+    "reg": "r4"
+   },
+   "0x08202152": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x082020f2",
+    "site": "0x08202108",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x08206ed8": {
+  "blocks": {
+   "0x08206f86": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x08206f3a",
+    "site": "0x08206f70",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x08208498": {
+  "blocks": {}
+ },
+ "0x0820cd7c": {
+  "blocks": {
+   "0x0820cda8": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x0820cda4",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x082105c0": {
+  "error": "ValueError: too many values to unpack (expected 5)"
+ },
+ "0x082148cc": {
+  "error": "ValueError: too many values to unpack (expected 5)"
+ },
+ "0x08219fb0": {
+  "blocks": {
+   "0x08219ffe": {
+    "class": "MODELLED-NLD",
+    "detail": "live-in r0 ; load [r4+0xc] ; via orr ; load [r3+0xc]",
+    "site": "0x08219ff2",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x0821c5f0": {
+  "blocks": {
+   "0x0821c656": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c662": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c66e": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c67a": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c686": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c688": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c694": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c698": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c69e": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c6ae": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c6b4": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c734": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c73c": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   },
+   "0x0821c7a4": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0821c650",
+    "reg": "r6"
+   }
+  }
+ },
+ "0x0821fc88": {
+  "blocks": {
+   "0x0821fcf2": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0821fcec",
+    "site": "0x0821fcee",
+    "reg": "r5"
+   },
+   "0x0821fcf8": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0821fcec",
+    "site": "0x0821fcee",
+    "reg": "r5"
+   },
+   "0x0821fcfe": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0821fcec",
+    "site": "0x0821fcee",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x08222860": {
+  "blocks": {}
+ },
+ "0x08227398": {
+  "blocks": {
+   "0x082273ce": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082273be",
+    "site": "0x082273ca",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0822bb78": {
+  "blocks": {
+   "0x0822bbc8": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x0822bbba",
+    "site": "0x0822bbc4",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x08231448": {
+  "blocks": {}
+ },
+ "0x082348e8": {
+  "blocks": {
+   "0x0823493e": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1c",
+    "site": "0x08234916",
+    "reg": "r3"
+   },
+   "0x08234972": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1c",
+    "site": "0x08234916",
+    "reg": "r3"
+   },
+   "0x0823497c": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1c",
+    "site": "0x08234916",
+    "reg": "r3"
+   },
+   "0x08234992": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1c",
+    "site": "0x08234916",
+    "reg": "r3"
+   },
+   "0x082349ac": {
+    "class": "STACK-IN",
+    "detail": "slot 0x1c",
+    "site": "0x08234916",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x08238250": {
+  "blocks": {}
+ },
+ "0x08239430": {
+  "blocks": {}
+ },
+ "0x0823a640": {
+  "blocks": {
+   "0x0823a66a": {
+    "class": "STACK-IN",
+    "detail": "slot 0x8",
+    "site": "0x0823a666",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0823ef48": {
+  "blocks": {
+   "0x0823ef90": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x0823ef6e",
+    "site": "0x0823ef7c",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082436e4": {
+  "blocks": {
+   "0x08243718": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x08243714",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082471d8": {
+  "blocks": {}
+ },
+ "0x08249e00": {
+  "blocks": {
+   "0x08249e68": {
+    "class": "INDEX-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x08249e50 ; index r2",
+    "site": "0x08249e64",
+    "reg": "r3"
+   },
+   "0x08249e80": {
+    "class": "INDEX-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x08249e50 ; index r2",
+    "site": "0x08249e64",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0824dd20": {
+  "blocks": {
+   "0x0824dd62": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0824dd5c",
+    "site": "0x0824dd5e",
+    "reg": "r6"
+   },
+   "0x0824dd64": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0824dd5c",
+    "site": "0x0824dd5e",
+    "reg": "r6"
+   }
+  }
+ },
+ "0x082532dc": {
+  "blocks": {
+   "0x0825334c": {
+    "class": "STACK-IN",
+    "detail": "slot 0x8",
+    "site": "0x08253348",
+    "reg": "r3"
+   },
+   "0x08253352": {
+    "class": "STACK-IN",
+    "detail": "slot 0x8",
+    "site": "0x08253348",
+    "reg": "r3"
+   },
+   "0x08253358": {
+    "class": "STACK-IN",
+    "detail": "slot 0x8",
+    "site": "0x08253348",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x08254e2c": {
+  "blocks": {}
+ },
+ "0x082580ec": {
+  "blocks": {
+   "0x08258166": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x08258136",
+    "site": "0x08258164",
+    "reg": "r5"
+   },
+   "0x0825816e": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x08258136",
+    "site": "0x08258164",
+    "reg": "r5"
+   },
+   "0x08258176": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x08258136",
+    "site": "0x08258164",
+    "reg": "r5"
+   },
+   "0x0825817e": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x08258136",
+    "site": "0x08258164",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x0825a148": {
+  "blocks": {
+   "0x0825a186": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "muls ; index r3",
+    "site": "0x0825a15e",
+    "reg": "r3"
+   },
+   "0x0825a18a": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "muls ; index r3",
+    "site": "0x0825a15e",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0825e5d4": {
+  "blocks": {}
+ },
+ "0x08261718": {
+  "blocks": {
+   "0x0826173e": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "adds ; index r2",
+    "site": "0x0826173a",
+    "reg": "r0"
+   },
+   "0x0826174c": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "adds ; index r2",
+    "site": "0x0826173a",
+    "reg": "r0"
+   },
+   "0x0826175a": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "adds ; index r2",
+    "site": "0x0826173a",
+    "reg": "r0"
+   },
+   "0x08261762": {
+    "class": "INDEX-ALU-DROP",
+    "detail": "adds ; index r2",
+    "site": "0x0826173a",
+    "reg": "r0"
+   }
+  }
+ },
+ "0x08265c18": {
+  "blocks": {
+   "0x08265c32": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x08265c2c",
+    "site": "0x08265c2e",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x082670bc": {
+  "blocks": {
+   "0x082670d6": {
+    "class": "STACK-IN",
+    "detail": "slot 0x20",
+    "site": "0x082670d0",
+    "reg": "sb"
+   },
+   "0x082670e6": {
+    "class": "STACK-IN",
+    "detail": "slot 0x20",
+    "site": "0x082670d0",
+    "reg": "sb"
+   },
+   "0x082670f4": {
+    "class": "STACK-IN",
+    "detail": "slot 0x20",
+    "site": "0x082670d0",
+    "reg": "sb"
+   },
+   "0x082670fa": {
+    "class": "STACK-IN",
+    "detail": "slot 0x20",
+    "site": "0x082670d0",
+    "reg": "sb"
+   }
+  }
+ },
+ "0x0826b648": {
+  "blocks": {
+   "0x0826b690": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x0826b68c",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0826e5f8": {
+  "blocks": {
+   "0x0826e64c": {
+    "class": "STACK-IN",
+    "detail": "slot 0x2c",
+    "site": "0x0826e648",
+    "reg": "r4"
+   },
+   "0x0826e658": {
+    "class": "STACK-IN",
+    "detail": "slot 0x2c",
+    "site": "0x0826e648",
+    "reg": "r4"
+   },
+   "0x0826e6d2": {
+    "class": "STACK-IN",
+    "detail": "slot 0x2c",
+    "site": "0x0826e648",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x0826fec8": {
+  "blocks": {
+   "0x0826fef6": {
+    "class": "VIA-ALU",
+    "detail": "ands operand r2: ALU-DROP: subs",
+    "site": "0x0826fef0",
+    "reg": "r7"
+   },
+   "0x0826ff18": {
+    "class": "VIA-ALU",
+    "detail": "ands operand r2: ALU-DROP: subs",
+    "site": "0x0826fef0",
+    "reg": "r7"
+   },
+   "0x0826ff26": {
+    "class": "VIA-ALU",
+    "detail": "ands operand r2: ALU-DROP: subs",
+    "site": "0x0826fef0",
+    "reg": "r7"
+   },
+   "0x0826ffea": {
+    "class": "VIA-ALU",
+    "detail": "ands operand r2: ALU-DROP: subs",
+    "site": "0x0826fef0",
+    "reg": "r7"
+   }
+  }
+ },
+ "0x082794a4": {
+  "blocks": {
+   "0x08279592": {
+    "class": "STACK-IN",
+    "detail": "slot 0x78",
+    "site": "0x08279522",
+    "reg": "r3"
+   },
+   "0x082795a6": {
+    "class": "STACK-IN",
+    "detail": "slot 0x78",
+    "site": "0x08279522",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0827d62c": {
+  "blocks": {
+   "0x0827d664": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 67108850 ; load [r0+0x38]",
+    "site": "0x0827d646",
+    "reg": "r8"
+   },
+   "0x0827d69e": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 67108850 ; load [r0+0x38]",
+    "site": "0x0827d646",
+    "reg": "r8"
+   },
+   "0x0827d6da": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 67108850 ; load [r0+0x38]",
+    "site": "0x0827d646",
+    "reg": "r8"
+   },
+   "0x0827d6ec": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 67108850 ; load [r0+0x38]",
+    "site": "0x0827d646",
+    "reg": "r8"
+   },
+   "0x0827d71a": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 67108850 ; load [r0+0x38]",
+    "site": "0x0827d646",
+    "reg": "r8"
+   }
+  }
+ },
+ "0x08284d60": {
+  "blocks": {
+   "0x08284d86": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x08284d7e",
+    "site": "0x08284d82",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x082890a4": {
+  "blocks": {
+   "0x082890bc": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890d0": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890d8": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890da": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890de": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890e4": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890e6": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890f4": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890fa": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x082890fe": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x08289102": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   },
+   "0x08289106": {
+    "class": "ALU-DROP",
+    "detail": "subs",
+    "site": "0x082890b8",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0828d338": {
+  "blocks": {
+   "0x0828d406": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828d3b8",
+    "site": "0x0828d3f6",
+    "reg": "r5"
+   },
+   "0x0828d436": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828d3b8",
+    "site": "0x0828d3f6",
+    "reg": "r5"
+   },
+   "0x0828d446": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828d3b8",
+    "site": "0x0828d3f6",
+    "reg": "r5"
+   },
+   "0x0828d450": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828d3b8",
+    "site": "0x0828d3f6",
+    "reg": "r5"
+   },
+   "0x0828d45a": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828d3b8",
+    "site": "0x0828d3f6",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x0828fa28": {
+  "blocks": {
+   "0x0828fa7a": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x0828fa98",
+    "site": "0x0828fac0",
+    "reg": "r5"
+   },
+   "0x0828faa2": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x0828fa98",
+    "site": "0x0828faa0",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082943e8": {
+  "blocks": {
+   "0x082944da": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x082944f2": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x082944fc": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x0829450a": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x08294514": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x08294520": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x08294528": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x0829455e": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x08294572": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x08294582": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x0829458c": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x082945a2": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x082945a8": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   },
+   "0x082945b0": {
+    "class": "VIA-ALU",
+    "detail": "subs operand r6: STACK-RESTORE: pop at 0x08294472",
+    "site": "0x082944d6",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x0829c820": {
+  "blocks": {
+   "0x0829c854": {
+    "class": "STACK-IN",
+    "detail": "slot 0x2b",
+    "site": "0x0829c84e",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082a1846": {
+  "blocks": {
+   "0x082a1870": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137169584 ; via add ; load [r3+0x4d]",
+    "site": "0x082a1862",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082a4670": {
+  "blocks": {
+   "0x082a46c2": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137018848 ; via add ; load [r7+0x2]",
+    "site": "0x082a46c0",
+    "reg": "r3"
+   },
+   "0x082a46ca": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137018848 ; via add ; load [r7+0x2]",
+    "site": "0x082a46c0",
+    "reg": "r3"
+   },
+   "0x082a47b4": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137018848 ; via add ; load [r7+0x2]",
+    "site": "0x082a46c0",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082a85a0": {
+  "blocks": {}
+ },
+ "0x082aaae8": {
+  "blocks": {}
+ },
+ "0x082acef0": {
+  "error": "ValueError: too many values to unpack (expected 5)"
+ },
+ "0x082b04c8": {
+  "blocks": {
+   "0x082b0538": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r5: ALU-DROP: adds",
+    "site": "0x082b0536",
+    "reg": "r3"
+   },
+   "0x082b0546": {
+    "class": "LOAD-VIA-VIA-ALU",
+    "detail": "add operand r5: ALU-DROP: adds",
+    "site": "0x082b0536",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082b5304": {
+  "blocks": {
+   "0x082b53fc": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082b5338",
+    "site": "0x082b53de",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x082ba870": {
+  "blocks": {
+   "0x082ba8a6": {
+    "class": "STACK-IN",
+    "detail": "slot 0x18",
+    "site": "0x082ba884",
+    "reg": "r7"
+   }
+  }
+ },
+ "0x082bdab0": {
+  "blocks": {
+   "0x082bdab8": {
+    "class": "ENTRY-PTR",
+    "detail": "live-in r6 ; load [r6+0xce]",
+    "site": "0x082bdab4",
+    "reg": "r3"
+   },
+   "0x082bdac4": {
+    "class": "ENTRY-PTR",
+    "detail": "live-in r6 ; load [r6+0xce]",
+    "site": "0x082bdab4",
+    "reg": "r3"
+   },
+   "0x082bdac8": {
+    "class": "ENTRY-PTR",
+    "detail": "live-in r6 ; load [r6+0xce]",
+    "site": "0x082bdab4",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082c18f8": {
+  "blocks": {
+   "0x082c193c": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c1934",
+    "site": "0x082c193a",
+    "reg": "r3"
+   },
+   "0x082c1940": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c1934",
+    "site": "0x082c193a",
+    "reg": "r3"
+   },
+   "0x082c195e": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c1934",
+    "site": "0x082c195c",
+    "reg": "r3"
+   },
+   "0x082c1992": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c1934",
+    "site": "0x082c1990",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x082c4bf8": {
+  "blocks": {
+   "0x082c4ce0": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c4c52",
+    "site": "0x082c4cde",
+    "reg": "r3"
+   },
+   "0x082c4d0a": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c4c52",
+    "site": "0x082c4cde",
+    "reg": "r3"
+   },
+   "0x082c4d94": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c4c52",
+    "site": "0x082c4d92",
+    "reg": "r2"
+   },
+   "0x082c4e7e": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c4c52",
+    "site": "0x082c4e7c",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082c9d7c": {
+  "blocks": {
+   "0x082c9e46": {
+    "class": "LOAD-VIA-LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x082c9df4",
+    "site": "0x082c9e3c",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082d0528": {
+  "blocks": {
+   "0x082d0544": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x082d0538",
+    "reg": "r4"
+   },
+   "0x082d0550": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x082d0538",
+    "reg": "r4"
+   },
+   "0x082d055a": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x082d0538",
+    "reg": "r4"
+   },
+   "0x082d056c": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x082d0538",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x082d2918": {
+  "blocks": {
+   "0x082d294c": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137399424 ; via add ; load [r3-0x8]",
+    "site": "0x082d2944",
+    "reg": "r2"
+   },
+   "0x082d2954": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137399424 ; via add ; load [r3-0x8]",
+    "site": "0x082d2944",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x082d3fa0": {
+  "blocks": {
+   "0x082d402a": {
+    "class": "VIA-ALU",
+    "detail": "uxth operand r4: VIA-ALU: subs operand r4: VIA-ALU: uxth operand r4: ALU-DROP: subs",
+    "site": "0x082d3ff2",
+    "reg": "r4"
+   },
+   "0x082d4034": {
+    "class": "VIA-ALU",
+    "detail": "uxth operand r4: VIA-ALU: subs operand r4: VIA-ALU: uxth operand r4: ALU-DROP: subs",
+    "site": "0x082d3ff2",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x082d71fc": {
+  "error": "ValueError: too many values to unpack (expected 5)"
+ },
+ "0x082daacc": {
+  "error": "ValueError: too many values to unpack (expected 5)"
+ },
+ "0x082e43f4": {
+  "blocks": {
+   "0x082e4508": {
+    "class": "DEPTH3",
+    "detail": "live-in r0 ; load [r0+0x64] ; load [r3+0x44] ; load [r5+0xcc]",
+    "site": "0x082e44a6",
+    "reg": "r3"
+   },
+   "0x082e451a": {
+    "class": "DEPTH3",
+    "detail": "live-in r0 ; load [r0+0x64] ; load [r3+0x44] ; load [r5+0xcc]",
+    "site": "0x082e44a6",
+    "reg": "r3"
+   },
+   "0x082e4534": {
+    "class": "DEPTH3",
+    "detail": "live-in r0 ; load [r0+0x64] ; load [r3+0x44] ; load [r5+0xcc]",
+    "site": "0x082e44a6",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x082f58d8": {
+  "blocks": {
+   "0x082f5924": {
+    "class": "STACK-RESTORE",
+    "detail": "pop at 0x082f5974",
+    "site": "0x082f5978",
+    "reg": "r6"
+   }
+  }
+ },
+ "0x082fd9e8": {
+  "blocks": {
+   "0x082fda4e": {
+    "class": "STACK-IN",
+    "detail": "slot 0x24",
+    "site": "0x082fda48",
+    "reg": "sb"
+   },
+   "0x082fda60": {
+    "class": "STACK-IN",
+    "detail": "slot 0x24",
+    "site": "0x082fda48",
+    "reg": "sb"
+   },
+   "0x082fda6e": {
+    "class": "STACK-IN",
+    "detail": "slot 0x24",
+    "site": "0x082fda48",
+    "reg": "sb"
+   },
+   "0x082fda7a": {
+    "class": "STACK-IN",
+    "detail": "slot 0x24",
+    "site": "0x082fda48",
+    "reg": "sb"
+   },
+   "0x082fda9a": {
+    "class": "STACK-IN",
+    "detail": "slot 0x24",
+    "site": "0x082fda48",
+    "reg": "sb"
+   }
+  }
+ },
+ "0x083080ca": {
+  "blocks": {
+   "0x083080ee": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   },
+   "0x083080fa": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   },
+   "0x0830810c": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   },
+   "0x0830811c": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   },
+   "0x08308136": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   },
+   "0x0830813c": {
+    "class": "ENTRY-REG",
+    "detail": "live-in r7 ; via ubfx",
+    "site": "0x083080e6",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x0833b304": {
+  "blocks": {
+   "0x0833b346": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2720006144 ; load [r3+0xc]",
+    "site": "0x0833b334",
+    "reg": "r2"
+   },
+   "0x0833b34c": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2720006144 ; load [r3+0xc]",
+    "site": "0x0833b334",
+    "reg": "r2"
+   },
+   "0x0833b35c": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2720006144 ; load [r3+0xc]",
+    "site": "0x0833b334",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x0833d7a8": {
+  "blocks": {
+   "0x0833d83e": {
+    "class": "INDEX-MODELLED-GLD",
+    "detail": "pool 337687132 ; load [r7+0x0] ; via muls ; index r3",
+    "site": "0x0833d80e",
+    "reg": "r0"
+   }
+  }
+ },
+ "0x08342e1c": {
+  "blocks": {
+   "0x08342e40": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2719154688 ; load [r3+0x18] ; via subs",
+    "site": "0x08342e3c",
+    "reg": "r3"
+   },
+   "0x08342e46": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2719154688 ; load [r3+0x18] ; via subs",
+    "site": "0x08342e3c",
+    "reg": "r3"
+   },
+   "0x08342e50": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2719154688 ; load [r3+0x18] ; via subs",
+    "site": "0x08342e3c",
+    "reg": "r3"
+   },
+   "0x08342e5e": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2719154688 ; load [r3+0x18] ; via subs",
+    "site": "0x08342e3c",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x08346fa8": {
+  "blocks": {
+   "0x08346fcc": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x08346fc8",
+    "reg": "r0"
+   }
+  }
+ },
+ "0x0834bb04": {
+  "blocks": {
+   "0x0834bb30": {
+    "class": "VIA-ALU",
+    "detail": "uxth operand r0: VIA-ALU: add operand r4: VIA-ALU: add operand r3: ALU-DROP: adds",
+    "site": "0x0834bb22",
+    "reg": "r0"
+   }
+  }
+ },
+ "0x0834ee48": {
+  "blocks": {
+   "0x0834eec6": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x0834ee6a",
+    "site": "0x0834ee7a",
+    "reg": "r1"
+   }
+  }
+ },
+ "0x08352fe0": {
+  "blocks": {
+   "0x08353022": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r7+0x600] ; via uxth",
+    "site": "0x08352ffc",
+    "reg": "r5"
+   },
+   "0x08353080": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r7+0x600] ; via uxth",
+    "site": "0x08352ffc",
+    "reg": "r5"
+   }
+  }
+ },
+ "0x08355420": {
+  "blocks": {
+   "0x08355440": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r3+0x600]",
+    "site": "0x0835543c",
+    "reg": "r2"
+   },
+   "0x08355456": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r3+0x600]",
+    "site": "0x0835543c",
+    "reg": "r2"
+   },
+   "0x083554d6": {
+    "class": "LOAD-VIA-STACK-RESTORE",
+    "detail": "pop at 0x08355454",
+    "site": "0x083554bc",
+    "reg": "r5"
+   },
+   "0x083554ee": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r3+0x600]",
+    "site": "0x083554ea",
+    "reg": "r2"
+   },
+   "0x08355512": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r3+0x600]",
+    "site": "0x083554ea",
+    "reg": "r2"
+   },
+   "0x08355520": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2952855552 ; load [r3+0x600]",
+    "site": "0x083554ea",
+    "reg": "r2"
+   }
+  }
+ },
+ "0x08358220": {
+  "blocks": {}
+ },
+ "0x0835e174": {
+  "blocks": {
+   "0x0835e1ac": {
+    "class": "ALU-DROP",
+    "detail": "adds",
+    "site": "0x0835e190",
+    "reg": "r4"
+   }
+  }
+ },
+ "0x08361f18": {
+  "blocks": {
+   "0x08361f8c": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2969567660 ; load [r3+0x0]",
+    "site": "0x08361f88",
+    "reg": "r3"
+   },
+   "0x08361faa": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2969567660 ; load [r3+0x0]",
+    "site": "0x08361f88",
+    "reg": "r3"
+   },
+   "0x08361fe2": {
+    "class": "MODELLED-GLD",
+    "detail": "pool 2969567660 ; load [r3+0x0]",
+    "site": "0x08361f88",
+    "reg": "r3"
+   }
+  }
+ },
+ "0x08365844": {
+  "blocks": {
+   "0x08365868": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137654148 ; via add ; load [r5+0xa]",
+    "site": "0x08365864",
+    "reg": "r3"
+   },
+   "0x0836587e": {
+    "class": "CALLRET-LOAD",
+    "detail": "target 137654148 ; via add ; load [r5+0xa]",
+    "site": "0x08365864",
+    "reg": "r3"
+   }
+  }
+ }
+}
