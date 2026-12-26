@@ -4851,6 +4851,13 @@ export const ES: Dictionary = {
     "El informe llegó, pero el servidor no tenía espacio para la imagen. Guárdala por si te la pedimos.",
   "reports2.sent.noDump":
     "El informe llegó, pero el servidor no tenía espacio para los datos de arranque.",
+  "reports2.sent.noMeasurement":
+    "El informe llegó, pero el servidor no tenía espacio para el registro de la prueba. Guárdalo como archivo por si te lo pedimos.",
+  "reports2.measurement.label": "Incluir el registro de la prueba con dos dispositivos",
+  "reports2.measurement.hint":
+    "Un archivo de texto de {size}: lo que enviaron los auriculares y lo que anotaste. Líneas: {n}. No contiene nombres, direcciones ni números de serie.",
+  "reports2.measurement.show": "Leer el registro",
+  "reports2.measurement.aria": "El registro tal como se enviará",
   "reports2.mine.title": "Tus informes",
   "reports2.mine.open": "Ver qué pasó con ellos",
   "reports2.mine.news": "Hay novedades",

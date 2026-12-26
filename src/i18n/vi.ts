@@ -4728,6 +4728,13 @@ export const VI: Dictionary = {
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu ảnh. Hãy giữ lại ảnh, phòng khi chúng tôi hỏi đến.",
   "reports2.sent.noDump":
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu dữ liệu khởi động.",
+  "reports2.sent.noMeasurement":
+    "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu bản ghi. Hãy lưu bản ghi thành tệp, phòng khi chúng tôi hỏi đến.",
+  "reports2.measurement.label": "Gửi kèm bản ghi của lần thử với hai thiết bị",
+  "reports2.measurement.hint":
+    "Một tệp văn bản {size}: những gì tai nghe đã gửi và những gì bạn đã ghi nhận. Số dòng: {n}. Trong đó không có tên, địa chỉ hay số sê-ri.",
+  "reports2.measurement.show": "Đọc bản ghi",
+  "reports2.measurement.aria": "Bản ghi sẽ được gửi đi",
   "reports2.mine.title": "Báo cáo của bạn",
   "reports2.mine.open": "Xem đã xử lý đến đâu",
   "reports2.mine.news": "Có tin mới",

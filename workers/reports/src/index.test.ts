@@ -257,6 +257,38 @@ describe("report intake: accepting a report", () => {
     expect(new Uint8Array(await file.arrayBuffer())).toEqual(dump);
   });
 
+  it("takes what a test recorded as a text file, and nothing else that calls itself one", async () => {
+    const { env, kv } = makeEnv();
+    const { maxBytes } = ATTACHMENT_KINDS.measurement;
+    const send = (part: BlobPart, type = "text/plain", listedAs = type) => {
+      const blob = new Blob([part], { type });
+      return submit(
+        env,
+        payload({ attachments: [{ kind: "measurement", contentType: listedAs, size: blob.size, note: "two devices test: 312 lines" }] }),
+        { files: { "attachment.measurement": blob } },
+      );
+    };
+    const text = "14:03:11.120 | 1.000 | device 1 gets the sound\r\n\t| Überall, 声音\n";
+    const { res, json } = await send(text);
+    expect(res.status).toBe(201);
+    expect(new TextDecoder().decode(kv.map.get(`reports/${json.id}/measurement.txt`)?.value)).toBe(text);
+    const file = await admin(env, `/admin/reports/${json.id}/attachments/measurement.txt`);
+    expect(file.headers.get("Content-Type")).toBe("text/plain");
+    expect(file.headers.get("Content-Disposition")).toContain("attachment;");
+    expect(await file.text()).toBe(text);
+
+    // Bytes that are no text, whatever they are called.
+    expect((await send(PNG)).res.status).toBe(415);
+    expect((await send("a\u0000b")).res.status).toBe(415);
+    expect((await send(new Uint8Array([0x61, 0xc3, 0x28]))).res.status).toBe(415);
+    // A page, and a page that is listed as text.
+    expect((await send("<script></script>", "text/html")).res.status).toBe(422);
+    expect((await send("<script></script>", "text/html", "text/plain")).res.status).toBe(415);
+    expect((await send("")).res.status).not.toBe(201);
+    expect((await send("a".repeat(maxBytes))).res.status).toBe(201);
+    expect((await send("a".repeat(maxBytes + 1))).res.status).not.toBe(201);
+  });
+
   it("writes to R2 when a bucket is bound and still reads older reports from KV", async () => {
     const bucket = fakeR2();
     const { env, kv } = makeEnv();

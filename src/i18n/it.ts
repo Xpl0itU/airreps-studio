@@ -4854,6 +4854,13 @@ export const IT: Dictionary = {
     "La segnalazione è arrivata, ma sul server non c’era spazio per l’immagine. Conserva l’immagine: potremmo chiedertela.",
   "reports2.sent.noDump":
     "La segnalazione è arrivata, ma sul server non c’era spazio per i dati di avvio.",
+  "reports2.sent.noMeasurement":
+    "La segnalazione è arrivata, ma sul server non c’era spazio per la registrazione del test. Salvala come file: potremmo chiedertela.",
+  "reports2.measurement.label": "Includi la registrazione del test con due dispositivi",
+  "reports2.measurement.hint":
+    "Un file di testo di {size}: ciò che hanno inviato gli auricolari e ciò che hai annotato. Righe: {n}. Non contiene nomi, indirizzi o numeri di serie.",
+  "reports2.measurement.show": "Leggi la registrazione",
+  "reports2.measurement.aria": "La registrazione così come verrà inviata",
   "reports2.mine.title": "Le tue segnalazioni",
   "reports2.mine.open": "Vedi a che punto sono",
   "reports2.mine.news": "Ci sono novità",
