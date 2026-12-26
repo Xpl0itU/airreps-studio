@@ -527,6 +527,23 @@ describe("Huilian earbuds with fourteen fixed bands", () => {
     expect(await saveHuilian(session, named(session, vocal))).toBe(true);
   });
 
+  it("are asked again where their bands are, and get nothing while that isn't known", async () => {
+    const { session, buds } = await huilianSession(new FixedBandsTransport());
+    const read = session.hl.readCustomEqFile.bind(session.hl);
+    session.hl.readCustomEqFile = async () => null;
+    await readHuilianEq(session);
+    const sound = named(session, vocal);
+    const before = buds.customEqFlash.slice();
+    await expect(saveHuilian(session, sound)).rejects.toThrow();
+    await expect(tryCurve(session, sound)).rejects.toThrow();
+    expect(buds.customEqFlash).toEqual(before);
+    expect(buds.playing).toEqual(Array(14).fill(0));
+
+    session.hl.readCustomEqFile = read;
+    expect(await saveHuilian(session, sound)).toBe(true);
+    expect(pill(session, named(session, vocal))).toBe("saved");
+  });
+
   it("are only believed when they refuse and keep nothing", async () => {
     const { session, buds } = await start();
     buds.customEqFlash.fill(0);

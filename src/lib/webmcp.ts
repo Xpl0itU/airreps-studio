@@ -58,7 +58,7 @@ import type {
 import type { Session } from "../session";
 import { sendable } from "../sound/curve";
 import { earbudState, readHuilianEq } from "../sound/earbudSounds";
-import { noteLive } from "../sound/send";
+import { noteLive, placed } from "../sound/send";
 
 export interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
@@ -1496,7 +1496,7 @@ export function buildWebMcpTools(
               const padded = padBandsToTen(bands);
               // Some earbuds have bands of their own, so the curve is fitted to those.
               await readHuilianEq(session);
-              const fitted = sendable(session, earbudState(session), padded, null);
+              const fitted = await placed(session, sendable(session, earbudState(session), padded, null));
               await session.hl.selectEqPreset(HUILIAN_EQ_CUSTOM_ID);
               await session.hl.applyCustomEqGains(fitted.bands, {
                 paramTypes: caps?.paramTypes,

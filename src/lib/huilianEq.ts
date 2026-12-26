@@ -83,14 +83,16 @@ function configOf(values: Value[], fixedType: boolean): HuilianCustomEqConfig {
 }
 
 function layoutOf(values: Value[], { freqCount }: HuilianCustomEqCapabilities): HuilianBands | null {
-  const find = (kind: number, band: number) => values.find((v) => v.kind === kind && v.band === band)?.value;
+  // A damaged file can hold anything, so only values a band can have count.
+  const find = (kind: number, band: number, low: number, high: number) =>
+    values.find((v) => v.kind === kind && v.band === band && v.value >= low && v.value <= high)?.value;
   const spare = freqCount === FOURTEEN.length ? FOURTEEN : [];
   const bands = Array.from({ length: freqCount }, (_, i) => ({
-    freq: find(KIND.FREQ, i) ?? spare[i],
-    q: find(KIND.Q, i) ?? WIDE_Q,
-    type: find(KIND.FILTER_TYPE, i) ?? 0,
+    freq: find(KIND.FREQ, i, 10, 24000) ?? spare[i],
+    q: find(KIND.Q, i, 0.05, 50) ?? WIDE_Q,
+    type: find(KIND.FILTER_TYPE, i, 0, 5) ?? 0,
   }));
-  if (!bands.every(({ freq, q }) => freq >= 10 && freq <= 24000 && q > 0.05 && q < 50)) return null;
+  if (!bands.every(({ freq }) => freq)) return null;
   const known = [...ORDER, KIND.INPUT_VOLUME] as number[];
   return { bands, kinds: known.filter((kind) => values.some((v) => v.kind === kind)) };
 }
@@ -159,6 +161,10 @@ export function buildHuilianEq(
   return file;
 }
 
+/** Whether the earbuds keep their own frequencies or widths, whatever the curve says. */
+export const hasFixedBands = ({ paramTypes }: HuilianCustomEqCapabilities) =>
+  ![KIND.FREQ, KIND.Q].every((kind) => paramTypes.includes(kind));
+
 /**
  * A curve for the bands these earbuds have. Where their frequencies are fixed, the gains that
  * come closest to the curve; before that was known, ten gains went to ten wrong frequencies.
@@ -168,7 +174,7 @@ export function bandsFor(
   caps: HuilianCustomEqCapabilities,
   layout: HuilianBands | null,
 ): { bands: EqBand[]; errorDb: number } {
-  const free = [KIND.FREQ, KIND.Q].every((kind) => caps.paramTypes.includes(kind));
+  const free = !hasFixedBands(caps);
   if (!layout || (free && curve.length === caps.freqCount)) return { bands: curve, errorDb: 0 };
   const own = layout.bands.map(({ freq, q }): EqBand => ({ ...createDefaultBands()[0], freq, q, gain: 0, type: "peaking" }));
   // More bands than the curve needs: the rest stays flat instead of keeping an old gain.
