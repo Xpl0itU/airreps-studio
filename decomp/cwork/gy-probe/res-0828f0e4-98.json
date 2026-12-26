@@ -1,0 +1,136 @@
+{
+ "functions": {
+  "0x0828f0e4": {
+   "address": "0x0828f0e4",
+   "symbol": "fn_0828f0e4",
+   "probe_symbol": "fn_0828f0e4",
+   "size": 98,
+   "manifest_size": 98,
+   "leaf": true,
+   "group": "fp-band1-sim",
+   "source": "cwork/fp-band1/sim/fn_0828f0e4__0828f0e4.c",
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 176,
+      "class": "length differs (orig 98 vs cand 176)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 168,
+      "class": "length differs (orig 98 vs cand 168)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 180,
+      "class": "length differs (orig 98 vs cand 180)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1296,
+      "class": "length differs (orig 98 vs cand 1296)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 172,
+      "class": "length differs (orig 98 vs cand 172)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 168,
+      "class": "length differs (orig 98 vs cand 168)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 180,
+      "class": "length differs (orig 98 vs cand 180)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1442,
+      "class": "length differs (orig 98 vs cand 1442)"
+     }
+    },
+    "clang-sys": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 98 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 380,
+      "class": "length differs (orig 98 vs cand 380)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 98 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 958,
+      "class": "length differs (orig 98 vs cand 958)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 98 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 322,
+      "class": "length differs (orig 98 vs cand 322)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 98 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 974,
+      "class": "length differs (orig 98 vs cand 974)"
+     }
+    }
+   },
+   "cand_bytes": {
+    "gcc13": {
+     "-Os": 176,
+     "-O2": 168,
+     "-O1": 180,
+     "-O0": 1296
+    },
+    "gcc15": {
+     "-Os": 172,
+     "-O2": 168,
+     "-O1": 180,
+     "-O0": 1442
+    },
+    "clang-sys": {
+     "-Os": 104,
+     "-O2": 380,
+     "-O1": 112,
+     "-O0": 958
+    },
+    "llvm-et": {
+     "-Os": 104,
+     "-O2": 322,
+     "-O1": 112,
+     "-O0": 974
+    }
+   },
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic": "PASS",
+   "semantic_detail": "32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)",
+   "tier": "C-semantic",
+   "tier_detail": "semantic PASS (gcc13@-Os): 32 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 32 case(s) (not gated, see model note)"
+  }
+ }
+}

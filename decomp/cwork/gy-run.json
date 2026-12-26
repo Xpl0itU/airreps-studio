@@ -1,0 +1,8192 @@
+{
+ "0x081ca468+66": {
+  "head": "0x081ca468",
+  "span": 66,
+  "members": [
+   "0x081ca49a"
+  ],
+  "probe_tier": "asm",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 29,
+  "fail_detail": "case arg0=0x1: r4 differs",
+  "blocks": [
+   2,
+   4
+  ],
+  "steering_tries": 0,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x081ca468",
+   "size": 66,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {},
+    "fields": {},
+    "nested": {},
+    "globals": {},
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    },
+    "n_accesses": 0
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "fail",
+     "detail": "r4 differs"
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    }
+   ],
+   "comparable": 29,
+   "fail_detail": "case arg0=0x1: r4 differs",
+   "blocks_total": 4,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x081ca48e",
+    "0x081ca49a"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "symbol": "fn_081ca468"
+  }
+ },
+ "0x081d9d0c+856": {
+  "head": "0x081d9d0c",
+  "span": 856,
+  "members": [
+   "0x081d9ddc"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 167,
+  "fail_detail": null,
+  "blocks": [
+   40,
+   91
+  ],
+  "steering_tries": 63,
+  "joint_tries": 3,
+  "raw": {
+   "address": "0x081d9d0c",
+   "size": 856,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {},
+    "fields": {},
+    "nested": {},
+    "globals": {
+     "0x1420a264": {
+      "width": 8,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a1d4": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x1420a188": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "0x1420a1cc": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a228": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x1420a260": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x1420a1bc": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a218": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x1420a1e0": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a25c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x1420a244": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a19c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420a1c4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     }
+    },
+    "pool_consts": [
+     137597720
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 0
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830c2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830e9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x83158",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830c258",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830e5cd",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830e9e3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830e9e8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8315830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830c2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830e9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83158",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830c258",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830e5cd",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830e9e3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830e9e8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8315830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830c2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830e9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x83158",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830c258",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830e5cd",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830e9e3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x830e9e8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8315830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830c2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830e9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83158",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830c258",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x830e5cd",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830e9e3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830e9e8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8315830",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a19c=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-gscalar0x1420a1bc=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1c4=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1cc=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a1e0=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a244=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420a264=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@081d9d1e:glob0x1420a264=0x30004400",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081d9d1e",
+     "assignments": {
+      "glob0x1420a264": "0x30004400"
+     }
+    },
+    {
+     "case": "joint@081d9d82:glob0x1420a264=0x60c",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081d9d82",
+     "assignments": {
+      "glob0x1420a264": "0x60c"
+     }
+    },
+    {
+     "case": "joint@081d9dac:glob0x1420a264=0x20d",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081d9dac",
+     "assignments": {
+      "glob0x1420a264": "0x20d"
+     }
+    }
+   ],
+   "comparable": 167,
+   "fail_detail": null,
+   "blocks_total": 91,
+   "blocks_covered": 40,
+   "blocks_uncovered": [
+    "0x081d9d74",
+    "0x081d9d7a",
+    "0x081d9d82",
+    "0x081d9d8a",
+    "0x081d9dac",
+    "0x081d9db4",
+    "0x081d9ddc",
+    "0x081d9dde",
+    "0x081d9de8",
+    "0x081d9df8",
+    "0x081d9dfe",
+    "0x081d9e2e",
+    "0x081d9e3a",
+    "0x081d9e5c",
+    "0x081d9ea0",
+    "0x081d9ece",
+    "0x081d9ed6",
+    "0x081d9edc",
+    "0x081d9ede",
+    "0x081d9ee0",
+    "0x081d9f0a",
+    "0x081d9f12",
+    "0x081d9f2e",
+    "0x081d9f42",
+    "0x081d9f48",
+    "0x081d9f4c",
+    "0x081d9f54",
+    "0x081d9f5a",
+    "0x081d9f5e",
+    "0x081d9f68",
+    "0x081d9f74",
+    "0x081d9f7c",
+    "0x081d9f84",
+    "0x081d9f8e",
+    "0x081d9f92",
+    "0x081d9f9e",
+    "0x081d9fac",
+    "0x081d9fc8",
+    "0x081d9fd4",
+    "0x081d9fdc",
+    "0x081d9fe4",
+    "0x081d9fec",
+    "0x081da014",
+    "0x081da02e",
+    "0x081da036",
+    "0x081da042",
+    "0x081da04e",
+    "0x081da052",
+    "0x081da056",
+    "0x081da05c",
+    "0x081da060"
+   ],
+   "steering_tries": 63,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x081d9d74": "no path of <= 6 edges from the entry block",
+    "0x081d9d7a": "no path of <= 6 edges from the entry block",
+    "0x081d9d82": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x081d9d8a": "gate value provenance not steerable (gld+)",
+    "0x081d9dac": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x081d9db4": "no path of <= 6 edges from the entry block",
+    "0x081d9ddc": "no path of <= 6 edges from the entry block",
+    "0x081d9dde": "gate on a pointer value beyond a NULL test",
+    "0x081d9de8": "gate on a pointer value beyond a NULL test",
+    "0x081d9df8": "no path of <= 6 edges from the entry block",
+    "0x081d9dfe": "no path of <= 6 edges from the entry block",
+    "0x081d9e2e": "no path of <= 6 edges from the entry block",
+    "0x081d9e3a": "no path of <= 6 edges from the entry block",
+    "0x081d9e5c": "gate value provenance not steerable (gld+)",
+    "0x081d9ea0": "no path of <= 6 edges from the entry block",
+    "0x081d9ece": "no path of <= 6 edges from the entry block",
+    "0x081d9ed6": "no path of <= 6 edges from the entry block",
+    "0x081d9edc": "no path of <= 6 edges from the entry block",
+    "0x081d9ede": "no path of <= 6 edges from the entry block",
+    "0x081d9ee0": "no path of <= 6 edges from the entry block",
+    "0x081d9f0a": "no path of <= 6 edges from the entry block",
+    "0x081d9f12": "no path of <= 6 edges from the entry block",
+    "0x081d9f2e": "gate value provenance not steerable (gld+)",
+    "0x081d9f42": "no path of <= 6 edges from the entry block",
+    "0x081d9f48": "no path of <= 6 edges from the entry block",
+    "0x081d9f4c": "gate value provenance not steerable (gld+)",
+    "0x081d9f54": "no path of <= 6 edges from the entry block",
+    "0x081d9f5a": "no path of <= 6 edges from the entry block",
+    "0x081d9f5e": "gate value provenance not steerable (gld+)",
+    "0x081d9f68": "no path of <= 6 edges from the entry block",
+    "0x081d9f74": "no path of <= 6 edges from the entry block",
+    "0x081d9f7c": "no path of <= 6 edges from the entry block",
+    "0x081d9f84": "gate on a pointer value beyond a NULL test",
+    "0x081d9f8e": "no path of <= 6 edges from the entry block",
+    "0x081d9f92": "no path of <= 6 edges from the entry block",
+    "0x081d9f9e": "no path of <= 6 edges from the entry block",
+    "0x081d9fac": "gate on a pointer value beyond a NULL test",
+    "0x081d9fc8": "no path of <= 6 edges from the entry block",
+    "0x081d9fd4": "gate on a pointer value beyond a NULL test",
+    "0x081d9fdc": "no path of <= 6 edges from the entry block",
+    "0x081d9fe4": "no path of <= 6 edges from the entry block",
+    "0x081d9fec": "no path of <= 6 edges from the entry block",
+    "0x081da014": "no path of <= 6 edges from the entry block",
+    "0x081da02e": "no path of <= 6 edges from the entry block",
+    "0x081da036": "no path of <= 6 edges from the entry block",
+    "0x081da042": "no path of <= 6 edges from the entry block",
+    "0x081da04e": "gate value provenance not steerable (gld+)",
+    "0x081da052": "no path of <= 6 edges from the entry block",
+    "0x081da056": "gate on a pointer value beyond a NULL test",
+    "0x081da05c": "no path of <= 6 edges from the entry block",
+    "0x081da060": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_081d9d0c"
+  }
+ },
+ "0x081f0720+268": {
+  "head": "0x081f0720",
+  "span": 268,
+  "members": [
+   "0x081f081e"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 40,
+  "fail_detail": null,
+  "blocks": [
+   12,
+   20
+  ],
+  "steering_tries": 9,
+  "joint_tries": 3,
+  "raw": {
+   "address": "0x081f0720",
+   "size": 268,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "0": {
+      "extent": 4,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "0:3": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0:1": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0:2": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "nested": {},
+    "globals": {
+     "0x14230e48": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x14230e55": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14230e56": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14230e52": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x14230e54": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 9
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14230e52=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@081f073a:ret0x81f0142=0x0",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081f073a",
+     "assignments": {
+      "ret0x81f0142": "0x0"
+     }
+    },
+    {
+     "case": "joint@081f07de:gnull0x14230e48,ret0x81f0142=0xffffffff,ret0x81f061c=0xffffffff",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081f07de",
+     "assignments": {
+      "gnull0x14230e48": "NULL",
+      "ret0x81f0142": "0xffffffff",
+      "ret0x81f061c": "0xffffffff"
+     }
+    },
+    {
+     "case": "joint@081f0824:gnull0x14230e48",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x081f0824",
+     "assignments": {
+      "gnull0x14230e48": "NULL"
+     }
+    }
+   ],
+   "comparable": 40,
+   "fail_detail": null,
+   "blocks_total": 20,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x081f076c",
+    "0x081f0786",
+    "0x081f07b4",
+    "0x081f07b8",
+    "0x081f07ba",
+    "0x081f07de",
+    "0x081f07e4",
+    "0x081f081e"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x081f076c": "no path of <= 6 edges from the entry block",
+    "0x081f0786": "no path of <= 6 edges from the entry block",
+    "0x081f07b4": "no path of <= 6 edges from the entry block",
+    "0x081f07b8": "no path of <= 6 edges from the entry block",
+    "0x081f07ba": "no path of <= 6 edges from the entry block",
+    "0x081f07de": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x081f07e4": "no path of <= 6 edges from the entry block",
+    "0x081f081e": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_081f0720"
+  }
+ },
+ "0x0821ed08+208": {
+  "head": "0x0821ed08",
+  "span": 208,
+  "members": [
+   "0x0821edca"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 89,
+  "fail_detail": null,
+  "blocks": [
+   9,
+   20
+  ],
+  "steering_tries": 9,
+  "joint_tries": 1,
+  "raw": {
+   "address": "0x0821ed08",
+   "size": 208,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "2": {
+      "extent": 23,
+      "dyn": false
+     }
+    },
+    "fields": {},
+    "nested": {},
+    "globals": {
+     "0x1423469c": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x14233dc6": {
+      "width": 1,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x14233e4a": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14233dc7": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14233e78": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14233e7c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [
+     137596040
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 2
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x83101",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x83110",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x11c0400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1e00400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x830fec5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x831011c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x83101e0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8311064",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x83155c1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83101",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83110",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x11c0400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1e00400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x830fec5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831011c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83101e0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8311064",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83155c1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83101",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83110",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x11c0400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1e00400",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x830fec5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831011c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83101e0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8311064",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83155c1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423469c=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@0821ed56:glob0x1423469c=0xffffffff,ret0x83056a8=0x0",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0821ed56",
+     "assignments": {
+      "glob0x1423469c": "0xffffffff",
+      "ret0x83056a8": "0x0"
+     }
+    }
+   ],
+   "comparable": 89,
+   "fail_detail": null,
+   "blocks_total": 20,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x0821ed5c",
+    "0x0821ed60",
+    "0x0821ed62",
+    "0x0821ed6c",
+    "0x0821ed74",
+    "0x0821ed7a",
+    "0x0821eda0",
+    "0x0821edbc",
+    "0x0821edca",
+    "0x0821edce",
+    "0x0821edd2"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x0821ed5c": "gate on a pointer value beyond a NULL test",
+    "0x0821ed60": "gate on a pointer value beyond a NULL test",
+    "0x0821ed62": "no path of <= 6 edges from the entry block",
+    "0x0821ed6c": "no path of <= 6 edges from the entry block",
+    "0x0821ed74": "no path of <= 6 edges from the entry block",
+    "0x0821ed7a": "no path of <= 6 edges from the entry block",
+    "0x0821eda0": "no path of <= 6 edges from the entry block",
+    "0x0821edbc": "no path of <= 6 edges from the entry block",
+    "0x0821edca": "no path of <= 6 edges from the entry block",
+    "0x0821edce": "no path of <= 6 edges from the entry block",
+    "0x0821edd2": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_0821ed08"
+  }
+ },
+ "0x082482ec+1516": {
+  "head": "0x082482ec",
+  "span": 1516,
+  "members": [
+   "0x082482ec"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 122,
+  "fail_detail": null,
+  "blocks": [
+   6,
+   122
+  ],
+  "steering_tries": 66,
+  "joint_tries": 1,
+  "raw": {
+   "address": "0x082482ec",
+   "size": 1516,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "2": {
+      "extent": 20,
+      "dyn": false
+     },
+     "0": {
+      "extent": 64,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "2:0": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "2:1": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:2": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:3": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:4": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:5": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:16": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:12": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:8": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:7": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "2:6": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     }
+    },
+    "nested": {},
+    "globals": {
+     "0x14207831": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x1423adb8": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x14207830": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420782d": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420782e": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420782c": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x1420782f": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000001": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x1423adc0": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x14207832": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x1420786a": {
+      "width": 2,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [
+     137596936
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 22
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x6040039",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83116a7",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314306",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314e0c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314e20",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831776d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6040039",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83116a7",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314306",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314e0c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314e20",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831776d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 6)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 7)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782c=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782d=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1420782e=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x14207830=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x1423adc0=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@0824878e:arg0=0x8",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824878e",
+     "assignments": {
+      "arg0": "0x8"
+     }
+    }
+   ],
+   "comparable": 122,
+   "fail_detail": null,
+   "blocks_total": 122,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08248302",
+    "0x08248306",
+    "0x08248318",
+    "0x08248320",
+    "0x08248326",
+    "0x0824833c",
+    "0x08248344",
+    "0x08248348",
+    "0x08248350",
+    "0x08248356",
+    "0x0824835c",
+    "0x0824836e",
+    "0x08248388",
+    "0x0824838c",
+    "0x0824838e",
+    "0x08248394",
+    "0x08248398",
+    "0x082483aa",
+    "0x082483b8",
+    "0x082483be",
+    "0x082483c2",
+    "0x082483d4",
+    "0x082483fa",
+    "0x08248402",
+    "0x08248408",
+    "0x0824840e",
+    "0x08248434",
+    "0x0824843c",
+    "0x08248440",
+    "0x08248448",
+    "0x0824844e",
+    "0x08248454",
+    "0x0824845c",
+    "0x08248462",
+    "0x08248474",
+    "0x08248480",
+    "0x08248486",
+    "0x082484a2",
+    "0x082484a8",
+    "0x082484be",
+    "0x082484cc",
+    "0x082484d4",
+    "0x082484de",
+    "0x082484e6",
+    "0x082484ea",
+    "0x082484fc",
+    "0x0824850a",
+    "0x08248512",
+    "0x0824851a",
+    "0x08248528",
+    "0x0824852a",
+    "0x08248538",
+    "0x08248582",
+    "0x08248588",
+    "0x0824858e",
+    "0x0824859e",
+    "0x082485b2",
+    "0x082485ba",
+    "0x082485c2",
+    "0x082485ce",
+    "0x0824860c",
+    "0x08248614",
+    "0x08248618",
+    "0x08248620",
+    "0x0824862e",
+    "0x0824863a",
+    "0x08248644",
+    "0x0824864a",
+    "0x08248666",
+    "0x0824866a",
+    "0x08248678",
+    "0x08248682",
+    "0x08248690",
+    "0x08248698",
+    "0x0824869c",
+    "0x082486a0",
+    "0x082486b2",
+    "0x082486c4",
+    "0x082486c8",
+    "0x082486d0",
+    "0x082486de",
+    "0x082486e0",
+    "0x082486e8",
+    "0x082486f4",
+    "0x08248702",
+    "0x08248706",
+    "0x0824870c",
+    "0x08248716",
+    "0x0824871c",
+    "0x08248756",
+    "0x0824875c",
+    "0x082487c0",
+    "0x082487e0",
+    "0x082487ea",
+    "0x082487f4",
+    "0x082487fc",
+    "0x08248806",
+    "0x0824880c",
+    "0x0824880e",
+    "0x08248812",
+    "0x08248816",
+    "0x08248824",
+    "0x0824882e",
+    "0x08248834",
+    "0x08248836",
+    "0x08248840",
+    "0x08248848",
+    "0x08248850",
+    "0x08248874",
+    "0x0824887e",
+    "0x08248882",
+    "0x08248886",
+    "0x08248892",
+    "0x0824889c",
+    "0x082488b0",
+    "0x082488c4"
+   ],
+   "steering_tries": 66,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08248302": "no flag-setting site governs the gate branch",
+    "0x08248306": "no flag-setting site governs the gate branch",
+    "0x08248318": "no flag-setting site governs the gate branch",
+    "0x08248320": "no flag-setting site governs the gate branch",
+    "0x08248326": "no flag-setting site governs the gate branch",
+    "0x0824833c": "no flag-setting site governs the gate branch",
+    "0x08248344": "no path of <= 6 edges from the entry block",
+    "0x08248348": "no path of <= 6 edges from the entry block",
+    "0x08248350": "no path of <= 6 edges from the entry block",
+    "0x08248356": "no path of <= 6 edges from the entry block",
+    "0x0824835c": "no path of <= 6 edges from the entry block",
+    "0x0824836e": "no path of <= 6 edges from the entry block",
+    "0x08248388": "no flag-setting site governs the gate branch",
+    "0x0824838c": "no flag-setting site governs the gate branch",
+    "0x0824838e": "no flag-setting site governs the gate branch",
+    "0x08248394": "no flag-setting site governs the gate branch",
+    "0x08248398": "no path of <= 6 edges from the entry block",
+    "0x082483aa": "no path of <= 6 edges from the entry block",
+    "0x082483b8": "no path of <= 6 edges from the entry block",
+    "0x082483be": "no flag-setting site governs the gate branch",
+    "0x082483c2": "no flag-setting site governs the gate branch",
+    "0x082483d4": "no path of <= 6 edges from the entry block",
+    "0x082483fa": "no path of <= 6 edges from the entry block",
+    "0x08248402": "no path of <= 6 edges from the entry block",
+    "0x08248408": "no path of <= 6 edges from the entry block",
+    "0x0824840e": "no path of <= 6 edges from the entry block",
+    "0x08248434": "no path of <= 6 edges from the entry block",
+    "0x0824843c": "no flag-setting site governs the gate branch",
+    "0x08248440": "no flag-setting site governs the gate branch",
+    "0x08248448": "no flag-setting site governs the gate branch",
+    "0x0824844e": "no flag-setting site governs the gate branch",
+    "0x08248454": "no flag-setting site governs the gate branch",
+    "0x0824845c": "no path of <= 6 edges from the entry block",
+    "0x08248462": "no path of <= 6 edges from the entry block",
+    "0x08248474": "no path of <= 6 edges from the entry block",
+    "0x08248480": "no path of <= 6 edges from the entry block",
+    "0x08248486": "no path of <= 6 edges from the entry block",
+    "0x082484a2": "no flag-setting site governs the gate branch",
+    "0x082484a8": "no flag-setting site governs the gate branch",
+    "0x082484be": "no path of <= 6 edges from the entry block",
+    "0x082484cc": "no path of <= 6 edges from the entry block",
+    "0x082484d4": "no path of <= 6 edges from the entry block",
+    "0x082484de": "no path of <= 6 edges from the entry block",
+    "0x082484e6": "no path of <= 6 edges from the entry block",
+    "0x082484ea": "no path of <= 6 edges from the entry block",
+    "0x082484fc": "no path of <= 6 edges from the entry block",
+    "0x0824850a": "no path of <= 6 edges from the entry block",
+    "0x08248512": "no path of <= 6 edges from the entry block",
+    "0x0824851a": "no path of <= 6 edges from the entry block",
+    "0x08248528": "no path of <= 6 edges from the entry block",
+    "0x0824852a": "no flag-setting site governs the gate branch",
+    "0x08248538": "no path of <= 6 edges from the entry block",
+    "0x08248582": "no path of <= 6 edges from the entry block",
+    "0x08248588": "no path of <= 6 edges from the entry block",
+    "0x0824858e": "no path of <= 6 edges from the entry block",
+    "0x0824859e": "no path of <= 6 edges from the entry block",
+    "0x082485b2": "no path of <= 6 edges from the entry block",
+    "0x082485ba": "no path of <= 6 edges from the entry block",
+    "0x082485c2": "no path of <= 6 edges from the entry block",
+    "0x082485ce": "no path of <= 6 edges from the entry block",
+    "0x0824860c": "no path of <= 6 edges from the entry block",
+    "0x08248614": "no path of <= 6 edges from the entry block",
+    "0x08248618": "no path of <= 6 edges from the entry block",
+    "0x08248620": "no path of <= 6 edges from the entry block",
+    "0x0824862e": "no path of <= 6 edges from the entry block",
+    "0x0824863a": "no path of <= 6 edges from the entry block",
+    "0x08248644": "no path of <= 6 edges from the entry block",
+    "0x0824864a": "no path of <= 6 edges from the entry block",
+    "0x08248666": "no path of <= 6 edges from the entry block",
+    "0x0824866a": "no path of <= 6 edges from the entry block",
+    "0x08248678": "no path of <= 6 edges from the entry block",
+    "0x08248682": "no path of <= 6 edges from the entry block",
+    "0x08248690": "no path of <= 6 edges from the entry block",
+    "0x08248698": "no path of <= 6 edges from the entry block",
+    "0x0824869c": "no path of <= 6 edges from the entry block",
+    "0x082486a0": "no path of <= 6 edges from the entry block",
+    "0x082486b2": "no path of <= 6 edges from the entry block",
+    "0x082486c4": "no path of <= 6 edges from the entry block",
+    "0x082486c8": "no path of <= 6 edges from the entry block",
+    "0x082486d0": "no path of <= 6 edges from the entry block",
+    "0x082486de": "no path of <= 6 edges from the entry block",
+    "0x082486e0": "no path of <= 6 edges from the entry block",
+    "0x082486e8": "no path of <= 6 edges from the entry block",
+    "0x082486f4": "no path of <= 6 edges from the entry block",
+    "0x08248702": "no path of <= 6 edges from the entry block",
+    "0x08248706": "no path of <= 6 edges from the entry block",
+    "0x0824870c": "no path of <= 6 edges from the entry block",
+    "0x08248716": "no path of <= 6 edges from the entry block",
+    "0x0824871c": "no path of <= 6 edges from the entry block",
+    "0x08248756": "no path of <= 6 edges from the entry block",
+    "0x0824875c": "no path of <= 6 edges from the entry block",
+    "0x082487c0": "joint assignment already drawn",
+    "0x082487e0": "no dispatch-index site",
+    "0x082487ea": "no dispatch-index site",
+    "0x082487f4": "no dispatch-index site",
+    "0x082487fc": "no dispatch-index site",
+    "0x08248806": "no dispatch-index site",
+    "0x0824880c": "no dispatch-index site",
+    "0x0824880e": "no dispatch-index site",
+    "0x08248812": "no dispatch-index site",
+    "0x08248816": "no dispatch-index site",
+    "0x08248824": "no dispatch-index site",
+    "0x0824882e": "no dispatch-index site",
+    "0x08248834": "no dispatch-index site",
+    "0x08248836": "no path of <= 6 edges from the entry block",
+    "0x08248840": "no path of <= 6 edges from the entry block",
+    "0x08248848": "no path of <= 6 edges from the entry block",
+    "0x08248850": "no path of <= 6 edges from the entry block",
+    "0x08248874": "no path of <= 6 edges from the entry block",
+    "0x0824887e": "no path of <= 6 edges from the entry block",
+    "0x08248882": "no path of <= 6 edges from the entry block",
+    "0x08248886": "no path of <= 6 edges from the entry block",
+    "0x08248892": "no path of <= 6 edges from the entry block",
+    "0x0824889c": "no path of <= 6 edges from the entry block",
+    "0x082488b0": "no path of <= 6 edges from the entry block",
+    "0x082488c4": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_082482ec"
+  }
+ },
+ "0x0824b9d8+1692": {
+  "head": "0x0824b9d8",
+  "span": 1692,
+  "members": [
+   "0x0824bc5c"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 69,
+  "fail_detail": null,
+  "blocks": [
+   29,
+   131
+  ],
+  "steering_tries": 8,
+  "joint_tries": 5,
+  "raw": {
+   "address": "0x0824b9d8",
+   "size": 1692,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "0": {
+      "extent": 4,
+      "dyn": false
+     },
+     "2": {
+      "extent": 2,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "0:0": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "2:0": {
+      "width": 2,
+      "pointer": false,
+      "scalar": true
+     }
+    },
+    "nested": {
+     "0:0": [
+      {
+       "off": 9,
+       "width": 1,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 9,
+       "width": 1,
+       "kind": "store",
+       "dyn": false
+      },
+      {
+       "off": 0,
+       "width": 1,
+       "kind": "load",
+       "dyn": false
+      }
+     ]
+    },
+    "globals": {
+     "0x00000001": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [
+     137596936
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 2
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "null-first-ptr",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x6040039",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83116a7",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314306",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314e0c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8314e20",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831776d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x4003971",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6040039",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83116a7",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314306",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314e0c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8314e20",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831776d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029a5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x142029f9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-null(0, 0)",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 0)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@0824ba3e:nest0:0:0=0x1a,nest0:0:9=0x300043ff",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824ba3e",
+     "assignments": {
+      "nest0:0:9": "0x300043ff",
+      "nest0:0:0": "0x1a"
+     }
+    },
+    {
+     "case": "joint@0824ba46:nest0:0:0=0x1a,nest0:0:9=0x300043ff,ret0x8221b84=0x20",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824ba46",
+     "assignments": {
+      "nest0:0:9": "0x300043ff",
+      "nest0:0:0": "0x1a",
+      "ret0x8221b84": "0x20"
+     }
+    },
+    {
+     "case": "joint@0824ba5e:nest0:0:0=0x0,nest0:0:9=0x300043ff,ptrarg2=NULL",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824ba5e",
+     "assignments": {
+      "ptrarg2=NULL": "NULL",
+      "nest0:0:9": "0x300043ff",
+      "nest0:0:0": "0x0"
+     }
+    },
+    {
+     "case": "joint@0824ba3e:nest0:0:0=0x1a,nest0:0:9=0x300043ff,ptrarg2=NULL",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824ba3e",
+     "assignments": {
+      "ptrarg2=NULL": "NULL",
+      "nest0:0:9": "0x300043ff",
+      "nest0:0:0": "0x1a"
+     }
+    },
+    {
+     "case": "joint@0824ba46:nest0:0:0=0x1a,nest0:0:9=0x300043ff,ptrarg2=NULL,ret0x8221b84=0x20",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0824ba46",
+     "assignments": {
+      "ptrarg2=NULL": "NULL",
+      "nest0:0:9": "0x300043ff",
+      "nest0:0:0": "0x1a",
+      "ret0x8221b84": "0x20"
+     }
+    }
+   ],
+   "comparable": 69,
+   "fail_detail": null,
+   "blocks_total": 131,
+   "blocks_covered": 29,
+   "blocks_uncovered": [
+    "0x0824ba3e",
+    "0x0824ba46",
+    "0x0824ba4c",
+    "0x0824ba58",
+    "0x0824ba6e",
+    "0x0824ba7a",
+    "0x0824ba9c",
+    "0x0824baa4",
+    "0x0824bafc",
+    "0x0824bb02",
+    "0x0824bb2c",
+    "0x0824bb34",
+    "0x0824bb36",
+    "0x0824bb3e",
+    "0x0824bb46",
+    "0x0824bb56",
+    "0x0824bb60",
+    "0x0824bb6a",
+    "0x0824bb7a",
+    "0x0824bb86",
+    "0x0824bb8e",
+    "0x0824bba8",
+    "0x0824bbb4",
+    "0x0824bbde",
+    "0x0824bbea",
+    "0x0824bbf4",
+    "0x0824bc08",
+    "0x0824bc22",
+    "0x0824bc2e",
+    "0x0824bc36",
+    "0x0824bc5c",
+    "0x0824bc64",
+    "0x0824bc8c",
+    "0x0824bc9a",
+    "0x0824bcfc",
+    "0x0824bd04",
+    "0x0824bd26",
+    "0x0824bd30",
+    "0x0824bd4a",
+    "0x0824bd5a",
+    "0x0824bd6a",
+    "0x0824bd74",
+    "0x0824bd9c",
+    "0x0824bda4",
+    "0x0824bdc2",
+    "0x0824bdc8",
+    "0x0824bdcc",
+    "0x0824bdd4",
+    "0x0824bddc",
+    "0x0824bde0",
+    "0x0824bdf4",
+    "0x0824bdf8",
+    "0x0824bdfc",
+    "0x0824be06",
+    "0x0824be0a",
+    "0x0824be16",
+    "0x0824be1a",
+    "0x0824be20",
+    "0x0824be24",
+    "0x0824be2c",
+    "0x0824be34",
+    "0x0824be38",
+    "0x0824be3a",
+    "0x0824be3e",
+    "0x0824be44",
+    "0x0824be48",
+    "0x0824be4e",
+    "0x0824be52",
+    "0x0824be60",
+    "0x0824be66",
+    "0x0824be70",
+    "0x0824be7a",
+    "0x0824be98",
+    "0x0824bea6",
+    "0x0824bec6",
+    "0x0824bed6",
+    "0x0824bef8",
+    "0x0824bf02",
+    "0x0824bf08",
+    "0x0824bf10",
+    "0x0824bf16",
+    "0x0824bf1e",
+    "0x0824bf32",
+    "0x0824bf3e",
+    "0x0824bf48",
+    "0x0824bf54",
+    "0x0824bf70",
+    "0x0824bf94",
+    "0x0824bf9a",
+    "0x0824bfa6",
+    "0x0824bfae",
+    "0x0824bfb2",
+    "0x0824bfbc",
+    "0x0824bfd6",
+    "0x0824bfdc",
+    "0x0824bfe2",
+    "0x0824c000",
+    "0x0824c016",
+    "0x0824c01e",
+    "0x0824c03c",
+    "0x0824c046",
+    "0x0824c04e"
+   ],
+   "steering_tries": 8,
+   "joint_tries": 5,
+   "joint_diag": {
+    "0x0824ba3e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0824ba46": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0824ba4c": "no path of <= 6 edges from the entry block",
+    "0x0824ba58": "no path of <= 6 edges from the entry block",
+    "0x0824ba6e": "no path of <= 6 edges from the entry block",
+    "0x0824ba7a": "no path of <= 6 edges from the entry block",
+    "0x0824ba9c": "no path of <= 6 edges from the entry block",
+    "0x0824baa4": "no path of <= 6 edges from the entry block",
+    "0x0824bafc": "no path of <= 6 edges from the entry block",
+    "0x0824bb02": "no path of <= 6 edges from the entry block",
+    "0x0824bb2c": "no path of <= 6 edges from the entry block",
+    "0x0824bb34": "no path of <= 6 edges from the entry block",
+    "0x0824bb36": "no path of <= 6 edges from the entry block",
+    "0x0824bb3e": "no path of <= 6 edges from the entry block",
+    "0x0824bb46": "no path of <= 6 edges from the entry block",
+    "0x0824bb56": "no path of <= 6 edges from the entry block",
+    "0x0824bb60": "no path of <= 6 edges from the entry block",
+    "0x0824bb6a": "no path of <= 6 edges from the entry block",
+    "0x0824bb7a": "no path of <= 6 edges from the entry block",
+    "0x0824bb86": "no path of <= 6 edges from the entry block",
+    "0x0824bb8e": "no path of <= 6 edges from the entry block",
+    "0x0824bba8": "no path of <= 6 edges from the entry block",
+    "0x0824bbb4": "no path of <= 6 edges from the entry block",
+    "0x0824bbde": "no path of <= 6 edges from the entry block",
+    "0x0824bbea": "no path of <= 6 edges from the entry block",
+    "0x0824bbf4": "no path of <= 6 edges from the entry block",
+    "0x0824bc08": "no path of <= 6 edges from the entry block",
+    "0x0824bc22": "no path of <= 6 edges from the entry block",
+    "0x0824bc2e": "no path of <= 6 edges from the entry block",
+    "0x0824bc36": "no path of <= 6 edges from the entry block",
+    "0x0824bc5c": "no path of <= 6 edges from the entry block",
+    "0x0824bc64": "no path of <= 6 edges from the entry block",
+    "0x0824bc8c": "no path of <= 6 edges from the entry block",
+    "0x0824bc9a": "no path of <= 6 edges from the entry block",
+    "0x0824bcfc": "no path of <= 6 edges from the entry block",
+    "0x0824bd04": "no path of <= 6 edges from the entry block",
+    "0x0824bd26": "no path of <= 6 edges from the entry block",
+    "0x0824bd30": "no path of <= 6 edges from the entry block",
+    "0x0824bd4a": "no path of <= 6 edges from the entry block",
+    "0x0824bd5a": "no path of <= 6 edges from the entry block",
+    "0x0824bd6a": "no path of <= 6 edges from the entry block",
+    "0x0824bd74": "no path of <= 6 edges from the entry block",
+    "0x0824bd9c": "no path of <= 6 edges from the entry block",
+    "0x0824bda4": "no path of <= 6 edges from the entry block",
+    "0x0824bdc2": "no path of <= 6 edges from the entry block",
+    "0x0824bdc8": "no path of <= 6 edges from the entry block",
+    "0x0824bdcc": "no path of <= 6 edges from the entry block",
+    "0x0824bdd4": "no path of <= 6 edges from the entry block",
+    "0x0824bddc": "no path of <= 6 edges from the entry block",
+    "0x0824bde0": "no path of <= 6 edges from the entry block",
+    "0x0824bdf4": "no path of <= 6 edges from the entry block",
+    "0x0824bdf8": "no path of <= 6 edges from the entry block",
+    "0x0824bdfc": "no path of <= 6 edges from the entry block",
+    "0x0824be06": "no path of <= 6 edges from the entry block",
+    "0x0824be0a": "no path of <= 6 edges from the entry block",
+    "0x0824be16": "no path of <= 6 edges from the entry block",
+    "0x0824be1a": "no path of <= 6 edges from the entry block",
+    "0x0824be20": "no path of <= 6 edges from the entry block",
+    "0x0824be24": "no path of <= 6 edges from the entry block",
+    "0x0824be2c": "no path of <= 6 edges from the entry block",
+    "0x0824be34": "no path of <= 6 edges from the entry block",
+    "0x0824be38": "no path of <= 6 edges from the entry block",
+    "0x0824be3a": "no path of <= 6 edges from the entry block",
+    "0x0824be3e": "no path of <= 6 edges from the entry block",
+    "0x0824be44": "no path of <= 6 edges from the entry block",
+    "0x0824be48": "no path of <= 6 edges from the entry block",
+    "0x0824be4e": "no path of <= 6 edges from the entry block",
+    "0x0824be52": "no path of <= 6 edges from the entry block",
+    "0x0824be60": "no path of <= 6 edges from the entry block",
+    "0x0824be66": "no path of <= 6 edges from the entry block",
+    "0x0824be70": "no path of <= 6 edges from the entry block",
+    "0x0824be7a": "no path of <= 6 edges from the entry block",
+    "0x0824be98": "no path of <= 6 edges from the entry block",
+    "0x0824bea6": "no path of <= 6 edges from the entry block",
+    "0x0824bec6": "no path of <= 6 edges from the entry block",
+    "0x0824bed6": "no path of <= 6 edges from the entry block",
+    "0x0824bef8": "no path of <= 6 edges from the entry block",
+    "0x0824bf02": "no path of <= 6 edges from the entry block",
+    "0x0824bf08": "no path of <= 6 edges from the entry block",
+    "0x0824bf10": "no path of <= 6 edges from the entry block",
+    "0x0824bf16": "no path of <= 6 edges from the entry block",
+    "0x0824bf1e": "no path of <= 6 edges from the entry block",
+    "0x0824bf32": "no path of <= 6 edges from the entry block",
+    "0x0824bf3e": "no path of <= 6 edges from the entry block",
+    "0x0824bf48": "no path of <= 6 edges from the entry block",
+    "0x0824bf54": "no path of <= 6 edges from the entry block",
+    "0x0824bf70": "no path of <= 6 edges from the entry block",
+    "0x0824bf94": "no path of <= 6 edges from the entry block",
+    "0x0824bf9a": "no path of <= 6 edges from the entry block",
+    "0x0824bfa6": "no path of <= 6 edges from the entry block",
+    "0x0824bfae": "no path of <= 6 edges from the entry block",
+    "0x0824bfb2": "no path of <= 6 edges from the entry block",
+    "0x0824bfbc": "no path of <= 6 edges from the entry block",
+    "0x0824bfd6": "no path of <= 6 edges from the entry block",
+    "0x0824bfdc": "no path of <= 6 edges from the entry block",
+    "0x0824bfe2": "no path of <= 6 edges from the entry block",
+    "0x0824c000": "no path of <= 6 edges from the entry block",
+    "0x0824c016": "no path of <= 6 edges from the entry block",
+    "0x0824c01e": "no path of <= 6 edges from the entry block",
+    "0x0824c03c": "no path of <= 6 edges from the entry block",
+    "0x0824c046": "no path of <= 6 edges from the entry block",
+    "0x0824c04e": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_0824b9d8"
+  }
+ },
+ "0x0825104c+210": {
+  "head": "0x0825104c",
+  "span": 210,
+  "members": [
+   "0x0825104c"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 82,
+  "fail_detail": null,
+  "blocks": [
+   10,
+   25
+  ],
+  "steering_tries": 1,
+  "joint_tries": 1,
+  "raw": {
+   "address": "0x0825104c",
+   "size": 210,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "0": {
+      "extent": 0,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "0:-47": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     }
+    },
+    "nested": {
+     "0:-47": [
+      {
+       "off": 0,
+       "width": 1,
+       "kind": "store",
+       "dyn": false
+      },
+      {
+       "off": 1,
+       "width": 1,
+       "kind": "store",
+       "dyn": false
+      },
+      {
+       "off": 4,
+       "width": 2,
+       "kind": "store",
+       "dyn": false
+      },
+      {
+       "off": 8,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 0,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 8,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 8,
+       "width": 2,
+       "kind": "store",
+       "dyn": false
+      },
+      {
+       "off": 2,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 2,
+       "width": 2,
+       "kind": "store",
+       "dyn": false
+      }
+     ]
+    },
+    "globals": {
+     "0x0000000a": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x0000000b": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x0000000c": {
+      "width": 2,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000002": {
+      "width": 2,
+      "pointer": true,
+      "scalar": true
+     }
+    },
+    "pool_consts": [
+     136647341,
+     137596936
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 4
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "null-first-ptr",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x666767",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x6828fb",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0xe7dbfa",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0xe9cd44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1230f44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1b12200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1d0232a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1e8dfd8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2e9cdff",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x666767",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x6828fb",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0xe7dbfa",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0xe9cd44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1230f44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1b12200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1d0232a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1e8dfd8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2e9cdff",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x831",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83116",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83143",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x83177",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x397114",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x666767",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6828fb",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0xe7dbfa",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0xe9cd44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1230f44",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1b12200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1d0232a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1e8dfd8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2e9cdff",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-null(0, -47)",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@08251074:arg1=0x0,arg2=0x0",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x08251074",
+     "assignments": {
+      "arg1": "0x0",
+      "arg2": "0x0"
+     }
+    }
+   ],
+   "comparable": 82,
+   "fail_detail": null,
+   "blocks_total": 25,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08251082",
+    "0x0825108a",
+    "0x082510ae",
+    "0x082510b4",
+    "0x082510c4",
+    "0x082510ca",
+    "0x082510ce",
+    "0x082510d0",
+    "0x082510dc",
+    "0x082510e2",
+    "0x082510e6",
+    "0x082510ec",
+    "0x082510f2",
+    "0x082510fe",
+    "0x08251104"
+   ],
+   "steering_tries": 1,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08251082": "gate value provenance not steerable (derived-pointer)",
+    "0x0825108a": "gate value provenance not steerable (derived-pointer)",
+    "0x082510ae": "gate value provenance not steerable (derived-pointer)",
+    "0x082510b4": "no path of <= 6 edges from the entry block",
+    "0x082510c4": "gate value provenance not steerable (derived-pointer)",
+    "0x082510ca": "gate value provenance not steerable (derived-pointer)",
+    "0x082510ce": "gate value provenance not steerable (derived-pointer)",
+    "0x082510d0": "gate value provenance not steerable (derived-pointer)",
+    "0x082510dc": "no path of <= 6 edges from the entry block",
+    "0x082510e2": "gate value provenance not steerable (derived-pointer)",
+    "0x082510e6": "gate value provenance not steerable (derived-pointer)",
+    "0x082510ec": "gate value provenance not steerable (derived-pointer)",
+    "0x082510f2": "no path of <= 6 edges from the entry block",
+    "0x082510fe": "no path of <= 6 edges from the entry block",
+    "0x08251104": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_0825104c"
+  }
+ },
+ "0x08286b30+840": {
+  "head": "0x08286b30",
+  "span": 840,
+  "members": [
+   "0x08286c2c"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 77,
+  "fail_detail": "steering steer-scalar(1, 4)=0: candidate did not return at cap 300000",
+  "blocks": [
+   31,
+   70
+  ],
+  "steering_tries": 22,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x08286b30",
+   "size": 840,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "1": {
+      "extent": 12,
+      "dyn": false
+     },
+     "0": {
+      "extent": 96,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "1:0": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0:49": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "1:8": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "1:4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0:48": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0:92": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "nested": {
+     "1:8": [
+      {
+       "off": 6,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 4,
+       "width": 2,
+       "kind": "load",
+       "dyn": false
+      }
+     ]
+    },
+    "globals": {
+     "0x000002a0": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [
+     136861729,
+     137426879
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 28
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "null-first-ptr",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d4543",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d4d4d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d4d56",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d4e4f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5043",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5045",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5050",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5054",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5d5357",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x756303",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1462b48",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x14cf102",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x168e621",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x22385f2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x22386f2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x24628ff",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d4543",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d4d4d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d4d56",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d4e4f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5043",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5045",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5050",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5054",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5d5357",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x756303",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1462b48",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x14cf102",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x168e621",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x22385f2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x22386f2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x24628ff",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 48)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 49)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 0)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(1, 4)=0",
+     "status": "nonreturn",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    }
+   ],
+   "comparable": 77,
+   "fail_detail": "steering steer-scalar(1, 4)=0: candidate did not return at cap 300000",
+   "blocks_total": 70,
+   "blocks_covered": 31,
+   "blocks_uncovered": [
+    "0x08286b4a",
+    "0x08286bda",
+    "0x08286bf8",
+    "0x08286bfa",
+    "0x08286c04",
+    "0x08286c1a",
+    "0x08286c1e",
+    "0x08286c24",
+    "0x08286c30",
+    "0x08286c3e",
+    "0x08286c52",
+    "0x08286c60",
+    "0x08286c66",
+    "0x08286c6e",
+    "0x08286c76",
+    "0x08286c80",
+    "0x08286c92",
+    "0x08286ce8",
+    "0x08286cf0",
+    "0x08286d02",
+    "0x08286d16",
+    "0x08286d30",
+    "0x08286d3a",
+    "0x08286d40",
+    "0x08286d42",
+    "0x08286d4a",
+    "0x08286d68",
+    "0x08286d70",
+    "0x08286d7a",
+    "0x08286d8e",
+    "0x08286dc4",
+    "0x08286dcc",
+    "0x08286dd6",
+    "0x08286de6",
+    "0x08286df6",
+    "0x08286dfe",
+    "0x08286e02",
+    "0x08286e06",
+    "0x08286e16"
+   ],
+   "steering_tries": 22,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "symbol": "fn_08286b30"
+  }
+ },
+ "0x0828d720+15748": {
+  "head": "0x0828d720",
+  "span": 15748,
+  "members": [
+   "0x08290a72"
+  ],
+  "probe_tier": "asm",
+  "probe_detail": "",
+  "outcome": "PROMOTE",
+  "comparable": 79,
+  "fail_detail": null,
+  "blocks": [
+   2,
+   2
+  ],
+  "steering_tries": 0,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x0828d720",
+   "size": 15748,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "1": {
+      "extent": 84,
+      "dyn": false
+     }
+    },
+    "fields": {},
+    "nested": {},
+    "globals": {
+     "0x0000004f": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000040": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000038": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [
+     137426894,
+     137551320,
+     137551344,
+     137551372
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 1
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x65",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0xa0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x6564",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0xa000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x11906",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x14f03",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x30109",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x50001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x50005",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x90001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x90635",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0xa0009",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x120004",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x190000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x65",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0xa0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x6564",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0xa000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x11906",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x14f03",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x30109",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x50001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x50005",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x90001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x90635",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0xa0009",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x120004",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x190000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x65",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0xa0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x100",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6564",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0xa000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10000",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x11906",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x14f03",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x30109",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x50001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x50005",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x90001",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x90635",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0xa0009",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x120004",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x190000",
+     "status": "pass",
+     "detail": ""
+    }
+   ],
+   "comparable": 79,
+   "fail_detail": null,
+   "blocks_total": 2,
+   "blocks_covered": 2,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "symbol": "fn_0828d720"
+  }
+ },
+ "0x0828ecec+144": {
+  "head": "0x0828ecec",
+  "span": 144,
+  "members": [
+   "0x0828ecec"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 42,
+  "fail_detail": null,
+  "blocks": [
+   7,
+   10
+  ],
+  "steering_tries": 14,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x0828ecec",
+   "size": 144,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "2": {
+      "extent": 21,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "2:0": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:1": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "2:20": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "2:2": {
+      "width": 2,
+      "pointer": false,
+      "scalar": false
+     },
+     "2:4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "nested": {},
+    "globals": {},
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 11
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 1)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(2, 20)=32",
+     "status": "pass",
+     "detail": ""
+    }
+   ],
+   "comparable": 42,
+   "fail_detail": null,
+   "blocks_total": 10,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0828ed52",
+    "0x0828ed64",
+    "0x0828ed70"
+   ],
+   "steering_tries": 14,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x0828ed52": "gate value provenance not steerable (derived-pointer)",
+    "0x0828ed64": "gate value provenance not steerable (derived-pointer)",
+    "0x0828ed70": "gate value provenance not steerable (derived-pointer)"
+   },
+   "symbol": "fn_0828ecec"
+  }
+ },
+ "0x0828f0e4+98": {
+  "head": "0x0828f0e4",
+  "span": 98,
+  "members": [
+   "0x0828f0e4"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 44,
+  "fail_detail": null,
+  "blocks": [
+   10,
+   17
+  ],
+  "steering_tries": 9,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x0828f0e4",
+   "size": 98,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {},
+    "fields": {},
+    "nested": {},
+    "globals": {
+     "0x00000040": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x0000003f": {
+      "width": 2,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000042": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x0000003e": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": false
+    },
+    "n_accesses": 0
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x42=16",
+     "status": "pass",
+     "detail": ""
+    }
+   ],
+   "comparable": 44,
+   "fail_detail": null,
+   "blocks_total": 17,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x0828f108",
+    "0x0828f114",
+    "0x0828f118",
+    "0x0828f126",
+    "0x0828f136",
+    "0x0828f13c",
+    "0x0828f142"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x0828f108": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f114": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f118": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f126": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f136": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f13c": "gate value provenance not steerable (derived-pointer)",
+    "0x0828f142": "gate value provenance not steerable (derived-pointer)"
+   },
+   "symbol": "fn_0828f0e4"
+  }
+ },
+ "0x082c0b84+132": {
+  "head": "0x082c0b84",
+  "span": 132,
+  "members": [
+   "0x082c0b86"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 104,
+  "fail_detail": null,
+  "blocks": [
+   14,
+   23
+  ],
+  "steering_tries": 0,
+  "joint_tries": 1,
+  "raw": {
+   "address": "0x082c0b84",
+   "size": 132,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {},
+    "fields": {},
+    "nested": {},
+    "globals": {},
+    "pool_consts": [
+     137554049,
+     137559886
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 0
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x63",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x6370",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x20063",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x217472",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x632e6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x632e72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x632e79",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x637044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x64253a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1000200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1816500",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x200632e",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2040148",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2040160",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2040181",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2082d72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2082d7c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x63",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x6370",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x20063",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x217472",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x632e6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x632e72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x632e79",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x637044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x64253a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1000200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1816500",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x200632e",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2040148",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2040160",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2040181",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2082d72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2082d7c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x63",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x6370",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x20063",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x217472",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x632e6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x632e72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x632e79",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x637044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x64253a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1000200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1816500",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x200632e",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2040148",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2040160",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2040181",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2082d72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2082d7c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x63",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6370",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x20063",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x217472",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x632e6f",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x632e72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x632e79",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x637044",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x64253a",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1000200",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1816500",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x200632e",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2040148",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2040160",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2040181",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2082d72",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2082d7c",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@082c0bf4:arg0=0x1d",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x082c0bf4",
+     "assignments": {
+      "arg0": "0x1d"
+     }
+    }
+   ],
+   "comparable": 104,
+   "fail_detail": null,
+   "blocks_total": 23,
+   "blocks_covered": 14,
+   "blocks_uncovered": [
+    "0x082c0baa",
+    "0x082c0bb6",
+    "0x082c0bc6",
+    "0x082c0bec",
+    "0x082c0bf0",
+    "0x082c0bf8",
+    "0x082c0bfc",
+    "0x082c0c00",
+    "0x082c0c04"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x082c0baa": "no flag-setting site governs the gate branch",
+    "0x082c0bb6": "no flag-setting site governs the gate branch",
+    "0x082c0bc6": "no flag-setting site governs the gate branch",
+    "0x082c0bec": "no flag-setting site governs the gate branch",
+    "0x082c0bf0": "no flag-setting site governs the gate branch",
+    "0x082c0bf8": "no flag-setting site governs the gate branch",
+    "0x082c0bfc": "no flag-setting site governs the gate branch",
+    "0x082c0c00": "no flag-setting site governs the gate branch",
+    "0x082c0c04": "no flag-setting site governs the gate branch"
+   },
+   "symbol": "fn_082c0b84"
+  }
+ },
+ "0x082eb080+626": {
+  "head": "0x082eb080",
+  "span": 626,
+  "members": [
+   "0x082eb2a6",
+   "0x082eb2e2"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 46,
+  "fail_detail": null,
+  "blocks": [
+   11,
+   54
+  ],
+  "steering_tries": 17,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x082eb080",
+   "size": 626,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "0": {
+      "extent": 2176,
+      "dyn": false
+     }
+    },
+    "fields": {
+     "0:0": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "0:4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     }
+    },
+    "nested": {
+     "0:0": [
+      {
+       "off": 8,
+       "width": 4,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 0,
+       "width": 4,
+       "kind": "load",
+       "dyn": false
+      }
+     ]
+    },
+    "globals": {
+     "0x00000804": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000004": {
+      "width": 8,
+      "pointer": true,
+      "scalar": false
+     },
+     "0x0000000c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000008": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x00000100": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x00000000": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "0x00000018": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x0000001c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000010": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000104": {
+      "width": 4,
+      "pointer": true,
+      "scalar": true
+     },
+     "0x000007fc": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x000007f4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x00000103": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     }
+    },
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": true
+    },
+    "n_accesses": 14
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "null-first-ptr",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-null(0, 0)",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-scalar(0, 4)=32",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x8=16",
+     "status": "pass",
+     "detail": ""
+    }
+   ],
+   "comparable": 46,
+   "fail_detail": null,
+   "blocks_total": 54,
+   "blocks_covered": 11,
+   "blocks_uncovered": [
+    "0x082eb0d2",
+    "0x082eb0dc",
+    "0x082eb110",
+    "0x082eb118",
+    "0x082eb124",
+    "0x082eb12a",
+    "0x082eb134",
+    "0x082eb13e",
+    "0x082eb146",
+    "0x082eb17a",
+    "0x082eb188",
+    "0x082eb1b6",
+    "0x082eb1ba",
+    "0x082eb1f0",
+    "0x082eb1fa",
+    "0x082eb1fc",
+    "0x082eb208",
+    "0x082eb214",
+    "0x082eb21c",
+    "0x082eb220",
+    "0x082eb22c",
+    "0x082eb234",
+    "0x082eb238",
+    "0x082eb244",
+    "0x082eb250",
+    "0x082eb258",
+    "0x082eb260",
+    "0x082eb26c",
+    "0x082eb270",
+    "0x082eb280",
+    "0x082eb28e",
+    "0x082eb292",
+    "0x082eb29a",
+    "0x082eb2a6",
+    "0x082eb2b0",
+    "0x082eb2b8",
+    "0x082eb2c4",
+    "0x082eb2ce",
+    "0x082eb2d0",
+    "0x082eb2d4",
+    "0x082eb2dc",
+    "0x082eb2e2",
+    "0x082eb2ec"
+   ],
+   "steering_tries": 17,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x082eb0d2": "gate value provenance not steerable (no-operand)",
+    "0x082eb0dc": "gate value provenance not steerable (no-operand)",
+    "0x082eb110": "gate value provenance not steerable (no-operand)",
+    "0x082eb118": "no path of <= 6 edges from the entry block",
+    "0x082eb124": "no path of <= 6 edges from the entry block",
+    "0x082eb12a": "gate value provenance not steerable (no-operand)",
+    "0x082eb134": "gate value provenance not steerable (no-operand)",
+    "0x082eb13e": "gate value provenance not steerable (no-operand)",
+    "0x082eb146": "no path of <= 6 edges from the entry block",
+    "0x082eb17a": "no path of <= 6 edges from the entry block",
+    "0x082eb188": "no path of <= 6 edges from the entry block",
+    "0x082eb1b6": "gate value provenance not steerable (no-operand)",
+    "0x082eb1ba": "gate value provenance not steerable (no-operand)",
+    "0x082eb1f0": "gate value provenance not steerable (no-operand)",
+    "0x082eb1fa": "gate value provenance not steerable (no-operand)",
+    "0x082eb1fc": "gate value provenance not steerable (no-operand)",
+    "0x082eb208": "gate value provenance not steerable (no-operand)",
+    "0x082eb214": "gate value provenance not steerable (no-operand)",
+    "0x082eb21c": "gate value provenance not steerable (no-operand)",
+    "0x082eb220": "gate value provenance not steerable (no-operand)",
+    "0x082eb22c": "gate value provenance not steerable (no-operand)",
+    "0x082eb234": "gate value provenance not steerable (no-operand)",
+    "0x082eb238": "gate value provenance not steerable (no-operand)",
+    "0x082eb244": "gate value provenance not steerable (no-operand)",
+    "0x082eb250": "gate value provenance not steerable (no-operand)",
+    "0x082eb258": "no path of <= 6 edges from the entry block",
+    "0x082eb260": "no path of <= 6 edges from the entry block",
+    "0x082eb26c": "no path of <= 6 edges from the entry block",
+    "0x082eb270": "no path of <= 6 edges from the entry block",
+    "0x082eb280": "gate value provenance not steerable (no-operand)",
+    "0x082eb28e": "gate value provenance not steerable (no-operand)",
+    "0x082eb292": "gate value provenance not steerable (no-operand)",
+    "0x082eb29a": "no path of <= 6 edges from the entry block",
+    "0x082eb2a6": "gate value provenance not steerable (no-operand)",
+    "0x082eb2b0": "gate value provenance not steerable (no-operand)",
+    "0x082eb2b8": "gate value provenance not steerable (no-operand)",
+    "0x082eb2c4": "gate value provenance not steerable (no-operand)",
+    "0x082eb2ce": "gate value provenance not steerable (no-operand)",
+    "0x082eb2d0": "gate value provenance not steerable (no-operand)",
+    "0x082eb2d4": "gate value provenance not steerable (no-operand)",
+    "0x082eb2dc": "gate value provenance not steerable (no-operand)",
+    "0x082eb2e2": "gate value provenance not steerable (no-operand)",
+    "0x082eb2ec": "gate value provenance not steerable (no-operand)"
+   },
+   "symbol": "fn_082eb080"
+  }
+ },
+ "0x08305d80+578": {
+  "head": "0x08305d80",
+  "span": 578,
+  "members": [
+   "0x08305e18",
+   "0x08305f38"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 14,
+  "fail_detail": null,
+  "blocks": [
+   9,
+   58
+  ],
+  "steering_tries": 23,
+  "joint_tries": 0,
+  "raw": {
+   "address": "0x08305d80",
+   "size": 578,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {
+     "1": {
+      "extent": 70,
+      "dyn": true
+     },
+     "0": {
+      "extent": 4,
+      "dyn": true
+     }
+    },
+    "fields": {
+     "1:24": {
+      "width": 1,
+      "pointer": true,
+      "scalar": true
+     },
+     "0:0": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "1:0": {
+      "width": 2,
+      "pointer": true,
+      "scalar": true
+     },
+     "1:4": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "1:16": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "1:20": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "1:12": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     }
+    },
+    "nested": {
+     "1:24": [
+      {
+       "off": -99,
+       "width": 2,
+       "kind": "load",
+       "dyn": true
+      },
+      {
+       "off": 0,
+       "width": 2,
+       "kind": "load",
+       "dyn": true
+      },
+      {
+       "off": -99,
+       "width": 2,
+       "kind": "load",
+       "dyn": true
+      },
+      {
+       "off": -99,
+       "width": 2,
+       "kind": "load",
+       "dyn": true
+      }
+     ],
+     "1:0": [
+      {
+       "off": 0,
+       "width": 4,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 0,
+       "width": 4,
+       "kind": "load",
+       "dyn": false
+      },
+      {
+       "off": 0,
+       "width": 4,
+       "kind": "load",
+       "dyn": false
+      }
+     ]
+    },
+    "globals": {},
+    "pool_consts": [
+     137594580,
+     137594597
+    ],
+    "flags": {
+     "fnptr": false,
+     "depth3": true,
+     "calls": true
+    },
+    "n_accesses": 43
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "all-one",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "count2",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "count4",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "count8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "field-index",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "null-first-ptr",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "string",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x4e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x4e61",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x464544",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x544d47",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x5a5400",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x666564",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x6e255d",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x6e2575",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x3e93ff9",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x174341c3",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x2500544d",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x252e6e25",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x252f006e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x253a6e25",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x254d006e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x255d2d2b",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg2=0x25756825",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x4e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x4e61",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x464544",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x544d47",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5a5400",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x666564",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x6e255d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x6e2575",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3e93ff9",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x174341c3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2500544d",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x252e6e25",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x252f006e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x253a6e25",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x254d006e",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "arg3=0x255d2d2b",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x25756825",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-null(1, 0)",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=0",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=1",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=3",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=5",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=16",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 4)=32",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=0",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=1",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=3",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=5",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=16",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 12)=32",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=0",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=1",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=3",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=5",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=8",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=16",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-scalar(1, 16)=32",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "case": "steer-null(1, 24)",
+     "status": "skip",
+     "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    }
+   ],
+   "comparable": 14,
+   "fail_detail": null,
+   "blocks_total": 58,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x08305da2",
+    "0x08305da8",
+    "0x08305db2",
+    "0x08305dba",
+    "0x08305e18",
+    "0x08305e28",
+    "0x08305e2c",
+    "0x08305e38",
+    "0x08305e3c",
+    "0x08305e40",
+    "0x08305e48",
+    "0x08305e4e",
+    "0x08305e5c",
+    "0x08305e68",
+    "0x08305e6c",
+    "0x08305e70",
+    "0x08305e72",
+    "0x08305e7c",
+    "0x08305e82",
+    "0x08305e94",
+    "0x08305e98",
+    "0x08305e9a",
+    "0x08305eb0",
+    "0x08305eb4",
+    "0x08305eba",
+    "0x08305ecc",
+    "0x08305ee4",
+    "0x08305eee",
+    "0x08305ef4",
+    "0x08305f02",
+    "0x08305f0e",
+    "0x08305f16",
+    "0x08305f1a",
+    "0x08305f22",
+    "0x08305f2c",
+    "0x08305f34",
+    "0x08305f38",
+    "0x08305f48",
+    "0x08305f4c",
+    "0x08305f50",
+    "0x08305f5a",
+    "0x08305f6e",
+    "0x08305f72",
+    "0x08305f74",
+    "0x08305f9e",
+    "0x08305fac",
+    "0x08305fae",
+    "0x08305fb8",
+    "0x08305fba"
+   ],
+   "steering_tries": 23,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x08305da2": "gate on a pointer value beyond a NULL test",
+    "0x08305da8": "gate on a pointer value beyond a NULL test",
+    "0x08305db2": "gate on a pointer value beyond a NULL test",
+    "0x08305dba": "gate on a pointer value beyond a NULL test",
+    "0x08305e18": "gate on a pointer value beyond a NULL test",
+    "0x08305e28": "gate on a pointer value beyond a NULL test",
+    "0x08305e2c": "gate on a pointer value beyond a NULL test",
+    "0x08305e38": "gate on a pointer value beyond a NULL test",
+    "0x08305e3c": "gate on a pointer value beyond a NULL test",
+    "0x08305e40": "no path of <= 6 edges from the entry block",
+    "0x08305e48": "no path of <= 6 edges from the entry block",
+    "0x08305e4e": "gate on a pointer value beyond a NULL test",
+    "0x08305e5c": "gate on a pointer value beyond a NULL test",
+    "0x08305e68": "gate on a pointer value beyond a NULL test",
+    "0x08305e6c": "gate on a pointer value beyond a NULL test",
+    "0x08305e70": "gate on a pointer value beyond a NULL test",
+    "0x08305e72": "gate on a pointer value beyond a NULL test",
+    "0x08305e7c": "no path of <= 6 edges from the entry block",
+    "0x08305e82": "no path of <= 6 edges from the entry block",
+    "0x08305e94": "no path of <= 6 edges from the entry block",
+    "0x08305e98": "no path of <= 6 edges from the entry block",
+    "0x08305e9a": "no path of <= 6 edges from the entry block",
+    "0x08305eb0": "no path of <= 6 edges from the entry block",
+    "0x08305eb4": "no path of <= 6 edges from the entry block",
+    "0x08305eba": "no path of <= 6 edges from the entry block",
+    "0x08305ecc": "no path of <= 6 edges from the entry block",
+    "0x08305ee4": "gate on a pointer value beyond a NULL test",
+    "0x08305eee": "gate on a pointer value beyond a NULL test",
+    "0x08305ef4": "gate on a pointer value beyond a NULL test",
+    "0x08305f02": "gate on a pointer value beyond a NULL test",
+    "0x08305f0e": "no path of <= 6 edges from the entry block",
+    "0x08305f16": "no path of <= 6 edges from the entry block",
+    "0x08305f1a": "gate on a pointer value beyond a NULL test",
+    "0x08305f22": "gate on a pointer value beyond a NULL test",
+    "0x08305f2c": "gate on a pointer value beyond a NULL test",
+    "0x08305f34": "no path of <= 6 edges from the entry block",
+    "0x08305f38": "gate on a pointer value beyond a NULL test",
+    "0x08305f48": "gate on a pointer value beyond a NULL test",
+    "0x08305f4c": "gate on a pointer value beyond a NULL test",
+    "0x08305f50": "gate on a pointer value beyond a NULL test",
+    "0x08305f5a": "gate on a pointer value beyond a NULL test",
+    "0x08305f6e": "gate on a pointer value beyond a NULL test",
+    "0x08305f72": "gate on a pointer value beyond a NULL test",
+    "0x08305f74": "gate on a pointer value beyond a NULL test",
+    "0x08305f9e": "no path of <= 6 edges from the entry block",
+    "0x08305fac": "no path of <= 6 edges from the entry block",
+    "0x08305fae": "no path of <= 6 edges from the entry block",
+    "0x08305fb8": "no path of <= 6 edges from the entry block",
+    "0x08305fba": "no path of <= 6 edges from the entry block"
+   },
+   "symbol": "fn_08305d80"
+  }
+ },
+ "0x0835bd90+214": {
+  "head": "0x0835bd90",
+  "span": 214,
+  "members": [
+   "0x0835bd90"
+  ],
+  "probe_tier": "C-semantic",
+  "probe_detail": "",
+  "outcome": "stay",
+  "comparable": 57,
+  "fail_detail": null,
+  "blocks": [
+   12,
+   14
+  ],
+  "steering_tries": 18,
+  "joint_tries": 4,
+  "raw": {
+   "address": "0x0835bd90",
+   "size": 214,
+   "coverage_span_growth": 0,
+   "structure": {
+    "args": {},
+    "fields": {},
+    "nested": {},
+    "globals": {
+     "0x0402447c": {
+      "width": 1,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x0402445c": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x04025dc4": {
+      "width": 4,
+      "pointer": true,
+      "scalar": false
+     },
+     "0x04025dd0": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x04025db4": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x04025dc7": {
+      "width": 1,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x04025e5c": {
+      "width": 4,
+      "pointer": false,
+      "scalar": true
+     },
+     "0x04024478": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     },
+     "0x04024470": {
+      "width": 4,
+      "pointer": false,
+      "scalar": false
+     }
+    },
+    "pool_consts": [],
+    "flags": {
+     "fnptr": false,
+     "depth3": false,
+     "calls": true
+    },
+    "n_accesses": 0
+   },
+   "cases": [
+    {
+     "case": "all-zero",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "all-one",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "count8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "field-index",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "string",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg0=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg1=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg2=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "arg3=0x10",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x402447c=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=0",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=1",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=2",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=3",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=4",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=5",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=6",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=8",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "steer-gscalar0x4025e5c=16",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "case": "joint@0835bda0:glob0x402447c=0x3",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0835bda0",
+     "assignments": {
+      "glob0x402447c": "0x3"
+     }
+    },
+    {
+     "case": "joint@0835bda8:glob0x402447c=0x0",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0835bda8",
+     "assignments": {
+      "glob0x402447c": "0x0"
+     }
+    },
+    {
+     "case": "joint@0835bdc4:glob0x402447c=0x1",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0835bdc4",
+     "assignments": {
+      "glob0x402447c": "0x1"
+     }
+    },
+    {
+     "case": "joint@0835be06:glob0x402447c=0x2",
+     "status": "pass",
+     "detail": "",
+     "joint": true,
+     "target": "0x0835be06",
+     "assignments": {
+      "glob0x402447c": "0x2"
+     }
+    }
+   ],
+   "comparable": 57,
+   "fail_detail": null,
+   "blocks_total": 14,
+   "blocks_covered": 12,
+   "blocks_uncovered": [
+    "0x0835bdd4",
+    "0x0835be58"
+   ],
+   "steering_tries": 18,
+   "joint_tries": 4,
+   "joint_diag": {
+    "0x0835bdd4": "gate on a logic/shift result the solver does not invert",
+    "0x0835be58": "gate value provenance not steerable (no-operand)"
+   },
+   "symbol": "fn_0835bd90"
+  }
+ }
+}

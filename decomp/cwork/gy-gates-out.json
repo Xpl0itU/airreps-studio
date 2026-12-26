@@ -1,0 +1,36 @@
+{
+ "a_header_vs_raw": {
+  "checked": 1,
+  "problems": []
+ },
+ "b_counts": {
+  "population": 358,
+  "payload_rows": 359,
+  "population_covered": 358,
+  "classes": {
+   "unit-head-promotion": 1,
+   "b-unit-adjudicated-stay": 16,
+   "c-no-parent": 339,
+   "a-dissolution-candidate": 3
+  },
+  "promotions": [
+   "0x0828d720"
+  ],
+  "b_units_all_in_run": true,
+  "a_rows_inside_containers": true,
+  "units_adjudicated": 15,
+  "unit_promotions": 1
+ },
+ "c_syntax": {
+  "files": 1,
+  "fails": []
+ },
+ "d_name_scrub": {
+  "files": 17,
+  "hits": []
+ },
+ "e_confinement": {
+  "confinement_pass": true,
+  "rc": 0
+ }
+}
