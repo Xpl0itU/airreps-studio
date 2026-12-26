@@ -234,6 +234,12 @@ describe("the step-by-step help", () => {
     await heading(page, "Start the AirReps macOS Bridge").waitFor({ timeout: 15_000 });
     expect(await fake.lists(page)).toBe(0);
     expect(await page.getByRole("button", { name: "Copy command" }).first().isVisible()).toBe(true);
+    // Copied by hand it has to be the same command: two spaces used to become one (AR-TCQ58B).
+    const [shown, byHand] = await page.locator("code", { hasText: "shasum" }).first().evaluate((el) => {
+      getSelection()?.selectAllChildren(el);
+      return [el.textContent, getSelection()?.toString()];
+    });
+    expect(byHand).toBe(shown);
     await close();
   });
 

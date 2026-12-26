@@ -67,6 +67,13 @@ it("keeps the documented macOS Bridge command in sync with Studio", () => {
   expect(guide).toContain(LOCAL_BRIDGE_INSTALL_CMD);
 });
 
+// The page joins runs of spaces when the command is selected by hand, and shasum then said
+// "no properly formatted SHA checksum lines found" (AR-TCQ58B).
+it("has a Terminal command that survives being copied by hand", () => {
+  expect(LOCAL_BRIDGE_INSTALL_CMD).not.toMatch(/\s{2,}|\n/);
+  expect(LOCAL_BRIDGE_INSTALL_CMD).toContain(' *$bridge" | shasum -a 256 -c -');
+});
+
 it("offers the Bridge version the Swift source is at, and spots an older running one", () => {
   const swift = readFileSync("bridge/macos/AirRepsBridge.swift", "utf8");
   expect(swift).toContain(`let BRIDGE_VERSION = "${BRIDGE_VERSION}"`);
