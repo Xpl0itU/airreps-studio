@@ -26,7 +26,7 @@ import { S52Offer } from "../s52/Offer";
 import { useSession, type Session, type YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
 import { cx } from "../util";
-import { Benefits } from "./Benefits";
+import { BuildBenefits } from "./BuildBenefits";
 import { BuildDetails } from "./BuildDetails";
 import { buildLabel, olderBase, shortVersion } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
@@ -222,7 +222,7 @@ function Recommended({
           <h2 className="mb-3 text-[16px] leading-tight font-semibold tracking-[-0.02em]">
             {t(state === "installed" || testing ? "fw.status.have" : "fw.status.gets")}
           </h2>
-          <Benefits benefits={about.benefits} />
+          <BuildBenefits benefits={about.benefits} />
         </div>
       )}
       <FirmwareAdvisories advisories={about?.advisories} />
