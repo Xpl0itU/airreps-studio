@@ -742,6 +742,19 @@ export const ES: Dictionary = {
   "lab.dumpPartialHint":
     "Studio se detuvo después de la página {read} de {total}. Aún puedes guardar lo leído en un archivo.",
   "lab.dumpBtn": "Guardar {size} en un archivo",
+  "lab.bootRegionBtn": "Volcar la región de arranque (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "Los primeros 80 KB de la flash (0x00000–0x13FFF), la región que los paquetes FOTA no cubren.",
+  "lab.evidenceBtn": "Volcar la evidencia del emulador (área NVDM + registros de seguridad)",
+  "lab.evidenceDesc":
+    "Un paquete .zip: las dos áreas NVDM activas (0x408000–0x427FFF y 0x7F0000–0x7FFFFF) y un manifiesto con la identidad del firmware detectada (de fábrica, ULTRA o personalizado), los datos que el emulador de firmware necesita para un arranque genuino. Los registros de seguridad de la flash no se pueden leer por el enlace con el equipo en el firmware de fábrica ni en ULTRA, así que el manifiesto lo registra en lugar de los bytes.",
+  "lab.harvestBtn": "Capturar evidencia de paridad (captura completa)",
+  "lab.harvestDesc":
+    "Un paquete .zip para el trabajo de paridad entre emulador y firmware: una instantánea de cada ajuste e identidad legibles, las dos áreas NVDM y la región de arranque, el registro de paquetes de la sesión y un ciclo por los modos ANC, los preajustes de EQ y los interruptores de funciones; después, cada cambio se restaura a la instantánea y se verifica releyendo. No se flashea nada; los volcados son de solo lectura.",
+  "lab.harvestDone": "Evidencia de paridad capturada",
+  "lab.harvestPartial": "Evidencia de paridad capturada (parcial: ver el manifiesto)",
+  "lab.harvestFailed": "La captura de paridad falló",
+  "lab.harvestRevert": "Restauración de ajustes verificada: {revert}",
   "lab.readingRegion": "Leyendo: {label}",
   "lab.etaSec": "Tiempo restante: {sec} s",
   "lab.etaMin": "Tiempo restante: aprox. {min} min",

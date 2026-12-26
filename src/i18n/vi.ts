@@ -725,6 +725,19 @@ export const VI: Dictionary = {
   "lab.dumpPartialHint":
     "Studio đã dừng sau trang {read}/{total}. Bạn vẫn có thể lưu phần đã đọc thành tệp.",
   "lab.dumpBtn": "Lưu {size} thành tệp",
+  "lab.bootRegionBtn": "Đổ vùng khởi động (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "80 KB đầu tiên của flash (0x00000–0x13FFF), vùng mà các gói FOTA không bao phủ.",
+  "lab.evidenceBtn": "Đổ bằng chứng giả lập (vùng NVDM + thanh ghi bảo mật)",
+  "lab.evidenceDesc":
+    "Một gói .zip: cả hai vùng NVDM đang hoạt động (0x408000–0x427FFF và 0x7F0000–0x7FFFFF) cùng một bản kê ghi danh tính firmware đã báo cáo (gốc, ULTRA hoặc tùy chỉnh), những dữ liệu mà trình giả lập firmware cần để khởi động thật. Các thanh ghi bảo mật của flash không đọc được qua liên kết với máy tính trên firmware gốc lẫn ULTRA, nên bản kê ghi lại điều đó thay vì các byte.",
+  "lab.harvestBtn": "Thu thập bằng chứng tương đương (thu thập đầy đủ)",
+  "lab.harvestDesc":
+    "Một gói .zip cho công việc tương đương giữa trình giả lập và firmware: ảnh chụp mọi cài đặt và bản ghi danh tính đọc được, cả hai vùng NVDM và vùng khởi động, nhật ký gói tin của phiên, và một vòng qua các chế độ ANC, preset EQ và công tắc tính năng; sau đó mọi thay đổi được khôi phục về ảnh chụp và kiểm chứng bằng cách đọc lại. Không flash gì cả; các bản đổ chỉ đọc.",
+  "lab.harvestDone": "Đã thu thập bằng chứng tương đương",
+  "lab.harvestPartial": "Đã thu thập bằng chứng tương đương (một phần, xem bản kê)",
+  "lab.harvestFailed": "Thu thập tương đương thất bại",
+  "lab.harvestRevert": "Đã kiểm chứng khôi phục cài đặt: {revert}",
   "lab.readingRegion": "Đang đọc: {label}",
   "lab.etaSec": "Còn {sec} giây",
   "lab.etaMin": "Còn khoảng {min} phút",

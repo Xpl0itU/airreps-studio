@@ -738,6 +738,19 @@ export const IT: Dictionary = {
   "lab.dumpPartialHint":
     "Studio si è fermato dopo la pagina {read} di {total}. Puoi comunque salvare in un file la parte letta.",
   "lab.dumpBtn": "Salva {size} in un file",
+  "lab.bootRegionBtn": "Scarica la regione di avvio (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "I primi 80 KB della flash (0x00000–0x13FFF), la regione che i pacchetti FOTA non coprono.",
+  "lab.evidenceBtn": "Scarica le prove dell'emulatore (area NVDM + registri di sicurezza)",
+  "lab.evidenceDesc":
+    "Un pacchetto .zip: entrambe le aree NVDM attive (0x408000–0x427FFF e 0x7F0000–0x7FFFFF) e un manifest con l'identità del firmware rilevata (di fabbrica, ULTRA o personalizzato), i dati che servono all'emulatore del firmware per un avvio genuino. I registri di sicurezza della flash non si possono leggere tramite il collegamento con il computer né con il firmware di fabbrica né con ULTRA, quindi il manifest lo registra al posto dei byte.",
+  "lab.harvestBtn": "Cattura le prove di parità (cattura completa)",
+  "lab.harvestDesc":
+    "Un pacchetto .zip per il lavoro di parità tra emulatore e firmware: un'istantanea di ogni impostazione e identità leggibile, le due aree NVDM e la regione di avvio, il registro dei pacchetti della sessione e un ciclo tra le modalità ANC, i preset EQ e gli interruttori delle funzioni; poi ogni modifica viene ripristinata all'istantanea e verificata rileggendo. Non viene flashato nulla; i dump sono di sola lettura.",
+  "lab.harvestDone": "Prove di parità catturate",
+  "lab.harvestPartial": "Prove di parità catturate (parziali: vedi il manifest)",
+  "lab.harvestFailed": "Cattura di parità non riuscita",
+  "lab.harvestRevert": "Ripristino delle impostazioni verificato: {revert}",
   "lab.readingRegion": "Lettura: {label}",
   "lab.etaSec": "Ancora {sec} s",
   "lab.etaMin": "Ancora circa {min} min",

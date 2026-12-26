@@ -87,6 +87,10 @@ const LOG_ONLY: Record<string, string> = {
   Disconnected: "the simulated earbuds of the demo",
   "Earbuds rejected NVKEY 0x*": "caught: becomes the detail of flash.restore.unconfirmed",
   "Earbuds rejected PEQ group NVKEY 0x*": "caught: becomes the detail of flash.restore.unconfirmed",
+  "Read through host route \"*\".":
+    "the evidence bundle's manifest detail: read in the downloaded JSON, not on a screen",
+  "over the host link, because no viable route exists to attempt.":
+    "the last sentence of the evidence manifest's no-route detail (Task BO/CJ): read in the downloaded JSON, not on a screen",
 };
 
 /** What a literal is given to: an error, a field that is shown, a list of findings. */

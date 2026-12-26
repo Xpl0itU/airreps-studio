@@ -13,7 +13,7 @@
  */
 import { Ab1571Machine } from "../machine";
 import { aes128EncryptBlock } from "../aes";
-import { crc8Airoha } from "../../src/lib/fota";
+import { crc8Airoha } from "../../src/lib/race";
 
 export const DEFAULT_CLOCK_HZ = 208_000_000;
 

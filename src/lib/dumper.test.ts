@@ -472,7 +472,7 @@ describe("dumpFlashRegion — 0x0403 response wire layout", () => {
     const race = new RaceClient(new StubReadTransport(7));
     await expect(
       dumpFlashRegion(race, 0, 256, { onProgress: () => {} }),
-    ).rejects.toThrow(/Flash read failed/);
+    ).rejects.toThrow(/refused to read this part/);
     await race.close();
   });
 });
