@@ -218,7 +218,19 @@ describe("shell", () => {
   });
 
   it("gives a thumb 40 px in the header, the footer and on a message", async () => {
-    const { page, close } = await openStudio({ demo: "tb", tab: "controls/noise", width: 390, height: 844, touch: true });
+    const { page, close } = await openStudio({
+      demo: "tb",
+      tab: "controls/noise",
+      width: 390,
+      height: 844,
+      touch: true,
+      // Messages go away by themselves after a few seconds. On a busy computer that is too soon.
+      init: (context) =>
+        context.addInitScript(() => {
+          const later = window.setTimeout;
+          window.setTimeout = ((run: TimerHandler, ms = 0, ...rest: unknown[]) => later(run, ms < 3000 ? ms : ms * 20, ...rest)) as typeof setTimeout;
+        }),
+    });
     /** How far to each side of its middle a control answers. Its box does not tell: some reach beyond it. */
     const small = (selector: string) =>
       page.locator(selector).evaluateAll((all) =>
