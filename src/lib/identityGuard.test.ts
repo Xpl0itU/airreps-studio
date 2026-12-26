@@ -81,6 +81,17 @@ describe("the offer to put a name or serial number back", () => {
     });
   });
 
+  it("keeps a long serial for pair matching across updates without offering to write it", () => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial, firmwareVersion: "31.6.505.109" }));
+    const reset = connection({ bluetoothName: "AirPods Pro", serial: "TESTDCGAAAYF", firmwareVersion: "31.6.505.135" });
+    expect(notice(reset)).toEqual({ name: "Test pair", serial: null });
+    rememberIdentity(reset);
+    const same = connection({ ...reset.info, serial });
+    expect(loadIdentity(same)?.samePair).toBe(true);
+    expect(notice(same)).toEqual({ name: "Test pair", serial: null });
+  });
+
   it("stays away from another pair", () => {
     rememberIdentity(connection());
     const reset = { bluetoothName: "cc ultimate" };
@@ -171,6 +182,11 @@ describe("a record of Studio 1, which named no model", () => {
     const session = connection({ ...reset, serial: null });
     expect(loadIdentity(session)).toMatchObject({ samePair: false });
     expect(notice(session)).toEqual({ name: "Test pair", serial: "TESTSERIAL01" });
+  });
+
+  it("skips an impossible serial-only restore from an older backup", () => {
+    leave("TESTSERIAL123");
+    expect(notice(connection({ serial: null }))).toBeNull();
   });
 
   it("offers no values that say nothing: of the demo, or as they come from the factory", () => {
