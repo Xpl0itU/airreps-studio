@@ -112,6 +112,39 @@ describe("the offer to put a name or serial number back", () => {
     expect(notice(connection(reset))).toEqual({ name: "New name", serial: "TESTSERIAL01" });
   });
 
+  it("honours Keep new when storage cannot fit the first post-update reading", () => {
+    rememberIdentity(connection({ serial: "TESTSERIAL123" }));
+    const reset = connection({ bluetoothName: "AirPods Pro", serial: null });
+    vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => { throw new Error("quota"); });
+    loadIdentity(reset)!.finish("kept");
+    expect(notice(reset)).toBeNull();
+  });
+
+  it.each([null, "TESTDCGAAAYF"])("recognises the restored name after an interrupted restore with serial %s", (reported) => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial, firmwareVersion: "31.6.505.109" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: reported, firmwareVersion: "31.6.505.135" };
+    loadIdentity(connection(reset));
+    // The device took the name but Studio closed before finish ran.
+    rememberIdentity(connection({ ...reset, bluetoothName: "Test pair" }));
+    expect(loadIdentity(connection({ ...reset, serial }))?.samePair).toBe(true);
+  });
+
+  it("does not match another serial-less pair by its reset name", () => {
+    rememberIdentity(connection({ serial: "TESTSERIAL123" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: null };
+    loadIdentity(connection(reset));
+    rememberIdentity(connection(reset));
+    expect(notice(connection({ bluetoothName: "New name", serial: "TESTSERIAL123" }))).toBeNull();
+  });
+
+  it("does not offer a completed name again when the original serial returns", () => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial }));
+    loadIdentity(connection({ bluetoothName: "AirPods Pro", serial: null }))!.finish("restored");
+    expect(notice(connection({ bluetoothName: "Later choice", serial }))).toBeNull();
+  });
+
   it("leaves a newer backup alone when a name restore finishes in another tab", () => {
     rememberIdentity(connection({ serial: "TESTSERIAL123" }));
     const offer = loadIdentity(connection({ bluetoothName: "AirPods Pro", serial: null }))!;
