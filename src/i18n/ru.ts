@@ -2138,6 +2138,7 @@ export const RU: Dictionary = {
     "Состояние функции «Распознавание разговора» в Studio и на iPhone совпадает",
   "fw.benefit.appleTvVolume": "Должна позволить Apple TV управлять громкостью",
   "fw.benefit.recordsAtOnce": "«Диктофон» и «Сообщения» должны записывать с первой секунды",
+  "fw.benefit.musicPlaysOn": "Музыка не должна прерываться из-за короткого звука на другом устройстве",
   "fw.benefit.iosPairing": "Исправляет сопряжение и воспроизведение с iOS 27",
   "fw.benefit.newerIphonesTest": "Должна позволить создать пару с iPhone на iOS 26 и 27",
   "fw.benefit.previousUltra": "Предыдущая ULTRA, если захотите к ней вернуться",

@@ -150,6 +150,58 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       },
     ],
   },
+  "s705-705.59-ultra-v180t6-tester": {
+    notes:
+      "Test build of the next ULTRA: v1.8.0 Test 5, which one owner has tried, plus one change. A short sound on a second device, such as a message on the Mac, should no longer pause the music on your iPhone. For that, every sound from another device waits up to about 1.8 seconds while music plays. If you don't have two devices connected at once, take Test 5 instead. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 5, ULTRA v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0 Test 5",
+      "Music plays on when another device makes a short sound (untested)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "When music plays from one device and a sound starts on another, the earbuds used to switch at once and pause your music. Now the new sound waits up to about 1.8 seconds. If it is over by then, like a system sound, your music just plays on.",
+          "It is not certain that this helps with Telegram and other apps that keep their sound open for some seconds after it has ended. The earbuds try to recognise that silence, but whether they can is what this test has to show. If they can't, your music still pauses, just 1.8 seconds later than today.",
+          "Calls and Siri don't wait. They switch at once, as before.",
+          "For the log only: after each wait the earbuds report how it ended, without a name or address.",
+        ],
+      },
+      {
+        title: "What it costs",
+        items: [
+          "A short notification on the other device is not heard in the earbuds while your music plays.",
+          "When you start a video on the other device on purpose, its sound comes about 1.8 seconds later.",
+        ],
+      },
+      {
+        title: "From Test 5",
+        items: [
+          "The earbuds follow the volume of an Apple TV and remember it. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality.",
+          "Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T6 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
+          "Keep Studio connected for the first four checks, then press Send your result. The log comes with it.",
+          "Music on the iPhone, then one Telegram message on the Mac. Does the music play on, or does it pause?",
+          "The same with a short system sound of the Mac.",
+          "Music on the iPhone, then start a video on the Mac. Does its sound come after about two seconds? When you stop the video, does the iPhone go on by itself?",
+          "Three notifications quickly one after the other. Is the music still there at the end?",
+          "Music on the Mac, then a call on the iPhone. The ringing and the call must be there at once.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, the music stays silent although the phone plays, or a call comes late.",
+        ],
+      },
+    ],
+  },
   "s705-705.59-ultra-v180t4-tester": {
     notes:
       "Test build of the next ULTRA: v1.8.0 Test 2 plus two changes. It runs on the earbuds of two owners. On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. The volume control of an Apple TV works, but the volume jumps to about 85 % again and again. Test 5 fixed that for one owner. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
@@ -495,6 +547,58 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Stop and go back to v1.7.0 if",
         items: [
           "an earbud restarts or doesn't start, anything plays louder than before, an Apple TV goes silent, a call loses the microphone, a switch flips by itself, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  "s865-865.10-ultra-v180t7-tester": {
+    notes:
+      "Test build of the next ULTRA: v1.8.0 Test 6 plus one change. A short sound on a second device, such as a message on the Mac, should no longer pause the music on your iPhone. For that, every sound from another device waits up to about 1.8 seconds while music plays. If you don't have two devices connected at once, take Test 6 instead. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash v1.8.0 Test 6, ULTRA v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0 Test 6",
+      "Music plays on when another device makes a short sound (untested)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "When music plays from one device and a sound starts on another, the earbuds used to switch at once and pause your music. Now the new sound waits up to about 1.8 seconds. If it is over by then, like a system sound, your music just plays on.",
+          "It is not certain that this helps with Telegram and other apps that keep their sound open for some seconds after it has ended. The earbuds try to recognise that silence, but whether they can is what this test has to show. If they can't, your music still pauses, just 1.8 seconds later than today.",
+          "Calls and Siri don't wait. They switch at once, as before.",
+          "For the log only: after each wait the earbuds report how it ended, without a name or address.",
+        ],
+      },
+      {
+        title: "What it costs",
+        items: [
+          "A short notification on the other device is not heard in the earbuds while your music plays.",
+          "When you start a video on the other device on purpose, its sound comes about 1.8 seconds later.",
+        ],
+      },
+      {
+        title: "From Test 6",
+        items: [
+          "The earbuds should follow the volume of an Apple TV and remember it. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
+          "On the iPhone, Voice Memos and Messages should record from the first second, in call quality. Both work on a real Pro 2 V5.3 TB with the same code, and nobody has told us yet how they do on these earbuds.",
+          "Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T7 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
+          "Keep Studio connected for the first four checks, then press Send your result. The log comes with it.",
+          "Music on the iPhone, then one Telegram message on the Mac. Does the music play on, or does it pause?",
+          "The same with a short system sound of the Mac.",
+          "Music on the iPhone, then start a video on the Mac. Does its sound come after about two seconds? When you stop the video, does the iPhone go on by itself?",
+          "Three notifications quickly one after the other. Is the music still there at the end?",
+          "Music on the Mac, then a call on the iPhone. The ringing and the call must be there at once.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, the music stays silent although the phone plays, or a call comes late.",
         ],
       },
     ],

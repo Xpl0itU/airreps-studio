@@ -265,6 +265,8 @@ describe("865.10 YFY handler shapes (decoded from the S865 firmware)", () => {
     expect(
       parseYfyStatusEvent(fromHex("0d 41 01 ff d7 00 00 00 bc 02 c6 02 b1 01 fc 00 fd fe 00 00 00 00 00 00 00")),
     ).toBeNull();
+    // How a waiting sound ended, for the log only (v1.8T6 for S705, v1.8T7 for S865).
+    expect(parseYfyStatusEvent(fromHex("0d 42 01 02 1a 04 5d 01 2b 01 00 01 3c 02"))).toBeNull();
     expect(parseYfyStatusEvent(fromHex("0d 08 03"))).toEqual({ ancMode: "transparency" });
   });
 });
@@ -1210,6 +1212,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v180t2-tester", "V310.1.705.59.ULTRA.v1.8T2"],
       ["s705-705.59-ultra-v180t4-tester", "V310.1.705.59.ULTRA.v1.8T4"],
       ["s705-705.59-ultra-v180t5-tester", "V310.1.705.59.ULTRA.v1.8T5"],
+      ["s705-705.59-ultra-v180t6-tester", "V310.1.705.59.ULTRA.v1.8T6"],
     ] as const) {
       const s705 = new DemoTransport("705.59-ultra");
       s705.setActiveFirmwareEntry(0, id);

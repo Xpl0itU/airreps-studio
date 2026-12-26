@@ -2160,6 +2160,7 @@ export const ES: Dictionary = {
     "“Detección de conversación” muestra lo mismo en Studio y en el iPhone",
   "fw.benefit.appleTvVolume": "Debería permitir controlar el volumen desde el Apple TV",
   "fw.benefit.recordsAtOnce": "Notas de Voz y Mensajes deberían grabar desde el primer segundo",
+  "fw.benefit.musicPlaysOn": "Tu música debería seguir sonando cuando otro dispositivo emite un sonido corto",
   "fw.benefit.iosPairing": "Corrige el emparejamiento y la reproducción con iOS 27",
   "fw.benefit.newerIphonesTest": "Debería permitir que los iPhone con iOS 26 y 27 se emparejen",
   "fw.benefit.previousUltra": "La versión ULTRA anterior, por si quieres volver a ella",
