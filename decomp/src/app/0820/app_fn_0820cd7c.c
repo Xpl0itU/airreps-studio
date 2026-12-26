@@ -1,30 +1,22 @@
 /*
- * fn_0820cd7c — S865 CM4 image, flash 0x0820CD7C, 50 bytes.
- * GENERATED candidate (tools/gen_band.py, sim backend) from
- * the original:
- *   0x0820cd7c  push {r3, r4, r5, lr}
- *   0x0820cd7e  ldr r3, [r0, #0x10]
- *   0x0820cd80  ldr r1, [pc, #0x2c]
- *   0x0820cd82  ldr.w r4, [r3, #1]
- *   0x0820cd86  ldrb r5, [r3]
- *   0x0820cd88  ldr r0, [pc, #0x28]
- *   0x0820cd8a  mov r3, r4
- *   0x0820cd8c  movs r2, #1
- *   0x0820cd8e  bl #0x8309260
- *   0x0820cd92  cbnz r5, #0x820cd9e
- *   0x0820cd94  movs r0, #1
- *   0x0820cd96  pop.w {r3, r4, r5, lr}
- *   0x0820cd9a  b.w #0x820cc20
- *   0x0820cd9e  ldr r3, [pc, #0x18]
- *   0x0820cda0  ldr r3, [r3]
- *   0x0820cda2  adds r4, #1
- *   0x0820cda4  cmp r4, r3
- *   0x0820cda6  bne #0x820cdac
- *   0x0820cda8  movs r0, #0
- *   0x0820cdaa  b #0x820cd96
- *   0x0820cdac  pop {r3, r4, r5, pc}
- * Proof decides: this file converts nothing until the ae2_probe
- * ladder records C-byte or C-semantic for it.
+ * app_fn_0820CD7C -- S865 stock function at 0x0820CD7C.
+ *
+ * C conversion (Task HB, 2026-12-26) -- promoted to
+ * C-semantic under the no-assembly rule. Acceptance is
+ * behavioural equivalence on the emulator differential
+ * runner, NOT byte identity.
+ * Proof (ae2_probe VMA runner via the wired ae2run
+ * daemon, formed-input cases, fresh Task HB run,
+ * 2026-12-26): 91 formed cases completed on
+ * the original and compared identical on the candidate
+ * (r0, r4-r11, SP, non-stack memory); cases where the
+ * original faulted or did not return were discarded as
+ * malformed, never counted. Block coverage
+ * 6/6 (full).
+ * HA production (tools/ha_produce.py): no HA production table entry was drawn by the deciding cases; the promotion rests on the formed chain with HA_EXT enabled (transport forms and/or produced locations in non-deciding cases).
+ * Candidate generated locally by tools/gen_band.py
+ * (sim backend); source of record for the proof is
+ * cwork/fp-band1/sim/fn_0820cd7c__0820cd7c.c.
  */
 #include <stdint.h>
 #include <stddef.h>
