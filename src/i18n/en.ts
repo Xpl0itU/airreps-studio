@@ -471,7 +471,8 @@ export const EN = {
   "controls.spatialAudio": "Spatial audio",
   "controls.htHeadTracked": "Follows your head",
   "controls.htFixed": "Fixed",
-  "controls.htBothBudsHint": "Wear both earbuds first. They ignore changes to spatial audio while one is out of your ear.",
+  "controls.htBothBudsHint":
+    "This is an effect of the earbuds themselves. An iPhone makes its own spatial audio: choose that on the iPhone, Studio can’t see it. To change it here, wear both earbuds.",
   "controls.htNotSwitched": "Spatial audio did not switch to {label}",
   "controls.htNotSwitchedBody":
     "It is still set to “{kept}”. Put both earbuds in your ears and try again.",

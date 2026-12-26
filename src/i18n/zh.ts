@@ -382,7 +382,8 @@ export const ZH: Record<MessageKey, string> = {
   "controls.spatialAudio": "空间音频",
   "controls.htHeadTracked": "跟随头部",
   "controls.htFixed": "固定",
-  "controls.htBothBudsHint": "请先佩戴两只耳机。有一只没戴时，耳机会忽略空间音频的更改。",
+  "controls.htBothBudsHint":
+    "这是耳机自带的效果。iPhone 会自己处理空间音频：请在 iPhone 上选择，Studio 看不到那里的选择。要在这里更改，请先佩戴两只耳机。",
   "controls.htNotSwitched": "空间音频没有切换到“{label}”",
   "controls.htNotSwitchedBody": "当前仍为“{kept}”。请佩戴两只耳机后重试。",
   "controls.headGestures": "用头部动作接听",
