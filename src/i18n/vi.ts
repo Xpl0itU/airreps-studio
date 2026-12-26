@@ -222,7 +222,7 @@ export const VI: Dictionary = {
   "guide.bleStepPairingMode":
     "Không có ở đó? Đặt cả hai tai nghe vào hộp sạc, để nắp mở rồi mở lại danh sách. Vẫn không thấy? Ngắt kết nối tai nghe trong cài đặt Bluetooth của thiết bị này rồi thử thêm một lần nữa.",
   "guide.bleStepChipsets":
-    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "guide.serialAlt":
     "“Kết nối tai nghe” nhanh hơn và ổn định hơn khi tai nghe đã ghép đôi với máy tính này.",
   "guide.androidPerms":
@@ -4682,7 +4682,7 @@ export const VI: Dictionary = {
   "reports2.known.pairFirst":
     "Mở cài đặt Bluetooth của thiết bị này và kết nối tai nghe ở đó. Tai nghe phải hiện là “Đã kết nối”.",
   "reports2.known.otherChip":
-    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ.",
+    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ. Tai nghe dùng chip BES hoặc Realtek có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "reports2.known.iphoneBrowser.title": "Trình duyệt này không kết nối được trên iPhone hoặc iPad",
   "reports2.known.iphoneBrowser.body":
     "Trên iPhone và iPad, Safari, Chrome và Firefox không dùng được Bluetooth. Việc này không liên quan đến tai nghe.",

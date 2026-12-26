@@ -226,7 +226,7 @@ export const ES: Dictionary = {
   "guide.bleStepPairingMode":
     "¿No están ahí? Pon los dos auriculares en el estuche, deja la tapa abierta y vuelve a abrir la lista. ¿Todavía nada? Desconéctalos en los ajustes de Bluetooth de este dispositivo e inténtalo una vez más.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funciona con los auriculares TigerBuilder. Los auriculares Huilian todavía no se han probado de esta forma. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android.",
+    "Bluetooth LE funciona con los auriculares TigerBuilder. Los auriculares Huilian todavía no se han probado de esta forma. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android. Los auriculares con chip BES o Realtek no funcionan con Studio. Tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
   "guide.serialAlt":
     "“Conectar auriculares” es más rápido y más fiable cuando los auriculares ya están emparejados con esta computadora.",
   "guide.androidPerms":
@@ -4806,7 +4806,7 @@ export const ES: Dictionary = {
   "reports2.known.pairFirst":
     "Abre los ajustes de Bluetooth de este dispositivo y conecta ahí los auriculares. Tienen que aparecer como “Conectado”.",
   "reports2.known.otherChip":
-    "¿Todavía nada? Entonces probablemente son unos AirPods de Apple, o tienen un chip con el que Studio no puede comunicarse. Eso es habitual en réplicas muy baratas.",
+    "¿Todavía nada? Entonces probablemente son unos AirPods de Apple, o tienen un chip con el que Studio no puede comunicarse. Eso es habitual en réplicas muy baratas. Los auriculares con chip BES o Realtek tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
   "reports2.known.iphoneBrowser.title":
     "En un iPhone o iPad, este navegador no puede conectarse a los auriculares",
   "reports2.known.iphoneBrowser.body":

@@ -260,7 +260,7 @@ export const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone.",
+    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
   "guide.serialAlt":
     "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":

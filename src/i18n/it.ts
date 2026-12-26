@@ -225,7 +225,7 @@ export const IT: Dictionary = {
   "guide.bleStepPairingMode":
     "Non ci sono? Metti entrambi gli auricolari nella custodia, lascia aperto il coperchio e apri di nuovo l’elenco. Ancora niente? Disconnettili nelle impostazioni Bluetooth di questo dispositivo e riprova un’altra volta.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funziona con gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android.",
+    "Bluetooth LE funziona con gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android. Gli auricolari con chip BES o Realtek non funzionano con Studio. Hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
   "guide.serialAlt":
     "“Connetti auricolari” è più veloce e affidabile, una volta che gli auricolari sono abbinati a questo computer.",
   "guide.androidPerms":
@@ -4809,7 +4809,7 @@ export const IT: Dictionary = {
   "reports2.known.pairFirst":
     "Apri le impostazioni Bluetooth di questo dispositivo e connetti lì gli auricolari. Deve comparire “Connesso”.",
   "reports2.known.otherChip":
-    "Ancora niente? Allora probabilmente sono AirPods di Apple, oppure hanno un chip con cui Studio non può comunicare. Succede spesso con le repliche molto economiche.",
+    "Ancora niente? Allora probabilmente sono AirPods di Apple, oppure hanno un chip con cui Studio non può comunicare. Succede spesso con le repliche molto economiche. Gli auricolari con chip BES o Realtek hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
   "reports2.known.iphoneBrowser.title": "Su iPhone o iPad questo browser non può connettersi",
   "reports2.known.iphoneBrowser.body":
     "Su questi dispositivi Safari, Chrome e Firefox non possono usare il Bluetooth. Gli auricolari non c’entrano.",

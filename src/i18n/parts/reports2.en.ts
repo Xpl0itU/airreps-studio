@@ -15,7 +15,7 @@ export const REPORTS2_EN = {
   "reports2.known.pairFirst":
     "Open the Bluetooth settings of this device and connect the earbuds there. They must show as “Connected”.",
   "reports2.known.otherChip":
-    "Still nothing? Then they are probably real AirPods, or they have a chip Studio can’t talk to. That is common in very cheap replicas.",
+    "Still nothing? Then they are probably real AirPods, or they have a chip Studio can’t talk to. That is common in very cheap replicas. Earbuds with a BES or Realtek chip have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
 
   "reports2.known.iphoneBrowser.title": "This browser can’t connect on an iPhone or iPad",
   "reports2.known.iphoneBrowser.body":

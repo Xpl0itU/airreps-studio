@@ -12,7 +12,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.useComputer": "请在电脑上用 Chrome 或 Edge 打开 Studio，或在安卓手机上用 Chrome 打开。",
   "reports2.known.pairFirst": "请打开这台设备的蓝牙设置，在那里连接耳机。状态必须显示为“已连接”。",
-  "reports2.known.otherChip": "还是不行？它们很可能是正品 AirPods，或者使用了 Studio 不支持的芯片。这在非常便宜的复刻耳机中很常见。",
+  "reports2.known.otherChip": "还是不行？它们很可能是正品 AirPods，或者使用了 Studio 不支持的芯片。这在非常便宜的复刻耳机中很常见。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
 
   "reports2.known.iphoneBrowser.title": "这个浏览器在 iPhone 或 iPad 上无法连接",
   "reports2.known.iphoneBrowser.body": "Safari、Chrome 和 Firefox 在那里无法使用蓝牙。这与你的耳机无关。",

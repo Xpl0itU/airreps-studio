@@ -222,7 +222,7 @@ export const RU: Dictionary = {
   "guide.bleStepPairingMode":
     "Их нет в списке? Положите оба наушника в кейс, оставьте крышку открытой и откройте список снова. Всё ещё ничего? Отключите наушники в настройках Bluetooth этого устройства и попробуйте ещё раз.",
   "guide.bleStepChipsets":
-    "По Bluetooth LE можно подключить наушники TigerBuilder. Наушники Huilian этим способом ещё не проверяли. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android.",
+    "По Bluetooth LE можно подключить наушники TigerBuilder. Наушники Huilian этим способом ещё не проверяли. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. Наушники с чипом BES или Realtek со Studio не работают. Для них есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
   "guide.serialAlt":
     "Когда наушники уже в паре с этим компьютером, кнопка «Подключить наушники» работает быстрее и надёжнее.",
   "guide.androidPerms":
@@ -4740,7 +4740,7 @@ export const RU: Dictionary = {
   "reports2.known.pairFirst":
     "Откройте настройки Bluetooth этого устройства и подключите там наушники. Рядом с ними должно быть написано «Подключено».",
   "reports2.known.otherChip":
-    "Всё ещё ничего? Тогда это, вероятно, оригинальные AirPods или наушники с чипом, с которым Studio не умеет работать. У очень дешёвых реплик такое бывает часто.",
+    "Всё ещё ничего? Тогда это, вероятно, оригинальные AirPods или наушники с чипом, с которым Studio не умеет работать. У очень дешёвых реплик такое бывает часто. Для наушников с чипом BES или Realtek есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
   "reports2.known.iphoneBrowser.title":
     "На iPhone и iPad этот браузер не может подключиться к наушникам",
   "reports2.known.iphoneBrowser.body":
