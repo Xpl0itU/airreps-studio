@@ -1030,10 +1030,10 @@
  "0x081cb7c8": {
   "address": 136099784,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 6/16 (uncovered 0x081cb7e2, 0x081cb7ee, 0x081cb7fa, 0x081cb810, 0x081cb816, 0x081cb828, 0x081cb83c, 0x081cb844, 0x081cb84a, 0x081cb854); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/16"
   },
   "caller_count": 1,
   "calls": [
@@ -1207,10 +1207,10 @@
  "0x081cbc74": {
   "address": 136100980,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 53 comparable cases, zero failures, coverage 3/8 (uncovered 0x081cbc82, 0x081cbc88, 0x081cbc8e, 0x081cbc90, 0x081cbc94); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/8"
   },
   "caller_count": 1,
   "calls": [],
@@ -3670,10 +3670,10 @@
  "0x081ce67c": {
   "address": 136111740,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 93 comparable cases, zero failures, coverage 21/23 (uncovered 0x081ce6e0, 0x081ce6ea); joint steering drew 14 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 10/23"
   },
   "caller_count": 0,
   "calls": [
@@ -4087,10 +4087,10 @@
  "0x081ced78": {
   "address": 136113528,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 86 comparable cases, zero failures, coverage 9/10 (uncovered 0x081ceda4); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 9/10"
   },
   "caller_count": 1,
   "calls": [],
@@ -8402,10 +8402,10 @@
  "0x081d3850": {
   "address": 136132688,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered 0x081d3868, 0x081d3872); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/5"
   },
   "caller_count": 1,
   "calls": [
@@ -8691,10 +8691,10 @@
  "0x081d3ef8": {
   "address": 136134392,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 123 comparable cases, zero failures, coverage 14/19 (uncovered 0x081d3f82, 0x081d3f8c, 0x081d3fc2, 0x081d3fd2, 0x081d3fe4); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 14/19"
   },
   "caller_count": 1,
   "calls": [
@@ -9818,10 +9818,10 @@
  "0x081d59cc": {
   "address": 136141260,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered 0x081d5a4a); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/8"
   },
   "caller_count": 1,
   "calls": [
@@ -9843,10 +9843,10 @@
  "0x081d5a80": {
   "address": 136141440,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered 0x081d5afe); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/8"
   },
   "caller_count": 1,
   "calls": [
@@ -10523,10 +10523,10 @@
  "0x081d6ed4": {
   "address": 136146644,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 52 comparable cases, zero failures, coverage 8/12 (uncovered 0x081d6f44, 0x081d6f76, 0x081d6f90, 0x081d6f9c); joint steering drew 8 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/12"
   },
   "caller_count": 1,
   "calls": [
@@ -11282,11 +11282,10 @@
  "0x081d7a14": {
   "address": 136149524,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 330 comparable cases, zero failures, coverage 28/175 (uncovered 0x081d7ade, 0x081d7b60, 0x081d7b62, 0x081d7b6a, 0x081d7b72, 0x081d7b7e, 0x081d7b86, 0x081d7b8e, 0x081d7ba0, 0x081d7ba2, 0x081d7bb8, 0x081d7bbe, 0x081d7c2a, 0x081d7c30, 0x081d7c32, 0x081d7c3a, 0x081d7c42, 0x081d7c48, 0x081d7c4c, 0x081d7c52, 0x081d7c56, 0x081d7c5e, 0x081d7c64, 0x081d7c68, 0x081d7c6e, 0x081d7c72, 0x081d7c7a, 0x081d7c80, 0x081d7c84, 0x081d7c8a, 0x081d7c8e, 0x081d7c96, 0x081d7c9c, 0x081d7ca0, 0x081d7ca6, 0x081d7caa, 0x081d7cb2, 0x081d7cb8, 0x081d7cbc, 0x081d7cc2, 0x081d7cc6, 0x081d7cce, 0x081d7cd4, 0x081d7cd8, 0x081d7cde, 0x081d7ce2, 0x081d7d28, 0x081d7d32, 0x081d7d42, 0x081d7d4e, 0x081d7d58, 0x081d7d66, 0x081d7d6a, 0x081d7d6e, 0x081d7d72, 0x081d7d8e, 0x081d7d98, 0x081d7da2, 0x081d7dd0, 0x081d7dec, 0x081d7df2, 0x081d7dfc, 0x081d7e4e, 0x081d7e68, 0x081d7e90, 0x081d7f26, 0x081d7f40, 0x081d7f4c, 0x081d7f52, 0x081d7f7a, 0x081d7f96, 0x081d7fb0, 0x081d802a, 0x081d8034, 0x081d8040, 0x081d8054, 0x081d805a, 0x081d805e, 0x081d8062, 0x081d807a, 0x081d807e, 0x081d8082, 0x081d8086, 0x081d808a, 0x081d8090, 0x081d8094, 0x081d809a, 0x081d80a2, 0x081d80a6, 0x081d80ac, 0x081d80b0, 0x081d80b4, 0x081d80cc, 0x081d80d0, 0x081d80d4, 0x081d80d8, 0x081d80de, 0x081d80e2, 0x081d80e8, 0x081d80f0, 0x081d80f4, 0x081d80fa, 0x081d80fe, 0x081d8102, 0x081d811a, 0x081d811e, 0x081d8122, 0x081d8126, 0x081d812c, 0x081d8130, 0x081d8136, 0x081d813e, 0x081d8144, 0x081d814a, 0x081d814e, 0x081d8152, 0x081d816a, 0x081d816e, 0x081d8172, 0x081d8176, 0x081d817c, 0x081d8180, 0x081d8186, 0x081d81a4, 0x081d81ac, 0x081d81ce, 0x081d81d2, 0x081d81d8, 0x081d81de, 0x081d81e4, 0x081d81ea, 0x081d81f0, 0x081d81f6, 0x081d8200, 0x081d8202, 0x081d827e, 0x081d8282, 0x081d828e, 0x081d8292, 0x081d82a4, 0x081d82a8, 0x081d82ac, 0x081d82b0, 0x081d82b4, 0x081d82b8, 0x081d82bc, 0x081d82d2); joint steering drew 15 case(s)",
-   "size_correction": "census span 1568 -> adjudicated 2260 (Task GW extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 28/175"
   },
   "caller_count": 2,
   "calls": [
@@ -16969,10 +16968,10 @@
  "0x081de5c8": {
   "address": 136177096,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 106 comparable cases, zero failures, coverage 4/14 (uncovered 0x081de634, 0x081de65a, 0x081de66c, 0x081de6a8, 0x081de6aa, 0x081de6bc, 0x081de6c0, 0x081de6c2, 0x081de6d4, 0x081de79c); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 4/14"
   },
   "caller_count": 1,
   "calls": [
@@ -17206,10 +17205,10 @@
  "0x081dea30": {
   "address": 136178224,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 88 comparable cases, zero failures, coverage 12/13 (uncovered 0x081deaa8); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 12/13"
   },
   "caller_count": 1,
   "calls": [
@@ -19398,10 +19397,10 @@
  "0x081e2818": {
   "address": 136194072,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 5/18 (uncovered 0x081e2832, 0x081e2838, 0x081e283c, 0x081e285a, 0x081e2862, 0x081e286e, 0x081e2876, 0x081e2884, 0x081e289e, 0x081e28a6, 0x081e28ae, 0x081e28ba, 0x081e28be); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/18"
   },
   "caller_count": 1,
   "calls": [
@@ -19462,10 +19461,10 @@
  "0x081e2974": {
   "address": 136194420,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 38 comparable cases, zero failures, coverage 6/13 (uncovered 0x081e299e, 0x081e29aa, 0x081e29ae, 0x081e29b6, 0x081e29ba, 0x081e29c8, 0x081e29cc); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/13"
   },
   "caller_count": 2,
   "calls": [
@@ -20198,10 +20197,10 @@
  "0x081e3348": {
   "address": 136196936,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 171 comparable cases, zero failures, coverage 17/41 (uncovered 0x081e3354, 0x081e3366, 0x081e336e, 0x081e3378, 0x081e338e, 0x081e33b6, 0x081e33be, 0x081e33c2, 0x081e33c8, 0x081e33d0, 0x081e3404, 0x081e3412, 0x081e3426, 0x081e343c, 0x081e3440, 0x081e346a, 0x081e3480, 0x081e3490, 0x081e34a6, 0x081e34de, 0x081e34f2, 0x081e34f4, 0x081e3506, 0x081e351a); joint steering drew 30 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 17/41"
   },
   "caller_count": 0,
   "calls": [
@@ -20385,10 +20384,10 @@
  "0x081e3968": {
   "address": 136198504,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 6/7 (uncovered 0x081e3994); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/7"
   },
   "caller_count": 1,
   "calls": [
@@ -22009,10 +22008,10 @@
  "0x081e4e34": {
   "address": 136203828,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 113 comparable cases, zero failures, coverage 4/8 (uncovered 0x081e4e66, 0x081e4e6c, 0x081e4e78, 0x081e4e80); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 4/8"
   },
   "caller_count": 1,
   "calls": [
@@ -22297,10 +22296,10 @@
  "0x081e5154": {
   "address": 136204628,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 46 comparable cases, zero failures, coverage 8/10 (uncovered 0x081e5194, 0x081e51b0); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/10"
   },
   "caller_count": 0,
   "calls": [
@@ -24369,10 +24368,10 @@
  "0x081e7538": {
   "address": 136213816,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 132 comparable cases, zero failures, coverage 15/16 (uncovered 0x081e7606); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 15/16"
   },
   "caller_count": 1,
   "calls": [
@@ -26418,10 +26417,10 @@
  "0x081ea0bc": {
   "address": 136224956,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 106 comparable cases, zero failures, coverage 14/17 (uncovered 0x081ea180, 0x081ea1c2, 0x081ea1c8); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 14/17"
   },
   "caller_count": 0,
   "calls": [
@@ -28185,10 +28184,10 @@
  "0x081ec934": {
   "address": 136235316,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 113 comparable cases, zero failures, coverage 10/12 (uncovered 0x081ec984, 0x081ec9ae); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 10/12"
   },
   "caller_count": 1,
   "calls": [
@@ -29983,10 +29982,10 @@
  "0x081edfc0": {
   "address": 136241088,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 5/6 (uncovered 0x081edfd6); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/6"
   },
   "caller_count": 1,
   "calls": [
@@ -32420,10 +32419,10 @@
  "0x081f1c20": {
   "address": 136256544,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 5/7 (uncovered 0x081f1c44, 0x081f1c4a); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/7"
   },
   "caller_count": 1,
   "calls": [
@@ -35200,10 +35199,10 @@
  "0x081f629c": {
   "address": 136274588,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 3/4 (uncovered 0x081f62bc); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/4"
   },
   "caller_count": 0,
   "calls": [
@@ -37063,10 +37062,10 @@
  "0x081f817c": {
   "address": 136282492,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 93 comparable cases, zero failures, coverage 10/11 (uncovered 0x081f8210); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 10/11"
   },
   "caller_count": 0,
   "calls": [
@@ -39989,10 +39988,10 @@
  "0x081fbd8c": {
   "address": 136297868,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 12 comparable cases, zero failures, coverage 5/7 (uncovered 0x081fbeda, 0x081fbeea); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/7"
   },
   "caller_count": 1,
   "calls": [
@@ -45778,10 +45777,10 @@
  "0x082020b4": {
   "address": 136323252,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 105 comparable cases, zero failures, coverage 10/12 (uncovered 0x08202120, 0x08202152); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 10/12"
   },
   "caller_count": 0,
   "calls": [
@@ -49216,10 +49215,10 @@
  "0x08206ed8": {
   "address": 136343256,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 27 comparable cases, zero failures, coverage 7/9 (uncovered 0x08206f06, 0x08206f86); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/9"
   },
   "caller_count": 1,
   "calls": [
@@ -49861,10 +49860,10 @@
  "0x08208498": {
   "address": 136348824,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 134 comparable cases, zero failures, coverage 24/26 (uncovered 0x08208536, 0x08208564); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 24/26"
   },
   "caller_count": 1,
   "calls": [
@@ -53172,10 +53171,11 @@
  "0x0820cd7c": {
   "address": 136367484,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 90 comparable cases, zero failures, coverage 5/6 (uncovered 0x0820cda8); joint steering drew 0 case(s)"
+   "by": "Task HA",
+   "date": "2026-12-26",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + HA derived transport, Task HA)",
+   "source": "src/app/0820/app_fn_0820cd7c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -55745,10 +55745,10 @@
  "0x082105c0": {
   "address": 136381888,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 87 comparable cases, zero failures, coverage 28/34 (uncovered 0x0821062e, 0x08210642, 0x08210670, 0x082106a0, 0x082106b2, 0x082106c4); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 28/34"
   },
   "caller_count": 0,
   "calls": [
@@ -58867,11 +58867,10 @@
  "0x082148cc": {
   "address": 136399052,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 109 comparable cases, zero failures, coverage 47/62 (uncovered 0x08214940, 0x08214972, 0x082149ce, 0x082149de, 0x082149e2, 0x082149f6, 0x08214a3e, 0x08214a4a, 0x08214a6e, 0x08214b6a, 0x08214b72, 0x08214b78, 0x08214b96, 0x08214c16, 0x08214dbc); joint steering drew 44 case(s)",
-   "size_correction": "census span 166 -> adjudicated 1300 (Task GW extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 47/62"
   },
   "caller_count": 1,
   "calls": [
@@ -62457,10 +62456,10 @@
  "0x08219fb0": {
   "address": 136421296,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 102 comparable cases, zero failures, coverage 12/13 (uncovered 0x08219ffe); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 12/13"
   },
   "caller_count": 0,
   "calls": [
@@ -64158,10 +64157,10 @@
  "0x0821c5f0": {
   "address": 136431088,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 96 comparable cases, zero failures, coverage 8/47 (uncovered 0x0821c656, 0x0821c662, 0x0821c66e, 0x0821c67a, 0x0821c686, 0x0821c688, 0x0821c694, 0x0821c698, 0x0821c69e, 0x0821c6a4, 0x0821c6ae, 0x0821c6b4, 0x0821c6bc, 0x0821c6e0, 0x0821c6ec, 0x0821c6fa, 0x0821c710, 0x0821c718, 0x0821c720, 0x0821c734, 0x0821c73c, 0x0821c746, 0x0821c750, 0x0821c754, 0x0821c762, 0x0821c764, 0x0821c76e, 0x0821c786, 0x0821c78a, 0x0821c78e, 0x0821c7a0, 0x0821c7a4, 0x0821c7b6, 0x0821c7ba, 0x0821c7be, 0x0821c7c2, 0x0821c7c8, 0x0821c7d2, 0x0821c7da); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 36/47"
   },
   "caller_count": 0,
   "calls": [
@@ -66504,10 +66503,10 @@
  "0x0821fc88": {
   "address": 136445064,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 152 comparable cases, zero failures, coverage 13/16 (uncovered 0x0821fcf2, 0x0821fcf8, 0x0821fcfe); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 13/16"
   },
   "caller_count": 1,
   "calls": [
@@ -68787,11 +68786,10 @@
  "0x08222860": {
   "address": 136456288,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 108 comparable cases, zero failures, coverage 25/111 (uncovered 0x08222902, 0x08222912, 0x08222916, 0x08222926, 0x0822292a, 0x08222930, 0x08222934, 0x08222938, 0x0822293c, 0x08222948, 0x0822295a, 0x08222964, 0x0822296c, 0x08222974, 0x08222978, 0x08222984, 0x08222988, 0x08222994, 0x0822299a, 0x082229a8, 0x082229b0, 0x082229b6, 0x082229be, 0x082229ce, 0x082229e8, 0x082229f4, 0x082229fe, 0x08222a06, 0x08222a12, 0x08222a22, 0x08222a2c, 0x08222a32, 0x08222a42, 0x08222a60, 0x08222a66, 0x08222a6a, 0x08222a76, 0x08222a7e, 0x08222a8a, 0x08222a90, 0x08222aa0, 0x08222ab0, 0x08222ab6, 0x08222abe, 0x08222acc, 0x08222ad6, 0x08222ae0, 0x08222aee, 0x08222b30, 0x08222b38, 0x08222b3e, 0x08222b4a, 0x08222b62, 0x08222b6a, 0x08222b84, 0x08222b8c, 0x08222b96, 0x08222b9a, 0x08222b9e, 0x08222ba2, 0x08222bb6, 0x08222bbc, 0x08222bc6, 0x08222bca, 0x08222bce, 0x08222bd4, 0x08222be0, 0x08222be8, 0x08222bf0, 0x08222bfc, 0x08222c14, 0x08222c1c, 0x08222c2a, 0x08222c36, 0x08222c3c, 0x08222c52, 0x08222c5c, 0x08222c64, 0x08222c6e, 0x08222c78, 0x08222c7e, 0x08222c88, 0x08222c92, 0x08222ca4, 0x08222cac, 0x08222cb2); joint steering drew 6 case(s)",
-   "size_correction": "census span 952 -> adjudicated 1118 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 25/111"
   },
   "caller_count": 0,
   "calls": [
@@ -70814,10 +70812,10 @@
  "0x08227398": {
   "address": 136475544,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 120 comparable cases, zero failures, coverage 10/33 (uncovered 0x082273ce, 0x0822742a, 0x0822743a, 0x08227440, 0x08227444, 0x08227448, 0x08227462, 0x08227476, 0x0822747a, 0x0822747e, 0x08227484, 0x08227492, 0x082274ce, 0x082274d6, 0x082274f6, 0x08227502, 0x08227506, 0x0822750e, 0x08227516, 0x0822751c, 0x08227534, 0x0822753a, 0x08227540); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 10/33"
   },
   "caller_count": 0,
   "calls": [
@@ -72774,10 +72772,10 @@
  "0x0822bb78": {
   "address": 136493944,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 106 comparable cases, zero failures, coverage 8/9 (uncovered 0x0822bbc8); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/9"
   },
   "caller_count": 0,
   "calls": [
@@ -74449,10 +74447,10 @@
  "0x08231448": {
   "address": 136516680,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 28 comparable cases, zero failures, coverage 11/14 (uncovered 0x082314ce, 0x082314d2, 0x082314d8); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 11/14"
   },
   "caller_count": 1,
   "calls": [
@@ -75911,10 +75909,10 @@
  "0x082348e8": {
   "address": 136530152,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 5/12 (uncovered 0x0823493e, 0x08234972, 0x0823497c, 0x08234992, 0x082349a2, 0x082349ac, 0x082349b0); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/12"
   },
   "caller_count": 1,
   "calls": [
@@ -79267,10 +79265,10 @@
  "0x08238250": {
   "address": 136544848,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 96 comparable cases, zero failures, coverage 11/17 (uncovered 0x08238290, 0x0823829c, 0x082382a0, 0x082382bc, 0x082382c2, 0x082382d6); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 11/17"
   },
   "caller_count": 0,
   "calls": [
@@ -80207,10 +80205,10 @@
  "0x08239430": {
   "address": 136549424,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 32 comparable cases, zero failures, coverage 9/10 (uncovered 0x08239480); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 9/10"
   },
   "caller_count": 0,
   "calls": [
@@ -80954,10 +80952,10 @@
  "0x0823a640": {
   "address": 136554048,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 37 comparable cases, zero failures, coverage 5/6 (uncovered 0x0823a66a); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/6"
   },
   "caller_count": 1,
   "calls": [
@@ -84451,10 +84449,10 @@
  "0x0823ef48": {
   "address": 136572744,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 131 comparable cases, zero failures, coverage 8/9 (uncovered 0x0823ef90); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/9"
   },
   "caller_count": 1,
   "calls": [
@@ -88434,10 +88432,10 @@
  "0x082436e4": {
   "address": 136591076,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 28 comparable cases, zero failures, coverage 3/4 (uncovered 0x08243718); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/4"
   },
   "caller_count": 1,
   "calls": [
@@ -91078,11 +91076,10 @@
  "0x082471d8": {
   "address": 136606168,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 81 comparable cases, zero failures, coverage 19/28 (uncovered 0x08247244, 0x0824725c, 0x0824727c, 0x08247288, 0x0824729e, 0x082472ac, 0x082472b4, 0x082472c4, 0x08247338); joint steering drew 8 case(s)",
-   "size_correction": "census span 236 -> adjudicated 416 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 19/28"
   },
   "caller_count": 0,
   "calls": [
@@ -92946,10 +92943,10 @@
  "0x08249e00": {
   "address": 136617472,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 112 comparable cases, zero failures, coverage 7/10 (uncovered 0x08249e5c, 0x08249e68, 0x08249e80); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/10"
   },
   "caller_count": 0,
   "calls": [
@@ -94831,10 +94828,10 @@
  "0x0824dd20": {
   "address": 136633632,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 8/10 (uncovered 0x0824dd62, 0x0824dd64); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/10"
   },
   "caller_count": 1,
   "calls": [
@@ -98199,10 +98196,10 @@
  "0x082532dc": {
   "address": 136655580,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 92 comparable cases, zero failures, coverage 7/14 (uncovered 0x08253308, 0x08253322, 0x0825332e, 0x0825334c, 0x08253352, 0x08253358, 0x0825335e); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/14"
   },
   "caller_count": 1,
   "calls": [
@@ -99253,10 +99250,10 @@
  "0x08254e2c": {
   "address": 136662572,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 114 comparable cases, zero failures, coverage 33/49 (uncovered 0x08254e90, 0x08254e98, 0x08254e9c, 0x08254ea0, 0x08254ea6, 0x08254eb2, 0x08254eb6, 0x08254ebe, 0x08254ec6, 0x08254ee2, 0x08254f12, 0x08254f5c, 0x08254f64, 0x08254f76, 0x08254f90, 0x08254fc4); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 33/49"
   },
   "caller_count": 1,
   "calls": [
@@ -102049,10 +102046,10 @@
  "0x082580ec": {
   "address": 136675564,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 143 comparable cases, zero failures, coverage 17/25 (uncovered 0x08258166, 0x0825816e, 0x08258176, 0x0825817e, 0x0825819a, 0x082581a6, 0x082581b2, 0x082581b6); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 17/25"
   },
   "caller_count": 1,
   "calls": [
@@ -103592,10 +103589,10 @@
  "0x0825a148": {
   "address": 136683848,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 112 comparable cases, zero failures, coverage 5/7 (uncovered 0x0825a186, 0x0825a18a); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/7"
   },
   "caller_count": 0,
   "calls": [
@@ -107578,10 +107575,10 @@
  "0x0825e5d4": {
   "address": 136701396,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 92 comparable cases, zero failures, coverage 15/21 (uncovered 0x0825e65e, 0x0825e66a, 0x0825e670, 0x0825e67e, 0x0825e6b2, 0x0825e6b8); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 15/21"
   },
   "caller_count": 0,
   "calls": [
@@ -110730,10 +110727,10 @@
  "0x08261718": {
   "address": 136714008,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 4/8 (uncovered 0x0826173e, 0x0826174c, 0x0826175a, 0x08261762); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 4/8"
   },
   "caller_count": 0,
   "calls": [
@@ -114373,10 +114370,10 @@
  "0x08265c18": {
   "address": 136731672,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 115 comparable cases, zero failures, coverage 12/13 (uncovered 0x08265c32); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 12/13"
   },
   "caller_count": 1,
   "calls": [
@@ -115643,10 +115640,10 @@
  "0x082670bc": {
   "address": 136736956,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 30 comparable cases, zero failures, coverage 5/11 (uncovered 0x082670d6, 0x082670e6, 0x082670f4, 0x082670fa, 0x08267104, 0x0826710e); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/11"
   },
   "caller_count": 1,
   "calls": [
@@ -117206,10 +117203,10 @@
  "0x0826b648": {
   "address": 136754760,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 78 comparable cases, zero failures, coverage 7/13 (uncovered 0x0826b664, 0x0826b66c, 0x0826b684, 0x0826b68c, 0x0826b690, 0x0826b6ce); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/13"
   },
   "caller_count": 1,
   "calls": [
@@ -118729,10 +118726,10 @@
  "0x0826e5f8": {
   "address": 136766968,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 24/37 (uncovered 0x0826e642, 0x0826e64c, 0x0826e658, 0x0826e65c, 0x0826e67c, 0x0826e684, 0x0826e68a, 0x0826e6c4, 0x0826e6d2, 0x0826e6da, 0x0826e6e8, 0x0826e6f2, 0x0826e6fc); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 24/37"
   },
   "caller_count": 1,
   "calls": [
@@ -119965,10 +119962,10 @@
  "0x0826fec8": {
   "address": 136773320,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 35 comparable cases, zero failures, coverage 11/23 (uncovered 0x0826fef6, 0x0826ff18, 0x0826ff26, 0x0826ff68, 0x0826ff74, 0x0826ff82, 0x0826ff8e, 0x0826ff90, 0x0826ffa4, 0x0826ffb0, 0x0826ffb6, 0x0826ffea); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 11/23"
   },
   "caller_count": 0,
   "calls": [
@@ -126900,10 +126897,10 @@
  "0x082794a4": {
   "address": 136811684,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 7 comparable cases, zero failures, coverage 18/21 (uncovered 0x08279592, 0x082795a6, 0x082795f8); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 18/21"
   },
   "caller_count": 1,
   "calls": [
@@ -130423,10 +130420,10 @@
  "0x0827d62c": {
   "address": 136828460,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 64 comparable cases, zero failures, coverage 6/13 (uncovered 0x0827d664, 0x0827d69e, 0x0827d6da, 0x0827d6ec, 0x0827d71a, 0x0827d72c, 0x0827d738); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/13"
   },
   "caller_count": 1,
   "calls": [
@@ -135184,10 +135181,10 @@
  "0x08284d60": {
   "address": 136858976,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 85 comparable cases, zero failures, coverage 5/6 (uncovered 0x08284d86); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/6"
   },
   "caller_count": 1,
   "calls": [
@@ -138561,10 +138558,10 @@
  "0x082890a4": {
   "address": 136876196,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 39 comparable cases, zero failures, coverage 5/17 (uncovered 0x082890bc, 0x082890d0, 0x082890d8, 0x082890da, 0x082890de, 0x082890e4, 0x082890e6, 0x082890f4, 0x082890fa, 0x082890fe, 0x08289102, 0x08289106); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 16/17"
   },
   "caller_count": 0,
   "calls": [],
@@ -142403,10 +142400,10 @@
  "0x0828d338": {
   "address": 136893240,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 69 comparable cases, zero failures, coverage 19/25 (uncovered 0x0828d406, 0x0828d436, 0x0828d446, 0x0828d448, 0x0828d450, 0x0828d45a); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 19/25"
   },
   "caller_count": 0,
   "calls": [
@@ -144739,10 +144736,10 @@
  "0x0828fa28": {
   "address": 136903208,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 87 comparable cases, zero failures, coverage 20/22 (uncovered 0x0828fa7a, 0x0828faa2); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 20/22"
   },
   "caller_count": 0,
   "calls": [
@@ -146955,11 +146952,10 @@
  "0x082943e8": {
   "address": 136922088,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 76 comparable cases, zero failures, coverage 25/75 (uncovered 0x0829442a, 0x0829443c, 0x08294446, 0x08294450, 0x08294476, 0x082944a0, 0x082944a6, 0x082944ac, 0x082944b6, 0x082944da, 0x082944f2, 0x082944fc, 0x0829450a, 0x08294514, 0x08294520, 0x08294528, 0x08294538, 0x08294546, 0x0829455e, 0x08294572, 0x08294582, 0x0829458c, 0x08294596, 0x0829459c, 0x082945a2, 0x082945a8, 0x082945b0, 0x082945d8, 0x082945dc, 0x082945ec, 0x082945fc, 0x0829460a, 0x08294610, 0x08294618, 0x0829462e, 0x08294656, 0x082946a8, 0x082946ce, 0x082946d6, 0x082946ee, 0x08294702, 0x0829470e, 0x08294712, 0x08294716, 0x0829473c, 0x0829474a, 0x0829474c, 0x08294770, 0x08294798, 0x082947b2); joint steering drew 0 case(s)",
-   "size_correction": "census span 142 -> adjudicated 986 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 25/75"
   },
   "caller_count": 1,
   "calls": [
@@ -154404,10 +154400,10 @@
  "0x0829c820": {
   "address": 136955936,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 3/4 (uncovered 0x0829c854); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/4"
   },
   "caller_count": 1,
   "calls": [
@@ -158560,10 +158556,10 @@
  "0x082a1846": {
   "address": 136976454,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 28 comparable cases, zero failures, coverage 3/4 (uncovered 0x082a1870); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 3/4"
   },
   "caller_count": 0,
   "calls": [
@@ -160857,10 +160853,10 @@
  "0x082a4670": {
   "address": 136988272,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 94 comparable cases, zero failures, coverage 8/38 (uncovered 0x082a46a0, 0x082a46b2, 0x082a46be, 0x082a46c2, 0x082a46ca, 0x082a46d4, 0x082a46de, 0x082a46e4, 0x082a46ea, 0x082a46fe, 0x082a4700, 0x082a4706, 0x082a470c, 0x082a471c, 0x082a4720, 0x082a4726, 0x082a4730, 0x082a473e, 0x082a4740, 0x082a4742, 0x082a474e, 0x082a4754, 0x082a475c, 0x082a4760, 0x082a476c, 0x082a477c, 0x082a4786, 0x082a47a2, 0x082a47ae, 0x082a47b4); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/38"
   },
   "caller_count": 0,
   "calls": [
@@ -164507,10 +164503,10 @@
  "0x082a85a0": {
   "address": 137004448,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 43 comparable cases, zero failures, coverage 21/23 (uncovered 0x082a85d4, 0x082a862a); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 21/23"
   },
   "caller_count": 0,
   "calls": [
@@ -165806,10 +165802,10 @@
  "0x082aaae8": {
   "address": 137013992,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 46 comparable cases, zero failures, coverage 11/18 (uncovered 0x082aab48, 0x082aab56, 0x082aab5e, 0x082aab64, 0x082aab92, 0x082aab9a, 0x082aaba8); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 11/18"
   },
   "caller_count": 0,
   "calls": [
@@ -167980,10 +167976,10 @@
  "0x082acef0": {
   "address": 137023216,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 98 comparable cases, zero failures, coverage 8/24 (uncovered 0x082acf6a, 0x082acf76, 0x082acf7a, 0x082acf7c, 0x082acf80, 0x082acf8c, 0x082acf96, 0x082acfac, 0x082acfba, 0x082acfc2, 0x082acfd6, 0x082acfde, 0x082acff6, 0x082acffc, 0x082ad014, 0x082ad01c); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 8/24"
   },
   "caller_count": 0,
   "calls": [
@@ -170015,10 +170011,10 @@
  "0x082b04c8": {
   "address": 137037000,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 84 comparable cases, zero failures, coverage 15/18 (uncovered 0x082b0538, 0x082b0546, 0x082b056c); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 15/18"
   },
   "caller_count": 1,
   "calls": [
@@ -173687,10 +173683,10 @@
  "0x082b5304": {
   "address": 137057028,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 114 comparable cases, zero failures, coverage 18/19 (uncovered 0x082b53fc); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 18/19"
   },
   "caller_count": 0,
   "calls": [
@@ -177098,10 +177094,10 @@
  "0x082ba870": {
   "address": 137078896,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 5/6 (uncovered 0x082ba8a6); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/6"
   },
   "caller_count": 1,
   "calls": [
@@ -179416,11 +179412,10 @@
  "0x082bdab0": {
   "address": 137091760,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 34 comparable cases, zero failures, coverage 1/4 (uncovered 0x082bdab8, 0x082bdac4, 0x082bdac8); joint steering drew 0 case(s)",
-   "size_correction": "census span 494 -> adjudicated 70 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 1/4"
   },
   "caller_count": 0,
   "calls": [
@@ -181433,10 +181428,10 @@
  "0x082c18f8": {
   "address": 137107704,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 104 comparable cases, zero failures, coverage 13/17 (uncovered 0x082c193c, 0x082c1940, 0x082c195e, 0x082c1992); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 13/17"
   },
   "caller_count": 0,
   "calls": [
@@ -182888,10 +182883,10 @@
  "0x082c4bf8": {
   "address": 137120760,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 120 comparable cases, zero failures, coverage 39/47 (uncovered 0x082c4ce0, 0x082c4d0a, 0x082c4d94, 0x082c4de8, 0x082c4e04, 0x082c4e38, 0x082c4e7e, 0x082c4e9a); joint steering drew 16 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 39/47"
   },
   "caller_count": 0,
   "calls": [
@@ -184238,11 +184233,10 @@
  "0x082c9d7c": {
   "address": 137141628,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 129 comparable cases, zero failures, coverage 20/23 (uncovered 0x082c9dec, 0x082c9dfc, 0x082c9e46); joint steering drew 7 case(s)",
-   "size_correction": "census span 214 -> adjudicated 252 (Task GW extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 20/23"
   },
   "caller_count": 0,
   "calls": [
@@ -187555,10 +187549,10 @@
  "0x082d0528": {
   "address": 137168168,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 44 comparable cases, zero failures, coverage 6/10 (uncovered 0x082d0544, 0x082d0550, 0x082d055a, 0x082d056c); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/10"
   },
   "caller_count": 1,
   "calls": [
@@ -189723,10 +189717,10 @@
  "0x082d2918": {
   "address": 137177368,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 7 comparable cases, zero failures, coverage 7/10 (uncovered 0x082d294c, 0x082d2954, 0x082d2964); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/10"
   },
   "caller_count": 1,
   "calls": [
@@ -191148,10 +191142,10 @@
  "0x082d3fa0": {
   "address": 137183136,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 81 comparable cases, zero failures, coverage 13/16 (uncovered 0x082d3fd4, 0x082d402a, 0x082d4034); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 14/16"
   },
   "caller_count": 0,
   "calls": [
@@ -193423,10 +193417,10 @@
  "0x082d71fc": {
   "address": 137196028,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HA",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 20/98 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)"
+   "reason": "STAY asm: FAIL (formed chain, Task HA; pre-existing GU FAIL, unchanged)"
   },
   "caller_count": 1,
   "calls": [],
@@ -194496,10 +194490,10 @@
  "0x082daacc": {
   "address": 137210572,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 93 comparable cases, zero failures, coverage 13/25 (uncovered 0x082daaea, 0x082dab0e, 0x082dab16, 0x082dab46, 0x082dab4a, 0x082dab54, 0x082dab5c, 0x082dab6a, 0x082dab7c, 0x082dab8a, 0x082dab92, 0x082dab9e); joint steering drew 13 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 13/25"
   },
   "caller_count": 1,
   "calls": [
@@ -198580,10 +198574,10 @@
  "0x082e43f4": {
   "address": 137249780,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 84 comparable cases, zero failures, coverage 12/15 (uncovered 0x082e4508, 0x082e451a, 0x082e4534); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 12/15"
   },
   "caller_count": 0,
   "calls": [
@@ -202748,10 +202742,10 @@
  "0x082f58d8": {
   "address": 137320664,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 8 comparable cases, zero failures, coverage 17/22 (uncovered 0x082f5922, 0x082f5924, 0x082f598c, 0x082f5990, 0x082f59a4); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 17/22"
   },
   "caller_count": 1,
   "calls": [],
@@ -204949,10 +204943,10 @@
  "0x082fd9e8": {
   "address": 137353704,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 16 comparable cases, zero failures, coverage 6/11 (uncovered 0x082fda4e, 0x082fda60, 0x082fda6e, 0x082fda7a, 0x082fda9a); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/11"
   },
   "caller_count": 1,
   "calls": [
@@ -208067,10 +208061,10 @@
  "0x083080ca": {
   "address": 137396426,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 21 comparable cases, zero failures, coverage 6/12 (uncovered 0x083080ee, 0x083080fa, 0x0830810c, 0x0830811c, 0x08308136, 0x0830813c); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 6/12"
   },
   "caller_count": 1,
   "calls": [
@@ -244866,10 +244860,10 @@
  "0x0833b304": {
   "address": 137605892,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 29 comparable cases, zero failures, coverage 7/10 (uncovered 0x0833b346, 0x0833b34c, 0x0833b35c); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/10"
   },
   "caller_count": 0,
   "calls": [
@@ -246358,11 +246352,10 @@
  "0x0833d7a8": {
   "address": 137615272,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 67 comparable cases, zero failures, coverage 9/13 (uncovered 0x0833d7d8, 0x0833d7e0, 0x0833d7e8, 0x0833d83e); joint steering drew 5 case(s)",
-   "size_correction": "census span 9986 -> adjudicated 166 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 9/13"
   },
   "caller_count": 1,
   "calls": [
@@ -252167,10 +252160,10 @@
  "0x08342e1c": {
   "address": 137637404,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 47 comparable cases, zero failures, coverage 5/11 (uncovered 0x08342e2a, 0x08342e32, 0x08342e40, 0x08342e46, 0x08342e50, 0x08342e5e); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/11"
   },
   "caller_count": 1,
   "calls": [
@@ -256092,10 +256085,10 @@
  "0x08346fa8": {
   "address": 137654184,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 37 comparable cases, zero failures, coverage 7/8 (uncovered 0x08346fcc); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/8"
   },
   "caller_count": 1,
   "calls": [
@@ -258346,10 +258339,10 @@
  "0x0834bb04": {
   "address": 137673476,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 35 comparable cases, zero failures, coverage 4/5 (uncovered 0x0834bb30); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 4/5"
   },
   "caller_count": 1,
   "calls": [
@@ -259020,10 +259013,10 @@
  "0x0834ee48": {
   "address": 137686600,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 13/14 (uncovered 0x0834eec6); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 13/14"
   },
   "caller_count": 2,
   "calls": [
@@ -260816,10 +260809,10 @@
  "0x08352fe0": {
   "address": 137703392,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 63 comparable cases, zero failures, coverage 25/32 (uncovered 0x08353022, 0x08353080, 0x083530de, 0x083530e4, 0x08353132, 0x08353144, 0x08353168); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 25/32"
   },
   "caller_count": 1,
   "calls": [
@@ -262072,10 +262065,10 @@
  "0x08355420": {
   "address": 137712672,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 47 comparable cases, zero failures, coverage 11/17 (uncovered 0x08355440, 0x08355456, 0x083554d6, 0x083554ee, 0x08355512, 0x08355520); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 11/17"
   },
   "caller_count": 0,
   "calls": [
@@ -263311,10 +263304,10 @@
  "0x08358220": {
   "address": 137724448,
   "c_conversion": {
-   "by": "Task GX",
+   "by": "Task HA",
    "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 120 comparable cases, zero failures, coverage 20/24."
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 20/24"
   },
   "caller_count": 1,
   "calls": [
@@ -265567,10 +265560,10 @@
  "0x0835e174": {
   "address": 137748852,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 44 comparable cases, zero failures, coverage 5/6 (uncovered 0x0835e1ac); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 5/6"
   },
   "caller_count": 1,
   "calls": [
@@ -269267,10 +269260,10 @@
  "0x08361f18": {
   "address": 137764632,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 38 comparable cases, zero failures, coverage 7/12 (uncovered 0x08361f80, 0x08361f8c, 0x08361faa, 0x08361fb8, 0x08361fe2); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 7/12"
   },
   "caller_count": 0,
   "calls": [
@@ -272303,10 +272296,10 @@
  "0x08365844": {
   "address": 137779268,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task HA",
+   "date": "2026-12-26",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 4/7 (uncovered 0x08365862, 0x08365868, 0x0836587e); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HA) \u2014 coverage 4/7"
   },
   "caller_count": 1,
   "calls": [
