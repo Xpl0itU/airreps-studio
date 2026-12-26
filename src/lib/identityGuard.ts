@@ -96,6 +96,7 @@ export interface SavedIdentity extends Identity {
 }
 
 export interface IdentityOffer extends SavedIdentity {
+  finish(result: "restored" | "kept"): void;
   /**
    * False when no serial number says that this is the pair. Ask the owner, with the saved
    * name in the question, before anything is put back.
@@ -178,8 +179,15 @@ export function rememberIdentity(session: IdentitySession): void {
   const owner = old && ownerOf(old, session);
   // An earlier update reset the name and the owner has not put it back: that one still counts.
   let after = owner === "same" ? (old?.after?.samePair ? old.after : now) : undefined;
-  // The same for a pair whose serial number a package wrote over, unless it is known to be another.
-  if (owner === "maybe" && usableSerial(now.serial) && !old?.notThese?.includes(now.name ?? "")) after = old?.after;
+  // A long serial is useful only for matching. A shared package serial alone cannot
+  // tie it to a different name. Writable serials still need recovery after a rename.
+  const matchingOnly = old?.serial && old.serial.length > SERIAL_MAX_LEN;
+  if (
+    owner === "maybe" &&
+    usableSerial(now.serial) &&
+    (!matchingOnly || old?.after?.name === now.name) &&
+    !old?.notThese?.includes(now.name ?? "")
+  ) after = old?.after;
   const lost = old && after ? identityDrift({ ...old, after }, now.name, now.serial) : null;
   const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
   const serial = tellsApart(now.serial) ? now.serial : (lost?.serial ?? null);
@@ -209,7 +217,17 @@ export function loadIdentity(session: IdentitySession): IdentityOffer | null {
   }
   // Keep long serials for matching across updates, but never offer a write setSerial rejects.
   const serial = saved.serial && saved.serial.length > SERIAL_MAX_LEN ? null : saved.serial;
-  const offer = { ...saved, serial, samePair };
+  const finish: IdentityOffer["finish"] = (result) => {
+    // Another tab may have saved a different pair during the write.
+    if (JSON.stringify(read()) !== JSON.stringify(saved)) return;
+    // The name is settled. A later update can still bring the original serial back.
+    if (result === "restored" && !samePair && serial !== saved.serial && saved.after) {
+      write({ ...saved, name: null, after: { ...saved.after, name: saved.name } });
+    } else {
+      clearIdentity();
+    }
+  };
+  const offer = { ...saved, serial, samePair, finish };
   if (identityDrift(offer, saved.after.name, saved.after.serial)) return offer;
   if (samePair) clearIdentity();
   return null;
@@ -223,7 +241,7 @@ export function notThisIdentity({ info }: IdentitySession): void {
   write({ ...saved, after: undefined, notThese: [...(saved.notThese ?? []), info.bluetoothName] });
 }
 
-export function clearIdentity(): void {
+function clearIdentity(): void {
   try {
     localStorage.removeItem(IDENTITY_KEY);
   } catch {
