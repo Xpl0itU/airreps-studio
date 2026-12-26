@@ -4502,7 +4502,7 @@ export const IT: Dictionary = {
   "lab.two.choose": "1. Scegli un giro",
   "lab.two.chooseHelp":
     "I passaggi sono uguali in ogni giro, cambia solo il comportamento degli auricolari. Se hai poco tempo, fai i giri 1 e 4.",
-  "lab.two.round1": "Giro 1: come previsto per la v1.8.0",
+  "lab.two.round1": "Giro 1: come nella v1.8.0",
   "lab.two.round1Help": "Entrambe le modifiche sono disattivate.",
   "lab.two.round2": "Giro 2: con la modifica A",
   "lab.two.round2Help": "Un dispositivo in attesa riceve l’audio appena dice che sta riproducendo.",

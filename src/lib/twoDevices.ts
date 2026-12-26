@@ -15,7 +15,7 @@ export interface Switches {
   b: boolean;
 }
 
-/** The four ways to do the test. The first is what v1.8.0 will do, the last is v1.8T9. */
+/** The four ways to do the test. The first is what v1.8.0 does, the last is v1.8T9. */
 export const ROUNDS = {
   1: { a: false, b: false },
   2: { a: true, b: false },

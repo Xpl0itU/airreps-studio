@@ -591,7 +591,7 @@ export const DEVICE_EN = {
   "lab.two.choose": "1. Choose a round",
   "lab.two.chooseHelp":
     "The steps are the same in every round, only the earbuds behave differently. If you are short of time, do rounds 1 and 4.",
-  "lab.two.round1": "Round 1: as planned for v1.8.0",
+  "lab.two.round1": "Round 1: as in v1.8.0",
   "lab.two.round1Help": "Both changes are off.",
   "lab.two.round2": "Round 2: with change A",
   "lab.two.round2Help": "A device that waits gets the sound as soon as it says that it plays.",

@@ -523,7 +523,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.two.intro": "只适合我们在 GitHub 上请来帮忙的人。耳机会记录 iPhone 和电脑如何轮流使用声音。请把两台设备都连接到耳机，戴上两只耳机，并在发送结果之前一直打开此页面。",
   "lab.two.choose": "1. 选择一轮",
   "lab.two.chooseHelp": "每一轮的步骤都一样，只是耳机的行为不同。时间不够时，做第 1 轮和第 4 轮就行。",
-  "lab.two.round1": "第 1 轮：v1.8.0 的计划方案",
+  "lab.two.round1": "第 1 轮：与 v1.8.0 相同",
   "lab.two.round1Help": "两项改动都关闭。",
   "lab.two.round2": "第 2 轮：开启改动 A",
   "lab.two.round2Help": "正在等待的设备一旦表示在播放，就会得到声音。",

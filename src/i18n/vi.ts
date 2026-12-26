@@ -4384,7 +4384,7 @@ export const VI: Dictionary = {
   "lab.two.choose": "1. Chọn một lượt",
   "lab.two.chooseHelp":
     "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",
-  "lab.two.round1": "Lượt 1: như dự kiến cho v1.8.0",
+  "lab.two.round1": "Lượt 1: như v1.8.0",
   "lab.two.round1Help": "Cả hai thay đổi đều tắt.",
   "lab.two.round2": "Lượt 2: với thay đổi A",
   "lab.two.round2Help": "Thiết bị đang chờ nhận được âm thanh ngay khi nó báo là đang phát.",

@@ -4501,7 +4501,7 @@ export const ES: Dictionary = {
   "lab.two.choose": "1. Elige una ronda",
   "lab.two.chooseHelp":
     "Los pasos son iguales en todas las rondas, solo cambia cómo se comportan los auriculares. Si tienes poco tiempo, haz las rondas 1 y 4.",
-  "lab.two.round1": "Ronda 1: como está previsto para la v1.8.0",
+  "lab.two.round1": "Ronda 1: como en la v1.8.0",
   "lab.two.round1Help": "Los dos cambios están desactivados.",
   "lab.two.round2": "Ronda 2: con el cambio A",
   "lab.two.round2Help": "Un dispositivo que espera recibe el sonido en cuanto dice que está reproduciendo.",
