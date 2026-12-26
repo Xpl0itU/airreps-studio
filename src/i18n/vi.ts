@@ -312,11 +312,11 @@ export const VI: Dictionary = {
   "models.capSerial": "Số sê-ri",
   "models.capEq": "EQ 10 dải",
   "models.capEqSome": "EQ 10 dải trên một số firmware",
-  "models.capMultipoint": "Hai thiết bị cùng lúc",
+  "models.capMultipoint": "Hai thiết bị cùng lúc",
   "models.capAnc": "Kiểm soát tiếng ồn",
   "models.capStem": "Chạm và nhấn",
   "models.capFota": "Cập nhật firmware",
-  "models.capFindMe": "Tìm tai nghe của tôi",
+  "models.capFindMe": "Tìm tai nghe",
   "models.groupTbBlurb": "Firmware YFY qua Airoha RACE · phải phản hồi trên kênh cài đặt 0x2100",
   "models.groupHlBlurb": "Giao thức StarFun 0xC0 qua SPP 0x1101 · phải qua được bước bắt tay LFSR",
   "models.groupHrBlurb": "Giao thức AT của BullSuper qua SPP 0x1101 · số sê-ri, ANC và cảm biến",
@@ -3207,7 +3207,7 @@ export const VI: Dictionary = {
   "help.note.sound": "Kết nối tai nghe của bạn. Sau đó, Studio mở trang “Âm thanh” cho bạn.",
   "help.note.taps": "Kết nối tai nghe của bạn. Sau đó, Studio mở phần “Chạm và nhấn” cho bạn.",
   "help.note.update":
-    "Kết nối tai nghe của bạn. Sau đó, Studio hiện các bản cập nhật phù hợp với tai nghe.",
+    "Kết nối tai nghe của bạn. Sau đó, Studio hiện các bản cập nhật phù hợp với tai nghe.",
   "help.note.updateIos":
     "iPhone và iPad không thể cập nhật tai nghe. Mở trang này trên máy tính bằng Chrome hoặc Edge, hoặc trên điện thoại Android bằng Chrome.",
   "help.note.broken":
@@ -4195,7 +4195,7 @@ export const VI: Dictionary = {
   "setups.nothingHere": "Tai nghe của bạn không có cài đặt nào trong số này.",
   "setups.apply": "Áp dụng",
   "setups.applyHint":
-    "Studio không ghi gì vào tai nghe trước khi bạn bấm “Áp dụng”. Bạn có thể hoàn tác cho đến khi tai nghe ngắt kết nối.",
+    "Studio không ghi gì vào tai nghe trước khi bạn bấm “Áp dụng”. Bạn có thể hoàn tác cho đến khi tai nghe ngắt kết nối.",
   "setups.arrow": "Trước: {from}. Sau: {to}.",
   "setups.shared": "Cấu hình được chia sẻ",
   "setups.sharedIntro": "Có người đã chia sẻ cấu hình này với bạn.",
