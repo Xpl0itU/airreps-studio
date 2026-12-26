@@ -3360,7 +3360,7 @@ export const VI: Dictionary = {
   "help.step.pairMax": "Ghép đôi lại tai nghe với iPhone.",
   "help.checked":
     "Kiểm tra lần cuối vào ngày {date}, đối chiếu với danh sách firmware của Studio.",
-  "help.which.title": "Tai nghe AirReps của tôi là mẫu nào?",
+  "help.which.title": "Tai nghe AirReps của tôi là mẫu nào?",
   "help.which.sub": "Nhập số phiên bản firmware để biết mẫu tai nghe",
   "help.which.intro":
     "Nhập hoặc dán số phiên bản firmware. Studio bỏ qua mọi thứ khác trong đoạn văn bản, chẳng hạn số sê-ri.",
@@ -3429,7 +3429,7 @@ export const VI: Dictionary = {
     "Đóng FlyCC, StarFun hoặc BullSuper trên điện thoại. Lấy cả hai tai nghe ra khỏi hộp sạc rồi thử lại. Nếu vẫn không được, hãy xem các bước tiếp theo dành cho thiết bị của bạn.",
   "help.p.connectIosA":
     "Trên iPhone hoặc iPad, bạn cần ứng dụng Bluefy. Đặt cả hai tai nghe vào hộp sạc, để nắp mở và cất AirPods chính hãng đi chỗ khác. Vẫn không thấy? Lấy tai nghe ra rồi thử lại ngay. Dùng máy tính thì ổn định hơn.",
-  "help.p.side": "Một bên nghe nhỏ hoặc không có tiếng",
+  "help.p.side": "Một bên nghe nhỏ hoặc không có tiếng",
   "help.p.sideA":
     "Đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây rồi thử lại. Sau đó chạy phần kiểm tra. Phần này phát riêng bên trái và bên phải để bạn nghe xem có đúng là một bên nhỏ hơn hay không.",
   "help.p.battery": "Pin tụt nhanh, hoặc một bên tụt nhanh hơn",
@@ -3438,7 +3438,7 @@ export const VI: Dictionary = {
   "help.p.hiss": "Tôi nghe thấy tiếng xì",
   "help.p.hissA":
     "Tiếng xì thường là do chế độ Xuyên âm. Trên tai nghe TigerBuilder, mở “Điều khiển”, đến “Mức tinh chỉnh” và giảm “Xuyên âm” đi 2 đến 4 dB.",
-  "help.p.update": "Quá trình cập nhật bị dừng hoặc thất bại",
+  "help.p.update": "Quá trình cập nhật bị dừng hoặc thất bại",
   "help.p.updateA":
     "Kết nối lại rồi bắt đầu lại đúng bản cập nhật đó. Với tai nghe TigerBuilder và HR, Studio tiếp tục từ chỗ đã dừng.",
   "help.p.updateIosA":
@@ -3453,7 +3453,7 @@ export const VI: Dictionary = {
     "iPhone của tôi không ghép đôi được với tai nghe nữa. Có phải tai nghe bị hỏng không?",
   "help.q.pairA":
     "Nhiều khi tai nghe không sao cả. Các iPhone mới hơn từ chối một số AirPods Max rep, một số tai nghe HR và một loại AirPods Pro 2 V5.2 TB. Một số loại trong đó đã có bản sửa lỗi. Hãy tra cứu tai nghe của bạn.",
-  "help.q.ios27": "Tôi cập nhật iPhone lên iOS 27 được không?",
+  "help.q.ios27": "Tôi cập nhật iPhone lên iOS 27 được không?",
   "help.q.ios27A":
     "Hãy tra cứu tai nghe của bạn trước. Đã ghi nhận iOS 27 từ chối một số AirPods Max rep, một số tai nghe HR và một loại AirPods Pro 2 V5.2 TB. Với các mẫu khác, Studio chưa có trường hợp nào được xác nhận, nhưng đó không phải là lời đảm bảo.",
   "help.q.android": "Tôi có cần điện thoại Android không?",
@@ -3480,7 +3480,7 @@ export const VI: Dictionary = {
   "help.q.sideA":
     "Có thể là do bụi bẩn, do cài đặt hoặc do lỗi. Studio giúp bạn tìm ra nguyên nhân.",
   "help.q.unknown":
-    "iPhone của tôi hiện “Không xác định” hoặc thiếu tính năng Dịch trực tiếp. Vì sao?",
+    "iPhone của tôi hiện “Không xác định” hoặc thiếu tính năng Dịch trực tiếp. Vì sao?",
   "help.q.unknownA":
     "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được.",
   "help.do.check": "Tra cứu tai nghe của tôi",
@@ -3664,7 +3664,7 @@ export const VI: Dictionary = {
   "testSound.tones": "Âm đơn",
   "testSound.tonesHelp": "Từ bass sâu đến treble cao.",
   "testSound.volume": "Âm lượng của âm thử",
-  "check.p.quiet": "Một bên nghe nhỏ hoặc không có tiếng",
+  "check.p.quiet": "Một bên nghe nhỏ hoặc không có tiếng",
   "check.p.quietSub": "Hoặc âm thanh bị đục hay bị rè",
   "check.p.noise": "Khử tiếng ồn không có tác dụng",
   "check.p.noiseSub": "Hoặc chỉ có tác dụng ở một bên",
@@ -4319,7 +4319,7 @@ export const VI: Dictionary = {
     "Bluetooth đang tắt trên thiết bị này, hoặc trình duyệt không được phép dùng Bluetooth. Việc này không liên quan đến tai nghe.",
   "reports2.known.bluetoothOff.allow":
     "Mở cài đặt quyền riêng tư của thiết bị này và cho phép trình duyệt dùng Bluetooth. Trên Android, quyền này có tên là “Thiết bị ở gần”.",
-  "reports2.known.browserOff.title": "Bluetooth đang tắt trong trình duyệt này",
+  "reports2.known.browserOff.title": "Bluetooth đang tắt trong trình duyệt này",
   "reports2.known.browserOff.body":
     "Trình duyệt chặn Bluetooth với mọi trang web. Brave luôn làm vậy cho đến khi bạn đổi cài đặt này.",
   "reports2.known.browserOff.turnOn":
@@ -4340,7 +4340,7 @@ export const VI: Dictionary = {
   "reports2.known.noList.chrome": "Mở Studio bằng Chrome hoặc Edge và kết nối ở đó.",
   "reports2.known.noList.permission":
     "Bạn đang dùng Chrome hoặc Edge rồi? Bấm biểu tượng bên cạnh địa chỉ trang và mở cài đặt trang web. Kiểm tra để chắc chắn Bluetooth và cổng nối tiếp không bị chặn. Sau đó tải lại trang.",
-  "reports2.known.oldBridge.title": "Bridge trên máy Mac này là phiên bản cũ",
+  "reports2.known.oldBridge.title": "Bridge trên máy Mac này là phiên bản cũ",
   "reports2.known.oldBridge.body":
     "Các phiên bản cũ có thể mở nhầm kênh Bluetooth. Khi đó, tai nghe không phản hồi.",
   "reports2.known.oldBridge.step": "Bấm nút bên dưới. Studio sẽ chỉ cho bạn cách thay Bridge cũ.",
