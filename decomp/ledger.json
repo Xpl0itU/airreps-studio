@@ -221808,10 +221808,10 @@
  "0x0831175e": {
   "address": 137434974,
   "c_conversion": {
-   "by": "Task GZ",
+   "by": "maintainer standing instruction 2026-12-26 (best-option delegation); evidence Task GY/GZ",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its bytes are covered by that unit's existing proof, so no separate conversion is possible or needed. Dissolution is the maintainer's decision; GZ records evidence only and dissolves nothing."
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved: row lies inside the promoted unit 0x08311728+188 (Task GD) and is covered by that unit's proof, no evidence of a distinct entry (Task GY/GZ dissolution candidate, per-row evidence in adjudication-gy.json/adjudication-gz.json). Same class as the 44 dissolved 2026-12-25. Prior stay: STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its byt"
   },
   "caller_count": 0,
   "calls": [],
@@ -221884,10 +221884,10 @@
  "0x083117ae": {
   "address": 137435054,
   "c_conversion": {
-   "by": "Task GZ",
+   "by": "maintainer standing instruction 2026-12-26 (best-option delegation); evidence Task GY/GZ",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its bytes are covered by that unit's existing proof, so no separate conversion is possible or needed. Dissolution is the maintainer's decision; GZ records evidence only and dissolves nothing."
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved: row lies inside the promoted unit 0x08311728+188 (Task GD) and is covered by that unit's proof, no evidence of a distinct entry (Task GY/GZ dissolution candidate, per-row evidence in adjudication-gy.json/adjudication-gz.json). Same class as the 44 dissolved 2026-12-25. Prior stay: STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its byt"
   },
   "caller_count": 0,
   "calls": [],
@@ -221903,10 +221903,10 @@
  "0x083117c6": {
   "address": 137435078,
   "c_conversion": {
-   "by": "Task GZ",
+   "by": "maintainer standing instruction 2026-12-26 (best-option delegation); evidence Task GY/GZ",
    "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its bytes are covered by that unit's existing proof, so no separate conversion is possible or needed. Dissolution is the maintainer's decision; GZ records evidence only and dissolves nothing."
+   "form": "dissolved \u2014 not a function (unit member)",
+   "reason": "Dissolved: row lies inside the promoted unit 0x08311728+188 (Task GD) and is covered by that unit's proof, no evidence of a distinct entry (Task GY/GZ dissolution candidate, per-row evidence in adjudication-gy.json/adjudication-gz.json). Same class as the 44 dissolved 2026-12-25. Prior stay: STAY asm: dissolution candidate (Task GZ) \u2014 fragment exit-state slice lying inside the adjudicated span of promoted unit 0x08311728; its byt"
   },
   "caller_count": 0,
   "calls": [],
