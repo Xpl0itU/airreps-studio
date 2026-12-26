@@ -1,0 +1,130 @@
+{
+ "0x081ca76c": {
+  "address": "0x081ca76c",
+  "mode": "gx",
+  "adjudication": "case arg1=0x0: r0 differs",
+  "comparable": 21,
+  "case": 1014,
+  "capture_detail": "r0 differs",
+  "analysis": {
+   "orig_status": "returned",
+   "cand_status": "returned",
+   "orig_steps": 492,
+   "cand_steps": 7394,
+   "kind": "exit-reg",
+   "diff_regs": [
+    "r0"
+   ],
+   "sp_equal": true,
+   "sides": {
+    "r0": {
+     "orig": {
+      "exit": "0x91285cd9",
+      "last_writer": {
+       "step": 470,
+       "pc": "0x081ca844",
+       "insn": "orr.w r0, r0, ip, lsr #3",
+       "regs": {
+        "r0": "0x91285cd8",
+        "r1": "0x001f7a38",
+        "r2": "0x80020000",
+        "r3": "0x00822001",
+        "r4": "0x000003fd",
+        "r5": "0x00053269",
+        "r6": "0xc64e0000",
+        "r7": "0x00000000",
+        "r8": "0x00000000",
+        "r9": "0x00000000",
+        "r10": "0x00000000",
+        "r11": "0x00000000",
+        "r12": "0x00000008",
+        "sp": "0x20007ff0",
+        "lr": "0x00053269"
+       },
+       "apsr": "0x20000000"
+      }
+     },
+     "cand": {
+      "exit": "0x00000000",
+      "last_writer": {
+       "step": 7391,
+       "pc": "0x081ca92a",
+       "insn": "adds r0, r0, r3",
+       "regs": {
+        "r0": "0xffffffff",
+        "r1": "0xfffff801",
+        "r2": "0x80020000",
+        "r3": "0x00000001",
+        "r4": "0xfffffb02",
+        "r5": "0x00000000",
+        "r6": "0x00000003",
+        "r7": "0x00000000",
+        "r8": "0x00100000",
+        "r9": "0x00000000",
+        "r10": "0x00000000",
+        "r11": "0x00000000",
+        "r12": "0x00000000",
+        "sp": "0x200077e0",
+        "lr": "0x00000001"
+       },
+       "apsr": "0x20000000"
+      }
+     }
+    }
+   }
+  }
+ },
+ "0x08228f7c": {
+  "address": "0x08228f7c",
+  "mode": "gx",
+  "adjudication": "case arg0=0x1: r0 differs",
+  "comparable": 30,
+  "case": 1008,
+  "capture_detail": "r0 differs",
+  "analysis": {
+   "orig_status": "returned",
+   "cand_status": "returned",
+   "orig_steps": 5,
+   "cand_steps": 6163,
+   "kind": "exit-reg",
+   "diff_regs": [
+    "r0"
+   ],
+   "sp_equal": true,
+   "sides": {
+    "r0": {
+     "orig": {
+      "exit": "0x00000001",
+      "last_writer": null
+     },
+     "cand": {
+      "exit": "0x00000020",
+      "last_writer": {
+       "step": 6159,
+       "pc": "0x08228fb6",
+       "insn": "ldrb r0, [r3, r0]",
+       "regs": {
+        "r0": "0x00000000",
+        "r1": "0x20007bf8",
+        "r2": "0x00000401",
+        "r3": "0x08228fc0",
+        "r4": "0x00000000",
+        "r5": "0x00000000",
+        "r6": "0x00000000",
+        "r7": "0x00000000",
+        "r8": "0x00000000",
+        "r9": "0x00000000",
+        "r10": "0x00000000",
+        "r11": "0x00000000",
+        "r12": "0x00000000",
+        "sp": "0x200077f8",
+        "lr": "0x70000001"
+       },
+       "apsr": "0x80000000"
+      }
+     }
+    }
+   }
+  }
+ }
+}
