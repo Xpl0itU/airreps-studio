@@ -260,7 +260,7 @@ export const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone.",
+    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
   "guide.serialAlt":
     "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -727,8 +727,10 @@ export const EN = {
     "Everything this ULTRA version needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
   "identity.check.neededBody":
     "This ULTRA version needs Apple mode, the main serial number and the model number. When one of them is missing or too long, the iPhone shows “Unknown” and may hide features.",
+  "identity.check.okSteps":
+    "Does the iPhone still show “Unknown”, or say that these are not your AirPods? It may still use an older pairing. Choose “Forget This Device” on the iPhone, put both earbuds in the case for 10 seconds and pair them again. The model and serial number can take about 20 minutes and one more connection to appear.",
   "identity.check.okStill":
-    "Does the iPhone still show “Unknown”? Then the cause is something else. Please tell us:",
+    "Still “Unknown” after that? Then the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
   "identity.check.okOneBody":
     "All eight entries are stored and Apple mode is on. The other earbud has entries of its own. It could not be reached, so it was not checked. Take both out of the case and check again.",

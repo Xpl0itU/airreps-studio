@@ -773,6 +773,8 @@ describe.concurrent("a new version while Studio is open", { timeout: 3 * PATIENC
     await page.goto(`${server.base}/?demo=tb`);
     await page.clock.runFor(5000);
     await connected(page).waitFor();
+    // A deploy takes away what the page has not loaded yet. Missing parts have their own tests above.
+    await page.waitForLoadState("networkidle");
     server.release = await nextRelease(release);
     const comeBack = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
     await comeBack();

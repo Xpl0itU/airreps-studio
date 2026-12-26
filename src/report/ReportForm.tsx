@@ -16,6 +16,7 @@ import { saveDraft, startDraft, type Draft } from "./draft";
 import { IncludedData } from "./IncludedData";
 import { KnownProblemAnswer } from "./KnownProblemAnswer";
 import { findKnownProblem } from "./knownProblems";
+import { MeasurementField } from "./MeasurementField";
 import { markAnswered, rememberReport, useMyReports } from "./myReports";
 import { REPORT_LIMITS, REPORT_RETENTION_DAYS, type ReportDiagnostics, type ReportPayload } from "./schema";
 import { ScreenshotField } from "./ScreenshotField";
@@ -23,7 +24,7 @@ import { SenderQuestions } from "./SenderQuestions";
 import { SendFailed } from "./SendFailed";
 import type { SentReport } from "./SentView";
 import { reportLog } from "./sessionLog";
-import type { ReportOpenRequest } from "./store";
+import { takeMeasurement, type ReportOpenRequest } from "./store";
 import { buildReportPayload, submitReport, type ReportAttachment, type SubmitFailureReason } from "./submit";
 import { useTurnstile } from "./turnstile";
 import { useReportDiagnostics } from "./useReportDiagnostics";
@@ -57,6 +58,12 @@ export function ReportForm({
   const [writing, setWriting] = useState(() => hasContent(draft));
   const [honeypot, setHoneypot] = useState("");
   const [includeDump, setIncludeDump] = useState(false);
+  /** As it was when the form opened. What can be read there is what is sent. */
+  const [measured] = useState(() => {
+    const measurement = takeMeasurement();
+    return measurement && { measurement, blob: new Blob([measurement.text], { type: "text/plain" }) };
+  });
+  const [includeMeasured, setIncludeMeasured] = useState(true);
   const [showErrors, setShowErrors] = useState(false);
   /** Set while sending: what is happening, and how far it is when that is known. */
   const [progress, setProgress] = useState<{ step: "dump" | "upload"; percent: number } | null>(null);
@@ -112,6 +119,9 @@ export function ReportForm({
       attachments,
     });
   const files: ReportAttachment[] = image ? [{ kind: "screenshot", blob: image }] : [];
+  if (measured && includeMeasured) {
+    files.push({ kind: "measurement", blob: measured.blob, note: measured.measurement.note });
+  }
   const preview = build(files);
   if (sendDump) {
     // Read when the report is sent; listed here so the preview stays honest.
@@ -305,6 +315,16 @@ export function ReportForm({
             )}
 
             <ScreenshotField value={image} onChange={(next) => patch({ image: next })} disabled={sending} />
+
+            {measured && (
+              <MeasurementField
+                measurement={measured.measurement}
+                size={measured.blob.size}
+                included={includeMeasured}
+                disabled={sending}
+                onChange={setIncludeMeasured}
+              />
+            )}
 
             {dumpPreset && (
               <label className={cx("report-option mt-6", (fotaLock || sending) && "report-option-off")}>

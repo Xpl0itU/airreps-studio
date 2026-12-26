@@ -222,7 +222,7 @@ export const VI: Dictionary = {
   "guide.bleStepPairingMode":
     "Không có ở đó? Đặt cả hai tai nghe vào hộp sạc, để nắp mở rồi mở lại danh sách. Vẫn không thấy? Ngắt kết nối tai nghe trong cài đặt Bluetooth của thiết bị này rồi thử thêm một lần nữa.",
   "guide.bleStepChipsets":
-    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "guide.serialAlt":
     "“Kết nối tai nghe” nhanh hơn và ổn định hơn khi tai nghe đã ghép đôi với máy tính này.",
   "guide.androidPerms":
@@ -670,8 +670,10 @@ export const VI: Dictionary = {
     "Mọi thứ mà phiên bản ULTRA này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
+  "identity.check.okSteps":
+    "iPhone vẫn hiện “Không xác định”, hoặc báo đây không phải AirPods của bạn? Có thể iPhone vẫn đang dùng lần ghép đôi cũ. Chọn “Quên thiết bị này” trên iPhone, đặt cả hai tai nghe vào hộp sạc trong 10 giây rồi ghép đôi lại. Mẫu tai nghe và số sê-ri có thể mất khoảng 20 phút và thêm một lần kết nối mới hiện.",
   "identity.check.okStill":
-    "iPhone vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
+    "Sau đó vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
   "identity.check.okOneTitle": "Tai nghe đang kết nối không có vấn đề gì",
   "identity.check.okOneBody":
     "Cả tám mục đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
@@ -2364,6 +2366,7 @@ export const VI: Dictionary = {
     "Dự kiến khi bạn nhấn phát, âm thanh sẽ có ngay, kể cả khi thiết bị khác đang phát",
   "fw.benefit.nodCorrection":
     "Dự kiến bạn chỉnh lại được cử chỉ gật đầu mà iPhone không nhận ra",
+  "fw.benefit.twoDevicesLog": "Ghi lại cách hai thiết bị thay nhau dùng âm thanh để tìm lỗi",
   "fw.benefit.iosPairing": "Sửa lỗi ghép đôi và phát âm thanh trên iOS 27",
   "fw.benefit.newerIphonesTest": "Dự kiến iPhone chạy iOS 26 và 27 sẽ ghép đôi được",
   "fw.benefit.previousUltra": "Phiên bản ULTRA trước đó, nếu bạn muốn quay về",
@@ -3759,7 +3762,7 @@ export const VI: Dictionary = {
   "help.q.unknown":
     "iPhone của tôi hiện “Không xác định” hoặc thiếu tính năng Dịch trực tiếp. Vì sao?",
   "help.q.unknownA":
-    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được.",
+    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được. Trên các mẫu khác, Studio chưa thể thay đổi việc này. Chỉ riêng dòng “Không xác định” không có nghĩa là tai nghe bị hỏng.",
   "help.do.check": "Tra cứu tai nghe của tôi",
   "help.do.which": "Xác định mẫu tai nghe",
   "help.do.sound": "Mở Âm thanh",
@@ -4375,6 +4378,63 @@ export const VI: Dictionary = {
   "lab.nod.wrongSide": "Hiện không chỉnh chuyển động nào, vì bên tai nghe trả lời có góc 0°.",
   "lab.nod.ask": "Hỏi tai nghe",
   "lab.nod.off": "Tắt tất cả",
+  "lab.two.title": "Thử với hai thiết bị",
+  "lab.two.intro":
+    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
+  "lab.two.choose": "1. Chọn một lượt",
+  "lab.two.chooseHelp":
+    "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",
+  "lab.two.round1": "Lượt 1: như v1.8.0",
+  "lab.two.round1Help": "Cả hai thay đổi đều tắt.",
+  "lab.two.round2": "Lượt 2: với thay đổi A",
+  "lab.two.round2Help": "Thiết bị đang chờ nhận được âm thanh ngay khi nó báo là đang phát.",
+  "lab.two.round3": "Lượt 3: với thay đổi B",
+  "lab.two.round3Help": "Thiết bị vừa phát âm báo riêng sẽ không bị yêu cầu phát tiếp nhạc cũ.",
+  "lab.two.round4": "Lượt 4: như Test 9",
+  "lab.two.round4Help": "Cả hai thay đổi đều bật.",
+  "lab.two.steps": "2. Làm năm bước này",
+  "lab.two.step1":
+    "Phát nhạc trên máy tính. Nhấn phát trên iPhone và chờ 10 giây. Tạm dừng iPhone và chờ thêm 10 giây.",
+  "lab.two.step2": "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Làm như vậy năm lần.",
+  "lab.two.step3":
+    "Phát nhạc trên máy tính. Trên iPhone, chỉ mở ứng dụng nhạc và chờ 10 giây. Sau đó tạm dừng nhạc trên máy tính rồi phát lại.",
+  "lab.two.step4": "Phát nhạc trên iPhone. Cho máy tính phát ba âm báo hệ thống ngắn.",
+  "lab.two.step5": "Nhấn “{button}”. Nghe bên trái và bên phải, rồi nhấn nút đúng với điều bạn nghe được.",
+  "lab.two.heard": "3. Sau mỗi bước, hãy cho biết bạn nghe thấy gì",
+  "lab.two.heardHelp": "Nếu chỉ một bên có tiếng, hãy nhấn “{button}” ngay, trước khi chạm vào thứ gì khác.",
+  "lab.two.heard.good": "Mọi thứ đều ổn",
+  "lab.two.heard.noPause": "Thiết bị kia không tạm dừng",
+  "lab.two.heard.late": "Âm thanh đến muộn",
+  "lab.two.heard.silent": "Không có âm thanh",
+  "lab.two.heard.oneSide": "Chỉ một bên có tiếng",
+  "lab.two.noted": "Đã ghi lúc {time}: {what}",
+  "lab.two.says": "Tai nghe đang báo gì",
+  "lab.two.device": "Thiết bị {n}",
+  "lab.two.noDevice": "Không có",
+  "lab.two.playing": "đang phát",
+  "lab.two.paused": "tạm dừng",
+  "lab.two.stopped": "đã dừng",
+  "lab.two.unknown": "không báo có đang phát hay không",
+  "lab.two.open": "luồng âm thanh đang mở",
+  "lab.two.waits": "đang chờ âm thanh",
+  "lab.two.sound": "Đang có âm thanh",
+  "lab.two.otherEarbud": "Bên tai nghe kia theo",
+  "lab.two.changeA": "Thay đổi A",
+  "lab.two.changeB": "Thay đổi B",
+  "lab.two.apart":
+    "Hai bên tai nghe đang theo hai thiết bị khác nhau, nên một bên có thể không có tiếng. Nếu bạn chỉ nghe thấy một bên, hãy nhấn “{button}”.",
+  "lab.two.others": "Tai nghe không ở lượt {round}. Hãy nhấn “{button}”.",
+  "lab.two.sentAgain":
+    "Tai nghe đã mất cài đặt của lượt {round}. Studio đã gửi lại lúc {time}. Hãy làm lại bước bạn đang làm.",
+  "lab.two.again": "Gửi lại lượt này",
+  "lab.two.recorded": "4. Gửi kết quả",
+  "lab.two.recordedHelp":
+    "3.000 dòng gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang này. Trong đó không có tên, địa chỉ hay số sê-ri.",
+  "lab.two.count": "Số dòng: {n}. Bị mất: {lost}. Lượt: {rounds}.",
+  "lab.two.noRound": "chưa có",
+  "lab.two.save": "Lưu thành tệp",
+  "lab.two.send": "Gửi kết quả",
+  "lab.two.report": "Kết quả thử với hai thiết bị. Lượt: {rounds}.",
   "lab.tool.firmware": "Firmware",
   "lab.tool.values": "NVKEY",
   "lab.tool.packets": "Gói tin",
@@ -4622,7 +4682,7 @@ export const VI: Dictionary = {
   "reports2.known.pairFirst":
     "Mở cài đặt Bluetooth của thiết bị này và kết nối tai nghe ở đó. Tai nghe phải hiện là “Đã kết nối”.",
   "reports2.known.otherChip":
-    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ.",
+    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ. Tai nghe dùng chip BES hoặc Realtek có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "reports2.known.iphoneBrowser.title": "Trình duyệt này không kết nối được trên iPhone hoặc iPad",
   "reports2.known.iphoneBrowser.body":
     "Trên iPhone và iPad, Safari, Chrome và Firefox không dùng được Bluetooth. Việc này không liên quan đến tai nghe.",
@@ -4725,6 +4785,13 @@ export const VI: Dictionary = {
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu ảnh. Hãy giữ lại ảnh, phòng khi chúng tôi hỏi đến.",
   "reports2.sent.noDump":
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu dữ liệu khởi động.",
+  "reports2.sent.noMeasurement":
+    "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu bản ghi. Hãy lưu bản ghi thành tệp, phòng khi chúng tôi hỏi đến.",
+  "reports2.measurement.label": "Gửi kèm bản ghi của lần thử với hai thiết bị",
+  "reports2.measurement.hint":
+    "Một tệp văn bản {size}: những gì tai nghe đã gửi và những gì bạn đã ghi nhận. Số dòng: {n}. Trong đó không có tên, địa chỉ hay số sê-ri.",
+  "reports2.measurement.show": "Đọc bản ghi",
+  "reports2.measurement.aria": "Bản ghi sẽ được gửi đi",
   "reports2.mine.title": "Báo cáo của bạn",
   "reports2.mine.open": "Xem đã xử lý đến đâu",
   "reports2.mine.news": "Có tin mới",

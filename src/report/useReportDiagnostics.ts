@@ -33,11 +33,13 @@ function decodeFirmwareString(raw: Uint8Array | null): string | null {
   return out.trim() || null;
 }
 
-/** One read-only question to the other earbud, best effort. */
-function readPartnerFirmware(session: Session | null): Promise<string | null> | null {
+/** What the other earbud runs. It only reads, and is best effort. `unwanted`: nothing may be asked any more. */
+function readPartnerFirmware(session: Session | null, unwanted: () => boolean): Promise<string | null> | null {
   if (session?.chipset !== "yfy" || !session.info.peer) return null;
-  return session.race
-    .readPeerNvkey(YFY_NVKEY.FW_VERSION, session.info.peer)
+  const { race, info } = session;
+  return race
+    .currentPeer(info.peer)
+    .then((peer) => (peer && !unwanted() ? race.readPeerNvkey(YFY_NVKEY.FW_VERSION, peer) : null))
     .then(decodeFirmwareString)
     .catch(() => null);
 }
@@ -75,7 +77,7 @@ export function useReportDiagnostics(): CollectedDiagnostics {
   useEffect(() => {
     if (live.current.fotaLock) return;
     let cancelled = false;
-    void readPartnerFirmware(live.current.session)?.then((version) => {
+    void readPartnerFirmware(live.current.session, () => cancelled || live.current.fotaLock)?.then((version) => {
       if (!cancelled) setCollected(snapshot(version));
     });
     return () => {

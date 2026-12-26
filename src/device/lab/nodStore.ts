@@ -11,6 +11,7 @@ import {
   NOD_MAX,
   NOD_OFF,
   NOD_STEP,
+  NOD_TEST,
   isNodOff,
   nodCommands,
   nodDifference,
@@ -98,7 +99,7 @@ async function bring(
   const send = async (part: Partial<NodSetting>) => {
     for (const code of nodCommands(part)) {
       if (isLocked()) throw new Error("An update is being installed.");
-      report = await session.yfy.nodCommand(code);
+      report = await session.yfy.testCommand(NOD_TEST, code);
     }
   };
   try {
@@ -130,12 +131,12 @@ export const sendNodAgain = (session: YfySession, isLocked?: () => boolean): Pro
 export const turnNodOff = (session: YfySession): Promise<void> => setNod(session, NOD_OFF);
 
 export const askNod = (session: YfySession): Promise<void> =>
-  inTurn(async () => update(session, { report: await session.yfy.nodCommand(NOD_ASK), counted: true }));
+  inTurn(async () => update(session, { report: await session.yfy.testCommand(NOD_TEST, NOD_ASK), counted: true }));
 
 /** The first time the page is open: what the earbuds have. */
 export const meetNod = (session: YfySession): Promise<void> =>
   inTurn(async () => {
-    if (!stateOf(session).report) update(session, { report: await session.yfy.nodCommand(NOD_ASK) });
+    if (!stateOf(session).report) update(session, { report: await session.yfy.testCommand(NOD_TEST, NOD_ASK) });
   });
 
 /**

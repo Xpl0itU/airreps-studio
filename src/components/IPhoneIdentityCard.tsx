@@ -238,6 +238,7 @@ function Verdict({
             {!partnerChecked && (
               <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
             )}
+            <div className="mt-1.5 opacity-85">{t("identity.check.okSteps")}</div>
             <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] opacity-85">
               <span>{t("identity.check.okStill")}</span>
               {report("link")}
@@ -252,6 +253,7 @@ function Verdict({
         <div>
           <div className="font-medium">{t("identity.check.okTitle")}</div>
           <div className="mt-0.5 opacity-85">{t("identity.check.okBody")}</div>
+          <div className="mt-1.5 opacity-85">{t("identity.check.okSteps")}</div>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] opacity-85">
             <span>{t("identity.check.okStill")}</span>
             {report("link")}

@@ -97,6 +97,9 @@ function decodeAscii(bytes: Uint8Array | null): string | null {
   return s.trim() || null;
 }
 
+const readReportedVersion = async (race: RaceClient): Promise<string | null> =>
+  decodeAscii(await race.readNvkey(YFY_NVKEY_FW_VERSION, 1200).catch(() => null));
+
 /**
  * Build a read-only `RACE_STORAGE_GET_PARTITION_SHA256` (`0x0431`) request frame.
  * Payload layout: `[storageType(1), role(1), addr LE32, length LE32]`.
@@ -199,9 +202,7 @@ export async function verifyInstalledFirmware(
 
   let firmwareVersion = options.firmwareVersion;
   if (firmwareVersion === undefined && !options.modelId) {
-    firmwareVersion = decodeAscii(
-      await race.readNvkey(YFY_NVKEY_FW_VERSION, 1200).catch(() => null),
-    );
+    firmwareVersion = await readReportedVersion(race);
   }
 
   const { modelId, projectCode } = resolveModelIdForVerification({
@@ -274,18 +275,27 @@ export async function verifyInstalledFirmware(
     };
   }
 
-  const matchedEntry =
-    knownBuilds.find((entry) => {
-      const p = entry.activePartitions!;
-      return (
-        p.cm4.addr === layout.cm4.addr &&
-        p.cm4.length === layout.cm4.length &&
-        p.rofs.addr === layout.rofs.addr &&
-        p.rofs.length === layout.rofs.length &&
-        p.cm4.sha256.toLowerCase() === cm4Sha256 &&
-        p.rofs.sha256.toLowerCase() === rofsSha256
-      );
-    }) ?? null;
+  const matches = knownBuilds.filter((entry) => {
+    const p = entry.activePartitions!;
+    return (
+      p.cm4.addr === layout.cm4.addr &&
+      p.cm4.length === layout.cm4.length &&
+      p.rofs.addr === layout.rofs.addr &&
+      p.rofs.length === layout.rofs.length &&
+      p.cm4.sha256.toLowerCase() === cm4Sha256 &&
+      p.rofs.sha256.toLowerCase() === rofsSha256
+    );
+  });
+  let matchedEntry = matches[0] ?? null;
+  // A finished build can have the code and sounds of its last test build. Then the version tells.
+  if (matches.length > 1) {
+    firmwareVersion ??= await readReportedVersion(race);
+    const reported = firmwareVersion?.trim().toUpperCase();
+    matchedEntry =
+      matches.find((entry) => entry.version.split(" ")[0].toUpperCase() === reported) ??
+      matches.find((entry) => !entry.supersededBy) ??
+      matches[0];
+  }
 
   let partnerMatchesAgent: boolean | null = null;
   let partnerCm4Sha256: string | null = null;

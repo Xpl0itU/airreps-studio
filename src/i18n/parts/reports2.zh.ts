@@ -12,7 +12,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
 
   "reports2.known.useComputer": "请在电脑上用 Chrome 或 Edge 打开 Studio，或在安卓手机上用 Chrome 打开。",
   "reports2.known.pairFirst": "请打开这台设备的蓝牙设置，在那里连接耳机。状态必须显示为“已连接”。",
-  "reports2.known.otherChip": "还是不行？它们很可能是正品 AirPods，或者使用了 Studio 不支持的芯片。这在非常便宜的复刻耳机中很常见。",
+  "reports2.known.otherChip": "还是不行？它们很可能是正品 AirPods，或者使用了 Studio 不支持的芯片。这在非常便宜的复刻耳机中很常见。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
 
   "reports2.known.iphoneBrowser.title": "这个浏览器在 iPhone 或 iPad 上无法连接",
   "reports2.known.iphoneBrowser.body": "Safari、Chrome 和 Firefox 在那里无法使用蓝牙。这与你的耳机无关。",
@@ -103,6 +103,11 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
     "这个浏览器会记住这份反馈。想看处理结果，请再次打开“反馈问题”，然后选择“你的反馈”。Studio 会不时向我们的服务器查询新消息。它只发送反馈的编号和密钥。",
   "reports2.sent.noScreenshot": "反馈已送达，但服务器没有空间保存图片。请保留图片，我们可能会向你要。",
   "reports2.sent.noDump": "反馈已送达，但服务器没有空间保存启动数据。",
+  "reports2.sent.noMeasurement": "反馈已送达，但服务器没有空间保存测试记录。请把它保存为文件，我们可能会向你要。",
+  "reports2.measurement.label": "附上双设备测试的记录",
+  "reports2.measurement.hint": "一个 {size} 的文本文件：耳机发送的内容和你记下的情况。行数：{n}。其中没有名称、地址或序列号。",
+  "reports2.measurement.show": "查看记录",
+  "reports2.measurement.aria": "将要发送的记录",
 
   "reports2.mine.title": "你的反馈",
   "reports2.mine.open": "看看处理结果",

@@ -22,6 +22,7 @@ export interface SentReport {
 const DROPPED: Record<AttachmentKind, MessageKey> = {
   screenshot: "reports2.sent.noScreenshot",
   bootdump: "reports2.sent.noDump",
+  measurement: "reports2.sent.noMeasurement",
 };
 
 export function SentView({

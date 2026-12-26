@@ -226,7 +226,7 @@ export const ES: Dictionary = {
   "guide.bleStepPairingMode":
     "¿No están ahí? Pon los dos auriculares en el estuche, deja la tapa abierta y vuelve a abrir la lista. ¿Todavía nada? Desconéctalos en los ajustes de Bluetooth de este dispositivo e inténtalo una vez más.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funciona con los auriculares TigerBuilder. Los auriculares Huilian todavía no se han probado de esta forma. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android.",
+    "Bluetooth LE funciona con los auriculares TigerBuilder. Los auriculares Huilian todavía no se han probado de esta forma. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android. Los auriculares con chip BES o Realtek no funcionan con Studio. Tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
   "guide.serialAlt":
     "“Conectar auriculares” es más rápido y más fiable cuando los auriculares ya están emparejados con esta computadora.",
   "guide.androidPerms":
@@ -687,8 +687,10 @@ export const ES: Dictionary = {
     "Todo lo que necesita esta versión ULTRA está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
   "identity.check.neededBody":
     "Esta versión ULTRA necesita el modo Apple, el número de serie principal y el número de modelo. Si falta uno de ellos o es demasiado largo, el iPhone muestra “Desconocido” y puede que oculte funciones.",
+  "identity.check.okSteps":
+    "¿El iPhone sigue mostrando “Desconocido” o dice que estos no son tus AirPods? Puede que siga usando un emparejamiento antiguo. Elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone, pon los dos auriculares en el estuche durante 10 segundos y vuelve a emparejarlos. El modelo y el número de serie pueden tardar unos 20 minutos y una conexión más en aparecer.",
   "identity.check.okStill":
-    "¿El iPhone sigue mostrando “Desconocido”? Entonces la causa es otra. Cuéntanoslo:",
+    "¿Sigue saliendo “Desconocido” después de eso? Entonces la causa es otra. Cuéntanoslo:",
   "identity.check.okOneTitle": "El auricular conectado está bien",
   "identity.check.okOneBody":
     "Los ocho datos están guardados y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
@@ -2438,6 +2440,7 @@ export const ES: Dictionary = {
     "Al pulsar reproducir deberías oír el sonido al instante, aunque suene otro dispositivo",
   "fw.benefit.nodCorrection":
     "Debería permitirte corregir los gestos de asentir que tu iPhone no reconoce",
+  "fw.benefit.twoDevicesLog": "Registra cómo se turnan dos dispositivos, para encontrar un fallo",
   "fw.benefit.iosPairing": "Corrige el emparejamiento y la reproducción con iOS 27",
   "fw.benefit.newerIphonesTest": "Debería permitir que los iPhone con iOS 26 y 27 se emparejen",
   "fw.benefit.previousUltra": "La versión ULTRA anterior, por si quieres volver a ella",
@@ -3871,7 +3874,7 @@ export const ES: Dictionary = {
   "help.q.unknown":
     "Mi iPhone muestra “Desconocido”, o falta la Traducción en tiempo real. ¿Por qué?",
   "help.q.unknownA":
-    "Muchas veces, los auriculares no le dicen al iPhone qué modelo son. En los Pro 3 V7 TB y los Pro 2 V5.3 TB, Studio puede comprobarlo y, en algunos casos, repararlo.",
+    "Muchas veces, los auriculares no le dicen al iPhone qué modelo son. En los Pro 3 V7 TB y los Pro 2 V5.3 TB, Studio puede comprobarlo y, en algunos casos, repararlo. En otros modelos, Studio todavía no puede cambiarlo. Que ponga “Desconocido” no significa por sí solo que estén averiados.",
   "help.do.check": "Buscar mi modelo",
   "help.do.which": "Averiguar mi modelo",
   "help.do.sound": "Abrir Sonido",
@@ -4492,6 +4495,66 @@ export const ES: Dictionary = {
   "lab.nod.wrongSide": "Ahora no se corrige nada, porque el auricular que responde tiene un ángulo de 0°.",
   "lab.nod.ask": "Preguntar a los auriculares",
   "lab.nod.off": "Desactivar todo",
+  "lab.two.title": "Prueba con dos dispositivos",
+  "lab.two.intro":
+    "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
+  "lab.two.choose": "1. Elige una ronda",
+  "lab.two.chooseHelp":
+    "Los pasos son iguales en todas las rondas, solo cambia cómo se comportan los auriculares. Si tienes poco tiempo, haz las rondas 1 y 4.",
+  "lab.two.round1": "Ronda 1: como en la v1.8.0",
+  "lab.two.round1Help": "Los dos cambios están desactivados.",
+  "lab.two.round2": "Ronda 2: con el cambio A",
+  "lab.two.round2Help": "Un dispositivo que espera recibe el sonido en cuanto dice que está reproduciendo.",
+  "lab.two.round3": "Ronda 3: con el cambio B",
+  "lab.two.round3Help":
+    "A un dispositivo que hizo un sonido propio no se le pide que siga con su música anterior.",
+  "lab.two.round4": "Ronda 4: como en Test 9",
+  "lab.two.round4Help": "Los dos cambios están activados.",
+  "lab.two.steps": "2. Haz estos cinco pasos",
+  "lab.two.step1":
+    "Pon música en la computadora. Pulsa reproducir en el iPhone y espera 10 segundos. Pausa el iPhone y espera otros 10 segundos.",
+  "lab.two.step2":
+    "Pon música en el iPhone. Pulsa reproducir en la computadora y espera 5 segundos. Hazlo cinco veces.",
+  "lab.two.step3":
+    "Pon música en la computadora. En el iPhone, solo abre la app de música y espera 10 segundos. Luego pausa la música en la computadora y vuelve a reproducirla.",
+  "lab.two.step4": "Pon música en el iPhone. Haz que la computadora emita tres sonidos cortos del sistema.",
+  "lab.two.step5":
+    "Pulsa “{button}”. Escucha el auricular izquierdo y el derecho, y luego pulsa el botón que corresponda a lo que oyes.",
+  "lab.two.heard": "3. Después de cada paso, di qué oíste",
+  "lab.two.heardHelp": "Si solo suena un auricular, pulsa “{button}” enseguida, antes de tocar nada más.",
+  "lab.two.heard.good": "Todo bien",
+  "lab.two.heard.noPause": "El otro dispositivo no se pausó",
+  "lab.two.heard.late": "El sonido llegó tarde",
+  "lab.two.heard.silent": "No hubo sonido",
+  "lab.two.heard.oneSide": "Solo sonó un auricular",
+  "lab.two.noted": "Anotado a las {time}: {what}",
+  "lab.two.says": "Lo que dicen ahora los auriculares",
+  "lab.two.device": "Dispositivo {n}",
+  "lab.two.noDevice": "Ninguno",
+  "lab.two.playing": "reproduce",
+  "lab.two.paused": "en pausa",
+  "lab.two.stopped": "detenido",
+  "lab.two.unknown": "no dice si reproduce",
+  "lab.two.open": "canal de audio abierto",
+  "lab.two.waits": "espera el sonido",
+  "lab.two.sound": "Tiene el sonido",
+  "lab.two.otherEarbud": "El otro auricular sigue a",
+  "lab.two.changeA": "Cambio A",
+  "lab.two.changeB": "Cambio B",
+  "lab.two.apart":
+    "Los dos auriculares siguen a dispositivos distintos, así que uno puede estar en silencio. Si solo oyes uno, pulsa “{button}”.",
+  "lab.two.others": "Los auriculares no están en la ronda {round}. Pulsa “{button}”.",
+  "lab.two.sentAgain":
+    "Los auriculares habían perdido la ronda {round}. Studio la envió otra vez a las {time}. Repite el paso que estabas haciendo.",
+  "lab.two.again": "Enviar la ronda otra vez",
+  "lab.two.recorded": "4. Envía el resultado",
+  "lab.two.recordedHelp":
+    "Las últimas 3.000 líneas se guardan hasta que recargues o cierres esta página. No contienen nombres, direcciones ni números de serie.",
+  "lab.two.count": "Líneas: {n}. Perdidas: {lost}. Rondas: {rounds}.",
+  "lab.two.noRound": "ninguna todavía",
+  "lab.two.save": "Guardar como archivo",
+  "lab.two.send": "Enviar el resultado",
+  "lab.two.report": "Resultado de la prueba con dos dispositivos. Rondas: {rounds}.",
   "lab.tool.firmware": "Firmware",
   "lab.tool.values": "NVKEY",
   "lab.tool.packets": "Paquetes",
@@ -4743,7 +4806,7 @@ export const ES: Dictionary = {
   "reports2.known.pairFirst":
     "Abre los ajustes de Bluetooth de este dispositivo y conecta ahí los auriculares. Tienen que aparecer como “Conectado”.",
   "reports2.known.otherChip":
-    "¿Todavía nada? Entonces probablemente son unos AirPods de Apple, o tienen un chip con el que Studio no puede comunicarse. Eso es habitual en réplicas muy baratas.",
+    "¿Todavía nada? Entonces probablemente son unos AirPods de Apple, o tienen un chip con el que Studio no puede comunicarse. Eso es habitual en réplicas muy baratas. Los auriculares con chip BES o Realtek tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
   "reports2.known.iphoneBrowser.title":
     "En un iPhone o iPad, este navegador no puede conectarse a los auriculares",
   "reports2.known.iphoneBrowser.body":
@@ -4848,6 +4911,13 @@ export const ES: Dictionary = {
     "El informe llegó, pero el servidor no tenía espacio para la imagen. Guárdala por si te la pedimos.",
   "reports2.sent.noDump":
     "El informe llegó, pero el servidor no tenía espacio para los datos de arranque.",
+  "reports2.sent.noMeasurement":
+    "El informe llegó, pero el servidor no tenía espacio para el registro de la prueba. Guárdalo como archivo por si te lo pedimos.",
+  "reports2.measurement.label": "Incluir el registro de la prueba con dos dispositivos",
+  "reports2.measurement.hint":
+    "Un archivo de texto de {size}: lo que enviaron los auriculares y lo que anotaste. Líneas: {n}. No contiene nombres, direcciones ni números de serie.",
+  "reports2.measurement.show": "Leer el registro",
+  "reports2.measurement.aria": "El registro tal como se enviará",
   "reports2.mine.title": "Tus informes",
   "reports2.mine.open": "Ver qué pasó con ellos",
   "reports2.mine.news": "Hay novedades",

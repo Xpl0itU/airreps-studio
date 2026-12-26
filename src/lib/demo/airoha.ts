@@ -8,7 +8,6 @@ import {
   STOCK_CHIME_VOLUME_RAW,
 } from "../dspControls";
 import { COMMUNITY_FIRMWARES } from "../models";
-import { NOD_SETTING_ID } from "../nodCorrection";
 import { getPeqNvkeyMap, groupToPresetIndex, parsePeqGroups, presetIndexToGroup } from "../peq";
 import {
   AWS_PEER_TYPE,
@@ -21,7 +20,9 @@ import {
   crc8Airoha,
   fromHex,
 } from "../race";
+import { TEST_SETTING_ID } from "../testBuild";
 import { demoSoundRecords } from "./sounds";
+import { TwoDevicesDemo } from "./twoDevices";
 
 export type DemoFirmwareProfile =
   | "865.8"
@@ -32,6 +33,7 @@ export type DemoFirmwareProfile =
   | "705.59"
   | "705.59-ultra"
   | "705.59-t8"
+  | "705.59-t10"
   | "505.190";
 
 /**
@@ -145,6 +147,10 @@ export class DemoTransport implements ByteTransport {
   readonly nod = { upright: 0, right: 0, left: 0, side: 1 };
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
+  /** Two devices taking turns, as ULTRA v1.8T10 for S705 reports it. */
+  readonly twoDevices = new TwoDevicesDemo((payload) =>
+    this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, payload, RACE_TYPE_RESPONSE)),
+  );
   /**
    * Test hook for RACE 0x0431 behavior:
    * - `"ok"`: normal SHA-256 responses
@@ -277,7 +283,9 @@ export class DemoTransport implements ByteTransport {
                 ? "V310.1.705.59.ULTRA"
                 : profile === "705.59-t8"
                   ? "V310.1.705.59.ULTRA.v1.8T8"
-                  : "V310.1.865.10";
+                  : profile === "705.59-t10"
+                    ? "V310.1.705.59.ULTRA.v1.8T10"
+                    : "V310.1.865.10";
     this.nvkeys.set(0xfc06, enc.encode(fwTag));
     const defaultName = isS705 || isS505 ? "AirPods Pro" : "AirPods Pro 3";
     this.nvkeys.set(0xf203, enc.encode(defaultName));
@@ -300,6 +308,7 @@ export class DemoTransport implements ByteTransport {
       "705.59": "s705-705.59-official",
       "705.59-ultra": "s705-705.59-ultra",
       "705.59-t8": "s705-705.59-ultra-v180t8-tester",
+      "705.59-t10": "s705-705.59-ultra-v180t10-tester",
     };
     const entryId = catalogIdByProfile[profile];
     if (entryId) {
@@ -382,9 +391,12 @@ export class DemoTransport implements ByteTransport {
       } else if (sub === 0x0f && payload.length >= 6) {
         const id = payload[1];
         const val = payload[4];
-        const nod = this.profile === "705.59-t8" && id === NOD_SETTING_ID && this.nodCommand(val);
+        const isTest =
+          id === TEST_SETTING_ID &&
+          ((this.profile === "705.59-t8" && this.nodCommand(val)) ||
+            (this.profile === "705.59-t10" && this.twoDevices.command(val)));
         // Simulate unpatched 865.10 ignoring popup flag writes!
-        const ignored = nod || (this.profile === "865.10" && id === 3);
+        const ignored = isTest || (this.profile === "865.10" && id === 3);
         if (!ignored && id > 0 && id < this.settings.length) {
           if (id === 10) {
             this.playPreset(val & 0x0f);
@@ -833,6 +845,7 @@ export class DemoTransport implements ByteTransport {
   async close(): Promise<void> {
     if (!this._connected) return;
     this._connected = false;
+    this.twoDevices.stop();
     for (const cb of this.discListeners) cb();
   }
 }

@@ -207,7 +207,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bleStepName": "找到你耳机的蓝牙名称。列表打开时会一直搜索，请等几秒钟。",
   "guide.bleStepPairingMode": "没有出现？把两只耳机放入充电盒，保持盒盖打开，然后重新打开列表。还是没有？请在这台设备的蓝牙设置中断开耳机，再试一次。",
   "guide.bleStepChipsets":
-    "低功耗蓝牙适用于悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。",
+    "低功耗蓝牙适用于悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机完全无法使用 Studio。它们有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更可靠。",
   "guide.androidPerms": "开启蓝牙和定位。安卓询问时，允许浏览器查找附近的设备。",
   "guide.androidBuds": "将两只耳机从充电盒中取出，并关闭这部手机上的 FlyCC、StarFun 和 BullSuper。",
@@ -609,7 +609,9 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.okGapsBody": "这个 ULTRA 版本需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
   "identity.check.neededBody":
     "这个 ULTRA 版本需要 Apple 模式、主序列号和型号代码。只要其中一项缺少或太长，iPhone 就会显示“未知”，并可能隐藏功能。",
-  "identity.check.okStill": "iPhone 仍然显示“未知”？那么原因在别处。请告诉我们：",
+  "identity.check.okSteps":
+    "iPhone 仍然显示“未知”，或提示这不是你的 AirPods？它可能还在使用旧的配对。请在 iPhone 上选择“忽略此设备”，将两只耳机放入充电盒 10 秒，然后重新配对。型号和序列号可能要等大约 20 分钟，并再连接一次才会出现。",
+  "identity.check.okStill": "这样做之后仍然显示“未知”？那么原因在别处。请告诉我们：",
   "identity.check.okOneTitle": "已连接的耳机一切正常",
   "identity.check.okOneBody":
     "全部八项都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",

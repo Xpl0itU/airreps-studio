@@ -31,6 +31,24 @@ export interface ReportUiState {
   nonce: number;
 }
 
+/** What a test recorded, as text. It goes along with a report as a file, and its owner sees it first. */
+export interface RecordedMeasurement {
+  text: string;
+  /** Lines the earbuds sent. */
+  lines: number;
+  /** For the maintainers, next to the file. */
+  note: string;
+}
+
+let recorded: () => RecordedMeasurement | null = () => null;
+
+/** For the page of a test. The form asks each time it opens. */
+export function offerMeasurement(take: () => RecordedMeasurement | null): void {
+  recorded = take;
+}
+
+export const takeMeasurement = (): RecordedMeasurement | null => recorded();
+
 let state: ReportUiState = { open: false, view: "form", request: null, nonce: 0 };
 const listeners = new Set<() => void>();
 

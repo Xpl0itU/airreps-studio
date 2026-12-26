@@ -295,7 +295,7 @@ export const HELP_EN = {
     "It can be dirt, a setting or a defect. Studio helps you find out which one it is.",
   "help.q.unknown": "My iPhone shows “Unknown”, or Live Translation is missing. Why?",
   "help.q.unknownA":
-    "Often the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it.",
+    "Often the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it. On other models Studio can’t change it yet. “Unknown” alone doesn’t mean that they are broken.",
 
   "help.do.check": "Look up my earbuds",
   "help.do.which": "Find my model",
