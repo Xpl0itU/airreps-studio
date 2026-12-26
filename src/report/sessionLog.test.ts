@@ -36,6 +36,18 @@ describe("SessionLog ring buffer", () => {
     expect(log.snapshot().at(-1)?.kind).toBe("error");
   });
 
+  it("keeps one line when a stalled connection takes many files with it at once", () => {
+    const log = new SessionLog(50, 30);
+    const text = "Could not load a part of Studio: no answer in 20 s";
+    for (let i = 0; i < 11; i++) log.error("part.load", text, 1000 + i);
+    log.event("offline.copy", "not saved", 1011);
+    log.error("part.load", text, 1012);
+    log.error("part.load", "something else", 1013);
+    log.error("part.load", text, 40_000);
+    expect(log.errorsSnapshot().map((e) => e.ts)).toEqual([1000, 1013, 40_000]);
+    expect(log.snapshot().map((e) => e.ts)).toEqual([1000, 1011, 1013, 40_000]);
+  });
+
   it("snapshots are copies", () => {
     const log = new SessionLog();
     log.event("a");

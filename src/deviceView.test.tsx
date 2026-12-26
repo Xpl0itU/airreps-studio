@@ -141,6 +141,28 @@ describe("Huilian model resolution", () => {
     ).toBeNull();
   });
 
+  it("names H2S Ultra. (277, type 03) for display only, and offers it nothing made for the SL6801", () => {
+    const seen = { productModel: "H2S Ultra.", productType: "03", chipModel: "277" };
+    expect(resolveHuilianModel(seen)?.id).toBe("pro2-v54-huilian");
+    expect(resolveHuilianModel({ ...seen, productType: "04" })).toBeNull();
+    expect(resolveHuilianModel({ ...seen, chipModel: "SL6801" })).toBeNull();
+    for (const entry of huilianCatalog) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "huilian",
+          connectedProject: null,
+          connectedHrDeviceType: null,
+          connectedHuilianProductMode: "H2S Ultra.",
+          entryChipset: "huilian",
+          entryProject: undefined,
+          entryHrDeviceType: undefined,
+          entryHuilianProductMode: entry.huilianProductMode,
+        }),
+        entry.id,
+      ).toBe(false);
+    }
+  });
+
   it("names H3slimC (247B, type 03) for display only, and still offers it no firmware", () => {
     const seen = { productModel: "H3slimC", productType: "03", chipModel: "247B" };
     expect(resolveHuilianModel(seen)?.id).toBe("pro3-v7-huilian");

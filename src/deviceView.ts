@@ -169,6 +169,11 @@ export function resolveHuilianModel(
   if (normalizedMode === "h2sturbo" && (!info.productType || info.productType === "03")) {
     return byId("pro2-v54-huilian");
   }
+  // AR-6QMKPC: chip 277, spelled with a dot at the end. The catalog's "H2S Ultra" is an SL6801,
+  // so the dot stays part of the name: nothing made for that one is offered here.
+  if (normalizedMode === "h2sultra." && info.productType === "03" && c === "277") {
+    return byId("pro2-v54-huilian");
+  }
   // AR-YFKQFN: the owner names a Pro 3 V6. Two more reports carry the same 247B / type 03 pair.
   if (normalizedMode === "h3slimc" && info.productType === "03" && c === "247b") {
     return byId("pro3-v7-huilian");
