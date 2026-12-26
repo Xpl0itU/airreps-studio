@@ -249,6 +249,62 @@ def vma_bytes(cfg, obj: Path, symbol: str, addr: int, span: int, tag: str) -> by
     return data
 
 
+def linked_bytes(cfg, obj: Path, symbol: str, addr: int, tag: str) -> bytes:
+    """Task GH: link obj with .text.<symbol> placed at the real
+    VMA, binding ext_<addr> undefined symbols to their addresses
+    and a func_<own addr> undefined symbol (a recursive self-call
+    render) to the entry. section_bytes extraction applies NO
+    relocations, so a candidate carrying any of these references
+    keeps the assembler's placeholders — an ext_ call becomes a
+    branch to its own address and the candidate never returns
+    (the GH conviction, RESULTS-GH §1; the same defect FW fixed
+    inside the formed chain as VMA_LINK). Any other undefined
+    symbol is a tooling error, never a silent verdict."""
+    r = subprocess.run([cfg["nm"], "-u", str(obj)],
+                       capture_output=True, text=True)
+    assigns = []
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        sym = parts[-1]
+        m = re.fullmatch(r"ext_([0-9a-f]{8})", sym)
+        if m:
+            assigns.append(f"{sym} = 0x{m.group(1)};")
+        elif sym == f"func_{addr:08x}":
+            assigns.append(f"{sym} = 0x{addr:x};")
+        else:
+            raise RuntimeError(
+                f"undefined symbol {sym} is not an ext_<addr> "
+                f"binding or the record's own func_ self-call")
+    script = BUILD / f"{tag}_lnk.ld"
+    script.write_text("\n".join(assigns) + "\nSECTIONS {\n"
+                      f"  .text.{symbol} {addr:#x} : "
+                      f"{{ *(.text.{symbol}) }}\n"
+                      "  /DISCARD/ : { *(.ARM.attributes) "
+                      "*(.comment) *(.note*) }\n}\n")
+    elf = BUILD / f"{tag}_lnk.elf"
+    run([cfg["ld"], "-T", str(script), "-o", str(elf), str(obj)])
+    out = BUILD / f"{tag}_lnk.bin"
+    run([cfg["objcopy"], "-O", "binary",
+         f"--only-section=.text.{symbol}", str(elf), str(out)])
+    data = out.read_bytes()
+    if not data:
+        raise RuntimeError(
+            f"section .text.{symbol} empty after linked build")
+    _check_vma_orphans(cfg, elf, symbol, addr, data)
+    return data
+
+
+def undefined_symbols(cfg, obj: Path):
+    """nm -u symbol names of an object (the relocation surface
+    section_bytes cannot resolve)."""
+    r = subprocess.run([cfg["nm"], "-u", str(obj)],
+                       capture_output=True, text=True)
+    return [ln.split()[-1] for ln in r.stdout.splitlines()
+            if ln.split()]
+
+
 def classify(orig: bytes, cand: bytes) -> str:
     if orig == cand:
         return "identical"
