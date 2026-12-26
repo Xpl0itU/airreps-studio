@@ -670,8 +670,10 @@ export const VI: Dictionary = {
     "Mọi thứ mà phiên bản ULTRA này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
+  "identity.check.okSteps":
+    "iPhone vẫn hiện “Không xác định”, hoặc báo đây không phải AirPods của bạn? Có thể iPhone vẫn đang dùng lần ghép đôi cũ. Chọn “Quên thiết bị này” trên iPhone, đặt cả hai tai nghe vào hộp sạc trong 10 giây rồi ghép đôi lại. Mẫu tai nghe và số sê-ri có thể mất khoảng 20 phút và thêm một lần kết nối mới hiện.",
   "identity.check.okStill":
-    "iPhone vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
+    "Sau đó vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
   "identity.check.okOneTitle": "Tai nghe đang kết nối không có vấn đề gì",
   "identity.check.okOneBody":
     "Cả tám mục đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
@@ -3759,7 +3761,7 @@ export const VI: Dictionary = {
   "help.q.unknown":
     "iPhone của tôi hiện “Không xác định” hoặc thiếu tính năng Dịch trực tiếp. Vì sao?",
   "help.q.unknownA":
-    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được.",
+    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được. Trên các mẫu khác, Studio chưa thể thay đổi việc này. Chỉ riêng dòng “Không xác định” không có nghĩa là tai nghe bị hỏng.",
   "help.do.check": "Tra cứu tai nghe của tôi",
   "help.do.which": "Xác định mẫu tai nghe",
   "help.do.sound": "Mở Âm thanh",

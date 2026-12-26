@@ -86,6 +86,8 @@ class MockRaceTransport implements ByteTransport {
   chipName = "AB1571AM";
   agentChannel: "left" | "right" = "left";
   peerConnected = true;
+  /** Changes when the two earbuds find each other again. */
+  peerId = 0x06;
   customHandler?: (frame: RaceFrame, emit: (raw: Uint8Array) => void) => boolean;
 
   constructor() {
@@ -161,7 +163,7 @@ class MockRaceTransport implements ByteTransport {
         buildRaceFrame(
           cmd,
           this.peerConnected
-            ? new Uint8Array([AWS_PEER_TYPE, 0x06])
+            ? new Uint8Array([AWS_PEER_TYPE, this.peerId])
             : new Uint8Array(0),
           RACE_TYPE_RESPONSE,
         ),
@@ -172,6 +174,10 @@ class MockRaceTransport implements ByteTransport {
     if (cmd === RACE_CMD.RELAY_PASS_TO_DST && payload.length >= 8) {
       const dstType = payload[0];
       const dstId = payload[1];
+      if (dstId !== this.peerId) {
+        this.emit(buildRaceFrame(cmd, new Uint8Array([0xff]), RACE_TYPE_RESPONSE));
+        return;
+      }
       const innerCmd = payload[6] | (payload[7] << 8);
       const innerPayload = payload.slice(8);
       let result: Uint8Array = new Uint8Array([0x00]);
@@ -519,6 +525,21 @@ describe("865.10 NVDM-verified prompt volume, latency and ANC gain guards", () =
     const single = await setChimeVolume(race, null, 2);
     expect(single.level).toBe(2);
     expect(single.partnerSynced).toBe(false);
+    await race.close();
+  });
+
+  it("reaches the other earbud after its address has changed", async () => {
+    const transport = new MockRaceTransport();
+    const race = new RaceClient(transport);
+    transport.peerId = 0x09;
+    await expect(race.readPeerNvkey(NVKEY_CHIME_VOLUME, PEER)).rejects.toThrow("Partner relay rejected");
+    const gain = await setAncRuntimeGain(race, PEER, { ancGainDb: 1, passthruGainDb: 0, persist: true });
+    expect(gain.partnerSynced).toBe(true);
+    expect((await setChimeVolume(race, PEER, 3)).partnerSynced).toBe(true);
+    expect((await writeA2dpLatency(race, PEER, { gameMs: 80 })).partnerSynced).toBe(true);
+    for (const key of [NVKEY_ANC_STATUS, NVKEY_CHIME_VOLUME, NVKEY_A2DP_LATENCY]) {
+      expect(transport.partnerNvkeys.get(key)).toEqual(transport.agentNvkeys.get(key));
+    }
     await race.close();
   });
 

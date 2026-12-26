@@ -687,8 +687,10 @@ export const ES: Dictionary = {
     "Todo lo que necesita esta versión ULTRA está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
   "identity.check.neededBody":
     "Esta versión ULTRA necesita el modo Apple, el número de serie principal y el número de modelo. Si falta uno de ellos o es demasiado largo, el iPhone muestra “Desconocido” y puede que oculte funciones.",
+  "identity.check.okSteps":
+    "¿El iPhone sigue mostrando “Desconocido” o dice que estos no son tus AirPods? Puede que siga usando un emparejamiento antiguo. Elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone, pon los dos auriculares en el estuche durante 10 segundos y vuelve a emparejarlos. El modelo y el número de serie pueden tardar unos 20 minutos y una conexión más en aparecer.",
   "identity.check.okStill":
-    "¿El iPhone sigue mostrando “Desconocido”? Entonces la causa es otra. Cuéntanoslo:",
+    "¿Sigue saliendo “Desconocido” después de eso? Entonces la causa es otra. Cuéntanoslo:",
   "identity.check.okOneTitle": "El auricular conectado está bien",
   "identity.check.okOneBody":
     "Los ocho datos están guardados y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
@@ -3871,7 +3873,7 @@ export const ES: Dictionary = {
   "help.q.unknown":
     "Mi iPhone muestra “Desconocido”, o falta la Traducción en tiempo real. ¿Por qué?",
   "help.q.unknownA":
-    "Muchas veces, los auriculares no le dicen al iPhone qué modelo son. En los Pro 3 V7 TB y los Pro 2 V5.3 TB, Studio puede comprobarlo y, en algunos casos, repararlo.",
+    "Muchas veces, los auriculares no le dicen al iPhone qué modelo son. En los Pro 3 V7 TB y los Pro 2 V5.3 TB, Studio puede comprobarlo y, en algunos casos, repararlo. En otros modelos, Studio todavía no puede cambiarlo. Que ponga “Desconocido” no significa por sí solo que estén averiados.",
   "help.do.check": "Buscar mi modelo",
   "help.do.which": "Averiguar mi modelo",
   "help.do.sound": "Abrir Sonido",

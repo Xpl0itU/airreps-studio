@@ -33,11 +33,13 @@ function decodeFirmwareString(raw: Uint8Array | null): string | null {
   return out.trim() || null;
 }
 
-/** One read-only question to the other earbud, best effort. */
+/** What the other earbud runs. It only reads, and is best effort. */
 function readPartnerFirmware(session: Session | null): Promise<string | null> | null {
   if (session?.chipset !== "yfy" || !session.info.peer) return null;
-  return session.race
-    .readPeerNvkey(YFY_NVKEY.FW_VERSION, session.info.peer)
+  const { race, info } = session;
+  return race
+    .currentPeer(info.peer)
+    .then((peer) => peer && race.readPeerNvkey(YFY_NVKEY.FW_VERSION, peer))
     .then(decodeFirmwareString)
     .catch(() => null);
 }

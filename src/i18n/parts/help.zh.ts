@@ -256,7 +256,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
   "help.q.sideA": "可能是有脏东西、设置问题或故障。Studio 会帮你找出原因。",
   "help.q.unknown": "iPhone 显示“未知”，或者没有实时翻译，为什么？",
   "help.q.unknownA":
-    "往往是因为耳机没有告诉 iPhone 自己是哪一款。对于 Pro 3 V7 TB 和 Pro 2 V5.3 TB，Studio 可以检查这一点，有时还能修复。",
+    "往往是因为耳机没有告诉 iPhone 自己是哪一款。对于 Pro 3 V7 TB 和 Pro 2 V5.3 TB，Studio 可以检查这一点，有时还能修复。其他型号目前还不能在 Studio 中更改。只显示“未知”并不代表耳机坏了。",
 
   "help.do.check": "查询我的耳机",
   "help.do.which": "找出我的型号",

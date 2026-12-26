@@ -160,13 +160,13 @@ async function readExistingForWrite(
 
 async function writeNvkeyDualAndVerify(
   race: RaceClient,
-  peerHint: PeerDestination | null,
+  knownPeer: PeerDestination | null,
   nvkey: number,
   payload: Uint8Array,
 ): Promise<{ raw: Uint8Array; partnerSynced: boolean }> {
-  // A null peer from the handshake is often a transient probe miss; ask again so the partner bud
-  // is not left on the old value (each bud plays prompts from its own NVDM copy).
-  const peer = peerHint ?? (await race.getPeerDestination(1500).catch(() => null));
+  // The one from the handshake may be missing or outdated. Asked before the first write, so that
+  // the partner bud is not left on the old value (each bud plays prompts from its own NVDM copy).
+  const peer = await race.currentPeer(knownPeer);
   const ok = await race.writeNvkey(nvkey, payload);
   if (!ok) {
     throw new Error(`Agent rejected NVKEY 0x${nvkey.toString(16).toUpperCase()} write.`);

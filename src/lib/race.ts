@@ -803,6 +803,15 @@ export class RaceClient {
     }
   }
 
+  /**
+   * Where the other earbud is right now. Its address changes during a session, and the old one is
+   * then refused: a Max on 31.6.25.13 went from 7 to 9 to 8 within a quarter of an hour. `known`
+   * only counts when the earbuds don't name one.
+   */
+  async currentPeer(known: PeerDestination | null): Promise<PeerDestination | null> {
+    return (await this.getPeerDestination(1500)) ?? known;
+  }
+
   async readPeerNvkey(
     nvkey: number,
     peer: PeerDestination,

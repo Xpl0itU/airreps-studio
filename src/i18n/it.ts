@@ -682,8 +682,10 @@ export const IT: Dictionary = {
     "Tutto ciò che serve a questa versione ULTRA è memorizzato e la modalità Apple è attiva. Se un altro dato manca o è troppo lungo, gli auricolari inviano al suo posto un valore standard.",
   "identity.check.neededBody":
     "A questa versione ULTRA servono la modalità Apple, il numero di serie principale e il numero di modello. Quando uno di questi dati manca o è troppo lungo, l’iPhone mostra “Sconosciuto” e potrebbe nascondere alcune funzioni.",
+  "identity.check.okSteps":
+    "L’iPhone mostra ancora “Sconosciuto”, oppure dice che questi non sono i tuoi AirPods? Forse usa ancora un vecchio abbinamento. Scegli “Dissocia questo dispositivo” sull’iPhone, metti entrambi gli auricolari nella custodia per 10 secondi e abbinali di nuovo. Il modello e il numero di serie possono metterci circa 20 minuti e un’altra connessione a comparire.",
   "identity.check.okStill":
-    "L’iPhone mostra ancora “Sconosciuto”? Allora la causa è un’altra. Faccelo sapere:",
+    "Dopo questi passaggi compare ancora “Sconosciuto”? Allora la causa è un’altra. Faccelo sapere:",
   "identity.check.okOneTitle": "L’auricolare connesso è a posto",
   "identity.check.okOneBody":
     "Tutti e otto i dati sono memorizzati e la modalità Apple è attiva. L’altro auricolare ha dati propri. Studio non è riuscito a raggiungerlo, quindi non è stato controllato. Togli entrambi dalla custodia e controlla di nuovo.",
@@ -3872,7 +3874,7 @@ export const IT: Dictionary = {
     "Può trattarsi di sporco, di un’impostazione o di un difetto. Studio ti aiuta a scoprire quale dei tre.",
   "help.q.unknown": "L’iPhone mostra “Sconosciuto”, o manca la Traduzione in tempo reale. Perché?",
   "help.q.unknownA":
-    "Spesso gli auricolari non comunicano all’iPhone che modello sono. Su Pro 3 V7 TB e Pro 2 V5.3 TB Studio può controllarlo e, in alcuni casi, risolvere il problema.",
+    "Spesso gli auricolari non comunicano all’iPhone che modello sono. Su Pro 3 V7 TB e Pro 2 V5.3 TB Studio può controllarlo e, in alcuni casi, risolvere il problema. Sugli altri modelli Studio non può ancora cambiarlo. La scritta “Sconosciuto” da sola non significa che siano guasti.",
   "help.do.check": "Cerca il mio modello",
   "help.do.which": "Scopri che modello ho",
   "help.do.sound": "Apri Suono",

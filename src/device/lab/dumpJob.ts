@@ -151,7 +151,7 @@ export async function runDump(
       });
       const bytes = await dumpFlashRegion(session.race, preset.startAddr, preset.length, {
         signal: ctrl.signal,
-        peer: step.peer ?? undefined,
+        peer: (step.peer && (await session.race.currentPeer(step.peer))) ?? undefined,
         targetLabel: target === "single" ? undefined : `${target} chip`,
         onProgress: (progress) => show({ phase: "running", preset, target, progress }),
       });

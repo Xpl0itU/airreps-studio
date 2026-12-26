@@ -430,6 +430,15 @@ describe("Firmware dumper: a dump outlives the page it was started on", () => {
     expect(currentDump().state.phase).toBe("idle");
   });
 
+  it("reads the other side at its present address, not the one from the start", async () => {
+    const session = demoPair();
+    const now = { type: 5, id: 9 };
+    vi.spyOn(session.race, "getPeerDestination").mockResolvedValue(now);
+    const asked = vi.spyOn(session.race, "relayRaceFrame").mockRejectedValue(new Error("stop here"));
+    await runDump(session, preset, [{ target: "left", peer: { type: 5, id: 7 } }], () => {});
+    expect(asked.mock.calls[0][1]).toEqual(now);
+  });
+
   it("keeps what was read when the owner stops it, and never saves half a file by itself", async () => {
     const session = demoPair();
     const save = vi.fn();
