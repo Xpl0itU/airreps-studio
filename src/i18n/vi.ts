@@ -716,7 +716,7 @@ export const VI: Dictionary = {
   "lab.dumpCustomStart": "Địa chỉ bắt đầu (hex)",
   "lab.dumpCustomLength": "Độ dài tính bằng byte (hex)",
   "lab.dumpCustomSummary": "{start} đến {end} · {size} · {pages} trang",
-  "lab.dumpSavePartial": "Lưu phần đã đọc ({size})",
+  "lab.dumpSavePartial": "Lưu {size} đã đọc",
   "lab.dumpPartialHint":
     "Studio đã dừng sau trang {read}/{total}. Bạn vẫn có thể lưu phần đã đọc thành tệp.",
   "lab.dumpBtn": "Lưu {size} thành tệp",
@@ -1525,7 +1525,7 @@ export const VI: Dictionary = {
   "controls2.find.microphone":
     "mic đàm dam thoại gọi điện dien chất lượng tiếng vang vọng giọng nói khuếch đại dai ngưỡng ồn",
   "sound.presets": "Chất âm có sẵn",
-  "sound.allSounds": "Tất cả chất âm",
+  "sound.allSounds": "Tất cả chất âm",
   "sound.preset.original": "Âm gốc",
   "sound.presetDesc.original": "Chất âm ban đầu, giữ nguyên",
   "sound.preset.flat": "Phẳng",
@@ -3913,7 +3913,7 @@ export const VI: Dictionary = {
   "check.f.swapped": "Trái và phải bị đảo ngược",
   "check.f.swappedBody":
     "Tìm chữ L và R nhỏ trên thân tai nghe. Nếu mỗi bên đã ở đúng tai, hãy ghép đôi lại để điện thoại biết đâu là bên trái, đâu là bên phải.",
-  "check.f.fit": "Do cách đeo, không phải do lỗi",
+  "check.f.fit": "Do cách đeo, không phải do lỗi",
   "check.f.fitBody":
     "Tiếng nhỏ không chuyển theo khi bạn đổi hai bên tai nghe cho nhau. Thử cỡ đầu tai nghe silicone khác ở bên đó và làm sạch đầu tai nghe.",
   "check.f.fitNoTips":
@@ -4075,9 +4075,9 @@ export const VI: Dictionary = {
   "lab.dump.full": "Toàn bộ bộ nhớ {size}",
   "lab.dump.fullDesc": "Bản sao đầy đủ của firmware.",
   "lab.dump.custom": "Tự chọn dải địa chỉ",
-  "lab.dump.customDesc": "Dải bất kỳ theo bước 256 byte, tối đa 16 MB.",
-  "lab.dump.regionSec": "{start} · {size} · khoảng {n} giây",
-  "lab.dump.regionMin": "{start} · {size} · khoảng {n} phút",
+  "lab.dump.customDesc": "Dải bất kỳ theo bước 256 byte, tối đa 16 MB.",
+  "lab.dump.regionSec": "{start} · {size} · khoảng {n} giây",
+  "lab.dump.regionMin": "{start} · {size} · khoảng {n} phút",
   "lab.dump.earlierPair":
     "Phần này được đọc trong một lần kết nối trước đó, từ tai nghe có phiên bản {version}.",
   "lab.dumpBtnPlain": "Lưu thành tệp",
