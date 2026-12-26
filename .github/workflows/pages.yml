@@ -39,7 +39,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm run test:e2e
       - name: Keep the scripts of the last 30 days
         if: github.ref == 'refs/heads/main'
         run: node scripts/keep-assets.mjs ${{ inputs.start_over && '--start-over' || '' }}
@@ -50,10 +49,32 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  # Takes 25 minutes in one piece. Each part gets its own files, so a new test is never left out.
+  browser:
+    name: Browser tests (${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e -- --shard=${{ matrix.part }}/4
+
   # Gets the finished files and nothing else.
   deploy:
     name: Deploy
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
