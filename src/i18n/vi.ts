@@ -2147,9 +2147,9 @@ export const VI: Dictionary = {
   "s52.agree.noBegun":
     "Bạn không cần tiếp tục, và cũng không cần giải thích. Chỉ cần rời trang này. Âm báo đã bị xóa sẽ không có lại cho đến khi bạn quay lại.",
   "s52.agree.tried":
-    "Một người dùng đã làm việc này trên tai nghe thực tế, từ phiên bản .128, giống tai nghe của bạn. Kết quả là thành công. Một cặp tai nghe chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29.",
+    "Việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128, giống tai nghe của bạn. Hai cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29.",
   "s52.agree.first":
-    "Tai nghe của bạn chạy phiên bản .29, và chưa ai bắt đầu từ .29. Bạn sẽ là người đầu tiên. Một người dùng đã làm việc này trên tai nghe thực tế, nhưng từ phiên bản .128.",
+    "Tai nghe của bạn chạy phiên bản .29, và chưa ai bắt đầu từ .29. Bạn sẽ là người đầu tiên. Việc này đã thành công trên hai cặp tai nghe thực tế, nhưng từ phiên bản .128.",
   "s52.agree.worst":
     "Trong trường hợp xấu nhất, một bên tai nghe không khởi động được nữa. Chúng tôi không sửa được, và cũng không biết ai sửa được.",
   "s52.agree.erases":
@@ -2162,7 +2162,7 @@ export const VI: Dictionary = {
   "s52.agree.time":
     "Mất khoảng 20 đến 30 phút. Hãy để trang này mở, cả hai tai nghe ở ngoài hộp sạc và gần thiết bị này.",
   "s52.agree.tick.tried":
-    "Tôi hiểu rằng cho đến nay mới có một người làm việc này và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
+    "Tôi hiểu rằng cho đến nay việc này mới được làm trên hai cặp tai nghe và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
   "s52.agree.tick.first":
     "Tôi hiểu rằng chưa ai làm việc này từ phiên bản .29 và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
   "s52.agree.tick.chimes":
@@ -2194,9 +2194,9 @@ export const VI: Dictionary = {
   "s52.chimes.alone":
     "Bước này ghi âm báo gốc của nhà sản xuất vào cả hai tai nghe và so sánh từng phần. Mất 5 đến 10 phút, không động đến firmware hay cài đặt.",
   "s52.chimes.warn":
-    "Cho đến nay có một người dùng đã làm việc này trên tai nghe thực tế. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
+    "Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
   "s52.chimes.warnLost":
-    "Một người dùng đã làm việc này trên tai nghe thực tế, ngay sau khi cài bản thử nghiệm. Chưa ai làm với tai nghe mất âm báo theo cách khác. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
+    "Việc này đã thành công trên hai cặp tai nghe thực tế, ngay sau khi cài bản thử nghiệm. Chưa ai làm với tai nghe mất âm báo theo cách khác. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
   "s52.chimes.orInstall": "Hoặc cài bản thử nghiệm ngay bây giờ",
   "s52.chimes.orInstallWhy":
     "Dù sao việc cài đặt cũng sẽ xóa âm báo lần nữa. Bạn khôi phục âm báo ngay sau đó.",
@@ -2237,7 +2237,7 @@ export const VI: Dictionary = {
   "s52.iphone.no": "Không, vẫn chưa được",
   "s52.iphone.skipped": "Tôi không có iPhone chạy iOS 27",
   "s52.report.body":
-    "Hãy gửi kết quả cho chúng tôi, kể cả khi mọi thứ đều hoạt động. Cho đến nay mới có một người làm việc này, nên mỗi câu trả lời đều giúp người tiếp theo.",
+    "Hãy gửi kết quả cho chúng tôi, kể cả khi mọi thứ đều hoạt động. Cho đến nay việc này mới được làm trên hai cặp tai nghe, nên mỗi câu trả lời đều giúp người tiếp theo.",
   "s52.report.what":
     "Ngoài những gì mọi báo cáo từ Studio đều có, phần này thêm các phiên bản, cách bố trí bộ nhớ, câu trả lời của bạn và thời gian của từng bước. Không có số sê-ri và địa chỉ.",
   "s52.report.sent": "Cảm ơn bạn. Chúng tôi đã nhận được báo cáo. Mã báo cáo là {id}.",
@@ -2274,7 +2274,7 @@ export const VI: Dictionary = {
     "Các bản cập nhật của nhà sản xuất xóa âm báo của tai nghe này, nên Studio không cài bản nào.",
   "s52.offer.title": "Dành cho iPhone chạy iOS 27",
   "s52.offer.body":
-    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay có một người dùng đã làm, từ phiên bản .128. Chưa ai bắt đầu từ .29.",
+    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128. Chưa ai bắt đầu từ .29.",
   "s52.offer.open": "Xem các bước",
   "s52.offer.instead": "Với iPhone chạy iOS 27, có một bản thử nghiệm trong “{list}”.",
   "s52.wait.title": "Tai nghe của bạn còn bước chưa làm xong",

@@ -354,7 +354,7 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   const { setFotaLock, expectRestart } = useSession();
   const [ticked, setTicked] = useState<string[]>([]);
   if (!pair || !verdict) return <Connect text={t("s52.connect.again")} />;
-  // The one owner who has done it started from the version the test version is made of.
+  // The pairs that have done it started from the version the test version is made of.
   const first = flow.inspection!.earbuds.some((e) => e.header.version !== TEST_VERSION);
   const points: MessageKey[] = [
     ...(first ? [] : (["s52.agree.tried"] as const)),

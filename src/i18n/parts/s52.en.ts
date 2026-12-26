@@ -112,9 +112,9 @@ export const S52_EN = {
   "s52.agree.noBegun":
     "You don’t have to go on, and you don’t have to explain it. Just leave this page. The chimes that are erased stay away until you come back.",
   "s52.agree.tried":
-    "One owner has done this on a real pair, from version .128, the one your earbuds have. It worked. One pair is no proof that it works on yours. Nobody has started from .29 yet.",
+    "This has worked on two real pairs, from version .128, the one your earbuds have. Two pairs are no proof that it works on yours. Nobody has started from .29 yet.",
   "s52.agree.first":
-    "Your earbuds have version .29, and nobody has started from .29 yet. You would be the first. One owner has done this on a real pair, but from version .128.",
+    "Your earbuds have version .29, and nobody has started from .29 yet. You would be the first. It has worked on two real pairs, but from version .128.",
   "s52.agree.worst":
     "In the worst case an earbud no longer starts. We can’t repair that, and nobody else we know can.",
   "s52.agree.erases":
@@ -127,7 +127,7 @@ export const S52_EN = {
   "s52.agree.time":
     "It takes about 20 to 30 minutes. Keep the page open, both earbuds out of the case and close to this device.",
   "s52.agree.tick.tried":
-    "I understand that only one owner has done this so far and that it can break my earbuds for good.",
+    "I understand that this has only been done on two pairs so far and that it can break my earbuds for good.",
   "s52.agree.tick.first":
     "I understand that nobody has done this from version .29 yet and that it can break my earbuds for good.",
   "s52.agree.tick.chimes":
@@ -163,9 +163,9 @@ export const S52_EN = {
   "s52.chimes.alone":
     "This writes the maker’s own chimes to both earbuds and compares every part. It takes 5 to 10 minutes and does not touch the firmware or the settings.",
   "s52.chimes.warn":
-    "One owner has done this on a real pair so far. If it stops halfway, the earbuds stay silent and you can start it again.",
+    "This has worked on two real pairs so far. If it stops halfway, the earbuds stay silent and you can start it again.",
   "s52.chimes.warnLost":
-    "One owner has done this on a real pair, right after installing the test version. Nobody has done it yet on earbuds that lost their chimes in another way. If it stops halfway, the earbuds stay silent and you can start it again.",
+    "This has worked on two real pairs, right after installing the test version. Nobody has done it yet on earbuds that lost their chimes in another way. If it stops halfway, the earbuds stay silent and you can start it again.",
   "s52.chimes.orInstall": "Or install the test version now",
   "s52.chimes.orInstallWhy":
     "It would erase the chimes again anyway. You put them back right after it.",
@@ -209,7 +209,7 @@ export const S52_EN = {
   "s52.iphone.skipped": "I have no iPhone with iOS 27",
 
   "s52.report.body":
-    "Please send the result, also when everything works. So far only one owner has done this, so every answer helps the next one.",
+    "Please send the result, also when everything works. So far this has only been done on two pairs, so every answer helps the next one.",
   "s52.report.what":
     "This adds the versions, the memory layout, your answers and how long each step took to what every report from Studio contains. Serial numbers and addresses are left out.",
   "s52.report.sent": "Thank you. Your report has arrived. Its number is {id}.",
@@ -252,7 +252,7 @@ export const S52_EN = {
     "The maker’s updates erase the chimes of these earbuds, so Studio installs none of them.",
   "s52.offer.title": "For iPhones with iOS 27",
   "s52.offer.body":
-    "Studio has a test version that lets an iPhone with iOS 27 pair with these earbuds again. Installing it erases the chimes too, and Studio puts them back afterwards. One owner has done this so far, from version .128. Nobody has started from .29 yet.",
+    "Studio has a test version that lets an iPhone with iOS 27 pair with these earbuds again. Installing it erases the chimes too, and Studio puts them back afterwards. It has worked on two real pairs so far, from version .128. Nobody has started from .29 yet.",
   "s52.offer.open": "See how it works",
   "s52.offer.instead": "For iPhones with iOS 27 there is a test version under “{list}”.",
 
