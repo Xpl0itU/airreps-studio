@@ -33,6 +33,12 @@ describe("the measurement", () => {
     ]);
   });
 
+  it("leaves out bytes that have no meaning in a line", () => {
+    const m = new Measurement();
+    add(m, 7, 1000, undefined, "05 01 00 2e 79 a5 85 00 31 01 00 41 42 43");
+    expect(m.text(ABOUT)).toMatch(/\| 0d440107e803000501002e79a58500310100\n$/);
+  });
+
   it("counts lines that never arrived, also over the end of the count", () => {
     const m = new Measurement();
     expect(add(m, 254, 1000)).toBe(false);
@@ -70,6 +76,10 @@ describe("the measurement", () => {
     const m = new Measurement();
     const full = "06 01 52 2e 79 b5 9f 9f 31 01 03";
     for (let i = 0; i < KEEP_ENTRIES; i++) add(m, i & 0xff, i * 50, undefined, full);
+    // The count of older entries gets longer than the number of those it still has.
+    const older = new Measurement();
+    for (let i = 0; i < 4 * KEEP_ENTRIES; i++) add(older, i & 0xff, i * 50, undefined, full);
+    for (let room = 5000; room < 5300; room++) expect(older.text(ABOUT, room).length).toBeLessThanOrEqual(room);
     const { maxBytes } = ATTACHMENT_KINDS.measurement;
     const bytes = new TextEncoder().encode(m.text(ABOUT, maxBytes));
     expect(bytes.length).toBeLessThanOrEqual(maxBytes);

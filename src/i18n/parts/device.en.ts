@@ -638,7 +638,7 @@ export const DEVICE_EN = {
   "lab.two.again": "Send the round again",
   "lab.two.recorded": "4. Send the result",
   "lab.two.recordedHelp":
-    "Everything is kept until you reload or close this page. It holds no name, address or serial number.",
+    "The last 3,000 lines are kept until you reload or close this page. They hold no name, address or serial number.",
   "lab.two.count": "Lines: {n}. Lost: {lost}. Rounds: {rounds}.",
   "lab.two.noRound": "none yet",
   "lab.two.save": "Save as a file",

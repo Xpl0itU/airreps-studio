@@ -4429,7 +4429,7 @@ export const VI: Dictionary = {
   "lab.two.again": "Gửi lại lượt này",
   "lab.two.recorded": "4. Gửi kết quả",
   "lab.two.recordedHelp":
-    "Mọi thứ được giữ cho đến khi bạn tải lại hoặc đóng trang này. Trong đó không có tên, địa chỉ hay số sê-ri.",
+    "3.000 dòng gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang này. Trong đó không có tên, địa chỉ hay số sê-ri.",
   "lab.two.count": "Số dòng: {n}. Bị mất: {lost}. Lượt: {rounds}.",
   "lab.two.noRound": "chưa có",
   "lab.two.save": "Lưu thành tệp",

@@ -5,7 +5,7 @@
  * words only: no name, address or serial number can get in.
  */
 import { toHex } from "../../lib/race";
-import { lineInWords, msBetween, type TwoDevicesLine } from "../../lib/twoDevices";
+import { LINE_BYTES, lineInWords, msBetween, type TwoDevicesLine } from "../../lib/twoDevices";
 
 export const KEEP_ENTRIES = 3000;
 /** The earbuds can send a line late, but not this late. Then it is another clock. */
@@ -67,7 +67,8 @@ export class Measurement {
     }
     this.last = { line, at };
     this.lines++;
-    this.keep({ at, line, hex: toHex(payload) });
+    // Only the bytes that have a meaning, so that nothing unknown gets into a report.
+    this.keep({ at, line, hex: toHex(payload.subarray(0, LINE_BYTES)) });
     return goesOn;
   }
 
@@ -91,7 +92,7 @@ export class Measurement {
         "",
       ].join("\n");
     // Everything in it is ASCII, so a character is a byte.
-    let size = head(this.entries.length).length + rows.reduce((sum, row) => sum + row.length + 1, 0);
+    let size = head(this.forgotten + this.entries.length).length + rows.reduce((sum, row) => sum + row.length + 1, 0);
     let first = 0;
     while (size > maxBytes && first < rows.length) size -= rows[first++].length + 1;
     return `${head(this.forgotten + first)}${rows.slice(first).join("\n")}\n`;

@@ -72,6 +72,8 @@ export interface TwoDevicesLine {
 }
 
 const START = [0x0d, 0x44, 0x01];
+/** `0D 44 01` and 15 more. */
+export const LINE_BYTES = 18;
 /** The time in a line has 24 bits. */
 const TIME = 0xffffff;
 
@@ -84,9 +86,9 @@ const deviceState = (byte: number): DeviceState => ({
   decoded: (byte & 0x20) !== 0,
 });
 
-/** `0D 44 01` and 15 more bytes, or null for anything else. */
+/** What a line says, or null for anything else. */
 export function parseTwoDevicesLine(payload: Uint8Array): TwoDevicesLine | null {
-  if (payload.length < 18 || START.some((byte, i) => payload[i] !== byte)) return null;
+  if (payload.length < LINE_BYTES || START.some((byte, i) => payload[i] !== byte)) return null;
   const p = payload.subarray(2);
   return {
     number: p[1],

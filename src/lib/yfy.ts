@@ -1170,7 +1170,16 @@ export class YfyDevice {
    * One command that only a test build knows, and the line the earbuds send for it. Never sent to
    * other firmware: there the values belong to Conversation Awareness.
    */
-  async testCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
+  testCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
+    // One at a time, or one would take the line of the other for its own.
+    const mine = this.lastTestCommand.then(() => this.sendTestCommand(build, code));
+    this.lastTestCommand = mine.catch(() => {});
+    return mine;
+  }
+
+  private lastTestCommand: Promise<unknown> = Promise.resolve();
+
+  private async sendTestCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
     this.assertVerified();
     if (!build.runs(this.lastFirmwareVersion)) {
       throw new Error(`Refusing a ${build.name} command on firmware that does not know it.`);

@@ -4549,7 +4549,7 @@ export const ES: Dictionary = {
   "lab.two.again": "Enviar la ronda otra vez",
   "lab.two.recorded": "4. Envía el resultado",
   "lab.two.recordedHelp":
-    "Todo se guarda hasta que recargues o cierres esta página. No contiene nombres, direcciones ni números de serie.",
+    "Las últimas 3.000 líneas se guardan hasta que recargues o cierres esta página. No contienen nombres, direcciones ni números de serie.",
   "lab.two.count": "Líneas: {n}. Perdidas: {lost}. Rondas: {rounds}.",
   "lab.two.noRound": "ninguna todavía",
   "lab.two.save": "Guardar como archivo",

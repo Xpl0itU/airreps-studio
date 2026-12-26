@@ -141,6 +141,36 @@ describe("a round", () => {
     expect(later.sent).toEqual([]);
   });
 
+  it("is not sent, nor anything else, once an update has begun, whoever asked for it", async () => {
+    let locked = false;
+    const { session, sent } = await connect({ isLocked: () => locked });
+    await wait(400);
+    const both = Promise.allSettled([chooseRound(session, 4), sayHeard(session, "oneSide")]);
+    await wait(0);
+    locked = true;
+    await wait(2000);
+    // What was on its way before is all there is.
+    expect((await both).map((r) => r.status)).toEqual(["rejected", "fulfilled"]);
+    expect(sent).toEqual([0xd4, 0xd1]);
+    await expect(meetTwoDevices(session)).resolves.toBeUndefined();
+    await expect(sayHeard(session, "oneSide")).rejects.toThrow(/update/);
+    expect(sent).toHaveLength(2);
+  });
+
+  it("says in the measurement when nobody can tell whose earbuds these are", async () => {
+    const first = await connect();
+    await choose(first.session, 1);
+    first.stop();
+    await connect({ serial: "" });
+    await wait(400);
+    expect(notes()).toContain("These may be other earbuds than before");
+    // The same pair again is no question.
+    const count = notes().filter((n) => n.startsWith("These may be")).length;
+    await connect({ serial: first.serial });
+    await wait(400);
+    expect(notes().filter((n) => n.startsWith("These may be"))).toHaveLength(count);
+  });
+
   it("reaches the other earbud when that one becomes the main one", async () => {
     const { session, demo, sent } = await connect();
     await choose(session, 4);

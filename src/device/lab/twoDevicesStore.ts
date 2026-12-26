@@ -73,6 +73,8 @@ let measurement = new Measurement();
 /** Which pair it belongs to, when the earbuds can be told apart. */
 let pair: string | null = null;
 let firmware = "";
+/** Whether an update runs. Then nothing else may be sent, also not what was waiting for its turn. */
+let isLocked = () => false;
 const listeners = new Set<() => void>();
 const inTurn = oneAtATime();
 
@@ -98,22 +100,18 @@ const hasRound = ({ round, last }: TwoDevicesState): boolean =>
 /** Whether the earbuds do something else than the round says. */
 export const hasOtherSwitches = (now: TwoDevicesState): boolean => !now.sending && !hasRound(now);
 
-const ask = (session: YfySession): Promise<TwoDevicesLine> => session.yfy.testCommand(TWO_DEVICES_TEST, ASK_LINE);
+async function command(session: YfySession, code: number): Promise<TwoDevicesLine> {
+  if (isLocked()) throw new Error("An update is being installed.");
+  return session.yfy.testCommand(TWO_DEVICES_TEST, code);
+}
+const ask = (session: YfySession): Promise<TwoDevicesLine> => command(session, ASK_LINE);
 
 /** `done` says what is new once the earbuds have answered. */
-async function send(
-  session: YfySession,
-  round: Round,
-  done: () => Partial<TwoDevicesState>,
-  isLocked = () => false,
-): Promise<void> {
+async function send(session: YfySession, round: Round, done: () => Partial<TwoDevicesState>): Promise<void> {
   let change: Partial<TwoDevicesState> = {};
   update(session, { sending: round });
   try {
-    for (const code of roundCommands(round)) {
-      if (isLocked()) throw new Error("An update is being installed.");
-      await session.yfy.testCommand(TWO_DEVICES_TEST, code);
-    }
+    for (const code of roundCommands(round)) await command(session, code);
     change = done();
   } finally {
     update(session, { ...change, sending: null });
@@ -137,7 +135,7 @@ export const chooseRound = (session: YfySession, round: Round): Promise<void> =>
   );
 
 /** The same round for an earbud that has forgotten it, or never knew it. */
-export const sendRoundAgain = (session: YfySession, isLocked?: () => boolean): Promise<void> =>
+export const sendRoundAgain = (session: YfySession): Promise<void> =>
   inTurn(async () => {
     const { round } = stateOf(session);
     if (!round) return;
@@ -145,7 +143,7 @@ export const sendRoundAgain = (session: YfySession, isLocked?: () => boolean): P
       note(`Sent again, round ${startsWith(round)}`);
       return { sentAgain: Date.now() };
     };
-    await send(session, round, done, isLocked);
+    await send(session, round, done);
   });
 
 export const askTwoDevices = (session: YfySession): Promise<void> => inTurn(async () => void (await ask(session)));
@@ -176,7 +174,8 @@ function productsAfter(before: TwoDevicesState, line: TwoDevicesLine): readonly 
  * Listens until the returned function is called. What was chosen before goes to the earbuds again:
  * they have forgotten it in the case. Quiet when that fails, the page shows what they really have.
  */
-export function watchTwoDevices(session: YfySession, isLocked: () => boolean): () => void {
+export function watchTwoDevices(session: YfySession, updateRuns: () => boolean): () => void {
+  isLocked = updateRuns;
   const key = stableDeviceKey(session);
   if (key && pair && key !== pair) {
     measurement = new Measurement();
@@ -201,7 +200,7 @@ export function watchTwoDevices(session: YfySession, isLocked: () => boolean): (
     apartSince = line;
     clearTimeout(check);
     // Nothing more may come by itself. One question then tells a fault from a slow change.
-    check = setTimeout(() => !isLocked() && quietly(() => askTwoDevices(session)), APART_MS + 100);
+    check = setTimeout(() => quietly(() => askTwoDevices(session)), APART_MS + 100);
     return false;
   };
 
@@ -220,14 +219,16 @@ export function watchTwoDevices(session: YfySession, isLocked: () => boolean): (
     if (hasRound(after)) triedAgain = false;
     else if (!after.sending && !triedAgain) {
       triedAgain = true;
-      quietly(() => sendRoundAgain(session, isLocked));
+      quietly(() => sendRoundAgain(session));
     }
   });
 
   note("Studio is connected");
+  // Without a serial number nobody can tell. What was recorded stays, and whoever reads it knows.
+  if (measurement.lines && !key) note("These may be other earbuds than before");
   offerMeasurement(() => measured(ATTACHMENT_KINDS.measurement.maxBytes));
   update(session, {});
-  quietly(() => sendRoundAgain(session, isLocked));
+  quietly(() => sendRoundAgain(session));
 
   return () => {
     stopListening();

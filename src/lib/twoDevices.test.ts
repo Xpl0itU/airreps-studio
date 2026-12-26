@@ -48,6 +48,19 @@ describe("the commands of the two devices test", () => {
     }
   });
 
+  it("gives each of two commands at once its own line", async () => {
+    const { session } = await tigerBuilderDemo("705.59-t10");
+    const lines = await Promise.all([0xd1, 0xd3, 0xd0].map((code) => session.yfy.testCommand(TWO_DEVICES_TEST, code)));
+    expect(lines.map((l) => l.switches)).toEqual([
+      { a: true, b: false },
+      { a: true, b: true },
+      { a: false, b: true },
+    ]);
+    // One that fails does not hold up the next.
+    await expect(session.yfy.testCommand({ ...TWO_DEVICES_TEST, runs: () => false }, 0xd1)).rejects.toThrow(/does not know/);
+    expect((await session.yfy.testCommand(TWO_DEVICES_TEST, ASK_LINE)).switches).toEqual({ a: false, b: true });
+  });
+
   it("are never sent to other firmware", async () => {
     const { session, transport } = await tigerBuilderDemo("705.59-t10");
     const conversation = session.settings.conversationAwareness;

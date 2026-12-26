@@ -563,7 +563,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.two.sentAgain": "耳机丢失了第 {round} 轮的设置。Studio 已在 {time} 重新发送。请重做刚才的步骤。",
   "lab.two.again": "重新发送这一轮",
   "lab.two.recorded": "4. 发送结果",
-  "lab.two.recordedHelp": "在你重新加载或关闭此页面之前，记录会一直保留。其中没有名称、地址或序列号。",
+  "lab.two.recordedHelp": "在你重新加载或关闭此页面之前，会保留最近 3,000 行记录。其中没有名称、地址或序列号。",
   "lab.two.count": "行数：{n}。丢失：{lost}。轮次：{rounds}。",
   "lab.two.noRound": "还没有",
   "lab.two.save": "保存为文件",

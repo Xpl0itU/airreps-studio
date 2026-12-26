@@ -4550,7 +4550,7 @@ export const IT: Dictionary = {
   "lab.two.again": "Invia di nuovo il giro",
   "lab.two.recorded": "4. Invia il risultato",
   "lab.two.recordedHelp":
-    "Tutto resta salvato finché non ricarichi o chiudi questa pagina. Non contiene nomi, indirizzi o numeri di serie.",
+    "Le ultime 3.000 righe restano salvate finché non ricarichi o chiudi questa pagina. Non contengono nomi, indirizzi o numeri di serie.",
   "lab.two.count": "Righe: {n}. Perse: {lost}. Giri: {rounds}.",
   "lab.two.noRound": "ancora nessuno",
   "lab.two.save": "Salva come file",
