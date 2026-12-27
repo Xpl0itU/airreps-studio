@@ -2600,6 +2600,90 @@ DIRECTED_CASES[0x08003720].append(
      "pokes": _37_pokes_f0 + [(_37_obj + 0x40, 4, 2)] + _37_table})
 
 
+# Task HV directed cases: 0x08004a9c. The body past the
+# 0x08003230 lookup needs a planted descriptor (byte +7 == 0)
+# and the two in-span-shaped sub-readers (0x0800495a /
+# 0x080049b0, stubbed here) returning 0.
+#
+# The sub-readers' outputs — the [sp+0x20]/[sp+0x24] slots
+# and the flag byte at [sp+0x1f], all passed by pointer
+# (arg0 = &slot pair member, arg1 = &flag) — CANNOT be
+# planted by pokes: on the candidate side those slots are
+# _frame+944/+948/+943, inside the first FRAME_PAD bytes the
+# SIM candidate zeroes at entry, so a poke lands before the
+# run and is wiped by the run itself (HV's first cut poked
+# them, at addresses also 8 bytes low, and the candidate read
+# zeros while the original read the planted values — its
+# descriptor-init stores diverged, HV2 diagnosis). They are
+# planted instead by callee-write steering through the
+# sub-readers' own pointer arguments, which lands at each
+# side's own slot address by construction. (start 0x30000a00,
+# end 0x30000a03) gives count 4. The chunk buffer is zeroed
+# through 0x08004104's arg1.
+_4a_desc = [(0x30000107, 1, 0), (0x30000200, 4, 0x30000B00),
+            (0x30000206, 1, 1)]
+_4a_writes = {(0x0800495A, 0): [(0, 0, 4, 0x30000A00),
+                                (1, 0, 1, 0)],
+              (0x080049B0, 0): [(0, 0, 4, 0x30000A03)],
+              (0x08004104, 0): [(1, i, 1, 0) for i in range(32)]}
+_4a_keys = {(0x08003230, 0): 0x30000100,
+            (0x0800495A, 0): 0, (0x080049B0, 0): 0,
+            (0x08004104, 0): 0, (0x08003230, 1): 0x30000100,
+            (0x08004A00, 0): 0, (0x08004104, 1): 0}
+_4a_plan = {"by_key": _4a_keys, "writes": _4a_writes}
+
+
+def _4a_variant(keys=None, writes=None, pokes=None):
+    plan = {"by_key": dict(_4a_keys), "writes": dict(_4a_writes)}
+    if keys:
+        plan["by_key"].update(keys)
+    if writes:
+        plan["writes"].update(writes)
+    return {"pokes": list(_4a_desc if pokes is None else pokes),
+            "plan": plan}
+
+
+DIRECTED_CASES[0x08004A9C] = [
+    {"label": "directed HV: id 2 full create path",
+     "regs": [2, 0x30000600, 0x40], **_4a_variant()},
+    {"label": "directed HV: id 8 (stride 0x20)",
+     "regs": [8, 0x30000600, 0x40], **_4a_variant()},
+    {"label": "directed HV: id 0x10 (stride 2)",
+     "regs": [0x10, 0x30000600, 0x40], **_4a_variant()},
+    {"label": "directed HV: id 5 (reject 0x14)",
+     "regs": [5, 0x30000600, 0x40], **_4a_variant()},
+    {"label": "directed HV: flag byte 1 (exit 0xfe)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(writes={(0x0800495A, 0): [(0, 0, 4, 0x30000A00),
+                                             (1, 0, 1, 1)]})},
+    {"label": "directed HV: count <= 0 (exit 0xff)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(writes={(0x080049B0, 0): [(0, 0, 4, 0x300009FB)]})},
+    {"label": "directed HV: second lookup flag arm (0xfe)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(keys={(0x08003230, 1): 0x30000200})},
+    {"label": "directed HV: second lookup miss (exit 0x12)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(keys={(0x08003230, 1): 0})},
+    {"label": "directed HV: descriptor exists (byte +7)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(pokes=[(0x30000107, 1, 1), (0x30000200, 4, 0x30000B00),
+                          (0x30000206, 1, 1)])},
+    {"label": "directed HV: sub-reader fails (exit via 4c34)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(keys={(0x0800495A, 0): 1})},
+    # The 0x8004bc8 arm: the row scan counts leading 0xFF
+    # bytes in the chunk row; the branch into 4bc8 needs the
+    # count to reach the row length ([sp+0x14] = stride), i.e.
+    # an all-0xFF row — the chunk buffer must carry 0xFF,
+    # planted through 0x08004104's arg1 like the zero fill.
+    {"label": "directed HV2: ff-filled chunk row (4bc8 arm)",
+     "regs": [2, 0x30000600, 0x40],
+     **_4a_variant(writes={(0x08004104, 0): [(1, i, 1, 0xFF)
+                                             for i in range(32)]})},
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
