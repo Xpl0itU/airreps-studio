@@ -188,16 +188,26 @@ REGION_BASE = 0x08000000
 REGION_SPAN = 0x20000
 
 
-def _tbb_targets(code: bytes, addr: int, insn_addr: int, mnemonic: str):
+def _tbb_targets(code: bytes, addr: int, insn_addr: int, mnemonic: str,
+                 max_entries=None):
     """Case targets of a TBB/TBH at insn_addr within the span
     (table base = insn_addr + 4, target = base + 2*entry; entries
-    read while the table position is below every target seen)."""
+    read while the table position is below every target seen).
+    Task HN: when the caller knows the index bound (the
+    compare against the index register that guards the table),
+    max_entries caps the read — the uncapped heuristic
+    over-reads into the code after a short table when that code
+    sits below the first case target (0x08003230: the >8 path
+    at 0x3250 was read as table entries and produced a spurious
+    target at the literal pool, 0x3268)."""
     base = insn_addr + 4
     step = 1 if mnemonic == "tbb" else 2
     end = addr + len(code)
     targets = []
     pos = base
     while pos < end and (not targets or pos < min(targets)):
+        if max_entries is not None and len(targets) >= max_entries:
+            break
         off = pos - addr
         if off + step > len(code):
             break
@@ -210,6 +220,29 @@ def _tbb_targets(code: bytes, addr: int, insn_addr: int, mnemonic: str):
         targets.append(t)
         pos += step
     return targets
+
+
+def _tbb_bound(insns: dict, tbb_addr: int, index_reg: str):
+    """Index bound for a TBB/TBH: imm+1 of the nearest preceding
+    cmp against the table's index register, or None."""
+    from capstone.arm import ARM_OP_REG, ARM_OP_IMM
+    for a in sorted((x for x in insns if x < tbb_addr), reverse=True):
+        i = insns[a]
+        if i.mnemonic.replace(".w", "") != "cmp":
+            continue
+        if len(i.operands) >= 2 and \
+                i.operands[0].type == ARM_OP_REG and \
+                i.reg_name(i.operands[0].reg) == index_reg and \
+                i.operands[1].type == ARM_OP_IMM:
+            return i.operands[1].imm + 1
+        # a nearer instruction writing the index register
+        # without a compare ends the search
+        if i.operands and i.operands[0].type == ARM_OP_REG and \
+                i.reg_name(i.operands[0].reg) == index_reg and \
+                i.mnemonic.replace(".w", "") not in ("cmp", "cmn",
+                                                    "tst"):
+            return None
+    return None
 
 
 def cfg_blocks(code: bytes, addr: int):
@@ -253,7 +286,11 @@ def cfg_blocks(code: bytes, addr: int):
                 # Task CN: follow the jump table (same parse as
                 # gen_band.parse_tbb_table) so case bodies are in
                 # the coverage denominator.
-                targets = _tbb_targets(code, addr, a, m)
+                idx = None
+                if i.operands and i.operands[0].type == 3:  # MEM
+                    idx = i.reg_name(i.operands[0].mem.index)
+                bound = _tbb_bound(insns, a, idx) if idx else None
+                targets = _tbb_targets(code, addr, a, m, bound)
                 if not targets:
                     complete = False
                 work.extend(targets)
@@ -294,7 +331,11 @@ def cfg_blocks(code: bytes, addr: int):
     for a, i in insns.items():
         m = i.mnemonic.replace(".w", "")
         if m in ("tbb", "tbh"):
-            for t in _tbb_targets(code, addr, a, m):
+            idx = None
+            if i.operands and i.operands[0].type == 3:  # MEM
+                idx = i.reg_name(i.operands[0].mem.index)
+            bound = _tbb_bound(insns, a, idx) if idx else None
+            for t in _tbb_targets(code, addr, a, m, bound):
                 if t in insns:
                     leaders.add(t)
             continue
@@ -983,6 +1024,157 @@ def _4114_cases():
 
 
 DIRECTED_CASES[0x08004114] = _4114_cases()
+
+# Task HN directed cases.
+# 0x08003230: the TBB cases 1..8 and the past-table 0x10 case
+# need the table word at 0x0401516c non-zero (seeded pages can
+# leave it zero, which collapses every case to the cbz exit).
+DIRECTED_CASES[0x08003230] = [
+    {"label": f"directed: arg {a}, table word set",
+     "regs": [a],
+     "pokes": [(0x0401516C, 4, 0x12345000)]}
+    for a in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0x10, 0x11, 0xFFFFFFFF)
+] + [{"label": "directed: arg 2, table word zero",
+      "regs": [2],
+      "pokes": [(0x0401516C, 4, 0)]}]
+# 0x0800326e: base==0 degenerate (CE refutation), base-16 digit
+# branch, and the val==0 arm. ctx object at _OBJ holds the
+# output cursor _S+0x2000; buf at _S+0x3000.
+DIRECTED_CASES[0x0800326E] = [
+    {"label": f"directed: val {v:#x} base {b}",
+     "regs": [_OBJ, v, b, _S + 0x3000],
+     "pokes": [(_OBJ, 4, _S + 0x2000)]}
+    for v, b in ((0, 10), (5, 0), (9, 0), (10, 0), (255, 0),
+                 (255, 16), (0xABCDEF, 16), (100, 10), (7, 2),
+                 (0xFFFFFFFF, 16), (0x12345678, 8))
+]
+# 0x080031fc: plant a stubbed callback target at context +4
+# (tranche 1 was INCONCLUSIVE because seeded inputs cannot
+# produce a callable target); steer its return on one case.
+DIRECTED_CASES[0x080031FC] = [
+    {"label": "directed: callback planted, steer 0x55",
+     "regs": [_OBJ],
+     "pokes": [(_OBJ + 8, 4, 0x11223344),
+               (0x040093B4, 4, 0x080032D4)],
+     "plan": {"by_target": {0x080032D4: 0x55}}},
+    {"label": "directed: callback planted, default return",
+     "regs": [_OBJ],
+     "pokes": [(_OBJ + 8, 4, 0),
+               (0x040093B4, 4, 0x080032D4)]},
+]
+# 0x08003fc4: planted search tables (seeded walks over random
+# table memory almost never complete). Table A entries
+# {10,100},{20,200},{30,0}; table B {10,77},{0,0}.
+DIRECTED_CASES[0x08003FC4] = [
+    {"label": f"directed: table A key {k}",
+     "regs": [k, _S + 0x2000],
+     "pokes": [(_S + 0x2000, 4, 10), (_S + 0x2004, 4, 100),
+               (_S + 0x2008, 4, 20), (_S + 0x200C, 4, 200),
+               (_S + 0x2010, 4, 30), (_S + 0x2014, 4, 0)]}
+    for k in (5, 15, 20, 25, 100, 0x80000005)
+] + [
+    {"label": "directed: table B key 10",
+     "regs": [10, _S + 0x2000],
+     "pokes": [(_S + 0x2000, 4, 10), (_S + 0x2004, 4, 77),
+               (_S + 0x2008, 4, 0), (_S + 0x200C, 4, 0)]},
+]
+# 0x0800a60c: the identity constants at +0x28/+0x38 of the
+# 0xA2050000 block never occur in seeded memory; plant each
+# branch's exact state.
+DIRECTED_CASES[0x0800A60C] = [
+    {"label": "directed: P2 match, shortcut word",
+     "regs": [],
+     "pokes": [(0xA2050028, 4, 0x0DE517AB),
+               (0xA2050038, 4, 0x0DE517A9)]},
+    {"label": "directed: P2 match, other word",
+     "regs": [],
+     "pokes": [(0xA2050028, 4, 0x0DE517AB),
+               (0xA2050038, 4, 0x11111111)]},
+    {"label": "directed: P3 match, word equal",
+     "regs": [],
+     "pokes": [(0xA2050028, 4, 0x0F1FAA4E),
+               (0xA2050038, 4, 0x0F1FAA4C)]},
+    {"label": "directed: P3 match, word off by one",
+     "regs": [],
+     "pokes": [(0xA2050028, 4, 0x0F1FAA4E),
+               (0xA2050038, 4, 0x0F1FAA4D)]},
+    {"label": "directed: no match",
+     "regs": [],
+     "pokes": [(0xA2050028, 4, 0x22222222),
+               (0xA2050038, 4, 0x33333333)]},
+]
+# 0x0800a75c: the six store combinations (sel 2/5 x field
+# 0x10/0x18/0x28) — the seeded sweep never forms these args.
+DIRECTED_CASES[0x0800A75C] = [
+    {"label": f"directed: arg {a:#x}",
+     "regs": [a]}
+    for a in (0x12, 0x1A, 0x2A, 0x15, 0x1D, 0x2D, 0x00, 0x13)
+]
+# 0x0800a30a: planted table with a terminating zero entry at
+# index 2 (tranche 1 INCONCLUSIVE: the seeded families never
+# produced the terminator).
+DIRECTED_CASES[0x0800A30A] = [
+    {"label": "directed: two entries then terminator",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0xAAAA), (_S + 0x2004, 4, 0x10),
+               (_S + 0x2008, 4, 0xBBBB), (_S + 0x200C, 4, 0x20),
+               (_S + 0x2010, 4, 0)]},
+    {"label": "directed: terminator at index 0",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0)]},
+    {"label": "directed: one entry then terminator",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0x1111), (_S + 0x2004, 4, 0x99),
+               (_S + 0x2008, 4, 0)]},
+    {"label": "directed: four entries then terminator",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 1), (_S + 0x2004, 4, 0x10),
+               (_S + 0x2008, 4, 2), (_S + 0x200C, 4, 0x20),
+               (_S + 0x2010, 4, 3), (_S + 0x2014, 4, 0x30),
+               (_S + 0x2018, 4, 4), (_S + 0x201C, 4, 0x40),
+               (_S + 0x2020, 4, 0)]},
+    {"label": "directed: zero second words",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0x55), (_S + 0x2004, 4, 0),
+               (_S + 0x2008, 4, 0x66), (_S + 0x200C, 4, 0),
+               (_S + 0x2010, 4, 0)]},
+    {"label": "directed: three entries, large seconds",
+     "regs": [_OBJ, _S + 0x1000],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0x10001), (_S + 0x2004, 4, 0xFFFF),
+               (_S + 0x2008, 4, 0x20002), (_S + 0x200C, 4, 0xEEEE),
+               (_S + 0x2010, 4, 0x30003), (_S + 0x2014, 4, 0xDDDD),
+               (_S + 0x2018, 4, 0)]},
+    {"label": "directed: out struct reused as table page",
+     "regs": [_OBJ, _S + 0x1800],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0x77), (_S + 0x2004, 4, 0x11),
+               (_S + 0x2008, 4, 0)]},
+]
+# 0x0800a4b4: the return -1 block (first entry whose first
+# word is 0 while the value is still uncovered) needs a
+# planted table; seeded walks terminate earlier.
+DIRECTED_CASES[0x0800A4B4] = [
+    {"label": "directed: zero first at index 0",
+     "regs": [_OBJ, 10],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 0), (_S + 0x2004, 4, 5)]},
+    {"label": "directed: zero first at index 1",
+     "regs": [_OBJ, 100],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 2), (_S + 0x2004, 4, 3),
+               (_S + 0x2008, 4, 0), (_S + 0x200C, 4, 7)]},
+    {"label": "directed: exact boundary quotient",
+     "regs": [_OBJ, 6],
+     "pokes": [(_OBJ + 0x14, 4, _S + 0x2000),
+               (_S + 0x2000, 4, 2), (_S + 0x2004, 4, 3),
+               (_S + 0x2008, 4, 0), (_S + 0x200C, 4, 0)]},
+]
 
 
 def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
