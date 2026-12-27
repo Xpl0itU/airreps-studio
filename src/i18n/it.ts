@@ -4501,7 +4501,7 @@ export const IT: Dictionary = {
     "Per chi annuisce senza che l’iPhone lo riconosca. Prova un auricolare alla volta e lascia l’altro nella custodia.",
   "lab.nod.upright": "Correzione verticale",
   "lab.nod.uprightHelp":
-    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Prova prima questa.",
+    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Prova prima questa. Se i cenni funzionano peggio, disattivala.",
   "lab.nod.angle": "Angolo di ogni auricolare",
   "lab.nod.angleHelp":
     "Solo per un auricolare a cui non basta la correzione qui sopra. Lasciala attiva. Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",
@@ -4565,6 +4565,7 @@ export const IT: Dictionary = {
   "lab.two.heard.good": "Tutto bene",
   "lab.two.heard.noPause": "L’altro dispositivo non è andato in pausa",
   "lab.two.heard.late": "L’audio è arrivato tardi",
+  "lab.two.heard.gap": "La musica si è fermata un momento, poi è ripartita",
   "lab.two.heard.silent": "Nessun audio",
   "lab.two.heard.oneSide": "Ha suonato un solo auricolare",
   "lab.two.noted": "Annotato alle {time}: {what}",

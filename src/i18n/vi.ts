@@ -4383,7 +4383,7 @@ export const VI: Dictionary = {
     "Dành cho người có iPhone không nhận ra cử chỉ gật đầu. Hãy thử từng bên tai nghe và để bên kia trong hộp sạc.",
   "lab.nod.upright": "Chỉnh theo phương thẳng đứng",
   "lab.nod.uprightHelp":
-    "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Hãy thử mục này trước.",
+    "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Hãy thử mục này trước. Nếu gật đầu được nhận kém hơn, hãy tắt lại.",
   "lab.nod.angle": "Góc cho từng bên tai nghe",
   "lab.nod.angleHelp":
     "Chỉ dành cho bên tai nghe mà mục chỉnh ở trên chưa đủ. Hãy để mục đó bật. Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",
@@ -4444,6 +4444,7 @@ export const VI: Dictionary = {
   "lab.two.heard.good": "Mọi thứ đều ổn",
   "lab.two.heard.noPause": "Thiết bị kia không tạm dừng",
   "lab.two.heard.late": "Âm thanh đến muộn",
+  "lab.two.heard.gap": "Nhạc dừng một lát rồi phát tiếp",
   "lab.two.heard.silent": "Không có âm thanh",
   "lab.two.heard.oneSide": "Chỉ một bên có tiếng",
   "lab.two.noted": "Đã ghi lúc {time}: {what}",

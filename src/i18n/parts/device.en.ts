@@ -561,7 +561,7 @@ export const DEVICE_EN = {
     "For people whose iPhone doesn’t recognise their nods. Test one earbud at a time and leave the other in the case.",
   "lab.nod.upright": "Upright correction",
   "lab.nod.uprightHelp":
-    "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first.",
+    "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first. If nods get worse, switch it off again.",
   "lab.nod.angle": "Angle for each earbud",
   "lab.nod.angleHelp":
     "Only for an earbud that needs more than the correction above. Leave that on. Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
@@ -623,6 +623,7 @@ export const DEVICE_EN = {
   "lab.two.heard.good": "All good",
   "lab.two.heard.noPause": "The other device didn’t pause",
   "lab.two.heard.late": "Sound came late",
+  "lab.two.heard.gap": "The music paused for a moment, then went on",
   "lab.two.heard.silent": "No sound",
   "lab.two.heard.oneSide": "Only one earbud played",
   "lab.two.noted": "Noted at {time}: {what}",

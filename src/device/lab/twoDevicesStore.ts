@@ -36,6 +36,7 @@ export const HEARD = {
   good: "all good",
   noPause: "the other device didn't pause",
   late: "sound came late",
+  gap: "the music paused for a moment",
   silent: "no sound",
   oneSide: "only one earbud played",
 } as const;

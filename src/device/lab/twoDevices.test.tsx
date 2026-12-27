@@ -216,13 +216,13 @@ describe("what the owner heard", () => {
     await wait(3000);
     write.mockClear();
     sent.length = 0;
-    for (const what of ["good", "noPause", "late", "silent"] as Heard[]) await sayHeard(session, what);
+    for (const what of ["good", "noPause", "late", "gap", "silent"] as Heard[]) await sayHeard(session, what);
     expect(write).not.toHaveBeenCalled();
     const asked = sayHeard(session, "oneSide");
     expect(sent).toEqual([ASK_LINE]);
     await wait(200);
     await asked;
-    expect(notes().slice(-5)).toEqual(Object.values(HEARD).map((words) => `HEARD: ${words}`));
+    expect(notes().slice(-6)).toEqual(Object.values(HEARD).map((words) => `HEARD: ${words}`));
     // The answer of the earbuds comes right after it.
     expect(text().trimEnd().split("\n").at(-1)).toContain("| answer |");
     expect(lab(session)).toMatch(/Noted at \d\d:\d\d:\d\d: Only one earbud played/);

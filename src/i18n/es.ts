@@ -4500,7 +4500,7 @@ export const ES: Dictionary = {
     "Para quienes asienten y su iPhone no lo reconoce. Prueba un auricular cada vez y deja el otro en el estuche.",
   "lab.nod.upright": "Corrección vertical",
   "lab.nod.uprightHelp":
-    "Los auriculares detectan cómo están colocados en el oído y corrigen el movimiento. Prueba esto primero.",
+    "Los auriculares detectan cómo están colocados en el oído y corrigen el movimiento. Prueba esto primero. Si los gestos de asentir funcionan peor, desactívalo.",
   "lab.nod.angle": "Ángulo de cada auricular",
   "lab.nod.angleHelp":
     "Solo para un auricular al que no le baste la corrección de arriba. Déjala activada. Imagina un reloj delante de tu cara. ¿En qué línea funciona hoy el gesto de asentir? De 12:30 a 6:30 es +15°, de 10:30 a 4:30 es −45°.",
@@ -4564,6 +4564,7 @@ export const ES: Dictionary = {
   "lab.two.heard.good": "Todo bien",
   "lab.two.heard.noPause": "El otro dispositivo no se pausó",
   "lab.two.heard.late": "El sonido llegó tarde",
+  "lab.two.heard.gap": "La música se paró un momento y luego siguió",
   "lab.two.heard.silent": "No hubo sonido",
   "lab.two.heard.oneSide": "Solo sonó un auricular",
   "lab.two.noted": "Anotado a las {time}: {what}",

@@ -1,7 +1,16 @@
 import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { BudGlyph } from "./Earbuds";
 import { Button, RangeSlider, SettingRow, Switch } from "./ui";
+
+describe("BudGlyph", () => {
+  it("takes the left earbud from the right half of the pair, which is drawn from the inner side", () => {
+    const shown = (side: "L" | "R") => /(\d+%) 50% \/ 200%/.exec(renderToStaticMarkup(<BudGlyph side={side} />))?.[1];
+    expect(shown("L")).toBe("100%");
+    expect(shown("R")).toBe("0%");
+  });
+});
 
 describe("Button", () => {
   it("can keep the keyboard focus while it works", () => {

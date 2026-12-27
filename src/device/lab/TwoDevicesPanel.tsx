@@ -40,6 +40,7 @@ const HEARD_TEXT: Record<Heard, MessageKey> = {
   good: "lab.two.heard.good",
   noPause: "lab.two.heard.noPause",
   late: "lab.two.heard.late",
+  gap: "lab.two.heard.gap",
   silent: "lab.two.heard.silent",
   oneSide: "lab.two.heard.oneSide",
 };
@@ -136,7 +137,7 @@ function HeardButtons({ session }: { session: YfySession }) {
           <Button
             key={what}
             data-heard={what}
-            className={what === "oneSide" ? "min-h-11 sm:col-span-2" : "min-h-11"}
+            className="min-h-11"
             loading={pending[`two.${what}`]}
             onClick={() => void act(`two.${what}`, () => sayHeard(session, what))}
           >

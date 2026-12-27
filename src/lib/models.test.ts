@@ -1257,6 +1257,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/only for people whose iPhone doesn't recognise their nods/);
     expect(text).toMatch(/Its code is that of Test 1, bit for bit, and that works on one real pair/);
     expect(text).toMatch(/Nobody has installed the file with this final version yet/);
+    expect(text).toMatch(/on a second real pair the correction made nods worse/);
+    expect(text).toMatch(/leave everything off if most of your nods count while you sit still/);
     expect(text).toMatch(/Upright correction on and -35 on the left, saved in both earbuds/);
     expect(text).toMatch(/Everything is off until you set it in Studio/);
     expect(text).toMatch(/A firmware update resets it/);
