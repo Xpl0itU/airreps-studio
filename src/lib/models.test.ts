@@ -340,8 +340,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
       // ULTRA v1.8.0 on S865 (two) and S705 (Test 10), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(9);
-      // ULTRA v1.8.0 Test 6 and Test 8 on S705, and the S52 build for iOS 27.
+      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 Test 6 and v1.9.0 Test 1 on S705, and the S52 build for iOS 27.
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(3);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
@@ -359,13 +359,13 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // Test 6: two owners run it, its change needs two devices (#80, #84). Test 8: one owner nods with it (#76).
+  // Test 6: two owners run it, its change needs two devices (#80, #84). v1.9.0 Test 1: one owner nods with it (#76).
   // S52: one owner went all the way with it, from .128 (#78).
   const S52 = "s52-52.128-ios27-tester";
-  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t8-tester", S52];
+  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v190t1-tester", S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the fifteen builds for testers, each marked with what is known", () => {
+  it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -378,7 +378,6 @@ describe("tester builds", () => {
       "s65-65.6-chimes-tester",
       "s705-705.59-ultra-v180t10-tester",
       "s705-705.59-ultra-v180t6-tester",
-      "s705-705.59-ultra-v180t8-tester",
       "s705-705.59-ultra-v190t1-tester",
       "s865-865.10-ultra-v180t6-tester",
       "s865-865.10-ultra-v180t7-tester",
@@ -1193,7 +1192,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     }
   });
 
-  it("offers Test 1 of v1.9.0, which should keep the correction for nods, untested and beside Test 8", async () => {
+  it("offers Test 1 of v1.9.0, which keeps the correction for nods, in the place of Test 8", async () => {
     const id = "s705-705.59-ultra-v190t1-tester";
     const build = S705_ULTRA_V190_TEST1_BUILD;
     const item = entry(id);
@@ -1234,14 +1233,19 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // It takes nobody's place while nobody has tried it. Its place in the list is checked with Test 8.
+    // It does all that Test 8 does, for the same owner (#76). For a few people only, so v1.8.0 is not its successor.
     expect(replacementFor(item)).toBeNull();
-    expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id)).toEqual([]);
-    expect(item.advisories).toEqual(["testerBuild"]);
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id).map((f) => f.id)).toEqual([
+      "s705-705.59-ultra-v180t8-tester",
+    ]);
+    const listed = OFFERED_FIRMWARES.filter((f) => f.modelId === item.modelId && f.tester).map((f) => f.id);
+    expect(listed).toEqual([id, "s705-705.59-ultra-v180t10-tester", "s705-705.59-ultra-v180t6-tester"]);
+    expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
     expect(text).toMatch(/only for people whose iPhone doesn't recognise their nods/);
-    expect(text).toMatch(/nobody has run it on real earbuds yet/);
+    expect(text).toMatch(/It works on one real pair/);
+    expect(text).toMatch(/Upright correction on and -35 on the left, saved in both earbuds/);
     expect(text).toMatch(/Everything is off until you set it in Studio/);
     expect(text).toMatch(/A firmware update resets it/);
     expect(text).toMatch(/Forget This Device and the button on the case don't remove it/);
@@ -1249,7 +1253,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/Stop and go back if/);
   });
 
-  it("offers Test 8 for nods that are not recognised, beside the build it comes from", async () => {
+  it("keeps Test 8 for nods for those who run it, and leads on to Test 1 of v1.9.0", async () => {
     const id = "s705-705.59-ultra-v180t8-tester";
     const build = S705_ULTRA_V180_TEST8_BUILD;
     const item = entry(id);
@@ -1290,16 +1294,9 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // For a few people only: it takes nobody's place, and nothing takes its place.
-    expect(replacementFor(item)).toBeNull();
+    expect(replacementFor(item)?.id).toBe("s705-705.59-ultra-v190t1-tester");
     expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id)).toEqual([]);
-    const listed = OFFERED_FIRMWARES.filter((f) => f.modelId === item.modelId && f.tester).map((f) => f.id);
-    expect(listed).toEqual([
-      "s705-705.59-ultra-v190t1-tester",
-      id,
-      "s705-705.59-ultra-v180t10-tester",
-      "s705-705.59-ultra-v180t6-tester",
-    ]);
+    expect(OFFERED_FIRMWARES).not.toContain(item);
     // It works on one real pair (#76). The notes say what was found there and how to test it.
     expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
@@ -1357,7 +1354,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // It takes nobody's place, and nothing takes its place. Its place in the list is checked with Test 8.
+    // It takes nobody's place, and nothing takes its place. Its place in the list is checked with Test 1 of v1.9.0.
     expect(replacementFor(item)).toBeNull();
     expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id)).toEqual([]);
     expect(item.advisories).toEqual(["testerBuild"]);

@@ -2456,8 +2456,8 @@ export const IT: Dictionary = {
   "fw.benefit.playTakesOver":
     "Quando premi play dovresti sentire subito l’audio, anche se sta suonando un altro dispositivo",
   "fw.benefit.nodCorrection":
-    "Dovrebbe permetterti di correggere i sì con la testa che l’iPhone non riconosce",
-  "fw.benefit.nodsKept": "Dovrebbe conservare questa correzione negli auricolari, anche dopo la custodia",
+    "Ti permette di correggere i sì con la testa che l’iPhone non riconosce",
+  "fw.benefit.nodsKept": "Conserva questa correzione negli auricolari, anche dopo la custodia",
   "fw.benefit.twoDevicesLog": "Registra come si alternano due dispositivi, per trovare un difetto",
   "fw.benefit.iosPairing": "Corregge l’abbinamento e la riproduzione con iOS 27",
   "fw.benefit.newerIphonesTest": "Dovrebbe permettere l’abbinamento agli iPhone con iOS 26 e 27",

@@ -80,8 +80,8 @@ export const FIRMWARE2_EN = {
   "fw.benefit.musicPlaysOn": "Should keep your music playing when another device makes a short sound",
   "fw.benefit.playTakesOver":
     "Pressing play should get you the sound at once, also while another device plays",
-  "fw.benefit.nodCorrection": "Should let you correct nods that your iPhone doesn’t recognise",
-  "fw.benefit.nodsKept": "Should keep that correction in the earbuds, also after the case",
+  "fw.benefit.nodCorrection": "Lets you correct nods that your iPhone doesn’t recognise",
+  "fw.benefit.nodsKept": "Keeps that correction in the earbuds, also after the case",
   "fw.benefit.twoDevicesLog": "Records how two devices take turns, to find a fault",
   "fw.benefit.iosPairing": "Fixes pairing and playback with iOS 27",
   "fw.benefit.newerIphonesTest": "Should let iPhones with iOS 26 and 27 pair",

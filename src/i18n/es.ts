@@ -2458,8 +2458,8 @@ export const ES: Dictionary = {
   "fw.benefit.playTakesOver":
     "Al pulsar reproducir deberías oír el sonido al instante, aunque suene otro dispositivo",
   "fw.benefit.nodCorrection":
-    "Debería permitirte corregir los gestos de asentir que tu iPhone no reconoce",
-  "fw.benefit.nodsKept": "Debería guardar esa corrección en los auriculares, también después del estuche",
+    "Te permite corregir los gestos de asentir que tu iPhone no reconoce",
+  "fw.benefit.nodsKept": "Guarda esa corrección en los auriculares, también después del estuche",
   "fw.benefit.twoDevicesLog": "Registra cómo se turnan dos dispositivos, para encontrar un fallo",
   "fw.benefit.iosPairing": "Corrige el emparejamiento y la reproducción con iOS 27",
   "fw.benefit.newerIphonesTest": "Debería permitir que los iPhone con iOS 26 y 27 se emparejen",

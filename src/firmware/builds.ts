@@ -4,6 +4,7 @@ import {
   OFFERED_FIRMWARES,
   SUPPORTED_MODELS,
   readBaseVersion,
+  replacementFor,
   runsTesterBase,
   shownVersionAfterUpdate,
   type AirRepsModelSpec,
@@ -157,7 +158,7 @@ function isLower(a: number[], b: number[]): boolean {
 }
 
 /**
- * The test build these earbuds run, while it is in the list or our pick is no newer than it: `null`
+ * The test build these earbuds run, while it or its successor is in the list or our pick is no newer: `null`
  * for one Studio doesn't know. `undefined`: they run none, or there is something newer by now.
  */
 function testRunning(
@@ -174,7 +175,9 @@ function testRunning(
   const runs = releaseOf(test?.version ?? reported);
   const picked = releaseOf(pick.version);
   // A test build that is still in the list has something our pick lacks, also when that one is out.
-  if (test && compatible.includes(test)) return test;
+  // The same goes for one whose place another test build took.
+  const next = replacementFor(test);
+  if (test && (compatible.includes(test) || (next?.tester && compatible.includes(next)))) return test;
   return runs?.test && picked && isLower(picked.number, runs.number) ? (test ?? null) : undefined;
 }
 

@@ -170,22 +170,32 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v190t1-tester": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is v1.8.0 plus the correction for nods and shakes from Test 8, which the earbuds can now keep, also in the case. The correction works on one real pair with Test 8. This build is new: nobody has run it on real earbuds yet. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is v1.8.0 plus the correction for nods and shakes from Test 8, which the earbuds can now keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. Nobody else has tried it yet. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0",
-      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair with Test 8)",
-      "Should keep that correction in the earbuds, also in the case (untested)",
+      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
+      "Keeps that correction in the earbuds, also in the case (works on one real pair)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
           "On some pairs a straight nod is not recognised, but a slanted one is. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod counts. It does that the same way as Test 8.",
-          "New: press Save in the earbuds, and both keep it. After the case nods should work at once, on any iPhone, without Studio.",
-          "An earbud that was in the case while you saved should get it from the other one later.",
+          "New: press Save in the earbuds, and both keep it. After the case nods work at once, without Studio.",
+          "An earbud that was in the case while you saved should get it from the other one later. Nobody has tried that yet.",
           "Everything is off until you set it in Studio, under Device, Advanced Lab, Head gestures test. Until then nothing is saved, and the iPhone gets the same head movement as with v1.8.0.",
           "Everything off also removes what was saved. Do that with both earbuds out of the case before you give them away: Forget This Device and the button on the case don't remove it.",
           "A firmware update resets it, also one to this same version. Studio remembers your values and sends them again when the earbuds connect. Then press Save in the earbuds once more.",
+        ],
+      },
+      {
+        title: "What the first owner found (#76)",
+        items: [
+          "The update from Test 8 went fine, and Studio sent the values again by itself.",
+          "Upright correction on and -35 on the left, saved in both earbuds: after 10 seconds in the case, with Studio closed, nods and shakes count at once.",
+          "The right earbud needed only the upright correction. Your pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
+          "That is while standing or sitting. With Test 8, 8 to 9 of 10 counted while walking, and nods rarely did while running. The iPhone decides what is a nod, and it gets every step too.",
+          "Music with head tracking sounds right. To this owner it even follows the head better than before.",
         ],
       },
       {
@@ -217,7 +227,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t8-tester": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It works on one real pair: natural nods and shakes now count with both earbuds, where only slanted nods did before. The earbuds forget the correction in the case, so it is still a test. Test 1 of v1.9.0 corrects the same way and can keep it, but nobody has run that one yet. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It works on one real pair: natural nods and shakes now count with both earbuds, where only slanted nods did before. The earbuds forget the correction in the case, so it is still a test. Test 1 of v1.9.0 corrects the same way and keeps it, so take that one. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 Test 5",
       "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
@@ -309,7 +319,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Not better than before",
         items: [
           "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again, the iPhone can stay silent until about 10 seconds after the other device has stopped. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
-          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone. If yours don't, Test 8 can correct that.",
+          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone. If yours don't, Test 1 of v1.9.0 can correct that.",
           "Personalized Volume, Pause Media When Falling Asleep, the Ear Tip Fit Test and the Hearing Test don't work on these earbuds, with any firmware.",
         ],
       },

@@ -1004,7 +1004,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-27 (#76, 8122484771, AR-9YZM23): saved in both, and nods work after the case without Studio.
+    advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V190_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1032,6 +1033,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-27 (#76, 8118131940): natural nods and shakes count, upright on and left -35.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190t1-tester",
     sha256: S705_ULTRA_V180_TEST8_BUILD.headerSha256,
     activePartitions: {
       cm4: {
