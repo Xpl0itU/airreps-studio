@@ -2789,6 +2789,160 @@ DIRECTED_CASES[0x08004A9C] = [
 ]
 
 
+# Task HV2: 0x08005984 (session command handler, 724 code
+# bytes + literal pool + data table inside the 868-byte census
+# extent). The parser callee 0x080048c0 is steered to success
+# and plants the parsed fields through its own arguments
+# (arg2 = the stack parse buffer at sp+0x28, arg0 = the flag
+# byte at sp+0x25); the TLV walker reads each command/length
+# pair through the stubbed 0x080040a4 copy callee, planted the
+# same way (arg1 = the sp+0x26 / sp+0x2c slots). Occurrence
+# maps are absolute: the walker pair comes first, handler
+# calls follow in execution order. Globals: [0x04015000+0x71c]
+# = the stream cursor pointer (planted into scratch),
+# [0x04015000+0x72c] a compared word, [0x040160f8+0x52c] the
+# state byte. Family derived from orig-only coverage scans
+# (scan59*.py) over the true code extent [0x08005984,
+# 0x08005c5c); the descent span ends at 0x08005c58, one branch
+# short, so cases exiting via the 0x8005c56 tail loop
+# identically on both sides in the gate and drop out as
+# non-comparable — the block is covered by the scans.
+def _59_case(label, ln=4, flag=0, tlvs=(), r4a3e=0, f8=0x100,
+             f2c=0, state=0, g72c=0, occ_ret=None, extra=None):
+    writes = {(0x080048C0, 0): [(2, 0, 4, 0x1000 + ln),
+                                (0, 0, 1, flag), (2, 4, 4, f2c),
+                                (2, 8, 4, f8), (2, 0xC, 2, 0),
+                                (2, 0xE, 4, 0)]}
+    by_key = {(0x080048C0, 0): 0, (0x08004A3E, 0): r4a3e}
+    # Handler calls to the copy callee succeed by default
+    # (the scan59 configuration); occ_ret / extra override
+    # individual occurrences, and occurrences >= 10 keep the
+    # identity return the chain cases' tails rely on.
+    for o in range(2, 10):
+        by_key[(0x080040A4, o)] = 0
+    occ = 0
+    for cmd, paylen in tlvs:
+        writes[(0x080040A4, occ)] = [(1, 0, 2, cmd)]
+        by_key[(0x080040A4, occ)] = 0
+        occ += 1
+        writes[(0x080040A4, occ)] = [(1, 0, 2, paylen)]
+        by_key[(0x080040A4, occ)] = 0
+        occ += 1
+    if occ_ret:
+        for o, v in occ_ret.items():
+            by_key[(0x080040A4, o)] = v
+    if extra:
+        for o, (w, v) in extra.items():
+            if w is not None:
+                writes[(0x080040A4, o)] = w
+            by_key[(0x080040A4, o)] = v
+    return {"label": label, "regs": [0, 0, 0],
+            "plan": {"by_key": by_key, "writes": writes},
+            "pokes": [(0x04015000 + 0x71C, 4, 0x30002000),
+                      (0x04015000 + 0x72C, 4, g72c),
+                      (0x040160F8 + 0x52C, 1, state)]}
+
+
+DIRECTED_CASES[0x08005984] = [
+    _59_case("directed HV2: parse announce (flag 1)", ln=0, flag=1),
+    _59_case("directed HV2: cmd 0x11 basic", tlvs=((0x11, 0),)),
+    _59_case("directed HV2: cmd 0x11 paylen 2", tlvs=((0x11, 2),)),
+    _59_case("directed HV2: cmd 0x12 basic", tlvs=((0x12, 0),)),
+    _59_case("directed HV2: cmd 0x13 basic", tlvs=((0x13, 0),)),
+    _59_case("directed HV2: cmd 0x13 len 0x1c", ln=0x1C,
+             tlvs=((0x13, 0),)),
+    _59_case("directed HV2: cmd 0x14 basic", tlvs=((0x14, 0),)),
+    _59_case("directed HV2: cmd 0x14 paylen 2", ln=0x1C,
+             tlvs=((0x14, 2),)),
+    _59_case("directed HV2: cmd 0xf0 basic", tlvs=((0xF0, 0),)),
+    _59_case("directed HV2: cmd 0xf0 len 0x1c", ln=0x1C,
+             tlvs=((0xF0, 0),)),
+    _59_case("directed HV2: cmd 0x13 big payload", ln=0x100,
+             tlvs=((0x13, 0x40),)),
+    _59_case("directed HV2: cmd 0x10 default", tlvs=((0x10, 0),)),
+    _59_case("directed HV2: cmd 0x11 paylen 0xa", ln=0x10,
+             tlvs=((0x11, 0xA),)),
+    _59_case("directed HV2: cmd 0x11 paylen 0xa, read fails",
+             ln=0x10, tlvs=((0x11, 0xA),), occ_ret={2: 1}),
+    _59_case("directed HV2: cmd 0x11 paylen 0xa, read ok",
+             ln=0x10, tlvs=((0x11, 0xA),), occ_ret={2: 0}),
+    _59_case("directed HV2: cmd 0x12 length ok", ln=0x100,
+             tlvs=((0x12, 0xC4),), f8=0x10, occ_ret={2: 0, 3: 0}),
+    _59_case("directed HV2: cmd 0x12 tail copy fails", ln=0x100,
+             tlvs=((0x12, 0xC4),), f8=0x10, occ_ret={2: 0, 3: 1}),
+    _59_case("directed HV2: cmd 0x12 first read fails", ln=0x100,
+             tlvs=((0x12, 0xC4),), f8=0x10, occ_ret={2: 1}),
+    _59_case("directed HV2: cmd 0x12 size cap", tlvs=((0x12, 0),),
+             f8=0x140, occ_ret={2: 0}),
+    _59_case("directed HV2: cmd 0x14 state set", tlvs=((0x14, 0),),
+             state=1),
+    _59_case("directed HV2: cmd 0x14 read fails",
+             tlvs=((0x14, 0),), occ_ret={2: 1}),
+    _59_case("directed HV2: cmd 0x13 write fails",
+             tlvs=((0x13, 0),), occ_ret={2: 1}),
+    _59_case("directed HV2: cmd 0xf0 write fails",
+             tlvs=((0xF0, 0),), occ_ret={2: 1}),
+    # The 0xf0 handler zeroes [sp+0x2c] itself, then reads its
+    # payload through 0x080040a4; planting the value 1 through
+    # that call's arg1 takes the 0x8005bb0 arm.
+    _59_case("directed HV2: cmd 0xf0 value 1 (5954 arm)",
+             tlvs=((0xF0, 0),), extra={2: ([(1, 0, 4, 1)], 0)}),
+    # Two-TLV chains: the first command's handler sets the
+    # state the second one (or the finalise) dispatches on.
+    _59_case("directed HV2: chain r8 set then cmd 0x11", ln=0x20,
+             extra={0: ([(1, 0, 2, 0x11)], 0),
+                    1: ([(1, 0, 2, 0xA)], 0),
+                    2: (None, 0),
+                    3: ([(1, 0, 2, 0x11)], 0),
+                    4: ([(1, 0, 2, 0)], 0)},
+             r4a3e=1),
+    _59_case("directed HV2: chain r4 set then cmd 0x12", ln=0x100,
+             f8=0x10,
+             extra={0: ([(1, 0, 2, 0x12)], 0),
+                    1: ([(1, 0, 2, 0xC4)], 0),
+                    2: (None, 0), 3: (None, 0),
+                    4: ([(1, 0, 2, 0x12)], 0),
+                    5: ([(1, 0, 2, 0)], 0)}),
+    # At 0x8005af8 the handler compares [0x04015000+0x72c]
+    # against [sp+0x2c] — which by then holds the walker's
+    # payload length, not the parse field; its own read call
+    # (occurrence 2) replants it to 0, and paylen 4 then
+    # satisfies the (cursor << 5) + 4 equality at 0x8005b0a.
+    _59_case("directed HV2: cmd 0x14 exact length", ln=0x1C,
+             tlvs=((0x14, 4),), extra={2: ([(1, 0, 4, 0)], 0)}),
+    # Tight chain: 0x12 success (f8=0 makes the length check
+    # paylen == 4) sets r4=1 at 0x8005bcc; 0x11 with a
+    # failing 0x08004a3e sets r8=1 at 0x8005bc6; the remaining
+    # count then hits zero and the finalise dispatches on
+    # both flags (0x8005a10 / 0x8005a12).
+    _59_case("directed HV2: chain r4+r8 then finalise", ln=0x16,
+             f8=0, r4a3e=1,
+             extra={0: ([(1, 0, 2, 0x12)], 0),
+                    1: ([(1, 0, 2, 4)], 0),
+                    2: (None, 0), 3: (None, 0),
+                    4: ([(1, 0, 2, 0x11)], 0),
+                    5: ([(1, 0, 2, 0xA)], 0),
+                    6: (None, 0)}),
+    _59_case("directed HV2: cmd 0x14 cursor mismatch",
+             tlvs=((0x14, 2),), ln=0x1C, g72c=1),
+    # Second walker pair: the length read fails (0x8005c0a).
+    _59_case("directed HV2: second length read fails", ln=0x20,
+             extra={0: ([(1, 0, 2, 0xF0)], 0),
+                    1: ([(1, 0, 2, 0)], 0),
+                    2: (None, 0),
+                    3: ([(1, 0, 2, 0x11)], 0),
+                    4: ([(1, 0, 2, 0)], 1)}),
+    # The 0x13 handler sets [sp+0x14] on success; a second
+    # 0x13 then takes the already-set arm (0x8005b36).
+    _59_case("directed HV2: cmd 0x13 twice", ln=0x20,
+             extra={0: ([(1, 0, 2, 0x13)], 0),
+                    1: ([(1, 0, 2, 0)], 0),
+                    2: (None, 0),
+                    3: ([(1, 0, 2, 0x13)], 0),
+                    4: ([(1, 0, 2, 0)], 0)}),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 

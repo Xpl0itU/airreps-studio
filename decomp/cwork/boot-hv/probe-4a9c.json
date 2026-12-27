@@ -1,0 +1,32 @@
+{
+ "entry": "0x8004a9c",
+ "verdict": "FAIL",
+ "detail": "under directed case directed HV: id 2 full create path: memory writes differ (pages ['0x30000000']) (orig r0=0x00000000 cand r0=0x00000000)",
+ "coverage": null,
+ "candidate": "gcc13@-Os",
+ "meta": {
+  "entry": "0x8004a9c",
+  "span": [
+   "0x8004a9c",
+   "0x8004c54"
+  ],
+  "descent": [
+   "0x8004a9c",
+   "0x8004c48"
+  ],
+  "blocks": 39,
+  "insns": 173,
+  "ext_calls": [
+   "0x8003230",
+   "0x8004104",
+   "0x80045e0",
+   "0x800495a",
+   "0x80049b0",
+   "0x8004a00",
+   "0x8008b38"
+  ],
+  "returns_value": true,
+  "exit_r1_writes": [],
+  "source": "decomp/cwork/boot-ho/cand/boot_08004a9c.c"
+ }
+}
