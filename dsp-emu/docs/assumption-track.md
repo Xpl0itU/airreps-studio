@@ -320,6 +320,50 @@ richer state.
   real audio frame runs on the assumption track, and none is
   claimed.**
 
+## A7 candidates (Task IK, 2026-12-27) — all convicted
+
+Five candidate semantics for the FE vendor-op word that read
+state beyond the operand register, each implemented once as a
+default-off override in the Rust core (`FeSemantics` in
+`decomp/tools/xtensa-rs/src/assumptions.rs`), each graded BEFORE
+running, and each judged by falsification gates pre-stated in
+the Task IK brief: (i) the process entry runs past 232
+instructions and completes a full frame period; (ii) every store
+of the period lands inside the audio buffer regions named from
+the stream config before running; (iii) repeated frames stable;
+(iv) zero-gain outputs bounded and finite. A candidate failing
+any gate is convicted as written — no tuning, no partial credit.
+Raw record: `dsp-emu/audio-loop/ik-a7-gates.json`; full report:
+`decomp/cwork/RESULTS-IK.md`. **All results below are
+assumption-track data; none feeds a D-claim.**
+
+| Candidate | Semantics (a_s := …) | Evidence grade | Verdict |
+|---|---|---|---|
+| A7a TrackLoad | a_{s−1} | analogous | CONVICTED, gate (ii) |
+| A7b TrackLoadPlus4 | a_{s−1} + 4 | speculative | CONVICTED, gate (ii) |
+| A7c PortSweep | a_{s−3} + (63 − LCOUNT)·4 | speculative | CONVICTED, gate (ii) |
+| A7d WorkWindow | 0x04563020 + (s << 8) | speculative | CONVICTED, gate (ii) |
+| A7e TableLoad | mem32[a_{s−4} + (a_s << 2)] | speculative | CONVICTED, gate (i) |
+
+A7a–A7d each complete the period (902 instructions, 128 FE
+executions, 148 stores, identical across 8 periods) and keep
+all 64 kernel stores (PC 0x08067658) inside the named regions —
+descriptive facts, not gate credit. Each is convicted by the
+same 4 post-loop framework-bookkeeping stores (PCs 0x0803F4A8,
+0x0803F4AA, 0x0803F558, 0x0803F55C) to 0x04550D9C and
+0x045479E4, outside the regions named before running; gates
+(iii)–(iv) stand NOT_EVALUATED for them. A7e faults at 235
+instructions (fault address 0x3D2AAA00) on the standard probe
+input; on silence input it completes a period, so its value
+path is input-dependent. Two further classes were eliminated
+before running, on measurement: an SR-load semantics (no
+special register holds an audio pointer at the kernel site)
+and a circular-buffer semantics (AE_CBEGIN0/AE_CEND0 read 0 at
+the site, and HiFi circular addressing binds AE coprocessor
+loads/stores, not core `s32i.n` stores). No A7 candidate is
+adopted; A5 identity remains the track's FE semantics, and the
+A5 wall stands as recorded above.
+
 ## What this track is for
 
 Optimisation work that needs the DSP executing *past* a wall to

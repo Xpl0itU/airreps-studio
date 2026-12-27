@@ -299,6 +299,66 @@ pub fn run_handlers(segment: &[u8]) -> String {
         peq_case("phase1-enable1-band0-stagedZero".into(), 1, 1, 0, Some(0));
         peq_case("phase1-enable1-band0-stagedPattern".into(), 1, 1, 0, Some(0x8000));
     }
+    // Boundary-location family: the recipe-faithful sweep above
+    // varies the fields in the descriptor; these cases instead
+    // carry the same field bytes in the block the descriptor
+    // points at (DESC+0), descriptor fields zeroed, to determine
+    // which of the two the handler actually consumes.
+    let mut block_case = |label: String, phase: u32, enable: u32, band: u32| {
+        let mut core = booted_core(segment, None);
+        for i in (0..64).step_by(4) {
+            core.mem_write(DESC + i, 4, 0).expect("ik: DESC clear");
+        }
+        for i in (0..64).step_by(4) {
+            core.mem_write(0x0457_3000 + i, 4, 0).expect("ik: BLK clear");
+        }
+        core.mem_write(DESC, 4, 0x0457_3000).expect("ik: DESC+0");
+        core.mem_write(0x0457_3000 + 4, 2, 0xe401).expect("ik: BLK+4");
+        core.mem_write(0x0457_3000 + 6, 1, band).expect("ik: BLK+6");
+        core.mem_write(0x0457_3000 + 7, 1, phase).expect("ik: BLK+7");
+        core.mem_write(0x0457_3000 + 12, 1, enable).expect("ik: BLK+12");
+        core.mem_write(0x0457_3000 + 13, 1, 2).expect("ik: BLK+13");
+        let snap = snapshot(&core);
+        let (status, rv, ins, cyc, fp, fa) = call(&mut core, PEQ_THUNK, &[DESC], 5_000_000);
+        let d = diff(&snap, &snapshot(&core));
+        if !first {
+            out.push(',');
+        }
+        first = false;
+        out.push_str(&format!(
+            "{{\"label\":\"{}\",{},\"structAfter\":{},{} }}",
+            label,
+            outcome_json(&status, rv, ins, cyc, fp, fa),
+            struct_json(&mut core, PEQ_STRUCT, 48),
+            footprint_json(&d, 400)
+        ));
+    };
+    for phase in [0u32, 1] {
+        for enable in [0u32, 1] {
+            for band in 0..4u32 {
+                block_case(format!("blk-phase{}-enable{}-band{}", phase, enable, band), phase, enable, band);
+            }
+        }
+    }
+    // Argument-consumption probes: does the thunk dereference its
+    // descriptor argument at all in this state?
+    for (label, arg) in [("descNull", 0u32), ("descIsBlock", 0x0457_3000u32)] {
+        let mut core = booted_core(segment, None);
+        let snap = snapshot(&core);
+        let (status, rv, ins, cyc, fp, fa) = call(&mut core, PEQ_THUNK, &[arg], 5_000_000);
+        let d = diff(&snap, &snapshot(&core));
+        if !first {
+            out.push(',');
+        }
+        first = false;
+        out.push_str(&format!(
+            "{{\"label\":\"{}\",{},\"structAfter\":{},{} }}",
+            label,
+            outcome_json(&status, rv, ins, cyc, fp, fa),
+            struct_json(&mut core, PEQ_STRUCT, 48),
+            footprint_json(&d, 400)
+        ));
+    }
     out.push_str("]},\"gains\":{\"cases\":[");
     // Gain vectors: six s16 channels packed LE into 12 bytes.
     let mut vectors: Vec<(String, [i16; 6])> = vec![("zero".into(), [0; 6]), ("all+256".into(), [256; 6]), ("all-256".into(), [-256; 6])];
