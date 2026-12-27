@@ -1,0 +1,125 @@
+{
+ "comment": "Task IJ2 baseline batch 4",
+ "records": [
+  {
+   "address": "0x081f8d70",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0834a9dc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082969e8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08299468",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081f8a20",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08258c10",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082575e8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082b99c8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0825a0fc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x083652c8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0823cb08",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082b5eee",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0835be7c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0829803c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081e9ff8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08240064",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081d6d98",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0828ca60",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0827d4c0",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081f05d4",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0826685c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082fd580",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08240b68",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082883bc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082263f0",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082609b8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08254a44",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082abfe4",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0825b18a",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082dec90",
+   "build": "gcc13@-Os"
+  }
+ ]
+}
