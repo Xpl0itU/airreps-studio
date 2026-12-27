@@ -2428,6 +2428,43 @@ DIRECTED_CASES[0x080053BC] = [
 ]
 
 
+# Task HV directed cases: 0x08005780. The session path (flags
+# bit31 set, bit30/bit3 clear) reaches the name-read arm at
+# 0x8005806 only when (4a9c's return | byte[sp+0x43]) & 0xff ==
+# 0: steer the read to 0 and poke the byte 0 at BOTH the
+# original's stack slot (entry_sp-45) and the candidate's
+# _frame slot (entry_sp-0x830+979; the candidate zeroes that
+# byte itself, the poke keeps the original in step — the byte
+# is inside the stubbed memset's range, so 0 is also its real
+# post-memset value). The 0x2f arm at 0x800586a needs the
+# stubbed 0x08004a9c to have written "/"+len into the caller's
+# buffer — callee-write steering through arg1. Block
+# 0x80058aa is not covered by any case: it is proven
+# unreachable (byte[sp+8] is stored 0 at 0x0800588c and no
+# in-body instruction or call argument writes that slot
+# before the read at 0x080058a0).
+DIRECTED_CASES[0x08005780] = [
+    {"label": "directed HV: session path, count 5",
+     "regs": [0x00000001, 0, 0, 0],
+     "pokes": [(0x20007FD3, 1, 0), (0x20007BA3, 1, 0)],
+     "plan": {"by_key": {(0x08004A9C, 0): 0, (0x08005E48, 0): 5,
+                         (0x080032D4, 0): 0xFFFFFFFF,
+                         (0x08004930, 0): 0, (0x08005658, 0): 0}}},
+    {"label": "directed HV: slash arm, sl=1 (bl 5954)",
+     "regs": [0x00000009, 0, 0, 0],
+     "plan": {"writes": {(0x08004A9C, 0): [(1, 0, 1, 0x2F),
+                                           (1, 1, 1, 0x01)]},
+              "by_key": {(0x08004A9C, 0): 0, (0x08004930, 0): 0,
+                         (0x08005658, 0): 0}}},
+    {"label": "directed HV: slash arm, dispatch error (r4=0xff)",
+     "regs": [0x00000009, 0, 0, 0],
+     "plan": {"writes": {(0x08004A9C, 0): [(1, 0, 1, 0x2F),
+                                           (1, 1, 1, 0x01)]},
+              "by_key": {(0x08004A9C, 0): 0, (0x08004930, 0): 0,
+                         (0x08005658, 0): 7}}},
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
