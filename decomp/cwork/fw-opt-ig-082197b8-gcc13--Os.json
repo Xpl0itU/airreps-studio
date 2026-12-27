@@ -1,0 +1,11 @@
+{
+ "comment": "Task IG fixed-source re-adjudication for 0x082197b8: baseline is the shipped source (undeclared thunk_FUN_08309de0 calls) at gcc13@-Os; variant declares and calls ext_08309de0 at gcc13@-Os.",
+ "records": [
+  {
+   "address": "0x082197b8",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/ig-variants/app_fn_082197b8.c",
+   "variant_build": "gcc13@-Os"
+  }
+ ]
+}

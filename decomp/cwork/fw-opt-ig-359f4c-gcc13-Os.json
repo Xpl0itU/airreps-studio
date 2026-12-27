@@ -1,0 +1,11 @@
+{
+ "comment": "Task IG fixed-source re-adjudication for 0x08359f4c: baseline is the shipped (defective) source at gcc13@-Os; variant is the call-name-corrected source at gcc13@-Os.",
+ "records": [
+  {
+   "address": "0x08359f4c",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/ig-variants/app_fn_08359f4c.c",
+   "variant_build": "gcc13@-Os"
+  }
+ ]
+}

@@ -1,0 +1,988 @@
+{
+ "method": {
+  "scope": "all .c files under decomp/src",
+  "files_checked": 11268,
+  "batch_size": 100,
+  "flags": [
+   "-mcpu=cortex-m4",
+   "-mthumb",
+   "-mfloat-abi=soft",
+   "-fno-builtin",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-nostdlib",
+   "-Wall",
+   "-Wno-unused",
+   "-Wno-parentheses",
+   "-Wno-misleading-indentation",
+   "-Wno-format",
+   "-Wno-sign-compare",
+   "-Wno-unused-result",
+   "-Werror=implicit-function-declaration",
+   "-fsyntax-only"
+  ],
+  "diagnostic_unit": "first implicit use per (translation unit, callee); call_sites lists every textual call of that callee in the file"
+ },
+ "compilers": {
+  "gcc13": {
+   "version": "arm-none-eabi-gcc (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009",
+   "path": "/home/hatch/workspace/airreps/decomp-tools/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc",
+   "batches": 113,
+   "batches_nonzero": 4,
+   "diagnostic_rows": 12,
+   "distinct_file_callee_hits": 12,
+   "files_affected": 5,
+   "self_call_prefix_hits": 2,
+   "other_error_diagnostics": 81,
+   "other_errors_sample": [
+    {
+     "file": "decomp/src/bt/lc/leaf_vsqrt.f32_bx__083046e8.c",
+     "line": 14,
+     "message": "expected '=', ',', ';', 'asm' or '__attribute__' before '.' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082c5a2c.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082c5a2c.c",
+     "line": 21,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/082eb220.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/082eb220.c",
+     "line": 24,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0830c4ae.c",
+     "line": 23,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/083138f8.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/083138f8.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0832954e.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0832954e.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 25,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 26,
+     "message": "unknown type name 'undefined2'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 27,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 29,
+     "message": "'g_i32_081d6e50' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 30,
+     "message": "'undefined1' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 30,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 31,
+     "message": "'undefined2' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 31,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "message": "'g_u32_081d6e58' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "message": "'g_u32_081d6e54' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 34,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 35,
+     "message": "'undefined4' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 35,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 36,
+     "message": "'g_u32_081d6e5c' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 37,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 37,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 38,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 41,
+     "message": "'g_u32_081d6e60' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 42,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0820bc84.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0820bc84.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0821643c.c",
+     "line": 199,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0821643c.c",
+     "line": 199,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08245650.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08245650.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08245650.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0826b9d4.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0826b9d4.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 24,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 27,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 33,
+     "message": "'g_u32_08283b10' undeclared (first use in this function)"
+    }
+   ],
+   "hits": [
+    {
+     "file": "decomp/src/app/081d/app_fn_081dd6e8.c",
+     "line": 213,
+     "column": 10,
+     "callee": "func_081dd6e8",
+     "suggestion": "fn_081dd6e8",
+     "call_sites": [
+      213
+     ],
+     "defined_symbols": [
+      "__attribute__",
+      "fn_081dd6e8"
+     ],
+     "prefix_swapped": "fn_081dd6e8",
+     "self_call_prefix_class": true,
+     "true_entry_if_class": "fn_081dd6e8"
+    },
+    {
+     "file": "decomp/src/app/0821/app_fn_082197b8.c",
+     "line": 64,
+     "column": 9,
+     "callee": "thunk_FUN_08309de0",
+     "suggestion": null,
+     "call_sites": [
+      64,
+      65,
+      66
+     ],
+     "defined_symbols": [
+      "fn_082197b8"
+     ],
+     "prefix_swapped": null,
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/app/0835/app_fn_08359f4c.c",
+     "line": 231,
+     "column": 10,
+     "callee": "func_08359f4c",
+     "suggestion": "fn_08359f4c",
+     "call_sites": [
+      231,
+      820,
+      1242,
+      1553
+     ],
+     "defined_symbols": [
+      "__attribute__",
+      "fn_08359f4c"
+     ],
+     "prefix_swapped": "fn_08359f4c",
+     "self_call_prefix_class": true,
+     "true_entry_if_class": "fn_08359f4c"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 36,
+     "column": 3,
+     "callee": "func_0x08309260",
+     "suggestion": null,
+     "call_sites": [
+      36,
+      41
+     ],
+     "defined_symbols": [
+      "dump_tables_via_log__081d6d98"
+     ],
+     "prefix_swapped": "fn_0x08309260",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "column": 3,
+     "callee": "func_0x0830a300",
+     "suggestion": null,
+     "call_sites": [
+      32
+     ],
+     "defined_symbols": [
+      "dump_tables_via_log__081d6d98"
+     ],
+     "prefix_swapped": "fn_0x0830a300",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 33,
+     "column": 5,
+     "callee": "func_0x081fc2e4",
+     "suggestion": null,
+     "call_sites": [
+      33,
+      42,
+      50,
+      64,
+      74,
+      92
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x081fc2e4",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 60,
+     "column": 11,
+     "callee": "func_0x08279ea2",
+     "suggestion": null,
+     "call_sites": [
+      60
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279ea2",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 54,
+     "column": 17,
+     "callee": "func_0x08279ea8",
+     "suggestion": null,
+     "call_sites": [
+      54
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279ea8",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 36,
+     "column": 7,
+     "callee": "func_0x08279f7c",
+     "suggestion": null,
+     "call_sites": [
+      36
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279f7c",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 78,
+     "column": 13,
+     "callee": "func_0x08281bd8",
+     "suggestion": null,
+     "call_sites": [
+      78
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08281bd8",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 68,
+     "column": 17,
+     "callee": "func_0x0828381c",
+     "suggestion": null,
+     "call_sites": [
+      68
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x0828381c",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 87,
+     "column": 11,
+     "callee": "func_0x082839d4",
+     "suggestion": null,
+     "call_sites": [
+      87
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x082839d4",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    }
+   ]
+  },
+  "gcc15": {
+   "version": "arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203",
+   "path": "/home/hatch/workspace/airreps/mp-build/toolchains/gcc15/bin/arm-none-eabi-gcc",
+   "batches": 113,
+   "batches_nonzero": 7,
+   "diagnostic_rows": 12,
+   "distinct_file_callee_hits": 12,
+   "files_affected": 5,
+   "self_call_prefix_hits": 2,
+   "other_error_diagnostics": 88,
+   "other_errors_sample": [
+    {
+     "file": "decomp/src/app/0821/app_fn_082197b8.c",
+     "line": 55,
+     "message": "too many arguments to function 'ext_08267e20'; expected 0, have 3"
+    },
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 51,
+     "message": "too many arguments to function 'ext_082853bc'; expected 0, have 1"
+    },
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 58,
+     "message": "too many arguments to function 'ext_082853bc'; expected 0, have 1"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 55,
+     "message": "too many arguments to function 'ext_082d189e'; expected 0, have 2"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 56,
+     "message": "too many arguments to function 'ext_082d18d0'; expected 0, have 3"
+    },
+    {
+     "file": "decomp/src/app/0830/fn_08300890__08300890.c",
+     "line": 19,
+     "message": "'return' with no value, in function returning non-void [-Wreturn-mismatch]"
+    },
+    {
+     "file": "decomp/src/app/0830/fn_08300890__08300890_s605.c",
+     "line": 19,
+     "message": "'return' with no value, in function returning non-void [-Wreturn-mismatch]"
+    },
+    {
+     "file": "decomp/src/bt/lc/leaf_vsqrt.f32_bx__083046e8.c",
+     "line": 14,
+     "message": "expected '=', ',', ';', 'asm' or '__attribute__' before '.' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082ba7fc.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082c5a2c.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/dm2l/082c5a2c.c",
+     "line": 21,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/082eb220.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/082eb220.c",
+     "line": 24,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0830c4ae.c",
+     "line": 23,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/08313788.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/083138f8.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/083138f8.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0832954e.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/bt/lc/0832954e.c",
+     "line": 21,
+     "message": "unknown type name 'uint'; did you mean 'int'?"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 25,
+     "message": "unknown type name 'undefined1'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 26,
+     "message": "unknown type name 'undefined2'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 27,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 29,
+     "message": "'g_i32_081d6e50' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 30,
+     "message": "'undefined1' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 30,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 31,
+     "message": "'undefined2' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 31,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "message": "'g_u32_081d6e58' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "message": "'g_u32_081d6e54' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 34,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 35,
+     "message": "'undefined4' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 35,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 36,
+     "message": "'g_u32_081d6e5c' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 37,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 37,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 38,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 41,
+     "message": "'g_u32_081d6e60' undeclared (first use in this function)"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 42,
+     "message": "expected expression before ')' token"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081e46cc.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0820bc84.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0820bc84.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0821643c.c",
+     "line": 199,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/0821643c.c",
+     "line": 199,
+     "message": "unknown type name 'undefined4'"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08245650.c",
+     "line": 21,
+     "message": "unknown type name 'undefined4'"
+    }
+   ],
+   "hits": [
+    {
+     "file": "decomp/src/app/081d/app_fn_081dd6e8.c",
+     "line": 213,
+     "column": 10,
+     "callee": "func_081dd6e8",
+     "suggestion": "fn_081dd6e8",
+     "call_sites": [
+      213
+     ],
+     "defined_symbols": [
+      "__attribute__",
+      "fn_081dd6e8"
+     ],
+     "prefix_swapped": "fn_081dd6e8",
+     "self_call_prefix_class": true,
+     "true_entry_if_class": "fn_081dd6e8"
+    },
+    {
+     "file": "decomp/src/app/0821/app_fn_082197b8.c",
+     "line": 64,
+     "column": 9,
+     "callee": "thunk_FUN_08309de0",
+     "suggestion": null,
+     "call_sites": [
+      64,
+      65,
+      66
+     ],
+     "defined_symbols": [
+      "fn_082197b8"
+     ],
+     "prefix_swapped": null,
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/app/0835/app_fn_08359f4c.c",
+     "line": 231,
+     "column": 10,
+     "callee": "func_08359f4c",
+     "suggestion": "fn_08359f4c",
+     "call_sites": [
+      231,
+      820,
+      1242,
+      1553
+     ],
+     "defined_symbols": [
+      "__attribute__",
+      "fn_08359f4c"
+     ],
+     "prefix_swapped": "fn_08359f4c",
+     "self_call_prefix_class": true,
+     "true_entry_if_class": "fn_08359f4c"
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 36,
+     "column": 3,
+     "callee": "func_0x08309260",
+     "suggestion": null,
+     "call_sites": [
+      36,
+      41
+     ],
+     "defined_symbols": [
+      "dump_tables_via_log__081d6d98"
+     ],
+     "prefix_swapped": "fn_0x08309260",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/081d6d98.c",
+     "line": 32,
+     "column": 3,
+     "callee": "func_0x0830a300",
+     "suggestion": null,
+     "call_sites": [
+      32
+     ],
+     "defined_symbols": [
+      "dump_tables_via_log__081d6d98"
+     ],
+     "prefix_swapped": "fn_0x0830a300",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 33,
+     "column": 5,
+     "callee": "func_0x081fc2e4",
+     "suggestion": null,
+     "call_sites": [
+      33,
+      42,
+      50,
+      64,
+      74,
+      92
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x081fc2e4",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 60,
+     "column": 11,
+     "callee": "func_0x08279ea2",
+     "suggestion": null,
+     "call_sites": [
+      60
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279ea2",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 54,
+     "column": 17,
+     "callee": "func_0x08279ea8",
+     "suggestion": null,
+     "call_sites": [
+      54
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279ea8",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 36,
+     "column": 7,
+     "callee": "func_0x08279f7c",
+     "suggestion": null,
+     "call_sites": [
+      36
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08279f7c",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 78,
+     "column": 13,
+     "callee": "func_0x08281bd8",
+     "suggestion": null,
+     "call_sites": [
+      78
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x08281bd8",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 68,
+     "column": 17,
+     "callee": "func_0x0828381c",
+     "suggestion": null,
+     "call_sites": [
+      68
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x0828381c",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    },
+    {
+     "file": "decomp/src/reference/decompiled/unassigned/08283a08.c",
+     "line": 87,
+     "column": 11,
+     "callee": "func_0x082839d4",
+     "suggestion": null,
+     "call_sites": [
+      87
+     ],
+     "defined_symbols": [
+      "event_dispatch__08283a08",
+      "if"
+     ],
+     "prefix_swapped": "fn_0x082839d4",
+     "self_call_prefix_class": false,
+     "true_entry_if_class": null
+    }
+   ]
+  }
+ },
+ "comparison": {
+  "union_distinct_file_callee_hits": 12,
+  "intersection_distinct_file_callee_hits": 12,
+  "gcc13_only": [],
+  "gcc15_only": []
+ }
+}
