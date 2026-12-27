@@ -1153,7 +1153,11 @@ inside the module cave:
   session-span helpers, tests a byte at object +0xD8,
   and on that path increments a counter at object
   +0xD4, capped at 0xFF. It matters here only because
-  of §16.3.
+  of §16.3. [Correction (2026-12-27, §16.7.2): the
+  "no stock-side hook" aside is wrong — the function
+  is the §4 B.W whole-function replacement at
+  0x0825F67C, hooked since v1.5.0; and the counter
+  is the RPA rotation tick count, §16.7.2.]
 
 As in §14, the unhooked handlers inside the recompiled
 span (SendKeys / DeleteKeys) cannot be read off a binary
@@ -1197,6 +1201,16 @@ observation. Porting an uncharacterised mid-body entry
 is the class of change the safety review exists to
 stop (cf. §14.8 on the stubbed NVKEY routine).
 
+**Correction (2026-12-27, §16.7): the BL target above
+is misdecoded.** Hand-decoding the BL at 0x08261C8A
+(`f7ce fc17`) and re-reading the image give the target
+as **0x082304BC**, not 0x082302BC — a transposed digit.
+0x082302BC is indeed the counter block's second
+instruction, as described above, but no branch reaches
+it; the actual target is a proper function entry, a
+pre-hook wrapper (§16.7.1). The §16.3 lead is closed
+by §16.7, which also identifies the counter.
+
 ### 16.4 NVDM — the FC06 version string only
 
 Against v1.7.0 the NVDM delta is exactly 5 bytes in one
@@ -1235,7 +1249,7 @@ site. The follow-up is closed.
 | Cave recompile; every hooked function instruction-identical (§16.2) | **KEEP-OURS** | No behavioural delta to port: the recompile moves code without changing any measured mechanism. Our source already implements the (S) mechanism (§14.8 PORT, §15.4) and the session framing |
 | Session layer = v1.5.0 framing, dispatcher span byte-identical (§16.2) | **KEEP-OURS** | The v1.6.0 rewrite stays absent and stays out, per the standing guardrail; nothing to adopt, nothing displaced |
 | (S) stem-swipe volume memory (§16.2) | **ALREADY-ADOPTED** | Mechanism verified unchanged in the new compile (state +0x136/+0x137, seed 0x5A ×31 hash, same conditions); DU's port already carries it |
-| New hook at 0x08261C8A into the cave counter block (§16.3) | **CATALOGUE-ONLY** | The release's only genuinely new code delta, and its semantics are not identifiable from the binary (mid-body entry, uncharacterised counter). Lead for the MagicPairing/session track; revisit on a harness observation or a v1.8.0 source drop — never as a blind port |
+| New hook at 0x08261C8A (§16.3, corrected §16.7.1) | **CATALOGUE-ONLY** | Characterised in §16.7: a pre-hook wrapper that deletes NVKEY FC20 when the stock provisioning marker F082 reads exactly {0x55}, then runs the stock callee in full. An identity-reset trigger on a provisioning path; our MagicPairing already regenerates identity under our own Forget semantics, and what sets F082 in the field is outside the binary. The §16.3 counter is a separate, older mechanism — the RPA rotation tick count, **ALREADY-ADOPTED** as part of the §4/§14 port (§16.7.2) |
 | Apple-mode gate stub (§16.5) | — | No delta: byte-identical to v1.7.0. The three-state record closes the v1.15.0 follow-up |
 | Chimes / ROFS (§16.1) | **ALREADY-ADOPTED** | Segment byte-identical to v1.7.0's; the adopted set in `decomp/src/data/rofs/` (provenance `adopted-ultra-v170.json`, segment `b35fefee…`) remains byte-current — nothing to re-adopt |
 | NVDM FC06 version string (§16.4) | **CATALOGUE-ONLY** | Their build's version tag (`v1.8T1`); our builds carry their own tags. No behavioural content, and no other NVDM byte moved |
@@ -1253,6 +1267,223 @@ MagicPairing/session track's harness work. Everything
 else in v1.8.0 Test 1 is already adopted, deliberately
 kept-ours, or catalogued with its revisit condition
 named.
+
+### 16.7 The §16.3 lead, closed (2026-12-27): an identity-reset hook, and the counter is the RPA tick count
+
+Measured by full disassembly of the S865 stock, v1.7.0
+and v1.8.0 Test 1 CM4 images (packages decrypted and
+SHA-verified as in §16.1), literal pools decoded, and
+image-wide xref scans — the §17.5 method. The lead
+splits in two, because §16.3 joined two things that
+are not joined in the binary: the new hook at
+0x08261C8A, and the +0xD4 counter in the §16.2 cave
+function. Each is characterised below; the headline
+is that the hook does not touch the counter, and the
+counter was never a v1.8.0 delta.
+
+#### 16.7.1 The hook at 0x08261C8A — a pre-hook that deletes FC20 on the provisioning marker
+
+The BL's real target is **0x082304BC** (§16.3
+correction, above): a proper function entry
+(`push {r0, r1, r2, lr}` — it preserves the argument
+registers across its own work), not a mid-body entry.
+Its whole body, measured:
+
+1. Read NVKEY **0xF082**, exactly 1 byte, via the
+   stock read wrapper 0x081E63E0 (out byte and a
+   length word preset to 1 on its stack frame).
+2. Iff the read succeeds, the length reads back 1,
+   and the byte is **0x55**: call **0x081E649C**
+   with r0 = **0xFC20**.
+3. Unconditionally, call the stock callee
+   **0x08262624** (the literal at 0x08230500 is
+   0x08262625) and return its result.
+
+So the original callee still runs, in full, after the
+wrapper; nothing is skipped, reordered or given
+different arguments. The delta is purely additive:
+one conditional call ahead of the stock processing.
+
+0x081E649C is the NVKEY family's per-key **delete**
+operation. The wrapper row at 0x081E63E0–0x081E649C
+is read (63E0), write (640C), a fourth op (643C),
+length (6474 — `ADDR_NVKEY_LEN` in our own
+`airoha_targets.h`), and 649C, whose inner function
+(0x81E7538) rewrites the key's NVDM item headers via
+0x81E685C and returns a zero/nonzero status. Every
+stock call site treats it as record removal: stock
+0x08262624 itself reads F082 and then applies it to
+F082 (read-and-clear, proceeding only when it
+returns 0); a state machine at 0x8254DA8 applies it
+to 0xF304 on a transition, result discarded; a caller
+at 0x82FF66C applies it to 0xE1E5, result discarded.
+Residual: the v1.5.0 source drop never names it (the
+module does not use it), so the identification rests
+on the binary and the call sites, not on a source
+symbol.
+
+The trigger is a stock provisioning marker. Stock
+**0x0824B828** writes exactly the record the hook
+tests for — one byte, 0x55, to F082, via the write
+wrapper 0x081E640C — and stock 0x08262624 is the
+provisioning-path processor of that record: it reads
+the byte and branches on it (0x55 into one processing
+flow, 0x56 into a second that applies 0x081E649C to
+0x1818 / 0x1836). The function the hook wraps,
+0x08261B58, is an initialisation routine (called from
+0x08261ABE) whose F082 call is one step in a long
+init sequence.
+
+**What the hook therefore does:** when the
+provisioning marker F082 = {0x55} is present, the
+bud's MagicPairing identity record **FC20 — the
+per-unit IRK + EncKey of §14 — is deleted** before
+the stock provisioning processing runs. On the next
+state construction the record is regenerated fresh:
+the constructor (§16.7.2) takes its invalid-record
+path, generates new key material and saves a new AMP1
+record. It is an identity-reset trigger wired into
+the provisioning path — the same theme as ULTRA's
+Forget work (§14/§15: type-less DeleteKeys also
+regenerates IRK + EncKey), driven by a stock marker
+record instead of an AACP command. What sets F082 in
+the field (which host tool, under what policy) is
+outside the binary and is not claimed here.
+
+#### 16.7.2 The +0xD4 counter — BLE RPA rotation, counted in ADV-encrypt invocations
+
+The §16.2 cave function (v1.8.0 0x08230268) is
+`mp_ble_adv_encrypt`, the module's whole-function
+replacement of stock **0x0825F67C** — the §4 B.W hook,
+present since v1.5.0 (target 0x08230004; v1.6.0
+0x0822FF88; v1.7.0 0x082301DC; v1.8.0 0x08230268),
+which `docs/icloud-connect-analysis.md` §4.2 already
+records as the BLE adv-encryption replacement. Our
+reconstructed module source
+(`scripts/magicpairing/magicpairing.c`, from the
+v1.5.0 source drop) names every piece, and the T1
+binary matches it in each relevant path:
+
+- **Object.** `mp_state_t`, the type-0x30 singleton
+  tagged "AMP1": the getter 0x822F774 walks the L2CAP
+  fixed-channel list for a node whose halfword at +4
+  is 0x30 and whose word at +0x0C is the AMP1 magic.
+  The constructor (0x8230018; allocates 412 B in the
+  T1 build) loads the FC20 record image at +0x10 and
+  generates + saves a fresh record when the stored
+  one is absent or fails its checks. T1 field map:
+  +0x10 the 100-byte FC20 record (`acc_irk` at
+  +0x1C = record +0x0C, `acc_enc_key` at +0x2C =
+  record +0x1C); **+0xD4 = `adv_ticks` (u32);
+  +0xD8 = `rpa_initialized` (u8)** — the same pair,
+  in the same order, as the source struct's tail.
+- **The function.** It builds the 16-byte ADV
+  plaintext {0, adv[0x10..0x12]} from the BLE ADV
+  payload buffer (0x14208183 in T1 — the cave reads
+  the three bytes at 0x14208193–95 and writes the
+  ciphertext at adv +0x0F = 0x14208192, the same
+  buffer and offsets the replaced stock function
+  used), encrypts under `acc_enc_key` through the
+  session transform 0x822F39C (AES-128; with no state
+  object, the key input falls back to the stock
+  flash table at 0x08317FCA — the cave's null-object
+  path), and stores the 16-byte result. The replaced
+  stock function is the stock adv-payload encryptor:
+  same three input bytes, same transform primitive
+  (0x081FC5BC), same output slot. ULTRA's replacement
+  keys the encryption on the pairing record and adds
+  the rotation below; it is called from the stock
+  function's two call sites (0x825F7E0, 0x825F8C8,
+  inside the stock function at 0x825F750).
+- **The counter's exact role.** Before encrypting:
+  `if (!rpa_initialized || ++adv_ticks >= 256)
+  mp_rotate_ble_rpa(st)` — the source line, with
+  `MP_RPA_ROTATE_TICKS` = 256. The binary is exact:
+  +0xD8 == 0 → call the rotate function (0x822F900);
+  +0xD8 != 0 → pre-increment +0xD4, store, and call
+  rotate iff the new value exceeds 0xFF (the
+  `cmp #255; bhi` at 0x082302BE/C4 — the "cap" §16.2
+  reported is the rotation threshold, not a clamp;
+  the store is unconditional). `mp_rotate_ble_rpa`
+  (0x822F900): returns at once if `acc_irk` is all
+  zero; otherwise draws 4 bytes from the crypto
+  block's generator (0x081FC4FC, `ADDR_GEN_RANDOM`),
+  derives the 6-byte RPA as ah(acc_irk, prand)
+  (0x822F70E: prand's first byte shaped 01xxxxxx,
+  hash = the transform's last 3 output bytes, RPA =
+  hash ‖ prand — §14's construction), hands it to
+  the stock set-random-address routine (0x08273CDC,
+  `ADDR_BLE_SET_RAND_ADDR`), then writes
+  `rpa_initialized` := 1 and `adv_ticks` := 0 (the
+  two writes at 0x822F92E/932).
+
+**Verdict: the +0xD4 counter governs BLE
+resolvable-private-address rotation.** It counts
+`mp_ble_adv_encrypt` invocations since the last
+rotation; on the 256th, a fresh RPA is derived from
+a fresh prand and the count restarts at 0. It gates
+nothing else — the ADV encryption runs on every
+invocation regardless — and nothing else reads it:
+an image-wide scan for +0xD4/+0xD8 accesses on this
+object finds only the constructor's memset,
+0x822F900's two writes, and this function's
+read/increment pair (the many other +212/+216
+accesses in the image are other structs' fields; in
+stock the object does not exist). One bound: the
+counter's unit is invocations, not time — what
+drives the caller at 0x825F750, and so the wall-clock
+rotation period, was not characterised; a harness
+counting adv-encrypt entries per advertising
+interval is the deciding observation.
+
+#### 16.7.3 Cross-build verdict
+
+| Mechanism | S865 | S705 |
+|---|---|---|
+| Counter / RPA rotation (this section) | Every generation measured: v1.5.0, v1.6.0, v1.7.0, v1.8.0 T1–T7 (identical hook encodings at both sites in T1/T2/T3/T5/T6/T7) | Present in v1.8T1: cave function at 0x8230248, entry hook at stock 0x825BD64, same code shape (ADV buffer offsets +0x23/+0x24 vs S865's +0x93/+0x94 — a different buffer placement, not a different mechanism) |
+| F082 → FC20 hook (§16.7.1) | **v1.8.0 test line only**: T1, T2, T3, T5, T6, T7 all carry the identical BL encoding (target 0x082304BC in every build — the cave did not move across the line). Absent in v1.5.0 / v1.6.0 / v1.7.0 (the BL calls stock) | **Absent** in v1.8T1 and v1.8T2: the reader's only call site (0x825DF02) calls the stock reader 0x825E89C directly, and no F082/FC20 wrapper exists in the S705 cave |
+
+So §17's S705 test packages do not carry the
+identity-reset hook; whether a later S705 build adds
+it is open. The counter question §16.3 posed is
+closed on both models: it was never part of this
+delta.
+
+#### 16.7.4 Disposition and harness lead
+
+**The F082 hook stays CATALOGUE-ONLY** (§16.6 line
+updated) — now on characterised grounds, not
+unidentifiability: it is a pairing-identity deletion
+trigger on a provisioning path. Our MagicPairing
+source already regenerates identity under our own
+Forget semantics (the F3 fix); adopting ULTRA's
+trigger means adopting the provisioning-marker
+policy around F082, whose writer-side behaviour in
+the field the binary cannot show. No port is built.
+**The counter/RPA mechanism is ALREADY-ADOPTED**: it
+is core §4/§14 MagicPairing, in our source as
+`mp_ble_adv_encrypt` / `mp_rotate_ble_rpa`.
+**Package consequence: none** — no PORT, the S865
+custom package stays at **.CUSTOM v3**.
+
+**Harness lead for the MagicPairing/session track**
+(the §16.3/§17.5 pattern): (i) the F082 trigger is
+directly testable — write F082 = {0x55} (1 byte),
+drive the 0x08261B58 path, and observe FC20 absent
+at the next state construction with a fresh AMP1
+record generated; negative controls are F082 length
+≠ 1, byte ≠ 0x55, and the S705 v1.8T1 image, which
+has no hook, as the differential control. (ii) RPA
+rotation is observable without instrumentation:
+`fw_ble_set_rand_addr` (0x08273CDC) receives a fresh
+6-byte address on the 256th adv-encrypt invocation
+and `adv_ticks` resets — counting entries to
+0x08230268 against calls to 0x08273CDC verifies the
+cadence on the T1 image. (iii) The constructor's
+invalid-record path is the regeneration oracle both
+leads share: whatever deletes FC20, the next
+construction must produce a well-formed AMP1 record
+or the session layer has nothing to key on.
 
 ## 17. Addendum (2026-12-26): ULTRA v1.8.0 test line, Tests 2–7 — Studio v1.22.1 / v2.0.0
 
