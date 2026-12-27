@@ -1,0 +1,8 @@
+{
+ "0x800b16c": {
+  "entry": "0x800b16c",
+  "verdict": "ERROR",
+  "detail": "TypeError: unsupported operand type(s) for &: 'dict' and 'int'",
+  "trace": "emu_start\n    raise self._hook_exception\n  File \"/home/hatch/.local/lib/python3.12/site-packages/unicorn/unicorn_py3/unicorn.py\", line 363, in wrapper\n    return func(uc, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/.local/lib/python3.12/site-packages/unicorn/unicorn_py3/unicorn.py\", line 1063, in __hook_code_cb\n    callback(uc, address, size, user_data)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 571, in chook\n    apply_contract(uc_, target, o)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 542, in apply_contract\n    uc_.reg_write(UC_ARM_REG_R0, v & 0xFFFFFFFF)\n                                 ~~^~~~~~~~~~~~\nTypeError: unsupported operand type(s) for &: 'dict' and 'int'\n"
+ }
+}

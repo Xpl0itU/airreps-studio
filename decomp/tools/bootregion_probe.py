@@ -2100,7 +2100,7 @@ DIRECTED_CASES[0x08006BA8] += [
 # 0x0800b16c pieces: the object at r0 must satisfy the magic
 # pair word[obj] == ~word[obj+0x14] or the original hangs in
 # its assert loop; piece 1 also dereferences word[obj+0xb0].
-for _e in (0x0800B16C, 0x0800B1AC, 0x0800B358):
+for _e in (0x0800B358,):
     DIRECTED_CASES[_e] = [
         {"label": "directed: valid magic object", "regs": [_S + 0x100],
          "pokes": [(_S + 0x100, 4, 0x12345678),
@@ -2110,6 +2110,70 @@ for _e in (0x0800B16C, 0x0800B1AC, 0x0800B358):
          "pokes": [(_S + 0x100, 4, 0), (_S + 0x114, 4, 0xFFFFFFFF),
                    (_S + 0x1B0, 4, _S + 0x400)]},
     ]
+
+
+# Task HV2: 0x0800b1ac field-varied family (scan in
+# boot-hv/scanb1ac.py over arg1's top nibble, 0x08003fc4's
+# return, [obj+0xba] and the globals byte at 0x04015684).
+# The g684=1 case never returns on either side (the flag
+# byte is cleared by the real 0x0800b7b8, stubbed here) and
+# contributes its blocks through the hit set; the bad-magic
+# case covers the entry assert hang block the same way.
+def _b1ac_case(label, arg1, fc4, ba, g684, aff8_busy_occ=()):
+    bk = {(0x08003FC4, 0): fc4, (0x08003FC4, 1): fc4}
+    for i in range(8):
+        bk[(0x0800AFF8, i)] = 0xFFFFFF87 if i in aff8_busy_occ else 0
+    return {"label": label, "regs": [_S + 0x100, arg1, 0, 0],
+            "pokes": [(_S + 0x100, 4, 0x12345678),
+                      (_S + 0x114, 4, 0xEDCBA987),
+                      (_S + 0x1B0, 4, _S + 0x400),
+                      (_S + 0x100 + 0xBA, 2, ba),
+                      (0x04015000 + 0x684, 1, g684)],
+            "plan": {"by_key": bk}}
+
+
+DIRECTED_CASES[0x0800B1AC] = [
+    _b1ac_case("directed HV2: class 0, fc4 0x1000", 0, 0x1000, 0, 0),
+    _b1ac_case("directed HV2: class 1, fc4 0x1000", 0x10000000, 0x1000, 0, 0),
+    _b1ac_case("directed HV2: class 2, fc4 0x1000", 0x20000000, 0x1000, 0, 0),
+    _b1ac_case("directed HV2: class 4, fc4 0x1000", 0x40000000, 0x1000, 0, 0),
+    _b1ac_case("directed HV2: class 0, fc4 0x400", 0, 0x400, 0, 0),
+    _b1ac_case("directed HV2: aff8 busy at occ2 (b326 loop)",
+               0, 0x1000, 0, 0, aff8_busy_occ=(2,)),
+    _b1ac_case("directed HV2: g684 set (b7b8 loop, hit-set only)",
+               0, 0x1000, 0, 1),
+    {"label": "directed HV2: bad magic (assert hang, hit-set only)",
+     "regs": [_S + 0x100],
+     "pokes": [(_S + 0x100, 4, 0x12345678), (_S + 0x114, 4, 0),
+               (_S + 0x1B0, 4, _S + 0x400)]},
+]
+
+
+# Task HV2: 0x0800b16c field-varied family. The body reads
+# the byte at [[obj+0xb0]+0x18] (passed to 0x0800a3d0) and
+# loops on 0x0800aff8 until it returns != -0x79.
+def _b16c_case(label, x, byte, aff8_rets):
+    return {"label": label, "regs": [_S + 0x100],
+            "pokes": [(_S + 0x100, 4, x),
+                      (_S + 0x114, 4, (~x) & 0xFFFFFFFF),
+                      (_S + 0x1B0, 4, _S + 0x400),
+                      (_S + 0x400 + 0x18, 1, byte)],
+            "plan": {"by_key": {(0x0800AFF8, i): v
+                                for i, v in enumerate(aff8_rets)}}}
+
+
+DIRECTED_CASES[0x0800B16C] = [
+    _b16c_case("directed HV2: byte 0x11, aff8 done", 0x12345678, 0x11, [0]),
+    _b16c_case("directed HV2: byte 0x33, aff8 busy once", 0x12345678,
+               0x33, [0xFFFFFF87, 0]),
+    _b16c_case("directed HV2: byte 0x77, aff8 busy twice", 0x12345678,
+               0x77, [0xFFFFFF87, 0xFFFFFF87, 3]),
+    _b16c_case("directed HV2: byte 0x00, aff8 other", 0x12345678, 0x00, [1]),
+    _b16c_case("directed HV2: byte 0xff, aff8 busy x3", 0x12345678,
+               0xFF, [0xFFFFFF87, 0xFFFFFF87, 0xFFFFFF87, 0]),
+    _b16c_case("directed HV2: byte 0x42, aff8 7", 0x12345678, 0x42, [7]),
+    _b16c_case("directed HV2: zero magic, byte 0x99", 0, 0x99, [0]),
+]
 # 0x08006692 piece entries (__addsf3 family): float specials.
 for _e in (0x08006694, 0x0800669C, 0x080066A0):
     DIRECTED_CASES[_e] = [
