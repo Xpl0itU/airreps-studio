@@ -23,6 +23,7 @@ mod digest;
 mod drives;
 mod ik;
 mod im;
+mod r#in;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -492,6 +493,45 @@ fn run(args: &[String]) -> Result<(), String> {
                 .map_err(|_| "bad --periods".to_string())?;
             let silence = args.iter().any(|a| a == "--silence");
             println!("{}", ik::run_process(&segment, fe, &probe, periods, silence));
+            Ok(())
+        }
+        "in-static" => {
+            // Task IN: static characterisation of the seven
+            // stream exports + the gain-apply fn on the genuine
+            // stream-open core. Raw facts only.
+            println!("{}", r#in::run_static(&segment));
+            Ok(())
+        }
+        "in-drive" => {
+            // Task IN: drive one export with one argument
+            // pattern on the genuine stream-open state.
+            let fe_name = arg(args, "--fe")?;
+            let fe = if fe_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::FeSemantics::parse(&fe_name)
+                        .ok_or_else(|| format!("bad --fe '{}'", fe_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            let export_idx: usize = arg(args, "--export")
+                .map_err(|_| "missing --export".to_string())?
+                .parse()
+                .map_err(|_| "bad --export".to_string())?;
+            let pattern = arg(args, "--pattern")?;
+            println!(
+                "{}",
+                r#in::run_drive(&segment, fe, &probe, periods, silence, export_idx, &pattern)
+            );
             Ok(())
         }
         "ik-handlers" => {
