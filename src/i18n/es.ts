@@ -4507,6 +4507,8 @@ export const ES: Dictionary = {
   "lab.nod.off": "Desactivar todo",
   "lab.nod.save": "Guardar en los auriculares",
   "lab.nod.savedNothing": "Aún no hay nada guardado. Busca los valores que funcionan y pulsa “{button}”.",
+  "lab.nod.savedNothingHere":
+    "En el auricular que responde no hay nada guardado. Para comprobar el otro, sácalo del estuche y pulsa “{button}”.",
   "lab.nod.savedNot": "Sin guardar. Los auriculares olvidarán esto en el estuche si no pulsas “{button}”.",
   "lab.nod.savedOne":
     "El auricular que responde ya lo ha guardado. Para comprobar el otro, sácalo del estuche y pulsa “{button}”.",

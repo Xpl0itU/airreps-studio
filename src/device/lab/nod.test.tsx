@@ -102,6 +102,37 @@ describe("the values for nods", () => {
     const locked = await connect();
     await expect(restoreNod(locked.session, () => true)).rejects.toThrow();
     expect(locked.sent).toEqual([]);
+    await restoreNod(locked.session, () => false);
+  });
+
+  it("stop halfway when an update begins, whatever was pressed before", async () => {
+    for (const press of [saveNod, turnNodOff, askNod, sendNodAgain]) {
+      const { session, transport, sent } = await connect("705.59-v19t1");
+      let updateRuns = false;
+      await restoreNod(session, () => updateRuns);
+      await setNod(session, { upright: true });
+      sent.length = 0;
+      // One command is on its way, and what was pressed waits for its turn.
+      const asked = askNod(session);
+      const pressed = press(session).catch((e: Error) => e.message);
+      await vi.waitFor(() => expect(sent).toEqual([0xc0]), { interval: 1 });
+      updateRuns = true;
+      await asked;
+      expect(await pressed).toBe("An update is being installed.");
+      expect(sent).toEqual([0xc0]);
+      expect(transport.savedNod.own).toEqual({ upright: 0, right: 0, left: 0 });
+      expect(kept()).toMatchObject([{ upright: true }]);
+      updateRuns = false;
+    }
+    // Saving is four commands. The last one is the one that writes.
+    store.clear();
+    const { session, transport, sent } = await connect("705.59-v19t1");
+    await restoreNod(session, () => sent.length > 1);
+    sent.length = 0;
+    await expect(saveNod(session)).rejects.toThrow("An update is being installed.");
+    expect(sent).toHaveLength(2);
+    expect(transport.savedNod.own).toEqual({ upright: 0, right: 0, left: 0 });
+    await restoreNod(session, () => false);
   });
 
   it("all reach an earbud that comes fresh from the case, also when only one is changed", async () => {
@@ -231,8 +262,9 @@ describe("earbuds that save the values themselves", () => {
     expect(saving(lab(session))).toBe("not");
 
     const locked = await connect(V19);
-    await restoreNod(locked.session, () => true);
+    await expect(restoreNod(locked.session, () => true)).rejects.toThrow();
     expect(locked.sent).toEqual([]);
+    await restoreNod(locked.session, () => false);
   });
 
   it("have nothing left after Everything off", async () => {
@@ -266,6 +298,23 @@ describe("earbuds that save the values themselves", () => {
     expect(saving(lab(session))).toBe("failed");
     expect(transport.savedNod.own.right).toBe(15);
     expect(kept()).toMatchObject([{ right: 20 }]);
+    // They keep saying so until it works.
+    await askNod(session);
+    expect(saving(lab(session))).toBe("failed");
+    transport.nodSaveFails = false;
+    await setNod(session, { right: 20 });
+    await saveNod(session);
+    expect(saving(lab(session))).toBe("both");
+
+    // Everything off, but the other one is in the case: it still has the old values.
+    transport.peerConnected = false;
+    await turnNodOff(session);
+    expect(transport.savedNod.other.right).toBe(20);
+    expect(saving(lab(session))).toBe("nothingHere");
+    transport.peerConnected = true;
+    await askNod(session);
+    expect(saving(lab(session))).toBe("nothing");
+    expect(transport.savedNod.other.right).toBe(0);
   });
 
   it("are heard when they say something by themselves, until the connection ends", async () => {
@@ -309,7 +358,7 @@ describe("earbuds that save the values themselves", () => {
     const say = (o: typeof own, other: typeof own | null) =>
       nodSaving({ sessionId: 1, wanted: NOD_OFF, counted: false, report: { saved: { own: o, other } } } as NodState);
     expect(nodSaving({ sessionId: 1, wanted: NOD_OFF, counted: false, report: null })).toBeNull();
-    expect(say(none, null)).toBe("nothing");
+    expect(say(none, null)).toBe("nothingHere");
     expect(say(none, none)).toBe("nothing");
     // Everything off while the other one was in the case: it still has the old values.
     expect(say(none, { ...own, same: false })).toBe("one");

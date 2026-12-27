@@ -155,6 +155,8 @@ export class DemoTransport implements ByteTransport {
   readonly savedNod = { own: { ...NO_NOD }, other: { ...NO_NOD } };
   /** Test hook: the memory can't be written. */
   nodSaveFails = false;
+  /** How the last attempt went. The earbuds keep saying so until the next one. */
+  private nodSaveFailed = false;
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
   /** Two devices taking turns, as ULTRA v1.8T10 for S705 reports it. */
@@ -253,13 +255,15 @@ export class DemoTransport implements ByteTransport {
       Object.assign(nod, NO_NOD);
       report.fill(0, 4, 7);
     }
-    const fails = value > 0xc0 && this.nodSaveFails;
     const { upright, right, left } = nod;
-    if (value > 0xc0 && !fails) savedNod.own = { upright, right, left };
+    if (value > 0xc0) {
+      this.nodSaveFailed = this.nodSaveFails;
+      if (!this.nodSaveFails) savedNod.own = { upright, right, left };
+    }
     const flags = (saved: typeof NO_NOD) =>
       (saved.upright || saved.right || saved.left ? 1 : 0) |
       (saved.upright === nod.upright && saved.right === nod.right && saved.left === nod.left ? 2 : 0) |
-      (fails ? 0x80 : 0);
+      (this.nodSaveFailed ? 0x80 : 0);
     say(flags(savedNod.own), 0xff);
     if (value >= 0xc0 && this.peerConnected) {
       savedNod.other = { ...savedNod.own };

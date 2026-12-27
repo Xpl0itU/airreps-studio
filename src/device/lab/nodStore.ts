@@ -50,6 +50,8 @@ const listeners = new Set<() => void>();
 const inTurn = oneAtATime();
 /** Commands on their way. Their lines are answers, all others come by themselves. */
 let asking = 0;
+/** Whether an update runs. Then nothing else may be sent, also not what was waiting for its turn. */
+let isLocked = () => false;
 
 const isAngle = (v: unknown): v is number =>
   typeof v === "number" && Math.abs(v) <= NOD_MAX && Number.isInteger(v / NOD_STEP);
@@ -105,6 +107,7 @@ const savedInWords = (saved: NodSaved | null): string =>
   !saved ? "unknown" : (saved.failed ? "failed, " : "") + (saved.any ? "yes" : "nothing") + (saved.same ? "" : ", not what is in use");
 
 async function command(session: YfySession, code: number): Promise<NodReport> {
+  if (isLocked()) throw new Error("An update is being installed.");
   asking++;
   try {
     return await session.yfy.testCommand(NOD_TEST, code);
@@ -128,18 +131,10 @@ function take(session: YfySession, report: NodReport, change: Partial<NodState> 
 }
 
 /** Sends `change`, then whatever else the answer shows to be missing: a fresh earbud has nothing. */
-async function bring(
-  session: YfySession,
-  wanted: NodSetting,
-  change: Partial<NodSetting>,
-  isLocked = () => false,
-): Promise<void> {
+async function bring(session: YfySession, wanted: NodSetting, change: Partial<NodSetting>): Promise<void> {
   let report: NodReport | null = null;
   const send = async (part: Partial<NodSetting>) => {
-    for (const code of nodCommands(part)) {
-      if (isLocked()) throw new Error("An update is being installed.");
-      report = await command(session, code);
-    }
+    for (const code of nodCommands(part)) report = await command(session, code);
   };
   try {
     await send(change);
@@ -161,10 +156,10 @@ export const setNod = (session: YfySession, change: Partial<NodSetting>): Promis
   });
 
 /** Everything again, for an earbud that was in the case. */
-export const sendNodAgain = (session: YfySession, isLocked?: () => boolean): Promise<void> =>
+export const sendNodAgain = (session: YfySession): Promise<void> =>
   inTurn(() => {
     const { wanted } = stateOf(session);
-    return bring(session, wanted, wanted, isLocked);
+    return bring(session, wanted, wanted);
   });
 
 /** What is set now, into both earbuds for good. All of it goes along: an earbud may have come from the case. */
@@ -193,27 +188,25 @@ export const meetNod = (session: YfySession): Promise<void> =>
     if (!stateOf(session).report) take(session, await command(session, NOD_ASK));
   });
 
-/**
- * After connecting, where nobody has pressed anything: it stops when an update begins (`isLocked`).
- * Quiet: when it fails, the page says that the earbuds do not have the values.
- */
-export async function restoreNod(session: YfySession, isLocked: () => boolean): Promise<void> {
+/** After connecting, where nobody has pressed anything. It stops when an update begins. */
+export async function restoreNod(session: YfySession, updateRuns: () => boolean): Promise<void> {
+  isLocked = updateRuns;
   if (isNodOff(stateOf(session).wanted)) return;
   if (canSave(session)) {
-    if (isLocked()) return;
     await meetNod(session);
     const { report } = stateOf(session);
     if (report && holds(report)) return;
   }
-  await sendNodAgain(session, isLocked);
+  await sendNodAgain(session);
 }
 
 /**
- * From connecting until the returned function is called. The other earbud may answer late, and one that
- * was in the case may bring something newer.
+ * From connecting until the returned function is called: sends what the earbuds have forgotten, and
+ * listens. The other earbud may answer late, and one that was in the case may bring something newer.
+ * Quiet: when the sending fails, the page says that the earbuds do not have the values.
  */
-export function watchNod(session: YfySession, isLocked: () => boolean): () => void {
-  void restoreNod(session, isLocked).catch(() => {});
+export function watchNod(session: YfySession, updateRuns: () => boolean): () => void {
+  void restoreNod(session, updateRuns).catch(() => {});
   return session.race.onFrame((frame) => {
     const report = !asking && frame.cmd === RACE_CMD.YFY_VENDOR ? parseNodReport(frame.payload) : null;
     if (report) take(session, report);
@@ -232,7 +225,7 @@ export function nodStatus({ wanted, report, counted }: NodState): NodStatus {
   return report.changed > 0 ? "works" : "nothing";
 }
 
-export type NodSaving = "nothing" | "not" | "one" | "both" | "failed";
+export type NodSaving = "nothing" | "nothingHere" | "not" | "one" | "both" | "failed";
 
 /** Where what is in use is saved. Null for earbuds that can't save, or haven't answered. */
 export function nodSaving({ report }: NodState): NodSaving | null {
@@ -240,7 +233,8 @@ export function nodSaving({ report }: NodState): NodSaving | null {
   const { own, other } = report.saved;
   if (own.failed || other?.failed) return "failed";
   if (!own.same) return "not";
-  if (!own.any) return other?.any ? "one" : "nothing";
+  // Another earbud that says nothing may still have what this one was told to forget.
+  if (!own.any) return !other ? "nothingHere" : other.any ? "one" : "nothing";
   return other?.any && other.same ? "both" : "one";
 }
 

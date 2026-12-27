@@ -4390,6 +4390,8 @@ export const VI: Dictionary = {
   "lab.nod.off": "Tắt tất cả",
   "lab.nod.save": "Lưu vào tai nghe",
   "lab.nod.savedNothing": "Chưa lưu gì. Hãy tìm các giá trị phù hợp rồi nhấn “{button}”.",
+  "lab.nod.savedNothingHere":
+    "Bên tai nghe trả lời chưa lưu gì. Để kiểm tra bên kia, hãy lấy nó ra khỏi hộp sạc rồi nhấn “{button}”.",
   "lab.nod.savedNot": "Chưa lưu. Tai nghe sẽ quên khi vào hộp sạc nếu bạn không nhấn “{button}”.",
   "lab.nod.savedOne":
     "Bên tai nghe trả lời đã lưu. Để kiểm tra bên kia, hãy lấy nó ra khỏi hộp sạc rồi nhấn “{button}”.",

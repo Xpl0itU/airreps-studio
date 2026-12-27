@@ -192,12 +192,13 @@ function Saved({ session }: { session: YfySession }) {
   const button = t("lab.nod.save");
   const words = {
     nothing: () => t("lab.nod.savedNothing", { button }),
+    nothingHere: () => t("lab.nod.savedNothingHere", { button: t("lab.nod.ask") }),
     not: () => t("lab.nod.savedNot", { button }),
     one: () => t("lab.nod.savedOne", { button: t("lab.nod.ask") }),
     both: () => t("lab.nod.savedBoth"),
     failed: () => t("lab.nod.savedFailed", { button }),
   }[saving]();
-  const Icon = { both: CircleCheck, failed: TriangleAlert, nothing: null, not: null, one: null }[saving];
+  const Icon = saving === "both" ? CircleCheck : saving === "failed" ? TriangleAlert : null;
   return (
     <p role="status" data-nod-saved={saving} className="flex gap-2 text-[13.5px] leading-relaxed text-ink-2">
       {Icon && (

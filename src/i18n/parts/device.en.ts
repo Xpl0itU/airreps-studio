@@ -587,6 +587,8 @@ export const DEVICE_EN = {
   "lab.nod.off": "Everything off",
   "lab.nod.save": "Save in the earbuds",
   "lab.nod.savedNothing": "Nothing is saved yet. Find the values that work, then press “{button}”.",
+  "lab.nod.savedNothingHere":
+    "Nothing is saved in the earbud that answers. To check the other one, take it out of the case and press “{button}”.",
   "lab.nod.savedNot": "Not saved. The earbuds forget this in the case, unless you press “{button}”.",
   "lab.nod.savedOne":
     "The earbud that answers has saved this. To check the other one, take it out of the case and press “{button}”.",

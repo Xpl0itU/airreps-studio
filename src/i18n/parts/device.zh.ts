@@ -521,6 +521,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.nod.off": "全部关闭",
   "lab.nod.save": "保存到耳机",
   "lab.nod.savedNothing": "还没有保存任何内容。先找到有效的数值，再按“{button}”。",
+  "lab.nod.savedNothingHere": "回答的那只耳机里没有保存任何内容。要检查另一只，请把它从充电盒里取出，然后按“{button}”。",
   "lab.nod.savedNot": "尚未保存。如果不按“{button}”，放回充电盒后耳机会忘记这些设置。",
   "lab.nod.savedOne": "回答的那只耳机已保存。要检查另一只，请把它从充电盒里取出，然后按“{button}”。",
   "lab.nod.savedBoth": "已保存到两只耳机，放回充电盒也不会丢失。固件更新会将其重置。",
