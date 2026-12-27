@@ -342,10 +342,12 @@
  "0x081ca76c": {
   "address": 136095596,
   "c_conversion": {
-   "by": "Task HX",
+   "by": "Task HY",
    "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HX) \u2014 43 comparable, blocks 12/13. Task HX: DIRECTED_REGS derivation for the three arms Task HW left uncovered (11 declared cases in ft_formed.DIRECTED_REGS). Two arms closed. 0x081ca8b0: the gate at 0x081ca79c is r2 | (r3 << 12) == 0 \u2014 the divisor's 52-bit mantissa is zero, i.e. the divisor is \u00b10 or an exact power of two (the logic/shift result the solver does not invert); cases hx-pow2-b / hx-div0 / hx-pow2-neg / hx-pow2-a all pass. 0x081ca880: the gate at 0x081ca84c is the division-loop remainder (r5:r6) == 0 after a quotient group; identical-operand cases (hx-exact-1/2/3/neg) leave remainder 0 after the initial aligned subtraction and every trial subtraction then borrows, so the first group check takes the arm; all pass. Comparable rises 35 -> 43, zero failures. The third arm, 0x081ca8c8, is NOT closed, and the failing step is its exit, not its entry: the entry condition (fall-through of 0x081ca8b0 when its predicated GT arm fails \u2014 exp_a - exp_b + 0x3FF <= 0 with a nonzero power-of-two divisor; cases hx-uf-min / hx-uf-edge / hx-uf-deep, exponent sums -0x3FE / 0 / -0x3D1) is trace-proven reached on the original (hx-trace-hx-uf-min.json, hx-trace-hx-uf-edge.json: 22 steps, PCs through 0x081ca8b0, 0x081ca8c8, 0x081ca8cc, 0x081ca8d0, 0x081ca8d2), but the block's only exit is the branch at 0x081ca8d2 into the sibling unit's pack tail at 0x081ca5f6, below the span floor 0x081ca6b4. The pair runner's out-of-span completion resumes at PC := LR, and this routine clobbers LR as a scratch register (sign extraction at 0x081ca8b0; mov lr, #0 at 0x081ca8cc), so the original resumes at PC = 0 and faults (UC_ERR_INSN_INVALID); all three cases are fault-skips on the original side, never comparable, and coverage counts passing cases only. On hardware the tail executes and returns through the entry-pushed LR on the stack; the folded candidate closes the block with a plain return, so no directed case in this form can compare the path. Closing 0x081ca8c8 needs a candidate whose unit includes the pack tail (a wider fold across the sibling row 0x081ca518's span) or a completion model that resumes an out-of-span branch at the stack-saved return address \u2014 a chain feature, not a directed case. No size correction: the adjudicated span 464 over the census span 348 is Task HT's unit span (via the population prior); the ledger census span stays 348."
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HY) \u2014 46 comparable, 0 failures, blocks 13/13 (full). Cross-row fold (Route A) of the sibling row 0x081ca518's pack tail: candidate descent floor and original span floor both at the tail head 0x081ca5f6; the three Task HX underflow cases (hx-uf-min / hx-uf-edge / hx-uf-deep) become comparable and pass, closing the last block 0x081ca8c8. Comparable rises 43 -> 46 over the Task HX standing; the sibling row's standing is untouched. Size correction: census span 348 -> adjudicated 464 (Task HT's unit span, the span of record since HT).",
+   "size_correction": "census span 348 -> adjudicated 464 (Task HY)",
+   "source": "src/app/081c/app_fn_081ca76c.c"
   },
   "caller_count": 2,
   "calls": [
@@ -358,7 +360,7 @@
   ],
   "leaf": false,
   "name": null,
-  "size": 348,
+  "size": 464,
   "tier": "identified/bounded"
  },
  "0x081ca8da": {
