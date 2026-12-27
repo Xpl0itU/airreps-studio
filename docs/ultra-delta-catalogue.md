@@ -1841,3 +1841,45 @@ activity is externally visible without instrumentation:
 bit 30 of a device's +0x16 word is set exactly while
 that device is held, and the 0x42 status payload
 (§17.5.2) is a complete per-hold log record.
+
+## 18. Addendum (2026-12-27): ULTRA v1.8.0 finished (S705) + Tests 8/9/10, S865 Test 9 — Studio v2.1.0–v2.1.5
+
+Upstream 297e566b (75 commits, dca8a571..297e566b). All new packages byte-verified
+against the `fileSha256` values declared in `src/lib/models.ts` (SHA-256 of the
+bundled file itself, recomputed locally):
+
+- S705 finished v1.8.0 `V310.1.705.59_ultra_v1.8.0_fota.bin` — 04fc3137…b5881.
+  CATALOGUE-ONLY. Upstream states its CM4 code is Test 5 bit-for-bit; only the
+  version text and its check bytes differ (CM4 hash = Test 5's c9801508…,
+  ROFS = v1.7.0's). No new mechanism to port; .CUSTOM stays v3/v3/v2.
+- S705 Test 9 RC1 `…v1.8T9_RC1_fota.bin` — b40ba33f…72023, CM4 8f21514b….
+  CATALOGUE-ONLY: two two-device fixes from Test 6's line (a re-reported
+  "playing" device counts as a new start; a device starting its own sound no
+  longer receives our "play"), full reset clears the iCloud record as on S865,
+  log line `0D 41` removed, `0D 40` stays. Withdrawn as a release candidate
+  upstream; mechanism not disassembled.
+- S705 Test 8 `…v1.8T8_TEST8_fota.bin` — 5fa8565c…0d6, CM4 88a5c870….
+  CATALOGUE-ONLY: Test 5 plus head-nod correction for iOS head gestures
+  (host side in `src/lib/nodCorrection.ts`, one angle per bud + upright mode,
+  off after every start). Not a v1.8.0 candidate.
+- S705 Test 10 `…v1.8T10_TEST10_fota.bin` — 405baaaf…a33, CM4 6844a217….
+  CATALOGUE-ONLY: finished v1.8.0 code plus Test 9's two changes, gated one by
+  one from Studio (`src/lib/twoDevices.ts`), plus a vendor-status `0D 44` log
+  line for every connected-device step. Measurement build only, will not
+  become a release. The `0D 44` / two-device measurement protocol is the most
+  directly reusable item in this batch for the double-connection track:
+  NOTED for the emulator/virtual-device work, not ported (no source delta
+  exists to port; the mechanism lives in the closed ULTRA build).
+- S865 Test 9 RC1 `V310.1.865.10_ultra_v1.8T9_RC1_fota.bin` — 5de676ae…73ed,
+  CM4 d9fee7a1…. CATALOGUE-ONLY: S865 Test 6 plus the S705 Test 9 changes,
+  from the same source; withdrawn with it.
+- S52 (non-TB, Huilian-class) iOS 27 Test 1 L/R packages — ca3fd4a5… / d5458e36….
+  OUT OF TB SCOPE, noted-only: the guided S52 page backs up the older chime
+  set before any erase (297e566b hardens this: never erase an older set
+  without a copy, also once an install has begun or the journal moves to
+  another pair). That backup-before-erase pattern matches our own
+  sound-restore safety posture; nothing to port into the TB source system.
+
+No PORTs in this batch: every firmware delta is a closed ULTRA/S52 package
+with no source delta, so the source-only rule leaves them catalogued, not
+adopted. .CUSTOM packages unchanged (v3/v3/v2).
