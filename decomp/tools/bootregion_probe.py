@@ -2176,6 +2176,17 @@ DIRECTED_CASES[0x08004FE8] = [
               "by_target": {0x08004104: 0}}},
     {"label": "directed: big count", "regs": [1, 0, 0x100],
      "plan": {"by_target": {0x08008658: 0x200, 0x08004104: 0}}},
+    # Task HV: the 0x0800508c delay arm of the second loop. The
+    # outer chunk loop (0x080050e0..0x0800510a) decrements r5 by
+    # r4 per pass and re-enters at 0x0800505e; only when r5
+    # drains to 0 does control fall into the second loop at
+    # 0x08005060, whose poll call (0x0800406c occurrence 2 in
+    # this run: loop1 = 0, chunk-loop poll = 1) must return
+    # -0x64 for the beq at 0x08005068 to take the delay arm.
+    {"label": "directed HV: drained count, second-loop retry",
+     "regs": [1, 0, 0x80],
+     "plan": {"by_key": {(0x0800406C, 2): 0xFFFFFF9C},
+              "by_target": {0x08008880: 0}}},
 ]
 # 0x08004db2: planted argument structs + callee steering.
 _Db = _S + 0x100
