@@ -370,7 +370,8 @@ def cfg_blocks(code: bytes, addr: int, start=None):
 
 def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
                  case_seed: int, callees=frozenset(), plan=None,
-                 hit=None, pokes=(), start=None, stats=None):
+                 hit=None, pokes=(), start=None, stats=None,
+                 mmio_models=()):
     """One stubbed run at the real VMA. plan: {"by_key":
     {(target, occ): value}, "by_target": {target: value},
     "default": value|None}; None value = identity (r0 unchanged).
@@ -418,6 +419,36 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
         return True
 
     uc.hook_add(UC_HOOK_MEM_INVALID, hook_invalid)
+    if mmio_models:
+        # Task HU: declared MMIO poll models (see MMIO_POLL_MODELS
+        # for the contract). The read hook fires before the load
+        # latches, so the word written here is the word the read
+        # observes. State is a per-run read counter per address;
+        # the transformation is a pure function of (stored word,
+        # read count), applied by the same code to both sides.
+        from unicorn import UC_HOOK_MEM_READ
+        mmio_by_addr = {m["addr"]: m for m in mmio_models}
+        mmio_reads = {}
+        mmio_base = {}
+
+        def hook_mmio(uc_, access, address, size, value, user_data):
+            spec = mmio_by_addr.get(address)
+            if spec is None or size != 4:
+                return
+            k = mmio_reads.get(address, 0)
+            mmio_reads[address] = k + 1
+            cur = int.from_bytes(uc_.mem_read(address, 4), "little")
+            if "advance_step" in spec:
+                base = mmio_base.setdefault(address, cur)
+                v = (base + k * spec["advance_step"]) & 0xFFFFFFFF
+            elif k >= spec["clear_after"]:
+                v = cur & ~spec["clear_mask"] & 0xFFFFFFFF
+            else:
+                return
+            if v != cur:
+                uc_.mem_write(address, v.to_bytes(4, "little"))
+
+        uc.hook_add(UC_HOOK_MEM_READ, hook_mmio)
     for off in range(0, REGION_SPAN, PAGE):
         ensure(REGION_BASE + off, b"\x00" * PAGE)
     uc.mem_write(REGION_BASE, region[:REGION_SPAN])
@@ -743,6 +774,53 @@ def _obj_pokes(x=0x11223344, extra=()):
 # both sides; every block behind that call was unreachable in
 # the gate without the abstraction.
 CALL_ABSTRACT_EVEN = {0x08006BA8}
+
+# Task HU MMIO poll models (declared per record, default-off;
+# entries not listed run with static memory exactly as before).
+# A model is an evidence-derived contract for one polled register,
+# applied identically to both sides through a MEM_READ hook (the
+# hook fires before the load latches, so the value written by the
+# hook is the value the read observes — verified empirically).
+# Two forms, matching the two poll shapes in the code:
+#   {"addr", "clear_mask", "clear_after"}: reads observe the
+#     stored word; starting with read number clear_after+1 the
+#     declared mask bits read back cleared (and are written back
+#     cleared). For self-clearing busy bits: the function sets the
+#     bit, hardware clears it when the operation completes. Only
+#     the declared bits are ever touched; the function's own
+#     writes and all other bits pass through unchanged.
+#   {"addr", "advance_step"}: a free-running counter — read
+#     number k (0-based) observes base + k*step, where base is
+#     the stored word at the first read. Monotone, so an elapsed-
+#     time poll (now - start > target) exits exactly when the
+#     accumulated stride crosses the target, as on hardware.
+# 0x0800BB28 (pinmux/GPIO config at 0xA2020000): every case sets
+# one field's trigger bit in a command register (+0x250/254/258)
+# and polls it until it reads 0, then polls the matching status
+# register (+0x260/264/268) until the same field bit reads 0 and
+# commits that 0. The block's fields are uniform: 4 fields at bit
+# offsets 0/8/16/24 in every register (the ubfx/bfi patterns), so
+# the mask is 0x01010101 at all six polled addresses. Read counts
+# per address in any case: an RMW preload read may precede the
+# poll; clear_after=2 lets the preload and the first poll read
+# observe the stored word (the poll loop body executes) and the
+# second poll read observe the cleared bit (the loop exits).
+# 0x0800C008 (calibrated delay): the GPT counter at 0xA2130418
+# is read once for the start value and then in the wait loop;
+# the stride 0x100000 crosses any reachable target (an f32-
+# converted tick count, at most 0xFFFFFFFF) within the runner's
+# instruction cap, and inputs whose target is 0xFFFFFFFF do not
+# return on hardware either (no u32 elapsed exceeds it) — those
+# cases hit the cap and are skipped, as other non-completing
+# cases are.
+MMIO_POLL_MODELS = {
+    0x0800BB28: tuple(
+        {"addr": 0xA2020000 + off, "clear_mask": 0x01010101,
+         "clear_after": 2}
+        for off in (0x250, 0x254, 0x258, 0x260, 0x264, 0x268)),
+    0x0800C008: (
+        {"addr": 0xA2130418, "advance_step": 0x100000},),
+}
 
 ENTRY_POKES = {
     0x080068E0: [(STUB_STACK + 0x8000, 4, STUB_SCRATCH + 0x400),
@@ -1311,6 +1389,11 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     entry_pokes = ENTRY_POKES.get(
         entry_addr if entry_addr is not None else addr, ())
 
+    # Task HU: declared MMIO poll models for this entry (empty
+    # for every record that does not declare one).
+    mmio_models = MMIO_POLL_MODELS.get(
+        entry_addr if entry_addr is not None else addr, ())
+
     run_stats = {}
 
     def diff_run(plan, case_list, collect_hit):
@@ -1329,13 +1412,15 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                                    callees, plan,
                                    hit if collect_hit else None,
                                    pokes=pokes, start=entry_addr,
-                                   stats=run_stats)
+                                   stats=run_stats,
+                                   mmio_models=mmio_models)
             if o is None:
                 skip += 1
                 continue
             c, cerr = _run_stubbed(cand, c_addr, region, regs, seed,
                                    callees, plan, pokes=pokes,
-                                   start=c_entry, stats=run_stats)
+                                   start=c_entry, stats=run_stats,
+                                   mmio_models=mmio_models)
             if c is None:
                 return ("INCONCLUSIVE",
                         f"candidate {cerr} where original completed")
@@ -1414,7 +1499,8 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                 h2 = set()
                 for regs, seed in probe_cases:
                     _run_stubbed(orig, addr, region, regs, seed,
-                                 callees, plan, h2, pokes=entry_pokes, start=entry_addr)
+                                 callees, plan, h2, pokes=entry_pokes, start=entry_addr,
+                                 mmio_models=mmio_models)
                 new = {b for b, e in blocks.items()
                        if b not in covered and
                        any(b <= h < e for h in h2)}
@@ -1443,7 +1529,8 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                     h2 = set()
                     for regs, seed in probe_cases:
                         _run_stubbed(orig, addr, region, regs, seed,
-                                     callees, plan, h2, pokes=entry_pokes, start=entry_addr)
+                                     callees, plan, h2, pokes=entry_pokes, start=entry_addr,
+                                     mmio_models=mmio_models)
                     new = {b for b, e in blocks.items()
                            if b not in covered and
                            any(b <= h < e for h in h2)}
