@@ -2240,13 +2240,31 @@ DIRECTED_CASES[0x080084B4] = [
 ]
 # 0x08008564: byte[0x04021d67] == 1 arm; stack-arg byte at
 # entry sp+4 (0x20008004) == 0 / == 1 arms.
+# Task HV2: the dispatch byte is a caller stack argument
+# (entry [sp+4], read at [sp+0x64] after the prologue); the
+# candidate render reads it from _frame + 1028, which the
+# compiled candidate (push 28, sub sp 0x804) places at
+# entry_sp - 0x41c. Dual-slot pokes (the 0x08008a28
+# pattern) steer both sides: byte at {0x20008004 orig,
+# 0x20007be4 cand}, the [sp+0x60] stack word at
+# {0x20008000, 0x20007be0}. The gate byte at 0x04021d67
+# (base 0x04021d34 + 0x33) is real memory, one poke.
+def _8564_case(label, argb, flag, argw=0):
+    return {"label": label,
+            "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
+            "pokes": [(0x04021D67, 1, flag),
+                      (0x20008004, 1, argb), (0x20007BE4, 1, argb),
+                      (0x20008000, 4, argw), (0x20007BE0, 4, argw)]}
+
+
 DIRECTED_CASES[0x08008564] = [
-    {"label": "directed: flag byte 1", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
-     "pokes": [(0x04021D67, 1, 1)]},
-    {"label": "directed: stack arg 0", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
-     "pokes": [(0x04021D67, 1, 0), (0x20008004, 1, 0)]},
-    {"label": "directed: stack arg 1", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
-     "pokes": [(0x04021D67, 1, 0), (0x20008004, 1, 1)]},
+    _8564_case("directed HV2: stack arg 0", 0, 0),
+    _8564_case("directed HV2: stack arg 0, flag 1", 0, 1,
+               argw=0xA5A5A5A5),
+    _8564_case("directed HV2: stack arg 1", 1, 0),
+    _8564_case("directed HV2: stack arg 1, flag 1", 1, 1,
+               argw=0xA5A5A5A5),
+    _8564_case("directed HV2: stack arg 2 (reject)", 2, 0),
 ]
 # 0x0800ac70: r0 == 5 with word[0xa2040100] bit0 set.
 DIRECTED_CASES[0x0800AC70] = [
@@ -3056,6 +3074,28 @@ DIRECTED_CASES[0x08004D98] = [
              0xFFFFFFFF, 0x80000000),
     _4d_case("directed HV2: lookup miss (hang)", 1,
              0x11111111, 0x22222222),
+]
+
+
+# Task HV2: 0x08004c54 — calls the 0x08004a9c lookup with
+# id 2 and a two-byte buffer at sp+4, then checks the bytes
+# the lookup wrote: byte[0] == 0x2f and byte[1] <= 1,
+# returning (byte[1] == 1). The buffer contents are planted
+# through the callee's arg1 (callee-write steering, the
+# mechanism 0x08004a9c's own family uses in reverse).
+def _4c54_case(label, ret, b0, b1):
+    return {"label": label, "regs": [0, 0, 0],
+            "plan": {"by_key": {(0x08004A9C, 0): ret},
+                     "writes": {(0x08004A9C, 0):
+                                [(1, 0, 1, b0), (1, 1, 1, b1)]}}}
+
+
+DIRECTED_CASES[0x08004C54] = [
+    _4c54_case("directed HV2: match, byte1 = 1 (true)", 0, 0x2F, 1),
+    _4c54_case("directed HV2: match, byte1 = 0 (false)", 0, 0x2F, 0),
+    _4c54_case("directed HV2: byte1 out of range", 0, 0x2F, 2),
+    _4c54_case("directed HV2: byte0 mismatch", 0, 0x2E, 1),
+    _4c54_case("directed HV2: lookup fails", 1, 0x2F, 1),
 ]
 
 

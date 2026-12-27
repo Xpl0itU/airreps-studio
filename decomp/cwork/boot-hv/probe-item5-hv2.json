@@ -1,0 +1,174 @@
+{
+ "0x8008564": {
+  "entry": "0x8008564",
+  "verdict": "PASS",
+  "detail": "109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 9/9; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "hit_addrs": [
+    134251876,
+    134251880,
+    134251882,
+    134251884,
+    134251888,
+    134251890,
+    134251892,
+    134251896,
+    134251898,
+    134251900,
+    134251902,
+    134251904,
+    134251906,
+    134251910,
+    134251914,
+    134251916,
+    134251918,
+    134251922,
+    134251926,
+    134251930,
+    134251934,
+    134251938,
+    134251942,
+    134251944,
+    134251946,
+    134251948,
+    134251950,
+    134251952,
+    134251954,
+    134251958,
+    134251962,
+    134251964,
+    134251968,
+    134251970,
+    134251972,
+    134251974,
+    134251978,
+    134251982,
+    134251984,
+    134251986,
+    134251990,
+    134251992,
+    134251994,
+    134251996,
+    134252000,
+    134252004,
+    134252008,
+    134252012,
+    134252016,
+    134252020,
+    134252022,
+    134252024,
+    134252026,
+    134252028,
+    134252030,
+    134252032,
+    134252034,
+    134252038,
+    134252042,
+    134252044,
+    134252046,
+    134252048,
+    134252050,
+    134252052,
+    134252056
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [],
+   "steered_plans": [
+    "directed HV2: stack arg 0",
+    "directed HV2: stack arg 0, flag 1",
+    "directed HV2: stack arg 1",
+    "directed HV2: stack arg 1, flag 1",
+    "directed HV2: stack arg 2 (reject)"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8008564",
+   "span": [
+    "0x8008564",
+    "0x8008630"
+   ],
+   "descent": [
+    "0x8008564",
+    "0x800861a"
+   ],
+   "blocks": 9,
+   "insns": 65,
+   "ext_calls": [
+    "0x80084f0",
+    "0x8008960",
+    "0x8008a28"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008564.c"
+  }
+ },
+ "0x8004c54": {
+  "entry": "0x8004c54",
+  "verdict": "PASS",
+  "detail": "109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "hit_addrs": [
+    134237268,
+    134237270,
+    134237272,
+    134237274,
+    134237276,
+    134237278,
+    134237282,
+    134237286,
+    134237288,
+    134237292,
+    134237294,
+    134237296,
+    134237300,
+    134237302,
+    134237304,
+    134237306,
+    134237308,
+    134237310,
+    134237312,
+    134237316,
+    134237318
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [],
+   "steered_plans": [
+    "directed HV2: match, byte1 = 1 (true)",
+    "directed HV2: match, byte1 = 0 (false)",
+    "directed HV2: byte1 out of range",
+    "directed HV2: byte0 mismatch",
+    "directed HV2: lookup fails"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8004c54",
+   "span": [
+    "0x8004c54",
+    "0x8004c88"
+   ],
+   "descent": [
+    "0x8004c54",
+    "0x8004c88"
+   ],
+   "blocks": 6,
+   "insns": 21,
+   "ext_calls": [
+    "0x8004a9c"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004c54.c"
+  }
+ }
+}
