@@ -162,6 +162,46 @@ STACK_ENTRY_SP = 0x20008000  # ae2run VMA_STACK + 0x8000
 RAM_RANGES = [(lo, lo + sz) for lo, sz in ae2.RAM_WINDOWS]
 
 
+# ------------------------------------------------------------ Task HM
+# Item 2: ('S',…) draw delivery. A joint case's stack-
+# argument pokes are addressed from the runner's entry
+# SP (STACK_ENTRY_SP + eoff), but the compiled
+# candidate's render reads its incoming stack slots
+# from its local _frame array, whose FRAME_PAD point
+# sits D bytes below the entry SP (D = the compiled
+# prologue's frame depth, a per-candidate constant).
+# Unshifted, the pokes land D bytes above the slots
+# the candidate reads, so every S draw reads as the
+# window's zero fill (convicted by Task HL exp 2d/2e
+# on 0x0824f230 / 0x08223954). S_FRAME_SHIFT is the
+# declared-per-record registry of D (measured by
+# tools/hm_calibrate.py; the verify_dz SP_SHIFT
+# pattern): run_case runs the CANDIDATE of an
+# S-carrying case with its entry SP raised by D (the
+# pair job's cand_sp_shift; the Python reference's
+# sp_shift), aligning _frame + FRAME_PAD with the
+# entry SP the pokes are addressed from; the exit SP
+# is normalised back before comparing. A case counts
+# as S-carrying when any poke lands within ±2048 of
+# STACK_ENTRY_SP (that range is harness-stack-only —
+# firmware globals live in the RAM windows, never
+# there). Records with no registered D and cases
+# without stack-window pokes run unshifted: behaviour
+# unchanged.
+S_FRAME_SHIFT = {}
+
+
+def _cand_sp_shift(addr, pokes):
+    d = S_FRAME_SHIFT.get(addr)
+    if not d or not pokes:
+        return 0
+    lo = STACK_ENTRY_SP - 2048
+    hi = STACK_ENTRY_SP + 2048
+    if any(lo <= a < hi for a in pokes):
+        return d
+    return 0
+
+
 def _in_ram(v):
     return any(lo <= v < hi for lo, hi in RAM_RANGES)
 
@@ -1119,13 +1159,67 @@ ENTRY_LR_RECORDS = {
 _callees_cache = {}
 
 
+def _callees_blockmap(orig, addr):
+    """Out-of-span direct call targets derived from
+    gen_band's block map (Task HM item 4): the union of
+    BL/BLX immediate targets over the instructions of
+    every block gen_band's CFG construction reaches.
+    Returns (targets, in_block_addrs) or None when the
+    Func construction fails at every span growth the
+    adjudicate ladder uses. in_block_addrs is the set of
+    instruction addresses inside some block — the guard
+    for the resync scan below."""
+    for growth in (0, 64, 256, 512, 1024, 2048, 4096):
+        try:
+            fn = gen_band.Func(addr, len(orig) + growth, MD)
+            break
+        except Exception:
+            fn = None
+    if fn is None:
+        return None
+    lo, hi = addr, addr + len(orig)
+    out = set()
+    in_block = set()
+    for blk in fn.blocks.values():
+        for ins in blk:
+            in_block.add(ins.address)
+            if ins.id in (ARM_INS_BL, ARM_INS_BLX) and \
+                    ins.operands and \
+                    ins.operands[0].type == ARM_OP_IMM:
+                t = ins.operands[0].imm
+                if not (lo <= t < hi):
+                    out.add(t)
+    return out, in_block
+
+
 def _callees_for(orig, addr):
     """The original's out-of-span direct call targets
-    (sorted list), cached per (addr, span, bytes)."""
+    (sorted list), cached per (addr, span, bytes).
+
+    Task HM item 4 (RESULTS-HL follow-up 4): the
+    declaration is derived from gen_band's block map
+    instead of the raw resync scan alone. The scan (HL's
+    resync fix) decodes linearly through data regions
+    and can invent targets there; a scan target is now
+    kept only when at least one of its callsites lies
+    inside a gen_band block. Block-map targets are kept
+    unconditionally (their callsites are block
+    instructions by construction). When the Func
+    construction fails, the declaration falls back to
+    the unguarded scan (the pre-HM behaviour)."""
     key = (addr, len(orig), hash(bytes(orig)))
     got = _callees_cache.get(key)
     if got is None:
-        got = sorted(_span_callsites(orig, addr))
+        scan = _span_callsites(orig, addr)
+        bm = _callees_blockmap(orig, addr)
+        if bm is None:
+            got = sorted(scan)
+        else:
+            out, in_block = bm
+            for tgt, sites in scan.items():
+                if any(s in in_block for s in sites):
+                    out.add(tgt)
+            got = sorted(out)
         _callees_cache[key] = got
     return got
 
@@ -1156,6 +1250,102 @@ def _callees_for(orig, addr):
 M1_TRANSLATE = True
 
 _translate_cache = {}
+
+
+def _coupled_value(gate, regs):
+    """The value a coupled HA gate forces (Task HM
+    item 3): gate[1] = (regname, op, k, width) — the
+    producing register's value at the store's width,
+    with the shift applied. Mirrors
+    ha_produce._shift_apply."""
+    regname, op, k, width = gate[1]
+    v = regs[int(regname[1:])] & _M32
+    if op == "lsr":
+        v = (v >> k) & _M32
+    elif op == "lsl":
+        v = (v << k) & _M32
+    elif op == "asr":
+        sv = v - (1 << 32) if v & 0x80000000 else v
+        v = (sv >> k) & _M32
+    elif op == "ror":
+        k %= 32
+        v = ((v >> k) | (v << ((32 - k) % 32))) & _M32
+    return v & ((1 << (8 * width)) - 1)
+
+
+def _getter_model(tgt, img):
+    """Task HM item 3: recognise a global-getter body
+    behind at most one veneer hop:
+        ldr rX, [pc, #k] ; ldr{b,h} r0, [rX, #off]
+        ; bx lr
+    (the convicted specimen is the veneer 0x081fdb00
+    -> 0x08221b84: the drawn ('r', tgt) value 0x20 was
+    unrealisable — the getter returns the byte at
+    0x1423485e, which the case environment reads as 0;
+    RESULTS-HL exp 2d). Returns ("const", value) when
+    the pooled address is flash (the return is
+    image-fixed), ("global", gaddr, width) when it is
+    a RAM window (the return is whatever the case's
+    memory holds there, so the draw stands if it is
+    materialised as a poke at the global — both sides
+    then read the same bytes), or None."""
+    addr = tgt
+    for _hop in range(2):
+        if not (FLASH <= addr < FLASH + len(img)):
+            return None
+        insns = list(MD.disasm(
+            img[addr - FLASH: addr - FLASH + 16], addr,
+            count=6))
+        if not insns:
+            return None
+        i0 = insns[0]
+        if gen_band.base_mnemonic(i0) == "b" and \
+                i0.operands and \
+                i0.operands[0].type == ARM_OP_IMM:
+            addr = i0.operands[0].imm
+            continue
+        pool = None
+        base_reg = None
+        for ins in insns:
+            mn = gen_band.base_mnemonic(ins)
+            ops = ins.operands
+            if mn == "ldr" and len(ops) >= 2 and \
+                    ops[0].type == ARM_OP_REG and \
+                    ops[1].type == ARM_OP_MEM and \
+                    ins.reg_name(ops[1].mem.base) == "pc":
+                base_reg = ins.reg_name(ops[0].reg)
+                pool = ((ins.address + 4) & ~3) + \
+                    ops[1].mem.disp
+                continue
+            if pool is not None and mn in \
+                    ("ldr", "ldrb", "ldrh") and \
+                    len(ops) >= 2 and \
+                    ops[0].type == ARM_OP_REG and \
+                    ins.reg_name(ops[0].reg) == "r0" and \
+                    ops[1].type == ARM_OP_MEM and \
+                    ins.reg_name(ops[1].mem.base) == \
+                    base_reg:
+                width = {"ldr": 4, "ldrb": 1,
+                         "ldrh": 2}[mn]
+                off = ops[1].mem.disp
+                if not (FLASH <= pool < FLASH + len(img)):
+                    return None
+                gaddr = int.from_bytes(
+                    img[pool - FLASH: pool - FLASH + 4],
+                    "little") + off
+                if FLASH <= gaddr < FLASH + len(img):
+                    return ("const", int.from_bytes(
+                        img[gaddr - FLASH:
+                            gaddr - FLASH + width],
+                        "little"))
+                if any(lo <= gaddr < hi
+                       for lo, hi in RAM_RANGES):
+                    return ("global", gaddr, width)
+                return None
+            if mn in ("str", "strb", "strh", "bl", "blx"):
+                return None
+        return None
+    return None
 
 
 def _span_callsites(code, addr):
@@ -1276,6 +1466,9 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     if addr in ENTRY_LR_RECORDS:
         gen_band.ENTRY_REGS.add(addr)
         er_addr = gen_band.ENTRY_REGS_ADDR
+    # Task HM item 2: candidate frame-base alignment for
+    # S-carrying cases (see the S_FRAME_SHIFT block).
+    shift = _cand_sp_shift(addr, pokes)
     if _os.environ.get("AE2RUN_CHAIN", "1") != "0":
         sys.path.insert(0, str(DECOMP / "tools" / "gl"))
         from ae2run_formed import run_case_rs
@@ -1287,7 +1480,8 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
                                frame_relativize=FRAME_RELATIVIZE,
                                call_model_cand=model_cand,
                                callees=callees or None,
-                               entry_regs_addr=er_addr)
+                               entry_regs_addr=er_addr,
+                               cand_sp_shift=shift)
         except RuntimeError as e:
             # Task GU: an oversize formed scratch image
             # (> the 64 KB modelled VMA_SCRATCH window)
@@ -1323,9 +1517,16 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     if model_cand is not None:
         kw = dict(kw)
         kw["call_model"] = model_cand
-    c, cerr, _ = ae2._run_vma(cand, addr, regs, image, case, **kw)
+    c, cerr, _ = ae2._run_vma(cand, addr, regs, image, case,
+                              sp_shift=shift, **kw)
     if c is None:
         return "nonreturn", cerr
+    if shift:
+        # Task HM item 2: normalise the candidate's exit
+        # SP back (it ran with its entry SP raised by the
+        # frame-base alignment), as semantic_check_vma
+        # does for cand_sp_shift.
+        c = (c[0], c[1] - shift, c[2])
     diffs = [i for i in CMP_REGS if o[0][i] != c[0][i]]
     o_mem = {k: v for k, v in o[2].items() if k != "stack"}
     c_mem = {k: v for k, v in c[2].items() if k != "stack"}
@@ -2347,6 +2548,23 @@ def _solve_reqs_gi(reqs, struct, fields, regs0):
             if loc[0] in ("f", "g", "n", "R", "A"):
                 cands = [x for x in cands
                          if _rep_ok(loc, x, struct, fields)]
+            if loc[0] == "S":
+                gate = HA_ENTRY.get(("S", loc[1]))
+                if gate is not None and \
+                        gate[0] == "coupled" and \
+                        loc[2] == gate[1][3]:
+                    # Task HM item 3: the slot's value is
+                    # produced from an entry register —
+                    # the only drawable value is the
+                    # coupled one (against regs0 here;
+                    # _joint_case re-checks against the
+                    # final registers and refuses any
+                    # draw an ('a',…) override falsifies).
+                    # Widths must match the producing
+                    # store's; a wider/narrower location
+                    # is policed byte-wise by the
+                    # _joint_case backstop instead.
+                    cands = [_coupled_value(gate, regs0)]
 
         def sat(x, kind, cc, other, side, xform):
             v = x
@@ -2497,6 +2715,41 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
         if ebuf and SCRATCH + 0xC000 + len(ebuf) * 0x400 > \
                 SCRATCH + 0x10000:
             return None, None, None, None
+    getter_fix = {}
+    if gi:
+        # Task HM item 3: ('r', tgt) draws against a
+        # global-getter body (see _getter_model) are
+        # decided from the body, not drawn blindly: a
+        # flash-backed getter fixes the return (any
+        # other draw refuses the case in the 'r'
+        # branch); a RAM-backed getter's draw stands
+        # but is materialised as a poke at the global
+        # instead of a call-model return, so the real
+        # callee — declared to both runners — reads the
+        # same bytes the draw intends.
+        gdraws = {}
+        for key, val in assignments.items():
+            if key[0] != "r" or \
+                    not isinstance(key[1], int):
+                continue
+            gm = _getter_model(key[1], img)
+            if gm is None:
+                continue
+            getter_fix[key] = gm
+            if gm[0] == "global":
+                prev = gdraws.get(gm[1])
+                if prev is not None and prev != val:
+                    return None, None, None, None
+                gdraws[gm[1]] = val
+        for key, val in assignments.items():
+            if key[0] == "g" and key[1] in gdraws:
+                for gk, gv in getter_fix.items():
+                    if gv[0] == "global" and \
+                            gv[1] == key[1]:
+                        mask = (1 << (8 * gv[2])) - 1
+                        if (val & mask) != \
+                                (gdraws[key[1]] & mask):
+                            return None, None, None, None
     for key, val in assignments.items():
         if key[0] == "f":
             scalar_overrides[(key[1], key[2])] = val
@@ -2513,7 +2766,20 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
         elif key[0] == "pa":
             regs[key[1]] = 0
         elif key[0] == "r":
-            if M1V and len(key) > 2 and key[2] is not None:
+            gm = getter_fix.get(key)
+            if gm is not None and gm[0] == "global":
+                # Task HM item 3: materialise the draw
+                # at the getter's global; no call-model
+                # entry — the declared callee executes.
+                extra_pokes[gm[1]] = \
+                    (val & ((1 << (8 * gm[2])) - 1)).to_bytes(
+                        gm[2], "little")
+            elif gm is not None and val != gm[1]:
+                # flash-backed getter: the return is
+                # image-fixed; any other draw is
+                # unrealisable.
+                return None, None, None, None
+            elif M1V and len(key) > 2 and key[2] is not None:
                 # Task GW: steer this callsite's return
                 # only; a conflicting spec for the same
                 # site in one draw is unsolvable.
@@ -2602,8 +2868,10 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
             seeds[sk] = val
         elif gi and HA_EXT and key[0] == "S":
             # Task HA: incoming stack argument, seeded as
-            # an absolute poke at the runner's entry sp
-            # (joint cases never run with sp_shift).
+            # an absolute poke at the runner's entry sp.
+            # (Task HM item 2: run_case aligns the
+            # candidate's frame base to that entry sp
+            # via cand_sp_shift for S-carrying cases.)
             gate = HA_ENTRY.get(("S", key[1]))
             if gate is None or gate[0] == "const":
                 return None, None, None, None
@@ -2612,6 +2880,27 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
             extra_pokes[STACK_ENTRY_SP + key[1]] = \
                 (val & ((1 << (8 * key[2])) - 1)).to_bytes(
                     key[2], "little")
+    if gi and HA_EXT:
+        # Task HM item 3 backstop: a coupled S draw must
+        # equal the value the FINAL entry registers
+        # produce (an ('a',…) override applied after the
+        # solver saw regs0 can falsify the solver's
+        # restriction). Byte-wise over the overlap of
+        # the location's width and the producing
+        # store's width.
+        for key, val in assignments.items():
+            if key[0] != "S":
+                continue
+            gate = HA_ENTRY.get(("S", key[1]))
+            if gate is None or gate[0] != "coupled":
+                continue
+            forced = _coupled_value(gate, regs)
+            sw = gate[1][3]
+            n = min(key[2], sw)
+            fb = forced.to_bytes(sw, "little")
+            db = (val & _M32).to_bytes(4, "little")
+            if db[:n] != fb[:n]:
+                return None, None, None, None
     if gi and rbase + len(rbuf) * 0x400 > SCRATCH + 0x10000:
         return None, None, None, None
     if gi and HA_EXT and ebuf and \

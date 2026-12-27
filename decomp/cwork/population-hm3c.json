@@ -1,0 +1,24 @@
+{
+ "functions": [
+  {
+   "address": "0x0824cec0",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824cec0__0824cec0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3c",
+   "hm_coupled": {
+    "S:-18": [
+     "r1",
+     null,
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

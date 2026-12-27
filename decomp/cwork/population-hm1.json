@@ -1,0 +1,390 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca1a8",
+   "size": 634,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_081ca1a8__081ca1a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081ca218:sbc.w",
+    "0x081ca22c:sbc.w",
+    "0x081ca24c:adc",
+    "0x081ca28e:sbc.w",
+    "0x081ca2c6:adc.w",
+    "0x081ca2d6:adc.w"
+   ]
+  },
+  {
+   "address": "0x081ca76c",
+   "size": 348,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_081ca76c__081ca76c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081ca7ca:adc",
+    "0x081ca7dc:sbc.w",
+    "0x081ca8aa:adc.w"
+   ]
+  },
+  {
+   "address": "0x081caadc",
+   "size": 158,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_081caadc__081caadc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081cab00:adc.w"
+   ]
+  },
+  {
+   "address": "0x081cad98",
+   "size": 160,
+   "size_correction": {
+    "census_span": 982,
+    "adjudicated_span": 160,
+    "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+   },
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_081cad98__081cad98.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 982,
+     "adjudicated_span": 160,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081caddc:sbc.w",
+    "0x081cadf4:sbc.w",
+    "0x081cadfa:sbc.w",
+    "0x081cae02:sbc.w",
+    "0x081cae16:sbc.w",
+    "0x081cae1e:sbc.w",
+    "0x081cae32:sbc.w"
+   ]
+  },
+  {
+   "address": "0x081caea8",
+   "size": 706,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/func_081caea8__081caea8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081cafea:sbc.w",
+    "0x081cb10e:sbc.w",
+    "0x081cb140:sbc.w"
+   ]
+  },
+  {
+   "address": "0x081e87d8",
+   "size": 614,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/func_081e87d8__081e87d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x081e8844:adc",
+    "0x081e8898:adc"
+   ]
+  },
+  {
+   "address": "0x081fff24",
+   "size": 1082,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/func_081fff24__081fff24.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x082001c8:adc.w"
+   ]
+  },
+  {
+   "address": "0x0824e0dc",
+   "size": 402,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_0824e0dc__0824e0dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x0824e118:adc.w"
+   ]
+  },
+  {
+   "address": "0x082b9adc",
+   "size": 132,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082b9adc__082b9adc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x082b9b30:adc.w"
+   ]
+  },
+  {
+   "address": "0x082d5858",
+   "size": 102,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082d5858__082d5858.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x082d5886:adc",
+    "0x082d589c:adc.w",
+    "0x082d58b8:adc.w"
+   ]
+  },
+  {
+   "address": "0x082d58c8",
+   "size": 80,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082d58c8__082d58c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x082d5900:adc"
+   ]
+  },
+  {
+   "address": "0x082d7d80",
+   "size": 2066,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082d7d80__082d7d80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x082d7ed4:adc.w"
+   ]
+  },
+  {
+   "address": "0x082e1c4c",
+   "size": 1974,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/func_082e1c4c__082e1c4c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x082e2254:adc.w",
+    "0x082e2272:adc.w",
+    "0x082e23c4:adc.w"
+   ]
+  },
+  {
+   "address": "0x082e3028",
+   "size": 394,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082e3028__082e3028.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x082e310e:sbc",
+    "0x082e315a:sbc"
+   ]
+  },
+  {
+   "address": "0x082e4720",
+   "size": 390,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082e4720__082e4720.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x082e4792:adc.w"
+   ]
+  },
+  {
+   "address": "0x082e68e4",
+   "size": 176,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082e68e4__082e68e4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x082e6948:sbc.w"
+   ]
+  },
+  {
+   "address": "0x082f4de8",
+   "size": 174,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_082f4de8__082f4de8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x082f4e46:sbc.w",
+    "0x082f4e4c:adc.w"
+   ]
+  },
+  {
+   "address": "0x0831801e",
+   "size": 28,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_0831801e__0831801e.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x08318024:sbc"
+   ]
+  },
+  {
+   "address": "0x08357338",
+   "size": 1428,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_08357338__08357338.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x0835739a:adc.w"
+   ]
+  },
+  {
+   "address": "0x08358f30",
+   "size": 314,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_08358f30__08358f30.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x08358f7a:adc.w"
+   ]
+  },
+  {
+   "address": "0x08361478",
+   "size": 84,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_08361478__08361478.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "C-semantic",
+   "hm_sites": [
+    "0x083614a0:adc.w",
+    "0x083614ba:adc.w"
+   ]
+  },
+  {
+   "address": "0x08361790",
+   "size": 712,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_08361790__08361790.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x08361842:adc",
+    "0x08361992:adc.w",
+    "0x083619aa:adc.w"
+   ]
+  },
+  {
+   "address": "0x0836183a",
+   "size": 60,
+   "size_correction": {
+    "census_span": 542,
+    "adjudicated_span": 60,
+    "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+   },
+   "prior": {
+    "probe_source": "cwork/hm-gen/sim/fn_0836183a__0836183a.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 542,
+     "adjudicated_span": 60,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 1,
+   "hm_form_before": "asm",
+   "hm_sites": [
+    "0x08361842:adc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1104 @@
+{
+ "functions": [
+  {
+   "address": "0x081f1788",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1788__081f1788.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081effc0": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x081f1954",
+   "size": 174,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1954__081f1954.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x081f3318",
+   "size": 1702,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f3318__081f3318.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x081f5614",
+   "size": 308,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f5614__081f5614.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081efec0": [
+     "global",
+     337841736,
+     4
+    ],
+    "0x081efecc": [
+     "global",
+     337841736,
+     4
+    ],
+    "0x081eff34": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x081f6030",
+   "size": 502,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6030__081f6030.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081efec0": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x081f6304",
+   "size": 416,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6304__081f6304.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081eff00": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x081f974c",
+   "size": 246,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f974c__081f974c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08203998",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08203998__08203998.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b90": [
+     "global",
+     337856530,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08210fc4",
+   "size": 156,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08210fc4__08210fc4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08212ec4": [
+     "global",
+     337850388,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x08216c04",
+   "size": 512,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08216c04__08216c04.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 222,
+     "adjudicated_span": 512,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x082174a8",
+   "size": 118,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082174a8__082174a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08219ee4",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08219ee4__08219ee4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0821a320",
+   "size": 232,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821a320__0821a320.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0821b4a8",
+   "size": 312,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821b4a8__0821b4a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0821b304": [
+     "global",
+     337852868,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x082214d4",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082214d4__082214d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08223084",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08223084__08223084.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 29826,
+     "adjudicated_span": 76,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08227398",
+   "size": 468,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08227398__08227398.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0822e214",
+   "size": 262,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822e214__0822e214.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08305484": [
+     "global",
+     337677708,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x0822e510",
+   "size": 284,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822e510__0822e510.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08305484": [
+     "global",
+     337677708,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x082471d8",
+   "size": 416,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082471d8__082471d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 236,
+     "adjudicated_span": 416,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08246a14": [
+     "global",
+     337880713,
+     1
+    ],
+    "0x08246a04": [
+     "global",
+     337880731,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08248154",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08248154__08248154.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08249120",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249120__08249120.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08249e00",
+   "size": 136,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249e00__08249e00.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824daf8",
+   "size": 342,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824daf8__0824daf8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824df5c",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824df5c__0824df5c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0824daec": [
+     "global",
+     337882989,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824e350",
+   "size": 70,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0824e350__0824e350.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824f230",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0824f230__0824f230.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fdb00": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824f6e8",
+   "size": 324,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824f6e8__0824f6e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0824c8b4": [
+     "global",
+     337882902,
+     1
+    ],
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0824fae0",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824fae0__0824fae0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08253eb0",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08253eb0__08253eb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08255f08",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08255f08__08255f08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x082578d4": [
+     "global",
+     337883584,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08259c64",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08259c64__08259c64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825ba0c",
+   "size": 198,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825ba0c__0825ba0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 150,
+     "adjudicated_span": 198,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825bbe0",
+   "size": 276,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825bbe0__0825bbe0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 228,
+     "adjudicated_span": 276,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825c97c",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825c97c__0825c97c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825e5d4",
+   "size": 242,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825e5d4__0825e5d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0825c494": [
+     "global",
+     337883896,
+     1
+    ],
+    "0x0825c484": [
+     "global",
+     337883896,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825eab4",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825eab4__0825eab4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0825ea80": [
+     "global",
+     337884052,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x0825ed3c",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825ed3c__0825ed3c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0825feb0",
+   "size": 908,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825feb0__0825feb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 210,
+     "adjudicated_span": 908,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081fa5c8": [
+     "global",
+     337844407,
+     1
+    ],
+    "0x08255384": [
+     "global",
+     337883184,
+     4
+    ],
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08260dd4",
+   "size": 450,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08260dd4__08260dd4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0825b988": [
+     "global",
+     337673500,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08265c18",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08265c18__08265c18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081effac": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x08265c78",
+   "size": 88,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08265c78__08265c78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x081effac": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x08266040",
+   "size": 272,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08266040__08266040.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08221b84": [
+     "global",
+     337856606,
+     1
+    ],
+    "0x081effac": [
+     "global",
+     337841736,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x082678b0",
+   "size": 236,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082678b0__082678b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08266c20": [
+     "global",
+     337904984,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x0826e568",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e568__0826e568.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08282a20": [
+     "global",
+     337909871,
+     1
+    ],
+    "0x0827099c": [
+     "global",
+     337908768,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0826e720",
+   "size": 194,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e720__0826e720.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08282a20": [
+     "global",
+     337909871,
+     1
+    ],
+    "0x0827099c": [
+     "global",
+     337908768,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x0826e820",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e820__0826e820.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0827099c": [
+     "global",
+     337908768,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x082884a4",
+   "size": 64,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082884a4__082884a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08287bc0": [
+     "global",
+     337909961,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x0828f33c",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828f33c__0828f33c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x0828e9c8": [
+     "global",
+     337910032,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08296bfc",
+   "size": 248,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08296bfc__08296bfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x082977d4": [
+     "global",
+     337910301,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x082a91bc",
+   "size": 258,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a91bc__082a91bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x082afd40": [
+     "global",
+     337913460,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x082d2340",
+   "size": 512,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d2340__082d2340.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x082b7a00": [
+     "global",
+     337914140,
+     4
+    ]
+   }
+  },
+  {
+   "address": "0x082d96c8",
+   "size": 348,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d96c8__082d96c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x082d5294": [
+     "global",
+     337912815,
+     1
+    ]
+   }
+  },
+  {
+   "address": "0x08348afc",
+   "size": 1022,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08348afc__08348afc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "3v",
+   "hm_getters": {
+    "0x08347d5c": [
+     "global",
+     67263724,
+     1
+    ]
+   }
+  }
+ ]
+}

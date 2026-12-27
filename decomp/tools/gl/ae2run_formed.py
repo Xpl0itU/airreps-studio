@@ -30,14 +30,18 @@ from ae2run_client import run_job, _spec_json  # noqa: E402
 def run_case_rs(orig, cand, addr, regs, image, pokes, case,
                 cap=40000, call_model=None, entry_apsr=None,
                 frame_relativize=False, call_model_cand=None,
-                callees=None, entry_regs_addr=None):
+                callees=None, entry_regs_addr=None,
+                cand_sp_shift=0):
     """run_case twin: -> (status, detail). call_model_cand
     (Task GW): the candidate-side call model (per-callsite
     specs translated to the candidate's own callsites);
     None = the shared call_model for both sides. callees /
     entry_regs_addr (Task HE): the out-of-span callee
     declaration and the entry-register page, forwarded to
-    the pair job (which honours both since HE)."""
+    the pair job (which honours both since HE).
+    cand_sp_shift (Task HM item 2): candidate frame-base
+    alignment, forwarded to the pair job (which honours
+    it since HM); 0 = unshifted, as before."""
     job = {
         "kind": "pair", "id": 1,
         "orig": bytes(orig).hex(), "cand": bytes(cand).hex(),
@@ -47,6 +51,8 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
         "it_arms_orig": sorted(itstate_fix.it_arm_addresses(orig, addr)),
         "it_arms_cand": sorted(itstate_fix.it_arm_addresses(cand, addr)),
     }
+    if cand_sp_shift:
+        job["cand_sp_shift"] = int(cand_sp_shift)
     if pokes:
         job["pokes"] = {f"0x{a:08x}": bytes(d).hex()
                         for a, d in pokes.items()}

@@ -1,0 +1,2812 @@
+{
+ "functions": [
+  {
+   "address": "0x081caadc",
+   "size": 158,
+   "census_row": true,
+   "origin": "Task FS",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081caadc__081caadc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081ced78",
+   "size": 52,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ced78__081ced78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d0498",
+   "size": 136,
+   "census_row": true,
+   "origin": "Task FS",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d0498__081d0498.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d49c4",
+   "size": 480,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d49c4__081d49c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d4c04",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d4c04__081d4c04.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d4c48",
+   "size": 136,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d4c48__081d4c48.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d4da8",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d4da8__081d4da8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d7a14",
+   "size": 2260,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d7a14__081d7a14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 1568,
+     "adjudicated_span": 2260,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d8328",
+   "size": 1238,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d8328__081d8328.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081d8dd8",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d8dd8__081d8dd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081dea30",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081dea30__081dea30.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e172c",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e172c__081e172c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2648",
+   "size": 264,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e2648__081e2648.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2818",
+   "size": 170,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e2818__081e2818.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2974",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e2974__081e2974.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2b94",
+   "size": 108,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e2b94__081e2b94.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2c78",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e2c78__081e2c78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2d66",
+   "size": 114,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e2d66__081e2d66.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2e30",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e2e30__081e2e30.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2eb0",
+   "size": 116,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e2eb0__081e2eb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e2f3c",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e2f3c__081e2f3c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e39c4",
+   "size": 72,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e39c4__081e39c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e4990",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e4990__081e4990.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e4b64",
+   "size": 420,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e4b64__081e4b64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e69b4",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e69b4__081e69b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e6c54",
+   "size": 336,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e6c54__081e6c54.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e7538",
+   "size": 258,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e7538__081e7538.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081e8a90",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e8a90__081e8a90.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081ea4a8",
+   "size": 58,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ea4a8__081ea4a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081eb084",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081eb084__081eb084.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081ec274",
+   "size": 332,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ec274__081ec274.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081ec934",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ec934__081ec934.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081ecfc4",
+   "size": 32,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ecfc4__081ecfc4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081edfc0",
+   "size": 52,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081edfc0__081edfc0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081edff4",
+   "size": 52,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081edff4__081edff4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f0694",
+   "size": 134,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f0694__081f0694.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f0830",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f0830__081f0830.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f1c20",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1c20__081f1c20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f3cf4",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f3cf4__081f3cf4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f6d74",
+   "size": 96,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081f6d74__081f6d74.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f6e08",
+   "size": 128,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f6e08__081f6e08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081f7474",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f7474__081f7474.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fca3c",
+   "size": 32,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fca3c__081fca3c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fce0c",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081fce0c__081fce0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fd440",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fd440__081fd440.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fec5c",
+   "size": 56,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081fec5c__081fec5c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fed7c",
+   "size": 230,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fed7c__081fed7c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x081fee80",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fee80__081fee80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08201eec",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08201eec__08201eec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082083b0",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082083b0__082083b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0820be80",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0820be80__0820be80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0820e158",
+   "size": 174,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820e158__0820e158.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0820efa0",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820efa0__0820efa0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08210b48",
+   "size": 88,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08210b48__08210b48.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082130b0",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082130b0__082130b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08214604",
+   "size": 58,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08214604__08214604.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08216f7c",
+   "size": 806,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08216f7c__08216f7c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821af70",
+   "size": 430,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821af70__0821af70.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821b4a8",
+   "size": 312,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821b4a8__0821b4a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821c144",
+   "size": 140,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c144__0821c144.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821c2dc",
+   "size": 188,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c2dc__0821c2dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821c55c",
+   "size": 132,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c55c__0821c55c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821ec58",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0821ec58__0821ec58.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0821f4a4",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821f4a4__0821f4a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08222280",
+   "size": 88,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08222280__08222280.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08222fa0",
+   "size": 156,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08222fa0__08222fa0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0822345c",
+   "size": 1210,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822345c__0822345c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08223954",
+   "size": 74,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08223954__08223954.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08224794",
+   "size": 340,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08224794__08224794.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0822600c",
+   "size": 476,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822600c__0822600c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0822644c",
+   "size": 472,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822644c__0822644c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08226f08",
+   "size": 478,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08226f08__08226f08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08227120",
+   "size": 216,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08227120__08227120.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08229e44",
+   "size": 388,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08229e44__08229e44.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08229fe0",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08229fe0__08229fe0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0822b918",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0822b918__0822b918.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0822ec34",
+   "size": 182,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822ec34__0822ec34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08230cb0",
+   "size": 198,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08230cb0__08230cb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08231880",
+   "size": 200,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08231880__08231880.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08231f64",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08231f64__08231f64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082335e8",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082335e8__082335e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082348e8",
+   "size": 262,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082348e8__082348e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08237f4c",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08237f4c__08237f4c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08238088",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08238088__08238088.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08238690",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08238690__08238690.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08238768",
+   "size": 128,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08238768__08238768.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08238800",
+   "size": 138,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08238800__08238800.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082390e0",
+   "size": 108,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082390e0__082390e0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0823a12c",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823a12c__0823a12c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0823d778",
+   "size": 294,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823d778__0823d778.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0823d980",
+   "size": 334,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823d980__0823d980.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0823f268",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823f268__0823f268.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0824455e",
+   "size": 90,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824455e__0824455e.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08248154",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08248154__08248154.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08248ec0",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08248ec0__08248ec0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08249590",
+   "size": 202,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249590__08249590.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0824a40c",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824a40c__0824a40c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0824cec0",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824cec0__0824cec0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0824df5c",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824df5c__0824df5c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0824f230",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0824f230__0824f230.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082536f8",
+   "size": 242,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082536f8__082536f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825380c",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825380c__0825380c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082550bc",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082550bc__082550bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08255704",
+   "size": 70,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08255704__08255704.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825576c",
+   "size": 494,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825576c__0825576c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08255f08",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08255f08__08255f08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08256cfc",
+   "size": 232,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08256cfc__08256cfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082580ec",
+   "size": 208,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082580ec__082580ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082581d4",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082581d4__082581d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08259890",
+   "size": 42,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08259890__08259890.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08259ef4",
+   "size": 176,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08259ef4__08259ef4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825bae0",
+   "size": 24312,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825bae0__0825bae0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825bbe0",
+   "size": 276,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825bbe0__0825bbe0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 228,
+     "adjudicated_span": 276,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825e78c",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825e78c__0825e78c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0825ec68",
+   "size": 128,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825ec68__0825ec68.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08261718",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08261718__08261718.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082630f4",
+   "size": 424,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082630f4__082630f4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826397c",
+   "size": 298,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826397c__0826397c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08265438",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08265438__08265438.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08266040",
+   "size": 272,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08266040__08266040.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082670bc",
+   "size": 108,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082670bc__082670bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08267150",
+   "size": 160,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08267150__08267150.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082678b0",
+   "size": 236,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082678b0__082678b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826e0f8",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0826e0f8__0826e0f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826e568",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e568__0826e568.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826e5f8",
+   "size": 284,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e5f8__0826e5f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826e720",
+   "size": 194,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e720__0826e720.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826e820",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e820__0826e820.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826ead0",
+   "size": 108,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0826ead0__0826ead0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0826f7bc",
+   "size": 66,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0826f7bc__0826f7bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08271d9c",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08271d9c__08271d9c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08275060",
+   "size": 100,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08275060__08275060.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827609c",
+   "size": 126,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0827609c__0827609c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08277764",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08277764__08277764.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082778e0",
+   "size": 132,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082778e0__082778e0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08277acc",
+   "size": 108,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08277acc__08277acc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08277bf4",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08277bf4__08277bf4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082794a4",
+   "size": 366,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082794a4__082794a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827a2e0",
+   "size": 56,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0827a2e0__0827a2e0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827b114",
+   "size": 178,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827b114__0827b114.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827b7fc",
+   "size": 40,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827b7fc__0827b7fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827c944",
+   "size": 230,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827c944__0827c944.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827d05c",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827d05c__0827d05c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827efdc",
+   "size": 308,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827efdc__0827efdc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827f214",
+   "size": 478,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827f214__0827f214.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0827f430",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827f430__0827f430.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828176c",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828176c__0828176c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08282bac",
+   "size": 58,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08282bac__08282bac.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08285194",
+   "size": 398,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08285194__08285194.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 212,
+     "adjudicated_span": 398,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08285b18",
+   "size": 280,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08285b18__08285b18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828706c",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828706c__0828706c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828c2cc",
+   "size": 328,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828c2cc__0828c2cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828ca18",
+   "size": 62,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828ca18__0828ca18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828d0dc",
+   "size": 288,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828d0dc__0828d0dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828de10",
+   "size": 766,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828de10__0828de10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 262,
+     "adjudicated_span": 766,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828ea88",
+   "size": 128,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828ea88__0828ea88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0828f420",
+   "size": 204,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828f420__0828f420.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0829143c",
+   "size": 90,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0829143c__0829143c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082943e8",
+   "size": 986,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082943e8__082943e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 142,
+     "adjudicated_span": 986,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08296abc",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08296abc__08296abc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0829bd40",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0829bd40__0829bd40.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0829c368",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0829c368__0829c368.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082a2ad0",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a2ad0__082a2ad0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082b02f0",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b02f0__082b02f0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082b04c8",
+   "size": 168,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b04c8__082b04c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d03cc",
+   "size": 118,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d03cc__082d03cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d0448",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d0448__082d0448.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d0528",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d0528__082d0528.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d08a4",
+   "size": 204,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d08a4__082d08a4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d0ad0",
+   "size": 58,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d0ad0__082d0ad0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d2750",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d2750__082d2750.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d2918",
+   "size": 94,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d2918__082d2918.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d2cc6",
+   "size": 114,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d2cc6__082d2cc6.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d3034",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d3034__082d3034.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d3768",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d3768__082d3768.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d5578",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d5578__082d5578.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d6648",
+   "size": 130,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d6648__082d6648.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082d89a8",
+   "size": 346,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d89a8__082d89a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082e8420",
+   "size": 222,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082e8420__082e8420.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082f58d8",
+   "size": 250,
+   "census_row": true,
+   "origin": "Task FS",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f58d8__082f58d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082f7e20",
+   "size": 152,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f7e20__082f7e20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082f8120",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f8120__082f8120.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082f8160",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f8160__082f8160.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082fd7cc",
+   "size": 148,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fd7cc__082fd7cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x082fd9e8",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fd9e8__082fd9e8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08305358",
+   "size": 244,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08305358__08305358.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083056f8",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083056f8__083056f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0830679c",
+   "size": 328,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0830679c__0830679c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08307be6",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08307be6__08307be6.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08307d14",
+   "size": 312,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08307d14__08307d14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08307fde",
+   "size": 236,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08307fde__08307fde.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083080ca",
+   "size": 160,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083080ca__083080ca.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0833a774",
+   "size": 344,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833a774__0833a774.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0833a900",
+   "size": 348,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833a900__0833a900.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0833c360",
+   "size": 192,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833c360__0833c360.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08342e1c",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08342e1c__08342e1c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08342ef8",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08342ef8__08342ef8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083433e4",
+   "size": 98,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083433e4__083433e4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08345a24",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08345a24__08345a24.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08345a88",
+   "size": 242,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08345a88__08345a88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08347bfc",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08347bfc__08347bfc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08347db0",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08347db0__08347db0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08348960",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08348960__08348960.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08348f0c",
+   "size": 408,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08348f0c__08348f0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083490b4",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083490b4__083490b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0834ae10",
+   "size": 82,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0834ae10__0834ae10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0834e5f4",
+   "size": 394,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834e5f4__0834e5f4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0834ec4c",
+   "size": 488,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834ec4c__0834ec4c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0834eee0",
+   "size": 390,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834eee0__0834eee0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0834f740",
+   "size": 306,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0834f740__0834f740.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08350a98",
+   "size": 248,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08350a98__08350a98.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08351104",
+   "size": 1098,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08351104__08351104.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083519b0",
+   "size": 352,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083519b0__083519b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08351b28",
+   "size": 310,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08351b28__08351b28.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08351c90",
+   "size": 164,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08351c90__08351c90.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08351d7c",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08351d7c__08351d7c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083531d0",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083531d0__083531d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08356338",
+   "size": 74,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08356338__08356338.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08357278",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08357278__08357278.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08359800",
+   "size": 176,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08359800__08359800.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08359be4",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08359be4__08359be4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0835caa8",
+   "size": 2560,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0835caa8__0835caa8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 594,
+     "adjudicated_span": 2560,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08361628",
+   "size": 140,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361628__08361628.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08361790",
+   "size": 712,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361790__08361790.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08361f18",
+   "size": 214,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361f18__08361f18.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x083632b4",
+   "size": 140,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083632b4__083632b4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0836361c",
+   "size": 70,
+   "census_row": true,
+   "origin": "Task FR",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0836361c__0836361c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08363690",
+   "size": 272,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08363690__08363690.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08364508",
+   "size": 106,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08364508__08364508.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08365210",
+   "size": 174,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08365210__08365210.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x08365844",
+   "size": 70,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08365844__08365844.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  },
+  {
+   "address": "0x0836589c",
+   "size": 184,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0836589c__0836589c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": 2
+  }
+ ]
+}

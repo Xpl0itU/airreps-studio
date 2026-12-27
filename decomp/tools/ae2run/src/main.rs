@@ -285,6 +285,21 @@ fn pair_opts(job: &Value) -> (RunOpts, RunOpts) {
     if let Some(cm) = job.get("call_model_cand") {
         c_opts.call_model = parse_call_model(cm);
     }
+    // Task HM item 2: a pair job may carry "cand_sp_shift"
+    // — candidate-side frame-base alignment (the std
+    // chain's SP_SHIFT model, extended to formed joint
+    // cases whose ('S',…) stack-argument pokes are
+    // addressed from the unshifted entry SP): the
+    // candidate runs with its entry SP raised by the
+    // shift so the compiled render's _frame + FRAME_PAD
+    // coincides with that entry SP and the pokes land in
+    // the frame slots the candidate reads;
+    // formed::run_pair normalises the candidate's exit
+    // SP back before comparing, exactly as compare.rs
+    // does for the semantic job.
+    if let Some(s) = job.get("cand_sp_shift").and_then(|v| v.as_i64()) {
+        c_opts.sp_shift = s;
+    }
     (o_opts, c_opts)
 }
 

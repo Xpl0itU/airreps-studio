@@ -47,7 +47,7 @@ pub fn run_pair(
             }
         }
     };
-    let c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+    let mut c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         Ok(s) => s,
         Err(e) => {
             return PairResult {
@@ -56,6 +56,14 @@ pub fn run_pair(
             }
         }
     };
+    // Task HM item 2: candidate frame-base alignment —
+    // the candidate ran with its entry SP shifted (see
+    // pair_opts in main.rs); normalise its exit SP back
+    // before the compare, as compare.rs does for the
+    // semantic job's cand_sp_shift.
+    if c_opts.sp_shift != 0 {
+        c.sp = (c.sp as i64 - c_opts.sp_shift) as u32;
+    }
     let diffs: Vec<usize> = CMP_REGS
         .iter()
         .cloned()

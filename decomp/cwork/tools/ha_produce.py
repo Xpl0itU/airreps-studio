@@ -85,6 +85,7 @@ excluded is a set of registers whose entry production
 the pairing check voided.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -302,8 +303,15 @@ def track(insns, img, want_sites=(), want_stores=False):
                 # store through an argument pointer?
                 if bname in ("r0", "r1", "r2", "r3") and \
                         _is_plain_arg(prov, bname):
+                    # Task HM item 3: the store width
+                    # travels with the observation — the
+                    # coupling in analyse extracts the
+                    # producing register's value at
+                    # exactly this width.
+                    w = {"strb": 1, "strh": 2}.get(mn, 4)
                     stores[(int(bname[1:]), disp)] = \
-                        prov.get(dst, ("none", None, "?"))
+                        prov.get(dst, ("none", None, "?")) + \
+                        (w,)
                 continue
         if mn in ("bl", "blx"):
             tgt = None
@@ -388,6 +396,43 @@ def track(insns, img, want_sites=(), want_stores=False):
                 elif srcp is not None:
                     prov[dst] = srcp
             continue
+        # immediate shifts of a plain argument / constant
+        # keep a "shift" provenance (Task HM item 3): a
+        # callee store of such a value can be coupled to
+        # the producing register instead of being drawn
+        # independently (RESULTS-HL exp 2c: the gated
+        # byte is arg1 & 0xff, resp. arg1 >> 16 & 0xff).
+        if mn in ("lsrs", "lsls", "asrs", "rors",
+                  "lsr", "lsl", "asr", "ror"):
+            op = mn.rstrip("s")
+            if len(ops) >= 3 and \
+                    ops[0].type == ARM_OP_REG and \
+                    ops[1].type == ARM_OP_REG and \
+                    ops[2].type == ARM_OP_IMM:
+                dst = reg_of(ins, ops[0])
+                srcp = prov.get(reg_of(ins, ops[1]))
+                if srcp is not None and \
+                        srcp[0] in ("ptr", "const"):
+                    prov[dst] = (
+                        "shift", (srcp, op, int(ops[2].imm)),
+                        f"{op} {ops[2].imm} of {srcp[2]}")
+                else:
+                    prov[dst] = ("env", None, mn)
+            elif len(ops) >= 2 and \
+                    ops[0].type == ARM_OP_REG and \
+                    ops[1].type == ARM_OP_IMM:
+                dst = reg_of(ins, ops[0])
+                srcp = prov.get(dst)
+                if srcp is not None and \
+                        srcp[0] in ("ptr", "const"):
+                    prov[dst] = (
+                        "shift", (srcp, op, int(ops[1].imm)),
+                        f"{op} {ops[1].imm} of {srcp[2]}")
+                else:
+                    prov[dst] = ("env", None, mn)
+            elif ops and ops[0].type == ARM_OP_REG:
+                prov[reg_of(ins, ops[0])] = ("env", None, mn)
+            continue
         # any other writing instruction: value unknown
         if ops and ops[0].type == ARM_OP_REG and \
                 mn not in ("cmp", "cmn", "tst", "b", "bx",
@@ -396,6 +441,63 @@ def track(insns, img, want_sites=(), want_stores=False):
                                    "push", "it")):
             prov[reg_of(ins, ops[0])] = ("env", None, mn)
     return at_site, stores
+
+
+def _shift_apply(v, op, k):
+    v &= 0xFFFFFFFF
+    if op == "lsr":
+        return (v >> k) & 0xFFFFFFFF
+    if op == "lsl":
+        return (v << k) & 0xFFFFFFFF
+    if op == "asr":
+        sv = v - (1 << 32) if v & 0x80000000 else v
+        return (sv >> k) & 0xFFFFFFFF
+    if op == "ror":
+        k %= 32
+        return ((v >> k) |
+                (v << ((32 - k) % 32))) & 0xFFFFFFFF
+    return v
+
+
+def _resolve_store(cat, val, desc, width, snap, tgt, site,
+                   argk, off):
+    """Task HM item 3: resolve one callee-store
+    observation against the target-side callsite
+    snapshot. A store of a plain callee argument
+    (possibly shifted — track's "shift" provenance)
+    whose callsite register still holds one of the
+    target's entry registers becomes a "coupled"
+    observation: the slot's value is a function of
+    that entry register, not a free draw (RESULTS-HL
+    exp 2c: the gated byte at entry-0x12 is
+    arg1 & 0xff). A store of a constant, or of a shift
+    of a constant, stays constant. Anything else keeps
+    its previous observation shape; a shift whose base
+    cannot be resolved is refused (None) rather than
+    drawn freely."""
+    path = (f"callee 0x{tgt:08x} called @0x{site:08x} "
+            f"stores [arg{argk}{off:+#x}]: {desc}")
+    if cat == "shift":
+        base, op, k = val
+        if base[0] == "const" and base[1] is not None:
+            return ("const",
+                    _shift_apply(base[1], op, k), path)
+        m = re.fullmatch(r"arg([0-3])", base[2] or "") \
+            if base[0] == "ptr" else None
+        if m:
+            src = snap.get(f"r{m.group(1)}")
+            if src is not None and src[0] == "entry":
+                return ("coupled",
+                        (f"r{src[1]}", op, k, width), path)
+        return None
+    if cat == "ptr":
+        m = re.fullmatch(r"arg([0-3])", desc or "")
+        if m:
+            src = snap.get(f"r{m.group(1)}")
+            if src is not None and src[0] == "entry":
+                return ("coupled",
+                        (f"r{src[1]}", None, 0, width), path)
+    return (cat, val, path)
 
 
 def _is_plain_arg(prov, reg):
@@ -417,6 +519,17 @@ def _aggregate(obs):
     ptr = [p for c, _, p in obs if c == "ptr"]
     if ptr:
         return ("ptr", None, ptr[0])
+    # Task HM item 3: coupled observations (the slot's
+    # value is a function of one entry register) form a
+    # production only when every observation couples
+    # identically; any mix refuses.
+    coupled = [o for o in obs if o[0] == "coupled"]
+    if coupled:
+        if len(coupled) == len(obs) and \
+                len({o[1] for o in coupled}) == 1:
+            return ("coupled", coupled[0][1],
+                    coupled[0][2])
+        return None
     env = [p for c, _, p in obs if c in ("env", "spaddr")]
     if env:
         return ("free", None, env[0])
@@ -821,7 +934,7 @@ def _deep_store_obs(fn, argk, off, img, store_cache,
                 store_cache[h2] = st2
         st2 = store_cache[h2]
         if (j, need) in st2:
-            cat, val, desc = st2[(j, need)]
+            cat, val, desc, _w = st2[(j, need)]
             if cat != "spaddr":
                 chain = "; ".join(hops + (hop,))
                 out.append((cat, val,
@@ -1007,8 +1120,13 @@ def analyse(addr, size, img):
             dom = _dominators(addr, size, img)
             tinsns = disasm(addr, size, img)
             # calls in the target carrying stack pointers
-            esc_calls = []   # (site, callee, argk, base)
-            prov = {}
+            esc_calls = []   # (site, callee, argk, base,
+            #                  snap) — snap: target-side
+            # provenance of r0-r3 at the callsite
+            # (Task HM item 3: ("entry", j) = the
+            # register still holds the target's entry
+            # r{j}; the coupling resolution reads it)
+            prov = {f"r{j}": ("entry", j) for j in range(4)}
             delta = 0
             for ins in tinsns:
                 mn = base_mn(ins)
@@ -1040,12 +1158,14 @@ def analyse(addr, size, img):
                     if ops and ops[0].type == ARM_OP_IMM:
                         tgt = ops[0].imm & ~1
                     if tgt is not None:
+                        snap = {f"r{j}": prov.get(f"r{j}")
+                                for j in range(4)}
                         for k in range(4):
                             p = prov.get(f"r{k}")
                             if p and p[0] == "spaddr":
                                 esc_calls.append(
                                     (ins.address, tgt, k,
-                                     p[1]))
+                                     p[1], snap))
                     prov["r0"] = None
                     for r in ("r1", "r2", "r3", "r12"):
                         prov[r] = None
@@ -1100,7 +1220,7 @@ def analyse(addr, size, img):
             fwd_cache = {}
             h2_stores = {}
             cw_obs = {}
-            for site, tgt, argk, base in esc_calls:
+            for site, tgt, argk, base, snap in esc_calls:
                 if tgt not in callee_stores:
                     tsz = extent_of(tgt)
                     if not tsz:
@@ -1128,15 +1248,15 @@ def analyse(addr, size, img):
                     if not ok:
                         continue
                     if (argk, off) in st:
-                        cat, val, desc = st[(argk, off)]
+                        cat, val, desc, width = \
+                            st[(argk, off)]
                         if cat != "spaddr":
-                            obs = (cat, val,
-                                   f"callee 0x{tgt:08x} "
-                                   f"called @0x{site:08x} "
-                                   f"stores [arg{argk}"
-                                   f"{off:+#x}]: {desc}")
-                            cw_obs.setdefault(
-                                eoff, []).append(obs)
+                            obs = _resolve_store(
+                                cat, val, desc, width, snap,
+                                tgt, site, argk, off)
+                            if obs is not None:
+                                cw_obs.setdefault(
+                                    eoff, []).append(obs)
                     # --- depth-2/3: tgt forwards the
                     # buffer pointer onward; the chase
                     # follows evidenced hops to the
