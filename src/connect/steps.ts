@@ -71,4 +71,5 @@ export const STEP_LOOK: Partial<Record<MessageKey, { icon: IconType; title: Mess
   "guide.androidSerialAlt": { icon: Bluetooth, title: "connect2.tSerial" },
   "guide.macBleAlt": { icon: Bluetooth, title: "connect2.tMacBle" },
   "guide.iosUseComputer": { icon: Laptop, title: "connect2.handoffTitle" },
+  "guide.iosHrComputer": { icon: Laptop, title: "connect2.tHr" },
 };

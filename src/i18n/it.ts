@@ -2949,6 +2949,7 @@ export const IT: Dictionary = {
   "connect2.tPairingMode": "Metti entrambi nella custodia, coperchio aperto",
   "connect2.tSerial": "Usa invece “Connetti auricolari”",
   "connect2.tPerms": "Consenti “Dispositivi nelle vicinanze”",
+  "connect2.tHr": "Sono auricolari HR?",
   "connect2.tCase": "Metti entrambi nella custodia, coperchio aperto",
   "connect2.tTakeOut": "Toglili dalla custodia e riprova subito",
   "connect2.tClose": "Tienili attivi e vicini",
@@ -2982,6 +2983,8 @@ export const IT: Dictionary = {
     "Un tentativo precedente in questa pagina è terminato prima che gli auricolari rispondessero. Da allora Bluefy ha rifiutato ogni nuova connessione. Ricaricare la pagina potrebbe aiutare.",
   "connect2.iosNoServiceSummary":
     "Bluefy ha raggiunto un dispositivo, ma non ha trovato la connessione di cui Studio ha bisogno. Potrebbe essere un altro dispositivo dell’elenco. Succede anche con gli auricolari giusti, e a una persona è riuscito dopo vari tentativi.",
+  "connect2.iosSilentSummary":
+    "La connessione si è aperta, ma gli auricolari non hanno risposto. Finora è successo con gli auricolari HR su un iPhone.",
   "connect2.iosReload": "Ricarica questa pagina e prova ancora una volta.",
   "connect2.iosAllowBluefy":
     "Controlla che il Bluetooth sia attivo. Poi, sull’iPhone o sull’iPad, apri “Impostazioni” → “App” → “Bluefy” e consenti il Bluetooth. Prima di iOS 18, “Bluefy” si trova direttamente in “Impostazioni”.",

@@ -48,6 +48,7 @@ const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.androidSerialAlt": "serial",
   "guide.serialAlt": "serial",
   "guide.iosUseComputer": "other-device",
+  "guide.iosHrComputer": "other-device",
   "guide.iosPickName": "ble",
   "connect2.bridgeOtherChannel": "bridge-other",
   "connect2.iosReload": "reload",

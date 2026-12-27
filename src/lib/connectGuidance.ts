@@ -319,6 +319,7 @@ export function classifyConnectError(
 export const LEFT_ALONE: ReadonlySet<MessageKey> = new Set<MessageKey>([
   "guide.genericSummary",
   "guide.handshakeSummary",
+  "connect2.iosSilentSummary",
   "guide.standardEntrySummary",
   "guide.tbListSummary",
   "guide.noListSummary",
@@ -790,11 +791,16 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ...base,
         tone: "error",
         title: "connect.couldntConnect",
-        summary: "guide.handshakeSummary",
+        // Both silent iPhone reports came from HR earbuds (AR-M6NVJF, AR-NCQD7E), none from others.
+        summary: ios ? "connect2.iosSilentSummary" : "guide.handshakeSummary",
         steps: [
           ...serialAlt,
           // On an iPhone the case is where they connect, so don't send people out of it here.
-          ios ? "guide.iosPickName" : i.os === "android" ? "guide.androidBuds" : "guide.stepBudsOut",
+          ...(ios
+            ? (["guide.iosHrComputer", "guide.iosPickName"] as MessageKey[])
+            : i.os === "android"
+              ? (["guide.androidBuds"] as MessageKey[])
+              : (["guide.stepBudsOut"] as MessageKey[])),
           closeApps,
           "guide.bleKeepClose",
         ],

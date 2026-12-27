@@ -248,7 +248,7 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
     properties = { write: true };
     async startNotifications() {}
     async writeValueWithResponse(d: Uint8Array) {
-      const r = reply(new Uint8Array(d));
+      const r = o.silent ? null : reply(new Uint8Array(d));
       if (r) setTimeout(() => answers.say(r), 5);
     }
     say(r: Uint8Array) {

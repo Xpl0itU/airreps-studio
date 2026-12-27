@@ -96,6 +96,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.tPairingMode": "两只耳机放入充电盒，盒盖打开",
   "connect2.tSerial": "改用“连接耳机”",
   "connect2.tPerms": "允许查找附近设备",
+  "connect2.tHr": "是洛达 HR 耳机吗？",
   "connect2.tCase": "两只耳机放入充电盒，盒盖打开",
   "connect2.tTakeOut": "取出耳机后立即重试",
   "connect2.tClose": "让耳机保持唤醒并靠近",
@@ -125,6 +126,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosRefusedSummary": "本页上较早的一次尝试在耳机回应之前就结束了。此后 Bluefy 一直拒绝新的连接。重新加载本页可能会有帮助。",
   "connect2.iosNoServiceSummary":
     "Bluefy 连上了一个设备，但没有找到 Studio 需要的连接。你选的可能是列表中的其他设备。选对了耳机时也会出现这种情况，有一位用户试了几次后就连上了。",
+  "connect2.iosSilentSummary":
+    "连接已打开，但耳机没有任何回应。到目前为止，在 iPhone 上出现这种情况的都是洛达 HR 耳机。",
   "connect2.iosReload": "重新加载本页，然后再试一次。",
   "connect2.iosAllowBluefy":
     "确认蓝牙已开启。然后在 iPhone 或 iPad 上打开“设置 → App → Bluefy”，并允许使用蓝牙。在 iOS 18 之前的系统中，Bluefy 直接列在“设置”里。",

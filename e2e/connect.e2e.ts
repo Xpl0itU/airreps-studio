@@ -445,6 +445,17 @@ describe("an iPhone", () => {
     await close();
   });
 
+  it("asks about HR first when the earbuds connect and say nothing", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", gatt: "answers", silent: true }) });
+    await press(page, "Find my earbuds");
+    await heading(page, "Are they HR earbuds?").waitFor();
+    await page.getByText("So far that has happened with HR earbuds on an iPhone.").waitFor();
+    await press(page, "Keep trying");
+    await heading(page, "Pick the right row").waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("goes on in the help when Bluefy never opens its list", async () => {
     const { page, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", list: "never-opens" }) });
     await press(page, "Find my earbuds");

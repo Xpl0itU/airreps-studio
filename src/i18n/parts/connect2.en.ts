@@ -113,6 +113,7 @@ export const CONNECT2_EN = {
   "connect2.tPairingMode": "Put both in the case, lid open",
   "connect2.tSerial": "Use “Connect earbuds” instead",
   "connect2.tPerms": "Allow nearby devices",
+  "connect2.tHr": "Are they HR earbuds?",
   "connect2.tCase": "Put both in the case, lid open",
   "connect2.tTakeOut": "Take them out and try right away",
   "connect2.tClose": "Keep them awake and close by",
@@ -151,6 +152,8 @@ export const CONNECT2_EN = {
     "An earlier try on this page ended before the earbuds answered. Bluefy has refused new ones since. It may help to load the page again.",
   "connect2.iosNoServiceSummary":
     "Bluefy reached a device, but did not find the connection Studio needs. It may be something else from the list. It also happens with the right earbuds, and one owner got in after several tries.",
+  "connect2.iosSilentSummary":
+    "The connection opened, but the earbuds gave no answer. So far that has happened with HR earbuds on an iPhone.",
   "connect2.iosReload": "Load this page again and try once more.",
   "connect2.iosAllowBluefy":
     "Check that Bluetooth is on. Then open Settings → Apps → Bluefy on your iPhone or iPad and allow Bluetooth. Before iOS 18, Bluefy is directly in Settings.",

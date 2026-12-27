@@ -245,6 +245,16 @@ describe("classifyConnectError", () => {
   });
 });
 
+describe("earbuds that connect to an iPhone and stay silent", () => {
+  it("names HR and the way that works for them, before anything else", () => {
+    const g = guide({ os: "ios", transport: "webbluetooth", reason: "handshake", serialSupported: false });
+    expect(g.summary).toBe("connect2.iosSilentSummary");
+    expect(g.steps[0]).toBe("guide.iosHrComputer");
+    expect(g.steps).toContain("guide.iosPickName");
+    expect(guide({ os: "android", transport: "webbluetooth", reason: "handshake" }).summary).toBe("guide.handshakeSummary");
+  });
+});
+
 describe("connectGuidance on macOS", () => {
   const macReasons: ConnectFailureReason[] = [
     "picker-dismissed",

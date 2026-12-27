@@ -2867,6 +2867,7 @@ export const VI: Dictionary = {
   "connect2.tPairingMode": "Đặt cả hai vào hộp sạc, để nắp mở",
   "connect2.tSerial": "Chuyển sang dùng “Kết nối tai nghe”",
   "connect2.tPerms": "Cho phép “Thiết bị ở gần”",
+  "connect2.tHr": "Có phải tai nghe HR không?",
   "connect2.tCase": "Đặt cả hai vào hộp sạc, để nắp mở",
   "connect2.tTakeOut": "Lấy tai nghe ra rồi thử ngay",
   "connect2.tClose": "Giữ tai nghe luôn bật và ở gần",
@@ -2900,6 +2901,8 @@ export const VI: Dictionary = {
     "Một lần thử trước đó trên trang này đã kết thúc khi tai nghe chưa kịp phản hồi. Từ đó, Bluefy từ chối các kết nối mới. Tải lại trang có thể giúp ích.",
   "connect2.iosNoServiceSummary":
     "Bluefy đã kết nối tới một thiết bị, nhưng không tìm thấy kết nối mà Studio cần. Có thể đó là thiết bị khác trong danh sách. Điều này cũng xảy ra với đúng tai nghe, và một người dùng đã kết nối được sau vài lần thử.",
+  "connect2.iosSilentSummary":
+    "Đã mở được kết nối, nhưng tai nghe không phản hồi. Đến nay điều này xảy ra với tai nghe HR trên iPhone.",
   "connect2.iosReload": "Tải lại trang này rồi thử thêm một lần nữa.",
   "connect2.iosAllowBluefy":
     "Kiểm tra xem Bluetooth đã bật chưa. Sau đó mở Cài đặt → Ứng dụng → Bluefy trên iPhone hoặc iPad và cho phép Bluetooth. Trước iOS 18, Bluefy nằm ngay trong Cài đặt.",

@@ -121,6 +121,14 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       cannotConnect(f) && f.os === "ios" && lastTryWas(f, ["ble-connect", "ble-nothing-found"], "webbluetooth"),
   },
   {
+    id: "iphone-silent",
+    title: "reports2.known.silent.title",
+    body: "connect2.iosSilentSummary",
+    steps: ["guide.iosHrComputer", "reports2.known.useComputer"],
+    issue: 60,
+    matches: (f) => cannotConnect(f) && f.os === "ios" && lastTryWas(f, ["handshake"], "webbluetooth"),
+  },
+  {
     id: "browser-without-bluetooth",
     title: "reports2.known.browser.title",
     body: "reports2.known.browser.body",
