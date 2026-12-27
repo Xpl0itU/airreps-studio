@@ -1,0 +1,40 @@
+{
+ "0x081ca76c": {
+  "task": "HW",
+  "census_row": true,
+  "probe_source": "cwork/ht-gen/sim/fn_081ca76c__081ca76c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "comparable": 35,
+   "blocks_total": 13,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x081ca880",
+    "0x081ca8b0",
+    "0x081ca8c8"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x081ca880": "gate on a logic/shift result the solver does not invert",
+    "0x081ca8b0": "gate on a logic/shift result the solver does not invert",
+    "0x081ca8c8": "no path of <= 12 edges from the entry block"
+   },
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HW: native md5 988af3544921611b5c2f1c3a3f1d69c3, v2 md5 7190f58f1375e406b00c16068eb6228b); no Python adjudication (maintainer directive 2026-12-25)",
+    "hw_chain": "pair-runner entry-offset original span: ft_formed.UNIT_LO_RECORDS declares 0x081ca76c -> 0x081ca6b4; the daemon pair job forwards lo to the original side only"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task HW) \u2014 35 comparable, blocks 10/13. Task HW: the Task HT fold of helper 0x081ca8da re-adjudicated under the pair runner's entry-offset (extent-anchored) original span (UNIT_LO_RECORDS: unit base 0x081ca6b4). HT's chain-extent FAIL (21 comparable, 'case arg1=0x0: r0 differs') is cleared: it was the original's helper execution truncated at the first below-entry branch (RESULTS-HT \u00a74); the widened span executes the unit's shared tails from the resident image. Zero failures; figures match Task HM's corrected-candidate standing (35 comparable). A/B under the HW chain: flag off reproduces HT's FAIL exactly (21 comparable, 10/13, same fail detail); flag on gives this verdict. Remaining uncovered blocks 0x081ca880 / 0x081ca8b0 (gate on a logic/shift result the solver does not invert) and 0x081ca8c8 (no path of <= 12 edges from the entry block) are the helper's special-operand arms \u2014 the named follow-on is a Task HT-pattern DIRECTED_REGS derivation for them. No size correction: the adjudicated span 464 over the census span 348 is Task HT's unit span (via the population prior); the ledger census span stays 348."
+ }
+}

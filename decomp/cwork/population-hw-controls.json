@@ -1,0 +1,45 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca518",
+   "size": 586,
+   "prior": {
+    "probe_source": "cwork/ht-gen/sim/fn_081ca518__081ca518.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 586,
+     "adjudicated_span": 596
+    }
+   }
+  },
+  {
+   "address": "0x0824cec0",
+   "size": 172,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824cec0__0824cec0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "census_row": true
+  },
+  {
+   "address": "0x08342dd8",
+   "size": 56,
+   "prior": {
+    "probe_source": "cwork/he-gen/sim/fn_08342dd8__08342dd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08342ea8",
+   "size": 62,
+   "prior": {
+    "probe_source": "cwork/he-gen/sim/fn_08342ea8__08342ea8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}
