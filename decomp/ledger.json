@@ -342,10 +342,10 @@
  "0x081ca76c": {
   "address": 136095596,
   "c_conversion": {
-   "by": "Task HT",
+   "by": "Task HW",
    "date": "2026-12-27",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 35 comparable, blocks 10/12. Task HT: same FP-cluster family as 0x081ca518 (helper 0x081ca8da, non-AAPCS callee-saved results); a folded candidate was generated and passed gates A-F, but its adjudication is refused as evidence: the unit's shared tails (0x081ca6b4, 0x081ca710, 0x081ca74c, 0x081ca762) lie BELOW this record's entry, outside the pair runner's entry-anchored original blob, so the original side's helper execution is truncated at the first below-blob branch and completed by the callee abstraction while the candidate executes the true tails (traced: ht-trace-0x081ca76c.json \u2014 the folded run FAILs 'case arg1=0x0: r0 differs' on exactly the special-operand cases). The fold is sound only for entry-anchored units; the HM standing above remains the verdict of record and the census span stays 348."
+   "reason": "STAY asm: coverage-partial (formed chain, Task HW) \u2014 35 comparable, blocks 10/13. Task HW: the Task HT fold of helper 0x081ca8da re-adjudicated under the pair runner's entry-offset (extent-anchored) original span (UNIT_LO_RECORDS: unit base 0x081ca6b4). HT's chain-extent FAIL (21 comparable, 'case arg1=0x0: r0 differs') is cleared: it was the original's helper execution truncated at the first below-entry branch (RESULTS-HT \u00a74); the widened span executes the unit's shared tails from the resident image. Zero failures; figures match Task HM's corrected-candidate standing (35 comparable). A/B under the HW chain: flag off reproduces HT's FAIL exactly (21 comparable, 10/13, same fail detail); flag on gives this verdict. Remaining uncovered blocks 0x081ca880 / 0x081ca8b0 (gate on a logic/shift result the solver does not invert) and 0x081ca8c8 (no path of <= 12 edges from the entry block) are the helper's special-operand arms \u2014 the named follow-on is a Task HT-pattern DIRECTED_REGS derivation for them. No size correction: the adjudicated span 464 over the census span 348 is Task HT's unit span (via the population prior); the ledger census span stays 348."
   },
   "caller_count": 2,
   "calls": [
