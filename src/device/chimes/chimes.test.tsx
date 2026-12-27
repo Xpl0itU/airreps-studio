@@ -169,7 +169,7 @@ describe("the check for missing chimes", () => {
 
   it("says how well the repair is known, and leads to it", async () => {
     const { text, primary } = await pageAfter(silentPair());
-    expect(text).toContain("So far one owner has done this on a real pair, right after an update. It is still experimental.");
+    expect(text).toContain("So far this has worked on two real pairs, right after an update. It is still experimental.");
     expect(primary).toEqual([en["s52.steps.chimes"]]);
     expect(text).toContain(en["common.checkAgain"]);
   });
