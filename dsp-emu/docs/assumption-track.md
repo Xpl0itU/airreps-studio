@@ -364,6 +364,31 @@ loads/stores, not core `s32i.n` stores). No A7 candidate is
 adopted; A5 identity remains the track's FE semantics, and the
 A5 wall stands as recorded above.
 
+**Task IL addendum (2026-12-27):** IK's gate (ii) was
+mis-designed — it required every store of a completing run to
+land in the audio regions, but a completing run legitimately
+includes the framework's own post-loop bookkeeping writes (the
+4 deciding stores are candidate-independent). Under the
+corrected gate set declared in `decomp/cwork/RESULTS-IL.md`
+§gates before any IL run — (ii′) admits those 4 PCs' stores to
+the module-table area IK measured, (iii)/(iv) evaluated
+formally — **A7a, A7b, A7c and A7d each SURVIVE all four
+gates** (902 instructions, 148 stores/period, 1,184 stores
+over 8 periods with 0 outside the allowed set, identical
+counts/target sets per period, port captures bounded by
+0.8828125 ≤ 4.0 and finite). A7e's gate (i) conviction stands,
+not re-run. Survival is not adoption: A5 identity remains the
+track's default FE semantics and every A7 stays a default-off
+override. The per-mode signal metrics remain NOT PRODUCIBLE,
+for a separate measured reason: in the constructed drive the
+kernel's 64 stores carry one constant value (0x8F000000) in
+every period under noise and silence alike — the kernel's
+arithmetic output is input-independent in this state, no port
+carries a signal-bearing processed block, and the drive holds
+a single fixed (zero-gain) mode state. Raw record:
+`dsp-emu/audio-loop/il-a7-gates.json`; report:
+`decomp/cwork/RESULTS-IL.md`.
+
 ## What this track is for
 
 Optimisation work that needs the DSP executing *past* a wall to
