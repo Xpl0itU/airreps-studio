@@ -1,0 +1,42 @@
+{
+ "0x08223954": {
+  "source": "cwork/fv/cand/sim/fn_08223954__08223954.c",
+  "gen_size": 74,
+  "byte_identical": true
+ },
+ "0x082174a8": {
+  "source": "cwork/fv/cand/sim/fn_082174a8__082174a8.c",
+  "gen_size": 118,
+  "byte_identical": true
+ },
+ "0x081e412c": {
+  "source": "cwork/fp-band1/sim/fn_081e412c__081e412c.c",
+  "gen_size": 120,
+  "byte_identical": true
+ },
+ "0x082b9adc": {
+  "source": "cwork/hm-gen/sim/fn_082b9adc__082b9adc.c",
+  "gen_size": 132,
+  "byte_identical": true
+ },
+ "0x081ca76c": {
+  "source": "cwork/hm-gen/sim/fn_081ca76c__081ca76c.c",
+  "gen_size": 348,
+  "byte_identical": true
+ },
+ "0x0824cec0": {
+  "source": "cwork/fp-band1/sim/fn_0824cec0__0824cec0.c",
+  "gen_size": 172,
+  "byte_identical": true
+ },
+ "0x0824f230": {
+  "source": "cwork/fv/cand/sim/fn_0824f230__0824f230.c",
+  "gen_size": 112,
+  "byte_identical": true
+ },
+ "0x081cad98": {
+  "source": "cwork/hm-gen/sim/fn_081cad98__081cad98.c",
+  "gen_size": 160,
+  "byte_identical": true
+ }
+}
