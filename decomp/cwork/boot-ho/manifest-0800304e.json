@@ -1,0 +1,12 @@
+[
+ {
+  "address": "0x0800304e",
+  "callees": [],
+  "group": "ho-single",
+  "leaf": true,
+  "returns_value": true,
+  "size": 194,
+  "source": "decomp/cwork/boot-ho/cand/boot_0800304e.c",
+  "symbol": "boot_0800304e"
+ }
+]

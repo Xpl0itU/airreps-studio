@@ -308,8 +308,13 @@ def cfg_blocks(code: bytes, addr: int, start=None):
             if m.startswith("ldr") and i.op_str.startswith("pc,"):
                 # jump table through memory (e.g. sysram-addressed
                 # entries): case bodies are not in this CFG, so
-                # coverage over it would overclaim.
-                complete = False
+                # coverage over it would overclaim. Task HO: a load
+                # into pc from a stack slot ([sp, ...]) is a return
+                # through the stacked LR, the `ldr pc, [sp], #n`
+                # epilogue form — like pop {pc}, it ends the block
+                # without leaving the function's own CFG.
+                if not i.op_str.startswith("pc, [sp"):
+                    complete = False
                 if predicated:
                     a = nxt
                     continue
@@ -1606,6 +1611,181 @@ def main():
         Path(args.out).write_text(text)
     print(json.dumps(summary, indent=1))
     return 0
+
+
+# Task HO directed cases.
+# 0x0800326c: preset entry of the 0x0800326e number printer; the
+# hex-digit arm at 0x80032ba needs remainder > 9 at base 16.
+DIRECTED_CASES[0x0800326C] = [
+    {"label": f"directed: val {v:#x} base {b}",
+     "regs": [_OBJ, v, b, _S + 0x3000],
+     "pokes": [(_OBJ, 4, _S + 0x2000)]}
+    for v, b in ((0, 10), (5, 0), (9, 0), (10, 0), (255, 0),
+                 (255, 16), (0xABCDEF, 16), (100, 10), (7, 2),
+                 (0xFFFFFFFF, 16), (0x12345678, 8))
+]
+# Soft-float shared-body entries (0x08005e64 body): the seeded
+# cases never reach the body's special-value arms (zero / Inf /
+# NaN / subnormal handling at 0x8005fce, 0x8005ff4, 0x8005ffc,
+# 0x8006000). Directed float bit-pattern pairs per entry.
+_SF_SPECIALS = (0x00000000, 0x80000000, 0x3F800000, 0xBF800000,
+                0x7F800000, 0xFF800000, 0x7FC00000, 0xFFC00000,
+                0x00000001, 0x007FFFFF, 0x00800000, 0x7F7FFFFF,
+                0x3F000000, 0x4B000000)
+for _e in (0x080060DC, 0x080060E6, 0x08006106, 0x08006152):
+    DIRECTED_CASES[_e] = [
+        {"label": f"directed: sf {a:#010x} {b:#010x}", "regs": [a, b]}
+        for a in _SF_SPECIALS
+        for b in (0x00000000, 0x3F800000, 0x7F800000, 0x7FC00000, a)]
+# 64-bit integer -> double entries: r0:r1 is the integer.
+
+# Task HO directed cases, round 3 (singles coverage arms).
+# 0x0800406c: byte[0x0401519e] == 1 arm.
+DIRECTED_CASES[0x0800406C] = [
+    {"label": "directed: flag byte 1", "regs": [_S + 0x100],
+     "pokes": [(0x0401519E, 1, 1)]},
+]
+# 0x08005118: word[0x040154bc] == 0 makes the delta <= 7 arm.
+DIRECTED_CASES[0x08005118] = [
+    {"label": "directed: stored word 0", "regs": [_S + 0x100],
+     "pokes": [(0x040154BC, 4, 0)]},
+]
+# 0x08005954 / 0x08005d64 / 0x08005d96: steer the query callee
+# to 0xfc and the worker callee to 0.
+for _e in (0x08005954, 0x08005D64, 0x08005D96):
+    DIRECTED_CASES[_e] = [
+        {"label": "directed: steer 5564->0xfc, 5780->0",
+         "regs": [_S + 0x100],
+         "plan": {"by_target": {0x08005564: 0xFC, 0x08005780: 0}}},
+    ]
+# 0x080087e0: field word at +0xc8 zero (with r2 > 0x3f) and
+# small-sum arm.
+DIRECTED_CASES[0x080087E0] = [
+    {"label": "directed: field 0, r2 0x40", "regs": [_S + 0x100, 0, 0x40, 0],
+     "pokes": [(_S + 0x1C8, 4, 0)]},
+    {"label": "directed: field 5, r2 0x10", "regs": [_S + 0x100, 0, 0x10, 0],
+     "pokes": [(_S + 0x1C8, 4, 5)]},
+]
+# 0x080086b4: mode 1 with byte[0x04021a70] == 1; mode 2 with
+# field word at +0xc8 small.
+DIRECTED_CASES[0x080086B4] = [
+    {"label": "directed: mode 1 flag set", "regs": [_S + 0x100, 1],
+     "pokes": [(0x04021A70, 1, 1)]},
+    {"label": "directed: mode 2 field small", "regs": [_S + 0x100, 2],
+     "pokes": [(_S + 0x1C8, 4, 0x20)]},
+]
+# 0x08004fe8: three retry/count arms via callee steering.
+DIRECTED_CASES[0x08004FE8] = [
+    {"label": "directed: first loop retry", "regs": [1, 0, 1],
+     "plan": {"by_key": {(0x0800406C, 0): 0xFFFFFF9C}}},
+    {"label": "directed: third loop retry", "regs": [1, 0, 0x40],
+     "plan": {"by_key": {(0x0800406C, 1): 0xFFFFFF9C},
+              "by_target": {0x08004104: 0}}},
+    {"label": "directed: big count", "regs": [1, 0, 0x100],
+     "plan": {"by_target": {0x08008658: 0x200, 0x08004104: 0}}},
+]
+# 0x08004db2: planted argument structs + callee steering.
+_Db = _S + 0x100
+_Dc = _S + 0x400
+_Da = _S + 0x700
+DIRECTED_CASES[0x08004DB2] = [
+    {"label": "directed: structs main path", "regs": [_Da, _Db, _Dc],
+     "pokes": [(_Dc + 4, 4, 0x10), (_Db + 4, 4, 0x20), (_Da + 4, 4, 0x30)]},
+    {"label": "directed: structs poll path", "regs": [_Da, _Db, _Dc],
+     "pokes": [(_Dc + 4, 4, 0x10), (_Db + 4, 4, 0x20), (_Da + 4, 4, 0x30),
+               (0x04015000, 4, 0)],
+     "plan": {"by_target": {0x08008564: 0}}},
+    {"label": "directed: low bits set", "regs": [_Da, _Db, _Dc],
+     "pokes": [(_Dc + 4, 4, 0x10), (_Db + 4, 4, 0x21), (_Da + 4, 4, 0x30)]},
+    {"label": "directed: range inverted", "regs": [_Da, _Db, _Dc],
+     "pokes": [(_Dc + 4, 4, 0x10), (_Db + 4, 4, 0x20), (_Da + 4, 4, 0x10)]},
+    {"label": "directed: worker fails", "regs": [_Da, _Db, _Dc],
+     "pokes": [(_Dc + 4, 4, 0x10), (_Db + 4, 4, 0x20), (_Da + 4, 4, 0x30)],
+     "plan": {"by_target": {0x08008564: 0xFFFFFFFF}}},
+]
+# 0x0800b910: record-table classification bytes at 0x04006f00,
+# key halfword at 0x04006f0a.
+DIRECTED_CASES[0x0800B910] = [
+    {"label": "directed: class 0x12", "regs": [_S + 0x100],
+     "pokes": [(0x04006F0A, 2, 0x50), (0x04006F00, 1, 0x12)]},
+    {"label": "directed: class 0x1a", "regs": [_S + 0x100],
+     "pokes": [(0x04006F0A, 2, 0x50), (0x04006F00, 1, 0x1A)]},
+    {"label": "directed: class 0x2a", "regs": [_S + 0x100],
+     "pokes": [(0x04006F0A, 2, 0x50), (0x04006F00, 1, 0x2A)]},
+    {"label": "directed: class 0x15", "regs": [_S + 0x100],
+     "pokes": [(0x04006F0A, 2, 0x50), (0x04006F00, 1, 0x15)]},
+    {"label": "directed: key 0xd3 class 0x12", "regs": [_S + 0x100],
+     "pokes": [(0x04006F0A, 2, 0xD3), (0x04006F00, 1, 0x12),
+               (0x04015451, 1, 2)]},
+]
+
+# Task HO directed cases, round 2 (family coverage arms).
+# 0x08004a3e: r0 == 0x08000000 takes the adjust arm at 0x4a60;
+# the table walk needs a planted record in the struct at
+# 0x04015000 (word[+0x44c] != 0, byte != 0xff, record fields
+# [.+5] <= query, [.+0xd] reaching the query end).
+DIRECTED_CASES[0x08004A3E] = [
+    {"label": "directed: r0 0x08000000 adjust arm", "regs": [0x08000000, 0]},
+    {"label": "directed: table walk match", "regs": [0x1000, 0],
+     "pokes": [(0x0401544C, 4, 0x04015000), (0x04015000, 1, 1),
+               (0x04015005, 4, 0x800), (0x0401500D, 4, 0x1000)]},
+]
+# 0x080084b4: the r2 == 0x18 arm.
+DIRECTED_CASES[0x080084B4] = [
+    {"label": "directed: size 0x18", "regs": [_S + 0x100, _S + 0x1000, 0x18]},
+]
+# 0x08008564: byte[0x04021d67] == 1 arm; stack-arg byte at
+# entry sp+4 (0x20008004) == 0 / == 1 arms.
+DIRECTED_CASES[0x08008564] = [
+    {"label": "directed: flag byte 1", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
+     "pokes": [(0x04021D67, 1, 1)]},
+    {"label": "directed: stack arg 0", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
+     "pokes": [(0x04021D67, 1, 0), (0x20008004, 1, 0)]},
+    {"label": "directed: stack arg 1", "regs": [_S + 0x100, _S + 0x200, _S + 0x300, _S + 0x400],
+     "pokes": [(0x04021D67, 1, 0), (0x20008004, 1, 1)]},
+]
+# 0x0800ac70: r0 == 5 with word[0xa2040100] bit0 set.
+DIRECTED_CASES[0x0800AC70] = [
+    {"label": "directed: mode 5, gate bit set", "regs": [5],
+     "pokes": [(0xA2040100, 4, 1)]},
+]
+# 0x0800b6bc: index/op arms (0xd0/0, 0xa0, op 1, op 2 table
+# match at 0x04005fd0, op 2 table scan to the 0xd7 terminator).
+DIRECTED_CASES[0x0800B6BC] = [
+    {"label": "directed: idx 0xd0 op 0", "regs": [0xD0, 0]},
+    {"label": "directed: idx 0xa0 op 0", "regs": [0xA0, 0]},
+    {"label": "directed: idx 0xd0 op 1", "regs": [0xD0, 1]},
+    {"label": "directed: idx 0xd0 op 2 match", "regs": [0xD0, 2],
+     "pokes": [(0x04005FD0, 2, 0xD0)]},
+    {"label": "directed: idx 0xd0 op 2 scan", "regs": [0xD0, 2],
+     "pokes": [(0x04005FD0, 2, 0x55), (0x04005FD2, 2, 0xD7)]},
+]
+# 0x0800b84c / 0x0800ba4c: r0 in [0xd2, 0xd6] arm; search-table
+# match (halfword at 0x04006f0a == key).
+DIRECTED_CASES[0x0800B84C] = [
+    {"label": "directed: r0 0xd3", "regs": [0xD3]},
+    {"label": "directed: table match 0x50", "regs": [0x50],
+     "pokes": [(0x04006F0A, 2, 0x50)]},
+]
+DIRECTED_CASES[0x0800BA4C] = [
+    {"label": "directed: r0 0xd3", "regs": [0xD3]},
+    {"label": "directed: table match 0x50", "regs": [0x50],
+     "pokes": [(0x04006F0A, 2, 0x50)]},
+]
+# 0x0800b8c0: gate word at 0xa2030b30 bit22 set enters the
+# 0x0800b84c body with r0 == 0x36; plant its table match.
+DIRECTED_CASES[0x0800B8C0] = [
+    {"label": "directed: gate set, table match 0x36", "regs": [_S + 0x100],
+     "pokes": [(0xA2030B30, 4, 0x400000), (0x04006F0A, 2, 0x36)]},
+]
+
+for _e in (0x0800616C, 0x0800617C):
+    DIRECTED_CASES[_e] = [
+        {"label": f"directed: i64 {lo:#x} {hi:#x}", "regs": [lo, hi]}
+        for lo, hi in ((0, 0), (1, 0), (0xFFFFFFFF, 0), (0, 1),
+                       (0xFFFFFFFF, 0xFFFFFFFF), (0, 0x80000000),
+                       (1, 0x80000000), (0x89ABCDEF, 0x01234567),
+                       (0xFFFFFFFF, 0x7FFFFFFF), (0x80000000, 0))]
 
 
 if __name__ == "__main__":

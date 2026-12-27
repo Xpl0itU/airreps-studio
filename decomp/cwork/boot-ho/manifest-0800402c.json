@@ -1,0 +1,15 @@
+[
+ {
+  "address": "0x0800402c",
+  "callees": [
+   134264840,
+   134264856
+  ],
+  "group": "ho-single",
+  "leaf": false,
+  "returns_value": true,
+  "size": 64,
+  "source": "decomp/cwork/boot-ho/cand/boot_0800402c.c",
+  "symbol": "boot_0800402c"
+ }
+]

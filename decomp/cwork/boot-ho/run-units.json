@@ -1,0 +1,1134 @@
+{
+ "F-4a3e": {
+  "span": [
+   "0x8004a3e",
+   "0x8004a9c"
+  ],
+  "entries": [
+   {
+    "entry": "0x8004a3e",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 10/13 \u2014 uncovered: ['0x8004a60', '0x8004a78', '0x8004a90']",
+    "coverage": {
+     "blocks_total": 13,
+     "blocks_covered": 10,
+     "hit_addrs": [
+      134236734,
+      134236738,
+      134236740,
+      134236742,
+      134236744,
+      134236748,
+      134236750,
+      134236752,
+      134236754,
+      134236758,
+      134236760,
+      134236762,
+      134236766,
+      134236772,
+      134236774,
+      134236778,
+      134236780,
+      134236782,
+      134236784,
+      134236788,
+      134236790,
+      134236802,
+      134236804,
+      134236806,
+      134236808,
+      134236810,
+      134236812,
+      134236814
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8004a60",
+      "0x8004a78",
+      "0x8004a90"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x8004a3e",
+     "span": [
+      "0x8004a3e",
+      "0x8004a9c"
+     ],
+     "blocks": 13,
+     "insns": 35,
+     "ext_calls": [
+      "0x80045e0"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_08004a3e.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134236734,
+   134236738,
+   134236740,
+   134236742,
+   134236744,
+   134236748,
+   134236750,
+   134236752,
+   134236754,
+   134236758,
+   134236760,
+   134236762,
+   134236766,
+   134236772,
+   134236774,
+   134236778,
+   134236780,
+   134236782,
+   134236784,
+   134236788,
+   134236790,
+   134236802,
+   134236804,
+   134236806,
+   134236808,
+   134236810,
+   134236812,
+   134236814
+  ]
+ },
+ "F-fpcluster": {
+  "span": [
+   "0x80061d0",
+   "0x80065f4"
+  ],
+  "entries": [
+   {
+    "entry": "0x80061d0",
+    "verdict": "FAIL",
+    "detail": "r0 differs (orig r0=0x00000000 cand r0=0x00000056)",
+    "coverage": null,
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x80061d0",
+     "span": [
+      "0x80061d0",
+      "0x80065f4"
+     ],
+     "blocks": 15,
+     "insns": 122,
+     "ext_calls": [
+      "0x80063ac"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [
+      "0x800627e:adc.w",
+      "0x8006288:orr.w",
+      "0x8006290:eor.w",
+      "0x800629e:orr.w",
+      "0x80062ba:and",
+      "0x80062e8:bic",
+      "0x80062f4:adc.w",
+      "0x800631c:and",
+      "0x8006324:adc",
+      "0x8006350:and",
+      "0x8006408:and",
+      "0x800640c:orr",
+      "0x8006410:orr"
+     ],
+     "source": "decomp/cwork/boot-ho/cand/boot_080061d0.c"
+    }
+   },
+   {
+    "entry": "0x80063ac",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134242768",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134242768\n"
+   },
+   {
+    "entry": "0x8006424",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134242768",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134242768\n"
+   },
+   {
+    "entry": "0x8006592",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134242768",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134242768\n"
+   }
+  ],
+  "hit_union": []
+ },
+ "F-68b0": {
+  "span": [
+   "0x80068b0",
+   "0x8006ba8"
+  ],
+  "entries": [
+   {
+    "entry": "0x80068b0",
+    "verdict": "INCONCLUSIVE",
+    "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+    "coverage": null,
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x80068b0",
+     "span": [
+      "0x80068b0",
+      "0x8006ba8"
+     ],
+     "blocks": 5,
+     "insns": 17,
+     "ext_calls": [
+      "0x80068e0"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_080068b0.c"
+    }
+   },
+   {
+    "entry": "0x80068e0",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134244528",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134244528\n"
+   }
+  ],
+  "hit_union": []
+ },
+ "F-84b4": {
+  "span": [
+   "0x80084b4",
+   "0x80084f0"
+  ],
+  "entries": [
+   {
+    "entry": "0x80084b4",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 31 cases but block coverage is 9/10 \u2014 uncovered: ['0x80084ca']",
+    "coverage": {
+     "blocks_total": 10,
+     "blocks_covered": 9,
+     "hit_addrs": [
+      134251700,
+      134251702,
+      134251704,
+      134251706,
+      134251708,
+      134251710,
+      134251712,
+      134251714,
+      134251716,
+      134251718,
+      134251720,
+      134251726,
+      134251728,
+      134251730,
+      134251732,
+      134251734,
+      134251736,
+      134251738,
+      134251740,
+      134251742,
+      134251746,
+      134251748,
+      134251750,
+      134251754,
+      134251756,
+      134251758
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80084ca"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x80084b4",
+     "span": [
+      "0x80084b4",
+      "0x80084f0"
+     ],
+     "blocks": 10,
+     "insns": 28,
+     "ext_calls": [],
+     "returns_value": false,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_080084b4.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134251700,
+   134251702,
+   134251704,
+   134251706,
+   134251708,
+   134251710,
+   134251712,
+   134251714,
+   134251716,
+   134251718,
+   134251720,
+   134251726,
+   134251728,
+   134251730,
+   134251732,
+   134251734,
+   134251736,
+   134251738,
+   134251740,
+   134251742,
+   134251746,
+   134251748,
+   134251750,
+   134251754,
+   134251756,
+   134251758
+  ]
+ },
+ "F-8564": {
+  "span": [
+   "0x8008564",
+   "0x8008624"
+  ],
+  "entries": [
+   {
+    "entry": "0x8008564",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 5/9 \u2014 uncovered: ['0x8008580', '0x800858c', '0x80085c6', '0x80085da']",
+    "coverage": {
+     "blocks_total": 9,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134251876,
+      134251880,
+      134251882,
+      134251884,
+      134251888,
+      134251890,
+      134251892,
+      134251896,
+      134251898,
+      134251900,
+      134251902,
+      134251914,
+      134251984,
+      134251986,
+      134251990,
+      134251992,
+      134252052,
+      134252056
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8008580",
+      "0x800858c",
+      "0x80085c6",
+      "0x80085da"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x8008564",
+     "span": [
+      "0x8008564",
+      "0x8008624"
+     ],
+     "blocks": 9,
+     "insns": 65,
+     "ext_calls": [
+      "0x80084f0",
+      "0x8008960",
+      "0x8008a28"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_08008564.c"
+    }
+   },
+   {
+    "entry": "0x80085d2",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134251876",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134251876\n"
+   }
+  ],
+  "hit_union": [
+   134251876,
+   134251880,
+   134251882,
+   134251884,
+   134251888,
+   134251890,
+   134251892,
+   134251896,
+   134251898,
+   134251900,
+   134251902,
+   134251914,
+   134251984,
+   134251986,
+   134251990,
+   134251992,
+   134252052,
+   134252056
+  ]
+ },
+ "F-a3d0": {
+  "span": [
+   "0x800a3d0",
+   "0x800a40c"
+  ],
+  "entries": [
+   {
+    "entry": "0x800a3d0",
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "coverage": {
+     "blocks_total": 1,
+     "blocks_covered": 1,
+     "hit_addrs": [
+      134259664,
+      134259666,
+      134259668,
+      134259672,
+      134259674,
+      134259678,
+      134259680,
+      134259682,
+      134259686,
+      134259688,
+      134259690,
+      134259692,
+      134259694,
+      134259698,
+      134259702
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800a3d0",
+     "span": [
+      "0x800a3d0",
+      "0x800a40c"
+     ],
+     "blocks": 1,
+     "insns": 15,
+     "ext_calls": [
+      "0x800b634"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800a3d0.c"
+    }
+   },
+   {
+    "entry": "0x800a400",
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "coverage": {
+     "blocks_total": 1,
+     "blocks_covered": 1,
+     "hit_addrs": [
+      134259664,
+      134259666,
+      134259668,
+      134259672,
+      134259674,
+      134259678,
+      134259680,
+      134259682,
+      134259686,
+      134259688,
+      134259690,
+      134259692,
+      134259694,
+      134259698,
+      134259702,
+      134259712,
+      134259716,
+      134259718
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800a400",
+     "span": [
+      "0x800a3d0",
+      "0x800a40c"
+     ],
+     "blocks": 2,
+     "insns": 18,
+     "ext_calls": [
+      "0x800b634"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800a400.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134259664,
+   134259666,
+   134259668,
+   134259672,
+   134259674,
+   134259678,
+   134259680,
+   134259682,
+   134259686,
+   134259688,
+   134259690,
+   134259692,
+   134259694,
+   134259698,
+   134259702,
+   134259712,
+   134259716,
+   134259718
+  ]
+ },
+ "F-ac70": {
+  "span": [
+   "0x800ac70",
+   "0x800acf8"
+  ],
+  "entries": [
+   {
+    "entry": "0x800ac70",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 7/10 \u2014 uncovered: ['0x800ac94', '0x800aca2', '0x800ace6']",
+    "coverage": {
+     "blocks_total": 10,
+     "blocks_covered": 7,
+     "hit_addrs": [
+      134261872,
+      134261874,
+      134261876,
+      134261878,
+      134261880,
+      134261882,
+      134261886,
+      134261888,
+      134261892,
+      134261894,
+      134261896,
+      134261898,
+      134261902,
+      134261906
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800ac94",
+      "0x800aca2",
+      "0x800ace6"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800ac70",
+     "span": [
+      "0x800ac70",
+      "0x800acf8"
+     ],
+     "blocks": 10,
+     "insns": 42,
+     "ext_calls": [
+      "0x800a5c4",
+      "0x800b84c",
+      "0x800b8d4",
+      "0x800ba4c"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800ac70.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134261872,
+   134261874,
+   134261876,
+   134261878,
+   134261880,
+   134261882,
+   134261886,
+   134261888,
+   134261892,
+   134261894,
+   134261896,
+   134261898,
+   134261902,
+   134261906
+  ]
+ },
+ "F-b684": {
+  "span": [
+   "0x800b684",
+   "0x800b6bc"
+  ],
+  "entries": [
+   {
+    "entry": "0x800b684",
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "coverage": {
+     "blocks_total": 6,
+     "blocks_covered": 6,
+     "hit_addrs": [
+      134264452,
+      134264454,
+      134264456,
+      134264458,
+      134264460,
+      134264462,
+      134264464,
+      134264466,
+      134264468,
+      134264472,
+      134264474,
+      134264476,
+      134264480,
+      134264482,
+      134264484,
+      134264488,
+      134264492,
+      134264494,
+      134264498,
+      134264500,
+      134264502
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800b684",
+     "span": [
+      "0x800b684",
+      "0x800b6bc"
+     ],
+     "blocks": 6,
+     "insns": 21,
+     "ext_calls": [
+      "0x800b634"
+     ],
+     "returns_value": false,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800b684.c"
+    }
+   },
+   {
+    "entry": "0x800b686",
+    "verdict": "ERROR",
+    "detail": "KeyError: 134264452",
+    "trace": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 1198, in semantic_check_nonleaf\n    blocks, complete = cfg_blocks(orig, addr, start=entry)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 362, in cfg_blocks\n    blocks[start] = insns[last].address + insns[last].size\n                    ~~~~~^^^^^^\nKeyError: 134264452\n"
+   }
+  ],
+  "hit_union": [
+   134264452,
+   134264454,
+   134264456,
+   134264458,
+   134264460,
+   134264462,
+   134264464,
+   134264466,
+   134264468,
+   134264472,
+   134264474,
+   134264476,
+   134264480,
+   134264482,
+   134264484,
+   134264488,
+   134264492,
+   134264494,
+   134264498,
+   134264500,
+   134264502
+  ]
+ },
+ "F-b6bc": {
+  "span": [
+   "0x800b6bc",
+   "0x800b7b8"
+  ],
+  "entries": [
+   {
+    "entry": "0x800b6bc",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 16/25 \u2014 uncovered: ['0x800b6e6', '0x800b6ee', '0x800b718', '0x800b724', '0x800b734', '0x800b738', '0x800b744', '0x800b754']",
+    "coverage": {
+     "blocks_total": 25,
+     "blocks_covered": 16,
+     "hit_addrs": [
+      134264508,
+      134264510,
+      134264512,
+      134264516,
+      134264518,
+      134264522,
+      134264524,
+      134264526,
+      134264530,
+      134264532,
+      134264534,
+      134264538,
+      134264540,
+      134264542,
+      134264544,
+      134264546,
+      134264548,
+      134264556,
+      134264566,
+      134264568,
+      134264570,
+      134264572,
+      134264574,
+      134264576,
+      134264578,
+      134264580,
+      134264582,
+      134264584,
+      134264586,
+      134264588,
+      134264590,
+      134264592,
+      134264594,
+      134264596,
+      134264598,
+      134264608,
+      134264610,
+      134264620,
+      134264622,
+      134264624,
+      134264626,
+      134264672,
+      134264676
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b6e6",
+      "0x800b6ee",
+      "0x800b718",
+      "0x800b724",
+      "0x800b734",
+      "0x800b738",
+      "0x800b744",
+      "0x800b754",
+      "0x800b766"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800b6bc",
+     "span": [
+      "0x800b6bc",
+      "0x800b7b8"
+     ],
+     "blocks": 25,
+     "insns": 77,
+     "ext_calls": [],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800b6bc.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134264508,
+   134264510,
+   134264512,
+   134264516,
+   134264518,
+   134264522,
+   134264524,
+   134264526,
+   134264530,
+   134264532,
+   134264534,
+   134264538,
+   134264540,
+   134264542,
+   134264544,
+   134264546,
+   134264548,
+   134264556,
+   134264566,
+   134264568,
+   134264570,
+   134264572,
+   134264574,
+   134264576,
+   134264578,
+   134264580,
+   134264582,
+   134264584,
+   134264586,
+   134264588,
+   134264590,
+   134264592,
+   134264594,
+   134264596,
+   134264598,
+   134264608,
+   134264610,
+   134264620,
+   134264622,
+   134264624,
+   134264626,
+   134264672,
+   134264676
+  ]
+ },
+ "F-b84c": {
+  "span": [
+   "0x800b84c",
+   "0x800b8d4"
+  ],
+  "entries": [
+   {
+    "entry": "0x800b84c",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 12/15 \u2014 uncovered: ['0x800b86e', '0x800b894', '0x800b898']",
+    "coverage": {
+     "blocks_total": 15,
+     "blocks_covered": 12,
+     "hit_addrs": [
+      134264908,
+      134264910,
+      134264912,
+      134264914,
+      134264916,
+      134264918,
+      134264922,
+      134264924,
+      134264926,
+      134264928,
+      134264930,
+      134264932,
+      134264934,
+      134264938,
+      134264940,
+      134264954,
+      134264956,
+      134264958,
+      134264960,
+      134264964,
+      134264968,
+      134264970,
+      134264972,
+      134264974,
+      134264978,
+      134265002,
+      134265004,
+      134265006,
+      134265010
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b86e",
+      "0x800b894",
+      "0x800b898"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800b84c",
+     "span": [
+      "0x800b84c",
+      "0x800b8d4"
+     ],
+     "blocks": 15,
+     "insns": 43,
+     "ext_calls": [
+      "0x800a644",
+      "0x800b6bc",
+      "0x800bb28"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800b84c.c"
+    }
+   },
+   {
+    "entry": "0x800b8c0",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 10/17 \u2014 uncovered: ['0x800b866', '0x800b86e', '0x800b87a', '0x800b87e', '0x800b894', '0x800b898', '0x800b8ae']",
+    "coverage": {
+     "blocks_total": 17,
+     "blocks_covered": 10,
+     "hit_addrs": [
+      134264908,
+      134264910,
+      134264912,
+      134264914,
+      134264916,
+      134264918,
+      134264922,
+      134264924,
+      134264926,
+      134264928,
+      134264930,
+      134264932,
+      134264970,
+      134264972,
+      134264974,
+      134264978,
+      134265002,
+      134265004,
+      134265010,
+      134265024,
+      134265026,
+      134265028,
+      134265030,
+      134265032,
+      134265034,
+      134265038
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b866",
+      "0x800b86e",
+      "0x800b87a",
+      "0x800b87e",
+      "0x800b894",
+      "0x800b898",
+      "0x800b8ae"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800b8c0",
+     "span": [
+      "0x800b84c",
+      "0x800b8d4"
+     ],
+     "blocks": 18,
+     "insns": 50,
+     "ext_calls": [
+      "0x800a644",
+      "0x800b6bc",
+      "0x800bb28"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800b8c0.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134264908,
+   134264910,
+   134264912,
+   134264914,
+   134264916,
+   134264918,
+   134264922,
+   134264924,
+   134264926,
+   134264928,
+   134264930,
+   134264932,
+   134264934,
+   134264938,
+   134264940,
+   134264954,
+   134264956,
+   134264958,
+   134264960,
+   134264964,
+   134264968,
+   134264970,
+   134264972,
+   134264974,
+   134264978,
+   134265002,
+   134265004,
+   134265006,
+   134265010,
+   134265024,
+   134265026,
+   134265028,
+   134265030,
+   134265032,
+   134265034,
+   134265038
+  ]
+ },
+ "F-ba4c": {
+  "span": [
+   "0x800ba4c",
+   "0x800bab4"
+  ],
+  "entries": [
+   {
+    "entry": "0x800ba4c",
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 12/15 \u2014 uncovered: ['0x800ba6e', '0x800ba94', '0x800ba98']",
+    "coverage": {
+     "blocks_total": 15,
+     "blocks_covered": 12,
+     "hit_addrs": [
+      134265420,
+      134265422,
+      134265424,
+      134265426,
+      134265428,
+      134265430,
+      134265434,
+      134265436,
+      134265438,
+      134265440,
+      134265442,
+      134265444,
+      134265446,
+      134265450,
+      134265452,
+      134265466,
+      134265468,
+      134265470,
+      134265472,
+      134265476,
+      134265480,
+      134265482,
+      134265484,
+      134265486,
+      134265490,
+      134265502,
+      134265504,
+      134265506,
+      134265510
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800ba6e",
+      "0x800ba94",
+      "0x800ba98"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x800ba4c",
+     "span": [
+      "0x800ba4c",
+      "0x800bab4"
+     ],
+     "blocks": 15,
+     "insns": 38,
+     "ext_calls": [
+      "0x800b6bc",
+      "0x800b910"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_0800ba4c.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134265420,
+   134265422,
+   134265424,
+   134265426,
+   134265428,
+   134265430,
+   134265434,
+   134265436,
+   134265438,
+   134265440,
+   134265442,
+   134265444,
+   134265446,
+   134265450,
+   134265452,
+   134265466,
+   134265468,
+   134265470,
+   134265472,
+   134265476,
+   134265480,
+   134265482,
+   134265484,
+   134265486,
+   134265490,
+   134265502,
+   134265504,
+   134265506,
+   134265510
+  ]
+ },
+ "F-3000": {
+  "span": [
+   "0x8003000",
+   "0x800304e"
+  ],
+  "entries": [
+   {
+    "entry": "0x8003000",
+    "verdict": "ERROR",
+    "detail": "Unsupported: load into r13",
+    "trace": "s/gen_band.py\", line 1953, in render\n    for s in self.render_insn(i, delta))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 1084, in render_insn\n    return wrap(self.render_mem(i, delta))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 1277, in render_mem\n    raise Unsupported(f\"load into r{rd}\")\ngen_band.Unsupported: load into r13\n"
+   },
+   {
+    "entry": "0x8003044",
+    "verdict": "ERROR",
+    "detail": "RuntimeError: undefined symbol func_08003044 is not a boot_/ext_ binding",
+    "trace": "atch/workspace/airreps/fork-rewrite/decomp/cwork/boot-ho/ho.py\", line 75, in compile_cand\n    return bp.vma_bytes(cfg, obj, f\"boot_{entry:08x}\", entry, tag + '_Os')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/bootregion_probe.py\", line 127, in vma_bytes\n    raise RuntimeError(f\"undefined symbol {sym} is not a boot_/ext_ binding\")\nRuntimeError: undefined symbol func_08003044 is not a boot_/ext_ binding\n"
+   }
+  ],
+  "hit_union": []
+ },
+ "F-8bc4": {
+  "span": [
+   "0x8008bc4",
+   "0x8008c08"
+  ],
+  "entries": [
+   {
+    "entry": "0x8008bc4",
+    "verdict": "ERROR",
+    "detail": "Unsupported: undecodable at 0x08008bd4",
+    "trace": "ecomp/cwork/boot-ho/ho.py\", line 25, in gen\n    fn = gen_band.Func(entry, span_hi - entry, md, lo=span_lo)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 98, in __init__\n    self._decode(md)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 121, in _decode\n    raise Unsupported(f\"undecodable at 0x{a:08x}\")\ngen_band.Unsupported: undecodable at 0x08008bd4\n"
+   },
+   {
+    "entry": "0x8008bc6",
+    "verdict": "ERROR",
+    "detail": "Unsupported: undecodable at 0x08008bd4",
+    "trace": "ecomp/cwork/boot-ho/ho.py\", line 25, in gen\n    fn = gen_band.Func(entry, span_hi - entry, md, lo=span_lo)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 98, in __init__\n    self._decode(md)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 121, in _decode\n    raise Unsupported(f\"undecodable at 0x{a:08x}\")\ngen_band.Unsupported: undecodable at 0x08008bd4\n"
+   }
+  ],
+  "hit_union": []
+ }
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "address": "0x080032fc",
+  "callees": [],
+  "group": "ho-single",
+  "leaf": true,
+  "returns_value": true,
+  "size": 1060,
+  "source": "decomp/cwork/boot-ho/cand/boot_080032fc.c",
+  "symbol": "boot_080032fc"
+ }
+]

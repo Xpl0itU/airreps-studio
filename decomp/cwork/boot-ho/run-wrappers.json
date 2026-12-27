@@ -1,0 +1,497 @@
+{
+ "0x0800402c": {
+  "entry": "0x800402c",
+  "verdict": "PASS",
+  "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "hit_addrs": [
+    134234156,
+    134234158,
+    134234160,
+    134234162,
+    134234166,
+    134234168,
+    134234172,
+    134234174,
+    134234176,
+    134234180,
+    134234182,
+    134234184,
+    134234188,
+    134234190,
+    134234194,
+    134234196,
+    134234200,
+    134234202,
+    134234204
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800402c",
+   "span": [
+    "0x800402c",
+    "0x800406c"
+   ],
+   "descent": [
+    "0x800402c",
+    "0x8004060"
+   ],
+   "blocks": 1,
+   "insns": 19,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800402c.c"
+  }
+ },
+ "0x0800406c": {
+  "entry": "0x800406c",
+  "verdict": "PASS",
+  "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "hit_addrs": [
+    134234220,
+    134234222,
+    134234224,
+    134234228,
+    134234230,
+    134234234,
+    134234236,
+    134234238,
+    134234240,
+    134234244,
+    134234248,
+    134234250,
+    134234254,
+    134234256,
+    134234258,
+    134234262,
+    134234266,
+    134234268
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: flag byte 1"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800406c",
+   "span": [
+    "0x800406c",
+    "0x80040a4"
+   ],
+   "descent": [
+    "0x800406c",
+    "0x800409e"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800406c.c"
+  }
+ },
+ "0x08005118": {
+  "entry": "0x8005118",
+  "verdict": "PASS",
+  "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "hit_addrs": [
+    134238488,
+    134238490,
+    134238492,
+    134238494,
+    134238496,
+    134238500,
+    134238502,
+    134238504,
+    134238508,
+    134238510,
+    134238512,
+    134238516,
+    134238518,
+    134238520,
+    134238522,
+    134238524,
+    134238528,
+    134238530,
+    134238532,
+    134238534,
+    134238538,
+    134238542,
+    134238544,
+    134238546,
+    134238550,
+    134238552,
+    134238554,
+    134238556,
+    134238558,
+    134238560
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: stored word 0"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8005118",
+   "span": [
+    "0x8005118",
+    "0x8005170"
+   ],
+   "descent": [
+    "0x8005118",
+    "0x8005164"
+   ],
+   "blocks": 6,
+   "insns": 30,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818",
+    "0x800c0e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005118.c"
+  }
+ },
+ "0x08005954": {
+  "entry": "0x8005954",
+  "verdict": "PASS",
+  "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "hit_addrs": [
+    134240596,
+    134240598,
+    134240602,
+    134240604,
+    134240606,
+    134240608,
+    134240612,
+    134240616,
+    134240618,
+    134240620,
+    134240622,
+    134240626,
+    134240628,
+    134240630,
+    134240632,
+    134240634,
+    134240638,
+    134240640
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: steer 5564->0xfc, 5780->0"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8005954",
+   "span": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "descent": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005954.c"
+  }
+ },
+ "0x08005d64": {
+  "entry": "0x8005d64",
+  "verdict": "PASS",
+  "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "hit_addrs": [
+    134241636,
+    134241638,
+    134241640,
+    134241642,
+    134241646,
+    134241648,
+    134241650,
+    134241654,
+    134241658,
+    134241660,
+    134241662,
+    134241664,
+    134241668,
+    134241670,
+    134241672,
+    134241674,
+    134241676,
+    134241680,
+    134241682
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: steer 5564->0xfc, 5780->0"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8005d64",
+   "span": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "descent": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "blocks": 4,
+   "insns": 19,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d64.c"
+  }
+ },
+ "0x08005d96": {
+  "entry": "0x8005d96",
+  "verdict": "PASS",
+  "detail": "105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "hit_addrs": [
+    134241686,
+    134241688,
+    134241690,
+    134241694,
+    134241698,
+    134241700,
+    134241704,
+    134241706,
+    134241708,
+    134241710,
+    134241714,
+    134241716,
+    134241718,
+    134241722,
+    134241724,
+    134241728,
+    134241730
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: steer 5564->0xfc, 5780->0"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8005d96",
+   "span": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "descent": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "blocks": 4,
+   "insns": 17,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d96.c"
+  }
+ },
+ "0x080086b4": {
+  "entry": "0x80086b4",
+  "verdict": "PASS",
+  "detail": "47 seeded cases (59 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 20/20; frame-private stack bytes differed in 47 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 20,
+   "blocks_covered": 20,
+   "hit_addrs": [
+    134252212,
+    134252216,
+    134252218,
+    134252220,
+    134252222,
+    134252224,
+    134252226,
+    134252230,
+    134252232,
+    134252234,
+    134252236,
+    134252238,
+    134252240,
+    134252242,
+    134252244,
+    134252246,
+    134252248,
+    134252250,
+    134252252,
+    134252254,
+    134252256,
+    134252258,
+    134252260,
+    134252262,
+    134252266,
+    134252268,
+    134252270,
+    134252274,
+    134252276,
+    134252280,
+    134252282,
+    134252284,
+    134252288,
+    134252290,
+    134252294,
+    134252296,
+    134252298,
+    134252302,
+    134252304,
+    134252308,
+    134252312,
+    134252314,
+    134252316,
+    134252318,
+    134252320,
+    134252322,
+    134252324,
+    134252326,
+    134252328,
+    134252330,
+    134252332,
+    134252334,
+    134252338,
+    134252340,
+    134252342,
+    134252344,
+    134252348,
+    134252352,
+    134252354,
+    134252358,
+    134252360,
+    134252364,
+    134252366,
+    134252368,
+    134252370,
+    134252372,
+    134252374,
+    134252378,
+    134252380,
+    134252382,
+    134252386,
+    134252388,
+    134252390,
+    134252392,
+    134252394,
+    134252396,
+    134252398,
+    134252402,
+    134252404,
+    134252406,
+    134252410,
+    134252412,
+    134252414,
+    134252418,
+    134252422,
+    134252424,
+    134252426,
+    134252428,
+    134252430,
+    134252432,
+    134252436,
+    134252438,
+    134252440,
+    134252444,
+    134252446,
+    134252448,
+    134252450,
+    134252454,
+    134252458,
+    134252462,
+    134252464,
+    134252466,
+    134252468,
+    134252472,
+    134252474,
+    134252478,
+    134252480
+   ],
+   "cfg_complete": true,
+   "uncovered": [],
+   "steered_plans": [
+    "directed: mode 1 flag set",
+    "directed: mode 2 field small"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x80086b4",
+   "span": [
+    "0x80086b4",
+    "0x80087e0"
+   ],
+   "descent": [
+    "0x80086b4",
+    "0x80087c2"
+   ],
+   "blocks": 20,
+   "insns": 107,
+   "ext_calls": [
+    "0x8004db0",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080086b4.c"
+  }
+ }
+}

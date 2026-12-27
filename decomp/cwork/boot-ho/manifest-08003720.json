@@ -1,0 +1,12 @@
+[
+ {
+  "address": "0x08003720",
+  "callees": [],
+  "group": "ho-single",
+  "leaf": true,
+  "returns_value": true,
+  "size": 2078,
+  "source": "decomp/cwork/boot-ho/cand/boot_08003720.c",
+  "symbol": "boot_08003720"
+ }
+]

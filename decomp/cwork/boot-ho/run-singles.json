@@ -1,0 +1,5414 @@
+{
+ "0x0800304e": {
+  "probe": {
+   "address": "0x0800304e",
+   "symbol": "boot_0800304e",
+   "size": 194,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 48,
+      "class": "length differs (orig 194 vs cand 48)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 194 vs cand 56)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 46,
+      "class": "length differs (orig 194 vs cand 46)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 478,
+      "class": "length differs (orig 194 vs cand 478)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 48,
+      "class": "length differs (orig 194 vs cand 48)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 52,
+      "class": "length differs (orig 194 vs cand 52)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 44,
+      "class": "length differs (orig 194 vs cand 44)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 478,
+      "class": "length differs (orig 194 vs cand 478)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 50,
+      "class": "length differs (orig 194 vs cand 50)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 288,
+      "class": "length differs (orig 194 vs cand 288)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 194 vs cand 56)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 330,
+      "class": "length differs (orig 194 vs cand 330)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "FAIL",
+    "detail": "case 0: r1 differs (orig r0=0x00000035 cand r0=0x00000035)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800304e",
+   "span": [
+    "0x800304e",
+    "0x8003110"
+   ],
+   "descent": [
+    "0x800304e",
+    "0x800305a"
+   ],
+   "blocks": 1,
+   "insns": 5,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800304e.c"
+  }
+ },
+ "0x0800326c": {
+  "probe": {
+   "address": "0x0800326c",
+   "symbol": "boot_0800326c",
+   "size": 2,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 2 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 2 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 296,
+      "class": "length differs (orig 2 vs cand 296)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 2 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 2 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 296,
+      "class": "length differs (orig 2 vs cand 296)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 2 vs cand 242)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 196,
+      "class": "length differs (orig 2 vs cand 196)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800326c",
+   "span": [
+    "0x800326c",
+    "0x800326e"
+   ],
+   "descent": [
+    "0x800326c",
+    "0x800326e"
+   ],
+   "blocks": 1,
+   "insns": 1,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800326c.c"
+  }
+ },
+ "0x080032fc": {
+  "probe": {
+   "address": "0x080032fc",
+   "symbol": "boot_080032fc",
+   "size": 1060,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1228,
+      "class": "length differs (orig 1060 vs cand 1228)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1372,
+      "class": "length differs (orig 1060 vs cand 1372)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1374,
+      "class": "length differs (orig 1060 vs cand 1374)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 39100,
+      "class": "length differs (orig 1060 vs cand 39100)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1252,
+      "class": "length differs (orig 1060 vs cand 1252)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1352,
+      "class": "length differs (orig 1060 vs cand 1352)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1300,
+      "class": "length differs (orig 1060 vs cand 1300)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 39100,
+      "class": "length differs (orig 1060 vs cand 39100)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1366,
+      "class": "length differs (orig 1060 vs cand 1366)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1664,
+      "class": "length differs (orig 1060 vs cand 1664)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1406,
+      "class": "length differs (orig 1060 vs cand 1406)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 18954,
+      "class": "length differs (orig 1060 vs cand 18954)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "FAIL",
+    "detail": "case 0: r3 differs (orig r0=0x00000002 cand r0=0x00000002)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x80032fc",
+   "span": [
+    "0x80032fc",
+    "0x8003720"
+   ],
+   "descent": [
+    "0x80032fc",
+    "0x8003720"
+   ],
+   "blocks": 89,
+   "insns": 351,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080032fc.c"
+  }
+ },
+ "0x08003720": {
+  "probe": {
+   "address": "0x08003720",
+   "symbol": "boot_08003720",
+   "size": 2078,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 2940,
+      "class": "length differs (orig 2078 vs cand 2940)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 3052,
+      "class": "length differs (orig 2078 vs cand 3052)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 3030,
+      "class": "length differs (orig 2078 vs cand 3030)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 61076,
+      "class": "length differs (orig 2078 vs cand 61076)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 2946,
+      "class": "length differs (orig 2078 vs cand 2946)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 3164,
+      "class": "length differs (orig 2078 vs cand 3164)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 3208,
+      "class": "length differs (orig 2078 vs cand 3208)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 61076,
+      "class": "length differs (orig 2078 vs cand 61076)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 2468,
+      "class": "length differs (orig 2078 vs cand 2468)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 3470,
+      "class": "length differs (orig 2078 vs cand 3470)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 2586,
+      "class": "length differs (orig 2078 vs cand 2586)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 31814,
+      "class": "length differs (orig 2078 vs cand 31814)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "FAIL",
+    "detail": "case 0: r1 differs (orig r0=0x00000000 cand r0=0x00000000)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8003720",
+   "span": [
+    "0x8003720",
+    "0x8003f3e"
+   ],
+   "descent": [
+    "0x8003720",
+    "0x8003f3e"
+   ],
+   "blocks": 91,
+   "insns": 734,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08003720.c"
+  }
+ },
+ "0x0800402c": {
+  "probe": {
+   "address": "0x0800402c",
+   "symbol": "boot_0800402c",
+   "size": 64,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 64 vs cand 108)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 616,
+      "class": "length differs (orig 64 vs cand 616)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 616,
+      "class": "length differs (orig 64 vs cand 616)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 330,
+      "class": "length differs (orig 64 vs cand 330)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 64 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 468,
+      "class": "length differs (orig 64 vs cand 468)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases with full coverage of the decoded CFG (1 blocks), but the CFG is incomplete (indirect transfer / jump table through memory): reachable code outside the CFG is unproven, so this is not a proof",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 1,
+     "blocks_covered": 1,
+     "hit_addrs": [
+      134234156,
+      134234158,
+      134234160,
+      134234162,
+      134234166,
+      134234168,
+      134234172,
+      134234174,
+      134234176,
+      134234180,
+      134234182,
+      134234184,
+      134234188,
+      134234190,
+      134234194,
+      134234196,
+      134234200,
+      134234202,
+      134234204
+     ],
+     "cfg_complete": false,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800402c",
+   "span": [
+    "0x800402c",
+    "0x800406c"
+   ],
+   "descent": [
+    "0x800402c",
+    "0x8004060"
+   ],
+   "blocks": 1,
+   "insns": 19,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800402c.c"
+  }
+ },
+ "0x0800406c": {
+  "probe": {
+   "address": "0x0800406c",
+   "symbol": "boot_0800406c",
+   "size": 56,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 56 vs cand 108)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 56 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 56 vs cand 108)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 732,
+      "class": "length differs (orig 56 vs cand 732)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 56 vs cand 108)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 56 vs cand 112)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 56 vs cand 108)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 732,
+      "class": "length differs (orig 56 vs cand 732)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 56 vs cand 100)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 310,
+      "class": "length differs (orig 56 vs cand 310)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 56 vs cand 112)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 534,
+      "class": "length differs (orig 56 vs cand 534)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 3/4 \u2014 uncovered: ['0x800407e']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 3,
+     "hit_addrs": [
+      134234220,
+      134234222,
+      134234224,
+      134234228,
+      134234230,
+      134234234,
+      134234236,
+      134234248,
+      134234250,
+      134234254,
+      134234256,
+      134234258,
+      134234262,
+      134234266,
+      134234268
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x800407e"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800406c",
+   "span": [
+    "0x800406c",
+    "0x80040a4"
+   ],
+   "descent": [
+    "0x800406c",
+    "0x800409e"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800406c.c"
+  }
+ },
+ "0x08004a9c": {
+  "probe": {
+   "address": "0x08004a9c",
+   "symbol": "boot_08004a9c",
+   "size": 440,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 620,
+      "class": "length differs (orig 440 vs cand 620)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 636,
+      "class": "length differs (orig 440 vs cand 636)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 748,
+      "class": "length differs (orig 440 vs cand 748)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 6520,
+      "class": "length differs (orig 440 vs cand 6520)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 652,
+      "class": "length differs (orig 440 vs cand 652)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 732,
+      "class": "length differs (orig 440 vs cand 732)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 776,
+      "class": "length differs (orig 440 vs cand 776)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 6532,
+      "class": "length differs (orig 440 vs cand 6532)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 670,
+      "class": "length differs (orig 440 vs cand 670)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 866,
+      "class": "length differs (orig 440 vs cand 866)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 668,
+      "class": "length differs (orig 440 vs cand 668)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 4516,
+      "class": "length differs (orig 440 vs cand 4516)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 112 cases but block coverage is 11/39 \u2014 uncovered: ['0x8004ade', '0x8004afc', '0x8004b10', '0x8004b14', '0x8004b1a', '0x8004b1c', '0x8004b2e', '0x8004b3a']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 39,
+     "blocks_covered": 11,
+     "hit_addrs": [
+      134236828,
+      134236832,
+      134236834,
+      134236836,
+      134236838,
+      134236840,
+      134236842,
+      134236844,
+      134236846,
+      134236848,
+      134236850,
+      134236854,
+      134236858,
+      134236860,
+      134236862,
+      134236864,
+      134236866,
+      134236868,
+      134236872,
+      134236874,
+      134236878,
+      134236880,
+      134236882,
+      134236886,
+      134236888,
+      134236890,
+      134237080,
+      134237082,
+      134237170,
+      134237172,
+      134237176,
+      134237178,
+      134237180,
+      134237182,
+      134237184,
+      134237186,
+      134237190,
+      134237192,
+      134237194,
+      134237196,
+      134237210,
+      134237214,
+      134237216,
+      134237218,
+      134237222,
+      134237224,
+      134237226,
+      134237230,
+      134237232,
+      134237236,
+      134237238,
+      134237240,
+      134237248,
+      134237250,
+      134237252,
+      134237254
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8004ade",
+      "0x8004afc",
+      "0x8004b10",
+      "0x8004b14",
+      "0x8004b1a",
+      "0x8004b1c",
+      "0x8004b2e",
+      "0x8004b3a",
+      "0x8004b3e",
+      "0x8004b50",
+      "0x8004b60",
+      "0x8004b7a",
+      "0x8004b84",
+      "0x8004b90",
+      "0x8004b94",
+      "0x8004b9c",
+      "0x8004ba0",
+      "0x8004bac",
+      "0x8004bb6",
+      "0x8004bc0",
+      "0x8004bc8",
+      "0x8004bce",
+      "0x8004bd8",
+      "0x8004be0",
+      "0x8004be4",
+      "0x8004c0e",
+      "0x8004c32",
+      "0x8004c3c"
+     ],
+     "steered_plans": [
+      "steer 0x8004a00 -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004a9c",
+   "span": [
+    "0x8004a9c",
+    "0x8004c54"
+   ],
+   "descent": [
+    "0x8004a9c",
+    "0x8004c48"
+   ],
+   "blocks": 39,
+   "insns": 173,
+   "ext_calls": [
+    "0x8003230",
+    "0x8004104",
+    "0x80045e0",
+    "0x800495a",
+    "0x80049b0",
+    "0x8004a00",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004a9c.c"
+  }
+ },
+ "0x08004c54": {
+  "probe": {
+   "address": "0x08004c54",
+   "symbol": "boot_08004c54",
+   "size": 52,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 52 vs cand 100)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 52 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 52 vs cand 100)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 906,
+      "class": "length differs (orig 52 vs cand 906)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 52 vs cand 100)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 52 vs cand 108)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 52 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 906,
+      "class": "length differs (orig 52 vs cand 906)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 92,
+      "class": "length differs (orig 52 vs cand 92)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 308,
+      "class": "length differs (orig 52 vs cand 308)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 92,
+      "class": "length differs (orig 52 vs cand 92)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 642,
+      "class": "length differs (orig 52 vs cand 642)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 112 cases but block coverage is 4/6 \u2014 uncovered: ['0x8004c70', '0x8004c78']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 6,
+     "blocks_covered": 4,
+     "hit_addrs": [
+      134237268,
+      134237270,
+      134237272,
+      134237274,
+      134237276,
+      134237278,
+      134237282,
+      134237286,
+      134237288,
+      134237292,
+      134237294,
+      134237310,
+      134237312,
+      134237316,
+      134237318
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x8004c70",
+      "0x8004c78"
+     ],
+     "steered_plans": [
+      "steer 0x8004a9c -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004c54",
+   "span": [
+    "0x8004c54",
+    "0x8004c88"
+   ],
+   "descent": [
+    "0x8004c54",
+    "0x8004c88"
+   ],
+   "blocks": 6,
+   "insns": 21,
+   "ext_calls": [
+    "0x8004a9c"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004c54.c"
+  }
+ },
+ "0x08004ce0": {
+  "probe": {
+   "address": "0x08004ce0",
+   "symbol": "boot_08004ce0",
+   "size": 160,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 252,
+      "class": "length differs (orig 160 vs cand 252)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 256,
+      "class": "length differs (orig 160 vs cand 256)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 252,
+      "class": "length differs (orig 160 vs cand 252)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2948,
+      "class": "length differs (orig 160 vs cand 2948)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 256,
+      "class": "length differs (orig 160 vs cand 256)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 160 vs cand 264)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 160 vs cand 264)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2948,
+      "class": "length differs (orig 160 vs cand 2948)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 276,
+      "class": "length differs (orig 160 vs cand 276)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 504,
+      "class": "length differs (orig 160 vs cand 504)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 284,
+      "class": "length differs (orig 160 vs cand 284)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1938,
+      "class": "length differs (orig 160 vs cand 1938)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+    "candidate": "gcc13@-Os",
+    "coverage": null
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004ce0",
+   "span": [
+    "0x8004ce0",
+    "0x8004d80"
+   ],
+   "descent": [
+    "0x8004ce0",
+    "0x8004d6e"
+   ],
+   "blocks": 16,
+   "insns": 56,
+   "ext_calls": [
+    "0x80045e0",
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004ce0.c"
+  }
+ },
+ "0x08004d80": {
+  "probe": {
+   "address": "0x08004d80",
+   "symbol": "boot_08004d80",
+   "size": 24,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 58,
+      "class": "length differs (orig 24 vs cand 58)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 24 vs cand 56)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 58,
+      "class": "length differs (orig 24 vs cand 58)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 430,
+      "class": "length differs (orig 24 vs cand 430)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 60,
+      "class": "length differs (orig 24 vs cand 60)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 24 vs cand 56)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 430,
+      "class": "length differs (orig 24 vs cand 430)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 348,
+      "class": "length differs (orig 24 vs cand 348)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 288,
+      "class": "length differs (orig 24 vs cand 288)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 1 comparable cases completed (103 skipped)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 3,
+     "blocks_covered": 3,
+     "hit_addrs": [
+      134237568,
+      134237570,
+      134237572,
+      134237574,
+      134237578,
+      134237580,
+      134237582,
+      134237584,
+      134237586,
+      134237588
+     ],
+     "cfg_complete": false,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004d80",
+   "span": [
+    "0x8004d80",
+    "0x8004d98"
+   ],
+   "descent": [
+    "0x8004d80",
+    "0x8004d98"
+   ],
+   "blocks": 3,
+   "insns": 10,
+   "ext_calls": [
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004d80.c"
+  }
+ },
+ "0x08004d98": {
+  "probe": {
+   "address": "0x08004d98",
+   "symbol": "boot_08004d98",
+   "size": 24,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 58,
+      "class": "length differs (orig 24 vs cand 58)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 24 vs cand 56)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 58,
+      "class": "length differs (orig 24 vs cand 58)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 430,
+      "class": "length differs (orig 24 vs cand 430)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 60,
+      "class": "length differs (orig 24 vs cand 60)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 56,
+      "class": "length differs (orig 24 vs cand 56)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 430,
+      "class": "length differs (orig 24 vs cand 430)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 348,
+      "class": "length differs (orig 24 vs cand 348)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 68,
+      "class": "length differs (orig 24 vs cand 68)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 288,
+      "class": "length differs (orig 24 vs cand 288)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 1 comparable cases completed (103 skipped)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 3,
+     "blocks_covered": 3,
+     "hit_addrs": [
+      134237592,
+      134237594,
+      134237596,
+      134237598,
+      134237602,
+      134237604,
+      134237606,
+      134237608,
+      134237610,
+      134237612
+     ],
+     "cfg_complete": false,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004d98",
+   "span": [
+    "0x8004d98",
+    "0x8004db0"
+   ],
+   "descent": [
+    "0x8004d98",
+    "0x8004db0"
+   ],
+   "blocks": 3,
+   "insns": 10,
+   "ext_calls": [
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004d98.c"
+  }
+ },
+ "0x08004db2": {
+  "probe": {
+   "address": "0x08004db2",
+   "symbol": "boot_08004db2",
+   "size": 238,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 386,
+      "class": "length differs (orig 238 vs cand 386)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 374,
+      "class": "length differs (orig 238 vs cand 374)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 390,
+      "class": "length differs (orig 238 vs cand 390)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2690,
+      "class": "length differs (orig 238 vs cand 2690)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 402,
+      "class": "length differs (orig 238 vs cand 402)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 398,
+      "class": "length differs (orig 238 vs cand 398)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 386,
+      "class": "length differs (orig 238 vs cand 386)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2690,
+      "class": "length differs (orig 238 vs cand 2690)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 414,
+      "class": "length differs (orig 238 vs cand 414)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 640,
+      "class": "length differs (orig 238 vs cand 640)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 400,
+      "class": "length differs (orig 238 vs cand 400)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2004,
+      "class": "length differs (orig 238 vs cand 2004)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 10/19 \u2014 uncovered: ['0x8004dec', '0x8004df4', '0x8004dfa', '0x8004e3a', '0x8004e3c', '0x8004e44', '0x8004e78', '0x8004e7e']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 19,
+     "blocks_covered": 10,
+     "hit_addrs": [
+      134237618,
+      134237622,
+      134237624,
+      134237626,
+      134237628,
+      134237632,
+      134237636,
+      134237638,
+      134237640,
+      134237642,
+      134237646,
+      134237650,
+      134237652,
+      134237654,
+      134237656,
+      134237658,
+      134237660,
+      134237662,
+      134237664,
+      134237668,
+      134237670,
+      134237672,
+      134237674,
+      134237784,
+      134237786,
+      134237790,
+      134237792,
+      134237796,
+      134237798,
+      134237800,
+      134237804,
+      134237808,
+      134237810,
+      134237814
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8004dec",
+      "0x8004df4",
+      "0x8004dfa",
+      "0x8004e3a",
+      "0x8004e3c",
+      "0x8004e44",
+      "0x8004e78",
+      "0x8004e7e",
+      "0x8004e84"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004db2",
+   "span": [
+    "0x8004db2",
+    "0x8004ea0"
+   ],
+   "descent": [
+    "0x8004db2",
+    "0x8004e8a"
+   ],
+   "blocks": 19,
+   "insns": 83,
+   "ext_calls": [
+    "0x800406c",
+    "0x8008524",
+    "0x800854c",
+    "0x8008564",
+    "0x8008624",
+    "0x800b808",
+    "0x800b818",
+    "0x800b84c",
+    "0x800ba4c"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004db2.c"
+  }
+ },
+ "0x08004ea0": {
+  "probe": {
+   "address": "0x08004ea0",
+   "symbol": "boot_08004ea0",
+   "size": 328,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 412,
+      "class": "length differs (orig 328 vs cand 412)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 456,
+      "class": "length differs (orig 328 vs cand 456)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 516,
+      "class": "length differs (orig 328 vs cand 516)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3568,
+      "class": "length differs (orig 328 vs cand 3568)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 416,
+      "class": "length differs (orig 328 vs cand 416)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 440,
+      "class": "length differs (orig 328 vs cand 440)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 516,
+      "class": "length differs (orig 328 vs cand 516)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3568,
+      "class": "length differs (orig 328 vs cand 3568)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 434,
+      "class": "length differs (orig 328 vs cand 434)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 650,
+      "class": "length differs (orig 328 vs cand 650)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 434,
+      "class": "length differs (orig 328 vs cand 434)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2940,
+      "class": "length differs (orig 328 vs cand 2940)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 9,
+     "blocks_covered": 9,
+     "hit_addrs": [
+      134237856,
+      134237860,
+      134237862,
+      134237866,
+      134237868,
+      134237870,
+      134237874,
+      134237878,
+      134237880,
+      134237884,
+      134237888,
+      134237892,
+      134237896,
+      134237900,
+      134237904,
+      134237908,
+      134237912,
+      134237914,
+      134237918,
+      134237920,
+      134237924,
+      134237926,
+      134237930,
+      134237932,
+      134237936,
+      134237940,
+      134237944,
+      134237946,
+      134237950,
+      134237954,
+      134237956,
+      134237960,
+      134237964,
+      134237968,
+      134237972,
+      134237974,
+      134237976,
+      134237980,
+      134237982,
+      134237986,
+      134237990,
+      134237992,
+      134237996,
+      134238000,
+      134238004,
+      134238008,
+      134238010,
+      134238014,
+      134238016,
+      134238020,
+      134238024,
+      134238028,
+      134238030,
+      134238034,
+      134238036,
+      134238040,
+      134238042,
+      134238046,
+      134238048,
+      134238050,
+      134238054,
+      134238058,
+      134238062,
+      134238064,
+      134238068,
+      134238072,
+      134238074,
+      134238076,
+      134238082,
+      134238084,
+      134238086,
+      134238088,
+      134238090,
+      134238092,
+      134238096,
+      134238098,
+      134238102,
+      134238106,
+      134238110,
+      134238112,
+      134238116,
+      134238118,
+      134238122,
+      134238124,
+      134238128,
+      134238130,
+      134238132,
+      134238136,
+      134238140,
+      134238144,
+      134238146,
+      134238150,
+      134238154,
+      134238156,
+      134238158,
+      134238164,
+      134238166,
+      134238168,
+      134238170
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  "meta": {
+   "entry": "0x8004ea0",
+   "span": [
+    "0x8004ea0",
+    "0x8004fe8"
+   ],
+   "descent": [
+    "0x8004ea0",
+    "0x8004fdc"
+   ],
+   "blocks": 9,
+   "insns": 103,
+   "ext_calls": [
+    "0x80068b0",
+    "0x800b8d4",
+    "0x800bab4"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004ea0.c"
+  }
+ },
+ "0x08004fe8": {
+  "probe": {
+   "address": "0x08004fe8",
+   "symbol": "boot_08004fe8",
+   "size": 304,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 444,
+      "class": "length differs (orig 304 vs cand 444)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 456,
+      "class": "length differs (orig 304 vs cand 456)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 504,
+      "class": "length differs (orig 304 vs cand 504)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 4108,
+      "class": "length differs (orig 304 vs cand 4108)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 452,
+      "class": "length differs (orig 304 vs cand 452)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 452,
+      "class": "length differs (orig 304 vs cand 452)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 524,
+      "class": "length differs (orig 304 vs cand 524)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 4108,
+      "class": "length differs (orig 304 vs cand 4108)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 520,
+      "class": "length differs (orig 304 vs cand 520)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 724,
+      "class": "length differs (orig 304 vs cand 724)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 520,
+      "class": "length differs (orig 304 vs cand 520)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3308,
+      "class": "length differs (orig 304 vs cand 3308)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 109 cases but block coverage is 19/23 \u2014 uncovered: ['0x8005050', '0x800508c', '0x80050ae', '0x80050c8']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 23,
+     "blocks_covered": 19,
+     "hit_addrs": [
+      134238184,
+      134238188,
+      134238190,
+      134238192,
+      134238194,
+      134238196,
+      134238198,
+      134238200,
+      134238202,
+      134238204,
+      134238208,
+      134238210,
+      134238214,
+      134238216,
+      134238218,
+      134238220,
+      134238224,
+      134238226,
+      134238228,
+      134238230,
+      134238232,
+      134238236,
+      134238238,
+      134238240,
+      134238244,
+      134238248,
+      134238252,
+      134238254,
+      134238256,
+      134238258,
+      134238262,
+      134238264,
+      134238266,
+      134238270,
+      134238272,
+      134238274,
+      134238278,
+      134238280,
+      134238282,
+      134238286,
+      134238296,
+      134238300,
+      134238302,
+      134238304,
+      134238306,
+      134238310,
+      134238312,
+      134238314,
+      134238316,
+      134238320,
+      134238322,
+      134238324,
+      134238326,
+      134238330,
+      134238332,
+      134238334,
+      134238338,
+      134238340,
+      134238342,
+      134238346,
+      134238356,
+      134238358,
+      134238360,
+      134238362,
+      134238364,
+      134238366,
+      134238368,
+      134238372,
+      134238374,
+      134238378,
+      134238380,
+      134238390,
+      134238392,
+      134238396,
+      134238398,
+      134238402,
+      134238406,
+      134238432,
+      134238436,
+      134238438,
+      134238442,
+      134238446,
+      134238448,
+      134238450,
+      134238452,
+      134238454,
+      134238458,
+      134238460,
+      134238464,
+      134238466,
+      134238470,
+      134238472,
+      134238474,
+      134238476,
+      134238478,
+      134238480,
+      134238482
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8005050",
+      "0x800508c",
+      "0x80050ae",
+      "0x80050c8"
+     ],
+     "steered_plans": [
+      "steer 0x8004104 -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8004fe8",
+   "span": [
+    "0x8004fe8",
+    "0x8005118"
+   ],
+   "descent": [
+    "0x8004fe8",
+    "0x8005114"
+   ],
+   "blocks": 23,
+   "insns": 114,
+   "ext_calls": [
+    "0x800406c",
+    "0x8004104",
+    "0x8008658",
+    "0x80087e0",
+    "0x8008880",
+    "0x8008b38",
+    "0x800b84c",
+    "0x800ba4c",
+    "0x800c008"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004fe8.c"
+  }
+ },
+ "0x08005118": {
+  "probe": {
+   "address": "0x08005118",
+   "symbol": "boot_08005118",
+   "size": 88,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 132,
+      "class": "length differs (orig 88 vs cand 132)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 88 vs cand 136)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 140,
+      "class": "length differs (orig 88 vs cand 140)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1200,
+      "class": "length differs (orig 88 vs cand 1200)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 140,
+      "class": "length differs (orig 88 vs cand 140)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 144,
+      "class": "length differs (orig 88 vs cand 144)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 136,
+      "class": "length differs (orig 88 vs cand 136)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1200,
+      "class": "length differs (orig 88 vs cand 1200)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 152,
+      "class": "length differs (orig 88 vs cand 152)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 362,
+      "class": "length differs (orig 88 vs cand 362)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 144,
+      "class": "length differs (orig 88 vs cand 144)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 868,
+      "class": "length differs (orig 88 vs cand 868)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 5/6 \u2014 uncovered: ['0x800513c']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 6,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134238488,
+      134238490,
+      134238492,
+      134238494,
+      134238496,
+      134238500,
+      134238502,
+      134238504,
+      134238508,
+      134238510,
+      134238512,
+      134238516,
+      134238518,
+      134238520,
+      134238522,
+      134238532,
+      134238534,
+      134238538,
+      134238542,
+      134238544,
+      134238546,
+      134238550,
+      134238552,
+      134238554,
+      134238556,
+      134238558,
+      134238560
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x800513c"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005118",
+   "span": [
+    "0x8005118",
+    "0x8005170"
+   ],
+   "descent": [
+    "0x8005118",
+    "0x8005164"
+   ],
+   "blocks": 6,
+   "insns": 30,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818",
+    "0x800c0e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005118.c"
+  }
+ },
+ "0x0800533c": {
+  "probe": {
+   "address": "0x0800533c",
+   "symbol": "boot_0800533c",
+   "size": 128,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 188,
+      "class": "length differs (orig 128 vs cand 188)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 184,
+      "class": "length differs (orig 128 vs cand 184)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 202,
+      "class": "length differs (orig 128 vs cand 202)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1384,
+      "class": "length differs (orig 128 vs cand 1384)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 194,
+      "class": "length differs (orig 128 vs cand 194)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 192,
+      "class": "length differs (orig 128 vs cand 192)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 204,
+      "class": "length differs (orig 128 vs cand 204)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1384,
+      "class": "length differs (orig 128 vs cand 1384)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 128 vs cand 206)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 446,
+      "class": "length differs (orig 128 vs cand 446)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 206,
+      "class": "length differs (orig 128 vs cand 206)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1026,
+      "class": "length differs (orig 128 vs cand 1026)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "8 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 5,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134239036,
+      134239040,
+      134239042,
+      134239044,
+      134239046,
+      134239048,
+      134239050,
+      134239052,
+      134239054,
+      134239058,
+      134239062,
+      134239064,
+      134239066,
+      134239070,
+      134239074,
+      134239078,
+      134239082,
+      134239086,
+      134239090,
+      134239094,
+      134239098,
+      134239102,
+      134239106,
+      134239110,
+      134239112,
+      134239114,
+      134239116,
+      134239118,
+      134239122,
+      134239124,
+      134239126,
+      134239128,
+      134239130,
+      134239132,
+      134239136,
+      134239140,
+      134239144,
+      134239146,
+      134239148,
+      134239152,
+      134239154,
+      134239156,
+      134239158,
+      134239160
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "steer 0x800c140 -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  "meta": {
+   "entry": "0x800533c",
+   "span": [
+    "0x800533c",
+    "0x80053bc"
+   ],
+   "descent": [
+    "0x800533c",
+    "0x80053bc"
+   ],
+   "blocks": 5,
+   "insns": 44,
+   "ext_calls": [
+    "0x80051ec",
+    "0x800521e",
+    "0x8008b38",
+    "0x800c140"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800533c.c"
+  }
+ },
+ "0x080053bc": {
+  "probe": {
+   "address": "0x080053bc",
+   "symbol": "boot_080053bc",
+   "size": 424,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 540,
+      "class": "length differs (orig 424 vs cand 540)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 624,
+      "class": "length differs (orig 424 vs cand 624)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 576,
+      "class": "length differs (orig 424 vs cand 576)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 5412,
+      "class": "length differs (orig 424 vs cand 5412)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 564,
+      "class": "length differs (orig 424 vs cand 564)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 608,
+      "class": "length differs (orig 424 vs cand 608)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 596,
+      "class": "length differs (orig 424 vs cand 596)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 5412,
+      "class": "length differs (orig 424 vs cand 5412)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 620,
+      "class": "length differs (orig 424 vs cand 620)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 862,
+      "class": "length differs (orig 424 vs cand 862)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 630,
+      "class": "length differs (orig 424 vs cand 630)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3754,
+      "class": "length differs (orig 424 vs cand 3754)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 39 cases but block coverage is 26/33 \u2014 uncovered: ['0x80053d4', '0x80053f6', '0x8005434', '0x8005444', '0x8005450', '0x8005512', '0x8005518']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 33,
+     "blocks_covered": 26,
+     "hit_addrs": [
+      134239164,
+      134239168,
+      134239170,
+      134239172,
+      134239174,
+      134239176,
+      134239180,
+      134239182,
+      134239184,
+      134239186,
+      134239196,
+      134239198,
+      134239202,
+      134239204,
+      134239208,
+      134239212,
+      134239216,
+      134239220,
+      134239224,
+      134239226,
+      134239230,
+      134239234,
+      134239238,
+      134239240,
+      134239242,
+      134239244,
+      134239248,
+      134239250,
+      134239254,
+      134239256,
+      134239258,
+      134239262,
+      134239266,
+      134239268,
+      134239270,
+      134239272,
+      134239274,
+      134239276,
+      134239280,
+      134239282,
+      134239292,
+      134239294,
+      134239296,
+      134239316,
+      134239318,
+      134239322,
+      134239326,
+      134239330,
+      134239332,
+      134239334,
+      134239336,
+      134239338,
+      134239342,
+      134239344,
+      134239346,
+      134239350,
+      134239354,
+      134239356,
+      134239360,
+      134239362,
+      134239364,
+      134239366,
+      134239368,
+      134239372,
+      134239376,
+      134239378,
+      134239382,
+      134239384,
+      134239386,
+      134239388,
+      134239390,
+      134239394,
+      134239398,
+      134239400,
+      134239402,
+      134239404,
+      134239406,
+      134239408,
+      134239412,
+      134239416,
+      134239418,
+      134239420,
+      134239422,
+      134239424,
+      134239426,
+      134239428,
+      134239430,
+      134239432,
+      134239434,
+      134239438,
+      134239440,
+      134239442,
+      134239444,
+      134239448,
+      134239450,
+      134239454,
+      134239456,
+      134239458,
+      134239462,
+      134239464,
+      134239466,
+      134239470,
+      134239474,
+      134239476,
+      134239478,
+      134239480,
+      134239482,
+      134239484,
+      134239488,
+      134239490,
+      134239494,
+      134239498,
+      134239500,
+      134239502,
+      134239504,
+      134239534,
+      134239536,
+      134239538,
+      134239540,
+      134239542,
+      134239544,
+      134239546,
+      134239548,
+      134239552,
+      134239554,
+      134239556,
+      134239558,
+      134239560,
+      134239562,
+      134239564,
+      134239568,
+      134239570,
+      134239572,
+      134239574,
+      134239576,
+      134239578
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80053d4",
+      "0x80053f6",
+      "0x8005434",
+      "0x8005444",
+      "0x8005450",
+      "0x8005512",
+      "0x8005518"
+     ],
+     "steered_plans": [
+      "steer default -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x80053bc",
+   "span": [
+    "0x80053bc",
+    "0x8005564"
+   ],
+   "descent": [
+    "0x80053bc",
+    "0x800555c"
+   ],
+   "blocks": 33,
+   "insns": 156,
+   "ext_calls": [
+    "0x8003174",
+    "0x8004ce0",
+    "0x800a4b4",
+    "0x800b808",
+    "0x800b818",
+    "0x800c0e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080053bc.c"
+  }
+ },
+ "0x08005564": {
+  "probe": {
+   "address": "0x08005564",
+   "symbol": "boot_08005564",
+   "size": 244,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 320,
+      "class": "length differs (orig 244 vs cand 320)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 324,
+      "class": "length differs (orig 244 vs cand 324)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 352,
+      "class": "length differs (orig 244 vs cand 352)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3072,
+      "class": "length differs (orig 244 vs cand 3072)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 332,
+      "class": "length differs (orig 244 vs cand 332)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 352,
+      "class": "length differs (orig 244 vs cand 352)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 368,
+      "class": "length differs (orig 244 vs cand 368)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3072,
+      "class": "length differs (orig 244 vs cand 3072)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 342,
+      "class": "length differs (orig 244 vs cand 342)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 556,
+      "class": "length differs (orig 244 vs cand 556)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 352,
+      "class": "length differs (orig 244 vs cand 352)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2254,
+      "class": "length differs (orig 244 vs cand 2254)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 5/20 \u2014 uncovered: ['0x80055a6', '0x80055c0', '0x80055cc', '0x80055d2', '0x80055d4', '0x80055e2', '0x80055e6', '0x8005602']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 20,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134239588,
+      134239592,
+      134239594,
+      134239596,
+      134239598,
+      134239600,
+      134239602,
+      134239604,
+      134239606,
+      134239608,
+      134239610,
+      134239614,
+      134239616,
+      134239618,
+      134239620,
+      134239622,
+      134239624,
+      134239628,
+      134239632,
+      134239634,
+      134239636,
+      134239638,
+      134239640,
+      134239642,
+      134239644,
+      134239648,
+      134239650,
+      134239652,
+      134239790,
+      134239792,
+      134239794,
+      134239810,
+      134239812
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80055a6",
+      "0x80055c0",
+      "0x80055cc",
+      "0x80055d2",
+      "0x80055d4",
+      "0x80055e2",
+      "0x80055e6",
+      "0x8005602",
+      "0x800560c",
+      "0x800561c",
+      "0x8005626",
+      "0x800562a",
+      "0x8005636",
+      "0x800563e",
+      "0x8005646"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005564",
+   "span": [
+    "0x8005564",
+    "0x8005658"
+   ],
+   "descent": [
+    "0x8005564",
+    "0x800564a"
+   ],
+   "blocks": 20,
+   "insns": 99,
+   "ext_calls": [
+    "0x8003230",
+    "0x8004104",
+    "0x80045e0",
+    "0x8004a00",
+    "0x8004a9c",
+    "0x80053bc",
+    "0x8008b00",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005564.c"
+  }
+ },
+ "0x08005658": {
+  "probe": {
+   "address": "0x08005658",
+   "symbol": "boot_08005658",
+   "size": 296,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 352,
+      "class": "length differs (orig 296 vs cand 352)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 360,
+      "class": "length differs (orig 296 vs cand 360)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 392,
+      "class": "length differs (orig 296 vs cand 392)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3680,
+      "class": "length differs (orig 296 vs cand 3680)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 348,
+      "class": "length differs (orig 296 vs cand 348)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 364,
+      "class": "length differs (orig 296 vs cand 364)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 416,
+      "class": "length differs (orig 296 vs cand 416)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3680,
+      "class": "length differs (orig 296 vs cand 3680)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 428,
+      "class": "length differs (orig 296 vs cand 428)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 636,
+      "class": "length differs (orig 296 vs cand 636)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 438,
+      "class": "length differs (orig 296 vs cand 438)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2676,
+      "class": "length differs (orig 296 vs cand 2676)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 15/27 \u2014 uncovered: ['0x80056a0', '0x80056c2', '0x8005710', '0x8005718', '0x800572e', '0x8005736', '0x800573a', '0x8005746']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 27,
+     "blocks_covered": 15,
+     "hit_addrs": [
+      134239832,
+      134239836,
+      134239838,
+      134239842,
+      134239846,
+      134239848,
+      134239850,
+      134239854,
+      134239856,
+      134239860,
+      134239862,
+      134239866,
+      134239870,
+      134239874,
+      134239878,
+      134239880,
+      134239884,
+      134239886,
+      134239890,
+      134239894,
+      134239898,
+      134239902,
+      134239906,
+      134239908,
+      134239910,
+      134239914,
+      134239916,
+      134239920,
+      134239924,
+      134239928,
+      134239932,
+      134239934,
+      134239936,
+      134239960,
+      134239962,
+      134239966,
+      134239968,
+      134239970,
+      134239972,
+      134239976,
+      134239980,
+      134239982,
+      134239988,
+      134239992,
+      134239994,
+      134239996,
+      134239998,
+      134240000,
+      134240002,
+      134240004,
+      134240008,
+      134240012,
+      134240014,
+      134240020,
+      134240022,
+      134240116,
+      134240120
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80056a0",
+      "0x80056c2",
+      "0x8005710",
+      "0x8005718",
+      "0x800572e",
+      "0x8005736",
+      "0x800573a",
+      "0x8005746",
+      "0x800574a",
+      "0x8005754",
+      "0x8005766",
+      "0x8005770"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005658",
+   "span": [
+    "0x8005658",
+    "0x8005780"
+   ],
+   "descent": [
+    "0x8005658",
+    "0x800577a"
+   ],
+   "blocks": 27,
+   "insns": 104,
+   "ext_calls": [
+    "0x8003174",
+    "0x8004ce0",
+    "0x800a4b4",
+    "0x800c0e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005658.c"
+  }
+ },
+ "0x08005780": {
+  "probe": {
+   "address": "0x08005780",
+   "symbol": "boot_08005780",
+   "size": 468,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 688,
+      "class": "length differs (orig 468 vs cand 688)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 756,
+      "class": "length differs (orig 468 vs cand 756)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 764,
+      "class": "length differs (orig 468 vs cand 764)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 5328,
+      "class": "length differs (orig 468 vs cand 5328)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 720,
+      "class": "length differs (orig 468 vs cand 720)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 768,
+      "class": "length differs (orig 468 vs cand 768)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 792,
+      "class": "length differs (orig 468 vs cand 792)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 5328,
+      "class": "length differs (orig 468 vs cand 5328)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 670,
+      "class": "length differs (orig 468 vs cand 670)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 888,
+      "class": "length differs (orig 468 vs cand 888)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 696,
+      "class": "length differs (orig 468 vs cand 696)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 4250,
+      "class": "length differs (orig 468 vs cand 4250)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 128 cases but block coverage is 33/43 \u2014 uncovered: ['0x8005806', '0x8005812', '0x800581c', '0x800583a', '0x80058aa', '0x80058be', '0x80058c6', '0x8005916']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 43,
+     "blocks_covered": 33,
+     "hit_addrs": [
+      134240128,
+      134240132,
+      134240134,
+      134240136,
+      134240138,
+      134240140,
+      134240142,
+      134240146,
+      134240148,
+      134240152,
+      134240154,
+      134240156,
+      134240158,
+      134240160,
+      134240162,
+      134240166,
+      134240170,
+      134240172,
+      134240176,
+      134240178,
+      134240180,
+      134240182,
+      134240184,
+      134240188,
+      134240190,
+      134240192,
+      134240194,
+      134240198,
+      134240202,
+      134240204,
+      134240206,
+      134240208,
+      134240210,
+      134240212,
+      134240216,
+      134240218,
+      134240222,
+      134240224,
+      134240226,
+      134240230,
+      134240234,
+      134240236,
+      134240238,
+      134240240,
+      134240242,
+      134240246,
+      134240248,
+      134240250,
+      134240254,
+      134240256,
+      134240260,
+      134240334,
+      134240338,
+      134240340,
+      134240342,
+      134240344,
+      134240346,
+      134240350,
+      134240354,
+      134240356,
+      134240360,
+      134240362,
+      134240364,
+      134240368,
+      134240372,
+      134240374,
+      134240378,
+      134240380,
+      134240382,
+      134240384,
+      134240388,
+      134240390,
+      134240392,
+      134240394,
+      134240396,
+      134240400,
+      134240404,
+      134240406,
+      134240408,
+      134240410,
+      134240412,
+      134240416,
+      134240420,
+      134240424,
+      134240428,
+      134240430,
+      134240432,
+      134240434,
+      134240438,
+      134240440,
+      134240442,
+      134240470,
+      134240474,
+      134240476,
+      134240478,
+      134240480,
+      134240482,
+      134240486,
+      134240488,
+      134240490,
+      134240492,
+      134240494,
+      134240498,
+      134240500,
+      134240502,
+      134240506,
+      134240510,
+      134240514,
+      134240516,
+      134240518,
+      134240520,
+      134240522,
+      134240526,
+      134240528,
+      134240532,
+      134240548,
+      134240552,
+      134240554,
+      134240558,
+      134240564,
+      134240566,
+      134240572,
+      134240574
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8005806",
+      "0x8005812",
+      "0x800581c",
+      "0x800583a",
+      "0x80058aa",
+      "0x80058be",
+      "0x80058c6",
+      "0x8005916",
+      "0x8005930",
+      "0x8005938"
+     ],
+     "steered_plans": [
+      "steer 0x8004930 -> 0x0",
+      "steer 0x8004a9c -> 0x0",
+      "steer default -> 0x0"
+     ],
+     "frame_caveat_delta": 1064
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005780",
+   "span": [
+    "0x8005780",
+    "0x8005954"
+   ],
+   "descent": [
+    "0x8005780",
+    "0x8005940"
+   ],
+   "blocks": 43,
+   "insns": 169,
+   "ext_calls": [
+    "0x80032d4",
+    "0x80045e0",
+    "0x8004930",
+    "0x8004a9c",
+    "0x8004c54",
+    "0x8005658",
+    "0x8005954",
+    "0x8005ce8",
+    "0x8005d64",
+    "0x8005d96",
+    "0x8005e48",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005780.c"
+  }
+ },
+ "0x08005954": {
+  "probe": {
+   "address": "0x08005954",
+   "symbol": "boot_08005954",
+   "size": 48,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 92,
+      "class": "length differs (orig 48 vs cand 92)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 48 vs cand 100)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 48 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 826,
+      "class": "length differs (orig 48 vs cand 826)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 92,
+      "class": "length differs (orig 48 vs cand 92)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 48 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 48 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 826,
+      "class": "length differs (orig 48 vs cand 826)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 48 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 320,
+      "class": "length differs (orig 48 vs cand 320)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 110,
+      "class": "length differs (orig 48 vs cand 110)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 626,
+      "class": "length differs (orig 48 vs cand 626)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 2/4 \u2014 uncovered: ['0x800596c', '0x8005974']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 2,
+     "hit_addrs": [
+      134240596,
+      134240598,
+      134240602,
+      134240604,
+      134240606,
+      134240608,
+      134240612,
+      134240616,
+      134240618,
+      134240638,
+      134240640
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x800596c",
+      "0x8005974"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005954",
+   "span": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "descent": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005954.c"
+  }
+ },
+ "0x08005984": {
+  "probe": {
+   "address": "0x08005984",
+   "symbol": "boot_08005984",
+   "size": 868,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1088,
+      "class": "length differs (orig 868 vs cand 1088)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1184,
+      "class": "length differs (orig 868 vs cand 1184)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1220,
+      "class": "length differs (orig 868 vs cand 1220)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 8608,
+      "class": "length differs (orig 868 vs cand 8608)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1144,
+      "class": "length differs (orig 868 vs cand 1144)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1220,
+      "class": "length differs (orig 868 vs cand 1220)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1320,
+      "class": "length differs (orig 868 vs cand 1320)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 8608,
+      "class": "length differs (orig 868 vs cand 8608)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 1334,
+      "class": "length differs (orig 868 vs cand 1334)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 1562,
+      "class": "length differs (orig 868 vs cand 1562)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 1324,
+      "class": "length differs (orig 868 vs cand 1324)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 6142,
+      "class": "length differs (orig 868 vs cand 6142)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 112 cases but block coverage is 22/72 \u2014 uncovered: ['0x80059aa', '0x80059ac', '0x80059e4', '0x8005a10', '0x8005a12', '0x8005a20', '0x8005a24', '0x8005a2c']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 72,
+     "blocks_covered": 22,
+     "hit_addrs": [
+      134240644,
+      134240648,
+      134240650,
+      134240652,
+      134240654,
+      134240658,
+      134240662,
+      134240666,
+      134240668,
+      134240670,
+      134240674,
+      134240678,
+      134240680,
+      134240688,
+      134240690,
+      134240692,
+      134240696,
+      134240700,
+      134240702,
+      134240706,
+      134240710,
+      134240712,
+      134240716,
+      134240718,
+      134240722,
+      134240726,
+      134240728,
+      134240730,
+      134240732,
+      134240734,
+      134240736,
+      134240748,
+      134240750,
+      134240752,
+      134240756,
+      134240758,
+      134240760,
+      134240762,
+      134240764,
+      134240768,
+      134240770,
+      134240772,
+      134240776,
+      134240780,
+      134240794,
+      134240798,
+      134240890,
+      134240892,
+      134240942,
+      134240944,
+      134240980,
+      134240982,
+      134241058,
+      134241062,
+      134241064,
+      134241066,
+      134241146,
+      134241148,
+      134241210,
+      134241212,
+      134241214,
+      134241216,
+      134241220,
+      134241232,
+      134241234,
+      134241238,
+      134241240,
+      134241244,
+      134241246,
+      134241248,
+      134241250,
+      134241252,
+      134241256,
+      134241258,
+      134241262,
+      134241264,
+      134241268,
+      134241270,
+      134241274,
+      134241278,
+      134241280,
+      134241282,
+      134241284,
+      134241288,
+      134241296,
+      134241298,
+      134241302,
+      134241306,
+      134241308,
+      134241324,
+      134241326,
+      134241328,
+      134241330,
+      134241332,
+      134241336,
+      134241338,
+      134241366,
+      134241368
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80059aa",
+      "0x80059ac",
+      "0x80059e4",
+      "0x8005a10",
+      "0x8005a12",
+      "0x8005a20",
+      "0x8005a24",
+      "0x8005a2c",
+      "0x8005a32",
+      "0x8005a3e",
+      "0x8005a42",
+      "0x8005a76",
+      "0x8005a7e",
+      "0x8005a86",
+      "0x8005a8a",
+      "0x8005a96",
+      "0x8005a9c",
+      "0x8005aa8",
+      "0x8005ab2",
+      "0x8005abc",
+      "0x8005ac2",
+      "0x8005ad0",
+      "0x8005ad8",
+      "0x8005ae4",
+      "0x8005ae8",
+      "0x8005af4",
+      "0x8005af8",
+      "0x8005b02",
+      "0x8005b06",
+      "0x8005b0e",
+      "0x8005b2c",
+      "0x8005b36",
+      "0x8005b3a",
+      "0x8005b3e",
+      "0x8005b4a",
+      "0x8005b56",
+      "0x8005b5a",
+      "0x8005b5e",
+      "0x8005b7e",
+      "0x8005b98",
+      "0x8005ba2",
+      "0x8005bb0",
+      "0x8005bb4",
+      "0x8005bc6",
+      "0x8005bcc",
+      "0x8005c0a",
+      "0x8005c1e",
+      "0x8005c3e",
+      "0x8005c4c",
+      "0x8005c4e"
+     ],
+     "steered_plans": [
+      "steer 0x80048c0 -> 0x0",
+      "steer default -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005984",
+   "span": [
+    "0x8005984",
+    "0x8005ce8"
+   ],
+   "descent": [
+    "0x8005984",
+    "0x8005c5a"
+   ],
+   "blocks": 72,
+   "insns": 281,
+   "ext_calls": [
+    "0x80040a4",
+    "0x80045e0",
+    "0x80048c0",
+    "0x8004a3e",
+    "0x8005954"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005984.c"
+  }
+ },
+ "0x08005d64": {
+  "probe": {
+   "address": "0x08005d64",
+   "symbol": "boot_08005d64",
+   "size": 50,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 50 vs cand 96)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 50 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 50 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 808,
+      "class": "length differs (orig 50 vs cand 808)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 94,
+      "class": "length differs (orig 50 vs cand 94)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 50 vs cand 104)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 50 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 808,
+      "class": "length differs (orig 50 vs cand 808)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 100,
+      "class": "length differs (orig 50 vs cand 100)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 316,
+      "class": "length differs (orig 50 vs cand 316)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 106,
+      "class": "length differs (orig 50 vs cand 106)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 604,
+      "class": "length differs (orig 50 vs cand 604)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 2/4 \u2014 uncovered: ['0x8005d7e', '0x8005d86']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 2,
+     "hit_addrs": [
+      134241636,
+      134241638,
+      134241640,
+      134241642,
+      134241646,
+      134241648,
+      134241650,
+      134241654,
+      134241658,
+      134241660,
+      134241680,
+      134241682
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x8005d7e",
+      "0x8005d86"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005d64",
+   "span": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "descent": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "blocks": 4,
+   "insns": 19,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d64.c"
+  }
+ },
+ "0x08005d96": {
+  "probe": {
+   "address": "0x08005d96",
+   "symbol": "boot_08005d96",
+   "size": 48,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 48 vs cand 98)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 102,
+      "class": "length differs (orig 48 vs cand 102)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 98,
+      "class": "length differs (orig 48 vs cand 98)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 818,
+      "class": "length differs (orig 48 vs cand 818)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 48 vs cand 96)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 106,
+      "class": "length differs (orig 48 vs cand 106)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 96,
+      "class": "length differs (orig 48 vs cand 96)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 818,
+      "class": "length differs (orig 48 vs cand 818)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 48 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 310,
+      "class": "length differs (orig 48 vs cand 310)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 48 vs cand 104)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 620,
+      "class": "length differs (orig 48 vs cand 620)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 2/4 \u2014 uncovered: ['0x8005dac', '0x8005db4']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 4,
+     "blocks_covered": 2,
+     "hit_addrs": [
+      134241686,
+      134241688,
+      134241690,
+      134241694,
+      134241698,
+      134241700,
+      134241704,
+      134241706,
+      134241728,
+      134241730
+     ],
+     "cfg_complete": false,
+     "uncovered": [
+      "0x8005dac",
+      "0x8005db4"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8005d96",
+   "span": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "descent": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "blocks": 4,
+   "insns": 17,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d96.c"
+  }
+ },
+ "0x08006106": {
+  "probe": {
+   "address": "0x08006106",
+   "symbol": "boot_08006106",
+   "size": 76,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "length differs (orig 76 vs cand 40)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 32,
+      "class": "length differs (orig 76 vs cand 32)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 32,
+      "class": "length differs (orig 76 vs cand 32)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 418,
+      "class": "length differs (orig 76 vs cand 418)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 40,
+      "class": "length differs (orig 76 vs cand 40)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 32,
+      "class": "length differs (orig 76 vs cand 32)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 32,
+      "class": "length differs (orig 76 vs cand 32)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 418,
+      "class": "length differs (orig 76 vs cand 418)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 76 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 248,
+      "class": "length differs (orig 76 vs cand 248)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 76 vs cand 34)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 294,
+      "class": "length differs (orig 76 vs cand 294)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8006106",
+   "span": [
+    "0x8006106",
+    "0x8006152"
+   ],
+   "descent": [
+    "0x8006106",
+    "0x800611e"
+   ],
+   "blocks": 1,
+   "insns": 8,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006106.c"
+  }
+ },
+ "0x08006152": {
+  "probe": {
+   "address": "0x08006152",
+   "symbol": "boot_08006152",
+   "size": 26,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 26 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 26 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "structural (24/26 bytes differ)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 360,
+      "class": "length differs (orig 26 vs cand 360)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 26 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 26 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "structural (24/26 bytes differ)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 360,
+      "class": "length differs (orig 26 vs cand 360)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 26 vs cand 28)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 26 vs cand 242)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 26 vs cand 28)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 238,
+      "class": "length differs (orig 26 vs cand 238)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8006152",
+   "span": [
+    "0x8006152",
+    "0x800616c"
+   ],
+   "descent": [
+    "0x8006152",
+    "0x8006162"
+   ],
+   "blocks": 1,
+   "insns": 5,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006152.c"
+  }
+ },
+ "0x08008564": {
+  "probe": {
+   "address": "0x08008564",
+   "symbol": "boot_08008564",
+   "size": 192,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 348,
+      "class": "length differs (orig 192 vs cand 348)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 372,
+      "class": "length differs (orig 192 vs cand 372)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 352,
+      "class": "length differs (orig 192 vs cand 352)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2240,
+      "class": "length differs (orig 192 vs cand 2240)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 384,
+      "class": "length differs (orig 192 vs cand 384)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 404,
+      "class": "length differs (orig 192 vs cand 404)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 368,
+      "class": "length differs (orig 192 vs cand 368)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2240,
+      "class": "length differs (orig 192 vs cand 2240)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 280,
+      "class": "length differs (orig 192 vs cand 280)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 504,
+      "class": "length differs (orig 192 vs cand 504)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 298,
+      "class": "length differs (orig 192 vs cand 298)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1618,
+      "class": "length differs (orig 192 vs cand 1618)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 5/9 \u2014 uncovered: ['0x8008580', '0x800858c', '0x80085c6', '0x80085da']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 9,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134251876,
+      134251880,
+      134251882,
+      134251884,
+      134251888,
+      134251890,
+      134251892,
+      134251896,
+      134251898,
+      134251900,
+      134251902,
+      134251914,
+      134251984,
+      134251986,
+      134251990,
+      134251992,
+      134252052,
+      134252056
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x8008580",
+      "0x800858c",
+      "0x80085c6",
+      "0x80085da"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8008564",
+   "span": [
+    "0x8008564",
+    "0x8008624"
+   ],
+   "descent": [
+    "0x8008564",
+    "0x800861a"
+   ],
+   "blocks": 9,
+   "insns": 65,
+   "ext_calls": [
+    "0x80084f0",
+    "0x8008960",
+    "0x8008a28"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008564.c"
+  }
+ },
+ "0x080086b4": {
+  "probe": {
+   "address": "0x080086b4",
+   "symbol": "boot_080086b4",
+   "size": 300,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 420,
+      "class": "length differs (orig 300 vs cand 420)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 464,
+      "class": "length differs (orig 300 vs cand 464)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 440,
+      "class": "length differs (orig 300 vs cand 440)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3924,
+      "class": "length differs (orig 300 vs cand 3924)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 400,
+      "class": "length differs (orig 300 vs cand 400)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 448,
+      "class": "length differs (orig 300 vs cand 448)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 448,
+      "class": "length differs (orig 300 vs cand 448)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3924,
+      "class": "length differs (orig 300 vs cand 3924)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 466,
+      "class": "length differs (orig 300 vs cand 466)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 694,
+      "class": "length differs (orig 300 vs cand 694)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 458,
+      "class": "length differs (orig 300 vs cand 458)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3376,
+      "class": "length differs (orig 300 vs cand 3376)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 47 cases but block coverage is 18/20 \u2014 uncovered: ['0x80086de', '0x8008790']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 20,
+     "blocks_covered": 18,
+     "hit_addrs": [
+      134252212,
+      134252216,
+      134252218,
+      134252220,
+      134252222,
+      134252224,
+      134252226,
+      134252230,
+      134252232,
+      134252234,
+      134252236,
+      134252238,
+      134252240,
+      134252242,
+      134252244,
+      134252246,
+      134252248,
+      134252250,
+      134252252,
+      134252266,
+      134252268,
+      134252270,
+      134252274,
+      134252276,
+      134252280,
+      134252282,
+      134252284,
+      134252288,
+      134252290,
+      134252294,
+      134252296,
+      134252298,
+      134252302,
+      134252304,
+      134252308,
+      134252312,
+      134252314,
+      134252316,
+      134252318,
+      134252320,
+      134252322,
+      134252324,
+      134252326,
+      134252328,
+      134252330,
+      134252332,
+      134252334,
+      134252338,
+      134252340,
+      134252342,
+      134252344,
+      134252348,
+      134252352,
+      134252354,
+      134252358,
+      134252360,
+      134252364,
+      134252366,
+      134252368,
+      134252370,
+      134252372,
+      134252374,
+      134252378,
+      134252380,
+      134252382,
+      134252386,
+      134252388,
+      134252390,
+      134252392,
+      134252394,
+      134252396,
+      134252398,
+      134252402,
+      134252404,
+      134252406,
+      134252410,
+      134252412,
+      134252414,
+      134252418,
+      134252422,
+      134252424,
+      134252426,
+      134252428,
+      134252430,
+      134252448,
+      134252450,
+      134252454,
+      134252458,
+      134252462,
+      134252464,
+      134252466,
+      134252468,
+      134252472,
+      134252474,
+      134252478,
+      134252480
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x80086de",
+      "0x8008790"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x80086b4",
+   "span": [
+    "0x80086b4",
+    "0x80087e0"
+   ],
+   "descent": [
+    "0x80086b4",
+    "0x80087c2"
+   ],
+   "blocks": 20,
+   "insns": 107,
+   "ext_calls": [
+    "0x8004db0",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080086b4.c"
+  }
+ },
+ "0x080087e0": {
+  "probe": {
+   "address": "0x080087e0",
+   "symbol": "boot_080087e0",
+   "size": 160,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 226,
+      "class": "length differs (orig 160 vs cand 226)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 244,
+      "class": "length differs (orig 160 vs cand 244)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 282,
+      "class": "length differs (orig 160 vs cand 282)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2068,
+      "class": "length differs (orig 160 vs cand 2068)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 226,
+      "class": "length differs (orig 160 vs cand 226)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 260,
+      "class": "length differs (orig 160 vs cand 260)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 280,
+      "class": "length differs (orig 160 vs cand 280)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2068,
+      "class": "length differs (orig 160 vs cand 2068)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 246,
+      "class": "length differs (orig 160 vs cand 246)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 446,
+      "class": "length differs (orig 160 vs cand 446)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 160 vs cand 242)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1526,
+      "class": "length differs (orig 160 vs cand 1526)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 104 cases but block coverage is 7/9 \u2014 uncovered: ['0x800886c', '0x8008870']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 9,
+     "blocks_covered": 7,
+     "hit_addrs": [
+      134252512,
+      134252516,
+      134252518,
+      134252522,
+      134252524,
+      134252526,
+      134252528,
+      134252530,
+      134252532,
+      134252534,
+      134252538,
+      134252540,
+      134252544,
+      134252546,
+      134252548,
+      134252550,
+      134252554,
+      134252556,
+      134252560,
+      134252562,
+      134252564,
+      134252568,
+      134252572,
+      134252576,
+      134252578,
+      134252582,
+      134252586,
+      134252588,
+      134252592,
+      134252596,
+      134252598,
+      134252600,
+      134252604,
+      134252608,
+      134252610,
+      134252614,
+      134252616,
+      134252618,
+      134252620,
+      134252624,
+      134252628,
+      134252630,
+      134252632,
+      134252636,
+      134252638,
+      134252640,
+      134252642,
+      134252646,
+      134252648
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800886c",
+      "0x8008870"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x80087e0",
+   "span": [
+    "0x80087e0",
+    "0x8008880"
+   ],
+   "descent": [
+    "0x80087e0",
+    "0x8008880"
+   ],
+   "blocks": 9,
+   "insns": 57,
+   "ext_calls": [
+    "0x80086b4",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080087e0.c"
+  }
+ },
+ "0x08008880": {
+  "probe": {
+   "address": "0x08008880",
+   "symbol": "boot_08008880",
+   "size": 184,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 184 vs cand 242)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 248,
+      "class": "length differs (orig 184 vs cand 248)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 248,
+      "class": "length differs (orig 184 vs cand 248)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3064,
+      "class": "length differs (orig 184 vs cand 3064)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 248,
+      "class": "length differs (orig 184 vs cand 248)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 184 vs cand 264)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 252,
+      "class": "length differs (orig 184 vs cand 252)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3064,
+      "class": "length differs (orig 184 vs cand 3064)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 268,
+      "class": "length differs (orig 184 vs cand 268)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 540,
+      "class": "length differs (orig 184 vs cand 540)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 272,
+      "class": "length differs (orig 184 vs cand 272)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2482,
+      "class": "length differs (orig 184 vs cand 2482)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 13/13; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 13,
+     "blocks_covered": 13,
+     "hit_addrs": [
+      134252672,
+      134252676,
+      134252678,
+      134252680,
+      134252682,
+      134252684,
+      134252686,
+      134252688,
+      134252690,
+      134252692,
+      134252694,
+      134252696,
+      134252698,
+      134252700,
+      134252702,
+      134252704,
+      134252706,
+      134252710,
+      134252712,
+      134252714,
+      134252718,
+      134252720,
+      134252724,
+      134252728,
+      134252730,
+      134252732,
+      134252734,
+      134252738,
+      134252742,
+      134252744,
+      134252746,
+      134252750,
+      134252752,
+      134252756,
+      134252758,
+      134252762,
+      134252766,
+      134252770,
+      134252772,
+      134252776,
+      134252780,
+      134252782,
+      134252784,
+      134252788,
+      134252790,
+      134252792,
+      134252794,
+      134252798,
+      134252800,
+      134252802,
+      134252806,
+      134252810,
+      134252812,
+      134252814,
+      134252816,
+      134252818,
+      134252820,
+      134252822,
+      134252826,
+      134252828,
+      134252830,
+      134252834,
+      134252836,
+      134252838,
+      134252840,
+      134252842,
+      134252844,
+      134252848,
+      134252850,
+      134252854
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "C-semantic"
+  },
+  "meta": {
+   "entry": "0x8008880",
+   "span": [
+    "0x8008880",
+    "0x8008938"
+   ],
+   "descent": [
+    "0x8008880",
+    "0x8008938"
+   ],
+   "blocks": 13,
+   "insns": 70,
+   "ext_calls": [
+    "0x80086b4",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008880.c"
+  }
+ },
+ "0x08008a28": {
+  "probe": {
+   "address": "0x08008a28",
+   "symbol": "boot_08008a28",
+   "size": 2,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 2 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 2 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 286,
+      "class": "length differs (orig 2 vs cand 286)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 2 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 2 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 286,
+      "class": "length differs (orig 2 vs cand 286)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 2 vs cand 242)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 2 vs cand 28)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 184,
+      "class": "length differs (orig 2 vs cand 184)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8008a28",
+   "span": [
+    "0x8008a28",
+    "0x8008a2a"
+   ],
+   "descent": [
+    "0x8008a28",
+    "0x8008a2a"
+   ],
+   "blocks": 1,
+   "insns": 1,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008a28.c"
+  }
+ },
+ "0x08008b1c": {
+  "probe": {
+   "address": "0x08008b1c",
+   "symbol": "boot_08008b1c",
+   "size": 12,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 12 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 12 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 12 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 474,
+      "class": "length differs (orig 12 vs cand 474)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 12 vs cand 34)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 12 vs cand 28)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 26,
+      "class": "length differs (orig 12 vs cand 26)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 474,
+      "class": "length differs (orig 12 vs cand 474)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 12 vs cand 28)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 242,
+      "class": "length differs (orig 12 vs cand 242)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 28,
+      "class": "length differs (orig 12 vs cand 28)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 328,
+      "class": "length differs (orig 12 vs cand 328)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x8008b1c",
+   "span": [
+    "0x8008b1c",
+    "0x8008b28"
+   ],
+   "descent": [
+    "0x8008b1c",
+    "0x8008b28"
+   ],
+   "blocks": 2,
+   "insns": 5,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008b1c.c"
+  }
+ },
+ "0x08008c08": {
+  "error": "Unsupported: undecodable at 0x08008c18",
+  "trace": "ecomp/cwork/boot-ho/ho.py\", line 25, in gen\n    fn = gen_band.Func(entry, span_hi - entry, md, lo=span_lo)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 98, in __init__\n    self._decode(md)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 121, in _decode\n    raise Unsupported(f\"undecodable at 0x{a:08x}\")\ngen_band.Unsupported: undecodable at 0x08008c18\n"
+ },
+ "0x08008d3c": {
+  "error": "Unsupported: undecodable at 0x08008d66",
+  "trace": "ecomp/cwork/boot-ho/ho.py\", line 25, in gen\n    fn = gen_band.Func(entry, span_hi - entry, md, lo=span_lo)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 98, in __init__\n    self._decode(md)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 121, in _decode\n    raise Unsupported(f\"undecodable at 0x{a:08x}\")\ngen_band.Unsupported: undecodable at 0x08008d66\n"
+ },
+ "0x08008e62": {
+  "error": "Unsupported: undecodable at 0x08008e70",
+  "trace": "ecomp/cwork/boot-ho/ho.py\", line 25, in gen\n    fn = gen_band.Func(entry, span_hi - entry, md, lo=span_lo)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 98, in __init__\n    self._decode(md)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gen_band.py\", line 121, in _decode\n    raise Unsupported(f\"undecodable at 0x{a:08x}\")\ngen_band.Unsupported: undecodable at 0x08008e70\n"
+ },
+ "0x0800a40c": {
+  "probe": {
+   "address": "0x0800a40c",
+   "symbol": "boot_0800a40c",
+   "size": 112,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 208,
+      "class": "length differs (orig 112 vs cand 208)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 264,
+      "class": "length differs (orig 112 vs cand 264)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 240,
+      "class": "length differs (orig 112 vs cand 240)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1864,
+      "class": "length differs (orig 112 vs cand 1864)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 208,
+      "class": "length differs (orig 112 vs cand 208)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 276,
+      "class": "length differs (orig 112 vs cand 276)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 276,
+      "class": "length differs (orig 112 vs cand 276)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1864,
+      "class": "length differs (orig 112 vs cand 1864)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 258,
+      "class": "length differs (orig 112 vs cand 258)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 586,
+      "class": "length differs (orig 112 vs cand 586)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 312,
+      "class": "length differs (orig 112 vs cand 312)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1244,
+      "class": "length differs (orig 112 vs cand 1244)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+    "candidate": "gcc13@-Os",
+    "coverage": null
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800a40c",
+   "span": [
+    "0x800a40c",
+    "0x800a47c"
+   ],
+   "descent": [
+    "0x800a40c",
+    "0x800a472"
+   ],
+   "blocks": 11,
+   "insns": 39,
+   "ext_calls": [
+    "0x800b5e8",
+    "0x800b634"
+   ],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800a40c.c"
+  }
+ },
+ "0x0800b8d4": {
+  "probe": {
+   "address": "0x0800b8d4",
+   "symbol": "boot_0800b8d4",
+   "size": 60,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 112,
+      "class": "length differs (orig 60 vs cand 112)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 124,
+      "class": "length differs (orig 60 vs cand 124)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 60 vs cand 120)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1172,
+      "class": "length differs (orig 60 vs cand 1172)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 116,
+      "class": "length differs (orig 60 vs cand 116)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 60 vs cand 120)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 120,
+      "class": "length differs (orig 60 vs cand 120)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 1172,
+      "class": "length differs (orig 60 vs cand 1172)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 104,
+      "class": "length differs (orig 60 vs cand 104)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 344,
+      "class": "length differs (orig 60 vs cand 344)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 108,
+      "class": "length differs (orig 60 vs cand 108)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 818,
+      "class": "length differs (orig 60 vs cand 818)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (104 skipped)",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 6,
+     "blocks_covered": 5,
+     "hit_addrs": [
+      134265044,
+      134265046,
+      134265048,
+      134265050,
+      134265052,
+      134265054,
+      134265056,
+      134265058,
+      134265062,
+      134265064,
+      134265066,
+      134265070,
+      134265072,
+      134265074,
+      134265076,
+      134265078,
+      134265080,
+      134265082,
+      134265088,
+      134265090,
+      134265092
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b8fc"
+     ],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800b8d4",
+   "span": [
+    "0x800b8d4",
+    "0x800b910"
+   ],
+   "descent": [
+    "0x800b8d4",
+    "0x800b906"
+   ],
+   "blocks": 6,
+   "insns": 23,
+   "ext_calls": [
+    "0x800b8c0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b8d4.c"
+  }
+ },
+ "0x0800b910": {
+  "probe": {
+   "address": "0x0800b910",
+   "symbol": "boot_0800b910",
+   "size": 316,
+   "leaf": false,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 476,
+      "class": "length differs (orig 316 vs cand 476)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 504,
+      "class": "length differs (orig 316 vs cand 504)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 460,
+      "class": "length differs (orig 316 vs cand 460)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3880,
+      "class": "length differs (orig 316 vs cand 3880)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 500,
+      "class": "length differs (orig 316 vs cand 500)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 508,
+      "class": "length differs (orig 316 vs cand 508)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 460,
+      "class": "length differs (orig 316 vs cand 460)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 3880,
+      "class": "length differs (orig 316 vs cand 3880)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 492,
+      "class": "length differs (orig 316 vs cand 492)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 732,
+      "class": "length differs (orig 316 vs cand 732)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 482,
+      "class": "length differs (orig 316 vs cand 482)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 2642,
+      "class": "length differs (orig 316 vs cand 2642)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "differential agrees on 112 cases but block coverage is 35/40 \u2014 uncovered: ['0x800b9dc', '0x800b9f2', '0x800b9fe', '0x800ba08', '0x800ba2a']",
+    "candidate": "gcc13@-Os",
+    "coverage": {
+     "blocks_total": 40,
+     "blocks_covered": 35,
+     "hit_addrs": [
+      134265104,
+      134265108,
+      134265110,
+      134265112,
+      134265114,
+      134265118,
+      134265120,
+      134265124,
+      134265128,
+      134265130,
+      134265132,
+      134265134,
+      134265138,
+      134265140,
+      134265144,
+      134265146,
+      134265150,
+      134265154,
+      134265158,
+      134265160,
+      134265164,
+      134265168,
+      134265172,
+      134265174,
+      134265178,
+      134265182,
+      134265186,
+      134265188,
+      134265192,
+      134265196,
+      134265198,
+      134265200,
+      134265204,
+      134265208,
+      134265210,
+      134265214,
+      134265218,
+      134265222,
+      134265224,
+      134265228,
+      134265232,
+      134265236,
+      134265238,
+      134265242,
+      134265246,
+      134265248,
+      134265250,
+      134265254,
+      134265258,
+      134265262,
+      134265264,
+      134265268,
+      134265270,
+      134265272,
+      134265274,
+      134265278,
+      134265280,
+      134265282,
+      134265284,
+      134265288,
+      134265292,
+      134265296,
+      134265298,
+      134265300,
+      134265304,
+      134265306,
+      134265312,
+      134265316,
+      134265320,
+      134265322,
+      134265326,
+      134265328,
+      134265338,
+      134265340,
+      134265348,
+      134265350,
+      134265358,
+      134265362,
+      134265364,
+      134265368,
+      134265370,
+      134265372,
+      134265374,
+      134265378,
+      134265380,
+      134265384,
+      134265392,
+      134265394,
+      134265396,
+      134265400,
+      134265402,
+      134265404,
+      134265410
+     ],
+     "cfg_complete": true,
+     "uncovered": [
+      "0x800b9dc",
+      "0x800b9f2",
+      "0x800b9fe",
+      "0x800ba08",
+      "0x800ba2a"
+     ],
+     "steered_plans": [
+      "steer 0x800a644 -> 0x0"
+     ],
+     "frame_caveat_delta": null
+    }
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800b910",
+   "span": [
+    "0x800b910",
+    "0x800ba4c"
+   ],
+   "descent": [
+    "0x800b910",
+    "0x800ba44"
+   ],
+   "blocks": 40,
+   "insns": 104,
+   "ext_calls": [
+    "0x8008b38",
+    "0x800a5c4",
+    "0x800a644",
+    "0x800a75c",
+    "0x800ac70",
+    "0x800b6bc"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b910.c"
+  }
+ },
+ "0x0800c140": {
+  "probe": {
+   "address": "0x0800c140",
+   "symbol": "boot_0800c140",
+   "size": 16,
+   "leaf": true,
+   "compilers": {
+    "gcc13": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 42,
+      "class": "length differs (orig 16 vs cand 42)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 16 vs cand 36)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 16 vs cand 34)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 452,
+      "class": "length differs (orig 16 vs cand 452)"
+     }
+    },
+    "gcc15": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 42,
+      "class": "length differs (orig 16 vs cand 42)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 16 vs cand 36)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 34,
+      "class": "length differs (orig 16 vs cand 34)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 452,
+      "class": "length differs (orig 16 vs cand 452)"
+     }
+    },
+    "llvm-et": {
+     "-Os": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 16 vs cand 36)"
+     },
+     "-O2": {
+      "byte_compare": "FAIL",
+      "cand_len": 250,
+      "class": "length differs (orig 16 vs cand 250)"
+     },
+     "-O1": {
+      "byte_compare": "FAIL",
+      "cand_len": 36,
+      "class": "length differs (orig 16 vs cand 36)"
+     },
+     "-O0": {
+      "byte_compare": "FAIL",
+      "cand_len": 290,
+      "class": "length differs (orig 16 vs cand 290)"
+     }
+    }
+   },
+   "semantic": {
+    "verdict": "INCONCLUSIVE",
+    "detail": "only 0 comparable cases completed (24 skipped: original faults / no return on synthetic inputs)",
+    "candidate": "gcc13@-Os"
+   },
+   "tier": "asm"
+  },
+  "meta": {
+   "entry": "0x800c140",
+   "span": [
+    "0x800c140",
+    "0x800c150"
+   ],
+   "descent": [
+    "0x800c140",
+    "0x800c150"
+   ],
+   "blocks": 2,
+   "insns": 7,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800c140.c"
+  }
+ }
+}

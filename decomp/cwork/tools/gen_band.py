@@ -1726,6 +1726,22 @@ class Sim:
                          f"(uint32_t)_p; {self.rv(rhi)} = "
                          f"(uint32_t)((uint64_t)_p >> 32); }}")
             return L
+        if m in ("umlal", "smlal", "umaal"):
+            # Long multiply-accumulate (Task HO): the destination
+            # pair accumulates the 64-bit product.
+            rlo, rhi = reg_idx(i, ops[0]), reg_idx(i, ops[1])
+            a, b = val(ops[2]), val(ops[3])
+            acc = (f"((uint64_t){self.rv(rhi)} << 32) | "
+                   f"(uint64_t){self.rv(rlo)}")
+            if m == "smlal":
+                prod = (f"(uint64_t)((int64_t)(int32_t){a} * "
+                        f"(int64_t)(int32_t){b})")
+            else:
+                prod = f"(uint64_t){a} * (uint64_t){b}"
+            L.append(f"{{ uint64_t _p = {acc} + {prod}; "
+                     f"{self.rv(rlo)} = (uint32_t)_p; {self.rv(rhi)} = "
+                     f"(uint32_t)(_p >> 32); }}")
+            return L
         if m in ("uxtah", "sxtah"):
             # Extend-halfword-and-add (Task CQ); any rotation on
             # the source operand is applied by op_val.

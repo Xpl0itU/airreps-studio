@@ -1,0 +1,120 @@
+{
+ "F-4a3e-d2": {
+  "span": [
+   "0x8004a3e",
+   "0x8004a9c"
+  ],
+  "entries": [
+   {
+    "entry": "0x8004a3e",
+    "verdict": "PASS",
+    "detail": "106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "coverage": {
+     "blocks_total": 13,
+     "blocks_covered": 13,
+     "hit_addrs": [
+      134236734,
+      134236738,
+      134236740,
+      134236742,
+      134236744,
+      134236748,
+      134236750,
+      134236752,
+      134236754,
+      134236758,
+      134236760,
+      134236762,
+      134236766,
+      134236768,
+      134236772,
+      134236774,
+      134236778,
+      134236780,
+      134236782,
+      134236784,
+      134236788,
+      134236790,
+      134236792,
+      134236796,
+      134236798,
+      134236800,
+      134236802,
+      134236804,
+      134236806,
+      134236808,
+      134236810,
+      134236812,
+      134236814,
+      134236816,
+      134236818
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [
+      "directed: r0 0x08000000 adjust arm",
+      "directed: table walk match"
+     ],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x8004a3e",
+     "span": [
+      "0x8004a3e",
+      "0x8004a9c"
+     ],
+     "descent": [
+      "0x8004a3e",
+      "0x8004a94"
+     ],
+     "blocks": 13,
+     "insns": 35,
+     "ext_calls": [
+      "0x80045e0"
+     ],
+     "returns_value": true,
+     "exit_r1_writes": [],
+     "source": "decomp/cwork/boot-ho/cand/boot_08004a3e.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134236734,
+   134236738,
+   134236740,
+   134236742,
+   134236744,
+   134236748,
+   134236750,
+   134236752,
+   134236754,
+   134236758,
+   134236760,
+   134236762,
+   134236766,
+   134236768,
+   134236772,
+   134236774,
+   134236778,
+   134236780,
+   134236782,
+   134236784,
+   134236788,
+   134236790,
+   134236792,
+   134236796,
+   134236798,
+   134236800,
+   134236802,
+   134236804,
+   134236806,
+   134236808,
+   134236810,
+   134236812,
+   134236814,
+   134236816,
+   134236818
+  ]
+ }
+}
