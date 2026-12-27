@@ -6,8 +6,8 @@
    "raw_offset": 12288,
    "image": "bootregion reconstruction (S865)"
   },
-  "function_count_total": 150,
-  "leaf_count": 76,
+  "function_count_total": 154,
+  "leaf_count": 78,
   "uncertain_bytes_total": 109,
   "uncertain_bytes_in_code": 103,
   "data_extents": [
@@ -1407,7 +1407,7 @@
   },
   {
    "address": 134243828,
-   "size": 576,
+   "size": 158,
    "leaf": true,
    "calls": [],
    "called_by_sites": 0,
@@ -1422,6 +1422,38 @@
    "uncertain_bytes": [
     26111
    ]
+  },
+  {
+   "address": 134243986,
+   "size": 334,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "split"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_08006692",
+   "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134244320,
+   "size": 84,
+   "leaf": true,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "split"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": false,
+   "name": "boot_080067e0",
+   "caller_count": 0,
+   "uncertain_bytes": []
   },
   {
    "address": 134244404,
@@ -2523,7 +2555,7 @@
   },
   {
    "address": 134263148,
-   "size": 1148,
+   "size": 64,
    "leaf": false,
    "calls": [
     134234052,
@@ -2552,9 +2584,42 @@
    "has_literal_pool": true,
    "name": "boot_0800b16c",
    "caller_count": 0,
+   "uncertain_bytes": []
+  },
+  {
+   "address": 134263212,
+   "size": 428,
+   "leaf": false,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "split"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b1ac",
+   "caller_count": 0,
    "uncertain_bytes": [
     45567,
-    45823,
+    45823
+   ]
+  },
+  {
+   "address": 134263640,
+   "size": 656,
+   "leaf": false,
+   "calls": [],
+   "called_by_sites": 0,
+   "evidence": [
+    "split"
+   ],
+   "confidence": "bounded",
+   "pointer_refs": 0,
+   "has_literal_pool": true,
+   "name": "boot_0800b358",
+   "caller_count": 0,
+   "uncertain_bytes": [
     46079,
     46335
    ]

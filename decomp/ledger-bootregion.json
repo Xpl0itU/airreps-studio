@@ -35,11 +35,18 @@
    "address": 134230016,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: reset/startup code \u2014 loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -63,11 +70,18 @@
    "address": 134230084,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) \u2014 the default idle/hang entry; non-returning by construction.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -115,11 +129,12 @@
    "address": 134230094,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 85 seeded cases (19 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 85 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800304e.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -133,7 +148,7 @@
    "name": "boot_0800304e",
    "pointer_refs": 0,
    "size": 194,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08003110": {
@@ -192,11 +207,12 @@
    "address": 134230432,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080031a0.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -210,18 +226,19 @@
    "name": "boot_080031a0",
    "pointer_refs": 0,
    "size": 16,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080031b0": {
    "address": 134230448,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x080031a0 (Task HO): the unit proof covers this row's blocks (unit span proof: 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080031a0.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -235,7 +252,7 @@
    "name": "boot_080031b0",
    "pointer_refs": 0,
    "size": 76,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080031fc": {
@@ -245,8 +262,8 @@
     "by": "Task HN",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 27 seeded cases (77 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
-    "results": "decomp/cwork/results-bootregion-hn.json",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 27 seeded cases (77 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical Task HO: the extent's second routine (entry 0x08003216, counter accumulate over the struct at 0x04015000 +0x168) proven as an entry of the parent extent: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped), full block coverage 1/1; its C source is appended to boot_080031fc.c in this tranche. The 0x08003214 bx lr is a 2-byte return stub between the two routines, not an entry.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080031fc.c"
    },
    "called_by_sites": 0,
@@ -534,11 +551,12 @@
    "address": 134230636,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 114 seeded cases (1 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 11 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 114 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800326c.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -552,7 +570,7 @@
    "name": "boot_0800326c",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800326e": {
@@ -611,11 +629,18 @@
    "address": 134230780,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 58/89. The leaf runner's case-0 r3 divergence was scratch residue only. The remaining 31 blocks are data-dependent arms of a 1060-byte body; deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -1653,11 +1678,18 @@
    "address": 134231840,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 74/91 (2078-byte body). Remaining arms deferred with the same class as 0x080032fc.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -3990,11 +4022,12 @@
    "address": 134234156,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800402c.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -4011,18 +4044,19 @@
    "name": "boot_0800402c",
    "pointer_refs": 0,
    "size": 64,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800406c": {
    "address": 134234220,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800406c.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -4039,7 +4073,7 @@
    "name": "boot_0800406c",
    "pointer_refs": 0,
    "size": 56,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080040a4": {
@@ -6436,11 +6470,12 @@
    "address": 134236734,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08004a3e.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -6454,18 +6489,19 @@
    "name": "boot_08004a3e",
    "pointer_refs": 0,
    "size": 6,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08004a44": {
    "address": 134236740,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x08004a3e (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08004a3e.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -6481,18 +6517,25 @@
    "name": "boot_08004a44",
    "pointer_refs": 0,
    "size": 88,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08004a9c": {
    "address": 134236828,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 \u2014 a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 3,
@@ -6999,11 +7042,18 @@
    "address": 134237268,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 112 cases, coverage 4/6. The uncovered arms need byte[sp+4] == 0x2f in a buffer the stubbed callee 0x08004a9c would fill; under the call-stubbing model neither side's callee writes it, and a poke cannot steer the candidate's frame model (same class as 0x08008564).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -7054,11 +7104,18 @@
    "address": 134237408,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope sysram dispatch 0x080045e0, stubbed symmetrically; the divergence is in completion behaviour under the stub model). Stays asm.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -7324,11 +7381,18 @@
    "address": 134237568,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (the original faults / does not return on synthetic inputs; it is a table walker needing a planted table like its callee 0x08004c88's directed family). The one comparable case agreed.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -7351,11 +7415,18 @@
    "address": 134237592,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (same class as 0x08004d80). The one comparable case agreed.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -7404,11 +7475,12 @@
    "address": 134237618,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 19/19; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08004db2.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -7660,7 +7732,7 @@
     }
    ],
    "size": 238,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     19967
    ]
@@ -7669,11 +7741,12 @@
    "address": 134237856,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08004ea0.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -7929,7 +8002,7 @@
     }
    ],
    "size": 328,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     20223
    ]
@@ -7938,11 +8011,18 @@
    "address": 134238184,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 107 cases, coverage 21/23. Block 0x0800508c is proven unreachable (entry r5 != 0 is established at 0x08005012 before the only path to it, and no instruction in between writes r5); block 0x080050c8 (count > 0xff arm) resisted the steering plans tried. Stays asm; the dead-arm invariant is recorded here for a future tranche.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -8432,11 +8512,12 @@
    "address": 134238488,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08005118.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -8454,7 +8535,7 @@
    "name": "boot_08005118",
    "pointer_refs": 0,
    "size": 88,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08005170": {
@@ -9035,11 +9116,12 @@
    "address": 134239036,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 8 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800533c.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -9058,18 +9140,25 @@
    "name": "boot_0800533c",
    "pointer_refs": 0,
    "size": 128,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080053bc": {
    "address": 134239164,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 39 comparable cases, coverage 26/33. Multi-arm extent; deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -9605,11 +9694,18 @@
    "address": 134239588,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 \u2014 multi-routine extent; per-entry family treatment deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 4,
@@ -9876,11 +9972,18 @@
    "address": 134239832,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 \u2014 multi-routine extent; deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -10130,11 +10233,18 @@
    "address": 134240128,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 \u2014 multi-routine extent; deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 4,
@@ -10616,11 +10726,12 @@
    "address": 134240596,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08005954.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -10637,18 +10748,25 @@
    "name": "boot_08005954",
    "pointer_refs": 0,
    "size": 48,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08005984": {
    "address": 134240644,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 \u2014 multi-routine extent (868 bytes, several interior routines); deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -11667,11 +11785,12 @@
    "address": 134241636,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08005d64.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -11688,18 +11807,19 @@
    "name": "boot_08005d64",
    "pointer_refs": 0,
    "size": 50,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08005d96": {
    "address": 134241686,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08005d96.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -11716,7 +11836,7 @@
    "name": "boot_08005d96",
    "pointer_refs": 0,
    "size": 48,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08005dc6": {
@@ -12046,11 +12166,12 @@
    "address": 134242524,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/12 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12064,18 +12185,19 @@
    "name": "boot_080060dc",
    "pointer_refs": 0,
    "size": 10,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080060e6": {
    "address": 134242534,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets non-AAPCS registers (r4 = 0x432, r5) and tail-branches into the shared body; the promotion unit is the whole float blob",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -12089,18 +12211,19 @@
    "name": "boot_080060e6",
    "pointer_refs": 0,
    "size": 32,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08006106": {
    "address": 134242566,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: sign fixup in r5/r0 then tail-branches into the shared body; the promotion unit is the whole float blob",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -12114,18 +12237,19 @@
    "name": "boot_08006106",
    "pointer_refs": 0,
    "size": 76,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08006152": {
    "address": 134242642,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets non-AAPCS registers (r4 = 0x380, r5) and tail-branches into the shared body; the promotion unit is the whole float blob",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/11 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -12139,18 +12263,19 @@
    "name": "boot_08006152",
    "pointer_refs": 0,
    "size": 26,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800616c": {
    "address": 134242668,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entry into the shared soft-float body inside 0x08005e64's extent: presets r5 and tail-branches into the shared body; the promotion unit is the whole float blob",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 13/19 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -12164,18 +12289,19 @@
    "name": "boot_0800616c",
    "pointer_refs": 0,
    "size": 16,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800617c": {
    "address": 134242684,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 14/20 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080060dc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -12189,18 +12315,25 @@
    "name": "boot_0800617c",
    "pointer_refs": 0,
    "size": 84,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080061d0": {
    "address": 134242768,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: FAIL (semantic divergence): r0 differs (orig 0x00000000, cand 0x00000056) on the wired cases; the generated candidate mistranslates this double-precision body (adc/rrx carry chains and the new umlal emission are the named suspects). Stays asm; the divergence is a candidate/generator defect class, not a candidate defect in the firmware.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12223,11 +12356,18 @@
    "address": 134243244,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: FAIL at first divergence on callee-saved r5 residue: the original leaves a computed value in r5 at exit (e.g. 0xfffffff4) where a compiled C candidate restores the entry value; r0 agrees on the sampled cases. Not reproducible by a compiled C candidate under the gated AAPCS compare (r4-r11 are compared). Stays asm.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12248,11 +12388,18 @@
    "address": 134243364,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: FAIL (semantic divergence): r0 differs (orig 0xFE59ABBE, cand 0x00000000). Generated candidate mistranslates the carry-chain body (adc/sbc/rrx under wide IT blocks). Stays asm as a generator-defect stay.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12275,11 +12422,18 @@
    "address": 134243730,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: FAIL at first divergence on callee-saved r5 residue (orig leaves shift-count residue, e.g. 0x1f4 / 0xfffffff2; r0 identical on every sampled case, e.g. 0x30000124). Same class as 0x080063ac. Stays asm.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12300,11 +12454,12 @@
    "address": 134243828,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "Task CN: __truncdfsf2 entry proven (109 cases, 8/8 entry blocks incl. exact-halfway ties) but the 576-byte census extent contains the __addsf3 family and floatsi stubs at 0x08006692-0x08006834; extent-unit rule blocks promotion. Sound split spec recorded in dossier 9.4 (65f4 proper 158B + shared-body extents); not split in this tranche.",
-    "results": "decomp/cwork/results-bootregion-cn.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 8/8; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080065f4.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12554,8 +12709,8 @@
      "value": 245
     }
    ],
-   "size": 576,
-   "tier": "asm-bytes",
+   "size": 158,
+   "tier": "C-semantic",
    "uncertain_bytes": [
     26111
    ]
@@ -12590,11 +12745,18 @@
    "address": 134244528,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed; the family shares its body with 0x080068e0, whose generated descent reaches 0x08006c90 (data bytes inside the out-of-scope parser extent 0x08006ba8). Adjudication deferred to the parser tranche, with which this family is grouped.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -12617,11 +12779,18 @@
    "address": 134244576,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Not adjudicable in this tranche: the generator's descent from this entry reaches 0x08006c90, undecodable data inside the out-of-scope parser extent 0x08006ba8; the entry's body is entangled with that extent. Deferred to the parser tranche.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -17981,11 +18150,12 @@
    "address": 134251700,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 32 seeded cases (73 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 32 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080084b4.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -17999,18 +18169,19 @@
    "name": "boot_080084b4",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080084b6": {
    "address": 134251702,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x080084b4 (Task HO): the unit proof covers this row's blocks (unit span proof: 32 seeded cases (73 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 32 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080084b4.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -18024,7 +18195,7 @@
    "name": "boot_080084b6",
    "pointer_refs": 0,
    "size": 58,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x080084f0": {
@@ -18111,11 +18282,18 @@
    "address": 134251876,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model \u2014 the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -18195,11 +18373,12 @@
    "address": 134252212,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 47 seeded cases (59 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 20/20; frame-private stack bytes differed in 47 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080086b4.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -18452,7 +18631,7 @@
     }
    ],
    "size": 300,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     34559
    ]
@@ -18461,11 +18640,12 @@
    "address": 134252512,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 9/9; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080087e0.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -18718,7 +18898,7 @@
     }
    ],
    "size": 160,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     34815
    ]
@@ -18727,11 +18907,12 @@
    "address": 134252672,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 13/13; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08008880.c"
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -18972,7 +19153,7 @@
     }
    ],
    "size": 184,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     35071
    ]
@@ -19061,11 +19242,18 @@
    "address": 134253096,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: preset entry (sub sp, #8) of the 0x08008a2a shared body, whose exit path is the callee-cleanup epilogue classed unpromotable in pure C; the original faults on all synthetic inputs under the leaf runner (SP manipulation). Follows the 0x08008a2a verdict.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -19406,11 +19594,12 @@
    "address": 134253340,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 36 seeded cases (68 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 36 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08008b1c.c"
    },
    "called_by_sites": 0,
    "caller_count": 9,
@@ -19424,7 +19613,7 @@
    "name": "boot_08008b1c",
    "pointer_refs": 0,
    "size": 12,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08008b28": {
@@ -19509,11 +19698,18 @@
    "address": 134253508,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: data extent, not code \u2014 the census extent contains undecodable bytes (0x08008bd4) and incoherent decode (a bogus wide branch to 0x07f1d758 at 0x08008bc6); the generator refuses it (undecodable at 0x08008bd4). Same class as the data-embedded pair 0x08008d3c / 0x08008e62.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -19534,11 +19730,18 @@
    "address": 134253510,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: second row of the same data extent as 0x08008bc4 (incoherent decode; generator refuses at 0x08008bd4).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 1,
@@ -19559,11 +19762,18 @@
    "address": 134253576,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: data extent \u2014 undecodable byte sequence at 0x08008c18 inside the extent; generator refuses. Not adjudicable as code under the track's evidence rules.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -19609,11 +19819,18 @@
    "address": 134253884,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008d66 inside the extent; the descent wanders into the promoted 0x08008658 extent, i.e. the row's bytes are data with code-like fragments. Not adjudicable as code.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -19634,11 +19851,18 @@
    "address": 134254178,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008e70; the descent dies after 7 instructions. Not adjudicable as code.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "extent contains bytes that do not decode as Thumb in the entry flow (data embedded in the extent); not promotable as a unit this tranche",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -19961,11 +20185,12 @@
    "address": 134259664,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800a3d0.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -19995,7 +20220,7 @@
     }
    ],
    "size": 48,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     41983
    ]
@@ -20004,11 +20229,12 @@
    "address": 134259712,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800a3d0.c"
    },
    "called_by_sites": 0,
    "caller_count": 3,
@@ -20022,18 +20248,25 @@
    "name": "boot_0800a400",
    "pointer_refs": 0,
    "size": 12,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800a40c": {
    "address": 134259724,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope busy-wait 0x0800b5e8, stubbed symmetrically). Stays asm.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 5,
@@ -21787,11 +22020,12 @@
    "address": 134261872,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800ac70.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -21805,18 +22039,19 @@
    "name": "boot_0800ac70",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800ac72": {
    "address": 134261874,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x0800ac70 (Task HO): the unit proof covers this row's blocks (unit span proof: 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 105 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800ac70.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -21835,7 +22070,7 @@
    "name": "boot_0800ac72",
    "pointer_refs": 0,
    "size": 134,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800acf8": {
@@ -23179,11 +23414,18 @@
    "address": 134263148,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task CN: entry routine (64B) proven with valid-object directed family (7 comparable, 5/5 entry blocks) but the 1148-byte extent contains two further routines at 0x0800b1ac (428B) and 0x0800b358 (656B); extent-unit rule blocks promotion, same shape as 0x080065f4. Split spec in dossier 9.4.",
-    "results": "decomp/cwork/results-bootregion-cn.json"
+    "reason": "Task HO: INCONCLUSIVE after the HO split: seeded inputs hang in the entry assert (word[obj] == ~word[obj+0x14] magic pair unsatisfied, 0 comparable); the directed valid-object family completes and agrees on 2 comparable cases but covers only the entry blocks of the 64-byte piece. Full adjudication needs a per-piece directed family over the callee-steering space; deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task CN",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "Task CN: entry routine (64B) proven with valid-object directed family (7 comparable, 5/5 entry blocks) but the 1148-byte extent contains two further routines at 0x0800b1ac (428B) and 0x0800b358 (656B); extent-unit rule blocks promotion, same shape as 0x080065f4. Split spec in dossier 9.4.",
+     "results": "decomp/cwork/results-bootregion-cn.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -24155,14 +24397,9 @@
      "value": 248
     }
    ],
-   "size": 1148,
+   "size": 64,
    "tier": "asm-bytes",
-   "uncertain_bytes": [
-    45567,
-    45823,
-    46079,
-    46335
-   ]
+   "uncertain_bytes": []
   },
   "0x0800b5e8": {
    "address": 134264296,
@@ -24488,11 +24725,12 @@
    "address": 134264452,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b684.c"
    },
    "called_by_sites": 0,
    "caller_count": 3,
@@ -24506,18 +24744,19 @@
    "name": "boot_0800b684",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b686": {
    "address": 134264454,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b684.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -24533,18 +24772,19 @@
    "name": "boot_0800b686",
    "pointer_refs": 0,
    "size": 54,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b6bc": {
    "address": 134264508,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 25/25; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b6bc.c"
    },
    "called_by_sites": 0,
    "caller_count": 4,
@@ -24558,18 +24798,19 @@
    "name": "boot_0800b6bc",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b6be": {
    "address": 134264510,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x0800b6bc (Task HO): the unit proof covers this row's blocks (unit span proof: 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 25/25; frame-private stack bytes differed in 109 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b6bc.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -24819,7 +25060,7 @@
     }
    ],
    "size": 250,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     46847
    ]
@@ -25160,11 +25401,12 @@
    "address": 134264908,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b84c.c"
    },
    "called_by_sites": 0,
    "caller_count": 6,
@@ -25178,18 +25420,19 @@
    "name": "boot_0800b84c",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b84e": {
    "address": 134264910,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x0800b84c (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b84c.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -25207,18 +25450,19 @@
    "name": "boot_0800b84e",
    "pointer_refs": 0,
    "size": 114,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b8c0": {
    "address": 134265024,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): differential agrees on 105 cases but block coverage is 12/17 \u2014 uncovered: ['0x800b866', '0x800b86e', '0x800b87a', '0x800b87e', '0x800b8ae'] Coverage is over the union body: this entry's own differential agrees on all 105 cases; the blocks outside its reachable set from this entry (0x800b866, 0x800b86e, 0x800b87a, 0x800b87e, 0x800b8ae) are proven unreachable from it (it enters the shared body only by the tail branch at 0x0800b8ca with r0 == 0x36 fixed, so the r0 > 0xd0 arms cannot be taken) and are covered by the head entry 0x0800b84c's proof (15/15 blocks).",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b84c.c"
    },
    "called_by_sites": 0,
    "caller_count": 3,
@@ -25232,18 +25476,25 @@
    "name": "boot_0800b8c0",
    "pointer_refs": 0,
    "size": 20,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800b8d4": {
    "address": 134265044,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 \u2014 the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 7,
@@ -25493,11 +25744,12 @@
    "address": 134265104,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 117 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 6 plan(s)); full block coverage 40/40; frame-private stack bytes differed in 117 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800b910.c"
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -25739,7 +25991,7 @@
     }
    ],
    "size": 316,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": [
     47615
    ]
@@ -25748,11 +26000,12 @@
    "address": 134265420,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800ba4c.c"
    },
    "called_by_sites": 0,
    "caller_count": 4,
@@ -25766,18 +26019,19 @@
    "name": "boot_0800ba4c",
    "pointer_refs": 0,
    "size": 2,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800ba4e": {
    "address": 134265422,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
-    "form": "asm",
-    "reason": "entered with live flags set by a preceding fragment (the branch/IT at entry consumes the caller's compare); not an independently callable unit \u2014 the containing routine is the promotion unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "member of the shared-body unit proven at head 0x0800ba4c (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_0800ba4c.c"
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -25794,7 +26048,7 @@
    "name": "boot_0800ba4e",
    "pointer_refs": 0,
    "size": 102,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x0800bab4": {
@@ -27401,11 +27655,18 @@
    "address": 134267200,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HO",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner \u2014 the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 3,
@@ -27420,6 +27681,114 @@
    "pointer_refs": 0,
    "size": 16,
    "tier": "asm-bytes",
+   "uncertain_bytes": []
+  },
+  "0x08006692": {
+   "address": 134243986,
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "entry 0x08006694: semantic PASS (gcc13@-Os, call-stubbing runner): 195 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 91 plan(s)); full block coverage 22/22; frame-private stack bytes differed in 195 case(s) (not gated, band model) | entry 0x0800669c: semantic PASS (gcc13@-Os, call-stubbing runner): 195 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 91 plan(s)); full block coverage 21/21; frame-private stack bytes differed in 195 case(s) (not gated, band model) | entry 0x080066a0: semantic PASS (gcc13@-Os, call-stubbing runner): 174 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 70 plan(s)); full block coverage 21/21; frame-private stack bytes differed in 174 case(s) (not gated, band model)",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_08006692.c"
+   },
+   "called_by_sites": 0,
+   "caller_count": 0,
+   "calls": [],
+   "confidence": "bounded",
+   "evidence": [
+    "split"
+   ],
+   "has_literal_pool": false,
+   "leaf": true,
+   "name": "boot_08006692",
+   "pointer_refs": 0,
+   "size": 334,
+   "tier": "C-semantic",
+   "uncertain_bytes": []
+  },
+  "0x0800b1ac": {
+   "address": 134263212,
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "asm",
+    "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 428-byte body). Deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json"
+   },
+   "called_by_sites": 0,
+   "caller_count": 0,
+   "calls": [],
+   "confidence": "bounded",
+   "evidence": [
+    "split"
+   ],
+   "has_literal_pool": true,
+   "leaf": false,
+   "name": "boot_0800b1ac",
+   "pointer_refs": 0,
+   "size": 428,
+   "tier": "asm-bytes",
+   "uncertain_bytes": [
+    45567,
+    45823
+   ]
+  },
+  "0x0800b358": {
+   "address": 134263640,
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "asm",
+    "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 656-byte VFP body). Deferred.",
+    "results": "decomp/cwork/results-bootregion-ho.json"
+   },
+   "called_by_sites": 0,
+   "caller_count": 0,
+   "calls": [],
+   "confidence": "bounded",
+   "evidence": [
+    "split"
+   ],
+   "has_literal_pool": true,
+   "leaf": false,
+   "name": "boot_0800b358",
+   "pointer_refs": 0,
+   "size": 656,
+   "tier": "asm-bytes",
+   "uncertain_bytes": [
+    46079,
+    46335
+   ]
+  },
+  "0x080067e0": {
+   "address": 134244320,
+   "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
+   "c_conversion": {
+    "by": "Task HO",
+    "date": "2026-12-27",
+    "form": "C-semantic",
+    "proof": "entry 0x080067e0: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006800: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006808: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006824: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x0800682c: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model) | block 0x08006818 is a continuation of the 0x08006800/0x08006808 routines (fall-through from 0x08006810 with r3 preset by the body), covered by their proofs; as a putative entry it diverges on entry-r3 bits, confirming it is not callable.",
+    "results": "decomp/cwork/results-bootregion-ho.json",
+    "source": "src/boot/boot_080067e0.c"
+   },
+   "called_by_sites": 0,
+   "caller_count": 0,
+   "calls": [],
+   "confidence": "bounded",
+   "evidence": [
+    "split"
+   ],
+   "has_literal_pool": false,
+   "leaf": true,
+   "name": "boot_080067e0",
+   "pointer_refs": 0,
+   "size": 84,
+   "tier": "C-semantic",
    "uncertain_bytes": []
   }
  },

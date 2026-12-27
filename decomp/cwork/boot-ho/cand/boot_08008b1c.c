@@ -1,6 +1,6 @@
 /*
  * boot_08008b1c — boot region, flash 0x08008B1C, entry of shared-body
- * unit span [0x08008B1C, 0x08008B28).
+ * unit span [0x08008B1C, 0x08008B38).
  * GENERATED candidate (Task HO, gen_band.py sim backend with the
  * descent floor at the unit base) from the original:
  *   0x08008b1c  add r2, r1
@@ -8,6 +8,12 @@
  *   0x08008b20  add.w r3, r0, #-1
  *   0x08008b24  bne #0x8008b28
  *   0x08008b26  bx lr
+ *   0x08008b28  push {r4, lr}
+ *   0x08008b2a  ldrb r4, [r1], #1
+ *   0x08008b2e  strb r4, [r3, #1]!
+ *   0x08008b32  cmp r1, r2
+ *   0x08008b34  bne #0x8008b2a
+ *   0x08008b36  pop {r4, pc}
  * Proof decides: this file converts nothing until
  * bootregion_probe.py records C-semantic for the entry.
  */
@@ -42,8 +48,25 @@ L08008b1c:
       fV = (int)((((r1) ^ (r2)) & ((r1) ^ _res)) >> 31) & 1; }
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r3 = r0 + 0xFFFFFFFFu;
-    if (!fZ) return r0;
+    if (!fZ) goto L08008b28;
 L08008b26:
+    return r0;
+L08008b28:
+    *(uint32_t *)(_frame + 1016) = r4;
+    *(uint32_t *)(_frame + 1020) = lr_;
+L08008b2a:
+    r4 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1));
+    r1 += 1;
+    _ea = (uintptr_t)(((uint8_t *)(uintptr_t)r3 + 1));
+    *(volatile uint8_t *)(((uint8_t *)_ea)) = (uint8_t)r4;
+    r3 = (uint32_t)_ea;
+    { int64_t _d = (int64_t)(r1) - (r2);
+      _res = (uint32_t)_d; fC = (_d >= 0);
+      fV = (int)((((r1) ^ (r2)) & ((r1) ^ _res)) >> 31) & 1; }
+    fN = (int)(_res >> 31); fZ = (_res == 0);
+    if (!fZ) goto L08008b2a;
+L08008b36:
+    r4 = *(uint32_t *)(_frame + 1016);
     return r0;
     return r0;
 }

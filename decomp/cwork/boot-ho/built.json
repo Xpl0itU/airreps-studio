@@ -1,0 +1,1026 @@
+{
+ "0x080031a0": {
+  "unit": "0x080031a0",
+  "meta": {
+   "entry": "0x80031a0",
+   "span": [
+    "0x80031a0",
+    "0x80031fc"
+   ],
+   "descent": [
+    "0x80031a0",
+    "0x80031f0"
+   ],
+   "blocks": 5,
+   "insns": 34,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x80031c8:ldr"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_080031a0.c"
+  }
+ },
+ "0x08004a3e": {
+  "unit": "0x08004a3e",
+  "meta": {
+   "entry": "0x8004a3e",
+   "span": [
+    "0x8004a3e",
+    "0x8004a9c"
+   ],
+   "descent": [
+    "0x8004a3e",
+    "0x8004a94"
+   ],
+   "blocks": 13,
+   "insns": 35,
+   "ext_calls": [
+    "0x80045e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004a3e.c"
+  }
+ },
+ "0x080084b4": {
+  "unit": "0x080084b4",
+  "meta": {
+   "entry": "0x80084b4",
+   "span": [
+    "0x80084b4",
+    "0x80084f0"
+   ],
+   "descent": [
+    "0x80084b4",
+    "0x80084f0"
+   ],
+   "blocks": 10,
+   "insns": 28,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080084b4.c"
+  }
+ },
+ "0x0800ac70": {
+  "unit": "0x0800ac70",
+  "meta": {
+   "entry": "0x800ac70",
+   "span": [
+    "0x800ac70",
+    "0x800acf8"
+   ],
+   "descent": [
+    "0x800ac70",
+    "0x800acf4"
+   ],
+   "blocks": 10,
+   "insns": 42,
+   "ext_calls": [
+    "0x800a5c4",
+    "0x800b84c",
+    "0x800b8d4",
+    "0x800ba4c"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800ac70.c"
+  }
+ },
+ "0x0800b6bc": {
+  "unit": "0x0800b6bc",
+  "meta": {
+   "entry": "0x800b6bc",
+   "span": [
+    "0x800b6bc",
+    "0x800b7b8"
+   ],
+   "descent": [
+    "0x800b6bc",
+    "0x800b76c"
+   ],
+   "blocks": 25,
+   "insns": 77,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b6bc.c"
+  }
+ },
+ "0x0800b84c": {
+  "unit": "0x0800b84c",
+  "meta": {
+   "entry": "0x800b84c",
+   "span": [
+    "0x800b84c",
+    "0x800b8d4"
+   ],
+   "descent": [
+    "0x800b84c",
+    "0x800b8b4"
+   ],
+   "blocks": 15,
+   "insns": 43,
+   "ext_calls": [
+    "0x800a644",
+    "0x800b6bc",
+    "0x800bb28"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b84c.c"
+  }
+ },
+ "0x0800b8c0": {
+  "unit": "0x0800b84c",
+  "meta": {
+   "entry": "0x800b8c0",
+   "span": [
+    "0x800b84c",
+    "0x800b8d4"
+   ],
+   "descent": [
+    "0x800b84c",
+    "0x800b8d0"
+   ],
+   "blocks": 18,
+   "insns": 50,
+   "ext_calls": [
+    "0x800a644",
+    "0x800b6bc",
+    "0x800bb28"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b8c0.c"
+  }
+ },
+ "0x0800ba4c": {
+  "unit": "0x0800ba4c",
+  "meta": {
+   "entry": "0x800ba4c",
+   "span": [
+    "0x800ba4c",
+    "0x800bab4"
+   ],
+   "descent": [
+    "0x800ba4c",
+    "0x800baa8"
+   ],
+   "blocks": 15,
+   "insns": 38,
+   "ext_calls": [
+    "0x800b6bc",
+    "0x800b910"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800ba4c.c"
+  }
+ },
+ "0x0800a3d0": {
+  "unit": "0x0800a3d0",
+  "meta": {
+   "entry": "0x800a3d0",
+   "span": [
+    "0x800a3d0",
+    "0x800a40c"
+   ],
+   "descent": [
+    "0x800a3d0",
+    "0x800a3fa"
+   ],
+   "blocks": 1,
+   "insns": 15,
+   "ext_calls": [
+    "0x800b634"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800a3d0.c"
+  }
+ },
+ "0x0800a400": {
+  "unit": "0x0800a3d0",
+  "meta": {
+   "entry": "0x800a400",
+   "span": [
+    "0x800a3d0",
+    "0x800a40c"
+   ],
+   "descent": [
+    "0x800a3d0",
+    "0x800a40a"
+   ],
+   "blocks": 2,
+   "insns": 18,
+   "ext_calls": [
+    "0x800b634"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800a400.c"
+  }
+ },
+ "0x0800b684": {
+  "unit": "0x0800b684",
+  "meta": {
+   "entry": "0x800b684",
+   "span": [
+    "0x800b684",
+    "0x800b6bc"
+   ],
+   "descent": [
+    "0x800b684",
+    "0x800b6b8"
+   ],
+   "blocks": 6,
+   "insns": 21,
+   "ext_calls": [
+    "0x800b634"
+   ],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b684.c"
+  }
+ },
+ "0x0800b686": {
+  "unit": "0x0800b684",
+  "meta": {
+   "entry": "0x800b686",
+   "span": [
+    "0x800b684",
+    "0x800b6bc"
+   ],
+   "descent": [
+    "0x800b686",
+    "0x800b6b8"
+   ],
+   "blocks": 6,
+   "insns": 20,
+   "ext_calls": [
+    "0x800b634"
+   ],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b686.c"
+  }
+ },
+ "0x080060dc": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x80060dc",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f9c",
+    "0x80060fa"
+   ],
+   "blocks": 13,
+   "insns": 63,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov",
+    "0x80060e2:movs"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_080060dc.c"
+  }
+ },
+ "0x080060e6": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x80060e6",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f9c",
+    "0x80060fa"
+   ],
+   "blocks": 12,
+   "insns": 59,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_080060e6.c"
+  }
+ },
+ "0x08006106": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x8006106",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f9c",
+    "0x800611e"
+   ],
+   "blocks": 12,
+   "insns": 61,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006106.c"
+  }
+ },
+ "0x08006152": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x8006152",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f9c",
+    "0x8006162"
+   ],
+   "blocks": 12,
+   "insns": 58,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006152.c"
+  }
+ },
+ "0x0800616c": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x800616c",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f4a",
+    "0x80061ce"
+   ],
+   "blocks": 20,
+   "insns": 105,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005f7e:adc.w",
+    "0x8005f82:orr.w",
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov",
+    "0x80060a4:orr",
+    "0x80060a8:orr"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800616c.c"
+  }
+ },
+ "0x0800617c": {
+  "unit": "0x080060dc",
+  "meta": {
+   "entry": "0x800617c",
+   "span": [
+    "0x8005e64",
+    "0x80061d0"
+   ],
+   "descent": [
+    "0x8005f4a",
+    "0x80061ce"
+   ],
+   "blocks": 21,
+   "insns": 107,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x8005f7e:adc.w",
+    "0x8005f82:orr.w",
+    "0x8005fec:add.w",
+    "0x8005ff0:orrs",
+    "0x8006018:orr.w",
+    "0x8006032:mov",
+    "0x800603a:mov",
+    "0x80060a4:orr",
+    "0x80060a8:orr"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800617c.c"
+  }
+ },
+ "0x0800326c": {
+  "unit": "0x0800326c",
+  "meta": {
+   "entry": "0x800326c",
+   "span": [
+    "0x800326c",
+    "0x80032d4"
+   ],
+   "descent": [
+    "0x800326c",
+    "0x80032ca"
+   ],
+   "blocks": 13,
+   "insns": 40,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800326c.c"
+  }
+ },
+ "0x08008b1c": {
+  "unit": "0x08008b1c",
+  "meta": {
+   "entry": "0x8008b1c",
+   "span": [
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "descent": [
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "blocks": 5,
+   "insns": 11,
+   "ext_calls": [],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008b1c.c"
+  }
+ },
+ "0x08006694": {
+  "unit": "0x08006692",
+  "meta": {
+   "entry": "0x8006694",
+   "span": [
+    "0x8006692",
+    "0x80067e0"
+   ],
+   "descent": [
+    "0x8006694",
+    "0x80067e0"
+   ],
+   "blocks": 22,
+   "insns": 111,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x80066c2:eors",
+    "0x80066c6:eors"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006694.c"
+  }
+ },
+ "0x0800669c": {
+  "unit": "0x08006692",
+  "meta": {
+   "entry": "0x800669c",
+   "span": [
+    "0x8006692",
+    "0x80067e0"
+   ],
+   "descent": [
+    "0x800669c",
+    "0x80067e0"
+   ],
+   "blocks": 21,
+   "insns": 110,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x80066c2:eors",
+    "0x80066c6:eors"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800669c.c"
+  }
+ },
+ "0x080066a0": {
+  "unit": "0x08006692",
+  "meta": {
+   "entry": "0x80066a0",
+   "span": [
+    "0x8006692",
+    "0x80067e0"
+   ],
+   "descent": [
+    "0x80066a0",
+    "0x80067e0"
+   ],
+   "blocks": 21,
+   "insns": 109,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x80066c2:eors",
+    "0x80066c6:eors"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_080066a0.c"
+  }
+ },
+ "0x080067e0": {
+  "unit": "0x080067e0",
+  "meta": {
+   "entry": "0x80067e0",
+   "span": [
+    "0x80067e0",
+    "0x80068b0"
+   ],
+   "descent": [
+    "0x80067e0",
+    "0x8006800"
+   ],
+   "blocks": 1,
+   "insns": 11,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x80067ec:mov"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_080067e0.c"
+  }
+ },
+ "0x08006800": {
+  "unit": "0x080067e0",
+  "meta": {
+   "entry": "0x8006800",
+   "span": [
+    "0x80067e0",
+    "0x80068b0"
+   ],
+   "descent": [
+    "0x8006800",
+    "0x80068b0"
+   ],
+   "blocks": 6,
+   "insns": 33,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006800.c"
+  }
+ },
+ "0x08006808": {
+  "unit": "0x080067e0",
+  "meta": {
+   "entry": "0x8006808",
+   "span": [
+    "0x80067e0",
+    "0x80068b0"
+   ],
+   "descent": [
+    "0x8006808",
+    "0x80068b0"
+   ],
+   "blocks": 5,
+   "insns": 34,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006808.c"
+  }
+ },
+ "0x08006824": {
+  "unit": "0x080067e0",
+  "meta": {
+   "entry": "0x8006824",
+   "span": [
+    "0x80067e0",
+    "0x80068b0"
+   ],
+   "descent": [
+    "0x8006824",
+    "0x80068b0"
+   ],
+   "blocks": 5,
+   "insns": 37,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08006824.c"
+  }
+ },
+ "0x0800682c": {
+  "unit": "0x080067e0",
+  "meta": {
+   "entry": "0x800682c",
+   "span": [
+    "0x80067e0",
+    "0x80068b0"
+   ],
+   "descent": [
+    "0x800682c",
+    "0x80068b0"
+   ],
+   "blocks": 4,
+   "insns": 34,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800682c.c"
+  }
+ },
+ "0x0800304e": {
+  "unit": "0x0800304e",
+  "meta": {
+   "entry": "0x800304e",
+   "span": [
+    "0x800304e",
+    "0x8003110"
+   ],
+   "descent": [
+    "0x800304e",
+    "0x800305a"
+   ],
+   "blocks": 1,
+   "insns": 5,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800304e.c"
+  }
+ },
+ "0x0800402c": {
+  "unit": "0x0800402c",
+  "meta": {
+   "entry": "0x800402c",
+   "span": [
+    "0x800402c",
+    "0x800406c"
+   ],
+   "descent": [
+    "0x800402c",
+    "0x8004060"
+   ],
+   "blocks": 1,
+   "insns": 19,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800402c.c"
+  }
+ },
+ "0x0800406c": {
+  "unit": "0x0800406c",
+  "meta": {
+   "entry": "0x800406c",
+   "span": [
+    "0x800406c",
+    "0x80040a4"
+   ],
+   "descent": [
+    "0x800406c",
+    "0x800409e"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800406c.c"
+  }
+ },
+ "0x08004ea0": {
+  "unit": "0x08004ea0",
+  "meta": {
+   "entry": "0x8004ea0",
+   "span": [
+    "0x8004ea0",
+    "0x8004fe8"
+   ],
+   "descent": [
+    "0x8004ea0",
+    "0x8004fdc"
+   ],
+   "blocks": 9,
+   "insns": 103,
+   "ext_calls": [
+    "0x80068b0",
+    "0x800b8d4",
+    "0x800bab4"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004ea0.c"
+  }
+ },
+ "0x08005118": {
+  "unit": "0x08005118",
+  "meta": {
+   "entry": "0x8005118",
+   "span": [
+    "0x8005118",
+    "0x8005170"
+   ],
+   "descent": [
+    "0x8005118",
+    "0x8005164"
+   ],
+   "blocks": 6,
+   "insns": 30,
+   "ext_calls": [
+    "0x800b808",
+    "0x800b818",
+    "0x800c0e0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005118.c"
+  }
+ },
+ "0x0800533c": {
+  "unit": "0x0800533c",
+  "meta": {
+   "entry": "0x800533c",
+   "span": [
+    "0x800533c",
+    "0x80053bc"
+   ],
+   "descent": [
+    "0x800533c",
+    "0x80053bc"
+   ],
+   "blocks": 5,
+   "insns": 44,
+   "ext_calls": [
+    "0x80051ec",
+    "0x800521e",
+    "0x8008b38",
+    "0x800c140"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800533c.c"
+  }
+ },
+ "0x08005954": {
+  "unit": "0x08005954",
+  "meta": {
+   "entry": "0x8005954",
+   "span": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "descent": [
+    "0x8005954",
+    "0x8005984"
+   ],
+   "blocks": 4,
+   "insns": 18,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005954.c"
+  }
+ },
+ "0x08005d64": {
+  "unit": "0x08005d64",
+  "meta": {
+   "entry": "0x8005d64",
+   "span": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "descent": [
+    "0x8005d64",
+    "0x8005d96"
+   ],
+   "blocks": 4,
+   "insns": 19,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d64.c"
+  }
+ },
+ "0x08005d96": {
+  "unit": "0x08005d96",
+  "meta": {
+   "entry": "0x8005d96",
+   "span": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "descent": [
+    "0x8005d96",
+    "0x8005dc6"
+   ],
+   "blocks": 4,
+   "insns": 17,
+   "ext_calls": [
+    "0x8005564",
+    "0x8005780"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08005d96.c"
+  }
+ },
+ "0x080086b4": {
+  "unit": "0x080086b4",
+  "meta": {
+   "entry": "0x80086b4",
+   "span": [
+    "0x80086b4",
+    "0x80087e0"
+   ],
+   "descent": [
+    "0x80086b4",
+    "0x80087c2"
+   ],
+   "blocks": 20,
+   "insns": 107,
+   "ext_calls": [
+    "0x8004db0",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080086b4.c"
+  }
+ },
+ "0x080087e0": {
+  "unit": "0x080087e0",
+  "meta": {
+   "entry": "0x80087e0",
+   "span": [
+    "0x80087e0",
+    "0x8008880"
+   ],
+   "descent": [
+    "0x80087e0",
+    "0x8008880"
+   ],
+   "blocks": 9,
+   "insns": 57,
+   "ext_calls": [
+    "0x80086b4",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080087e0.c"
+  }
+ },
+ "0x08008880": {
+  "unit": "0x08008880",
+  "meta": {
+   "entry": "0x8008880",
+   "span": [
+    "0x8008880",
+    "0x8008938"
+   ],
+   "descent": [
+    "0x8008880",
+    "0x8008938"
+   ],
+   "blocks": 13,
+   "insns": 70,
+   "ext_calls": [
+    "0x80086b4",
+    "0x8008b1c",
+    "0x8008b38"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008880.c"
+  }
+ },
+ "0x08004db2": {
+  "unit": "0x08004db2",
+  "meta": {
+   "entry": "0x8004db2",
+   "span": [
+    "0x8004db2",
+    "0x8004ea0"
+   ],
+   "descent": [
+    "0x8004db2",
+    "0x8004e8a"
+   ],
+   "blocks": 19,
+   "insns": 83,
+   "ext_calls": [
+    "0x800406c",
+    "0x8008524",
+    "0x800854c",
+    "0x8008564",
+    "0x8008624",
+    "0x800b808",
+    "0x800b818",
+    "0x800b84c",
+    "0x800ba4c"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004db2.c"
+  }
+ },
+ "0x0800b910": {
+  "unit": "0x0800b910",
+  "meta": {
+   "entry": "0x800b910",
+   "span": [
+    "0x800b910",
+    "0x800ba4c"
+   ],
+   "descent": [
+    "0x800b910",
+    "0x800ba44"
+   ],
+   "blocks": 40,
+   "insns": 104,
+   "ext_calls": [
+    "0x8008b38",
+    "0x800a5c4",
+    "0x800a644",
+    "0x800a75c",
+    "0x800ac70",
+    "0x800b6bc"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b910.c"
+  }
+ },
+ "0x080065f4": {
+  "unit": "0x080065f4",
+  "meta": {
+   "entry": "0x80065f4",
+   "span": [
+    "0x80065f4",
+    "0x8006692"
+   ],
+   "descent": [
+    "0x80065f4",
+    "0x8006692"
+   ],
+   "blocks": 8,
+   "insns": 46,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_080065f4.c"
+  }
+ },
+ "0x08003216": {
+  "unit": "0x080031fc",
+  "meta": {
+   "entry": "0x8003216",
+   "span": [
+    "0x80031fc",
+    "0x8003230"
+   ],
+   "descent": [
+    "0x8003216",
+    "0x8003228"
+   ],
+   "blocks": 1,
+   "insns": 7,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [
+    "0x800321e:add",
+    "0x8003220:str.w"
+   ],
+   "source": "decomp/cwork/boot-ho/cand/boot_08003216.c"
+  }
+ }
+}

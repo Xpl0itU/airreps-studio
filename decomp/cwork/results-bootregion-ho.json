@@ -1,0 +1,989 @@
+{
+ "summary": {
+  "asm": 34,
+  "C-semantic": 44,
+  "total": 78
+ },
+ "results": [
+  {
+   "address": "0x08003000",
+   "symbol": "boot_08003000",
+   "size": 68,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: reset/startup code \u2014 loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08003044",
+   "symbol": "boot_08003044",
+   "size": 4,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) \u2014 the default idle/hang entry; non-returning by construction.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800304e",
+   "symbol": "boot_0800304e",
+   "size": 194,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 85 seeded cases (19 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 85 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800304e.c"
+   }
+  },
+  {
+   "address": "0x080031a0",
+   "symbol": "boot_080031a0",
+   "size": 16,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080031a0.c"
+   }
+  },
+  {
+   "address": "0x080031b0",
+   "symbol": "boot_080031b0",
+   "size": 76,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x080031a0 (Task HO): the unit proof covers this row's blocks (unit span proof: 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080031a0.c"
+   }
+  },
+  {
+   "address": "0x0800326c",
+   "symbol": "boot_0800326c",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 114 seeded cases (1 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 11 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 114 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800326c.c"
+   }
+  },
+  {
+   "address": "0x080032fc",
+   "symbol": "boot_080032fc",
+   "size": 1060,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 58/89. The leaf runner's case-0 r3 divergence was scratch residue only. The remaining 31 blocks are data-dependent arms of a 1060-byte body; deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08003720",
+   "symbol": "boot_08003720",
+   "size": 2078,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 74/91 (2078-byte body). Remaining arms deferred with the same class as 0x080032fc.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800402c",
+   "symbol": "boot_0800402c",
+   "size": 64,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800402c.c"
+   }
+  },
+  {
+   "address": "0x0800406c",
+   "symbol": "boot_0800406c",
+   "size": 56,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800406c.c"
+   }
+  },
+  {
+   "address": "0x08004a3e",
+   "symbol": "boot_08004a3e",
+   "size": 6,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08004a3e.c"
+   }
+  },
+  {
+   "address": "0x08004a44",
+   "symbol": "boot_08004a44",
+   "size": 88,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x08004a3e (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 13/13; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08004a3e.c"
+   }
+  },
+  {
+   "address": "0x08004a9c",
+   "symbol": "boot_08004a9c",
+   "size": 440,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 \u2014 a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08004c54",
+   "symbol": "boot_08004c54",
+   "size": 52,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 112 cases, coverage 4/6. The uncovered arms need byte[sp+4] == 0x2f in a buffer the stubbed callee 0x08004a9c would fill; under the call-stubbing model neither side's callee writes it, and a poke cannot steer the candidate's frame model (same class as 0x08008564).",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08004ce0",
+   "symbol": "boot_08004ce0",
+   "size": 160,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope sysram dispatch 0x080045e0, stubbed symmetrically; the divergence is in completion behaviour under the stub model). Stays asm.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08004d80",
+   "symbol": "boot_08004d80",
+   "size": 24,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (the original faults / does not return on synthetic inputs; it is a table walker needing a planted table like its callee 0x08004c88's directed family). The one comparable case agreed.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08004d98",
+   "symbol": "boot_08004d98",
+   "size": 24,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (same class as 0x08004d80). The one comparable case agreed.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08004db2",
+   "symbol": "boot_08004db2",
+   "size": 238,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 19/19; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08004db2.c"
+   }
+  },
+  {
+   "address": "0x08004ea0",
+   "symbol": "boot_08004ea0",
+   "size": 328,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08004ea0.c"
+   }
+  },
+  {
+   "address": "0x08004fe8",
+   "symbol": "boot_08004fe8",
+   "size": 304,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 107 cases, coverage 21/23. Block 0x0800508c is proven unreachable (entry r5 != 0 is established at 0x08005012 before the only path to it, and no instruction in between writes r5); block 0x080050c8 (count > 0xff arm) resisted the steering plans tried. Stays asm; the dead-arm invariant is recorded here for a future tranche.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005118",
+   "symbol": "boot_08005118",
+   "size": 88,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08005118.c"
+   }
+  },
+  {
+   "address": "0x0800533c",
+   "symbol": "boot_0800533c",
+   "size": 128,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 8 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 8 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800533c.c"
+   }
+  },
+  {
+   "address": "0x080053bc",
+   "symbol": "boot_080053bc",
+   "size": 424,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 39 comparable cases, coverage 26/33. Multi-arm extent; deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005564",
+   "symbol": "boot_08005564",
+   "size": 244,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 \u2014 multi-routine extent; per-entry family treatment deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005658",
+   "symbol": "boot_08005658",
+   "size": 296,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 \u2014 multi-routine extent; deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005780",
+   "symbol": "boot_08005780",
+   "size": 468,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 \u2014 multi-routine extent; deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005954",
+   "symbol": "boot_08005954",
+   "size": 48,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08005954.c"
+   }
+  },
+  {
+   "address": "0x08005984",
+   "symbol": "boot_08005984",
+   "size": 868,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 \u2014 multi-routine extent (868 bytes, several interior routines); deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08005d64",
+   "symbol": "boot_08005d64",
+   "size": 50,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08005d64.c"
+   }
+  },
+  {
+   "address": "0x08005d96",
+   "symbol": "boot_08005d96",
+   "size": 48,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 4/4; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08005d96.c"
+   }
+  },
+  {
+   "address": "0x080060dc",
+   "symbol": "boot_080060dc",
+   "size": 10,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/12 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x080060e6",
+   "symbol": "boot_080060e6",
+   "size": 32,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x08006106",
+   "symbol": "boot_08006106",
+   "size": 76,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x08006152",
+   "symbol": "boot_08006152",
+   "size": 26,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/11 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x0800616c",
+   "symbol": "boot_0800616c",
+   "size": 16,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 13/19 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x0800617c",
+   "symbol": "boot_0800617c",
+   "size": 84,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 14/20 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080060dc.c"
+   }
+  },
+  {
+   "address": "0x080061d0",
+   "symbol": "boot_080061d0",
+   "size": 476,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: FAIL (semantic divergence): r0 differs (orig 0x00000000, cand 0x00000056) on the wired cases; the generated candidate mistranslates this double-precision body (adc/rrx carry chains and the new umlal emission are the named suspects). Stays asm; the divergence is a candidate/generator defect class, not a candidate defect in the firmware.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x080063ac",
+   "symbol": "boot_080063ac",
+   "size": 120,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: FAIL at first divergence on callee-saved r5 residue: the original leaves a computed value in r5 at exit (e.g. 0xfffffff4) where a compiled C candidate restores the entry value; r0 agrees on the sampled cases. Not reproducible by a compiled C candidate under the gated AAPCS compare (r4-r11 are compared). Stays asm.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08006424",
+   "symbol": "boot_08006424",
+   "size": 366,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: FAIL (semantic divergence): r0 differs (orig 0xFE59ABBE, cand 0x00000000). Generated candidate mistranslates the carry-chain body (adc/sbc/rrx under wide IT blocks). Stays asm as a generator-defect stay.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08006592",
+   "symbol": "boot_08006592",
+   "size": 98,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: FAIL at first divergence on callee-saved r5 residue (orig leaves shift-count residue, e.g. 0x1f4 / 0xfffffff2; r0 identical on every sampled case, e.g. 0x30000124). Same class as 0x080063ac. Stays asm.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x080065f4",
+   "symbol": "boot_080065f4",
+   "size": 158,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 8/8; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080065f4.c"
+   }
+  },
+  {
+   "address": "0x08006692",
+   "symbol": "boot_08006692",
+   "size": 334,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "entry 0x08006694: semantic PASS (gcc13@-Os, call-stubbing runner): 195 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 91 plan(s)); full block coverage 22/22; frame-private stack bytes differed in 195 case(s) (not gated, band model) | entry 0x0800669c: semantic PASS (gcc13@-Os, call-stubbing runner): 195 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 91 plan(s)); full block coverage 21/21; frame-private stack bytes differed in 195 case(s) (not gated, band model) | entry 0x080066a0: semantic PASS (gcc13@-Os, call-stubbing runner): 174 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 70 plan(s)); full block coverage 21/21; frame-private stack bytes differed in 174 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08006692.c"
+   }
+  },
+  {
+   "address": "0x080067e0",
+   "symbol": "boot_080067e0",
+   "size": 84,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "entry 0x080067e0: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006800: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006808: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006824: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x0800682c: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model) | block 0x08006818 is a continuation of the 0x08006800/0x08006808 routines (fall-through from 0x08006810 with r3 preset by the body), covered by their proofs; as a putative entry it diverges on entry-r3 bits, confirming it is not callable.",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080067e0.c"
+   }
+  },
+  {
+   "address": "0x080068b0",
+   "symbol": "boot_080068b0",
+   "size": 48,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: candidate did not return where the original completed; the family shares its body with 0x080068e0, whose generated descent reaches 0x08006c90 (data bytes inside the out-of-scope parser extent 0x08006ba8). Adjudication deferred to the parser tranche, with which this family is grouped.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x080068e0",
+   "symbol": "boot_080068e0",
+   "size": 712,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Not adjudicable in this tranche: the generator's descent from this entry reaches 0x08006c90, undecodable data inside the out-of-scope parser extent 0x08006ba8; the entry's body is entangled with that extent. Deferred to the parser tranche.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x080084b4",
+   "symbol": "boot_080084b4",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 32 seeded cases (73 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 32 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080084b4.c"
+   }
+  },
+  {
+   "address": "0x080084b6",
+   "symbol": "boot_080084b6",
+   "size": 58,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x080084b4 (Task HO): the unit proof covers this row's blocks (unit span proof: 32 seeded cases (73 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 32 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080084b4.c"
+   }
+  },
+  {
+   "address": "0x08008564",
+   "symbol": "boot_08008564",
+   "size": 192,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model \u2014 the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x080086b4",
+   "symbol": "boot_080086b4",
+   "size": 300,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 47 seeded cases (59 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 20/20; frame-private stack bytes differed in 47 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080086b4.c"
+   }
+  },
+  {
+   "address": "0x080087e0",
+   "symbol": "boot_080087e0",
+   "size": 160,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 9/9; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_080087e0.c"
+   }
+  },
+  {
+   "address": "0x08008880",
+   "symbol": "boot_08008880",
+   "size": 184,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 13/13; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08008880.c"
+   }
+  },
+  {
+   "address": "0x08008a28",
+   "symbol": "boot_08008a28",
+   "size": 2,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: preset entry (sub sp, #8) of the 0x08008a2a shared body, whose exit path is the callee-cleanup epilogue classed unpromotable in pure C; the original faults on all synthetic inputs under the leaf runner (SP manipulation). Follows the 0x08008a2a verdict.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08008b1c",
+   "symbol": "boot_08008b1c",
+   "size": 12,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 36 seeded cases (68 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 36 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_08008b1c.c"
+   }
+  },
+  {
+   "address": "0x08008bc4",
+   "symbol": "boot_08008bc4",
+   "size": 2,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: data extent, not code \u2014 the census extent contains undecodable bytes (0x08008bd4) and incoherent decode (a bogus wide branch to 0x07f1d758 at 0x08008bc6); the generator refuses it (undecodable at 0x08008bd4). Same class as the data-embedded pair 0x08008d3c / 0x08008e62.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08008bc6",
+   "symbol": "boot_08008bc6",
+   "size": 66,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: second row of the same data extent as 0x08008bc4 (incoherent decode; generator refuses at 0x08008bd4).",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08008c08",
+   "symbol": "boot_08008c08",
+   "size": 120,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: data extent \u2014 undecodable byte sequence at 0x08008c18 inside the extent; generator refuses. Not adjudicable as code under the track's evidence rules.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08008d3c",
+   "symbol": "boot_08008d3c",
+   "size": 294,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008d66 inside the extent; the descent wanders into the promoted 0x08008658 extent, i.e. the row's bytes are data with code-like fragments. Not adjudicable as code.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x08008e62",
+   "symbol": "boot_08008e62",
+   "size": 810,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008e70; the descent dies after 7 instructions. Not adjudicable as code.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800a3d0",
+   "symbol": "boot_0800a3d0",
+   "size": 48,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800a3d0.c"
+   }
+  },
+  {
+   "address": "0x0800a400",
+   "symbol": "boot_0800a400",
+   "size": 12,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800a3d0.c"
+   }
+  },
+  {
+   "address": "0x0800a40c",
+   "symbol": "boot_0800a40c",
+   "size": 112,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope busy-wait 0x0800b5e8, stubbed symmetrically). Stays asm.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800ac70",
+   "symbol": "boot_0800ac70",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 105 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800ac70.c"
+   }
+  },
+  {
+   "address": "0x0800ac72",
+   "symbol": "boot_0800ac72",
+   "size": 134,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x0800ac70 (Task HO): the unit proof covers this row's blocks (unit span proof: 105 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 10/10; frame-private stack bytes differed in 105 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800ac70.c"
+   }
+  },
+  {
+   "address": "0x0800b16c",
+   "symbol": "boot_0800b16c",
+   "size": 64,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE after the HO split: seeded inputs hang in the entry assert (word[obj] == ~word[obj+0x14] magic pair unsatisfied, 0 comparable); the directed valid-object family completes and agrees on 2 comparable cases but covers only the entry blocks of the 64-byte piece. Full adjudication needs a per-piece directed family over the callee-steering space; deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800b1ac",
+   "symbol": "boot_0800b1ac",
+   "size": 428,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 428-byte body). Deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800b358",
+   "symbol": "boot_0800b358",
+   "size": 656,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 656-byte VFP body). Deferred.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800b684",
+   "symbol": "boot_0800b684",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b684.c"
+   }
+  },
+  {
+   "address": "0x0800b686",
+   "symbol": "boot_0800b686",
+   "size": 54,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b684.c"
+   }
+  },
+  {
+   "address": "0x0800b6bc",
+   "symbol": "boot_0800b6bc",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 25/25; frame-private stack bytes differed in 109 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b6bc.c"
+   }
+  },
+  {
+   "address": "0x0800b6be",
+   "symbol": "boot_0800b6be",
+   "size": 250,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x0800b6bc (Task HO): the unit proof covers this row's blocks (unit span proof: 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 25/25; frame-private stack bytes differed in 109 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b6bc.c"
+   }
+  },
+  {
+   "address": "0x0800b84c",
+   "symbol": "boot_0800b84c",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b84c.c"
+   }
+  },
+  {
+   "address": "0x0800b84e",
+   "symbol": "boot_0800b84e",
+   "size": 114,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x0800b84c (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b84c.c"
+   }
+  },
+  {
+   "address": "0x0800b8c0",
+   "symbol": "boot_0800b8c0",
+   "size": 20,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): differential agrees on 105 cases but block coverage is 12/17 \u2014 uncovered: ['0x800b866', '0x800b86e', '0x800b87a', '0x800b87e', '0x800b8ae'] Coverage is over the union body: this entry's own differential agrees on all 105 cases; the blocks outside its reachable set from this entry (0x800b866, 0x800b86e, 0x800b87a, 0x800b87e, 0x800b8ae) are proven unreachable from it (it enters the shared body only by the tail branch at 0x0800b8ca with r0 == 0x36 fixed, so the r0 > 0xd0 arms cannot be taken) and are covered by the head entry 0x0800b84c's proof (15/15 blocks).",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b84c.c"
+   }
+  },
+  {
+   "address": "0x0800b8d4",
+   "symbol": "boot_0800b8d4",
+   "size": 60,
+   "leaf": false,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 \u2014 the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
+    "candidate": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0800b910",
+   "symbol": "boot_0800b910",
+   "size": 316,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 117 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 6 plan(s)); full block coverage 40/40; frame-private stack bytes differed in 117 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800b910.c"
+   }
+  },
+  {
+   "address": "0x0800ba4c",
+   "symbol": "boot_0800ba4c",
+   "size": 2,
+   "leaf": true,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "semantic PASS (gcc13@-Os, call-stubbing runner): 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model)",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800ba4c.c"
+   }
+  },
+  {
+   "address": "0x0800ba4e",
+   "symbol": "boot_0800ba4e",
+   "size": 102,
+   "leaf": false,
+   "tier": "C-semantic",
+   "semantic": {
+    "verdict": "PASS",
+    "detail": "member of the shared-body unit proven at head 0x0800ba4c (Task HO): the unit proof covers this row's blocks (unit span proof: 106 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 106 case(s) (not gated, band model))",
+    "candidate": "gcc13@-Os",
+    "source": "src/boot/boot_0800ba4c.c"
+   }
+  },
+  {
+   "address": "0x0800c140",
+   "symbol": "boot_0800c140",
+   "size": 16,
+   "leaf": true,
+   "tier": "asm",
+   "semantic": {
+    "verdict": "STAY",
+    "detail": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner \u2014 the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
+    "candidate": "gcc13@-Os"
+   }
+  }
+ ]
+}

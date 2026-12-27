@@ -120,6 +120,19 @@ boot_0800b16c:
     .byte 0x00, 0x20  /* 0x0800b1a6: movs r0, #0 */
     .byte 0x38, 0xbd  /* 0x0800b1a8: pop {r3, r4, r5, pc} */
     .byte 0x00, 0x00  /* 0x0800b1aa: movs r0, r0 */
+    .size boot_0800b16c, . - boot_0800b16c
+
+/*
+ * boot_0800b1ac — flash 0x0800b1ac (phys 0x0b1ac), 428 bytes.
+ * Split from the former boot_0800b16c census extent in
+ * Task HO (CN's recorded split spec, dossier 9.4); bytes
+ * unchanged, denominator 150 -> 153.
+ * Tier asm-bytes (see file header).
+ */
+    .section .text.func_0800b1ac, "ax", %progbits
+    .global boot_0800b1ac
+    .type boot_0800b1ac, %function
+boot_0800b1ac:
     .byte 0x2d, 0xe9, 0xf8, 0x4f  /* 0x0800b1ac: push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} */
     .byte 0x02, 0x68  /* 0x0800b1b0: ldr r2, [r0] */
     .byte 0x8a, 0x46  /* 0x0800b1b2: mov sl, r1 */
@@ -274,6 +287,19 @@ boot_0800b16c:
     .word 0x04015000  /* literal pool */
     .word 0xa0070800  /* literal pool */
     .word 0x04015694  /* literal pool */
+    .size boot_0800b1ac, . - boot_0800b1ac
+
+/*
+ * boot_0800b358 — flash 0x0800b358 (phys 0x0b358), 656 bytes.
+ * Split from the former boot_0800b16c census extent in
+ * Task HO (CN's recorded split spec, dossier 9.4); bytes
+ * unchanged, denominator 150 -> 153.
+ * Tier asm-bytes (see file header).
+ */
+    .section .text.func_0800b358, "ax", %progbits
+    .global boot_0800b358
+    .type boot_0800b358, %function
+boot_0800b358:
     .byte 0x2d, 0xe9, 0xf0, 0x4f  /* 0x0800b358: push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr} */
     .byte 0x2d, 0xed, 0x02, 0x8b  /* 0x0800b35c: vpush {d8} */
     .byte 0x87, 0xb0  /* 0x0800b360: sub sp, #0x1c */
@@ -511,7 +537,7 @@ boot_0800b16c:
     .word 0xa0070000  /* literal pool */
     .word 0x040094ef  /* literal pool */
     .word 0x04015000  /* literal pool */
-    .size boot_0800b16c, . - boot_0800b16c
+    .size boot_0800b358, . - boot_0800b358
 
 /*
  * boot_0800b5e8 — flash 0x0800b5e8 (phys 0x0b5e8), 76 bytes, leaf.

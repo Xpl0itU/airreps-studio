@@ -586,6 +586,19 @@ boot_080065f4:
     .byte 0x40, 0xf0, 0xfe, 0x40  /* 0x08006688: orr r0, r0, #0x7f000000 */
     .byte 0x40, 0xf4, 0x00, 0x00  /* 0x0800668c: orr r0, r0, #0x800000 */
     .byte 0x70, 0x47  /* 0x08006690: bx lr */
+    .size boot_080065f4, . - boot_080065f4
+
+/*
+ * boot_08006692 — flash 0x08006692 (phys 0x06692), 418 bytes.
+ * Split from the former boot_080065f4 census extent in
+ * Task HO (CN's recorded split spec, dossier 9.4); bytes
+ * unchanged, denominator 150 -> 153.
+ * Tier asm-bytes (see file header).
+ */
+    .section .text.func_08006692, "ax", %progbits
+    .global boot_08006692
+    .type boot_08006692, %function
+boot_08006692:
     .byte 0x00, 0xbf  /* 0x08006692: nop  */
     .byte 0x80, 0xf0, 0x00, 0x40  /* 0x08006694: eor r0, r0, #0x80000000 */
     .byte 0x02, 0xe0  /* 0x08006698: b #0x80066a0 */
@@ -700,6 +713,20 @@ boot_080065f4:
     .byte 0x43, 0xf0, 0xfe, 0x40  /* 0x080067d6: orr r0, r3, #0x7f000000 */
     .byte 0x40, 0xf4, 0x00, 0x00  /* 0x080067da: orr r0, r0, #0x800000 */
     .byte 0x70, 0x47  /* 0x080067de: bx lr */
+    .size boot_08006692, . - boot_08006692
+
+/*
+ * boot_080067e0 — flash 0x080067e0 (phys 0x067e0), 84 bytes.
+ * Split from the former boot_08006692 census piece in Task HO
+ * at the routine boundary (conversion stubs whose bodies sit
+ * in the promoted boot_08006834 extent); bytes unchanged,
+ * denominator 153 -> 154.
+ * Tier asm-bytes (see file header).
+ */
+    .section .text.func_080067e0, "ax", %progbits
+    .global boot_080067e0
+    .type boot_080067e0, %function
+boot_080067e0:
     .byte 0x7f, 0xea, 0x22, 0x62  /* 0x080067e0: mvns.w r2, r2, asr #24 */
     .byte 0x16, 0xbf  /* 0x080067e4: itet ne */
     .byte 0x08, 0x46  /* 0x080067e6: mov r0, r1 */
@@ -730,7 +757,7 @@ boot_080065f4:
     .byte 0x4f, 0xf0, 0x00, 0x03  /* 0x0800682c: mov.w r3, #0 */
     .byte 0x0a, 0xe0  /* 0x08006830: b #0x8006848 */
     .byte 0x00, 0xbf  /* 0x08006832: nop  */
-    .size boot_080065f4, . - boot_080065f4
+    .size boot_080067e0, . - boot_080067e0
 
 /*
  * boot_08006834 — flash 0x08006834 (phys 0x06834), 124 bytes, leaf.

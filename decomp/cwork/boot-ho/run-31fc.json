@@ -1,0 +1,62 @@
+{
+ "E-31fc-second": {
+  "span": [
+   "0x80031fc",
+   "0x8003230"
+  ],
+  "entries": [
+   {
+    "entry": "0x8003216",
+    "verdict": "PASS",
+    "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "coverage": {
+     "blocks_total": 1,
+     "blocks_covered": 1,
+     "hit_addrs": [
+      134230550,
+      134230552,
+      134230554,
+      134230558,
+      134230560,
+      134230564,
+      134230566
+     ],
+     "cfg_complete": true,
+     "uncovered": [],
+     "steered_plans": [],
+     "frame_caveat_delta": null
+    },
+    "candidate": "gcc13@-Os",
+    "meta": {
+     "entry": "0x8003216",
+     "span": [
+      "0x80031fc",
+      "0x8003230"
+     ],
+     "descent": [
+      "0x8003216",
+      "0x8003228"
+     ],
+     "blocks": 1,
+     "insns": 7,
+     "ext_calls": [],
+     "returns_value": true,
+     "exit_r1_writes": [
+      "0x800321e:add",
+      "0x8003220:str.w"
+     ],
+     "source": "decomp/cwork/boot-ho/cand/boot_08003216.c"
+    }
+   }
+  ],
+  "hit_union": [
+   134230550,
+   134230552,
+   134230554,
+   134230558,
+   134230560,
+   134230564,
+   134230566
+  ]
+ }
+}

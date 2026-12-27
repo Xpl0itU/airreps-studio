@@ -1170,3 +1170,36 @@ asm-bytes.** Gates after integration:
 grep is clean; the emulator bootregion tests pass 3/3.
 Full records: `decomp/cwork/results-bootregion-hn.json`,
 write-up `decomp/cwork/RESULTS-HN.md`.
+
+### 9.6 C promotion, tranche 5 — the fragment families and extent splits (Task HO, 2026-12-27)
+
+The 82 asm rows left by HN are adjudicated under one
+shared-body rule: a fragment family sharing one body is
+converted as ONE unit at the whole parent extent, every
+recorded entry point proven as an entry (the probe gained
+a per-entry form), coverage accounted over the union body,
+landings per entry. 56 families cover the 74 in-scope rows
+(the grouping derivation is in RESULTS-HO). **44 rows
+promote**: 13 unit families (incl. the soft-float cluster's
+six entries into the 0x08005E64 body, landed on union
+coverage with the head's CN proof), 15 singles, both
+recorded splits (0x080065F4 proper promotes; the
+0x0800B16C pieces stay magic-gated), the 0x08006692 piece
+split further at 0x080067E0 (both rows promote), and
+0x080031FC's second routine (entry 0x08003216) is proven
+and appended to its source, closing HN's open question.
+Tooling: ~90 directed cases; `cfg_blocks` treats
+`ldr pc, [sp, ...]` as a return (six wrapper rows were
+unprovable before it; HN regression pair re-verified);
+`gen_band` gains umlal/smlal/umaal. The 34 stays are
+classed in RESULTS-HO (divergences 4, data extents 5,
+parser-entangled 2, startup 2, harness-limit 3,
+coverage-partial 10, magic-gated split pieces 3,
+non-completion 4, blocked 1).
+
+**Running total: 9 C-byte + 103 C-semantic of 154; 42
+remain asm-bytes** (denominator 150 → 154 by the splits).
+Gates after integration: `bootregion_build.py --verify`
+**PASS**; emulator bootregion tests 3/3. Full records:
+`decomp/cwork/results-bootregion-ho.json`, write-up
+`decomp/cwork/RESULTS-HO.md`.

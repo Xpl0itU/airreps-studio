@@ -1639,6 +1639,43 @@ for _e in (0x080060DC, 0x080060E6, 0x08006106, 0x08006152):
         for b in (0x00000000, 0x3F800000, 0x7F800000, 0x7FC00000, a)]
 # 64-bit integer -> double entries: r0:r1 is the integer.
 
+
+# Task HO directed cases, round 4 (split pieces).
+# 0x0800b16c pieces: the object at r0 must satisfy the magic
+# pair word[obj] == ~word[obj+0x14] or the original hangs in
+# its assert loop; piece 1 also dereferences word[obj+0xb0].
+for _e in (0x0800B16C, 0x0800B1AC, 0x0800B358):
+    DIRECTED_CASES[_e] = [
+        {"label": "directed: valid magic object", "regs": [_S + 0x100],
+         "pokes": [(_S + 0x100, 4, 0x12345678),
+                   (_S + 0x114, 4, 0xEDCBA987),
+                   (_S + 0x1B0, 4, _S + 0x400)]},
+        {"label": "directed: valid magic object zero", "regs": [_S + 0x100],
+         "pokes": [(_S + 0x100, 4, 0), (_S + 0x114, 4, 0xFFFFFFFF),
+                   (_S + 0x1B0, 4, _S + 0x400)]},
+    ]
+# 0x08006692 piece entries (__addsf3 family): float specials.
+for _e in (0x08006694, 0x0800669C, 0x080066A0):
+    DIRECTED_CASES[_e] = [
+        {"label": f"directed: sf {a:#010x} {b:#010x}", "regs": [a, b]}
+        for a in _SF_SPECIALS
+        for b in (0x00000000, 0x3F800000, 0x7F800000, 0x7FC00000, a)]
+# extreme exponent disparity for the addsf3 normalisation loop
+for _e in (0x08006694, 0x0800669C):
+    DIRECTED_CASES[_e] += [
+        {"label": f"directed: sf wide {a:#010x} {b:#010x}", "regs": [a, b]}
+        for a, b in ((0x7F7FFFFF, 0x00000001), (0x00000001, 0x7F7FFFFF),
+                     (0x7F7FFFFF, 0x00800000), (0xFF7FFFFF, 0x00000001),
+                     (0x7F7FFFFF, 0x007FFFFF), (0x00800000, 0x7F7FFFFF),
+                     (0xBFC00000, 0x3FA00000), (0x3FC00000, 0xBFA00000),
+                     (0x3FC00000, 0x3FA00000), (0xBFC00000, 0xBFA00000),
+                     (0xFF7FFFFF, 0x7F000000), (0x7F7FFFFF, 0xFF000000),
+                     (0x7F7FFFFF, 0x7F000000),
+                     (0xFF7FFFFF, 0x7F7FFFFF), (0x7F7FFFFF, 0xFF7FFFFF),
+                     (0x7F7FFFFE, 0x7F7FFFFF), (0xFF7FFFFE, 0x7F7FFFFF),
+                     (0x7F7FFFFF, 0xFF7FFFFE), (0x7EFFFFFE, 0x7EFFFFFF),
+                     (0xFEFFFFFE, 0x7EFFFFFF), (0x7EFFFFFF, 0xFEFFFFFE))]
+
 # Task HO directed cases, round 3 (singles coverage arms).
 # 0x0800406c: byte[0x0401519e] == 1 arm.
 DIRECTED_CASES[0x0800406C] = [
