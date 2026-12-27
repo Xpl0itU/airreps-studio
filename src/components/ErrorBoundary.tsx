@@ -20,6 +20,8 @@ interface Props {
   updating?: boolean;
   /** What is inside is a dialog: the message comes in one too, and only while it is open. */
   dialog?: { open: boolean; onClose: () => void };
+  /** Shown above the message: what still helps without the part that is missing. */
+  instead?: ReactNode;
   /** What is inside is all of Studio: there is no other section to go to, and no page around it. */
   wholePage?: boolean;
 }
@@ -54,7 +56,7 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
-    const { disconnect, updating = false, dialog, wholePage = false } = this.props;
+    const { disconnect, updating = false, dialog, instead, wholePage = false } = this.props;
     const missing = error instanceof ViewLoadError;
     const title = <CrashTitle missing={missing} wholePage={wholePage} />;
     const message = (
@@ -86,7 +88,15 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
         </div>
       </section>
     );
-    return wholePage ? <main className="mx-auto max-w-[680px] px-4 pt-[14vh] pb-10">{card}</main> : card;
+    if (wholePage) return <main className="mx-auto max-w-[680px] px-4 pt-[14vh] pb-10">{card}</main>;
+    return instead ? (
+      <>
+        {instead}
+        <div className="mt-3">{card}</div>
+      </>
+    ) : (
+      card
+    );
   }
 }
 

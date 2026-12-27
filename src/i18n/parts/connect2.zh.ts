@@ -127,7 +127,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.iosNoServiceSummary":
     "Bluefy 连上了一个设备，但没有找到 Studio 需要的连接。你选的可能是列表中的其他设备。选对了耳机时也会出现这种情况，有一位用户试了几次后就连上了。",
   "connect2.iosSilentSummary":
-    "连接已打开，但耳机没有任何回应。到目前为止，在 iPhone 上出现这种情况的都是洛达 HR 耳机。",
+    "连接已打开，但耳机没有给出 Studio 能识别的回应。到目前为止，在 iPhone 上出现这种情况的都是洛达 HR 耳机。",
   "connect2.iosReload": "重新加载本页，然后再试一次。",
   "connect2.iosAllowBluefy":
     "确认蓝牙已开启。然后在 iPhone 或 iPad 上打开“设置 → App → Bluefy”，并允许使用蓝牙。在 iOS 18 之前的系统中，Bluefy 直接列在“设置”里。",

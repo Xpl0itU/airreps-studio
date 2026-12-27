@@ -226,7 +226,7 @@ export function ConnectHelper({
             </>
           }
         >
-          {other ? <OtherDevice /> : <p>{t(step)}</p>}
+          {other ? <OtherDevice why={step === "guide.iosHrComputer" ? t(step) : undefined} /> : <p>{t(step)}</p>}
         </Frame>
       );
     }

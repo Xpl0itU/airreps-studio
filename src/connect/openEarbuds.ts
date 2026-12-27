@@ -9,7 +9,7 @@ import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrac
 import { HrClient } from "../lib/hr";
 import { HuilianClient } from "../lib/huilian";
 import { PeqController, detectPeqChipFamily } from "../lib/peq";
-import { RACE_CMD, RaceClient, buildRaceFrame, type ByteTransport } from "../lib/race";
+import { RACE_CMD, RACE_TYPE_REQUEST, RaceClient, buildRaceFrame, type ByteTransport } from "../lib/race";
 import {
   WebBluetoothRaceTransport,
   WebSerialTransport,
@@ -275,8 +275,9 @@ async function askIphoneLink(
   } catch (e) {
     if (transport.connected) {
       const answer = await new RaceClient(transport)
-        .request(buildRaceFrame(RACE_CMD.GET_AUDIO_CHANNEL), (f) => f.cmd === RACE_CMD.GET_AUDIO_CHANNEL, 1000)
+        .request(buildRaceFrame(RACE_CMD.GET_AUDIO_CHANNEL), (f) => f.cmd === RACE_CMD.GET_AUDIO_CHANNEL && f.type !== RACE_TYPE_REQUEST, 1000)
         .catch(() => null);
+      if (!transport.connected) throw linkDropped([messageOf(e)]);
       onNote("connect.ble", answer ? "The Airoha entry answers a standard question." : "The Airoha entry stays silent.");
     }
     throw e;

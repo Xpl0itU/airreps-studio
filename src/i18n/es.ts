@@ -2984,7 +2984,7 @@ export const ES: Dictionary = {
   "connect2.iosNoServiceSummary":
     "Bluefy llegó a un dispositivo, pero no encontró la conexión que Studio necesita. Puede que sea otro dispositivo de la lista. También pasa con los auriculares correctos, y a una persona le funcionó tras varios intentos.",
   "connect2.iosSilentSummary":
-    "La conexión se abrió, pero los auriculares no respondieron. Hasta ahora eso ha pasado con auriculares HR en un iPhone.",
+    "La conexión se abrió, pero los auriculares no respondieron de una forma que Studio conozca. Hasta ahora eso ha pasado con auriculares HR en un iPhone.",
   "connect2.iosReload": "Recarga esta página e inténtalo una vez más.",
   "connect2.iosAllowBluefy":
     "Comprueba que el Bluetooth esté activado. Luego abre en tu iPhone o iPad Ajustes (o Configuración) → Apps → Bluefy y permite que use el Bluetooth. Antes de iOS 18, Bluefy está directamente en Ajustes.",

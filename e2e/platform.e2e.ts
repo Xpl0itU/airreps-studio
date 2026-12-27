@@ -394,7 +394,8 @@ describe.concurrent("the help after a failed connection", { timeout: 3 * PATIENC
     await page.goto(server.base);
     await connectButton(page).click();
     await page.getByRole("heading", { name: "This part of Studio could not be loaded" }).waitFor();
-    // The way in stays.
+    // The steps are there as plain text, and the way in stays.
+    await page.getByText("What to try", { exact: true }).waitFor();
     expect(await page.locator("[data-connect]").isEnabled()).toBe(true);
     server.fault = () => undefined;
     await page.getByRole("button", { name: "Try again" }).click();

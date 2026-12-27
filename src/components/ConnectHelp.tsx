@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import { TriangleAlert } from "lucide-react";
 import { bringIntoView } from "../connect/bringIntoView";
-import { BridgeUpdateSteps, CopyableValue } from "../connect/BridgeSteps";
+import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "../connect/BridgeSteps";
 import { GuidanceSteps } from "../connect/GuidanceSteps";
 import { useGuidance } from "../connect/useGuidance";
 import { afterArrival } from "../help/page";
@@ -15,16 +15,19 @@ import { useSession, type ConnectFailure } from "../session";
 const ConnectFailureView = lazyView(() => import("../connect/FailureHelp").then((m) => m.ConnectFailureView));
 
 /**
- * The same help as plain text. Only when an attempt fails in the first seconds or the network is
- * slow: the step-by-step help is fetched as soon as the page is idle.
+ * The same help as plain text. Only when an attempt fails in the first seconds, or the step-by-step
+ * help, which is fetched as soon as the page is idle, doesn't arrive.
  */
 function PlainHelp({ failure }: { failure: ConnectFailure }) {
   const { t } = useI18n();
   const guidance = useGuidance(failure);
+  const { bridgeDetected } = useSession();
   return (
     <div className="notice notice-info mt-4 flex-col !gap-0 text-start" role="status">
       <div className="font-medium">{t(guidance.title)}</div>
       <p className="mt-0.5 text-[13px]">{t(guidance.summary)}</p>
+      {guidance.bridge === "setup" && <BridgeSetupSteps />}
+      {guidance.bridge === "update" && bridgeDetected && <BridgeUpdateSteps version={bridgeDetected.version} />}
       <GuidanceSteps heading="guide.whatToTry" steps={guidance.steps} ordered />
     </div>
   );
@@ -48,15 +51,17 @@ export function ConnectFailureNotice({ duringUpdate }: { duringUpdate?: boolean 
     // Opening the start page scrolls to its top, so a failure on another page has to wait for that.
     return afterArrival(() => bringIntoView(anchor.current));
   }, [connectFailure]);
-  return connectFailure ? (
+  if (!connectFailure) return null;
+  const plain = <PlainHelp failure={connectFailure} />;
+  return (
     <div ref={anchor} tabIndex={-1} className="scroll-mt-5 scroll-mb-6 outline-none">
-      <SafeArea>
-        <Suspense fallback={<PlainHelp failure={connectFailure} />}>
+      <SafeArea instead={plain}>
+        <Suspense fallback={plain}>
           <ConnectFailureView connectFailure={connectFailure} duringUpdate={duringUpdate} />
         </Suspense>
       </SafeArea>
     </div>
-  ) : null;
+  );
 }
 
 /**
