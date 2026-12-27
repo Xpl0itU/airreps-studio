@@ -14,7 +14,7 @@ import { useSession } from "../session";
 import { useTechNames } from "../techNames";
 import type { ChimePlayer } from "../useChimePlayer";
 import { copyText } from "../util";
-import { Benefits } from "./Benefits";
+import { BuildBenefits } from "./BuildBenefits";
 import { ChimeAudition } from "./ChimeAudition";
 
 /**
@@ -102,7 +102,7 @@ export function BuildDetails({
   const { notes, features, releaseNotes } = notesOf(build);
   return (
     <div className="grid gap-3.5 text-[13px] leading-relaxed text-ink-2">
-      {chimes && build.benefits && <Benefits benefits={build.benefits} />}
+      {chimes && build.benefits && <BuildBenefits benefits={build.benefits} />}
       {chimes && build.chimePreviews && build.chimePreviews.length > 0 && (
         <ChimeAudition previews={build.chimePreviews} player={chimes} />
       )}

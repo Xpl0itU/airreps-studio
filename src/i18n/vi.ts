@@ -79,7 +79,7 @@ export const VI: Dictionary = {
   "connect.browseFirmware": "Xem firmware",
   "connect.readyInBrowser": "Dùng được ngay trong trình duyệt này. Không cần cài gì thêm.",
   "connect.readyInBleBrowser":
-    "Tai nghe TigerBuilder kết nối được tại đây. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Tai nghe TigerBuilder kết nối được tại đây. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
   "connect.unsupportedBrowser":
     "Để kết nối, hãy mở Studio bằng Chrome hoặc Edge trên máy tính hoặc điện thoại Android. “Âm thanh” và “Firmware” mở được trong mọi trình duyệt.",
   "connect.iosBluefyTitle": "Không có máy tính? Thử Bluefy trên iPhone hoặc iPad",
@@ -222,7 +222,7 @@ export const VI: Dictionary = {
   "guide.bleStepPairingMode":
     "Không có ở đó? Đặt cả hai tai nghe vào hộp sạc, để nắp mở rồi mở lại danh sách. Vẫn không thấy? Ngắt kết nối tai nghe trong cài đặt Bluetooth của thiết bị này rồi thử thêm một lần nữa.",
   "guide.bleStepChipsets":
-    "Bluetooth LE dùng được với tai nghe TigerBuilder. Tai nghe Huilian chưa được thử theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Bluetooth LE dùng được với tai nghe TigerBuilder. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "guide.serialAlt":
     "“Kết nối tai nghe” nhanh hơn và ổn định hơn khi tai nghe đã ghép đôi với máy tính này.",
   "guide.androidPerms":
@@ -257,7 +257,7 @@ export const VI: Dictionary = {
     "Danh sách vừa rồi chỉ hiện những thiết bị có vẻ là tai nghe. Nếu không có tai nghe của bạn trong đó, hãy mở danh sách đầy đủ và chọn dòng không phải là loa, điện thoại hay AirPods chính hãng.",
   "connect.iosGetBluefy": "Tải Bluefy miễn phí",
   "connect.iosBluefyBody":
-    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Tai nghe Huilian chưa được thử trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
+    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Đến nay đã có một cặp tai nghe Huilian kết nối được trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
   "connect.iosTileBudsTitle": "Tai nghe trong hộp sạc",
   "connect.iosTileBudsBody": "Đặt cả hai vào, để nắp mở",
   "connect.iosTileGenuineTitle": "Cất AirPods chính hãng",
@@ -423,7 +423,7 @@ export const VI: Dictionary = {
   "controls.htHeadTracked": "Theo chuyển động đầu",
   "controls.htFixed": "Cố định",
   "controls.htBothBudsHint":
-    "Đây là hiệu ứng của chính tai nghe. iPhone tự tạo Âm thanh không gian: hãy chọn trên iPhone, Studio không thấy được lựa chọn đó. Để đổi ở đây, hãy đeo cả hai tai nghe.",
+    "Đây là hiệu ứng đơn giản của tai nghe, không phải Âm thanh không gian của Apple. “Theo chuyển động đầu” làm một bên to hơn khi bạn quay đầu, và chỉ khi không có thiết bị Apple nào đang kết nối. “Cố định” chỉ làm đổi âm sắc. iPhone tự tạo Âm thanh không gian: hãy chọn trên iPhone. Để đổi ở đây, hãy đeo cả hai tai nghe.",
   "controls.htNotSwitched": "Âm thanh không gian không chuyển sang “{label}”",
   "controls.htNotSwitchedBody": "Cài đặt vẫn là “{kept}”. Đeo cả hai tai nghe rồi thử lại.",
   "controls.headGestures": "Trả lời cuộc gọi bằng cử chỉ đầu",
@@ -670,8 +670,10 @@ export const VI: Dictionary = {
     "Mọi thứ mà phiên bản ULTRA này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
+  "identity.check.okSteps":
+    "iPhone vẫn hiện “Không xác định”, hoặc báo đây không phải AirPods của bạn? Có thể iPhone vẫn đang dùng lần ghép đôi cũ. Chọn “Quên thiết bị này” trên iPhone, đặt cả hai tai nghe vào hộp sạc trong 10 giây rồi ghép đôi lại. Mẫu tai nghe và số sê-ri có thể mất khoảng 20 phút và thêm một lần kết nối mới hiện.",
   "identity.check.okStill":
-    "iPhone vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
+    "Sau đó vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
   "identity.check.okOneTitle": "Tai nghe đang kết nối không có vấn đề gì",
   "identity.check.okOneBody":
     "Cả tám mục đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
@@ -902,9 +904,11 @@ export const VI: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Thử nghiệm: đến nay mới chỉ có hai chiếc tai nghe chụp tai thực tế chạy phiên bản này. Cả hai chiếc đều ghép đôi lại được với iOS 27, nhưng không chiếc nào tự động chuyển đổi giữa iPhone và máy Mac. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
   "firmware.advisoryTesterRough":
-    "Thử nghiệm: đến nay mới chỉ có ba cặp tai nghe thực tế, của hai người dùng, chạy phiên bản này. Cả hai người đều gặp vấn đề ngay sau khi cập nhật. Âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn hoặc Studio không kết nối được. Đặt lại tai nghe đã giải quyết được vấn đề.",
+    "Thử nghiệm: đến nay mới chỉ có bốn cặp tai nghe thực tế, của ba người dùng, chạy phiên bản này. Với một người, mọi thứ hoạt động ngay. Hai người còn lại gặp vấn đề ngay sau khi cập nhật: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn hoặc Studio không kết nối được. Đặt lại tai nghe đã giải quyết được vấn đề.",
   "firmware.advisoryAppleTv":
     "Với Apple TV, âm lượng có thể ở mức tối đa trong chốc lát khi bắt đầu phát. Hãy bắt đầu phát trước rồi mới đeo tai nghe.",
+  "firmware.advisoryErasesChimes":
+    "Cài bản này sẽ xóa âm báo. Studio hướng dẫn bạn từng bước và khôi phục âm báo ở bước cuối.",
   "firmware.advisoryBeforeFlash": "Những điều nên biết trước khi cài",
   "firmware.auditionChimes": "Nghe thử âm báo",
   "firmware.useDemoPkg": "Dùng tệp demo",
@@ -932,7 +936,7 @@ export const VI: Dictionary = {
     "Tai nghe chụp tai của bạn đang chạy {from}. Sau khi cập nhật, tai nghe sẽ hiện {to} và dùng bản hiệu chỉnh khử tiếng ồn mặc định của phiên bản đó. Không có tệp nào của nhà sản xuất để quay lại {from}. Vì vậy, trước tiên hãy sao lưu bản hiệu chỉnh của riêng bạn.",
   "firmware.testerVersionChangeLink": "Cách sao lưu",
   "firmware.testerAckRough":
-    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có ba cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
+    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có bốn cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
   "firmware.testerSendResult": "Gửi kết quả",
   "appleModeHint.title": "iPhone của bạn có thể đang ẩn một số tính năng",
   "appleModeHint.body":
@@ -1014,7 +1018,7 @@ export const VI: Dictionary = {
   "firmware.maxCandidateTitle": "{project} {version} có bản sửa lỗi ghép đôi với iOS 27",
   "firmware.maxCandidateBadge": "Kiểm tra trước khi cài",
   "firmware.maxCandidateIntro":
-    "Đây là {version} của nhà sản xuất với một thay đổi nhỏ để sửa lỗi ghép đôi với iOS 27. Nhà sản xuất cũng dùng thay đổi này trong một phiên bản mới hơn. Bản sửa lỗi này đã được xác nhận trên 5 chiếc tai nghe chụp tai H23 thực tế. Sau khi cập nhật, chọn “Quên thiết bị này” trên iPhone và máy Mac. Sau đó ghép đôi với iPhone trước, với máy Mac sau, để có thể chuyển đổi giữa hai thiết bị. Nếu máy Mac không tìm thấy tai nghe, hãy tắt Bluetooth trên iPhone một lúc. Không phải chiếc tai nghe nào cũng có lại popup trên iPhone. Tai nghe của bạn đang chạy {current}. Studio kiểm tra bố cục bộ nhớ của tai nghe trước khi cài bất cứ thứ gì.",
+    "Đây là {version} của nhà sản xuất với một thay đổi nhỏ để sửa lỗi ghép đôi với iOS 27. Nhà sản xuất cũng dùng thay đổi này trong một phiên bản mới hơn. Bản sửa lỗi này đã được xác nhận trên 6 chiếc tai nghe chụp tai H23 thực tế. Sau khi cập nhật, chọn “Quên thiết bị này” trên iPhone và máy Mac. Sau đó ghép đôi với iPhone trước, với máy Mac sau, để có thể chuyển đổi giữa hai thiết bị. Nếu máy Mac không tìm thấy tai nghe, hãy tắt Bluetooth trên iPhone một lúc. Không phải chiếc tai nghe nào cũng có lại popup trên iPhone. Tai nghe của bạn đang chạy {current}. Studio kiểm tra bố cục bộ nhớ của tai nghe trước khi cài bất cứ thứ gì.",
   "firmware.maxCandidateStep3": "3. Tải về bản sửa lỗi cho iOS 27",
   "firmware.maxCandidateOptIn":
     "Tai nghe chụp tai của tôi đang chạy {current}. Tôi hiểu rằng bản cập nhật sẽ đưa các cài đặt trở về mặc định, sau đó tôi phải quên tai nghe trên iPhone và máy Mac rồi ghép đôi lại, và không thể cứu được AirPods Max nếu cập nhật thất bại.",
@@ -1643,6 +1647,8 @@ export const VI: Dictionary = {
   "sound.reduceBoost": "Giảm mức tăng",
   "sound.hearingLowered": "“Chỉnh theo thính lực của tôi” cũng đã được giảm",
   "sound.hearingLoweredBody": "Hiện ở mức {percent}%. Bạn có thể thay đổi ở đó.",
+  "sound.inexactFixed":
+    "Các dải tần của tai nghe này có tần số cố định, nên đường cong có thể lệch tối đa {db} dB ở vài chỗ.",
   "sound.inexact":
     "Tai nghe này nhận mười bộ lọc, nên đường EQ này có thể lệch tới {db} dB ở một số chỗ.",
   "sound.keepOwn": "Dựa trên chất âm gốc",
@@ -1960,16 +1966,14 @@ export const VI: Dictionary = {
   "sounds.check.damaged": "Một số âm báo bị hỏng",
   "sounds.check.damagedBody":
     "Danh sách âm báo vẫn còn, nhưng không phải âm báo nào cũng được lưu đúng. Có thể có âm báo bị thiếu hoặc nghe không đúng.",
-  "sounds.check.other": "Đây không phải là âm báo gốc",
+  "sounds.check.other": "Đây là một bộ âm báo khác",
   "sounds.check.otherOne": "Một bên tai nghe có âm báo khác",
   "sounds.check.otherBody":
     "Tai nghe có âm báo, nhưng không phải những âm báo Studio biết. Điều đó chưa hẳn là lỗi. Nếu bạn nghe thấy âm báo thì không cần làm gì. Nếu không nghe thấy, hãy gửi kết quả cho chúng tôi.",
   "sounds.check.unsure": "Studio không xác định được",
   "sounds.check.outlook": "Có thể khôi phục âm báo không?",
   "sounds.check.outlookBody":
-    "Nhiều khả năng Studio khôi phục được âm báo. Cách này chưa được thử trên tai nghe thực tế nên Studio chưa cung cấp ở đây.",
-  "sounds.check.outlookSend":
-    "Hãy gửi kết quả cho chúng tôi. Khi bạn có thể thử, Studio sẽ cho biết trong “{reports}”. Nếu bạn thêm tên GitHub, chúng tôi cũng có thể nhắn cho bạn ở đó. Báo cáo được xóa sau {days} ngày. Nếu đến lúc đó vẫn chưa có tin gì, hãy kiểm tra lại và gửi kết quả mới.",
+    "Studio có âm báo gốc và có thể ghi lại vào cả hai tai nghe. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, ngay sau một bản cập nhật. Tính năng này vẫn là thử nghiệm.",
   "sounds.check.why.model":
     "Mục kiểm tra này chỉ dành cho một mẫu nhất định, mà tai nghe này không cho biết là mẫu đó. Vì vậy, Studio không so sánh âm báo.",
   "sounds.check.why.layout":
@@ -2049,6 +2053,253 @@ export const VI: Dictionary = {
     "Tai nghe này đã có âm báo, nhưng không phải những âm báo Studio biết. Studio để nguyên các âm báo đó. Chưa ghi gì vào tai nghe.",
   "sounds.refuse.sides":
     "Cả hai tai nghe đều cho biết là “trái”, hoặc cả hai đều cho biết là “phải”, nên Studio không phân biệt được hai bên. Chưa ghi gì vào tai nghe.",
+  "s52.title": "iOS 27 và âm báo",
+  "s52.intro":
+    "Dành cho AirPods Pro 2 V5.2 TB có firmware 130.6.52 (S52). Nếu iPhone chạy iOS 27 từ chối tai nghe này, trang này cài một bản thử nghiệm để khắc phục, rồi khôi phục âm báo. Nếu chỉ mất âm báo, trang chỉ khôi phục âm báo. Không có gì thay đổi trước khi bạn đồng ý.",
+  "s52.state.done": "Đã xong",
+  "s52.state.now": "Bây giờ",
+  "s52.state.later": "Sau",
+  "s52.steps.check": "Kiểm tra tai nghe",
+  "s52.steps.save": "Lưu một bản sao",
+  "s52.steps.agree": "Đọc và quyết định",
+  "s52.steps.install": "Cài bản thử nghiệm",
+  "s52.steps.chimes": "Khôi phục âm báo",
+  "s52.steps.listen": "Nghe thử âm báo",
+  "s52.steps.iphone": "Ghép đôi với iPhone",
+  "s52.connect.body":
+    "Lấy cả hai tai nghe ra khỏi hộp sạc, để cạnh thiết bị này rồi kết nối tại đây.",
+  "s52.connect.again":
+    "Hãy kết nối lại tai nghe. Studio sẽ hỏi tai nghe đã làm xong những gì rồi tiếp tục từ đó.",
+  "s52.connect.wrongModel":
+    "Trang này chỉ dành cho AirPods Pro 2 V5.2 TB có firmware 130.6.52 (S52). Tai nghe đang kết nối là loại khác, nên không có gì cần làm ở đây.",
+  "s52.check.before":
+    "Studio hỏi cả hai tai nghe về firmware, bộ nhớ, âm báo và pin. Bước này chỉ đọc, không thay đổi gì. Sau đó bạn sẽ thấy tai nghe của mình cần những bước nào.",
+  "s52.check.time":
+    "Mất tối đa hai phút. Để cả hai tai nghe bên ngoài hộp sạc và gần thiết bị này.",
+  "s52.check.files": "Đang tải các tệp…",
+  "s52.check.running": "Đang hỏi tai nghe {bud} trên 2…",
+  "s52.check.bad": "Hiện chưa thể cài bản thử nghiệm",
+  "s52.check.unchanged": "Không có gì thay đổi trên tai nghe. Tai nghe vẫn hoạt động như trước.",
+  "s52.check.onlyRead": "Lần kiểm tra này chỉ đọc, không thay đổi gì.",
+  "s52.check.sendWhy":
+    "Nếu bạn dừng ở đây, hãy gửi kết quả cho chúng tôi để chúng tôi biết điều gì đang cản trở.",
+  "s52.check.title.model": "Cả hai đều là tai nghe S52 với cách bố trí bộ nhớ mà chúng tôi biết",
+  "s52.check.title.sides": "Đã rõ bên nào là trái, bên nào là phải",
+  "s52.check.title.version": "Cả hai chạy phiên bản mà bản thử nghiệm hỗ trợ (.11, .29 hoặc .128)",
+  "s52.check.title.state": "Không có bản cập nhật nào khác đang chờ trên tai nghe",
+  "s52.check.title.space": "Chỗ dành cho bản cập nhật nằm đúng nơi chúng tôi dự kiến",
+  "s52.check.title.sounds": "Sau đó Studio có thể ghi bộ âm báo phù hợp",
+  "s52.check.title.battery": "Cả hai tai nghe còn ít nhất 50% pin",
+  "s52.check.title.case": "Cả hai tai nghe đã ra khỏi hộp sạc",
+  "s52.check.title.link": "Kết nối đủ tốt để cập nhật",
+  "s52.check.help.model":
+    "Mẫu tai nghe hoặc bộ nhớ của nó khác với những gì chúng tôi biết. Bản cập nhật có thể làm hỏng tai nghe này.",
+  "s52.check.help.sides":
+    "Bên trái và bên phải cần tệp khác nhau, nên không thể đoán. Đặt cả hai vào hộp sạc, lấy ra rồi kiểm tra lại.",
+  "s52.check.help.version":
+    "Tai nghe chạy phiên bản khác. Chúng tôi không biết bản thử nghiệm có phù hợp hay không.",
+  "s52.check.help.state":
+    "Một bên tai nghe có ghi chú về bản cập nhật mà chúng tôi không biết, hoặc không trả lời khi được hỏi. Chúng tôi không biết nó sẽ làm gì với một bản cập nhật khác.",
+  "s52.check.help.space":
+    "Tai nghe sẽ đặt bản cập nhật vào chỗ khác với dự kiến. Việc đó có thể ghi đè lên dữ liệu quan trọng.",
+  "s52.check.help.sounds":
+    "Tai nghe này có một bộ âm báo mà chúng tôi không biết. Việc cài đặt sẽ xóa âm báo, và chúng tôi không thể khôi phục bộ này.",
+  "s52.check.help.battery": "Sạc cả hai tai nghe trong hộp sạc, rồi kiểm tra lại.",
+  "s52.check.help.case": "Lấy cả hai tai nghe ra khỏi hộp sạc, rồi kiểm tra lại.",
+  "s52.check.help.link":
+    "iPhone hoặc iPad bị mất kết nối khi cập nhật. Hãy dùng máy tính có Chrome hoặc Edge, hoặc điện thoại Android.",
+  "s52.check.note.copied":
+    "Một bên tai nghe có một bản cập nhật hoàn chỉnh không phải từ trang này. Nó có thể tự cài bản đó vào lần khởi động lại tiếp theo. Đừng bắt đầu bản cập nhật khác cho đến khi bạn nhận được phản hồi từ chúng tôi.",
+  "s52.check.note.failed":
+    "Một bên tai nghe báo rằng bản cập nhật từ ứng dụng khác đã thất bại. Nó vẫn chạy phiên bản cũ. Đừng bắt đầu bản cập nhật khác cho đến khi bạn nhận được phản hồi từ chúng tôi.",
+  "s52.check.note.chimesBack":
+    "Một bên tai nghe báo rằng một ứng dụng đã khôi phục âm báo, nhưng âm báo chưa đủ. Chúng tôi không biết vì sao, nên Studio để nguyên tai nghe.",
+  "s52.found.begun":
+    "Lần cài bản thử nghiệm trước đã bị ngắt giữa chừng. Âm báo đã bị xóa một phần. Cài lại sẽ tiếp tục từ đó.",
+  "s52.found.copied":
+    "Một bên tai nghe đã có đủ bản thử nghiệm. Nó có thể tự cài vào lần khởi động lại tiếp theo. Trước lúc đó thì chưa thể khôi phục âm báo. Nếu bạn tiếp tục cài đặt, cả hai bên sẽ nhận cùng một phiên bản.",
+  "s52.found.failed":
+    "Một bên tai nghe báo rằng việc cài bản thử nghiệm đã thất bại. Nó vẫn chạy phiên bản cũ, và khi nó còn báo như vậy thì chưa thể khôi phục âm báo. Bạn có thể thử thêm một lần. Nếu lại thất bại, hãy để nguyên tai nghe và gửi kết quả cho chúng tôi.",
+  "s52.found.one":
+    "Hiện chỉ một bên tai nghe chạy bản thử nghiệm. Cả hai cần cùng một phiên bản, nên bản này sẽ được cài lại trên cả hai.",
+  "s52.found.missing": "Âm báo trên tai nghe này không đầy đủ.",
+  "s52.found.left": "Trái: {version}",
+  "s52.found.right": "Phải: {version}",
+  "s52.found.leftTest": "Trái: {version}, bản thử nghiệm",
+  "s52.found.rightTest": "Phải: {version}, bản thử nghiệm",
+  "s52.found.sounds.present": "đủ âm báo",
+  "s52.found.sounds.missing": "mất âm báo",
+  "s52.found.sounds.damaged": "âm báo bị hỏng",
+  "s52.found.sounds.other": "âm báo lạ",
+  "s52.found.sounds.older": "âm báo cũ",
+  "s52.found.battery": "pin {level}%",
+  "s52.found.batteryUnknown": "chưa rõ mức pin",
+  "s52.save.why":
+    "Trước khi xóa bất cứ thứ gì, hãy giữ một bản sao của phần bộ nhớ chứa âm báo như hiện tại. Việc đọc mất vài phút và không thay đổi gì.",
+  "s52.save.start": "Đọc cả hai tai nghe",
+  "s52.save.running": "Đang đọc âm báo của cả hai tai nghe…",
+  "s52.save.notNeeded":
+    "Bạn không cần bản sao âm báo: cả hai tai nghe có đúng âm báo của nhà sản xuất, và Studio có cùng tệp đó để khôi phục.",
+  "s52.save.ready":
+    "Hai tệp đã sẵn sàng, mỗi tai nghe một tệp. Hãy lưu cả hai rồi xem trong thư mục tải xuống đã có đủ chưa.",
+  "s52.save.file.left": "Lưu tệp bên trái",
+  "s52.save.file.right": "Lưu tệp bên phải",
+  "s52.save.tick": "Tôi đã có cả hai tệp.",
+  "s52.save.dump": "Bạn có bản sao toàn bộ bộ nhớ 2 MB của cả hai tai nghe không?",
+  "s52.save.dumpWhy":
+    "Bạn có thể tiếp tục mà không cần bản này. Nếu có sự cố, đây là thứ giúp ích nhất, vì nó chứa cả chương trình khởi động, thứ không có trong tệp nào của chúng tôi. Hãy giữ riêng cho bạn: trong đó có số sê-ri của tai nghe.",
+  "s52.save.dumpYes": "Có, của cả hai",
+  "s52.save.dumpNo": "Không",
+  "s52.save.dumpOpen": "Mở trình đọc bộ nhớ",
+  "s52.save.dumpHow":
+    "Trình đọc bộ nhớ đọc từng tai nghe một. Để bên phải trong hộp sạc, kết nối bên trái, chọn “{whole}” rồi lưu tệp. Sau đó làm tương tự chỉ với bên phải. Hai tệp có cùng tên, nên hãy đổi tên chúng. Xong rồi, lấy cả hai tai nghe ra và quay lại trang này.",
+  "s52.save.next": "Tiếp theo",
+  "s52.agree.intro":
+    "Hãy đọc hết phần này. Chỉ tiếp tục nếu bạn chấp nhận được trường hợp xấu nhất.",
+  "s52.agree.no":
+    "Không làm cũng được, và bạn không cần giải thích. Chỉ cần rời trang này. Tai nghe của bạn vẫn như hiện tại.",
+  "s52.agree.noBegun":
+    "Bạn không cần tiếp tục, và cũng không cần giải thích. Chỉ cần rời trang này. Âm báo đã bị xóa sẽ không có lại cho đến khi bạn quay lại.",
+  "s52.agree.tried":
+    "Việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128, giống tai nghe của bạn. Hai cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29 hoặc .11.",
+  "s52.agree.first":
+    "Tai nghe của bạn chạy phiên bản {from}, và chưa ai bắt đầu từ {from}. Bạn sẽ là người đầu tiên. Việc này đã thành công trên hai cặp tai nghe thực tế, nhưng từ phiên bản .128.",
+  "s52.agree.worst":
+    "Trong trường hợp xấu nhất, một bên tai nghe không khởi động được nữa. Chúng tôi không sửa được, và cũng không biết ai sửa được.",
+  "s52.agree.erases":
+    "Việc cài đặt sẽ xóa âm báo. Nếu không làm bước sau đó, tai nghe sẽ im lặng khi kết nối, khi pin yếu và khi nằm trong hộp sạc.",
+  "s52.agree.olderChimes":
+    "Tai nghe của bạn xuất xưởng với một bộ âm báo cũ hơn. Sau khi cài, tai nghe sẽ có bộ mới hơn của phiên bản .128, nên một số âm báo có thể nghe khác đi. Studio không thể khôi phục bộ cũ.",
+  "s52.agree.resets":
+    "Mọi cài đặt của tai nghe trở về mặc định. Tên và số sê-ri cũng có thể thay đổi, và sau đó bạn có thể đặt lại cả hai trong “Thiết bị”.",
+  "s52.agree.noWayBack": "Studio không thể đưa về phiên bản của nhà sản xuất mà bạn đang dùng.",
+  "s52.agree.noWayBackFrom":
+    "Sau đó tai nghe sẽ hiển thị phiên bản .128. Không có cách nào quay lại {from}.",
+  "s52.agree.time":
+    "Mất khoảng 20 đến 30 phút. Hãy để trang này mở, cả hai tai nghe ở ngoài hộp sạc và gần thiết bị này.",
+  "s52.agree.tick.tried":
+    "Tôi hiểu rằng cho đến nay việc này mới được làm trên hai cặp tai nghe và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
+  "s52.agree.tick.first":
+    "Tôi hiểu rằng chưa ai làm việc này từ phiên bản {from} và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
+  "s52.agree.tick.chimes":
+    "Sau đó tôi sẽ làm bước khôi phục âm báo. Tôi biết rằng nếu không làm thì sẽ không có âm báo.",
+  "s52.agree.tick.ready":
+    "Cả hai tai nghe đã ra khỏi hộp sạc, và tôi có thể để trang này mở đến khi xong.",
+  "s52.agree.continue": "Tiếp tục cài đặt",
+  "s52.agree.instead": "Hoặc dừng ở đây và chỉ khôi phục âm báo",
+  "s52.agree.insteadWhy": "Tai nghe giữ phiên bản hiện tại. Bạn có thể cài bản thử nghiệm sau.",
+  "s52.install.settings": "Đang lưu cài đặt của bạn…",
+  "s52.install.checking": "Đang kiểm tra cả hai tai nghe thêm một lần…",
+  "s52.install.keep":
+    "Hãy để trang này mở. Để cả hai tai nghe ngoài hộp sạc, gần thiết bị này, và đừng phát gì cả.",
+  "s52.install.stopAsk":
+    "Dừng cài đặt? Âm báo đã bị xóa một phần. Bạn có thể tiếp tục sau hoặc khôi phục âm báo.",
+  "s52.install.stopAskCopied":
+    "Dừng cài đặt? Một bên tai nghe đã có đủ bản thử nghiệm. Nó có thể tự cài vào lần khởi động lại tiếp theo. Trước lúc đó thì chưa thể khôi phục âm báo. Bạn có thể tiếp tục sau.",
+  "s52.install.stopYes": "Có, dừng",
+  "s52.install.stopNo": "Tiếp tục",
+  "s52.install.stopping": "Đang dừng…",
+  "s52.install.sending": "Cả hai tai nghe đã có bản sao đúng. Đang yêu cầu tai nghe cài đặt…",
+  "s52.install.restarting":
+    "Tai nghe đang cài bản thử nghiệm và khởi động lại. Mất khoảng một phút. Hãy để tai nghe bên ngoài hộp sạc.",
+  "s52.install.restarted":
+    "Tai nghe đang cài bản thử nghiệm và khởi động lại. Mất khoảng một phút. Hãy để tai nghe bên ngoài hộp sạc, rồi kết nối lại. Studio sẽ kiểm tra mỗi bên đang chạy phiên bản nào.",
+  "s52.install.reading": "Tai nghe đã kết nối lại. Đang kiểm tra phiên bản hiện tại…",
+  "s52.install.notInstalled": "Tai nghe vẫn chạy phiên bản cũ. Bản thử nghiệm chưa được cài.",
+  "s52.chimes.after": "Cả hai tai nghe đã chạy bản thử nghiệm. Bây giờ là lúc khôi phục âm báo.",
+  "s52.chimes.alone":
+    "Bước này ghi âm báo gốc của nhà sản xuất vào cả hai tai nghe và so sánh từng phần. Mất 5 đến 10 phút, không động đến firmware hay cài đặt.",
+  "s52.chimes.warn":
+    "Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
+  "s52.chimes.warnLost":
+    "Việc này đã thành công trên hai cặp tai nghe thực tế, ngay sau khi cài bản thử nghiệm. Chưa ai làm với tai nghe mất âm báo theo cách khác. Nếu dừng giữa chừng, tai nghe sẽ không có âm báo và bạn có thể bắt đầu lại.",
+  "s52.chimes.orInstall": "Hoặc cài bản thử nghiệm ngay bây giờ",
+  "s52.chimes.orInstallWhy":
+    "Dù sao việc cài đặt cũng sẽ xóa âm báo lần nữa. Bạn khôi phục âm báo ngay sau đó.",
+  "s52.chimes.done":
+    "Cả hai tai nghe lại có đủ âm báo. Mã kiểm tra do chính tai nghe tính khớp với tệp của nhà sản xuất.",
+  "s52.chimes.state":
+    "Sau khi cập nhật, tai nghe báo trạng thái khác với dự kiến. Vẫn có thể ghi âm báo. Hãy nhắc đến điều này trong báo cáo của bạn.",
+  "s52.chimes.blocked":
+    "Cả hai tai nghe đã chạy bản thử nghiệm, nhưng hiện chưa thể khôi phục âm báo.",
+  "s52.chimes.help.battery":
+    "Cần ít nhất 20% pin ở cả hai tai nghe. Hãy sạc trong hộp sạc, rồi kiểm tra lại.",
+  "s52.chimes.help.copied":
+    "Một bên tai nghe vẫn báo có bản cập nhật cần cài, dù đã chạy bản thử nghiệm. Nó có thể cài lại đúng phiên bản đó vào lần khởi động lại tiếp theo. Đặt cả hai vào hộp sạc, đóng nắp, chờ 10 giây, lấy ra rồi kết nối lại.",
+  "s52.chimes.help.failed":
+    "Một bên tai nghe báo rằng việc cài đặt đã thất bại, dù đang chạy bản thử nghiệm. Chúng tôi không biết vì sao, nên Studio không ghi gì vào đó.",
+  "s52.chimes.help.chimesBack":
+    "Một bên tai nghe báo rằng một ứng dụng đã khôi phục âm báo, nhưng âm báo chưa đủ. Chúng tôi không biết vì sao, nên Studio không ghi gì vào đó.",
+  "s52.chimes.help.unknown":
+    "Một bên tai nghe có ghi chú về bản cập nhật mà chúng tôi không biết, hoặc không trả lời khi được hỏi. Khi còn như vậy, Studio không ghi gì vào đó.",
+  "s52.chimes.help.chimes":
+    "Tai nghe có một bộ âm báo mà chúng tôi không biết. Studio không ghi đè lên bộ này.",
+  "s52.chimes.help.board":
+    "Tai nghe trả lời khác với trước. Đặt cả hai vào hộp sạc, lấy ra rồi kết nối lại.",
+  "s52.chimes.meanwhile":
+    "Nhạc và cuộc gọi vẫn hoạt động khi không có âm báo. Bạn đã có thể thử ghép đôi tai nghe với iOS 27 và cho chúng tôi biết kết quả trong báo cáo.",
+  "s52.chimes.send": "Nếu tình trạng này không thay đổi, hãy gửi kết quả cho chúng tôi.",
+  "s52.chimes.dont":
+    "Đừng cài gì lên tai nghe này cho đến khi bạn nhận được phản hồi từ chúng tôi, kể cả bằng ứng dụng khác.",
+  "s52.listen.wear": "Lấy tai nghe ra, đeo vào tai và chờ đến khi tai nghe kết nối với điện thoại.",
+  "s52.listen.ask": "Bạn có nghe thấy âm báo không?",
+  "s52.listen.both": "Có, ở cả hai tai",
+  "s52.listen.one": "Chỉ ở một tai",
+  "s52.listen.none": "Không",
+  "s52.iphone.pairing":
+    "Đặt cả hai tai nghe vào hộp sạc, để nắp mở và giữ nút trên hộp sạc cho đến khi đèn nháy trắng. Sau đó đưa hộp sạc lại gần iPhone và ghép đôi lại.",
+  "s52.iphone.ask": "Tai nghe có ghép đôi và phát được âm thanh với iPhone không?",
+  "s52.iphone.yes": "Có",
+  "s52.iphone.no": "Không, vẫn chưa được",
+  "s52.iphone.skipped": "Tôi không có iPhone chạy iOS 27",
+  "s52.report.body":
+    "Hãy gửi kết quả cho chúng tôi, kể cả khi mọi thứ đều hoạt động. Cho đến nay việc này mới được làm trên hai cặp tai nghe, nên mỗi câu trả lời đều giúp người tiếp theo.",
+  "s52.report.what":
+    "Ngoài những gì mọi báo cáo từ Studio đều có, phần này thêm các phiên bản, cách bố trí bộ nhớ, câu trả lời của bạn và thời gian của từng bước. Không có số sê-ri và địa chỉ.",
+  "s52.report.sent": "Cảm ơn bạn. Chúng tôi đã nhận được báo cáo. Mã báo cáo là {id}.",
+  "s52.report.change": "Thay đổi câu trả lời",
+  "s52.report.notInstalled": "chưa cài bản thử nghiệm",
+  "s52.report.description": "Thử nghiệm S52. Âm báo: {chime}. iPhone: {iphone}.",
+  "s52.report.about": "Thử nghiệm S52. {what}.",
+  "s52.report.more": "Thử cả bản thử nghiệm cho iOS 27",
+  "s52.report.moreWhy": "Bản này xóa âm báo, và bạn sẽ phải khôi phục thêm một lần.",
+  "s52.report.over": "Bắt đầu lại",
+  "s52.report.overWhy":
+    "Để đi lại trang này từ đầu. Việc này chỉ xóa các câu trả lời trên trang này.",
+  "s52.report.overDone":
+    "Để trả lời lại các câu hỏi. Việc này chỉ xóa các câu trả lời trên trang này. Bản thử nghiệm vẫn ở trên tai nghe, và Studio không cài lại lần thứ hai.",
+  "s52.report.unanswered": "chưa trả lời",
+  "s52.failed.check": "Việc kiểm tra chưa hoàn tất",
+  "s52.failed.copy": "Bản sao không đầy đủ",
+  "s52.failed.install": "Việc cài đặt đã dừng",
+  "s52.failed.sounds": "Âm báo chưa đầy đủ",
+  "s52.failed.nothingLost": "Không có gì thay đổi trên tai nghe.",
+  "s52.failed.goOn":
+    "Hãy kiểm tra lại tai nghe. Studio sẽ xem đã làm xong những gì rồi tiếp tục từ đó.",
+  "s52.err.offline": "Không tải được tệp. Hãy kiểm tra kết nối internet rồi thử lại.",
+  "s52.err.wrongFile": "Tệp {name} không phải là tệp mà trang này sử dụng. Chưa cài gì cả.",
+  "s52.err.copyDiffers": "Bản sao không giống với dữ liệu trên tai nghe. Hãy đọc lại một lần nữa.",
+  "s52.err.outside":
+    "Studio đã tự dừng cài đặt. Lệnh tiếp theo sẽ thay đổi bộ nhớ nằm ngoài chỗ dành cho bản cập nhật, nên lệnh đó không được gửi. Hãy gửi kết quả cho chúng tôi.",
+  "s52.err.changed": "Tai nghe trả lời khác với trước. Chưa cài gì cả. Hãy kiểm tra lại.",
+  "s52.err.busy": "Studio vẫn đang đọc tai nghe. Hãy chờ một chút rồi thử lại.",
+  "s52.err.noPeer":
+    "Một bên tai nghe không trả lời. Lấy cả hai ra khỏi hộp sạc, để gần nhau rồi thử lại.",
+  "s52.err.stopped": "Bạn đã dừng lại.",
+  "s52.offer.why":
+    "Các bản cập nhật của nhà sản xuất xóa âm báo của tai nghe này, nên Studio không cài bản nào.",
+  "s52.offer.title": "Dành cho iPhone chạy iOS 27",
+  "s52.offer.body":
+    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128. Chưa ai bắt đầu từ .29 hoặc .11.",
+  "s52.offer.open": "Xem các bước",
+  "s52.offer.instead": "Với iPhone chạy iOS 27, có một bản thử nghiệm trong “{list}”.",
+  "s52.wait.title": "Tai nghe của bạn còn bước chưa làm xong",
+  "s52.wait.body":
+    "Bản thử nghiệm hoặc âm báo chưa đầy đủ. Studio sẽ hỏi tai nghe đã làm xong những gì rồi tiếp tục từ đó.",
+  "s52.wait.writing": "Studio đang ghi vào tai nghe",
+  "s52.wait.writingBody": "Hãy để trang này mở và để cả hai tai nghe ngoài hộp sạc.",
+  "s52.wait.show": "Xem tiến trình",
+  "s52.wait.chimesBody": "Studio có âm báo gốc và có thể khôi phục.",
   "fw.continue": "Tiếp tục",
   "fw.status.now": "Đang có trên tai nghe",
   "fw.status.recommended": "Khuyên dùng cho tai nghe này",
@@ -2129,6 +2380,11 @@ export const VI: Dictionary = {
     "Dự kiến ứng dụng Ghi âm và Tin nhắn sẽ thu được âm thanh ngay từ giây đầu tiên",
   "fw.benefit.musicPlaysOn":
     "Dự kiến nhạc sẽ không bị ngắt khi thiết bị khác phát một âm thanh ngắn",
+  "fw.benefit.playTakesOver":
+    "Dự kiến khi bạn nhấn phát, âm thanh sẽ có ngay, kể cả khi thiết bị khác đang phát",
+  "fw.benefit.nodCorrection":
+    "Dự kiến bạn chỉnh lại được cử chỉ gật đầu mà iPhone không nhận ra",
+  "fw.benefit.twoDevicesLog": "Ghi lại cách hai thiết bị thay nhau dùng âm thanh để tìm lỗi",
   "fw.benefit.iosPairing": "Sửa lỗi ghép đôi và phát âm thanh trên iOS 27",
   "fw.benefit.newerIphonesTest": "Dự kiến iPhone chạy iOS 26 và 27 sẽ ghép đôi được",
   "fw.benefit.previousUltra": "Phiên bản ULTRA trước đó, nếu bạn muốn quay về",
@@ -2636,6 +2892,8 @@ export const VI: Dictionary = {
   "connect2.iosRefusedTitle": "Bluefy từ chối kết nối",
   "connect2.iosRefusedSummary":
     "Một lần thử trước đó trên trang này đã kết thúc khi tai nghe chưa kịp phản hồi. Từ đó, Bluefy từ chối các kết nối mới. Tải lại trang có thể giúp ích.",
+  "connect2.iosNoServiceSummary":
+    "Bluefy đã kết nối tới một thiết bị, nhưng không tìm thấy kết nối mà Studio cần. Có thể đó là thiết bị khác trong danh sách. Điều này cũng xảy ra với đúng tai nghe, và một người dùng đã kết nối được sau vài lần thử.",
   "connect2.iosReload": "Tải lại trang này rồi thử thêm một lần nữa.",
   "connect2.iosAllowBluefy":
     "Kiểm tra xem Bluetooth đã bật chưa. Sau đó mở Cài đặt → Ứng dụng → Bluefy trên iPhone hoặc iPad và cho phép Bluetooth. Trước iOS 18, Bluefy nằm ngay trong Cài đặt.",
@@ -2875,7 +3133,7 @@ export const VI: Dictionary = {
   "flash.model.wrong":
     "Firmware này dành cho mẫu khác ({file}). Tai nghe của bạn là {device}. Cài firmware này có thể khiến tai nghe không dùng được nữa. Chưa ghi gì vào tai nghe.",
   "flash.model.wipesSounds":
-    "Cài tệp này sẽ xóa âm báo và mọi âm thanh khác trên tai nghe này, và hiện Studio chưa thể khôi phục các âm thanh đó. Chưa ghi gì vào tai nghe.",
+    "Cài tệp này sẽ xóa âm báo và mọi âm thanh khác của tai nghe này, nên Studio không cài. Chưa ghi gì vào tai nghe.",
   "flash.maxLayout.checking":
     "Đang kiểm tra bản cập nhật có phù hợp với tai nghe chụp tai này không. Chưa ghi gì vào tai nghe…",
   "flash.maxLayout.failed":
@@ -3130,9 +3388,9 @@ export const VI: Dictionary = {
   "flash.installed.testerBack":
     "Phiên bản đã cài là bản thử nghiệm: {version}. Để quay lại, hãy cài {latest}.",
   "flash.installed.testerNewer":
-    "Phiên bản đã cài là bản thử nghiệm: {version}. Đã có bản mới hơn: {newer}.",
+    "Phiên bản đã cài là bản thử nghiệm: {version}. Nay đã được thay bằng {newer}.",
   "flash.installed.testerNewerBack":
-    "Phiên bản đã cài là bản thử nghiệm: {version}. Đã có bản mới hơn: {newer}. Để quay lại, hãy cài {latest}.",
+    "Phiên bản đã cài là bản thử nghiệm: {version}. Nay đã được thay bằng {newer}. Để quay lại, hãy cài {latest}.",
   "flash.installed.otherChimes":
     "Firmware là {version}, nhưng âm báo khác với âm báo đi kèm phiên bản này. Có thể ai đó đã thay đổi âm báo.",
   "flash.installed.unknownBuild":
@@ -3331,7 +3589,7 @@ export const VI: Dictionary = {
   "help.ios.depends": "Tùy vào số phiên bản chính xác",
   "help.ios.dependsBoard": "Tùy vào bo mạch bên trong",
   "help.ios.fixH23Body":
-    "Studio có thể cài {version} kèm bản sửa lỗi ghép đôi với iOS 27. Bản sửa lỗi này đã được xác nhận trên năm chiếc tai nghe chụp tai thực tế.",
+    "Studio có thể cài {version} kèm bản sửa lỗi ghép đôi với iOS 27. Bản sửa lỗi này đã được xác nhận trên sáu chiếc tai nghe chụp tai thực tế.",
   "help.ios.fixBody":
     "Studio có một phiên bản của cộng đồng giúp tai nghe này ghép đôi lại được với iOS 27.",
   "help.ios.fixConfirmed": "Đã được xác nhận trên iPhone chạy iOS {ios}.",
@@ -3363,7 +3621,7 @@ export const VI: Dictionary = {
   "help.ios.dependsHrNumber":
     "Tai nghe HR có bo mạch bên trong khác nhau, và số này không cho biết tai nghe của bạn dùng bo mạch nào. Studio đọc bo mạch khi bạn kết nối.",
   "help.ios.dependsS52":
-    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn, và hiện chưa có bản sửa lỗi. Nhập số phiên bản hoặc kết nối tai nghe.",
+    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn. Có một bản thử nghiệm cho 130.6.52.11, 130.6.52.29 và 130.6.52.128. Nhập số phiên bản hoặc kết nối tai nghe.",
   "help.ios.dependsUnread":
     "Studio không đọc được bo mạch bên trong tai nghe của bạn nên không thể cho biết đã có bản sửa lỗi hay chưa. Ngắt kết nối, kết nối lại rồi xem lại ở đây. Nếu vẫn như vậy, hãy gửi báo cáo.",
   "help.ios.notListedHr":
@@ -3515,13 +3773,16 @@ export const VI: Dictionary = {
   "help.q.case": "Làm sao để tắt âm thanh hộp sạc?",
   "help.q.caseA":
     "Kết nối tai nghe và mở “Điều khiển”. Nếu tai nghe của bạn cho phép Studio tắt âm thanh hộp sạc thì công tắc nằm ở đó. Không phải mẫu nào cũng có.",
+  "help.q.name": "Làm sao để đổi tên tai nghe?",
+  "help.q.nameA":
+    "Kết nối tai nghe, mở “Thiết bị” rồi chọn “Tên”. Với tai nghe Bluetrum, Studio không đổi được tên. Hãy đặt tên trên điện thoại: trên iPhone, vào Cài đặt → Bluetooth, chạm vào chữ i bên cạnh tai nghe rồi chọn “Tên”. Trên Android, mở cài đặt Bluetooth và chạm vào biểu tượng bánh răng bên cạnh tai nghe. Chỉ điện thoại đó hiển thị tên này.",
   "help.q.side": "Một bên nghe nhỏ, hoặc tôi nghe thấy tiếng xì. Đó có phải là lỗi không?",
   "help.q.sideA":
     "Có thể là do bụi bẩn, do cài đặt hoặc do lỗi. Studio giúp bạn tìm ra nguyên nhân.",
   "help.q.unknown":
     "iPhone của tôi hiện “Không xác định” hoặc thiếu tính năng Dịch trực tiếp. Vì sao?",
   "help.q.unknownA":
-    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được.",
+    "Thường là do tai nghe không cho iPhone biết đó là mẫu nào. Trên Pro 3 V7 TB và Pro 2 V5.3 TB, Studio có thể kiểm tra việc này, và trong một số trường hợp có thể sửa được. Trên các mẫu khác, Studio chưa thể thay đổi việc này. Chỉ riêng dòng “Không xác định” không có nghĩa là tai nghe bị hỏng.",
   "help.do.check": "Tra cứu tai nghe của tôi",
   "help.do.which": "Xác định mẫu tai nghe",
   "help.do.sound": "Mở Âm thanh",
@@ -4108,6 +4369,92 @@ export const VI: Dictionary = {
     "“Câu trả lời của người dùng” nghĩa là người dùng đã nghe hoặc nhìn thấy điều đó. “Đọc từ tai nghe” là thông tin do chính tai nghe cung cấp. AirReps Studio không đo được các linh kiện bên trong. Vì vậy, đây là nguyên nhân có nhiều khả năng, không phải điều chắc chắn.",
   "check.card.footer": "AirReps Studio · {date}",
   "check.card.footerDemo": "Dữ liệu demo, không phải tai nghe thực tế · {date}",
+  "lab.nod.title": "Thử cử chỉ đầu",
+  "lab.nod.intro":
+    "Dành cho người có iPhone không nhận ra cử chỉ gật đầu. Hãy thử từng bên tai nghe và để bên kia trong hộp sạc.",
+  "lab.nod.upright": "Chỉnh theo phương thẳng đứng",
+  "lab.nod.uprightHelp":
+    "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Hãy thử mục này trước.",
+  "lab.nod.angle": "Góc cho từng bên tai nghe",
+  "lab.nod.angleHelp":
+    "Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",
+  "lab.nod.line": "từ {from} đến {to}",
+  "lab.nod.toZero": "Đặt về 0°",
+  "lab.nod.forgets": "Tai nghe sẽ quên các giá trị này khi vào hộp sạc.",
+  "lab.nod.kept": "Studio lưu chúng trong trình duyệt này và gửi lại khi đôi tai nghe này kết nối.",
+  "lab.nod.swap": "Sau khi đổi bên tai nghe, hãy nhấn “{button}”.",
+  "lab.nod.says": "Tai nghe trả lời",
+  "lab.nod.answers": "Bên trả lời",
+  "lab.nod.uprightWorks": "Đang bật và hoạt động",
+  "lab.nod.uprightWaits": "Đang bật nhưng chưa hoạt động",
+  "lab.nod.none": "Tai nghe chưa trả lời.",
+  "lab.nod.others": "Giá trị trong tai nghe khác với giá trị bạn đặt ở đây. Hãy nhấn “{button}”.",
+  "lab.nod.allOff": "Tất cả đang tắt. iPhone nhận nguyên chuyển động đầu của bạn.",
+  "lab.nod.now":
+    "Bây giờ hãy để iPhone đổ chuông, hoặc mở phần cử chỉ đầu trong cài đặt tai nghe trên iPhone. Gật đầu vài lần rồi nhấn “{button}”.",
+  "lab.nod.works": "Đang hoạt động. Số chuyển động đã chỉnh: {n}.",
+  "lab.nod.nothing":
+    "Chưa chỉnh chuyển động nào. Tai nghe chỉ gửi chuyển động đầu khi iPhone yêu cầu, ví dụ khi đang đổ chuông.",
+  "lab.nod.wrongSide": "Hiện không chỉnh chuyển động nào, vì bên tai nghe trả lời có góc 0°.",
+  "lab.nod.ask": "Hỏi tai nghe",
+  "lab.nod.off": "Tắt tất cả",
+  "lab.two.title": "Thử với hai thiết bị",
+  "lab.two.intro":
+    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
+  "lab.two.choose": "1. Chọn một lượt",
+  "lab.two.chooseHelp":
+    "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",
+  "lab.two.round1": "Lượt 1: như v1.8.0",
+  "lab.two.round1Help": "Cả hai thay đổi đều tắt.",
+  "lab.two.round2": "Lượt 2: với thay đổi A",
+  "lab.two.round2Help": "Thiết bị đang chờ nhận được âm thanh ngay khi nó báo là đang phát.",
+  "lab.two.round3": "Lượt 3: với thay đổi B",
+  "lab.two.round3Help": "Thiết bị vừa phát âm báo riêng sẽ không bị yêu cầu phát tiếp nhạc cũ.",
+  "lab.two.round4": "Lượt 4: như Test 9",
+  "lab.two.round4Help": "Cả hai thay đổi đều bật.",
+  "lab.two.steps": "2. Làm năm bước này",
+  "lab.two.step1":
+    "Phát nhạc trên máy tính. Nhấn phát trên iPhone và chờ 10 giây. Tạm dừng iPhone và chờ thêm 10 giây.",
+  "lab.two.step2": "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Làm như vậy năm lần.",
+  "lab.two.step3":
+    "Phát nhạc trên máy tính. Trên iPhone, chỉ mở ứng dụng nhạc và chờ 10 giây. Sau đó tạm dừng nhạc trên máy tính rồi phát lại.",
+  "lab.two.step4": "Phát nhạc trên iPhone. Cho máy tính phát ba âm báo hệ thống ngắn.",
+  "lab.two.step5": "Nhấn “{button}”. Nghe bên trái và bên phải, rồi nhấn nút đúng với điều bạn nghe được.",
+  "lab.two.heard": "3. Sau mỗi bước, hãy cho biết bạn nghe thấy gì",
+  "lab.two.heardHelp": "Nếu chỉ một bên có tiếng, hãy nhấn “{button}” ngay, trước khi chạm vào thứ gì khác.",
+  "lab.two.heard.good": "Mọi thứ đều ổn",
+  "lab.two.heard.noPause": "Thiết bị kia không tạm dừng",
+  "lab.two.heard.late": "Âm thanh đến muộn",
+  "lab.two.heard.silent": "Không có âm thanh",
+  "lab.two.heard.oneSide": "Chỉ một bên có tiếng",
+  "lab.two.noted": "Đã ghi lúc {time}: {what}",
+  "lab.two.says": "Tai nghe đang báo gì",
+  "lab.two.device": "Thiết bị {n}",
+  "lab.two.noDevice": "Không có",
+  "lab.two.playing": "đang phát",
+  "lab.two.paused": "tạm dừng",
+  "lab.two.stopped": "đã dừng",
+  "lab.two.unknown": "không báo có đang phát hay không",
+  "lab.two.open": "luồng âm thanh đang mở",
+  "lab.two.waits": "đang chờ âm thanh",
+  "lab.two.sound": "Đang có âm thanh",
+  "lab.two.otherEarbud": "Bên tai nghe kia theo",
+  "lab.two.changeA": "Thay đổi A",
+  "lab.two.changeB": "Thay đổi B",
+  "lab.two.apart":
+    "Hai bên tai nghe đang theo hai thiết bị khác nhau, nên một bên có thể không có tiếng. Nếu bạn chỉ nghe thấy một bên, hãy nhấn “{button}”.",
+  "lab.two.others": "Tai nghe không ở lượt {round}. Hãy nhấn “{button}”.",
+  "lab.two.sentAgain":
+    "Tai nghe đã mất cài đặt của lượt {round}. Studio đã gửi lại lúc {time}. Hãy làm lại bước bạn đang làm.",
+  "lab.two.again": "Gửi lại lượt này",
+  "lab.two.recorded": "4. Gửi kết quả",
+  "lab.two.recordedHelp":
+    "3.000 dòng gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang này. Trong đó không có tên, địa chỉ hay số sê-ri.",
+  "lab.two.count": "Số dòng: {n}. Bị mất: {lost}. Lượt: {rounds}.",
+  "lab.two.noRound": "chưa có",
+  "lab.two.save": "Lưu thành tệp",
+  "lab.two.send": "Gửi kết quả",
+  "lab.two.report": "Kết quả thử với hai thiết bị. Lượt: {rounds}.",
   "lab.tool.firmware": "Firmware",
   "lab.tool.values": "NVKEY",
   "lab.tool.packets": "Gói tin",
@@ -4355,7 +4702,7 @@ export const VI: Dictionary = {
   "reports2.known.pairFirst":
     "Mở cài đặt Bluetooth của thiết bị này và kết nối tai nghe ở đó. Tai nghe phải hiện là “Đã kết nối”.",
   "reports2.known.otherChip":
-    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ.",
+    "Vẫn không được? Vậy nhiều khả năng đó là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không giao tiếp được. Điều này thường gặp ở tai nghe rep rất rẻ. Tai nghe dùng chip BES hoặc Realtek có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "reports2.known.iphoneBrowser.title": "Trình duyệt này không kết nối được trên iPhone hoặc iPad",
   "reports2.known.iphoneBrowser.body":
     "Trên iPhone và iPad, Safari, Chrome và Firefox không dùng được Bluetooth. Việc này không liên quan đến tai nghe.",
@@ -4458,6 +4805,13 @@ export const VI: Dictionary = {
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu ảnh. Hãy giữ lại ảnh, phòng khi chúng tôi hỏi đến.",
   "reports2.sent.noDump":
     "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu dữ liệu khởi động.",
+  "reports2.sent.noMeasurement":
+    "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu bản ghi. Hãy lưu bản ghi thành tệp, phòng khi chúng tôi hỏi đến.",
+  "reports2.measurement.label": "Gửi kèm bản ghi của lần thử với hai thiết bị",
+  "reports2.measurement.hint":
+    "Một tệp văn bản {size}: những gì tai nghe đã gửi và những gì bạn đã ghi nhận. Số dòng: {n}. Trong đó không có tên, địa chỉ hay số sê-ri.",
+  "reports2.measurement.show": "Đọc bản ghi",
+  "reports2.measurement.aria": "Bản ghi sẽ được gửi đi",
   "reports2.mine.title": "Báo cáo của bạn",
   "reports2.mine.open": "Xem đã xử lý đến đâu",
   "reports2.mine.news": "Có tin mới",

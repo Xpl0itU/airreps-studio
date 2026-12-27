@@ -4,9 +4,10 @@
  */
 import { loudnessMatchDb } from "../lib/findMySound";
 import { HUILIAN_EQ_CUSTOM_ID, isHuilianTimeout } from "../lib/huilian";
+import { buildHuilianEq, hasFixedBands } from "../lib/huilianEq";
 import { createDefaultBands, groupToPresetIndex, headroomDb, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
-import { StudioError } from "../lib/say";
+import { DetailedError, StudioError } from "../lib/say";
 import type { YfySettings } from "../lib/yfy";
 import type { HuilianSession, Session, YfySession } from "../session";
 import { sendable, type NamedCurve, type SendableCurve } from "./curve";
@@ -34,9 +35,9 @@ import {
 
 const presetIndexOf = (s: Session) => (s.chipset === "yfy" ? s.settings.eqPresetIndex : null);
 
-const paramTypes = (s: HuilianSession) => {
+const huilianEq = (s: HuilianSession): HuilianEq | null => {
   const { huilian } = earbudState(s);
-  return huilian && huilian !== "reading" ? huilian.caps?.paramTypes : undefined;
+  return huilian && huilian !== "reading" ? huilian : null;
 };
 
 function patchHuilian(s: HuilianSession, patch: Partial<HuilianEq>): void {
@@ -83,21 +84,36 @@ function beforeCurve(s: Session): Pick<EarbudState, "before" | "styleBefore"> {
 
 const havingPlayed = (s: Session, { sig }: SendableCurve) => [...new Set([...earbudState(s).played, sig])];
 
+/**
+ * The curve for the bands Huilian earbuds have. Asks again where those are when the first
+ * reading got no answer: at a guessed place, or in half a file, every gain would be wrong.
+ */
+export async function placed(s: Session, curve: SendableCurve): Promise<SendableCurve> {
+  const eq = s.chipset === "huilian" ? huilianEq(s) : null;
+  if (!eq?.caps || eq.layout || !hasFixedBands(eq.caps)) return curve;
+  const { layout } = await readHuilianSaved(s as HuilianSession, eq.caps);
+  if (!layout) throw new StudioError("sound.errListUnread");
+  patchHuilian(s as HuilianSession, { layout });
+  return sendable(s, earbudState(s), curve.bands, null);
+}
+
 /** One temporary curve. False when the earbuds refuse it. */
 async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
   switch (s.chipset) {
     case "yfy":
       return s.peq.applyRealtimeCoefs(liveCoefs(curve.coefs!));
     case "huilian": {
+      const eq = huilianEq(s);
+      const style = eq?.presets?.current;
+      // "Custom" first, as in StarFun: choosing it may bring back the curve that is stored.
+      if (style !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
       try {
-        await s.hl.applyCustomEqGains(curve.bands, { paramTypes: paramTypes(s) });
+        await s.hl.applyCustomEqGains(curve.bands, { paramTypes: eq?.caps?.paramTypes });
       } catch (e) {
-        if (isHuilianTimeout(e)) return false;
-        throw e;
+        if (!isHuilianTimeout(e)) throw e;
+        if (style !== undefined && style !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, style).catch(() => {});
+        return false;
       }
-      const { huilian } = earbudState(s);
-      const current = huilian && huilian !== "reading" ? huilian.presets?.current : undefined;
-      if (current !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
       return true;
     }
     case "bluetrum":
@@ -112,15 +128,16 @@ async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
 export async function tryCurve(s: Session, sound: NamedCurve): Promise<boolean> {
   const presetIndex = presetIndexOf(s);
   const before = beforeCurve(s);
-  const ok = await transmit(s, sound.curve);
+  const curve = await placed(s, sound.curve);
+  const ok = await transmit(s, curve);
   setEarbudState(
     s,
     ok
       ? {
-          live: { ...sound, presetIndex, kept: false },
+          live: { ...sound, curve, presetIndex, kept: false },
           follow: true,
           ...before,
-          played: havingPlayed(s, sound.curve),
+          played: havingPlayed(s, curve),
           refused: 0,
           original: false,
         }
@@ -153,7 +170,7 @@ export async function playOriginal(s: Session, playing: SendableCurve, own: Earb
     await s.bt.applyLiveEq(flat, Math.min(0, louder + headroomDb(playing.bands)));
     ok = true;
   } else {
-    ok = await transmit(s, { bands: flat, coefs: null, sig: "" });
+    ok = await transmit(s, await placed(s, sendable(s, earbudState(s), flat, null)));
   }
   setEarbudState(s, ok ? { original: true, refused: 0 } : { refused: earbudState(s).refused + 1 });
   return ok;
@@ -214,23 +231,24 @@ export async function saveToSlot(s: YfySession, slot: Slot, sound: NamedCurve): 
 
 /** The curve on Huilian earbuds. Read again when there seemed to be none: that answer may have been lost. */
 export async function storedCurve(s: HuilianSession): Promise<SendableCurve | null> {
-  const { huilian } = earbudState(s);
-  const saved = huilian && huilian !== "reading" ? huilian.saved : null;
-  return saved ?? (await readHuilianSaved(s, paramTypes(s))).saved;
+  const eq = huilianEq(s);
+  return eq?.saved ?? (await readHuilianSaved(s, eq?.caps)).saved;
 }
 
 /** Huilian earbuds have one place for a curve. False when they stored a different one. */
 export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise<boolean> {
-  const { curve } = sound;
+  const curve = await placed(s, sound.curve);
   const before = beforeCurve(s);
-  const params = paramTypes(s);
-  const { huilian } = earbudState(s);
-  const preGain = huilian && huilian !== "reading" ? huilian.preGainDb : 0;
-  await s.hl.saveCustomEq({ preGain, bands: curve.bands }, { paramTypes: params });
+  const { caps, layout, preGainDb: preGain } = huilianEq(s)!;
+  const refusal = await s.hl.writeCustomEqFile(buildHuilianEq({ preGain, bands: curve.bands }, caps!, layout));
+  const { saved } = await readHuilianSaved(s, caps);
+  if (!saved && refusal) {
+    patchHuilian(s, { saved });
+    throw new DetailedError(`The earbuds answered ${refusal} to the saved curve.`, "sound.errSaveRefused");
+  }
   await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
-  const { saved } = await readHuilianSaved(s, params);
   setEarbudState(s, {
-    live: { ...sound, presetIndex: null, kept: true },
+    live: { ...sound, curve, presetIndex: null, kept: true },
     follow: true,
     ...before,
     played: havingPlayed(s, curve),

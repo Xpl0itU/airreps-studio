@@ -101,7 +101,7 @@ export const HELP_EN = {
   "help.ios.dependsBoard": "It depends on the board inside",
 
   "help.ios.fixH23Body":
-    "Studio can install {version} with a pairing fix for iOS 27. It is confirmed on five real headsets.",
+    "Studio can install {version} with a pairing fix for iOS 27. It is confirmed on six real headsets.",
   "help.ios.fixBody":
     "Studio has a community version that lets these earbuds pair with iOS 27 again.",
   "help.ios.fixConfirmed": "Confirmed on an iPhone with iOS {ios}.",
@@ -130,7 +130,7 @@ export const HELP_EN = {
   "help.ios.dependsHrNumber":
     "HR earbuds have different boards inside, and this number doesn’t say which one is in yours. Studio reads the board when you connect.",
   "help.ios.dependsS52":
-    "This model is made with one of two boards. Most pairs have no known trouble with newer iPhones. If your number starts with 130.6.52, iOS 27 may refuse your earbuds, and there is no fix yet. Type in your number, or connect them.",
+    "This model is made with one of two boards. Most pairs have no known trouble with newer iPhones. If your number starts with 130.6.52, iOS 27 may refuse your earbuds. For 130.6.52.11, 130.6.52.29 and 130.6.52.128 there is a test version. Type in your number, or connect them.",
   "help.ios.dependsUnread":
     "Studio could not read which board is inside your earbuds, so it can’t say if there is a fix for them. Disconnect, connect again and look here once more. If nothing changes, report it.",
   "help.ios.notListedHr": "Yours is a different board? There is nothing for it yet.",
@@ -287,12 +287,15 @@ export const HELP_EN = {
   "help.q.case": "How do I turn off the sounds of the case?",
   "help.q.caseA":
     "Connect them and open “Controls”. If your earbuds let Studio turn the case sounds off, the switch is there. Not every model does.",
+  "help.q.name": "How do I change the name of my earbuds?",
+  "help.q.nameA":
+    "Connect them, open “Device” and choose “Name”. For Bluetrum earbuds Studio can’t change it. Give those a name on your phone: on the iPhone under Settings → Bluetooth, tap the i next to the earbuds, then “Name”. On Android, open the Bluetooth settings and tap the gear next to them. Only that phone shows it.",
   "help.q.side": "One side is quiet, or I hear hiss. Is that a defect?",
   "help.q.sideA":
     "It can be dirt, a setting or a defect. Studio helps you find out which one it is.",
   "help.q.unknown": "My iPhone shows “Unknown”, or Live Translation is missing. Why?",
   "help.q.unknownA":
-    "Often the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it.",
+    "Often the earbuds don’t tell the iPhone which model they are. On Pro 3 V7 TB and Pro 2 V5.3 TB Studio can check this, and in some cases repair it. On other models Studio can’t change it yet. “Unknown” alone doesn’t mean that they are broken.",
 
   "help.do.check": "Look up my earbuds",
   "help.do.which": "Find my model",

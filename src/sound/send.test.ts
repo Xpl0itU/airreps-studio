@@ -4,6 +4,7 @@ import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
 import type { DemoTransport } from "../lib/demo/airoha";
 import type { Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
+import { FixedBandsTransport } from "../testing/fixedBands";
 import { ownSound, sendable, type NamedCurve } from "./curve";
 import { earbudState, readEarbudSounds, readHuilianEq, setEarbudState } from "./earbudSounds";
 import { gallerySound } from "./gallery";
@@ -484,6 +485,81 @@ describe("Huilian earbuds", () => {
     };
     expect(await tryCurve(session, named(session, vocal))).toBe(false);
     expect(earbudState(session)).toMatchObject({ live: null, refused: 1 });
+  });
+});
+
+// The first real pair whose owner could draw a curve (AR-BC4D42).
+describe("Huilian earbuds with fourteen fixed bands", () => {
+  const start = async () => {
+    const made = await huilianSession(new FixedBandsTransport());
+    await readHuilianEq(made.session);
+    return made;
+  };
+
+  it("play the curve at the frequencies they have", async () => {
+    const { session, buds } = await start();
+    const sound = named(session, vocal);
+    expect(sound.curve.bands.map((b) => b.freq)).toEqual([
+      25, 50, 75, 150, 300, 600, 1000, 2000, 3000, 6000, 8000, 10000, 12000, 16000,
+    ]);
+    expect(await tryCurve(session, sound)).toBe(true);
+    sound.curve.bands.forEach((b, i) => expect(buds.playing[i]).toBeCloseTo(b.gain));
+    await playOriginal(session, sound.curve, null);
+    expect(buds.playing).toEqual(Array(14).fill(0));
+  });
+
+  it("keep it, and are asked what they kept", async () => {
+    const { session, buds } = await start();
+    const sound = named(session, vocal);
+    expect(await saveHuilian(session, sound)).toBe(true);
+    expect(buds.customEqFlash).toHaveLength(464);
+    await readHuilianEq(session, true);
+    setEarbudState(session, { live: null });
+    expect(pill(session, sound)).toBe("saved");
+  });
+
+  it("are repaired by the next save after one that stopped halfway", async () => {
+    const { session, buds } = await start();
+    buds.customEqFlash.set([0x53, 0x4c, 0x45, 0x51, 2, 1, 0, 0, 16, 0, 10, 0, 0xaf, 0x48, 0x1c, 0xd3]);
+    buds.customEqFlash.fill(0, 16, 64);
+    await readHuilianEq(session, true);
+    expect(playingOn(session, earbudState(session)).kind).not.toBe("curve");
+    expect(await saveHuilian(session, named(session, vocal))).toBe(true);
+  });
+
+  it("are asked again where their bands are, and get nothing while that isn't known", async () => {
+    const { session, buds } = await huilianSession(new FixedBandsTransport());
+    const read = session.hl.readCustomEqFile.bind(session.hl);
+    session.hl.readCustomEqFile = async () => null;
+    await readHuilianEq(session);
+    const sound = named(session, vocal);
+    const before = buds.customEqFlash.slice();
+    await expect(saveHuilian(session, sound)).rejects.toThrow();
+    await expect(tryCurve(session, sound)).rejects.toThrow();
+    expect(buds.customEqFlash).toEqual(before);
+    expect(buds.playing).toEqual(Array(14).fill(0));
+
+    session.hl.readCustomEqFile = read;
+    expect(await saveHuilian(session, sound)).toBe(true);
+    expect(pill(session, named(session, vocal))).toBe("saved");
+  });
+
+  it("are only believed when they refuse and keep nothing", async () => {
+    const { session, buds } = await start();
+    buds.customEqFlash.fill(0);
+    buds.refuses = true;
+    await expect(saveHuilian(session, named(session, vocal))).rejects.toThrow("The earbuds answered 1");
+  });
+
+  it("play their style again when they don't answer to a curve", async () => {
+    const { session, buds } = await start();
+    await chooseHuilianStyle(session, 2);
+    buds.silentCommands.add(0xa3);
+    session.hl.applyCustomEqGains = async () => {
+      throw new Error("Timeout waiting for Huilian response 0xa3");
+    };
+    expect(await tryCurve(session, named(session, vocal))).toBe(false);
+    expect(playingOn(session, earbudState(session))).toEqual({ kind: "style", id: 2 });
   });
 });
 

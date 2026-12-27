@@ -15,7 +15,7 @@
 import { extractProjectCode } from "./airohaProject";
 import { fnv1a } from "./deviceKey";
 import { IDENTITY_KEY } from "./updateRecords";
-import type { DeviceInfo } from "./yfy";
+import { SERIAL_MAX_LEN, type DeviceInfo } from "./yfy";
 
 /** Older offers belong to a long-forgotten update. */
 const MAX_AGE_MS = 30 * 24 * 3600 * 1000;
@@ -96,6 +96,7 @@ export interface SavedIdentity extends Identity {
 }
 
 export interface IdentityOffer extends SavedIdentity {
+  finish(result: "restored" | "kept"): void;
   /**
    * False when no serial number says that this is the pair. Ask the owner, with the saved
    * name in the question, before anything is put back.
@@ -137,11 +138,12 @@ function read(): SavedIdentity | null {
   }
 }
 
-function write(saved: SavedIdentity): void {
+function write(saved: SavedIdentity): boolean {
   try {
     localStorage.setItem(IDENTITY_KEY, JSON.stringify(saved));
+    return true;
   } catch {
-    // Storage unavailable (private mode): the offer just won't appear.
+    return false;
   }
 }
 
@@ -178,8 +180,13 @@ export function rememberIdentity(session: IdentitySession): void {
   const owner = old && ownerOf(old, session);
   // An earlier update reset the name and the owner has not put it back: that one still counts.
   let after = owner === "same" ? (old?.after?.samePair ? old.after : now) : undefined;
-  // The same for a pair whose serial number a package wrote over, unless it is known to be another.
-  if (owner === "maybe" && usableSerial(now.serial) && !old?.notThese?.includes(now.name ?? "")) after = old?.after;
+  // A long serial is useful only for matching. A shared package serial alone cannot
+  // tie it to a different name. Writable serials still need recovery after a rename.
+  const matchingOnly = old?.serial && old.serial.length > SERIAL_MAX_LEN;
+  if (owner === "maybe" && old?.after && usableSerial(now.serial) && !old.notThese?.includes(now.name ?? "")) {
+    // Accept either end of an interrupted rename. A third name could be a different pair.
+    if (!matchingOnly || (now.name && (now.name === old.name || now.name === old.after.name))) after = old.after;
+  }
   const lost = old && after ? identityDrift({ ...old, after }, now.name, now.serial) : null;
   const name = lost?.name ?? (isFactoryName(now.name) ? null : now.name);
   const serial = tellsApart(now.serial) ? now.serial : (lost?.serial ?? null);
@@ -202,12 +209,28 @@ export function loadIdentity(session: IdentitySession): IdentityOffer | null {
   if (!saved || !owner || !bluetoothName) return null;
   const samePair = owner === "same";
   if (!samePair && saved.notThese?.includes(bluetoothName)) return null;
+  let persisted = JSON.stringify(saved);
   // What a pair reported that may have been another one does not count for the right one.
   if (!saved.after || (samePair && !saved.after.samePair)) {
     saved.after = { ...identityOf(session), samePair };
-    write(saved);
+    if (write(saved)) persisted = JSON.stringify(saved);
   }
-  if (identityDrift(saved, saved.after.name, saved.after.serial)) return { ...saved, samePair };
+  // Keep long serials for matching across updates, but never offer a write setSerial rejects.
+  const serial = saved.serial && saved.serial.length > SERIAL_MAX_LEN ? null : saved.serial;
+  const finish: IdentityOffer["finish"] = (result) => {
+    // Check for a newer backup after the device write. localStorage has no atomic
+    // compare-and-set, so another tab can still write between this check and the update.
+    if (JSON.stringify(read()) !== persisted) return;
+    // The owner confirmed this pair before restoring the name. A later connection
+    // with its original serial must not reopen that decision.
+    if (result === "restored" && !samePair && serial !== saved.serial && saved.after) {
+      write({ ...saved, after: { ...saved.after, name: saved.name, samePair: true } });
+    } else {
+      clearIdentity();
+    }
+  };
+  const offer = { ...saved, serial, samePair, finish };
+  if (identityDrift(offer, saved.after.name, saved.after.serial)) return offer;
   if (samePair) clearIdentity();
   return null;
 }
@@ -220,7 +243,7 @@ export function notThisIdentity({ info }: IdentitySession): void {
   write({ ...saved, after: undefined, notThese: [...(saved.notThese ?? []), info.bluetoothName] });
 }
 
-export function clearIdentity(): void {
+function clearIdentity(): void {
   try {
     localStorage.removeItem(IDENTITY_KEY);
   } catch {

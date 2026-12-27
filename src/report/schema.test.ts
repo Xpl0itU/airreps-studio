@@ -3,6 +3,7 @@ import {
   ATTACHMENT_KINDS,
   REPORT_ID_PATTERN,
   REPORT_LIMITS,
+  isPlainText,
   normalizeReportId,
   reportIdFromBytes,
   sniffImageType,
@@ -31,13 +32,14 @@ describe("validateReportPayload: accepted reports", () => {
     expect(validateReportPayload(sampleReport())).toEqual({ ok: true, value: sampleReport() });
   });
 
-  it("accepts a connected report with contact, context and both attachment kinds", () => {
+  it("accepts a connected report with contact, context and every kind of file", () => {
     const report = sampleConnectedReport({
       contact: "discord: someone",
       context: { source: "flash-error", message: "Transfer stalled at block 512" },
       attachments: [
         { kind: "screenshot", contentType: "image/jpeg", size: 120_000 },
         { kind: "bootdump", contentType: "application/octet-stream", size: 0x14000, note: "0x0-0x14000" },
+        { kind: "measurement", contentType: "text/plain", size: 90_000, note: "two devices test: 312 lines, 2 lost, rounds 1, 4" },
       ],
     });
     expect(validateReportPayload(report).ok).toBe(true);
@@ -168,7 +170,7 @@ describe("validateReportPayload: attachment manifest", () => {
   it("rejects the same kind twice and more entries than there are kinds", () => {
     const shot = { kind: "screenshot", contentType: "image/png", size: 10 };
     expect(errorsOf(attach(shot, [shot]))).toContain("report.attachments[1].kind: listed twice");
-    expect(errorsOf(attach(shot, [shot, shot]))).toContain("report.attachments: expected a short list");
+    expect(errorsOf(attach(shot, [shot, shot, shot]))).toContain("report.attachments: expected a short list");
   });
 
   it("never stores the user's file name: stored names depend on the type only", () => {
@@ -176,6 +178,7 @@ describe("validateReportPayload: attachment manifest", () => {
     expect(ATTACHMENT_KINDS.screenshot.storedName("image/webp")).toBe("screenshot.webp");
     expect(ATTACHMENT_KINDS.screenshot.storedName("image/jpeg")).toBe("screenshot.jpg");
     expect(ATTACHMENT_KINDS.bootdump.storedName()).toBe("bootdump-0x000000.bin");
+    expect(ATTACHMENT_KINDS.measurement.storedName()).toBe("measurement.txt");
   });
 
   it("keeps every attachment inside the total request cap", () => {
@@ -238,6 +241,21 @@ describe("sniffImageType", () => {
     expect(sniffImageType(new TextEncoder().encode("<html><script>alert(1)</script>"))).toBeNull();
     expect(sniffImageType(bytes(0x4d, 0x5a, 0x90, 0x00))).toBeNull();
     expect(sniffImageType(bytes(0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x41, 0x56, 0x45))).toBeNull();
+  });
+});
+
+describe("isPlainText", () => {
+  const bytes = (text: string) => new TextEncoder().encode(text);
+
+  it("accepts text in any language with tabs and line breaks", () => {
+    for (const text of ["", "Lines: 2\n", "a\tb\r\nc", "Звук появился с задержкой", "声音来得晚"]) {
+      expect(isPlainText(bytes(text)), text).toBe(true);
+    }
+  });
+
+  it("rejects control characters and bytes that are no UTF-8", () => {
+    for (const text of ["a\u0000b", "\u001b[31mred", "\u007f"]) expect(isPlainText(bytes(text)), text).toBe(false);
+    expect(isPlainText(new Uint8Array([0xff, 0xfe, 0x61, 0x00]))).toBe(false);
   });
 });
 

@@ -2,10 +2,13 @@ import { isDeepStrictEqual } from "node:util";
 import { gzipSync } from "node:zlib";
 import type { Browser, BrowserContext, BrowserContextOptions, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { withBluetooth } from "./bluetooth";
 import { EN } from "../src/i18n/en";
 import { connected, launchBrowser, type Demo } from "./harness";
 import { PagesServer, builtRelease, mainScript, nextRelease, type Release } from "./pages-server";
 
+// The picker tests need Web Serial. On a Mac the same button opens the Bridge instead.
+const serialBrowser = withBluetooth({ device: "windows" });
 const release: Release = builtRelease();
 const MAIN = `/${mainScript(release)}`;
 /** For one wait. Only ever used up by a real failure: busy machines take their time. */
@@ -388,7 +391,8 @@ const isLateText = (url: string) => /\/\w+-more-[\w-]+\.js$/.test(url);
 describe.concurrent("texts", { timeout: 3 * PATIENCE_MS }, () => {
   it.for(["en-US", "zh-CN"])("are complete before the rest of the dictionary is there (%s)", async (locale, { server, newPage }) => {
     server.fault = (url) => (isLateText(url) ? "hang" : undefined);
-    const page = await newPage({ locale });
+    const page = await newPage({ locale, userAgent: serialBrowser.userAgent });
+    await serialBrowser.init(page.context());
     await page.goto(server.base);
     await connectButton(page).waitFor();
     // A text that is not there yet would show as its key.
@@ -768,11 +772,14 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
 
 describe.concurrent("a new version while Studio is open", { timeout: 3 * PATIENCE_MS }, () => {
   it("is mentioned in one line, but not while earbuds are connected", async ({ server, newPage }) => {
-    const page = await newPage();
+    const page = await newPage({ userAgent: serialBrowser.userAgent });
+    await serialBrowser.init(page.context());
     await page.clock.install();
     await page.goto(`${server.base}/?demo=tb`);
     await page.clock.runFor(5000);
     await connected(page).waitFor();
+    // A deploy takes away what the page has not loaded yet. Missing parts have their own tests above.
+    await page.waitForLoadState("networkidle");
     server.release = await nextRelease(release);
     const comeBack = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
     await comeBack();

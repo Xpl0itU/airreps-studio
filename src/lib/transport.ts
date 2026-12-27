@@ -484,6 +484,8 @@ export const BLE_GATT_CONNECT_TIMEOUT_MS = 15_000;
  */
 export const IOS_GATT_CONNECT_TIMEOUT_MS = 60_000;
 export const BLE_GATT_DISCOVERY_TIMEOUT_MS = 10_000;
+/** Before an iPhone is asked again for a service it did not find. */
+const IOS_ASK_AGAIN_MS = 1_000;
 
 export interface WebBluetoothConnectOptions {
   /** Cancel pending setup when its owner goes away. */
@@ -502,6 +504,8 @@ export interface WebBluetoothConnectOptions {
   device?: BleDevice;
   /** Called with the device to connect to, before anything is opened. A promise holds that up. */
   onPicked?: (device: BleDevice) => unknown;
+  /** Something worth having in a problem report. */
+  onNote?: (note: string) => void;
 }
 
 /** A picked device. The browser forgets it when the page closes. */
@@ -549,7 +553,8 @@ function bleRetryHint(os: HostOs): string {
  * What kind of row was picked, without the name itself: it tells a wrong pick from earbuds
  * that would not connect, and goes into problem reports.
  */
-function pickedDeviceNote(name: string | null | undefined): string {
+/** What kind of row was picked, never its name. */
+export function pickedDeviceNote(name: string | null | undefined): string {
   if (!name?.trim()) return "The picked device has no name.";
   return /^airpods/i.test(name.trim())
     ? "The picked device is named like AirPods."
@@ -828,34 +833,29 @@ export class WebBluetoothRaceTransport implements ByteTransport {
       const discoverySec = Math.max(1, Math.round(discoveryTimeoutMs / 1000));
       transport = await withStageTimeout(
         (async () => {
-          let tx: GattCharacteristicLike;
-          let rx: GattCharacteristicLike;
-          let protocol: BleGattProtocol = "airoha";
-          let label: string;
-          try {
-            ({ tx, rx } = await discover(
-              AIROHA_GATT_SERVICE_UUID,
-              AIROHA_GATT_TX_UUID,
-              AIROHA_GATT_RX_UUID,
-            ));
-            label = device.name
-              ? `${device.name} · BLE GATT (RACE)`
-              : "Bluetooth LE GATT (RACE)";
-          } catch (airohaErr) {
+          const find = async () => {
             try {
-              ({ tx, rx } = await discover(
-                HUILIAN_GATT_SERVICE_UUID,
-                HUILIAN_GATT_TX_UUID,
-                HUILIAN_GATT_RX_UUID,
-              ));
-              protocol = "huilian";
-              label = device.name
-                ? `${device.name} · BLE GATT (StarFun)`
-                : "Bluetooth LE GATT (StarFun)";
-            } catch {
-              throw airohaErr;
+              const found = await discover(AIROHA_GATT_SERVICE_UUID, AIROHA_GATT_TX_UUID, AIROHA_GATT_RX_UUID);
+              return { ...found, protocol: "airoha" as BleGattProtocol, kind: "RACE" };
+            } catch (airohaErr) {
+              try {
+                const found = await discover(HUILIAN_GATT_SERVICE_UUID, HUILIAN_GATT_TX_UUID, HUILIAN_GATT_RX_UUID);
+                return { ...found, protocol: "huilian" as BleGattProtocol, kind: "StarFun" };
+              } catch {
+                throw airohaErr;
+              }
             }
-          }
+          };
+          const { tx, rx, protocol, kind } = await find().catch(async (e: unknown) => {
+            // Bluefy says "2" to everything, so it need not be the earbuds' own "not found": it said
+            // so five times to an owner who got in after that (AR-BC4D42, #60).
+            const code = os === "ios" ? bareNumericRejectionCode(e) : null;
+            if (code === null || !gatt.connected) throw e;
+            opts.onNote?.(`no service yet (Bluefy code ${code}), asking once more on the same link`);
+            await new Promise((r) => setTimeout(r, IOS_ASK_AGAIN_MS));
+            return find();
+          });
+          const label = device.name ? `${device.name} · BLE GATT (${kind})` : `Bluetooth LE GATT (${kind})`;
           discovery.signal.throwIfAborted();
           await rx.startNotifications();
           discovery.signal.throwIfAborted();
@@ -900,7 +900,7 @@ export class WebBluetoothRaceTransport implements ByteTransport {
         "ble-no-service",
         "connect2.errBleNoService",
         { error: msg },
-        `Neither Airoha RACE nor Huilian StarFun BLE GATT service was found on this device (${msg}). ` +
+        `Neither Airoha RACE nor Huilian StarFun BLE GATT service was found on this device (${msg}). ${pickedDeviceNote(device.name)} ` +
           "Make sure you selected your earbuds and not another Bluetooth device.",
       );
     }

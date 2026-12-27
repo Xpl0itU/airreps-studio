@@ -3,7 +3,7 @@ import { History } from "lucide-react";
 import { Button } from "../components/ui";
 import { useI18n } from "../i18n";
 import { SamePairQuestion } from "../components/SamePairQuestion";
-import { clearIdentity, identityDrift, loadIdentity, notThisIdentity } from "../lib/identityGuard";
+import { identityDrift, loadIdentity, notThisIdentity } from "../lib/identityGuard";
 import { useSession, type YfySession } from "../session";
 import { useNameWriter, useSerialWriter } from "./identityWrites";
 
@@ -25,14 +25,14 @@ export function RestoreIdentityNotice({
   const drift = identityDrift(before, storedName, session.info.serial ?? null);
   if (!drift) return null;
 
-  const forget = () => {
-    clearIdentity();
+  const finish = (result: "restored" | "kept") => {
+    before?.finish(result);
     setBefore(null);
   };
   const restore = async () => {
     if (drift.name && !(await writeName(session, drift.name))) return;
     if (drift.serial && !(await writeSerial(drift.serial, t("identity.serialRestoreFailed")))) return;
-    forget();
+    finish("restored");
   };
 
   if (before && !before.samePair) {
@@ -68,7 +68,7 @@ export function RestoreIdentityNotice({
           >
             {t("identity.putBack")}
           </Button>
-          <Button size="sm" variant="ghost" onClick={forget}>
+          <Button size="sm" variant="ghost" onClick={() => finish("kept")}>
             {t("identity.keepNew")}
           </Button>
         </div>

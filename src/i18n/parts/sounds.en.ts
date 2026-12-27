@@ -30,7 +30,7 @@ export const SOUNDS_EN = {
   "sounds.check.damaged": "Some chimes are damaged",
   "sounds.check.damagedBody":
     "The list of chimes is there, but not all of them are stored correctly. A chime can be missing or sound wrong.",
-  "sounds.check.other": "These are not the original chimes",
+  "sounds.check.other": "These are different chimes",
   "sounds.check.otherOne": "One earbud has different chimes",
   "sounds.check.otherBody":
     "There are chimes, but not the ones Studio knows. That does not have to be a fault. If you hear them, there is nothing to do. If you do not, send us the result.",
@@ -38,9 +38,7 @@ export const SOUNDS_EN = {
 
   "sounds.check.outlook": "Can they come back?",
   "sounds.check.outlookBody":
-    "Studio can probably put them back. This has not been tried on real earbuds yet, so Studio does not offer it here.",
-  "sounds.check.outlookSend":
-    "Send us the result. When you can try it, Studio says so under “{reports}”. If you add your GitHub name, we can also write to you there. Reports are deleted after {days} days. If there is no news by then, check again and send a new result.",
+    "Studio has the original chimes and can write them back to both earbuds. So far this has worked on two real pairs, right after an update. It is still experimental.",
   "sounds.check.why.model":
     "These earbuds did not report the model this check is made for, so Studio did not compare their chimes.",
   "sounds.check.why.layout":

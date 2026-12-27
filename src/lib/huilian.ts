@@ -178,7 +178,7 @@ export const HUILIAN_AUDIO_PRESETS = [
 /** The id StarFun uses for the owner's own curve (EqPresetEffect.getNameByIndex). */
 export const HUILIAN_EQ_CUSTOM_ID = 170;
 
-/** StarFun `Eq2ItemType` parameter codes used in `C0 92`, `C0 A3`, and `SLEQ` `.eq2` flash data. */
+/** StarFun `Eq2ItemType` parameter codes used in `C0 92`, `C0 A3`, and the stored `.eq2` file. */
 export const HUILIAN_EQ_PARAM_TYPE = {
   FREQ: 0,
   Q: 1,
@@ -250,7 +250,7 @@ export function isHuilianTimeout(e: unknown): boolean {
   return e instanceof Error && /^Timeout waiting for Huilian response/.test(e.message);
 }
 
-function encodeHuilianFilterType(
+export function encodeHuilianFilterType(
   t: HuilianCustomEqBand["type"],
 ): number {
   if (typeof t === "number" && Number.isFinite(t)) return t;
@@ -259,175 +259,13 @@ function encodeHuilianFilterType(
   return HUILIAN_EQ_FILTER_TYPE.PEAKING;
 }
 
-function decodeHuilianFilterType(
+export function decodeHuilianFilterType(
   code: number,
 ): "lowshelf" | "peaking" | "highshelf" | number {
   if (code === HUILIAN_EQ_FILTER_TYPE.LOW_SHELF) return "lowshelf";
   if (code === HUILIAN_EQ_FILTER_TYPE.PEAKING) return "peaking";
   if (code === HUILIAN_EQ_FILTER_TYPE.HIGH_SHELF) return "highshelf";
   return code;
-}
-
-export const DEFAULT_CUSTOM_EQ_FREQS = [
-  32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000,
-];
-
-/**
- * Encode a Huilian custom EQ config into StarFun's exact `SLEQ` `.eq2` binary container
- * (verified byte-for-byte against `libuparser-lib.so` `buildEq2DataBuffer` and `demo.eq2`).
- */
-export function buildSleqBuffer(
-  config: HuilianCustomEqConfig,
-  paramTypes?: number[],
-): Uint8Array {
-  const allow = (type: number) =>
-    !paramTypes || paramTypes.length === 0 || paramTypes.includes(type);
-  const items: Array<{ type: number; idx: number; val: number }> = [];
-  if (allow(HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME)) {
-    const preGain = Math.max(-12, Math.min(12, config.preGain || 0));
-    items.push({ type: HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME, idx: 0, val: preGain });
-  }
-  config.bands.forEach((b, idx) => {
-    if (allow(HUILIAN_EQ_PARAM_TYPE.FREQ)) {
-      items.push({ type: HUILIAN_EQ_PARAM_TYPE.FREQ, idx, val: b.freq });
-    }
-    if (allow(HUILIAN_EQ_PARAM_TYPE.GAIN)) {
-      // Same rule as the live preview: without an enable parameter a
-      // switched-off band can only be stored as flat.
-      const audible = b.enabled || allow(HUILIAN_EQ_PARAM_TYPE.ENABLE);
-      items.push({
-        type: HUILIAN_EQ_PARAM_TYPE.GAIN,
-        idx,
-        val: audible ? Math.max(-12, Math.min(12, b.gain)) : 0,
-      });
-    }
-    if (allow(HUILIAN_EQ_PARAM_TYPE.Q)) {
-      items.push({ type: HUILIAN_EQ_PARAM_TYPE.Q, idx, val: b.q });
-    }
-    if (allow(HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE)) {
-      items.push({
-        type: HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE,
-        idx,
-        val: encodeHuilianFilterType(b.type),
-      });
-    }
-    if (allow(HUILIAN_EQ_PARAM_TYPE.ENABLE)) {
-      items.push({
-        type: HUILIAN_EQ_PARAM_TYPE.ENABLE,
-        idx,
-        val: b.enabled ? 1 : 0,
-      });
-    }
-  });
-
-  const groupCount = 1;
-  const headerLen = 10 + 2 * groupCount; // 12 bytes covered by headerCrc
-  const dataOffset = 14 + 2 * groupCount; // 16 bytes (no extra metadata)
-  const out = new Uint8Array(dataOffset + items.length * 8);
-  const dv = new DataView(out.buffer);
-
-  // Magic "SLEQ"
-  out[0] = 0x53;
-  out[1] = 0x4c;
-  out[2] = 0x45;
-  out[3] = 0x51;
-  out[4] = 0x02; // version 2
-  out[5] = groupCount;
-  dv.setUint16(6, 0, true);
-  dv.setUint16(8, dataOffset, true);
-  dv.setUint16(10, items.length, true);
-
-  let pos = dataOffset;
-  for (const it of items) {
-    out[pos++] = 0; // pageId = PID_MUSIC (0)
-    out[pos++] = it.type & 0xff;
-    out[pos++] = it.idx & 0xff;
-    out[pos++] = 0;
-    dv.setFloat32(pos, it.val, true);
-    pos += 4;
-  }
-
-  const headerCrc = crc16Ccitt(0xffff, out.subarray(0, headerLen));
-  const dataCrc = crc16Ccitt(0xffff, out.subarray(dataOffset));
-  dv.setUint16(headerLen, headerCrc, true);
-  dv.setUint16(headerLen + 2, dataCrc, true);
-  return out;
-}
-
-/**
- * Parse a StarFun `SLEQ` `.eq2` binary buffer returned by `C0 93` + `C0 94`
- * (verifying both CRC-16/CCITT checksums and extracting music EQ page 0).
- */
-export function parseSleqBuffer(bytes: Uint8Array): HuilianCustomEqConfig | null {
-  if (bytes.length < 16) return null;
-  if (
-    bytes[0] !== 0x53 ||
-    bytes[1] !== 0x4c ||
-    bytes[2] !== 0x45 ||
-    bytes[3] !== 0x51
-  ) {
-    return null;
-  }
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const groupCount = bytes[5];
-  if (groupCount < 1) return null;
-  const headerLen = 10 + 2 * groupCount;
-  if (bytes.length < headerLen + 4) return null;
-  const dataOffset = dv.getUint16(8, true);
-  if (dataOffset < headerLen + 4 || dataOffset > bytes.length) return null;
-
-  const expectedHeaderCrc = dv.getUint16(headerLen, true);
-  const expectedDataCrc = dv.getUint16(headerLen + 2, true);
-  const calcHeaderCrc = crc16Ccitt(0xffff, bytes.subarray(0, headerLen));
-  const calcDataCrc = crc16Ccitt(0xffff, bytes.subarray(dataOffset));
-  if (calcHeaderCrc !== expectedHeaderCrc || calcDataCrc !== expectedDataCrc) {
-    return null;
-  }
-
-  let preGain = 0;
-  const bandMap = new Map<number, HuilianCustomEqBand>();
-  const ensureBand = (idx: number): HuilianCustomEqBand => {
-    let b = bandMap.get(idx);
-    if (!b) {
-      b = {
-        freq: DEFAULT_CUSTOM_EQ_FREQS[idx] ?? 1000,
-        gain: 0,
-        q: 1.4,
-        enabled: true,
-        type: "peaking",
-      };
-      bandMap.set(idx, b);
-    }
-    return b;
-  };
-
-  for (let pos = dataOffset; pos + 8 <= bytes.length; pos += 8) {
-    const pageId = bytes[pos];
-    if (pageId !== 0) continue; // PID_MUSIC only
-    const paramType = bytes[pos + 1];
-    const itemIdx = bytes[pos + 2];
-    const val = dv.getFloat32(pos + 4, true);
-    if (!Number.isFinite(val)) continue;
-    if (paramType === HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME) {
-      preGain = val;
-    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.FREQ) {
-      ensureBand(itemIdx).freq = Math.round(val);
-    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.Q) {
-      ensureBand(itemIdx).q = val;
-    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.GAIN) {
-      ensureBand(itemIdx).gain = val;
-    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.FILTER_TYPE) {
-      ensureBand(itemIdx).type = decodeHuilianFilterType(Math.round(val));
-    } else if (paramType === HUILIAN_EQ_PARAM_TYPE.ENABLE) {
-      ensureBand(itemIdx).enabled = val !== 0;
-    }
-  }
-
-  const bands = Array.from(bandMap.entries())
-    .sort((a, b) => a[0] - b[0])
-    .map(([, b]) => b);
-
-  return { preGain, bands };
 }
 
 /**
@@ -1248,80 +1086,48 @@ export class HuilianClient {
     };
   }
 
-  /**
-   * `C0 93` (length) + paginated `C0 94 <chunkLen> <pktIdx>` (up to 200B/pkt) → parse `SLEQ` `.eq2` curve
-   * saved in earbud flash (`HomeActivity2.java:2984-3028`).
-   */
-  async readCustomEq(): Promise<(HuilianCustomEqConfig & { rawLength: number }) | null> {
+  /** The file with the owner's own sound: `C0 93` says how long it is, `C0 94` reads up to 200 bytes of it. */
+  async readCustomEqFile(): Promise<Uint8Array | null> {
     this.assertVerified();
-    const lenPayload = await this.tryHex("C093");
-    if (!lenPayload || lenPayload.length < 4) return null;
-    const totalLen = new DataView(
-      lenPayload.buffer,
-      lenPayload.byteOffset,
-      lenPayload.byteLength,
-    ).getUint32(0, true);
-    if (totalLen === 0 || totalLen > 16384) return null;
+    const length = await this.tryHex("C093");
+    if (!length || length.length < 4) return null;
+    const total = new DataView(length.buffer, length.byteOffset, length.byteLength).getUint32(0, true);
+    if (total === 0 || total > 16384) return null;
 
-    const merged = new Uint8Array(totalLen);
+    const file = new Uint8Array(total);
     let received = 0;
-    let pktIdx = 0;
-    while (received < totalLen) {
-      const reqLen = Math.min(200, totalLen - received);
-      const resp = await this.sendCommand(
-        new Uint8Array([0xc0, 0x94, reqLen & 0xff, pktIdx & 0xff]),
-        2500,
-      );
-      const data = this.data(resp);
-      if (!data || data.length < 2) return null;
-      const chunk = data.subarray(1); // byte 0 is echoed packet index
-      const copyLen = Math.min(chunk.length, totalLen - received);
-      if (copyLen === 0) break;
-      merged.set(chunk.subarray(0, copyLen), received);
-      received += copyLen;
-      pktIdx++;
-      if (pktIdx > 128) break;
+    for (let packet = 0; received < total; packet++) {
+      const wanted = Math.min(200, total - received);
+      const answer = await this.sendCommand(new Uint8Array([0xc0, 0x94, wanted, packet]), 2500);
+      const part = this.data(answer)?.subarray(1, 1 + wanted); // the first byte repeats the number
+      if (!part?.length) return null;
+      file.set(part, received);
+      received += part.length;
     }
-
-    const parsed = parseSleqBuffer(merged.subarray(0, received));
-    return parsed ? { ...parsed, rawLength: received } : null;
+    return file;
   }
 
   /**
-   * Persist a custom EQ curve permanently to Huilian earbud flash as a `SLEQ` `.eq2` binary via
-   * 64-byte `C0 A4 <len+1> <pktIdx> <chunk...>` packets (`CustomEqActivity.java:258-272`).
+   * Stores that file in packets of 64 bytes, at the pace of StarFun (`CustomEqActivity$5`).
+   * StarFun sends all of them whatever the earbuds answer, so this does too: stopping halfway
+   * left half a file on the earbuds (AR-BC4D42). Returns their first answer that isn't 0. Only
+   * reading the file again tells what was stored.
    */
-  async saveCustomEq(
-    config: HuilianCustomEqConfig,
-    opts?: { paramTypes?: number[]; chunkDelayMs?: number },
-  ): Promise<{ bytesWritten: number; packets: number }> {
+  async writeCustomEqFile(file: Uint8Array): Promise<number> {
     this.assertVerified();
-    const sleq = buildSleqBuffer(config, opts?.paramTypes);
-    const chunkSize = 64;
-    const packets = Math.ceil(sleq.length / chunkSize);
-    for (let i = 0; i < packets; i++) {
-      const slice = sleq.subarray(i * chunkSize, Math.min(sleq.length, (i + 1) * chunkSize));
-      const frame = new Uint8Array(4 + slice.length);
-      frame[0] = 0xc0;
-      frame[1] = 0xa4;
-      frame[2] = (slice.length + 1) & 0xff;
-      frame[3] = i & 0xff;
-      frame.set(slice, 4);
-      const ack = await this.sendCommand(frame, 2500);
-      const ackData = this.data(ack);
-      if (ackData && ackData.length >= 1 && ackData[0] !== 0x00) {
-        throw new DetailedError(
-          `Custom EQ flash save rejected at packet #${i} (status 0x${ackData[0].toString(16)}).`,
-          "sound.errSaveRefused",
-        );
-      }
-      if (opts?.chunkDelayMs && opts.chunkDelayMs > 0 && i + 1 < packets) {
-        await new Promise((r) => setTimeout(r, opts.chunkDelayMs));
-      }
+    const pause = this.transport.kind === "demo" ? 0 : 500;
+    let refusal = 0;
+    for (let at = 0; at < file.length; at += 64) {
+      const part = file.subarray(at, at + 64);
+      const next = new Promise((r) => setTimeout(r, pause));
+      const answer = await this.sendUnlessLost(new Uint8Array([0xc0, 0xa4, part.length + 1, at / 64, ...part]), 2500);
+      if (answer instanceof Uint8Array) refusal ||= this.data(answer)?.[0] ?? 0;
+      await next;
     }
-    // StarFun queries C0 93 after C0 A4 to finalize/refresh the stored length
-    await this.tryHex("C093", 1500);
-    return { bytesWritten: sleq.length, packets };
+    // StarFun asks for the length afterwards and gives the earbuds a moment.
+    await this.tryHex("C093");
+    await new Promise((r) => setTimeout(r, pause));
+    return refusal;
   }
 
   private data(r: Uint8Array | null): Uint8Array | null {

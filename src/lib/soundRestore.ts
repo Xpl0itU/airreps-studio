@@ -37,6 +37,7 @@ import {
 import { type Said, StudioError, say } from "./say";
 import type { MessageKey } from "../i18n/en";
 import type { TextParams } from "../i18n/format";
+import { isOurDamage } from "../s52/damage";
 
 const PAGE = 0x100;
 const SECTOR = 0x1000;
@@ -405,7 +406,7 @@ export interface EarbudSounds {
   reported: { company: string | null; module: string | null };
   updateArea: Partition | null;
   soundPartition: Partition | null;
-  /** Last note about an update: `0xffff` none, `0x0101` done. */
+  /** Last note about an update: `0xffff` none, `0x0101` done, `0x0322` done with its sounds. */
   updateState: number | null;
   /** The earbud's own checksum of a sector agrees with reading that sector. */
   hashFits: boolean;
@@ -423,6 +424,17 @@ export interface SoundCheck {
 }
 
 const NO_UPDATE_WAITING = [0xffff, 0x0101];
+/** The maker's app writes this at the very end, once it has put the sounds back. */
+const SOUNDS_PUT_BACK = 0x0322;
+
+/**
+ * Nothing about an update is left to do. `SOUNDS_PUT_BACK` counts only when they really are
+ * there: how an earbud gets that note and no sounds is not known, and the maker's app would
+ * begin a whole update then, not write the sounds.
+ */
+const isAtRest = ({ updateState, found }: Pick<EarbudSounds, "updateState" | "found">) =>
+  updateState !== null &&
+  (NO_UPDATE_WAITING.includes(updateState) || (updateState === SOUNDS_PUT_BACK && found === "present"));
 
 const sideOf = ({ module }: FirmwareHeader): "left" | "right" =>
   module.endsWith("_L") ? "left" : "right";
@@ -456,7 +468,7 @@ function whyNot(e: EarbudSounds): SoundRestoreError | null {
     return no("sounds.refuse.layout", `update area ${partitionText(updateArea)}`);
   }
   if (!e.hashFits) return no("sounds.refuse.layout", "checksum of the memory map");
-  if (updateState === null || !NO_UPDATE_WAITING.includes(updateState)) {
+  if (!isAtRest(e)) {
     return no("sounds.refuse.update", `state ${stateText(updateState)}`);
   }
   if (e.found === "other") return no("sounds.refuse.other", `${e.wrong.length} sectors differ`);
@@ -568,6 +580,17 @@ async function inspectPair(
   return { earbuds, refusal, complete: !oneForBoth && earbuds.every((e) => e.found === "present") };
 }
 
+/**
+ * Chimes that Studio's own update has damaged are not a set of somebody else, once
+ * `src/s52/damage.ts` has proven it. Everything else stays refused.
+ */
+export function withOurDamage(race: RaceClient, check: SoundCheck): SoundCheck {
+  const { refusal } = check;
+  const earbuds = check.earbuds.map((e) => (isOurDamage(race, e) ? { ...e, found: "damaged" as const } : e));
+  if (refusal?.text.key !== "sounds.refuse.other") return { ...check, earbuds };
+  return { ...check, earbuds, refusal: earbuds.map(whyNot).find((r) => r !== null) ?? null };
+}
+
 export interface SoundOptions {
   signal?: AbortSignal;
   onProgress?: (p: FotaProgress) => void;
@@ -668,7 +691,7 @@ export async function restoreSounds(
   report(progress("preflight", 1, say("sounds.checking")));
   const pair = await openPair(race, signal);
   // Always checked here again: the answer that led to this repair can be from another pair.
-  const before = await inspectPair(pair, image);
+  const before = withOurDamage(race, await inspectPair(pair, image));
   if (before.complete) return { alreadyThere: true, before };
   if (before.refusal) throw before.refusal;
 

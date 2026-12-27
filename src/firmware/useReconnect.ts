@@ -2,12 +2,20 @@ import { useRef, useState } from "react";
 import { useSession, type DemoProfile } from "../session";
 import type { FlashRun } from "./run";
 
+/** Test builds with a demo of their own, because Studio has a page for them. */
+const TEST_DEMOS: Partial<Record<string, DemoProfile>> = {
+  "s705-705.59-ultra-v180t8-tester": "705.59-t8",
+  "s705-705.59-ultra-v180t10-tester": "705.59-t10",
+};
+
 /** Demo earbuds "run" the new version afterwards where there is a demo of it. */
 export function demoProfileAfter(run: Pick<FlashRun, "build" | "link" | "failure">): DemoProfile {
   const before = run.link.demoProfile ?? "865.8";
   // Broken off before it was installed: the old version still runs.
   if (run.failure && !run.failure.maybe) return before;
   if (!run.build.name.startsWith("ULTRA") || run.build.soundsOnly) return before;
+  const testDemo = TEST_DEMOS[run.build.entryId ?? ""];
+  if (testDemo) return testDemo;
   if (before.startsWith("705.59")) return "705.59-ultra";
   return before.startsWith("865.") ? "865.10-ultra" : before;
 }

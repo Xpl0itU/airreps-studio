@@ -234,6 +234,12 @@ describe("the step-by-step help", () => {
     await heading(page, "Start the AirReps macOS Bridge").waitFor({ timeout: 15_000 });
     expect(await fake.lists(page)).toBe(0);
     expect(await page.getByRole("button", { name: "Copy command" }).first().isVisible()).toBe(true);
+    // Copied by hand it has to be the same command: two spaces used to become one (AR-TCQ58B).
+    const [shown, byHand] = await page.locator("code", { hasText: "shasum" }).first().evaluate((el) => {
+      getSelection()?.selectAllChildren(el);
+      return [el.textContent, getSelection()?.toString()];
+    });
+    expect(byHand).toBe(shown);
     await close();
   });
 
@@ -297,6 +303,24 @@ describe("a Mac with the Bridge", () => {
     await press(page, "Connect again");
     await connected(page);
     expect(await fake.opens(page)).toBe(opens + 1);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  it("tries the other channel by itself when nothing answers on the first one", async () => {
+    const { page, errors, close } = await openStudio(
+      withBluetooth({ device: "mac", bridge: true, mute: true, localAccess: "granted" }),
+    );
+    await page.getByText("Ready. The Bridge is running on this Mac.").waitFor();
+    await press(page, "Connect earbuds");
+    await connected(page);
+    const tried = await fake.bridged(page);
+    expect(new Set(tried).size).toBe(2);
+    // And only the one that answered from now on.
+    await disconnect(page);
+    await press(page, "Connect again");
+    await connected(page);
+    expect(await fake.bridged(page)).toEqual([...tried, tried[1]]);
     expect(errors).toEqual([]);
     await close();
   });

@@ -1,5 +1,6 @@
 import type { Locator, Page } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { withBluetooth } from "./bluetooth";
 import { openStudio, startBrowser, stopBrowser, type OpenOptions } from "./harness";
 
 beforeAll(startBrowser);
@@ -287,7 +288,9 @@ describe("report a problem", () => {
   });
 
   it("answers from how the last try ended, and leads back to connecting", async () => {
-    const { page, close } = await openStudio({ width: 360, height: 740, touch: true });
+    const { page, close } = await openStudio({
+      width: 360, height: 740, touch: true, ...withBluetooth({ device: "windows" }),
+    });
     await page.evaluate(() => {
       const serial = (navigator as unknown as { serial: { requestPort: () => Promise<never> } }).serial;
       // A list that was open for a moment and then closed.

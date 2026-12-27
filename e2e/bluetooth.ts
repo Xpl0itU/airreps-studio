@@ -63,6 +63,8 @@ export interface FakeBluetooth {
   gatt?: "answers" | "refuses" | "hangs";
   /** Mac: whether the AirReps Bridge runs, and what the browser says about reaching it. */
   bridge?: boolean;
+  /** The first channel opens and stays silent, as on HR earbuds. Otherwise it can't be opened. */
+  mute?: boolean;
   /** Other earbuds are connected to the Mac as well. */
   twoPairs?: boolean;
   localAccess?: "granted" | "denied" | "prompt";
@@ -299,6 +301,7 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
     static hangUp: (() => void) | null = null;
     binaryType = "arraybuffer";
     readyState = 0;
+    private mute = false;
     onopen: (() => void) | null = null;
     onmessage: ((e: { data: unknown }) => void) | null = null;
     onerror: (() => void) | null = null;
@@ -316,7 +319,7 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
     send(data: string | Uint8Array) {
       const say = (m: unknown) => setTimeout(() => this.onmessage?.({ data: m }), 5);
       if (typeof data !== "string") {
-        const r = reply(new Uint8Array(data));
+        const r = this.mute ? null : reply(new Uint8Array(data));
         if (r) say(r.buffer);
         return;
       }
@@ -326,7 +329,8 @@ function install(o: FakeBluetooth & Omit<Device, "userAgent">) {
       state.opens++;
       state.bridged.push(m.id!);
       const picked = CHANNELS.find((c) => c.id === m.id)!;
-      if (picked.channel === 1) return say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
+      this.mute = o.mute === true && picked.channel === 1;
+      if (picked.channel === 1 && !o.mute) return say(JSON.stringify({ type: "closed", reason: "Could not open RFCOMM channel 1." }));
       say(JSON.stringify({ ...picked, type: "opened" }));
       Bridge.hangUp = () => {
         Bridge.hangUp = null;

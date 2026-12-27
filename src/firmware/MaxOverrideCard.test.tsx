@@ -103,7 +103,7 @@ describe("MaxOverrideCard, iOS 27 pairing fix", () => {
       "This is the maker’s 152.6.23.50 with one small change that fixes pairing with iOS 27.",
     );
     expect(text).toContain("“Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first");
-    expect(text).toContain("It is confirmed on 5 real H23 headsets.");
+    expect(text).toContain("It is confirmed on 6 real H23 headsets.");
     expect(text).toContain("turn off Bluetooth on the iPhone");
     expect(text).toContain("I then have to forget the headset on the iPhone and the Mac and pair it again");
     expect(text).toContain("an AirPods Max can’t be recovered if the update fails");

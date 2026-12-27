@@ -15,7 +15,7 @@ export const REPORTS2_EN = {
   "reports2.known.pairFirst":
     "Open the Bluetooth settings of this device and connect the earbuds there. They must show as “Connected”.",
   "reports2.known.otherChip":
-    "Still nothing? Then they are probably real AirPods, or they have a chip Studio can’t talk to. That is common in very cheap replicas.",
+    "Still nothing? Then they are probably real AirPods, or they have a chip Studio can’t talk to. That is common in very cheap replicas. Earbuds with a BES or Realtek chip have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
 
   "reports2.known.iphoneBrowser.title": "This browser can’t connect on an iPhone or iPad",
   "reports2.known.iphoneBrowser.body":
@@ -137,6 +137,13 @@ export const REPORTS2_EN = {
   "reports2.sent.noScreenshot":
     "The report arrived, but the server had no room for the image. Keep the image in case we ask for it.",
   "reports2.sent.noDump": "The report arrived, but the server had no room for the start-up data.",
+  "reports2.sent.noMeasurement":
+    "The report arrived, but the server had no room for the measurement. Save it as a file in case we ask for it.",
+  "reports2.measurement.label": "Include the measurement of the two devices test",
+  "reports2.measurement.hint":
+    "A text file of {size}: what the earbuds sent and what you noted. Lines: {n}. It holds no name, address or serial number.",
+  "reports2.measurement.show": "Read the measurement",
+  "reports2.measurement.aria": "The measurement as it will be sent",
 
   "reports2.mine.title": "Your reports",
   "reports2.mine.open": "See what became of them",

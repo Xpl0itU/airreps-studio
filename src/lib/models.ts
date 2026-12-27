@@ -398,9 +398,10 @@ export interface ActivePartitionMap {
  *   - `testerBuildOne`: one or two owners run this tester build on real earbuds. The release notes say
  *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
- *   - `testerRoughStart`: a tester build that three real pairs run, and that misbehaved right after
- *     the update until the buds had been reset.
+ *   - `testerRoughStart`: a tester build that four real pairs run, and that misbehaved right after
+ *     the update for two of the three owners, until the buds had been reset.
  *   - `appleTvFullVolume`: loud enough to matter before the first song, so it is not left to the notes.
+ *   - `erasesChimes`: installing it erases the sounds, and its guided page puts them back.
  */
 export type FirmwareAdvisory =
   | "icloudBetaUnconfirmed"
@@ -416,7 +417,8 @@ export type FirmwareAdvisory =
   | "testerBuildMax"
   | "testerBuildMaxFew"
   | "testerRoughStart"
-  | "appleTvFullVolume";
+  | "appleTvFullVolume"
+  | "erasesChimes";
 
 /** Advisories that describe a role rather than a risk are shown in a neutral tone. */
 export const INFO_FIRMWARE_ADVISORIES: ReadonlySet<FirmwareAdvisory> = new Set([
@@ -451,6 +453,9 @@ export type FirmwareBenefit =
   | "appleTvVolume"
   | "recordsAtOnce"
   | "musicPlaysOn"
+  | "playTakesOver"
+  | "nodCorrection"
+  | "twoDevicesLog"
   | "iosPairing"
   | "newerIphonesTest"
   | "previousUltra"
@@ -486,6 +491,11 @@ export interface CommunityFirmwareEntry {
    * it are still recognised and told about the newer one.
    */
   supersededBy?: string;
+  /**
+   * The page in Firmware that installs this build. The normal installer refuses it: these earbuds
+   * need more than an update. It is only offered to earbuds that run one of `fromVersions`.
+   */
+  guide?: "s52";
   /** Shown as a visible line on the catalog row and before flashing, in both languages. */
   advisories?: FirmwareAdvisory[];
   /** FOTA header SHA-256 (for dual-LR entries, Left bud header SHA-256). */
@@ -727,6 +737,19 @@ export const S705_ULTRA_V180_TEST5_BUILD = {
 } as const;
 
 /**
+ * ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): the code of `S705_ULTRA_V180_TEST5_BUILD` bit for bit, only
+ * the version text and its check bytes differ. So CM4 and ROFS have Test 5's hashes, and
+ * `verifyInstalledFirmware` needs the version the earbuds report to tell the two apart.
+ */
+export const S705_ULTRA_V180_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8.0_fota.bin",
+  fileSha256: "04fc31377738504d032fe9cd23b4ea1c5cf8b62463665579ded4454118eb5881",
+  headerSha256: "7feae4f88efdd067e04b289b82a9dafe1d0606ccd742e652ee48310cf1fca7aa",
+  cm4Sha256: S705_ULTRA_V180_TEST5_BUILD.cm4Sha256,
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * The sixth test build of ULTRA v1.8.0 for Pro 3 V7 TB (S865), in place of the fifth: Test 5 plus the
  * change of `S705_ULTRA_V180_TEST5_BUILD`, from the same source. The earbuds report
  * `V310.1.865.10.ULTRA.v1.8T6`. Never run on real earbuds when it was added.
@@ -769,8 +792,84 @@ export const S865_ULTRA_V180_TEST7_BUILD = {
   rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
+/**
+ * First candidate for ULTRA v1.8.0 on Pro 2 V5.3 TB (S705), withdrawn after the first real pair (#80):
+ * switching between an iPhone and a Mac got worse, so `S705_ULTRA_V180_TEST5_BUILD` is listed again.
+ * `S705_ULTRA_V180_TEST5_BUILD` plus two fixes for two devices at once, both for faults the maker's
+ * firmware has too. A device that kept its stream open and reports "playing" again now counts as a new
+ * start (#80). A device that starts a sound of its own no longer gets our "play" afterwards. The full
+ * reset clears the iCloud record as on S865. The log line `0D 41` is gone, `0D 40` stays. They report
+ * `V310.1.705.59.ULTRA.v1.8T9`.
+ */
+export const S705_ULTRA_V180_TEST9_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T9_RC1_fota.bin",
+  fileSha256: "b40ba33ff35fdbb9d85b65344586c84b66e32df69f2479b0ac6e5ea47e072023",
+  headerSha256: "d6802052b1fbfefd492444166ed8fceba6b4c097977a7e3febcd76ab4d76f42d",
+  cm4Sha256: "8f21514be9c584d6876d06bf9ca1ff54dad4187764ba76b676035025703822df",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * Nod test for Pro 2 V5.3 TB (S705), next to the build it comes from: `S705_ULTRA_V180_TEST5_BUILD` plus a
+ * correction of the head movement the earbuds send to an iPhone, for pairs whose straight nods iOS does
+ * not recognise (#76). One angle per earbud and an "upright" mode, both off after every start; Studio sets
+ * them with `src/lib/nodCorrection.ts`. It is no candidate for v1.8.0.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.8T8`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V180_TEST8_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T8_TEST8_fota.bin",
+  fileSha256: "5fa8565cf632420ad2955e8e95290a3d91fc3af97b3855957cc8459c1290f0d6",
+  headerSha256: "488f2477f6175d64d696dbf45250aebd38273e355631f2f0ea3b90c5717801a7",
+  cm4Sha256: "88a5c870f6ee63d8f05d2c04fbc2f8f5e53f98aa78d8770de8d58139e21c9509",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
+ * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
+ * switched off until Studio switches them on one by one (`src/lib/twoDevices.ts`). It is there to find
+ * out why switching goes wrong on real pairs (#80, #84), and will not become a release.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.8T10`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V180_TEST10_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T10_TEST10_fota.bin",
+  fileSha256: "405baaaf0ac83f63a9c56f7a6540df54f6f8c3a54c8ddf8c29a95aee564b7a33",
+  headerSha256: "a41cd777bedb5b02f9ec87e61f17059ef660dd558c63026fbf07f0ab6dce76fb",
+  cm4Sha256: "6844a217aa661275d0e172d135b09eb121485513da4b56e7764a6e1996cea6bd",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * First candidate for ULTRA v1.8.0 on Pro 3 V7 TB (S865): Test 6 plus the changes of
+ * `S705_ULTRA_V180_TEST9_BUILD`, from the same source, and withdrawn with it. The earbuds report
+ * `V310.1.865.10.ULTRA.v1.8T9`. Never run on real earbuds when it was withdrawn.
+ */
+export const S865_ULTRA_V180_TEST9_BUILD = {
+  file: "V310.1.865.10_ultra_v1.8T9_RC1_fota.bin",
+  fileSha256: "5de676aecea07e1476d19455eabbb0a1b48bb0d04d80a7f4c13cea11930b73ed",
+  headerSha256: "c9c81640920de6ed2da1bb0709f1939fd4fd1a88710dc249dd27f5c5911f477c",
+  cm4Sha256: "d9fee7a124e1c6c6d6a9ec4edfab9aa56f78baf22a4b313149e5fdc949588484",
+  rofsSha256: S865_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
 const v170Chime = (file: string) =>
   `./chimes/ultra-v170/${file}?v=${S865_ULTRA_V170_BUILD.rofsSha256.slice(0, 8)}`;
+
+/** The sounds of ULTRA v1.7.0. Every later ULTRA build has the same ones. */
+const V170_CHIMES: CommunityFirmwareEntry["chimePreviews"] = [
+  { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
+  { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
+  { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
+  { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
+  { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
+  { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
+  { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
+  { chime: "findMy", url: v170Chime("Doorbell.mp3") },
+  { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
+  { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
+  { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
+  { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
+];
 
 export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
@@ -794,21 +893,36 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V170_BUILD.file}?v=${S705_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
+  },
+  {
+    id: "s705-705.59-ultra-v180",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8.0 (ULTRA v1.8.0 · finished, not yet confirmed)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // The code of Test 5, which two owners run (#76, #80, #84). It stays here until one of them has
+    // installed this very file, called with it and gone back to v1.7.0 once.
+    advisories: ["testerBuildOne"],
+    sha256: S705_ULTRA_V180_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_BUILD.file}?v=${S705_ULTRA_V180_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
   },
   {
     id: "s705-705.59-ultra-v180t5-tester",
@@ -820,6 +934,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-25 (#76, 8077936344): the Apple TV volume holds, swipes cover the whole range.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST5_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -834,21 +949,88 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST5_BUILD.file}?v=${S705_ULTRA_V180_TEST5_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+  },
+  {
+    id: "s705-705.59-ultra-v180t9-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T9 (ULTRA v1.8.0 · Test 9)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-26 (#80, 8094170500): switching between an iPhone and a Mac got worse.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180",
+    sha256: S705_ULTRA_V180_TEST9_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST9_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST9_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST9_BUILD.file}?v=${S705_ULTRA_V180_TEST9_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
+    id: "s705-705.59-ultra-v180t8-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T8 (ULTRA v1.8.0 · Test 8)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    sha256: S705_ULTRA_V180_TEST8_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST8_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST8_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST8_BUILD.file}?v=${S705_ULTRA_V180_TEST8_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
+    id: "s705-705.59-ultra-v180t10-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T10 (ULTRA v1.8.0 · Test 10)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    sha256: S705_ULTRA_V180_TEST10_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST10_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST10_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST10_BUILD.file}?v=${S705_ULTRA_V180_TEST10_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["twoDevicesLog", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
     id: "s705-705.59-ultra-v180t6-tester",
@@ -858,7 +1040,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    // One owner, 2026-12-26 (#80): installs and works in general use. Nobody has tried two devices yet.
+    // Two owners, 2026-12-26 (#80): installs and works in general use. Two devices: tried with an iPhone and a Windows PC,
+    // the wait ends as built, but no packet of the waiting sound arrives, so silence is never recognised (12 of 12 log lines).
     advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V180_TEST6_BUILD.headerSha256,
     activePartitions: {
@@ -874,20 +1057,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST6_BUILD.file}?v=${S705_ULTRA_V180_TEST6_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["musicPlaysOn", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
@@ -900,7 +1070,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): recording works on the iPhone, the Apple TV volume follows but jumps.
     advisories: ["testerBuildOne", "appleTvFullVolume"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST4_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -915,20 +1085,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST4_BUILD.file}?v=${S705_ULTRA_V180_TEST4_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
   },
   {
@@ -941,7 +1098,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // Two owners, 2026-12-25 (#76): runs on their earbuds, but neither new part does its job yet.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -956,20 +1113,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST2_BUILD.file}?v=${S705_ULTRA_V180_TEST2_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleModeRepair", "twoAppleDevices", "conversationInStep"],
   },
   {
@@ -982,7 +1126,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // First real pair: report of 2026-12-24, both earbuds, linked on #65.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V180_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -997,20 +1141,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST1_BUILD.file}?v=${S705_ULTRA_V180_TEST1_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleModeRepair", "twoAppleDevices"],
   },
   {
@@ -1023,7 +1154,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // kingwangeve, #74 (8040222349): both directions, each earbud alone, no regressions.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t5-tester",
+    supersededBy: "s705-705.59-ultra-v180",
     sha256: S705_ULTRA_V17T1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1038,20 +1169,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S705_ULTRA_V17T1_BUILD.file}?v=${S705_ULTRA_V17T1_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["conversationInStep"],
   },
   {
@@ -1139,20 +1257,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V170_BUILD.file}?v=${S865_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["icloud", "popup", "chimesQuieter", "volumeTicks"],
   },
   {
@@ -1178,21 +1283,36 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST6_BUILD.file}?v=${S865_ULTRA_V180_TEST6_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+  },
+  {
+    id: "s865-865.10-ultra-v180t9-tester",
+    modelId: "pro3-v7-tb",
+    version: "V310.1.865.10.ULTRA.v1.8T9 (ULTRA v1.8.0 · Test 9)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.865.10"] },
+    // The same two changes made switching worse on a real S705 pair (#80, 8094170500).
+    advisories: ["testerBuild"],
+    supersededBy: "s865-865.10-ultra-v180t6-tester",
+    sha256: S865_ULTRA_V180_TEST9_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x0019d000,
+        sha256: S865_ULTRA_V180_TEST9_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S865_ULTRA_V180_TEST9_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S865_ULTRA_V180_TEST9_BUILD.file}?v=${S865_ULTRA_V180_TEST9_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
     id: "s865-865.10-ultra-v180t7-tester",
@@ -1217,20 +1337,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST7_BUILD.file}?v=${S865_ULTRA_V180_TEST7_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["musicPlaysOn", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
@@ -1257,20 +1364,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST5_BUILD.file}?v=${S865_ULTRA_V180_TEST5_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
   },
   {
@@ -1297,20 +1391,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST3_BUILD.file}?v=${S865_ULTRA_V180_TEST3_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleModeRepair", "twoAppleDevices", "conversationInStep"],
   },
   {
@@ -1337,20 +1418,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST2_BUILD.file}?v=${S865_ULTRA_V180_TEST2_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["appleModeRepair", "twoAppleDevices", "conversationInStep"],
   },
   {
@@ -1377,20 +1445,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       },
     },
     bundledUrl: `./firmware/${S865_ULTRA_V180_TEST1_BUILD.file}?v=${S865_ULTRA_V180_TEST1_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
   },
   {
     id: "s865-865.10-ultra-v150",
@@ -1571,20 +1626,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     advisories: ["testerBuild"],
     sha256: "632a20df730c561174b6da8e17eacabbf2bf4254ab5efcb00f8f6eb68df0d682",
     bundledUrl: "./firmware/V310.1.605.27_ultra_chimes_TEST1_fota.bin?v=632a20df",
-    chimePreviews: [
-      { chime: "connect", url: v170Chime("YFY_NT_Connect_or_InEar.mp3") },
-      { chime: "disconnect", url: v170Chime("YFY_NT_Disconnected.mp3") },
-      { chime: "ancOn", url: v170Chime("YFY_NT_Noise_Anc_On.mp3") },
-      { chime: "ancOff", url: v170Chime("YFY_NT_Noise_Anc_Off.mp3") },
-      { chime: "transparency", url: v170Chime("YFY_NT_Noise_Trans.mp3") },
-      { chime: "adaptive", url: v170Chime("YFY_NT_Noise_Adaptive.mp3") },
-      { chime: "lowBattery", url: v170Chime("YFY_NT_Low_Bat.mp3") },
-      { chime: "findMy", url: v170Chime("Doorbell.mp3") },
-      { chime: "volumeUp", url: v170Chime("YFY_NT_Slide_up.mp3") },
-      { chime: "volumeDown", url: v170Chime("YFY_NT_Slide_normal.mp3") },
-      { chime: "volumeMax", url: v170Chime("YFY_NT_Slide_max.mp3") },
-      { chime: "volumeMin", url: v170Chime("YFY_NT_Slide_min.mp3") },
-    ],
+    chimePreviews: V170_CHIMES,
     benefits: ["chimesRingOut"],
   },
   {
@@ -1834,6 +1876,25 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
     bundledRightUrl: "./firmware/S505_V310.6.505.190_icloud_beta_R_fota.bin?v=d2c85920",
     benefits: ["icloud", "chimesAirPodsPro", "namePro"],
+  },
+  {
+    // The other board of this model. An update erases its sounds, so `src/s52` installs this one
+    // and puts them back. It worked on two pairs, from .128 (#78, AR-4GN8W4).
+    id: "s52-52.128-ios27-tester",
+    modelId: "pro2-v52-tb",
+    targetProject: "S52",
+    version: "V130.6.52.128.TST1 (Pro 2 V5.2 TB S52 · iOS 26/27 pairing)",
+    chip: "AB1562F",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["130.6.52.128", "130.6.52.29", "130.6.52.11"] },
+    guide: "s52",
+    advisories: ["testerBuildOne", "erasesChimes"],
+    sha256: "ef100cf8419495fc199467a852fd1449aea9eaf075bc187faffd35603fc88590",
+    rightSha256: "92e32e27f399bf7c3c28a9e87f0f595c0e7762d72b90764628953ea96eee836f",
+    bundledLeftUrl: "./firmware/S52_V130.6.52.128_ios27_TEST1_L_fota.bin?v=ef100cf8",
+    bundledRightUrl: "./firmware/S52_V130.6.52.128_ios27_TEST1_R_fota.bin?v=92e32e27",
+    benefits: ["newerIphonesTest"],
   },
   {
     // The test build that found its confirmation: two real S62 pairs run it (AR-HX7R5K, 2026-12-23,

@@ -13,6 +13,7 @@ import { RaceClient, type ByteTransport } from "../lib/race";
 import {
   WebBluetoothRaceTransport,
   WebSerialTransport,
+  pickedDeviceNote,
   type BleDevice,
   type BleScanMode,
   type SerialWay,
@@ -288,9 +289,11 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
         scan: req.scan,
         device: req.device,
         signal: hooks.signal,
+        onNote: (note) => hooks.onNote("connect.ble", note),
         onPicked: (device) => {
           trace.pickedAt = performance.now();
           hooks.onBlePicked(device);
+          hooks.onNote("connect.picked", pickedDeviceNote(device.name));
           return pickedUp();
         },
       });

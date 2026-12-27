@@ -1,4 +1,5 @@
 /** The editor's curve in the form the connected earbuds take. */
+import { bandsFor } from "../lib/huilianEq";
 import { buildSavePeqCoefPayload, headroomDb, type EqBand } from "../lib/peq";
 import { applyTuningLayer, type StoredTuning } from "../lib/personalTuning";
 import type { Session } from "../session";
@@ -27,7 +28,7 @@ export interface NamedCurve extends SoundName {
 export interface DrawnCurve extends SendableCurve {
   /** How much quieter it has to play to stay clean, in dB (0 or less). */
   levelDb: number;
-  /** How far it is from the exact curve at most, in dB: the earbuds take only ten filters. */
+  /** How far it is from the exact curve at most, in dB: the earbuds take ten filters, or have fixed bands. */
   errorDb: number;
 }
 
@@ -47,8 +48,9 @@ export function sendable(
   base: EarbudSound | null,
 ): DrawnCurve {
   if (s?.chipset !== "yfy") {
-    const params = huilian && huilian !== "reading" ? huilian.caps?.paramTypes : undefined;
-    return { bands, coefs: null, sig: bandsSig(bands, params), levelDb: headroomDb(bands), errorDb: 0 };
+    const eq = huilian && huilian !== "reading" ? huilian : null;
+    const own = eq?.caps ? bandsFor(bands, eq.caps, eq.layout) : { bands, errorDb: 0 };
+    return { ...own, coefs: null, sig: bandsSig(own.bands, eq?.caps?.paramTypes), levelDb: headroomDb(own.bands) };
   }
   const own = base?.curve;
   if (!own) {

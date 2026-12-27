@@ -11,6 +11,7 @@ import { REPORTS2_ZH } from "./parts/reports2.zh";
 import { SETUPS_ZH } from "./parts/setups.zh";
 import { SHELL_ZH } from "./parts/shell.zh";
 import { SOUND_ZH } from "./parts/sound.zh";
+import { S52_ZH } from "./parts/s52.zh";
 import { SOUNDS_ZH } from "./parts/sounds.zh";
 import type { MessageKey } from "./en";
 
@@ -102,7 +103,7 @@ export const ZH: Record<MessageKey, string> = {
   "connect.browseFirmware": "浏览固件",
   "connect.readyInBrowser": "当前浏览器可以使用，无需安装任何软件。",
   "connect.readyInBleBrowser":
-    "在这里可以连接悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
+    "在这里可以连接悦虎耳机。目前有一副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
   "connect.unsupportedBrowser": "要连接耳机，请在电脑或安卓手机上用 Chrome 或 Edge 打开 Studio。声音和固件页面在任何浏览器中都能打开。",
   "connect.iosBluefyTitle": "没有电脑？可以在 iPhone 或 iPad 上试试 Bluefy",
   "connect.couldntConnect": "连接失败",
@@ -206,7 +207,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bleStepName": "找到你耳机的蓝牙名称。列表打开时会一直搜索，请等几秒钟。",
   "guide.bleStepPairingMode": "没有出现？把两只耳机放入充电盒，保持盒盖打开，然后重新打开列表。还是没有？请在这台设备的蓝牙设置中断开耳机，再试一次。",
   "guide.bleStepChipsets":
-    "低功耗蓝牙适用于悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。",
+    "低功耗蓝牙适用于悦虎耳机。目前有一副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机完全无法使用 Studio。它们有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更可靠。",
   "guide.androidPerms": "开启蓝牙和定位。安卓询问时，允许浏览器查找附近的设备。",
   "guide.androidBuds": "将两只耳机从充电盒中取出，并关闭这部手机上的 FlyCC、StarFun 和 BullSuper。",
@@ -230,7 +231,7 @@ export const ZH: Record<MessageKey, string> = {
     "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
   "connect.iosGetBluefy": "免费获取 Bluefy",
   "connect.iosBluefyBody":
-    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，并在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用。慧联耳机还没有在其中测试过。洛达 HR 和中科蓝讯耳机无法在其中连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。所有固件更新也是如此。",
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，并在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用。目前有一副慧联耳机在其中连接成功过。洛达 HR 和中科蓝讯耳机无法在其中连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。所有固件更新也是如此。",
   "connect.iosTileBudsTitle": "耳机放入充电盒",
   "connect.iosTileBudsBody": "两只都放入，盒盖打开",
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
@@ -383,7 +384,7 @@ export const ZH: Record<MessageKey, string> = {
   "controls.htHeadTracked": "跟随头部",
   "controls.htFixed": "固定",
   "controls.htBothBudsHint":
-    "这是耳机自带的效果。iPhone 会自己处理空间音频：请在 iPhone 上选择，Studio 看不到那里的选择。要在这里更改，请先佩戴两只耳机。",
+    "这是耳机自带的简单效果，不是 Apple 的空间音频。“跟随头部”会在你转头时让一侧更响，而且只在没有连接 Apple 设备时有效。“固定”只会改变音色。iPhone 会自己处理空间音频：请在 iPhone 上选择。要在这里更改，请先佩戴两只耳机。",
   "controls.htNotSwitched": "空间音频没有切换到“{label}”",
   "controls.htNotSwitchedBody": "当前仍为“{kept}”。请佩戴两只耳机后重试。",
   "controls.headGestures": "用头部动作接听",
@@ -521,7 +522,7 @@ export const ZH: Record<MessageKey, string> = {
   // Identity Tab
   "identity.firmware": "固件版本",
   "identity.sdk": "SDK 版本",
-  "identity.built": "编译日期",
+  "identity.built": "固件编译日期",
   "identity.btAddress": "蓝牙地址",
   "identity.battery": "电量",
   "identity.storedName": "现在的名称",
@@ -608,7 +609,9 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.okGapsBody": "这个 ULTRA 版本需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
   "identity.check.neededBody":
     "这个 ULTRA 版本需要 Apple 模式、主序列号和型号代码。只要其中一项缺少或太长，iPhone 就会显示“未知”，并可能隐藏功能。",
-  "identity.check.okStill": "iPhone 仍然显示“未知”？那么原因在别处。请告诉我们：",
+  "identity.check.okSteps":
+    "iPhone 仍然显示“未知”，或提示这不是你的 AirPods？它可能还在使用旧的配对。请在 iPhone 上选择“忽略此设备”，将两只耳机放入充电盒 10 秒，然后重新配对。型号和序列号可能要等大约 20 分钟，并再连接一次才会出现。",
+  "identity.check.okStill": "这样做之后仍然显示“未知”？那么原因在别处。请告诉我们：",
   "identity.check.okOneTitle": "已连接的耳机一切正常",
   "identity.check.okOneBody":
     "全部八项都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",
@@ -807,8 +810,9 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTesterMaxFew":
     "实验版：目前只有两副真实的头戴耳机在运行此版本。两副都能重新与 iOS 27 配对，但都不能在 iPhone 和 Mac 之间自动切换。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
   "firmware.advisoryTesterRough":
-    "实验版：目前只有三副真实耳机在运行此版本。它们的两位用户在刚更新后都遇到了问题：两只耳机播放不同步、降噪模式混乱，或 Studio 无法连接。重置后恢复正常。",
+    "实验版：目前只有四副真实耳机（来自三位用户）在运行此版本。其中一位用户更新后一切正常。另外两位在刚更新后遇到了问题：两只耳机播放不同步、降噪模式混乱，或 Studio 无法连接。重置后恢复正常。",
   "firmware.advisoryAppleTv": "连接 Apple TV 时，播放开始的瞬间可能会是最大音量。请先开始播放，再戴上耳机。",
+  "firmware.advisoryErasesChimes": "安装会清除提示音。Studio 会一步一步带你完成，最后把提示音写回去。",
   "firmware.advisoryBeforeFlash": "安装前请了解",
   "firmware.auditionChimes": "试听提示音",
   "firmware.useDemoPkg": "使用演示文件",
@@ -828,7 +832,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.testerVersionChange":
     "你的头戴耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。厂商没有提供 {from} 的文件，无法退回。所以请先保存一份你自己的调校。",
   "firmware.testerVersionChangeLink": "怎样保存",
-  "firmware.testerAckRough": "我了解这是实验版，目前只有三副真实耳机在运行它，更新后我的耳机可能需要重置一两次。我愿意测试它。",
+  "firmware.testerAckRough": "我了解这是实验版，目前只有四副真实耳机在运行它，更新后我的耳机可能需要重置一两次。我愿意测试它。",
   "firmware.testerSendResult": "发送测试结果",
   "appleModeHint.title": "iPhone 可能隐藏了部分功能",
   "appleModeHint.body": "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可以在 iPhone 检查中开启它。",
@@ -890,7 +894,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.maxCandidateTitle": "{project} {version}，带 iOS 27 配对修复",
   "firmware.maxCandidateBadge": "安装前先检查",
   "firmware.maxCandidateIntro":
-    "这是厂商的 {version}，只有一处小改动，用来修复与 iOS 27 的配对。厂商在更新的版本中也用了同样的改动。它已在 5 副真实的 H23 头戴耳机上确认有效。更新后，请在 iPhone 和 Mac 上选择“忽略此设备”。然后先与 iPhone 配对，再与 Mac 配对，这样才能在两者之间切换。如果 Mac 找不到头戴耳机，请暂时关闭 iPhone 的蓝牙。并不是每副头戴耳机都恢复了 iPhone 弹窗。你的头戴耳机运行 {current}。Studio 在安装任何内容之前，会先检查它的存储布局。",
+    "这是厂商的 {version}，只有一处小改动，用来修复与 iOS 27 的配对。厂商在更新的版本中也用了同样的改动。它已在 6 副真实的 H23 头戴耳机上确认有效。更新后，请在 iPhone 和 Mac 上选择“忽略此设备”。然后先与 iPhone 配对，再与 Mac 配对，这样才能在两者之间切换。如果 Mac 找不到头戴耳机，请暂时关闭 iPhone 的蓝牙。并不是每副头戴耳机都恢复了 iPhone 弹窗。你的头戴耳机运行 {current}。Studio 在安装任何内容之前，会先检查它的存储布局。",
   "firmware.maxCandidateStep3": "3. 下载 iOS 27 修复",
   "firmware.maxCandidateOptIn":
     "我的头戴耳机运行 {current}。我了解更新会重置设置，之后需要在 iPhone 和 Mac 上忽略这副耳机并重新配对，而且如果更新失败，AirPods Max 无法恢复。",
@@ -1053,6 +1057,7 @@ export const ZH: Record<MessageKey, string> = {
   ...CONTROLS2_ZH,
   ...SOUND_ZH,
   ...SOUNDS_ZH,
+  ...S52_ZH,
   ...FIRMWARE2_ZH,
   ...CONNECT2_ZH,
   ...FLASH_ZH,

@@ -48,6 +48,19 @@ export function sameEntry(devices: readonly BridgeDeviceInfo[], opened: BridgeDe
   );
 }
 
+/**
+ * The next channel Studio may open without asking. Only the address makes sure that it leads to the
+ * same earbuds: a Bluetooth LE entry has none, and two pairs can have the same name.
+ */
+export function nextChannel(
+  devices: readonly BridgeDeviceInfo[],
+  tried: readonly string[],
+): BridgeDeviceInfo | null {
+  const last = devices.find((d) => d.id === tried.at(-1));
+  if (last?.mode !== "rfcomm" || last.address === null) return null;
+  return devices.find((d) => d.mode === "rfcomm" && d.address === last.address && !tried.includes(d.id)) ?? null;
+}
+
 /** Another channel of the pair that was tried last, first one not tried yet. */
 export function nextEntry(
   devices: readonly BridgeDeviceInfo[],

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  clearIdentity,
   identityDrift,
   type IdentitySession,
   loadIdentity,
@@ -50,7 +49,7 @@ describe("the offer to put a name or serial number back", () => {
     for (let i = 0; i < 2; i++) {
       expect(notice(connection(reset))).toEqual({ name: "Test pair", serial: "TESTSERIAL01" });
     }
-    clearIdentity();
+    loadIdentity(connection(reset))!.finish("restored");
     expect(notice(connection(reset))).toBeNull();
   });
 
@@ -78,6 +77,83 @@ describe("the offer to put a name or serial number back", () => {
     expect(notice(connection({ ...reset, bluetoothName: "Another name" }))).toEqual({
       name: null,
       serial: "TESTSERIAL01",
+    });
+  });
+
+  it.each([false, true])("keeps a long serial for matching across updates (name restored: %s)", (restored) => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial, firmwareVersion: "31.6.505.109" }));
+    const reset = connection({ bluetoothName: "AirPods Pro", serial: "TESTDCGAAAYF", firmwareVersion: "31.6.505.135" });
+    expect(notice(reset)).toEqual({ name: "Test pair", serial: null });
+    if (restored) {
+      loadIdentity(reset)!.finish("restored");
+      expect(notice(reset, "Test pair")).toBeNull();
+    }
+    rememberIdentity(restored ? connection({ ...reset.info, bluetoothName: "Test pair" }) : reset);
+    const same = connection({ ...reset.info, serial });
+    expect(loadIdentity(same)?.samePair).toBe(true);
+    expect(notice(same)).toEqual({ name: "Test pair", serial: null });
+  });
+
+  it.each(["restored", "kept"] as const)("does not link another pair on the same package after a name was %s", (result) => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial, firmwareVersion: "31.6.505.109" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: "TESTDCGAAAYF", firmwareVersion: "31.6.505.135" };
+    loadIdentity(connection(reset))!.finish(result);
+    rememberIdentity(connection({ ...reset, bluetoothName: "Other pair" }));
+    expect(notice(connection({ ...reset, serial }))).toBeNull();
+  });
+
+  it("still recovers a writable serial after a manual rename between updates", () => {
+    rememberIdentity(connection({ firmwareVersion: "31.6.505.109" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: "TESTDCGAAAYF", firmwareVersion: "31.6.505.135" };
+    loadIdentity(connection(reset));
+    rememberIdentity(connection({ ...reset, bluetoothName: "New name" }));
+    expect(notice(connection(reset))).toEqual({ name: "New name", serial: "TESTSERIAL01" });
+  });
+
+  it("honours Keep new when storage cannot fit the first post-update reading", () => {
+    rememberIdentity(connection({ serial: "TESTSERIAL123" }));
+    const reset = connection({ bluetoothName: "AirPods Pro", serial: null });
+    vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => { throw new Error("quota"); });
+    loadIdentity(reset)!.finish("kept");
+    expect(notice(reset)).toBeNull();
+  });
+
+  it("recognises an interrupted name restore on the same firmware package", () => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial, firmwareVersion: "31.6.505.109" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: "TESTDCGAAAYF", firmwareVersion: "31.6.505.135" };
+    loadIdentity(connection(reset));
+    // The device took the name but Studio closed before finish ran.
+    rememberIdentity(connection({ ...reset, bluetoothName: "Test pair" }));
+    expect(loadIdentity(connection({ ...reset, serial }))?.samePair).toBe(true);
+  });
+
+  it.each(["AirPods Pro", "Test pair"])("does not match a serial-less pair by the name %s alone", (bluetoothName) => {
+    rememberIdentity(connection({ serial: "TESTSERIAL123" }));
+    const reset = { bluetoothName: "AirPods Pro", serial: null };
+    loadIdentity(connection(reset));
+    rememberIdentity(connection({ bluetoothName, serial: null }));
+    expect(notice(connection({ bluetoothName, serial: "TESTSERIAL123" }))).toBeNull();
+    expect(notice(connection({ bluetoothName: "New name", serial: null }))).toEqual({ name: bluetoothName, serial: null });
+  });
+
+  it("does not offer a completed name again when the original serial returns", () => {
+    const serial = "TESTSERIAL123";
+    rememberIdentity(connection({ serial }));
+    loadIdentity(connection({ bluetoothName: "AirPods Pro", serial: null }))!.finish("restored");
+    expect(notice(connection({ bluetoothName: "Later choice", serial }))).toBeNull();
+  });
+
+  it("leaves a newer backup alone when a name restore finishes in another tab", () => {
+    rememberIdentity(connection({ serial: "TESTSERIAL123" }));
+    const offer = loadIdentity(connection({ bluetoothName: "AirPods Pro", serial: null }))!;
+    rememberIdentity(connection({ bluetoothName: "Other pair", serial: "TESTSERIAL02" }));
+    offer.finish("restored");
+    expect(notice(connection({ bluetoothName: "AirPods Pro", serial: "TESTSERIAL02" }))).toEqual({
+      name: "Other pair",
+      serial: null,
     });
   });
 
@@ -171,6 +247,11 @@ describe("a record of Studio 1, which named no model", () => {
     const session = connection({ ...reset, serial: null });
     expect(loadIdentity(session)).toMatchObject({ samePair: false });
     expect(notice(session)).toEqual({ name: "Test pair", serial: "TESTSERIAL01" });
+  });
+
+  it("skips an impossible serial-only restore from an older backup", () => {
+    leave("TESTSERIAL123");
+    expect(notice(connection({ serial: null }))).toBeNull();
   });
 
   it("offers no values that say nothing: of the demo, or as they come from the factory", () => {

@@ -431,6 +431,32 @@ describe("connect failures carry their reason", () => {
     expect(classifyConnectError(stalled)).toBe("ble-connect");
   });
 
+  it("asks an iPhone once more on the same link, because Bluefy says \"2\" to everything", async () => {
+    const { server, service } = reusableBleDevice();
+    const connect = vi.spyOn(server, "connect");
+    const notes: string[] = [];
+    let asked = 0;
+    server.getPrimaryService = async () => {
+      // The first round asks for the services of both chips.
+      if (++asked <= 2) throw 2;
+      return service;
+    };
+    const back = await WebBluetoothRaceTransport.connect({ onNote: (n) => notes.push(n) });
+    expect(connect).toHaveBeenCalledTimes(1);
+    expect(notes).toEqual([expect.stringContaining("asking once more")]);
+    await back.close();
+
+    asked = 0;
+    server.getPrimaryService = async () => {
+      asked++;
+      throw 2;
+    };
+    const missing = await failure(() => WebBluetoothRaceTransport.connect());
+    expect(asked).toBe(4);
+    expect(classifyConnectError(missing)).toBe("ble-no-service");
+    expect((missing as Error).message).toContain("The picked device is named like AirPods.");
+  });
+
   it("does not blame a device that went away before it could answer", async () => {
     const device = bleDevice({
       getPrimaryService: async () => {

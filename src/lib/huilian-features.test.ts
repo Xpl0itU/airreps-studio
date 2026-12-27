@@ -6,7 +6,6 @@ import {
   HUILIAN_HEARING_TUNES,
   HuilianClient,
   HuilianStreamParser,
-  buildSleqBuffer,
   decodeHuilianBatteryByte,
   decodeHuilianBatteryPayload,
   decodeHuilianHearing,
@@ -15,10 +14,10 @@ import {
   hearingSliders,
   huilianCustomEqSupport,
   isHuilianTimeout,
-  parseSleqBuffer,
   type HuilianEvent,
 } from "./huilian";
 import { HuilianDemoTransport } from "./demo/huilian";
+import { buildHuilianEq, parseHuilianEq } from "./huilianEq";
 
 describe("Huilian (StarFun) extended features", () => {
   it("encodes hearing assistance as C0 82 64 + 25 LE floats and round-trips", () => {
@@ -242,7 +241,7 @@ describe("Huilian (StarFun) extended features", () => {
     await c.close();
   });
 
-  it("encodes & parses StarFun SLEQ .eq2 binary with CRC-16/CCITT and round-trips C092/C093/C094/C0A4", async () => {
+  it("stores a whole curve and reads the same one back", async () => {
     const curve = {
       preGain: -2.5,
       bands: [
@@ -258,51 +257,32 @@ describe("Huilian (StarFun) extended features", () => {
         { freq: 16000, gain: 3.0, q: 0.9, enabled: true, type: "highshelf" as const },
       ],
     };
-
-    const sleq = buildSleqBuffer(curve);
-    expect(new TextDecoder().decode(sleq.subarray(0, 4))).toBe("SLEQ");
-    expect(sleq[4]).toBe(2); // version 2
-    const parsed = parseSleqBuffer(sleq)!;
-    expect(parsed).not.toBeNull();
-    expect(parsed.preGain).toBeCloseTo(-2.5, 2);
-    expect(parsed.bands).toHaveLength(10);
-    expect(parsed.bands[0].type).toBe("lowshelf");
-    expect(parsed.bands[0].gain).toBeCloseTo(4.5, 2);
-    expect(parsed.bands[6].enabled).toBe(false);
-    expect(parsed.bands[9].type).toBe("highshelf");
-
-    // Corrupted payload byte must fail CRC-16 verification
-    const corrupted = sleq.slice();
-    corrupted[corrupted.length - 1] ^= 0xff;
-    expect(parseSleqBuffer(corrupted)).toBeNull();
-
-    // End-to-end C092 / C0A3 pre-gain / C0A4 flash save / C093+C094 paginated flash read on Demo
-    const t = new HuilianDemoTransport();
-    const c = new HuilianClient(t);
+    const c = new HuilianClient(new HuilianDemoTransport());
     await c.handshakeAndRead();
-
     const caps = (await c.readCustomEqCapabilities())!;
-    expect(caps.freqCount).toBe(10);
-    expect(caps.supportsPreGain).toBe(true);
-    expect(caps.supportsFilterType).toBe(true);
+    expect(caps).toMatchObject({ freqCount: 10, supportsPreGain: true, supportsFilterType: true });
     expect(caps.paramTypes).toContain(HUILIAN_EQ_PARAM_TYPE.INPUT_VOLUME);
 
     await c.setCustomEqPreGain(-3.0);
-    await c.applyCustomEqGains(curve.bands, {
-      preGain: -2.5,
-      paramTypes: caps.paramTypes,
-    });
+    await c.applyCustomEqGains(curve.bands, { preGain: -2.5, paramTypes: caps.paramTypes });
 
-    const saved = await c.saveCustomEq(curve, { paramTypes: caps.paramTypes });
-    expect(saved.bytesWritten).toBe(sleq.length);
-    expect(saved.packets).toBe(Math.ceil(sleq.length / 64));
+    const file = buildHuilianEq(curve, caps, null);
+    expect(new TextDecoder().decode(file.subarray(0, 4))).toBe("UDEQ");
+    expect(file[4]).toBe(2);
+    expect(await c.writeCustomEqFile(file)).toBe(0);
+    const stored = (await c.readCustomEqFile())!;
+    expect(stored).toEqual(file);
 
-    const readBack = (await c.readCustomEq())!;
-    expect(readBack).not.toBeNull();
-    expect(readBack.rawLength).toBe(sleq.length);
-    expect(readBack.preGain).toBeCloseTo(-2.5, 2);
-    expect(readBack.bands[0].gain).toBeCloseTo(4.5, 2);
-    expect(readBack.bands[9].gain).toBeCloseTo(3.0, 2);
+    const { config } = parseHuilianEq(stored, caps);
+    expect(config!.preGain).toBeCloseTo(-2.5, 2);
+    expect(config!.bands).toHaveLength(10);
+    expect(config!.bands.map((b) => b.type)).toEqual(curve.bands.map((b) => b.type));
+    config!.bands.forEach((b, i) => expect(b.gain).toBeCloseTo(curve.bands[i].gain, 2));
+    expect(config!.bands[6].enabled).toBe(false);
+
+    const damaged = file.slice();
+    damaged[damaged.length - 1] ^= 0xff;
+    expect(parseHuilianEq(damaged, caps).config).toBeNull();
     await c.close();
   });
 
@@ -390,34 +370,16 @@ describe("Huilian (StarFun) extended features", () => {
         { freq: 1000, gain: -3, q: 1.4, enabled: true, type: "peaking" as const },
       ],
     };
+    const { FREQ, GAIN, Q, ENABLE } = HUILIAN_EQ_PARAM_TYPE;
+    const stored = (paramTypes: number[]) => {
+      const caps = { freqCount: 2, paramTypes, supportsPreGain: false, supportsFilterType: false };
+      return parseHuilianEq(buildHuilianEq(config, caps, null), caps).config!.bands;
+    };
 
     // No enable parameter: the saved curve must not bring the band back.
-    const gainOnly = parseSleqBuffer(
-      buildSleqBuffer(config, [
-        HUILIAN_EQ_PARAM_TYPE.FREQ,
-        HUILIAN_EQ_PARAM_TYPE.GAIN,
-        HUILIAN_EQ_PARAM_TYPE.Q,
-      ]),
-    )!;
-    expect(gainOnly.bands[0].gain).toBe(0);
-    expect(gainOnly.bands[1].gain).toBe(-3);
-
-    // With an enable parameter the gain is kept and the band is stored as off.
-    const withEnable = parseSleqBuffer(
-      buildSleqBuffer(config, [
-        HUILIAN_EQ_PARAM_TYPE.FREQ,
-        HUILIAN_EQ_PARAM_TYPE.GAIN,
-        HUILIAN_EQ_PARAM_TYPE.Q,
-        HUILIAN_EQ_PARAM_TYPE.ENABLE,
-      ]),
-    )!;
-    expect(withEnable.bands[0].gain).toBe(6);
-    expect(withEnable.bands[0].enabled).toBe(false);
-
-    // No capability list at all keeps the full encoding.
-    const full = parseSleqBuffer(buildSleqBuffer(config))!;
-    expect(full.bands[0].gain).toBe(6);
-    expect(full.bands[0].enabled).toBe(false);
+    expect(stored([FREQ, GAIN, Q]).map((b) => b.gain)).toEqual([0, -3]);
+    // With one, the gain is kept and the band is stored as off.
+    expect(stored([FREQ, GAIN, Q, ENABLE])[0]).toMatchObject({ gain: 6, enabled: false });
   });
 
   it("reports a presets-only model as unsupported and never needs the 0xA3 write", async () => {

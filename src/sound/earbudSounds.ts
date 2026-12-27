@@ -9,6 +9,7 @@ import {
   type HuilianCustomEqCapabilities,
   type HuilianEqPresets,
 } from "../lib/huilian";
+import { parseHuilianEq, type HuilianBands } from "../lib/huilianEq";
 import {
   getPeqNvkeyMap,
   groupToPresetIndex,
@@ -45,6 +46,8 @@ export interface HuilianEq {
   presets: HuilianEqPresets | null;
   /** The curve saved on the earbuds; null when there is none or it could not be read. */
   saved: SendableCurve | null;
+  /** The bands the earbuds have; null when they did not say. */
+  layout: HuilianBands | null;
   /** Overall level of the owner's curve, kept on the earbuds next to it. */
   preGainDb: number;
 }
@@ -250,12 +253,13 @@ export function readEarbudSounds(s: YfySession, scope: "playing" | "all", again 
 /** The curve saved on Huilian earbuds, in the form Studio compares and sends. */
 export async function readHuilianSaved(
   s: HuilianSession,
-  params?: readonly number[],
-): Promise<Pick<HuilianEq, "saved" | "preGainDb">> {
-  const stored = await s.hl.readCustomEq().catch(() => null);
-  if (!stored) return { saved: null, preGainDb: 0 };
-  const bands = stored.bands.map((b): EqBand => ({ ...b, type: typeof b.type === "string" ? b.type : "peaking" }));
-  return { saved: { bands, coefs: null, sig: bandsSig(bands, params) }, preGainDb: stored.preGain };
+  caps: HuilianCustomEqCapabilities | null | undefined,
+): Promise<Pick<HuilianEq, "saved" | "preGainDb" | "layout">> {
+  const file = caps && (await s.hl.readCustomEqFile().catch(() => null));
+  const { config, layout } = file ? parseHuilianEq(file, caps) : { config: null, layout: null };
+  if (!config) return { saved: null, preGainDb: 0, layout };
+  const bands = config.bands.map((b): EqBand => ({ ...b, type: typeof b.type === "string" ? b.type : "peaking" }));
+  return { saved: { bands, coefs: null, sig: bandsSig(bands, caps?.paramTypes) }, preGainDb: config.preGain, layout };
 }
 
 export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
@@ -266,7 +270,7 @@ export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
     const presets = await s.hl.readEqPresets();
     const caps = first ?? (await s.hl.readCustomEqCapabilities());
     const custom = huilianCustomEqSupport(caps) === "supported";
-    const stored = custom ? await readHuilianSaved(s, caps?.paramTypes) : { saved: null, preGainDb: 0 };
+    const stored = custom ? await readHuilianSaved(s, caps) : { saved: null, preGainDb: 0, layout: null };
     setEarbudState(s, { huilian: { caps, presets, ...stored } });
   });
 }

@@ -26,7 +26,7 @@
  * Abuse controls for an unauthenticated endpoint
  *   - Origin allowlist, POST only, multipart only
  *   - hard caps per part and for the whole body (enforced while reading, not
- *     trusting Content-Length), strict schema validation, image magic bytes
+ *     trusting Content-Length), strict schema validation, image magic bytes, plain text
  *   - honeypot field
  *   - per-sender burst limit (Workers rate limiting binding) and per-sender + global
  *     daily caps in D1; the address is only ever used as a salted, day-scoped hash,
@@ -52,6 +52,7 @@ import {
   STATUS_KEY_PATTERN,
   STATUS_MAX_REPORTS,
   TURNSTILE_FIELD,
+  isPlainText,
   knownQuestions,
   reportIdFromBytes,
   sniffImageType,
@@ -318,6 +319,8 @@ export async function parseSubmission(request: Request): Promise<ParsedSubmissio
       if (sniffed !== part.type) {
         throw new HttpError(415, "unsupported_media_type", `Attachment "${kind}" is not a valid image`);
       }
+    } else if (part.type === "text/plain" && !isPlainText(new Uint8Array(bytes))) {
+      throw new HttpError(415, "unsupported_media_type", `Attachment "${kind}" is not plain text`);
     }
     attachments.push({ kind, name: spec.storedName(part.type), contentType: part.type, bytes });
   }

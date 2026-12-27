@@ -22,6 +22,8 @@ const FRAME_KEEP_BYTES = 512;
 const TEXT_KEEP_CHARS = 600;
 /** How far back a new frame looks for a byte-identical one to fold into. */
 const FOLD_LOOKBACK = 4;
+/** The same error again this soon is one failure that took several things with it. */
+const SAME_FAILURE_MS = 1000;
 /** A frame kind seen this often in the recent window is bulk traffic and folds too. */
 const BURST_WINDOW = 24;
 const BURST_THRESHOLD = 10;
@@ -395,6 +397,8 @@ export class SessionLog {
   /** Record a failure. It lands in the timeline and in the short error list. */
   error(source: string, message: string, ts = Date.now()): void {
     const clipped = (message || "Unknown error").slice(0, TEXT_KEEP_CHARS);
+    const last = this.errorEntries.at(-1);
+    if (last?.source === source && last.message === clipped && Math.abs(ts - last.ts) < SAME_FAILURE_MS) return;
     this.push({ ts, kind: "error", tag: source, text: clipped });
     this.errorEntries.push({ ts, source, message: clipped });
     if (this.errorEntries.length > this.errorCapacity) {

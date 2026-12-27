@@ -31,8 +31,9 @@ export async function yfySessionOn(buds: DemoTransport): Promise<YfySession> {
   return { id: nextId++, kind: "demo", chipset: "yfy", race, yfy, peq: new PeqController(race), info, settings } as YfySession;
 }
 
-export async function huilianSession(options?: ConstructorParameters<typeof HuilianDemoTransport>[0]) {
-  const buds = new HuilianDemoTransport(options);
+export async function huilianSession<T extends HuilianDemoTransport = HuilianDemoTransport>(
+  buds: T = new HuilianDemoTransport() as T,
+) {
   const hl = new HuilianClient(buds);
   const { info, settings } = await hl.handshakeAndRead();
   open.push(hl);

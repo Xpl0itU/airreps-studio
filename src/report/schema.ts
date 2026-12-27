@@ -133,6 +133,12 @@ export const ATTACHMENT_KINDS = {
     contentTypes: ["application/octet-stream"],
     storedName: () => "bootdump-0x000000.bin",
   },
+  /** What a test page of Studio recorded, such as the two devices test. */
+  measurement: {
+    maxBytes: 512 * 1024,
+    contentTypes: ["text/plain"],
+    storedName: () => "measurement.txt",
+  },
 } as const satisfies Record<string, AttachmentKindSpec>;
 export type AttachmentKind = keyof typeof ATTACHMENT_KINDS;
 export const ATTACHMENT_KIND_IDS = Object.keys(ATTACHMENT_KINDS) as AttachmentKind[];
@@ -674,4 +680,13 @@ export function sniffImageType(head: Uint8Array): string | null {
     return "image/webp";
   }
   return null;
+}
+
+/** The same for a text file: valid UTF-8 without control characters, so nothing else travels as one. */
+export function isPlainText(bytes: Uint8Array): boolean {
+  try {
+    return !CONTROL_CHARS.test(new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes));
+  } catch {
+    return false;
+  }
 }

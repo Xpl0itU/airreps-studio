@@ -500,7 +500,7 @@ export async function inspectH22Layout(race: RaceClient, version: string | null)
  * `d7 9d 31` (a compare against itself, which never rejects), and iOS 27 sets a bit there.
  * This file is H23 .50 with that same byte, at payload offset 0x30A63, and nothing else:
  * built by `port_h23.py` in the fwlab, re-packed the way the AB1561M builds in this repo are.
- * The version string stays 152.6.23.50. Confirmed on five real H23 headsets, at least one
+ * The version string stays 152.6.23.50. Confirmed on six real H23 headsets, at least one
  * from each version below (#36; `.44` in comment 7942913105). Of the three owners who reported on the
  * iPhone popup, one still had it and two did not.
  */

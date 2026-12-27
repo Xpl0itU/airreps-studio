@@ -25,6 +25,7 @@ import {
   type VerifyInstalledFirmwareOptions,
 } from "./firmwareVerify";
 import { extractProjectCode } from "./airohaProject";
+import { TEST_SETTING_ID, type TestBuild } from "./testBuild";
 
 export type {
   FirmwareVerificationResult,
@@ -1165,6 +1166,56 @@ export class YfyDevice {
     return refreshed;
   }
 
+  /**
+   * One command that only a test build knows, and the line the earbuds send for it. Never sent to
+   * other firmware: there the values belong to Conversation Awareness.
+   */
+  testCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
+    // One at a time, or one would take the line of the other for its own.
+    const mine = this.lastTestCommand.then(() => this.sendTestCommand(build, code));
+    this.lastTestCommand = mine.catch(() => {});
+    return mine;
+  }
+
+  private lastTestCommand: Promise<unknown> = Promise.resolve();
+
+  private async sendTestCommand<T>(build: TestBuild<T>, code: number): Promise<T> {
+    this.assertVerified();
+    if (!build.runs(this.lastFirmwareVersion)) {
+      throw new Error(`Refusing a ${build.name} command on firmware that does not know it.`);
+    }
+    let line: T | null = null;
+    let heard = () => {};
+    const stopListening = this.race.onFrame((f) => {
+      const said = f.cmd === RACE_CMD.YFY_VENDOR ? build.answer(f.payload) : null;
+      if (!said) return;
+      line = said;
+      heard();
+    });
+    try {
+      await this.race.request(
+        // Always the single write. The old way sends every setting along.
+        buildSetSettingFrame(TEST_SETTING_ID, code),
+        (f) =>
+          f.cmd === RACE_CMD.YFY_VENDOR &&
+          f.type === RACE_TYPE_RESPONSE &&
+          f.payload[0] === YFY_SUB.SET_SETTING,
+        2000,
+      );
+      // The line comes just before the usual answer or a moment after it.
+      if (!line) {
+        await new Promise<void>((resolve) => {
+          heard = resolve;
+          setTimeout(resolve, 500);
+        });
+      }
+    } finally {
+      stopListening();
+    }
+    if (!line) throw noReply(`The earbuds took the ${build.name} command but sent no report.`);
+    return line;
+  }
+
   async setPopup(
     enabled: boolean,
   ): Promise<{ settings: YfySettings; confirmed: boolean }> {
@@ -1248,6 +1299,9 @@ export class YfyDevice {
   /**
    * Setting 20 (FlyCC `headTrackingSelect`): `[0x0F, 20, 0, 0, mode, 0]`, 1 = Off,
    * 2 = Head Tracked, 3 = Fixed. FlyCC never reads back after this write.
+   *
+   * None of it is spatial audio (read from 705.59 and 865.10). "Head Tracked" makes left or right
+   * louder every 0.1 s as the head turns, and stops as soon as an Apple device connects.
    *
    * 865.10 (`set_head_tracking` @ `0x0825b91c`) stores the mode in RAM + NVKEY 0xFB05 before
    * it ACKs, so the `0x0A` readback is already current. On that build "Fixed" is implemented by

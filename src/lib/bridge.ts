@@ -7,10 +7,12 @@ export const LOCAL_BRIDGE_URL = "ws://127.0.0.1:47321";
 export const BRIDGE_VERSION = "1.14.1";
 const BRIDGE_DOWNLOAD = `https://github.com/airpodsreplicas/airreps-studio/releases/download/v${BRIDGE_VERSION}/airreps-macos-bridge`;
 const BRIDGE_SHA256 = "8f8a04483526fa8aa892102e4a8a9694028a857f5e1fbf5885e0fc8b576d6e8d";
+// " *" instead of two spaces: a page turns two spaces into one when the text is copied by
+// hand, and then shasum finds no checksum in it (AR-TCQ58B).
 export const LOCAL_BRIDGE_INSTALL_CMD =
   `(bridge=$(mktemp -t airreps-macos-bridge.XXXXXXXX) && trap 'rm -f "$bridge"' EXIT && ` +
   `curl -fsSL ${BRIDGE_DOWNLOAD} -o "$bridge" && ` +
-  `echo "${BRIDGE_SHA256}  $bridge" | shasum -a 256 -c - && chmod u+x "$bridge" && "$bridge")`;
+  `echo "${BRIDGE_SHA256} *$bridge" | shasum -a 256 -c - && chmod u+x "$bridge" && "$bridge")`;
 
 /**
  * True when the Bridge that answered is older than the one Studio offers. People leave an

@@ -28,7 +28,7 @@ export function CopyableValue({
     <div className="mt-2 flex flex-wrap items-start gap-2">
       <code
         dir="ltr"
-        className="min-w-0 flex-1 basis-[240px] rounded-lg border border-white/10 bg-black/35 px-2.5 py-2 font-mono text-[11.5px] break-all text-ink select-all"
+        className="min-w-0 flex-1 basis-[240px] rounded-lg border border-white/10 bg-black/35 px-2.5 py-2 font-mono text-[11.5px] break-all whitespace-pre-wrap text-ink select-all"
       >
         {value}
       </code>

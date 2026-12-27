@@ -267,6 +267,10 @@ describe("865.10 YFY handler shapes (decoded from the S865 firmware)", () => {
     ).toBeNull();
     // How a waiting sound ended, for the log only (v1.8T6 for S705, v1.8T7 for S865).
     expect(parseYfyStatusEvent(fromHex("0d 42 01 02 1a 04 5d 01 2b 01 00 01 3c 02"))).toBeNull();
+    // How nods are corrected, read by `nodCorrection.ts` and no setting of its own (v1.8T8 for S705).
+    expect(parseYfyStatusEvent(fromHex("0d 43 01 01 01 0f dd 08 d6 00"))).toBeNull();
+    // One step of two connected devices, read by `twoDevices.ts` (v1.8T10 for S705).
+    expect(parseYfyStatusEvent(fromHex("0d 44 01 07 10 27 00 05 01 00 2e 79 a5 85 00 32 01 03"))).toBeNull();
     expect(parseYfyStatusEvent(fromHex("0d 08 03"))).toEqual({ ancMode: "transparency" });
   });
 });
@@ -1191,7 +1195,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     expect(test6Res.partner?.text.key).toBe("flash.installed.bothMatch");
     await test6Race.close();
 
-    // Test 1 is no longer listed. Earbuds that run it are told about the newer one.
+    // Test 1 is no longer listed. Earbuds that run it are told about the one in its place.
     const test1 = new DemoTransport("865.10-ultra");
     test1.setActiveFirmwareEntry(0, "s865-865.10-ultra-v180-tester");
     test1.setActiveFirmwareEntry(1, "s865-865.10-ultra-v180-tester");
@@ -1213,6 +1217,11 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v180t4-tester", "V310.1.705.59.ULTRA.v1.8T4"],
       ["s705-705.59-ultra-v180t5-tester", "V310.1.705.59.ULTRA.v1.8T5"],
       ["s705-705.59-ultra-v180t6-tester", "V310.1.705.59.ULTRA.v1.8T6"],
+      ["s705-705.59-ultra-v180t8-tester", "V310.1.705.59.ULTRA.v1.8T8"],
+      ["s705-705.59-ultra-v180t9-tester", "V310.1.705.59.ULTRA.v1.8T9"],
+      ["s705-705.59-ultra-v180t10-tester", "V310.1.705.59.ULTRA.v1.8T10"],
+      // The same code and sounds as Test 5: only the version tells these two apart.
+      ["s705-705.59-ultra-v180", "V310.1.705.59.ULTRA.v1.8.0"],
     ] as const) {
       const s705 = new DemoTransport("705.59-ultra");
       s705.setActiveFirmwareEntry(0, id);
@@ -1225,6 +1234,16 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       expect(s705Res.partnerMatchesAgent, id).toBe(true);
       await s705Race.close();
     }
+
+    // Without a readable version it is the one that is still in the list.
+    const unread = new DemoTransport("705.59-ultra");
+    unread.setActiveFirmwareEntry(0, "s705-705.59-ultra-v180t5-tester");
+    unread.setActiveFirmwareEntry(1, "s705-705.59-ultra-v180t5-tester");
+    const unreadRace = new RaceClient(unread);
+    vi.spyOn(unreadRace, "readNvkey").mockResolvedValue(null);
+    const unreadRes = await verifyInstalledFirmware(unreadRace, { modelId: "pro2-v53-tb" });
+    expect(unreadRes.matchedEntry?.id).toBe("s705-705.59-ultra-v180");
+    await unreadRace.close();
 
     // An internal v1.7.0 test build reported the same version string with a different CM4
     // (and the same ROFS). The version alone must not make it count as the release.

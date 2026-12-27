@@ -27,16 +27,13 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.missingBody": "很可能是某次更新清除了它们。没有提示音也能听音乐和通话。",
   "sounds.check.damaged": "部分提示音已损坏",
   "sounds.check.damagedBody": "提示音的列表还在，但并非每个都存储正确。某个提示音可能听不到，或者听起来不对。",
-  "sounds.check.other": "这不是原来的提示音",
+  "sounds.check.other": "这是另一套提示音",
   "sounds.check.otherOne": "有一只耳机的提示音不同",
   "sounds.check.otherBody": "耳机里有提示音，但不是 Studio 认识的那些。这不一定是故障。如果你能听到，就无需处理。如果听不到，请把结果发送给我们。",
   "sounds.check.unsure": "Studio 无法判断",
 
   "sounds.check.outlook": "还能恢复吗？",
-  "sounds.check.outlookBody":
-    "Studio 很可能可以恢复它们。但这还没有在真实耳机上试过，所以这里暂不提供。",
-  "sounds.check.outlookSend":
-    "请把结果发送给我们。可以试用时，Studio 会在“{reports}”中告诉你。如果你留下 GitHub 用户名，我们也可以在 GitHub 上联系你。反馈会在 {days} 天后删除。如果到那时还没有消息，请重新检查并再次发送结果。",
+  "sounds.check.outlookBody": "Studio 有原来的提示音，可以把它们写回两只耳机。目前已在两副真实耳机上成功，都是在刚更新之后。这仍是实验性的。",
   "sounds.check.why.model": "这副耳机报告的不是此检查所适用的型号，因此 Studio 没有比对它的提示音。",
   "sounds.check.why.layout": "这副耳机的存储布局与 Studio 预期的不同，因此结果不可靠。",
   "sounds.check.why.sides":

@@ -8,6 +8,7 @@ import { HOME_EN } from "./parts/home.en";
 import { OFFLINE_EN } from "./parts/offline.en";
 import { REPORT_EN } from "./parts/report.en";
 import { REPORTS2_EN } from "./parts/reports2.en";
+import { S52_EN } from "./parts/s52.en";
 import { SETUPS_EN } from "./parts/setups.en";
 import { SHELL_EN } from "./parts/shell.en";
 import { SOUND_EN } from "./parts/sound.en";
@@ -103,7 +104,7 @@ export const EN = {
   "connect.browseFirmware": "Browse firmware",
   "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "TigerBuilder earbuds can connect here. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "TigerBuilder earbuds can connect here. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
     "To connect, open Studio in Chrome or Edge on a computer or an Android phone. Sound and Firmware open in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on your iPhone or iPad",
@@ -259,7 +260,7 @@ export const EN = {
   "guide.bleStepPairingMode":
     "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Bluetooth LE works with TigerBuilder earbuds. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone.",
+    "Bluetooth LE works with TigerBuilder earbuds. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
   "guide.serialAlt":
     "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -296,7 +297,7 @@ export const EN = {
     "That list only showed devices that look like earbuds. If yours were not in it, open the full list and pick the row that is not a speaker, a phone or real AirPods.",
   "connect.iosGetBluefy": "Get Bluefy for free",
   "connect.iosBluefyBody":
-    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. Huilian earbuds have not been tested there yet. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
+    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. One pair of Huilian earbuds has connected there so far. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
@@ -472,7 +473,7 @@ export const EN = {
   "controls.htHeadTracked": "Follows your head",
   "controls.htFixed": "Fixed",
   "controls.htBothBudsHint":
-    "This is an effect of the earbuds themselves. An iPhone makes its own spatial audio: choose that on the iPhone, Studio can’t see it. To change it here, wear both earbuds.",
+    "A simple effect of the earbuds, not Apple’s spatial audio. “Follows your head” makes one side louder when you turn your head, and only while no Apple device is connected. “Fixed” only changes the tone. An iPhone makes its own spatial audio: choose that on the iPhone. To change it here, wear both earbuds.",
   "controls.htNotSwitched": "Spatial audio did not switch to {label}",
   "controls.htNotSwitchedBody":
     "It is still set to “{kept}”. Put both earbuds in your ears and try again.",
@@ -621,7 +622,7 @@ export const EN = {
   // Identity Tab
   "identity.firmware": "Firmware",
   "identity.sdk": "SDK",
-  "identity.built": "Built",
+  "identity.built": "Firmware date",
   "identity.btAddress": "Bluetooth address",
   "identity.battery": "Battery",
   "identity.storedName": "Name now",
@@ -726,8 +727,10 @@ export const EN = {
     "Everything this ULTRA version needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
   "identity.check.neededBody":
     "This ULTRA version needs Apple mode, the main serial number and the model number. When one of them is missing or too long, the iPhone shows “Unknown” and may hide features.",
+  "identity.check.okSteps":
+    "Does the iPhone still show “Unknown”, or say that these are not your AirPods? It may still use an older pairing. Choose “Forget This Device” on the iPhone, put both earbuds in the case for 10 seconds and pair them again. The model and serial number can take about 20 minutes and one more connection to appear.",
   "identity.check.okStill":
-    "Does the iPhone still show “Unknown”? Then the cause is something else. Please tell us:",
+    "Still “Unknown” after that? Then the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
   "identity.check.okOneBody":
     "All eight entries are stored and Apple mode is on. The other earbud has entries of its own. It could not be reached, so it was not checked. Take both out of the case and check again.",
@@ -970,9 +973,11 @@ export const EN = {
   "firmware.advisoryTesterMaxFew":
     "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterRough":
-    "Experimental: only three real pairs, from two owners, run this version so far. Both owners had problems right after the update. The earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
+    "Experimental: only four real pairs, from three owners, run this version so far. For one owner everything worked at once. The other two had problems right after the update: the earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
   "firmware.advisoryAppleTv":
     "With an Apple TV, playback can start with a short moment at full volume. Start playing before you put the earbuds in.",
+  "firmware.advisoryErasesChimes":
+    "Installing it erases the chimes. Studio takes you through it step by step and puts them back at the end.",
   "firmware.advisoryBeforeFlash": "Good to know before you install it",
   "firmware.auditionChimes": "Listen to the chimes",
   "firmware.useDemoPkg": "Use a demo file",
@@ -1000,7 +1005,7 @@ export const EN = {
     "Your headset runs {from}. After the update it shows {to} and uses the default noise cancelling tuning of that version. There is no file from the maker to go back to {from}. So save a copy of your own tuning first.",
   "firmware.testerVersionChangeLink": "How to save it",
   "firmware.testerAckRough":
-    "I understand that this is an experimental version, that only three real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
+    "I understand that this is an experimental version, that only four real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
@@ -1085,7 +1090,7 @@ export const EN = {
   "firmware.maxCandidateTitle": "{project} {version} with the pairing fix for iOS 27",
   "firmware.maxCandidateBadge": "Check before installing",
   "firmware.maxCandidateIntro":
-    "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 5 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
+    "This is the maker’s {version} with one small change that fixes pairing with iOS 27. The maker uses the same change in a newer version. It is confirmed on 6 real H23 headsets. After the update, choose “Forget This Device” on the iPhone and the Mac. Then pair with the iPhone first and the Mac second, so that switching between them works. If the Mac can’t find the headset, turn off Bluetooth on the iPhone for a moment. The iPhone popup did not come back on every headset. Your headset runs {current}. Studio checks its memory layout before it installs anything.",
   "firmware.maxCandidateStep3": "3. Download the fix for iOS 27",
   "firmware.maxCandidateOptIn":
     "My headset runs {current}. I understand that the update resets the settings, that I then have to forget the headset on the iPhone and the Mac and pair it again, and that an AirPods Max can’t be recovered if the update fails.",
@@ -1273,6 +1278,7 @@ export const EN = {
   ...CONTROLS2_EN,
   ...SOUND_EN,
   ...SOUNDS_EN,
+  ...S52_EN,
   ...FIRMWARE2_EN,
   ...CONNECT2_EN,
   ...FLASH_EN,

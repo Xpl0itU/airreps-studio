@@ -3,7 +3,7 @@ import { useI18n } from "../i18n";
 import type { FirmwareBenefit } from "../lib/models";
 import { BENEFIT_TEXT } from "./benefits";
 
-export function Benefits({ benefits }: { benefits: readonly FirmwareBenefit[] }) {
+export function BuildBenefits({ benefits }: { benefits: readonly FirmwareBenefit[] }) {
   const { t } = useI18n();
   return (
     <ul className="grid gap-2.5 text-[15px] leading-snug text-ink">

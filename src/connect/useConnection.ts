@@ -9,6 +9,7 @@ import type { TextParams } from "../i18n/format";
 import { localAccess, noBridgeDevices, probeLocalBridge, type BridgeDeviceInfo, type LocalAccess } from "../lib/bridge";
 import {
   ConnectError,
+  classifyConnectError,
   detectHostEnv,
   isChooserDismissal,
   probeBluetoothAvailability,
@@ -35,7 +36,7 @@ import type { Chipset, ConnectTarget, DemoProfile, LogEntry, Session, Toast } fr
 import { isRestartDrop, type RestartNote } from "./restart";
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
-import { bestEntry, nextEntry, sameEntry } from "./bridgeEntries";
+import { bestEntry, nextChannel, nextEntry, sameEntry } from "./bridgeEntries";
 import { failureReason } from "./failureReason";
 import { focusConnect } from "./focusConnect";
 import { listWasOpen } from "./helper";
@@ -111,6 +112,8 @@ const ASK_TIMEOUT_MS = 60_000;
 const REST_MS = 2_000;
 /** Who cancels a Bluetooth LE connection after this long did not change their mind: it failed. */
 const PATIENCE_MS = 15_000;
+/** The Bridge needs a moment to let go of one channel before it opens the next. */
+const NEXT_CHANNEL_MS = 1_000;
 
 /** Sections that show something else while no earbuds are connected. */
 const NEED_EARBUDS: readonly TabId[] = ["home", "controls", "identity"];
@@ -344,7 +347,7 @@ export function useConnection(host: ConnectionHost) {
       running.current = mine;
       reportLog.event(quiet ? "reconnect.try" : "connect.start", describePlan(plan));
       const startedAt = performance.now();
-      const trace: OpenTrace = { linkOpened: false };
+      let trace: OpenTrace = { linkOpened: false };
       const id = ++attemptSeq.current;
       try {
         let request: OpenRequest;
@@ -365,25 +368,42 @@ export function useConnection(host: ConnectionHost) {
           request = { ...plan, id, deviceId, connectTimeoutMs };
         } else request = { ...plan, id };
 
-        const opening = openEarbuds(
-          request,
-          {
-            signal,
-            free: released.current,
-            onLog: pushLog,
-            onStage: (stage) => {
-              if (!quiet && !signal.aborted) setConnectStage(stage);
+        const open = (what: OpenRequest) => {
+          const opening = openEarbuds(
+            what,
+            {
+              signal,
+              free: released.current,
+              onLog: pushLog,
+              onStage: (stage) => {
+                if (!quiet && !signal.aborted) setConnectStage(stage);
+              },
+              onBlePicked: (device) => {
+                pickedBle.current = device;
+              },
+              onNote: (tag, text) => reportLog.event(tag, text),
             },
-            onBlePicked: (device) => {
-              pickedBle.current = device;
-            },
-            onNote: (tag, text) => reportLog.event(tag, text),
-          },
-          trace,
-        );
-        // Cancelled in the very moment it succeeded: nobody is waiting for it anymore.
-        released.current = opening.then((o) => (signal.aborted ? o.transport.close() : undefined)).catch(() => {});
-        const { session: next, transport, way, service, bridgeEntry } = await Promise.race([opening, cancelled]);
+            trace,
+          );
+          // Cancelled in the very moment it succeeded: nobody is waiting for it anymore.
+          released.current = opening.then((o) => (signal.aborted ? o.transport.close() : undefined)).catch(() => {});
+          return Promise.race([opening, cancelled]);
+        };
+        const opened = await open(request).catch(async (e: unknown) => {
+          // Which channel answers depends on the chip: HR earbuds have the one of the TigerBuilder ones
+          // too, and it stays silent. When Studio chose the channel, it also tries the next one.
+          if (plan.kind !== "bridge" || plan.deviceId || plan.back || signal.aborted) throw e;
+          if (classifyConnectError(e, trace.linkOpened, env.os) !== "handshake") throw e;
+          const { devices, tried } = bridgeSeen.current;
+          const other = nextChannel(devices, tried);
+          if (!other) throw e;
+          reportLog.event("connect.next-channel", `no answer: ${messageOf(e).split("\n")[0]}`);
+          tried.push(other.id);
+          await Promise.race([new Promise((r) => setTimeout(r, NEXT_CHANNEL_MS)), cancelled]);
+          trace = { linkOpened: false };
+          return open({ kind: "bridge", id, deviceId: other.id });
+        });
+        const { session: next, transport, way, service, bridgeEntry } = opened;
 
         transport.onDisconnect(() => {
           if (sessionRef.current?.id === id) onDropRef.current(next);

@@ -770,8 +770,11 @@ function bleGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         ...base,
         tone: "error",
         title: "connect.couldntConnect",
-        summary: "guide.bleNoServiceSummary",
-        steps: [...serialAlt, "guide.bleStepName", "guide.bleStepChipsets"],
+        // Bluefy can't say whether the device has no such connection or did not answer in time.
+        summary: ios ? "connect2.iosNoServiceSummary" : "guide.bleNoServiceSummary",
+        steps: ios
+          ? ["guide.iosPickName", "guide.iosCaseFirst", "guide.iosUseComputer", "guide.bleStepChipsets"]
+          : [...serialAlt, "guide.bleStepName", "guide.bleStepChipsets"],
       };
     case "handshake":
       return {
