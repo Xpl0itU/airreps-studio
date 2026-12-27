@@ -1,0 +1,328 @@
+//! xtensa-rs — Rust port of the TS Xtensa DSP0 core
+//! (emulator/xtensa.ts), Task IA. The TS core is the semantics of
+//! record; this binary exists to be differentially proven against
+//! it (see parity/ and RESULTS-IA.md) and, once admitted, to serve
+//! as the audio-loop harness's fast execution backend.
+//!
+//! Modes:
+//!   drives     --segment F --assumptions SPEC   run the pinned
+//!              firmware drives (drive.ts recipe) and print the
+//!              outcome record + full-state digests as JSON.
+//!   decode     --segment F --assumptions SPEC   linear-sweep
+//!              decode of the segment's XIP view, one line per
+//!              instruction (decoder differential input).
+//!   bench-boot --segment F --reps N             time N
+//!              assumption-track boots (boot call only).
+//!
+//! SPEC: "off" | "default" | comma list of k=v overrides on the
+//! defaults (densR8, densR9, maddnS, divnS, macTieLdinc,
+//! feVendor, traceHook).
+
+mod assumptions;
+mod digest;
+mod drives;
+mod xtensa;
+
+use assumptions::{Assumptions, DensExtension, MaddnFormula};
+use std::time::Instant;
+use xtensa::Core;
+
+fn parse_assumptions(spec: &str) -> Result<Option<Assumptions>, String> {
+    if spec == "off" {
+        return Ok(None);
+    }
+    let mut a = Assumptions::default();
+    if spec == "default" || spec == "on" {
+        return Ok(Some(a));
+    }
+    for part in spec.split(',') {
+        let (k, v) = part
+            .split_once('=')
+            .ok_or_else(|| format!("bad assumptions term '{}'", part))?;
+        match k {
+            "densR8" => a.dens_r8 = DensExtension::parse(v).ok_or_else(|| format!("bad densR8 '{}'", v))?,
+            "densR9" => a.dens_r9 = DensExtension::parse(v).ok_or_else(|| format!("bad densR9 '{}'", v))?,
+            "maddnS" => a.maddn_s = MaddnFormula::parse(v).ok_or_else(|| format!("bad maddnS '{}'", v))?,
+            "divnS" => a.divn_s = parse_bool(v)?,
+            "macTieLdinc" => a.mac_tie_ldinc = parse_bool(v)?,
+            "feVendor" => a.fe_vendor = parse_bool(v)?,
+            "traceHook" => a.trace_hook = parse_bool(v)?,
+            _ => return Err(format!("unknown assumptions key '{}'", k)),
+        }
+    }
+    Ok(Some(a))
+}
+
+fn parse_bool(v: &str) -> Result<bool, String> {
+    match v {
+        "true" => Ok(true),
+        "false" => Ok(false),
+        _ => Err(format!("bad boolean '{}'", v)),
+    }
+}
+
+fn assumptions_json(a: &Option<Assumptions>) -> String {
+    match a {
+        None => "null".to_string(),
+        Some(a) => format!(
+            "{{\"densR8\":\"{}\",\"densR9\":\"{}\",\"maddnS\":\"{}\",\"divnS\":{},\"macTieLdinc\":{},\"feVendor\":{},\"traceHook\":{}}}",
+            a.dens_r8.name(),
+            a.dens_r9.name(),
+            a.maddn_s.name(),
+            a.divn_s,
+            a.mac_tie_ldinc,
+            a.fe_vendor,
+            a.trace_hook
+        ),
+    }
+}
+
+fn opt_u32(v: Option<u32>) -> String {
+    match v {
+        None => "null".to_string(),
+        Some(x) => x.to_string(),
+    }
+}
+
+fn opt_str(v: &Option<String>) -> String {
+    match v {
+        None => "null".to_string(),
+        Some(s) => format!("\"{}\"", s),
+    }
+}
+
+fn outcome_json(o: &drives::DriveOutcome) -> String {
+    format!(
+        "{{\"status\":\"{}\",\"returnValue\":{},\"instructions\":{},\"cycles\":{},\"faultPc\":{},\"faultAddr\":{},\"faultMnemonic\":{}}}",
+        o.status,
+        opt_u32(o.return_value),
+        o.instructions,
+        o.cycles,
+        opt_u32(o.fault_pc),
+        opt_u32(o.fault_addr),
+        opt_str(&o.fault_mnemonic)
+    )
+}
+
+fn arg(args: &[String], name: &str) -> Result<String, String> {
+    args.windows(2)
+        .find(|w| w[0] == name)
+        .map(|w| w[1].clone())
+        .ok_or_else(|| format!("missing {}", name))
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Err(e) = run(&args) {
+        eprintln!("xtensa-rs: {}", e);
+        std::process::exit(1);
+    }
+}
+
+fn run(args: &[String]) -> Result<(), String> {
+    let mode = args.first().ok_or("usage: xtensa-rs <drives|decode|bench-boot> ...")?;
+    let segment_path = arg(args, "--segment")?;
+    let segment = std::fs::read(&segment_path).map_err(|e| format!("read {}: {}", segment_path, e))?;
+    match mode.as_str() {
+        "drives" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let d = drives::run_firmware_drives(&segment, assumptions);
+            let c = &d.assumption_exec_counts;
+            println!(
+                "{{\"assumptions\":{},\"assumptionExecCounts\":{{\"densR8\":{},\"densR9\":{},\"maddnS\":{},\"divnS\":{},\"macTieLdinc\":{},\"feVendor\":{},\"traceHook\":{}}},\"boot\":{},\"ancInit\":{},\"streamInit\":{},\"peqHandler\":{},\"ancGainHandler\":{},\"processEntry\":{},\"digestA\":\"{}\",\"digestB\":\"{}\"}}",
+                assumptions_json(&assumptions),
+                c.dens_r8,
+                c.dens_r9,
+                c.maddn_s,
+                c.divn_s,
+                c.mac_tie_ldinc,
+                c.fe_vendor,
+                c.trace_hook,
+                outcome_json(&d.boot),
+                outcome_json(&d.anc_init),
+                {
+                    let mut s = outcome_json(&d.stream_init.base);
+                    s.insert_str(s.len() - 1, &format!(",\"workBufferGuard\":{}", d.stream_init.work_buffer_guard));
+                    s
+                },
+                outcome_json(&d.peq_handler),
+                outcome_json(&d.anc_gain_handler),
+                outcome_json(&d.process_entry),
+                d.digest_a,
+                d.digest_b
+            );
+            Ok(())
+        }
+        "decode" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let mut core = Core::new(416_000_000, assumptions);
+            core.load_segment(&segment);
+            let base = 0x0801_4000u32;
+            let end = base + segment.len() as u32;
+            let mut addr = base;
+            let mut out = String::new();
+            while addr < end {
+                match core.decode_at(addr) {
+                    Ok(ins) => {
+                        out.push_str(&format!(
+                            "{:08x} {} {:08x} {} {} {} {} {} {:08x} {:08x} {}\n",
+                            ins.addr,
+                            ins.size,
+                            ins.raw,
+                            ins.name(),
+                            ins.r,
+                            ins.s,
+                            ins.t,
+                            ins.imm,
+                            ins.target,
+                            ins.literal_address,
+                            ins.sr
+                        ));
+                        addr = addr.wrapping_add(ins.size);
+                    }
+                    Err(f) => {
+                        let a = f.addr.map(|x| x.to_string()).unwrap_or_else(|| "none".to_string());
+                        out.push_str(&format!("FAULT {:08x} {} {}\n", addr, f.kind, a));
+                        break;
+                    }
+                }
+            }
+            print!("{}", out);
+            Ok(())
+        }
+        "debug-calllog" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let mut core = Core::new(416_000_000, assumptions);
+            core.load_segment(&segment);
+            core.boot(3_000_000);
+            let mut out = String::new();
+            for r in &core.call_log {
+                let args: Vec<String> = r.args.iter().map(|a| a.to_string()).collect();
+                out.push_str(&format!(
+                    "{:x} {:x} [{}] {} {}\n",
+                    r.target,
+                    r.from,
+                    args.join(","),
+                    r.return_value.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string()),
+                    r.stubbed as u8
+                ));
+            }
+            print!("{}", out);
+            Ok(())
+        }
+        "debug-stages" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let mut core = Core::new(416_000_000, assumptions);
+            core.load_segment(&segment);
+            let stages: Vec<(&str, Box<dyn Fn(&mut Core)>)> = vec![
+                ("boot", Box::new(|c: &mut Core| { c.boot(3_000_000); })),
+                ("ancInit", Box::new(|c: &mut Core| {
+                    c.call_live(0x0806_5130, &[], &xtensa::RunOptions { max_instructions: Some(2_000_000), ..Default::default() });
+                })),
+                ("peq", Box::new(|c: &mut Core| {
+                    let desc = 0x0456_2000u32;
+                    for i in (0..64).step_by(4) { c.mem_write(desc + i, 4, 0).unwrap(); }
+                    c.mem_write(desc, 4, 0x0457_3000).unwrap();
+                    c.mem_write(desc + 4, 2, 0xe401).unwrap();
+                    c.mem_write(desc + 6, 1, 3).unwrap();
+                    c.mem_write(desc + 7, 1, 0).unwrap();
+                    c.mem_write(desc + 12, 1, 1).unwrap();
+                    c.mem_write(desc + 13, 1, 2).unwrap();
+                    c.call_live(0x0804_4068, &[desc], &xtensa::RunOptions { max_instructions: Some(5_000_000), ..Default::default() });
+                })),
+                ("gain", Box::new(|c: &mut Core| {
+                    let gainblk = 0x0457_3000u32;
+                    for i in (0..12).step_by(4) { c.mem_write(gainblk + i, 4, 0).unwrap(); }
+                    c.call_live(0x0805_d18c, &[(0x0d33 << 16) | 0x063f, gainblk], &xtensa::RunOptions { max_instructions: Some(2_000_000), ..Default::default() });
+                })),
+                ("process", Box::new(|c: &mut Core| {
+                    let ctx = 0x0456_2800u32;
+                    for i in (0..256).step_by(4) { c.mem_write(ctx + i, 4, 0).unwrap(); }
+                    c.mem_write(ctx + 76, 4, 0x0457_0000).unwrap();
+                    c.mem_write(ctx + 80, 4, 0x0457_1000).unwrap();
+                    c.mem_write(ctx + 84, 4, 0x0457_2000).unwrap();
+                    c.mem_write(ctx + 126, 2, 0).unwrap();
+                    c.call_live(0x0806_7608, &[ctx], &xtensa::RunOptions { max_instructions: Some(5_000_000), ..Default::default() });
+                })),
+            ];
+            for (label, f) in stages {
+                f(&mut core);
+                for (name, hex) in digest::core_digest_sections(&core) {
+                    if name != "full" {
+                        println!("{} {} {}", label, name, hex);
+                    }
+                }
+            }
+            Ok(())
+        }
+        "debug-sections" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions);
+            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions);
+            for (label, core) in [("A", &core_a), ("B", &core_b)] {
+                for (name, hex) in digest::core_digest_sections(core) {
+                    println!("{} {} {}", label, name, hex);
+                }
+            }
+            Ok(())
+        }
+        "debug-state" => {
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions);
+            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions);
+            for (label, core) in [("A", &core_a), ("B", &core_b)] {
+                let m = &core.memory;
+                println!(
+                    "{} pages={} callLog={} tlbLog={} extRegLog={} extRegs={} mmioLog={} firstTouch={} timerStore={} audioStore={} cStore={} winOvf={} winUnd={} halted={:?} waiti={:?}",
+                    label,
+                    m.page_indices().count(),
+                    core.call_log.len(),
+                    core.tlb_write_log.len(),
+                    core.external_reg_log.len(),
+                    core.external_regs.len(),
+                    m.mmio_log.len(),
+                    m.mmio_first_touch_order.len(),
+                    m.timer_store.len(),
+                    m.audio_store.len(),
+                    m.c_store.len(),
+                    core.window_overflows,
+                    core.window_underflows,
+                    core.halted,
+                    core.waiti_level
+                );
+            }
+            Ok(())
+        }
+        "bench-boot" => {
+            let reps: u32 = arg(args, "--reps")
+                .map_err(|_| "missing --reps".to_string())?
+                .parse()
+                .map_err(|_| "bad --reps".to_string())?;
+            let mut total_ins = 0u64;
+            let mut elapsed = 0f64;
+            for _ in 0..reps {
+                let mut core = Core::new(416_000_000, Some(Assumptions::default()));
+                core.load_segment(&segment);
+                let t0 = Instant::now();
+                let r = core.boot(3_000_000);
+                elapsed += t0.elapsed().as_secs_f64();
+                total_ins += r.instructions;
+            }
+            println!(
+                "{{\"reps\":{},\"instructions\":{},\"bootSeconds\":{:.4},\"minsnPerSec\":{:.3}}}",
+                reps,
+                total_ins,
+                elapsed,
+                (total_ins as f64 / elapsed) / 1.0e6
+            );
+            Ok(())
+        }
+        _ => Err(format!("unknown mode '{}'", mode)),
+    }
+}

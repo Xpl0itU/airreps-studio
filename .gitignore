@@ -20,3 +20,9 @@ decomp/build/
 dsp-emu/census/raw/
 dsp-emu/census/ghidra_proj_*/
 decomp/tools/ae2run/target/
+decomp/tools/xtensa-rs/target/
+decomp/tools/xtensa-rs/target-v2/
+decomp/tools/xtensa-rs/admitted.json
+decomp/tools/xtensa-rs/.recover.lock
+decomp/tools/xtensa-rs/target/release/xtensa-rs.hostsig.json
+decomp/tools/xtensa-rs/target-v2/release/xtensa-rs.hostsig.json

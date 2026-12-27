@@ -1,0 +1,77 @@
+{
+ "assumptions": {
+  "densR8": "sext16",
+  "densR9": "zext16",
+  "maddnS": "plus",
+  "divnS": true,
+  "macTieLdinc": true,
+  "feVendor": true,
+  "traceHook": true
+ },
+ "assumptionExecCounts": {
+  "densR8": 4,
+  "densR9": 3,
+  "maddnS": 1,
+  "divnS": 0,
+  "macTieLdinc": 1,
+  "feVendor": 2,
+  "traceHook": 10
+ },
+ "boot": {
+  "status": "fault",
+  "returnValue": 72714308,
+  "instructions": 541424,
+  "cycles": 744653,
+  "faultPc": 73995658,
+  "faultAddr": 4294967281,
+  "faultMnemonic": null
+ },
+ "ancInit": {
+  "status": "fault",
+  "returnValue": 0,
+  "instructions": 4020,
+  "cycles": 5818,
+  "faultPc": 72709884,
+  "faultAddr": null,
+  "faultMnemonic": "ill"
+ },
+ "streamInit": {
+  "status": "returned",
+  "returnValue": 1,
+  "instructions": 278932,
+  "cycles": 396168,
+  "faultPc": null,
+  "faultAddr": null,
+  "faultMnemonic": null,
+  "workBufferGuard": 72757280
+ },
+ "peqHandler": {
+  "status": "returned",
+  "returnValue": 72753152,
+  "instructions": 577,
+  "cycles": 834,
+  "faultPc": null,
+  "faultAddr": null,
+  "faultMnemonic": null
+ },
+ "ancGainHandler": {
+  "status": "returned",
+  "returnValue": 221447743,
+  "instructions": 784,
+  "cycles": 1129,
+  "faultPc": null,
+  "faultAddr": null,
+  "faultMnemonic": null
+ },
+ "processEntry": {
+  "status": "fault",
+  "returnValue": 72795840,
+  "instructions": 232,
+  "cycles": 391,
+  "faultPc": 134641240,
+  "faultAddr": 1,
+  "faultMnemonic": null
+ },
+ "digestA": "33f5886a8a1cd95b",
+ "digestB": "4889f14c74f05a78"
+}

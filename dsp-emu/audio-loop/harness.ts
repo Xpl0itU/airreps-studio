@@ -17,6 +17,7 @@
 import { createHash } from "node:crypto";
 import { ASSUMPTION_TRACK_LABEL, runFirmwareDrives } from "./drive";
 import type { DriveOutcome, FirmwareDrives } from "./drive";
+import { runFirmwareDrivesRs } from "./drive-rs";
 import { corpusId } from "./corpus";
 import { PLANT_FAMILY } from "./plant";
 
@@ -81,7 +82,13 @@ function blocked(wall: string, metricNames: string[]): ModeState {
 }
 
 export function runCandidate(candidateId: string, segment: Uint8Array): RunRecord {
-  const drives = runFirmwareDrives(segment);
+  // Execution backend: the TS core by default (the semantics of
+  // record). XTENSA_RS=1 selects the xtensa-rs Rust backend
+  // (Task IA) — admitted per binary+host by the resolver in
+  // drive-rs.ts; any failure there throws, never a silent
+  // fallback to this TS path.
+  const drives =
+    process.env.XTENSA_RS === "1" ? runFirmwareDrivesRs(segment) : runFirmwareDrives(segment);
   const { assumptions, assumptionExecCounts, ...driveOutcomes } = drives;
   return {
     candidateId,

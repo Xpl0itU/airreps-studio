@@ -1,0 +1,15 @@
+[package]
+name = "xtensa-rs"
+version = "0.1.0"
+edition = "2021"
+
+# Standalone Rust port of the TS Xtensa DSP0 execution core
+# (emulator/xtensa.ts + emulator/xtensaAssumptions.ts), Task IA.
+# The TS core is the semantics of record; this crate must match it
+# bit-exactly (see RESULTS-IA.md for the parity gate). No external
+# dependencies: the interpreter is std-only by design.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
