@@ -1,0 +1,101 @@
+{
+ "0x08285538": {
+  "baseline": {
+   "address": "0x08285538",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 32,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 44,
+   "orig_bytes": 44,
+   "secs": 3.4,
+   "secs_adjudicate": 3.3
+  },
+  "variant": {
+   "address": "0x08285538",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 32,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 44,
+   "orig_bytes": 44,
+   "secs": 4.0,
+   "secs_adjudicate": 3.9
+  },
+  "restored_sha": "c0046d1de69e3c29a17c235d6736057f0ab68e4f96534f0da12396095f9931aa"
+ },
+ "0x082b2a48": {
+  "baseline": {
+   "address": "0x082b2a48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 45,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 52,
+   "orig_bytes": 42,
+   "secs": 7.0,
+   "secs_adjudicate": 6.6
+  },
+  "variant": {
+   "address": "0x082b2a48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 45,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 56,
+   "orig_bytes": 42,
+   "secs": 6.5,
+   "secs_adjudicate": 6.4
+  },
+  "restored_sha": "54d84431e3477d6823c4b9bf52b75c170428203e929e6cf474ad1bd5d6843b03"
+ },
+ "0x081e6378": {
+  "baseline": {
+   "address": "0x081e6378",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 124,
+   "orig_bytes": 80,
+   "secs": 15.3,
+   "secs_adjudicate": 14.5
+  },
+  "variant": {
+   "address": "0x081e6378",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 124,
+   "orig_bytes": 80,
+   "secs": 17.8,
+   "secs_adjudicate": 17.1
+  },
+  "restored_sha": "682a9c20ace6643df3cff09350e2a0836507ff5787f6d42d935b7fa909cd594b"
+ }
+}

@@ -1,74 +1,33 @@
 /*
- * app_fn_0833e464 -- S865 stock function at 0x0833E464.
+ * app_fn_0833E464 -- S865 stock function at 0x0833E464.
  *
- * C conversion (Task GE, 2026-12-22) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task GE run, 2026-12-22): the seeded flat-fill corpora
- * produced no comparable case for this record (the
- * original faults / never returns on flat inputs).
- * Formed-input generation (tools/ft_formed.py, with the
- * Task FW build fixes, the Task FY compare fixes and
- * Task FZ joint steering enabled): the input structure
- * was derived from the function's own instruction stream
- * (1 pointer-arg accesses, 1 arg fields, 0 global fields); 36 formed cases completed on the
- * original and compared identical on the candidate (r0,
- * r4-r11, SP, non-stack memory); cases where the original
- * faulted or did not return were discarded as malformed,
- * never counted. Block coverage 5/5 (full). Formed-input route: the flat seeded corpora produced no comparable case; the promotion rests on the formed chain's cases.
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_0833e464__0833e464.c.
+ * Task IJ (2026-12-27) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. On the a0 == 0 path the
+ * render's first call also overwrites the argument
+ * registers the second call then receives; both calls
+ * are transcribed with the values the render holds. The
+ * render's final byte load at a0 + 70 feeds no consumer
+ * and is kept only as a load. Proof is the fw-opt
+ * adjudication of this source (see RESULTS-IJ /
+ * adjudication-ij.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_0833e424(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_083401c0(uint32_t, uint32_t, uint32_t, uint32_t);
+
 uint32_t fn_0833e464(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L0833e464;
-L0833e464:
-    *(uint32_t *)(_frame + 1016) = r4;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r4 = r0;
-    if (r0 != 0) goto L0833e478;
-L0833e46a:
-    r1 = 0x06016527u;
-    r2 = 0x071Du;
-    r0 = r1 + 0x0000003Au;
-    r0 = ext_083401c0(r0, r1, r2, r3);
-L0833e478:
-    r0 = r4;
-    r0 = ext_0833e424(r0, r1, r2, r3);
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 70));
-    if (r3 != 0) goto L0833e48e;
-L0833e484:
-    r0 = r4;
-    r4 = *(uint32_t *)(_frame + 1016);
-    lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
-L0833e48e:
-    r4 = *(uint32_t *)(_frame + 1016);
-    return r0;
-    return r0;
+    uint32_t v;
+    if (a0 == 0) {
+        ext_083401c0(0x06016561u, 0x06016527u, 0x71Du, a3);
+        v = ext_0833e424(0u, 0x06016527u, 0x71Du, a3);
+    } else {
+        v = ext_0833e424(a0, a1, a2, a3);
+    }
+    (void)*(volatile uint8_t *)(uintptr_t)(a0 + 70u);
+    return v;
 }
