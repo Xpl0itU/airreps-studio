@@ -720,6 +720,103 @@ describe("chimes that look like a set nobody knows", () => {
   });
 });
 
+describe("a pair that came with older chimes", () => {
+  /** A whole set of its own, on both earbuds the same, with most of it different from the one Studio has. */
+  const OLDER = SOUNDS.map((b, i) => (i < 0x200 || i % 0x1000 < 0x800 ? b : b ^ 0x5a));
+  OLDER[0x10] ^= 1;
+  const olderPair = (version = 11) => {
+    const buds = new TestBuds(SOUNDS, { version, updateStart: [0x138000, 0x138000] });
+    for (const flash of buds.flash) flash.set(OLDER, SOUND_START);
+    return buds;
+  };
+
+  it("gets the test version and the newer chimes, with a copy of its own ones first", async () => {
+    const buds = olderPair();
+    const owner = await openPage(buds);
+    owner.connect();
+    expect(await owner.check(), owner.problem() ?? "").toBe(true);
+    const verdict = owner.verdict()!;
+    // Nothing is missing on them, so there is nothing to put back. The one way is the installation.
+    expect(verdict).toMatchObject({ next: "install", or: null, installed: 0, begun: false, failed: [], blocked: ["chimes"] });
+    expect(owner.page.readFlow().inspection!.earbuds.map((e) => e.found)).toEqual(["other", "other"]);
+    const own = createHash("sha256").update(OLDER).digest("hex");
+    expect(verdict.toSave).toEqual({ left: own, right: own });
+    // The report tells which set it is.
+    for (const line of owner.page.linesOf(owner.page.readFlow().inspection!).slice(0, 2)) expect(line).toContain(` (${own.slice(0, 12)}), runs maker`);
+
+    expect(owner.step()).toBe("save");
+    expect(await owner.copy()).toBe(true);
+    const { copies } = owner.page.readFlow();
+    expect(same(copies!.left, OLDER) && same(copies!.right, OLDER)).toBe(true);
+    owner.keep();
+    expect(owner.step()).toBe("agree");
+    // The other engine still leaves chimes alone that it does not know.
+    expect(await owner.putBack()).toBe(false);
+    expect(owner.link.changes).toEqual([]);
+
+    expect(await owner.check()).toBe(true);
+    expect(owner.step()).toBe("agree");
+    expect(await owner.install(), owner.problem() ?? "").toBe(true);
+    await goOn(owner);
+    expectFinished(buds);
+    expectInside(owner, 0x138000);
+  });
+
+  it.each([
+    ["at the first erase", nth(ERASE, 0, 0)],
+    ["after a few erased sectors", nth(ERASE, 1, 3)],
+    ["while the first earbud is written", nth(WRITE, 0, 1500)],
+    ["while the second earbud is written", nth(WRITE, 1, 2500)],
+    ["when it is noted as complete", nth(NOTE, 1, 0)],
+    ["between the two commands to install", nth(COMMIT, 1, 0)],
+  ])("goes on with the installation after its link was lost %s", async (_, fault) => {
+    const buds = olderPair();
+    const owner = await openPage(buds);
+    owner.connect(fault);
+    expect(await owner.check()).toBe(true);
+    owner.keep();
+    expect(await owner.install()).toBe(false);
+    await owner.reopen();
+    owner.connect();
+    expect(await owner.check(), owner.problem() ?? "").toBe(true);
+    // The chimes that Studio has belong to the newer version, so that comes first.
+    expect(owner.verdict()).toMatchObject({ next: "install", failed: [] });
+    expect(owner.step()).toBe("agree");
+    await goOn(owner);
+    expectFinished(buds);
+    expectInside(owner, 0x138000);
+  });
+
+  it("goes on when the earbuds trade places in the middle", async () => {
+    const buds = olderPair();
+    let n = 0;
+    const owner = await openPage(buds);
+    owner.connect((e) => {
+      if (e.cmd === WRITE && e.role === 0 && n++ === 128) buds.connected = 1;
+      return undefined;
+    });
+    expect(await owner.check()).toBe(true);
+    owner.keep();
+    await owner.install();
+    owner.link.close();
+    await goOn(owner);
+    expectFinished(buds);
+    expectInside(owner, 0x138000);
+  });
+
+  it("is no reason to touch such chimes on any other version", async () => {
+    for (const version of [29, 128]) {
+      stored.clear();
+      const owner = await openPage(olderPair(version));
+      owner.connect();
+      expect(await owner.check()).toBe(true);
+      expect(owner.verdict(), String(version)).toMatchObject({ next: null, failed: ["sounds"], blocked: ["chimes"] });
+      expect(await owner.install()).toBe(false);
+      expect(owner.link.changes).toEqual([]);
+    }
+  });
+});
+
 describe("a second pair in the same browser", () => {
   const second = () => {
     const buds = silentPair();

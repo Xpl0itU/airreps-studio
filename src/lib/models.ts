@@ -1887,7 +1887,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     chip: "AB1562F",
     channel: "community-mod",
     experimental: true,
-    tester: { fromVersions: ["130.6.52.128", "130.6.52.29"] },
+    tester: { fromVersions: ["130.6.52.128", "130.6.52.29", "130.6.52.11"] },
     guide: "s52",
     advisories: ["testerBuildOne", "erasesChimes"],
     sha256: "ef100cf8419495fc199467a852fd1449aea9eaf075bc187faffd35603fc88590",

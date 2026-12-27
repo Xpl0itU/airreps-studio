@@ -1960,7 +1960,7 @@ export const VI: Dictionary = {
   "sounds.check.unsure": "Studio không xác định được",
   "sounds.check.outlook": "Có thể khôi phục âm báo không?",
   "sounds.check.outlookBody":
-    "Studio có âm báo gốc và có thể ghi lại vào cả hai tai nghe. Cho đến nay có một người dùng đã làm việc này trên tai nghe thực tế, ngay sau một bản cập nhật. Tính năng này vẫn là thử nghiệm.",
+    "Studio có âm báo gốc và có thể ghi lại vào cả hai tai nghe. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, ngay sau một bản cập nhật. Tính năng này vẫn là thử nghiệm.",
   "sounds.check.why.model":
     "Mục kiểm tra này chỉ dành cho một mẫu nhất định, mà tai nghe này không cho biết là mẫu đó. Vì vậy, Studio không so sánh âm báo.",
   "sounds.check.why.layout":
@@ -2072,10 +2072,10 @@ export const VI: Dictionary = {
     "Nếu bạn dừng ở đây, hãy gửi kết quả cho chúng tôi để chúng tôi biết điều gì đang cản trở.",
   "s52.check.title.model": "Cả hai đều là tai nghe S52 với cách bố trí bộ nhớ mà chúng tôi biết",
   "s52.check.title.sides": "Đã rõ bên nào là trái, bên nào là phải",
-  "s52.check.title.version": "Cả hai chạy phiên bản mà bản thử nghiệm hỗ trợ (.29 hoặc .128)",
+  "s52.check.title.version": "Cả hai chạy phiên bản mà bản thử nghiệm hỗ trợ (.11, .29 hoặc .128)",
   "s52.check.title.state": "Không có bản cập nhật nào khác đang chờ trên tai nghe",
   "s52.check.title.space": "Chỗ dành cho bản cập nhật nằm đúng nơi chúng tôi dự kiến",
-  "s52.check.title.sounds": "Âm báo đúng là bộ mà chúng tôi có bản sao",
+  "s52.check.title.sounds": "Sau đó Studio có thể ghi bộ âm báo phù hợp",
   "s52.check.title.battery": "Cả hai tai nghe còn ít nhất 50% pin",
   "s52.check.title.case": "Cả hai tai nghe đã ra khỏi hộp sạc",
   "s52.check.title.link": "Kết nối đủ tốt để cập nhật",
@@ -2118,6 +2118,7 @@ export const VI: Dictionary = {
   "s52.found.sounds.missing": "mất âm báo",
   "s52.found.sounds.damaged": "âm báo bị hỏng",
   "s52.found.sounds.other": "âm báo lạ",
+  "s52.found.sounds.older": "âm báo cũ",
   "s52.found.battery": "pin {level}%",
   "s52.found.batteryUnknown": "chưa rõ mức pin",
   "s52.save.why":
@@ -2147,24 +2148,26 @@ export const VI: Dictionary = {
   "s52.agree.noBegun":
     "Bạn không cần tiếp tục, và cũng không cần giải thích. Chỉ cần rời trang này. Âm báo đã bị xóa sẽ không có lại cho đến khi bạn quay lại.",
   "s52.agree.tried":
-    "Việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128, giống tai nghe của bạn. Hai cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29.",
+    "Việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128, giống tai nghe của bạn. Hai cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29 hoặc .11.",
   "s52.agree.first":
-    "Tai nghe của bạn chạy phiên bản .29, và chưa ai bắt đầu từ .29. Bạn sẽ là người đầu tiên. Việc này đã thành công trên hai cặp tai nghe thực tế, nhưng từ phiên bản .128.",
+    "Tai nghe của bạn chạy phiên bản {from}, và chưa ai bắt đầu từ {from}. Bạn sẽ là người đầu tiên. Việc này đã thành công trên hai cặp tai nghe thực tế, nhưng từ phiên bản .128.",
   "s52.agree.worst":
     "Trong trường hợp xấu nhất, một bên tai nghe không khởi động được nữa. Chúng tôi không sửa được, và cũng không biết ai sửa được.",
   "s52.agree.erases":
     "Việc cài đặt sẽ xóa âm báo. Nếu không làm bước sau đó, tai nghe sẽ im lặng khi kết nối, khi pin yếu và khi nằm trong hộp sạc.",
+  "s52.agree.olderChimes":
+    "Tai nghe của bạn xuất xưởng với một bộ âm báo cũ hơn. Sau khi cài, tai nghe sẽ có bộ mới hơn của phiên bản .128, nên một số âm báo có thể nghe khác đi. Studio không thể khôi phục bộ cũ.",
   "s52.agree.resets":
     "Mọi cài đặt của tai nghe trở về mặc định. Tên và số sê-ri cũng có thể thay đổi, và sau đó bạn có thể đặt lại cả hai trong “Thiết bị”.",
   "s52.agree.noWayBack": "Studio không thể đưa về phiên bản của nhà sản xuất mà bạn đang dùng.",
-  "s52.agree.noWayBack29":
-    "Sau đó tai nghe sẽ hiển thị phiên bản .128. Không có cách nào quay lại .29.",
+  "s52.agree.noWayBackFrom":
+    "Sau đó tai nghe sẽ hiển thị phiên bản .128. Không có cách nào quay lại {from}.",
   "s52.agree.time":
     "Mất khoảng 20 đến 30 phút. Hãy để trang này mở, cả hai tai nghe ở ngoài hộp sạc và gần thiết bị này.",
   "s52.agree.tick.tried":
     "Tôi hiểu rằng cho đến nay việc này mới được làm trên hai cặp tai nghe và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
   "s52.agree.tick.first":
-    "Tôi hiểu rằng chưa ai làm việc này từ phiên bản .29 và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
+    "Tôi hiểu rằng chưa ai làm việc này từ phiên bản {from} và nó có thể làm hỏng tai nghe của tôi vĩnh viễn.",
   "s52.agree.tick.chimes":
     "Sau đó tôi sẽ làm bước khôi phục âm báo. Tôi biết rằng nếu không làm thì sẽ không có âm báo.",
   "s52.agree.tick.ready":
@@ -2274,7 +2277,7 @@ export const VI: Dictionary = {
     "Các bản cập nhật của nhà sản xuất xóa âm báo của tai nghe này, nên Studio không cài bản nào.",
   "s52.offer.title": "Dành cho iPhone chạy iOS 27",
   "s52.offer.body":
-    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128. Chưa ai bắt đầu từ .29.",
+    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên hai cặp tai nghe thực tế, từ phiên bản .128. Chưa ai bắt đầu từ .29 hoặc .11.",
   "s52.offer.open": "Xem các bước",
   "s52.offer.instead": "Với iPhone chạy iOS 27, có một bản thử nghiệm trong “{list}”.",
   "s52.wait.title": "Tai nghe của bạn còn bước chưa làm xong",
@@ -3605,7 +3608,7 @@ export const VI: Dictionary = {
   "help.ios.dependsHrNumber":
     "Tai nghe HR có bo mạch bên trong khác nhau, và số này không cho biết tai nghe của bạn dùng bo mạch nào. Studio đọc bo mạch khi bạn kết nối.",
   "help.ios.dependsS52":
-    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn. Có một bản thử nghiệm cho 130.6.52.29 và 130.6.52.128. Nhập số phiên bản hoặc kết nối tai nghe.",
+    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn. Có một bản thử nghiệm cho 130.6.52.11, 130.6.52.29 và 130.6.52.128. Nhập số phiên bản hoặc kết nối tai nghe.",
   "help.ios.dependsUnread":
     "Studio không đọc được bo mạch bên trong tai nghe của bạn nên không thể cho biết đã có bản sửa lỗi hay chưa. Ngắt kết nối, kết nối lại rồi xem lại ở đây. Nếu vẫn như vậy, hãy gửi báo cáo.",
   "help.ios.notListedHr":

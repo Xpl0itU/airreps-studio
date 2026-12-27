@@ -136,7 +136,7 @@ describe("earbuds that lose their sounds to an update", () => {
   });
 
   it("are offered the build for iOS 27 and the check for their chimes when they are an S52 it was made for", async () => {
-    for (const version of ["130.6.52.29", "130.6.52.128"]) {
+    for (const version of ["130.6.52.11", "130.6.52.29", "130.6.52.128"]) {
       const html = page(await board(version));
       expect(html).toContain(en["s52.offer.why"]);
       expect(html).toContain(en["s52.offer.body"]);
@@ -184,14 +184,14 @@ describe("earbuds that lose their sounds to an update", () => {
 describe("the build with a page of its own", () => {
   const offers = async (info: Partial<YfySession["info"]>) => buildsForPair(await earbuds(info)).filter((b) => b.guide).map((b) => b.id);
 
-  it("is in the list of these two versions and of no others", async () => {
-    for (const firmwareVersion of ["130.6.52.29", "130.6.52.128", "V130.6.52.128"]) {
+  it("is in the list of these versions and of no others", async () => {
+    for (const firmwareVersion of ["130.6.52.11", "130.6.52.29", "130.6.52.128", "V130.6.52.128"]) {
       const all = buildsForPair(await earbuds({ firmwareVersion, fotaCompany: "S52_cc pro" }));
       expect(all.map((b) => b.id), firmwareVersion).toEqual([BUILD_ID]);
     }
     const others: Partial<YfySession["info"]>[] = [
       ...[25, 30, 32, 230, 400, 410].flatMap((n) => [29, 128].map((v) => ({ firmwareVersion: `130.6.${n}.${v}`, fotaCompany: `S${n}_cc pro` }))),
-      ...["130.6.52.127", "130.6.52.2", "130.6.52.280"].map((firmwareVersion) => ({ firmwareVersion, fotaCompany: "S52_cc pro" })),
+      ...["130.6.52.127", "130.6.52.2", "130.6.52.1", "130.6.52.110", "130.6.52.280"].map((firmwareVersion) => ({ firmwareVersion, fotaCompany: "S52_cc pro" })),
       // The other board of this model, and what happens when the number is not read.
       { firmwareVersion: "31.6.505.190", fotaCompany: "S505_cc pro" },
       { firmwareVersion: "31.6.505.128", fotaCompany: null },

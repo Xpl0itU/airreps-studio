@@ -11,7 +11,7 @@ import { textOf } from "../lib/say";
 import { openReport } from "../report/store";
 import { useSession, type YfySession } from "../session";
 import { cx } from "../util";
-import { SIDES, TEST_VERSION } from "./files";
+import { OLDER_CHIMES, SIDES, TEST_VERSION } from "./files";
 import {
   check,
   copy,
@@ -26,7 +26,7 @@ import {
   verdictFor,
   type Flow,
 } from "./flow";
-import { CHECK_IDS, noteOf, type Inspection, type Verdict, type Way } from "./inspect";
+import { CHECK_IDS, hasOlderChimes, noteOf, type Inspection, type Verdict, type Way } from "./inspect";
 import {
   answer,
   didNotInstall,
@@ -155,11 +155,11 @@ const VERSION = {
 function factsOf(i: Inspection, t: Translate): string[] {
   return [...i.earbuds]
     .sort((a, b) => a.side.localeCompare(b.side))
-    .map(({ side, header, runs, found, battery }) =>
+    .map((e) =>
       [
-        t(VERSION[side][runs === "test" ? "test" : "maker"], { version: header.version }),
-        t(`s52.found.sounds.${found}`),
-        battery === null ? t("s52.found.batteryUnknown") : t("s52.found.battery", { level: battery }),
+        t(VERSION[e.side][e.runs === "test" ? "test" : "maker"], { version: e.header.version }),
+        t(`s52.found.sounds.${hasOlderChimes(e) ? "older" : e.found}`),
+        e.battery === null ? t("s52.found.batteryUnknown") : t("s52.found.battery", { level: e.battery }),
       ].join(t("common.listSep")),
     );
 }
@@ -355,13 +355,16 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   const [ticked, setTicked] = useState<string[]>([]);
   if (!pair || !verdict) return <Connect text={t("s52.connect.again")} />;
   // The pairs that have done it started from the version the test version is made of.
-  const first = flow.inspection!.earbuds.some((e) => e.header.version !== TEST_VERSION);
+  const first = flow.inspection!.earbuds.map((e) => e.header.version).find((v) => v !== TEST_VERSION);
+  // Short, like the texts have it: ".29".
+  const from = first?.slice(first.lastIndexOf(".")) ?? "";
   const points: MessageKey[] = [
     ...(first ? [] : (["s52.agree.tried"] as const)),
     "s52.agree.worst",
     "s52.agree.erases",
+    ...(first && OLDER_CHIMES.includes(first) ? (["s52.agree.olderChimes"] as const) : []),
     "s52.agree.resets",
-    first ? "s52.agree.noWayBack29" : "s52.agree.noWayBack",
+    first ? "s52.agree.noWayBackFrom" : "s52.agree.noWayBack",
     "s52.agree.time",
   ];
   const ticks: MessageKey[] = [
@@ -372,14 +375,14 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   return (
     <>
       <Earlier verdict={verdict} inspection={flow.inspection!} />
-      {first && <p className="notice notice-warn">{t("s52.agree.first")}</p>}
+      {first && <p className="notice notice-warn">{t("s52.agree.first", { from })}</p>}
       <P>{t("s52.agree.intro")}</P>
-      <List items={points.map((key) => t(key))} />
+      <List items={points.map((key) => t(key, { from }))} />
       <div className="grid gap-2.5">
         {ticks.map((id) => (
           <Tick
             key={id}
-            text={t(id)}
+            text={t(id, { from })}
             checked={ticked.includes(id)}
             onChange={(on) => setTicked((all) => (on ? [...all, id] : all.filter((x) => x !== id)))}
           />

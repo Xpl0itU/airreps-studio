@@ -147,15 +147,49 @@ describe("S52 earbuds and an iPhone with iOS 27", () => {
   it("are told that nobody has started from .29 yet", async () => {
     const buds = new S52Buds(SOUNDS, { version: 29 });
     const s = await studioWith(buds, 29, { ...PHONE, tab: "firmware/s52" });
+    const { page } = s;
     await s.connect();
     await s.press(EN["s52.steps.check"]);
     await s.press(EN["s52.save.dumpYes"]);
     await s.press(EN["s52.save.next"]);
-    await s.said("s52.agree.first").waitFor(until);
-    await s.said("s52.agree.noWayBack29").waitFor(until);
-    await s.said("s52.agree.tick.first").waitFor(until);
+    const from = ".29";
+    for (const key of ["s52.agree.first", "s52.agree.noWayBackFrom", "s52.agree.tick.first"] as const) {
+      await page.getByText(fill(EN[key], { from }), { exact: true }).waitFor(until);
+    }
+    expect(await s.said("s52.agree.olderChimes").count()).toBe(0);
     expect(await s.said("s52.agree.tried").count()).toBe(0);
     expect(await s.said("s52.agree.tick.tried").count()).toBe(0);
+    expect(await s.button(EN["s52.steps.install"]).isDisabled()).toBe(true);
+    expect(s.changes()).toEqual([]);
+    expect(s.errors).toEqual([]);
+    await s.close();
+  }, TIMEOUT);
+});
+
+describe("S52 earbuds that came with older chimes", () => {
+  it("save a copy of them first and are told that they get newer ones", async () => {
+    const older = SOUNDS.map((b, i) => (i % 0x1000 < 0x800 ? b : b ^ 0x5a));
+    older[0x10] ^= 1;
+    const buds = new S52Buds(SOUNDS, { version: 11, updateStart: [0x138000, 0x138000] });
+    for (const flash of buds.flash) flash.set(older, 0x138000);
+    const s = await studioWith(buds, 11, { ...PHONE, tab: "firmware" });
+    const { page } = s;
+    await s.connect(page.getByRole("button", { name: "Connect earbuds", exact: true }));
+    await s.press(EN["s52.offer.open"]);
+    await s.press(EN["s52.steps.check"]);
+    await s.said("s52.save.why").waitFor(until);
+    await page.getByText(/130\.6\.52\.11, older chimes/).first().waitFor(until);
+    await s.press(EN["s52.save.start"]);
+    await s.said("s52.save.ready").waitFor(WRITTEN);
+    await s.press(EN["s52.save.file.left"]);
+    await s.press(EN["s52.save.file.right"]);
+    await s.said("s52.save.tick").click();
+    await s.press(EN["s52.save.dumpNo"]);
+    await s.press(EN["s52.save.next"]);
+    for (const key of ["s52.agree.first", "s52.agree.noWayBackFrom", "s52.agree.tick.first"] as const) {
+      await page.getByText(fill(EN[key], { from: ".11" }), { exact: true }).waitFor(until);
+    }
+    await s.said("s52.agree.olderChimes").waitFor(until);
     expect(await s.button(EN["s52.steps.install"]).isDisabled()).toBe(true);
     expect(s.changes()).toEqual([]);
     expect(s.errors).toEqual([]);

@@ -39,8 +39,15 @@ export const TEST_FILES: Pair<TestFile> = {
 /** What the earbuds report once the test version is installed. The maker's own one says the same. */
 export const TEST_VERSION = "130.6.52.128";
 
+/**
+ * These left the factory with an older set of chimes, one that Studio has no copy of. The maker's
+ * server sends them to `.128` as well, with the same packages and the same chimes as everybody.
+ * Seen on a real pair: apart from its chimes it answers like one on `.128`.
+ */
+export const OLDER_CHIMES: readonly string[] = ["130.6.52.11"];
+
 /** The versions this was worked out for. */
-export const KNOWN_VERSIONS: readonly string[] = ["130.6.52.29", TEST_VERSION];
+export const KNOWN_VERSIONS: readonly string[] = [...OLDER_CHIMES, "130.6.52.29", TEST_VERSION];
 
 /** The part of the flash one package takes up: 191 sectors of 4 KB. */
 export const PACKAGE_SPACE = 0xbf000;

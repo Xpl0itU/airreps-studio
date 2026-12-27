@@ -220,7 +220,10 @@ export function linesOf(i: Inspection): string[] {
   const lines = soundCheckLines(soundsFrom(i));
   return lines.map((line, n) => {
     const e = i.earbuds[n];
-    return e ? `${line}, runs ${e.runs ?? "unknown"}${e.holdsPackage ? ", holds package" : ""}, battery ${e.battery}` : line;
+    if (!e) return line;
+    // Tells whether two pairs came with the same older set.
+    const chimes = e.found === "other" ? ` (${e.chimes.slice(0, 12)})` : "";
+    return `${line}${chimes}, runs ${e.runs ?? "unknown"}${e.holdsPackage ? ", holds package" : ""}, battery ${e.battery}`;
   });
 }
 

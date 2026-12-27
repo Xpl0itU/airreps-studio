@@ -2016,7 +2016,7 @@ export const IT: Dictionary = {
   "sounds.check.unsure": "Studio non può saperlo",
   "sounds.check.outlook": "Si possono ripristinare?",
   "sounds.check.outlookBody":
-    "Studio ha gli avvisi sonori originali e può riscriverli su entrambi gli auricolari. Finora una persona lo ha fatto con auricolari reali, subito dopo un aggiornamento. È ancora sperimentale.",
+    "Studio ha gli avvisi sonori originali e può riscriverli su entrambi gli auricolari. Finora ha funzionato su due paia reali, subito dopo un aggiornamento. È ancora sperimentale.",
   "sounds.check.why.model":
     "Questi auricolari non hanno comunicato il modello per cui è fatto questo controllo, quindi Studio non ha confrontato i loro avvisi sonori.",
   "sounds.check.why.layout":
@@ -2131,10 +2131,10 @@ export const IT: Dictionary = {
     "Entrambi sono auricolari S52 con la struttura di memoria che conosciamo",
   "s52.check.title.sides": "È chiaro qual è il sinistro e qual è il destro",
   "s52.check.title.version":
-    "Entrambi hanno una versione per cui la versione di test è fatta (.29 o .128)",
+    "Entrambi hanno una versione per cui la versione di test è fatta (.11, .29 o .128)",
   "s52.check.title.state": "Non ci sono altri aggiornamenti in attesa",
   "s52.check.title.space": "Lo spazio per l’aggiornamento è dove ce lo aspettiamo",
-  "s52.check.title.sounds": "Gli avvisi sonori sono quelli di cui abbiamo una copia",
+  "s52.check.title.sounds": "Dopo, Studio può metterci gli avvisi sonori giusti",
   "s52.check.title.battery": "Entrambi gli auricolari hanno almeno il 50% di batteria",
   "s52.check.title.case": "Entrambi gli auricolari sono fuori dalla custodia",
   "s52.check.title.link": "La connessione è abbastanza buona per un aggiornamento",
@@ -2178,6 +2178,7 @@ export const IT: Dictionary = {
   "s52.found.sounds.missing": "avvisi sonori mancanti",
   "s52.found.sounds.damaged": "avvisi sonori danneggiati",
   "s52.found.sounds.other": "avvisi sonori sconosciuti",
+  "s52.found.sounds.older": "avvisi sonori più vecchi",
   "s52.found.battery": "batteria {level}%",
   "s52.found.batteryUnknown": "batteria sconosciuta",
   "s52.save.why":
@@ -2206,24 +2207,26 @@ export const IT: Dictionary = {
   "s52.agree.noBegun":
     "Non devi continuare e non devi spiegare il motivo. Ti basta lasciare questa pagina. Gli avvisi sonori cancellati non tornano finché non riprendi da qui.",
   "s52.agree.tried":
-    "Ha funzionato su due paia reali, partendo dalla versione .128, la stessa dei tuoi. Due paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .29.",
+    "Ha funzionato su due paia reali, partendo dalla versione .128, la stessa dei tuoi. Due paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .29 o dalla .11.",
   "s52.agree.first":
-    "I tuoi auricolari hanno la versione .29 e nessuno è ancora partito dalla .29. Il tuo paio sarebbe il primo. Ha funzionato su due paia reali, ma partendo dalla versione .128.",
+    "I tuoi auricolari hanno la versione {from} e nessuno è ancora partito dalla {from}. Il tuo paio sarebbe il primo. Ha funzionato su due paia reali, ma partendo dalla versione .128.",
   "s52.agree.worst":
     "Nel caso peggiore un auricolare non si avvia più. Non possiamo ripararlo e non conosciamo nessuno che possa farlo.",
   "s52.agree.erases":
     "L’installazione cancella gli avvisi sonori. Senza il passaggio successivo, i tuoi auricolari non suonano quando si connettono, quando la batteria è scarica e nella custodia.",
+  "s52.agree.olderChimes":
+    "I tuoi auricolari sono usciti di fabbrica con avvisi sonori più vecchi. Dopo hanno quelli più nuovi della versione .128, quindi alcuni possono suonare diversi. Studio non può rimettere quelli vecchi.",
   "s52.agree.resets":
     "Tutte le impostazioni degli auricolari tornano ai valori predefiniti. Anche il nome e il numero di serie possono cambiare, e dopo puoi ripristinarli entrambi in “Dispositivo”.",
   "s52.agree.noWayBack": "Studio non può riportare la versione del produttore che hai ora.",
-  "s52.agree.noWayBack29":
-    "Dopo, i tuoi auricolari mostrano la versione .128. Non è possibile tornare alla .29.",
+  "s52.agree.noWayBackFrom":
+    "Dopo, i tuoi auricolari mostrano la versione .128. Non è possibile tornare alla {from}.",
   "s52.agree.time":
     "Servono circa 20-30 minuti. Tieni aperta la pagina, con entrambi gli auricolari fuori dalla custodia e vicino a questo dispositivo.",
   "s52.agree.tick.tried":
     "Ho capito che finora è stato fatto solo su due paia e che può rovinare i miei auricolari per sempre.",
   "s52.agree.tick.first":
-    "Ho capito che nessuno lo ha ancora fatto dalla versione .29 e che può rovinare i miei auricolari per sempre.",
+    "Ho capito che nessuno lo ha ancora fatto dalla versione {from} e che può rovinare i miei auricolari per sempre.",
   "s52.agree.tick.chimes":
     "Dopo farò il passaggio per gli avvisi sonori. So che senza non ci saranno più.",
   "s52.agree.tick.ready":
@@ -2341,7 +2344,7 @@ export const IT: Dictionary = {
     "Gli aggiornamenti del produttore cancellano gli avvisi sonori di questi auricolari, quindi Studio non ne installa nessuno.",
   "s52.offer.title": "Per iPhone con iOS 27",
   "s52.offer.body":
-    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su due paia reali, partendo dalla versione .128. Nessuno è ancora partito dalla .29.",
+    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su due paia reali, partendo dalla versione .128. Nessuno è ancora partito dalla .29 o dalla .11.",
   "s52.offer.open": "Guarda come funziona",
   "s52.offer.instead": "Per gli iPhone con iOS 27 c’è una versione di test in “{list}”.",
   "s52.wait.title": "Ci sono ancora passaggi da fare per i tuoi auricolari",
@@ -3715,7 +3718,7 @@ export const IT: Dictionary = {
   "help.ios.dependsHrNumber":
     "Gli auricolari HR hanno schede interne diverse, e questo numero non dice quale c’è nei tuoi. Studio legge la scheda quando li connetti.",
   "help.ios.dependsS52":
-    "Di questo modello esistono due varianti, con schede interne diverse. La maggior parte delle paia non ha problemi noti con gli iPhone più recenti. Se il tuo numero inizia con 130.6.52, iOS 27 potrebbe rifiutare i tuoi auricolari. Per la 130.6.52.29 e la 130.6.52.128 c’è una versione di test. Digita il tuo numero, o connetti gli auricolari.",
+    "Di questo modello esistono due varianti, con schede interne diverse. La maggior parte delle paia non ha problemi noti con gli iPhone più recenti. Se il tuo numero inizia con 130.6.52, iOS 27 potrebbe rifiutare i tuoi auricolari. Per la 130.6.52.11, la 130.6.52.29 e la 130.6.52.128 c’è una versione di test. Digita il tuo numero, o connetti gli auricolari.",
   "help.ios.dependsUnread":
     "Studio non è riuscito a leggere quale scheda interna c’è nei tuoi auricolari, quindi non può dire se per loro c’è una correzione. Disconnettili, riconnettili e torna a guardare qui. Se non cambia nulla, segnalalo.",
   "help.ios.notListedHr": "Hai un’altra scheda interna? Per quella non c’è ancora nulla.",

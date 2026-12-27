@@ -31,7 +31,7 @@ import {
 } from "../lib/soundRestore";
 import type { YfySession } from "../session";
 import { proveOurDamage } from "./damage";
-import { KNOWN_VERSIONS, PACKAGE_SPACE, SIDES, TEST_VERSION, type Pair, type Side } from "./files";
+import { KNOWN_VERSIONS, OLDER_CHIMES, PACKAGE_SPACE, SIDES, TEST_VERSION, type Pair, type Side } from "./files";
 import { issuePass, type S52Pass } from "./pass";
 
 /**
@@ -247,6 +247,10 @@ function mayInstallAfter(e: TestEarbud, begunHere: boolean): boolean {
   return note === "rest";
 }
 
+/** What it came with, and not a set of somebody else: `.128` brings its own. */
+export const hasOlderChimes = ({ found, header }: EarbudSounds) =>
+  found === "other" && OLDER_CHIMES.includes(header.version);
+
 const CHECKS: Record<CheckId, (i: Inspection) => boolean> = {
   model: ({ earbuds, soundRefusal }) =>
     earbuds.every((e) => e.header.company === "S52_cc pro") &&
@@ -258,7 +262,7 @@ const CHECKS: Record<CheckId, (i: Inspection) => boolean> = {
   version: ({ earbuds }) => earbuds.every((e) => KNOWN_VERSIONS.includes(e.header.version) && e.runs !== null),
   state: ({ earbuds, begunHere }) => earbuds.every((e) => mayInstallAfter(e, begunHere)),
   space: ({ earbuds }) => earbuds.every((e) => hasRoom(e.updateArea)),
-  sounds: ({ earbuds }) => earbuds.every((e) => e.found !== "other"),
+  sounds: ({ earbuds }) => earbuds.every((e) => e.found !== "other" || hasOlderChimes(e)),
   battery: ({ earbuds }) => earbuds.every((e) => e.battery !== null && e.battery >= UPDATE_BATTERY),
   case: ({ battery }) => !budsChargingInCase(battery.batteryCharging),
   link: ({ bleOnIos }) => !bleOnIos,
@@ -338,8 +342,10 @@ export function decide(i: Inspection): Verdict {
     return { ...verdict, begun: false, next: i.soundsComplete ? "done" : sounds, or: null };
   }
   // Half an update comes before everything else: two earbuds need the same version. One with a
-  // complete copy can still install it, whatever it runs now.
-  if (begun || i.earbuds.some((e) => noteOf(e) !== "rest")) {
+  // complete copy can still install it, whatever it runs now. And the chimes that Studio has
+  // belong to `.128`, not to a version that came with others.
+  const older = i.earbuds.some((e) => OLDER_CHIMES.includes(e.header.version));
+  if (begun || older || i.earbuds.some((e) => noteOf(e) !== "rest")) {
     return { ...verdict, next: install ?? sounds, or: install && sounds };
   }
   if (i.soundsComplete) return { ...verdict, next: install, or: null };

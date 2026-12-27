@@ -412,7 +412,7 @@ describe("tester builds", () => {
         // The same code under another number, read back from a real headset (#36).
         ...(f.id === FEW_REAL ? ["152.6.22.31"] : []),
         // The step that the maker offers these earbuds too. The guided page checks both of them first.
-        ...(f.id === S52 ? ["130.6.52.29"] : []),
+        ...(f.id === S52 ? ["130.6.52.29", "130.6.52.11"] : []),
       ]);
       for (const sha of [f.sha256, f.rightSha256]) {
         if (sha) expect(testerBuildForSha(sha.toUpperCase()), f.id).toBe(f);
