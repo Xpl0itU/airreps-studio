@@ -688,6 +688,20 @@ pub struct Core {
     pub waiti_level: Option<u32>,
     /// ASSUMPTION TRACK switch: None = OFF (verified behaviour).
     pub assumptions: Option<Assumptions>,
+    /// ASSUMPTION TRACK (Task IK): A7 candidate semantics for the
+    /// FE vendor family, replacing A5's identity reading at the
+    /// exec site when set. None = no override (the default; the
+    /// verified and A1–A6 behaviours are bit-identical either way,
+    /// and this field is never serialised into the drives record).
+    pub fe_override: Option<crate::assumptions::FeSemantics>,
+    /// Executions of the FE word under `fe_override`.
+    pub fe_override_execs: u64,
+    /// Store trace (Task IK experiment support): when Some, every
+    /// successful core store appends (pc, addr, size, value).
+    /// Capped; `store_log_truncated` records an overflow. None in
+    /// every production path.
+    pub store_log: Option<Vec<(u32, u32, u32, u32)>>,
+    pub store_log_truncated: bool,
     /// Per-item execution counts, assumption track only.
     pub assumption_exec_counts: AssumptionExecCounts,
     /// trace-prof (Task ID): per-PC [instructions, cycles] histogram
@@ -740,6 +754,10 @@ impl Core {
             window_underflows: 0,
             waiti_level: None,
             assumptions,
+            fe_override: None,
+            fe_override_execs: 0,
+            store_log: None,
+            store_log_truncated: false,
             assumption_exec_counts: AssumptionExecCounts::default(),
             prof_hist: None,
             prof_windows: Vec::new(),
@@ -901,7 +919,17 @@ impl Core {
             ));
         }
         self.sync_mem();
-        self.memory.write(addr, size, v)
+        let r = self.memory.write(addr, size, v);
+        if r.is_ok() {
+            if let Some(log) = &mut self.store_log {
+                if log.len() < 4_000_000 {
+                    log.push((self.pc, addr, size, v));
+                } else {
+                    self.store_log_truncated = true;
+                }
+            }
+        }
+        r
     }
 
     // ---- lifecycle ---------------------------------------------------
@@ -2253,6 +2281,38 @@ impl Core {
                     return Ok(());
                 }
                 self.assumption_exec_counts.fe_vendor += 1;
+                // ASSUMPTION (A7, Task IK): a candidate semantics
+                // replaces the identity reading when an override
+                // is set. One implementation per candidate, as
+                // written in assumptions.rs; no tuning.
+                if let Some(o) = self.fe_override {
+                    use crate::assumptions::FeSemantics::*;
+                    self.fe_override_execs += 1;
+                    match o {
+                        TrackLoad => {
+                            let v = self.a((s + 15) % 16);
+                            self.set_a(s, v);
+                        }
+                        TrackLoadPlus4 => {
+                            let v = self.a((s + 15) % 16).wrapping_add(4);
+                            self.set_a(s, v);
+                        }
+                        PortSweep => {
+                            let base = self.a((s + 13) % 16);
+                            let idx = 63u32.wrapping_sub(self.sr[sr::LCOUNT]);
+                            self.set_a(s, base.wrapping_add(idx.wrapping_mul(4)));
+                        }
+                        WorkWindow => {
+                            self.set_a(s, 0x0456_3020u32.wrapping_add(s << 8));
+                        }
+                        TableLoad => {
+                            let base = self.a((s + 12) % 16);
+                            let addr = base.wrapping_add(self.a(s) << 2);
+                            let v = self.load(addr, 4)?;
+                            self.set_a(s, v);
+                        }
+                    }
+                }
                 Ok(())
             }
             "tiehook.nop" => {

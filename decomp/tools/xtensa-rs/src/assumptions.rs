@@ -101,6 +101,57 @@ impl Default for Assumptions {
     }
 }
 
+/// A7 candidate semantics for the FE82/FE86 vendor unary-op family
+/// (Task IK hypothesis search). Each variant is an ASSUMPTION,
+/// implemented behind a default-off override independent of A5:
+/// with no override set, the FE word keeps A5's identity reading
+/// (or faults, with the track off). One implementation per
+/// candidate, as written; the pre-stated falsification gates and
+/// verdicts are in decomp/cwork/RESULTS-IK.md. Register indices
+/// are modulo 16 (the logical register file). Assumption-track
+/// only: never evidence, never a D-claim.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FeSemantics {
+    /// A7a: a_s := a_{s-1} — the store pointer tracks the streaming
+    /// load pointer (at the kernel site a_{s-1} is a5).
+    TrackLoad,
+    /// A7b: a_s := a_{s-1} + 4 — the second word of the streamed pair.
+    TrackLoadPlus4,
+    /// A7c: a_s := a_{s-3} + (63 - LCOUNT) * 4 — a port pointer
+    /// (at the kernel site a_{s-3} is a3) swept by loop state.
+    PortSweep,
+    /// A7d: a_s := 0x04563020 + (s << 8) — a fixed window inside
+    /// the proven full-adapt work buffer, keyed by the encoded
+    /// operand field s. Same address every execution.
+    WorkWindow,
+    /// A7e: a_s := mem32[a_{s-4} + (a_s << 2)] — a table load
+    /// indexed by the operand (at the kernel site a_{s-4} is a2,
+    /// the ANC header struct base).
+    TableLoad,
+}
+
+impl FeSemantics {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "a7a" => Some(Self::TrackLoad),
+            "a7b" => Some(Self::TrackLoadPlus4),
+            "a7c" => Some(Self::PortSweep),
+            "a7d" => Some(Self::WorkWindow),
+            "a7e" => Some(Self::TableLoad),
+            _ => None,
+        }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::TrackLoad => "a7a",
+            Self::TrackLoadPlus4 => "a7b",
+            Self::PortSweep => "a7c",
+            Self::WorkWindow => "a7d",
+            Self::TableLoad => "a7e",
+        }
+    }
+}
+
 /// Apply an assumed density-extension semantics to a register value.
 /// Mirrors xtensaDensExtend in the TS module exactly.
 pub fn dens_extend(kind: DensExtension, v: u32) -> u32 {

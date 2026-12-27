@@ -21,6 +21,7 @@
 mod assumptions;
 mod digest;
 mod drives;
+mod ik;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -389,6 +390,36 @@ fn run(args: &[String]) -> Result<(), String> {
                 elapsed,
                 (total_ins as f64 / elapsed) / 1.0e6
             );
+            Ok(())
+        }
+        "ik-process" => {
+            // Task IK: process-entry periods under A5 identity or
+            // one A7 candidate override. Raw facts only; the gates
+            // are evaluated by dsp-emu/audio-loop/run-ik.ts.
+            let fe_name = arg(args, "--fe")?;
+            let fe = if fe_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::FeSemantics::parse(&fe_name)
+                        .ok_or_else(|| format!("bad --fe '{}'", fe_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            println!("{}", ik::run_process(&segment, fe, &probe, periods, silence));
+            Ok(())
+        }
+        "ik-handlers" => {
+            // Task IK: the partial loop (PEQ + ANC-gain handlers).
+            println!("{}", ik::run_handlers(&segment));
             Ok(())
         }
         _ => Err(format!("unknown mode '{}'", mode)),
