@@ -135554,10 +135554,11 @@
  "0x08285538": {
   "address": 136860984,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task IH",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc13@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IH corrected source (unprototyped declaration 'uint32_t ext_082853bc();' given the prototype 'uint32_t ext_082853bc(uint32_t)' derived from the callee's shipped definition fn_082853bc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) in src/app/0828/app_fn_082853bc.c -- the prototype carries the one word argument the call actually passes, the definition's leading parameter, per the Task IG 0x08267e20 derivation; the definition's remaining bank parameters are the chain's universal entry render, not call-passed values -- with Task IG-precedent casts at the 2 pointer-valued call sites). The correction is candidate-neutral: the corrected candidate's .text is byte-identical to the shipped candidate's under gcc13@-Os (44 B, sha256 70da4299b708af43...), while the shipped source does not compile under gcc15 at all (C23: '()' declares (void); both calls error 'too many arguments'). Re-adjudication via fw_opt_driver (fw-opt entry-finder refusal, IB S6 class) holds the standing exactly: C-semantic, 32 comparable, 0 failures, blocks 7/7, 44 B at gcc13@-Os and identically at gcc15@-Os.",
    "source": "src/app/0828/app_fn_08285538.c"
   },
   "caller_count": 0,
@@ -171713,10 +171714,11 @@
  "0x082b2a48": {
   "address": 137046600,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task IH",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc13@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IH corrected source (two unprototyped declarations prototyped from the callees' definitions: 'uint32_t ext_082d189e(uint32_t, uint32_t)' from the shipped definition fn_082d189e(uint32_t a0..a3) in src/app/082d/app_fn_082d189e.c at the call's arity of 2; 'void ext_082d18d0(int, int, int *)' taken verbatim from the callee's Ghidra decompiled definition (cwork/fv/ghidra/fn_082d18d0__082d18d0.c -- the callee has no shipped source, an asm stay since Task FV, and its body dereferences param_3 as int *), with a cast on the pointer-valued third argument; the declared return type follows that definition (void, where the unprototyped declaration said uint32_t -- the caller discards the return, and the candidate bytes prove nothing at the call changed). Candidate-neutral: corrected .text byte-identical to shipped under gcc13@-Os (52 B, sha256 1476d0c45b39aa2a...); shipped source uncompilable under gcc15 (C23 too-many-arguments at both calls). Re-adjudication via fw_opt_driver (fw-opt entry-finder refusal, IB S6 class): C-semantic, 45 comparable, 0 failures, blocks 3/3, 52 B at gcc13@-Os and identically at gcc15@-Os (verdict and full coverage agree with the FV standing; the formed recipe's case corpus differs from FV's ladder corpus, and shipped-vs-corrected equality within the recipe is exact).",
    "source": "src/app/082b/app_fn_082b2a48.c"
   },
   "caller_count": 1,
