@@ -2319,6 +2319,71 @@ DIRECTED_CASES[0x0800BB28] = (
      _bb28_case(40, 1, 0x40, 1, 0)])        # op > 30: fall through
 
 
+# Task HV directed cases: the 0x08008a28 preset entry of the
+# 0x08008a2a shared body. The body gates on caller stack-arg
+# slots (body [sp+0x34] word -> r6 compared against 0x80/0xc0/
+# 0x100; [sp+0x38] byte -> r4, ==6 and ==2 arms after & 0xfb;
+# [sp+0x3c] byte -> r5 zero/nonzero arms; [sp+0x40] byte == 1
+# selects the register-copy arm). The original reads them from
+# the real stack at entry_sp + (B - 24); the SIM candidate reads
+# its _frame model at entry_sp - 0x818 + (B + 1000) (gcc13 -Os
+# prologue: push 20 + subw 2052; _frame at [sp + B + 1000] in
+# the compiled candidate — the same dual-slot situation as
+# 0x080068e0's ENTRY_POKES). Each case therefore pokes BOTH
+# slots with the same value; each side reads only its own, and
+# the pokes themselves are identical in both runs. If a future
+# build moves the candidate's frame base, this entry's gate
+# fails loudly as a coverage loss, not silently.
+_ES = STUB_STACK + 0x8000  # entry SP in every stubbed run
+
+
+def _8a28_case(label, r6=None, r4=None, r5=None, b40=None,
+               copy_a=(), copy_b=()):
+    pokes = []
+    def both(body_off, size, value):
+        pokes.append((_ES - 24 + body_off, size, value))
+        pokes.append((_ES - 0x818 + body_off + 1000, size, value))
+    if r6 is not None:
+        both(0x34, 4, r6)
+    if r4 is not None:
+        both(0x38, 1, r4)
+    if r5 is not None:
+        both(0x3C, 1, r5)
+    if b40 is not None:
+        both(0x40, 1, b40)
+    for i, off in enumerate((0x44, 0x48, 0x4C, 0x50)):
+        if i < len(copy_a):
+            both(off, 4, copy_a[i])
+    for i, off in enumerate((0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C,
+                             0x30)):
+        if i < len(copy_b):
+            both(off, 4, copy_b[i])
+    return {"label": f"directed HV: {label}",
+            "regs": [0, 0, 0, 0x11223344], "pokes": pokes}
+
+
+DIRECTED_CASES[0x08008A28] = [
+    _8a28_case("r6 == 0x80", r6=0x80),
+    _8a28_case("r6 == 0xc0", r6=0xC0),
+    _8a28_case("r6 == 0x100", r6=0x100),
+    _8a28_case("r5 == 0", r5=0),
+    _8a28_case("byte40 == 1, r5 == 0", r5=0, b40=1,
+               copy_a=(0xA5000000, 0xA5000004, 0xA5000008,
+                       0xA500000C)),
+    _8a28_case("byte40 == 1, r5 != 0", r5=7, b40=1,
+               copy_a=(0xA5000000, 0xA5000004, 0xA5000008,
+                       0xA500000C)),
+    _8a28_case("r4 == 6", r4=6,
+               copy_b=(0xB0000000, 0xB0000004, 0xB0000008,
+                       0xB000000C, 0xB0000010, 0xB0000014,
+                       0xB0000018)),
+    _8a28_case("r4 == 2", r4=2,
+               copy_b=(0xB0000000, 0xB0000004, 0xB0000008,
+                       0xB000000C, 0xB0000010, 0xB0000014,
+                       0xB0000018)),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
