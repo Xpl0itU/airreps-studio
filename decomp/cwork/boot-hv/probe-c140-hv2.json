@@ -1,0 +1,32 @@
+{
+ "0x800c140": {
+  "entry": "0x800c140",
+  "verdict": "FAIL",
+  "detail": "under directed case directed HV2: kind 1 (count only): memory writes differ (pages ['0x4015000']) (orig r0=0xFFFFFFFC cand r0=0xFFFFFFFC)",
+  "coverage": null,
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800c140",
+   "span": [
+    "0x800c140",
+    "0x800c398"
+   ],
+   "descent": [
+    "0x800c140",
+    "0x800c398"
+   ],
+   "blocks": 52,
+   "insns": 241,
+   "ext_calls": [
+    "0x8003f3e",
+    "0x8005170",
+    "0x8008b38",
+    "0x800b808",
+    "0x800b818"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800c140.c"
+  }
+ }
+}

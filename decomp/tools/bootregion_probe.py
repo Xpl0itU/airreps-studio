@@ -2943,6 +2943,69 @@ DIRECTED_CASES[0x08005984] = [
 ]
 
 
+# Task HV2: 0x0800c140 (timer-channel configuration; the
+# census row is a 16-byte fragment of the true 0x258-byte
+# body [0x0800c140, 0x0800c398)). The entry takes a config
+# struct in r0 (planted in scratch): +4 = byte-buffer
+# pointer, +8 = byte count, +0xc = second buffer pointer,
+# +0x10 = second count; the pair (+8, +0x10) selects the
+# "kind" byte the tail dispatches on (0, 1 or 2). The mode
+# byte at [0x04015000+0x5e8] must be 1 mod 4 to enter. The
+# entry's memset callee (0x08008b38) is modelled by planting
+# its zero fill through arg0 — without it the descriptor
+# keeps stack-pattern bytes and the [sp+0x1c] check can
+# never take its zero arm. The ring head/tail bytes at
+# [0x04015000+0x5ea/0x5eb] and a planted ring entry cover
+# the dequeue arms; the timer status word at 0xa21e0038 is
+# poked idle. Block 0x800c272 (the kind dispatch's default
+# arm) is unreachable: [sp+5] is written only by the memset
+# (0), by 0x800c19c with r3 in {0, 2} (0 via the cbz that
+# guards the store, 2 via 0x800c19a) and by 0x800c1c2 with
+# r7 = mode & 3 = 1 (the entry gate) — never any other
+# value, so the cmp chain at 0x800c266/0x800c26a/0x800c26e
+# always branches. Dead-arm landing on that invariant.
+def _c140_case(label, mode=1, f0=0, f8=3, f10=5, head=0,
+               tail=0, sub=None, r5170=0, r3f3e=1):
+    S = STUB_SCRATCH
+    pokes = [(0x04015000 + 0x5E8, 1, mode),
+             (0x04015000 + 0x5EA, 1, head),
+             (0x04015000 + 0x5EB, 1, tail),
+             (0xA21E0000 + 0x38, 4, 0),
+             (S + 0x1000, 1, f0), (S + 0x1004, 4, S + 0x2000),
+             (S + 0x1008, 4, f8), (S + 0x100C, 4, S + 0x2100),
+             (S + 0x1010, 4, f10)]
+    if sub is not None:
+        b1, s8, s10 = sub
+        pokes += [(0x04015000 + 0x5EE + head * 4, 4, S + 0x3000),
+                  (S + 0x3001, 1, b1), (S + 0x3008, 4, s8),
+                  (S + 0x3010, 4, s10)]
+    return {"label": label, "regs": [S + 0x1000, 0, 0],
+            "plan": {"by_key": {(0x08005170, 0): r5170},
+                     "by_target": {0x08003F3E: r3f3e},
+                     "writes": {(0x08008B38, 0):
+                                [(0, i, 1, 0) for i in range(0x24)]}},
+            "pokes": pokes}
+
+
+DIRECTED_CASES[0x0800C140] = [
+    _c140_case("directed HV2: kind 1 (count only)", f8=0, f10=5),
+    _c140_case("directed HV2: kind 2 (both counts)", f8=3, f10=5),
+    _c140_case("directed HV2: kind 0 (bytes only)", f8=3, f10=0),
+    _c140_case("directed HV2: kind 2, tail alloc zero",
+               f8=3, f10=5, r3f3e=0),
+    _c140_case("directed HV2: kind 1, tail alloc zero",
+               f8=0, f10=5, r3f3e=0),
+    _c140_case("directed HV2: kind 2, mode 5", mode=5, f8=3, f10=5),
+    _c140_case("directed HV2: dequeue other kind", f8=3, f10=5,
+               head=0, tail=1, sub=(3, 0, 0)),
+    _c140_case("directed HV2: dequeue kind byte 1", f8=3, f10=5,
+               head=0, tail=1, sub=(1, 0, 0)),
+    _c140_case("directed HV2: dequeue kind byte 2 with buffers",
+               f8=3, f10=5, head=0, tail=1,
+               sub=(2, STUB_SCRATCH + 0x2200, 4)),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
