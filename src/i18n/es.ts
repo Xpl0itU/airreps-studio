@@ -2021,7 +2021,7 @@ export const ES: Dictionary = {
   "sounds.check.unsure": "Studio no puede saberlo",
   "sounds.check.outlook": "¿Se pueden restaurar?",
   "sounds.check.outlookBody":
-    "Studio tiene los tonos de aviso originales y puede volver a escribirlos en los dos auriculares. Hasta ahora ha funcionado en dos pares reales, justo después de una actualización. Sigue siendo experimental.",
+    "Studio tiene los tonos de aviso originales y puede volver a escribirlos en los dos auriculares. Hasta ahora ha funcionado en tres pares reales, justo después de una actualización. Sigue siendo experimental.",
   "sounds.check.why.model":
     "Estos auriculares no indicaron el modelo para el que está hecha esta comprobación, así que Studio no comparó sus tonos de aviso.",
   "sounds.check.why.layout":
@@ -2210,9 +2210,9 @@ export const ES: Dictionary = {
   "s52.agree.noBegun":
     "No tienes que seguir ni explicarlo. Solo sal de esta página. Los tonos de aviso borrados no vuelven hasta que regreses.",
   "s52.agree.tried":
-    "Ha funcionado en dos pares reales, desde la versión .128, la misma que tienen los tuyos. Dos pares no demuestran que funcione en el tuyo. Nadie ha empezado todavía desde la .29 ni desde la .11.",
+    "Ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Tres pares no demuestran que funcione en el tuyo. Nadie ha empezado todavía desde la .29.",
   "s52.agree.first":
-    "Tus auriculares tienen la versión {from}, y nadie ha empezado todavía desde la {from}. Tu par sería el primero. Ha funcionado en dos pares reales, pero desde la versión .128.",
+    "Tus auriculares tienen la versión {from}, y nadie ha empezado todavía desde la {from}. Tu par sería el primero. Ha funcionado en tres pares reales, pero desde las versiones .128 y .11.",
   "s52.agree.worst":
     "En el peor de los casos, un auricular ya no se enciende. No podemos repararlo, y no conocemos a nadie que pueda.",
   "s52.agree.erases":
@@ -2227,7 +2227,7 @@ export const ES: Dictionary = {
   "s52.agree.time":
     "Tarda entre 20 y 30 minutos. Deja la página abierta y los dos auriculares fuera del estuche y cerca de este dispositivo.",
   "s52.agree.tick.tried":
-    "Entiendo que hasta ahora solo se ha hecho en dos pares y que puede estropear mis auriculares para siempre.",
+    "Entiendo que hasta ahora solo se ha hecho en tres pares y que puede estropear mis auriculares para siempre.",
   "s52.agree.tick.first":
     "Entiendo que nadie lo ha hecho todavía desde la versión {from} y que puede estropear mis auriculares para siempre.",
   "s52.agree.tick.chimes":
@@ -2263,9 +2263,9 @@ export const ES: Dictionary = {
   "s52.chimes.alone":
     "Esto escribe los tonos de aviso originales del fabricante en los dos auriculares y compara cada parte. Tarda de 5 a 10 minutos y no toca el firmware ni los ajustes.",
   "s52.chimes.warn":
-    "Hasta ahora ha funcionado en dos pares reales. Si se detiene a medias, los auriculares se quedan sin tonos de aviso y puedes empezar otra vez.",
+    "Hasta ahora ha funcionado en tres pares reales. Si se detiene a medias, los auriculares se quedan sin tonos de aviso y puedes empezar otra vez.",
   "s52.chimes.warnLost":
-    "Ha funcionado en dos pares reales, justo después de instalar la versión de prueba. Nadie lo ha hecho todavía con auriculares que perdieron los tonos de aviso de otra manera. Si se detiene a medias, los auriculares se quedan sin tonos de aviso y puedes empezar otra vez.",
+    "Ha funcionado en tres pares reales, justo después de instalar la versión de prueba. Nadie lo ha hecho todavía con auriculares que perdieron los tonos de aviso de otra manera. Si se detiene a medias, los auriculares se quedan sin tonos de aviso y puedes empezar otra vez.",
   "s52.chimes.orInstall": "O instalar ahora la versión de prueba",
   "s52.chimes.orInstallWhy":
     "De todos modos borraría otra vez los tonos de aviso. Los restauras justo después.",
@@ -2306,7 +2306,7 @@ export const ES: Dictionary = {
   "s52.iphone.no": "No, siguen sin hacerlo",
   "s52.iphone.skipped": "No tengo un iPhone con iOS 27",
   "s52.report.body":
-    "Envíanos el resultado, también si todo funciona. Hasta ahora solo se ha hecho en dos pares, así que cada respuesta ayuda a la siguiente persona.",
+    "Envíanos el resultado, también si todo funciona. Hasta ahora solo se ha hecho en tres pares, así que cada respuesta ayuda a la siguiente persona.",
   "s52.report.what":
     "Además de lo que contiene cualquier informe de Studio, esto añade las versiones, la distribución de la memoria, tus respuestas y cuánto tardó cada paso. No incluye números de serie ni direcciones.",
   "s52.report.sent": "Gracias. Tu informe ha llegado. Su número es {id}.",
@@ -2347,7 +2347,7 @@ export const ES: Dictionary = {
     "Las actualizaciones del fabricante borran los tonos de aviso de estos auriculares, así que Studio no instala ninguna.",
   "s52.offer.title": "Para iPhone con iOS 27",
   "s52.offer.body":
-    "Studio tiene una versión de prueba con la que un iPhone con iOS 27 vuelve a emparejarse con estos auriculares. Al instalarla también se borran los tonos de aviso, y Studio los restaura después. Hasta ahora ha funcionado en dos pares reales, desde la versión .128. Nadie ha empezado todavía desde la .29 ni desde la .11.",
+    "Studio tiene una versión de prueba con la que un iPhone con iOS 27 vuelve a emparejarse con estos auriculares. Al instalarla también se borran los tonos de aviso, y Studio los restaura después. Hasta ahora ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Nadie ha empezado todavía desde la .29.",
   "s52.offer.open": "Ver cómo funciona",
   "s52.offer.instead": "Para los iPhone con iOS 27 hay una versión de prueba en “{list}”.",
   "s52.wait.title": "Quedan pasos pendientes para tus auriculares",

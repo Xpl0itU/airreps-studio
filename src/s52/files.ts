@@ -46,6 +46,9 @@ export const TEST_VERSION = "130.6.52.128";
  */
 export const OLDER_CHIMES: readonly string[] = ["130.6.52.11"];
 
+/** Where real pairs have started from: two from `.128` and one from `.11` (#78). */
+export const TRIED_VERSIONS: readonly string[] = ["130.6.52.11", TEST_VERSION];
+
 /** The versions this was worked out for. */
 export const KNOWN_VERSIONS: readonly string[] = [...OLDER_CHIMES, "130.6.52.29", TEST_VERSION];
 

@@ -33,7 +33,7 @@ export const SOUNDS_ZH: Record<keyof typeof SOUNDS_EN, string> = {
   "sounds.check.unsure": "Studio 无法判断",
 
   "sounds.check.outlook": "还能恢复吗？",
-  "sounds.check.outlookBody": "Studio 有原来的提示音，可以把它们写回两只耳机。目前已在两副真实耳机上成功，都是在刚更新之后。这仍是实验性的。",
+  "sounds.check.outlookBody": "Studio 有原来的提示音，可以把它们写回两只耳机。目前已在三副真实耳机上成功，都是在刚更新之后。这仍是实验性的。",
   "sounds.check.why.model": "这副耳机报告的不是此检查所适用的型号，因此 Studio 没有比对它的提示音。",
   "sounds.check.why.layout": "这副耳机的存储布局与 Studio 预期的不同，因此结果不可靠。",
   "sounds.check.why.sides":

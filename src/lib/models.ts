@@ -1879,7 +1879,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   },
   {
     // The other board of this model. An update erases its sounds, so `src/s52` installs this one
-    // and puts them back. It worked on two pairs, from .128 (#78, AR-4GN8W4).
+    // and puts them back. It worked on two pairs from .128 and one from .11 (#78).
     id: "s52-52.128-ios27-tester",
     modelId: "pro2-v52-tb",
     targetProject: "S52",

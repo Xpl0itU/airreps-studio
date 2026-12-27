@@ -222,8 +222,9 @@ export function linesOf(i: Inspection): string[] {
   return lines.map((line, n) => {
     const e = i.earbuds[n];
     if (!e) return line;
-    // Tells whether two pairs came with the same older set.
-    const chimes = e.found === "other" ? ` (${e.chimes.slice(0, 12)})` : "";
+    // Tells whether two pairs came with the same older set. Not 12 digits: a report leaves those
+    // out, because they could be a Bluetooth address.
+    const chimes = e.found === "other" ? ` (${e.chimes.slice(0, 10)})` : "";
     return `${line}${chimes}, runs ${e.runs ?? "unknown"}${e.holdsPackage ? ", holds package" : ""}, battery ${e.battery}`;
   });
 }

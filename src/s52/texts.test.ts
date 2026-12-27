@@ -15,9 +15,9 @@ describe.each(Object.keys(MESSAGES) as (keyof typeof MESSAGES)[])("the guided pa
 
   it("says from which version it was done, and that nobody has started from another one", () => {
     for (const key of ["s52.agree.tried", "s52.offer.body"] as const) {
-      expect(text(key), key).toMatch(/\.128.*\.29.*\.11/);
+      expect(text(key), key).toMatch(/\.128.*\.11.*\.29/);
     }
-    expect(text("s52.agree.first")).toMatch(/\{from\}.*\.128/);
+    expect(text("s52.agree.first")).toMatch(/\{from\}.*\.128.*\.11/);
     expect(text("s52.agree.tick.first")).toContain("{from}");
     expect(text("s52.agree.noWayBackFrom")).toMatch(/\.128.*\{from\}/);
     for (const version of KNOWN_VERSIONS) {

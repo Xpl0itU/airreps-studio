@@ -8,6 +8,7 @@ import { S52_SOUND_IMAGE, SOUND_END, SOUND_START } from "../lib/soundRestore";
 import type { SimEvent, SimFault, SimOptions } from "../lib/testing/budSimulator";
 import { S52Buds, S52Link } from "../lib/testing/soundSimulator";
 import { YFY_SETTING_ID, YfyDevice } from "../lib/yfy";
+import { Redactor } from "../report/redact";
 import { REPORT_LIMITS } from "../report/schema";
 import type { YfySession } from "../session";
 import { demoSession } from "../testing/demoSession";
@@ -746,7 +747,9 @@ describe("a pair that came with older chimes", () => {
     const own = createHash("sha256").update(OLDER).digest("hex");
     expect(verdict.toSave).toEqual({ left: own, right: own });
     // The report tells which set it is.
-    for (const line of owner.page.linesOf(owner.page.readFlow().inspection!).slice(0, 2)) expect(line).toContain(` (${own.slice(0, 12)}), runs maker`);
+    for (const line of owner.page.linesOf(owner.page.readFlow().inspection!).slice(0, 2)) {
+      expect(new Redactor().text(line)).toContain(` (${own.slice(0, 10)}), runs maker`);
+    }
 
     expect(owner.step()).toBe("save");
     expect(await owner.copy()).toBe(true);

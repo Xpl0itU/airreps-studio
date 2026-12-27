@@ -1380,18 +1380,19 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
     ],
     releaseNotes: [
       {
-        title: "What one owner found (#78)",
+        title: "What three owners found (#78)",
         items: [
-          "Started from 130.6.52.128, on a Windows computer. Both earbuds took the update at the first try, in 11 minutes.",
-          "All chimes were written back in 6 minutes. A comparison found no difference to the maker's file, and the chime plays in both ears.",
-          "The earbuds pair and play with an iPhone 17 Pro Max on iOS 27.2.1.",
+          "All three pairs run it, on both earbuds. They pair and play with an iPhone on iOS 27, and the connection chime plays in both ears.",
+          "Two started from 130.6.52.128, one from 130.6.52.11. All used a Windows computer.",
+          "Installing took 5 to 11 minutes, the chimes 2 to 6. Every part of the chimes matches the maker's file afterwards.",
+          "On one pair an earbud refused the last step at the first try. Nothing was installed, and the second try finished within seconds, because both copies were already there.",
         ],
       },
       {
         title: "Not confirmed yet",
         items: [
-          "Nobody has started from 130.6.52.29 or 130.6.52.11.",
-          "Nobody has gone on after an update that was cut off.",
+          "Nobody has started from 130.6.52.29.",
+          "Nobody has gone on after the connection was lost in the middle of the update.",
           "Nobody has put chimes back that were lost to an earlier update.",
           "Nobody has done it from an Android phone.",
         ],
