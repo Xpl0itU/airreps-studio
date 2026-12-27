@@ -2465,6 +2465,44 @@ DIRECTED_CASES[0x08005780] = [
 ]
 
 
+# Task HV directed cases: 0x08005658 (sibling of 0x080053bc
+# over the same state struct at 0x04015000). The mode-2 arm
+# (arg r1 == 2) was never exercised by seeds. The scan loop at
+# 0x80056fa walks words at sb = (r0 | bit 27) until one is not
+# 0xFFFFFFFF: with r0 = 0x10000 the erased-flash FF run gives
+# the 0x8005710 step and the loop exits via 0x8005714 with
+# r4 == 0 (uxth r0 == 0 on the mode-2 arm) into the init
+# subtree at 0x8005718, whose arms are then selected by the
+# struct's flag byte [+0x164], limit [+0xF0] and the function
+# pointer at [[+0xE8]+0xC]. The 0x80056a0 hang arm is the
+# mode-0 0x08004ce0 out-byte at [sp+7], steered as in 53bc.
+_56 = 0x04015000
+_56_setup = [(_56 + 0xE4, 4, 0x7FFFFFFF), (_56 + 0xEC, 4, 0x10),
+             (_56 + 0xE8, 4, 0x30000300), (0x3000030C, 4, 0x08003175)]
+DIRECTED_CASES[0x08005658] = [
+    {"label": "directed HV: mode 2, FF scan into init subtree",
+     "regs": [0x10000, 2, 0],
+     "pokes": _56_setup + [(_56 + 0x164, 1, 1), (_56 + 0xF0, 4, 0x1000)]},
+    {"label": "directed HV: mode 2, init subtree limit arm (ret 2)",
+     "regs": [0x10000, 2, 0],
+     "pokes": _56_setup + [(_56 + 0x164, 1, 1), (_56 + 0xF0, 4, 0)]},
+    {"label": "directed HV: mode 2, flag byte 0 (ret -15)",
+     "regs": [0x10000, 2, 0],
+     "pokes": _56_setup + [(_56 + 0x164, 1, 0), (_56 + 0xF0, 4, 0x1000)]},
+    {"label": "directed HV: mode 2, table call returns 0",
+     "regs": [0x10000, 2, 0],
+     "pokes": _56_setup + [(_56 + 0x164, 1, 1), (_56 + 0xF0, 4, 0x1000)],
+     "plan": {"by_target": {0x08003174: 0}}},
+    {"label": "directed HV: mode 2 plain (r4 = ~2 exit)",
+     "regs": [0x10, 2, 0],
+     "pokes": [(_56 + 0xE4, 4, 0x7FFFFFFF), (_56 + 0xEC, 4, 0x10)]},
+    {"label": "directed HV: mode 0 hang arm (callee writes out-byte)",
+     "regs": [0x10, 0, 0],
+     "pokes": [(_56 + 0xE4, 4, 0x1000)],
+     "plan": {"writes": {(0x08004CE0, 0): [(2, 0, 1, 0xAB)]}}},
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
