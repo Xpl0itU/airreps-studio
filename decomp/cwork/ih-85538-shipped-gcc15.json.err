@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/fw_opt_driver.py", line 150, in <module>
+    main()
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/fw_opt_driver.py", line 97, in main
+    res = gi_formed.adjudicate_sized(addr_s, prior, img, MD,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/gi_formed.py", line 142, in adjudicate_sized
+    cand = compile_candidate(cfg, src, opt, symbol, addr, size,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/ft_formed.py", line 1954, in compile_candidate
+    obj = cprobe.compile_obj(cfg, src, opt, tag,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/cprobe.py", line 106, in compile_obj
+    run(cmd)
+  File "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/cprobe.py", line 94, in run
+    raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1]
+RuntimeError:       |          ^~~~~~~~~~~~

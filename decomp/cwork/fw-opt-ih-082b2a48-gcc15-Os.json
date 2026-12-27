@@ -1,0 +1,11 @@
+{
+ "comment": "Task IH corrected-source re-adjudication for 0x082b2a48: baseline is the shipped (unprototyped) source at gcc13@-Os (standing config); variant is the prototyped source at gcc15@-Os.",
+ "records": [
+  {
+   "address": "0x082b2a48",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/ih-variants/app_fn_082b2a48.c",
+   "variant_build": "gcc15@-Os"
+  }
+ ]
+}

@@ -39,8 +39,8 @@ typedef uint8_t code;
 #define CONCAT11(a, b) ((uint16_t)(uint8_t)(a) << 8 | (uint8_t)(b))
 #define CARRY4(a, b) ((uint32_t)(((uint64_t)(uint32_t)(a) + \
     (uint32_t)(b)) >> 32))
-uint32_t ext_082d189e();
-uint32_t ext_082d18d0();
+uint32_t ext_082d189e(uint32_t, uint32_t);
+void ext_082d18d0(int, int, int *);
 #define DAT_082b2a74 (*(uint32_t *)(uintptr_t)0x082B2A74)
 #define DAT_082b2a78 (*(uint32_t *)(uintptr_t)0x082B2A78)
 
@@ -53,7 +53,7 @@ undefined4 fn_082b2a48(void)
   iVar1 = DAT_082b2a74;
   if (*(int *)(DAT_082b2a74 + 0x7f0) == 0) {
     uVar2 = ext_082d189e(0xff,5);
-    ext_082d18d0(uVar2,(uint)*(ushort *)(DAT_082b2a78 + 0x7e) * 1000,iVar1 + 0x7f0);
+    ext_082d18d0(uVar2,(uint)*(ushort *)(DAT_082b2a78 + 0x7e) * 1000,(int *)(iVar1 + 0x7f0));
   }
   return 1;
 }

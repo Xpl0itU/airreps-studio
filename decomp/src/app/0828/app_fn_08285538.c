@@ -39,7 +39,7 @@ typedef uint8_t code;
 #define CONCAT11(a, b) ((uint16_t)(uint8_t)(a) << 8 | (uint8_t)(b))
 #define CARRY4(a, b) ((uint32_t)(((uint64_t)(uint32_t)(a) + \
     (uint32_t)(b)) >> 32))
-uint32_t ext_082853bc();
+uint32_t ext_082853bc(uint32_t);
 
 char * fn_08285538(char *param_1)
 
@@ -48,14 +48,14 @@ char * fn_08285538(char *param_1)
   ushort uVar2;
   
   if (*param_1 == '\x03') {
-    sVar1 = ext_082853bc(param_1 + 7);
+    sVar1 = ext_082853bc((uint32_t)(uintptr_t)(param_1 + 7));
     uVar2 = sVar1 * 4 + 9;
   }
   else {
     if (*param_1 != '\x05') {
       return (char *)0x0;
     }
-    sVar1 = ext_082853bc(param_1 + 5);
+    sVar1 = ext_082853bc((uint32_t)(uintptr_t)(param_1 + 5));
     uVar2 = sVar1 + 7;
   }
   return param_1 + uVar2;
