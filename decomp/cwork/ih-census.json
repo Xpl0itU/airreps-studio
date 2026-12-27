@@ -1,0 +1,189 @@
+{
+ "method": {
+  "scope": "all .c files under decomp/src excluding src/reference/**; pattern pass also over .h",
+  "files_checked": 11244,
+  "headers_checked": 6,
+  "base_flags": [
+   "-mcpu=cortex-m4",
+   "-mthumb",
+   "-mfloat-abi=soft",
+   "-fno-builtin",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-nostdlib",
+   "-Wall",
+   "-Wno-unused",
+   "-Wno-parentheses",
+   "-Wno-misleading-indentation",
+   "-Wno-format",
+   "-Wno-sign-compare",
+   "-Wno-unused-result",
+   "-fsyntax-only"
+  ],
+  "probes": [
+   "gcc13-strict",
+   "gcc15-strict",
+   "gcc15-c23"
+  ]
+ },
+ "compilers": {
+  "gcc13": {
+   "version": "arm-none-eabi-gcc (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009",
+   "path": "/home/hatch/workspace/airreps/decomp-tools/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc"
+  },
+  "gcc15": {
+   "version": "arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203",
+   "path": "/home/hatch/workspace/airreps/mp-build/toolchains/gcc15/bin/arm-none-eabi-gcc"
+  }
+ },
+ "probes": {
+  "gcc13-strict": {
+   "strict_decl_hits": [
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 42,
+     "text": "uint32_t ext_082853bc();",
+     "callee": "ext_082853bc"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 42,
+     "text": "uint32_t ext_082d189e();",
+     "callee": "ext_082d189e"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 43,
+     "text": "uint32_t ext_082d18d0();",
+     "callee": "ext_082d18d0"
+    }
+   ],
+   "strict_non_decl_hits": [],
+   "toomany_hits": []
+  },
+  "gcc15-strict": {
+   "strict_decl_hits": [
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 42,
+     "text": "uint32_t ext_082853bc();",
+     "callee": "ext_082853bc"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 42,
+     "text": "uint32_t ext_082d189e();",
+     "callee": "ext_082d189e"
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 43,
+     "text": "uint32_t ext_082d18d0();",
+     "callee": "ext_082d18d0"
+    }
+   ],
+   "strict_non_decl_hits": [],
+   "toomany_hits": []
+  },
+  "gcc15-c23": {
+   "strict_decl_hits": [],
+   "strict_non_decl_hits": [],
+   "toomany_hits": [
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 51,
+     "callee": "ext_082853bc",
+     "decl_line": 42
+    },
+    {
+     "file": "decomp/src/app/0828/app_fn_08285538.c",
+     "line": 58,
+     "callee": "ext_082853bc",
+     "decl_line": 42
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 55,
+     "callee": "ext_082d189e",
+     "decl_line": 42
+    },
+    {
+     "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+     "line": 56,
+     "callee": "ext_082d18d0",
+     "decl_line": 43
+    }
+   ]
+  }
+ },
+ "pattern_hits": [
+  {
+   "file": "decomp/src/app/0828/app_fn_08285538.c",
+   "line": 42,
+   "callee": "ext_082853bc",
+   "text": "uint32_t ext_082853bc();"
+  },
+  {
+   "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+   "line": 42,
+   "callee": "ext_082d189e",
+   "text": "uint32_t ext_082d189e();"
+  },
+  {
+   "file": "decomp/src/app/082b/app_fn_082b2a48.c",
+   "line": 43,
+   "callee": "ext_082d18d0",
+   "text": "uint32_t ext_082d18d0();"
+  }
+ ],
+ "summary": {
+  "pattern_pairs": [
+   [
+    "decomp/src/app/0828/app_fn_08285538.c",
+    "ext_082853bc"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d189e"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d18d0"
+   ]
+  ],
+  "probe_pairs": [
+   [
+    "decomp/src/app/0828/app_fn_08285538.c",
+    "ext_082853bc"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d189e"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d18d0"
+   ]
+  ],
+  "pattern_only": [],
+  "probe_only": [],
+  "in_class_pairs": [
+   [
+    "decomp/src/app/0828/app_fn_08285538.c",
+    "ext_082853bc"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d189e"
+   ],
+   [
+    "decomp/src/app/082b/app_fn_082b2a48.c",
+    "ext_082d18d0"
+   ]
+  ],
+  "files_affected": [
+   "decomp/src/app/0828/app_fn_08285538.c",
+   "decomp/src/app/082b/app_fn_082b2a48.c"
+  ]
+ }
+}
