@@ -843,6 +843,19 @@ export const S705_ULTRA_V190_TEST1_BUILD = {
 } as const;
 
 /**
+ * ULTRA v1.9.0 for Pro 2 V5.3 TB (S705): `S705_ULTRA_V190_TEST1_BUILD` with its final version text. Code, DSP
+ * and sounds are the same bit for bit. The earbuds report `V310.1.705.59.ULTRA.v1.9.0`. One owner runs the
+ * code as Test 1, nobody has installed this very file yet.
+ */
+export const S705_ULTRA_V190_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9.0_fota.bin",
+  fileSha256: "111d33475c1f503c7d0f7edac78993260f111855347c86abb21b3d6a2c34102c",
+  headerSha256: "be4794aba0573ad33123b38a7eb958229ef80850deb47cf5a82f6548512da559",
+  cm4Sha256: S705_ULTRA_V190_TEST1_BUILD.cm4Sha256,
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
  * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
  * switched off until Studio switches them on one by one (`src/lib/twoDevices.ts`). It is there to find
@@ -997,6 +1010,33 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
+    id: "s705-705.59-ultra-v190",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9.0 (Nod correction)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // The code of Test 1, which one owner nods with (#76). For v1.8.0's place it needs a second pair and this very file.
+    advisories: ["testerBuildOne"],
+    sha256: S705_ULTRA_V190_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_BUILD.file}?v=${S705_ULTRA_V190_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "nodsKept", "recordsWell", "appleTvFollows"],
+  },
+  {
     id: "s705-705.59-ultra-v190t1-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.9T1 (ULTRA v1.9.0 · Test 1)",
@@ -1006,6 +1046,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-27 (#76, 8122484771, AR-9YZM23): saved in both, and nods work after the case without Studio.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190",
     sha256: S705_ULTRA_V190_TEST1_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1033,7 +1074,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-27 (#76, 8118131940): natural nods and shakes count, upright on and left -35.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v190t1-tester",
+    supersededBy: "s705-705.59-ultra-v190",
     sha256: S705_ULTRA_V180_TEST8_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1059,7 +1100,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-27 (#84, 8126619922, AR-PA8DBR): all four rounds, no line lost.
+    advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V180_TEST10_BUILD.headerSha256,
     activePartitions: {
       cm4: {

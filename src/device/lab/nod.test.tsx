@@ -107,7 +107,7 @@ describe("the values for nods", () => {
 
   it("stop halfway when an update begins, whatever was pressed before", async () => {
     for (const press of [saveNod, turnNodOff, askNod, sendNodAgain]) {
-      const { session, transport, sent } = await connect("705.59-v19t1");
+      const { session, transport, sent } = await connect("705.59-v190");
       let updateRuns = false;
       await restoreNod(session, () => updateRuns);
       await setNod(session, { upright: true });
@@ -126,7 +126,7 @@ describe("the values for nods", () => {
     }
     // Saving is four commands. The last one is the one that writes.
     store.clear();
-    const { session, transport, sent } = await connect("705.59-v19t1");
+    const { session, transport, sent } = await connect("705.59-v190");
     await restoreNod(session, () => sent.length > 1);
     sent.length = 0;
     await expect(saveNod(session)).rejects.toThrow("An update is being installed.");
@@ -192,7 +192,7 @@ describe("the values for nods", () => {
 });
 
 describe("earbuds that save the values themselves", () => {
-  const V19 = "705.59-v19t1";
+  const V19 = "705.59-v190";
   const saving = (html: string) => /data-nod-saved="(\w+)"/.exec(html)?.[1];
   const status = (html: string) => /data-nod-status="(\w+)"/.exec(html)?.[1];
   /** The same earbuds after the case: only what they saved is left, and it is in use at once. */
@@ -412,7 +412,7 @@ describe("the page for it in the Lab", () => {
     for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
       const { session } = await connect();
       expect(lab(session, locale), locale).toContain(MESSAGES[locale]["lab.nod.title"]);
-      const saves = await connect("705.59-v19t1");
+      const saves = await connect("705.59-v190");
       expect(lab(saves.session, locale), locale).toContain(MESSAGES[locale]["lab.nod.save"]);
     }
     for (const profile of ["705.59", "705.59-ultra", "865.10-ultra", "865.8", "505.190"] as const) {

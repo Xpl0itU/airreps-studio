@@ -20,6 +20,7 @@ import { YfyDevice, buildSetSettingFrame } from "./yfy";
 
 const T8 = "V310.1.705.59.ULTRA.v1.8T8";
 const T9_1 = "V310.1.705.59.ULTRA.v1.9T1";
+const V190 = "V310.1.705.59.ULTRA.v1.9.0";
 
 describe("the commands for nods", () => {
   it("are the ones from the firmware report", () => {
@@ -104,15 +105,17 @@ describe("the commands for nods", () => {
   });
 });
 
-describe("the two builds that know them", () => {
+describe("the builds that know them", () => {
   it("is recognised by its whole version", () => {
     expect(isNodTestBuild(T8)).toBe(true);
     expect(savesNods(T8)).toBe(false);
     expect(isNodTestBuild(T9_1)).toBe(true);
     expect(savesNods(T9_1)).toBe(true);
+    expect(isNodTestBuild(V190)).toBe(true);
+    expect(savesNods(V190)).toBe(true);
     for (const other of [
       "V310.1.705.59.ULTRA.v1.9T2",
-      "V310.1.705.59.ULTRA.v1.9.0",
+      "V310.1.705.59.ULTRA.v1.9.01",
       "V310.1.705.59",
       "V310.1.705.59.ULTRA.v1.7.0",
       "V310.1.705.59.ULTRA.v1.8T5",
@@ -150,7 +153,7 @@ describe("an answer without the report", () => {
   beforeEach(() => void vi.useFakeTimers());
   afterEach(() => void vi.useRealTimers());
 
-  async function connected(profile: "705.59-t8" | "705.59-v19t1" = "705.59-t8") {
+  async function connected(profile: "705.59-t8" | "705.59-v190" = "705.59-t8") {
     const transport = new DemoTransport(profile);
     const yfy = new YfyDevice(new RaceClient(transport));
     const reading = yfy.handshakeAndRead();
@@ -176,7 +179,7 @@ describe("an answer without the report", () => {
   });
 
   it("waits for the other earbud when it is asked to save, but not for long", async () => {
-    const { yfy, say } = await connected("705.59-v19t1");
+    const { yfy, say } = await connected("705.59-v190");
     let done = false;
     const saving = yfy.testCommand(NOD_TEST, NOD_SAVE).finally(() => (done = true));
     await vi.advanceTimersByTimeAsync(20);

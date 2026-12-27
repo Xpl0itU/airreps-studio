@@ -247,10 +247,12 @@ describe("a test build", () => {
       expect(html, old).toContain("ULTRA 1.8.0");
       expect(html, old).not.toContain("You are testing");
     }
-    // Test 8 leads on to the build that also keeps its correction.
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T8" }))).toContain("Get ULTRA 1.9 Test 1");
+    // The two tests for nods lead on to v1.9.0.
+    for (const old of [".8T8", ".9T1"]) {
+      expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${old}` })), old).toContain("Get ULTRA 1.9.0");
+    }
     // That one is only for nods and Test 10 only measures, so they stay as they are.
-    for (const current of [".9T1", ".8T10"]) {
+    for (const current of [".9.0", ".8T10"]) {
       const html = page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${current}` }));
       expect(html, current).toContain("Go back to ULTRA 1.8.0");
       expect(html, current).not.toContain(`>${en["fw.status.get"]}<`);

@@ -5,7 +5,7 @@ import type { FlashRun } from "./run";
 /** Test builds with a demo of their own, because Studio has a page for them. */
 const TEST_DEMOS: Partial<Record<string, DemoProfile>> = {
   "s705-705.59-ultra-v180t8-tester": "705.59-t8",
-  "s705-705.59-ultra-v190t1-tester": "705.59-v19t1",
+  "s705-705.59-ultra-v190": "705.59-v190",
   "s705-705.59-ultra-v180t10-tester": "705.59-t10",
 };
 

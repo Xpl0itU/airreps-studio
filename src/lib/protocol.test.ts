@@ -1224,6 +1224,8 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v190t1-tester", "V310.1.705.59.ULTRA.v1.9T1"],
       // The same code and sounds as Test 5: only the version tells these two apart.
       ["s705-705.59-ultra-v180", "V310.1.705.59.ULTRA.v1.8.0"],
+      // The same with Test 1 of v1.9.0.
+      ["s705-705.59-ultra-v190", "V310.1.705.59.ULTRA.v1.9.0"],
     ] as const) {
       const s705 = new DemoTransport("705.59-ultra");
       s705.setActiveFirmwareEntry(0, id);

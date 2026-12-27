@@ -1,10 +1,10 @@
 /**
- * Correction of head gestures in two test builds for Pro 2 V5.3 TB (S705): ULTRA v1.8T8 and v1.9T1.
+ * Correction of head gestures for Pro 2 V5.3 TB (S705), in ULTRA v1.8T8, v1.9T1 and v1.9.0.
  * On some pairs iOS does not recognise a straight nod (#76), because each earbud sits in the ear at
  * another angle. These builds can turn the head movement that the earbuds send to the iPhone.
  *
  * How the commands are sent is in `testBuild.ts`. In front of the usual answer the earbuds send a
- * report, `0D 43`. What is set stays in RAM: in the case, or switched off, it is gone. v1.9T1 can also
+ * report, `0D 43`. What is set stays in RAM: in the case, or switched off, it is gone. From v1.9T1 on they can also
  * save it in both earbuds. Then only a firmware update resets it.
  */
 import { isNodTestBuild, type TestBuild } from "./testBuild";
@@ -49,7 +49,7 @@ export const NOD_SAVE = 0xc1;
 /** Everything off in both earbuds, and nothing saved any more. */
 export const NOD_CLEAR = 0xc2;
 
-export const savesNods = (version: string | null | undefined): boolean => /\.v1\.9T1$/i.test(version?.trim() ?? "");
+export const savesNods = (version: string | null | undefined): boolean => /\.v1\.9(T1|\.0)$/i.test(version?.trim() ?? "");
 
 const REPORT = [0x0d, 0x43, 0x01];
 const SETTLED = 8;
@@ -83,7 +83,7 @@ const saved = (byte: number): NodSaved => ({
 
 /**
  * `0D 43 01 <side> <formula> <right> <left> <calm> <changed, 2 bytes>`, or null for anything else. From
- * v1.9T1 also `<saved here> <saved in the other earbud>`, where `FF` means that nobody knows.
+ * From v1.9T1 on also `<saved here> <saved in the other earbud>`, where `FF` means that nobody knows.
  */
 export function parseNodReport(payload: Uint8Array): NodReport | null {
   if (payload.length < 10 || REPORT.some((byte, i) => payload[i] !== byte)) return null;

@@ -627,7 +627,7 @@ describe("Lab", () => {
       await close();
     }
     for (const width of [320, 1280]) {
-      const { page, errors, close } = await openStudio({ demo: "705.59-v19t1", tab: "lab", width, height: 800, touch: width < 700 });
+      const { page, errors, close } = await openStudio({ demo: "705.59-v190", tab: "lab", width, height: 800, touch: width < 700 });
       const saved = (what: string) => expect.poll(() => page.locator("[data-nod-saved]").getAttribute("data-nod-saved"), until).toBe(what);
       const press = (key: "lab.nod.save" | "lab.nod.off") => page.getByRole("button", { name: EN[key], exact: true }).click();
       await saved("nothing");
