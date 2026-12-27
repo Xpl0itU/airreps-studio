@@ -89,6 +89,8 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   if (v === "705.59-t8") return "705.59-t8";
   if (v === "705.59-v190") return "705.59-v190";
   if (v === "705.59-t11") return "705.59-t11";
+  // A test build whose demo has ended.
+  if (v.startsWith("705.59-")) return "705.59-ultra";
   if (v === "505" || v === "505.190") return "505.190";
   return "865.8";
 }

@@ -124,6 +124,30 @@ describe("a round", () => {
     expect(takeMeasurement()).toBeNull();
   });
 
+  it("is sent after connecting as well when the first question gets no answer", async () => {
+    const first = await connect();
+    await choose(first.session, 4);
+    first.stop();
+    const { session, demo } = await connect({ serial: first.serial, watch: false });
+    vi.mocked(session.yfy.testCommand).mockRejectedValueOnce(new Error("no answer"));
+    stops.push(watchTwoDevices(session, () => false));
+    await wait(400);
+    expect(demo.switches).toBe(3);
+    expect(notes().at(-1)).toBe("Sent again, round 4: A on, B on");
+  });
+
+  it("is not sent again when only the connection was gone", async () => {
+    const first = await connect();
+    await choose(first.session, 4);
+    first.stop();
+    const again = await connect({ serial: first.serial, watch: false });
+    again.demo.switches = 3;
+    stops.push(watchTwoDevices(again.session, () => false));
+    await wait(400);
+    expect(again.sent).toEqual([ASK_LINE]);
+    expect(lab(again.session)).not.toContain("had lost round");
+  });
+
   it("stops being sent by itself as soon as an update begins", async () => {
     const first = await connect();
     await choose(first.session, 4);

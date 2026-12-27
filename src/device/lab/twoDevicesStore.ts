@@ -231,7 +231,8 @@ export function watchTwoDevices(session: YfySession, updateRuns: () => boolean):
   offerMeasurement(() => measured(ATTACHMENT_KINDS.measurement.maxBytes));
   update(session, {});
   // Switching Bluetooth off at the computer ends the connection, but the earbuds go on with the round.
-  if (stateOf(session).round) quietly(() => askTwoDevices(session));
+  // A line with other switches sends it again. Without any line nobody knows, so then it is sent as well.
+  if (stateOf(session).round) quietly(() => askTwoDevices(session).catch(() => sendRoundAgain(session)));
 
   return () => {
     stopListening();
