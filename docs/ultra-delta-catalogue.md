@@ -1306,7 +1306,9 @@ NVDM moves exactly 2 bytes per step, at 0x408816 / 0x408818
 
 Characterised from upstream's catalog text (issue #84) and
 the measured change shape; the block's internal state
-machine was not disassembled in this pass.
+machine was not disassembled in this pass. It has since
+been disassembled in full — see §17.5, which supersedes
+the behaviour summary below where the two differ.
 
 Behaviour: while music plays from one connected device, a
 stream starting on a second device is held for up to
@@ -1358,7 +1360,7 @@ owner confirmed the Apple TV part on real hardware on
 
 | Delta (§) | Recommendation | Reason |
 |---|---|---|
-| #84 second-device sound-hold (§17.2) | **CATALOGUE-ONLY** | A genuinely new mechanism, characterised at behaviour level only; its state machine is unmeasured and it sits in dual-connection state — the same ground as the open double-connection investigation. Port decision belongs to the AACP/session track after a harness observation, never as a blind port (the §16.3 discipline) |
+| #84 second-device sound-hold (§17.2, §17.5) | **CATALOGUE-ONLY** | State machine now fully measured (§17.5): a self-contained timer-and-counters arbitration over appended session-object tail fields, entered only through three call-through wrappers. Still not ported: our tree has no stream-takeover arbitration for it to land in, and adopting it means growing our session object by ULTRA's tail layout. Revisit only as a deliberate new-feature build on our own arbitration, specified in §17.5.6 — never as a blind port (the §16.3 discipline) |
 | #76 T4/T5 Apple TV volume steps (§17.3) | **CATALOGUE-ONLY** | Extends the §16 noted-only Apple TV volume target with trigger conditions and the per-address RAM volume-keep now named; recorded as target behaviour for our own AACP track, not ported (independence rule: ULTRA code is never a build input) |
 | Feature 0x22 announced off (§17.3) | **CATALOGUE-ONLY** | A one-bit advertisement change whose premise (the firmware never answers the phone's 0x22 ask) is upstream's observation, not ours; revisit if our AACP track measures the same gap |
 | Head-movement log statuses `0D 40`/`0D 41`/`0D 42` (§17.2, §17.3) | **CATALOGUE-ONLY** | Log-only vendor statuses; useful as observation hooks for the session harness, nothing to port |
@@ -1374,7 +1376,237 @@ no new audit.
 **Named remainder:** the step-level diffs of S865 Tests 2–3
 and S705 Tests 1–3 were not measured in this pass (they
 remain catalogue-only from the v1.21.1 sync, pins verified
-there), and the #84 block's internal state machine is
-characterised from upstream's text plus the change shape
-only — a disassembly pass is queued behind the §16.3
-characterisation lead, not blocking anything.
+there). The #84 block's internal state machine, named here
+as the remaining item, is closed by §17.5 below.
+
+### 17.5 The #84 sound-hold, disassembled (2026-12-26)
+
+Measured by disassembling the #84 step on both models
+(S865 T6→T7, S705 T5→T6; packages decrypted and
+SHA-verified as in §17). The step is exactly five sites:
+
+| Site (S865 / S705) | Before | After |
+|---|---|---|
+| Cave block 0x08230DE0–0x082311C8 / 0x08230D74–0x0823115C | 1,000 B of 0xFF (erased cave) | the machine below |
+| Takeover-gate call 0x08222812 / 0x082227F2 | `bl 0x0822254C` (stock verdict) | `bl` gate function |
+| Stream-event call 0x0821DC6A / 0x0821DC4A | `bl 0x08216720` / `bl 0x08216700` (stock) | `bl` start-hook function |
+| Packet-dispatch call 0x0828E0DC / 0x0828A354 | `bl 0x081FD558` / `bl 0x081FD538` (stock dispatcher) | `bl` packet-hook function |
+| Session-object constructor 0x0823002C+0x0823003A / 0x0823000C+0x0823001A | alloc + memset size 460 (0x1CC) | 488 (0x1E8) |
+
+The constructor is the older cave's session-object
+builder (the one that reads NVKEY 0xFC20, §14): ULTRA
+grows its object by 28 bytes and the machine lives in
+the appended tail. No other byte of the step exists —
+an xref scan of the T7 image finds the block entered
+only through the three replaced call sites above.
+
+#### 17.5.1 Layout — six functions, one state block
+
+Addresses S865 (S705 in brackets, block shifted −0x6C):
+
+| Function | Address | Role |
+|---|---|---|
+| start | 0x08231014 [0x08230FA8] | Zero the state block, cancel any pending tick, arm the tick, record the held device, set its hold bit |
+| gate | 0x08231068 [0x08230FFC] | Wrap of the stock takeover verdict 0x0822254C: decides whether a new stream starts a hold instead |
+| start-hook | 0x082310FC [0x08231090] | Wrap of stock 0x08216720: calls it through, then starts a hold for the event's device if its flags qualify |
+| tick | 0x08230EA8 [0x08230E3C] | The 250-unit delayed callback (stock post 0x081FCD20, cancel 0x081FCE0C, handle 0x88015A00): advances the counters, ends the hold |
+| report | 0x08230DE0 [0x08230D74] | Ends the hold: clears the hold bit and the held pointer, snapshots state, sends vendor status 0x42, arms phase 2 on odd outcomes |
+| packet hook | 0x08231130 [0x082310C4] | Wrap of the stock packet dispatcher: accounts type-10 packets from the held device, then tail-calls the stock dispatcher unchanged |
+
+State is a 28-byte tail on the session object (the
+type-0x30 singleton the stock getter 0x822F774 returns),
+fields at object +0x1CC..+0x1E8:
+
+| Offset | Type | Meaning as measured |
+|---|---|---|
+| +0x1CC | ptr | Phase-2 device (set by report on odd outcomes) |
+| +0x1D0 | u8 | Phase-2 tick counter, release above 50 |
+| +0x1D1 | i8 | Weighted hold counter W (below); 0xF4 is the phase-2 completion stamp |
+| +0x1D2 | u8 | Phase-2-armed flag |
+| +0x1D4 | ptr | Held (second) device object; nonzero = hold active |
+| +0x1D8/+0x1DC | pair | Last matched packet address hash + derived value |
+| +0x1E0 | u16 | Type-10 packets seen from the held device |
+| +0x1E2 | u16 | Of those, packets matching the stored address pair |
+| +0x1E4 | u16 | Last packet's field, carried into the status |
+| +0x1E6 | u8 | Tick counter N, cap 40 ticks |
+| +0x1E7 | u8 | Per-tick packet-evidence flags (bit0 seen, bit1 unmatched); tick reads and clears it |
+
+One stock-visible write exists: start sets bit 30 of
+the held device's +0x16 flags word, report clears it.
+A set/clear scan for that mask over the whole image
+finds no other new site in T7 — the pair are the only
+writers, and nothing stock-side in the wrapped
+functions or their callers tests the bit.
+
+#### 17.5.2 The machine
+
+**Start.** The gate wraps the stock priority verdict
+(0x0822254C compares two device records and answers
+whether the new stream takes over). It resolves both
+records to device objects (stock table getter
+0x082186B8, type 14); same object → the stock verdict
+stands. A hold starts only if the *current* device's
+stream-state byte (+0x7C) reads 1 and its +0x7D flag
+reads 1; then any existing hold is first reported out
+(outcome 4 if it was a different device, 2 if the
+same), start runs for the new device, and the gate
+returns 0 — the caller's verdict-0 path — so the new
+stream waits. If start's timer post fails, the gate
+falls back to the stock verdict. One shortcut: if a
+hold for the *same* device is already active, phase 2
+is not armed, and the requesting record's +0x16
+halfword bit 1 reads set, the gate returns 0 at once —
+the hold is neither restarted nor reported out. The
+start-hook is a second, event-side entry to the same
+start, gated on bit 31 of the device's +0x16 flags
+word.
+
+**Tick.** While a hold is active the tick re-posts
+itself at delay 250 and advances two counters:
+
+- N (+0x1E6) counts every tick in the sounding branch.
+  Above 39 — the 40th tick — the hold ends (outcome 3).
+- W (+0x1D1, signed) is the hold-progress counter. Per
+  tick it grows by **0** if the packet hook reported
+  address-matched type-10 traffic from the held device
+  that tick (the +0x1E7 flags read exactly 1), by **1**
+  if the current device's +0x7C byte reads 1, else by
+  **4**. Above 6 the hold ends (outcome 0).
+
+So the hold's whole life is bounded by 40 ticks; a
+genuinely sounding second stream walks W at +1 and
+ends it on the 7th tick; a stream producing only
+matched packets (the silence case) never advances W
+at all and is bounded by N alone; a stream with no
+evidence walks W at +4 and ends on the 2nd tick.
+
+**End.** Report clears the held device's hold bit and
+the +0x1D4 pointer, snapshots {1, outcome, N, W, packet
+counts, both devices' +0x7C bytes, last packet field}
+and sends it as the 12-byte payload of vendor status
+**0x42** — but only when the global state byte (stock
+getter 0x08221B84) reads exactly 0x40. Outcome codes
+at report's call sites: 0 = W completed; 2 = state
+rejection or the non-sounding tick cap, and gate
+re-entry (same device 2, pre-emption 4); 3 = sounding
+tick cap or timer-post failure. On odd outcomes report
+additionally calls the stock release function
+0x08219FB0 on the held device (gated on its +0x7D
+byte), stores the current device at +0x1CC, sets the
++0x1D2 flag and, when the current device resolves,
+re-posts the tick at delay 50:
+**phase 2**, a bounded post-release watch (release
+when its counter passes 50 ticks, or immediately when
+the global state byte stops reading as music) that
+stamps W = 0xF4 when the watched singleton's state
+(+0x7C reads 2 and its +0x24 word equals the current
+handle) fires the stock marker 0x082177E8. Outcome 1
+is computed in the tick (global-state collapse) but no
+delivery path from there to report was traced.
+
+**Exemption.** Calls and voice assistants are exempt
+by construction, at both ends: a hold only starts
+when the current device presents the music stream
+state (+0x7C = 1, +0x7D = 1, or the start-hook's flags
+bit), and an active hold collapses at the next tick
+when the global state byte reads as anything but the
+0x40 music value — the tick computes that collapse
+first, before any packet evidence. The call/assistant
+encodings of those stock bytes are stock-side and are
+not named here; what the cave proves is that no other
+state starts or sustains a hold.
+
+#### 17.5.3 Constants — claimed vs measured
+
+| Upstream claim (§17.2) | In the code | Verdict |
+|---|---|---|
+| Hold up to 1.75 s | Tick delay 250; W exits above 6 at +1/tick → 7 ticks | 7 × 250 = 1,750 — exact if the post delay is in ms |
+| Silence excluded up to 10 s | N exits above 39 → 40 ticks at +0 growth | 40 × 250 = 10,000 — exact on the same unit |
+| A stream ending inside the hold never pauses the first | Gate returns 0 while holding; report only logs and, on odd outcomes, releases the *held* device | Consistent |
+| Calls and assistants do not wait | Start gates + global-state collapse (§17.5.2) | Mechanism measured; byte encodings stock-side |
+| Vendor status `0D 42` reports how each wait ended | Status 0x42, 12-byte payload with the outcome code at byte 1, sent only in the 0x40 state | Measured |
+
+The two time figures are not transcribed: both land
+exactly on upstream's numbers under one assumption
+(the stock post's delay unit is milliseconds) and
+under no other single unit. The code constants are
+250 / 6 / 39 / 50 regardless of that assumption.
+
+#### 17.5.4 Cross-model verdict
+
+**Same machine, recompiled — and the strongest form of
+it this catalogue has measured.** With literal pools
+masked, the S705 block's code stream is
+instruction-identical to S865's: 357 of 357 code
+lines, zero differing lines, identical immediate
+multisets (every constant in §17.5.3 included). Only
+the cave placement (−0x6C), the literal addresses and
+the three call sites' stock targets (per-model stock
+addresses) differ. The constructor patch is the same
+460 → 488 change on both.
+
+#### 17.5.5 Interaction with the connection path
+
+What the machine touches, exhaustively: reads of the
+session singleton and of device-object fields (+0x7C,
++0x7D, +0x16, +0x24, +0x60, +0x08); writes to its own
+appended tail fields; the one hold bit above; calls
+to stock helpers (table getter, state getters, the
+timer post/cancel pair, the release and marker
+functions, the status sender). All three wrappers
+call through to the stock originals — no stock path
+is removed, reordered or given different arguments.
+
+Against the double-connection symptom (connect, drop
+after ~1 s, reconnect; firmware-internal, below AACP):
+the machine reads and writes no link, role, pairing
+or NVKEY state. Its state lives in the session object
+that also carries the FC20 record, but at tail offsets
+the machine's own constructor extension created; it
+never touches the FC20 offsets. It exists only in
+ULTRA Test 6/7, while the symptom is reported on stock
+and 5.2 TB builds with no cave at all. **Verdict: no
+plausible interaction.** The §17.2 flag ("same ground
+as the double-connection investigation") was about
+dual-device state in the loose sense; the disassembly
+retires it — the shared ground is one object, not any
+state the lifecycle reads.
+
+#### 17.5.6 Disposition and harness lead
+
+**Recommendation stays CATALOGUE-ONLY** (the §17.4
+line is updated, not reversed). The mechanism is now
+fully characterised, but a port has nowhere to land:
+our source has no stream-takeover arbitration, so
+"porting" #84 means building a new feature, and doing
+it ULTRA's way means growing our session object by
+ULTRA's tail layout and hanging three wrappers on
+stock call sites our build does not patch. If the
+feature is ever wanted, the build is ours, from this
+spec: append the §17.5.1 field block to our session
+object; implement start/gate/tick/report with the
+§17.5.2 rules and §17.5.3 constants; gate start on
+our own stream-state equivalents. Harness tests it
+would need first: the two-device takeover sequence
+(first device sounding, second starts, hold expires,
+takeover proceeds), the silence bound (matched silent
+packets to the 40-tick cap), the exemption collapse
+(state byte leaving the music value mid-hold), and
+the 0x42 payload byte-for-byte against this section.
+
+**Harness lead for the MagicPairing/session track**
+(the §16.3 pattern): four observation points this
+machine proves out — (i) the delayed-post pair
+0x081FCD20/0x081FCE0C with handle 0x88015A00 is the
+cave's only timing primitive; a harness that models
+it can drive every cave timer, this machine's tick
+included; (ii) the packet hook is a pure observer —
+accounting, then an unchanged tail-call into the
+stock dispatcher — the shape to copy for harness
+instrumentation of the packet path; (iii) the global
+state byte behind 0x08221B84 (music value 0x40) is a
+single-byte observable for stream state; (iv) hold
+activity is externally visible without instrumentation:
+bit 30 of a device's +0x16 word is set exactly while
+that device is held, and the 0x42 status payload
+(§17.5.2) is a complete per-hold log record.
