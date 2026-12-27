@@ -1,0 +1,29 @@
+{
+ "0x8004ce0": {
+  "entry": "0x8004ce0",
+  "verdict": "INCONCLUSIVE",
+  "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+  "coverage": null,
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8004ce0",
+   "span": [
+    "0x8004ce0",
+    "0x8004d80"
+   ],
+   "descent": [
+    "0x8004ce0",
+    "0x8004d6e"
+   ],
+   "blocks": 16,
+   "insns": 56,
+   "ext_calls": [
+    "0x80045e0",
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004ce0.c"
+  }
+ }
+}

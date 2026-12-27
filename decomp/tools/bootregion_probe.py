@@ -3099,6 +3099,92 @@ DIRECTED_CASES[0x08004C54] = [
 ]
 
 
+# Task HV2: 0x08004ce0 — address-range classifier over a
+# table at 0x04021a74 ([+0xc] = key array, [+0x10] = count).
+# On a lookup miss the original reads the entry values of
+# r8/sb (the found-entry base/size registers, written only
+# on a hit at 0x8004d32/0x8004d36); the SIM render starts
+# them at zero, so seeded cases whose original exits via
+# the stale range make the candidate scan the huge seeded
+# count into the instruction cap (traced: case 2 completes
+# in 41 instructions on the original via r8/sb = seeded
+# 0x30000154/0xb62f195a, candidate caps). Directed cases
+# therefore fix r8 = sb = 0 (the render's own start), plant
+# a small table, and steer the lookup per occurrence. With
+# the seeded family removed the directed rounds alone PASS
+# with full 16/16 coverage; the row stays asm because the
+# standard gate's seeded family cannot present the entry
+# values of r8/sb to the candidate (entry-register
+# observability — see RESULTS-HV).
+def _4ce0_case(label, addr, m1, count, keys, hits):
+    S = STUB_SCRATCH
+    pokes = [(0x04021A80, 4, S + 0x2000), (0x04021A84, 4, count),
+             (S + 0x310C, 4, 0x08000000), (S + 0x3114, 4, 0x1000)]
+    for i, k in enumerate(keys):
+        pokes.append((S + 0x2000 + 4 * i, 4, k))
+    by_key = {}
+    writes = {}
+    for occ, ret in hits.items():
+        by_key[(0x08004C88, occ)] = ret
+        if ret == 0:
+            writes[(0x08004C88, occ)] = [(1, 0, 4, S + 0x3100)]
+    return {"label": label, "regs": [addr, m1, S + 0x3000],
+            "plan": {"by_key": by_key, "writes": writes},
+            "pokes": pokes}
+
+
+DIRECTED_CASES[0x08004CE0] = [
+    _4ce0_case("directed HV2: end-overflow reject", 0x100,
+               0xFFFFFFF0, 0, (), {}),
+    _4ce0_case("directed HV2: empty table", 0x08001000, 3, 0,
+               (), {}),
+    _4ce0_case("directed HV2: scan all miss", 0x08001000, 3, 2,
+               (0xAAAA0001, 0xAAAA0002), {0: 1, 1: 1}),
+    _4ce0_case("directed HV2: hit, addr in range", 0x08000800,
+               3, 1, (0xAAAA0001,), {0: 0}),
+    _4ce0_case("directed HV2: hit, addr below range",
+               0x07000000, 3, 1, (0xAAAA0001,), {0: 0}),
+    _4ce0_case("directed HV2: hit, end in range", 0x07FFF000,
+               0x1FFF, 1, (0xAAAA0001,), {0: 0}),
+    _4ce0_case("directed HV2: hit second entry", 0x08000800, 3,
+               2, (0xAAAA0001, 0xAAAA0002), {0: 1, 1: 0}),
+]
+
+
+# Task HV2: 0x0800a40c — the second length is a caller
+# stack halfword (entry [sp+0x20] after the 32-byte push),
+# used as the byte count of the final copy to the caller's
+# buffer. The render models it at _frame + 1024, which the
+# compiled candidate (push 28, sub sp 0x804) places at
+# entry_sp - 0x420 = 0x20007be0; the original's slot is
+# entry_sp = 0x20008000 — different seeded pages, so seeded
+# cases present different counts to the two sides (traced:
+# case 0 completes on the original, candidate caps).
+# Dual-slot pokes steer the directed cases; with the seeded
+# family removed the directed rounds alone PASS (see
+# RESULTS-HV), but the row stays asm on the same
+# entry-state observability ceiling as 0x08004ce0.
+def _a40c_case(label, count, hw):
+    S = STUB_SCRATCH
+    return {"label": label,
+            "regs": [0, S + 0x2000, S + 0x3000, count],
+            "pokes": [(0x20008000, 2, hw), (0x20007BE0, 2, hw),
+                      (S + 0x2000, 1, 0x11), (S + 0x2001, 1, 0x22),
+                      (S + 0x2002, 1, 0x33), (S + 0x2003, 1, 0x44),
+                      (S + 0x2004, 1, 0x55), (S + 0x2005, 1, 0x66)]}
+
+
+DIRECTED_CASES[0x0800A40C] = [
+    _a40c_case("directed HV2: zero counts", 0, 0),
+    _a40c_case("directed HV2: one word, tail 3", 4, 3),
+    _a40c_case("directed HV2: six bytes, tail 2", 6, 2),
+    _a40c_case("directed HV2: one byte, tail 0", 1, 0),
+    _a40c_case("directed HV2: three bytes, tail 5", 3, 5),
+    _a40c_case("directed HV2: two words, tail 1", 8, 1),
+    _a40c_case("directed HV2: five bytes, tail 4", 5, 4),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
