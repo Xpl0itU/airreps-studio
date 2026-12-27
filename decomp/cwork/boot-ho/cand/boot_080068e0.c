@@ -1,6 +1,6 @@
 /*
  * boot_080068e0 — boot region, flash 0x080068E0, entry of shared-body
- * unit span [0x080068B0, 0x08006BA8).
+ * unit span [0x080068E0, 0x08006BA8).
  * GENERATED candidate (Task HO, gen_band.py sim backend with the
  * descent floor at the unit base) from the original:
  *   0x080068e0  push.w {r4, r5, r6, r7, r8, sb, sl, lr}

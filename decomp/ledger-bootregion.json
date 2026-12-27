@@ -35,17 +35,24 @@
    "address": 134230016,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: reset/startup code \u2014 loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "reason": "Task HV2: re-classed with current evidence. Reset/startup: the first instruction is ldr.w sp, [pc, #0x58] \u2014 the generator refuses loads into r13 by design (verified fresh: gen_band raises 'Unsupported: load into r13'), and the body never returns (pointer-indirect calls ending in the parser call and the 0x08003044 hang). Not expressible as a C function.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: Stays asm: reset/startup code \u2014 loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -70,17 +77,24 @@
    "address": 134230084,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) \u2014 the default idle/hang entry; non-returning by construction.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "reason": "Task HV2: re-classed with current evidence. 4-byte self-call (bl 0x08003044): an infinite stack-descending hang loop, the default idle entry; non-returning by construction, no case can complete on either side.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) \u2014 the default idle/hang entry; non-returning by construction.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -629,17 +643,25 @@
    "address": 134230780,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 58/89. The leaf runner's case-0 r3 divergence was scratch residue only. The remaining 31 blocks are data-dependent arms of a 1060-byte body; deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 118 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 14 plan(s)); full block coverage 89/89; frame-private stack bytes differed in 118 case(s) (not gated, band model) Planted-struct directed family (bootregion_probe._32_case): arithmetic-coder state, input and tables in stub scratch.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_080032fc.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 58/89. The leaf runner's case-0 r3 divergence was scratch residue only. The remaining 31 blocks are data-dependent arms of a 1060-byte body; deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -1678,17 +1700,24 @@
    "address": 134231840,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 74/91 (2078-byte body). Remaining arms deferred with the same class as 0x080032fc.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "reason": "Task HV: re-classed at 90/91 (was 74/91 under HO): seed-variant cases + formed config-struct family (modes 2/5/8/12/20, counts 1..64, F2C 0/1). Sole remainder 0x8003e28: phase-2 exit taken only when the arithmetic coder's low register equals exactly 0xFFFFFFFF at 0x08003e22 \u2014 not hit in ~7,000 completing formed runs; not provably unreachable, so the row stays asm.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases under the AAPCS compare, coverage 74/91 (2078-byte body). Remaining arms deferred with the same class as 0x080032fc.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -6524,17 +6553,25 @@
    "address": 134236828,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 \u2014 a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 115 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 11 plan(s)); full block coverage 39/39; frame-private stack bytes differed in 115 case(s) (not gated, band model) Callee-write steering: the sub-reader outputs are planted through their own pointer arguments (the candidate's _frame slots the values land in are zeroed at entry, so pokes cannot survive).",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08004a9c.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 \u2014 a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -7042,17 +7079,25 @@
    "address": 134237268,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 112 cases, coverage 4/6. The uncovered arms need byte[sp+4] == 0x2f in a buffer the stubbed callee 0x08004a9c would fill; under the call-stubbing model neither side's callee writes it, and a poke cannot steer the candidate's frame model (same class as 0x08008564).",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 109 case(s) (not gated, band model) Callee-write steering through 0x08004a9c's buffer argument.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08004c54.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 112 cases, coverage 4/6. The uncovered arms need byte[sp+4] == 0x2f in a buffer the stubbed callee 0x08004a9c would fill; under the call-stubbing model neither side's callee writes it, and a poke cannot steer the candidate's frame model (same class as 0x08008564).",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -7104,17 +7149,24 @@
    "address": 134237408,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope sysram dispatch 0x080045e0, stubbed symmetrically; the divergence is in completion behaviour under the stub model). Stays asm.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "reason": "Task HV2: stays asm, traced. On a lookup miss the original reads the entry values of r8/sb (found-entry base/size registers, written only on a hit at 0x8004d32/0x8004d36); the SIM render zero-initialises them, so seeded cases whose original exits via the stale range make the candidate scan the huge seeded table count into the instruction cap (traced case 2: original completes in 41 instructions via seeded r8/sb = 0x30000154/0xb62f195a). With the seeded family removed the directed rounds alone PASS with full 16/16 coverage (bootregion_probe._4ce0_case); the row stays asm because the standard gate's seeded family cannot present the entry values of r8/sb to the candidate \u2014 entry-register observability.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope sysram dispatch 0x080045e0, stubbed symmetrically; the divergence is in completion behaviour under the stub model). Stays asm.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -7381,17 +7433,25 @@
    "address": 134237568,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (the original faults / does not return on synthetic inputs; it is a table walker needing a planted table like its callee 0x08004c88's directed family). The one comparable case agreed.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 3/3; frame-private stack bytes differed in 7 case(s) (not gated, band model) Found-entry pointer planted through the lookup callee's arg1 (callee-write steering); the miss case hangs on both sides and contributes its block via the hit set.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08004d80.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (the original faults / does not return on synthetic inputs; it is a table walker needing a planted table like its callee 0x08004c88's directed family). The one comparable case agreed.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -7415,17 +7475,25 @@
    "address": 134237592,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (same class as 0x08004d80). The one comparable case agreed.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 3/3; frame-private stack bytes differed in 7 case(s) (not gated, band model) Found-entry pointer planted through the lookup callee's arg1 (callee-write steering); the miss case hangs on both sides and contributes its block via the hit set.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08004d98.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: only 1 comparable case of 104 (same class as 0x08004d80). The one comparable case agreed.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -8011,17 +8079,25 @@
    "address": 134238184,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 107 cases, coverage 21/23. Block 0x0800508c is proven unreachable (entry r5 != 0 is established at 0x08005012 before the only path to it, and no instruction in between writes r5); block 0x080050c8 (count > 0xff arm) resisted the steering plans tried. Stays asm; the dead-arm invariant is recorded here for a future tranche.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic differential agrees on 108 cases but block coverage is 22/23 \u2014 uncovered: ['0x80050c8'] Promotion basis: dead-arm landing \u2014 sole uncovered block 0x80050c8 proven unreachable (see mechanism note). Dead-arm landing: 22/23 blocks covered by the differential; 0x80050c8 proven unreachable. Corrects Task HO's record, which named 0x0800508c proven unreachable: that block IS reachable via the drained-count path and is covered by a directed case in bootregion_probe.DIRECTED_CASES.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08004fe8.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 107 cases, coverage 21/23. Block 0x0800508c is proven unreachable (entry r5 != 0 is established at 0x08005012 before the only path to it, and no instruction in between writes r5); block 0x080050c8 (count > 0xff arm) resisted the steering plans tried. Stays asm; the dead-arm invariant is recorded here for a future tranche.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -9147,17 +9223,25 @@
    "address": 134239164,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 39 comparable cases, coverage 26/33. Multi-arm extent; deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 42 seeded cases (74 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 33/33; frame-private stack bytes differed in 42 case(s) (not gated, band model) Directed-case family.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_080053bc.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 39 comparable cases, coverage 26/33. Multi-arm extent; deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -9694,17 +9778,25 @@
    "address": 134239588,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 \u2014 multi-routine extent; per-entry family treatment deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 108 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 4 plan(s)); full block coverage 20/20; frame-private stack bytes differed in 108 case(s) (not gated, band model) Directed-case family.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08005564.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 \u2014 multi-routine extent; per-entry family treatment deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -9972,17 +10064,25 @@
    "address": 134239832,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 \u2014 multi-routine extent; deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 109 seeded cases (1 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 6 plan(s)); full block coverage 27/27; frame-private stack bytes differed in 109 case(s) (not gated, band model) Directed-case family.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08005658.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 \u2014 multi-routine extent; deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -10233,17 +10333,25 @@
    "address": 134240128,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 \u2014 multi-routine extent; deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic differential agrees on 123 cases but block coverage is 42/43 \u2014 uncovered: ['0x80058aa'] Promotion basis: dead-arm landing \u2014 sole uncovered block 0x80058aa proven unreachable (see mechanism note). Dead-arm landing: 42/43 blocks covered; 0x80058aa proven unreachable ([sp+8] stored 0 at 0x0800588c, no in-body writer before the 0x080058a0 read).",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08005780.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 \u2014 multi-routine extent; deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -10755,17 +10863,25 @@
    "address": 134240644,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 \u2014 multi-routine extent (868 bytes, several interior routines); deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 143 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 32 plan(s)); full block coverage 72/72; frame-private stack bytes differed in 143 case(s) (not gated, band model) Parser + TLV-walker directed family (bootregion_probe._59_case), fields planted through the parser callee's own arguments. Extent note: the census size 868 includes a literal pool + halfword data table past the true code end 0x08005c5c.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08005984.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 \u2014 multi-routine extent (868 bytes, several interior routines); deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -18356,17 +18472,25 @@
    "address": 134251876,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model \u2014 the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 109 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 5 plan(s)); full block coverage 9/9; frame-private stack bytes differed in 109 case(s) (not gated, band model) Entry of a shared-body unit (true span [0x08008564, 0x08008630); the census size covers the head fragment only). Dual-slot stack-byte steering (the 0x08008a28 pattern): dispatch byte poked at both the original's caller-stack address and the candidate's _frame slot.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08008564.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model \u2014 the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -19316,17 +19440,25 @@
    "address": 134253096,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: Stays asm: preset entry (sub sp, #8) of the 0x08008a2a shared body, whose exit path is the callee-cleanup epilogue classed unpromotable in pure C; the original faults on all synthetic inputs under the leaf runner (SP manipulation). Follows the 0x08008a2a verdict.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 112 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 8 plan(s)); full block coverage 17/17; frame-private stack bytes differed in 112 case(s) (not gated, band model) Preset entry of the shared body; dual-slot stack-argument steering (caller stack-arg slots poked at both the original's real-stack address and the candidate's _frame address). The 0x08008a2a head entry stays asm (callee-cleanup SP convention).",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_08008a28.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: Stays asm: preset entry (sub sp, #8) of the 0x08008a2a shared body, whose exit path is the callee-cleanup epilogue classed unpromotable in pure C; the original faults on all synthetic inputs under the leaf runner (SP manipulation). Follows the 0x08008a2a verdict.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: control falls through the extent end into the next routine; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -20329,17 +20461,24 @@
    "address": 134259724,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope busy-wait 0x0800b5e8, stubbed symmetrically). Stays asm.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "reason": "Task HV2: stays asm, traced. The final copy's byte count is a caller stack halfword (entry [sp+0x20] after the push) that the render models at _frame+1024; the compiled candidate places that slot at 0x20007be0 while the original's slot is 0x20008000 \u2014 different seeded pages, so seeded cases present different counts to the two sides (traced case 0: original completes, candidate caps). Directed rounds alone PASS 11/11 with dual-slot pokes (bootregion_probe._a40c_case); same entry-state observability ceiling as 0x08004ce0.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: candidate did not return where the original completed (calls the out-of-scope busy-wait 0x0800b5e8, stubbed symmetrically). Stays asm.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -23488,17 +23627,25 @@
    "address": 134263148,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE after the HO split: seeded inputs hang in the entry assert (word[obj] == ~word[obj+0x14] magic pair unsatisfied, 0 comparable); the directed valid-object family completes and agrees on 2 comparable cases but covers only the entry blocks of the 64-byte piece. Full adjudication needs a per-piece directed family over the callee-steering space; deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 5/5; frame-private stack bytes differed in 7 case(s) (not gated, band model) Field-varied directed family over the valid-object space (magic pair word[obj+0x14] == ~word[obj]); 0x0800aff8 retry steered per occurrence.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_0800b16c.c",
     "prior": {
-     "by": "Task CN",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task CN: entry routine (64B) proven with valid-object directed family (7 comparable, 5/5 entry blocks) but the 1148-byte extent contains two further routines at 0x0800b1ac (428B) and 0x0800b358 (656B); extent-unit rule blocks promotion, same shape as 0x080065f4. Split spec in dossier 9.4.",
-     "results": "decomp/cwork/results-bootregion-cn.json"
+     "reason": "Task HO: INCONCLUSIVE after the HO split: seeded inputs hang in the entry assert (word[obj] == ~word[obj+0x14] magic pair unsatisfied, 0 comparable); the directed valid-object family completes and agrees on 2 comparable cases but covers only the entry blocks of the 64-byte piece. Full adjudication needs a per-piece directed family over the callee-steering space; deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task CN",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "Task CN: entry routine (64B) proven with valid-object directed family (7 comparable, 5/5 entry blocks) but the 1148-byte extent contains two further routines at 0x0800b1ac (428B) and 0x0800b358 (656B); extent-unit rule blocks promotion, same shape as 0x080065f4. Split spec in dossier 9.4.",
+      "results": "decomp/cwork/results-bootregion-cn.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -24479,11 +24626,18 @@
    "address": 134264296,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task HV2",
+    "date": "2026-12-27",
     "form": "asm",
-    "reason": "Semantic INCONCLUSIVE: the function busy-waits on device-block status bits (the 0xA0070000 block; emulator peripheral model 7). The differential runner has no peripheral model, so neither side returns.",
-    "results": "decomp/cwork/results-bootregion-by.json"
+    "reason": "Task HV2: stays asm. Examined whether MMIO_POLL_MODELS extends soundly: the function runs four polls on the single device register 0xA0070000 \u2014 set trigger bits, wait bit 1 SET, wait bit 0 clear, clear bits, wait bit 1 clear, wait bit 3 clear. The settle form covers only wait-for-clear on a bit that starts set; the first poll waits for a bit to become SET, which neither the settle nor the advance form expresses, and a set-after-N-reads form would be a convenience model with no corpus evidence (unlike HU's documented self-clearing triggers and free-running counters). Not extended; the row stays behind the emulator's peripheral model 7.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "prior": {
+     "by": "Task BY",
+     "date": "2026-12-14",
+     "form": "asm",
+     "reason": "Semantic INCONCLUSIVE: the function busy-waits on device-block status bits (the 0xA0070000 block; emulator peripheral model 7). The differential runner has no peripheral model, so neither side returns.",
+     "results": "decomp/cwork/results-bootregion-by.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 6,
@@ -25557,17 +25711,25 @@
    "address": 134265044,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 \u2014 the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model) MMIO advance model (GPT2 counter at 0xA2130218, HU's advance form).",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_0800b8d4.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 \u2014 the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -27731,17 +27893,25 @@
    "address": 134267200,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner \u2014 the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
-    "results": "decomp/cwork/results-bootregion-ho.json",
+    "form": "C-semantic",
+    "proof": "semantic agreement, assembled proof. Assembled proof (the 0x08006424/0x080068e0 pattern): the standard gate FAILs on exactly one word \u2014 the ring-enqueue store at 0x800c22a writes the function's own stack-descriptor address, frame-layout-dependent by construction. The custom differential (decomp/cwork/boot-hv/diffc140.py) proves: registers identical on all 9 directed cases, exactly one differing word per case at the ring slot, orig value = its own descriptor address (entry_sp - 0x3c), cand value = its own frame's descriptor, and the 0x24 descriptor bytes at the two addresses byte-identical. Coverage 51/52; sole remainder 0x800c272 dead-arm-proven (the kind dispatch's default arm: [sp+5] is written only with 0, 0, 2 or 1 by its three writers). Ledger size corrected 16 -> 0x258 (the census row was a 16-byte fragment of the true body [0x0800c140, 0x0800c398)).",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_0800c140.c",
     "prior": {
-     "by": "Task BY",
-     "date": "2026-12-14",
+     "by": "Task HO",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
-     "results": "decomp/cwork/results-bootregion-by.json"
+     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner \u2014 the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
+     "results": "decomp/cwork/results-bootregion-ho.json",
+     "prior": {
+      "by": "Task BY",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "census fragment: a conditional branch leaves the extent mid-body; not an independently callable unit",
+      "results": "decomp/cwork/results-bootregion-by.json"
+     }
     }
    },
    "called_by_sites": 0,
@@ -27755,7 +27925,7 @@
    "leaf": true,
    "name": "boot_0800c140",
    "pointer_refs": 0,
-   "size": 16,
+   "size": 600,
    "tier": "asm-bytes",
    "uncertain_bytes": []
   },
@@ -27789,11 +27959,19 @@
    "address": 134263212,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 428-byte body). Deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json"
+    "form": "C-semantic",
+    "proof": "semantic 6 seeded cases (106 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 8 plan(s)); full block coverage 33/33; frame-private stack bytes differed in 6 case(s) (not gated, band model) Field-varied directed family over the valid-object space: arg1 class nibble, 0x08003fc4 return values, [obj+0xba], the globals flag byte at 0x04015684, 0x0800aff8 busy occurrence for the 0x800b326 loop; hit-set cases for the 0x0800b7b8 flag loop and the entry assert.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "source": "src/boot/boot_0800b1ac.c",
+    "prior": {
+     "by": "Task HO",
+     "date": "2026-12-27",
+     "form": "asm",
+     "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 428-byte body). Deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,
@@ -27817,11 +27995,18 @@
    "address": 134263640,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
+    "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 656-byte VFP body). Deferred.",
-    "results": "decomp/cwork/results-bootregion-ho.json"
+    "reason": "Task HV2: stays asm. Directed scans over the valid-object space (boot-hv/scanb358.py, ~2,000 orig-only runs) raise coverage from HO's 6/46 to a 31/46 union. The remaining 15 blocks sit in two clusters: the 0x800b478 flag-byte phase (behind the mid-body walk state at 0x800b424) and the arg3==0 second-phase iteration region (0x800b57a-0x800b5ce). No directed configuration found reaches them; the row needs either a formed mid-body state model or per-block steering beyond this tranche.",
+    "results": "decomp/cwork/results-bootregion-hv.json",
+    "prior": {
+     "by": "Task HO",
+     "date": "2026-12-27",
+     "form": "asm",
+     "reason": "Task HO: INCONCLUSIVE after the HO split: same magic-gate class as 0x0800b16c (2 comparable directed cases, agreement, entry-block coverage only over a 656-byte VFP body). Deferred.",
+     "results": "decomp/cwork/results-bootregion-ho.json"
+    }
    },
    "called_by_sites": 0,
    "caller_count": 0,

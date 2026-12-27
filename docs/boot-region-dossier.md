@@ -1386,3 +1386,82 @@ remain asm-bytes.** Gates after integration:
 bootregion tests 3/3. Full records:
 `decomp/cwork/results-bootregion-hu.json`, write-up
 `decomp/cwork/RESULTS-HU.md`.
+
+### 9.11 Tranche 10 — the tail sweep (Tasks HV + HV2, 2026-12-27)
+
+Seventeen promotions and seven evidence re-classes clear
+the tail. HV's segment (cut short mid-turn, completed by
+HV2 from its checkpoint commits) landed seven: 0x0800B8D4
+under HU's MMIO advance form (GPT2 counter at
+0xA2130218); 0x08008A28, the 2-byte preset entry of a
+shared body, under **dual-slot stack-argument steering**
+— caller stack-arg slots poked at both the original's
+real-stack address and the candidate's `_frame` address,
+the 0x080068E0 ENTRY_POKES pattern generalised;
+0x08004FE8 and 0x08005780 as dead-arm landings (the
+4FE8 record also corrects HO: 0x0800508c IS reachable
+via the drained-count path and is now covered by a
+directed case; 0x80050C8 is the proven-unreachable
+block); and the coverage-partial extents 0x080053BC,
+0x08005658, 0x08005564 under directed families.
+
+HV2's segment landed ten. 0x08004A9C's blocker was
+two-layered: HV's directed pokes were 8 bytes low (the
+candidate's `_frame` sits at entry_sp−2088, not −2096),
+and pokes cannot survive there at all — the slots lie
+inside the candidate's zeroed frame — so the family now
+plants the sub-reader outputs by **callee-write
+steering** through their own pointer arguments (the
+same mechanism then carried 0x08004C54 and the
+0x08004D80/0x08004D98 lookup wrappers). 0x080032FC
+(arithmetic coder) and 0x08005984 (session command
+handler) fell to planted-struct directed families;
+5984's census extent is corrected in its record (868
+bytes include a literal pool + data table past the true
+code end 0x08005C5C). 0x0800C140 promotes as an
+**assembled proof**: the census row was a 16-byte
+fragment of the true body [0x0800C140, 0x0800C398)
+(ledger size corrected 16 → 0x258); the standard gate
+FAILs on exactly one word — the ring-enqueue store of
+the function's own stack-descriptor address,
+frame-layout-dependent by construction — and a custom
+differential proves registers identical on all 9
+directed cases with the descriptor bytes byte-identical
+at both addresses; the sole uncovered block is
+dead-arm-proven. 0x08008564 (dual-slot steering) notes
+a trap for the record: its true shared-body span is
+[0x08008564, 0x08008630); a candidate generated at the
+census extent truncates mid-body and FAILs. The
+magic-gated pair 0x0800B16C / 0x0800B1AC fell to
+field-varied families over the valid-object space.
+
+Re-classes: 0x08003720 stands at 90/91 with the
+remainder named (phase-2 exit on coder low ==
+0xFFFFFFFF, not provably unreachable). 0x08004CE0 and
+0x0800A40C are traced to one ceiling — **entry-state
+observability**: the original's behaviour depends on
+entry register/stack state the candidate render cannot
+be presented with identically (r8/sb leftovers on the
+miss path; a caller stack halfword whose two slots sit
+on different seeded pages). Both have directed-only
+PASSes at full coverage (16/16, 11/11) recorded in
+their ledger entries. 0x08003000/0x08003044 are
+re-classed with fresh evidence (generator refuses
+`ldr sp, [pc]`; self-call hang). 0x0800B5E8 was
+examined for an MMIO_POLL_MODELS extension and refused
+one: its four polls on 0xA0070000 include a
+wait-for-bit-SET that neither existing form expresses,
+and a set-after-N form has no corpus evidence.
+0x0800B358's directed scans raise its union from 6/46
+to 31/46; the remaining 15 blocks sit in two named
+clusters behind mid-body state.
+
+**Running total: 9 C-byte + 126 C-semantic of 154; 19
+remain asm.** Gates after integration: HP regression
+set reproduces (0x080060DC agrees at its standing
+union-coverage shape, no flips); shipped-source
+re-probes of 0x080068E0 (212 cases, 65/72 verbatim),
+0x0800BB28 and 0x0800C008 PASS; `bootregion_build.py
+--verify` **PASS**; emulator bootregion tests 3/3.
+Full records: `decomp/cwork/results-bootregion-hv.json`,
+write-up `decomp/cwork/RESULTS-HV.md`.

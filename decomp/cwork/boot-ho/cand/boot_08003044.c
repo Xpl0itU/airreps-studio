@@ -1,11 +1,9 @@
 /*
  * boot_08003044 — boot region, flash 0x08003044, entry of shared-body
- * unit span [0x08003000, 0x0800304E).
+ * unit span [0x08003044, 0x08003048).
  * GENERATED candidate (Task HO, gen_band.py sim backend with the
  * descent floor at the unit base) from the original:
  *   0x08003044  bl #0x8003044
- *   0x08003048  orr r0, r0, #1
- *   0x0800304c  bx r0
  * Proof decides: this file converts nothing until
  * bootregion_probe.py records C-semantic for the entry.
  */
@@ -36,7 +34,5 @@ uint32_t boot_08003044(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
     goto L08003044;
 L08003044:
     r0 = func_08003044(r0, r1, r2, r3);
-    r0 = (r0 | 0x00000001u);
-    return r0;
     return r0;
 }
