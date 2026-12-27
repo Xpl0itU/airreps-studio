@@ -1,0 +1,1569 @@
+{
+ "0x8003000": {
+  "size": 68,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "entry"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 31,
+  "closure_min": "0x8003000",
+  "closure_max": "0x800304c",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "bx",
+    "r0"
+   ]
+  ],
+  "touches_extents": [
+   "0x8003000",
+   "0x8003044",
+   "0x8003048"
+  ]
+ },
+ "0x8003044": {
+  "size": 4,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 3,
+  "closure_min": "0x8003044",
+  "closure_max": "0x800304c",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "bx",
+    "r0"
+   ]
+  ],
+  "touches_extents": [
+   "0x8003044",
+   "0x8003048"
+  ]
+ },
+ "0x8003048": {
+  "size": 6,
+  "reason": "indirect-jump trampoline (orr r0, r0, #1; bx r0): transfers ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 2,
+  "closure_min": "0x8003048",
+  "closure_max": "0x800304c",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "bx",
+    "r0"
+   ]
+  ],
+  "touches_extents": [
+   "0x8003048"
+  ]
+ },
+ "0x800304e": {
+  "size": 194,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 6,
+  "closure_min": "0x800304e",
+  "closure_max": "0x800305a",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800304e"
+  ]
+ },
+ "0x80031a0": {
+  "size": 16,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 34,
+  "closure_min": "0x80031a0",
+  "closure_max": "0x80031ee",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80031a0",
+   "0x80031b0"
+  ]
+ },
+ "0x80031b0": {
+  "size": 76,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 28,
+  "closure_min": "0x80031b0",
+  "closure_max": "0x80031ee",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80031b0"
+  ]
+ },
+ "0x800326c": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 12,
+  "closure_min": "0x800326c",
+  "closure_max": "0x8003284",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800326c",
+   "0x800326e"
+  ]
+ },
+ "0x80032fc": {
+  "size": 1060,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 351,
+  "closure_min": "0x80032fc",
+  "closure_max": "0x800371e",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80032fc"
+  ]
+ },
+ "0x8003720": {
+  "size": 2078,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 734,
+  "closure_min": "0x8003720",
+  "closure_max": "0x8003f3c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8003720"
+  ]
+ },
+ "0x800402c": {
+  "size": 64,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 19,
+  "closure_min": "0x800402c",
+  "closure_max": "0x800405c",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x800402c"
+  ]
+ },
+ "0x800406c": {
+  "size": 56,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 18,
+  "closure_min": "0x800406c",
+  "closure_max": "0x800409c",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x800406c"
+  ]
+ },
+ "0x80045e0": {
+  "size": 736,
+  "reason": "Task CN: generator refuses load into r15 \u2014 printf-like dispa",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 11,
+  "pointer_refs": 0,
+  "closure_insns": 43,
+  "closure_min": "0x80045e0",
+  "closure_max": "0x80048ae",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80045e0"
+  ]
+ },
+ "0x8004a3e": {
+  "size": 6,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 35,
+  "closure_min": "0x8004a3e",
+  "closure_max": "0x8004a92",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004a3e",
+   "0x8004a44"
+  ]
+ },
+ "0x8004a44": {
+  "size": 88,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 33,
+  "closure_min": "0x8004a44",
+  "closure_max": "0x8004a92",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004a44"
+  ]
+ },
+ "0x8004a9c": {
+  "size": 440,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 3,
+  "pointer_refs": 0,
+  "closure_insns": 171,
+  "closure_min": "0x8004a9c",
+  "closure_max": "0x8004c46",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004a9c"
+  ]
+ },
+ "0x8004c54": {
+  "size": 52,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 21,
+  "closure_min": "0x8004c54",
+  "closure_max": "0x8004c86",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x8004c54"
+  ]
+ },
+ "0x8004ce0": {
+  "size": 160,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 56,
+  "closure_min": "0x8004ce0",
+  "closure_max": "0x8004d6c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004ce0"
+  ]
+ },
+ "0x8004d80": {
+  "size": 24,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 6,
+  "closure_min": "0x8004d80",
+  "closure_max": "0x8004d8c",
+  "returns": false,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004d80"
+  ]
+ },
+ "0x8004d98": {
+  "size": 24,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 6,
+  "closure_min": "0x8004d98",
+  "closure_max": "0x8004da4",
+  "returns": false,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004d98"
+  ]
+ },
+ "0x8004db2": {
+  "size": 238,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 83,
+  "closure_min": "0x8004db2",
+  "closure_max": "0x8004e88",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004db2"
+  ]
+ },
+ "0x8004ea0": {
+  "size": 328,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 103,
+  "closure_min": "0x8004ea0",
+  "closure_max": "0x8004fda",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004ea0"
+  ]
+ },
+ "0x8004fe8": {
+  "size": 304,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 23,
+  "closure_min": "0x8004fe8",
+  "closure_max": "0x800510e",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8004fe8"
+  ]
+ },
+ "0x8005118": {
+  "size": 88,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 30,
+  "closure_min": "0x8005118",
+  "closure_max": "0x8005160",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x8005118"
+  ]
+ },
+ "0x800533c": {
+  "size": 128,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 44,
+  "closure_min": "0x800533c",
+  "closure_max": "0x80053b8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800533c"
+  ]
+ },
+ "0x80053bc": {
+  "size": 424,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 22,
+  "closure_min": "0x80053bc",
+  "closure_max": "0x80053f6",
+  "returns": false,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80053bc"
+  ]
+ },
+ "0x8005564": {
+  "size": 244,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 4,
+  "pointer_refs": 0,
+  "closure_insns": 99,
+  "closure_min": "0x8005564",
+  "closure_max": "0x8005648",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005564"
+  ]
+ },
+ "0x8005658": {
+  "size": 296,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 29,
+  "closure_min": "0x8005658",
+  "closure_max": "0x8005778",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005658"
+  ]
+ },
+ "0x8005780": {
+  "size": 468,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 4,
+  "pointer_refs": 0,
+  "closure_insns": 167,
+  "closure_min": "0x8005780",
+  "closure_max": "0x800593e",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005780"
+  ]
+ },
+ "0x8005954": {
+  "size": 48,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 18,
+  "closure_min": "0x8005954",
+  "closure_max": "0x8005980",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x8005954"
+  ]
+ },
+ "0x8005984": {
+  "size": 868,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 70,
+  "closure_min": "0x8005984",
+  "closure_max": "0x8005c58",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005984"
+  ]
+ },
+ "0x8005d64": {
+  "size": 50,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 19,
+  "closure_min": "0x8005d64",
+  "closure_max": "0x8005d92",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x8005d64"
+  ]
+ },
+ "0x8005d96": {
+  "size": 48,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 17,
+  "closure_min": "0x8005d96",
+  "closure_max": "0x8005dc2",
+  "returns": false,
+  "complete": false,
+  "exits": [],
+  "touches_extents": [
+   "0x8005d96"
+  ]
+ },
+ "0x80060dc": {
+  "size": 10,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 63,
+  "closure_min": "0x8005f9c",
+  "closure_max": "0x80060f8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x80060dc",
+   "0x80060e6"
+  ]
+ },
+ "0x80060e6": {
+  "size": 32,
+  "reason": "entry into the shared soft-float body inside 0x08005e64's ex",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 59,
+  "closure_min": "0x8005f9c",
+  "closure_max": "0x80060f8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x80060e6"
+  ]
+ },
+ "0x8006106": {
+  "size": 76,
+  "reason": "entry into the shared soft-float body inside 0x08005e64's ex",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 61,
+  "closure_min": "0x8005f9c",
+  "closure_max": "0x800611c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x8006106"
+  ]
+ },
+ "0x8006152": {
+  "size": 26,
+  "reason": "entry into the shared soft-float body inside 0x08005e64's ex",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 58,
+  "closure_min": "0x8005f9c",
+  "closure_max": "0x8006160",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x8006152"
+  ]
+ },
+ "0x800616c": {
+  "size": 16,
+  "reason": "entry into the shared soft-float body inside 0x08005e64's ex",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 105,
+  "closure_min": "0x8005f4a",
+  "closure_max": "0x80061cc",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x800616c",
+   "0x800617c"
+  ]
+ },
+ "0x800617c": {
+  "size": 84,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 107,
+  "closure_min": "0x8005f4a",
+  "closure_max": "0x80061cc",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8005e64",
+   "0x800617c"
+  ]
+ },
+ "0x80061d0": {
+  "size": 476,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 122,
+  "closure_min": "0x80061d0",
+  "closure_max": "0x8006418",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80061d0",
+   "0x80063ac"
+  ]
+ },
+ "0x80063ac": {
+  "size": 120,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 61,
+  "closure_min": "0x800636c",
+  "closure_max": "0x8006422",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80061d0",
+   "0x80063ac"
+  ]
+ },
+ "0x8006424": {
+  "size": 366,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 168,
+  "closure_min": "0x80062ae",
+  "closure_max": "0x800658a",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80061d0",
+   "0x80063ac",
+   "0x8006424"
+  ]
+ },
+ "0x8006592": {
+  "size": 98,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 65,
+  "closure_min": "0x800636c",
+  "closure_max": "0x80065f2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80061d0",
+   "0x80063ac",
+   "0x8006592"
+  ]
+ },
+ "0x80065f4": {
+  "size": 576,
+  "reason": "Task CN: __truncdfsf2 entry proven (109 cases, 8/8 entry blo",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 46,
+  "closure_min": "0x80065f4",
+  "closure_max": "0x8006690",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80065f4"
+  ]
+ },
+ "0x80068b0": {
+  "size": 48,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 10,
+  "closure_min": "0x80068b0",
+  "closure_max": "0x8006ba4",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80068b0",
+   "0x80068e0"
+  ]
+ },
+ "0x80068e0": {
+  "size": 712,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 250,
+  "closure_min": "0x80068e0",
+  "closure_max": "0x8006ba0",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80068e0"
+  ]
+ },
+ "0x8006ba8": {
+  "size": 6412,
+  "reason": "Task CN: generator now renders it (VFP + TBB); candidate agr",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 661,
+  "closure_min": "0x8006ba8",
+  "closure_max": "0x80073a0",
+  "returns": false,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8006ba8"
+  ]
+ },
+ "0x80084b4": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 28,
+  "closure_min": "0x80084b4",
+  "closure_max": "0x80084ee",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80084b4",
+   "0x80084b6"
+  ]
+ },
+ "0x80084b6": {
+  "size": 58,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 27,
+  "closure_min": "0x80084b6",
+  "closure_max": "0x80084ee",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80084b6"
+  ]
+ },
+ "0x8008564": {
+  "size": 192,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 40,
+  "closure_min": "0x8008564",
+  "closure_max": "0x80085d2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008564"
+  ]
+ },
+ "0x80086b4": {
+  "size": 300,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 107,
+  "closure_min": "0x80086b4",
+  "closure_max": "0x80087c0",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80086b4"
+  ]
+ },
+ "0x80087e0": {
+  "size": 160,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 55,
+  "closure_min": "0x80087e0",
+  "closure_max": "0x800887e",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x80087e0"
+  ]
+ },
+ "0x8008880": {
+  "size": 184,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 70,
+  "closure_min": "0x8008880",
+  "closure_max": "0x8008936",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008880"
+  ]
+ },
+ "0x8008a28": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 82,
+  "closure_min": "0x8008a28",
+  "closure_max": "0x8008aea",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008a28",
+   "0x8008a2a"
+  ]
+ },
+ "0x8008a2a": {
+  "size": 206,
+  "reason": "Task CN: candidate FAILs only the SP gate \u2014 original epilogu",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 81,
+  "closure_min": "0x8008a2a",
+  "closure_max": "0x8008aea",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008a2a"
+  ]
+ },
+ "0x8008b1c": {
+  "size": 12,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 9,
+  "pointer_refs": 0,
+  "closure_insns": 11,
+  "closure_min": "0x8008b1c",
+  "closure_max": "0x8008b36",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008b1c",
+   "0x8008b28"
+  ]
+ },
+ "0x8008bc4": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 7,
+  "closure_min": "0x8008bc4",
+  "closure_max": "0x8008bd2",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "br",
+    "0x7f1d758"
+   ],
+   [
+    "fall",
+    "0x8008bd4"
+   ]
+  ],
+  "touches_extents": [
+   "0x8008bc4",
+   "0x8008bc6"
+  ]
+ },
+ "0x8008bc6": {
+  "size": 66,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 1,
+  "pointer_refs": 0,
+  "closure_insns": 6,
+  "closure_min": "0x8008bc6",
+  "closure_max": "0x8008bd2",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "br",
+    "0x7f1d758"
+   ],
+   [
+    "fall",
+    "0x8008bd4"
+   ]
+  ],
+  "touches_extents": [
+   "0x8008bc6"
+  ]
+ },
+ "0x8008c08": {
+  "size": 120,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 8,
+  "closure_min": "0x8008c08",
+  "closure_max": "0x8008c16",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "fall",
+    "0x8008b90"
+   ],
+   [
+    "fall",
+    "0x8008c18"
+   ]
+  ],
+  "touches_extents": [
+   "0x8008c08"
+  ]
+ },
+ "0x8008c80": {
+  "size": 188,
+  "reason": "extent is a 6-byte entry stub (push; lsls; b 0x080085d2) fol",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 4,
+  "closure_min": "0x80085d2",
+  "closure_max": "0x8008c84",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x8008564",
+   "0x8008c80"
+  ]
+ },
+ "0x8008d3c": {
+  "size": 294,
+  "reason": "extent contains bytes that do not decode as Thumb in the ent",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 18,
+  "closure_min": "0x800868a",
+  "closure_max": "0x8008d64",
+  "returns": true,
+  "complete": false,
+  "exits": [
+   [
+    "fall",
+    "0x8008d66"
+   ]
+  ],
+  "touches_extents": [
+   "0x8008658",
+   "0x8008d3c"
+  ]
+ },
+ "0x8008e62": {
+  "size": 810,
+  "reason": "extent contains bytes that do not decode as Thumb in the ent",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 7,
+  "closure_min": "0x8008e62",
+  "closure_max": "0x8008e6e",
+  "returns": false,
+  "complete": false,
+  "exits": [
+   [
+    "fall",
+    "0x8008e70"
+   ]
+  ],
+  "touches_extents": [
+   "0x8008e62"
+  ]
+ },
+ "0x800a3d0": {
+  "size": 48,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 45,
+  "closure_min": "0x800a3d0",
+  "closure_max": "0x800b62c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800a3d0",
+   "0x800b5e8"
+  ]
+ },
+ "0x800a400": {
+  "size": 12,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 3,
+  "pointer_refs": 0,
+  "closure_insns": 48,
+  "closure_min": "0x800a3d0",
+  "closure_max": "0x800b62c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800a3d0",
+   "0x800a400",
+   "0x800b5e8"
+  ]
+ },
+ "0x800a40c": {
+  "size": 112,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 5,
+  "pointer_refs": 0,
+  "closure_insns": 39,
+  "closure_min": "0x800a40c",
+  "closure_max": "0x800a470",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800a40c"
+  ]
+ },
+ "0x800ac70": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 42,
+  "closure_min": "0x800ac70",
+  "closure_max": "0x800acf2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800ac70",
+   "0x800ac72"
+  ]
+ },
+ "0x800ac72": {
+  "size": 134,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 41,
+  "closure_min": "0x800ac72",
+  "closure_max": "0x800acf2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800ac72"
+  ]
+ },
+ "0x800b16c": {
+  "size": 1148,
+  "reason": "Task CN: entry routine (64B) proven with valid-object direct",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 25,
+  "closure_min": "0x800b16c",
+  "closure_max": "0x800b1a8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b16c"
+  ]
+ },
+ "0x800b5e8": {
+  "size": 76,
+  "reason": "Semantic INCONCLUSIVE: the function busy-waits on device-blo",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 6,
+  "pointer_refs": 0,
+  "closure_insns": 30,
+  "closure_min": "0x800b5e8",
+  "closure_max": "0x800b62c",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b5e8"
+  ]
+ },
+ "0x800b684": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 3,
+  "pointer_refs": 0,
+  "closure_insns": 46,
+  "closure_min": "0x800b5e8",
+  "closure_max": "0x800b6a8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b5e8",
+   "0x800b684",
+   "0x800b686"
+  ]
+ },
+ "0x800b686": {
+  "size": 54,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 45,
+  "closure_min": "0x800b5e8",
+  "closure_max": "0x800b6a8",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b5e8",
+   "0x800b686"
+  ]
+ },
+ "0x800b6bc": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 4,
+  "pointer_refs": 0,
+  "closure_insns": 47,
+  "closure_min": "0x800b6bc",
+  "closure_max": "0x800b764",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b6bc",
+   "0x800b6be"
+  ]
+ },
+ "0x800b6be": {
+  "size": 250,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 46,
+  "closure_min": "0x800b6be",
+  "closure_max": "0x800b764",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b6be"
+  ]
+ },
+ "0x800b84c": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 6,
+  "pointer_refs": 0,
+  "closure_insns": 43,
+  "closure_min": "0x800b84c",
+  "closure_max": "0x800b8b2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b84c",
+   "0x800b84e"
+  ]
+ },
+ "0x800b84e": {
+  "size": 114,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 42,
+  "closure_min": "0x800b84e",
+  "closure_max": "0x800b8b2",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b84e"
+  ]
+ },
+ "0x800b8c0": {
+  "size": 20,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 3,
+  "pointer_refs": 0,
+  "closure_insns": 50,
+  "closure_min": "0x800b84c",
+  "closure_max": "0x800b8ce",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b84c",
+   "0x800b84e",
+   "0x800b8c0"
+  ]
+ },
+ "0x800b8d4": {
+  "size": 60,
+  "reason": "first instruction is predicated by an IT block in the preced",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 7,
+  "pointer_refs": 0,
+  "closure_insns": 23,
+  "closure_min": "0x800b8d4",
+  "closure_max": "0x800b904",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b8d4"
+  ]
+ },
+ "0x800b910": {
+  "size": 316,
+  "reason": "no return/tail-exit reachable in the extent (interior slice ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 104,
+  "closure_min": "0x800b910",
+  "closure_max": "0x800ba42",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800b910"
+  ]
+ },
+ "0x800ba4c": {
+  "size": 2,
+  "reason": "census fragment: control falls through the extent end into t",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 4,
+  "pointer_refs": 0,
+  "closure_insns": 38,
+  "closure_min": "0x800ba4c",
+  "closure_max": "0x800baa6",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800ba4c",
+   "0x800ba4e"
+  ]
+ },
+ "0x800ba4e": {
+  "size": 102,
+  "reason": "entered with live flags set by a preceding fragment (the bra",
+  "evidence": [
+   "prologue"
+  ],
+  "caller_count": 0,
+  "pointer_refs": 0,
+  "closure_insns": 37,
+  "closure_min": "0x800ba4e",
+  "closure_max": "0x800baa6",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800ba4e"
+  ]
+ },
+ "0x800bb28": {
+  "size": 1248,
+  "reason": "Task CN: generator now renders it (TBH + non-final condition",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 365,
+  "closure_min": "0x800bb28",
+  "closure_max": "0x800bffa",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800bb28"
+  ]
+ },
+ "0x800c008": {
+  "size": 216,
+  "reason": "Task CN: VFP candidate generates/compiles (integer binary32 ",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 2,
+  "pointer_refs": 0,
+  "closure_insns": 60,
+  "closure_min": "0x800c008",
+  "closure_max": "0x800c0bc",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800c008"
+  ]
+ },
+ "0x800c140": {
+  "size": 16,
+  "reason": "census fragment: a conditional branch leaves the extent mid-",
+  "evidence": [
+   "bl-target"
+  ],
+  "caller_count": 3,
+  "pointer_refs": 0,
+  "closure_insns": 7,
+  "closure_min": "0x800c140",
+  "closure_max": "0x800c14e",
+  "returns": true,
+  "complete": true,
+  "exits": [],
+  "touches_extents": [
+   "0x800c140"
+  ]
+ }
+}

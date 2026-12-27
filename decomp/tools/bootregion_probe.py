@@ -245,19 +245,21 @@ def _tbb_bound(insns: dict, tbb_addr: int, index_reg: str):
     return None
 
 
-def cfg_blocks(code: bytes, addr: int):
+def cfg_blocks(code: bytes, addr: int, start=None):
     """Basic blocks of the span by recursive-descent decode
     (control-flow only, so literal pools are never decoded as
     code). Returns ({block_start: block_end}, complete_flag);
     complete_flag is False when a TBB/TBH or an undecodable
-    instruction truncates the descent."""
+    instruction truncates the descent. Task HO: `start` overrides
+    the descent root (an entry inside the span) for per-entry
+    proofs over a shared-body unit span."""
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
     md.detail = True
     end = addr + len(code)
     insns = {}
     complete = True
-    work = [addr]
+    work = [addr if start is None else start]
     seen = set()
     _IT = ("it", "itt", "ite", "ittt", "itte", "itet", "itttt",
            "ittte", "itete", "ittee", "ittet")
@@ -363,7 +365,7 @@ def cfg_blocks(code: bytes, addr: int):
 
 def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
                  case_seed: int, callees=frozenset(), plan=None,
-                 hit=None, pokes=()):
+                 hit=None, pokes=(), start=None):
     """One stubbed run at the real VMA. plan: {"by_key":
     {(target, occ): value}, "by_target": {target: value},
     "default": value|None}; None value = identity (r0 unchanged).
@@ -534,7 +536,8 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
     uc.reg_write(UC_ARM_REG_SP, sp0)
     uc.reg_write(UC_ARM_REG_LR, STUB_SENTINEL | 1)
     try:
-        uc.emu_start(addr | 1, STUB_SENTINEL, count=60000)
+        uc.emu_start((addr if start is None else start) | 1,
+                     STUB_SENTINEL, count=60000)
     except UcError as e:
         if uc.reg_read(UC_ARM_REG_PC) != STUB_SENTINEL:
             return None, f"fault: {e}"
@@ -1180,13 +1183,22 @@ DIRECTED_CASES[0x0800A4B4] = [
 def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                            region: bytes, callees=(),
                            returns_value: bool = True,
-                           returns_pair: bool = False):
+                           returns_pair: bool = False,
+                           entry=None, cand_addr=None,
+                           cand_entry=None):
     """(verdict, detail, coverage) for a non-leaf under the stubbed
     runner. PASS requires differential agreement under the identity
     plan and every contributing steered plan, AND full block
-    coverage of the original over the union of runs."""
+    coverage of the original over the union of runs.
+    Task HO per-entry form: `entry` starts the original (whose
+    bytes span [addr, addr+len(orig))) at an interior entry of a
+    shared-body unit; the candidate image is placed at cand_addr
+    and started at cand_entry (defaults: addr / the entry)."""
     callees = frozenset(callees)
-    blocks, complete = cfg_blocks(orig, addr)
+    blocks, complete = cfg_blocks(orig, addr, start=entry)
+    c_addr = addr if cand_addr is None else cand_addr
+    c_entry = entry if cand_entry is None else cand_entry
+    entry_addr = entry  # the directed-case loop below rebinds `entry`
     cases = _stub_cases(addr)
     hit = set()
     compared = skipped = 0
@@ -1201,12 +1213,13 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
             o, oerr = _run_stubbed(orig, addr, region, regs, seed,
                                    callees, plan,
                                    hit if collect_hit else None,
-                                   pokes=pokes)
+                                   pokes=pokes, start=entry_addr)
             if o is None:
                 skip += 1
                 continue
-            c, cerr = _run_stubbed(cand, addr, region, regs, seed,
-                                   callees, plan, pokes=pokes)
+            c, cerr = _run_stubbed(cand, c_addr, region, regs, seed,
+                                   callees, plan, pokes=pokes,
+                                   start=c_entry)
             if c is None:
                 return ("INCONCLUSIVE",
                         f"candidate {cerr} where original completed")
@@ -1247,7 +1260,8 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     # (see DIRECTED_CASES). Applied identically to both sides;
     # they contribute coverage and compared cases like any plan.
     if len(covered) < len(blocks) or compared < 6:
-        for entry in DIRECTED_CASES.get(addr, []):
+        for entry in DIRECTED_CASES.get(
+                entry_addr if entry_addr is not None else addr, []):
             plan = dict(entry.get("plan") or {})
             plan["pokes"] = entry.get("pokes", ())
             plan["label"] = entry["label"]
@@ -1277,7 +1291,7 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                 h2 = set()
                 for regs, seed in probe_cases:
                     _run_stubbed(orig, addr, region, regs, seed,
-                                 callees, plan, h2)
+                                 callees, plan, h2, start=entry_addr)
                 new = {b for b, e in blocks.items()
                        if b not in covered and
                        any(b <= h < e for h in h2)}
@@ -1306,7 +1320,7 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                     h2 = set()
                     for regs, seed in probe_cases:
                         _run_stubbed(orig, addr, region, regs, seed,
-                                     callees, plan, h2)
+                                     callees, plan, h2, start=entry_addr)
                     new = {b for b, e in blocks.items()
                            if b not in covered and
                            any(b <= h < e for h in h2)}
@@ -1328,6 +1342,7 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
         return "FAIL", (f"frame-address caveat with non-constant "
                         f"deltas {sorted(caveat_deltas)[:4]}"), None
     cov = {"blocks_total": len(blocks), "blocks_covered": len(covered),
+           "hit_addrs": sorted(hit),
            "cfg_complete": complete,
            "uncovered": [f"{b:#x}" for b in sorted(set(blocks) - covered)],
            "steered_plans": contributing,

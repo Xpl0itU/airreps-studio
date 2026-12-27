@@ -1,0 +1,1398 @@
+[
+ {
+  "span": [
+   "0x8003000",
+   "0x8003048"
+  ],
+  "members": [
+   {
+    "addr": "0x8003000",
+    "entry": true,
+    "evidence": [
+     "entry"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 68,
+    "form": "asm"
+   },
+   {
+    "addr": "0x8003044",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 4,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800304e",
+   "0x8003110"
+  ],
+  "members": [
+   {
+    "addr": "0x800304e",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 194,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80031a0",
+   "0x80031fc"
+  ],
+  "members": [
+   {
+    "addr": "0x80031a0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 16,
+    "form": "asm"
+   },
+   {
+    "addr": "0x80031b0",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 76,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800326c",
+   "0x800326e"
+  ],
+  "members": [
+   {
+    "addr": "0x800326c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x800326e"
+  ]
+ },
+ {
+  "span": [
+   "0x80032fc",
+   "0x8003720"
+  ],
+  "members": [
+   {
+    "addr": "0x80032fc",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 1060,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8003720",
+   "0x8003f3e"
+  ],
+  "members": [
+   {
+    "addr": "0x8003720",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 2078,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800402c",
+   "0x800406c"
+  ],
+  "members": [
+   {
+    "addr": "0x800402c",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 64,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800406c",
+   "0x80040a4"
+  ],
+  "members": [
+   {
+    "addr": "0x800406c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 56,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004a3e",
+   "0x8004a9c"
+  ],
+  "members": [
+   {
+    "addr": "0x8004a3e",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 6,
+    "form": "asm"
+   },
+   {
+    "addr": "0x8004a44",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 88,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004a9c",
+   "0x8004c54"
+  ],
+  "members": [
+   {
+    "addr": "0x8004a9c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 3,
+    "pointer_refs": 0,
+    "size": 440,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004c54",
+   "0x8004c88"
+  ],
+  "members": [
+   {
+    "addr": "0x8004c54",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 52,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004ce0",
+   "0x8004d80"
+  ],
+  "members": [
+   {
+    "addr": "0x8004ce0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 160,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004d80",
+   "0x8004d98"
+  ],
+  "members": [
+   {
+    "addr": "0x8004d80",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 24,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004d98",
+   "0x8004db0"
+  ],
+  "members": [
+   {
+    "addr": "0x8004d98",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 24,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004db2",
+   "0x8004ea0"
+  ],
+  "members": [
+   {
+    "addr": "0x8004db2",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 238,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004ea0",
+   "0x8004fe8"
+  ],
+  "members": [
+   {
+    "addr": "0x8004ea0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 328,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8004fe8",
+   "0x8005118"
+  ],
+  "members": [
+   {
+    "addr": "0x8004fe8",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 304,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005118",
+   "0x8005170"
+  ],
+  "members": [
+   {
+    "addr": "0x8005118",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 88,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800533c",
+   "0x80053bc"
+  ],
+  "members": [
+   {
+    "addr": "0x800533c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 128,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80053bc",
+   "0x8005564"
+  ],
+  "members": [
+   {
+    "addr": "0x80053bc",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 424,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005564",
+   "0x8005658"
+  ],
+  "members": [
+   {
+    "addr": "0x8005564",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 4,
+    "pointer_refs": 0,
+    "size": 244,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005658",
+   "0x8005780"
+  ],
+  "members": [
+   {
+    "addr": "0x8005658",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 296,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005780",
+   "0x8005954"
+  ],
+  "members": [
+   {
+    "addr": "0x8005780",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 4,
+    "pointer_refs": 0,
+    "size": 468,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005954",
+   "0x8005984"
+  ],
+  "members": [
+   {
+    "addr": "0x8005954",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 48,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005984",
+   "0x8005ce8"
+  ],
+  "members": [
+   {
+    "addr": "0x8005984",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 868,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005d64",
+   "0x8005d96"
+  ],
+  "members": [
+   {
+    "addr": "0x8005d64",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 50,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8005d96",
+   "0x8005dc6"
+  ],
+  "members": [
+   {
+    "addr": "0x8005d96",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 48,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80060dc",
+   "0x8006106"
+  ],
+  "members": [
+   {
+    "addr": "0x80060dc",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 10,
+    "form": "asm"
+   },
+   {
+    "addr": "0x80060e6",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 32,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8005e64"
+  ]
+ },
+ {
+  "span": [
+   "0x8006106",
+   "0x8006152"
+  ],
+  "members": [
+   {
+    "addr": "0x8006106",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 76,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8005e64"
+  ]
+ },
+ {
+  "span": [
+   "0x8006152",
+   "0x800616c"
+  ],
+  "members": [
+   {
+    "addr": "0x8006152",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 26,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8005e64"
+  ]
+ },
+ {
+  "span": [
+   "0x800616c",
+   "0x80061d0"
+  ],
+  "members": [
+   {
+    "addr": "0x800616c",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 16,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800617c",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 84,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8005e64"
+  ]
+ },
+ {
+  "span": [
+   "0x80061d0",
+   "0x80065f4"
+  ],
+  "members": [
+   {
+    "addr": "0x80061d0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 476,
+    "form": "asm"
+   },
+   {
+    "addr": "0x80063ac",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 120,
+    "form": "asm"
+   },
+   {
+    "addr": "0x8006424",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 366,
+    "form": "asm"
+   },
+   {
+    "addr": "0x8006592",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 98,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80065f4",
+   "0x8006834"
+  ],
+  "members": [
+   {
+    "addr": "0x80065f4",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 576,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80068b0",
+   "0x8006ba8"
+  ],
+  "members": [
+   {
+    "addr": "0x80068b0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 48,
+    "form": "asm"
+   },
+   {
+    "addr": "0x80068e0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 712,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80084b4",
+   "0x80084f0"
+  ],
+  "members": [
+   {
+    "addr": "0x80084b4",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x80084b6",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 58,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008564",
+   "0x8008624"
+  ],
+  "members": [
+   {
+    "addr": "0x8008564",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 192,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [
+   {
+    "addr": "0x80085d2",
+    "in_extent": "0x8008564",
+    "from": [
+     "0x8008c80"
+    ]
+   }
+  ],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80086b4",
+   "0x80087e0"
+  ],
+  "members": [
+   {
+    "addr": "0x80086b4",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 300,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x80087e0",
+   "0x8008880"
+  ],
+  "members": [
+   {
+    "addr": "0x80087e0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 160,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008880",
+   "0x8008938"
+  ],
+  "members": [
+   {
+    "addr": "0x8008880",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 184,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008a28",
+   "0x8008a2a"
+  ],
+  "members": [
+   {
+    "addr": "0x8008a28",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008b1c",
+   "0x8008b28"
+  ],
+  "members": [
+   {
+    "addr": "0x8008b1c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 9,
+    "pointer_refs": 0,
+    "size": 12,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8008b28"
+  ]
+ },
+ {
+  "span": [
+   "0x8008bc4",
+   "0x8008c08"
+  ],
+  "members": [
+   {
+    "addr": "0x8008bc4",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x8008bc6",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 1,
+    "pointer_refs": 0,
+    "size": 66,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008c08",
+   "0x8008c80"
+  ],
+  "members": [
+   {
+    "addr": "0x8008c08",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 120,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x8008d3c",
+   "0x8008e62"
+  ],
+  "members": [
+   {
+    "addr": "0x8008d3c",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 294,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": [
+   "0x8008658"
+  ]
+ },
+ {
+  "span": [
+   "0x8008e62",
+   "0x800918c"
+  ],
+  "members": [
+   {
+    "addr": "0x8008e62",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 810,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800a3d0",
+   "0x800a40c"
+  ],
+  "members": [
+   {
+    "addr": "0x800a3d0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 48,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800a400",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 3,
+    "pointer_refs": 0,
+    "size": 12,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800a40c",
+   "0x800a47c"
+  ],
+  "members": [
+   {
+    "addr": "0x800a40c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 5,
+    "pointer_refs": 0,
+    "size": 112,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800ac70",
+   "0x800acf8"
+  ],
+  "members": [
+   {
+    "addr": "0x800ac70",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800ac72",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 134,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b16c",
+   "0x800b5e8"
+  ],
+  "members": [
+   {
+    "addr": "0x800b16c",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 1148,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b684",
+   "0x800b6bc"
+  ],
+  "members": [
+   {
+    "addr": "0x800b684",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 3,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800b686",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 54,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b6bc",
+   "0x800b7b8"
+  ],
+  "members": [
+   {
+    "addr": "0x800b6bc",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 4,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800b6be",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 250,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b84c",
+   "0x800b8d4"
+  ],
+  "members": [
+   {
+    "addr": "0x800b84c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 6,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800b84e",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 114,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800b8c0",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 3,
+    "pointer_refs": 0,
+    "size": 20,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b8d4",
+   "0x800b910"
+  ],
+  "members": [
+   {
+    "addr": "0x800b8d4",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 7,
+    "pointer_refs": 0,
+    "size": 60,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800b910",
+   "0x800ba4c"
+  ],
+  "members": [
+   {
+    "addr": "0x800b910",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 2,
+    "pointer_refs": 0,
+    "size": 316,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800ba4c",
+   "0x800bab4"
+  ],
+  "members": [
+   {
+    "addr": "0x800ba4c",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 4,
+    "pointer_refs": 0,
+    "size": 2,
+    "form": "asm"
+   },
+   {
+    "addr": "0x800ba4e",
+    "entry": true,
+    "evidence": [
+     "prologue"
+    ],
+    "caller_count": 0,
+    "pointer_refs": 0,
+    "size": 102,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ },
+ {
+  "span": [
+   "0x800c140",
+   "0x800c150"
+  ],
+  "members": [
+   {
+    "addr": "0x800c140",
+    "entry": true,
+    "evidence": [
+     "bl-target"
+    ],
+    "caller_count": 3,
+    "pointer_refs": 0,
+    "size": 16,
+    "form": "asm"
+   }
+  ],
+  "interior_entries": [],
+  "boundary_promoted": []
+ }
+]
