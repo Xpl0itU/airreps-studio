@@ -39,7 +39,8 @@ typedef uint8_t code;
 #define CONCAT11(a, b) ((uint16_t)(uint8_t)(a) << 8 | (uint8_t)(b))
 #define CARRY4(a, b) ((uint32_t)(((uint64_t)(uint32_t)(a) + \
     (uint32_t)(b)) >> 32))
-uint32_t ext_08267e20();
+uint32_t ext_08267e20(uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309de0(undefined1 *, int, int);
 #define DAT_08219824 (*(uint32_t *)(uintptr_t)0x08219824)
 
 void fn_082197b8(int param_1,int param_2,uint param_3)
@@ -61,9 +62,9 @@ void fn_082197b8(int param_1,int param_2,uint param_3)
       uVar2 = uVar2 + 1;
       iVar3 = iVar1 + 0x14;
       if ((param_2 == 2) && (*(uint *)(iVar1 + 0xc) < *(uint *)(iVar1 + 0x20))) {
-        thunk_FUN_08309de0(auStack_34,iVar1,0x14);
-        thunk_FUN_08309de0(iVar1,iVar3,0x14);
-        thunk_FUN_08309de0(iVar3,auStack_34,0x14);
+        ext_08309de0(auStack_34,iVar1,0x14);
+        ext_08309de0((undefined1 *)(uintptr_t)iVar1,iVar3,0x14);
+        ext_08309de0((undefined1 *)(uintptr_t)iVar3,(int)(uintptr_t)auStack_34,0x14);
       }
     }
   }

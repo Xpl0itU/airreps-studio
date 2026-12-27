@@ -210,7 +210,7 @@ L081dd7d2:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 20)) = (uint8_t)r3;
     r0 = r4;
-    r0 = func_081dd6e8(r0, r1, r2, r3);
+    r0 = fn_081dd6e8(r0, r1, r2, r3);
 L081dd7f0:
     r4 = *(uint32_t *)(_frame + 1012);
     r5 = *(uint32_t *)(_frame + 1016);

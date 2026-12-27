@@ -1,0 +1,40 @@
+{
+ "comment": "Task IG raw driver outputs for 0x082197b8 (fixed variant), plus the baseline link-refusal of record. Formed-recipe figures; see RESULTS-IG attribution.",
+ "runs": [
+  {
+   "config": "gcc13@-Os",
+   "address": "0x082197b8",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 6,
+   "failures": 1,
+   "fail_detail": "case arg2=0x0: r0 differs",
+   "blocks_total": 12,
+   "blocks_covered": 9,
+   "cand_text_bytes": 116,
+   "orig_bytes": 106,
+   "tool": "fw_opt_driver.py (fw-opt entry finder refuses this Ghidra-style void entry; driver run directly, variant source at cwork/ig-variants/app_fn_082197b8.c)"
+  },
+  {
+   "config": "gcc15@-Os",
+   "address": "0x082197b8",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 6,
+   "failures": 1,
+   "fail_detail": "case arg2=0x0: r0 differs",
+   "blocks_total": 12,
+   "blocks_covered": 9,
+   "cand_text_bytes": 116,
+   "orig_bytes": 106,
+   "tool": "fw_opt_driver.py (as above)"
+  },
+  {
+   "config": "gcc13@-Os",
+   "address": "0x082197b8",
+   "baseline_link_check": "fw_opt_driver.py on the shipped (defective) source aborts in ft_formed._link_extract: RuntimeError: undefined symbol thunk_FUN_08309de0 is not an ext_<addr> binding or the record's own func_ self-call"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "0x08359f4c": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IG corrected source (self-call func_08359f4c -> fn_08359f4c at 4 call sites; the implicit declaration had locked the record to gcc13 and made the chain model the recursion as an external call): fw-opt re-adjudication of the corrected source holds the standing exactly at gcc13@-Os (C-semantic, 36 comparable, 0 failures, blocks 6/6, candidate .text 3,760 B) and at gcc15@-Os (36 comparable, 0 failures, 6/6, 3,756 B). Config keep gcc13@-Os -> gcc15@-Os per the §4 rule (-4 B, verdict held; gcc13@-O2 3,888 B and gcc15@-O2 3,812 B discard).",
+  "census_row": true,
+  "source": "src/app/0835/app_fn_08359f4c.c",
+  "probe_semantic_build": "gcc15@-Os",
+  "by": "Task IG",
+  "date": "2026-12-27"
+ },
+ "0x081dd6e8": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IG corrected source (self-call func_081dd6e8 -> fn_081dd6e8 at 1 call site; implicit declaration, same class as 0x08359f4c): fw-opt re-adjudication holds the standing exactly at gcc13@-Os (C-semantic, 118 comparable, 0 failures, blocks 18/18, candidate .text 456 B) and at gcc15@-Os (118 comparable, 0 failures, 18/18, 456 B). No config keep (bytes equal at gcc15@-Os: no-change per the §4 rule); config stays gcc13@-Os.",
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dd6e8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "by": "Task IG",
+  "date": "2026-12-27"
+ },
+ "0x082197b8": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IG corrected source (undeclared callee thunk_FUN_08309de0 renamed to the declared ext_08309de0 at 3 call sites, plus an adjacent one-line prototype for the pre-existing unprototyped ext_08267e20() declaration, without which the file cannot compile under gcc15 at all). The correction is candidate-neutral: the corrected candidate's .text is byte-identical to the shipped candidate's under gcc13@-Os (116 B; the only object-level change is the undefined symbol's name). fw-opt cannot certify this record: the harness's entry finder refuses its Ghidra-style void entry; the fw-opt driver run directly link-refuses the shipped source (undefined symbol thunk_FUN_08309de0 is not an ext_<addr> binding) and formed-measures the corrected source FAIL (6 comparable, 1 failure 'case arg2=0x0: r0 differs', blocks 9/12, 116 B) identically under gcc13@-Os and gcc15@-Os - a formed-recipe property of this void-entry Ghidra candidate, not an effect of the correction (byte-identity above; RESULTS-IG S3 attribution). Standing restated unchanged on its Task FV std-chain proof (semantic PASS, 128-case extended PASS, blocks 12/12).",
+  "census_row": true,
+  "source": "src/app/0821/app_fn_082197b8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "by": "Task IG",
+  "date": "2026-12-27"
+ }
+}

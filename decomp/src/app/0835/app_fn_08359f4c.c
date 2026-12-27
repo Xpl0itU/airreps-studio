@@ -228,7 +228,7 @@ L08359fe6:
 L08359ff8:
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5 + 32)) = (uint8_t)r3;
 L08359ffc:
-    r0 = func_08359f4c(r0, r1, r2, r3);
+    r0 = fn_08359f4c(r0, r1, r2, r3);
     goto L08359fe2;
 L0835a002:
     r0 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 580));
@@ -817,7 +817,7 @@ L0835a3ae:
         *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 64)) = (uint32_t)r2;
     }
 L0835a3cc:
-    r0 = func_08359f4c(r0, r1, r2, r3);
+    r0 = fn_08359f4c(r0, r1, r2, r3);
     r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
     r3 &= ~0x00000010u;
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1)) = (uint8_t)r3;
@@ -1239,7 +1239,7 @@ L0835a68e:
     r0 = r4;
     r0 = ext_08359504(r0, r1, r2, r3);
 L0835a694:
-    r0 = func_08359f4c(r0, r1, r2, r3);
+    r0 = fn_08359f4c(r0, r1, r2, r3);
     r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r4 + 220));
     r5 = sh_lsl(r3, 0x0000001Fu);
     _res = r5;
@@ -1550,7 +1550,7 @@ L0835a84c:
     *(volatile uint32_t *)((uint8_t *)(uintptr_t)r6 + 4) = r1;
     if (fZ) goto L0835a8b6;
 L0835a864:
-    r0 = func_08359f4c(r0, r1, r2, r3);
+    r0 = fn_08359f4c(r0, r1, r2, r3);
     r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
     r3 &= ~0x00000010u;
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1)) = (uint8_t)r3;
