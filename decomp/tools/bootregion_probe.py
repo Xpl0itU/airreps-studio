@@ -370,7 +370,7 @@ def cfg_blocks(code: bytes, addr: int, start=None):
 
 def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
                  case_seed: int, callees=frozenset(), plan=None,
-                 hit=None, pokes=(), start=None):
+                 hit=None, pokes=(), start=None, stats=None):
     """One stubbed run at the real VMA. plan: {"by_key":
     {(target, occ): value}, "by_target": {target: value},
     "default": value|None}; None value = identity (r0 unchanged).
@@ -485,6 +485,31 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
             return True
         return False
 
+    def apply_contract(uc_, target, o):
+        # The stubbed-callee contract for one abstracted call:
+        # Task CN callee-write steering (directed writes through
+        # the argument registers, applied identically both sides;
+        # writes land BEFORE r0 steering so a write through arg0
+        # uses the caller's buffer pointer, not the steered return
+        # value), then r0 steering keyed (target, occurrence),
+        # then target, then the plan default; None = identity.
+        for areg, off, wsz, wval in plan.get("writes", {}).get(
+                (target, o), ()):
+            waddr = uc_.reg_read(
+                (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+                 UC_ARM_REG_R3)[areg]) + off
+            ensure(waddr)
+            uc_.mem_write(waddr, wval.to_bytes(wsz, "little"))
+        v = None
+        if (target, o) in plan.get("by_key", {}):
+            v = plan["by_key"][(target, o)]
+        elif target in plan.get("by_target", {}):
+            v = plan["by_target"][target]
+        else:
+            v = plan.get("default")
+        if v is not None:
+            uc_.reg_write(UC_ARM_REG_R0, v & 0xFFFFFFFF)
+
     def chook(uc_, address, size, _):
         target = address & ~1
         # Task HP: a declared callee whose address lies INSIDE this
@@ -512,30 +537,7 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
         occ[target] = o + 1
         if plan is not None and (target in callees or
                                  is_call_exit(lr, target)):
-            # Task CN callee-write steering: a stubbed callee that
-            # fills a caller buffer is abstracted as directed
-            # writes through its argument registers, applied
-            # identically both sides (original arg = stack buffer,
-            # candidate arg = frame buffer). Keyed (callee,
-            # occurrence) like r0 steering. Writes land BEFORE r0
-            # steering so a write through arg0 uses the caller's
-            # buffer pointer, not the steered return value.
-            for areg, off, wsz, wval in plan.get("writes", {}).get(
-                    (target, o), ()):
-                waddr = uc_.reg_read(
-                    (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
-                     UC_ARM_REG_R3)[areg]) + off
-                ensure(waddr)
-                uc_.mem_write(waddr, wval.to_bytes(wsz, "little"))
-            v = None
-            if (target, o) in plan.get("by_key", {}):
-                v = plan["by_key"][(target, o)]
-            elif target in plan.get("by_target", {}):
-                v = plan["by_target"][target]
-            else:
-                v = plan.get("default")
-            if v is not None:
-                uc_.reg_write(UC_ARM_REG_R0, v & 0xFFFFFFFF)
+            apply_contract(uc_, target, o)
         uc_.reg_write(UC_ARM_REG_PC, lr)
 
     if hit is None and not any(span_lo <= c < span_hi
@@ -560,12 +562,52 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
     sp0 = STUB_STACK + 0x8000
     uc.reg_write(UC_ARM_REG_SP, sp0)
     uc.reg_write(UC_ARM_REG_LR, STUB_SENTINEL | 1)
-    try:
-        uc.emu_start((addr if start is None else start) | 1,
-                     STUB_SENTINEL, count=60000)
-    except UcError as e:
-        if uc.reg_read(UC_ARM_REG_PC) != STUB_SENTINEL:
-            return None, f"fault: {e}"
+    # Task HS even-target call abstraction (opt-in per entry via
+    # CALL_ABSTRACT_EVEN): a register-indirect call whose target
+    # has bit0 clear can never execute on M-class hardware
+    # (INVSTATE) — in the emulator the transfer faults before any
+    # instruction at the target runs, so the arrival abstraction
+    # above never sees it and the whole case is lost. When the
+    # run stops at such a target with LR pointing back at a
+    # bl/blx to exactly that target (is_call_exit on this side's
+    # own bytes), the call is abstracted with the standard
+    # contract (apply_contract, keyed by the target VALUE, which
+    # is state-determined and so identical on both sides whenever
+    # their states agree) and execution resumes at LR. Soundness:
+    # the interception is a pure function of run state, applied
+    # by the same code to both sides; an even target has no
+    # defined execution semantics to approximate; the track's
+    # non-leaf standard already abstracts every out-of-span call
+    # with this same contract. Entries not in the set keep the
+    # fault behaviour exactly. Resumes are bounded (64/run).
+    entry_addr = addr if start is None else start
+    begin = entry_addr | 1
+    resumes = 0
+    while True:
+        try:
+            uc.emu_start(begin, STUB_SENTINEL, count=60000)
+            break
+        except UcError as e:
+            pc = uc.reg_read(UC_ARM_REG_PC)
+            if pc == STUB_SENTINEL:
+                break
+            lr = uc.reg_read(UC_ARM_REG_LR)
+            if not (entry_addr in CALL_ABSTRACT_EVEN and
+                    resumes < 64 and pc & 1 == 0 and
+                    not (REGION_BASE <= pc <
+                         REGION_BASE + REGION_SPAN) and
+                    is_call_exit(lr, pc)):
+                return None, f"fault: {e}"
+            o = occ.get(pc, 0)
+            occ[pc] = o + 1
+            if plan is not None:
+                apply_contract(uc, pc, o)
+            if stats is not None:
+                stats["even_call_abstracts"] = \
+                    stats.get("even_call_abstracts", 0) + 1
+            uc.reg_write(UC_ARM_REG_PC, lr)
+            begin = lr
+            resumes += 1
     if uc.reg_read(UC_ARM_REG_PC) != STUB_SENTINEL:
         return None, "did not return (instruction cap or wild branch)"
     regs_out = [uc.reg_read(r) for r in reg_ids]
@@ -690,6 +732,18 @@ def _obj_pokes(x=0x11223344, extra=()):
 # scratch pointer so the remainder write lands identically. If a
 # future build moves the candidate's slot, this entry's gate
 # fails loudly as a memory divergence, not silently.
+# Task HS: entries whose runs may abstract register-indirect
+# calls to even (architecturally non-executable, INVSTATE)
+# targets under the standard stub contract — see the resume
+# loop in _run_stubbed. 0x08006ba8's apply loop loads its
+# callback pointer from a sysram table the body itself refills
+# with halfword data mid-run (the strh fill at 0x08008072 over
+# 0x040093b0), so the pointer read back is a data word
+# (0x04000400) and the blx at 0x08007dc8 faults identically on
+# both sides; every block behind that call was unreachable in
+# the gate without the abstraction.
+CALL_ABSTRACT_EVEN = {0x08006BA8}
+
 ENTRY_POKES = {
     0x080068E0: [(STUB_STACK + 0x8000, 4, STUB_SCRATCH + 0x400),
                  (STUB_STACK + 0x8000 - 0x428, 4, STUB_SCRATCH + 0x400)],
@@ -1257,22 +1311,31 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     entry_pokes = ENTRY_POKES.get(
         entry_addr if entry_addr is not None else addr, ())
 
+    run_stats = {}
+
     def diff_run(plan, case_list, collect_hit):
         nonlocal compared, skipped, stack_diffs
         comp = skip = 0
-        pokes = tuple(plan.get("pokes", ()) if plan else ()) \
-            + tuple(entry_pokes)
+        # Task HS: entry pokes are the entry's baseline state and
+        # land FIRST; a directed case's pokes refine it. The old
+        # order (case pokes, then entry pokes) let 0x08006ba8's
+        # page-zeroing entry pokes wipe the segment table its
+        # directed shapes plant inside the zeroed sysram pages —
+        # part of the gap HR attributed to seed variance alone.
+        pokes = tuple(entry_pokes) + \
+            tuple(plan.get("pokes", ()) if plan else ())
         for regs, seed in case_list:
             o, oerr = _run_stubbed(orig, addr, region, regs, seed,
                                    callees, plan,
                                    hit if collect_hit else None,
-                                   pokes=pokes, start=entry_addr)
+                                   pokes=pokes, start=entry_addr,
+                                   stats=run_stats)
             if o is None:
                 skip += 1
                 continue
             c, cerr = _run_stubbed(cand, c_addr, region, regs, seed,
                                    callees, plan, pokes=pokes,
-                                   start=c_entry)
+                                   start=c_entry, stats=run_stats)
             if c is None:
                 return ("INCONCLUSIVE",
                         f"candidate {cerr} where original completed")
@@ -1319,7 +1382,14 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
             plan["pokes"] = entry.get("pokes", ())
             plan["label"] = entry["label"]
             regs = list(entry["regs"]) + [0] * (13 - len(entry["regs"]))
-            verdict, detail = diff_run(plan, [(regs, 12345)], True)
+            # Task HS: a directed case may carry its own case seed
+            # ("seed"); the seeded demand-page contents are a
+            # function of (seed, page), so shapes whose dispatch
+            # variance lives in seeded memory need the seed that
+            # won in exploration, not the fixed default. Entries
+            # without "seed" run at 12345 exactly as before.
+            verdict, detail = diff_run(
+                plan, [(regs, entry.get("seed", 12345))], True)
             if verdict:
                 return verdict, (f"under directed case "
                                  f"{entry['label']}: {detail}"), None
@@ -1397,6 +1467,8 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     cov = {"blocks_total": len(blocks), "blocks_covered": len(covered),
            "hit_addrs": sorted(hit),
            "cfg_complete": complete,
+           "even_call_abstracts":
+               run_stats.get("even_call_abstracts", 0),
            "uncovered": [f"{b:#x}" for b in sorted(set(blocks) - covered)],
            "steered_plans": contributing,
            "frame_caveat_delta": (next(iter(caveat_deltas))
@@ -1888,6 +1960,32 @@ DIRECTED_CASES[0x08006BA8] = [
     {'label': 'directed: hr session stream tst-arm v1', 'regs': [157, 142, 147, 108, 93, 208, 33, 76, 94, 69, 119, 10, 167], 'pokes': [(67133321, 1, 3), (67133322, 1, 48), (67133323, 1, 49), (67133324, 1, 50), (67137780, 1, 1), (67137781, 1, 4), (67137782, 1, 5), (67137783, 1, 0), (67137784, 1, 0), (67137785, 1, 0), (67137786, 1, 1), (67137787, 1, 4), (67137788, 1, 5), (67137789, 1, 16), (67137790, 1, 0), (67137791, 1, 0), (67137792, 1, 3), (67137793, 1, 0), (67137794, 1, 4), (67137795, 1, 0)]},
     {'label': 'directed: hr session stream tag3 v0', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'pokes': [(67133321, 1, 3), (67133322, 1, 48), (67133323, 1, 49), (67133324, 1, 50), (67137780, 1, 1), (67137781, 1, 4), (67137782, 1, 5), (67137783, 1, 0), (67137784, 1, 0), (67137785, 1, 0), (67137786, 1, 1), (67137787, 1, 4), (67137788, 1, 5), (67137789, 1, 0), (67137790, 1, 0), (67137791, 1, 0), (67137792, 1, 3), (67137793, 1, 0), (67137794, 1, 4), (67137795, 1, 0)]},
     {'label': 'directed: hr session stream tag3 v1', 'regs': [157, 142, 147, 108, 93, 208, 33, 76, 94, 69, 119, 10, 167], 'pokes': [(67133321, 1, 3), (67133322, 1, 48), (67133323, 1, 49), (67133324, 1, 50), (67137780, 1, 1), (67137781, 1, 4), (67137782, 1, 5), (67137783, 1, 0), (67137784, 1, 0), (67137785, 1, 0), (67137786, 1, 1), (67137787, 1, 4), (67137788, 1, 5), (67137789, 1, 0), (67137790, 1, 0), (67137791, 1, 0), (67137792, 1, 3), (67137793, 1, 0), (67137794, 1, 4), (67137795, 1, 0)]},
+]
+# Task HS: seeded variants of the HR shapes above. The
+# directed-case mechanism ran every entry at the fixed seed
+# 12345, but the dispatch variance lives in the seeded
+# demand-page contents, so the HR exploration union (275/401)
+# sat 116 blocks above the gate figure. Each entry below is
+# one (shape, seeded case) pair from the exploration case
+# list (_stub_cases[:8]) chosen by a greedy set cover over
+# the gate's uncovered set (boot-hs/seed_sweep.py +
+# chosen_pairs.json); the "seed" key is honoured by
+# semantic_check_nonleaf (default 12345, as before).
+DIRECTED_CASES[0x08006BA8] += [
+    {'label': 'directed: hs F100h sb case5 seed', 'regs': [1, 1047877311, 7, 37, 3969409148, 805309942, 805309567, 805312552, 805312580, 805314280, 805314224, 17, 3], 'seed': 457301935, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 2), (67196720, 4, 134299648), (67196724, 4, 4096), (67196728, 4, 134299648), (67146672, 4, 134236735)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1, 134234276: 0, 134237618: 0}}},
+    {'label': 'directed: hs A8 5dc6->0 len0/len1000 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 2), (67196704, 1, 0), (67196720, 4, 134299648), (67196724, 4, 0), (67196728, 4, 134299648), (67196732, 4, 134307840), (67196736, 4, 4096), (67196740, 4, 134307840)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1, 134241734: 0}}},
+    {'label': 'directed: hs A7 small +0 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 0), (67196720, 4, 32768), (67196724, 4, 4096), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs C1t case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67195236, 1, 1), (67195116, 4, 805314560), (805314748, 2, 512), (805314750, 2, 0), (67195112, 4, 805314816), (805314856, 4, 134283265)]},
+    {'label': 'directed: hs BIG mode2 tbl case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 143736832), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 2), (67196720, 4, 134299648), (67196724, 4, 8392704), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs E all-len0 N=1 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 0), (67196720, 4, 134299648), (67196724, 4, 0), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1, 134241734: 0}}},
+    {'label': 'directed: hs F100g 40a4->0 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 2), (67196720, 4, 134299648), (67196724, 4, 4096), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1, 134234276: 0}}},
+    {'label': 'directed: hs C0 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67195236, 1, 1), (67195116, 4, 805314560), (805314748, 2, 512), (805314750, 2, 0), (67195112, 4, 805314816), (805314856, 4, 0)]},
+    {'label': 'directed: hs A3 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 3), (67196704, 1, 0), (67196720, 4, 134316032), (67196724, 4, 4096), (67196728, 4, 134316032), (67196732, 4, 134299648), (67196736, 4, 4096), (67196740, 4, 134299648), (67196744, 4, 134307840), (67196748, 4, 4096), (67196752, 4, 134307840)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs A5 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 1), (67196720, 4, 134299648), (67196724, 4, 4096), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs A6 4a3e->0 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 1), (67196704, 1, 0), (67196720, 4, 134299648), (67196724, 4, 4096), (67196728, 4, 134299648)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1, 134236734: 0}}},
+    {'label': 'directed: hs A12 overlap case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 2), (67196704, 1, 0), (67196720, 4, 134299648), (67196724, 4, 32768), (67196728, 4, 134299648), (67196732, 4, 134307840), (67196736, 4, 4096), (67196740, 4, 134307840)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs A13 sort2 swap case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67196700, 4, 134299648), (67196708, 4, 134365184), (67196712, 4, 134299648), (67196716, 4, 3), (67196704, 1, 0), (67196720, 4, 134316032), (67196724, 4, 4096), (67196728, 4, 134299648), (67196732, 4, 134299648), (67196736, 4, 4096), (67196740, 4, 134307840), (67196744, 4, 134307840), (67196748, 4, 4096), (67196752, 4, 134316032)], 'plan': {'writes': {(134236828, 0): [(1, 0, 2, 256)], (134236352, 0): [(0, 0, 1, 0), (1, 0, 4, 134299648), (2, 0, 4, 1048576)], (134234372, 0): [(1, 0, 1, 17), (1, 1, 1, 0), (1, 2, 1, 10), (1, 3, 1, 0)], (134234372, 1): [(1, 1, 1, 1), (1, 2, 4, 4096), (1, 6, 4, 65536)]}, 'by_key': {(134236352, 0): 0, (134234372, 0): 0, (134234372, 1): 0, (134234372, 2): 0}, 'by_target': {134238184: 0, 134253384: 0, 134240644: 1}}},
+    {'label': 'directed: hs e12 byte446 case0 seed', 'regs': [98, 169, 41, 92, 121, 246, 173, 38, 68, 202, 97, 245, 215], 'seed': 524435064, 'pokes': [(67195974, 1, 1)], 'plan': {'by_target': {134264908: 0}}},
 ]
 
 # Task HO directed cases, round 4 (split pieces).
