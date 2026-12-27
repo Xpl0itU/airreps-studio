@@ -1,0 +1,1 @@
+/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/target/release/fw-opt: /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/src/json.rs /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/src/main.rs
