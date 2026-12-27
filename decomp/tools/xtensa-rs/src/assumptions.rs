@@ -152,6 +152,64 @@ impl FeSemantics {
     }
 }
 
+/// A8 candidate semantics for the vendor-space word in
+/// export[2]'s MAC kernel (Task IO hypothesis search): a
+/// 24-bit op0=0xF-row word with fields r=8, s=4, t=2 and
+/// byte2=0xFB as loaded (the unloaded segment carries
+/// byte2=0x00, word 0x00842F; the genuine load path patches
+/// the third byte to 0xFB — measured, RESULTS-IO). It sits
+/// inside the MAC kernel window between a mul.aa.lh and an
+/// s32i.n that stores a8. Each variant is an ASSUMPTION,
+/// implemented behind
+/// a default-off override independent of A1–A7: with no override
+/// set, the word keeps its verified-track `ill` decode. One
+/// implementation per candidate, as written; the pre-stated
+/// falsification gates and verdicts are in
+/// decomp/cwork/RESULTS-IO.md. Assumption-track only: never
+/// evidence, never a D-claim.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum A8Semantics {
+    /// A8a: a_r := a_s — the FE-row unary pattern with the s
+    /// operand (identity on a_s, destination a_r).
+    RegS,
+    /// A8b: a_r := a_t — identity on the t operand.
+    RegT,
+    /// A8c: a_r := a_s + a_t — binary register add.
+    RegAdd,
+    /// A8d: a_r := mem32[a_s + (a_t << 2)] — indexed word load.
+    IndexedLoad,
+    /// A8e: a_r := ACCLO — read the MAC accumulator's low word.
+    AccLo,
+    /// A8f: no operation — the word is a vendor-row marker /
+    /// trace hook with no architectural effect (the A5-identity
+    /// / A6 precedent in the same op0=0xF row).
+    Nop,
+}
+
+impl A8Semantics {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "a8a" => Some(Self::RegS),
+            "a8b" => Some(Self::RegT),
+            "a8c" => Some(Self::RegAdd),
+            "a8d" => Some(Self::IndexedLoad),
+            "a8e" => Some(Self::AccLo),
+            "a8f" => Some(Self::Nop),
+            _ => None,
+        }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::RegS => "a8a",
+            Self::RegT => "a8b",
+            Self::RegAdd => "a8c",
+            Self::IndexedLoad => "a8d",
+            Self::AccLo => "a8e",
+            Self::Nop => "a8f",
+        }
+    }
+}
+
 /// Apply an assumed density-extension semantics to a register value.
 /// Mirrors xtensaDensExtend in the TS module exactly.
 pub fn dens_extend(kind: DensExtension, v: u32) -> u32 {

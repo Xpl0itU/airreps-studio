@@ -24,6 +24,7 @@ mod drives;
 mod ik;
 mod im;
 mod r#in;
+mod io;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -532,6 +533,45 @@ fn run(args: &[String]) -> Result<(), String> {
                 "{}",
                 r#in::run_drive(&segment, fe, &probe, periods, silence, export_idx, &pattern)
             );
+            Ok(())
+        }
+        "io-item1" => {
+            // Task IO Item 1: the missing code at 0x046B6968 —
+            // built-image dumps and loader-cluster sweeps. Raw
+            // facts only.
+            println!("{}", io::run_item1(&segment));
+            Ok(())
+        }
+        "io-resume" => {
+            // Task IO Item 1 resume experiment: second library_load
+            // call on the genuine state. Raw facts only.
+            println!("{}", io::run_resume(&segment));
+            Ok(())
+        }
+        "io-drive" => {
+            // Task IO Item 2: export[2] on the genuine stream-open
+            // state under A5 identity or one A8 candidate override
+            // for the kernel word 0x00842F. Raw facts only; the
+            // gates are evaluated by dsp-emu/audio-loop/run-io.ts.
+            let a8_name = arg(args, "--a8")?;
+            let a8 = if a8_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A8Semantics::parse(&a8_name)
+                        .ok_or_else(|| format!("bad --a8 '{}'", a8_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            println!("{}", io::run_drive(&segment, a8, &probe, periods, silence));
             Ok(())
         }
         "ik-handlers" => {

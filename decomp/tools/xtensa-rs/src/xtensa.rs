@@ -429,6 +429,7 @@ pub fn cycle_cost(mnemonic: &str) -> u32 {
         "maddn.s" | "divn.s" => 3,
         "dens.r8" | "dens.r9" => 1,
         "mactie.ldinc" => 2,
+        "tiea8" => 2,
         "tiefe.nop" => 2,
         "tiehook.nop" => 3,
         _ => {
@@ -696,6 +697,15 @@ pub struct Core {
     pub fe_override: Option<crate::assumptions::FeSemantics>,
     /// Executions of the FE word under `fe_override`.
     pub fe_override_execs: u64,
+    /// ASSUMPTION TRACK only (A8, Task IO): candidate semantics
+    /// for the vendor-space word in export[2]'s MAC kernel —
+    /// 0xFB842F as loaded (0x00842F in the unloaded segment;
+    /// the genuine load path patches the third byte 0x00 ->
+    /// 0xFB, measured in RESULTS-IO). Default None: the word
+    /// keeps its `ill` decode.
+    pub a8_override: Option<crate::assumptions::A8Semantics>,
+    /// Executions of the word 0x00842F under `a8_override`.
+    pub a8_execs: u64,
     /// Store trace (Task IK experiment support): when Some, every
     /// successful core store appends (pc, addr, size, value).
     /// Capped; `store_log_truncated` records an overflow. None in
@@ -756,6 +766,8 @@ impl Core {
             assumptions,
             fe_override: None,
             fe_override_execs: 0,
+            a8_override: None,
+            a8_execs: 0,
             store_log: None,
             store_log_truncated: false,
             assumption_exec_counts: AssumptionExecCounts::default(),
@@ -1068,6 +1080,17 @@ impl Core {
             return Ok(ins);
         }
         if op0 == 0xf {
+            // ASSUMPTION TRACK only (A8, Task IO): the vendor-space
+            // word 0xFB842F as loaded in export[2]'s MAC kernel.
+            // With no override set the decode is unchanged (`ill`).
+            if self.a8_override.is_some() {
+                let b2 = self.memory.read(pc.wrapping_add(2), 1)?;
+                if (b2 << 16) | w16 == 0xfb84_2f {
+                    ins.mnemonic = "tiea8";
+                    ins.raw = 0xfb84_2f;
+                    return Ok(ins);
+                }
+            }
             // ASSUMPTION TRACK only (A5): FE82/FE86 vendor family.
             if self.assumptions.map_or(false, |a| a.fe_vendor)
                 && ins.r == 8
@@ -2273,6 +2296,44 @@ impl Core {
                 self.sr[sr::M0 + (r & 3) as usize] = v;
                 self.set_a(s, ptr);
                 self.assumption_exec_counts.mac_tie_ldinc += 1;
+                Ok(())
+            }
+            "tiea8" => {
+                // ASSUMPTION (A8, Task IO): candidate semantics for
+                // the vendor-space word 0x00842F in export[2]'s MAC
+                // kernel. Reachable only with an override set (the
+                // decode branch is gated on it); one implementation
+                // per candidate, as written in assumptions.rs.
+                let o = match self.a8_override {
+                    Some(o) => o,
+                    None => return Ok(()),
+                };
+                self.a8_execs += 1;
+                use crate::assumptions::A8Semantics::*;
+                match o {
+                    RegS => {
+                        let v = self.a(s);
+                        self.set_a(r, v);
+                    }
+                    RegT => {
+                        let v = self.a(t);
+                        self.set_a(r, v);
+                    }
+                    RegAdd => {
+                        let v = self.a(s).wrapping_add(self.a(t));
+                        self.set_a(r, v);
+                    }
+                    IndexedLoad => {
+                        let addr = self.a(s).wrapping_add(self.a(t) << 2);
+                        let v = self.load(addr, 4)?;
+                        self.set_a(r, v);
+                    }
+                    AccLo => {
+                        let v = self.sr[sr::ACCLO];
+                        self.set_a(r, v);
+                    }
+                    Nop => {}
+                }
                 Ok(())
             }
             "tiefe.nop" => {

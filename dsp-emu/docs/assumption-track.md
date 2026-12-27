@@ -389,6 +389,35 @@ a single fixed (zero-gain) mode state. Raw record:
 `dsp-emu/audio-loop/il-a7-gates.json`; report:
 `decomp/cwork/RESULTS-IL.md`.
 
+## A8 candidates (Task IO, 2026-12-27) — all convicted at the next word
+
+A8 is a separate default-off override family (crate:
+`A8Semantics`, decode keyed on the exact loaded word) for
+the vendor-space word inside export[2]'s MAC kernel at
+0x04694614 / 0x0469461F — **0xFB842F as loaded** (the
+unloaded segment carries 0x00842F; the genuine load path
+patches the third byte 0x00 → 0xFB, measured in RESULTS-IO;
+structurally op0=0xF, op2=0xF, op1=0xB — the FE family's
+sibling sub-op in the vendor row). Six candidates were
+graded before running (analogous: A8a a_r := a_s, A8e
+a_r := ACCLO, A8f no-op; speculative: A8b a_r := a_t, A8c
+a_r := a_s + a_t, A8d a_r := mem32[a_s + (a_t << 2)]) and
+run under the pre-stated IK/IL gates with a fault-site
+discrimination stated before the runs. **All six cover both
+word sites (2 executions/period) and are convicted at gate
+(i) by the same deciding measurement: 807 instructions,
+fault at 0x04694622** — the second vendor word 0x42FC24
+(op0=4, op2=4, op1=2; unassigned in the documented MAC16
+tables), which was outside the search's scope. Gates
+(ii)–(iv) are not evaluable for any candidate. No A8
+candidate is adopted; the word keeps its `ill` decode by
+default, and the A8 overrides stay default-off in the
+crate for any future chartered search. The call beyond
+(0x04694625 → vivid base + 0x149C8) is separately blocked
+by the Item 1 loader gap recorded in RESULTS-IO. Raw
+record: `dsp-emu/audio-loop/io-a8-gates.json`; report:
+`decomp/cwork/RESULTS-IO.md`.
+
 ## What this track is for
 
 Optimisation work that needs the DSP executing *past* a wall to
