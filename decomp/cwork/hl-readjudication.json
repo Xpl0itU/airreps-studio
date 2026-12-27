@@ -1,0 +1,10 @@
+{
+ "0x081ca76c": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 10,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 348
+ }
+}
