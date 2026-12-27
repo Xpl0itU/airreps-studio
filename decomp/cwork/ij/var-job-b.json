@@ -1,0 +1,45 @@
+{
+ "comment": "Task IJ variant batch B",
+ "records": [
+  {
+   "address": "0x082fcedc",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x082fcedc.c"
+  },
+  {
+   "address": "0x081d7460",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x081d7460.c"
+  },
+  {
+   "address": "0x0834b6d0",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x0834b6d0.c"
+  },
+  {
+   "address": "0x082a6ea4",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x082a6ea4.c"
+  },
+  {
+   "address": "0x082a2608",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x082a2608.c"
+  },
+  {
+   "address": "0x08267e78",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x08267e78.c"
+  },
+  {
+   "address": "0x0833e464",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x0833e464.c"
+  },
+  {
+   "address": "0x08270490",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij/variants/0x08270490.c"
+  }
+ ]
+}

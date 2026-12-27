@@ -1,0 +1,50 @@
+[
+ {
+  "address": "0x082197b8",
+  "src": "src/app/0821/app_fn_082197b8.c",
+  "size": 106,
+  "build": "gcc13@-Os",
+  "cls": "ghidra",
+  "symbol": "fn_082197b8"
+ },
+ {
+  "address": "0x08285538",
+  "src": "src/app/0828/app_fn_08285538.c",
+  "size": 44,
+  "build": "gcc13@-Os",
+  "cls": "ghidra",
+  "symbol": "fn_08285538"
+ },
+ {
+  "address": "0x082b2a48",
+  "src": "src/app/082b/app_fn_082b2a48.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "ghidra",
+  "symbol": "fn_082b2a48"
+ },
+ {
+  "address": "0x0825db34",
+  "src": "src/app/0825/app_fn_0825db34.c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "cls": "other",
+  "symbol": "fn_0825db34"
+ },
+ {
+  "address": "0x081e6378",
+  "src": "src/app/081e/app_fn_081e6378.c",
+  "size": 80,
+  "build": "gcc13@-Os",
+  "cls": "other",
+  "symbol": "fn_081e6378"
+ },
+ {
+  "address": "0x0825db68",
+  "src": "src/app/0825/app_fn_0825db68.c",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "cls": "other",
+  "symbol": "fn_0825db68"
+ }
+]

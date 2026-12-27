@@ -1,0 +1,80 @@
+{
+ "0x082197b8": {
+  "baseline": {
+   "address": "0x082197b8",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 6,
+   "failures": 1,
+   "fail_detail": "case arg2=0x0: r0 differs",
+   "blocks_total": 12,
+   "blocks_covered": 9,
+   "cand_text_bytes": 116,
+   "orig_bytes": 106,
+   "secs": 8.3,
+   "secs_adjudicate": 7.8
+  }
+ },
+ "0x08285538": {
+  "baseline": {
+   "address": "0x08285538",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 32,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 44,
+   "orig_bytes": 44,
+   "secs": 12.5,
+   "secs_adjudicate": 11.8
+  }
+ },
+ "0x082b2a48": {
+  "baseline": {
+   "address": "0x082b2a48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 45,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 52,
+   "orig_bytes": 42,
+   "secs": 14.2,
+   "secs_adjudicate": 14.1
+  }
+ },
+ "0x0825db34": {
+  "baseline": {
+   "error": "RuntimeError: undefined symbol __aeabi_f2iz is not an ext_<addr> binding or the record's own func_ self-call"
+  }
+ },
+ "0x081e6378": {
+  "baseline": {
+   "address": "0x081e6378",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 124,
+   "orig_bytes": 80,
+   "secs": 24.0,
+   "secs_adjudicate": 23.6
+  }
+ },
+ "0x0825db68": {
+  "baseline": {
+   "error": "RuntimeError: undefined symbol __aeabi_fmul is not an ext_<addr> binding or the record's own func_ self-call"
+  }
+ }
+}
