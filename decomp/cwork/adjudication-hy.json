@@ -1,0 +1,70 @@
+{
+ "0x081ca76c": {
+  "task": "HY",
+  "census_row": true,
+  "probe_source": "cwork/hy-gen/sim/fn_081ca76c__081ca76c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "comparable": 46,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "hw_chain": "pair-runner entry-offset original span: ft_formed.UNIT_LO_RECORDS declares 0x081ca76c -> 0x081ca5f6 (Task HY; Task HW declared 0x081ca6b4); the daemon pair job forwards lo to the original side only",
+    "hx_chain": "ft_formed.DIRECTED_REGS declares 11 directed entry-register cases for 0x081ca76c (Task HX derivations, RESULTS-HX \u00a71); appended to the ladder by both adjudicate entry points, counted like any other comparable case",
+    "hy_chain": "cross-row fold (Route A): gen_band descent floor for the candidate unit lowered to the sibling row 0x081ca518's pack-tail head 0x081ca5f6 (tools/hy_gen.py; Task HT fold gates A-F re-checked on the widened unit); the tail blocks render as internal blocks of this unit. No daemon change, no completion-model change",
+    "runner": "ae2run daemon (wired chain, GS/GV; HW's rebuilt + GV-admitted binary, unchanged for HY); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "ha_paths": {
+   "E:r4": "caller 0x081d70a4 @0x081d70f6: arg1",
+   "E:r5": "caller 0x081de548 @0x081de570: entry r5",
+   "E:r6": "caller 0x081d70a4 @0x081d70f6: callret 136095000",
+   "E:r7": "caller 0x081de548 @0x081de570: entry r7",
+   "E:r8": "caller 0x081d70a4 @0x081d70f6: entry r8",
+   "E:r9": "caller 0x081d70a4 @0x081d70f6: entry r9",
+   "E:r10": "caller 0x081d70a4 @0x081d70f6: entry r10",
+   "E:r11": "caller 0x081d70a4 @0x081d70f6: entry r11",
+   "E:r12": "caller 0x081d70a4 @0x081d70f6: call-clobbered",
+   "S:0": "caller 0x081de5c8 @0x081de6fe stores [sp+0x0]: vmov",
+   "S:36": "caller 0x0822c060 @0x0822c148 stores [sp+0x24]: callret 137385092",
+   "S:24": "caller 0x08306d98 @0x08307056 stores [sp+0x18]: rsb",
+   "S:16": "caller 0x08303c88 @0x08303ce4 stores [sp+0x10]: callret 136094824",
+   "S:8": "caller 0x08303c88 @0x08303ce4 stores [sp+0x8]: callret 136094824",
+   "S:4": "caller 0x08303c88 @0x08303ce4 stores [sp+0x4]: pool",
+   "S:32": "caller 0x08303c88 @0x08303ce4 stores [sp+0x20]: imm",
+   "S:40": "caller 0x08306d98 @0x08307056 stores [sp+0x28]: vmov",
+   "S:64": "caller 0x08306d98 @0x08307056 stores [sp+0x40]: imm",
+   "S:56": "caller 0x08306d98 @0x08307056 stores [sp+0x38]: callret 136094756",
+   "S:52": "caller 0x08306d98 @0x08307056 stores [sp+0x34]: imm",
+   "S:20": "caller 0x08306d98 @0x08307056 stores [sp+0x14]: subgt",
+   "S:28": "caller 0x08306d98 @0x083072ba stores [sp+0x1c]: callret 136096332",
+   "S:48": "caller 0x08306d98 @0x083072ba stores [sp+0x30]: imm",
+   "S:12": "caller 0x08306d98 @0x083072ba stores [sp+0xc]: call-clobbered",
+   "S:68": "caller 0x08306d98 @0x08307406 stores [sp+0x44]: callret 136096332",
+   "__analyse_secs__": 0.2
+  },
+  "size_correction": {
+   "census_span": 348,
+   "adjudicated_span": 464
+  },
+  "source": "src/app/081c/app_fn_081ca76c.c",
+  "ha_mechanism": "Task HY: the record is the soft-float double divide of the compiler FP cluster; its proof spans four tasks. Task HT folded its special-case helper 0x081ca8da (own census row) into the unit [0x081ca6b4, 0x081ca93c) \u2014 the helper's contract is not AAPCS (adjusted exponents returned in callee-saved r4/r5, exits through the caller's frame) \u2014 but the pair runner's entry-anchored original blob refused the fold at the chain level. Task HW built the entry-offset original span (ft_formed.UNIT_LO_RECORDS, floor 0x081ca6b4), clearing the artefact FAIL; the record stood coverage-partial (35 comparable, 10/13). Task HX closed two of the three uncovered arms with derived DIRECTED_REGS cases (43 comparable, 12/13); the last block, 0x081ca8c8 (the gradual-underflow arm), exits only by the branch at 0x081ca8d2 into the shared pack tail at 0x081ca5f6 \u2014 inside the sibling row 0x081ca518's span, below the unit floor \u2014 where the runner's out-of-span completion resumed at PC := LR with LR clobbered to 0, so the three underflow cases fault-skipped (trace-convicted, RESULTS-HX \u00a71). Task HY takes Route A, the cross-row fold: the candidate's descent floor and the original's span floor both drop to the tail head 0x081ca5f6 (tools/hy_gen.py; HT fold gates A-F re-checked, sp-delta fixed point over the widened unit), so both sides execute the tail's real blocks. The tail is compiler-shared code: both entries push {r4,r5,r6,lr} and the tail's pop {r4,r5,r6,pc} exits return through the live entry's stacked LR; the tail contains no call instruction and the declared-callees guard over the widened span is empty. The three HX underflow cases (hx-uf-min / hx-uf-edge / hx-uf-deep) become comparable and pass, and the division loop's own bhi pack arm (0x081ca894) takes the same internal path. The sibling row 0x081ca518's standing is untouched (Task GY rule: a unit proof converts only the row it adjudicates; the sibling stands on its own Task HT proof).",
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HY) \u2014 46 comparable, 0 failures, blocks 13/13 (full). Cross-row fold (Route A) of the sibling row 0x081ca518's pack tail: candidate descent floor and original span floor both at the tail head 0x081ca5f6; the three Task HX underflow cases (hx-uf-min / hx-uf-edge / hx-uf-deep) become comparable and pass, closing the last block 0x081ca8c8. Comparable rises 43 -> 46 over the Task HX standing; the sibling row's standing is untouched. Size correction: census span 348 -> adjudicated 464 (Task HT's unit span, the span of record since HT)."
+ }
+}
