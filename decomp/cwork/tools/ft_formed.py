@@ -190,6 +190,14 @@ RAM_RANGES = [(lo, lo + sz) for lo, sz in ae2.RAM_WINDOWS]
 # unchanged.
 S_FRAME_SHIFT = {}
 
+# Task HM item 3: the (addr, size) of the record
+# currently being adjudicated, declared by both
+# adjudicate entry points (ft_formed.adjudicate and
+# gi_formed.adjudicate_sized); _joint_case reads it
+# to find the span's callees for the undrawn-getter
+# completion. None outside an adjudication.
+CURRENT_FN = None
+
 
 def _cand_sp_shift(addr, pokes):
     d = S_FRAME_SHIFT.get(addr)
@@ -2917,6 +2925,40 @@ def _joint_case(struct, assignments, regs0, img, gi=False,
     pokes = dict(pokes)
     seeds = extra_pokes.pop("__rseed__", None)
     pokes.update(extra_pokes)
+    if gi and CURRENT_FN is not None:
+        # Task HM item 3 (undrawn getters): a joint case
+        # whose path calls a global getter WITHOUT
+        # drawing its return leaves the two sides
+        # executing different semantics — the original
+        # runs the getter body (reading the case's
+        # seeded RAM byte), the candidate's call is
+        # abstracted to a default. Complete the model
+        # from the body: pin the getter's global in the
+        # case (the case's own poked value when it has
+        # one, else 0) and model the return as exactly
+        # what the getter reads there, for both sides.
+        drawn_r = {key[1] for key in assignments
+                   if key[0] == "r"}
+        caddr, csize = CURRENT_FN
+        corig = img[caddr - FLASH: caddr - FLASH + csize]
+        for tgt in _callees_for(corig, caddr):
+            if tgt in drawn_r or tgt in call_model:
+                continue
+            gm = _getter_model(tgt, img)
+            if gm is None or gm[0] != "global":
+                continue
+            _, gaddr, gw = gm
+            pv = None
+            for pa, pb in pokes.items():
+                if pa <= gaddr < pa + len(pb):
+                    pv = int.from_bytes(
+                        pb[gaddr - pa: gaddr - pa + gw],
+                        "little")
+                    break
+            if pv is None:
+                pokes[gaddr] = (0).to_bytes(gw, "little")
+                pv = 0
+            call_model[tgt] = [pv]
     if seeds:
         img2 = bytearray(image)
         for (a, w), v in seeds.items():
@@ -2983,6 +3025,8 @@ def adjudicate(addr_s, prior, img, md):
     sc = prior.get("size_correction")
     if sc:
         size = sc.get("adjudicated_span") or size
+    global CURRENT_FN
+    CURRENT_FN = (addr, size)
     orig = img[addr - FLASH: addr - FLASH + size]
     src = DECOMP / prior["probe_source"]
     cname, opt = prior["probe_semantic_build"].split("@")
