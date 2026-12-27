@@ -2439,6 +2439,8 @@ export const ES: Dictionary = {
     "“Detección de conversación” muestra lo mismo en Studio y en el iPhone",
   "fw.benefit.appleTvVolume": "Debería permitir controlar el volumen desde el Apple TV",
   "fw.benefit.recordsAtOnce": "Notas de Voz y Mensajes deberían grabar desde el primer segundo",
+  "fw.benefit.appleTvFollows": "El Apple TV puede controlar el volumen",
+  "fw.benefit.recordsWell": "Notas de Voz y Mensajes graban desde el primer segundo",
   "fw.benefit.musicPlaysOn":
     "Tu música debería seguir sonando cuando otro dispositivo emite un sonido corto",
   "fw.benefit.playTakesOver":

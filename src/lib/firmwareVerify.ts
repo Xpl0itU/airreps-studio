@@ -344,8 +344,9 @@ export async function verifyInstalledFirmware(
     } else if (matchedEntry.tester) {
       status = "tester-build";
       const newer = replacementFor(matchedEntry)?.version ?? "";
+      // The build that took its place can be the recommended one. That is no way back.
       line = say(
-        `flash.installed.tester${newer ? "Newer" : ""}${latest ? "Back" : ""}`,
+        `flash.installed.tester${newer ? "Newer" : ""}${latest && latest !== newer ? "Back" : ""}`,
         { version, newer, latest },
       );
     } else if (matchedEntry.id === latestRecommended?.id) {

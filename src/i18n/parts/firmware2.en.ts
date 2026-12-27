@@ -75,6 +75,8 @@ export const FIRMWARE2_EN = {
   "fw.benefit.conversationInStep": "Conversation Awareness shows the same in Studio and on the iPhone",
   "fw.benefit.appleTvVolume": "Should let an Apple TV control the volume",
   "fw.benefit.recordsAtOnce": "Voice Memos and Messages should record from the first second",
+  "fw.benefit.appleTvFollows": "An Apple TV can control the volume",
+  "fw.benefit.recordsWell": "Voice Memos and Messages record from the first second",
   "fw.benefit.musicPlaysOn": "Should keep your music playing when another device makes a short sound",
   "fw.benefit.playTakesOver":
     "Pressing play should get you the sound at once, also while another device plays",

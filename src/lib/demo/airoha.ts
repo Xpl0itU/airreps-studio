@@ -280,7 +280,7 @@ export class DemoTransport implements ByteTransport {
             : profile === "705.59"
               ? "V310.1.705.59"
               : profile === "705.59-ultra"
-                ? "V310.1.705.59.ULTRA"
+                ? "V310.1.705.59.ULTRA.v1.8.0"
                 : profile === "705.59-t8"
                   ? "V310.1.705.59.ULTRA.v1.8T8"
                   : profile === "705.59-t10"
@@ -306,7 +306,7 @@ export class DemoTransport implements ByteTransport {
       "865.10-ultra": "s865-865.10-ultra",
       "865.10-arcade": "s865-865.10-arcade",
       "705.59": "s705-705.59-official",
-      "705.59-ultra": "s705-705.59-ultra",
+      "705.59-ultra": "s705-705.59-ultra-v180",
       "705.59-t8": "s705-705.59-ultra-v180t8-tester",
       "705.59-t10": "s705-705.59-ultra-v180t10-tester",
     };

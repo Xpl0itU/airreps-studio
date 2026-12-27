@@ -354,7 +354,8 @@ function Verdict({
               ? t("identity.check.tooLongFix")
             : needsUltra
               ? t("identity.check.enableAppleModeNeedsUltra", {
-                  firmware: project === "S705" ? "ULTRA v1.7.0" : "ULTRA",
+                  // v1.7.0 can do it too; this is the one the Firmware page recommends.
+                  firmware: project === "S705" ? "ULTRA v1.8.0" : "ULTRA",
                 })
               : needsPartner
                 ? t("identity.check.enableAppleModeNeedsPartner")

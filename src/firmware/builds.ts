@@ -157,8 +157,8 @@ function isLower(a: number[], b: number[]): boolean {
 }
 
 /**
- * The test build these earbuds run, where our pick is no newer than it: `null` for one that is no
- * longer in the list. `undefined`: they run none, or there is something newer by now.
+ * The test build these earbuds run, while it is in the list or our pick is no newer than it: `null`
+ * for one Studio doesn't know. `undefined`: they run none, or there is something newer by now.
  */
 function testRunning(
   pick: CommunityFirmwareEntry,
@@ -173,9 +173,9 @@ function testRunning(
   if (verifiedId && !test) return undefined;
   const runs = releaseOf(test?.version ?? reported);
   const picked = releaseOf(pick.version);
-  if (runs?.test && picked) return isLower(picked.number, runs.number) ? (test ?? null) : undefined;
-  // Without a release number, a test build counts until another one has taken its place.
-  return test && compatible.includes(test) ? test : undefined;
+  // A test build that is still in the list has something our pick lacks, also when that one is out.
+  if (test && compatible.includes(test)) return test;
+  return runs?.test && picked && isLower(picked.number, runs.number) ? (test ?? null) : undefined;
 }
 
 /**

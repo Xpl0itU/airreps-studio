@@ -452,6 +452,8 @@ export type FirmwareBenefit =
   | "conversationInStep"
   | "appleTvVolume"
   | "recordsAtOnce"
+  | "appleTvFollows"
+  | "recordsWell"
   | "musicPlaysOn"
   | "playTakesOver"
   | "nodCorrection"
@@ -487,8 +489,8 @@ export interface CommunityFirmwareEntry {
    */
   tester?: { fromVersions: readonly string[] };
   /**
-   * The id of the test build that replaced this one. It is no longer listed, but earbuds that run
-   * it are still recognised and told about the newer one.
+   * The id of the build that replaced this test build: a newer test, or the finished version. It is
+   * no longer listed, but earbuds that run it are still recognised and told about the newer one.
    */
   supersededBy?: string;
   /**
@@ -873,40 +875,14 @@ const V170_CHIMES: CommunityFirmwareEntry["chimePreviews"] = [
 
 export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
-    id: "s705-705.59-ultra",
+    id: "s705-705.59-ultra-v180",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.7.0 (iCloud Connect + Popup + Quieter Chimes)",
+    version: "V310.1.705.59.ULTRA.v1.8.0 (iCloud Connect + Recording + Apple TV Volume)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
-    sha256: S705_ULTRA_V170_BUILD.headerSha256,
-    activePartitions: {
-      cm4: {
-        addr: 0x001ca000,
-        length: 0x00195000,
-        sha256: S705_ULTRA_V170_BUILD.cm4Sha256,
-      },
-      rofs: {
-        addr: 0x0046f000,
-        length: 0x00032000,
-        sha256: S705_ULTRA_V170_BUILD.rofsSha256,
-      },
-    },
-    bundledUrl: `./firmware/${S705_ULTRA_V170_BUILD.file}?v=${S705_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: V170_CHIMES,
-    benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
-  },
-  {
-    id: "s705-705.59-ultra-v180",
-    modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.8.0 (ULTRA v1.8.0 · finished, not yet confirmed)",
-    chip: "AB1571AM_Earbuds",
-    channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["310.1.705.59"] },
-    // The code of Test 5, which two owners run (#76, #80, #84). It stays here until one of them has
-    // installed this very file, called with it and gone back to v1.7.0 once.
-    advisories: ["testerBuildOne"],
+    // The code of Test 5. Two owners installed this very file, 2026-12-27 (#88, #80): calls and dictation work,
+    // both earbuds show it, and the way back to v1.7.0 and forward again was tried once.
     sha256: S705_ULTRA_V180_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -922,7 +898,31 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_BUILD.file}?v=${S705_ULTRA_V180_BUILD.headerSha256.slice(0, 8)}`,
     chimePreviews: V170_CHIMES,
-    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+    benefits: ["icloud", "recordsWell", "appleTvFollows", "chimesRingOut"],
+  },
+  {
+    id: "s705-705.59-ultra",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.7.0 (Previous release · Rollback)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    advisories: ["previousRelease"],
+    sha256: S705_ULTRA_V170_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V170_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V170_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V170_BUILD.file}?v=${S705_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["previousUltra", "icloud", "popup", "chimesRingOut"],
   },
   {
     id: "s705-705.59-ultra-v180t5-tester",
@@ -1175,7 +1175,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra-v150",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.5.0 (Previous release · Rollback)",
+    version: "V310.1.705.59.ULTRA.v1.5.0 (Older release · Rollback)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     advisories: ["previousRelease"],
@@ -1208,7 +1208,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { chime: "volumeMax", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
       { chime: "volumeMin", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
-    benefits: ["previousUltra", "icloud", "popup"],
+    benefits: ["icloud", "popup"],
   },
   {
     id: "s705-705.59-official",

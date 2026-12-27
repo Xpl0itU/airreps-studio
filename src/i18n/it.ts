@@ -2437,6 +2437,8 @@ export const IT: Dictionary = {
     "Lo stato di “Rilevamento conversazione” è lo stesso in Studio e sull’iPhone",
   "fw.benefit.appleTvVolume": "Un’Apple TV dovrebbe poter regolare il volume",
   "fw.benefit.recordsAtOnce": "Memo Vocali e Messaggi dovrebbero registrare dal primo secondo",
+  "fw.benefit.appleTvFollows": "Un’Apple TV può regolare il volume",
+  "fw.benefit.recordsWell": "Memo Vocali e Messaggi registrano dal primo secondo",
   "fw.benefit.musicPlaysOn":
     "La tua musica dovrebbe continuare quando un altro dispositivo emette un suono breve",
   "fw.benefit.playTakesOver":

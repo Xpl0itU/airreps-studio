@@ -342,7 +342,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
       const html = await off(version);
       expect(has(html, "identity.check.enableAppleModeBtn"), version).toBe(false);
       expect(html).toContain(
-        fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.7.0" }),
+        fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.8.0" }),
       );
     }
     // A switch that was never stored is repaired the same way.

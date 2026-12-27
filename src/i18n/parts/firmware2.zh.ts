@@ -65,6 +65,8 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.benefit.conversationInStep": "Studio 与 iPhone 上的对话感知状态保持一致",
   "fw.benefit.appleTvVolume": "应该可以用 Apple TV 调节音量",
   "fw.benefit.recordsAtOnce": "语音备忘录和信息应该能从第一秒开始录音",
+  "fw.benefit.appleTvFollows": "可以用 Apple TV 调节音量",
+  "fw.benefit.recordsWell": "语音备忘录和信息从第一秒开始录音",
   "fw.benefit.musicPlaysOn": "其他设备响起短提示音时，应该不会再打断你的音乐",
   "fw.benefit.playTakesOver": "即使其他设备正在播放，按下播放后也应该马上有声音",
   "fw.benefit.nodCorrection": "iPhone 识别不出你的点头时，应该可以在 Studio 中校正",

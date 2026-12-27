@@ -1118,7 +1118,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
   it("identifies latest recommended firmware on S865 and S705 with matching partner", async () => {
     for (const [profile, expectedId] of [
       ["865.10-ultra", "s865-865.10-ultra"],
-      ["705.59-ultra", "s705-705.59-ultra"],
+      ["705.59-ultra", "s705-705.59-ultra-v180"],
     ] as const) {
       const transport = new DemoTransport(profile);
       const race = new RaceClient(transport);
@@ -1210,6 +1210,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     await test1Race.close();
 
     // The S705 test builds are recognized as well.
+    const { replacementFor, COMMUNITY_FIRMWARES } = await import("./models");
     for (const [id, version] of [
       ["s705-705.59-ultra-v17t1-tester", "V310.1.705.59.ULTRA.v1.7T1"],
       ["s705-705.59-ultra-v180t1-tester", "V310.1.705.59.ULTRA.v1.8T1"],
@@ -1228,9 +1229,12 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       s705.setActiveFirmwareEntry(1, id);
       const s705Race = new RaceClient(s705);
       const s705Res = await verifyInstalledFirmware(s705Race, { firmwareVersion: version });
-      expect(s705Res.status, id).toBe("tester-build");
+      expect(s705Res.status, id).toBe(id === "s705-705.59-ultra-v180" ? "latest" : "tester-build");
       expect(s705Res.matchedEntry?.id).toBe(id);
-      expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra");
+      expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra-v180");
+      // The build that took its place is the recommended one, so there is no older one to go back to.
+      const replaced = replacementFor(COMMUNITY_FIRMWARES.find((f) => f.id === id));
+      if (replaced) expect(s705Res.text.key, id).toBe("flash.installed.testerNewer");
       expect(s705Res.partnerMatchesAgent, id).toBe(true);
       await s705Race.close();
     }
@@ -1269,7 +1273,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
   it("identifies stock official firmware on S865 and S705", async () => {
     for (const [profile, expectedId, recommendedId] of [
       ["865.10", "s865-865.10-official", "s865-865.10-ultra"],
-      ["705.59", "s705-705.59-official", "s705-705.59-ultra"],
+      ["705.59", "s705-705.59-official", "s705-705.59-ultra-v180"],
     ] as const) {
       const transport = new DemoTransport(profile);
       const race = new RaceClient(transport);

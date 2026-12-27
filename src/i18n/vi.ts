@@ -2365,6 +2365,8 @@ export const VI: Dictionary = {
   "fw.benefit.appleTvVolume": "Dự kiến Apple TV sẽ chỉnh được âm lượng",
   "fw.benefit.recordsAtOnce":
     "Dự kiến ứng dụng Ghi âm và Tin nhắn sẽ thu được âm thanh ngay từ giây đầu tiên",
+  "fw.benefit.appleTvFollows": "Apple TV chỉnh được âm lượng",
+  "fw.benefit.recordsWell": "Ứng dụng Ghi âm và Tin nhắn thu được âm thanh ngay từ giây đầu tiên",
   "fw.benefit.musicPlaysOn":
     "Dự kiến nhạc sẽ không bị ngắt khi thiết bị khác phát một âm thanh ngắn",
   "fw.benefit.playTakesOver":

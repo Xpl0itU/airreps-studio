@@ -221,17 +221,19 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180": {
     notes:
-      "Test build, but the last one: this is the finished ULTRA v1.8.0. Its code is that of Test 5, bit for bit, which two owners run. When one of them has installed this very file, it takes the place of v1.7.0. New since v1.7.0: recording works on the iPhone, and an Apple TV can control the volume. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+      "ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): everything in v1.7.0, plus recording and dictation on the iPhone, and an Apple TV can control the volume. Three owners run this code, and two of them installed this very file. Sounds and noise cancelling are the same as in v1.7.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. If recording or dictation doesn't work afterwards, forget the earbuds on the iPhone and pair them again. v1.7.0 stays in the catalog if you want to go back.",
     features: [
       "Voice Memos, Notes and Messages on the iPhone record from the first second",
+      "Dictation with the iPhone's keyboard works",
       "The volume of an Apple TV follows its remote and your swipes, and stays",
-      "Everything in ULTRA v1.7.0",
+      "Everything in ULTRA v1.7.0: iCloud Connect, popup, quieter chimes, volume ticks",
     ],
     releaseNotes: [
       {
-        title: "New since v1.7.0, and seen on real earbuds",
+        title: "New since v1.7.0, and confirmed on real earbuds",
         items: [
           "Recording on the iPhone: Messages, Voice Memos and Notes record from the first second, in call quality. With v1.7.0, Voice Memos recorded nothing and Messages only started after 5 seconds.",
+          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared.",
           "Recording on a Mac: Voice Memos and Notes can record. For the one owner who tried it, that only worked every time after forgetting the earbuds on the Mac and pairing them again. Messages on a Mac still doesn't record.",
           "Apple TV: the volume follows the remote and your swipes, and it stays. With v1.7.0 an Apple TV always played at full volume. If you put one earbud in the case, the other one plays on, just as loud.",
           "Conversation Awareness: if you change it on the iPhone, Studio shows it.",
@@ -247,8 +249,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "Good to know",
         items: [
+          "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
-          "If recording still fails after the update, forget the earbuds on that device and pair them again.",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
       },
@@ -261,17 +263,12 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         ],
       },
       {
-        title: "Please check",
+        title: "Install",
         items: [
-          "Both earbuds show ULTRA.v1.8.0 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
-          "Make one call: do both sides hear each other?",
-          "Go back to v1.7.0 once, look at both earbuds, then install v1.8.0 again. Tell us if both ways worked, and send your log.",
-        ],
-      },
-      {
-        title: "Stop and go back if",
-        items: [
-          "an earbud restarts or doesn't start, anything plays louder than before, a call loses the microphone, or a device no longer connects.",
+          "Installs on both earbuds in one go and checks each of them before it restarts them into V310.1.705.59.ULTRA.v1.8.0.",
+          "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
+          "You can go back to v1.7.0 from this catalog at any time; the same reset applies. One owner did that, and then installed v1.8.0 again.",
+          "Only for the Pro 2 V5.3 TB (S705). Studio blocks it on the Pro 3 V7 TB (S865).",
         ],
       },
     ],
