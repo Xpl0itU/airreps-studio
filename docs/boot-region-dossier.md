@@ -1249,3 +1249,41 @@ remain asm-bytes.** Gates after integration:
 bootregion tests 3/3. Full records:
 `decomp/cwork/results-bootregion-hp.json`, write-up
 `decomp/cwork/RESULTS-HP.md`.
+
+### 9.8 C promotion, tranche 7 — the parser shapes and the division arms (Task HR, 2026-12-27)
+
+The two analytic-input constructions HP recorded are
+adjudicated. **1 row promotes**: 0x080068E0, on an
+assembled proof — the gate agrees on 212 cases with
+0 divergences at 65/72 blocks; a supplementary
+zero-remainder-pointer run covers the r5 == 0 tail
+(66/72 effectively); and every remaining block is
+disposed: the single-limb path's first-digit correction
+chain and second-digit subtract-2 arm are proven
+unreachable by the normalisation coupling (v_low != 0
+forces clz < 16, which zeroes the first estimate and
+bounds the second product below the divisor), and the
+udf arm faults by construction. The one reachable arm
+HP's search missed, the two-limb subtract-2 0x8006AFA,
+is covered by an analytic Knuth-D construction now in
+DIRECTED_CASES (quotient verified against bignum
+division). The parser 0x08006BA8 stays asm: its winning
+exploration shapes are encoded (ENTRY_POKES zero state +
+88 directed cases over 44 shapes) and the full gate run
+agrees on 188 cases, 0 divergences, coverage 159/401
+(HP baseline 91/401). The orig-only exploration union
+reached 275/401; the gap is seed variance the
+directed-case mechanism cannot express. The remainder is
+re-classed: the session magic-byte chain (its gating
+bytes are overwritten from the header buffer mid-run),
+the apply-phase misc arms, and the apply body tail
+behind multi-iteration carried state — the body memsets
+the sysram callback struct at 0x040093B0 before calling
+through it, so planted pointers are overwritten mid-run.
+
+**Running total: 9 C-byte + 107 C-semantic of 154; 38
+remain asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; emulator
+bootregion tests 3/3. Full records:
+`decomp/cwork/results-bootregion-hr.json`, write-up
+`decomp/cwork/RESULTS-HR.md`.

@@ -12817,23 +12817,31 @@
    "address": 134244576,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HP",
+    "by": "Task HR",
     "date": "2026-12-27",
-    "form": "asm",
-    "reason": "Task HP: stays asm \u2014 agreement-proven, coverage-incomplete. The standalone FAIL was a stack-argument entry-model artefact: the routine reads its fifth argument (the remainder pointer) from [entry_sp]; the harness stack pattern word there differs from the compiled candidate's _frame pattern word, so the remainder write landed at different addresses (r0 agreed on all 104 seeded cases). bootregion_probe.py gained ENTRY_POKES (both slots seeded with one scratch pointer on every run of the entry; the candidate slot, entry_sp - 0x428, is derived from the recorded gcc13 -Os prologue and the gate fails loudly if a future build moves it). Under that model the identity family agrees 104/104 and a directed operand cross (100 pairs in DIRECTED_CASES[0x080068E0]) agrees. Block coverage 63/72: randomized hit-search campaigns over the original (25,000+ biased cases; near-multiple dividends, edge divisors) found pairs for the first-correction arms (0x800693c, 0x8006968, 0x8006aee, 0x8006af6, 0x8006b88, 0x8006b94, 0x8006b9c) and one second correction (0x8006b26) \u2014 all landed in DIRECTED_CASES and re-verified differentially. The 9 uncovered blocks: the stage-A correction chain 0x8006a68/0x8006a72/0x8006a78 with its digit-1 exit 0x8006b8c (entered only when the first digit estimate of the r2-normalisation variant overshoots \u2014 no case family reached it), the stage-B and stage-C subtract-2 arms 0x8006aa0/0x8006afa, an alternate-entry tail at 0x8006b62 (mov r6, r5; mov r0, r5; b 0x8006980 \u2014 not reachable from the 0x080068e0 entry), and the udf #0xff trap arm 0x8006988 (uncoverable by construction: any reaching case faults on the original and is skipped). Open route: an analytic Knuth-D rare-case construction for the second corrections, or a caller model for the alternate entry.",
-    "results": "decomp/cwork/RESULTS-HP.md",
+    "form": "C-semantic",
+    "proof": "semantic agreement, assembled proof (the Task HO 0x08006424 pattern): the strict gate (bootregion_probe.semantic_check_nonleaf, ENTRY_POKES remainder-pointer model) agrees on 212 compared cases (104 seeded + 108 directed), 0 divergences, block coverage 65/72; a supplementary run with the remainder-pointer slots zeroed (3 cases, 0 divergences) covers the r5 == 0 tail 0x8006b62 \u2014 66/72 effectively. The 6 remaining blocks are disposed, not merely unreached: 0x8006988 is the udf #0xff division-by-zero trap (faults on the original; the gate skips faulting cases by construction); 0x8006a68/72/78 and their digit-1 exit 0x8006b8c are the single-limb path's first-digit correction chain, unreachable because the correction needs qhat*v_low > T while v_low != 0 forces clz(divisor) < 16, which bounds the first numerator below v_top so qhat = 0 and the product is 0 (and qhat >= 1 forces clz >= 16, hence v_low = 0); 0x8006aa0 is the same path's second-digit subtract-2 arm, unreachable because it needs qhat2*v_low > T2 + v >= 2^31 while the same coupling bounds the product by 2^31 - 2^15 < v (worst case clz = 15, where v_low is in {0, 2^15} and qhat2 <= 2^16 - 1). The two-limb path's subtract-2 arm 0x8006afa, the one reachable arm HP's 25,000-case search missed, is covered by an analytic Knuth-D construction added to DIRECTED_CASES (dividend 0xFFFE0000:0, divisor 0x1:0x1FFFE \u2014 normalised V_hi = 0x8000FFFF, first estimate 0xFFFE, product 0xFFFC0002 > T + V_hi with no carry; quotient 0xFFFC0009 verified against bignum division), and 0x8006b90 by the divisor-just-above-dividend clz0 directed case. The shipped source was re-probed from decomp/src/boot/boot_080068e0.c and reproduces the gate figures exactly.",
+    "results": "decomp/cwork/RESULTS-HR.md",
+    "source": "src/boot/boot_080068e0.c",
     "prior": {
-     "by": "Task HO",
+     "by": "Task HP",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: Not adjudicable in this tranche: the generator's descent from this entry reaches 0x08006c90, undecodable data inside the out-of-scope parser extent 0x08006ba8; the entry's body is entangled with that extent. Deferred to the parser tranche.",
-     "results": "decomp/cwork/results-bootregion-ho.json",
+     "reason": "Task HP: stays asm \u2014 agreement-proven, coverage-incomplete. The standalone FAIL was a stack-argument entry-model artefact: the routine reads its fifth argument (the remainder pointer) from [entry_sp]; the harness stack pattern word there differs from the compiled candidate's _frame pattern word, so the remainder write landed at different addresses (r0 agreed on all 104 seeded cases). bootregion_probe.py gained ENTRY_POKES (both slots seeded with one scratch pointer on every run of the entry; the candidate slot, entry_sp - 0x428, is derived from the recorded gcc13 -Os prologue and the gate fails loudly if a future build moves it). Under that model the identity family agrees 104/104 and a directed operand cross (100 pairs in DIRECTED_CASES[0x080068E0]) agrees. Block coverage 63/72: randomized hit-search campaigns over the original (25,000+ biased cases; near-multiple dividends, edge divisors) found pairs for the first-correction arms (0x800693c, 0x8006968, 0x8006aee, 0x8006af6, 0x8006b88, 0x8006b94, 0x8006b9c) and one second correction (0x8006b26) \u2014 all landed in DIRECTED_CASES and re-verified differentially. The 9 uncovered blocks: the stage-A correction chain 0x8006a68/0x8006a72/0x8006a78 with its digit-1 exit 0x8006b8c (entered only when the first digit estimate of the r2-normalisation variant overshoots \u2014 no case family reached it), the stage-B and stage-C subtract-2 arms 0x8006aa0/0x8006afa, an alternate-entry tail at 0x8006b62 (mov r6, r5; mov r0, r5; b 0x8006980 \u2014 not reachable from the 0x080068e0 entry), and the udf #0xff trap arm 0x8006988 (uncoverable by construction: any reaching case faults on the original and is skipped). Open route: an analytic Knuth-D rare-case construction for the second corrections, or a caller model for the alternate entry.",
+     "results": "decomp/cwork/RESULTS-HP.md",
      "prior": {
-      "by": "Task BY",
-      "date": "2026-12-14",
+      "by": "Task HO",
+      "date": "2026-12-27",
       "form": "asm",
-      "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
-      "results": "decomp/cwork/results-bootregion-by.json"
+      "reason": "Task HO: Not adjudicable in this tranche: the generator's descent from this entry reaches 0x08006c90, undecodable data inside the out-of-scope parser extent 0x08006ba8; the entry's body is entangled with that extent. Deferred to the parser tranche.",
+      "results": "decomp/cwork/results-bootregion-ho.json",
+      "prior": {
+       "by": "Task BY",
+       "date": "2026-12-14",
+       "form": "asm",
+       "reason": "no return/tail-exit reachable in the extent (interior slice of a larger routine, or a data-bearing extent); not an independently callable unit",
+       "results": "decomp/cwork/results-bootregion-by.json"
+      }
      }
     }
    },
@@ -12849,24 +12857,31 @@
    "name": "boot_080068e0",
    "pointer_refs": 0,
    "size": 712,
-   "tier": "asm-bytes",
+   "tier": "C-semantic",
    "uncertain_bytes": []
   },
   "0x08006ba8": {
    "address": 134245288,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HP",
+    "by": "Task HR",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HP: stays asm; CN's baseline corrected and the remainder classed per cluster. With the sysram state pages zeroed by entry pokes (0x04015000/0x04016000 pages + the one-time-init flag byte at 0x0401664C), all 104 seeded cases complete and agree (unpoked, only 20 of 104 complete \u2014 the rest hang in state-dependent polls); block coverage 91/401, plus the 0x08006eba peripheral-config block under b84c->0 steering (92/401) and isolated blocks under an a40c output-byte sweep. The remaining ~309 blocks sit behind the routine's service-dispatch loop-carried state: the registry walk at 0x08007362-0x080073a0 scans 0x30-byte {key, subkey, fnptr} entries and calls through the planted pointer (blx r6 at 0x08007390), with a mailbox poll at 0x0800737e the seeded state never satisfies; the handler clusters ([0x800761c, 35], [0x8007830, 63], [0x8007bcc, 11], [0x8007cbc, 10], [0x8007d72, 15], [0x8007eac, 21], [0x800801e, 113]) are reachable only over multiple dispatch iterations with session state carried in the sysram structs, and the decompressor arms behind the a40c callee's output state. Those input shapes are formable in principle (plant registry entries with real in-extent handler addresses via pokes, then steer successive dispatch rounds) but need a per-entry derivation of the registry layout and session-state evolution that exceeds this tranche; CN's named abs_writes steering (absolute-address callee fill, 4 blocks in CN's accounting) is likewise still unbuilt. Recorded as the parser's open route in RESULTS-HP item 2.",
-    "results": "decomp/cwork/RESULTS-HP.md",
+    "reason": "Task HR: stays asm; gate baseline raised and the remainder re-classed. The HR campaign's winning orig-only shapes are encoded in bootregion_probe.py (ENTRY_POKES sysram zero state + 88 DIRECTED_CASES entries over 44 shapes) and the full gate run agrees on 188 compared cases (104 seeded + 84 directed; 4 directed cases skipped on original non-completion), 0 divergences, block coverage 159/401 (HP baseline 91/401). The orig-only exploration union over the same shapes at 8 seeded cases each reached 275/401; the 116-block gap is seed variance the directed-case mechanism cannot express (one fixed seed per entry; per-shape coverage was identical across register variants). Remainder classes: the session name/stream cluster's magic-byte chain (0x8007136-0x8007152 and beyond, gated by header-buffer bytes the match path overwrites from the seeded stack pattern, not by direct pokes) and 0x80070f4; the apply-phase misc arms; and the apply body tail (the [0x800801e, 113] cluster and neighbours, ~85 blocks) behind multi-iteration carried state \u2014 the apply body memsets the sysram callback struct at 0x040093b0 mid-run (from 0x08008072), so the planted function pointer is overwritten with a data pointer before the blx at 0x08007dc8 and both sides fault identically; reaching the deep body needs segment-table contents driving successive phases. Named arms solved in exploration but seed-bound in the gate: the registry spin 0x0800737e (DUMM/YEND record planted at index 0), 0x08006e12 ([0x04015446] != 0 behind a b84c->0 steer), 0x08006eba (b84c->0 steer), the count-overflow arm 0x08007b66/68/6c (mode-2 table, record length 0x801000, span 0x900000, no 5dc6 steering), and validation-loop completion 0x08007de8 (all-zero record lengths with 5dc6->0). The TLV stream campaign (camp2 shapes) adds no coverage beyond the union. Full accounting in RESULTS-HR item 1.",
+    "results": "decomp/cwork/RESULTS-HR.md",
     "prior": {
-     "by": "Task CN",
-     "date": "2026-12-14",
+     "by": "Task HP",
+     "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task CN: generator now renders it (VFP + TBB); candidate agrees differentially (26 seeded cases, 91/401 blocks; 326/401 with a 42-case directed family, all agreeing). Remaining 75 blocks: parser/decompressor loop-carried state (61), parser-adjacent (7), absolute-address callee fill (4, needs abs_writes steering), flash-content-determined (2), dead by construction (1). Not promoted: full coverage not reached.",
-     "results": "decomp/cwork/results-bootregion-cn.json"
+     "reason": "Task HP: stays asm; CN's baseline corrected and the remainder classed per cluster. With the sysram state pages zeroed by entry pokes (0x04015000/0x04016000 pages + the one-time-init flag byte at 0x0401664C), all 104 seeded cases complete and agree (unpoked, only 20 of 104 complete \u2014 the rest hang in state-dependent polls); block coverage 91/401, plus the 0x08006eba peripheral-config block under b84c->0 steering (92/401) and isolated blocks under an a40c output-byte sweep. The remaining ~309 blocks sit behind the routine's service-dispatch loop-carried state: the registry walk at 0x08007362-0x080073a0 scans 0x30-byte {key, subkey, fnptr} entries and calls through the planted pointer (blx r6 at 0x08007390), with a mailbox poll at 0x0800737e the seeded state never satisfies; the handler clusters ([0x800761c, 35], [0x8007830, 63], [0x8007bcc, 11], [0x8007cbc, 10], [0x8007d72, 15], [0x8007eac, 21], [0x800801e, 113]) are reachable only over multiple dispatch iterations with session state carried in the sysram structs, and the decompressor arms behind the a40c callee's output state. Those input shapes are formable in principle (plant registry entries with real in-extent handler addresses via pokes, then steer successive dispatch rounds) but need a per-entry derivation of the registry layout and session-state evolution that exceeds this tranche; CN's named abs_writes steering (absolute-address callee fill, 4 blocks in CN's accounting) is likewise still unbuilt. Recorded as the parser's open route in RESULTS-HP item 2.",
+     "results": "decomp/cwork/RESULTS-HP.md",
+     "prior": {
+      "by": "Task CN",
+      "date": "2026-12-14",
+      "form": "asm",
+      "reason": "Task CN: generator now renders it (VFP + TBB); candidate agrees differentially (26 seeded cases, 91/401 blocks; 326/401 with a 42-case directed family, all agreeing). Remaining 75 blocks: parser/decompressor loop-carried state (61), parser-adjacent (7), absolute-address callee fill (4, needs abs_writes steering), flash-content-determined (2), dead by construction (1). Not promoted: full coverage not reached.",
+      "results": "decomp/cwork/results-bootregion-cn.json"
+     }
     }
    },
    "called_by_sites": 0,
