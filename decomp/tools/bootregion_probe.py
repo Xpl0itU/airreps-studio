@@ -2503,6 +2503,44 @@ DIRECTED_CASES[0x08005658] = [
 ]
 
 
+# Task HV directed cases: 0x08005564. A descriptor lookup
+# (0x08003230) returns a record {word base, halfword count,
+# byte flag at +6} in scratch; the arms are selected by the
+# record fields and the stubbed readers' returns. The scan
+# loop at 0x800562a walks a stack buffer the stubbed
+# 0x08004104 would fill — callee-write steering plants 0xFF
+# bytes through its arg1 for the all-FF arm.
+_55_obj = [(0x30000100, 4, 0x1000), (0x30000104, 2, 3),
+           (0x30000106, 1, 0)]
+DIRECTED_CASES[0x08005564] = [
+    {"label": "directed HV: lookup hit, count>0, flag 0, apply ok",
+     "regs": [0x30000400, 0x30000500, 8],
+     "pokes": _55_obj,
+     "plan": {"by_key": {(0x08004A9C, 0): 0, (0x08008B00, 0): 1,
+                         (0x08003230, 0): 0x30000100,
+                         (0x08004A00, 0): 0, (0x080053BC, 0): 0}}},
+    {"label": "directed HV: count 0, flag 1 (scan via pattern byte)",
+     "regs": [0x30000400, 0x30000500, 8],
+     "pokes": [(0x30000100, 4, 0x1000), (0x30000104, 2, 0),
+               (0x30000106, 1, 1)],
+     "plan": {"by_key": {(0x08004A9C, 0): 0, (0x08008B00, 0): 1,
+                         (0x08003230, 0): 0x30000100,
+                         (0x08004A00, 0): 0}}},
+    {"label": "directed HV: lookup miss (ret 0x12)",
+     "regs": [0x30000400, 0x30000500, 8],
+     "plan": {"by_key": {(0x08004A9C, 0): 0, (0x08008B00, 0): 1,
+                         (0x08003230, 0): 0}}},
+    {"label": "directed HV: flag 0, apply fails, fill all-FF scan",
+     "regs": [0x30000400, 0x30000500, 4],
+     "pokes": _55_obj,
+     "plan": {"by_key": {(0x08004A9C, 0): 0, (0x08008B00, 0): 1,
+                         (0x08003230, 0): 0x30000100,
+                         (0x08004A00, 0): 0, (0x080053BC, 0): 3},
+              "writes": {(0x08004104, 0): [(1, i, 1, 0xFF)
+                                           for i in range(4)]}}},
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
