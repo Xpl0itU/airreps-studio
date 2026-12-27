@@ -74,12 +74,13 @@ describe("the step-by-step help", () => {
     expect(walk(closed)).toEqual([
       "guide.winPair > serial",
       "guide.winRepair > serial",
+      "guide.winOthers > serial",
       "guide.stepCloseApps > serial",
       "end",
     ]);
     restartSteps();
     noteListed("webserial", true);
-    expect(card(closed)).toMatchObject({ kind: "step", step: "guide.pickEntry", number: 1, of: 4 });
+    expect(card(closed)).toMatchObject({ kind: "step", step: "guide.pickEntry", number: 1, of: 5 });
   });
 
   it("remembers what was done when the next failure is another one", () => {
@@ -307,6 +308,9 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteListed("webserial", false);
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
     noteTried("guide.winRepair");
+    // On Windows one other device can empty the list (#104).
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.winOthers");
     expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
   });
 });

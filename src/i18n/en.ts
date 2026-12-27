@@ -225,6 +225,8 @@ export const EN = {
     "Open Windows Settings → Bluetooth & devices and pair or connect the earbuds there. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.winRepair":
     "Choose “Remove device” in the Windows Bluetooth settings and pair the earbuds again. Then close the browser and open it again. This also helps when the list says “No compatible devices found”.",
+  "guide.winOthers":
+    "In the Windows Bluetooth settings, also remove other devices you no longer use, such as old headphones, controllers or phones. One old device can keep the browser from listing all the others. Then close the browser and open it again.",
   "guide.linuxPickerSummary":
     "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings.",
   "guide.linuxPair":

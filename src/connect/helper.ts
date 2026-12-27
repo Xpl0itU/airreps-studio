@@ -37,6 +37,7 @@ const PICKING: readonly MessageKey[] = ["guide.pickEntry", "guide.bleStepName", 
 const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.winPair": "serial",
   "guide.winRepair": "serial",
+  "guide.winOthers": "serial",
   "guide.linuxPair": "serial",
   "guide.linuxRepair": "serial",
   "guide.androidPair": "serial",
@@ -76,6 +77,7 @@ const NEEDS_LIST: readonly MessageKey[] = [
   "guide.pickEntry",
   "guide.tryOtherEntry",
   "guide.winRepair",
+  "guide.winOthers",
   "guide.linuxRepair",
   "guide.androidRepair",
 ];

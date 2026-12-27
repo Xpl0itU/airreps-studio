@@ -85,6 +85,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
 
   "connect2.tPair": "在蓝牙设置中连接耳机",
   "connect2.tRepair": "忽略耳机后重新配对",
+  "connect2.tOldDevices": "移除不再使用的设备",
   "connect2.tPick": "选对条目",
   "connect2.tApps": "关闭手机上厂商的 App",
   "connect2.tBusy": "关闭其他可能占用耳机的程序",

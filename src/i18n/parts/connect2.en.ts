@@ -102,6 +102,7 @@ export const CONNECT2_EN = {
   // What each step is called
   "connect2.tPair": "Connect them in the Bluetooth settings",
   "connect2.tRepair": "Forget them and pair again",
+  "connect2.tOldDevices": "Remove devices you no longer use",
   "connect2.tPick": "Pick the right entry",
   "connect2.tApps": "Close the maker’s app on your phone",
   "connect2.tBusy": "Close what else may be using them",

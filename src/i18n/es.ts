@@ -193,6 +193,8 @@ export const ES: Dictionary = {
     "Abre Configuración de Windows → Bluetooth y dispositivos, y empareja o conecta ahí los auriculares. Saca los dos auriculares del estuche y espera hasta que aparezcan como “Conectado”.",
   "guide.winRepair":
     "Elige “Quitar dispositivo” en los ajustes de Bluetooth de Windows y vuelve a emparejar los auriculares. Luego cierra el navegador y ábrelo de nuevo. Esto también ayuda cuando la lista dice que no encontró dispositivos compatibles.",
+  "guide.winOthers":
+    "En los ajustes de Bluetooth de Windows, quita también otros dispositivos que ya no uses, como auriculares viejos, mandos o teléfonos. Un solo dispositivo viejo puede impedir que el navegador muestre todos los demás. Luego cierra el navegador y ábrelo de nuevo.",
   "guide.linuxPickerSummary":
     "Esta lista solo muestra auriculares que están emparejados y conectados en los ajustes de Bluetooth de esta computadora.",
   "guide.linuxPair":
@@ -2936,6 +2938,7 @@ export const ES: Dictionary = {
     "Lo más fiable es usar Chrome o Edge en una computadora, o Chrome en un teléfono Android. Envía el enlace a ese dispositivo.",
   "connect2.tPair": "Conéctalos en los ajustes de Bluetooth",
   "connect2.tRepair": "Olvídalos y vuelve a emparejarlos",
+  "connect2.tOldDevices": "Quita los dispositivos que ya no usas",
   "connect2.tPick": "Elige la entrada correcta",
   "connect2.tApps": "Cierra la app del fabricante en tu teléfono",
   "connect2.tBusy": "Cierra todo lo demás que pueda estar usándolos",

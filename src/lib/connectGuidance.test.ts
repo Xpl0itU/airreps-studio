@@ -375,6 +375,7 @@ describe("connectGuidance on Windows and Linux", () => {
       "guide.winPair",
       "guide.pickEntry",
       "guide.winRepair",
+      "guide.winOthers",
       "guide.stepCloseApps",
     ]);
     // Bluetooth LE never connected a single pair off the Mac in the reports.
@@ -450,7 +451,7 @@ describe("connectGuidance on Windows and Linux", () => {
     const g = guide({ os: "windows", serialTbOnly: true });
     expect(g.tone).toBe("hint");
     expect(g.summary).toBe("guide.tbListSummary");
-    expect(g.steps).toEqual(["guide.winPair", "guide.tbListEmpty", "guide.winRepair", "guide.unknownChip"]);
+    expect(g.steps).toEqual(["guide.winPair", "guide.tbListEmpty", "guide.winRepair", "guide.winOthers", "guide.unknownChip"]);
     expect(g.actions[0]).toBe("serial");
   });
 

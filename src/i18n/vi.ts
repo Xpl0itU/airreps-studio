@@ -190,6 +190,8 @@ export const VI: Dictionary = {
     "Mở Cài đặt của Windows → Bluetooth & thiết bị rồi ghép đôi hoặc kết nối tai nghe ở đó. Lấy cả hai tai nghe ra khỏi hộp sạc và chờ đến khi tai nghe hiện là “Đã kết nối”.",
   "guide.winRepair":
     "Chọn “Xóa thiết bị” trong cài đặt Bluetooth của Windows rồi ghép đôi lại tai nghe. Sau đó đóng trình duyệt và mở lại. Cách này cũng có ích khi danh sách báo “Không tìm thấy thiết bị tương thích nào”.",
+  "guide.winOthers":
+    "Trong cài đặt Bluetooth của Windows, hãy xóa cả những thiết bị khác bạn không dùng nữa, như tai nghe cũ, tay cầm chơi game hoặc điện thoại. Chỉ một thiết bị cũ cũng có thể khiến trình duyệt không hiện được các thiết bị còn lại. Sau đó đóng trình duyệt và mở lại.",
   "guide.linuxPickerSummary":
     "Danh sách này chỉ hiện những tai nghe đã ghép đôi và kết nối trong cài đặt Bluetooth của máy tính này.",
   "guide.linuxPair":
@@ -2854,6 +2856,7 @@ export const VI: Dictionary = {
     "Cách ổn định nhất là dùng Chrome hoặc Edge trên máy tính, hoặc Chrome trên điện thoại Android. Hãy gửi liên kết sang thiết bị đó.",
   "connect2.tPair": "Kết nối tai nghe trong cài đặt Bluetooth",
   "connect2.tRepair": "Xóa tai nghe khỏi Bluetooth rồi ghép đôi lại",
+  "connect2.tOldDevices": "Xóa các thiết bị không dùng nữa",
   "connect2.tPick": "Chọn đúng mục",
   "connect2.tApps": "Đóng ứng dụng của nhà sản xuất trên điện thoại",
   "connect2.tBusy": "Đóng mọi thứ khác có thể đang dùng tai nghe",

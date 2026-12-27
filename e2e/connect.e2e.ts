@@ -193,7 +193,7 @@ describe("the step-by-step help", () => {
     const first = heading(page, "Connect them in the Bluetooth settings");
     await first.waitFor();
     expect(await first.evaluate((el) => el === document.activeElement)).toBe(true);
-    expect(await page.getByText("Step 1 of 3").isVisible()).toBe(true);
+    expect(await page.getByText("Step 1 of 4").isVisible()).toBe(true);
 
     // The next failure goes on where this one left off, and does not ask again.
     await press(page, "Done, connect again");
@@ -206,6 +206,9 @@ describe("the step-by-step help", () => {
     await page.getByRole("button", { name: "I already did that" }).dblclick();
     await heading(page, "Forget them and pair again").waitFor();
     await page.waitForTimeout(450);
+    await skipStep(page);
+    // One old device can empty the whole list there (#104).
+    await heading(page, "Remove devices you no longer use").waitFor();
     await skipStep(page);
     await skipStep(page);
     await heading(page, "Those were all the steps for this device").waitFor();

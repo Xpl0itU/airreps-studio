@@ -192,6 +192,8 @@ export const IT: Dictionary = {
     "In Windows apri “Impostazioni” → “Bluetooth e dispositivi” e abbina o connetti lì gli auricolari. Togli entrambi gli auricolari dalla custodia e aspetta che compaia “Connesso”.",
   "guide.winRepair":
     "Scegli “Rimuovi dispositivo” nelle impostazioni Bluetooth di Windows e abbina di nuovo gli auricolari. Poi chiudi il browser e riaprilo. Aiuta anche quando l’elenco dice “Nessun dispositivo compatibile trovato”.",
+  "guide.winOthers":
+    "Nelle impostazioni Bluetooth di Windows rimuovi anche gli altri dispositivi che non usi più, come vecchie cuffie, controller o telefoni. Un solo vecchio dispositivo può impedire al browser di mostrare tutti gli altri. Poi chiudi il browser e riaprilo.",
   "guide.linuxPickerSummary":
     "Questo elenco mostra solo gli auricolari abbinati e connessi nelle impostazioni Bluetooth di questo computer.",
   "guide.linuxPair":
@@ -2936,6 +2938,7 @@ export const IT: Dictionary = {
     "Per andare sul sicuro, usa Chrome o Edge su un computer, oppure Chrome su un telefono Android. Invia lì il link.",
   "connect2.tPair": "Connettili nelle impostazioni Bluetooth",
   "connect2.tRepair": "Rimuovili e abbinali di nuovo",
+  "connect2.tOldDevices": "Rimuovi i dispositivi che non usi più",
   "connect2.tPick": "Scegli la riga giusta",
   "connect2.tApps": "Chiudi l’app del produttore sul telefono",
   "connect2.tBusy": "Chiudi le altre app che potrebbero usarli",

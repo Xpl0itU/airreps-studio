@@ -207,6 +207,15 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       lastTryWas(f, ["picker-dismissed", "ble-connect", "ble-no-service"], "webbluetooth"),
   },
   {
+    id: "not-in-list-windows",
+    title: "reports2.known.notInList.title",
+    body: "reports2.known.notInList.body",
+    steps: ["reports2.known.pairFirst", "guide.winOthers", "reports2.known.otherChip"],
+    goTo: TO_CONNECT,
+    issue: 104,
+    matches: (f) => cannotConnect(f) && f.os === "windows" && lastTryWas(f, ["picker-dismissed"], "webserial"),
+  },
+  {
     id: "not-in-list",
     title: "reports2.known.notInList.title",
     body: "reports2.known.notInList.body",

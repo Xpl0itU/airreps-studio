@@ -595,13 +595,20 @@ function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   };
 }
 
-/** Windows, Linux, ChromeOS and Android over Web Serial (Bluetooth Classic). */
+/**
+ * Windows, Linux, ChromeOS and Android over Web Serial (Bluetooth Classic).
+ *
+ * `guide.winOthers`: Chromium on Windows reads the stored services of every Bluetooth device Windows
+ * remembers, and lists none of them when that fails for one (`DiscoverServices` in its
+ * bluetooth_task_manager_win.cc, read 2026-12-27, #104). Not yet confirmed on a real PC.
+ */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
   const android = i.os === "android";
   const { pair, repair } = pairingSteps(i.os);
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
   const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
+  const others: MessageKey[] = win ? ["guide.winOthers"] : [];
   // No Bluetooth LE here: outside the Mac it has not connected a single pair in the reports.
   const actions: ConnectAction[] = ["serial"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
@@ -614,7 +621,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           tone: "hint",
           title: "guide.pickerTitle",
           summary: "guide.tbListSummary",
-          steps: [pair, "guide.tbListEmpty", repair, "guide.unknownChip"],
+          steps: [pair, "guide.tbListEmpty", repair, ...others, "guide.unknownChip"],
         };
       }
       return {
@@ -630,6 +637,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
           pair,
           "guide.pickEntry",
           repair,
+          ...others,
           closeApps,
           ...(android ? (["guide.androidOtherChip"] as MessageKey[]) : []),
         ],
