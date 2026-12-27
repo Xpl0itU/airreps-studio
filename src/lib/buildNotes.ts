@@ -191,6 +191,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "Right earbud: the upright correction alone was enough. One small nod or shake counts, also with the head turned to the side.",
           "Left earbud: with the upright correction alone, nods still failed and shakes worked. An angle of -35 solved that.",
           "Both earbuds in, upright correction on and -35 on the left: nods and shakes count at once.",
+          "That is while standing or sitting. While walking, 8 to 9 of 10 count. While running, nods rarely do. The iPhone decides what is a nod, and it gets every step too.",
           "Another pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
         ],
       },
