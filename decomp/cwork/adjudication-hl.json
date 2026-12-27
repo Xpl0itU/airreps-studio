@@ -1,0 +1,80 @@
+{
+ "0x081ca76c": {
+  "task": "HL",
+  "band": "divergence",
+  "census_row": true,
+  "prior_reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 the HE callees fix cleared the record's original failing case (the GX suspect, the render's hand-modelled flag state, is EXONERATED for that case: the standalone render returns the original's exact value and the case passes fully with callees declared). A second case (arg3=0x0, pointer-drawn buffer operands) still diverges inside the soft-float helper's final packing: the original's last writer is orr r0, r0, ip, lsr #2 producing the finite 0xff4bf712, the candidate's is orr r0, r0, ip, lsr #3 producing NaN 0xfffff000, on identical seeded buffer inputs. Deciding evidence: a standalone differential of the helper routine alone over the drawn operand pair, isolating whether the render's helper arithmetic or an unmodelled FPSCR/flag input decides the packing path. Traces: he-trace-0x081ca76c.json (both cases).",
+  "verdict": "STAY asm: coverage-partial (Task HL) -- the GX second case is CONVICTED (a) candidate defect: the gen_band render's adc block models the original's NON-flag-setting adc r4, r4, #0xfd (at 0x081ca7ca) as flag-setting and clobbers its modelled fC with the adc carry-out (0); the original's bhs at 0x081ca7d2 reads C=1 from the preceding cmp/cmpeq pair and SKIPS the divisor shift, the candidate takes the shift (divisor shifted twice; loop-head working sets realign one shift apart). Standalone helper differential (hl-exp1-trace.json): entry operands identical (r0=0x30003800, r1=0x30003c00, r2=0x30004000, r3=0 used as scalars), exits orig r0=0xff4bf712 vs cand r0=0xfffff000, split pinpointed at the adc (original APSR 0x20000000 before and after). Corrected candidate (cwork/hl-gen/fn_081ca76c__081ca76c.c: the adc block preserves fN/fZ/fC/fV, value semantics unchanged) re-adjudicated on the daemon: FAIL -> coverage-partial, 35 comparable, 0 failures, 10/12 blocks. Not promoted (2 blocks uncovered). Follow-up (not HL): the generator-level flag-model fix and a sweep of renders carrying non-S arithmetic between a compare and a consuming branch.",
+  "hl_class": "a-candidate-defect-genband-flag-model",
+  "corrected_source": "cwork/hl-gen/fn_081ca76c__081ca76c.c",
+  "hl_readjudication": {
+   "verdict": "coverage-partial",
+   "comparable": 35,
+   "blocks_covered": 10,
+   "blocks_total": 12,
+   "fail_detail": null,
+   "size": 348
+  }
+ },
+ "0x08223954": {
+  "task": "HL",
+  "band": "divergence",
+  "census_row": true,
+  "prior_reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original returns 2, the candidate 1 (movs r0,#2 vs #1), decided entirely by the jointly drawn stack-argument slot whose production HB verified as an image fact. Whether the drawn value is jointly realisable depends on the caller's executed state, which the single-function model does not carry. Deciding evidence (beyond a trace): the caller-executed value at the produced slot in an in-image caller run (linked multi-function execution). Trace: he-trace-0x08223954.json.",
+  "verdict": "STAY asm: divergence CONVICTED (c) compare-environment (Task HL) -- the candidate never receives the joint ('S',...) stack-argument draws. Direct pair run of HB's failing case (hl-exp2e.json): the original reads (word@+4=0x0, word@+8=0xffffffff) and returns 2; the candidate reads 0 at both slots (its relativised frame is never seeded with the draws) and returns 1. Caller-side realisability narrowed by static slice of all four call sites: word@+4 is the constant 1 at caller 0x082239a0 (str r5,[sp,#4] with r5=1) and at caller 0x08223f6c (strd r6,r6,[sp,#4] with r6=1; word@+8 also 1), so the drawn combo is impossible at those sites; at 0x08223b58 (strd r3,r1,[sp,#4], r1=1) and 0x08224794 (strd r7,r3,[sp,#4], r3=1) word@+8 is the constant 1 and word@+4 is a caller register (r5 resp. r7), so the combo is realisable there iff that register's low byte is 0. Executed caller harvest attempted (caller adjudications plus base/scalar entry sweeps over the real caller code): 0 call-site hits -- the callers are barely reachable under the chain's case models (the 0x0824f324-class TBB dispatcher covers 3/27 blocks). Remaining deciding evidence: the chain fix for S-draw delivery into candidate frames, then re-adjudication; and a caller execution reaching 0x08223bba / 0x0822483c settling the two register low bytes.",
+  "hl_class": "c-s-draw-frame-delivery"
+ },
+ "0x0824cec0": {
+  "task": "HL",
+  "band": "divergence",
+  "census_row": true,
+  "prior_reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original writes a zero byte to scratch+0x8003 on a path gated by the drawn stack slot ([sp-0x12] = 0x3); the candidate takes the other arm and writes nothing. Production verified by HB; joint realisability of the drawn value is the open question. Deciding evidence: the caller-executed value at the produced slot in an in-image caller run. Trace: he-trace-0x0824cec0.json.",
+  "verdict": "STAY asm: divergence CONVICTED (c) input-model artefact (Task HL) -- the drawn gated byte (stackarg-0x12 = 0x3) is decoupled from its producer. The target's callee 0x08252500 (12 B) writes that byte as the low byte of the target's arg1 and the sibling byte at -0x11 as byte 2 of arg1 (standalone sweep over 7 arg1 values, exact on every one; hl-exp2-linked.json). In the failing case arg1 = 0x30003c00, and a linked original run (real callee bytes) in the failing case's own constructed environment reads both bytes as 0 at the gate. Daemon re-adjudication with the two draws replaced by the produced bytes PASSES (hl-exp2-evidence.json). The record still fails the unmodified adjudication because the joint solver draws the byte independently of arg1. Fix named: couple callee-store ('S') draws to the producing register's drawn value in the solver. Not promoted.",
+  "hl_class": "c-callee-coupled-draw",
+  "hl_evidence_run": [
+   {
+    "assignments": {
+     "('S', -18, 1)": 0,
+     "('S', -17, 1)": 0
+    },
+    "status": "pass",
+    "detail": ""
+   }
+  ]
+ },
+ "0x0824f230": {
+  "task": "HL",
+  "band": "divergence",
+  "census_row": true,
+  "prior_reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 HB joint case: the original returns r4 = 0x30000100, the candidate r1 = 0x30003c00 \u2014 two scratch pointers selected under the jointly drawn stack values. Production verified by HB; which selection the caller's real state drives is undecidable single-function. Deciding evidence: the caller-executed values at the produced slots in an in-image caller run. Trace: he-trace-0x0824f230.json.",
+  "verdict": "STAY asm: divergence CONVICTED (c) compare-environment, two layers (Task HL) -- (i) the modelled return ret0x81fdb00=0x20 is unrealisable in the case's environment: 0x81fdb00 is a veneer to 0x08221b84, a 6-byte global byte getter (ldr r3,[pc,#4]; ldrb r0,[r3,#0x1c]; bx lr) that ignores its input; a linked original run (real callee 0x08255704 plus real veneer body) in the failing case's own constructed environment produces the drawn slot words exactly (w@-0x20=1, w@-0x1c=0x56, from the real callee) and the getter return 0, not 0x20 (hl-exp2-linked.json). (ii) With all three draws replaced by the executed values the daemon pair still diverges (r0 differs): traced in hl-exp2d.json / hl-dbg8.log -- the candidate never receives the ('S',...) slot draws in its relativised frame (reads its [frame+992] slot as 0 and exits with r0 = arg1, where the original proceeds through both gates in 28 steps). Same delivery gap as 0x08223954. Fixes named: materialise ('S',...) draws into the candidate frame (or disable frame relativisation for S-carrying joint cases) and model 0x81fdb00-class getters as global reads, not input-dependent returns; then re-adjudicate.",
+  "hl_class": "c-s-draw-frame-delivery+ret-model",
+  "hl_evidence_run": [
+   {
+    "assignments": {
+     "('S', -32, 4)": 1,
+     "('S', -28, 4)": 86,
+     "('r', 136305408)": 0
+    },
+    "status": "fail",
+    "detail": "r0 differs"
+   }
+  ]
+ },
+ "0x08301ef8": {
+  "task": "HL",
+  "band": "divergence",
+  "census_row": true,
+  "prior_reason": "STAY asm: divergence UNDECIDABLE (Task HE class d) \u2014 the HE callees fix cleared the GX non-completion shape for 0x0834a300 but this record (2,250 B) still drives the candidate into a loop the original exits (candidate iterates ~1,025 times at 0x08301f0e-0x08301f18 / 0x08302030; the original completes in 415 steps). Deciding evidence: the provenance of the loop-bound value \u2014 which input or memory word bounds the loop and what each side read there (a value-level differential at the loop header, not an exit-state trace). Trace: he-trace-0x08301ef8.json.",
+  "verdict": "STAY asm: non-completion CONVICTED (c) compare-environment (Task HL) -- HE's callees scan (ft_formed._span_callsites) disassembles the span linearly and stalls at the literal pool at 0x083021a4, missing the BL targets 0x08302880 (site 0x083021d6), 0x08302810 (sites 0x08302316, 0x08302434) and 0x08302834 (site 0x0830243c). Undeclared, 0x08302810 falls inside the 3,836 B candidate blob and the candidate executes its own bytes there, entering a fixed-point cycle (33-step period, register state identical every iteration, 8,867 iterations; hl-exp3-trace.json). Loop-bound provenance as named by HE: the genuine search loop's bound is r8, the modelled return of callee 0x8302bc0 (5 in the all-zero case; the original checks sl = 0..5 and completes in 442 steps) -- the candidate never reaches that loop's back-edge. Fix applied in tools/ft_formed.py: the scan resyncs on a stall (skip 2 B); the resync scan reproduces the ledger's 8-target call set for this record exactly. Re-adjudicated on the daemon: non-completion -> coverage-partial, 101 comparable, 0 failures, 70/165 blocks. Spot regression under the fuller declaration: 0x081dadb4 / 0x081fff24 / 0x081ca1a8 re-adjudicate coverage-partial with 0 failures (no adverse movement). Follow-ups: derive callees from gen_band's block map to eliminate resync false positives in data regions, and a census sweep of verdicts under the fuller declaration (HE's caveat).",
+  "hl_class": "c-callees-scan-desync",
+  "hl_readjudication": {
+   "verdict": "coverage-partial",
+   "comparable": 101,
+   "blocks_covered": 70,
+   "blocks_total": 165,
+   "fail_detail": null,
+   "size": 2250
+  }
+ }
+}

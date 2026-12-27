@@ -1,0 +1,33 @@
+{
+ "0x824cec0": {
+  "capture_fail": "joint steering joint@0824cee8:stackarg+-0x12=0x3: memory writes differ (['scratch'])",
+  "capture_comparable": 30,
+  "failing_case_captured": true,
+  "runs": [
+   {
+    "assignments": {
+     "('S', -18, 1)": 0,
+     "('S', -17, 1)": 0
+    },
+    "status": "pass",
+    "detail": ""
+   }
+  ]
+ },
+ "0x824f230": {
+  "capture_fail": "joint steering joint@0824f266:stackarg+-0x1c=0x56,stackarg+-0x20=0x1,ret0x81fdb00=0x20: r0 differs",
+  "capture_comparable": 83,
+  "failing_case_captured": true,
+  "runs": [
+   {
+    "assignments": {
+     "('S', -32, 4)": 1,
+     "('S', -28, 4)": 86,
+     "('r', 136305408)": 0
+    },
+    "status": "fail",
+    "detail": "r0 differs"
+   }
+  ]
+ }
+}

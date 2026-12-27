@@ -1,0 +1,34 @@
+{
+ "cec0": {
+  "capture_fail": "constructed",
+  "env_regs": [
+   "0x30000100",
+   "0x30003c00",
+   "0x30004000",
+   "0x30004400"
+  ],
+  "linked_err": "None",
+  "linked_exit_r0": "0x0",
+  "probe": {
+   "byte_m12": 0,
+   "byte_m11": 0
+  }
+ },
+ "f230": {
+  "capture_fail": "constructed",
+  "env_regs": [
+   "0x30000100",
+   "0x30003c00",
+   "0x30004000",
+   "0x30004400"
+  ],
+  "linked_err": "None",
+  "linked_exit_r0": "0x0",
+  "probe": {
+   "w10": 1,
+   "w14": 86,
+   "w18": 0,
+   "veneer_ret": 0
+  }
+ }
+}

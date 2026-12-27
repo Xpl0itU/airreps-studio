@@ -14,5 +14,45 @@
   "blocks_total": 165,
   "fail_detail": null,
   "size": 2250
+ },
+ "0x0824cec0": {
+  "verdict": "FAIL",
+  "comparable": 30,
+  "blocks_covered": 3,
+  "blocks_total": 8,
+  "fail_detail": "joint steering joint@0824cee8:stackarg+-0x12=0x3: memory writes differ (['scratch'])",
+  "size": 172
+ },
+ "0x0824f230": {
+  "verdict": "FAIL",
+  "comparable": 83,
+  "blocks_covered": 5,
+  "blocks_total": 9,
+  "fail_detail": "joint steering joint@0824f266:stackarg+-0x1c=0x56,stackarg+-0x20=0x1,ret0x81fdb00=0x20: r0 differs",
+  "size": 112
+ },
+ "0x081dadb4": {
+  "verdict": "coverage-partial",
+  "comparable": 87,
+  "blocks_covered": 44,
+  "blocks_total": 107,
+  "fail_detail": null,
+  "size": 1952
+ },
+ "0x081fff24": {
+  "verdict": "coverage-partial",
+  "comparable": 106,
+  "blocks_covered": 35,
+  "blocks_total": 68,
+  "fail_detail": null,
+  "size": 1082
+ },
+ "0x081ca1a8": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 19,
+  "blocks_total": 41,
+  "fail_detail": null,
+  "size": 634
  }
 }
