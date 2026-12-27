@@ -1731,8 +1731,8 @@ class Sim:
             # pair accumulates the 64-bit product.
             rlo, rhi = reg_idx(i, ops[0]), reg_idx(i, ops[1])
             a, b = val(ops[2]), val(ops[3])
-            acc = (f"((uint64_t){self.rv(rhi)} << 32) | "
-                   f"(uint64_t){self.rv(rlo)}")
+            acc = (f"(((uint64_t){self.rv(rhi)} << 32) | "
+                   f"(uint64_t){self.rv(rlo)})")
             if m == "smlal":
                 prod = (f"(uint64_t)((int64_t)(int32_t){a} * "
                         f"(int64_t)(int32_t){b})")

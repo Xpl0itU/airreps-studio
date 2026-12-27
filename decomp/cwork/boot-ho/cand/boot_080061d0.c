@@ -231,11 +231,11 @@ L080061d0:
 L08006212:
     { uint64_t _p = (uint64_t)r0 * (uint64_t)r2; r12 = (uint32_t)_p; lr_ = (uint32_t)(_p >> 32); }
     r5 = 0x00000000u;
-    { uint64_t _p = ((uint64_t)r5 << 32) | (uint64_t)lr_ + (uint64_t)r1 * (uint64_t)r2; lr_ = (uint32_t)_p; r5 = (uint32_t)(_p >> 32); }
+    { uint64_t _p = (((uint64_t)r5 << 32) | (uint64_t)lr_) + (uint64_t)r1 * (uint64_t)r2; lr_ = (uint32_t)_p; r5 = (uint32_t)(_p >> 32); }
     r2 = (r6 & 0x80000000u);
-    { uint64_t _p = ((uint64_t)r5 << 32) | (uint64_t)lr_ + (uint64_t)r0 * (uint64_t)r3; lr_ = (uint32_t)_p; r5 = (uint32_t)(_p >> 32); }
+    { uint64_t _p = (((uint64_t)r5 << 32) | (uint64_t)lr_) + (uint64_t)r0 * (uint64_t)r3; lr_ = (uint32_t)_p; r5 = (uint32_t)(_p >> 32); }
     r6 = 0x00000000u;
-    { uint64_t _p = ((uint64_t)r6 << 32) | (uint64_t)r5 + (uint64_t)r1 * (uint64_t)r3; r5 = (uint32_t)_p; r6 = (uint32_t)(_p >> 32); }
+    { uint64_t _p = (((uint64_t)r6 << 32) | (uint64_t)r5) + (uint64_t)r1 * (uint64_t)r3; r5 = (uint32_t)_p; r6 = (uint32_t)(_p >> 32); }
     _res = (r12 ^ 0x00000000u);
     fN = (int)(_res >> 31); fZ = (_res == 0);
     /* it: IT block — the arm conditions below evaluate against the live flags (Task DY) */

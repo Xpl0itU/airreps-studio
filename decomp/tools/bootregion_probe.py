@@ -428,6 +428,9 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
     # mov executed, corrupting the caller frame). Overlay bx lr
     # at every out-of-span callee entry so even a leaked fetch
     # returns immediately; the hook still applies steering.
+    # Task HP: in-span callees are NOT overlaid (the bytes at that
+    # address are this side's own code, reachable by fall-through);
+    # chook abstracts their call arrivals instead.
     for callee in callees:
         if REGION_BASE <= callee < REGION_BASE + REGION_SPAN and \
                 not (addr <= callee < addr + len(code)):
@@ -483,13 +486,27 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
         return False
 
     def chook(uc_, address, size, _):
-        if span_lo <= address < span_hi:
+        target = address & ~1
+        # Task HP: a declared callee whose address lies INSIDE this
+        # side's own span must still be abstracted when it is arrived
+        # at through a call. Before this check, the span test below
+        # swallowed the arrival and the side executed its own bytes
+        # at the callee address (convicted at 0x08006424 -> callee
+        # 0x08006592, whose address sits inside the compiled
+        # candidate's span [0x08006424, 0x08006746): the candidate
+        # ran its own mid-body block instead of the call abstraction
+        # the original side got, and r0 diverged). The call-exit
+        # test keeps plain branches/fall-throughs into the same
+        # address executing in-span, as they must.
+        if target in callees and is_call_exit(
+                uc_.reg_read(UC_ARM_REG_LR), target):
+            pass  # abstract the call: redirect body below
+        elif span_lo <= address < span_hi:
             if hit is not None:
                 hit.add(address)
             return
-        if STUB_SENTINEL <= address < STUB_SENTINEL + PAGE:
+        elif STUB_SENTINEL <= address < STUB_SENTINEL + PAGE:
             return
-        target = address & ~1
         lr = uc_.reg_read(UC_ARM_REG_LR)
         o = occ.get(target, 0)
         occ[target] = o + 1
@@ -521,11 +538,14 @@ def _run_stubbed(code: bytes, addr: int, region: bytes, regs_in,
                 uc_.reg_write(UC_ARM_REG_R0, v & 0xFFFFFFFF)
         uc_.reg_write(UC_ARM_REG_PC, lr)
 
-    if hit is None:
+    if hit is None and not any(span_lo <= c < span_hi
+                               for c in callees):
         # No coverage collection: only out-of-span transfers need
         # the hook, so hook the two ranges outside the span and
         # let in-span execution run unhooked (per-instruction
-        # Python hooks are the runner's dominant cost).
+        # Python hooks are the runner's dominant cost). Task HP:
+        # when a declared callee lies inside the span its arrivals
+        # must reach chook, so those runs take the full hook.
         uc.hook_add(UC_HOOK_CODE, chook, begin=0, end=span_lo - 1)
         uc.hook_add(UC_HOOK_CODE, chook, begin=span_hi,
                     end=0xFFFFFFFF)
@@ -1639,6 +1659,57 @@ for _e in (0x080060DC, 0x080060E6, 0x08006106, 0x08006152):
         for b in (0x00000000, 0x3F800000, 0x7F800000, 0x7FC00000, a)]
 # 64-bit integer -> double entries: r0:r1 is the integer.
 
+# Task HP: 0x080061d0 (double-precision body of the same soft-float
+# family): the seeded families never reach its underflow shift
+# arms (0x80062c0/0x80062c8/0x80062cc/0x8006304/0x8006334, banded
+# by the result-exponent register) or its overflow arm
+# (0x8006284). Directed double bit-pattern pairs: (r0:r1) x
+# (r2:r3) over zero / subnormal / min-normal / 1.0 / max-normal /
+# Inf / NaN patterns, both signs.
+_DBL_PATTERNS = (
+    (0x00000000, 0x00000000), (0x00000001, 0x00000000),
+    (0xFFFFFFFF, 0x000FFFFF), (0x00000000, 0x00100000),
+    (0x00000000, 0x3FF00000), (0x00000000, 0x40000000),
+    (0xFFFFFFFF, 0x7FEFFFFF), (0x00000000, 0x7FF00000),
+    (0x00000001, 0x7FF80000), (0x00000000, 0x80000000),
+    (0x00000000, 0x80100000), (0x00000000, 0xBFF00000),
+    (0x00000000, 0xFFF00000))
+_DBL_PARTNERS = ((0x00000000, 0x00000000), (0x00000000, 0x3FF00000),
+                 (0x00000000, 0x00100000), (0xFFFFFFFF, 0x7FEFFFFF),
+                 (0x00000000, 0x7FF00000), (0x00000001, 0x00000000))
+DIRECTED_CASES[0x080061D0] = [
+    {"label": f"directed: dbl {a[1]:#010x}:{a[0]:#010x} "
+              f"{b[1]:#010x}:{b[0]:#010x}",
+     "regs": [a[0], a[1], b[0], b[1]]}
+    for a in _DBL_PATTERNS
+    for b in _DBL_PARTNERS + (a,)]
+# Deep-underflow exponent windows for the 0x8006304 / 0x8006334
+# shift bands: operand pairs whose product/quotient lands at
+# exponents near -1000, -1050, -1075, -1100 (subnormal-output
+# range, above the flush-to-zero arm at r4 <= -0x36 past 0x80062b2).
+for _a, _b in (((0x00000000, 0x1A700000), (0x00000000, 0x23D00000)),
+               ((0x00000000, 0x1A700000), (0x00000000, 0x5C100000)),
+               ((0x00000000, 0x20B00000), (0x00000000, 0x5F300000)),
+               ((0x00000000, 0x14300000), (0x00000000, 0x58F00000)),
+               ((0x00000000, 0x23D00000), (0x00000000, 0x23D00000)),
+               ((0x00000000, 0x00100000), (0x00000000, 0x3FF00000)),
+               ((0x00000001, 0x00000000), (0x00000000, 0x40000000)),
+               ((0x00000000, 0x7FEFFFFF), (0x00000000, 0x00100000)),
+               ((0x00000000, 0x18E00000), (0x00000000, 0x23D00000)),
+               ((0x00000000, 0x17F00000), (0x00000000, 0x23D00000)),
+               ((0x00000000, 0x18E00000), (0x00000000, 0x5C100000)),
+               ((0x00000000, 0x17F00000), (0x00000000, 0x5C100000))):
+    DIRECTED_CASES[0x080061D0].append(
+        {"label": f"directed: dbl-deep {_a[1]:#010x}:{_a[0]:#010x} "
+                  f"{_b[1]:#010x}:{_b[0]:#010x}",
+         "regs": [_a[0], _a[1], _b[0], _b[1]]})
+# 0x08006424 is the sibling double body (double -> float): the
+# same directed patterns reach its overflow / boundary arms
+# (0x8006538, 0x8006568, 0x8006580) and, through its restart edge
+# to 0x80062ae, the shared underflow arms above. Its directed
+# cases run with r4-r12 zeroed, which is also the entry model
+# its identity family needs (see RESULTS-HP item 1).
+DIRECTED_CASES[0x08006424] = list(DIRECTED_CASES[0x080061D0])
 
 # Task HO directed cases, round 4 (split pieces).
 # 0x0800b16c pieces: the object at r0 must satisfy the magic

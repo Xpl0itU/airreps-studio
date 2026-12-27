@@ -1,0 +1,156 @@
+{
+ "span": [
+  "0x8005e64",
+  "0x80065f4"
+ ],
+ "entries": [
+  {
+   "entry": "0x80061d0",
+   "verdict": "FAIL",
+   "detail": "r0 differs (orig r0=0x00000000 cand r0=0x00000056)",
+   "coverage": null,
+   "candidate": "gcc13@-Os",
+   "meta": {
+    "entry": "0x80061d0",
+    "span": [
+     "0x8005e64",
+     "0x80065f4"
+    ],
+    "descent": [
+     "0x80061d0",
+     "0x800641a"
+    ],
+    "blocks": 15,
+    "insns": 122,
+    "ext_calls": [
+     "0x80063ac"
+    ],
+    "returns_value": true,
+    "exit_r1_writes": [
+     "0x800627e:adc.w",
+     "0x8006288:orr.w",
+     "0x8006290:eor.w",
+     "0x800629e:orr.w",
+     "0x80062ba:and",
+     "0x80062e8:bic",
+     "0x80062f4:adc.w",
+     "0x800631c:and",
+     "0x8006324:adc",
+     "0x8006350:and",
+     "0x8006408:and",
+     "0x800640c:orr",
+     "0x8006410:orr"
+    ],
+    "source": "decomp/cwork/boot-ho/cand/boot_080061d0.c"
+   }
+  },
+  {
+   "entry": "0x80063ac",
+   "verdict": "FAIL",
+   "detail": "r5 differs (orig r0=0x0000002C cand r0=0x0000002C)",
+   "coverage": null,
+   "candidate": "gcc13@-Os",
+   "meta": {
+    "entry": "0x80063ac",
+    "span": [
+     "0x8005e64",
+     "0x80065f4"
+    ],
+    "descent": [
+     "0x800636c",
+     "0x8006424"
+    ],
+    "blocks": 17,
+    "insns": 61,
+    "ext_calls": [],
+    "returns_value": true,
+    "exit_r1_writes": [
+     "0x8006386:orr.w",
+     "0x80063c8:eor.w",
+     "0x80063cc:and",
+     "0x8006404:eor.w",
+     "0x8006408:and",
+     "0x800640c:orr",
+     "0x8006410:orr",
+     "0x800641a:orr",
+     "0x800641e:orr"
+    ],
+    "source": "decomp/cwork/boot-ho/cand/boot_080063ac.c"
+   }
+  },
+  {
+   "entry": "0x8006424",
+   "verdict": "FAIL",
+   "detail": "r0 differs (orig r0=0xFE59ABBE cand r0=0x00000000)",
+   "coverage": null,
+   "candidate": "gcc13@-Os",
+   "meta": {
+    "entry": "0x8006424",
+    "span": [
+     "0x8005e64",
+     "0x80065f4"
+    ],
+    "descent": [
+     "0x80062ae",
+     "0x800658c"
+    ],
+    "blocks": 21,
+    "insns": 168,
+    "ext_calls": [
+     "0x8006592"
+    ],
+    "returns_value": true,
+    "exit_r1_writes": [
+     "0x80062ba:and",
+     "0x80062e8:bic",
+     "0x80062f4:adc.w",
+     "0x800631c:and",
+     "0x8006324:adc",
+     "0x8006350:and",
+     "0x8006408:and",
+     "0x800640c:orr",
+     "0x8006410:orr",
+     "0x8006562:adc.w",
+     "0x800656c:orr.w",
+     "0x800657a:orr.w"
+    ],
+    "source": "decomp/cwork/boot-ho/cand/boot_08006424.c"
+   }
+  },
+  {
+   "entry": "0x8006592",
+   "verdict": "FAIL",
+   "detail": "r5 differs (orig r0=0x0000002C cand r0=0x0000002C)",
+   "coverage": null,
+   "candidate": "gcc13@-Os",
+   "meta": {
+    "entry": "0x8006592",
+    "span": [
+     "0x8005e64",
+     "0x80065f4"
+    ],
+    "descent": [
+     "0x800636c",
+     "0x80065f4"
+    ],
+    "blocks": 22,
+    "insns": 65,
+    "ext_calls": [],
+    "returns_value": true,
+    "exit_r1_writes": [
+     "0x8006386:orr.w",
+     "0x80063c8:eor.w",
+     "0x80063cc:and",
+     "0x8006404:eor.w",
+     "0x8006408:and",
+     "0x800640c:orr",
+     "0x8006410:orr",
+     "0x800641a:orr",
+     "0x800641e:orr"
+    ],
+    "source": "decomp/cwork/boot-ho/cand/boot_08006592.c"
+   }
+  }
+ ],
+ "hit_union": []
+}

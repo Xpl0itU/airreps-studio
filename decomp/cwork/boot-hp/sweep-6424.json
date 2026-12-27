@@ -1,0 +1,22 @@
+{
+ "compared": 104,
+ "skipped": 0,
+ "diverging": 2,
+ "attributed": 2,
+ "zeroed_compared": 104,
+ "zeroed_bad": 0,
+ "coverage": [
+  12,
+  20
+ ],
+ "uncovered": [
+  "0x80062c0",
+  "0x80062c8",
+  "0x80062cc",
+  "0x8006304",
+  "0x8006334",
+  "0x8006538",
+  "0x8006568",
+  "0x8006580"
+ ]
+}
