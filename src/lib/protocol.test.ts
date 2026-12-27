@@ -1233,9 +1233,12 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       expect(s705Res.status, id).toBe(id === "s705-705.59-ultra-v180" ? "latest" : "tester-build");
       expect(s705Res.matchedEntry?.id).toBe(id);
       expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra-v180");
-      // The build that took its place is the recommended one, so there is no older one to go back to.
+      // Where the recommended build took its place, there is no older one to go back to.
       const replaced = replacementFor(COMMUNITY_FIRMWARES.find((f) => f.id === id));
-      if (replaced) expect(s705Res.text.key, id).toBe("flash.installed.testerNewer");
+      if (replaced) {
+        expect(s705Res.text.key, id).toBe(`flash.installed.testerNewer${replaced.tester ? "Back" : ""}`);
+        expect(s705Res.text.params?.newer, id).toBe(replaced.version);
+      }
       expect(s705Res.partnerMatchesAgent, id).toBe(true);
       await s705Race.close();
     }
