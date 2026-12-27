@@ -1,0 +1,20 @@
+{
+ "comment": "Task IF config sweep (remainder): variant gcc15@-O2 vs recorded gcc13@-Os; 0x08359f4c excluded \u2014 gcc15 rejects its source (misnamed self-call, see RESULTS-IF)",
+ "records": [
+  {
+   "address": "0x08256620",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x0825cb80",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x082f6a50",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  }
+ ]
+}

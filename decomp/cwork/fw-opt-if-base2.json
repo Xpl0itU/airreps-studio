@@ -1,0 +1,17 @@
+{
+ "comment": "Task IF baselines (remaining three; 0x08359f4c done, 0x082115cc aborts the driver \u2014 IB \u00a76 descriptive-symbol class)",
+ "records": [
+  {
+   "address": "0x082f6a50",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08256620",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0825cb80",
+   "build": "gcc13@-Os"
+  }
+ ]
+}

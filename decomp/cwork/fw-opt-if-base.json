@@ -1,0 +1,25 @@
+{
+ "comment": "Task IF baselines under the recorded config gcc13@-Os (all five records stand at gcc13@-Os per IC resolution; 0x082115cc is segment-placed with no candidate config \u2014 run documents what the harness does with it)",
+ "records": [
+  {
+   "address": "0x08359f4c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082115cc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082f6a50",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08256620",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0825cb80",
+   "build": "gcc13@-Os"
+  }
+ ]
+}

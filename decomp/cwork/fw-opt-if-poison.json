@@ -1,0 +1,20 @@
+{
+ "comment": "Task IF poison probe: every out-of-span render block returns 0xDEADBEEF; if verdict+figures hold exactly, the standing proof never exercises the out-of-span bodies on the candidate side",
+ "records": [
+  {
+   "address": "0x08359f4c",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/if-variants/poison_08359f4c.c"
+  },
+  {
+   "address": "0x08256620",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/if-variants/poison_08256620.c"
+  },
+  {
+   "address": "0x0825cb80",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/if-variants/poison_0825cb80.c"
+  }
+ ]
+}
