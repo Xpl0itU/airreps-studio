@@ -1,0 +1,14 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca518",
+   "size": 586,
+   "size_correction": null,
+   "prior": {
+    "probe_source": "cwork/hq-gen-buggy/sim/fn_081ca518__081ca518.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}

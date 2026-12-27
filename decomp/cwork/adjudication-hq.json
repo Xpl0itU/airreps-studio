@@ -1,0 +1,63 @@
+{
+ "0x081ca518": {
+  "task": "HQ",
+  "census_row": true,
+  "probe_source": "cwork/hq-gen/sim/fn_081ca518__081ca518.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "comparable": 21,
+   "blocks_total": 15,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x081ca5cc",
+    "0x081ca5ec",
+    "0x081ca5f6",
+    "0x081ca5fa",
+    "0x081ca608",
+    "0x081ca610",
+    "0x081ca614",
+    "0x081ca64c",
+    "0x081ca67c",
+    "0x081ca750"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "hq_sites": [
+   "0x081ca562:umlal",
+   "0x081ca56a:umlal",
+   "0x081ca572:umlal"
+  ],
+  "hq_isolation_control": {
+   "buggy_candidate": "cwork/hq-gen-buggy/sim/fn_081ca518__081ca518.c (fixed candidate with the pre-fix unparenthesised accumulator restored at the 3 sites)",
+   "buggy_verdict": "FAIL",
+   "buggy_comparable": 14,
+   "buggy_coverage": "5/15",
+   "cases_fail_buggy_pass_fixed": [
+    "all-one",
+    "all-zero",
+    "count2",
+    "count4",
+    "count8",
+    "field-index",
+    "string"
+   ],
+   "reading": "the 7 listed cases exercise the umlal accumulation and diverge ONLY under the buggy render \u2014 the carry loss was their deciding divergence and the fix is proven live on this record. The remaining divergences occur under BOTH candidate forms and are not the umlal defect."
+  },
+  "verdict": "STAY asm: divergence (formed chain, Task HQ) \u2014 first candidate ever generated for this record (pre-HO gen_band had no umlal/smlal/umaal emission; GT-era verdict was no-candidate, both backends unsupported). Re-classed no-candidate -> divergence stay: case arg1=0x0: r0 differs. The umlal sites themselves are exonerated by the isolation control in hq_isolation_control (7 cases fail only under the buggy render); the residual divergence is the FP-cluster entry-state class of RESULTS-HP, outside this sweep."
+ }
+}
