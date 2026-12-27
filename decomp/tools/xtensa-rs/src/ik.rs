@@ -37,12 +37,12 @@ const ANC_CTRL_STRUCT: u32 = 0x0456_1bd0;
 const STAGED_PTR_BASE: u32 = 0x0455_7c9c;
 const PERIOD: usize = 64;
 
-fn encode_sample(x: f64) -> u32 {
+pub(crate) fn encode_sample(x: f64) -> u32 {
     let v = (x * 2147483648.0).round();
     v.max(-2147483648.0).min(2147483647.0) as i32 as u32
 }
 
-fn decode_sample(w: u32) -> f64 {
+pub(crate) fn decode_sample(w: u32) -> f64 {
     (w as i32) as f64 / 2147483648.0
 }
 
@@ -59,7 +59,7 @@ fn outcome_json(status: &str, rv: Option<u32>, ins: u64, cyc: u64, fp: Option<u3
     )
 }
 
-fn call(core: &mut Core, entry: u32, args: &[u32], max: u64) -> (String, Option<u32>, u64, u64, Option<u32>, Option<u32>) {
+pub(crate) fn call(core: &mut Core, entry: u32, args: &[u32], max: u64) -> (String, Option<u32>, u64, u64, Option<u32>, Option<u32>) {
     let ins0 = core.instructions;
     let cyc0 = core.cycles;
     let opts = RunOptions { max_instructions: Some(max), ..Default::default() };
@@ -75,7 +75,7 @@ fn call(core: &mut Core, entry: u32, args: &[u32], max: u64) -> (String, Option<
     (r.status, r.return_value, core.instructions - ins0, core.cycles - cyc0, fp, fa)
 }
 
-fn booted_core(segment: &[u8], fe: Option<FeSemantics>) -> Core {
+pub(crate) fn booted_core(segment: &[u8], fe: Option<FeSemantics>) -> Core {
     let mut core = Core::new(416_000_000, Some(Assumptions::default()));
     core.fe_override = fe;
     core.load_segment(segment);
@@ -84,7 +84,7 @@ fn booted_core(segment: &[u8], fe: Option<FeSemantics>) -> Core {
     core
 }
 
-fn setup_ctx(core: &mut Core) {
+pub(crate) fn setup_ctx(core: &mut Core) {
     for i in (0..256).step_by(4) {
         core.mem_write(CTX + i, 4, 0).expect("ik: CTX clear");
     }
@@ -94,19 +94,19 @@ fn setup_ctx(core: &mut Core) {
     core.mem_write(CTX + 126, 2, 0).expect("ik: CTX+126");
 }
 
-fn feed(core: &mut Core, port: usize, samples: &[f64]) {
+pub(crate) fn feed(core: &mut Core, port: usize, samples: &[f64]) {
     for (i, x) in samples.iter().enumerate() {
         core.mem_write(PORTS[port] + (i * 4) as u32, 4, encode_sample(*x)).expect("ik: feed");
     }
 }
 
-fn zero_port(core: &mut Core, port: usize) {
+pub(crate) fn zero_port(core: &mut Core, port: usize) {
     for i in 0..PERIOD {
         core.mem_write(PORTS[port] + (i * 4) as u32, 4, 0).expect("ik: zero port");
     }
 }
 
-fn capture_port(core: &mut Core, port: usize) -> Vec<f64> {
+pub(crate) fn capture_port(core: &mut Core, port: usize) -> Vec<f64> {
     (0..PERIOD)
         .map(|i| decode_sample(core.mem_read(PORTS[port] + (i * 4) as u32, 4).expect("ik: capture")))
         .collect()

@@ -22,6 +22,7 @@ mod assumptions;
 mod digest;
 mod drives;
 mod ik;
+mod im;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -390,6 +391,82 @@ fn run(args: &[String]) -> Result<(), String> {
                 elapsed,
                 (total_ins as f64 / elapsed) / 1.0e6
             );
+            Ok(())
+        }
+        "decode-range" => {
+            // Tooling only (Task IM): targeted decode from an exact
+            // address — the linear-sweep `decode` mode desyncs across
+            // literal pools/data. Default drives are untouched.
+            let spec = arg(args, "--assumptions")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let from: u32 = u32::from_str_radix(arg(args, "--from")?.trim_start_matches("0x"), 16)
+                .map_err(|_| "bad --from".to_string())?;
+            let count: usize = arg(args, "--count")
+                .map_err(|_| "missing --count".to_string())?
+                .parse()
+                .map_err(|_| "bad --count".to_string())?;
+            let mut core = Core::new(416_000_000, assumptions);
+            core.load_segment(&segment);
+            let mut addr = from;
+            for _ in 0..count {
+                match core.decode_at(addr) {
+                    Ok(ins) => {
+                        // Resolve the literal's contents for l32r so
+                        // references can be followed statically.
+                        let lit = if ins.name() == "l32r" {
+                            core.mem_read(ins.literal_address, 4)
+                                .map(|v| format!(" ; =0x{:08x}", v))
+                                .unwrap_or_default()
+                        } else {
+                            String::new()
+                        };
+                        println!(
+                            "{:08x} {} {:08x} {} {} {} {} {} {:08x} {:08x} {}{}",
+                            ins.addr, ins.size, ins.raw, ins.name(), ins.r, ins.s, ins.t,
+                            ins.imm, ins.target, ins.literal_address, ins.sr, lit
+                        );
+                        addr = addr.wrapping_add(ins.size);
+                    }
+                    Err(f) => {
+                        println!("FAULT {:08x} {} {:?}", addr, f.kind, f.addr);
+                        break;
+                    }
+                }
+            }
+            Ok(())
+        }
+        "im-process" => {
+            // Task IM: process-entry periods on the genuine
+            // stream-open state (core-A recipe) or the constructed
+            // state (IK recipe), with an optional return-trap
+            // override for the call-frame identification control.
+            let fe_name = arg(args, "--fe")?;
+            let fe = if fe_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::FeSemantics::parse(&fe_name)
+                        .ok_or_else(|| format!("bad --fe '{}'", fe_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            let variant = arg(args, "--variant")?;
+            let trap = match args.windows(2).find(|w| w[0] == "--trap") {
+                Some(w) => Some(
+                    u32::from_str_radix(w[1].trim_start_matches("0x"), 16)
+                        .map_err(|_| "bad --trap".to_string())?,
+                ),
+                None => None,
+            };
+            println!("{}", im::run_im(&segment, fe, &probe, periods, silence, &variant, trap));
             Ok(())
         }
         "ik-process" => {
