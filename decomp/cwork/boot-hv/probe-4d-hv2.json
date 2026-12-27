@@ -1,0 +1,110 @@
+{
+ "0x8004d80": {
+  "entry": "0x8004d80",
+  "verdict": "PASS",
+  "detail": "7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 3/3; frame-private stack bytes differed in 7 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "hit_addrs": [
+    134237568,
+    134237570,
+    134237572,
+    134237574,
+    134237578,
+    134237580,
+    134237582,
+    134237584,
+    134237586,
+    134237588
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [],
+   "steered_plans": [
+    "directed HV2: lookup hit, field +0x14",
+    "directed HV2: lookup hit, other values",
+    "directed HV2: lookup hit, zero fields",
+    "directed HV2: lookup hit, key variant",
+    "directed HV2: lookup hit, saved regs live",
+    "directed HV2: lookup hit, high fields",
+    "directed HV2: lookup miss (hang)"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8004d80",
+   "span": [
+    "0x8004d80",
+    "0x8004d98"
+   ],
+   "descent": [
+    "0x8004d80",
+    "0x8004d98"
+   ],
+   "blocks": 3,
+   "insns": 10,
+   "ext_calls": [
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004d80.c"
+  }
+ },
+ "0x8004d98": {
+  "entry": "0x8004d98",
+  "verdict": "PASS",
+  "detail": "7 seeded cases (104 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 7 plan(s)); full block coverage 3/3; frame-private stack bytes differed in 7 case(s) (not gated, band model)",
+  "coverage": {
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "hit_addrs": [
+    134237592,
+    134237594,
+    134237596,
+    134237598,
+    134237602,
+    134237604,
+    134237606,
+    134237608,
+    134237610,
+    134237612
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [],
+   "steered_plans": [
+    "directed HV2: lookup hit, field +0xc",
+    "directed HV2: lookup hit, other values",
+    "directed HV2: lookup hit, zero fields",
+    "directed HV2: lookup hit, key variant",
+    "directed HV2: lookup hit, saved regs live",
+    "directed HV2: lookup hit, high fields",
+    "directed HV2: lookup miss (hang)"
+   ],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8004d98",
+   "span": [
+    "0x8004d98",
+    "0x8004db0"
+   ],
+   "descent": [
+    "0x8004d98",
+    "0x8004db0"
+   ],
+   "blocks": 3,
+   "insns": 10,
+   "ext_calls": [
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004d98.c"
+  }
+ }
+}

@@ -3006,6 +3006,59 @@ DIRECTED_CASES[0x0800C140] = [
 ]
 
 
+# Task HV2: 0x08004d80 / 0x08004d98 — 24-byte lookup
+# wrappers: they pass two stack slots to the 0x08004c88
+# lookup (arg1 = &slot for the found entry, arg2 = &slot
+# for the key), hang in a `b .` loop if the lookup fails,
+# else return the found entry's field at +0x14 (d80) /
+# +0xc (d98). The found-entry pointer is planted through
+# the callee's arg1 (callee-write steering); the entry
+# struct sits in scratch. The failure case never returns
+# on either side — it contributes the hang block to the
+# coverage set and is dropped from comparison, exactly
+# like the seeded failure cases.
+def _4d_case(label, ret, f_c, f_14, key=0x2000, r1=0, r2=0):
+    S = STUB_SCRATCH
+    return {"label": label, "regs": [S + key, r1, r2],
+            "plan": {"by_key": {(0x08004C88, 0): ret},
+                     "writes": {(0x08004C88, 0):
+                                [(1, 0, 4, S + 0x1000)]}},
+            "pokes": [(S + 0x100C, 4, f_c), (S + 0x1014, 4, f_14)]}
+
+
+DIRECTED_CASES[0x08004D80] = [
+    _4d_case("directed HV2: lookup hit, field +0x14", 0,
+             0x11111111, 0x22222222),
+    _4d_case("directed HV2: lookup hit, other values", 0,
+             0xCAFEBABE, 0x0BADF00D),
+    _4d_case("directed HV2: lookup hit, zero fields", 0, 0, 0),
+    _4d_case("directed HV2: lookup hit, key variant", 0,
+             0x11111111, 0x22222222, key=0x2400),
+    _4d_case("directed HV2: lookup hit, saved regs live", 0,
+             0x11111111, 0x22222222, r1=0xDEADBEEF, r2=0x12345678),
+    _4d_case("directed HV2: lookup hit, high fields", 0,
+             0xFFFFFFFF, 0x80000000),
+    _4d_case("directed HV2: lookup miss (hang)", 1,
+             0x11111111, 0x22222222),
+]
+
+DIRECTED_CASES[0x08004D98] = [
+    _4d_case("directed HV2: lookup hit, field +0xc", 0,
+             0x11111111, 0x22222222),
+    _4d_case("directed HV2: lookup hit, other values", 0,
+             0xCAFEBABE, 0x0BADF00D),
+    _4d_case("directed HV2: lookup hit, zero fields", 0, 0, 0),
+    _4d_case("directed HV2: lookup hit, key variant", 0,
+             0x11111111, 0x22222222, key=0x2400),
+    _4d_case("directed HV2: lookup hit, saved regs live", 0,
+             0x11111111, 0x22222222, r1=0xDEADBEEF, r2=0x12345678),
+    _4d_case("directed HV2: lookup hit, high fields", 0,
+             0xFFFFFFFF, 0x80000000),
+    _4d_case("directed HV2: lookup miss (hang)", 1,
+             0x11111111, 0x22222222),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
