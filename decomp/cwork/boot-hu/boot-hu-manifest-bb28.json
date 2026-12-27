@@ -1,0 +1,6 @@
+{"functions": [
+  {"address": "0x0800bb28", "symbol": "boot_0800bb28", "size": 1248, "leaf": false,
+   "callees": ["0x0800a644","0x0800a7e0","0x0800acf8","0x0800b910"],
+   "returns_value": true, "returns_pair": false,
+   "source": "cwork/boot-hu/boot_0800bb28.c", "group": "boot-hu"}
+]}

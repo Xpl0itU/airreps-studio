@@ -1337,3 +1337,52 @@ remain asm-bytes.** Gates after integration:
 bootregion tests 3/3. Full records:
 `decomp/cwork/results-bootregion-hs.json`, write-up
 `decomp/cwork/RESULTS-HS.md`.
+
+### 9.10 Tranche 9 — the peripheral/dispatch models (Task HU, 2026-12-27)
+
+Two promotions under one new runner mechanism, and one
+row closed as evidence-walled.
+`bootregion_probe.MMIO_POLL_MODELS` (declared per
+record, default-off) serves polled registers through a
+MEM_READ hook that fires before the load latches, so
+the transformation is a pure function of (stored word,
+per-run read count), identical on both sides: a
+**settle** form (declared mask bits read back cleared
+from a declared read count — the self-clearing busy-bit
+contract) and an **advance** form (a free-running
+counter observing base + k·step at read k).
+0x0800BB28 (pinmux/GPIO config at 0xA2020000, uniform
+4×8-bit field layout) promotes: each case sets the
+command trigger bit it then polls — no seed or poke can
+clear it, the settle model (mask 0x01010101 at the six
+command/status registers, clear from the third read)
+can. 128 cases, **81/81 blocks**. Its candidate needed
+the polled loads volatile-qualified (gcc had compiled
+every poll loop to a `b .` spin) and its directed
+descriptor family, never committed by CN, was
+reconstructed and committed. 0x0800C008 (calibrated
+delay) promotes under the advance model on the GPT
+counter at 0xA2130418 (step 0x100000): 72 cases,
+**11/11 blocks**; its candidate needed the same volatile
+correction plus `always_inline` on the two conversion
+helpers gcc had emitted outside the extracted image.
+0x080045E0 stays asm, **evidence-walled**: its printf
+dispatch (`ldr.w pc` at 0x0800465c) jumps through a
+22-entry table to case bodies in sysram
+(0x0400164d…0x0400187f, a uniform −0x7C030000 delta
+from the function's own flash arms — the same source
+linked for sysram, not a verbatim copy, and present in
+no capture this track holds). No instruction in the
+region writes that range as code; the writer is the
+pre-boot sysram load (mask-ROM/preloader stage), which
+would have to run — or its image be supplied — before
+any dispatch case can be adjudicated. Regression set
+reproduces every recorded outcome (HP's regress.py
+set; 0x080068E0 re-probe 212 cases, 65/72 verbatim).
+
+**Running total: 9 C-byte + 109 C-semantic of 154; 36
+remain asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; emulator
+bootregion tests 3/3. Full records:
+`decomp/cwork/results-bootregion-hu.json`, write-up
+`decomp/cwork/RESULTS-HU.md`.

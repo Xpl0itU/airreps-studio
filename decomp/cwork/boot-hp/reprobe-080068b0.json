@@ -24,6 +24,7 @@
    134245284
   ],
   "cfg_complete": true,
+  "even_call_abstracts": 0,
   "uncovered": [],
   "steered_plans": [],
   "frame_caveat_delta": null

@@ -1,0 +1,39 @@
+{
+ "functions": [
+  {
+   "address": "0x0800c008",
+   "symbol": "boot_0800c008",
+   "size": 216,
+   "leaf": false,
+   "callees": [
+    "0x080060dc",
+    "0x080061d0",
+    "0x08006424",
+    "0x080065f4",
+    "0x08008af8",
+    "0x0800b8c0",
+    "0x0800bab4"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "src/boot/boot_0800c008.c",
+   "group": "boot-hu"
+  },
+  {
+   "address": "0x0800bb28",
+   "symbol": "boot_0800bb28",
+   "size": 1248,
+   "leaf": false,
+   "callees": [
+    "0x0800a644",
+    "0x0800a7e0",
+    "0x0800acf8",
+    "0x0800b910"
+   ],
+   "returns_value": true,
+   "returns_pair": false,
+   "source": "src/boot/boot_0800bb28.c",
+   "group": "boot-hu"
+  }
+ ]
+}

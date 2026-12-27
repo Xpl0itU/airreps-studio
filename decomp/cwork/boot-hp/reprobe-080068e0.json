@@ -1,10 +1,10 @@
 {
  "entry": "0x80068e0",
  "verdict": "INCONCLUSIVE",
- "detail": "differential agrees on 210 cases but block coverage is 63/72 \u2014 uncovered: ['0x8006988', '0x8006a68', '0x8006a72', '0x8006a78', '0x8006aa0', '0x8006afa', '0x8006b62', '0x8006b8c']",
+ "detail": "differential agrees on 212 cases but block coverage is 65/72 \u2014 uncovered: ['0x8006988', '0x8006a68', '0x8006a72', '0x8006a78', '0x8006aa0', '0x8006b62', '0x8006b8c']",
  "coverage": {
   "blocks_total": 72,
-  "blocks_covered": 63,
+  "blocks_covered": 65,
   "hit_addrs": [
    134244576,
    134244580,
@@ -181,6 +181,8 @@
    134245108,
    134245110,
    134245112,
+   134245114,
+   134245118,
    134245120,
    134245124,
    134245126,
@@ -231,6 +233,8 @@
    134245254,
    134245256,
    134245258,
+   134245264,
+   134245266,
    134245268,
    134245272,
    134245274,
@@ -239,16 +243,15 @@
    134245280
   ],
   "cfg_complete": true,
+  "even_call_abstracts": 0,
   "uncovered": [
    "0x8006988",
    "0x8006a68",
    "0x8006a72",
    "0x8006a78",
    "0x8006aa0",
-   "0x8006afa",
    "0x8006b62",
-   "0x8006b8c",
-   "0x8006b90"
+   "0x8006b8c"
   ],
   "steered_plans": [
    "directed: uldiv 0x0:0x0 / 0x0:0x1",
@@ -356,7 +359,9 @@
    "directed: uldiv search 0x64a590cc:0xa75571ab / 0x0:0x8000c6b5",
    "directed: uldiv search 0xf06089e3:0xb1c52db1 / 0x0:0x8e8cf",
    "directed: uldiv search 0x2c4e4491:0x5dbc6b7a / 0x0:0x8000d50b",
-   "directed: uldiv search 0x6539a43d:0xb2c599e8 / 0x837d:0xffff2fb7"
+   "directed: uldiv search 0x6539a43d:0xb2c599e8 / 0x837d:0xffff2fb7",
+   "directed: uldiv knuth-c-sub2 0xfffe0000:0x0 / 0x1:0x1fffe",
+   "directed: uldiv d>n clz0 0x80000000:0x0 / 0x80000000:0x1"
   ],
   "frame_caveat_delta": null
  },
