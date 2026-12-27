@@ -1,0 +1,16 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca76c",
+   "size": 348,
+   "prior": {
+    "probe_source": "cwork/hy-gen/sim/fn_081ca76c__081ca76c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 348,
+     "adjudicated_span": 464
+    }
+   }
+  }
+ ]
+}

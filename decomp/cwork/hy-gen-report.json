@@ -1,0 +1,27 @@
+{
+ "0x081ca76c": {
+  "address": "0x081ca76c",
+  "size": 348,
+  "unit_size": 464,
+  "fold": [
+   "0x081ca8da"
+  ],
+  "lo_old": "0x081ca6b4",
+  "lo_new": "0x081ca5f6",
+  "blocks_old": 36,
+  "blocks_new": 44,
+  "blocks_added": [
+   "0x081ca5f6",
+   "0x081ca5fa",
+   "0x081ca608",
+   "0x081ca610",
+   "0x081ca614",
+   "0x081ca64c",
+   "0x081ca67c",
+   "0x081ca750"
+  ],
+  "ext_calls": [],
+  "generated": "cwork/hy-gen/sim/fn_081ca76c__081ca76c.c",
+  "fold_blocks": 22
+ }
+}

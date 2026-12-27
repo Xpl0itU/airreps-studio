@@ -1294,8 +1294,24 @@ ENTRY_LR_RECORDS = {
 #     0x081ca8da was refused at the chain level because
 #     the original's helper execution truncated at the
 #     first below-entry branch (RESULTS-HT §4).
+#     Task HY: the floor drops further, to 0x081ca5f6 —
+#     the head of the shared pack tail inside the
+#     sibling row 0x081ca518's span. Two of the unit's
+#     own branches land there (0x081ca894 bhi, the
+#     loop's pack arm; 0x081ca8d2 b, the underflow
+#     block 0x081ca8c8's only exit); Task HX
+#     trace-proved the original enters 0x081ca8c8 and
+#     faults only in the out-of-span completion
+#     (PC := LR with LR clobbered). The tail is
+#     compiler-shared code (both entries push
+#     {r4,r5,r6,lr}; its pop exits return through the
+#     live entry's stacked LR) and contains no call,
+#     so executing it in place is the hardware
+#     semantics; the Task HY candidate renders the
+#     same blocks internally (hy_gen.py). The sibling
+#     row's standing is untouched (Task GY rule).
 UNIT_LO_RECORDS = {
-    0x081CA76C: 0x081CA6B4}
+    0x081CA76C: 0x081CA5F6}
 
 _callees_cache = {}
 
