@@ -2395,6 +2395,39 @@ DIRECTED_CASES[0x08008A28] = [
 ]
 
 
+# Task HV directed cases: 0x080053bc. Gates, from the code:
+# the config byte at 0x0428FCDC == 2 selects the two report
+# arms (0x80053d4, 0x8005434); the state struct at 0x04015000
+# supplies the limit word [+0xE4], the flag byte [+0x164], and
+# the table pointers [+0xE8]/[+0xEC]. The 0x80053f6 hang arm is
+# entered only when the 0x08004ce0 callee writes a nonzero byte
+# through its arg2 pointer to the caller's out-byte at
+# [sp+0x1d] — a callee-write steering case (the original hangs
+# and is skipped; its hits still count). The 0x8005512/5518
+# odd-pointer arm needs the entry loop with sb == 2 (mod 4),
+# the table entry word W == 2 and sl (arg r1) odd.
+_53 = 0x04015000
+DIRECTED_CASES[0x080053BC] = [
+    {"label": "directed HV: config byte 2, count drained",
+     "regs": [0x10, 0, 0],
+     "pokes": [(0x0428FCDC, 1, 2), (_53 + 0xE4, 4, 0x1000),
+               (_53 + 0x164, 1, 1)]},
+    {"label": "directed HV: flag byte 0 (init + error -14)",
+     "regs": [0x10, 0, 0],
+     "pokes": [(_53 + 0xE4, 4, 0x1000), (_53 + 0x164, 1, 0)]},
+    {"label": "directed HV: callee writes out-byte (hang arm)",
+     "regs": [0x10, 0, 0],
+     "plan": {"writes": {(0x08004CE0, 0): [(2, 0, 1, 0xAB)]}}},
+    {"label": "directed HV: odd sl copy arm",
+     "regs": [0, 0x30000401, 2],
+     "pokes": [(_53 + 0xE4, 4, 0x1000), (_53 + 0x164, 1, 1),
+               (_53 + 0xEC, 4, 0x30000100), (_53 + 0xE8, 4, 0x30000300),
+               (0x30000104, 4, 2), (0x30000114, 4, 0x30000200),
+               (0x30000200, 4, 2), (0x30000204, 4, 0xFFFFFFFF),
+               (0x30000308, 4, 0x08003175), (0x30000310, 4, 0x08003175)]},
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
