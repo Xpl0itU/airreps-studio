@@ -77,7 +77,7 @@ def pool_word(addr):
 # ---------------------------------------------------------------- CFG build
 
 class Func:
-    def __init__(self, addr, size, md, lo=None):
+    def __init__(self, addr, size, md, lo=None, fold=frozenset()):
         self.addr = addr
         self.size = size
         self.end = addr + size
@@ -88,6 +88,18 @@ class Func:
         # the entry stays `addr`, only the reachable-range floor
         # moves.
         self.lo = addr if lo is None else lo
+        # Task HT: fold set — bl/blx-imm targets whose bodies
+        # are folded into this Func as internal blocks (the
+        # FP-cluster internal-helper contract: the callee
+        # returns results in callee-saved registers and may
+        # exit through the caller's frame, so the harness's
+        # AAPCS callee abstraction cannot model it; folding
+        # renders the helper's real blocks instead). Empty
+        # (the default) changes nothing anywhere.
+        self.fold = frozenset(t & ~1 for t in fold)
+        self.fold_insns = set()  # insns first decoded by a fold descent
+        self.fold_falls = set()  # fall-through addrs of fold call sites
+        self.fold_blocks = set()  # block starts inside the fold region
         self.insns = {}          # addr -> insn
         self.tbb_targets = {}    # tbb/tbh addr -> [case targets]
         self.tbb_index = {}      # tbb/tbh addr -> index register
@@ -96,19 +108,41 @@ class Func:
         self.eff_cc = {}         # addr -> effective condition (IT arms)
         self.blocks = {}         # start addr -> [insn]
         self._decode(md)
+        if self.fold:
+            self._decode(md, seeds=sorted(self.fold),
+                         mark=self.fold_insns)
+            for a, i in self.insns.items():
+                if self._is_fold_bl(i):
+                    self.fold_falls.add(a + i.size)
         self._apply_it_conditions()
         self._split_blocks()
+        if self.fold:
+            self.fold_blocks = {
+                st for st, blk in self.blocks.items()
+                if blk and blk[0].address in self.fold_insns}
         self.ext_calls = set()   # addresses called via bl/blx-imm
         for i in self.insns.values():
             if i.mnemonic in ("bl", "blx") and i.operands and \
                     i.operands[-1].type == 2:  # IMM
-                self.ext_calls.add(i.operands[-1].imm & ~1)
+                t = i.operands[-1].imm & ~1
+                if t not in self.fold:
+                    self.ext_calls.add(t)
 
-    def _decode(self, md):
+    def _is_fold_bl(self, i):
+        return bool(self.fold) and \
+            i.mnemonic in ("bl", "blx") and i.operands and \
+            i.operands[-1].type == 2 and \
+            (i.operands[-1].imm & ~1) in self.fold
+
+    def _decode(self, md, seeds=None, mark=None):
         """Recursive-descent disassembly: follow control flow only,
-        so literal pools inside the span are never decoded as code."""
-        work = [self.addr]
-        seen = set()
+        so literal pools inside the span are never decoded as code.
+        seeds/mark (Task HT): a second descent from the fold
+        targets; addresses the main descent already decoded
+        count as seen (never re-decoded, never marked), and
+        every newly decoded address is added to `mark`."""
+        work = [self.addr] if seeds is None else list(seeds)
+        seen = set(self.insns) if mark is not None else set()
         while work:
             a = work.pop()
             prev = []            # linear-run predecessors (tbb guard)
@@ -122,6 +156,8 @@ class Func:
                 i = got[0]
                 seen.add(a)
                 self.insns[a] = i
+                if mark is not None:
+                    mark.add(a)
                 nxt = a + i.size
                 m = base_mnemonic(i)
                 # IT arms arrive with cc=AL (see _apply_it_conditions);
@@ -401,6 +437,16 @@ class Func:
                                       and has_pc(i)) or is_load_pc(i):
                 if a + i.size in self.insns:
                     leaders.add(a + i.size)
+            if self._is_fold_bl(i):
+                # Task HT: the fold target needs a label to
+                # jump to, and the call's fall-through needs
+                # one for the folded region's bx lr to return
+                # to.
+                t = i.operands[-1].imm & ~1
+                if t in self.insns:
+                    leaders.add(t)
+                if a + i.size in self.insns:
+                    leaders.add(a + i.size)
         for start in sorted(leaders):
             blk = []
             a = start
@@ -416,6 +462,32 @@ class Func:
         m = base_mnemonic(last)
         out = []
         fall = last.address + last.size
+        if self._is_fold_bl(last):
+            # Task HT: a folded call edges to the folded
+            # body (with the call-site sp delta — the helper
+            # shares the caller's frame) and, when predicated,
+            # to its fall-through.
+            t = last.operands[-1].imm & ~1
+            if t in self.blocks:
+                out.append(t)
+            if self.cc_of(last) != 15 and fall in self.blocks:
+                out.append(fall)
+            return out
+        if blk[0].address in self.fold_blocks and \
+                last.mnemonic == "bx" and last.operands and \
+                last.operands[-1].type == 1 and \
+                reg_name_idx(last.reg_name(
+                    last.operands[-1].reg)) == 14:
+            # Task HT: a folded region's bx lr returns to
+            # the fold call sites' fall-throughs (sp delta
+            # unchanged), plus its own fall-through when
+            # predicated.
+            out.extend(f for f in sorted(self.fold_falls)
+                       if f in self.blocks)
+            if self.cc_of(last) not in (0, 15) and \
+                    fall in self.blocks:
+                out.append(fall)
+            return out
         if m in ("tbb", "tbh"):
             out.extend(t for t in self.tbb_targets.get(last.address, [])
                        if t in self.blocks)
@@ -1086,6 +1158,21 @@ class Sim:
             return wrap(self.render_ldm_stm(i, delta))
         if m in ("vldr", "vstr", "vldmia", "vstmia"):
             return wrap(self.render_vmem(i, delta))
+        if m in ("bl", "blx") and ops and \
+                ops[-1].type == ARM_OP_IMM and \
+                (ops[-1].imm & ~1) in self.fn.fold:
+            # Task HT: a folded call — jump into the folded
+            # body with the return fall-through recorded;
+            # the folded region's bx lr dispatches back on
+            # _fold_ret. The helper shares this function's
+            # register file and frame by construction (it is
+            # rendered as blocks of this same function), which
+            # is exactly its hardware contract.
+            t = ops[-1].imm & ~1
+            fall = i.address + i.size
+            L.append(f"_fold_ret = 0x{fall:08x};")
+            L.append(f"goto L{t:08x};")
+            return wrap(L)
         if m == "bl":
             t = ops[-1].imm & ~1
             # Task FJ: a call to the function's OWN entry is
@@ -1123,6 +1210,19 @@ class Sim:
             # return — wrap() applies the latched condition, as
             # every other render path does. Unconditional bx
             # renders exactly as before.
+            if i.address in self.fn.fold_insns and ops and \
+                    ops[-1].type == ARM_OP_REG and \
+                    reg_idx(i, ops[-1]) == 14:
+                # Task HT: inside the folded region, bx lr
+                # returns to the fold call site whose
+                # fall-through _fold_ret records — dispatch
+                # on it. (Any other bx in the region keeps
+                # the plain return render below.)
+                sw = ["switch (_fold_ret) {"]
+                for f in sorted(self.fn.fold_falls):
+                    sw.append(f"case 0x{f:08x}: goto L{f:08x};")
+                sw.append("default: return r0; }")
+                return wrap(sw)
             return wrap(["return r0;"])
         if is_branch(i):
             return self.render_branch(i)
@@ -2005,6 +2105,9 @@ class Sim:
         else:
             src.append("    uint32_t lr_ = 0, _res = 0;")
         src.append("    uintptr_t _ea = 0; (void)_ea;")
+        if fn.fold:
+            # Task HT: return token for folded calls.
+            src.append("    uint32_t _fold_ret = 0; (void)_fold_ret;")
         src.append("    int fN = 0, fZ = 0, fC = 0, fV = 0;")
         src.append("    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;")
         # Zero-initialised (Task CO): the harness stack window is
@@ -2051,6 +2154,10 @@ class Sim:
 
 class Nat:
     def __init__(self, fn):
+        if fn.fold:
+            # Task HT: folded calls are a sim-backend render;
+            # nat's schemas have no goto-into-body form.
+            raise Unsupported("folded call in nat")
         if fn.eff_cc:
             raise Unsupported("IT block in nat (IT semantics are "
                               "only modelled by the sim backend)")

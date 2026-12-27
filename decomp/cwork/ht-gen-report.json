@@ -1,0 +1,24 @@
+{
+ "0x081ca518": {
+  "address": "0x081ca518",
+  "size": 586,
+  "unit_size": 596,
+  "fold": [
+   "0x081ca6f4"
+  ],
+  "generated": "cwork/ht-gen/sim/fn_081ca518__081ca518.c",
+  "fold_blocks": 17,
+  "blocks": 33
+ },
+ "0x081ca76c": {
+  "address": "0x081ca76c",
+  "size": 348,
+  "unit_size": 464,
+  "fold": [
+   "0x081ca8da"
+  ],
+  "generated": "cwork/ht-gen/sim/fn_081ca76c__081ca76c.c",
+  "fold_blocks": 22,
+  "blocks": 36
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "functions": [
+  {
+   "address": "0x081ca518",
+   "size": 586,
+   "prior": {
+    "probe_source": "cwork/ht-gen/sim/fn_081ca518__081ca518.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 586,
+     "adjudicated_span": 596
+    }
+   }
+  },
+  {
+   "address": "0x081ca76c",
+   "size": 348,
+   "prior": {
+    "probe_source": "cwork/ht-gen/sim/fn_081ca76c__081ca76c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 348,
+     "adjudicated_span": 464
+    }
+   }
+  }
+ ]
+}

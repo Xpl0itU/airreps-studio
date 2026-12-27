@@ -1,0 +1,208 @@
+{
+ "stats": {
+  "raw_rows": 1896,
+  "pairs": 5693,
+  "pairs_surviving": 7,
+  "rows_surviving": 7
+ },
+ "population": {
+  "0x081ca518": {
+   "span": 586,
+   "hits": [
+    {
+     "target": "0x081ca6f4",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x081ca534"
+     ],
+     "callee_w": [
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "callee_pushes": false,
+     "callee_pop_pc": true,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x081ca76c": {
+   "span": 348,
+   "hits": [
+    {
+     "target": "0x081ca8da",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x081ca788"
+     ],
+     "callee_w": [
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "callee_pushes": false,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x08342b10": {
+   "span": 112,
+   "hits": [
+    {
+     "target": "0x08342a48",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x08342b12",
+      "0x08342b20",
+      "0x08342b2e",
+      "0x08342b3c"
+     ],
+     "callee_w": [
+      "r4",
+      "r5"
+     ],
+     "callee_pushes": true,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x08342b1e": {
+   "span": 98,
+   "hits": [
+    {
+     "target": "0x08342a48",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x08342b20",
+      "0x08342b2e",
+      "0x08342b3c"
+     ],
+     "callee_w": [
+      "r4",
+      "r5"
+     ],
+     "callee_pushes": true,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x08342b2c": {
+   "span": 84,
+   "hits": [
+    {
+     "target": "0x08342a48",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x08342b2e",
+      "0x08342b3c"
+     ],
+     "callee_w": [
+      "r4",
+      "r5"
+     ],
+     "callee_pushes": true,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x08342b3a": {
+   "span": 70,
+   "hits": [
+    {
+     "target": "0x08342a48",
+     "regs": [
+      "r4",
+      "r5"
+     ],
+     "sites": [
+      "0x08342b3c"
+     ],
+     "callee_w": [
+      "r4",
+      "r5"
+     ],
+     "callee_pushes": true,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5"
+     ],
+     "callee_saved": []
+    }
+   ]
+  },
+  "0x08342b48": {
+   "span": 68,
+   "hits": [
+    {
+     "target": "0x08342a48",
+     "regs": [
+      "r5"
+     ],
+     "sites": [
+      "0x08342b72"
+     ],
+     "callee_w": [
+      "r4",
+      "r5"
+     ],
+     "callee_pushes": true,
+     "callee_pop_pc": false,
+     "callee_census_row": true,
+     "callee_w_unsaved": [
+      "r4",
+      "r5"
+     ],
+     "callee_saved": []
+    }
+   ]
+  }
+ }
+}
