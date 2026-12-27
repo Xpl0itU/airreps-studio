@@ -221,7 +221,8 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
             if st == "pass":
                 comparable += 1
                 vb._run_cov(orig, addr, cs["regs"], cs["image"],
-                            idx, False, hit, )
+                            idx, False, hit,
+                            lo=ft.UNIT_LO_RECORDS.get(addr))
             elif st == "fail" and fail_detail is None:
                 fail_detail = f"case {cs['name']}{tag}: {detail}"
             elif st == "nonreturn" and nonreturn_detail is None:
@@ -320,7 +321,8 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
             if st == "pass":
                 comparable += 1
                 vb._run_cov(orig, addr, cs["regs"], cs["image"],
-                            7000 + ti, False, hit)
+                            7000 + ti, False, hit,
+                            lo=ft.UNIT_LO_RECORDS.get(addr))
                 covered = covered_now()
     joint_tries = 0
     joint_diag = {}
@@ -543,7 +545,8 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
                             vb._run_cov(orig, addr, regs_j,
                                         image_j, idx_j, False,
                                         hit, pokes=pokes_j,
-                                        call_model=cm_j)
+                                        call_model=cm_j,
+                                        lo=ft.UNIT_LO_RECORDS.get(addr))
                             if trace is not None:
                                 trace.append({
                                     "target": f"0x{B:08x}",

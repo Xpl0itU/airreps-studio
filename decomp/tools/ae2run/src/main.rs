@@ -300,6 +300,22 @@ fn pair_opts(job: &Value) -> (RunOpts, RunOpts) {
     if let Some(s) = job.get("cand_sp_shift").and_then(|v| v.as_i64()) {
         c_opts.sp_shift = s;
     }
+    // Task HW: a pair job may carry "lo" — the original's
+    // extent floor (the base of the unit extent containing
+    // the entry, below the entry itself; ft_formed's
+    // UNIT_LO_RECORDS declaration). The runner's span for
+    // the original becomes [lo, addr + orig.len()): code
+    // the unit reaches below the entry executes from the
+    // resident image instead of being abstraction-
+    // completed at the span edge (the semantic job's
+    // Task DW `lo`, which pair_opts never forwarded).
+    // Original side only: the candidate blob is one
+    // compiled function placed at the entry and already
+    // executes its true extent, so its span stays
+    // entry-anchored.
+    if let Some(l) = job.get("lo").and_then(|v| v.as_u64()) {
+        o_opts.lo = Some(l as u32);
+    }
     (o_opts, c_opts)
 }
 

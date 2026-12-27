@@ -31,7 +31,7 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
                 cap=40000, call_model=None, entry_apsr=None,
                 frame_relativize=False, call_model_cand=None,
                 callees=None, entry_regs_addr=None,
-                cand_sp_shift=0):
+                cand_sp_shift=0, lo=None):
     """run_case twin: -> (status, detail). call_model_cand
     (Task GW): the candidate-side call model (per-callsite
     specs translated to the candidate's own callsites);
@@ -41,7 +41,10 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
     the pair job (which honours both since HE).
     cand_sp_shift (Task HM item 2): candidate frame-base
     alignment, forwarded to the pair job (which honours
-    it since HM); 0 = unshifted, as before."""
+    it since HM); 0 = unshifted, as before. lo (Task HW):
+    the original's extent floor, forwarded to the pair
+    job (which honours it for the original side since
+    HW); None = entry-anchored span, as before."""
     job = {
         "kind": "pair", "id": 1,
         "orig": bytes(orig).hex(), "cand": bytes(cand).hex(),
@@ -53,6 +56,8 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
     }
     if cand_sp_shift:
         job["cand_sp_shift"] = int(cand_sp_shift)
+    if lo is not None:
+        job["lo"] = int(lo)
     if pokes:
         job["pokes"] = {f"0x{a:08x}": bytes(d).hex()
                         for a, d in pokes.items()}
@@ -84,7 +89,7 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
 def run_cases_rs(orig, cand, addr, case_list, cap=40000,
                  call_model=None, entry_apsr=None,
                  frame_relativize=False, call_model_cand=None,
-                 callees=None, entry_regs_addr=None):
+                 callees=None, entry_regs_addr=None, lo=None):
     """Batched run_case twin (Task HF): case_list is a list
     of (regs, image, pokes, case) tuples sharing orig/cand/
     addr and the call options. One "pair_batch" daemon job;
@@ -96,7 +101,9 @@ def run_cases_rs(orig, cand, addr, case_list, cap=40000,
     callees / entry_regs_addr (Task HE, forwarded by Task
     HH): the shared options run_case_rs already carries —
     the batch job's pair_opts honours both, so a batched
-    case sees the same declaration as a serial one."""
+    case sees the same declaration as a serial one.
+    lo (Task HW): the original's extent floor, forwarded
+    exactly as in run_case_rs; None = entry-anchored."""
     job = {
         "kind": "pair_batch", "id": 1,
         "orig": bytes(orig).hex(), "cand": bytes(cand).hex(),
@@ -119,6 +126,8 @@ def run_cases_rs(orig, cand, addr, case_list, cap=40000,
         job["callees"] = [int(t) for t in callees]
     if entry_regs_addr is not None:
         job["entry_regs_addr"] = int(entry_regs_addr)
+    if lo is not None:
+        job["lo"] = int(lo)
     if call_model:
         job["call_model"] = {
             (k if isinstance(k, str) else f"0x{k:08x}"):

@@ -1217,6 +1217,37 @@ ENTRY_LR_RECORDS = {
     0x083466C8, 0x08346810, 0x0834714C, 0x08362458,
     0x0836248C, 0x083624BC}
 
+
+# ------------------------------------------------------------ Task HW
+# UNIT_LO_RECORDS — entry-offset (extent-anchored) original
+# spans: records whose unit extent starts BELOW the entry
+# (addr -> unit base). Declared per record; absent = the
+# entry-anchored span, exactly as before. The runner's
+# original-side span becomes [lo, addr + len(orig)): bytes
+# in [lo, addr) are the resident image's own bytes (the
+# blob overlay is unchanged, entry-anchored), so widening
+# the floor can only let the original execute MORE of its
+# own image code instead of being abstraction-completed
+# at the span edge — it cannot invent bytes, and the
+# compare is untouched. Guard: a branch/call from the
+# widened region into a neighbouring function's entry is
+# execution of real image code on the original side,
+# which is precisely the semantics being restored; the
+# candidate side is NOT widened (its blob is one compiled
+# function placed at the entry and already executes its
+# true extent — Task HT's folded candidates render the
+# unit's tails as internal blocks). Modelled on the std
+# chain's Task DW `lo` (ae2._run_vma), which the pair
+# runner never forwarded before HW.
+#   0x081ca76c: unit [0x081ca6b4, 0x081ca93c) — the
+#     FP-cluster unit whose shared tails (0x081ca6b4…)
+#     lie below the entry; Task HT's fold of helper
+#     0x081ca8da was refused at the chain level because
+#     the original's helper execution truncated at the
+#     first below-entry branch (RESULTS-HT §4).
+UNIT_LO_RECORDS = {
+    0x081CA76C: 0x081CA6B4}
+
 _callees_cache = {}
 
 
@@ -1530,6 +1561,9 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     # Task HM item 2: candidate frame-base alignment for
     # S-carrying cases (see the S_FRAME_SHIFT block).
     shift = _cand_sp_shift(addr, pokes)
+    # Task HW: the original's extent floor for declared
+    # records (see UNIT_LO_RECORDS); None elsewhere.
+    ulo = UNIT_LO_RECORDS.get(addr)
     if _os.environ.get("AE2RUN_CHAIN", "1") != "0":
         sys.path.insert(0, str(DECOMP / "tools" / "gl"))
         from ae2run_formed import run_case_rs
@@ -1542,7 +1576,8 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
                                call_model_cand=model_cand,
                                callees=callees or None,
                                entry_regs_addr=er_addr,
-                               cand_sp_shift=shift)
+                               cand_sp_shift=shift,
+                               lo=ulo)
         except RuntimeError as e:
             # Task GU: an oversize formed scratch image
             # (> the 64 KB modelled VMA_SCRATCH window)
@@ -1572,7 +1607,13 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
         kw["entry_apsr"] = ENTRY_APSR
     if callees:
         kw["callees"] = callees
-    o, oerr, _ = ae2._run_vma(orig, addr, regs, image, case, **kw)
+    # Task HW: the extent floor applies to the original
+    # side only (the candidate blob is entry-anchored by
+    # construction); ae2._run_vma's own `lo` parameter.
+    okw = dict(kw)
+    if ulo is not None:
+        okw["lo"] = ulo
+    o, oerr, _ = ae2._run_vma(orig, addr, regs, image, case, **okw)
     if o is None:
         return "skip", oerr
     if model_cand is not None:
@@ -1679,11 +1720,14 @@ def _run_cases(orig, cand, addr, case_list, cap, start_idx):
     if addr in ENTRY_LR_RECORDS:
         gen_band.ENTRY_REGS.add(addr)
         er_addr = gen_band.ENTRY_REGS_ADDR
+    # Task HW: likewise the original's extent floor (see
+    # UNIT_LO_RECORDS) — a function of (addr) only.
     raw = run_cases_rs(orig, cand, addr, batch, cap=cap,
                        entry_apsr=ENTRY_APSR,
                        frame_relativize=FRAME_RELATIVIZE,
                        callees=callees or None,
-                       entry_regs_addr=er_addr)
+                       entry_regs_addr=er_addr,
+                       lo=UNIT_LO_RECORDS.get(addr))
     out = []
     for (st, detail), cs in zip(raw, case_list):
         if st == "error":
@@ -3169,7 +3213,8 @@ def adjudicate(addr_s, prior, img, md):
             if st == "pass":
                 comparable += 1
                 vb._run_cov(orig, addr, cs["regs"], cs["image"],
-                            idx, False, hit, )
+                            idx, False, hit,
+                            lo=UNIT_LO_RECORDS.get(addr))
             elif st == "fail" and fail_detail is None:
                 fail_detail = f"case {cs['name']}{tag}: {detail}"
             elif st == "nonreturn" and nonreturn_detail is None:
@@ -3268,7 +3313,8 @@ def adjudicate(addr_s, prior, img, md):
             if st == "pass":
                 comparable += 1
                 vb._run_cov(orig, addr, cs["regs"], cs["image"],
-                            7000 + ti, False, hit)
+                            7000 + ti, False, hit,
+                            lo=UNIT_LO_RECORDS.get(addr))
                 covered = covered_now()
     joint_tries = 0
     joint_diag = {}
@@ -3455,7 +3501,8 @@ def adjudicate(addr_s, prior, img, md):
                             vb._run_cov(orig, addr, regs_j,
                                         image_j, idx_j, False,
                                         hit, pokes=pokes_j,
-                                        call_model=cm_j)
+                                        call_model=cm_j,
+                                        lo=UNIT_LO_RECORDS.get(addr))
                             covered = covered_now()
                             progressed = True
                             if B in covered:
