@@ -452,8 +452,72 @@ pub fn run_static(segment: &[u8]) -> String {
         table.push(core.mem_read(0x080b_25a0 + i * 4, 4).unwrap_or(0));
     }
     out.push_str(&format!(",\"gainTable\":{}", jarr(&table)));
-    out.push('}');
+    // The export-table struct beyond the 7 slots (the module
+    // handle): fn 0x08067428 hands exports a struct pointer read
+    // from table+0x31C (RESULTS-IM §map step 7). Dump the whole
+    // handle area as the genuine open left it, plus the first
+    // words of the pointed-to struct.
+    out.push_str(&format!(
+        ",\"exportHandle\":{}",
+        dump_words_pub(&mut core, EXPORT_TABLE, 0x340)
+    ));
+    let param_ptr = core.mem_read(EXPORT_TABLE + 0x31c, 4).unwrap_or(0);
+    out.push_str(&format!(",\"paramStructPtr\":{}", param_ptr));
+    if param_ptr != 0 {
+        out.push_str(&format!(
+            ",\"paramStructHead\":{}",
+            dump_words_pub(&mut core, param_ptr, 256)
+        ));
+    }
+    // Targeted listings: fn 0x08067428 (the stream-state
+    // initialiser that calls exports with the param struct),
+    // the process entry's export[2] call region, and the code
+    // at export2's drive fault PC (0x04694614).
+    out.push_str(&format!(
+        ",\"fn67428Listing\":{}",
+        entry_listing(&mut core, 0x0806_7428, 200)
+    ));
+    out.push_str(&format!(
+        ",\"processEntryListing\":{}",
+        entry_listing(&mut core, PROCESS, 200)
+    ));
+    out.push_str(&format!(
+        ",\"export2FaultRegion\":{}",
+        entry_listing(&mut core, 0x0469_45e0, 48)
+    ));
+    // Every call record the genuine open left in the core's
+    // call log whose target is an export — the firmware's own
+    // call conventions, measured, with caller and arguments.
+    let eset: HashSet<u32> = exports.iter().copied().collect();
+    out.push_str(",\"exportCallsDuringOpen\":[");
+    let mut first = true;
+    for rec in core.call_log.iter().filter(|r| eset.contains(&r.target)) {
+        if !first {
+            out.push(',');
+        }
+        first = false;
+        out.push_str(&format!(
+            "{{\"from\":{},\"target\":{},\"args\":{},\"returnValue\":{}}}",
+            rec.from,
+            rec.target,
+            jarr(&rec.args),
+            rec.return_value.map(|v| v.to_string()).unwrap_or_else(|| "null".into()),
+        ));
+    }
+    out.push_str("]}");
     out
+}
+
+fn dump_words_pub(core: &mut Core, base: u32, len: u32) -> String {
+    let mut s = String::from("[");
+    for i in (0..len).step_by(4) {
+        if i > 0 {
+            s.push(',');
+        }
+        s.push_str(&core.mem_read(base + i, 4).map(|v| v.to_string()).unwrap_or_else(|_| "null".into()));
+    }
+    s.push(']');
+    s
 }
 
 /* ---------------------------------------------------------- drive */
@@ -539,7 +603,11 @@ pub fn run_drive(
         let (pstatus, _prv, pins, _pc, _pfp, _pfa) = ik::call(&mut core, PROCESS, &[CTX], 5_000_000);
         let log0 = core.store_log.as_ref().unwrap().len();
         let fe0 = core.fe_override_execs + core.assumption_exec_counts.fe_vendor;
-        let (status, rv, ins, cyc, fp, fa) = ik::call(&mut core, export, &args, 5_000_000);
+        // A per-frame export completes in process-entry scale
+        // (902 instructions); 250k is a generous bound. A call
+        // that hits it is recorded as instruction-limit — a
+        // non-returning drive, not a measurement.
+        let (status, rv, ins, cyc, fp, fa) = ik::call(&mut core, export, &args, 250_000);
         let fe1 = core.fe_override_execs + core.assumption_exec_counts.fe_vendor;
         let log = core.store_log.as_ref().unwrap();
         let stores = &log[log0..];

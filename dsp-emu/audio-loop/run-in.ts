@@ -165,7 +165,19 @@ function evaluate(white: DriveRun, tone: DriveRun): Record<string, unknown> {
     return run.periods.every((p) => `${p.exportInstructions}/${p.storeCount}` === k0);
   };
   const stable = stableShape(white) && stableShape(tone);
-  const coupled = distinctValues >= 2 && divergingStores >= 1 && stable && divergingPeriods.size >= 2;
+  // A drive whose call does not RETURN in every period is not
+  // a per-frame path measurement at all (the framework calls
+  // the export once per period); disclosed in RESULTS-IN —
+  // the e2/p0 smoke run (no-arg call, instruction-limit with
+  // ~833k stores/period) is what forced this to be explicit.
+  const allReturned = (run: DriveRun) => run.periods.every((p) => p.exportStatus === "returned");
+  const coupled =
+    allReturned(white) &&
+    allReturned(tone) &&
+    distinctValues >= 2 &&
+    divergingStores >= 1 &&
+    stable &&
+    divergingPeriods.size >= 2;
   const statuses = (run: DriveRun) => [...new Set(run.periods.map((p) => p.exportStatus))];
   return {
     exportIndex: white.exportIndex,
@@ -227,9 +239,27 @@ function main(): void {
 
     const exportsDriven = [2, 3, 5];
     const patterns = ["p0", "p1", "p2"];
-    const runs: Record<string, { white: DriveRun; tone: DriveRun; silence: DriveRun }> = {};
+    const runs: Record<string, unknown> = {};
     const evaluations: Record<string, unknown>[] = [];
     const key = (fe: string, exp: number, pattern: string) => `${fe}/e${exp}/${pattern}`;
+    // Keep the full store streams only for coupled or small
+    // runs; for the rest keep a per-period PC histogram (the
+    // criterion is computed on the full stream BEFORE this
+    // compaction, inside evaluate()).
+    const compact = (r: { white: DriveRun; tone: DriveRun; silence: DriveRun }, keepFull: boolean) => {
+      if (keepFull) return r;
+      const shrink = (run: DriveRun) => ({
+        ...run,
+        periods: run.periods.map((p) => {
+          const hist = new Map<number, number>();
+          for (const st of p.stores) hist.set(st[0], (hist.get(st[0]) ?? 0) + 1);
+          return { ...p, stores: [], storePcHistogram: [...hist.entries()].sort((a, b) => a[0] - b[0]) };
+        }),
+      });
+      return { white: shrink(r.white), tone: shrink(r.tone), silence: shrink(r.silence) };
+    };
+    const totalStores = (r: { white: DriveRun; tone: DriveRun; silence: DriveRun }) =>
+      [r.white, r.tone, r.silence].reduce((n, run) => n + run.periods.reduce((m, p) => m + p.stores.length, 0), 0);
 
     for (const fe of ["identity", "a7a"]) {
       for (const exp of exportsDriven) {
@@ -239,9 +269,9 @@ function main(): void {
             tone: drive(fe, exp, pattern, "tone-1k", false),
             silence: drive(fe, exp, pattern, "white-noise", true),
           };
-          runs[key(fe, exp, pattern)] = r;
           const ev = evaluate(r.white, r.tone);
           evaluations.push(ev);
+          runs[key(fe, exp, pattern)] = compact(r, Boolean(ev.inputCoupled) || totalStores(r) <= 20000);
           console.log(
             `${key(fe, exp, pattern)}: status=${JSON.stringify(ev.whiteStatus)} ins=${(ev.whiteInstructions as number[])[0]} ` +
               `stores=${(ev.whiteStoreCounts as number[])[0]} nonCopyDistinct=${ev.nonCopyDistinctValuesWhite} div=${ev.divergingNonCopyStores} coupled=${ev.inputCoupled}`,
@@ -260,9 +290,9 @@ function main(): void {
           tone: drive(fe, exp, pattern, "tone-1k", false),
           silence: drive(fe, exp, pattern, "white-noise", true),
         };
-        runs[key(fe, exp, pattern)] = r;
         const ev2 = evaluate(r.white, r.tone);
         evaluations.push(ev2);
+        runs[key(fe, exp, pattern)] = compact(r, Boolean(ev2.inputCoupled) || totalStores(r) <= 20000);
         console.log(`${key(fe, exp, pattern)}: coupled=${ev2.inputCoupled} div=${ev2.divergingNonCopyStores}`);
       }
     }
