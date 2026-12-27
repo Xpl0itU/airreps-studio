@@ -495,14 +495,33 @@ def reg_idx(i, o):
     return reg_name_idx(i.reg_name(o.reg))
 
 
+_FLAGS_MN = ("adds", "subs", "movs", "ands", "orrs", "eors",
+             "orns", "bics", "lsls", "lsrs", "asrs", "rors",
+             "muls", "adcs", "sbcs", "rsbs", "mvns", "rrxs",
+             "cmp", "cmn", "tst", "teq")
+
+
 def sets_flags(i):
-    if getattr(i, "update_flags", False):
-        return True
     m = i.mnemonic.replace(".w", "")
-    return m in ("adds", "subs", "movs", "ands", "orrs", "eors",
-                 "orns",
-                 "lsls", "lsrs", "asrs", "muls", "adcs", "sbcs",
-                 "rsbs", "cmp", "cmn", "tst", "teq")
+    if m in _FLAGS_MN:
+        return True
+    if getattr(i, "update_flags", False):
+        # Task HM: capstone reports update_flags for the
+        # whole 32-bit (T3) data-processing group whether
+        # or not the encoding's S bit is set — convicted
+        # on 0x081ca7ca (adc at 0x081ca7ca: S bit 0,
+        # mnemonic without 's', update_flags True; the
+        # Task HL trace shows APSR unchanged across it,
+        # and the render's flag write clobbered the C a
+        # later bhs consumes). For a 32-bit ALU encoding
+        # the mnemonic is the authority (every S form is
+        # in _FLAGS_MN above); update_flags is trusted
+        # only for 16-bit encodings, which carry no S bit
+        # to misreport.
+        if i.size == 4 and base_mnemonic(i) in _ALU_STEMS:
+            return False
+        return True
+    return False
 
 
 # ------------------------------------------------------- shared expr pieces
@@ -939,6 +958,26 @@ class Sim:
             L.append("  _res = (uint32_t)_d; fC = (_d >= 0);")
             L.append(f"  fV = (int)(((({a}) ^ ({b})) & (({a}) ^ _res)) >> 31) & 1; }}")
         L.append("fN = (int)(_res >> 31); fZ = (_res == 0);")
+
+    def emit_addsub_noflags(self, a, b, is_sub, carry_in):
+        # Task HM (RESULTS-HL exp 1): a non-S adc/sbc must
+        # compute its result WITH the carry-in but leave
+        # the modelled flags untouched — the encoding does
+        # not update APSR. The pre-HM render routed every
+        # adc/sbc through emit_addsub_flags, clobbering a
+        # flag a later branch consumes (convicted on
+        # 0x081ca76c's non-S adc at 0x081ca7ca).
+        L = self.lines
+        if not is_sub:
+            cin = f" + {carry_in}" if carry_in else ""
+            L.append(f"{{ uint64_t _s = (uint64_t)({a}) + "
+                     f"({b}){cin};")
+            L.append("  _res = (uint32_t)_s; }")
+        else:
+            bin_ = f" - {carry_in}" if carry_in else ""
+            L.append(f"{{ int64_t _d = (int64_t)({a}) - "
+                     f"({b}){bin_};")
+            L.append("  _res = (uint32_t)_d; }")
 
     def emit_logical_flags(self, res_expr, carry_known=None):
         L = self.lines
@@ -1753,19 +1792,28 @@ class Sim:
             raise Unsupported(f"alu into r{rd}")
         dst = self.rv(rd)
         if m in ("add", "adc"):
-            if sf or m == "adc":
+            if sf:
                 self.lines = L
                 self.emit_addsub_flags(a, b, False,
                                        "fC" if m == "adc" else None)
+                L.append(f"{dst} = _res;")
+            elif m == "adc":
+                self.lines = L
+                self.emit_addsub_noflags(a, b, False, "fC")
                 L.append(f"{dst} = _res;")
             else:
                 L.append(f"{dst} = {a} + {b};")
             return L
         if m in ("sub", "sbc"):
-            if sf or m == "sbc":
+            if sf:
                 self.lines = L
                 self.emit_addsub_flags(a, b, True,
                                        "(1 - fC)" if m == "sbc" else None)
+                L.append(f"{dst} = _res;")
+            elif m == "sbc":
+                self.lines = L
+                self.emit_addsub_noflags(a, b, True,
+                                          "(1 - fC)")
                 L.append(f"{dst} = _res;")
             else:
                 L.append(f"{dst} = {a} - {b};")
