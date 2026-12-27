@@ -192,6 +192,16 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
                                       PROFILES[2][1], img)
             cases.append({"name": f"arg{k}={v:#x}", "regs": r,
                           "image": image, "pokes": pokes})
+    # Task HT: directed entry-register cases (declared
+    # per record in ft_formed.DIRECTED_REGS; absent =
+    # none added).
+    for dname, dregs in ft.DIRECTED_REGS.get(addr, []):
+        r = list(regs0)
+        r[0:4] = dregs
+        image, pokes = build_case(struct, "count2",
+                                  PROFILES[2][1], img)
+        cases.append({"name": dname, "regs": r,
+                      "image": image, "pokes": pokes})
 
     hit = set()
     results = []

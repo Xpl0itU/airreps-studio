@@ -1,0 +1,289 @@
+{
+ "0x0824cec0": {
+  "address": "0x0824cec0",
+  "size": 172,
+  "census_row": true,
+  "origin": "Task GJ",
+  "probe_source": "cwork/fp-band1/sim/fn_0824cec0__0824cec0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "verdict": "coverage-partial",
+  "comparable": 30,
+  "fail_detail": null,
+  "blocks_total": 8,
+  "blocks_covered": 3,
+  "blocks_uncovered": [
+   "0x0824cee8",
+   "0x0824cef0",
+   "0x0824cf2e",
+   "0x0824cf36",
+   "0x0824cf3e"
+  ],
+  "joint_diag": {
+   "0x0824cee8": "joint predicates on one location have no common value in the candidate set",
+   "0x0824cef0": "gate value provenance not steerable (stackin-unproduced)",
+   "0x0824cf2e": "gate value provenance not steerable (stackin-unproduced)",
+   "0x0824cf36": "joint predicates on one location have no common value in the candidate set",
+   "0x0824cf3e": "gate value provenance not steerable (stackin-unproduced)"
+  },
+  "joint_tries": 0,
+  "steering_tries": 1,
+  "ha_paths": {
+   "E:r4": "caller 0x0824c12c @0x0824c312: entry r4",
+   "E:r5": "caller 0x0824c12c @0x0824c312: imm",
+   "E:r6": "caller 0x0824c12c @0x0824c312: entry r6",
+   "E:r7": "caller 0x0824c12c @0x0824c312: entry r7",
+   "E:r8": "caller 0x0824c12c @0x0824c312: entry r8",
+   "E:r9": "caller 0x0824c12c @0x0824c312: entry r9",
+   "E:r10": "caller 0x0824c12c @0x0824c312: entry r10",
+   "E:r11": "caller 0x0824c12c @0x0824c312: entry r11",
+   "E:r12": "caller 0x0824c12c @0x0824c312: call-clobbered",
+   "S:8": "caller 0x0824c12c @0x0824c312 stores [sp+0x8]: imm",
+   "S:0": "caller 0x0824c12c @0x0824c312 stores [sp+0x0]: imm",
+   "S:-18": "callee 0x08252500 called @0x0824ced2 stores [arg1+0x0]: arg0",
+   "__analyse_secs__": 0.2
+  },
+  "cases": [
+   {
+    "case": "all-zero",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "all-one",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count4",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "count8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "field-index",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "null-first-ptr",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "string",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg1=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg2=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x0",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x1",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x2",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x3",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x5",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x8",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "arg3=0x10",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   },
+   {
+    "case": "steer-null(0, 0)",
+    "status": "pass",
+    "detail": "",
+    "joint": null,
+    "target": null,
+    "assignments": null
+   }
+  ],
+  "secs": 1.3
+ }
+}

@@ -60,10 +60,13 @@ ft.GI_EXT = True
 ft.M1 = False
 ft.HA_EXT = True
 
-ADDR = 0x081CA518
-KEY = "0x081ca518"
+ADDR = int(sys.argv[1], 16) if len(sys.argv) > 1 \
+    else 0x081CA518
+KEY = f"0x{ADDR:08x}"
+POPF = sys.argv[2] if len(sys.argv) > 2 \
+    else "population-hq.json"
 POP = {r["address"]: r for r in json.loads(
-    (HERE.parent / "population-hq.json").read_text())["functions"]}
+    (HERE.parent / POPF).read_text())["functions"]}
 IMG = ft.IMAGE.read_bytes()
 
 # ---------------- capture spies ----------------
@@ -225,7 +228,7 @@ def main():
                      f"{res['blocks_total']}"}
     if "pair" not in CAP:
         out["trace_error"] = "no failing case captured"
-        (HERE.parent / "ht-trace-0x081ca518.json").write_text(
+        (HERE.parent / f"ht-trace-{KEY}.json").write_text(
             json.dumps(out, indent=1))
         print(json.dumps(out, indent=1), flush=True)
         return
@@ -249,20 +252,23 @@ def main():
             for j in range(min(15, len(o["exit_regs"]),
                                len(c["exit_regs"])))
             if o["exit_regs"][j] != c["exit_regs"][j]}
-    # Targeted: the original side and the bl at 0x081ca534.
+    # Targeted: the original side's excursions outside
+    # its blob [addr, addr+len) — for a518 the in-span
+    # helper steps; for a76c the below-blob shared tails.
     ocode = CAP["pair"]["orig"]["code"]
     obase = CAP["pair"]["orig"]["addr"]
-    bl_i = [i for i, s in enumerate(o["steps"])
-            if s[0] == 0x081CA534]
-    out["orig_bl_steps"] = bl_i
-    out["orig_helper_steps"] = sum(
-        1 for s in o["steps"] if 0x081CA6F4 <= s[0] < 0x081CA76C)
+    ohi = obase + len(ocode)
+    below = [i for i, s in enumerate(o["steps"])
+             if not (obase <= s[0] < ohi)]
+    out["orig_outside_steps"] = len(below)
+    out["orig_outside_pcs"] = sorted(
+        {f"0x{o['steps'][i][0]:08x}" for i in below})
     around = []
-    for i in bl_i:
-        for k in range(max(0, i - 2),
-                       min(len(o["steps"]), i + 14)):
+    for i in below[:1]:
+        for k in range(max(0, i - 4),
+                       min(len(o["steps"]), i + 6)):
             around.append(step_info(o["steps"], ocode, obase, k))
-    out["orig_around_bl"] = around
+    out["orig_around_first_outside"] = around
     # First non-stack write-stream divergence (HE's method).
     ow = [w for w in o["writes"]
           if not (ae2.VMA_STACK <= w[1]
@@ -285,7 +291,7 @@ def main():
     full["cand_steps_full"] = c["steps"]
     full["orig_writes_full"] = o["writes"]
     full["cand_writes_full"] = c["writes"]
-    (HERE.parent / "ht-trace-0x081ca518.json").write_text(
+    (HERE.parent / f"ht-trace-{KEY}.json").write_text(
         json.dumps(full))
     print(json.dumps(out, indent=1), flush=True)
 

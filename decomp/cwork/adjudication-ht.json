@@ -1,0 +1,272 @@
+{
+ "0x081ca518": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/ht-gen/sim/fn_081ca518__081ca518.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "comparable": 46,
+   "blocks_total": 15,
+   "blocks_covered": 15,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "ha_paths": {},
+  "size_correction": {
+   "census_span": 586,
+   "adjudicated_span": 596
+  },
+  "source": "src/app/081c/app_fn_081ca518.c",
+  "ha_mechanism": "Task HT: the record is the soft-float double multiply of the compiler FP cluster. At 0x081ca534 it calls its own special-case continuation 0x081ca6f4 (own census row) under a non-AAPCS contract: the helper returns the adjusted exponents in callee-saved r4/r5 (and normalised operands in r0-r3/r6) on its bx lr path, and exits directly through the caller's frame (pop {r4,r5,r6,pc}) on the Inf/NaN/zero paths. The formed chain's AAPCS callee abstraction cannot produce those outputs \u2014 the candidate consumed drawn r4/r5 instead (traced: ht-trace-0x081ca518.json; first state divergence is the register file immediately after the call returns). The candidate therefore folds the helper into the unit [0x081ca518, 0x081ca76c) (gen_band fold, gates A-F in ht_gen.py) and the special-operand arms the ladder cannot drive (power-of-two operand, gradual-underflow shift windows, overflow) are covered by declared directed entry-register cases (ft_formed.DIRECTED_REGS). The umlal sites in the body were exonerated by Task HQ's isolation control; FP_HARD is not involved (the family is GP callee-saved state across an abstracted call, not FP registers or the build ABI).",
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HT)"
+ },
+ "0x081ca76c": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/hm-gen/sim/fn_081ca76c__081ca76c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "comparable": 35,
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x081ca880",
+    "0x081ca8b0"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x081ca880": "gate on a logic/shift result the solver does not invert",
+    "0x081ca8b0": "gate on a logic/shift result the solver does not invert"
+   },
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce with Task HM coupled callee-store productions",
+    "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+    "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "ha_paths": {
+   "E:r4": "caller 0x081d70a4 @0x081d70f6: arg1",
+   "E:r5": "caller 0x081de548 @0x081de570: entry r5",
+   "E:r6": "caller 0x081d70a4 @0x081d70f6: callret 136095000",
+   "E:r7": "caller 0x081de548 @0x081de570: entry r7",
+   "E:r8": "caller 0x081d70a4 @0x081d70f6: entry r8",
+   "E:r9": "caller 0x081d70a4 @0x081d70f6: entry r9",
+   "E:r10": "caller 0x081d70a4 @0x081d70f6: entry r10",
+   "E:r11": "caller 0x081d70a4 @0x081d70f6: entry r11",
+   "E:r12": "caller 0x081d70a4 @0x081d70f6: call-clobbered",
+   "S:0": "caller 0x081de5c8 @0x081de6fe stores [sp+0x0]: vmov",
+   "S:36": "caller 0x0822c060 @0x0822c148 stores [sp+0x24]: callret 137385092",
+   "S:24": "caller 0x08306d98 @0x08307056 stores [sp+0x18]: rsb",
+   "S:16": "caller 0x08303c88 @0x08303ce4 stores [sp+0x10]: callret 136094824",
+   "S:8": "caller 0x08303c88 @0x08303ce4 stores [sp+0x8]: callret 136094824",
+   "S:4": "caller 0x08303c88 @0x08303ce4 stores [sp+0x4]: pool",
+   "S:32": "caller 0x08303c88 @0x08303ce4 stores [sp+0x20]: imm",
+   "S:40": "caller 0x08306d98 @0x08307056 stores [sp+0x28]: vmov",
+   "S:64": "caller 0x08306d98 @0x08307056 stores [sp+0x40]: imm",
+   "S:56": "caller 0x08306d98 @0x08307056 stores [sp+0x38]: callret 136094756",
+   "S:52": "caller 0x08306d98 @0x08307056 stores [sp+0x34]: imm",
+   "S:20": "caller 0x08306d98 @0x08307056 stores [sp+0x14]: subgt",
+   "S:28": "caller 0x08306d98 @0x083072ba stores [sp+0x1c]: callret 136096332",
+   "S:48": "caller 0x08306d98 @0x083072ba stores [sp+0x30]: imm",
+   "S:12": "caller 0x08306d98 @0x083072ba stores [sp+0xc]: call-clobbered",
+   "S:68": "caller 0x08306d98 @0x08307406 stores [sp+0x44]: callret 136096332"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 35 comparable, blocks 10/12. Task HT: same FP-cluster family as 0x081ca518 (helper 0x081ca8da, non-AAPCS callee-saved results); a folded candidate was generated and passed gates A-F, but its adjudication is refused as evidence: the unit's shared tails (0x081ca6b4, 0x081ca710, 0x081ca74c, 0x081ca762) lie BELOW this record's entry, outside the pair runner's entry-anchored original blob, so the original side's helper execution is truncated at the first below-blob branch and completed by the callee abstraction while the candidate executes the true tails (traced: ht-trace-0x081ca76c.json \u2014 the folded run FAILs 'case arg1=0x0: r0 differs' on exactly the special-operand cases). The fold is sound only for entry-anchored units; the HM standing above remains the verdict of record and the census span stays 348."
+ },
+ "0x081ca6f4": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/ht-gen/sim/fn_081ca518__081ca518.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable (formed chain, Task GX) \u2014 no comparable formed cases; the standing divergence does not reproduce as a divergence. Task HT: this row is the special-case continuation of 0x081ca518 (its only caller), entered mid-frame under a non-AAPCS contract; it is exercised as fold-internal blocks inside 0x081ca518's unit proof (Task HT promotion) but is not itself converted \u2014 a unit promotion converts only the head row (the Task GY rule), and its standalone entry state is not an AAPCS entry state."
+ },
+ "0x081ca8da": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/ht-gen/sim/fn_081ca76c__081ca76c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 35 comparable cases, zero failures, coverage 1/12. Task HT: this row is the special-case continuation of 0x081ca76c (its only caller), a mid-frame entry with no bx lr of its own \u2014 it branches into shared tails below the caller's entry; same family class as 0x081ca6f4, and its unit's fold was refused at the chain level (see 0x081ca76c)."
+ },
+ "0x08342b10": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08342b10__08342b10.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
+ },
+ "0x08342b1e": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08342b1e__08342b1e.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
+ },
+ "0x08342b2c": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08342b2c__08342b2c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
+ },
+ "0x08342b3a": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08342b3a__08342b3a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
+ },
+ "0x08342b48": {
+  "task": "HT",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08342b48__08342b48.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "formed": {
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce table (as wired)",
+    "ht_chain": "gen_band fold (declared per record, default-off) + ft_formed.DIRECTED_REGS directed entry-register cases (declared per record, default-empty)",
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "ha_paths": {},
+  "verdict": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
+ }
+}

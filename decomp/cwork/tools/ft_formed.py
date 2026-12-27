@@ -198,6 +198,59 @@ S_FRAME_SHIFT = {}
 # completion. None outside an adjudication.
 CURRENT_FN = None
 
+# ------------------------------------------------------------ Task HT
+# DIRECTED_REGS: per-record directed entry-register
+# cases for adjudication — full (r0, r1, r2, r3) tuples
+# appended to the ladder for the named record only
+# (default: absent — no cases added anywhere). For
+# records whose remaining blocks the ladder, the arg
+# sweeps and the joint solver cannot drive: the
+# FP-cluster routines' special-operand arms sit behind
+# gates on compound operand structure (an operand
+# exactly a power of two; a product exponent in a
+# narrow underflow window) that the solver does not
+# invert and the sweeps do not form. The cases run
+# through the same run_case path and count like any
+# other comparable case. Values are raw operand bit
+# patterns (the routines are soft-float: (r1:r0) and
+# (r3:r2) are the two doubles).
+DIRECTED_REGS = {
+    0x081CA518: [
+        # an operand exactly a power of two (mantissa
+        # zero after the implicit-bit strip) -> the
+        # 0x081ca5cc degenerate-product block and its
+        # not-gt continuation at 0x081ca5ec
+        ("ht-pow2-b", (0x00000000, 0x3FF80000,
+                       0x00000000, 0x40000000)),   # 1.5 x 2.0
+        ("ht-pow2-a", (0x00000000, 0x40000000,
+                       0x00000000, 0x3FF80000)),   # 2.0 x 1.5
+        ("ht-pow2-neg", (0x00000000, 0xC0000000,
+                         0x00000000, 0x3FF80000)),  # -2.0 x 1.5
+        # gradual-underflow shift arms: product
+        # exponent fields -17 / -27 / -37 land in the
+        # three shift windows (<=20 / 21..31 / >=32)
+        ("ht-uf-17", (0x00000001, 0x1F700000,
+                      0x00000001, 0x1F700000)),    # 2^-520(1+e) ^2
+        ("ht-uf-27", (0x00000001, 0x1F200000,
+                      0x00000001, 0x1F200000)),    # 2^-525(1+e) ^2
+        ("ht-uf-37", (0x00000001, 0x1ED00000,
+                      0x00000001, 0x1ED00000)),    # 2^-530(1+e) ^2
+        ("ht-uf-deep", (0x00000001, 0x01700000,
+                        0x00000000, 0x3FF80000)),  # 2^-1000 x 1.5
+        ("ht-uf-flush", (0x00000001, 0x1CF00000,
+                         0x00000001, 0x1CF00000)),  # 2^-560 ^2 -> 0
+        # overflow -> the Inf exit at 0x081ca750
+        ("ht-ovf", (0xFFFFFFFF, 0x7FEFFFFF,
+                    0xFFFFFFFF, 0x7FEFFFFF)),      # DBL_MAX ^2
+        ("ht-ovf2", (0xFFFFFFFF, 0x7FEFFFFF,
+                     0x00000000, 0x40000000)),     # DBL_MAX x 2.0
+        # both operands denormal: the helper normalises
+        # both, the product flushes to zero
+        ("ht-denorm-pair", (0x00000001, 0x00000000,
+                            0x00000001, 0x00000000)),
+    ],
+}
+
 
 def _cand_sp_shift(addr, pokes):
     d = S_FRAME_SHIFT.get(addr)
@@ -3088,6 +3141,15 @@ def adjudicate(addr_s, prior, img, md):
                                       PROFILES[2][1], img)
             cases.append({"name": f"arg{k}={v:#x}", "regs": r,
                           "image": image, "pokes": pokes})
+    # Task HT: directed entry-register cases (declared
+    # per record in DIRECTED_REGS; absent = none added).
+    for dname, dregs in DIRECTED_REGS.get(addr, []):
+        r = list(regs0)
+        r[0:4] = dregs
+        image, pokes = build_case(struct, "count2",
+                                  PROFILES[2][1], img)
+        cases.append({"name": dname, "regs": r,
+                      "image": image, "pokes": pokes})
 
     hit = set()
     results = []
