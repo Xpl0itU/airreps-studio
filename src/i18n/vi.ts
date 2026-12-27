@@ -79,7 +79,7 @@ export const VI: Dictionary = {
   "connect.browseFirmware": "Xem firmware",
   "connect.readyInBrowser": "Dùng được ngay trong trình duyệt này. Không cần cài gì thêm.",
   "connect.readyInBleBrowser":
-    "Tai nghe TigerBuilder kết nối được tại đây. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
+    "Tai nghe TigerBuilder kết nối được tại đây. Đến nay đã có hai cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
   "connect.unsupportedBrowser":
     "Để kết nối, hãy mở Studio bằng Chrome hoặc Edge trên máy tính hoặc điện thoại Android. “Âm thanh” và “Firmware” mở được trong mọi trình duyệt.",
   "connect.iosBluefyTitle": "Không có máy tính? Thử Bluefy trên iPhone hoặc iPad",
@@ -218,11 +218,11 @@ export const VI: Dictionary = {
   "guide.blePickerSummary":
     "Danh sách Bluetooth LE hiện mọi thiết bị ở gần. “Thiết bị không xác định hoặc không được hỗ trợ” là thiết bị không gửi tên, nên không ai biết đó là thiết bị nào.",
   "guide.bleStepName":
-    "Tìm tên Bluetooth của tai nghe. Danh sách vẫn tiếp tục tìm trong lúc mở, nên hãy chờ vài giây.",
+    "Tìm tên Bluetooth của tai nghe. Tai nghe Huilian hiện trong danh sách với tên “StarFun BLE”. Danh sách vẫn tiếp tục tìm trong lúc mở, nên hãy chờ vài giây.",
   "guide.bleStepPairingMode":
     "Không có ở đó? Đặt cả hai tai nghe vào hộp sạc, để nắp mở rồi mở lại danh sách. Vẫn không thấy? Ngắt kết nối tai nghe trong cài đặt Bluetooth của thiết bị này rồi thử thêm một lần nữa.",
   "guide.bleStepChipsets":
-    "Bluetooth LE dùng được với tai nghe TigerBuilder. Đến nay đã có một cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
+    "Bluetooth LE dùng được với tai nghe TigerBuilder. Đến nay đã có hai cặp tai nghe Huilian kết nối được theo cách này. Tai nghe HR và Bluetrum không thể kết nối theo cách này mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Tai nghe dùng chip BES hoặc Realtek không dùng được với Studio. Chúng có ứng dụng riêng: HBluetooth trên iPhone cho BES, KKX trên Android cho Realtek.",
   "guide.serialAlt":
     "“Kết nối tai nghe” nhanh hơn và ổn định hơn khi tai nghe đã ghép đôi với máy tính này.",
   "guide.androidPerms":
@@ -238,7 +238,7 @@ export const VI: Dictionary = {
   "guide.iosTakeOutNext":
     "Vẫn không thấy? Lấy cả hai tai nghe ra khỏi hộp sạc rồi thử lại ngay. Sau vài phút, thường sẽ không tìm thấy tai nghe nữa.",
   "guide.iosPickName":
-    "Trong danh sách của Bluefy, chọn dòng có tên tai nghe của bạn. Đừng chọn dòng “Unknown” (không xác định), loa, điện thoại hay AirPods chính hãng.",
+    "Trong danh sách của Bluefy, chọn dòng có tên tai nghe của bạn. Tai nghe Huilian hiện ở đó với tên “StarFun BLE”. Đừng chọn dòng “Unknown” (không xác định), loa, điện thoại hay AirPods chính hãng.",
   "guide.iosHrComputer":
     "Tai nghe HR và Bluetrum cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android.",
   "guide.iosFirmwareComputer":
@@ -248,7 +248,7 @@ export const VI: Dictionary = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome và Firefox không dùng được Bluetooth trên iPhone hoặc iPad. Chỉ Bluefy dùng được.",
   "guide.iosNothingFoundSummary":
-    "Bluefy không tìm thấy tai nghe của bạn. Tai nghe đã kết nối với iPhone cũng không giúp được gì: Bluefy phải tự tìm. Tai nghe thường chỉ xuất hiện khi nằm trong hộp sạc đang mở, và trong một thời gian ngắn sau khi bạn lấy ra.",
+    "Bluefy không tìm thấy tai nghe của bạn. Tai nghe đã kết nối với iPhone cũng không giúp được gì: Bluefy phải tự tìm. Tai nghe thường chỉ xuất hiện khi nằm trong hộp sạc đang mở, và trong một thời gian ngắn sau khi bạn lấy ra. Tai nghe Huilian hiện trong danh sách với tên “StarFun BLE”.",
   "connect.iosPrepTitle": "Trước khi kết nối trên iPhone hoặc iPad",
   "connect.findBuds": "Tìm tai nghe của tôi",
   "connect.filteredHint": "Danh sách chỉ hiện những thiết bị có vẻ là tai nghe.",
@@ -257,7 +257,7 @@ export const VI: Dictionary = {
     "Danh sách vừa rồi chỉ hiện những thiết bị có vẻ là tai nghe. Nếu không có tai nghe của bạn trong đó, hãy mở danh sách đầy đủ và chọn dòng không phải là loa, điện thoại hay AirPods chính hãng.",
   "connect.iosGetBluefy": "Tải Bluefy miễn phí",
   "connect.iosBluefyBody":
-    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Đến nay đã có một cặp tai nghe Huilian kết nối được trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
+    "Safari và Chrome trên iPhone không dùng được Bluetooth. Cài Bluefy rồi mở liên kết này trong đó để thay đổi cài đặt và âm thanh. Tai nghe TigerBuilder dùng được trong Bluefy. Đến nay đã có hai cặp tai nghe Huilian kết nối được trong Bluefy. Tai nghe HR và Bluetrum không thể kết nối trong Bluefy mà cần Chrome hoặc Edge trên máy tính hoặc điện thoại Android. Mọi lần cập nhật firmware cũng cần Chrome hoặc Edge như vậy.",
   "connect.iosTileBudsTitle": "Tai nghe trong hộp sạc",
   "connect.iosTileBudsBody": "Đặt cả hai vào, để nắp mở",
   "connect.iosTileGenuineTitle": "Cất AirPods chính hãng",
@@ -265,7 +265,7 @@ export const VI: Dictionary = {
   "connect.iosTileTakeOutTitle": "Vẫn không thấy?",
   "connect.iosTileTakeOutBody": "Lấy tai nghe ra rồi thử lại ngay",
   "connect.iosTilePickTitle": "Chọn đúng dòng",
-  "connect.iosTilePickBody": "Đừng chọn loa, điện thoại hay AirPods chính hãng",
+  "connect.iosTilePickBody": "Đừng chọn loa, điện thoại hay AirPods chính hãng. Tai nghe Huilian có tên “StarFun BLE”",
   "connect.iosWhy": "Vì sao cần những bước này?",
   "connect.step1AndroidTitle": "Bật Bluetooth",
   "connect.step1AndroidBody": "Khi Android hỏi, hãy cấp quyền “Thiết bị ở gần” và quyền vị trí.",

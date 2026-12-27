@@ -79,7 +79,7 @@ export const ES: Dictionary = {
   "connect.browseFirmware": "Explorar firmware",
   "connect.readyInBrowser": "Funciona en este navegador. No hay que instalar nada.",
   "connect.readyInBleBrowser":
-    "Aquí se pueden conectar los auriculares TigerBuilder. De los auriculares Huilian, hasta ahora un par se ha conectado así. Los auriculares HR y Bluetrum necesitan Chrome o Edge en una computadora o en un teléfono Android.",
+    "Aquí se pueden conectar los auriculares TigerBuilder. De los auriculares Huilian, hasta ahora dos pares se han conectado así. Los auriculares HR y Bluetrum necesitan Chrome o Edge en una computadora o en un teléfono Android.",
   "connect.unsupportedBrowser":
     "Para conectar, abre Studio en Chrome o Edge en una computadora o en un teléfono Android. “Sonido” y “Firmware” se abren en cualquier navegador.",
   "connect.iosBluefyTitle": "¿No tienes computadora? Prueba Bluefy en tu iPhone o iPad",
@@ -222,11 +222,11 @@ export const ES: Dictionary = {
   "guide.blePickerSummary":
     "La lista de Bluetooth LE muestra todos los dispositivos cercanos. Si una fila dice que el dispositivo es desconocido o no compatible, es porque no envía su nombre, así que nadie puede saber cuál es.",
   "guide.bleStepName":
-    "Busca el nombre Bluetooth de tus auriculares. La lista sigue buscando mientras está abierta, así que dale unos segundos.",
+    "Busca el nombre Bluetooth de tus auriculares. Los auriculares Huilian aparecen como “StarFun BLE”. La lista sigue buscando mientras está abierta, así que dale unos segundos.",
   "guide.bleStepPairingMode":
     "¿No están ahí? Pon los dos auriculares en el estuche, deja la tapa abierta y vuelve a abrir la lista. ¿Todavía nada? Desconéctalos en los ajustes de Bluetooth de este dispositivo e inténtalo una vez más.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funciona con los auriculares TigerBuilder. De los auriculares Huilian, hasta ahora un par se ha conectado así. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android. Los auriculares con chip BES o Realtek no funcionan con Studio. Tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
+    "Bluetooth LE funciona con los auriculares TigerBuilder. De los auriculares Huilian, hasta ahora dos pares se han conectado así. Los auriculares HR y Bluetrum no se pueden conectar así: necesitan Chrome o Edge en una computadora o en un teléfono Android. Los auriculares con chip BES o Realtek no funcionan con Studio. Tienen sus propias apps: HBluetooth en el iPhone para BES y KKX en Android para Realtek.",
   "guide.serialAlt":
     "“Conectar auriculares” es más rápido y más fiable cuando los auriculares ya están emparejados con esta computadora.",
   "guide.androidPerms":
@@ -242,7 +242,7 @@ export const ES: Dictionary = {
   "guide.iosTakeOutNext":
     "¿Todavía nada? Saca los dos auriculares del estuche e inténtalo de nuevo enseguida. Pasados unos minutos, normalmente ya no se pueden encontrar.",
   "guide.iosPickName":
-    "En la lista de Bluefy, elige la fila con el nombre de tus auriculares. No elijas una fila “Unknown” (desconocido), un altavoz, un teléfono ni unos AirPods de Apple.",
+    "En la lista de Bluefy, elige la fila con el nombre de tus auriculares. Los auriculares Huilian aparecen como “StarFun BLE”. No elijas una fila “Unknown” (desconocido), un altavoz, un teléfono ni unos AirPods de Apple.",
   "guide.iosHrComputer":
     "Los auriculares HR y Bluetrum necesitan Chrome o Edge en una computadora o en un teléfono Android.",
   "guide.iosFirmwareComputer":
@@ -252,7 +252,7 @@ export const ES: Dictionary = {
   "guide.iosNoBtBrowsers":
     "En un iPhone o iPad, Safari, Chrome y Firefox no pueden usar el Bluetooth. Solo Bluefy puede.",
   "guide.iosNothingFoundSummary":
-    "Bluefy no encontró tus auriculares. No sirve de nada que estén conectados a tu iPhone: Bluefy tiene que encontrarlos por su cuenta. Normalmente los auriculares solo aparecen mientras están en el estuche abierto, y durante un breve tiempo después de sacarlos.",
+    "Bluefy no encontró tus auriculares. No sirve de nada que estén conectados a tu iPhone: Bluefy tiene que encontrarlos por su cuenta. Normalmente los auriculares solo aparecen mientras están en el estuche abierto, y durante un breve tiempo después de sacarlos. Los auriculares Huilian aparecen en la lista como “StarFun BLE”.",
   "connect.iosPrepTitle": "Antes de conectar en un iPhone o iPad",
   "connect.findBuds": "Buscar mis auriculares",
   "connect.filteredHint": "Solo muestra dispositivos que parecen auriculares.",
@@ -261,7 +261,7 @@ export const ES: Dictionary = {
     "Esa lista solo mostraba dispositivos que parecen auriculares. Si los tuyos no estaban, abre la lista completa y elige la fila que no sea un altavoz, un teléfono ni unos AirPods de Apple.",
   "connect.iosGetBluefy": "Obtener Bluefy gratis",
   "connect.iosBluefyBody":
-    "En un iPhone, Safari y Chrome no pueden usar el Bluetooth. Instala Bluefy y abre en él este enlace para cambiar los ajustes y el sonido. Los auriculares TigerBuilder funcionan en Bluefy. De los Huilian, hasta ahora un par se ha conectado ahí. Los HR y Bluetrum no se pueden conectar con Bluefy: necesitan Chrome o Edge en una computadora o en un teléfono Android. Lo mismo vale para todas las actualizaciones de firmware.",
+    "En un iPhone, Safari y Chrome no pueden usar el Bluetooth. Instala Bluefy y abre en él este enlace para cambiar los ajustes y el sonido. Los auriculares TigerBuilder funcionan en Bluefy. De los Huilian, hasta ahora dos pares se han conectado ahí. Los HR y Bluetrum no se pueden conectar con Bluefy: necesitan Chrome o Edge en una computadora o en un teléfono Android. Lo mismo vale para todas las actualizaciones de firmware.",
   "connect.iosTileBudsTitle": "Auriculares en el estuche",
   "connect.iosTileBudsBody": "Los dos dentro, tapa abierta",
   "connect.iosTileGenuineTitle": "Guarda los AirPods de Apple",
@@ -269,7 +269,7 @@ export const ES: Dictionary = {
   "connect.iosTileTakeOutTitle": "¿Todavía nada?",
   "connect.iosTileTakeOutBody": "Sácalos e inténtalo de nuevo enseguida",
   "connect.iosTilePickTitle": "Elige la fila correcta",
-  "connect.iosTilePickBody": "No elijas un altavoz, un teléfono ni unos AirPods de Apple",
+  "connect.iosTilePickBody": "No elijas un altavoz, un teléfono ni unos AirPods de Apple. Los Huilian aparecen como “StarFun BLE”",
   "connect.iosWhy": "¿Por qué estos pasos?",
   "connect.step1AndroidTitle": "Activa el Bluetooth",
   "connect.step1AndroidBody":

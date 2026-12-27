@@ -79,7 +79,7 @@ export const RU: Dictionary = {
   "connect.browseFirmware": "Посмотреть прошивки",
   "connect.readyInBrowser": "Этот браузер подходит. Установка не нужна.",
   "connect.readyInBleBrowser":
-    "Здесь можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключилась одна пара. Наушникам HR и Bluetrum нужен Chrome или Edge на компьютере или телефоне Android.",
+    "Здесь можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключились две пары. Наушникам HR и Bluetrum нужен Chrome или Edge на компьютере или телефоне Android.",
   "connect.unsupportedBrowser":
     "Чтобы подключить наушники, откройте Studio в Chrome или Edge на компьютере или телефоне Android. Разделы «Звук» и «Прошивка» открываются в любом браузере.",
   "connect.iosBluefyTitle": "Нет компьютера? Попробуйте Bluefy на iPhone или iPad",
@@ -218,11 +218,11 @@ export const RU: Dictionary = {
   "guide.blePickerSummary":
     "В списке Bluetooth LE видны все устройства поблизости. «Неизвестное или неподдерживаемое устройство» не передаёт своё имя, поэтому определить, что это за устройство, невозможно.",
   "guide.bleStepName":
-    "Найдите в списке имя, под которым ваши наушники видны в Bluetooth. Пока список открыт, поиск продолжается, поэтому подождите несколько секунд.",
+    "Найдите в списке имя, под которым ваши наушники видны в Bluetooth. Наушники Huilian называются там «StarFun BLE». Пока список открыт, поиск продолжается, поэтому подождите несколько секунд.",
   "guide.bleStepPairingMode":
     "Их нет в списке? Положите оба наушника в кейс, оставьте крышку открытой и откройте список снова. Всё ещё ничего? Отключите наушники в настройках Bluetooth этого устройства и попробуйте ещё раз.",
   "guide.bleStepChipsets":
-    "По Bluetooth LE можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключилась одна пара. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. Наушники с чипом BES или Realtek со Studio не работают. Для них есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
+    "По Bluetooth LE можно подключить наушники TigerBuilder. Из наушников Huilian так пока подключились две пары. Наушники HR и Bluetrum так подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. Наушники с чипом BES или Realtek со Studio не работают. Для них есть свои приложения: HBluetooth на iPhone для BES и KKX на Android для Realtek.",
   "guide.serialAlt":
     "Когда наушники уже в паре с этим компьютером, кнопка «Подключить наушники» работает быстрее и надёжнее.",
   "guide.androidPerms":
@@ -238,7 +238,7 @@ export const RU: Dictionary = {
   "guide.iosTakeOutNext":
     "Всё ещё ничего? Достаньте оба наушника из кейса и сразу повторите попытку. Через несколько минут их обычно уже не найти.",
   "guide.iosPickName":
-    "В списке Bluefy выберите строку с именем ваших наушников. Не выбирайте строку «Unknown», колонку, телефон или оригинальные AirPods.",
+    "В списке Bluefy выберите строку с именем ваших наушников. Наушники Huilian называются там «StarFun BLE». Не выбирайте строку «Unknown», колонку, телефон или оригинальные AirPods.",
   "guide.iosHrComputer":
     "Наушникам HR и Bluetrum нужен Chrome или Edge на компьютере или телефоне Android.",
   "guide.iosFirmwareComputer":
@@ -248,7 +248,7 @@ export const RU: Dictionary = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome и Firefox не могут использовать Bluetooth на iPhone и iPad. Это может только Bluefy.",
   "guide.iosNothingFoundSummary":
-    "Bluefy не нашёл ваши наушники. То, что они подключены к iPhone, не помогает: Bluefy должен найти их сам. Обычно наушники видны, только пока лежат в открытом кейсе, и ещё недолго после того, как вы их достанете.",
+    "Bluefy не нашёл ваши наушники. То, что они подключены к iPhone, не помогает: Bluefy должен найти их сам. Обычно наушники видны, только пока лежат в открытом кейсе, и ещё недолго после того, как вы их достанете. Наушники Huilian в списке называются «StarFun BLE».",
   "connect.iosPrepTitle": "Перед подключением на iPhone или iPad",
   "connect.findBuds": "Найти наушники",
   "connect.filteredHint": "В списке только устройства, похожие на наушники.",
@@ -257,7 +257,7 @@ export const RU: Dictionary = {
     "В том списке были только устройства, похожие на наушники. Если ваших там не было, откройте полный список и выберите строку, где указана не колонка, не телефон и не оригинальные AirPods.",
   "connect.iosGetBluefy": "Скачать Bluefy бесплатно",
   "connect.iosBluefyBody":
-    "Safari и Chrome на iPhone не могут использовать Bluetooth. Установите Bluefy и откройте в нём эту ссылку, чтобы менять настройки и звук. Наушники TigerBuilder там работают. Из наушников Huilian там пока подключилась одна пара. Наушники HR и Bluetrum там подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. То же самое нужно для любого обновления прошивки.",
+    "Safari и Chrome на iPhone не могут использовать Bluetooth. Установите Bluefy и откройте в нём эту ссылку, чтобы менять настройки и звук. Наушники TigerBuilder там работают. Из наушников Huilian там пока подключились две пары. Наушники HR и Bluetrum там подключить нельзя: им нужен Chrome или Edge на компьютере или телефоне Android. То же самое нужно для любого обновления прошивки.",
   "connect.iosTileBudsTitle": "Наушники в кейсе",
   "connect.iosTileBudsBody": "Оба внутри, крышка открыта",
   "connect.iosTileGenuineTitle": "Оригинальные AirPods убраны",
@@ -265,7 +265,7 @@ export const RU: Dictionary = {
   "connect.iosTileTakeOutTitle": "Всё ещё нет в списке?",
   "connect.iosTileTakeOutBody": "Достаньте наушники из кейса и сразу повторите попытку",
   "connect.iosTilePickTitle": "Выберите нужную строку",
-  "connect.iosTilePickBody": "Не колонку, не телефон и не оригинальные AirPods",
+  "connect.iosTilePickBody": "Не колонку, не телефон и не оригинальные AirPods. Наушники Huilian называются «StarFun BLE»",
   "connect.iosWhy": "Зачем эти шаги?",
   "connect.step1AndroidTitle": "Включите Bluetooth",
   "connect.step1AndroidBody":

@@ -103,7 +103,7 @@ export const ZH: Record<MessageKey, string> = {
   "connect.browseFirmware": "浏览固件",
   "connect.readyInBrowser": "当前浏览器可以使用，无需安装任何软件。",
   "connect.readyInBleBrowser":
-    "在这里可以连接悦虎耳机。目前有一副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
+    "在这里可以连接悦虎耳机。目前有两副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
   "connect.unsupportedBrowser": "要连接耳机，请在电脑或安卓手机上用 Chrome 或 Edge 打开 Studio。声音和固件页面在任何浏览器中都能打开。",
   "connect.iosBluefyTitle": "没有电脑？可以在 iPhone 或 iPad 上试试 Bluefy",
   "connect.couldntConnect": "连接失败",
@@ -204,10 +204,10 @@ export const ZH: Record<MessageKey, string> = {
   "guide.portBusy": "请关闭这台电脑上的其他 Studio 标签页和浏览器，以及手机上的 FlyCC、StarFun 和 BullSuper。它们可能正在占用耳机。",
   // 低功耗蓝牙 (Web Bluetooth)
   "guide.blePickerSummary": "低功耗蓝牙列表会显示附近的所有设备。“未知或不受支持的设备”是没有发送名称的设备，无法知道它是哪一个。",
-  "guide.bleStepName": "找到你耳机的蓝牙名称。列表打开时会一直搜索，请等几秒钟。",
+  "guide.bleStepName": "找到你耳机的蓝牙名称。慧联耳机在列表中显示为“StarFun BLE”。列表打开时会一直搜索，请等几秒钟。",
   "guide.bleStepPairingMode": "没有出现？把两只耳机放入充电盒，保持盒盖打开，然后重新打开列表。还是没有？请在这台设备的蓝牙设置中断开耳机，再试一次。",
   "guide.bleStepChipsets":
-    "低功耗蓝牙适用于悦虎耳机。目前有一副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机完全无法使用 Studio。它们有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
+    "低功耗蓝牙适用于悦虎耳机。目前有两副慧联耳机这样连接成功过。洛达 HR 和中科蓝讯耳机无法这样连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。使用恒玄 BES 或瑞昱 Realtek 芯片的耳机完全无法使用 Studio。它们有自己的 App：BES 用 iPhone 上的 HBluetooth，Realtek 用安卓上的 KKX。",
   "guide.serialAlt": "耳机与这台电脑配对后，“连接耳机”更快也更可靠。",
   "guide.androidPerms": "开启蓝牙和定位。安卓询问时，允许浏览器查找附近的设备。",
   "guide.androidBuds": "将两只耳机从充电盒中取出，并关闭这部手机上的 FlyCC、StarFun 和 BullSuper。",
@@ -215,14 +215,14 @@ export const ZH: Record<MessageKey, string> = {
   "guide.iosNoSystemLink": "本页无法使用 iPhone 与耳机之间已有的连接。Bluefy 必须自己重新找到耳机。",
   "guide.iosCaseFirst": "连接之前，把两只耳机放入充电盒并保持盒盖打开。Bluefy 通常能在这时找到它们，取出后的短时间内也可以。",
   "guide.iosTakeOutNext": "还是没有？请将两只耳机从充电盒中取出，然后立即重试。几分钟后通常就找不到它们了。",
-  "guide.iosPickName": "在 Bluefy 的列表中，选择显示你耳机名称的那一行。不要选“Unknown”（未知）行、音箱、手机或正品 AirPods。",
+  "guide.iosPickName": "在 Bluefy 的列表中，选择显示你耳机名称的那一行。慧联耳机在那里显示为“StarFun BLE”。不要选“Unknown”（未知）行、音箱、手机或正品 AirPods。",
   "guide.iosHrComputer": "洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
   "guide.iosFirmwareComputer":
     "iPhone 和 iPad 无法更新固件，因为连接可能会中途断开。请使用电脑上的 Chrome 或 Edge，或安卓手机上的 Chrome。",
   "guide.iosUseComputer": "还是连不上？iPhone 支持仍是实验性的，并非对每个人都有效。在电脑上使用 Chrome 或 Edge 最可靠。",
   "guide.iosNoBtBrowsers": "在 iPhone 和 iPad 上，Safari、Chrome 和 Firefox 无法使用蓝牙，只有 Bluefy 可以。",
   "guide.iosNothingFoundSummary":
-    "Bluefy 没有找到你的耳机。耳机已连接 iPhone 也没有用，Bluefy 必须自己找到它们。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。",
+    "Bluefy 没有找到你的耳机。耳机已连接 iPhone 也没有用，Bluefy 必须自己找到它们。耳机通常只有在打开的充电盒中，以及取出后的短时间内才会出现。慧联耳机在列表中显示为“StarFun BLE”。",
   "connect.iosPrepTitle": "在 iPhone 或 iPad 上连接之前",
   "connect.findBuds": "查找我的耳机",
   "connect.filteredHint": "列表只显示看起来像耳机的设备。",
@@ -231,7 +231,7 @@ export const ZH: Record<MessageKey, string> = {
     "刚才的列表只显示看起来像耳机的设备。如果没有你的耳机，请打开完整列表，选择不是音箱、手机或正品 AirPods 的那一行。",
   "connect.iosGetBluefy": "免费获取 Bluefy",
   "connect.iosBluefyBody":
-    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，并在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用。目前有一副慧联耳机在其中连接成功过。洛达 HR 和中科蓝讯耳机无法在其中连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。所有固件更新也是如此。",
+    "iPhone 上的 Safari 和 Chrome 无法使用蓝牙。请安装 Bluefy，并在其中打开此链接，即可更改设置和声音。悦虎耳机可以使用。目前有两副慧联耳机在其中连接成功过。洛达 HR 和中科蓝讯耳机无法在其中连接，需要使用电脑或安卓手机上的 Chrome 或 Edge。所有固件更新也是如此。",
   "connect.iosTileBudsTitle": "耳机放入充电盒",
   "connect.iosTileBudsBody": "两只都放入，盒盖打开",
   "connect.iosTileGenuineTitle": "收起正品 AirPods",
@@ -239,7 +239,7 @@ export const ZH: Record<MessageKey, string> = {
   "connect.iosTileTakeOutTitle": "还是没有？",
   "connect.iosTileTakeOutBody": "取出耳机后立即重试",
   "connect.iosTilePickTitle": "选对那一行",
-  "connect.iosTilePickBody": "不要选音箱、手机或正品 AirPods",
+  "connect.iosTilePickBody": "不要选音箱、手机或正品 AirPods。慧联耳机显示为“StarFun BLE”",
   "connect.iosWhy": "为什么要这样做？",
   "connect.step1AndroidTitle": "开启蓝牙",
   "connect.step1AndroidBody": "安卓询问时，允许“附近的设备”和位置权限。",

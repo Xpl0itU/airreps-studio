@@ -104,7 +104,7 @@ export const EN = {
   "connect.browseFirmware": "Browse firmware",
   "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
   "connect.readyInBleBrowser":
-    "TigerBuilder earbuds can connect here. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+    "TigerBuilder earbuds can connect here. Two pairs of Huilian earbuds have connected this way so far. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "connect.unsupportedBrowser":
     "To connect, open Studio in Chrome or Edge on a computer or an Android phone. Sound and Firmware open in any browser.",
   "connect.iosBluefyTitle": "No computer? Try Bluefy on your iPhone or iPad",
@@ -256,11 +256,11 @@ export const EN = {
   "guide.blePickerSummary":
     "The Bluetooth LE list shows every device nearby. “Unknown or unsupported device” is a device that does not send a name, so nobody can tell which one it is.",
   "guide.bleStepName":
-    "Look for the Bluetooth name of your earbuds. The list keeps searching while it is open, so give it a few seconds.",
+    "Look for the Bluetooth name of your earbuds. Huilian earbuds are called “StarFun BLE” in this list. The list keeps searching while it is open, so give it a few seconds.",
   "guide.bleStepPairingMode":
     "Not there? Put both earbuds in the case, leave the lid open and open the list again. Still nothing? Disconnect them in this device’s Bluetooth settings and try once more.",
   "guide.bleStepChipsets":
-    "Bluetooth LE works with TigerBuilder earbuds. One pair of Huilian earbuds has connected this way so far. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
+    "Bluetooth LE works with TigerBuilder earbuds. Two pairs of Huilian earbuds have connected this way so far. HR and Bluetrum earbuds can’t connect this way: they need Chrome or Edge on a computer or an Android phone. Earbuds with a BES or Realtek chip don’t work with Studio at all. They have apps of their own: HBluetooth on the iPhone for BES, KKX on Android for Realtek.",
   "guide.serialAlt":
     "“Connect earbuds” is faster and more reliable once the earbuds are paired with this computer.",
   "guide.androidPerms":
@@ -278,7 +278,7 @@ export const EN = {
   "guide.iosTakeOutNext":
     "Still nothing? Take both earbuds out of the case and try again right away. After a few minutes they usually can’t be found anymore.",
   "guide.iosPickName":
-    "In Bluefy’s list, pick the row with the name of your earbuds. Do not pick an “Unknown” row, a speaker, a phone or real AirPods.",
+    "In Bluefy’s list, pick the row with the name of your earbuds. Huilian earbuds are called “StarFun BLE” there. Do not pick an “Unknown” row, a speaker, a phone or real AirPods.",
   "guide.iosHrComputer":
     "HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
   "guide.iosFirmwareComputer":
@@ -288,7 +288,7 @@ export const EN = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome and Firefox can’t use Bluetooth on an iPhone or iPad. Only Bluefy can.",
   "guide.iosNothingFoundSummary":
-    "Bluefy did not find your earbuds. It does not help that they are connected to your iPhone: Bluefy has to find them itself. Earbuds usually show up only while they are in the open case, and for a short time after you take them out.",
+    "Bluefy did not find your earbuds. It does not help that they are connected to your iPhone: Bluefy has to find them itself. Earbuds usually show up only while they are in the open case, and for a short time after you take them out. Huilian earbuds are in the list as “StarFun BLE”.",
   "connect.iosPrepTitle": "Before you connect on iPhone or iPad",
   "connect.findBuds": "Find my earbuds",
   "connect.filteredHint": "Lists only devices that look like earbuds.",
@@ -297,7 +297,7 @@ export const EN = {
     "That list only showed devices that look like earbuds. If yours were not in it, open the full list and pick the row that is not a speaker, a phone or real AirPods.",
   "connect.iosGetBluefy": "Get Bluefy for free",
   "connect.iosBluefyBody":
-    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. One pair of Huilian earbuds has connected there so far. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
+    "Safari and Chrome on an iPhone can’t use Bluetooth. Install Bluefy and open this link in it to change settings and sound. TigerBuilder earbuds work there. Two pairs of Huilian earbuds have connected there so far. HR and Bluetrum earbuds can’t connect there: they need Chrome or Edge on a computer or an Android phone. So do all firmware updates.",
   "connect.iosTileBudsTitle": "Earbuds in the case",
   "connect.iosTileBudsBody": "Both in, lid open",
   "connect.iosTileGenuineTitle": "Real AirPods away",
@@ -305,7 +305,7 @@ export const EN = {
   "connect.iosTileTakeOutTitle": "Still nothing?",
   "connect.iosTileTakeOutBody": "Take them out and try again right away",
   "connect.iosTilePickTitle": "Pick the right row",
-  "connect.iosTilePickBody": "Not a speaker, a phone or real AirPods",
+  "connect.iosTilePickBody": "Not a speaker, a phone or real AirPods. Huilian earbuds are called “StarFun BLE”",
   "connect.iosWhy": "Why these steps?",
   "connect.step1AndroidTitle": "Turn on Bluetooth",
   "connect.step1AndroidBody": "Allow nearby devices and location when Android asks.",

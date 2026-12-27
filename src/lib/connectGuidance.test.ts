@@ -908,13 +908,22 @@ describe("Bluefy on iOS", () => {
 });
 
 describe("Huilian over BLE copy", () => {
-  it("says that one Huilian pair has connected on an iPhone (AR-BC4D42), and none on a Mac", () => {
+  it("says that two Huilian pairs have connected on an iPhone (AR-BC4D42, AR-M659HJ), and none on a Mac", () => {
     for (const key of ["connect.readyInBleBrowser", "connect.iosBluefyBody", "guide.bleStepChipsets"] as const) {
-      expect(MESSAGES.en[key], key).toMatch(/One pair of Huilian earbuds has connected (this way|there) so far/);
-      expect(MESSAGES.zh[key], key).toMatch(/一副慧联耳机.*连接成功过/);
+      expect(MESSAGES.en[key], key).toMatch(/Two pairs of Huilian earbuds have connected (this way|there) so far/);
+      expect(MESSAGES.zh[key], key).toMatch(/两副慧联耳机.*连接成功过/);
     }
     expect(MESSAGES.en["guide.macBleAlt"]).toContain("Huilian earbuds have not been tested this way yet");
     expect(MESSAGES.zh["guide.macBleAlt"]).toMatch(/慧联耳机还没有.*测试过/);
+  });
+
+  it("says what Huilian earbuds are called in the list, wherever a row has to be picked", () => {
+    for (const messages of Object.values(MESSAGES)) {
+      for (const key of ["guide.iosPickName", "guide.bleStepName", "guide.iosNothingFoundSummary", "connect.iosTilePickBody"] as const) {
+        expect(messages[key], key).toMatch(/Huilian|慧联/);
+        expect(messages[key], key).toContain("StarFun BLE");
+      }
+    }
   });
 
   it("names both makers that a phone can only reach with an Android browser", () => {
